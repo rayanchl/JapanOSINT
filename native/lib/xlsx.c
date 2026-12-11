@@ -18,6 +18,7 @@
  * workbook stops there. */
 #include "xlsx.h"
 #include "zipread.h"
+#include <stdint.h>
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -329,6 +330,16 @@ static void free_shared(char **v, int n) {
   free(v);
 }
 
+/* The format's own grid (ECMA-376 / Excel: columns A..XFD, rows 1..1,048,576).
+ * A reference past it is not a cell any writer can produce, and honouring one
+ * made a 1,454-byte fuzz input (one cell at column 1,068,042,695) pad its row
+ * with a gigabyte of empty cells. Such a sheet is refused as malformed, never
+ * truncated. This is the format's definition, not a size cap: every real
+ * workbook fits inside it, and the padding one present cell can cause is
+ * bounded by it (no XLSX ceiling is set by default since 2026-12-06). */
+#define XLSX_MAX_COL 16384u    /* exhaustive-ok: the XLSX format's own last column (XFD); a reference past it is malformed and refused, never truncated */
+#define XLSX_MAX_ROW 1048576u  /* exhaustive-ok: the XLSX format's own last row; a reference past it is malformed and refused, never truncated */
+
 /* "C7" → col 3, row 7. Either part may be missing in a sloppy file; 0 = absent. */
 static void parse_ref(const char *r, unsigned *col, unsigned *row) {
   unsigned c = 0, rr = 0;
@@ -342,8 +353,13 @@ static void parse_ref(const char *r, unsigned *col, unsigned *row) {
  * be a reference to ONE shared string of a megabyte, so 3,000 cells of a
  * 1,898-byte workbook produced 3 GB of CSV. Measured in pass 1 from the
  * encoded size of each referenced string, before any output is built. */
+/* Unset means NO ceiling (2026-12-06, the owner's decision "keep all data"):
+ * the workbook is a source's answer, and the response size is no longer bounded
+ * either, so the machine's memory is the bound. Set the variable to have one.
+ * The upload path does not come here (core/docmeta.c reads its own). */
 static size_t max_bytes(void) {
-  return (size_t)jo_env_ll_strict("JO_XLSX_MAX_BYTES", 512LL << 20, 1, LLONG_MAX);
+  long long v = jo_env_ll_strict("JO_XLSX_MAX_BYTES", 0, 1, LLONG_MAX);
+  return v > 0 ? (size_t)v : SIZE_MAX;
 }
 
 /* Bytes `s` occupies as one CSV cell (quote doubling and the wrapping quotes
@@ -356,8 +372,9 @@ static size_t csv_cell_cost(const char *s) {
   return n + q + 2;
 }
 
-static size_t max_cells(void) {
-  return (size_t)jo_env_ll_strict("JO_XLSX_MAX_CELLS", 2000000, 1, LLONG_MAX);
+static size_t max_cells(void) {                      /* unset: no ceiling, as above */
+  long long v = jo_env_ll_strict("JO_XLSX_MAX_CELLS", 0, 1, LLONG_MAX);
+  return v > 0 ? (size_t)v : SIZE_MAX;
 }
 
 /* RFC 4180: quote when the cell holds the delimiter, a quote, CR or LF. */
@@ -404,6 +421,11 @@ static int walk_sheet(const char *sx, size_t sn, char **shared, int nshared,
      * writer bug) is placed on the next line rather than dropped or written
      * on top of an earlier row. */
     if (rnum <= cur_row) rnum = cur_row + 1;
+    if (rnum > XLSX_MAX_ROW) {
+      snprintf(rbuf, sizeof rbuf, "%u", rnum);
+      seterr(err, errn, "row %s is past the format's last row (1048576): malformed sheet, refused%s", rbuf, NULL);
+      free(cell.p); return -1;
+    }
     if (out) for (; cur_row + 1 < rnum; cur_row++) if (xb_putc(out, '\n')) goto oom;
     cur_row = rnum;
     if (rnum > mrow) mrow = rnum;
@@ -421,6 +443,11 @@ static int walk_sheet(const char *sx, size_t sn, char **shared, int nshared,
       unsigned col = 0, rr;
       if (attr_str(clt, cgt, "r", ref, sizeof ref)) parse_ref(ref, &col, &rr);
       if (col <= cur_col) col = cur_col + 1;          /* absent or out of order */
+      if (col > XLSX_MAX_COL) {
+        char cbuf[16]; snprintf(cbuf, sizeof cbuf, "%u", col);
+        seterr(err, errn, "column %s is past the format's last column (XFD = 16384): malformed sheet, refused%s", cbuf, NULL);
+        free(cell.p); return -1;
+      }
       attr_str(clt, cgt, "t", type, sizeof type);
       const char *cend = cself ? cbody : find_close(cbody, rend, "c");
       if (!cend) cend = rend;

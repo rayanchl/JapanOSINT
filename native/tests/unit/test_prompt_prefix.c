@@ -24,6 +24,15 @@
  *      block. Same for the follow-up round's two blocks.
  *   3. A chat request carries cache_prompt, and id_slot only when asked; the
  *      analysis is pinned only when /props reports two or more slots.
+ *   4. WITH AN EMBEDDING SERVER (2026-12-11) the example block varies per
+ *      query, and it used to be the retrieved examples merged into file
+ *      order, so two searches shared nothing past the instructions (measured
+ *      with bge-m3: 1,195-1,311 tokens shared, 3,619-7,103 re-evaluated). The
+ *      block now OPENS with the fixed examples — every "core" (one per main
+ *      entity type) and "spine" example of grammars/fewshot_analysis.jsonl,
+ *      in file order — byte-identical for any two queries, and the retrieved
+ *      ones follow, at most FEWSHOT_RETRIEVED of them. Fails on the old
+ *      selection, which put no core example in a VIN query's block at all.
  *
  * No .c is included; everything is linked. A python3 stub stands in for
  * llama-server and echoes the request body back as the model's answer. */
@@ -33,6 +42,8 @@
 #include "../../core/llm.h"
 #include "../../core/httpclient.h"
 #include "../../third_party/cJSON.h"
+#include "../../core/db.h"
+#include "embed_stub.h"
 
 #include <assert.h>
 #include <arpa/inet.h>
@@ -162,6 +173,97 @@ static void test_phase2_layout(void) {
   printf("  phase 2: fixed head first, both blocks fenced last: ok\n");
 }
 
+/* ── 4. retrieved examples behind a fixed core ─────────────────────────── */
+
+/* The fixed block, built from the file itself: every core/spine example, in
+ * file order, in the "Query: q\nresponse\n\n" shape. Also counts the entity
+ * types the core examples teach. */
+static char *fixed_block_from_file(int *core_n, char types[][16], int *ntypes) {
+  char path[1024];
+  snprintf(path, sizeof path, "%s/%s", JO_REPO_ROOT, FEWSHOT_FILE);
+  FILE *f = fopen(path, "rb");
+  assert(f);
+  size_t cap = 1 << 16, len = 0;
+  char *out = malloc(cap);
+  out[0] = 0;
+  char *line = NULL; size_t lcap = 0;
+  *core_n = 0; *ntypes = 0;
+  while (getline(&line, &lcap, f) != -1) {
+    cJSON *o = cJSON_Parse(line);
+    if (!o) continue;
+    int core = cJSON_IsTrue(cJSON_GetObjectItem(o, "core"));
+    int spine = cJSON_IsTrue(cJSON_GetObjectItem(o, "spine"));
+    const char *q = cJSON_GetObjectItem(o, "query")->valuestring;
+    const char *r = cJSON_GetObjectItem(o, "response")->valuestring;
+    if (core || spine) {
+      while (len + strlen(q) + strlen(r) + 16 > cap) out = realloc(out, cap *= 2);
+      len += (size_t)snprintf(out + len, cap - len, "Query: %s\n%s\n\n", q, r);
+    }
+    if (core) {
+      (*core_n)++;
+      cJSON *resp = cJSON_Parse(r), *e;
+      cJSON_ArrayForEach(e, cJSON_GetObjectItem(resp, "entities")) {
+        const cJSON *t = cJSON_GetObjectItem(e, "type");
+        int seen = 0;
+        for (int k = 0; k < *ntypes; k++) seen |= !strcmp(types[k], t->valuestring);
+        if (!seen && *ntypes < 32) snprintf(types[(*ntypes)++], 16, "%s", t->valuestring);
+      }
+      cJSON_Delete(resp);
+    }
+    cJSON_Delete(o);
+  }
+  free(line); fclose(f);
+  return out;
+}
+
+static void test_retrieved_layout(void) {
+  int core_n = 0, ntypes = 0;
+  char types[32][16];
+  char *fixed = fixed_block_from_file(&core_n, types, &ntypes);
+  int have = 0;
+  static const char *const MAIN[] = { "ip", "domain", "email", "person", "company", "phone" };
+  for (size_t m = 0; m < sizeof MAIN / sizeof *MAIN; m++)
+    for (int k = 0; k < ntypes; k++) if (!strcmp(types[k], MAIN[m])) { have++; break; }
+  assert(have == 6 && "the fixed core covers the main entity types");
+
+  db_handle db;
+  if (db_open(&db, getenv("JO_DB"), NULL) != 0 || estub_start(18390, 256, "stub-bow") != 0) {
+    printf("  (database or embedding stub unavailable: retrieved-layout checks skipped)\n");
+    free(fixed);
+    return;
+  }
+  estub_use();
+  fewshot_note n1, n2;
+  char *s1 = fewshot_select(&db, "decode vin 1HGBH41JXMN109186 recalls", &n1);
+  char *s2 = fewshot_select(&db, "track flight NH205 status", &n2);
+  assert(s1 && s2 && strcmp(s1, s2) && "two queries, two different selections");
+  assert(!strncmp(s1, fixed, strlen(fixed)) && !strncmp(s2, fixed, strlen(fixed)) &&
+         "both blocks OPEN with the fixed examples, byte for byte");
+  assert(n1.by_similarity >= 1 && n1.by_similarity <= FEWSHOT_RETRIEVED);
+  assert(strstr(s1 + strlen(fixed), "Query: decode vin 1HGBH41JXMN109186\n") &&
+         "the nearest example is retrieved, after the fixed part");
+  assert(strstr(s2 + strlen(fixed), "Query: track flight NH205\n"));
+  assert(strlen(s1) < strlen(fewshot_static_block()) / 2 &&
+         "the block is still a fraction of the static one");
+
+  const char *menu1 = "VEHICLE_LOOKUP: a VIN", *menu2 = "FLIGHT_TRACKER: a flight";
+  char *p1 = prompt_analysis_with("decode vin 1HGBH41JXMN109186 recalls", menu1, s1);
+  char *p2 = prompt_analysis_with("track flight NH205 status", menu2, s2);
+  const char *fx = strstr(p1, fixed);
+  assert(fx);
+  size_t fixed_end = (size_t)(fx - p1) + strlen(fixed), shared = common_prefix(p1, p2);
+  printf("  analysis, examples retrieved: %zu bytes shared by two searches "
+         "(the fixed %d core + spine examples end at %zu of %zu); %d retrieved\n",
+         shared, core_n, fixed_end, strlen(p1), n1.by_similarity);
+  assert(shared >= fixed_end && "the fixed examples are reused across searches");
+  /* the fence is untouched by the block's order: the query is still last */
+  assert(strstr(p1, "FENCE_ID for this request: ") > strstr(p1, "Available services:"));
+  free(p1); free(p2); free(s1); free(s2); free(fixed);
+  db_close(&db);
+  estub_stop();
+  printf("  analysis: fixed examples first, retrieved after, menu, query last: ok\n");
+}
+
 /* ── the request fields, against a stub llama-server ─────────────────────── */
 static const char *STUB =
   "import http.server,json,os\n"
@@ -250,6 +352,7 @@ int main(void) {
   unsetenv("JO_LLM_CACHE_PROMPT");
   test_analysis_layout();
   test_phase2_layout();
+  test_retrieved_layout();
   test_request_fields();
   printf("test_prompt_prefix: ok\n");
   return 0;

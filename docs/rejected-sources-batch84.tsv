@@ -1,0 +1,359 @@
+site	dataset_id	title	verdict	detail
+cmspd	2rkq-ygai	Dialysis Facility - National Averages	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+cmspd	utgq-v46w	Patient survey (ICH CAHPS) - National	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+cmspd	97z8-de96	Home Health Care - National Data	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+cmspd	wue8-3vwe	Ambulatory Surgical Center Quality Measures - National	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+cmspd	tf3h-mrrs	Outpatient and Ambulatory Surgery Consumer Assessment of Healthcare Providers and Systems (OAS CAHPS) survey for ambulatory surgical centers - National	BELOW_MIN_ROWS	15 rows, under --min-rows 20
+cmspd	xrgf-x36b	Table 2: FY2024 Distribution of Net Change in Base Operating DRG Payment Amount	BELOW_MIN_ROWS	13 rows, under --min-rows 20
+cmspd	77hc-ibv8	Healthcare Associated Infections - Hospital	ALREADY_REGISTERED	a registered row already reads this datastore
+cmspd	yd3s-jyhd	Healthcare Associated Infections - National	BELOW_MIN_ROWS	6 rows, under --min-rows 20
+cmspd	s5pj-hua3	Outpatient and Ambulatory Surgery Consumer Assessment of Healthcare Providers and Systems (OAS CAHPS) survey for hospital outpatient departments - National	BELOW_MIN_ROWS	15 rows, under --min-rows 20
+cmspd	xubh-q36u	Hospital General Information	ALREADY_REGISTERED	a registered row already reads this datastore
+cmspd	jfnd-nl7s	Complications and Unplanned Hospital Visits - PPS-Exempt Cancer Hospital - National	BELOW_MIN_ROWS	4 rows, under --min-rows 20
+cmspd	s5xg-sys6	Inpatient Psychiatric Facility Quality Measure Data - National	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+cmspd	3n5g-6b7f	Medicare Spending Per Beneficiary - National	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+cmspd	di9i-zzrc	Outpatient Imaging Efficiency - National	BELOW_MIN_ROWS	2 rows, under --min-rows 20
+cmspd	cvcs-xecj	Unplanned Hospital Visits - National	BELOW_MIN_ROWS	14 rows, under --min-rows 20
+cmspd	4pq5-n9py	Provider Information	ALREADY_REGISTERED	a registered row already reads this datastore
+cmspd	ujcx-uaut	FY 2026 SNF VBP Aggregate Performance	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+cmspd	mj5m-pzi6	National Downloadable File	HTTP_403	<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access "http&#58;&#47;&#47;data&#46;cms&#46;gov&#4
+cmspd	vxub-6swi	Home Health Care - Patient Survey (HHCAHPS) National Data 2025Q2 to 2026Q1	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+cmspd	fa88-6ff2	Home Health Care - Patient Survey (HHCAHPS) Measure Dates 2025Q2 to 2026Q1	BELOW_MIN_ROWS	5 rows, under --min-rows 20
+cmspd	46dc-a66c	PY 2024 Virtual Group Public Reporting: MIPS Measures and Attestations	BELOW_MIN_ROWS	10 rows, under --min-rows 20
+cmspd	c886-nwpj	Home Health Care - Measure Date Range	BELOW_MIN_ROWS	18 rows, under --min-rows 20
+cmspd	anxg-51lp	Maternal Health - National	BELOW_MIN_ROWS	10 rows, under --min-rows 20
+cmspd	footnotes	ESRD QIP - Footnotes - Payment Year 2026	BELOW_MIN_ROWS	15 rows, under --min-rows 20
+cmspd	qigt-w5cx	Palliative Care - PPS-Exempt Cancer Hospital - National	BELOW_MIN_ROWS	4 rows, under --min-rows 20
+cmspd	4c74-462e	Expanded Home Health Value-Based Purchasing (HHVBP) Model - Cohort Data	BELOW_MIN_ROWS	2 rows, under --min-rows 20
+cmspd	d2k3-k3ac	Rural Emergency Hospital Timely and Effective Care - National	BELOW_MIN_ROWS	8 rows, under --min-rows 20
+cmspd	zt3q-3e1z	Rural Emergency Hospital Outpatient Imaging Efficiency - National	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+cmspd	uk3n-au7a	Rural Emergency Hospital Unplanned Hospital Visits - National	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+cmspd	1su6-zfft	Patient Engagement PPS-Exempt Cancer Hospital - Hospital	BELOW_MIN_ROWS	11 rows, under --min-rows 20
+cmspd	4dyz-5kt1	Patient Engagement PPS-Exempt Cancer Hospital - National	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+hcgov	efch-75vp	Network PUF - PY2021	NOT_CURRENT	modified 2021-08-11, before the 2025-11-29 cut-off for this portal
+hcgov	cqrd-buzn	Service Area PUF - PY2021	NOT_CURRENT	modified 2021-08-11, before the 2025-11-29 cut-off for this portal
+hcgov	g6ja-xx6f	Business Rules PUF - PY2021	NOT_CURRENT	modified 2021-08-11, before the 2025-11-29 cut-off for this portal
+hcgov	a2km-i629	Plan Attributes PUF - PY2021	NOT_CURRENT	modified 2021-08-11, before the 2025-11-29 cut-off for this portal
+hcgov	86mw-kems	Benefits and Cost Sharing PUF - PY2021	NOT_CURRENT	modified 2021-08-11, before the 2025-11-29 cut-off for this portal
+hcgov	7wqt-7ky9	Rate PUF - PY2021	NOT_CURRENT	modified 2021-08-11, before the 2025-11-29 cut-off for this portal
+hcgov	5k5i-wzex	Issuer_Partner_Lookup	NOT_CURRENT	modified 2025-11-26, before the 2025-11-29 cut-off for this portal
+hcgov	eh65-eh2p	Plan ID Crosswalk PUF - PY2021	NOT_CURRENT	modified 2021-02-04, before the 2025-11-29 cut-off for this portal
+hcgov	pwgg-dtft	RY2019 MLR Dataset 12042020	NOT_CURRENT	modified 2020-12-15, before the 2025-11-29 cut-off for this portal
+hcgov	kxde-2cd8	Quality PUF - PY2021	NOT_CURRENT	modified 2020-10-27, before the 2025-11-29 cut-off for this portal
+hcgov	p7h5-7vyf	Plan ID Crosswalk PUF - PY2020	NOT_CURRENT	modified 2020-10-23, before the 2025-11-29 cut-off for this portal
+hcgov	8kxw-8r6g	Service Area PUF - PY2020	NOT_CURRENT	modified 2020-10-23, before the 2025-11-29 cut-off for this portal
+hcgov	kvau-qy8m	Rate PUF - PY2020	NOT_CURRENT	modified 2020-10-23, before the 2025-11-29 cut-off for this portal
+hcgov	f7eh-7sxu	Plan Attributes PUF - PY2020	NOT_CURRENT	modified 2020-10-23, before the 2025-11-29 cut-off for this portal
+hcgov	aue3-def6	Network PUF - PY2020	NOT_CURRENT	modified 2020-10-23, before the 2025-11-29 cut-off for this portal
+hcgov	kq37-29bw	Benefits and Cost Sharing PUF - PY2020	NOT_CURRENT	modified 2020-10-23, before the 2025-11-29 cut-off for this portal
+hcgov	egd3-t6cg	Business Rules PUF - PY2020	NOT_CURRENT	modified 2020-10-23, before the 2025-11-29 cut-off for this portal
+hcgov	tfpe-r7fa	Issuer Partner Directory - Reference Text	BELOW_MIN_ROWS	11 rows, under --min-rows 20
+hcgov	wk5a-kdpd	NIPR Valid Lines of Authority List	NOT_CURRENT	modified 2020-08-10, before the 2025-11-29 cut-off for this portal
+hcgov	kfuw-rdvm	RY2018 MLR Dataset 12032019	NOT_CURRENT	modified 2019-12-20, before the 2025-11-29 cut-off for this portal
+hcgov	nsnu-pbze	Direct Enrollment Partners	NOT_CURRENT	modified 2024-08-07, before the 2025-11-29 cut-off for this portal
+hcgov	skyj-46j6	Issuer and DE Partner Directory	NOT_CURRENT	modified 2019-11-22, before the 2025-11-29 cut-off for this portal
+hcgov	g7hv-jbsu	Quality PUF - PY2020	NOT_CURRENT	modified 2019-10-25, before the 2025-11-29 cut-off for this portal
+hcgov	qpmu-mh2y	Benefits and Cost Sharing PUF - PY2019	NOT_CURRENT	modified 2019-10-21, before the 2025-11-29 cut-off for this portal
+hcgov	esht-9tqi	Rate PUF - PY2019	NOT_CURRENT	modified 2019-10-21, before the 2025-11-29 cut-off for this portal
+hcgov	pumj-kdpm	Service Area PUF - PY2019	NOT_CURRENT	modified 2019-10-21, before the 2025-11-29 cut-off for this portal
+hcgov	ci52-tugt	Plan Attributes PUF - PY2019	NOT_CURRENT	modified 2019-10-21, before the 2025-11-29 cut-off for this portal
+hcgov	dtns-y2t8	Network PUF - PY2019	NOT_CURRENT	modified 2019-10-21, before the 2025-11-29 cut-off for this portal
+hcgov	vf3k-stxb	Business Rules PUF - PY2019	NOT_CURRENT	modified 2019-10-21, before the 2025-11-29 cut-off for this portal
+hcgov	f73t-ceqr	RY2013 MLR Dataset 20140716	NOT_CURRENT	modified 2019-10-07, before the 2025-11-29 cut-off for this portal
+hcgov	pqqm-izx7	RY2012 MLR Dataset 20130805	NOT_CURRENT	modified 2019-10-07, before the 2025-11-29 cut-off for this portal
+hcgov	435q-4vc4	Agent Broker Registration Tracker Glossary	NOT_CURRENT	modified 2021-08-26, before the 2025-11-29 cut-off for this portal
+hcgov	7r3j-8gie	QHP Landscape PY2018 Medical SHOP	NOT_CURRENT	modified 2019-02-18, before the 2025-11-29 cut-off for this portal
+hcgov	gtdq-nxgh	QHP Landscape PY2018 Dental SHOP	NOT_CURRENT	modified 2019-02-18, before the 2025-11-29 cut-off for this portal
+hcgov	a2tn-wyd5	QHP Landscape PY2018 Individual Dental	NOT_CURRENT	modified 2019-02-18, before the 2025-11-29 cut-off for this portal
+hcgov	hd64-a3rh	QHP Landscape PY2018 Individual Medical	NOT_CURRENT	modified 2019-02-18, before the 2025-11-29 cut-off for this portal
+hcgov	abhi-yds7	MLR RY2017 Socrata Dataset 20181031	NOT_CURRENT	modified 2018-12-26, before the 2025-11-29 cut-off for this portal
+hcgov	b8in-sz6k	QHP Landscape PY2014 Individual Medical	NOT_CURRENT	modified 2018-12-20, before the 2025-11-29 cut-off for this portal
+hcgov	ciet-nbd9	Plan ID Crosswalk PUF - PY2019	NOT_CURRENT	modified 2018-11-05, before the 2025-11-29 cut-off for this portal
+hcgov	ajej-zg7p	Quality PUF - PY2019	NOT_CURRENT	modified 2018-11-02, before the 2025-11-29 cut-off for this portal
+hcgov	3thg-9i7f	Response Codes	BELOW_MIN_ROWS	2 rows, under --min-rows 20
+hcgov	afk4-e2ai	Benefits and Cost Sharing PUF - PY2018	NOT_CURRENT	modified 2018-08-14, before the 2025-11-29 cut-off for this portal
+hcgov	7956-2yzc	Rate PUF - PY2018	NOT_CURRENT	modified 2018-08-14, before the 2025-11-29 cut-off for this portal
+hcgov	2s43-xj6q	Service Area PUF - PY2018	NOT_CURRENT	modified 2018-08-13, before the 2025-11-29 cut-off for this portal
+hcgov	9epp-mpe8	Plan Attributes PUF - PY2018	NOT_CURRENT	modified 2018-08-13, before the 2025-11-29 cut-off for this portal
+hcgov	k9rw-hjvp	Business Rules PUF - PY2018	NOT_CURRENT	modified 2018-08-13, before the 2025-11-29 cut-off for this portal
+hcgov	mfay-6hbn	Network PUF - PY2018	NOT_CURRENT	modified 2018-08-13, before the 2025-11-29 cut-off for this portal
+hcgov	jg62-irbb	MLR RY2016 Socrata Dataset 01192018	NOT_CURRENT	modified 2018-02-15, before the 2025-11-29 cut-off for this portal
+hcgov	r3nu-ebdw	Rate PUF - PY2015	NOT_CURRENT	modified 2017-12-11, before the 2025-11-29 cut-off for this portal
+hcgov	i982-vm9r	Benefits and Cost Sharing PUF - PY2015	NOT_CURRENT	modified 2017-12-11, before the 2025-11-29 cut-off for this portal
+hcgov	ium9-pv2r	Plan Attributes PUF - PY2015	NOT_CURRENT	modified 2017-12-11, before the 2025-11-29 cut-off for this portal
+hcgov	v4vv-f44q	Business Rules PUF - PY2015	NOT_CURRENT	modified 2017-12-11, before the 2025-11-29 cut-off for this portal
+hcgov	cuxs-34br	Service Area PUF - PY2015	NOT_CURRENT	modified 2017-12-11, before the 2025-11-29 cut-off for this portal
+hcgov	5w58-urjn	Network PUF - PY2015	NOT_CURRENT	modified 2017-12-11, before the 2025-11-29 cut-off for this portal
+hcgov	rf29-2dgg	Benefits and Cost Sharing PUF - PY2014	NOT_CURRENT	modified 2017-12-11, before the 2025-11-29 cut-off for this portal
+hcgov	wrir-p5fi	Rate PUF - PY2014	NOT_CURRENT	modified 2017-12-11, before the 2025-11-29 cut-off for this portal
+hcgov	srri-3w2q	Plan ID Crosswalk PUF - PY2015	NOT_CURRENT	modified 2017-12-11, before the 2025-11-29 cut-off for this portal
+hcgov	qxzi-ymfv	Plan Attributes PUF - PY2014	NOT_CURRENT	modified 2017-12-11, before the 2025-11-29 cut-off for this portal
+hcgov	2jt4-zy24	Network PUF - PY2014	NOT_CURRENT	modified 2017-12-11, before the 2025-11-29 cut-off for this portal
+hcgov	46ta-x4hv	Business Rules PUF - PY2014	NOT_CURRENT	modified 2017-12-11, before the 2025-11-29 cut-off for this portal
+hcgov	r9nw-xrew	Service Area PUF - PY2014	NOT_CURRENT	modified 2017-12-11, before the 2025-11-29 cut-off for this portal
+hcgov	bzfi-sbe4	Plan ID Crosswalk PUF - PY2018	NOT_CURRENT	modified 2017-11-22, before the 2025-11-29 cut-off for this portal
+hcgov	nbg4-75xg	Service Area PUF - PY2017	NOT_CURRENT	modified 2017-08-25, before the 2025-11-29 cut-off for this portal
+hcgov	kb8w-qg77	Business Rules PUF - PY2017	NOT_CURRENT	modified 2017-08-25, before the 2025-11-29 cut-off for this portal
+hcgov	np2y-8daw	Benefits and Cost Sharing PUF - PY2017	NOT_CURRENT	modified 2017-08-25, before the 2025-11-29 cut-off for this portal
+hcgov	2zrn-hv42	Rate PUF - PY2017	NOT_CURRENT	modified 2017-08-25, before the 2025-11-29 cut-off for this portal
+hcgov	kcsx-yk8u	Plan Attributes PUF - PY2017	NOT_CURRENT	modified 2017-08-24, before the 2025-11-29 cut-off for this portal
+hcgov	jnky-88cv	Network PUF - PY2017	NOT_CURRENT	modified 2017-08-24, before the 2025-11-29 cut-off for this portal
+hcgov	nu23-uv2y	QHP Landscape PY2017 Dental SHOP	NOT_CURRENT	modified 2017-05-24, before the 2025-11-29 cut-off for this portal
+hcgov	sm8s-t6mi	QHP Landscape PY2017 Medical SHOP	NOT_CURRENT	modified 2017-05-24, before the 2025-11-29 cut-off for this portal
+hcgov	enpz-m4q6	QHP Landscape PY2017 Individual Medical	NOT_CURRENT	modified 2017-05-24, before the 2025-11-29 cut-off for this portal
+hcgov	gwq7-ribq	QHP Landscape PY2017 Individual Dental	NOT_CURRENT	modified 2017-05-24, before the 2025-11-29 cut-off for this portal
+hcgov	9fpx-2mzv	States	NOT_CURRENT	modified 2017-05-11, before the 2025-11-29 cut-off for this portal
+hcgov	3nee-n9ij	Counties	NOT_CURRENT	modified 2017-05-10, before the 2025-11-29 cut-off for this portal
+hcgov	na7e-pbra	Quality PUF - 2017	NOT_CURRENT	modified 2017-05-01, before the 2025-11-29 cut-off for this portal
+hcgov	brrf-yhzh	Transparency In Coverage PUF - PY2017	NOT_CURRENT	modified 2017-02-24, before the 2025-11-29 cut-off for this portal
+hcgov	xawq-c9wn	Plan ID Crosswalk PUF - PY2017	NOT_CURRENT	modified 2017-01-17, before the 2025-11-29 cut-off for this portal
+hcgov	bx9c-fkxn	MLR RY2015 Socrata Dataset 10272016	NOT_CURRENT	modified 2016-12-14, before the 2025-11-29 cut-off for this portal
+hcgov	5i52-vasa	QHP Landscape PY2016 Dental SHOP	NOT_CURRENT	modified 2016-11-23, before the 2025-11-29 cut-off for this portal
+hcgov	dyfq-xqx7	QHP Landscape PY2016 Medical SHOP	NOT_CURRENT	modified 2016-11-18, before the 2025-11-29 cut-off for this portal
+hcgov	v7sn-c66v	QHP Landscape PY2016 Individual Medical	NOT_CURRENT	modified 2016-11-18, before the 2025-11-29 cut-off for this portal
+hcgov	mvhe-9sy2	QHP Landscape PY2016 Individual Dental	NOT_CURRENT	modified 2016-11-18, before the 2025-11-29 cut-off for this portal
+hcgov	rtj8-qhma	Benefits and Cost Sharing PUF - PY2016	NOT_CURRENT	modified 2016-08-15, before the 2025-11-29 cut-off for this portal
+hcgov	ymjk-c2ng	Rate PUF - PY2016	NOT_CURRENT	modified 2016-08-15, before the 2025-11-29 cut-off for this portal
+hcgov	ehha-ptm6	Plan Attributes PUF - PY2016	NOT_CURRENT	modified 2016-08-12, before the 2025-11-29 cut-off for this portal
+hcgov	32q5-vymq	Business Rules PUF - PY2016	NOT_CURRENT	modified 2016-08-12, before the 2025-11-29 cut-off for this portal
+hcgov	wudg-eius	Service Area PUF - PY2016	NOT_CURRENT	modified 2016-08-12, before the 2025-11-29 cut-off for this portal
+hcgov	3eup-hrj4	Network PUF - PY2016	NOT_CURRENT	modified 2016-08-12, before the 2025-11-29 cut-off for this portal
+hcgov	w456-edbt	Plan ID Crosswalk PUF - PY2016	NOT_CURRENT	modified 2016-05-06, before the 2025-11-29 cut-off for this portal
+hcgov	jb55-ezf9	QHP Landscape PY2016 HI Individual Dental	NOT_CURRENT	modified 2015-12-03, before the 2025-11-29 cut-off for this portal
+hcgov	7h6f-vws8	QHP Landscape PY2016 NV Medical SHOP	NOT_CURRENT	modified 2015-12-03, before the 2025-11-29 cut-off for this portal
+hcgov	j5bh-rfhd	QHP Landscape PY2016 NV Dental SHOP	NOT_CURRENT	modified 2015-12-03, before the 2025-11-29 cut-off for this portal
+hcgov	ia68-8jye	QHP Landscape PY2016 NV Individual Dental	NOT_CURRENT	modified 2015-12-03, before the 2025-11-29 cut-off for this portal
+hcgov	w8x9-aq6p	QHP Landscape PY2016 HI Individual Medical	NOT_CURRENT	modified 2015-12-03, before the 2025-11-29 cut-off for this portal
+hcgov	h8gm-uh38	QHP Landscape PY2016 OR Individual Dental	NOT_CURRENT	modified 2015-12-03, before the 2025-11-29 cut-off for this portal
+hcgov	gx5c-fhmw	QHP Landscape PY2016 NM Individual Dental	NOT_CURRENT	modified 2015-12-03, before the 2025-11-29 cut-off for this portal
+hcgov	pmxe-irvb	QHP Landscape PY2016 NV Individual Medical	NOT_CURRENT	modified 2015-12-03, before the 2025-11-29 cut-off for this portal
+hcgov	nc54-t2vu	QHP Landscape PY2016 OR Individual Medical	NOT_CURRENT	modified 2015-12-03, before the 2025-11-29 cut-off for this portal
+hcgov	d47v-jybh	QHP Landscape PY2016 NM Individual Medical	NOT_CURRENT	modified 2015-12-03, before the 2025-11-29 cut-off for this portal
+hcgov	pszf-56pp	MLR RY2014 Socrata Dataset 10302015	NOT_CURRENT	modified 2015-11-19, before the 2025-11-29 cut-off for this portal
+hcgov	5p3f-bhu4	QHP Landscape PY2015 OR Individual Medical	NOT_CURRENT	modified 2015-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	gmjp-zpzt	QHP Landscape PY2015 OR Individual Dental	NOT_CURRENT	modified 2015-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	vrx7-jeec	QHP Landscape PY2015 NV Medical SHOP	NOT_CURRENT	modified 2015-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	2z8b-yxem	QHP Landscape PY2015 NV Individual Medical	NOT_CURRENT	modified 2015-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	dxg8-kay3	QHP Landscape PY2015 NV Dental SHOP	NOT_CURRENT	modified 2015-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	imsm-wpuh	QHP Landscape PY2015 NV Individual Dental	NOT_CURRENT	modified 2015-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	tfna-vz76	QHP Landscape PY2015 NM Individual Medical	NOT_CURRENT	modified 2015-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	9hay-v3sx	QHP Landscape PY2015 NM Individual Dental	NOT_CURRENT	modified 2015-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	mp8z-jtg7	QHP Landscape PY2015 Individual Medical	NOT_CURRENT	modified 2015-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	nyb9-erui	QHP Landscape PY2016 Medical SHOP	NOT_CURRENT	modified 2015-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	kz5p-dvnx	QHP Landscape PY2015 Dental SHOP	NOT_CURRENT	modified 2015-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	ctt7-ra7n	QHP Landscape PY2015 Individual Dental	NOT_CURRENT	modified 2015-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	ss3e-3mza	QHP Landscape PY2014 Medical SHOP	NOT_CURRENT	modified 2014-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	v8mw-epqh	QHP Landscape PY2014 ID Dental SHOP	NOT_CURRENT	modified 2014-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	hrtn-a9fq	QHP Landscape PY2014 Dental SHOP	NOT_CURRENT	modified 2014-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	cpmk-xcsy	QHP Landscape PY2014 Individual Dental	NOT_CURRENT	modified 2014-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	4ej5-srs2	QHP Landscape PY2014 ID Medical SHOP	NOT_CURRENT	modified 2014-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	w46c-tnzb	QHP Landscape PY2014 ID Individual Dental	NOT_CURRENT	modified 2014-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	pwit-ub85	QHP Landscape PY2014 ID Individual Medical	NOT_CURRENT	modified 2014-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	qjjv-y5nm	QHP Landscape PY2014 NM Individual Dental	NOT_CURRENT	modified 2014-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	iwmd-wduj	QHP Landscape PY2014 NM Individual Medical	NOT_CURRENT	modified 2014-08-20, before the 2025-11-29 cut-off for this portal
+hcgov	yaaf-rjhy	SLCSP - County-Zip Reference Data	NOT_CURRENT	modified 2014-04-16, before the 2025-11-29 cut-off for this portal
+hcgov	h2na-k6uv	County Service Areas	BELOW_MIN_ROWS	5 rows, under --min-rows 20
+hcgov	cfvf-wask	Catastrophic Plans for People with Cancelled Policies	NOT_CURRENT	modified 2014-04-16, before the 2025-11-29 cut-off for this portal
+hcgov	mt79-mi5w	RY2011 MLR Dataset 20121206	NOT_CURRENT	modified 2013-06-21, before the 2025-11-29 cut-off for this portal
+hcgov	dmk4-diif	QHP Landscape PY2021 Individual Dental	HTTP_400	{'message': 'No datastore storage found for a41f7e5a415ac88813981726ee181e3e:1754059281.', 'status': 400, 'timestamp': '2026-11-28T20:03:04-05:00'}
+hcgov	jzae-njub	QHP Landscape PY2021 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 9839a6b2a825585e8928e0eef2c77596:1754059164.', 'status': 400, 'timestamp': '2026-11-28T20:03:05-05:00'}
+hcgov	iqae-s8gw	QHP Landscape PY2021 SHOP Medical	HTTP_400	{'message': 'No datastore storage found for aec25a79ea5e9be0a335b4ceec6a4ddb:1754074717.', 'status': 400, 'timestamp': '2026-11-28T20:03:07-05:00'}
+hcgov	vbuh-eeh3	QHP Landscape PY2021 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 69f85037ad3cda4f44e5000546f43174:1754074693.', 'status': 400, 'timestamp': '2026-11-28T20:03:08-05:00'}
+hcgov	8q2a-a5s7	QHP Landscape Instructions PY2021 SHOP Medical	HTTP_400	{'message': 'No datastore storage found for fc9efc4e0f8a80f969a82cf5e43d3e48:1754074727.', 'status': 400, 'timestamp': '2026-11-28T20:03:09-05:00'}
+hcgov	geqt-h5st	QHP Landscape Instructions PY2021 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 43d2f3d649b824bb5d8661c8b8bac30f:1629259659.', 'status': 400, 'timestamp': '2026-11-28T20:03:10-05:00'}
+hcgov	pwv8-ad2e	QHP Landscape Instructions PY2021 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 6ee72775e1a985c7b5685119d1cabb6b:1629259659.', 'status': 400, 'timestamp': '2026-11-28T20:03:11-05:00'}
+hcgov	y23u-8emb	QHP Landscape Instructions PY2021 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 1fd7b1ef38cb7cedfa0fb203998e1911:1629259659.', 'status': 400, 'timestamp': '2026-11-28T20:03:12-05:00'}
+hcgov	g639-28ar	QHP Landscape PY2020 SHOP Medical	HTTP_400	{'message': 'No datastore storage found for 31bd0b6f8d1e4fb530712359d5f83039:1754074706.', 'status': 400, 'timestamp': '2026-11-28T20:03:13-05:00'}
+hcgov	i8bt-8jr2	QHP Landscape PY2020 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 25581ae8e43394b129c565070f8f8936:1754074737.', 'status': 400, 'timestamp': '2026-11-28T20:03:14-05:00'}
+hcgov	kxp2-7zyr	QHP Landscape PY2020 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 8ba87d01bd5bcf02440e93ac38471c35:1754059174.', 'status': 400, 'timestamp': '2026-11-28T20:03:15-05:00'}
+hcgov	x2qq-i82p	QHP Landscape PY2020 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 149980299024f8ac40ba250fce4c8e9d:1754059273.', 'status': 400, 'timestamp': '2026-11-28T20:03:16-05:00'}
+hcgov	ixz7-4nhp	QHP Landscape Instructions PY2020 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for b9323af67c08fa93abf06ec37cdc9e32:1629259659.', 'status': 400, 'timestamp': '2026-11-28T20:03:17-05:00'}
+hcgov	mibd-6jin	QHP Landscape Instructions PY2020 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 9c811af513e4fffccb058385591ec6af:1629259659.', 'status': 400, 'timestamp': '2026-11-28T20:03:18-05:00'}
+hcgov	n7cn-8ryw	QHP Landscape Instructions PY2020 Individual Medical	HTTP_400	{'message': 'No datastore storage found for af92937da9f6e1eaffd274be8d6caf3b:1629259659.', 'status': 400, 'timestamp': '2026-11-28T20:03:19-05:00'}
+hcgov	n2pf-y4nw	QHP Landscape PY2019 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 8a8f7721f03f67abf78e268eb091adbf:1754076193.', 'status': 400, 'timestamp': '2026-11-28T20:03:20-05:00'}
+hcgov	32ei-4grr	QHP Landscape PY2019 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 9a8000b973c9bed812ce0c570056b1b9:1754072217.', 'status': 400, 'timestamp': '2026-11-28T20:03:21-05:00'}
+hcgov	t29b-tixn	QHP Landscape PY2019 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 21df38082964c0ee691713c0b8aab10e:1754064906.', 'status': 400, 'timestamp': '2026-11-28T20:03:22-05:00'}
+hcgov	m2uk-wyvh	QHP Landscape PY2019 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 366b26ccff205d946b681f1c341adaf3:1754074381.', 'status': 400, 'timestamp': '2026-11-28T20:03:24-05:00'}
+hcgov	pgbj-nhkh	QHP Landscape Instructions PY2019 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for fc9efc4e0f8a80f969a82cf5e43d3e48:1754064545.', 'status': 400, 'timestamp': '2026-11-28T20:03:25-05:00'}
+hcgov	aiaw-cnn3	QHP Landscape Instructions PY2019 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 6ee72775e1a985c7b5685119d1cabb6b:1754064575.', 'status': 400, 'timestamp': '2026-11-28T20:03:26-05:00'}
+hcgov	5s8w-8rjc	QHP Landscape Instructions PY2019 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 43d2f3d649b824bb5d8661c8b8bac30f:1754064605.', 'status': 400, 'timestamp': '2026-11-28T20:03:27-05:00'}
+hcgov	8iqs-tvaj	QHP Landscape Instructions PY2019 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 1fd7b1ef38cb7cedfa0fb203998e1911:1754064633.', 'status': 400, 'timestamp': '2026-11-28T20:03:28-05:00'}
+hcgov	tsvh-2fbc	QHP Landscape Instructions PY2018 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for f9c41dca2a74e8ed330fe1ca7a46d537:1754072567.', 'status': 400, 'timestamp': '2026-11-28T20:03:29-05:00'}
+hcgov	r3qr-rwrn	QHP Landscape Instructions PY2018 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for af191122e06f4b145cf5a6b44d81914b:1754072588.', 'status': 400, 'timestamp': '2026-11-28T20:03:30-05:00'}
+hcgov	q5zh-26b2	QHP Landscape PY2018 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for a3910dc20ff3ae05c9f1320d99b5e105:1754072309.', 'status': 400, 'timestamp': '2026-11-28T20:03:31-05:00'}
+hcgov	h2n2-f3vs	QHP Landscape PY2018 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 3a97a0eca507e336dd2c4da70a32f08c:1754079166.', 'status': 400, 'timestamp': '2026-11-28T20:03:32-05:00'}
+hcgov	wx9m-cnxp	QHP Landscape Instructions PY2018 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 89b10eb283f37cf5452d030176294062:1754074421.', 'status': 400, 'timestamp': '2026-11-28T20:03:33-05:00'}
+hcgov	qujg-gtme	QHP Landscape Instructions PY2018 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 1e83dc9fe3638926c82c8990f10453fb:1754074629.', 'status': 400, 'timestamp': '2026-11-28T20:03:34-05:00'}
+hcgov	g27k-9fm5	QHP Landscape PY2018 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 1f586628ccee598e6db22a164c0b59aa:1754072265.', 'status': 400, 'timestamp': '2026-11-28T20:03:35-05:00'}
+hcgov	uq9k-q56k	QHP Landscape PY2018 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 8a1213347ec6337280069c212a32828c:1754079208.', 'status': 400, 'timestamp': '2026-11-28T20:03:36-05:00'}
+hcgov	5gqy-8jnf	QHP Landscape Instructions PY2017 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for cb8b5eac51d73efa8f4716d5758b63cd:1754076074.', 'status': 400, 'timestamp': '2026-11-28T20:03:37-05:00'}
+hcgov	7t6s-5f2x	QHP Landscape Instructions PY2017 Individual Dental	HTTP_400	{'message': 'No datastore storage found for f47fcdf9d539a24dd33bc9ced8c36f5f:1754075362.', 'status': 400, 'timestamp': '2026-11-28T20:03:38-05:00'}
+hcgov	kezr-bg23	QHP Landscape Instructions PY2017 Individual Medical	HTTP_400	{'message': 'No datastore storage found for cabf03defb0134bbe5d67db2bbccddc4:1754075323.', 'status': 400, 'timestamp': '2026-11-28T20:03:39-05:00'}
+hcgov	pekv-h4eb	QHP Landscape Instructions PY2017 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 49746a71611666119f9b2f78af9dd808:1754076093.', 'status': 400, 'timestamp': '2026-11-28T20:03:40-05:00'}
+hcgov	auys-8mdg	QHP Landscape PY2017 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for a1137b065f12d007c8953df633de4b65:1754076113.', 'status': 400, 'timestamp': '2026-11-28T20:03:41-05:00'}
+hcgov	f6am-7dvb	QHP Landscape PY2017 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 7530bc79d6e3fe8f9965a71d57788c84:1754075303.', 'status': 400, 'timestamp': '2026-11-28T20:03:42-05:00'}
+hcgov	nem2-ryhk	QHP Landscape PY2017 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 358d321751d6ef0684241d351e717b72:1754075181.', 'status': 400, 'timestamp': '2026-11-28T20:03:44-05:00'}
+hcgov	t99m-dgwg	QHP Landscape PY2017 Individual Medical	HTTP_400	{'message': 'No datastore storage found for f1a4731173ea85e149916543ef3cf5d2:1754075427.', 'status': 400, 'timestamp': '2026-11-28T20:03:45-05:00'}
+hcgov	kcq3-w8xz	QHP Landscape Instructions PY2016 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 701d0d74dac99c281bfbc1307af61cb7:1754075408.', 'status': 400, 'timestamp': '2026-11-28T20:03:46-05:00'}
+hcgov	8dmy-3x2v	QHP Landscape Instructions PY2016 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 9130730f966a72f34454c468144d175d:1754075058.', 'status': 400, 'timestamp': '2026-11-28T20:03:47-05:00'}
+hcgov	6vhe-5q6n	QHP Landscape Instructions PY2016 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 0b230849bcc433d73f3862efed9ca950:1754075281.', 'status': 400, 'timestamp': '2026-11-28T20:03:48-05:00'}
+hcgov	93dn-k94a	QHP Landscape Instructions PY2016 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 1aa7094a6084794157f856b6d2ce1c1e:1754075030.', 'status': 400, 'timestamp': '2026-11-28T20:03:49-05:00'}
+hcgov	vcra-66c2	QHP Landscape PY2016 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 5ab374c71fde9f1f0abe4ff23fd29ae5:1754075383.', 'status': 400, 'timestamp': '2026-11-28T20:03:50-05:00'}
+hcgov	k2hw-8vcp	QHP Landscape PY2016 Individual Medical	HTTP_400	{'message': 'No datastore storage found for f41dbd4f742116548e35ebdefd586334:1754075006.', 'status': 400, 'timestamp': '2026-11-28T20:03:51-05:00'}
+hcgov	kir8-ychy	QHP Landscape PY2016 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 1e9986e099b7e896efe14f6eae88eeec:1754075234.', 'status': 400, 'timestamp': '2026-11-28T20:03:52-05:00'}
+hcgov	vsn4-8n7e	QHP Landscape PY2016 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 0d9f9ec436da6078b7f4616aa817269c:1754074985.', 'status': 400, 'timestamp': '2026-11-28T20:03:53-05:00'}
+hcgov	f8dj-re97	QHP Landscape PY2016 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for a33773106f444a8823f25f0b2e53c450:1754075199.', 'status': 400, 'timestamp': '2026-11-28T20:03:54-05:00'}
+hcgov	qgfv-ku86	QHP Landscape Instructions PY2016 HI Individual Medical	HTTP_400	{'message': 'No datastore storage found for d69c7ca31e65a067d99f1ddcb78687e6:1754077857.', 'status': 400, 'timestamp': '2026-11-28T20:03:55-05:00'}
+hcgov	t5rn-h86n	QHP Landscape Instructions PY2016 HI Individual Dental	HTTP_400	{'message': 'No datastore storage found for 22cbf27d4cd7170e0f35f64e1dfe6ebc:1754077808.', 'status': 400, 'timestamp': '2026-11-28T20:03:56-05:00'}
+hcgov	pwzx-pjmx	QHP Landscape PY2016 OR Individual Medical	HTTP_400	{'message': 'No datastore storage found for c744ed186e07c215aa695514e627a587:1754077310.', 'status': 400, 'timestamp': '2026-11-28T20:03:57-05:00'}
+hcgov	m9db-u5fp	QHP Landscape Instructions PY2016 OR Individual Dental	HTTP_400	{'message': 'No datastore storage found for fad80a74daf0b05002c978e07913d160:1754077342.', 'status': 400, 'timestamp': '2026-11-28T20:03:58-05:00'}
+hcgov	n5rn-769d	QHP Landscape Instructions PY2016 NV Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 03f9eb0b19362b76fb49a52765b77686:1754078089.', 'status': 400, 'timestamp': '2026-11-28T20:03:59-05:00'}
+hcgov	mrnm-biu5	QHP Landscape Instructions PY2016 NV Individual Medical	HTTP_400	{'message': 'No datastore storage found for 3fcfe4135f8a2b9aadb64e9f4d4d6816:1754077360.', 'status': 400, 'timestamp': '2026-11-28T20:04:00-05:00'}
+hcgov	2qsb-qitj	QHP Landscape Instructions PY2016 NV Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 9e1d94c9c46302f56327b5a750255011:1754077419.', 'status': 400, 'timestamp': '2026-11-28T20:04:01-05:00'}
+hcgov	hxw8-c85n	QHP Landscape Instructions PY2016 NV Individual Dental	HTTP_400	{'message': 'No datastore storage found for d045b4dea1318b0fbebe60e26ae0a4c9:1754078060.', 'status': 400, 'timestamp': '2026-11-28T20:04:02-05:00'}
+hcgov	xjz7-rxir	QHP Landscape Instructions PY2016 NM Individual Medical	HTTP_400	{'message': 'No datastore storage found for 53e30056a9754d150cee8875582bba85:1754078006.', 'status': 400, 'timestamp': '2026-11-28T20:04:03-05:00'}
+hcgov	t2q5-smmd	QHP Landscape Instructions PY2016 NM Individual Dental	HTTP_400	{'message': 'No datastore storage found for 8567a26cd230fee0d7c407eafccfe272:1754077988.', 'status': 400, 'timestamp': '2026-11-28T20:04:04-05:00'}
+hcgov	dep5-tze9	QHP Landscape PY2016 HI Individual Medical	HTTP_400	{'message': 'No datastore storage found for abc7fdb8ca9daa0a0e7eb58fe1bd06a1:1754077915.', 'status': 400, 'timestamp': '2026-11-28T20:04:05-05:00'}
+hcgov	dsiy-9knw	QHP Landscape PY2016 HI Individual Dental	HTTP_400	{'message': 'No datastore storage found for 09afd8c833c7ad0ab771076d9fdae090:1754077821.', 'status': 400, 'timestamp': '2026-11-28T20:04:06-05:00'}
+hcgov	uact-q2pb	QHP Landscape PY2016 OR Individual Medical	HTTP_400	{'message': 'No datastore storage found for 478a49751d82e26e9d8945fc6a4f3ea2:1754075254.', 'status': 400, 'timestamp': '2026-11-28T20:04:08-05:00'}
+hcgov	q9sg-4maa	QHP Landscape PY2016 OR Individual Dental	HTTP_400	{'message': 'No datastore storage found for 9dd70049f27f0f1a8ec3a391ca8ddae4:1754078499.', 'status': 400, 'timestamp': '2026-11-28T20:04:09-05:00'}
+hcgov	pmci-fk93	QHP Landscape PY2016 NV Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 54e347edb7ffb9f2126028fd55129594:1754078475.', 'status': 400, 'timestamp': '2026-11-28T20:04:10-05:00'}
+hcgov	fhsg-psgt	QHP Landscape PY2016 NV Individual Medical	HTTP_400	{'message': 'No datastore storage found for 3cbf26316ab094e6313079bcf29a58c4:1754077958.', 'status': 400, 'timestamp': '2026-11-28T20:04:11-05:00'}
+hcgov	nuhs-jx5b	QHP Landscape PY2016 NV Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 99b916ba3a7fbd3a36848d9ff936a133:1754078109.', 'status': 400, 'timestamp': '2026-11-28T20:04:12-05:00'}
+hcgov	8cf7-qrv6	QHP Landscape PY2016 NV Individual Dental	HTTP_400	{'message': 'No datastore storage found for 6efe0e4b5ac11440639df4b938bad832:1754077943.', 'status': 400, 'timestamp': '2026-11-28T20:04:13-05:00'}
+hcgov	eyjq-bpgy	QHP Landscape PY2016 NM Individual Medical	HTTP_400	{'message': 'No datastore storage found for a841d7997620b30f9e458e57eb2d8041:1754077928.', 'status': 400, 'timestamp': '2026-11-28T20:04:14-05:00'}
+hcgov	tx4m-ewwu	QHP Landscape PY2016 NM Individual Dental	HTTP_400	{'message': 'No datastore storage found for 99e93029df6dca5a5c7bcfced8256ca0:1754077835.', 'status': 400, 'timestamp': '2026-11-28T20:04:15-05:00'}
+hcgov	drds-fxfy	QHP Landscape Instructions PY2015 OR Individual Medical	HTTP_400	{'message': 'No datastore storage found for df5fdb6ae5d8c61541328241abb3746d:1754077683.', 'status': 400, 'timestamp': '2026-11-28T20:04:16-05:00'}
+hcgov	8dcm-4bzw	QHP Landscape Instructions PY2015 OR Individual Dental	HTTP_400	{'message': 'No datastore storage found for 70a6979ac4c348bb710875cc952324db:1754077782.', 'status': 400, 'timestamp': '2026-11-28T20:04:17-05:00'}
+hcgov	y75b-i9bb	QHP Landscape Instructions PY2015 NV Medical SHOP	HTTP_400	{'message': 'No datastore storage found for e97bc667fb675cf7894d2d810c12e8e9:1754072876.', 'status': 400, 'timestamp': '2026-11-28T20:04:18-05:00'}
+hcgov	7n3t-f984	QHP Landscape Instructions PY2015 NV Individual Medical	HTTP_400	{'message': 'No datastore storage found for 525b0f9a06445326378fa2a1d7e34633:1754077643.', 'status': 400, 'timestamp': '2026-11-28T20:04:19-05:00'}
+hcgov	5mza-bezz	QHP Landscape Instructions PY2015 NV Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 8c2a248526ed33d5d64409454f5f6d36:1754077619.', 'status': 400, 'timestamp': '2026-11-28T20:04:20-05:00'}
+hcgov	brk5-3rpz	QHP Landscape Instructions PY2015 NV Individual Dental	HTTP_400	{'message': 'No datastore storage found for 3b986c0eaccb2e52e93d8cecd796c7ce:1754077600.', 'status': 400, 'timestamp': '2026-11-28T20:04:21-05:00'}
+hcgov	3r89-dc9s	QHP Landscape Instructions PY2015 NM Individual Medical	HTTP_400	{'message': 'No datastore storage found for c370f5cf5b7af57374e211047f36f790:1754077505.', 'status': 400, 'timestamp': '2026-11-28T20:04:23-05:00'}
+hcgov	57n9-x7ym	QHP Landscape Instructions PY2015 NM Individual Dental	HTTP_400	{'message': 'No datastore storage found for e79e409d50d4128976542d738fcc3076:1754077474.', 'status': 400, 'timestamp': '2026-11-28T20:04:24-05:00'}
+hcgov	v36e-g3wx	QHP Landscape Instructions PY2015 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 646ee2efc495ed4389ca643dca1135bb:1754072900.', 'status': 400, 'timestamp': '2026-11-28T20:04:25-05:00'}
+hcgov	iii8-r222	QHP Landscape Instructions PY2015 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 8158b8e2ebfd21f67b5c2be5dbce95fc:1754074950.', 'status': 400, 'timestamp': '2026-11-28T20:04:26-05:00'}
+hcgov	3ped-rtwb	QHP Landscape Instructions PY2015 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 100225098d2b6c8d9b1a874d9a528811:1754072832.', 'status': 400, 'timestamp': '2026-11-28T20:04:27-05:00'}
+hcgov	szvd-caa9	QHP Landscape Instructions PY2015 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 758a61980ea5b5e6ead2742bac653605:1754064695.', 'status': 400, 'timestamp': '2026-11-28T20:04:28-05:00'}
+hcgov	5te9-xxtp	QHP Landscape PY2015 OR Individual Medical	HTTP_400	{'message': 'No datastore storage found for 9661d04e61ebcc707d4a0e638176b5bd:1754077761.', 'status': 400, 'timestamp': '2026-11-28T20:04:29-05:00'}
+hcgov	uwvd-ermr	QHP Landscape PY2015 OR Individual Dental	HTTP_400	{'message': 'No datastore storage found for 188173cf09a27d94b5e4b0c66a660ce2:1754077746.', 'status': 400, 'timestamp': '2026-11-28T20:04:30-05:00'}
+hcgov	axtm-2c9r	QHP Landscape PY2015 NV Medical SHOP	HTTP_400	{'message': 'No datastore storage found for c18b7f0ae8584c9a55454da8c538850b:1754072751.', 'status': 400, 'timestamp': '2026-11-28T20:04:31-05:00'}
+hcgov	itre-68bw	QHP Landscape PY2015 NV Individual Medical	HTTP_400	{'message': 'No datastore storage found for c9efb72abf5a10fa048d3362d5737834:1754077581.', 'status': 400, 'timestamp': '2026-11-28T20:04:32-05:00'}
+hcgov	3r5z-rcc4	QHP Landscape PY2015 NV Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 14cf8f7796e21995751028982e134a5f:1754072703.', 'status': 400, 'timestamp': '2026-11-28T20:04:33-05:00'}
+hcgov	kty9-8vvq	QHP Landscape PY2015 NV Individual Dental	HTTP_400	{'message': 'No datastore storage found for 73bbcc31300bf309ab85d6adea86a4e2:1754077660.', 'status': 400, 'timestamp': '2026-11-28T20:04:34-05:00'}
+hcgov	srdt-wkat	QHP Landscape PY2015 NM Individual Medical	HTTP_400	{'message': 'No datastore storage found for 5079d1f210fd87a32cf3495144620f48:1754077561.', 'status': 400, 'timestamp': '2026-11-28T20:04:35-05:00'}
+hcgov	s8rp-rr6e	QHP Landscape PY2015 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 7772a8da7ef8fe40764135ac0671b29d:1754074967.', 'status': 400, 'timestamp': '2026-11-28T20:04:36-05:00'}
+hcgov	gvyn-pfdi	QHP Landscape PY2015 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for aba94f37ba5b77e42cf46c5f91afb7b8:1754072803.', 'status': 400, 'timestamp': '2026-11-28T20:04:37-05:00'}
+hcgov	rhcu-34h4	QHP Landscape PY2015 NM Individual Dental	HTTP_400	{'message': 'No datastore storage found for d1f4a109f2623fa33291407d4f22c6de:1754077527.', 'status': 400, 'timestamp': '2026-11-28T20:04:38-05:00'}
+hcgov	e4qu-n34i	QHP Landscape PY2015 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for f2c0dc4391142ccfab521991b8aa921c:1754072779.', 'status': 400, 'timestamp': '2026-11-28T20:04:39-05:00'}
+hcgov	p464-jeaq	QHP Landscape PY2015 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 68366aaa56f6477c63cb76ec5a8889fa:1754074920.', 'status': 400, 'timestamp': '2026-11-28T20:04:40-05:00'}
+hcgov	ga2z-ezhp	QHP Landscape PY2014 Individual Medical	HTTP_400	{'message': 'No datastore storage found for a1013b64158f358c38370fd4b98555b8:1754074873.', 'status': 400, 'timestamp': '2026-11-28T20:04:41-05:00'}
+hcgov	c9pf-ens2	QHP Landscape PY2014 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 950b9b18ed5a46e11333d36414bb7f77:1754074886.', 'status': 400, 'timestamp': '2026-11-28T20:04:42-05:00'}
+hcgov	p2s5-qnvx	QHP Landscape PY2014 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 5fff0f8b6ac5c3e641209b3d0c13b857:1754072447.', 'status': 400, 'timestamp': '2026-11-28T20:04:44-05:00'}
+hcgov	6z4k-y7ir	QHP Landscape PY2014 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 80ddcad4ca0d9478743ba079f1c8221a:1754072544.', 'status': 400, 'timestamp': '2026-11-28T20:04:45-05:00'}
+hcgov	v3zc-mkgu	QHP Landscape PY2014 ID Individual Dental	HTTP_400	{'message': 'No datastore storage found for 3e2fcf3f835acd1fa7bd3b1135f215d9:1754077295.', 'status': 400, 'timestamp': '2026-11-28T20:04:46-05:00'}
+hcgov	mudy-c8dk	QHP Landscape PY2014 ID Individual Medical	HTTP_400	{'message': 'No datastore storage found for 1cdd19d1468807030fdebf36488d1cb9:1754077241.', 'status': 400, 'timestamp': '2026-11-28T20:04:47-05:00'}
+hcgov	752w-f3nq	QHP Landscape PY2014 ID Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 6624955857a35f3444f969669ca7a3a4:1754077264.', 'status': 400, 'timestamp': '2026-11-28T20:04:48-05:00'}
+hcgov	y82d-2a52	QHP Landscape PY2014 ID Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 5546a8f7a20b191a504206bb42e6653b:1754077277.', 'status': 400, 'timestamp': '2026-11-28T20:04:49-05:00'}
+hcgov	yupm-u9bv	QHP Landscape PY2014 NM Individual Dental	HTTP_400	{'message': 'No datastore storage found for 2f19dc7cd58f970a1c7bb5b307ef7fec:1754074760.', 'status': 400, 'timestamp': '2026-11-28T20:04:50-05:00'}
+hcgov	q3bc-76k2	QHP Landscape PY2014 NM Individual Medical	HTTP_400	{'message': 'No datastore storage found for 276cb6f9956d5594b32d4f2098e50718:1754077219.', 'status': 400, 'timestamp': '2026-11-28T20:04:51-05:00'}
+hcgov	cbfda538-6b7b-476a-a667-19212b853629	Plan Attributes PUF - PY2022	NOT_CURRENT	modified 2022-08-17, before the 2025-11-29 cut-off for this portal
+hcgov	9dbef2bc-2fab-4700-8cf3-5501f63c58c3	Benefits and Cost Sharing PUF - PY2022	NOT_CURRENT	modified 2022-08-17, before the 2025-11-29 cut-off for this portal
+hcgov	e614aeb8-580e-4aae-9140-cf55b4a22180	Business Rules PUF - PY2022	NOT_CURRENT	modified 2022-08-17, before the 2025-11-29 cut-off for this portal
+hcgov	0953b9c0-0843-4f41-88e9-cc44aed14407	Network PUF - PY2022	NOT_CURRENT	modified 2022-08-17, before the 2025-11-29 cut-off for this portal
+hcgov	3edfe68f-b783-4e98-9120-20014dd0fe49	Rate PUF – PY2022	NOT_CURRENT	modified 2022-08-17, before the 2025-11-29 cut-off for this portal
+hcgov	0a973ff8-9926-49c5-91e1-ee6c9c1288e1	Service Area PUF – PY2022	NOT_CURRENT	modified 2022-08-17, before the 2025-11-29 cut-off for this portal
+hcgov	db1b95d1-b2e9-4413-8cf5-2f851f80b44f	Plan ID Crosswalk PUF – PY2022	NOT_CURRENT	modified 2021-10-22, before the 2025-11-29 cut-off for this portal
+hcgov	e5af98d2-deda-48c2-a6e3-4be667f938d3	Transparency in Coverage PUF - PY2022	HTTP_400	{'message': 'No datastore storage found for 0d676ce362fdf26151e0e63d00ce4138:1648648011.', 'status': 400, 'timestamp': '2026-11-28T20:04:58-05:00'}
+hcgov	6044cb77-5350-4ffc-908e-5c9283da5056	Machine Readable PUF - PY2022	HTTP_400	{'message': 'No datastore storage found for 78ebbaae6103e0630589d2227ecc29ec:1640204580.', 'status': 400, 'timestamp': '2026-11-28T20:05:00-05:00'}
+hcgov	fb97ce4a-5e5b-4e18-bab8-27299e56d5cf	QHP Landscape PY2022 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 5ed4a8d1e550b871caa6ab81086a40c8:1660744082.', 'status': 400, 'timestamp': '2026-11-28T20:05:01-05:00'}
+hcgov	8ada60fc-9bf0-4034-912e-de57e0624ecb	QHP Landscape PY2022 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 6c8d33950066089cca1f99c91756759d:1660744053.', 'status': 400, 'timestamp': '2026-11-28T20:05:02-05:00'}
+hcgov	0ad77e97-5a72-46a0-ba74-37a159d100f7	QHP Landscape PY2022 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 8882adb71a67798acd14286f8ed847dd:1660744168.', 'status': 400, 'timestamp': '2026-11-28T20:05:03-05:00'}
+hcgov	b2b221ae-4285-4e05-b70b-13e09e7d65cf	QHP Landscape PY2022 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 661a1c337d87bc98244cc26b8c21adf5:1660744194.', 'status': 400, 'timestamp': '2026-11-28T20:05:04-05:00'}
+hcgov	7322f647-1be7-4e61-a91f-f5bced1d7795	QHP Landscape Instructions PY2022 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 6dd4c235c41e85ff5b2adab5452bc159:1660743997.', 'status': 400, 'timestamp': '2026-11-28T20:05:05-05:00'}
+hcgov	385f17c1-f03d-4927-947d-854cfcd07c00	QHP Landscape Instructions PY2022 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 0685c80c85d288454a732113d7f29cfd:1660744024.', 'status': 400, 'timestamp': '2026-11-28T20:05:06-05:00'}
+hcgov	5fce65a2-11d2-493d-9c68-f576d09d0ce1	QHP Landscape Instructions PY2022 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 63ac8e6dd3d212e50adccc486a83861d:1660744108.', 'status': 400, 'timestamp': '2026-11-28T20:05:07-05:00'}
+hcgov	66b55b41-152e-44c2-9727-158401c2e526	QHP Landscape Instructions PY2022 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for b3c4cfb868ef6a4b9a6cb472472c4fe7:1660744140.', 'status': 400, 'timestamp': '2026-11-28T20:05:08-05:00'}
+hcgov	324ab636-3090-4494-b170-fa178222ab27	Quality PUF - PY2022	NOT_CURRENT	modified 2021-10-24, before the 2025-11-29 cut-off for this portal
+hcgov	b612fc21-34ac-4041-9c7a-e73b3d2e5175	Marketplace Agent/Broker NIPR Valid Lines of Authority, by State	NOT_CURRENT	modified 2023-07-27, before the 2025-11-29 cut-off for this portal
+hcgov	731b5a4b-02ce-4e87-91fc-18854d3f3301	QHP Landscape Instructions PY2023 Individual Medical	HTTP_400	{'message': 'No datastore storage found for b89650fff0c4571bf5fbb309e3a773aa:1693232095.', 'status': 400, 'timestamp': '2026-11-28T20:05:11-05:00'}
+hcgov	cfbbddd9-b405-4c4a-b679-fd2986945b88	QHP Landscape PY2023 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 15f5f1354a4787c863abe7a6b380ec1a:1693232151.', 'status': 400, 'timestamp': '2026-11-28T20:05:13-05:00'}
+hcgov	aa2cf0c7-ff39-484a-9472-764e243ffea9	QHP Landscape PY2023 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 8700e9de7087b0df479d677cb3801f3e:1692193392.', 'status': 400, 'timestamp': '2026-11-28T20:05:14-05:00'}
+hcgov	a1e624b6-764b-449f-ae88-05aacd5162cd	QHP Landscape Instructions PY2023 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for cd3e6430b58a30247941e69085623ca1:1692193419.', 'status': 400, 'timestamp': '2026-11-28T20:05:15-05:00'}
+hcgov	e023a113-2c4a-4e4f-b177-0544e2dccccd	QHP Landscape PY2023 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 86975f9057e86bbdd5b760a9683d757e:1692193444.', 'status': 400, 'timestamp': '2026-11-28T20:05:16-05:00'}
+hcgov	492db9fe-b288-4c5b-a75b-72c642fbc4bf	QHP Landscape Instructions PY2023 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 1c6ce05b009628036cdd6d0242c18091:1692193468.', 'status': 400, 'timestamp': '2026-11-28T20:05:17-05:00'}
+hcgov	5eb5f179-5e8c-433e-85a3-2a38d2c75ba2	QHP Landscape PY2023 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 00bedf79ef5f3296f4618b333eb8fde1:1692193520.', 'status': 400, 'timestamp': '2026-11-28T20:05:18-05:00'}
+hcgov	253ecd82-4a43-4150-bd1e-3de6de1e2953	QHP Landscape Instructions PY2023 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 01fffd1492045a87726d88c4792f206d:1692193491.', 'status': 400, 'timestamp': '2026-11-28T20:05:19-05:00'}
+hcgov	08f39b98-83cf-47d6-be34-12c0f77b1706	Benefits and Cost Sharing PUF - PY2023	NOT_CURRENT	modified 2023-08-16, before the 2025-11-29 cut-off for this portal
+hcgov	ab6b8ea6-fdd8-4eb6-9fe6-7a93aca92b46	Business Rules PUF - PY2023	NOT_CURRENT	modified 2023-08-16, before the 2025-11-29 cut-off for this portal
+hcgov	e164fcba-c5fb-4d81-97a9-882e98a69325	Network PUF - PY2023	NOT_CURRENT	modified 2023-08-16, before the 2025-11-29 cut-off for this portal
+hcgov	8a1786d6-e3cc-43be-bcfa-10e98f514ba4	Plan Attributes PUF - PY2023	NOT_CURRENT	modified 2023-08-16, before the 2025-11-29 cut-off for this portal
+hcgov	e6deb20e-dd27-495b-8eb1-c67db7bbd788	Rate PUF – PY2023	NOT_CURRENT	modified 2023-08-16, before the 2025-11-29 cut-off for this portal
+hcgov	8c491ff0-8e6e-4988-b02a-e4736783aed3	Service Area PUF – PY2023	NOT_CURRENT	modified 2023-08-16, before the 2025-11-29 cut-off for this portal
+hcgov	46fdeb9e-921a-4141-a231-1bbe3dd14f61	Plan ID Crosswalk PUF – PY2023	NOT_CURRENT	modified 2022-10-25, before the 2025-11-29 cut-off for this portal
+hcgov	a96baa25-9d80-49b3-9339-97e6726e9d81	Machine Readable PUF - PY2023	HTTP_400	{'message': 'No datastore storage found for b14ddeb2399260550542c604fe067d90:1679490779.', 'status': 400, 'timestamp': '2026-11-28T20:05:27-05:00'}
+hcgov	d722880d-4526-4f54-a87d-e25bdf7891d2	Transparency in Coverage PUF - PY2023	HTTP_400	{'message': 'No datastore storage found for c8b468e965f7da0777ad13d4e8947f4a:1777385393.', 'status': 400, 'timestamp': '2026-11-28T20:05:28-05:00'}
+hcgov	4605f9bd-2d2c-46d5-9568-973545baf6e1	Quality PUF - PY2023	HTTP_400	{'message': 'No datastore storage found for 4bed5c80624099b193ec2ff95dcdb6ea:1775850681.', 'status': 400, 'timestamp': '2026-11-28T20:05:29-05:00'}
+hcgov	2cfb30f4-7c65-42bd-bc4c-a3fbcf1cb2cd	QHP Landscape PY2024 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 88cda40c318edc882c5b3e24ff12a43c:1723646530.', 'status': 400, 'timestamp': '2026-11-28T20:05:32-05:00'}
+hcgov	4d8a3f9d-ce6b-4e1c-a1a3-3903393d44ed	QHP Landscape Instructions PY2024 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 042a4af1d575a92852936eeb0dd95137:1723646560.', 'status': 400, 'timestamp': '2026-11-28T20:05:33-05:00'}
+hcgov	e68d9ef0-549c-4fec-a91b-781eb865c60e	QHP Landscape PY2024 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for c4d9314aef3a09d41124af0f7cd9db8f:1723646758.', 'status': 400, 'timestamp': '2026-11-28T20:05:34-05:00'}
+hcgov	77bae5d1-43da-4348-9679-82b7d1ce3eb8	QHP Landscape Instructions PY2024 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for c3e4453e324d51ae24ac408dbfea6179:1723646655.', 'status': 400, 'timestamp': '2026-11-28T20:05:35-05:00'}
+hcgov	d3ea6f2d-a517-4f9b-a2fb-1ffcaebc3107	QHP Landscape PY2024 Individual Dental	HTTP_400	{'message': 'No datastore storage found for c9aaa662b8f7c63c001e2e5e32f1f59e:1723646628.', 'status': 400, 'timestamp': '2026-11-28T20:05:36-05:00'}
+hcgov	6b755d82-519a-4b5c-b04d-04013c1a2d9c	QHP Landscape Instructions PY2024 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 9802bf3aff0f7fe40d05d2b19bd7087b:1723646716.', 'status': 400, 'timestamp': '2026-11-28T20:05:37-05:00'}
+hcgov	0e706798-a495-4121-b1b6-feb319e39726	QHP Landscape PY2024 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for b586ad40c0cf5e6404e7bed652813b5f:1723646593.', 'status': 400, 'timestamp': '2026-11-28T20:05:38-05:00'}
+hcgov	bcaea23a-7ece-4c8c-8e53-c1f10231eb95	QHP Landscape Instructions PY2024 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for a1adf649c033f7251b6f16cf19891d95:1723646688.', 'status': 400, 'timestamp': '2026-11-28T20:05:39-05:00'}
+hcgov	958672e5-d4f3-464f-b75f-411000f1dafd	Benefits and Cost Sharing PUF - PY2024	NOT_CURRENT	modified 2024-08-14, before the 2025-11-29 cut-off for this portal
+hcgov	0063b2e0-f674-4c04-91a4-380d71f613ee	Business Rules PUF - PY2024	NOT_CURRENT	modified 2024-08-14, before the 2025-11-29 cut-off for this portal
+hcgov	2226672d-d505-49ae-9853-1049b53722df	Network PUF - PY2024	NOT_CURRENT	modified 2024-08-14, before the 2025-11-29 cut-off for this portal
+hcgov	bf8da239-095e-4481-bf60-1f3a9615ce0e	Plan Attributes PUF - PY2024	NOT_CURRENT	modified 2024-08-14, before the 2025-11-29 cut-off for this portal
+hcgov	2638f347-5311-4655-8d2b-1466848adeae	Rate PUF - PY2024	NOT_CURRENT	modified 2024-08-14, before the 2025-11-29 cut-off for this portal
+hcgov	bbc5e308-377c-4a05-830e-0ef9b893dc01	Service Area PUF - PY2024	NOT_CURRENT	modified 2024-08-14, before the 2025-11-29 cut-off for this portal
+hcgov	0fa89e4e-e206-4b3d-bde5-c4d9246255c5	Plan ID Crosswalk PUF - PY2024	NOT_CURRENT	modified 2023-10-24, before the 2025-11-29 cut-off for this portal
+hcgov	79409395-1868-4895-8601-e39a6a9266fe	Machine Readable PUF - PY2024	HTTP_400	{'message': 'No datastore storage found for 7afcbf6f801c9fa34d0cf60f4b98f23d:1779823611.', 'status': 400, 'timestamp': '2026-11-28T20:05:47-05:00'}
+hcgov	5c232812-fc30-4dd7-8af7-015ce0073eb8	Transparency in Coverage PUF - PY2024	HTTP_400	{'message': 'No datastore storage found for 764fa268b16ec5d2775366a925a3a1d5:1761689491.', 'status': 400, 'timestamp': '2026-11-28T20:05:48-05:00'}
+hcgov	da3fb89d-6de1-4ece-9ff1-8ff119e22cc4	Quality PUF - PY2024	HTTP_400	{'message': 'No datastore storage found for 7b7bb49138a8e2de8179931d49286590:1775850686.', 'status': 400, 'timestamp': '2026-11-28T20:05:49-05:00'}
+hcgov	735facd9-1df8-400e-b650-da881c728a2b	QHP Landscape PY2025 Individual Medical	HTTP_400	{'message': 'No datastore storage found for d897464682157e37a53c6e22e48759d3:1755005656.', 'status': 400, 'timestamp': '2026-11-28T20:05:50-05:00'}
+hcgov	d7865dc4-7c70-4bee-9e88-eaf6d4c7da28	QHP Landscape Instructions PY2025 Individual Medical	HTTP_400	{'message': 'No datastore storage found for b4b08fb2b8b06c8e687a5acbaca43d66:1755005961.', 'status': 400, 'timestamp': '2026-11-28T20:05:51-05:00'}
+hcgov	2ffb5a20-8b08-48cb-b0ba-115de4381ca1	QHP Landscape PY2025 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for e038bf087a674b952e7546c5a9a191e5:1755005798.', 'status': 400, 'timestamp': '2026-11-28T20:05:52-05:00'}
+hcgov	2df89ece-d8f2-489f-9baf-b039cd676ce3	QHP Landscape Instructions PY2025 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 11fbf0956fc096baca8f1a2f8f4cf1c3:1755005876.', 'status': 400, 'timestamp': '2026-11-28T20:05:53-05:00'}
+hcgov	fade0e37-50d8-418b-92a0-46828980a384	QHP Landscape PY2025 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 468db6aac5c258c4e36dd3fdc06ce866:1755005711.', 'status': 400, 'timestamp': '2026-11-28T20:05:55-05:00'}
+hcgov	c0b5f0c0-87d8-4a3f-b637-b114e482d329	QHP Landscape Instructions PY2025 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 7e091089f8b679aa041bfd1b1d01832b:1755005842.', 'status': 400, 'timestamp': '2026-11-28T20:05:56-05:00'}
+hcgov	ebbf57d1-2e47-4289-9799-d251e79b2ff6	QHP Landscape PY2025 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 7324d9c961c586217fbdd0c25188d1f7:1755005916.', 'status': 400, 'timestamp': '2026-11-28T20:05:57-05:00'}
+hcgov	c4b9735c-68d0-4f8e-9563-cba97783618e	QHP Landscape Instructions PY2025 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for a94d8035a6657b9bbfd28f4168946d94:1755005994.', 'status': 400, 'timestamp': '2026-11-28T20:05:58-05:00'}
+hcgov	8060e816-b052-42b3-ad60-9eac699d7c8b	Benefits and Cost Sharing PUF - PY2025	NOT_CURRENT	modified 2025-08-12, before the 2025-11-29 cut-off for this portal
+hcgov	d849f3cc-64da-408a-92d8-790ba4973737	Business Rules PUF - PY2025	NOT_CURRENT	modified 2025-08-12, before the 2025-11-29 cut-off for this portal
+hcgov	1cec574b-9353-41cf-9c81-b7c49c482bb2	Network PUF - PY2025	NOT_CURRENT	modified 2025-08-12, before the 2025-11-29 cut-off for this portal
+hcgov	ad5c073e-8451-4378-b3d8-4ba189f29cfe	Plan Attributes PUF - PY2025	NOT_CURRENT	modified 2025-08-12, before the 2025-11-29 cut-off for this portal
+hcgov	672d5f6a-b8a7-4ebe-87f6-67db641e192d	Rate PUF – PY2025	NOT_CURRENT	modified 2025-08-12, before the 2025-11-29 cut-off for this portal
+hcgov	46925516-0fb4-4e60-b00d-b0d7f7ddc372	Service Area PUF – PY2025	NOT_CURRENT	modified 2025-08-12, before the 2025-11-29 cut-off for this portal
+hcgov	af1301a6-77fb-4369-a157-09125608161d	Plan ID Crosswalk PUF – PY2025	NOT_CURRENT	modified 2024-10-24, before the 2025-11-29 cut-off for this portal
+hcgov	e839d4df-6c9c-435d-a48d-fd790b2897a6	Machine Readable PUF - PY2025	HTTP_400	{'message': 'No datastore storage found for 10468856393e9cbf7a6f21016844f368:1761689321.', 'status': 400, 'timestamp': '2026-11-28T20:06:05-05:00'}
+hcgov	230fcdc8-3a0b-48d5-98d9-36744a87906e	Transparency in Coverage PUF - PY2025	HTTP_400	{'message': 'No datastore storage found for e7aec51ffefdc29e1008424b2118ee9d:1761689274.', 'status': 400, 'timestamp': '2026-11-28T20:06:07-05:00'}
+hcgov	147e50d3-7710-4706-a7c8-796413ef459d	Quality PUF - PY2025	HTTP_400	{'message': 'No datastore storage found for f47e06ab21f788ad92cf31752b13e08b:1775850687.', 'status': 400, 'timestamp': '2026-11-28T20:06:08-05:00'}
+hcgov	e2181b47-0db2-4006-8389-3e5bf09a3765	QHP Landscape Instructions PY2014 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 0e73f883139f3cf07fad96f9d918a41e:1754062062.', 'status': 400, 'timestamp': '2026-11-28T20:06:09-05:00'}
+hcgov	bb74019a-af2a-4eba-a88e-190c9241080b	QHP Landscape Instructions PY2014 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 4ca3c46a5ee4e24c42f0346e44499885:1754078673.', 'status': 400, 'timestamp': '2026-11-28T20:06:10-05:00'}
+hcgov	ed2e896a-d54c-48a3-b617-e26931b7a6eb	QHP Landscape Instructions PY2014 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 3645101071997b1e9ef5574920165f4b:1754078814.', 'status': 400, 'timestamp': '2026-11-28T20:06:11-05:00'}
+hcgov	116335a2-6251-4576-96d0-c5919817381f	QHP Landscape Instructions PY2014 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 979558bf11ab0408e53beeb69925100b:1754078916.', 'status': 400, 'timestamp': '2026-11-28T20:06:12-05:00'}
+hcgov	d1d5aef7-0549-4173-b625-c0ace09c8634	Quality PUF - PY2026	NOT_CURRENT	modified 2025-10-28, before the 2025-11-29 cut-off for this portal
+hcgov	6fe7fb77-7291-4104-952f-7c7e2c5d0c45	QHP Landscape PY2026 Individual Medical	HTTP_400	{'message': 'No datastore storage found for b7f5ca88743ec46fcd2799263510d2d7:1787751586.', 'status': 400, 'timestamp': '2026-11-28T20:06:14-05:00'}
+hcgov	dfc1a61d-6e77-4c62-bee1-44422a42cf06	Transparency in Coverage PUF - PY2026	HTTP_400	{'message': 'No datastore storage found for 7b9ab0cffb3d96fb3152e7bf98eb949b:1761686227.', 'status': 400, 'timestamp': '2026-11-28T20:06:16-05:00'}
+hcgov	ae346fd6-b777-4ba4-ab69-20da698c3a9c	Plan ID Crosswalk PUF – PY2026	NOT_CURRENT	modified 2025-11-06, before the 2025-11-29 cut-off for this portal
+hcgov	42a3801a-841f-43d9-b878-95b7a19a08b5	Machine Readable PUF - PY2026	HTTP_400	{'message': 'No datastore storage found for 8339af6d10ffa5eca8d2b932d9e882cd:1779821261.', 'status': 400, 'timestamp': '2026-11-28T20:06:23-05:00'}
+hcgov	bbc0ecb6-03bb-4f3d-8721-dd5d2c4eefd8	QHP Landscape Instructions PY2026 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 1485b6a6b0906ad1a606518d6877001e:1787751703.', 'status': 400, 'timestamp': '2026-11-28T20:06:25-05:00'}
+hcgov	d1241e9c-2a73-435c-afb0-f231645b63c8	QHP Landscape PY2026 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 8d371005179ada3877aa9a9b3b45deb9:1786371009.', 'status': 400, 'timestamp': '2026-11-28T20:06:26-05:00'}
+hcgov	c75bbb11-b640-4022-bd19-547ff6a1b2f7	QHP Landscape Instructions PY2026 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for c084844b3c36572164fc7046c64d6b39:1786370945.', 'status': 400, 'timestamp': '2026-11-28T20:06:27-05:00'}
+hcgov	0c494938-ccdb-412a-be89-9cb69fd82e28	QHP Landscape PY2026 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 66c3f4f1867c6f2a1e8c9a9e62e2745a:1786371056.', 'status': 400, 'timestamp': '2026-11-28T20:06:28-05:00'}
+hcgov	b0b89edb-c6a6-41ab-acec-deb829b8b002	QHP Landscape Instructions PY2026 Individual Dental	HTTP_400	{'message': 'No datastore storage found for f3a27ebb0e3d5147643cb2a75c1ca278:1786371281.', 'status': 400, 'timestamp': '2026-11-28T20:06:29-05:00'}
+hcgov	1e4852dd-a489-4ef0-ab71-b424bfca516e	QHP Landscape PY2026 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for ef9977ccc9beeba4508b107c4766a6ce:1786371092.', 'status': 400, 'timestamp': '2026-11-28T20:06:30-05:00'}
+hcgov	83f4f224-db32-4af9-913d-adc7b21f396b	QHP Landscape Instructions PY2026 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 293e79c291a119c8723f65d7b67965dc:1786371204.', 'status': 400, 'timestamp': '2026-11-28T20:06:31-05:00'}
+hcgov	788af26d-b820-4647-843e-98a955f3aa2f	Rolling Draft List map data	NOT_CURRENT	modified 2024-11-27, before the 2025-11-29 cut-off for this portal
+hcgov	41dc577b-fb49-4281-82d7-864390197812	QHP Landscape PY2027 Individual Medical	HTTP_400	{'message': 'No datastore storage found for dd06c2a2f756f6d80726c752503f53ff:1794840704.', 'status': 400, 'timestamp': '2026-11-28T20:06:35-05:00'}
+hcgov	07086a56-c905-440c-ad9c-0e91d966c3e8	QHP Landscape Instructions PY2027 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 49dbf5d3978b0adf829020dcefeb3829:1794840670.', 'status': 400, 'timestamp': '2026-11-28T20:06:36-05:00'}
+hcgov	ebd12fec-336e-4ad3-a96c-6d119ce20b8e	QHP Landscape PY2027 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 5a1d10923a319ff082cdb6a22b832d2e:1794840636.', 'status': 400, 'timestamp': '2026-11-28T20:06:37-05:00'}
+hcgov	8e20cce9-8414-41e7-a43b-aefc3d660874	QHP Landscape Instructions PY2027 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 9d6abcd9166c55e9ab5c22afd5fdb9c6:1794840601.', 'status': 400, 'timestamp': '2026-11-28T20:06:38-05:00'}
+hcgov	38590add-63cf-4ed1-b980-5a398d4b78b5	QHP Landscape PY2027 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 617a1499fa2c8008a61c8604da42febd:1794840250.', 'status': 400, 'timestamp': '2026-11-28T20:06:39-05:00'}
+hcgov	bd514a50-e1b2-401e-a8d4-4397f08d5a10	QHP Landscape Instructions PY2027 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 120f992200ead4e4b4441e865fb199ca:1794840199.', 'status': 400, 'timestamp': '2026-11-28T20:06:40-05:00'}
+hcgov	959eeb2b-c069-4f63-815a-86e29a825dc5	QHP Landscape PY2027 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 75a71b3fb5efd8671b9e3f9ef3b2fb1c:1794840530.', 'status': 400, 'timestamp': '2026-11-28T20:06:41-05:00'}
+hcgov	2afc56cf-2454-423a-821a-4e548b67934c	QHP Landscape Instructions PY2027 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 37936fd3b3f8b8a1e32794e251be8a32:1794840561.', 'status': 400, 'timestamp': '2026-11-28T20:06:42-05:00'}
+hcgov	7db96372-70d8-4d7d-8019-9c50b496ac8c	Machine Readable PUF - PY2027	HTTP_400	{'message': 'No datastore storage found for 992ad122908b356ff041be7b4d63bea9:1793371848.', 'status': 400, 'timestamp': '2026-11-28T20:06:50-05:00'}
+hcgov	c2133a54-a9b2-492d-a088-27475a049988	Transparency in Coverage PUF - PY2027	HTTP_400	{'message': 'No datastore storage found for 73eb467c11962d98b04d5d46f4b78fac:1793372019.', 'status': 400, 'timestamp': '2026-11-28T20:06:51-05:00'}

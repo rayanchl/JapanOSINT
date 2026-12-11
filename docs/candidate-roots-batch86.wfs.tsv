@@ -1,0 +1,179 @@
+# url<TAB>label<TAB>cc
+https://geo.gob.bo/geoserver/ows	GeoBolivia (Bolivia national spatial data infrastructure)	bo
+https://geoservicios.indec.gob.ar/geoserver/ows	INDEC Argentina (national statistics institute)	ar
+https://wms.ign.gob.ar/geoserver/ows	IGN Argentina (national geographic institute)	ar
+https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/ows	IDECOR (Córdoba province, Argentina)	ar
+https://geoservicios.mtop.gub.uy/geoserver/ows	MTOP Uruguay (transport and public works ministry)	uy
+https://mapas.mides.gub.uy/geoserver/ows	MIDES Uruguay (social development ministry)	uy
+https://geoserver.montevideo.gub.uy/geoserver/ows	Intendencia de Montevideo	uy
+https://geoservicos.ibge.gov.br/geoserver/ows	IBGE Brazil (national statistics and geography)	br
+https://geoservicos.inde.gov.br/geoserver/ows	INDE Brazil (national spatial data infrastructure)	br
+https://terrabrasilis.dpi.inpe.br/geoserver/ows	INPE TerraBrasilis (Brazil deforestation monitoring)	br
+https://geoserver.funai.gov.br/geoserver/ows	FUNAI Brazil (indigenous lands agency)	br
+https://geoserver.car.gov.br/geoserver/ows	SICAR Brazil (rural environmental registry)	br
+https://geoservidorperu.minam.gob.pe/geoserver/ows	MINAM Peru (environment ministry)	pe
+https://geos.snitcr.go.cr/be/IGN_5/wfs	SNIT Costa Rica (IGN 1:5,000)	cr
+https://geos.snitcr.go.cr/be/IGN_200/wfs	SNIT Costa Rica (IGN 1:200,000)	cr
+https://geos.snitcr.go.cr/be/IGN_NG/wfs	SNIT Costa Rica (IGN geographic names)	cr
+https://ideg.segeplan.gob.gt/geoserver/ows	SEGEPLAN Guatemala (planning secretariat)	gt
+https://haitidata.org/geoserver/ows	HaitiData (Haiti GeoNode)	ht
+https://idegeo.centrogeo.org.mx/geoserver/ows	IDEGeo CentroGeo (Mexico)	mx
+https://gis.invemar.org.co/geoserver/ows	INVEMAR Colombia (marine research institute)	co
+https://www.geoportaligm.gob.ec/geoserver/ows	IGM Ecuador (military geographic institute)	ec
+http://ide.ambiente.gob.ec/geoserver/ows	Ministerio del Ambiente Ecuador	ec
+https://www.masdap.mw/geoserver/ows	MASDAP (Malawi spatial data platform)	mw
+https://geoportal.icpac.net/geoserver/ows	ICPAC (IGAD climate centre, East Africa)	ke
+https://geonode.wfp.org/geoserver/ows	WFP GeoNode (World Food Programme)	int
+https://geoportal.rcmrd.org/geoserver/ows	RCMRD (regional centre for mapping, East Africa)	ke
+https://geonode.themimu.info/geoserver/ows	MIMU (Myanmar Information Management Unit)	mm
+https://www.pacgeo.org/geoserver/ows	PacGeo (Pacific Community geoscience)	int
+https://opendata.maps.vic.gov.au/geoserver/ows	Victoria (Australia) open data geoserver	au
+https://geoserver-portal.aodn.org.au/geoserver/ows	AODN (Australian Ocean Data Network)	au
+https://geoserver.imas.utas.edu.au/geoserver/ows	IMAS Seamap Australia	au
+https://data.gov.au/geoserver/ows	data.gov.au geoserver	au
+https://wfs.geonet.org.nz/geonet/ows	GeoNet New Zealand	nz
+https://geodash.gov.bd/geoserver/ows	GeoDASH (Bangladesh government GeoNode)	bd
+http://riskinfo.lk/geoserver/ows	RiskInfo Sri Lanka (disaster management GeoNode)	lk
+https://data.opendevelopmentmekong.net/geoserver/ows	Open Development Mekong	int
+https://kartta.hel.fi/ws/geoserver/avoindata/wfs	City of Helsinki open data	fi
+https://geodata.tampere.fi/geoserver/ows	City of Tampere	fi
+https://gis.vantaa.fi/geoserver/wfs	City of Vantaa	fi
+https://kartta.hsy.fi/geoserver/ows	HSY (Helsinki region environmental services)	fi
+https://avoinapi.vaylapilvi.fi/vaylatiedot/ows	Väylävirasto (Finnish transport infrastructure agency)	fi
+https://geoserver.lounaistieto.fi/geoserver/ows	Lounaistieto (Southwest Finland)	fi
+https://kartta.luke.fi/geoserver/ows	Luke (Natural Resources Institute Finland)	fi
+https://data.wien.gv.at/daten/geo	City of Vienna open government data	at
+https://vogis.cnv.at/geoserver/vogis/ows	VoGIS (Vorarlberg, Austria)	at
+https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs	Land Niederösterreich open government data	at
+https://datamap.gov.wales/geoserver/ows	DataMapWales (Welsh Government)	gb
+https://gis.epa.ie/geoserver/ows	EPA Ireland	ie
+https://geoserver.marine.ie/geoserver/ows	Marine Institute Ireland	ie
+https://ogc.nature.scot/geoserver/ows	NatureScot	gb
+https://inspire.misoportal.com/geoserver/ows	UK local-authority INSPIRE layers (misoportal)	gb
+https://geo.vliz.be/geoserver/ows	VLIZ Marine Regions (Flanders Marine Institute)	be
+https://www.dov.vlaanderen.be/geoserver/ows	DOV (Flanders subsoil database)	be
+https://www.mercator.vlaanderen.be/raadpleegdienstenmercatorpubliek/ows	Mercator (Flemish environment department)	be
+https://data.mobility.brussels/geoserver/ows	Brussels Mobility	be
+https://geoservices-urbis.irisnet.be/geoserver/ows	UrbIS (Brussels regional informatics centre)	be
+https://gis.lmi.is/geoserver/ows	National Land Survey of Iceland	is
+http://geodata.gov.gr/geoserver/ows	geodata.gov.gr (Greece)	gr
+https://gsavalik.envir.ee/geoserver/ows	Estonian Environment Agency	ee
+https://lvmgeoserver.lvm.lv/geoserver/ows	Latvian State Forests (LVM)	lv
+https://geoportal.muenchen.de/geoserver/gsm_wfs/ows	City of Munich	de
+https://atlas.thuenen.de/geoserver/ows	Thünen Atlas (German federal research institute)	de
+https://maps.dwd.de/geoserver/ows	DWD (German weather service)	de
+https://www.pegelonline.wsv.de/webservices/gis/aktuell/wfs	PEGELONLINE (German federal waterways)	de
+https://www.juntadeandalucia.es/institutodeestadisticaycartografia/geoserver-ieca/ows	IECA (Andalusia statistics and cartography)	es
+https://idena.navarra.es/ogc/ows	IDENA (Navarre spatial data infrastructure)	es
+https://geo2.dgterritorio.gov.pt/geoserver/ows	DGT Portugal (territory directorate)	pt
+https://sniamb.apambiente.pt/geoserver/ows	APA Portugal (environment agency)	pt
+https://geoportale.regione.lazio.it/geoserver/ows	Regione Lazio	it
+https://idt2.regione.veneto.it/geoserver/ows	Regione Veneto	it
+https://webgis.regione.sardegna.it/geoserver/ows	Regione Sardegna	it
+https://geoservices.buergernetz.bz.it/geoserver/ows	Provincia autonoma di Bolzano	it
+https://siat.provincia.tn.it/geoserver/ows	Provincia autonoma di Trento	it
+https://arealeditering-dist-geo.miljoeportal.dk/geoserver/ows	Danmarks Miljøportal	dk
+https://geoserver.plandata.dk/geoserver/ows	Plandata.dk (Danish planning register)	dk
+https://wfs2-miljoegis.mim.dk/ows	MiljøGIS (Danish environment ministry)	dk
+https://geodata.rivm.nl/geoserver/ows	RIVM (Dutch public health institute)	nl
+https://geo.rijkswaterstaat.nl/services/ogc/gdr/ows	Rijkswaterstaat	nl
+https://geoserver.gelderland.nl/geoserver/ows	Provincie Gelderland	nl
+https://services.geodataoverijssel.nl/geoserver/ows	Provincie Overijssel	nl
+https://opengeodata.zeeland.nl/geoserver/ows	Provincie Zeeland	nl
+https://geo.provinciegroningen.nl/geoserver/ows	Provincie Groningen	nl
+https://geobretagne.fr/geoserver/ows	GéoBretagne	fr
+https://www.geo2france.fr/geoserver/ows	Géo2France (Hauts-de-France)	fr
+https://www.datagrandest.fr/geoserver/ows	DataGrandEst	fr
+https://public.sig.rennesmetropole.fr/geoserver/ows	Rennes Métropole	fr
+https://data.grandlyon.com/geoserver/ows	Métropole de Lyon	fr
+https://www.pigma.org/geoserver/ows	PIGMA (Nouvelle-Aquitaine)	fr
+https://ows.region-bretagne.fr/geoserver/ows	Région Bretagne	fr
+https://www.tefenua.gov.pf/api/wfs	Te Fenua (French Polynesia)	pf
+https://data.apps.fao.org/map/gsrv/gsrv1/ows	FAO Hand-in-Hand geospatial platform	int
+https://www.fao.org/fishery/geoserver/ows	FAO Fisheries	int
+https://ows.emodnet-humanactivities.eu/wfs	EMODnet Human Activities	int
+https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/ows	EMODnet Seabed Habitats	int
+https://drive.emodnet-geology.eu/geoserver/ows	EMODnet Geology	int
+https://sedac.ciesin.columbia.edu/geoserver/ows	SEDAC (NASA socioeconomic data centre)	int
+https://geonode.state.gov/geoserver/ows	US State Department Humanitarian Information Unit	us
+https://labs.waterdata.usgs.gov/geoserver/ows	USGS water data labs	us
+https://opengeo.ncep.noaa.gov/geoserver/ows	NOAA NCEP	us
+https://geo.pacioos.hawaii.edu/geoserver/ows	PacIOOS (Pacific Islands ocean observing)	us
+https://openmaps.gov.bc.ca/geo/pub/ows	DataBC (British Columbia data warehouse)	ca
+https://cwfis.cfs.nrcan.gc.ca/geoserver/public/ows	CWFIS (Canadian wildland fire information)	ca
+https://geoegl.msp.gouv.qc.ca/apis/wss/complet.fcgi	Sécurité publique Québec	ca
+https://ws.mapserver.transports.gouv.qc.ca/swtq	Transports Québec	ca
+https://geowebservices.stanford.edu/geoserver/ows	Stanford Libraries geoserver (geowebservices.stanford.edu)	us
+https://maps-public.geo.nyu.edu/geoserver/sdr/ows	NYU Spatial Data Repository (maps-public.geo.nyu.edu)	us
+https://cugir.library.cornell.edu/geoserver/cugir/ows	CUGIR (Cornell University geospatial repository)	us
+https://geoservices.lib.berkeley.edu/geoserver/ows	UC Berkeley Library geoserver	us
+https://webservices.volcano.si.edu/geoserver/ows	Smithsonian Global Volcanism Program	int
+https://geo.weather.gc.ca/geomet	MSC GeoMet (Environment Canada)	ca
+https://geoserver.geoportal.gov.kz/geoserver/ows	Kazakhstan national geoportal	kz
+https://geoportal.gov.gy/geoserver/ows	Guyana geoportal	gy
+https://geonode.ubos.org/geoserver/ows	UBOS (Uganda Bureau of Statistics)	ug
+https://www.geosenegal.gouv.sn/geoserver/ows	GéoSénégal	sn
+https://sdi.nbs.go.tz/geoserver/ows	NBS Tanzania	tz
+https://geoportal.iderd.gob.do/geoserver/ows	IDE-RD (Dominican Republic)	do
+https://geoportal.ancpi.ro/geoserver/ows	ANCPI Romania (cadastre agency)	ro
+https://wfs.nlsc.gov.tw/WFS	NLSC Taiwan (land survey)	tw
+https://bhuvan-vec1.nrsc.gov.in/bhuvan/wfs	Bhuvan (ISRO NRSC, India)	in
+https://geonode.igad.int/geoserver/ows	IGAD GeoNode	int
+https://datigis.comune.fi.it/geoserver/ows	Comune di Firenze	it
+https://geoserver.ymparisto.fi/geoserver/ows	SYKE (Finnish Environment Institute)	fi
+https://kaartportaal.limburg.nl/geoserver/ows	Provincie Limburg (NL)	nl
+https://geodata.zeeland.nl/geoserver/ows	Provincie Zeeland (geodata)	nl
+https://sit2.regione.campania.it/geoserver/ows	Regione Campania	it
+https://geoserver.gis.cloud.mow.vlaanderen.be/geoserver/ows	MOW Vlaanderen (mobility and public works)	be
+https://mapas.igme.es/gis/services/ows	IGME Spain	es
+https://www.idep.gob.pe/geoserver/ows	IDEP Peru	pe
+https://geoserver.icimod.org/geoserver/ows	ICIMOD	int
+https://geonode.minedu.gob.bo/geoserver/ows	Ministerio de Educación Bolivia	bo
+https://geo.fbds.org.br/geoserver/ows	FBDS Brazil	br
+https://geoserver.geoportal.gov.mn/geoserver/ows	Mongolia geoportal	mn
+https://geonode.ingeominas.gov.co/geoserver/ows	SGC Colombia	co
+https://www.ide.cl/geoserver/ows	IDE Chile	cl
+https://geoportal.sag.gob.cl/geoserver/ows	SAG Chile	cl
+https://ide.mma.gob.cl/geoserver/ows	MMA Chile	cl
+https://geonode.anati.gob.pa/geoserver/ows	ANATI Panama	pa
+https://mapas.ine.gov.py/geoserver/ows	INE Paraguay	py
+https://geoservicios.sernageomin.cl/geoserver/ows	SERNAGEOMIN Chile	cl
+https://geoserver.geoportal.gob.sv/geoserver/ows	El Salvador geoportal	sv
+https://geo.aarhus.dk/geoserver/ows	Aarhus	dk
+https://geoserver.statistik.at/geoserver/ows	Statistik Austria	at
+https://geoserver.geo.admin.ch/geoserver/ows	geo.admin.ch	ch
+https://geoserver.nottinghamcity.gov.uk/geoserver/ows	Nottingham City Council	gb
+https://geoserver.snh.gov.uk/geoserver/ows	SNH	gb
+https://map.sepa.org.uk/geoserver/ows	SEPA	gb
+https://geoserver.environment.gov.za/geoserver/ows	DFFE South Africa	za
+https://maps.kartoza.com/geoserver/ows	Kartoza	za
+https://geoserver.nsdi.gov.lk/geoserver/ows	NSDI Sri Lanka	lk
+https://geoportal.gov.ph/geoserver/ows	Philippine geoportal	ph
+https://geoserver.geoportal.gov.np/geoserver/ows	Nepal geoportal	np
+https://nationalgeoportal.gov.np/geoserver/ows	Nepal national geoportal	np
+https://geonode.nbs.go.tz/geoserver/ows	NBS Tanzania GeoNode	tz
+https://geoserver.geosampa.prefeitura.sp.gov.br/geoserver/ows	GeoSampa (São Paulo city)	br
+http://wms.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs	GeoSampa (São Paulo city) wfs	br
+https://geoserver.pbh.gov.br/geoserver/ows	BHMap (Belo Horizonte)	br
+https://bhmap.pbh.gov.br/v2/api/idebhgeo/wfs	BHMap (Belo Horizonte) IDE	br
+https://geoserver.curitiba.pr.gov.br/geoserver/ows	Curitiba	br
+https://pgeo3.rio.rj.gov.br/geoserver/ows	Rio de Janeiro	br
+https://geoservicos.fortaleza.ce.gov.br/geoserver/ows	Fortaleza	br
+https://geoservicos.pmf.sc.gov.br/geoserver/ows	Florianópolis	br
+https://geoserver.datasus.gov.br/geoserver/ows	DATASUS Brazil	br
+https://sigmine.dnpm.gov.br/geoserver/ows	ANM Brazil mining	br
+https://geo.anm.gov.br/geoserver/ows	ANM Brazil	br
+https://geoserver.aneel.gov.br/geoserver/ows	ANEEL Brazil	br
+https://metadados.snirh.gov.br/geoserver/ows	ANA Brazil SNIRH	br
+https://geoserver.cnpm.embrapa.br/geoserver/ows	Embrapa	br
+https://geoinfo.cnpm.embrapa.br/geoserver/ows	Embrapa GeoInfo	br
+https://panorama.sipam.gov.br/geoserver/ows	CENSIPAM Brazil	br
+https://geoservicos.sgb.gov.br/geoserver/ows	SGB/CPRM Brazil geological survey	br
+https://catalogo.ipea.gov.br/geoserver/ows	IPEA Brazil	br
+https://mapas.dnit.gov.br/geoserver/ows	DNIT Brazil	br
+https://geoserver.icmbio.gov.br/geoserver/ows	ICMBio Brazil	br
+https://ide.caf.com/geoserver/ows	CAF GeoSUR	int
+https://www.geosur.info/geoserver/ows	GeoSUR	int
+https://geonode.cepal.org/geoserver/ows	CEPAL GeoNode	int
+https://geoportal.dgu.hr/geoserver/ows	DGU Croatia	hr
+https://geoserver.geodab.eu/geoserver/ows	GEODAB	int

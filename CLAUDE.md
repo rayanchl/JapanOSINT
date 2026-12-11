@@ -2,7 +2,7 @@
 
 Rules and pointers only; this is the summary. Each section names its full current rule text in `docs/rules/` (read it before working on that topic). Dated history lives in `docs/history/`. Where history contradicts this file, this file is current. Both core rules are one idea: what we display is exactly what we actually obtained.
 
-**Registered source count: 259,160** (measured 2026-12-09, `make source-count` on the merge of main at 8e141d86 with PR #112: main's 259,141 less 21 duplicate rows — 20 from the frozen-filter pass and `HEXDB_CALLSIGN_ROUTE` — plus batch 81's 40 reference-coverage rows). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
+**Registered source count: 255,001** (measured 2026-12-11, `make source-count`: 254,438 plus batch 87's 563 WFS layers from the batch 86 GeoServers, each stored by the engine, `docs/verified-sources-batch87.tsv`, `native/collectors/OSINT_SOURCES_BATCH_87_WFS_WORLD_MORE.md`). It was 254,438 on 2026-12-10 (`make source-count` on the merge of main's 253,231 (259,160 less 5,929 CKAN cross-title duplicates, #125, `docs/removed-sources-2026-12-10-duplicate.tsv`) with PR #106: batches 84–86 (1,226 rows: CMS/HealthCare.gov DKAN, Medicaid DKAN, world WFS layers; first generated as 75–77), less 19 CKAN twin rows that branch removed). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
 
 ## 1. Never fabricate data
 
@@ -118,7 +118,8 @@ The Makefile globs `collectors/` recursively; do not flatten it. Batch tooling t
 - Every pivot result is judged `data`, `empty` or `not_obtained` (`core/result_judge.{c,h}`); `success` means data, confidence 0 otherwise. A collector record may declare `"jo_outcome"`; an hpengine row may declare `outcome_when = "path=value:outcome"`. A row whose payload is mostly static text, links or the echoed entity must say so rather than rely on the fallback.
 - Every finding carries a `provenance` block (how obtained, host, HTTP status, time, `is_evidence`); what is not known is `unknown`, never `live_query`.
 - A graph edge without evidence is refused and counted. Search records one `reported_by` edge per finding that actually obtained the value, weighted by its provenance — never seed × discovered fan-out.
-- Analysis and follow-up prompts keep everything fixed first and the fenced query last, so llama-server reuses the prefix (`cache_prompt`, `id_slot`, `LLAMA_PARALLEL`). Do not put per-query text ahead of the examples. `test_prompt_prefix` pins it.
+- Analysis and follow-up prompts keep everything fixed first and the fenced query last, so llama-server reuses the prefix (`cache_prompt`, `id_slot`, `LLAMA_PARALLEL`). Do not put per-query text ahead of the examples; with an embedding server the example block opens with the fixed `core`/`spine` examples and the retrieved ones follow. `test_prompt_prefix` pins it.
+- An answer a source gives for ANY entity is not a finding: `pivot_sweep.py run --impossible` + `template` asks two impossible values and compares answer shapes; `native/data/answer-templates.tsv` lists the measured templates, judged not_obtained (`core/answer_template.h`). Prefer fixing the row (`href_must`, `outcome_when`) when the template has a declarative cure.
 
 History and measurements: `docs/history/osintsaas-mechanics.md`.
 ## Code ported from OSINTsaas
@@ -136,8 +137,8 @@ History: `docs/history/osintsaas-port-audit.md`.
 
 Every source declares `update_interval_sec`; `sched_row_interval()` is the one composition and `sched_next_due()` the one next-due function. Source settings keys are a CLOSED set. Every similarity threshold lives in `core/thresholds.{c,h}` (`threshold_get`), never a bare constant. CORS is an explicit allow-list (`JO_CORS_ORIGINS`). Measure a search-routing change with `japanosint --route-eval docs/routing-eval.tsv` before and after.
 
-Detail: `docs/rules/cadence.md`, `docs/rules/source-pages-api.md`, `docs/rules/embeddings-thresholds-tenancy.md` — read the one for your topic. History: `docs/history/cadence-and-scheduling.md`, `docs/history/source-pages-api-and-settings.md`, `docs/history/embeddings-and-thresholds.md`, `docs/history/infra-audit.md`.
+Detail: `docs/rules/cadence.md`, `docs/rules/source-pages-api.md`, `docs/rules/embeddings-thresholds-tenancy.md` — read the one for your topic. History: `docs/history/cadence-and-scheduling.md`, `docs/history/batches-84-86-caps-static-cadence.md`, `docs/history/source-pages-api-and-settings.md`, `docs/history/embeddings-and-thresholds.md`, `docs/history/infra-audit.md`.
 
 ## Pointers
 
-`docs/SOURCE_EXHAUSTIVENESS.md` (rule 2), `docs/SOURCE_COUNT_LEDGER.md`, `native/collectors/SOURCE_REALITY_REPORT.md`, `docs/OPEN_ITEMS_2026-10-20.md`, `docs/registry-health-sweep-2026-10-25.tsv`, `docs/source-scheduling-audit-2026-11-14.md`, `docs/DOCS_PRUNE_2026-11-16.md`, and `docs/history/*.md` (15 topic files named in the sections above).
+`docs/SOURCE_EXHAUSTIVENESS.md` (rule 2), `docs/SOURCE_COUNT_LEDGER.md`, `native/collectors/SOURCE_REALITY_REPORT.md`, `docs/OPEN_ITEMS_2026-10-20.md`, `docs/registry-health-sweep-2026-10-25.tsv`, `docs/source-scheduling-audit-2026-11-14.md`, `docs/DOCS_PRUNE_2026-11-16.md`, and `docs/history/*.md` (the topic files named in the sections above).

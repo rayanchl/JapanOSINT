@@ -42,7 +42,7 @@ TSVs: `measured-embed-and-27b-2026-12-10-{routing,prefix,27b,relevance}.tsv`.
 | sentence, two entities | 5,908 | 1,210 | 4,698 |
 | Toyota LEI sentence | 7,952 | 1,210 | 6,742 |
 
-- The fixed prefix is about 1.2–1.6k tokens. Retrieved examples and menu differ by query, so a different query re-reads 64–85% of its prompt.
+- The fixed prefix is about 1.2–1.6k tokens. These figures were built before main's fixed core of examples (2026-12-11, `docs/history/osintsaas-mechanics.md`), which lifts the shared prefix to about 2,036 tokens. Retrieved examples and menu differ by query, so a different query re-reads 64–85% of its prompt.
 - The registry-order reading recorded earlier (122 and 5,143 of 14,534) was a 2.5× longer prompt. That is because a semantic menu is about 59 ids instead of about 475.
 
 **Relevance check.** `--dispatch` on 9 pivots, 4 answers known to be off-topic and 5 on-topic (`-relevance.tsv`):

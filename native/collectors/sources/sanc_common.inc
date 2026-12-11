@@ -45,6 +45,27 @@
 /* ------------------------------------------------------------------ env --- */
 
 
+/* NO DEFAULT BOUND SINCE 2026-12-02 (the owner's decision: no cap on what a
+ * source answers). Every sanctions collector used to stop at 5,000 rows and
+ * three of them fetched only the first (or last) megabytes of their file with
+ * an HTTP Range request: the HHS OIG exclusion list stored 5,000 of about
+ * 80,000 people, the US consolidated screening list 5,000 of about 15,000,
+ * each with a truncation notice saying so on every run. The variables still
+ * work — an operator who sets one gets that bound and the notice — but unset
+ * they mean "all of it". */
+#define SANC_ROWS_UNBOUNDED 2147483647
+static inline int sanc_max_rows(void) {
+  return jo_env_int_strict("JO_SANC_MAX_ROWS", SANC_ROWS_UNBOUNDED, 1, INT_MAX);
+}
+/* A "Range: bytes=0-N" header for the first `env` megabytes, or NULL (no
+ * Range: the whole file) when the variable is unset. */
+static inline const char *sanc_prefix_range(const char *env, char *buf, size_t n) {
+  int mb = jo_env_int_strict(env, 0, 0, INT_MAX);
+  if (mb <= 0) return NULL;
+  snprintf(buf, n, "Range: bytes=0-%lld", (long long)mb * 1048576LL - 1LL);
+  return buf;
+}
+
 /* ----------------------------------------------------------------- http --- */
 
 /* GET url. `accept`/`range`/`auth` are complete header lines ("Accept: …") or
@@ -514,18 +535,20 @@ static inline void sanc_join(const cJSON *arr, const char *sep, int max,
   }
 }
 
-/* Copy the string members of `arr` (up to max) into a fresh cJSON array. */
+/* Copy EVERY string member of `arr` into a fresh cJSON array.
+ *
+ * `max` is ignored since 2026-12-02 and kept only so the sixteen call sites
+ * read as they did: they passed 12, so a designated party with more than
+ * twelve aliases (or cross-referenced ids) lost the rest from its stored
+ * properties. On a sanctions list an alias is what screening matches on. */
 static inline cJSON *sanc_str_array(const cJSON *arr, int max) {
+  (void)max;
   cJSON *o = cJSON_CreateArray();
   if (!cJSON_IsArray(arr)) return o;
-  int c = 0;
   const cJSON *it;
   cJSON_ArrayForEach(it, arr) {
-    if (c >= max) break;
-    if (cJSON_IsString(it) && it->valuestring && it->valuestring[0]) {
+    if (cJSON_IsString(it) && it->valuestring && it->valuestring[0])
       cJSON_AddItemToArray(o, cJSON_CreateString(it->valuestring));
-      c++;
-    }
   }
   return o;
 }
@@ -614,7 +637,7 @@ static inline int sanc_feed_run(const source_ctx *ctx, intel_sink *sink,
    * per fetch and the old default silently discarded 1,311 real docket
    * entries every run. When the cap still bites, the shortfall is disclosed
    * below as a collector-truncation-notice rather than a log line (rule 2). */
-  int max_items = jo_env_int_strict("JO_SANC_MAX_ITEMS", 2000, 1, INT_MAX);
+  int max_items = jo_env_int_strict("JO_SANC_MAX_ITEMS", SANC_ROWS_UNBOUNDED, 1, INT_MAX);
   int n = 0, uncounted = 0;
   for (int pass = 0; pass < 2 && n == 0; pass++) {
     const char *item_tag = pass == 0 ? "item" : "entry";
@@ -785,10 +808,11 @@ static inline void sanc_pacer_enrich(cJSON *props, const sanc_feed_item *fi) {
  * — the whole payload is NOT a parseable document. Every property value is an
  * ARRAY even when single-valued.
  *
- * The exports run from tens of KB to hundreds of MB, so the download is bounded
- * with a Range request (JO_SANC_OS_MB, default 12 MB). When the server honours
- * it (HTTP 206) the final line is a fragment and is DISCARDED rather than
- * half-parsed. Rows per run are capped by JO_SANC_MAX_ROWS (default 5000).
+ * The exports run from tens of KB to hundreds of MB and are read WHOLE
+ * (2026-12-02; the default used to be the first 12 MB and 5,000 rows). An
+ * operator can still bound the download with JO_SANC_OS_MB — when the server
+ * honours the Range (HTTP 206) the final line is a fragment and is DISCARDED
+ * rather than half-parsed — and the rows with JO_SANC_MAX_ROWS.
  */
 typedef struct sanc_os_cfg {
   const char *dataset;      /* OpenSanctions dataset slug                    */
@@ -820,18 +844,16 @@ static inline int sanc_opensanctions_run(const source_ctx *ctx, intel_sink *sink
            "https://data.opensanctions.org/datasets/latest/%s/entities.ftm.json",
            cfg->dataset);
 
-  int mb = jo_env_int_strict("JO_SANC_OS_MB", 12, 1, INT_MAX);
-  char range[64];
-  snprintf(range, sizeof range, "Range: bytes=0-%lld",
-           (long long)mb * 1024LL * 1024LL - 1LL);
+  char rangebuf[64];
+  const char *range = sanc_prefix_range("JO_SANC_OS_MB", rangebuf, sizeof rangebuf);
 
   size_t len = 0;
   long status = 0;
   char *body = sanc_http_get(ctx, url, "Accept: application/x-ndjson, */*",
-                             range, NULL, 120000, tag, &len, &status);
+                             range, NULL, 600000, tag, &len, &status);
   if (!body) return -1;                                /* real fetch failure */
 
-  int max_rows = jo_env_int_strict("JO_SANC_MAX_ROWS", 5000, 1, INT_MAX);
+  int max_rows = sanc_max_rows();
   int n = 0, seen = 0;
   char *p = body;
   char *stop = body + len;
