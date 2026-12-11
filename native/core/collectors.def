@@ -441,15 +441,15 @@ COLLECTOR("pa_public-finance", "Panama — public finance", NULL, NULL, "grp_pro
 COLLECTOR("pk_anti-corruption", "Pakistan — anti corruption", NULL, NULL, "grp_procurement")  /* 1 src; anti-corruption 1 */
 COLLECTOR("pl_procurement", "Poland — procurement", NULL, NULL, "grp_procurement")  /* 1 src; procurement 1 */
 
-/* Open data portals & statistics: 108 collector(s), 143653 sources */
-COLLECTOR("hp3b75_ckan", "World — CKAN datastore tables of every portal already read (batch 75)", NULL, NULL, "grp_opendata")  /* 17218 src; open-data 17218 */
-COLLECTOR("hp3b82_ckan", "World — CKAN datastore tables of every portal already read (batch 82)", NULL, NULL, "grp_opendata")  /* 17124 src; open-data 17124 */
-COLLECTOR("hp3b76_ckan", "World — CKAN datastore tables of every portal already read (batch 76)", NULL, NULL, "grp_opendata")  /* 17066 src; open-data 17066 */
-COLLECTOR("hp3b77_ckan", "World — CKAN datastore tables of every portal already read (batch 77)", NULL, NULL, "grp_opendata")  /* 16919 src; open-data 16919 */
-COLLECTOR("hp3b78_ckan", "World — CKAN datastore tables of every portal already read (batch 78)", NULL, NULL, "grp_opendata")  /* 16567 src; open-data 16567 */
-COLLECTOR("hp3b79_ckan", "World — CKAN datastore tables of every portal already read (batch 79)", NULL, NULL, "grp_opendata")  /* 16530 src; open-data 16530 */
-COLLECTOR("hp3b80_ckan", "World — CKAN datastore tables of every portal already read (batch 80)", NULL, NULL, "grp_opendata")  /* 14341 src; open-data 14341 */
-COLLECTOR("hp3b83_ckan", "World — CKAN datastore tables of every portal already read (batch 83)", NULL, NULL, "grp_opendata")  /* 8298 src; open-data 8298 */
+/* Open data portals & statistics: 109 collector(s), 144129 sources */
+COLLECTOR("hp3b75_ckan", "World — CKAN datastore tables of every portal already read (batch 75)", NULL, NULL, "grp_opendata")  /* 17204 src; open-data 17204 */
+COLLECTOR("hp3b82_ckan", "World — CKAN datastore tables of every portal already read (batch 82)", NULL, NULL, "grp_opendata")  /* 17120 src; open-data 17120 */
+COLLECTOR("hp3b76_ckan", "World — CKAN datastore tables of every portal already read (batch 76)", NULL, NULL, "grp_opendata")  /* 17052 src; open-data 17052 */
+COLLECTOR("hp3b77_ckan", "World — CKAN datastore tables of every portal already read (batch 77)", NULL, NULL, "grp_opendata")  /* 16912 src; open-data 16912 */
+COLLECTOR("hp3b79_ckan", "World — CKAN datastore tables of every portal already read (batch 79)", NULL, NULL, "grp_opendata")  /* 16546 src; open-data 16546 */
+COLLECTOR("hp3b78_ckan", "World — CKAN datastore tables of every portal already read (batch 78)", NULL, NULL, "grp_opendata")  /* 16542 src; open-data 16542 */
+COLLECTOR("hp3b80_ckan", "World — CKAN datastore tables of every portal already read (batch 80)", NULL, NULL, "grp_opendata")  /* 14382 src; open-data 14382 */
+COLLECTOR("hp3b83_ckan", "World — CKAN datastore tables of every portal already read (batch 83)", NULL, NULL, "grp_opendata")  /* 8305 src; open-data 8305 */
 COLLECTOR("hp3b74_socrata", "World — Socrata datasets of every portal not yet read (batch 74)", NULL, NULL, "grp_opendata")  /* 6683 src; open-data 6683 */
 COLLECTOR("hp3b71_socrata", "socrata (batch 71)", NULL, NULL, "grp_opendata")  /* 2745 src; open-data 2745 */
 COLLECTOR("hp3b67_socrata", "socrata (batch 67)", NULL, NULL, "grp_opendata")  /* 1383 src; open-data 1383 */
@@ -459,6 +459,7 @@ COLLECTOR("hp3b64_ckands", "ckands (batch 64)", NULL, NULL, "grp_opendata")  /* 
 COLLECTOR("hp3b66_ckands", "ckands (batch 66)", NULL, NULL, "grp_opendata")  /* 727 src; open-data 727 */
 COLLECTOR("hp3b65_ckands", "ckands (batch 65)", NULL, NULL, "grp_opendata")  /* 710 src; open-data 710 */
 COLLECTOR("hp3b64_ods", "ods (batch 64)", NULL, NULL, "grp_opendata")  /* 598 src; open-data 598 */
+COLLECTOR("hp3b89_ckan", "Japan — BODIK municipal CKAN datastore tables, one or more per publishing body (batch 89)", NULL, NULL, "grp_opendata")  /* 476 src; open-data 476 */
 COLLECTOR("europe_data", "European open data", "欧州オープンデータ", NULL, "grp_opendata")  /* 343 src; opendata 343 */
 COLLECTOR("fr_opendata", "France — open data", "フランス オープンデータ", NULL, "grp_opendata")  /* 287 src; opendata 261, government 11, registry 6 */
 COLLECTOR("hp3b74_socrata_population", "Socrata (b74): population & demographics datasets", "Socrata (b74): 人口・統計データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_opendata")  /* 260 src; open-data 260 */
