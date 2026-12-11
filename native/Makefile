@@ -115,7 +115,7 @@ OBJS     := $(patsubst %.c,$(OBJ)/%.o,$(SRCS)) \
             $(OBJ)/third_party/picohttpparser.o $(OBJ)/third_party/sqlite-vec.o
 
 .PHONY: all clean selftest unit authtest pagewalktest htmlparsetest tsan tsan-test tsan-sched asan asan-test \
-        collectors-def collectors-def-check also-listed also-listed-check batch-gates \
+        collectors-def collectors-def-check also-listed also-listed-check static-cadence batch-gates \
         lint-sources lint-baseline source-count tools-selftest test-coverage-list
 all: $(BIN)
 
@@ -213,12 +213,12 @@ audit-sources:
 hptest:
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o bin/hpengine_test tests/hpengine_test.c lib/hpengine.c lib/datetok.c \
-	  lib/csv.c lib/htmlparse.c lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c lib/joenv.c \
+	  lib/csv.c lib/htmlparse.c lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c lib/geompoint.c lib/joenv.c \
 	  collectors/pivot/table/hp_uk_deep.c collectors/pivot/table/hp3_netintel2.c \
 	  collectors/pivot/table/hp3_sigint.c collectors/pivot/table/hp2_eu_central.c \
 	  collectors/pivot/table/hp_exposure_geo.c collectors/pivot/table/hp3b19_cyber.c \
 	  collectors/pivot/table/hp3b19_finance.c \
-	  third_party/cJSON.c $(ICONV_LIB) -lz
+	  third_party/cJSON.c $(ICONV_LIB) -lz -lm
 	./bin/hpengine_test
 
 # Offline unit test for the RSS/Atom toolkit (lib/rss_atom.c), with its own
@@ -232,7 +232,7 @@ rsstest:
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o bin/rss_atom_test tests/rss_atom_test.c lib/rss_atom.c \
 	  lib/feedlib.c lib/csv.c lib/hpengine.c lib/datetok.c lib/htmlparse.c \
-	  lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c lib/joenv.c \
+	  lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c lib/geompoint.c lib/joenv.c \
 	  collectors/pivot/table/hp_uk_deep.c \
 	  third_party/cJSON.c $(LDLIBS) $(ICONV_LIB) -lz
 	./bin/rss_atom_test
@@ -256,8 +256,8 @@ htmlparsetest:
 .PHONY: pagewalktest
 pagewalktest:
 	@mkdir -p bin
-	$(CC) $(CFLAGS) -o bin/pagewalk_test tests/pagewalk_test.c lib/pagewalk.c lib/joenv.c \
-	  third_party/cJSON.c
+	$(CC) $(CFLAGS) -o bin/pagewalk_test tests/pagewalk_test.c lib/pagewalk.c lib/geompoint.c lib/joenv.c \
+	  third_party/cJSON.c -lm
 	./bin/pagewalk_test
 	python3 tests/paging_core_single.py
 
@@ -410,7 +410,7 @@ FUZZ_FLAGS := -O1 -g -fno-omit-frame-pointer -fsanitize=fuzzer,address,undefined
               $(PKG_CFLAGS) $(MECAB_CFLAGS) -Ithird_party -iquote . -iquote collectors/sources
 FUZZ_RSS_SRCS := lib/rss_atom.c lib/feedlib.c lib/csv.c lib/hpengine.c lib/datetok.c \
                  lib/htmlparse.c lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c \
-                 lib/pagewalk.c lib/joenv.c collectors/pivot/table/hp_uk_deep.c third_party/cJSON.c
+                 lib/pagewalk.c lib/geompoint.c lib/joenv.c collectors/pivot/table/hp_uk_deep.c third_party/cJSON.c
 .PHONY: fuzz-build fuzz-smoke
 fuzz-build:
 	@command -v $(FUZZ_CC) >/dev/null || { echo "fuzz: $(FUZZ_CC) not found (clang with -fsanitize=fuzzer required)"; exit 1; }
@@ -476,6 +476,15 @@ collectors-def: $(BIN)
 	JO_DB=.run/census.db ./$(BIN) --collector-census > $$f && \
 	python3 tools/gen_collectors_def.py $$f > core/collectors.def && \
 	echo "core/collectors.def regenerated from $$f -- run make again to compile it in"
+# The static-cadence table (core/static_cadence.h): which scheduled rows read
+# data that does not move in time, and so run monthly or weekly above the
+# system-wide cadence policy. Re-run after a batch lands, then `make` again.
+static-cadence: $(BIN)
+	@mkdir -p .run; d=$$(date +%F); \
+	JO_DB=.run/census.db ./$(BIN) --source-meta > .run/source-meta.tsv && \
+	python3 tools/static_cadence_sweep.py .run/source-meta.tsv \
+	  --tsv ../docs/static-cadence-$$d.tsv --def core/static_cadence.def && \
+	echo "core/static_cadence.def regenerated -- run make again to compile it in"
 collectors-def-check: $(BIN)
 	@mkdir -p .run && JO_DB=.run/census.db ./$(BIN) --collector-census > .run/census-check.tsv && \
 	python3 tools/gen_collectors_def.py .run/census-check.tsv > /dev/null && \
@@ -495,7 +504,8 @@ also-listed-check:
 # tests/unit/run.sh already; the rest had a self-test nothing ran, or none.
 TOOLS_SELFTEST := lint_clock ctable jo_http hpjson gen_hp_batch audit_idkeys \
                   diagnose_emit_keys audit_page_two audit_batch_reachable \
-                  probe_hp_batch measure_thresholds threshold_label
+                  probe_hp_batch measure_thresholds threshold_label wfs_sweep \
+                  static_cadence_sweep
 # Also (OPS-13): every tool byte-compiles warning-free, the fake-binary audit
 # tests run offline, and the test-coverage audit checks itself.
 tools-selftest:

@@ -3,6 +3,7 @@
 #include "joclock.h"
 #include "core/hostgate.h"      /* hostgate_url_check / acquire: the SSRF floor and pacing */
 #include "core/httpclient.h"    /* http_easy_harden, http_ua_override: the one transport policy */
+#include <stdint.h>
 #include <curl/curl.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -18,7 +19,10 @@
  * dropped WHOLE and counted — never delivered truncated, which would hand the
  * callback half a JSON document. */
 static size_t ws_max_msg(void) {
-  return (size_t)jo_env_ll_strict("JO_WS_MAX_MSG_BYTES", 16LL << 20, 1024, LLONG_MAX);
+  /* Unset means no bound (2026-12-06, "keep all data"): the window_ms every
+   * caller passes still ends the read. Set the variable to have one. */
+  long long v = jo_env_ll_strict("JO_WS_MAX_MSG_BYTES", 0, 1024, LLONG_MAX);
+  return v > 0 ? (size_t)v : SIZE_MAX;
 }
 
 size_t ws_message_ceiling(void) { return ws_max_msg(); }

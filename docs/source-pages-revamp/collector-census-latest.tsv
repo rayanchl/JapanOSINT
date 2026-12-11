@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 253231 sources)
+# collector census - ./bin/japanosint --collector-census (registry 254438 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	3	enrichment:3
@@ -415,21 +415,21 @@ hp3b63_euods_population	22	open-data:22
 hp3b63_euods_safety	5	open-data:5
 hp3b63_euods_telecom	7	open-data:7
 hp3b63_euods_transport	230	open-data:230
-hp3b64_ckands	757	open-data:757
+hp3b64_ckands	749	open-data:749
 hp3b64_ckands_budget	133	open-data:133
 hp3b64_ckands_culture	64	open-data:64
-hp3b64_ckands_economy	123	open-data:123
+hp3b64_ckands_economy	122	open-data:122
 hp3b64_ckands_education	67	open-data:67
-hp3b64_ckands_energy_utilities	54	open-data:54
+hp3b64_ckands_energy_utilities	53	open-data:53
 hp3b64_ckands_environment	228	open-data:228
 hp3b64_ckands_geo	49	open-data:49
 hp3b64_ckands_government	60	open-data:60
-hp3b64_ckands_health	149	open-data:149
+hp3b64_ckands_health	148	open-data:148
 hp3b64_ckands_housing_planning	66	open-data:66
 hp3b64_ckands_population	151	open-data:151
-hp3b64_ckands_safety	83	open-data:83
+hp3b64_ckands_safety	82	open-data:82
 hp3b64_ckands_telecom	8	open-data:8
-hp3b64_ckands_transport	176	open-data:176
+hp3b64_ckands_transport	175	open-data:175
 hp3b64_ods	598	open-data:598
 hp3b64_ods_budget	180	open-data:180
 hp3b64_ods_culture	144	open-data:144
@@ -445,12 +445,12 @@ hp3b64_ods_population	83	open-data:83
 hp3b64_ods_safety	26	open-data:26
 hp3b64_ods_telecom	6	open-data:6
 hp3b64_ods_transport	254	open-data:254
-hp3b65_ckands	711	open-data:711
+hp3b65_ckands	710	open-data:710
 hp3b65_ckands_budget	108	open-data:108
 hp3b65_ckands_culture	36	open-data:36
 hp3b65_ckands_economy	64	open-data:64
 hp3b65_ckands_education	37	open-data:37
-hp3b65_ckands_energy_utilities	52	open-data:52
+hp3b65_ckands_energy_utilities	51	open-data:51
 hp3b65_ckands_environment	215	open-data:215
 hp3b65_ckands_geo	76	open-data:76
 hp3b65_ckands_government	57	open-data:57
@@ -475,7 +475,7 @@ hp3b65_ods_population	72	open-data:72
 hp3b65_ods_safety	24	open-data:24
 hp3b65_ods_telecom	6	open-data:6
 hp3b65_ods_transport	233	open-data:233
-hp3b66_ckands	729	open-data:729
+hp3b66_ckands	727	open-data:727
 hp3b66_ckands_budget	110	open-data:110
 hp3b66_ckands_culture	39	open-data:39
 hp3b66_ckands_economy	85	open-data:85
@@ -484,9 +484,9 @@ hp3b66_ckands_energy_utilities	44	open-data:44
 hp3b66_ckands_environment	137	open-data:137
 hp3b66_ckands_geo	81	open-data:81
 hp3b66_ckands_government	32	open-data:32
-hp3b66_ckands_health	121	open-data:121
+hp3b66_ckands_health	120	open-data:120
 hp3b66_ckands_housing_planning	79	open-data:79
-hp3b66_ckands_population	153	open-data:153
+hp3b66_ckands_population	152	open-data:152
 hp3b66_ckands_safety	68	open-data:68
 hp3b66_ckands_transport	103	open-data:103
 hp3b66_ods	4	open-data:4
@@ -627,6 +627,17 @@ hp3b81_refforms	5	cyber:3;corporate:1;legal:1
 hp3b81_refwp	33	procurement:10;cyber:8;politics:6
 hp3b82_ckan	17124	open-data:17124
 hp3b83_ckan	8298	open-data:8298
+hp3b84_cmspd	208	health:208
+hp3b84_hcgov	20	health:20
+hp3b84_openpay	74	health:74
+hp3b85_hcgov	155	health:155
+hp3b85_medicaid	313	health:313
+hp3b86_wfsafrica	14	geospatial:5;health:3;transport:3
+hp3b86_wfsasiapac	20	geospatial:10;government:4;infrastructure:3
+hp3b86_wfseurope	242	geospatial:140;infrastructure:35;transport:28
+hp3b86_wfsintl	42	environment:13;geospatial:13;government:8
+hp3b86_wfslatam	98	geospatial:30;transport:20;government:17
+hp3b86_wfsnamerica	40	geospatial:11;education:8;government:7
 hp_americas_deep	20	government:14;economy:3;health:2
 hp_apac_deep	18	government:14;economy:3;legal:1
 hp_chain_finance	20	cyber:12;economy:8

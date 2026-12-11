@@ -98,13 +98,6 @@ VJSON(afr_ilgov_org_meteorological_service, "afr-ilgov-org-meteorological-servic
  * (409, or a 404 page on data.gov.il), and the total does not move. The
  * unsorted first page was already _id 1,2,3 on every one, so this is
  * STABILISING, not a recovery: 0 records were measured lost without it. */
-VJSON(afr_izmir_ds_afet_ve_acil_durum_toplanma_e62687, "afr-izmir-ds-afet-ve-acil-durum-toplanma-e62687", "Izmir Metropolitan Municipality open data — disaster assembly areas", "Izmir Metropolitan Municipality open data — disaster assembly areas",
-  "africa_hazard", "hazard",
-  "https://acikveri.bizizmir.com/api/3/action/datastore_search?resource_id=e626876b-f121-4101-90c2-b6db03b13d6b&limit=100&sort=_id%20asc",
-  "result.records",
-  "tr", "[\"tur\",\"opendata\",\"ckan\",\"izmir\"]", 21600,
-  "Izmir municipal open-data records for disaster assembly areas, published as CKAN JSON.");
-
 VJSON(afr_izmir_grp_afet_ve_acil_durum_yonetimi, "afr-izmir-grp-afet-ve-acil-durum-yonetimi", "Izmir Metropolitan Municipality open data — disaster and emergency management theme", "Izmir Metropolitan Municipality open data — disaster and emergency management theme",
   "africa_hazard", "hazard",
   "https://acikveri.bizizmir.com/api/3/action/package_search?fq=groups:afet-ve-acil-durum-yonetimi&rows=50&sort=id%20asc",

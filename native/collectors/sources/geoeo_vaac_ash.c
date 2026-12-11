@@ -299,6 +299,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   long long cutoff = (long long)time(NULL) - VAAC_MAX_AGE_DAYS * 86400LL;
   int n = 0, fetched = 0, listed = 0;
   const char *p = index;
+  /* Every fresh bulletin is read; VAAC_MAX_AGE_DAYS is what bounds the walk.
+   * It also stopped at 60 files until 2026-12-06, with nothing saying so. */
   while ((p = strstr(p, "href=\"")) != NULL) {
     p += 6;
     const char *q = strchr(p, '"');

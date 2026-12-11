@@ -43,13 +43,6 @@ VJSON(afr_izmir_ds_izmir_ili_arizali_kazali_ara_e48328, "afr-izmir-ds-izmir-ili-
   "tr", "[\"tur\",\"opendata\",\"ckan\",\"izmir\"]", 86400,
   "Izmir municipal open-data records for breakdown and accident vehicle records, published as CKAN JSON.");
 
-VJSON(afr_izmir_ds_taksi_durak_bilgileri_64a725, "afr-izmir-ds-taksi-durak-bilgileri-64a725", "Izmir Metropolitan Municipality open data — taxi rank locations", "Izmir Metropolitan Municipality open data — taxi rank locations",
-  "mena_gov", "transport",
-  "https://acikveri.bizizmir.com/api/3/action/datastore_search?resource_id=64a72577-5f4c-404c-8842-780d88f351df&limit=100&sort=_id%20asc",
-  "result.records",
-  "tr", "[\"tur\",\"opendata\",\"ckan\",\"izmir\"]", 21600,
-  "Izmir municipal open-data records for taxi rank locations, published as CKAN JSON.");
-
 VJSON(afr_izmir_grp_altyapi, "afr-izmir-grp-altyapi", "Izmir Metropolitan Municipality open data — infrastructure theme", "Izmir Metropolitan Municipality open data — infrastructure theme",
   "mena_gov", "environment",
   "https://acikveri.bizizmir.com/api/3/action/package_search?fq=groups:altyapi&rows=50&sort=id%20asc",

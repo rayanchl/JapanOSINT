@@ -686,7 +686,7 @@ static void anomaly_verdict_migrate(db_handle *db);       /* below db_open */
  * create indexes over columns migration 2 adds. ALTER TABLE ADD COLUMN calls
  * in OTHER modules (collector_ttl, entity_stats, tenantapi, station_merges,
  * vecindex) are likewise still ad hoc. */
-#define JO_SCHEMA_VERSION 2
+#define JO_SCHEMA_VERSION 3
 
 typedef struct {
   int version;
@@ -797,8 +797,15 @@ static void mig_boot_columns(db_handle *db) {
   ensure_column(db, "intel_items", "last_seen_at", "TEXT");
 }
 
+/* 3: consecutive complete reads that changed nothing (core/scheduler.c,
+ * sched_stable_apply): what stretches a static row's cadence. NULL = 0. */
+static void mig_stable_runs(db_handle *db) {
+  ensure_column(db, "source_sched_state", "stable_runs", "INTEGER");
+}
+
 static const db_migration DB_MIGRATIONS[] = {
   { 2, "boot-columns",             0, mig_boot_columns },
+  { 3, "stable-runs",              0, mig_stable_runs },
 };
 
 /* Run the migrations above `from`. 0 = every one applied and stamped. */

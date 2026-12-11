@@ -172,6 +172,18 @@ static int run_overpass(const source_ctx *ctx, intel_sink *sink) {
   cJSON *root = cJSON_Parse(body);
   free(body);
   if (!root) return -1;
+  /* Overpass answers a timed-out query with HTTP 200, no elements and the
+   * cause in `remark` (lib/jocore.h): a failed fetch, not "nothing matched". */
+  const char *rm = jo_overpass_runtime_error(root);
+  cJSON *els0 = cJSON_GetObjectItem(root, "elements");
+  /* One endpoint, no other mirror to ask: elements handed over beside the
+   * remark are kept. */
+  if (rm && !(cJSON_IsArray(els0) && cJSON_GetArraySize(els0) > 0)) {
+    fprintf(stderr, "[overpass_global] HTTP 200 carrying \"%.200s\" — a failed "
+                    "query, not an empty result\n", rm);
+    cJSON_Delete(root);
+    return -1;
+  }
 
   int emitted = 0;
   cJSON *els = cJSON_GetObjectItem(root, "elements");
