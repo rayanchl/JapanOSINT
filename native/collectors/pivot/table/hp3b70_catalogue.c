@@ -79,6 +79,10 @@ static const hp_source HP3B70_CATALOGUE[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openiban.com/validate/{qn}?getBIC=true&validateBankCode=true",
     .array_path = ".",
+    /* 2026-12-11 (pivot_sweep.py template): any string that is not an IBAN
+     * answers {"valid":false,"messages":["Cannot parse as IBAN: …"]} — the
+     * validator's honest "no", which the judge read as data. */
+    .outcome_when = "valid=false:empty",
     .id_keys = "iban",
     .title_keys = "bankData.name,iban",
     .description = "OSINTsaas catalogue row 900. Whether an IBAN is well formed and, "
@@ -195,6 +199,13 @@ static const hp_source HP3B70_CATALOGUE[] = {
     .mode = HP_CSV, .want = HP_IP, .free_tier = 1,
     .url = "https://api.hackertarget.com/reverseiplookup/?q={q}",
     .csv_no_header = 1,
+    /* 2026-12-11 (pivot_sweep.py template): 192.0.2.77 and 198.51.100.211
+     * both answer the one line "error check your search parameter", which
+     * the judge read as a hostname — data. Its daily quota answers the one
+     * line "API count exceeded - Increase Quota with Membership" (the
+     * batch-70 resweep of the same day recorded it for 8.8.8.8, judged data). */
+    .outcome_when = "col0=error check your search parameter:not_obtained,"
+                    "col0=API count exceeded - Increase Quota with Membership:not_obtained",
     .id_keys = "col0",
     .title_keys = "col0",
     .description = "OSINTsaas catalogue row 592. The hostnames HackerTarget has "

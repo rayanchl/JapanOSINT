@@ -7526,6 +7526,34 @@ int main(void) {
   g_ncap = 0; rc = run_source("T_ERRARR", "acme");
   ok(rc == 0 && cap_count("t-errarr", NULL) == 2 && cap_count("collector-fetch-failure", NULL) == 0, "80b: records beside a partial-errors list are kept");
 
+  /* 69. TELEGRAM_CHANNEL_PREVIEW (2026-12-11): a name that is not a public
+   * channel lands on t.me's "Contact @x" page. Its anchors, as served on
+   * 2026-12-09 for qzx7vkw2pmj9tfr4lhyd (scratch recording), were stored as a
+   * 2-record answer for ANY word: a telegram.org Download link carrying a
+   * per-request token and `tg://resolve`. The row keeps links into t.me only.
+   * The control: a channel page's own link and a post link are kept, its
+   * telegram.org chrome is not. */
+  fx_reset();
+  fx_add("t.me/s/qzx7vkw2pmj9tfr4lhyd", 200,
+    "<html><head><title>Telegram: Contact @qzx7vkw2pmj9tfr4lhyd</title></head><body>"
+    "<a class=\"tgme_head_brand\" href=\"//telegram.org/\">Telegram</a>"
+    "<a class=\"tgme_head_dl_button\" href=\"//telegram.org/dl?tme=f336824752a1b3bcfc_14241881667215372802\">Download</a>"
+    "<a class=\"tgme_action_button_new\" href=\"tg://resolve?domain=qzx7vkw2pmj9tfr4lhyd\">Send Message</a>"
+    "<a href=\"tg://resolve?domain=qzx7vkw2pmj9tfr4lhyd\">@qzx7vkw2pmj9tfr4lhyd</a>"
+    "</body></html>");
+  rc = run_source("TELEGRAM_CHANNEL_PREVIEW", "qzx7vkw2pmj9tfr4lhyd");
+  ok(rc == 0 && g_ncap == 0,
+     "69: Telegram's Contact page for a non-channel stores nothing (was Download + @name)");
+  fx_reset();
+  fx_add("t.me/s/durov", 200,
+    "<html><body><a href=\"//telegram.org/faq\">About</a>"
+    "<a href=\"//telegram.org/dl?tme=760312e8d5667d9c07_1\">Download Telegram</a>"
+    "<a href=\"https://t.me/durov\">@durov</a>"
+    "<a class=\"tgme_widget_message_date\" href=\"https://t.me/durov/563\">VIEW IN TELEGRAM</a>"
+    "</body></html>");
+  rc = run_source("TELEGRAM_CHANNEL_PREVIEW", "durov");
+  ok(rc == 0 && g_ncap == 2, "69b: a channel keeps its own link and its post, not telegram.org's chrome");
+
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;
 }

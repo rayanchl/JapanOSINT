@@ -12,6 +12,7 @@
 #include "maint_detect.h"   /* anomaly_detect */
 #include "relevance.h"      /* run-time rule-4d check on a pivot's answer */
 #include "result_judge.h"   /* data / empty / not_obtained */
+#include "answer_template.h" /* answers a source gives for any entity */
 #include "service_vec.h"    /* the resolver's embedding fallback asks the router */
 #include "qembed.h"
 #include "keysapi.h"        /* a workspace's own key for its pivots */
@@ -854,7 +855,8 @@ static int refused_by_status(int hosts, int hosts_ok, long status) {
          status == 429 || status >= 500;
 }
 
-static const char *dispatch_verdict(int rc, int n_emit, const char *notice_status,
+static const char *dispatch_verdict(const char *service, int rc, int n_emit,
+                                    const char *notice_status,
                                     const rj_tally *tally, int refused,
                                     int *success, int *confidence,
                                     rj_outcome *outcome, const char **why) {
@@ -871,6 +873,18 @@ static const char *dispatch_verdict(int rc, int n_emit, const char *notice_statu
       !strcmp(*why, "no_records")) {
     *outcome = RJ_NOT_OBTAINED;
     *why = "refused";
+  }
+  /* The answer this source gives for ANY entity (2026-12-11): records whose
+   * shape — their text with the entity blanked, links dropped — is exactly
+   * the one measured for two impossible entities (core/answer_template.h).
+   * Only the exact measured answer is demoted. */
+  if (*outcome == RJ_DATA && tally && rc >= 0) {
+    char hex[17];
+    rj_tally_shape_hex(tally, hex);
+    if (hex[0] && answer_template_known(service, tally->shape_n, hex)) {
+      *outcome = RJ_NOT_OBTAINED;
+      *why = "template";
+    }
   }
   *success    = (rc >= 0 && n_emit > 0 && *outcome == RJ_DATA) ? 1 : 0;
   *confidence = *success ? 70 : 0;             /* JS default */
@@ -931,7 +945,9 @@ cJSON *osint_rejudge(const cJSON *rec) {
   int success = 0, confidence = 0;
   rj_outcome oc = RJ_DATA;
   const char *owhy = NULL;
-  const char *err = dispatch_verdict(rc, ds.n_emit, ds.notice_status, &ds.tally,
+  const cJSON *jid = cJSON_GetObjectItem(rec, "id");
+  const char *err = dispatch_verdict(cJSON_IsString(jid) ? jid->valuestring : NULL,
+                                     rc, ds.n_emit, ds.notice_status, &ds.tally,
                                      refused, &success, &confidence, &oc, &owhy);
   const char *why = NULL;
   const char *status = sched_run_status(rc, ds.n_emit, hosts, hosts_ok, &why);
@@ -945,6 +961,10 @@ cJSON *osint_rejudge(const cJSON *rec) {
   cJSON_AddStringToObject(o, "outcome", rj_outcome_name(oc));
   if (owhy) cJSON_AddStringToObject(o, "outcome_why", owhy);
   else cJSON_AddNullToObject(o, "outcome_why");
+  { char hex[17];
+    rj_tally_shape_hex(&ds.tally, hex);
+    if (hex[0]) cJSON_AddStringToObject(o, "shape", hex);
+    else cJSON_AddNullToObject(o, "shape"); }
   cJSON_AddStringToObject(o, "status", status);
   if (why) cJSON_AddStringToObject(o, "why", why);
   else cJSON_AddNullToObject(o, "why");
@@ -1281,10 +1301,11 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   const char *owhy = NULL;
   int refused = refused_by_status(hosts, hosts_ok,
                                   hosts > 0 ? http_client_host_status(http, 0) : 0);
-  const char *verdict_err = dispatch_verdict(rc, ds.n_emit, ds.notice_status,
+  const char *verdict_err = dispatch_verdict(def->id, rc, ds.n_emit, ds.notice_status,
                                              &ds.tally, refused, &out->success,
                                              &out->confidence, &oc, &owhy);
   out->outcome = rj_outcome_name(oc);
+  rj_tally_shape_hex(&ds.tally, out->shape);
   snprintf(out->outcome_why, sizeof out->outcome_why, "%s", owhy ? owhy : "");
   /* The host the answer came from: the first that answered 2xx/3xx, else the
    * first contacted. With several hosts this names one of them; `sources`

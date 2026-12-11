@@ -217,7 +217,7 @@ hptest:
 	  collectors/pivot/table/hp_uk_deep.c collectors/pivot/table/hp3_netintel2.c \
 	  collectors/pivot/table/hp3_sigint.c collectors/pivot/table/hp2_eu_central.c \
 	  collectors/pivot/table/hp_exposure_geo.c collectors/pivot/table/hp3b19_cyber.c \
-	  collectors/pivot/table/hp3b19_finance.c \
+	  collectors/pivot/table/hp3b19_finance.c collectors/pivot/table/hp_people_ident.c \
 	  third_party/cJSON.c $(ICONV_LIB) -lz -lm
 	./bin/hpengine_test
 
