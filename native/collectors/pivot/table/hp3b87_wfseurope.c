@@ -6514,35 +6514,6 @@ static const hp_source HP3B87_WFSEUROPE[] = {
       "CULTURE_D1, CULTURE_D2), geometry MultiPolygon. Enumerated from "
       "the server's own GetCapabilities." },
 
-  { .id = "JO87_WFS_80A5829045", .name = "GéoBretagne — Installations radioélectriques : antennes "
-      "[anfr:cartoradio_antennes]",
-    .name_ja = "GéoBretagne — Installations radioélectriques : antennes [anfr:cartoradio_antennes]",
-    .category = "geospatial", .portal = "https://geobretagne.fr",
-    .record_type = "gis-feature",
-    .tags = "\"wfs\",\"gis\",\"fr\",\"geospatial\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geobretagne.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=anfr%3Acartoradio_antennes&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
-    .array_path = "features",
-    .id_keys = "id",
-    .interval = 604800,
-    .lat_key = "geometry.coordinates.1",
-    .lon_key = "geometry.coordinates.0",
-    .page_max = 138,
-    .page_param = "startIndex",
-    .page_size = 1000,
-    .page_zero_based = 1,
-    .timeout_ms = 180000,
-    .title_keys = "id",
-    .description = "WFS 2.0 feature type 'anfr:cartoradio_antennes' ('Installations "
-      "radioélectriques : antennes') served by GéoBretagne "
-      "(geobretagne.fr). GetFeature as GeoJSON in EPSG:4326, 1000 "
-      "features a page by startIndex. The server declared 110,728 "
-      "features on 2026-12-11, 10 properties (exploitant, "
-      "numero_support, numero_cartoradio, type_antenne, "
-      "dimension_antenne, directivite, azimut, hauteur_sol, ...), "
-      "geometry Point. Enumerated from the server's own "
-      "GetCapabilities." },
-
   { .id = "JO87_WFS_19098366AF", .name = "GéoBretagne — Espaces indispensables au Campagnol amphibie en "
       "Bretagne [gmb:espaces_indispensables_campagnolamphibie_bzh44]",
     .name_ja = "GéoBretagne — Espaces indispensables au Campagnol amphibie en Bretagne [gmb:espaces_indispensables_campagnolamphibie_bzh44]",

@@ -1413,3 +1413,4 @@ https://geonode.igad.int/geoserver/ows			NO_CAPABILITIES	-1 URLError: <urlopen e
 https://nationalgeoportal.gov.np/geoserver/ows			NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
 https://sigmine.dnpm.gov.br/geoserver/ows			NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
 https://www.geosur.info/geoserver/ows			NO_CAPABILITIES	522 <none>
+https://geobretagne.fr/geoserver/ows	anfr:cartoradio_antennes	Installations radioélectriques : antennes	ENGINE_COLLISION	2026-12-11 engine, three-page brake: 3,000 emitted, 2,982 stored; the type pages by offset in natural order (no sortBy), so 17 records moved across page seams: drift, not a key
