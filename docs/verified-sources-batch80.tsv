@@ -553,7 +553,6 @@ JO80_CKAN_09C4838F6F	https://catalog.data.metro.tokyo.lg.jp	307c59d3-0f1e-488d-b
 JO80_CKAN_09C4D07EF8	https://data.qld.gov.au	5ed4ef62-d2f8-4664-8e16-9803ccbf59d4	1796	Given names	OK	1796	1796
 JO80_CKAN_09C528B032	https://www.datosabiertos.gob.pa	033fcca4-0273-4097-acb9-42faa3367bab	46	CAJA DE SEGURO SOCIAL	OK	46	46
 JO80_CKAN_09C5DDA33C	https://data.qld.gov.au	4be391aa-0f45-4b9a-a98f-c8f46ec079a4	18	Title	OK	18	18
-JO80_CKAN_09CBDBEE6F	https://data.qld.gov.au	23d11f46-c3f9-471b-9996-21b1a7163d2c	1		OK	1	1
 JO80_CKAN_09D1B5E698	https://catalogodatos.gub.uy	ec401b7f-bd99-43c7-aed8-e88fc3775923	7148		OK	3000	3001
 JO80_CKAN_09D24FDD27	https://catalog.data.metro.tokyo.lg.jp	e3ed36f8-df63-44f3-8e9b-30ac3c417599	37	産業	OK	37	37
 JO80_CKAN_09E043A808	https://data.qld.gov.au	d70fe00f-a803-4609-a79f-71a3185ad3f0	200		OK	200	200
@@ -1017,7 +1016,6 @@ JO80_CKAN_1258779A9C	https://data.qld.gov.au	31451489-76b1-42af-8743-3576dcc19e7
 JO80_CKAN_1266C8E6E1	https://data.qld.gov.au	acb1adf9-f09d-4505-8564-4ddb834981c5	4500		OK	3000	3001
 JO80_CKAN_12683116D6	https://catalog.data.metro.tokyo.lg.jp	a460a7d8-d48b-4b06-a02f-032c70dfb98d	37	産業	OK	37	37
 JO80_CKAN_126F453204	https://data.qld.gov.au	9c9e50c9-a47c-43e8-bb61-d3390e4b76c4	3	Recipient name	OK	3	3
-JO80_CKAN_12756239E1	https://data.qld.gov.au	31c92bec-3ea1-4496-8dad-683d1d59e64a	1		OK	1	1
 JO80_CKAN_127B89AAB5	https://data.qld.gov.au	731bfa28-9c04-4acb-9b28-9900e90f4232	24	Agency	OK	24	24
 JO80_CKAN_127DE43ADF	https://catalog.data.metro.tokyo.lg.jp	d3b955a5-9411-497a-99c3-715dd9ef07e7	31	施設の名称	OK	31	31
 JO80_CKAN_128714DEF2	https://data.qld.gov.au	0e207016-129f-4622-aee8-e3231f4e10fc	5	Name of provider	OK	5	5
@@ -1043,7 +1041,6 @@ JO80_CKAN_12E60EF09C	https://data.qld.gov.au	37041bf3-b40d-40cb-9bce-899af67372a
 JO80_CKAN_12E679BC45	https://www.datosabiertos.gob.pa	6a70c1e4-4961-45f5-aa35-bbdcaec43596	21		OK	21	21
 JO80_CKAN_12E730D158	https://catalog.data.metro.tokyo.lg.jp	50c77d42-f792-4a7d-bb33-661148b8f544	81	地域	OK	81	81
 JO80_CKAN_12EFD3508A	https://data.qld.gov.au	e4fc22e4-c07d-43ff-b6e6-b46f96ebc4bd	302	Org Name	OK	302	302
-JO80_CKAN_12F12A0D07	https://www.datosabiertos.gob.pa	a7d4d514-90fe-42e8-8edd-1db3cf47c289	46	None	OK	46	46
 JO80_CKAN_12FB875AD6	https://catalog.data.metro.tokyo.lg.jp	00b635da-2c00-411e-92d7-5e02f25d333c	9	年度末	OK	9	9
 JO80_CKAN_1303E2146C	https://data.qld.gov.au	e0c4b4c1-5f6a-4757-b1f7-5056d1a4135f	8784		OK	3000	3001
 JO80_CKAN_1304DD2B3C	https://catalog.data.metro.tokyo.lg.jp	84a2a81c-bdc2-4ab9-ac5e-06684651acea	25	スペース名称	OK	25	25
@@ -1352,7 +1349,6 @@ JO80_CKAN_1872DAB567	https://catalog.data.metro.tokyo.lg.jp	7c1d6aef-c12c-484f-8
 JO80_CKAN_1874D29855	https://data.qld.gov.au	9559857b-fbac-41e2-b0e2-1633531ef2e1	1010		OK	1010	1010
 JO80_CKAN_187C4ACE64	https://www.datosabiertos.gob.pa	03a2f20e-4f1c-4228-97ab-a93d9cb65e22	609	DESCRIPCIN	OK	609	609
 JO80_CKAN_187FBFC0AA	https://data.qld.gov.au	f42838b7-9ab4-4e66-be1d-8153fc1efcc8	52560		OK	3000	3001
-JO80_CKAN_1888DF5253	https://data.qld.gov.au	b71bad1e-8fdb-414e-b49c-00ae35f40f41	10		OK	10	10
 JO80_CKAN_1890D8B30A	https://catalog.data.metro.tokyo.lg.jp	257851a0-3d98-4195-8aba-60a803a1545e	11	規模	OK	11	11
 JO80_CKAN_1892CAF33A	https://catalog.data.metro.tokyo.lg.jp	fcde1ae0-50ce-4bc7-8611-124bac2f7bb7	6	内容	OK	6	6
 JO80_CKAN_1896815B39	https://data.qld.gov.au	618d4d1e-fa39-4e04-929a-94ca6e107973	17520		OK	3000	3001
@@ -1418,7 +1414,6 @@ JO80_CKAN_199AF3DB02	https://catalogodatos.gub.uy	9ecc695d-70e1-40ce-9f72-3fd78e
 JO80_CKAN_19A31E02C3	https://data.qld.gov.au	1af8bfdf-d2ba-4e31-beb8-f123135e6528	396		OK	396	396
 JO80_CKAN_19A8A210C7	https://catalog.data.metro.tokyo.lg.jp	d2678be1-b8ad-4b05-a63b-f21e351c3f47	5	区分	OK	5	5
 JO80_CKAN_19AA62395F	https://catalogodatos.gub.uy	fb412f58-f702-47a9-8542-83213e028628	223	Nombre_del_curso	OK	223	223
-JO80_CKAN_19B12E33AF	https://data.qld.gov.au	9f729d73-d92d-403b-9f09-92c709e1967b	1		OK	1	1
 JO80_CKAN_19BB361A90	https://catalog.data.metro.tokyo.lg.jp	fd32569b-2272-46f1-8457-3ccec00934c0	22	区分	OK	22	22
 JO80_CKAN_19C1CC58D2	https://catalog.data.metro.tokyo.lg.jp	8fffb23f-7b09-4ca9-8aca-6ccfbfd9c2eb	24		OK	24	24
 JO80_CKAN_19CC36E319	https://data.qld.gov.au	e8d7b7fa-5ae5-408a-b120-a09d4356df8b	3785		OK	3000	3001
@@ -1552,6 +1547,7 @@ JO80_CKAN_1C13ECBDA8	https://data.qld.gov.au	12cb37ab-de02-42f6-afd9-e60aa324fb4
 JO80_CKAN_1C13EE780D	https://catalog.data.metro.tokyo.lg.jp	26345f58-2f68-4b9d-9f7c-02e9c892d824	20	産業	OK	20	20
 JO80_CKAN_1C1DF19E0A	https://data.qld.gov.au	9a3c114d-3653-4972-8155-2fe33a0c7199	52560		OK	3000	3001
 JO80_CKAN_1C28670F9B	https://catalogodatos.gub.uy	8880b448-5b47-442b-9007-b95c0d8c5086	55	Codigos	OK	55	55
+JO80_CKAN_1C2C0A30C8	https://data.qld.gov.au	75cd8587-bc5c-4f5a-bf7a-8c34429ab6fb	10		OK	10	10
 JO80_CKAN_1C2C6A3B72	https://catalog.data.metro.tokyo.lg.jp	5908e5be-52d6-4be1-88a1-03cb932d68ee	6	区 分	OK	6	6
 JO80_CKAN_1C2CF235F4	https://www.datosabiertos.gob.pa	72361106-b4c4-437d-8cad-3c2fbb8ff169	25		OK	25	25
 JO80_CKAN_1C2D94AC53	https://data.qld.gov.au	49191ce1-606c-4e7b-b940-63709a96dfd6	12		OK	12	12
@@ -1578,7 +1574,6 @@ JO80_CKAN_1C8E8C59EB	https://catalog.data.metro.tokyo.lg.jp	028fae72-c3e1-4b1d-b
 JO80_CKAN_1C992EED4C	https://catalog.data.metro.tokyo.lg.jp	7c729bfc-a84d-4177-bbbb-ff4a7f5b8970	5679	07ׁX	OK	3000	3001
 JO80_CKAN_1C99477B5D	https://catalog.data.metro.tokyo.lg.jp	6b83483a-9fe4-4483-b4e0-c45d2d39271b	78	国名	OK	78	78
 JO80_CKAN_1CA0AEECE1	https://catalog.data.metro.tokyo.lg.jp	df29fcc0-4833-4d7c-ac46-c4824b671e25	2		OK	2	2
-JO80_CKAN_1CA103616F	https://data.qld.gov.au	8368be02-e5d1-4160-a213-12e2b84fc111	1		OK	1	1
 JO80_CKAN_1CAA02B09F	https://catalogodatos.gub.uy	aa537ef0-cfe9-47aa-9052-507e5b690b01	6	Nivel educativo	OK	6	6
 JO80_CKAN_1CB0B667DD	https://catalog.data.metro.tokyo.lg.jp	6cca4122-e929-4b5e-bcd4-77ff0527a070	67	年月	OK	67	67
 JO80_CKAN_1CB4F3DD00	https://catalog.data.metro.tokyo.lg.jp	ccc36ae4-7ade-476a-9a21-f8a8b34958ee	44	年平均・月・前年同月比	OK	44	44
@@ -1604,7 +1599,6 @@ JO80_CKAN_1D1E3E316A	https://data.qld.gov.au	86ba592b-6983-4233-aec1-c40c1637ead
 JO80_CKAN_1D2730C261	https://www.datosabiertos.gob.pa	10338674-5f24-4041-a3a0-20d13d81bd89	161	Raz¢n Social	OK	161	161
 JO80_CKAN_1D2F8E334A	https://data.qld.gov.au	544acbfb-79e4-4724-ba22-b82a5789fcfa	17	Contract description/name	OK	17	17
 JO80_CKAN_1D33AC734F	https://data.qld.gov.au	ce36556b-7831-4d5d-9925-8a331cc0df9f	4		OK	4	4
-JO80_CKAN_1D35FD0A09	https://data.qld.gov.au	0b9ae1ae-0dae-4619-9dfb-b8cf4e7e20aa	5	Consultancy category	OK	5	5
 JO80_CKAN_1D38D94C26	https://catalog.data.metro.tokyo.lg.jp	0c81921c-5ed7-4c0e-b771-e3851a79dac8	9	事業名３	OK	9	9
 JO80_CKAN_1D424D4DCA	https://data.qld.gov.au	5aeed617-9c4d-418b-b478-436b10212ea4	5	Consultancy category	OK	5	5
 JO80_CKAN_1D45A29A83	https://data.qld.gov.au	c1710324-97a5-49d6-89f1-3f3fa3b7dd86	3	Data required from agencies	OK	3	3
@@ -2173,7 +2167,6 @@ JO80_CKAN_26766374E8	https://data.qld.gov.au	6508842c-ba19-403b-92ce-e457612ace5
 JO80_CKAN_267945932B	https://catalog.data.metro.tokyo.lg.jp	751709bf-bb6f-41d0-84d4-0ee5afbc0d0c	33		OK	33	33
 JO80_CKAN_26841386A4	https://data.qld.gov.au	b945508c-7669-4efa-b035-445763c5d8ef	1		OK	1	1
 JO80_CKAN_2687120502	https://data.qld.gov.au	e0c4aa24-3748-4c92-8cbe-19ad7dd55032	33	Month-Year	OK	33	33
-JO80_CKAN_26920734D3	https://data.qld.gov.au	e96d4ed4-8b49-41b3-82c0-d0d90187b70b	3	Name of officer/member	OK	3	3
 JO80_CKAN_269815D5DE	https://catalog.data.metro.tokyo.lg.jp	488aa1df-bd0d-4a39-ab65-97caba691941	68	年月	OK	68	68
 JO80_CKAN_2698D5FAFA	https://data.qld.gov.au	45d77b7d-7a79-497d-8312-df6caf29ba24	6274	SUPPLIER NAME	OK	3000	3001
 JO80_CKAN_269B05DAC8	https://data.qld.gov.au	98a1e0e8-f8e3-4728-b052-2c5df67a835e	92	Selected congenital anomalies(a) (ICD code)(b)	OK	92	92
@@ -2199,6 +2192,7 @@ JO80_CKAN_26E71D8C6F	https://catalog.data.metro.tokyo.lg.jp	66fc8499-fd26-4337-8
 JO80_CKAN_26F08A8603	https://www.datosabiertos.gob.pa	6b1675e4-b7ed-4202-bb71-329fa1c41ecb	3		OK	3	3
 JO80_CKAN_26F8A12CE5	https://data.qld.gov.au	f7d89954-d619-437c-bc22-119a150a402f	12		OK	12	12
 JO80_CKAN_26FAC34DC0	https://www.datosabiertos.gob.pa	86edf812-5ea0-49f9-97fa-a2dabe1653e5	8	Nombre	OK	8	8
+JO80_CKAN_26FD1F65AE	https://data.qld.gov.au	7bd0e565-b541-4ad9-b761-43095d999251	1		OK	1	1
 JO80_CKAN_27024101A0	https://data.qld.gov.au	010a5a60-13fa-4216-bb07-757746086d87	12	Categories	OK	12	12
 JO80_CKAN_27035D26F3	https://catalog.data.metro.tokyo.lg.jp	b17d13a2-1f17-49a9-b075-b2f3c6f1c93a	81	地域	OK	81	81
 JO80_CKAN_2705166EDF	https://data.qld.gov.au	0eb12a06-3ab8-43d9-b452-647aaba90a91	12	Date	OK	12	12
@@ -2380,6 +2374,7 @@ JO80_CKAN_29E5AB9880	https://data.qld.gov.au	96632af5-52cc-46a5-b6f9-49f9b5e5342
 JO80_CKAN_29EE7D6B69	https://data.qld.gov.au	6404ad69-6200-45de-9539-3ef3a80f817d	1	Project Organisation Funded	OK	1	1
 JO80_CKAN_29F3B2F1E2	https://data.qld.gov.au	61469185-d294-40b6-aff2-1b15a91b7be9	37755	Title	OK	3000	3001
 JO80_CKAN_29FC0C8EDE	https://data.qld.gov.au	9cf3ce76-e384-4bc2-b45a-b9a0502c5fca	12		OK	12	12
+JO80_CKAN_29FD0FBAC6	https://data.qld.gov.au	9097c4f3-f01c-46d0-87f6-c6dfd8028528	1		OK	1	1
 JO80_CKAN_2A01A2F2A5	https://data.qld.gov.au	a59ae8c3-7a09-47b3-9426-797bd07f7bde	143	Supplier address	OK	143	143
 JO80_CKAN_2A0482BFBB	https://catalog.data.metro.tokyo.lg.jp	dccb7149-215a-42af-85a1-7601e205aa2f	37	産業	OK	37	37
 JO80_CKAN_2A04E97F09	https://catalog.data.metro.tokyo.lg.jp	8b79230b-9b21-4967-8f64-fc19b8d56b9b	3	内容	OK	3	3
@@ -3389,7 +3384,6 @@ JO80_CKAN_3C363CCD02	https://data.qld.gov.au	4738da1a-68bb-4b02-9da6-2fa836a3873
 JO80_CKAN_3C3784D23E	https://catalog.data.metro.tokyo.lg.jp	4b14150d-703a-46f9-8786-c81817df098f	10	内容	OK	10	10
 JO80_CKAN_3C3BECF352	https://www.datosabiertos.gob.pa	f6958fe5-e434-4998-a523-47766c37c4f7	23262		OK	3000	3001
 JO80_CKAN_3C46274863	https://catalog.data.metro.tokyo.lg.jp	41454d5e-76f5-46ef-ab2a-f1afd50e46e2	939		OK	939	939
-JO80_CKAN_3C4A3B07BF	https://data.qld.gov.au	b4db9f79-91aa-47bc-811f-8c7a726162b5	6	Consultancy category	OK	6	6
 JO80_CKAN_3C51A2151B	https://data.qld.gov.au	b8797224-f989-44e3-acfa-8daf75dd0be5	52723		OK	3000	3001
 JO80_CKAN_3C51E1EC27	https://catalog.data.metro.tokyo.lg.jp	7b51dab8-0da0-417c-8506-90188bd457d3	24	年次・月次	OK	24	24
 JO80_CKAN_3C53DE317C	https://data.qld.gov.au	47128e78-d11b-4acd-9298-d0dd78941648	12523	Contract Description/Name	OK	3000	3001
@@ -3618,7 +3612,6 @@ JO80_CKAN_3FFCEDC6FD	https://data.qld.gov.au	688c3075-36dc-414c-bfc2-96b972505ee
 JO80_CKAN_3FFE27C3C1	https://data.qld.gov.au	f4e54638-eb1f-4159-a7f6-c0db240aa5a7	1423		OK	1423	1423
 JO80_CKAN_4001688B5E	https://www.datosabiertos.gob.pa	5163cf7d-45bc-4dfb-a1d7-3682287df6e0	2221	nombre	OK	2221	2222
 JO80_CKAN_4014765649	https://data.qld.gov.au	324570ff-5c39-44f9-a415-910598e4b13f	84	Contract description/name	OK	84	84
-JO80_CKAN_40162FAF3A	https://data.qld.gov.au	8967eaa5-d709-4817-aece-d7fe7c173289	6	Consultancy category	OK	6	6
 JO80_CKAN_401FC4C456	https://catalog.data.metro.tokyo.lg.jp	dce2373e-d98a-4708-9da7-7e251c2f3560	67	年	OK	67	67
 JO80_CKAN_402009509C	https://data.qld.gov.au	ecd115d0-ae69-4ccf-8a24-50cd85b79f82	4	Contract description/name	OK	4	4
 JO80_CKAN_40265E0B02	https://data.qld.gov.au	c16a15c4-c980-4126-8a3b-b444743eaeae	613	Location description	OK	613	613
@@ -3667,6 +3660,7 @@ JO80_CKAN_40BB0A402A	https://catalogodatos.gub.uy	452e0c3b-fefc-40a8-85d8-df3ffe
 JO80_CKAN_40BF0D2067	https://catalogodatos.gub.uy	a5a8383e-6c54-4ad9-b1bd-9abad8a94009	4	Asistencia	OK	4	4
 JO80_CKAN_40C0E83394	https://catalog.data.metro.tokyo.lg.jp	11689797-b437-4369-ad22-9effb53a5b20	178	品目名称Item_Name	OK	178	178
 JO80_CKAN_40C33894DA	https://data.qld.gov.au	7e52a663-907e-4f4c-9684-10ae09b2f0b5	8	Name of officer/member	OK	8	8
+JO80_CKAN_40C6808AC6	https://data.qld.gov.au	f70f4a88-8528-45d6-bbd3-4153c7788664	1		OK	1	1
 JO80_CKAN_40C82BADCF	https://data.qld.gov.au	e4454dbc-1a61-45ba-92ab-f477be23ff1c	82370		OK	3000	3001
 JO80_CKAN_40CB705EEE	https://catalogodatos.gub.uy	df37cf9e-c446-4df3-8e54-8246f40884a1	12	Tramo de edad	OK	12	12
 JO80_CKAN_40CC693426	https://data.qld.gov.au	4c86b8e5-46af-4bd4-bf03-39a95fcf01e9	2	Name of recipient	OK	2	2
@@ -3867,7 +3861,6 @@ JO80_CKAN_444B1F0836	https://data.qld.gov.au	3da59fc4-50ec-47b6-822a-87630c3b876
 JO80_CKAN_444D7F3727	https://data.qld.gov.au	8b3fa818-6eb3-452a-876d-a8c5222a9890	150		OK	150	150
 JO80_CKAN_44500009A8	https://data.qld.gov.au	0e14f88c-7784-4296-b368-b072b3290c09	5	Name Recipient	OK	5	5
 JO80_CKAN_4453043A96	https://data.qld.gov.au	79a42933-b831-439c-9f09-87fe8b3e6647	940		OK	940	940
-JO80_CKAN_4454D6C515	https://www.datosabiertos.gob.pa	22de5de9-5b81-4b66-b6e3-1feec7b4d294	288	Cuotas de Participaci¢n	OK	288	288
 JO80_CKAN_44586B925C	https://catalog.data.metro.tokyo.lg.jp	fbee9d11-b5d5-489a-bfb8-15812143c377	35	産業	OK	35	35
 JO80_CKAN_445B5BBE86	https://catalogodatos.gub.uy	0c3c34a0-ab47-44c7-829a-f9ec21a5533b	170		OK	170	170
 JO80_CKAN_4464AED250	https://data.qld.gov.au	040293d8-f98b-4748-9253-e50282c14cb5	8784		OK	3000	3001
@@ -3887,6 +3880,7 @@ JO80_CKAN_449E938E24	https://data.qld.gov.au	d39ce22b-247a-4cba-901e-59a5629258a
 JO80_CKAN_44A5470A14	https://catalog.data.metro.tokyo.lg.jp	bbc041ff-4825-4cf6-b76b-1519fc310090	43	分類コード／部門名	OK	43	43
 JO80_CKAN_44AD8CBAD7	https://catalog.data.metro.tokyo.lg.jp	3b5c9166-aa08-453b-98ef-d752f13f9869	13	学年	OK	13	13
 JO80_CKAN_44B0AB54C5	https://data.qld.gov.au	672cbff7-692d-48d9-b31c-044a58826472	36	Month	OK	36	36
+JO80_CKAN_44B0CC01B0	https://www.datosabiertos.gob.pa	4cd36bde-5308-404c-86a2-263212dd2298	46	None	OK	46	46
 JO80_CKAN_44B2AC32D7	https://data.qld.gov.au	1c30d415-6c16-470a-a5b0-57c8f64daffd	12		OK	12	12
 JO80_CKAN_44B2B8E1F4	https://data.qld.gov.au	a12795be-3ef5-43b1-97c5-8feb93437f4b	52560		OK	3000	3001
 JO80_CKAN_44B6ABF2FF	https://data.qld.gov.au	d965fd89-1b33-496e-9bef-38d4a7b83b1d	44		OK	44	44
@@ -4099,7 +4093,6 @@ JO80_CKAN_4814A474F8	https://catalog.data.metro.tokyo.lg.jp	744f2e7f-73fc-418c-8
 JO80_CKAN_482096CA46	https://data.qld.gov.au	74c4cd5e-db27-4f60-930c-4133205f327f	8760		OK	3000	3001
 JO80_CKAN_4822EEB7C8	https://catalog.data.metro.tokyo.lg.jp	2910e8fa-8c8c-49fd-a9c7-de73725244a8	69	国・地域(人)	OK	69	69
 JO80_CKAN_48287AD4C6	https://catalog.data.metro.tokyo.lg.jp	e42b7e6a-6dba-45eb-b5e9-cff4d070005a	37	産業	OK	37	37
-JO80_CKAN_4836FDCF2B	https://www.datosabiertos.gob.pa	aac32492-3cff-4a9b-957d-663122d7575d	2255	None_3	OK	2255	2256
 JO80_CKAN_4838725C9A	https://catalogodatos.gub.uy	c2958b19-16c0-455f-88f7-3c1f8491d8bf	31		OK	31	31
 JO80_CKAN_483C5EA116	https://data.qld.gov.au	57dc080d-7d9f-406f-a257-5b295a58a6bd	57113		OK	3000	3001
 JO80_CKAN_483F7E5608	https://catalog.data.metro.tokyo.lg.jp	4f9881d6-13da-45eb-8a59-6447b018c9ce	70	年	OK	70	70
@@ -4257,6 +4250,7 @@ JO80_CKAN_4ABA527DF3	https://catalogodatos.gub.uy	07be4829-41e7-44b1-a6ee-e6d930
 JO80_CKAN_4ABE0DCED3	https://data.qld.gov.au	4b32b334-4edb-4838-bdff-51eaec38cb4d	52016		OK	3000	3001
 JO80_CKAN_4ABE7340C3	https://data.qld.gov.au	5a186598-4211-4116-920b-6ee8a1239603	212		OK	212	212
 JO80_CKAN_4ACC9D260C	https://catalog.data.metro.tokyo.lg.jp	79641eea-0e7b-429b-b925-4c4268dc2a1a	24	年次・月次	OK	24	24
+JO80_CKAN_4ACFF03B18	https://data.qld.gov.au	e824d43c-d490-4392-97e7-1256f267de9a	1		OK	1	1
 JO80_CKAN_4AD2BFAAB6	https://catalog.data.metro.tokyo.lg.jp	bd20e990-387f-43df-afff-95be7419e863	11	規模	OK	11	11
 JO80_CKAN_4AD2F21CCA	https://data.qld.gov.au	ebaec6d8-b7f8-4f16-b9db-7c936a3e55cc	12		OK	12	12
 JO80_CKAN_4AD6113B26	https://catalog.data.metro.tokyo.lg.jp	a66beea3-1b28-420e-82b9-e33cbe6cdae2	91	区分・年平均	OK	91	91
@@ -4316,6 +4310,7 @@ JO80_CKAN_4BA77E5CA8	https://catalog.data.metro.tokyo.lg.jp	ac83aca4-c057-43e1-9
 JO80_CKAN_4BA7A03946	https://catalog.data.metro.tokyo.lg.jp	6e8eee10-990b-46c5-8455-b7a6a41a7b9d	7	種別	OK	7	7
 JO80_CKAN_4BAE3AED91	https://catalog.data.metro.tokyo.lg.jp	5b93a6f4-b536-490c-b000-865df8c8e921	3	区 分	OK	3	3
 JO80_CKAN_4BB1A303D7	https://catalog.data.metro.tokyo.lg.jp	ab96b8e4-4d0f-427f-ba3c-99557e6f40a7	73	年	OK	73	73
+JO80_CKAN_4BB384840F	https://data.qld.gov.au	8c7293ed-a7e8-44c3-8fc9-049238cd0538	2		OK	2	2
 JO80_CKAN_4BB52430AE	https://data.qld.gov.au	646b2db2-db60-43f0-9a1d-b524bd5f9824	504500		OK	3000	3001
 JO80_CKAN_4BBF0AB260	https://data.qld.gov.au	bab26f73-8be8-455b-a507-bb1c15040ea7	12811		OK	3000	3001
 JO80_CKAN_4BC34769AE	https://catalog.data.metro.tokyo.lg.jp	ce91e140-2430-4cf4-abaf-dddc33517da8	5	K	OK	5	5
@@ -4780,6 +4775,7 @@ JO80_CKAN_534DD7D3DC	https://data.qld.gov.au	322a4f1e-8b86-4d09-8bf3-991940f8f07
 JO80_CKAN_53512B17D6	https://www.datosabiertos.gob.pa	b7060611-7b14-4bdd-8676-fe78bb7dd515	25	column_1	OK	25	25
 JO80_CKAN_5355BCA189	https://catalog.data.metro.tokyo.lg.jp	8adf2732-86a1-43f6-8629-ea58bb39ff92	44	年平均・月・前年同月比	OK	44	44
 JO80_CKAN_5357F6462C	https://data.qld.gov.au	be10d2df-d9aa-4125-92e8-256755152747	21909		OK	3000	3001
+JO80_CKAN_535B85165D	https://data.qld.gov.au	f5148312-ce41-4476-ad95-0da387ca0ffd	5	Consultancy category	OK	5	5
 JO80_CKAN_536A30C4FF	https://data.qld.gov.au	027a1a2b-efb8-486f-8180-24898bf654e7	1403		OK	1403	1403
 JO80_CKAN_536ADB2FC4	https://catalog.data.metro.tokyo.lg.jp	05ec327f-1b29-4087-9413-4851eb7dacf1	24	年月	OK	24	24
 JO80_CKAN_536E841F4F	https://data.qld.gov.au	57f17367-7e2a-4a5c-9af1-2467d9a68aeb	8784		OK	3000	3001
@@ -4788,6 +4784,7 @@ JO80_CKAN_5375007E9F	https://data.qld.gov.au	9600f533-7860-42fc-8752-0e7c23219a6
 JO80_CKAN_5378C552F3	https://data.qld.gov.au	6c0f494f-ebd0-431c-8d38-f99316d1ec1f	69264		OK	3000	3001
 JO80_CKAN_5382BA909B	https://data.qld.gov.au	f578159c-731a-46f1-ad42-65a7b07b3d1f	1502	Custodial Offender Snapshot - Statewide (01/09/2018)	OK	1502	1502
 JO80_CKAN_5383B09DE6	https://data.qld.gov.au	7d417b5c-5091-4e12-903d-830d68c9c27a	8760		OK	3000	3001
+JO80_CKAN_538E10E12F	https://data.qld.gov.au	efe1c578-18e9-4b79-b343-091cd1dd0c27	7	Consultancy category	OK	7	7
 JO80_CKAN_538E95CA03	https://data.qld.gov.au	2fb4b0d7-56e3-498e-8219-5334e0a898f3	630		OK	630	630
 JO80_CKAN_538F68DBBD	https://data.qld.gov.au	3933a855-48a5-443e-8bcb-7cad1d186910	1		OK	1	1
 JO80_CKAN_539021EB31	https://data.qld.gov.au	9588856d-69bd-4d9f-a583-2517c2ccf843	317	Legal entity	OK	317	317
@@ -4819,7 +4816,6 @@ JO80_CKAN_5407C290C5	https://www.datosabiertos.gob.pa	a6aa610b-6ec6-47cd-a52f-a8
 JO80_CKAN_5408B67783	https://data.qld.gov.au	b1496953-ee72-485e-a99e-2db0429ccca9	6499		OK	3000	3001
 JO80_CKAN_540B17910B	https://data.qld.gov.au	64550115-486c-434e-9d7f-39f01f6fc2d6	100		OK	100	100
 JO80_CKAN_540B53AD9A	https://catalog.data.metro.tokyo.lg.jp	b5cdd794-ae9a-4979-acf9-5a242696fa62	28	年月	OK	28	28
-JO80_CKAN_540C3641DB	https://www.datosabiertos.gob.pa	88709016-443c-4c86-bca7-3debd1e6788b	1048556		OK	3000	3001
 JO80_CKAN_540CCCF797	https://data.qld.gov.au	f38792b8-f645-4505-ae21-c70c032ac706	344		OK	344	344
 JO80_CKAN_540FF8DD34	https://www.datosabiertos.gob.pa	1e9a8692-6a6f-443b-bcf1-f32176292dad	12	Mes	OK	12	12
 JO80_CKAN_54108A952B	https://data.qld.gov.au	bd54b18d-948b-4625-8435-9556ae0086d1	52560		OK	3000	3001
@@ -5130,6 +5126,7 @@ JO80_CKAN_5A1C761B7E	https://data.qld.gov.au	2ab0dfec-f833-4a37-aba5-22dc4cf4061
 JO80_CKAN_5A1D760D52	https://data.qld.gov.au	1ad3c0a5-3aec-4be9-8698-059504687d1c	20	SA4 Name	OK	20	20
 JO80_CKAN_5A1F7FA882	https://data.qld.gov.au	7844e5fc-eb66-4c93-afd5-d6210307978f	20	SA4 Name	OK	20	20
 JO80_CKAN_5A216FB647	https://data.qld.gov.au	51b1d0ba-b754-441b-8770-9ad4292a45db	822		OK	822	822
+JO80_CKAN_5A21C4B950	https://data.qld.gov.au	c0c0ac36-11f9-40e0-bfb2-fb2dd7fb7c0c	6	Consultancy category	OK	6	6
 JO80_CKAN_5A2B1DC255	https://data.qld.gov.au	e0dd227d-0818-4d3f-a761-3d049856a6a2	2	Description of gift or benefit	OK	2	2
 JO80_CKAN_5A2B606DCD	https://catalog.data.metro.tokyo.lg.jp	ef11064e-a2e4-4bfd-9f55-9d8b5b5b8299	24	年次・月次	OK	24	24
 JO80_CKAN_5A39F92DC2	https://catalog.data.metro.tokyo.lg.jp	3d103884-7dac-4f1a-8b63-22f359f10d51	2		OK	2	2
@@ -5183,6 +5180,7 @@ JO80_CKAN_5B1EF19B62	https://data.qld.gov.au	f04cdaaa-e28a-4911-afab-765aa2ec7e7
 JO80_CKAN_5B26FFE6C6	https://catalog.data.metro.tokyo.lg.jp	9fd590ce-3a67-4d66-85ef-94fb84311f73	186	国・地域（人）	OK	186	186
 JO80_CKAN_5B28A2079E	https://data.qld.gov.au	2335feaa-f16f-4f41-83d7-52ecde95fe32	9	Agency	OK	9	9
 JO80_CKAN_5B29D20F4B	https://data.qld.gov.au	2a9318c2-9b97-4b98-88c0-4a6a9faeeea9	2		OK	2	2
+JO80_CKAN_5B308702BC	https://data.qld.gov.au	d1544717-9e62-42f0-bc22-74044d15fd7e	54		OK	54	54
 JO80_CKAN_5B38918E1D	https://data.qld.gov.au	f21f3870-180d-42ec-9fe5-0fbefa480a43	5101		OK	3000	3001
 JO80_CKAN_5B3F831092	https://data.qld.gov.au	e93c615e-63a4-4b17-9b56-bf793be1d936	9405	substance	OK	3000	3001
 JO80_CKAN_5B45B9377D	https://catalog.data.metro.tokyo.lg.jp	d4aff0b3-d958-4a3d-9c03-0998694c155e	13	年度	OK	13	13
@@ -5255,6 +5253,7 @@ JO80_CKAN_5C76D784FA	https://data.qld.gov.au	1a59e78f-71ab-4243-9b77-f30cb7a7896
 JO80_CKAN_5C796D0133	https://data.qld.gov.au	129a43a3-cfab-4694-b9ef-8302994504d7	210	Description	OK	210	210
 JO80_CKAN_5C82170225	https://catalog.data.metro.tokyo.lg.jp	d2c60d68-bfb1-4c06-812b-231670aa0032	44	年平均・月・前年同月比	OK	44	44
 JO80_CKAN_5C8FB8ED82	https://catalog.data.metro.tokyo.lg.jp	a2c6cdec-ed33-401a-8e75-896175185cb0	40	区分２	OK	40	40
+JO80_CKAN_5C925284F0	https://data.qld.gov.au	7a9f498c-5f8a-4e11-b55b-5cce64a1653c	6	Consultancy category	OK	6	6
 JO80_CKAN_5C9A56CD10	https://data.qld.gov.au	d61120e4-be38-47b9-bf98-f863f6712571	6	Consultancy category	OK	6	6
 JO80_CKAN_5CA0110643	https://catalog.data.metro.tokyo.lg.jp	d38b5ad2-5779-473b-8c4e-b831c6846c63	4	その他（主な内容）	OK	4	4
 JO80_CKAN_5CA015BF98	https://data.qld.gov.au	a6b05a60-65f2-4159-9fde-72ada4d56ed0	47	Organisation	OK	47	47
@@ -5297,6 +5296,7 @@ JO80_CKAN_5D31E66FF5	https://catalog.data.metro.tokyo.lg.jp	1b8f00b1-49ba-4055-a
 JO80_CKAN_5D3576C8BC	https://catalog.data.metro.tokyo.lg.jp	170c68f7-9725-4191-beb0-c31ac6aa4446	9		OK	9	9
 JO80_CKAN_5D35A762DD	https://data.qld.gov.au	3645dc22-1491-4b3e-8ce3-804fe36571b2	11	Age range	OK	11	11
 JO80_CKAN_5D399214EA	https://data.qld.gov.au	fb99cd00-5110-4946-a48b-b455530cccc5	13	Agency	OK	13	13
+JO80_CKAN_5D46702897	https://www.datosabiertos.gob.pa	639c4aa8-c45e-43ec-9240-390683da92e7	1	Pa!s de Origen	OK	1	1
 JO80_CKAN_5D4870DE5A	https://www.datosabiertos.gob.pa	cc5503ba-4650-454f-a4ad-53ff69b07aaf	35	nombre	OK	35	35
 JO80_CKAN_5D490E2C76	https://data.qld.gov.au	484a1aad-7e23-4db5-91ed-c98acbacb4a3	9	Consultancy category	OK	9	9
 JO80_CKAN_5D49360D62	https://catalogodatos.gub.uy	ca24b8f2-62ba-43b8-86c8-a3122a9d17ad	10	Estado de Salud	OK	10	10
@@ -5468,6 +5468,7 @@ JO80_CKAN_6034222257	https://data.qld.gov.au	ae855051-21d5-4913-9797-04645fd7abf
 JO80_CKAN_60378A0B8B	https://catalog.data.metro.tokyo.lg.jp	a616e1bc-ec13-44df-a3ee-9c7c45e6be27	6	島名	OK	6	6
 JO80_CKAN_603DB10D0C	https://data.qld.gov.au	eef4711f-82a9-495c-a2e3-9841b7518cff	52560		OK	3000	3001
 JO80_CKAN_6043E4215E	https://data.qld.gov.au	d631b258-656e-4b84-8c87-1b6c5fa42466	1	Period covered	OK	1	1
+JO80_CKAN_604DC83F03	https://data.qld.gov.au	90aee400-f488-4500-9be7-c06b3e718775	1	PM1b Clients requiring language support (%)	OK	1	1
 JO80_CKAN_60514C0D7F	https://data.qld.gov.au	c989c7cc-e659-46be-9d89-189c082a04f7	9	Consultancy category	OK	9	9
 JO80_CKAN_605732BC24	https://catalog.data.metro.tokyo.lg.jp	14b60fca-5e54-454d-ad1f-4b67bc99cc2f	9		OK	9	9
 JO80_CKAN_60588932AB	https://data.qld.gov.au	e5d3bbe5-c49e-4344-b986-8bd67e068e1c	22		OK	22	22
@@ -5801,7 +5802,6 @@ JO80_CKAN_65EF5FD151	https://catalog.data.metro.tokyo.lg.jp	0ddfbb08-01f2-4766-b
 JO80_CKAN_65EFBC3E96	https://data.qld.gov.au	07f085dc-f314-436f-a82f-bd7bbbd863be	382		OK	382	382
 JO80_CKAN_65F0DE7CEC	https://data.qld.gov.au	82b8e471-61a8-4295-a4b6-23bfa23cbc88	28		OK	28	28
 JO80_CKAN_65F3FD0888	https://data.qld.gov.au	e798b6de-4b2b-4f20-bb7f-ad1079868637	8784		OK	3000	3001
-JO80_CKAN_65F646EDD3	https://data.qld.gov.au	e5fcb129-31f8-4e47-afbc-66d1f3955122	1		OK	1	1
 JO80_CKAN_65F92F495C	https://catalog.data.metro.tokyo.lg.jp	c4f56d66-25c2-48eb-8201-767a34fac9b5	45	年平均・月・前年同月比	OK	45	45
 JO80_CKAN_65FAE62CB3	https://catalog.data.metro.tokyo.lg.jp	0d8b998a-9410-468e-95d0-8498ec902f54	8	地区１	OK	8	8
 JO80_CKAN_65FC92CC44	https://data.qld.gov.au	749a2e78-8c04-4471-88f7-02af08f2694a	24	Name	OK	24	24
@@ -5888,6 +5888,7 @@ JO80_CKAN_675E21445E	https://catalog.data.metro.tokyo.lg.jp	2958dfcc-4bf2-4cce-8
 JO80_CKAN_676093AD38	https://data.qld.gov.au	fea867b7-0826-48ff-bdf7-5e0982cfc3b5	1		OK	1	1
 JO80_CKAN_676A374DA6	https://www.datosabiertos.gob.pa	24277fa3-cfc9-4a80-a188-ea77bc499d63	3057	NOMBRE	OK	3000	3001
 JO80_CKAN_6772849445	https://catalog.data.metro.tokyo.lg.jp	f14d00cb-93d9-4659-893d-fd330289aca3	6	内容	OK	6	6
+JO80_CKAN_6774CCE8EA	https://data.qld.gov.au	881d2b26-57c7-46ed-8370-9f30b7c8ba6e	1		OK	1	1
 JO80_CKAN_6775C36A23	https://www.datosabiertos.gob.pa	979a5869-ab91-4b7f-ac16-3758134face6	43		OK	43	43
 JO80_CKAN_6776BFC521	https://catalogodatos.gub.uy	d85c8169-763e-4c5c-9097-e2851a047874	27900		OK	3000	3001
 JO80_CKAN_677832FCCD	https://data.qld.gov.au	068a43ff-e97c-4623-8ce4-1d2f926ab2e4	100		OK	100	100
@@ -6759,6 +6760,7 @@ JO80_CKAN_76C9E600B0	https://data.qld.gov.au	b569b1ed-b636-41f5-b7e5-9cb58852994
 JO80_CKAN_76CC4A6D24	https://catalogodatos.gub.uy	d00c0bf6-e7ed-42dd-bb2f-eee2f67eb652	22		OK	22	22
 JO80_CKAN_76D2113652	https://data.qld.gov.au	3a130943-0e80-4704-8fb6-ad40afb2622a	46	Company	OK	46	46
 JO80_CKAN_76D4EB7689	https://data.qld.gov.au	7fac4479-8af7-4258-bd95-bbca68f96964	6	Position	OK	6	6
+JO80_CKAN_76D7CC19D7	https://data.qld.gov.au	77abe47f-16b1-4ad5-b388-59179863f0ba	17	Consultants - Professional/technical ($)	OK	17	17
 JO80_CKAN_76E2F610E3	https://data.qld.gov.au	7896c0e7-9c8f-4765-a343-05db1d603997	97		OK	97	97
 JO80_CKAN_76E7EE9E02	https://catalog.data.metro.tokyo.lg.jp	2234efc7-15a7-4539-807d-0e0268b3deaa	9	施設名	OK	9	9
 JO80_CKAN_76F0FC5DDE	https://catalog.data.metro.tokyo.lg.jp	2e88278b-6988-4e73-b38d-2e0c6a4ccd55	10	ݒn	OK	10	10
@@ -7121,7 +7123,6 @@ JO80_CKAN_7D84719CA4	https://data.qld.gov.au	be6c9d53-e6f9-43e3-a3ef-6302df5ba86
 JO80_CKAN_7D857EAF64	https://catalog.data.metro.tokyo.lg.jp	70bc6084-a9d0-4d22-8dab-5002ea87969c	70	年	OK	70	70
 JO80_CKAN_7D8F03A953	https://data.qld.gov.au	223e1086-fce9-4089-831c-afe0a98e2f5b	1	Queensland Language Services Policy measure	OK	1	1
 JO80_CKAN_7D92EBA7B8	https://data.qld.gov.au	c4c6013f-4e37-4fc5-8c9e-e6a7b6e24ca6	52140	Title	OK	3000	3001
-JO80_CKAN_7D967A05C0	https://www.datosabiertos.gob.pa	031fd884-a19e-4b31-a95a-a50a3e148008	61	Diego Wurms	OK	61	61
 JO80_CKAN_7DA71FD59C	https://data.qld.gov.au	cd7be042-ffdb-451e-a959-4f6255adde1b	155		OK	155	155
 JO80_CKAN_7DA8B54E22	https://data.qld.gov.au	186106a9-769e-4c83-9653-508b60f47f1b	20326	Title	OK	3000	3001
 JO80_CKAN_7DA9855444	https://www.datosabiertos.gob.pa	2eaa8855-8cab-4d03-b399-fb0fdecf1be0	1	DETALLE	OK	1	1
@@ -7232,6 +7233,7 @@ JO80_CKAN_7F7E37ECD2	https://data.qld.gov.au	fec21fe7-5531-42fc-b3a7-dc50bc4e19e
 JO80_CKAN_7F7FE09C72	https://data.qld.gov.au	99843970-1ab0-47b8-af20-3dc47329b5b4	2	Agency (Dept or Stat Body)	OK	2	2
 JO80_CKAN_7F81C51F42	https://data.qld.gov.au	960a5185-a2b3-4e33-835e-b90d627b3286	1		OK	1	1
 JO80_CKAN_7F82FF466E	https://catalog.data.metro.tokyo.lg.jp	c643e103-c429-4c1d-977e-ad41356b264b	3	内容	OK	3	3
+JO80_CKAN_7F85CDCE5C	https://data.qld.gov.au	ae1ea94a-8adb-4977-a9f0-b60d61d7536f	68	Threat	OK	68	68
 JO80_CKAN_7F871FFEA4	https://data.qld.gov.au	f3f05754-dabd-4f01-bbcc-bcbf1e62a3cc	216		OK	216	216
 JO80_CKAN_7F8B7DE206	https://data.qld.gov.au	5a75c503-9bd9-41fe-ab49-92d859efac86	6	Name of officer / member and position	OK	6	6
 JO80_CKAN_7F8BEC0A8D	https://data.qld.gov.au	ade6bc71-f82a-420d-b0a5-8ead79e2c945	10	Drainage division	OK	10	10
@@ -7258,6 +7260,7 @@ JO80_CKAN_7FBE49D5C5	https://catalog.data.metro.tokyo.lg.jp	ae03594a-73f0-4d6f-9
 JO80_CKAN_7FC9C9E089	https://data.qld.gov.au	a5519808-bc2d-492e-95d3-8de907a8b65f	630		OK	630	630
 JO80_CKAN_7FD638EFC0	https://catalog.data.metro.tokyo.lg.jp	bf9139f3-a9cb-450a-86fd-afe595adc3e7	18	年度	OK	18	18
 JO80_CKAN_7FD78D41DF	https://www.datosabiertos.gob.pa	b4087abe-97f0-404b-92b3-b390c4b1a4c6	6	Asunto	OK	6	6
+JO80_CKAN_7FE1D6280F	https://data.qld.gov.au	82c0745d-f7ee-4b04-b332-47dd7399dbc7	20	Values/Format	OK	20	20
 JO80_CKAN_7FE337D652	https://www.datosabiertos.gob.pa	3762d38e-d2bc-492c-b607-0900cd78bfa5	3	Subdirecci--n de Plaza y Mercados	OK	3	3
 JO80_CKAN_7FE6D3B14C	https://catalogodatos.gub.uy	1a1e5706-7c3c-49a8-adcc-4c3e36970646	391	Nombre_del_curso	OK	391	391
 JO80_CKAN_7FE74957D4	https://catalog.data.metro.tokyo.lg.jp	9b385615-5664-4c21-bc1b-652d1eef6ab4	472	回答	OK	472	472
@@ -7312,7 +7315,6 @@ JO80_CKAN_80A977E26F	https://catalogodatos.gub.uy	a6b52faf-a5da-4b8d-aab1-d93c49
 JO80_CKAN_80AEFF5DD8	https://data.qld.gov.au	38a82342-4c8d-4f3c-aed1-fc935281517a	52560		OK	3000	3001
 JO80_CKAN_80B7152892	https://data.qld.gov.au	b3e4ff2b-db4b-46f1-adeb-0aab50635030	1	Consultants - Communications ($)	OK	1	1
 JO80_CKAN_80C558526B	https://catalog.data.metro.tokyo.lg.jp	73bb2e9d-3ef9-4a68-8e5a-4b1ebcd8db93	6	６年度第１四半期	OK	6	6
-JO80_CKAN_80C62D4047	https://www.datosabiertos.gob.pa	507b5bf2-673a-47b1-b141-5b06f2d6be04	139	Alutech Sociedad Anonima de Capital Variable (4) (7)	OK	139	139
 JO80_CKAN_80C82F10E0	https://catalog.data.metro.tokyo.lg.jp	885eb7e3-ddaa-4229-8ea9-c6621b74d394	67	年月	OK	67	67
 JO80_CKAN_80C9B27FFD	https://www.datosabiertos.gob.pa	848316ec-f95c-4f1d-8266-73a043064108	339	NOMBRE	OK	339	339
 JO80_CKAN_80CCB5FA7A	https://data.qld.gov.au	39c8f79a-605c-455f-82ed-0f24bc3dae91	8760		OK	3000	3001
@@ -7391,6 +7393,7 @@ JO80_CKAN_8263ED372E	https://catalog.data.metro.tokyo.lg.jp	e7f96576-442a-435f-8
 JO80_CKAN_826428AF5A	https://catalog.data.metro.tokyo.lg.jp	08bde4a5-31bd-4185-800d-2a547012aff8	28	年月	OK	28	28
 JO80_CKAN_826EEDA198	https://data.qld.gov.au	f6c6d2a6-a0a6-4709-a873-c89ead1191f5	11	Name of officer/ member and position	OK	11	11
 JO80_CKAN_8278F70A6C	https://catalog.data.metro.tokyo.lg.jp	1b9089fb-c22f-4c6e-acf5-3182cc8da0dd	697	項目名	OK	697	697
+JO80_CKAN_82837F9EF6	https://data.qld.gov.au	e25bad7a-0411-47d0-a21c-944047870e98	1	Total number of complaints received	OK	1	1
 JO80_CKAN_828875407D	https://data.qld.gov.au	0231021e-1207-4bb9-b258-ec755b958ad9	35	Legal entity name	OK	35	35
 JO80_CKAN_828C0D68F4	https://catalog.data.metro.tokyo.lg.jp	17cefd19-62d1-433c-adc6-accc0b3b6f48	20	区分	OK	20	20
 JO80_CKAN_82904D39EE	https://data.qld.gov.au	7c7f2118-c6c6-458e-bc4a-0115b9f95108	10	Waste region	OK	10	10
@@ -7483,7 +7486,6 @@ JO80_CKAN_845D75BD14	https://catalog.data.metro.tokyo.lg.jp	fac67d37-a7bb-4e10-9
 JO80_CKAN_84629D4F5D	https://www.datosabiertos.gob.pa	612cff97-f4ff-421a-aeef-0a2e8e4d4253	3069	NOMBRE	OK	3000	3001
 JO80_CKAN_8462D00978	https://catalog.data.metro.tokyo.lg.jp	f41e17c6-ca55-49ae-8042-875aa1b3de31	2		OK	2	2
 JO80_CKAN_8462D7C54E	https://www.datosabiertos.gob.pa	d2796e55-9603-4a14-a4de-68bc22e7bc5c	133		OK	133	133
-JO80_CKAN_84704B0A26	https://data.qld.gov.au	6344e565-0b68-4f91-90fc-2d969ffd97ef	6	Consultancy category	OK	6	6
 JO80_CKAN_8470B07502	https://data.qld.gov.au	d415ca08-be85-454e-8329-c9f6fac760ea	45	Variance notes	OK	45	45
 JO80_CKAN_8471B4EB76	https://data.qld.gov.au	231e7f4d-0c30-4fe7-a3bf-9f5a28d6ecbe	1000	Supplier name	OK	1000	1000
 JO80_CKAN_8473A1A66A	https://www.datosabiertos.gob.pa	e8169034-5e72-4e3d-bf7d-ed360eaa8ba8	5	DEPARTAMENTO DE DISENO URBANO	OK	5	5
@@ -7781,7 +7783,6 @@ JO80_CKAN_89B43C1F89	https://data.qld.gov.au	998f0c36-e574-4d53-8478-ba2accaf60f
 JO80_CKAN_89B6D3E96E	https://catalog.data.metro.tokyo.lg.jp	23b6b02e-e380-4acd-a2df-a42dddc563e8	31	総平均・大類別/類別/品目数/ウエイト	OK	31	31
 JO80_CKAN_89B88962D0	https://www.datosabiertos.gob.pa	efee1c5d-1987-46dd-9413-0df62bf48188	2	Nombre	OK	2	2
 JO80_CKAN_89BF192F1C	https://www.datosabiertos.gob.pa	ff005c8d-9b3a-4b39-a567-245592135dd5	19	Pagado a:	OK	19	19
-JO80_CKAN_89C32FEBE6	https://data.qld.gov.au	b84d41f9-292a-408d-9d99-e9626f5589ff	6	Consultancy category	OK	6	6
 JO80_CKAN_89C660BA5A	https://catalog.data.metro.tokyo.lg.jp	b9c00d98-4aa0-48ef-b3ce-704beb7d9920	20	産業	OK	20	20
 JO80_CKAN_89C944528C	https://data.qld.gov.au	61d92510-2e64-47dc-9f3d-f70c51b48c15	52560		OK	3000	3001
 JO80_CKAN_89C94AC6B4	https://data.qld.gov.au	f711e034-e9e3-4091-979e-d02de791d32e	23	Ministerial Office Establishment as at 30 September 2016	OK	23	23
@@ -8000,6 +8001,7 @@ JO80_CKAN_8D88D7FFA4	https://catalog.data.metro.tokyo.lg.jp	7740cdc8-9dfa-427e-b
 JO80_CKAN_8D8F0F93CD	https://catalog.data.metro.tokyo.lg.jp	2d9460ef-6e04-4aa5-9803-021723642b92	408	年次（和暦）	OK	408	408
 JO80_CKAN_8D90F3BCEC	https://catalog.data.metro.tokyo.lg.jp	bfa50eec-436b-4511-b749-65927be37f78	24	年次・月次	OK	24	24
 JO80_CKAN_8D92C3E604	https://catalog.data.metro.tokyo.lg.jp	ea308f18-742d-4858-894d-9329e4da17b7	140	項目名	OK	140	140
+JO80_CKAN_8D95DD39B6	https://data.qld.gov.au	fcc9b552-c1d2-4ff9-9818-026a1b0481b5	6	Consultancy category	OK	6	6
 JO80_CKAN_8D973CBDF3	https://catalog.data.metro.tokyo.lg.jp	13fd51cb-e590-415a-a0be-4b67a9b41e84	24	年次	OK	24	24
 JO80_CKAN_8D9932B8C6	https://data.qld.gov.au	6981b33d-fa89-4ba6-bb72-629eab7a0964	1		OK	1	1
 JO80_CKAN_8DA35BA71A	https://data.qld.gov.au	316c2fb9-2060-4e0a-bd62-37e5a9f04230	21242	ApplicationDate	OK	3000	3001
@@ -8097,6 +8099,7 @@ JO80_CKAN_8F8B1B48BA	https://data.qld.gov.au	2202b772-4783-4ce2-bd0b-ddce0c3a0fe
 JO80_CKAN_8F93497E4F	https://catalog.data.metro.tokyo.lg.jp	f427bba8-5f55-45c5-a751-96e2c275c68e	309		OK	309	309
 JO80_CKAN_8F93DF206A	https://data.qld.gov.au	09ab21ea-ae6a-479f-80fa-3d37f87ecefa	8784		OK	3000	3001
 JO80_CKAN_8F95FB4557	https://www.datosabiertos.gob.pa	0a4341ed-b16e-4be8-a97e-5afdebaa4fd9	20	NOMBRE	OK	20	20
+JO80_CKAN_8F96CD3C59	https://data.qld.gov.au	edf874ca-8ea5-4a79-a4d1-e65de5a7db60	5	Consultancy category	OK	5	5
 JO80_CKAN_8F9D293038	https://catalog.data.metro.tokyo.lg.jp	1727379b-4f68-4447-b6df-a1a20611090b	34	総平均・大類別/類別/品目数/ウエイト	OK	34	34
 JO80_CKAN_8F9D615533	https://catalog.data.metro.tokyo.lg.jp	2b19a250-24f1-41d7-8e89-2a6ca76eace7	80	地域	OK	80	80
 JO80_CKAN_8FA3335DD7	https://data.qld.gov.au	dd4150e9-2df7-4779-bc2a-163e916f3ae8	315647		OK	3000	3001
@@ -8148,6 +8151,7 @@ JO80_CKAN_9076523DEE	https://catalog.data.metro.tokyo.lg.jp	0df74b85-8107-44d5-8
 JO80_CKAN_907B18BC42	https://www.datosabiertos.gob.pa	fcb01327-c421-4b91-b459-2259466493ad	48		OK	48	48
 JO80_CKAN_907C256899	https://data.qld.gov.au	419367af-b4c0-43d1-a194-7e64cd6fd7b5	65432	Given names	OK	3000	3001
 JO80_CKAN_907FA2C73E	https://data.qld.gov.au	66eb63fc-e5e1-483b-acdb-41fc8771f310	6100	SERVICE	OK	3000	3001
+JO80_CKAN_9080C10E37	https://data.qld.gov.au	1e3b9781-4f53-4857-b716-5e45d2c2de3b	5	Consultancy category	OK	5	5
 JO80_CKAN_90827A51E4	https://catalog.data.metro.tokyo.lg.jp	9bddb271-1dfb-443f-b7a3-26c44da4c6d3	44	年平均・月・前年同月比	OK	44	44
 JO80_CKAN_908984BF20	https://data.qld.gov.au	6f355457-92ae-4567-b108-f949bf610355	52704		OK	3000	3001
 JO80_CKAN_908E314044	https://catalog.data.metro.tokyo.lg.jp	19ef9b2d-1080-4cac-81c8-b9b505a2eee4	141	項目名	OK	141	141
@@ -8247,6 +8251,7 @@ JO80_CKAN_923BEC2EDE	https://catalog.data.metro.tokyo.lg.jp	a6cac1a2-7da6-45cc-b
 JO80_CKAN_92430B63A7	https://catalog.data.metro.tokyo.lg.jp	01a1481b-9bc6-4643-9879-05801b480787	2		OK	2	2
 JO80_CKAN_92438D5954	https://catalog.data.metro.tokyo.lg.jp	96486422-3684-49bd-9d5c-5b0e3fa10be3	214	項目名	OK	214	214
 JO80_CKAN_9245F7A42D	https://data.qld.gov.au	6e18cda3-9fd6-4d8e-bb7d-a302235765eb	57113		OK	3000	3001
+JO80_CKAN_9249500215	https://www.datosabiertos.gob.pa	882ec47a-e700-45a5-b43b-f52711b92abc	4		OK	4	4
 JO80_CKAN_9252BFA078	https://catalog.data.metro.tokyo.lg.jp	d834fa7d-13a7-41b6-8e63-cc4b3f37c5b3	18	区分	OK	18	18
 JO80_CKAN_92592DCBAC	https://data.qld.gov.au	23a276b2-b337-42fe-8d43-1719fd2fc5f8	1		OK	1	1
 JO80_CKAN_92636BF4CA	https://catalog.data.metro.tokyo.lg.jp	f025f1f9-f5bf-4fc6-94d0-a9d30acedd8a	141		OK	141	141
@@ -8384,6 +8389,7 @@ JO80_CKAN_94CB192933	https://www.datosabiertos.gob.pa	c8228549-4c95-492a-b0a0-f7
 JO80_CKAN_94CE1D329A	https://www.datosabiertos.gob.pa	a05a1502-0b48-4408-a2ed-a160ea200a2e	14	nombre	OK	14	14
 JO80_CKAN_94D2ABF51B	https://data.qld.gov.au	8aa51cbd-c67d-4ea5-a771-32b42644c2c0	20		OK	20	20
 JO80_CKAN_94D4F5286E	https://data.qld.gov.au	87f93509-4792-4380-bd33-46ebe55c2a66	132	Local Government Area	OK	132	132
+JO80_CKAN_94DE50E021	https://data.qld.gov.au	29dea782-f709-4a58-b98f-18a97591bdf7	3	Name of officer/member	OK	3	3
 JO80_CKAN_94E0DCC193	https://data.qld.gov.au	60101f8c-a8b2-4f5f-83cc-6e2d74bed7db	4	Name of officer/member	OK	4	4
 JO80_CKAN_94E2C2E8A0	https://catalog.data.metro.tokyo.lg.jp	d1ef0341-7aae-4cf9-b879-5c615f79b881	3	区域の種類／年度	OK	3	3
 JO80_CKAN_94E985FFFA	https://data.qld.gov.au	52b50225-421f-4428-b2fb-757903e30dab	43103		OK	3000	3001
@@ -8451,6 +8457,7 @@ JO80_CKAN_95D4573C93	https://catalog.data.metro.tokyo.lg.jp	d8035f08-79cd-48fb-9
 JO80_CKAN_95E98238B4	https://data.qld.gov.au	16476bab-888c-45bd-a49f-8560e92cc220	5	Name of employee	OK	5	5
 JO80_CKAN_95F310B19C	https://catalog.data.metro.tokyo.lg.jp	38f2a752-0323-4c82-a5cd-aa4957d222ad	10	年度	OK	10	10
 JO80_CKAN_95FE14B9A3	https://data.qld.gov.au	1066c249-5508-4266-921d-02071af0ce90	8760		OK	3000	3001
+JO80_CKAN_96003F1859	https://data.qld.gov.au	603d442a-6194-4a86-b6d8-d9b360d4b9a3	6	Consultancy category	OK	6	6
 JO80_CKAN_9600A37D10	https://data.qld.gov.au	afda90ed-456f-44c6-a026-51858f8abc5c	7	Name of provider	OK	7	7
 JO80_CKAN_9604332648	https://data.qld.gov.au	5bd96fcb-e30b-4114-b76d-1857771f4ca8	768		OK	768	768
 JO80_CKAN_9604C09E8D	https://catalogodatos.gub.uy	092e372d-e43c-417c-864b-3a8d5ef4b998	24		OK	24	24
@@ -8525,7 +8532,6 @@ JO80_CKAN_97163C0F41	https://data.qld.gov.au	a7c410b3-0c90-470e-ae29-11ce10726d1
 JO80_CKAN_9724EDD28A	https://www.datosabiertos.gob.pa	5d841b8c-4f46-42d8-b110-857847ab4fd1	3070	NOMBRE	OK	3000	3001
 JO80_CKAN_97298C6B95	https://catalog.data.metro.tokyo.lg.jp	ede75501-0bea-43ba-bafe-ee2c516dc855	25	和暦	OK	25	25
 JO80_CKAN_972C798FF3	https://data.qld.gov.au	11ed2afe-bbc3-4089-92c3-7cdad2a2b1bb	21	Fishery	OK	21	21
-JO80_CKAN_972D3CABC5	https://data.qld.gov.au	8b438103-89f1-49df-a49b-8926b9d60beb	1		OK	1	1
 JO80_CKAN_972E13B720	https://catalog.data.metro.tokyo.lg.jp	95598881-284d-4f0e-830d-f92541bfc434	33	総平均・大類別/類別/品目数/ウエイト	OK	33	33
 JO80_CKAN_972F54A56C	https://www.datosabiertos.gob.pa	841def1b-3a28-4005-bd64-b00d472d8732	9	None_3	OK	9	9
 JO80_CKAN_97319608D3	https://catalog.data.metro.tokyo.lg.jp	4efe7d1c-4d46-42fe-9396-178ed4931391	44	年平均・月・前年同月比	OK	44	44
@@ -8576,7 +8582,6 @@ JO80_CKAN_9805E57069	https://data.qld.gov.au	c72f6d40-0916-4e04-8866-9fa18c47eb8
 JO80_CKAN_9811E9EAC6	https://catalog.data.metro.tokyo.lg.jp	c270c37a-0b8d-4ecd-80f2-745519461dd8	4		OK	4	4
 JO80_CKAN_98175E85AC	https://www.datosabiertos.gob.pa	2f867e79-80f6-4df3-b6aa-428a498103b0	3	Tipo	OK	3	3
 JO80_CKAN_981F9ADD31	https://data.qld.gov.au	8d1fc2a7-7e36-4cb8-a986-42c20e51b615	386		OK	386	386
-JO80_CKAN_9823D18221	https://data.qld.gov.au	53b95f1a-8dca-41bc-9f4b-246b45b47122	1		OK	1	1
 JO80_CKAN_982CC87830	https://data.qld.gov.au	9377e7ca-875a-46b3-9df2-1526f7868051	4	Column A	OK	4	4
 JO80_CKAN_982ECE3422	https://data.qld.gov.au	1d91ef1a-a8d4-4df7-b17a-33d2bd6ab4a4	10		OK	10	10
 JO80_CKAN_9832090B49	https://data.qld.gov.au	aab945ca-5f6c-4de2-955b-ece5cf8faadf	52704		OK	3000	3001
@@ -8601,6 +8606,7 @@ JO80_CKAN_987A9599FC	https://catalog.data.metro.tokyo.lg.jp	8291ae8e-bdf5-4e2f-9
 JO80_CKAN_987FCD6F75	https://data.qld.gov.au	6ad70cb4-8985-45bf-934b-5faf79d03c81	11104		OK	3000	3001
 JO80_CKAN_988527A91D	https://catalog.data.metro.tokyo.lg.jp	128ab676-c6b5-4092-84fc-87b002a01e08	214	項目名	OK	214	214
 JO80_CKAN_9889BFFD08	https://catalog.data.metro.tokyo.lg.jp	a7e00e4b-07db-495e-8921-32809b9978ee	45	年平均・月・前年同月比	OK	45	45
+JO80_CKAN_988A08C1B1	https://data.qld.gov.au	7b467322-c54a-4b8d-9751-579172c04782	6	Consultancy category	OK	6	6
 JO80_CKAN_988A3BF5F0	https://data.qld.gov.au	2bd4f8ab-8102-4d42-bf80-1dad1c4f2871	4409		OK	3000	3001
 JO80_CKAN_988E7CBD19	https://catalog.data.metro.tokyo.lg.jp	f867249d-b2e3-461d-9c77-5d7c72b3f22b	24	年次・月次	OK	24	24
 JO80_CKAN_98966BF640	https://data.qld.gov.au	7466acf2-5999-4e62-9ec0-541a3b7d11fc	4		OK	4	4
@@ -8812,6 +8818,7 @@ JO80_CKAN_9C2C764A9B	https://data.qld.gov.au	79abeba3-32e7-44eb-bb58-f70d8cf795c
 JO80_CKAN_9C2DB0C8BC	https://data.qld.gov.au	9eaeeceb-e8e3-49a1-928a-4df76b059c2d	1358	Title	OK	1358	1358
 JO80_CKAN_9C30491959	https://data.qld.gov.au	c19cd501-028b-420e-8982-16ca4b591206	38		OK	38	38
 JO80_CKAN_9C351F10FB	https://catalog.data.metro.tokyo.lg.jp	f7b44eec-e338-41b8-995f-f0fee492beb5	7	年度末	OK	7	7
+JO80_CKAN_9C3CECB891	https://data.qld.gov.au	affc8e52-d1bd-46f4-8760-7c1c6b71e176	8	Consultancy category	OK	8	8
 JO80_CKAN_9C3EC2776C	https://data.qld.gov.au	051cf286-7314-4a7b-9336-f9c0de6cadaa	71	Name of site	OK	71	71
 JO80_CKAN_9C452A56EB	https://data.qld.gov.au	293ee60d-e9b1-4c75-a138-e343b3c1ef52	8784		OK	3000	3001
 JO80_CKAN_9C4E6118D1	https://catalog.data.metro.tokyo.lg.jp	d7fde31a-a647-4f7e-ae90-96b0cc55dc81	24	年次・月次	OK	24	24
@@ -8828,6 +8835,7 @@ JO80_CKAN_9C673888B9	https://catalog.data.metro.tokyo.lg.jp	f621fc27-277d-436e-8
 JO80_CKAN_9C6742DAEE	https://catalog.data.metro.tokyo.lg.jp	c83ea566-34ed-4a51-ab83-9ef2d9ab903a	24	年月	OK	24	24
 JO80_CKAN_9C6ACFEBA8	https://data.qld.gov.au	47a5a974-396d-4d00-b705-77b5b5fa1e3b	40	Contract Description / Name	OK	40	40
 JO80_CKAN_9C6F577906	https://data.qld.gov.au	b9b74f1a-33f9-4645-9a51-f35b536849c5	57113		OK	3000	3001
+JO80_CKAN_9C7D94DF3C	https://data.qld.gov.au	89c9cc61-7812-40b7-bce3-1d4500fedc4a	6	Consultancy category	OK	6	6
 JO80_CKAN_9C9D8EEBDF	https://data.qld.gov.au	e44508df-f24f-4c1a-a9e1-366bdfa005f0	8760		OK	3000	3001
 JO80_CKAN_9CA3755852	https://data.qld.gov.au	676bc7b2-8885-489e-936d-438d537ade18	1	Period covered	OK	1	1
 JO80_CKAN_9CA4D38E7A	https://data.qld.gov.au	a3db7763-30e4-4e2a-861e-9250394b1ed6	25		OK	25	25
@@ -9211,6 +9219,7 @@ JO80_CKAN_A3261F2EC9	https://catalog.data.metro.tokyo.lg.jp	5e04c492-a7b5-4176-9
 JO80_CKAN_A32741298F	https://data.qld.gov.au	2326ee4b-d902-455f-946c-a522ee2347fc	52427		OK	3000	3001
 JO80_CKAN_A3312C151E	https://catalog.data.metro.tokyo.lg.jp	2532473a-2793-46c7-9d55-cad109300a94	7	内容	OK	7	7
 JO80_CKAN_A337326B74	https://data.qld.gov.au	5910da5d-d512-4c00-85cd-7874c7355279	1403		OK	1403	1403
+JO80_CKAN_A33D151A5C	https://www.datosabiertos.gob.pa	7525f22c-3fe7-4207-b540-deef2d6e5ab9	2255	None_3	OK	2255	2256
 JO80_CKAN_A33ED2828B	https://data.qld.gov.au	13559ca8-26ad-4532-a64f-890332408b99	947		OK	947	947
 JO80_CKAN_A33FF4BE63	https://catalog.data.metro.tokyo.lg.jp	410a2af1-9232-4f2c-a74d-5aa8d888fd3c	9		OK	9	9
 JO80_CKAN_A35D1BC4E2	https://catalogodatos.gub.uy	2ae7a2ad-1f25-4d01-809e-f686a937e210	13	Nombre	OK	13	13
@@ -9221,7 +9230,6 @@ JO80_CKAN_A36A0F57B0	https://catalog.data.metro.tokyo.lg.jp	0a846b66-2e85-40b6-b
 JO80_CKAN_A3791FAD91	https://catalog.data.metro.tokyo.lg.jp	4f162679-4416-4051-8df9-40408f0ee353	11	規模	OK	11	11
 JO80_CKAN_A379278AAF	https://catalog.data.metro.tokyo.lg.jp	58dbcc3a-3293-473a-83ef-56e7be10e79f	12		OK	12	12
 JO80_CKAN_A37953C358	https://data.qld.gov.au	8b810da6-4eed-4252-866c-eb886d52743f	52560		OK	3000	3001
-JO80_CKAN_A37C25E5AD	https://data.qld.gov.au	83595410-ce72-40db-a2ed-db17efcdd2ae	1		OK	1	1
 JO80_CKAN_A37EDB2CC2	https://data.qld.gov.au	d60cdf70-2f92-4440-8171-88dcab7c6a17	1503	Custodial Offender Snapshot - Statewide (01/12/2018)	OK	1503	1503
 JO80_CKAN_A381924E9A	https://catalogodatos.gub.uy	d14911ec-fec5-4fe4-853f-d84b542b4dc3	20	RAZON SOCIAL	OK	20	20
 JO80_CKAN_A391D61BFB	https://catalog.data.metro.tokyo.lg.jp	68ace1c8-e879-489f-9cda-031b1a3aca9b	78		OK	78	78
@@ -9357,7 +9365,6 @@ JO80_CKAN_A5F2CC7CB5	https://www.datosabiertos.gob.pa	c12e6c18-f250-497e-83aa-83
 JO80_CKAN_A5F6543EE8	https://catalog.data.metro.tokyo.lg.jp	0cb8da77-f36c-43d3-9a1d-7f8d4ae4b537	67	年月	OK	67	67
 JO80_CKAN_A5F7B8E878	https://catalog.data.metro.tokyo.lg.jp	08d299f5-606a-433e-b487-85c6f519e636	47	年平均・月・前年同月比	OK	47	47
 JO80_CKAN_A5FF54D5C8	https://catalog.data.metro.tokyo.lg.jp	cbd70e83-fa07-438f-a35d-d96ecf14476c	68	年月	OK	68	68
-JO80_CKAN_A601F846BF	https://data.qld.gov.au	965eb180-312d-421f-8ae2-52bcc90c93cc	15	description	OK	15	15
 JO80_CKAN_A60A9CD0DB	https://catalog.data.metro.tokyo.lg.jp	4cc60366-b988-4bcf-8fc6-94ff12fd2227	4	”­”„Š	OK	4	4
 JO80_CKAN_A60E3EE0E8	https://catalog.data.metro.tokyo.lg.jp	1af94d02-5fd6-46d1-9bda-7cfb50c3ff3f	69	国・地域(人)	OK	69	69
 JO80_CKAN_A60FAAB161	https://data.qld.gov.au	24941fcf-8f2f-4b32-9c07-96e72c53c65c	643	Legal entity	OK	643	643
@@ -9366,6 +9373,7 @@ JO80_CKAN_A617C90E98	https://catalog.data.metro.tokyo.lg.jp	6b171a8f-68aa-4864-a
 JO80_CKAN_A61831BD9F	https://www.datosabiertos.gob.pa	4f9de0a6-3e75-482b-a047-8e4f2b2569d5	4	CORREDOR	OK	4	4
 JO80_CKAN_A61D368BE6	https://data.qld.gov.au	cffdb236-f022-45de-bf7e-f9745dba74a2	96	Officer Name Position and Command	OK	96	96
 JO80_CKAN_A61ECBA025	https://www.datosabiertos.gob.pa	814848d4-c518-4c7d-9e3b-093e3d2ae197	35100	Nombre	OK	3000	3001
+JO80_CKAN_A622E860CE	https://www.datosabiertos.gob.pa	ed0a31d0-0342-4552-aefe-76092fd2bfab	139	Alutech Sociedad Anonima de Capital Variable (4) (7)	OK	139	139
 JO80_CKAN_A622EE5BA1	https://data.qld.gov.au	b80de25b-5185-43f2-b7b7-98ad3f457ebd	2999	Description Project Current	OK	2999	3000
 JO80_CKAN_A6261FF75C	https://data.qld.gov.au	f3ea966c-9fbb-4b19-ade3-9edb135231a0	12		OK	12	12
 JO80_CKAN_A62A7275A0	https://catalog.data.metro.tokyo.lg.jp	a0afaa6c-77be-4d08-9f91-066d1e4b9346	214	項目名	OK	214	214
@@ -9743,6 +9751,7 @@ JO80_CKAN_AC88F9618D	https://data.qld.gov.au	642487c5-1bd2-4611-82ce-589cca8a282
 JO80_CKAN_AC8E09A549	https://catalog.data.metro.tokyo.lg.jp	281ba066-445d-46d8-9535-1402189eeffe	45	年平均・月・前年同月比	OK	45	45
 JO80_CKAN_AC8FB9CC6E	https://catalog.data.metro.tokyo.lg.jp	c7c833bb-e1ec-4bc9-af68-e1fa508a405d	51	年平均・月・前年同月比	OK	51	51
 JO80_CKAN_AC92CD88B4	https://data.qld.gov.au	4cc8181b-5085-4c40-b968-5dadb71439ab	52370		OK	3000	3001
+JO80_CKAN_AC99BF52E2	https://data.qld.gov.au	bc9db9c2-64e5-4699-a319-c87966f12da7	5	Consultancy category	OK	5	5
 JO80_CKAN_AC9D3D93F0	https://catalog.data.metro.tokyo.lg.jp	49effbdd-5fb0-4b9f-a65d-d132aa44ce5c	24	年次・月次	OK	24	24
 JO80_CKAN_AC9EF323DB	https://catalog.data.metro.tokyo.lg.jp	205ccb28-cd77-4d17-9543-cc9a48305399	217	項目名	OK	217	217
 JO80_CKAN_ACA3DDCA55	https://catalog.data.metro.tokyo.lg.jp	ca42004f-fb8b-48e0-ac71-c477a00e0a80	140	項目名	OK	140	140
@@ -9780,7 +9789,6 @@ JO80_CKAN_AD47B141FE	https://catalog.data.metro.tokyo.lg.jp	ab967f41-fb6d-4243-8
 JO80_CKAN_AD480D1DA7	https://data.qld.gov.au	af210834-f3c5-4c61-b000-9d071c33d412	77		OK	77	77
 JO80_CKAN_AD4DEC2020	https://data.qld.gov.au	c7be4ed2-27fd-4e67-acdf-0aad4d6ba4df	1435	SHORT_DESCRIPTION	OK	1435	1435
 JO80_CKAN_AD5401CCA8	https://data.qld.gov.au	9c8eaa62-ecdd-4dfa-886d-3a8882da4339	3	Position	OK	3	3
-JO80_CKAN_AD55000745	https://catalog.data.metro.tokyo.lg.jp	712356a9-c9db-440c-980d-85c70eee44db	7	表‐5 準公営企業会計資金 平均残高見込み	OK	7	7
 JO80_CKAN_AD594DA31E	https://data.qld.gov.au	9fdc992b-5b12-46d2-9947-829fdca7803b	1		OK	1	1
 JO80_CKAN_AD59F6BE2D	https://catalog.data.metro.tokyo.lg.jp	bc9c37c1-881a-48d0-bc27-93f6feec17ff	137		OK	137	137
 JO80_CKAN_AD5CEF5AAD	https://catalog.data.metro.tokyo.lg.jp	9a412e39-a067-4521-96ef-be9dafc3df9e	47	年平均・月・前年同月比	OK	47	47
@@ -9798,6 +9806,7 @@ JO80_CKAN_AD7F5E5EAC	https://data.qld.gov.au	4281af4e-aa59-4b30-aa0d-95735d94f0c
 JO80_CKAN_AD82D1C38D	https://data.qld.gov.au	ab60b2a9-6f9a-474d-9202-3927afab6eb5	2686		OK	2686	2687
 JO80_CKAN_AD879269CF	https://catalog.data.metro.tokyo.lg.jp	f850a86f-b8ea-4405-88e2-b71f42f231a0	69	年	OK	69	69
 JO80_CKAN_AD8924C327	https://catalog.data.metro.tokyo.lg.jp	a7352057-9049-462f-85e0-7f1d285bb367	140	項目名	OK	140	140
+JO80_CKAN_AD9AF7260D	https://data.qld.gov.au	a8db1eee-21c0-4fc4-9d65-4bb766e9cc7c	1		OK	1	1
 JO80_CKAN_AD9BCC9C3C	https://data.qld.gov.au	2226eb7c-ede7-4f97-a591-6004baa9730c	3	Queensland Language Services Policy measure	OK	3	3
 JO80_CKAN_AD9D75F118	https://catalog.data.metro.tokyo.lg.jp	04b91309-8fcc-4d38-a609-872c2be38427	3	期日	OK	3	3
 JO80_CKAN_ADA61763E5	https://catalog.data.metro.tokyo.lg.jp	574fbdb9-00fb-4540-a85a-0d8c1a6fb650	553	施設名称	OK	553	553
@@ -9880,6 +9889,7 @@ JO80_CKAN_AEE4FDC676	https://data.qld.gov.au	e3353cfe-25c4-4fc7-bf58-f9d37e61fd6
 JO80_CKAN_AEE60AF36A	https://catalog.data.metro.tokyo.lg.jp	7a73b462-166e-4e4b-8975-a487adb47713	42		OK	42	42
 JO80_CKAN_AEE9A90D5B	https://catalog.data.metro.tokyo.lg.jp	7b534901-2e2b-4cd9-a3e2-72bd2b189f7f	44	年平均・月・前年同月比	OK	44	44
 JO80_CKAN_AEEC8BE3B1	https://www.datosabiertos.gob.pa	4b12c971-069c-497b-9997-cfb7abdd48f4	32		OK	32	32
+JO80_CKAN_AEEF684695	https://data.qld.gov.au	c629e954-9fef-4b3b-9d60-86cb2115f663	6	Consultancy category	OK	6	6
 JO80_CKAN_AEFA97B5B5	https://www.datosabiertos.gob.pa	dbefe5a6-7d81-47d1-a97a-2537a5778061	14		OK	14	14
 JO80_CKAN_AEFC22BCC0	https://data.qld.gov.au	ec374f17-8863-4af1-ac77-62c9a8874932	8760		OK	3000	3001
 JO80_CKAN_AF114009DC	https://catalog.data.metro.tokyo.lg.jp	2c35726f-dea2-46e7-a629-40808f74c7d0	67	国名	OK	67	67
@@ -9890,6 +9900,7 @@ JO80_CKAN_AF19F5423F	https://data.qld.gov.au	439be896-b66c-4481-b7ec-1fd5532a6aa
 JO80_CKAN_AF1B21DE55	https://data.qld.gov.au	d999eb0d-5956-4f89-ab78-d76d36f08833	77		OK	77	77
 JO80_CKAN_AF1C080800	https://www.datosabiertos.gob.pa	9e99ee85-4831-4b60-8329-7cc425f1e1cf	97	None	OK	97	97
 JO80_CKAN_AF1D810A9D	https://catalog.data.metro.tokyo.lg.jp	9ac2b873-a9df-4cb4-8de5-bd079d3de048	20	産業	OK	20	20
+JO80_CKAN_AF23C02C84	https://data.qld.gov.au	123f6189-d587-4695-8ee4-7a6efcb92bb2	1		OK	1	1
 JO80_CKAN_AF2498DE3B	https://data.qld.gov.au	aceb6dcf-44f7-44b4-8ab6-76dc6c18a236	16	Description of gift or benefit	OK	16	16
 JO80_CKAN_AF30E46F63	https://data.qld.gov.au	02750bf7-44ce-4871-a224-b8ea004c24c2	750		OK	750	750
 JO80_CKAN_AF33641C66	https://data.qld.gov.au	b3e058ff-4d2a-4499-abf5-f533a87a4a3a	169	Contract description/name	OK	169	169
@@ -9972,6 +9983,7 @@ JO80_CKAN_B062564DB0	https://catalog.data.metro.tokyo.lg.jp	7c0160ee-7823-47f0-8
 JO80_CKAN_B06AACC131	https://data.qld.gov.au	f509117a-1ce4-48ca-a460-30304a231ff2	8760		OK	3000	3001
 JO80_CKAN_B06D04D8C7	https://data.qld.gov.au	44f9ff6e-df88-4758-bfc8-fb158874dc67	1	Notes	OK	1	1
 JO80_CKAN_B070487BFB	https://data.qld.gov.au	e32ced42-dbe3-42be-863b-850fab599afd	22		OK	22	22
+JO80_CKAN_B07586B794	https://data.qld.gov.au	a04dc8bd-b5e0-4f35-ab30-6501e1e243bd	1	Name of officer/member	OK	1	1
 JO80_CKAN_B0758E315B	https://www.datosabiertos.gob.pa	84ef4fa4-bf18-41f0-be60-bff7ff2ae4c6	25	None	OK	25	25
 JO80_CKAN_B079315035	https://data.qld.gov.au	065e4496-8138-419b-85f3-112fac016dea	11	Custodial Incidents Report	OK	11	11
 JO80_CKAN_B07B96D931	https://data.qld.gov.au	e71500e5-5124-457f-8bea-2d57f1dfed9f	32		OK	32	32
@@ -10026,7 +10038,6 @@ JO80_CKAN_B15E67756B	https://www.datosabiertos.gob.pa	4212e926-1fa6-411c-a1bc-94
 JO80_CKAN_B171E5B496	https://catalog.data.metro.tokyo.lg.jp	9942c1ae-4e6e-41fb-8e74-2a39b9db135c	214	項目名	OK	214	214
 JO80_CKAN_B1765070E6	https://catalog.data.metro.tokyo.lg.jp	5f16d682-880c-4aef-8a3d-d4b265b48b58	11	規模	OK	11	11
 JO80_CKAN_B180D5CC2D	https://catalog.data.metro.tokyo.lg.jp	75e90c6c-61c7-44da-a81d-bb6865f08dba	24	年次	OK	24	24
-JO80_CKAN_B185036412	https://data.qld.gov.au	535e7018-8472-4474-8e29-386a021cac83	14	description	OK	14	14
 JO80_CKAN_B1860A7F56	https://www.datosabiertos.gob.pa	3155aa5f-6d3a-4188-b789-79aa8a258efc	146	NOMBRE	OK	146	146
 JO80_CKAN_B18A3115FF	https://catalogodatos.gub.uy	4f530fa5-1cf9-421b-8778-2a063473c266	31		OK	31	31
 JO80_CKAN_B18AB2B602	https://catalog.data.metro.tokyo.lg.jp	c0ef1605-44bf-4d2c-bd7a-bb2180d78e5c	29	産業中分類	OK	29	29
@@ -10107,6 +10118,7 @@ JO80_CKAN_B307C279F2	https://data.qld.gov.au	ef6bcfe8-ebaa-4fa0-ab8d-3c2b0818110
 JO80_CKAN_B3083D1D2E	https://catalogodatos.gub.uy	9bedb4f6-a527-4607-80bf-9dc9f1eef419	31		OK	31	31
 JO80_CKAN_B308ACA00F	https://data.qld.gov.au	a830c8dd-cdae-464b-90f2-6f8d3e04a299	720	Contract description/name	OK	720	720
 JO80_CKAN_B312C7B8F6	https://catalogodatos.gub.uy	eb048725-f844-4971-bd7c-90c117ed2642	26239		OK	3000	3001
+JO80_CKAN_B31335A4E1	https://data.qld.gov.au	3b0553d9-5d67-491b-915b-ba1c15bed461	6	Consultancy category	OK	6	6
 JO80_CKAN_B31CDEB87A	https://data.qld.gov.au	f98feae0-c61d-4fc7-a063-e0c5431efa24	90870		OK	3000	3001
 JO80_CKAN_B31E6371EC	https://catalog.data.metro.tokyo.lg.jp	8c8f7df9-ab6f-429c-bd1a-f846282618a1	1	設備	OK	1	1
 JO80_CKAN_B32381E4AE	https://data.qld.gov.au	d4e7897a-bb3f-43a9-9a8e-44daa0bba66d	2		OK	2	2
@@ -10202,6 +10214,7 @@ JO80_CKAN_B4AB2A26B1	https://data.qld.gov.au	8902ff8a-c74b-435c-b37d-8d39133df40
 JO80_CKAN_B4B0365BF7	https://data.qld.gov.au	acc3a7c0-845f-4ca9-bcab-0f9ea19e4bad	12		OK	12	12
 JO80_CKAN_B4B16D17E9	https://data.qld.gov.au	31805970-df17-43b9-9c63-0c9b37812eb7	3	Funding title	OK	3	3
 JO80_CKAN_B4B19FA58B	https://data.qld.gov.au	9b26f687-f60c-4523-a5d0-406df9b1843c	3	Name	OK	3	3
+JO80_CKAN_B4CAE4180A	https://data.qld.gov.au	c0e60876-2b40-4b45-93c7-666674e0b3df	6	Consultancy category	OK	6	6
 JO80_CKAN_B4CDEABAA3	https://catalog.data.metro.tokyo.lg.jp	396821f1-7e50-4a40-9622-9173b7755634	28	年月	OK	28	28
 JO80_CKAN_B4CF46BCA5	https://www.datosabiertos.gob.pa	8d5bf4fd-77eb-4c66-8c5d-b0681d8237f0	6	I TRIM	OK	6	6
 JO80_CKAN_B4D3604D50	https://data.qld.gov.au	b31047a6-1628-469a-9450-b859ff3fcad8	2912	Service provider name	OK	2912	2913
@@ -10224,7 +10237,6 @@ JO80_CKAN_B52FDE235F	https://data.qld.gov.au	d75d0ffe-44b7-405b-8883-1e6f43812af
 JO80_CKAN_B5395701F8	https://data.qld.gov.au	a1284420-7053-4af3-b9ae-a80d9a0ca2b6	10972		OK	3000	3001
 JO80_CKAN_B54041F89E	https://catalog.data.metro.tokyo.lg.jp	391625fb-64de-44cd-bfb1-bd79dab70a48	75		OK	75	75
 JO80_CKAN_B54237CFFE	https://catalog.data.metro.tokyo.lg.jp	af972922-9ecd-4986-b199-2def37489306	81		OK	81	81
-JO80_CKAN_B5487368E2	https://www.datosabiertos.gob.pa	b99e4eb6-dcf5-4599-8830-158891e7b259	218	Razón Social	OK	218	218
 JO80_CKAN_B548B44837	https://data.qld.gov.au	507f2658-8286-457a-b432-587efe87a317	28	Section item	OK	28	28
 JO80_CKAN_B54D2586E3	https://www.datosabiertos.gob.pa	85cbd003-3ce0-4626-ac96-c74306b9f6c5	3	Pa¡s de Origen	OK	3	3
 JO80_CKAN_B5503900C2	https://catalogodatos.gub.uy	d6ece082-04a4-4948-8f9c-adc608710873	40	Razón Social	OK	40	40
@@ -10279,6 +10291,7 @@ JO80_CKAN_B64D49219A	https://catalogodatos.gub.uy	88b623d7-bd33-4fc9-8a2e-15d594
 JO80_CKAN_B65303B3C6	https://data.qld.gov.au	128a5f16-7705-47f3-a935-5e715de04230	8760		OK	3000	3001
 JO80_CKAN_B657F5157C	https://data.qld.gov.au	f6acf0de-97f2-4e29-ac88-cb40da10b581	5242		OK	3000	3001
 JO80_CKAN_B658414913	https://catalog.data.metro.tokyo.lg.jp	fa445069-2454-40eb-a8e6-ac3e9d4088f4	7	名称	OK	7	7
+JO80_CKAN_B6626C6AF7	https://data.qld.gov.au	82749a8d-9217-45a6-970d-151c867c3c64	15	description	OK	15	15
 JO80_CKAN_B666E4F7FE	https://catalog.data.metro.tokyo.lg.jp	09a98c8a-79b8-4bbb-b858-c5868e4e678a	45	年平均・月・前年同月比	OK	45	45
 JO80_CKAN_B667D30E56	https://data.qld.gov.au	9fe98ff8-9626-4a78-a96f-e35d4a29a7a6	6157	Legal entity name	OK	3000	3001
 JO80_CKAN_B66840E089	https://catalog.data.metro.tokyo.lg.jp	b0239e3f-f93d-4a68-b895-d941d139bbdd	33	総平均・大類別/類別/品目数/ウエイト	OK	33	33
@@ -10523,7 +10536,6 @@ JO80_CKAN_BB0110601D	https://data.qld.gov.au	88eed1d6-49af-4908-9bb3-6aaf2a6397a
 JO80_CKAN_BB026B4F88	https://catalog.data.metro.tokyo.lg.jp	110eca8f-a214-492f-987f-f21ab42e9012	188	名称	OK	188	188
 JO80_CKAN_BB028563FE	https://data.qld.gov.au	049271ab-f173-449e-a410-e19cce8dfb1a	6		OK	6	6
 JO80_CKAN_BB04F2D069	https://catalog.data.metro.tokyo.lg.jp	95aa5678-22f1-49d0-a5a5-1e752a1fb157	70	年	OK	70	70
-JO80_CKAN_BB06D82CCD	https://data.qld.gov.au	f5bd426e-0735-4074-9511-094fb22e4d1a	1	Complaint -sequential numbering only for this table- has no rel	OK	1	1
 JO80_CKAN_BB0EF917B8	https://www.datosabiertos.gob.pa	a522046b-1dcb-48cd-acb3-ff7056cdeb38	79	DIRECCION DE ADMINISTRACION Y FINANZAS	OK	79	79
 JO80_CKAN_BB108C1BD7	https://catalog.data.metro.tokyo.lg.jp	68b43294-3580-42c2-a3ca-e475551915ba	81	地域	OK	81	81
 JO80_CKAN_BB1501143E	https://data.qld.gov.au	cc3b18f0-98ac-4335-8da7-3b433f3b25e8	7		OK	7	7
@@ -10651,6 +10663,7 @@ JO80_CKAN_BD52479BF7	https://catalog.data.metro.tokyo.lg.jp	65df7650-5be6-499e-b
 JO80_CKAN_BD559F0E8E	https://catalog.data.metro.tokyo.lg.jp	11d2908f-d6dc-4766-a875-7558a15dc5a7	24	年次・月次	OK	24	24
 JO80_CKAN_BD6D35C682	https://catalog.data.metro.tokyo.lg.jp	e6dca49c-65ed-4513-9227-6215d7fcaa69	37	産業	OK	37	37
 JO80_CKAN_BD6F239CF7	https://catalog.data.metro.tokyo.lg.jp	c6b4125b-56ed-4dee-976c-5460cdc179f0	34	総平均・大類別/類別/品目数/ウエイト	OK	34	34
+JO80_CKAN_BD6F5C34B9	https://data.qld.gov.au	d52763f9-83be-4104-b93e-2550eb56d80c	1		OK	1	1
 JO80_CKAN_BD6FF87403	https://catalog.data.metro.tokyo.lg.jp	ce60cad8-04d5-4c0b-a9ab-d8e83f6fd3b7	44	年平均・月・前年同月比	OK	44	44
 JO80_CKAN_BD725344E2	https://catalog.data.metro.tokyo.lg.jp	4397c7d0-6863-468a-bb74-f6386870ba54	62	地域名称	OK	62	62
 JO80_CKAN_BD76D741F6	https://data.qld.gov.au	91365869-b38a-4541-8813-66c0ca6a89cd	13	Column B	OK	13	13
@@ -10732,6 +10745,7 @@ JO80_CKAN_BEC81B9B1D	https://catalog.data.metro.tokyo.lg.jp	791c0308-647e-405c-b
 JO80_CKAN_BECDFDAB15	https://data.qld.gov.au	6337d808-ff90-4889-9a52-b2c3f77dcccd	1410		OK	1410	1410
 JO80_CKAN_BED281DAD4	https://catalog.data.metro.tokyo.lg.jp	7140f7db-459a-4093-89e6-27acb640cbf2	25	年平均	OK	25	25
 JO80_CKAN_BED7167328	https://data.qld.gov.au	e011b7a4-5fa9-4b7c-848d-345d482ec011	1406	Custodial Offender Snapshot - Statewide (01/05/2015)	OK	1406	1406
+JO80_CKAN_BED7CA228A	https://www.datosabiertos.gob.pa	a4dfcea4-9149-4db9-9278-00882cff40ea	288	Cuotas de Participaci¢n	OK	288	288
 JO80_CKAN_BEE16AFCF9	https://data.qld.gov.au	5ce78dc0-d178-46d0-80a0-07c1b1d88f40	1000		OK	1000	1000
 JO80_CKAN_BEE2E3FAD5	https://catalog.data.metro.tokyo.lg.jp	e32ccf92-3358-4680-a862-95bd936b979c	16		OK	16	16
 JO80_CKAN_BEE43CE395	https://data.qld.gov.au	d9f066a3-fcb5-4029-af81-9d32188a7eeb	1		OK	1	1
@@ -11457,6 +11471,7 @@ JO80_CKAN_CB31022B13	https://catalog.data.metro.tokyo.lg.jp	6874a1ab-5359-4918-b
 JO80_CKAN_CB34B100E6	https://data.qld.gov.au	3803b303-ad34-49ae-b6cd-753a41d7848f	18	TOTAL CASES	OK	18	18
 JO80_CKAN_CB35345B6F	https://data.qld.gov.au	8cfede7c-a851-418f-86f9-b916a873a924	1		OK	1	1
 JO80_CKAN_CB4811A122	https://data.qld.gov.au	ea08fbf2-6420-4ad9-b3c8-c00f085551ca	26		OK	26	26
+JO80_CKAN_CB49CD7308	https://data.qld.gov.au	4afbfcc7-6bf6-40a8-bd59-4daaacc033b7	14	description	OK	14	14
 JO80_CKAN_CB4C3F2585	https://catalog.data.metro.tokyo.lg.jp	aecdf2d1-a38e-4189-802b-a17c630b679a	8	内容	OK	8	8
 JO80_CKAN_CB54157F2D	https://catalog.data.metro.tokyo.lg.jp	abb01044-b629-4cd7-b42c-ace51ed908b7	24	年月	OK	24	24
 JO80_CKAN_CB554ED2AB	https://www.datosabiertos.gob.pa	95d5dffc-a32d-4a73-9409-7d563feca8f6	3	Subdirecci--n de Plaza y Mercados	OK	3	3
@@ -11714,6 +11729,7 @@ JO80_CKAN_CFCB9D00FD	https://data.qld.gov.au	a96e0403-1a5b-4a1e-b25f-3e6e866e9d3
 JO80_CKAN_CFD01EA5E4	https://data.qld.gov.au	b4605ca7-45be-492e-ac38-7db3aa92ae06	25761		OK	3000	3001
 JO80_CKAN_CFD2F21BDF	https://data.qld.gov.au	d9e15053-c4a8-4d38-84c9-27283d2c1387	5137		OK	3000	3001
 JO80_CKAN_CFD61F1E2B	https://data.qld.gov.au	a95c6c09-65d2-487d-b051-338d49ed3470	4		OK	4	4
+JO80_CKAN_CFEE7A8208	https://www.datosabiertos.gob.pa	5a072225-5ddf-436d-8f05-8c85d4d871c1	218	Razón Social	OK	218	218
 JO80_CKAN_CFF0A67500	https://data.qld.gov.au	a9a14483-d4dc-430c-bf49-fa44803f3146	4	Contract description/name	OK	4	4
 JO80_CKAN_CFF37ABDAC	https://data.qld.gov.au	6cf8099d-81a2-45e7-9e70-92470271574b	328		OK	328	328
 JO80_CKAN_CFF50D938D	https://data.qld.gov.au	240955db-f3f2-40d0-a940-bd9947f75397	648		OK	648	648
@@ -11744,6 +11760,7 @@ JO80_CKAN_D05172EF0D	https://data.qld.gov.au	34e12e3b-7d6b-429b-9bfd-ba6e5d96789
 JO80_CKAN_D057D826EC	https://catalog.data.metro.tokyo.lg.jp	786425c0-cb0e-4405-b352-8c23ba1ab9d3	11328		OK	3000	3001
 JO80_CKAN_D06192AE41	https://catalog.data.metro.tokyo.lg.jp	7fc9469c-5954-4e7b-ab50-a4bb02a26141	9		OK	9	9
 JO80_CKAN_D062AAD06D	https://catalog.data.metro.tokyo.lg.jp	ba61c475-ab07-4805-9c1f-509a7ef1a843	24	年次	OK	24	24
+JO80_CKAN_D064F817D0	https://data.qld.gov.au	9fcb079d-fbd2-4e96-a757-d451ee068f92	4	Condition grade	OK	4	4
 JO80_CKAN_D0651DE7E1	https://data.qld.gov.au	e01a0319-5224-48b6-a859-4b316d1087a9	8760		OK	3000	3001
 JO80_CKAN_D06BF89646	https://data.qld.gov.au	273e7c9d-c7fc-45ee-9fbd-c34516bba7bd	5254		OK	3000	3001
 JO80_CKAN_D0782BFA92	https://www.datosabiertos.gob.pa	97c011ba-bb30-431f-b285-2fb8190bac51	15	PROCESOS ADMINISTRATIVOS SANCIONATORIOS	OK	15	15
@@ -11845,6 +11862,7 @@ JO80_CKAN_D22D2BCA5A	https://data.qld.gov.au	719029e0-5d08-4e49-9182-041415b703f
 JO80_CKAN_D231238073	https://catalog.data.metro.tokyo.lg.jp	268e5e5e-51ab-4109-b714-c3bfd68280bf	35	総平均・大類別/類別/品目数/ウエイト	OK	35	35
 JO80_CKAN_D2362F6787	https://catalog.data.metro.tokyo.lg.jp	e7a9164f-3ebc-42aa-87f7-a00cc22d6ba8	214	項目名	OK	214	214
 JO80_CKAN_D23C0AEF7E	https://catalogodatos.gub.uy	72bda458-bd77-4f15-96d4-68e9ab2f7473	31		OK	31	31
+JO80_CKAN_D24036B783	https://data.qld.gov.au	e7b078a3-a543-4ddd-afb2-40cc6d1e5f63	3	Consultancy category	OK	3	3
 JO80_CKAN_D24E26F534	https://data.qld.gov.au	05ad5b09-134f-4530-8fa7-5a8d9aa6ca80	202	Award Centre	OK	202	202
 JO80_CKAN_D257A97C7D	https://www.datosabiertos.gob.pa	e75f300f-30b7-4162-8c36-024a1125d6da	5	PAIS ORIGEN	OK	5	5
 JO80_CKAN_D262CCE307	https://data.qld.gov.au	2c9ed562-10b1-4393-ad6a-a55af2c2ff7c	51088		OK	3000	3001
@@ -11903,7 +11921,6 @@ JO80_CKAN_D36A952DC1	https://catalog.data.metro.tokyo.lg.jp	249366fe-314b-4086-b
 JO80_CKAN_D36A999D07	https://catalog.data.metro.tokyo.lg.jp	93a7fc23-91a4-4cfb-b3d7-9b6cc11090c9	70	国・地域(人)	OK	70	70
 JO80_CKAN_D36BE5776E	https://data.qld.gov.au	4dc8e1b2-7a3c-45e0-a0bd-a3459b8638d2	8760		OK	3000	3001
 JO80_CKAN_D3738DD6C1	https://catalog.data.metro.tokyo.lg.jp	0737b7d4-efff-4d7e-8c17-b9f8c6a304c5	67	年	OK	67	67
-JO80_CKAN_D37EE75A7B	https://www.datosabiertos.gob.pa	ecd67c08-04df-4a23-ad6c-e6d1264cb808	4		OK	4	4
 JO80_CKAN_D3807EE32A	https://data.qld.gov.au	d94e7ec6-843c-42e1-a66e-e2575a2664d0	12		OK	12	12
 JO80_CKAN_D383850040	https://catalog.data.metro.tokyo.lg.jp	e010e940-ce9a-45e1-b5b4-334209b9b084	5	路線名	OK	5	5
 JO80_CKAN_D3870A991B	https://www.datosabiertos.gob.pa	e7d370c1-2eba-4126-b4b1-fd729ecf9f8f	1167	Detalle	OK	1167	1167
@@ -11912,6 +11929,7 @@ JO80_CKAN_D389C7DB80	https://catalog.data.metro.tokyo.lg.jp	9213f33e-f58f-4f97-b
 JO80_CKAN_D38B68EE0F	https://catalog.data.metro.tokyo.lg.jp	2d428d8f-879b-4fc8-bf3f-c7a8b1fef8dc	2		OK	2	2
 JO80_CKAN_D38E521411	https://catalog.data.metro.tokyo.lg.jp	4ec76a1f-61cc-4f75-a234-f53b8691a7dc	18	年度	OK	18	18
 JO80_CKAN_D393DB8719	https://data.qld.gov.au	b60c780e-c7c4-41ba-86fe-5594e713b6fb	8		OK	8	8
+JO80_CKAN_D39D842746	https://www.datosabiertos.gob.pa	f73daf51-19af-42e3-9341-be48bc2615d9	4		OK	4	4
 JO80_CKAN_D3A13A6539	https://www.datosabiertos.gob.pa	52976580-ab92-42f8-a0f5-5f84a679802f	381		OK	381	381
 JO80_CKAN_D3A562041E	https://data.qld.gov.au	43a70d5f-0276-4a0a-88c8-32642d144c0d	36	Month	OK	36	36
 JO80_CKAN_D3A641EC6D	https://data.qld.gov.au	6694dd80-072f-411d-819d-213821eeca7e	402	Council Name	OK	402	402
@@ -12114,6 +12132,7 @@ JO80_CKAN_D6FF778050	https://www.datosabiertos.gob.pa	71a7e1f8-a10e-430d-830f-51
 JO80_CKAN_D70242AC14	https://catalog.data.metro.tokyo.lg.jp	6690726c-3091-465f-a134-39b0c69362d4	4	hgQTQ^ݕǂQPO^DgQRPVQ	OK	4	4
 JO80_CKAN_D7037A67EE	https://data.qld.gov.au	092c72e3-737a-4cf9-b72b-84cef80d7fbc	17520		OK	3000	3001
 JO80_CKAN_D70897E19C	https://catalog.data.metro.tokyo.lg.jp	5b51f195-10ec-469f-983e-a19a2c36d89a	3		OK	3	3
+JO80_CKAN_D70F996832	https://data.qld.gov.au	23bdec51-9aa5-4167-b80c-decca0b51099	1		OK	1	1
 JO80_CKAN_D70FC99875	https://data.qld.gov.au	4017bfa8-f86c-4d51-8cd1-81396234a20b	1632		OK	1632	1632
 JO80_CKAN_D7152792B8	https://data.qld.gov.au	4a096afb-edf9-4d44-b05c-0f52e16b1573	4		OK	4	4
 JO80_CKAN_D72232E6F5	https://catalog.data.metro.tokyo.lg.jp	3db691b4-0f7d-4734-97f5-6c519cf9b792	91	区分・年	OK	91	91
@@ -12327,6 +12346,7 @@ JO80_CKAN_DB05C7F2D6	https://data.qld.gov.au	37060314-5d93-429c-a0a9-7a246f0198d
 JO80_CKAN_DB098A6F1D	https://catalog.data.metro.tokyo.lg.jp	b3da1224-d63b-4a46-a5d3-1db4710de9c1	2		OK	2	2
 JO80_CKAN_DB0CD5988B	https://data.qld.gov.au	148419a9-d6ae-4a7f-8db9-6cacdcbfb623	11		OK	11	11
 JO80_CKAN_DB1E470DE9	https://www.datosabiertos.gob.pa	fcf7c0db-b95d-4569-aff9-a6ac51f5a678	24	PRODUCTO	OK	24	24
+JO80_CKAN_DB263A6AA8	https://www.datosabiertos.gob.pa	2e0cfc52-10cc-4c1b-b802-60be4b8f891b	61	Diego Wurms	OK	61	61
 JO80_CKAN_DB265C510B	https://catalog.data.metro.tokyo.lg.jp	66a231b1-9326-4b7a-95f8-7cdc80736d8c	140	項目名	OK	140	140
 JO80_CKAN_DB2865F125	https://catalog.data.metro.tokyo.lg.jp	26491acc-eb5d-4493-873b-af9520b12350	29	国/年月	OK	29	29
 JO80_CKAN_DB29565A94	https://www.datosabiertos.gob.pa	e6757aa9-0f1c-42b7-a652-23d98524267d	583		OK	583	583
@@ -12715,6 +12735,7 @@ JO80_CKAN_E1DD2A721F	https://catalog.data.metro.tokyo.lg.jp	df74b072-ccda-4d0c-a
 JO80_CKAN_E1DECCAC5D	https://data.qld.gov.au	3afe8008-f482-4144-9750-e87ff35f2206	12	Month	OK	12	12
 JO80_CKAN_E1E0297E2E	https://catalog.data.metro.tokyo.lg.jp	6d0b455b-ca37-43d4-8341-e28cb438a990	17		OK	17	17
 JO80_CKAN_E1E1122877	https://data.qld.gov.au	b88b331e-aae6-49de-907e-e086171e1ca7	90	Concession	OK	90	90
+JO80_CKAN_E1E88A98C1	https://www.datosabiertos.gob.pa	b49bff0a-acb5-468d-8d0e-c5b186e0f563	22	NOMBRE	OK	22	22
 JO80_CKAN_E1E9759976	https://data.qld.gov.au	b85ecabf-7849-422d-b44d-49c54a3a7c8e	626	Suburb	OK	626	626
 JO80_CKAN_E1F02B9406	https://catalogodatos.gub.uy	99215791-32bb-4c26-b3ba-ed0af0ead369	128064		OK	3000	3001
 JO80_CKAN_E1F0B8D2EC	https://catalog.data.metro.tokyo.lg.jp	89ef7418-797f-494d-b673-5ab85207735e	45	年平均・月・前年同月比	OK	45	45
@@ -12937,6 +12958,7 @@ JO80_CKAN_E57ECA32A6	https://data.qld.gov.au	8112f704-b1a4-4c91-a521-4e98afd4f81
 JO80_CKAN_E585BD0D4A	https://data.qld.gov.au	b62b9db6-7927-43d1-bb68-afa39375b16c	109	Contract description/name	OK	109	109
 JO80_CKAN_E58610C0C4	https://data.qld.gov.au	dd3b069a-69c4-4a0e-8b30-86242b88d3f6	39444	Title	OK	3000	3001
 JO80_CKAN_E5869BBCE4	https://catalog.data.metro.tokyo.lg.jp	e0314fe8-c8ff-4ca1-90d5-a127a7382d55	9		OK	9	9
+JO80_CKAN_E5914435C4	https://data.qld.gov.au	0b9a203f-1c45-4345-af05-91ad98c6232a	71	Name of officer / member and position	OK	71	71
 JO80_CKAN_E592469ED3	https://data.qld.gov.au	1d6a6dec-b6b9-4aa6-9b32-69a4ac3ce808	5	No answer	OK	5	5
 JO80_CKAN_E596943C62	https://catalog.data.metro.tokyo.lg.jp	07c5b9a5-8c43-45f6-af07-918c39af7d7e	11	機関名	OK	11	11
 JO80_CKAN_E59DEEB4E2	https://data.qld.gov.au	99329df7-fb68-4b5e-886c-dcd9e8346eeb	8784		OK	3000	3001
@@ -13141,6 +13163,7 @@ JO80_CKAN_E94F779338	https://www.datosabiertos.gob.pa	a84d6581-9397-4e99-9d03-52
 JO80_CKAN_E950EBB030	https://data.qld.gov.au	411a08c5-05d2-485f-b3c0-6ee1e1b2252d	45765	Previous System ID	OK	3000	3001
 JO80_CKAN_E95203B2CF	https://catalog.data.metro.tokyo.lg.jp	5b15b0c7-9a3e-4d46-b690-c9b5170a3937	2	~	OK	2	2
 JO80_CKAN_E952422CF5	https://data.qld.gov.au	67c8cf49-cb29-4cd1-86ff-d61bfdb8cbba	17568		OK	3000	3001
+JO80_CKAN_E9587C3DBD	https://data.qld.gov.au	edd98d74-514c-4da2-b343-8d8351cf09cb	1		OK	1	1
 JO80_CKAN_E95B5ABF97	https://catalog.data.metro.tokyo.lg.jp	3ad8010d-84b6-404b-8f5a-137184dc5960	29	国/年月	OK	29	29
 JO80_CKAN_E9617B67FE	https://catalog.data.metro.tokyo.lg.jp	8bca3d1e-09a8-47b9-90dd-025e31f9dfff	70	年	OK	70	70
 JO80_CKAN_E96293FCC8	https://data.qld.gov.au	1cc5df5d-7f2d-4f23-9840-da70b5d69dd9	759	Given names	OK	759	759
@@ -13329,6 +13352,7 @@ JO80_CKAN_ED1540CF11	https://catalog.data.metro.tokyo.lg.jp	78de3c8a-2ea5-4c10-b
 JO80_CKAN_ED19A35BD9	https://www.datosabiertos.gob.pa	501bfbfd-5edd-41c0-a258-110c2ade7d4b	55	OBJETO DE GASTO	OK	55	55
 JO80_CKAN_ED19FC753F	https://data.qld.gov.au	013024d1-bccd-4ef2-9e5d-546472859f07	52560		OK	3000	3001
 JO80_CKAN_ED1E8F2958	https://data.qld.gov.au	483bba04-e13b-4079-9620-567cdec9d144	527	Suburb	OK	527	527
+JO80_CKAN_ED200844BF	https://data.qld.gov.au	21a4601b-a1f0-4096-8639-5464911339b5	1	Complaint -sequential numbering only for this table- has no rel	OK	1	1
 JO80_CKAN_ED3A3199AA	https://data.qld.gov.au	6e358004-a189-4625-82b5-c094e4a0dbd1	54929		OK	3000	3001
 JO80_CKAN_ED3BBC680D	https://data.qld.gov.au	c6694bab-36ce-48c8-9b05-917f9363d4e0	268	Month Year	OK	268	268
 JO80_CKAN_ED3FFCCF18	https://www.datosabiertos.gob.pa	d39d172c-d75e-448a-a591-a6f22a8a972c	11	None_1	OK	11	11
@@ -13401,6 +13425,7 @@ JO80_CKAN_EE43526E2C	https://data.qld.gov.au	3b8edd9f-8f3c-4505-988d-200b84fdd19
 JO80_CKAN_EE52C1356F	https://catalog.data.metro.tokyo.lg.jp	5b76a6ec-5b76-42bd-9152-8445b228254b	19	年度	OK	19	19
 JO80_CKAN_EE5766327E	https://data.qld.gov.au	8463b4ac-afa9-4906-b108-0e209cad625e	18	Project Organisation Funded	OK	18	18
 JO80_CKAN_EE5A3F77EE	https://data.qld.gov.au	7792d11b-1461-47a9-a3f8-5df0c042eb7e	92	Supplier address	OK	92	92
+JO80_CKAN_EE608ACDC8	https://catalog.data.metro.tokyo.lg.jp	daf5052d-6945-4e3b-9937-b8acc096182e	7	表‐5 準公営企業会計資金 平均残高見込み	OK	7	7
 JO80_CKAN_EE697B0891	https://catalog.data.metro.tokyo.lg.jp	3df926f1-24ef-4d0c-a4fa-d2fd906f833f	118		OK	118	118
 JO80_CKAN_EE6F25C2A1	https://www.datosabiertos.gob.pa	37e80e37-3200-44fb-9859-72a07003054e	227	Raz¢n Social	OK	227	227
 JO80_CKAN_EE7349B396	https://data.qld.gov.au	920dfd55-7c05-478a-8faa-1ee01075ea6f	2	Name of provider	OK	2	2
@@ -13532,6 +13557,7 @@ JO80_CKAN_F0AFF28210	https://data.qld.gov.au	7bf7f4cf-769a-4d6d-8485-682a67b39cb
 JO80_CKAN_F0B26B9835	https://catalog.data.metro.tokyo.lg.jp	7a17d7fc-2ae0-43a0-a9d6-b713c6f421e4	24	年次・月次	OK	24	24
 JO80_CKAN_F0B5761D3B	https://data.qld.gov.au	17755195-f133-44a1-955d-03588600540c	52525		OK	3000	3001
 JO80_CKAN_F0B74F0529	https://catalog.data.metro.tokyo.lg.jp	6fd4ce8c-5b59-43df-8d94-13aed4d2a36e	11	規模	OK	11	11
+JO80_CKAN_F0BB963F25	https://data.qld.gov.au	98adfca4-953e-44ce-883a-2a06166173a8	6	Consultancy category	OK	6	6
 JO80_CKAN_F0BEA2537B	https://data.qld.gov.au	55e4aad4-f779-45bc-a1df-147687b23196	52649		OK	3000	3001
 JO80_CKAN_F0C36E44B7	https://data.qld.gov.au	28dfb4a9-265b-4bff-86b9-6e0badd4d493	8760		OK	3000	3001
 JO80_CKAN_F0C559CC2F	https://catalog.data.metro.tokyo.lg.jp	6f3754ea-23a9-42b5-8912-60cd379b1b90	41		OK	41	41
@@ -13623,8 +13649,10 @@ JO80_CKAN_F23AB41751	https://data.qld.gov.au	157ba093-91bf-49e5-8eae-47b72c83ff2
 JO80_CKAN_F240A5554B	https://www.datosabiertos.gob.pa	a9851454-2c18-4f09-98f8-2679706c9256	20	NOMBRE	OK	20	20
 JO80_CKAN_F2415932E6	https://catalog.data.metro.tokyo.lg.jp	8ac99f0d-89ee-4293-9a24-cb3571098f29	45	年平均・月・前年同月比	OK	45	45
 JO80_CKAN_F245172CC9	https://data.qld.gov.au	83709765-b6c3-43b9-8392-1f8306a8ccfc	3	Month	OK	3	3
+JO80_CKAN_F247233445	https://data.qld.gov.au	833559a5-b6f4-4104-b39e-742a645cf07a	1		OK	1	1
 JO80_CKAN_F248FDF09C	https://catalog.data.metro.tokyo.lg.jp	0b55c9f9-2672-471b-a6c5-231e498235ef	8	無料乗車券の対象者	OK	8	8
 JO80_CKAN_F24A044A3A	https://data.qld.gov.au	7d9336ba-c210-4f4b-8174-67e00f82931d	397	Taxon	OK	397	397
+JO80_CKAN_F24CAD1128	https://data.qld.gov.au	5f5d1b0e-a67f-44a4-8dc5-84e2ec896afc	1		OK	1	1
 JO80_CKAN_F24D1221F9	https://data.qld.gov.au	bbdbdee1-5ced-4f91-abec-52c33b8928bb	630		OK	630	630
 JO80_CKAN_F24D28D9E2	https://catalog.data.metro.tokyo.lg.jp	e55e11c7-6f38-48bf-b223-995c40301b89	10	給料表区分	OK	10	10
 JO80_CKAN_F252CFCAD4	https://catalog.data.metro.tokyo.lg.jp	05ae7187-6e10-4671-80bb-ead6ab5eee8a	24	年次・月次	OK	24	24
@@ -13687,6 +13715,7 @@ JO80_CKAN_F3414BC0D7	https://www.datosabiertos.gob.pa	7cea5de5-3659-4cbd-ab2b-0e
 JO80_CKAN_F3441756B4	https://data.qld.gov.au	117e444d-12fd-4c98-aa03-f6172a1acbaf	1		OK	1	1
 JO80_CKAN_F3491CC395	https://catalogodatos.gub.uy	29056876-2504-4d0b-a5ec-843ac798d788	49	DENOMINACIÓN DEL CARGO	OK	49	49
 JO80_CKAN_F349B4E970	https://data.qld.gov.au	8e629257-0ff5-4791-8237-4b38eece56d0	10	Organisation Name	OK	10	10
+JO80_CKAN_F35C865AF7	https://data.qld.gov.au	f02b71cb-a0db-4610-a020-63d8f012ac91	6	Consultancy category	OK	6	6
 JO80_CKAN_F365DA0E72	https://data.qld.gov.au	cf0d711a-c31f-4192-9ec3-dd2c3d80ba57	131	School	OK	131	131
 JO80_CKAN_F372B66A2B	https://catalog.data.metro.tokyo.lg.jp	b4dbe0eb-cb5a-4dd0-913f-3b2e42c8adf1	68	年月	OK	68	68
 JO80_CKAN_F3770D36B2	https://catalog.data.metro.tokyo.lg.jp	1404a995-f6e3-484c-84a0-b8064d987abd	6	区分２	OK	6	6
@@ -13716,6 +13745,7 @@ JO80_CKAN_F3EA7E0173	https://data.qld.gov.au	2d5f5510-273e-4c80-b68f-1ddd1c7e0b6
 JO80_CKAN_F3FC29559C	https://data.qld.gov.au	8558a8b1-82cb-4160-9b1a-47ad0daf7194	6	Name of officer/member	OK	6	6
 JO80_CKAN_F400C95907	https://data.qld.gov.au	1e3fc592-73a6-44fa-878f-cb5abe1dce50	5	Name of provider	OK	5	5
 JO80_CKAN_F4016ED701	https://catalog.data.metro.tokyo.lg.jp	376ffb8f-50f4-4a55-a738-671b681034d0	81	地域	OK	81	81
+JO80_CKAN_F4069A619D	https://data.qld.gov.au	7dfd7820-86d7-4455-a95b-e56bdd119739	1		OK	1	1
 JO80_CKAN_F407EBF982	https://catalog.data.metro.tokyo.lg.jp	7b726acc-4a20-4b20-add4-e2a593cdb9e1	5	その他（主な内容）	OK	5	5
 JO80_CKAN_F409B6341D	https://data.qld.gov.au	b3df7b1a-7de8-4466-aa2c-87220c7baf97	211	Title	OK	211	211
 JO80_CKAN_F40AAEA8FF	https://catalog.data.metro.tokyo.lg.jp	23df6713-a83d-45f2-8751-fac099922493	19	年度	OK	19	19
@@ -13851,6 +13881,7 @@ JO80_CKAN_F67326F7F0	https://data.qld.gov.au	be19dbe1-d010-4ffa-872e-c8802b6655e
 JO80_CKAN_F6751CC0CF	https://catalog.data.metro.tokyo.lg.jp	0787c59d-673a-4f9e-a1d9-03484346e2a9	217	項目名	OK	217	217
 JO80_CKAN_F675A77202	https://data.qld.gov.au	05405340-53c2-4a24-acfd-510774892e0f	200		OK	200	200
 JO80_CKAN_F676844841	https://data.qld.gov.au	2d98dba3-097e-45f3-9111-272212b97a9c	12	Agency	OK	12	12
+JO80_CKAN_F683CF4A0C	https://data.qld.gov.au	8e570962-1c48-45c9-9781-3e4efdea90c2	6	Consultancy category	OK	6	6
 JO80_CKAN_F68603472B	https://catalog.data.metro.tokyo.lg.jp	30ae4957-c9df-4691-ae55-2f50961f9213	635	項目名	OK	635	635
 JO80_CKAN_F68997D74B	https://data.qld.gov.au	7c1b5bef-115b-4ebc-b941-cc67a8aac95d	32	Supplier Name	OK	32	32
 JO80_CKAN_F68AA5BDF9	https://data.qld.gov.au	8c9fa880-9034-45d1-ba38-256e035b9a0c	34	Name of officer / member and position	OK	34	34
@@ -13888,7 +13919,6 @@ JO80_CKAN_F6F9CCDEDD	https://catalog.data.metro.tokyo.lg.jp	08ae3287-ce78-4040-8
 JO80_CKAN_F6FCD9A578	https://data.qld.gov.au	c3b3211c-4039-4438-9aee-d8c1bf746d3b	6	Name of officer / member and position	OK	6	6
 JO80_CKAN_F702D6ED71	https://www.datosabiertos.gob.pa	e621455c-77ee-432e-8a06-9bf7646038c3	18	Departamento	OK	18	18
 JO80_CKAN_F70F5781D6	https://data.qld.gov.au	11e2d5d9-d41f-4ce1-bdf4-792a352d6308	1	Name of officer / member and position	OK	1	1
-JO80_CKAN_F7104A7456	https://data.qld.gov.au	bc08e5ff-27e4-4e40-92de-4d962c24943d	8	description	OK	8	8
 JO80_CKAN_F7107B3F4B	https://catalogodatos.gub.uy	945ccfb0-e6ed-4303-8109-e677bc07071b	12	Descripcion	OK	12	12
 JO80_CKAN_F71352FAA1	https://catalog.data.metro.tokyo.lg.jp	4140f83d-e362-4457-955b-6ce7c8eb2503	38	種類	OK	38	38
 JO80_CKAN_F7141ACC7B	https://catalog.data.metro.tokyo.lg.jp	8948689b-8371-43ff-a869-1b33ab967b1c	9		OK	9	9
@@ -13904,6 +13934,7 @@ JO80_CKAN_F7521931D8	https://data.qld.gov.au	b14f1c94-7483-47f9-924a-7deed45ece3
 JO80_CKAN_F7528C8C2D	https://data.qld.gov.au	8570f1f3-7f9c-42d4-b4b4-2fa85bda2582	83	Supplier name	OK	83	83
 JO80_CKAN_F764478094	https://data.qld.gov.au	d1fd65c9-3eaf-4d05-ab5b-31ccda15e06f	17699		OK	3000	3001
 JO80_CKAN_F76A1F2CDC	https://data.qld.gov.au	1e0b8a36-edc4-402e-8bcd-5443193d0ee1	1		OK	1	1
+JO80_CKAN_F76CEE2C0B	https://data.qld.gov.au	6f676894-e386-463b-9364-badfe1822349	1		OK	1	1
 JO80_CKAN_F76D1A7A87	https://data.qld.gov.au	0444563e-98f4-40bb-b821-90dba195679e	52693		OK	3000	3001
 JO80_CKAN_F76DCA7E7B	https://data.qld.gov.au	15baeecc-218c-42b5-97d2-e998c8e02fc8	8688		OK	3000	3001
 JO80_CKAN_F76FD7AD89	https://catalog.data.metro.tokyo.lg.jp	dbdc7fe1-b621-4053-a2a0-00a8bd6991a1	82	名称	OK	82	82
@@ -13932,6 +13963,7 @@ JO80_CKAN_F7F3021E9C	https://data.qld.gov.au	a96e0303-a02d-4d8a-8d54-ab396579c15
 JO80_CKAN_F7FF81D61C	https://www.datosabiertos.gob.pa	c6bfc22e-1bd8-4dfc-aeed-80a6a582ffda	921	Nombre	OK	921	921
 JO80_CKAN_F7FFF6255F	https://catalog.data.metro.tokyo.lg.jp	fe2be14a-0f87-41c2-8305-53d9ad6d8686	24	観測地	OK	24	24
 JO80_CKAN_F806CCE3D8	https://catalog.data.metro.tokyo.lg.jp	a0208d32-d81b-49b4-bcd1-2f156fed5d68	87		OK	87	87
+JO80_CKAN_F80D5CD897	https://data.qld.gov.au	72a89e22-576b-4a32-86be-26779ededa25	6	Consultancy category	OK	6	6
 JO80_CKAN_F80F647A97	https://catalog.data.metro.tokyo.lg.jp	982cfda9-e22d-43ab-9521-36fb33787e2b	81	地域	OK	81	81
 JO80_CKAN_F812A8C664	https://catalog.data.metro.tokyo.lg.jp	23e2d3cb-2018-4437-a733-6eb98f145b2b	16		OK	16	16
 JO80_CKAN_F812EE47F7	https://catalog.data.metro.tokyo.lg.jp	3746c383-3a09-4efe-84a7-deaaf41cdd30	2		OK	2	2
@@ -13942,6 +13974,7 @@ JO80_CKAN_F819DE5D20	https://data.qld.gov.au	e875437d-0c23-484c-a335-69d575f98aa
 JO80_CKAN_F819EFD31A	https://data.qld.gov.au	e8220431-b07b-4235-8904-a0496a219a67	1125	Project Name	OK	1125	1125
 JO80_CKAN_F829B57E24	https://data.qld.gov.au	fe6f1bf9-6d70-4859-a90f-cae1e2eea378	9815	Given names	OK	3000	3001
 JO80_CKAN_F82BF24201	https://data.qld.gov.au	9561ef67-311c-4280-9ebd-ff4823033b63	38	Client Name	OK	38	38
+JO80_CKAN_F82FBCBF5C	https://www.datosabiertos.gob.pa	7c36b494-49dd-46bd-86c8-f23bc605c8ba	1048556		OK	3000	3001
 JO80_CKAN_F831099603	https://catalog.data.metro.tokyo.lg.jp	088abde2-024a-4651-8c38-c243cc915e5f	24	年次・月次	OK	24	24
 JO80_CKAN_F833789641	https://catalog.data.metro.tokyo.lg.jp	2aebc23b-8ac7-4fb3-becb-28160a6344ee	24	年次・月次	OK	24	24
 JO80_CKAN_F8345274E5	https://www.datosabiertos.gob.pa	97b571c8-c1c3-4fcf-a517-a2d4b0c8f3db	61	NOMBRE	OK	61	61
@@ -13992,6 +14025,7 @@ JO80_CKAN_F8F64AEB6F	https://data.qld.gov.au	cd6c4690-1c08-41b9-bd1b-f1227edc5a0
 JO80_CKAN_F8F9FCC7D7	https://data.qld.gov.au	0d2f710c-4fd7-4ba8-9d40-85820fb3f2b2	7	Consultancy category	OK	7	7
 JO80_CKAN_F8FC9535A8	https://catalog.data.metro.tokyo.lg.jp	971b71c3-272a-49ce-abb2-eaf876e51e22	67	年月	OK	67	67
 JO80_CKAN_F8FCD28F5A	https://data.qld.gov.au	936cc3c2-d182-41aa-bed0-fd10bdbe8b50	11	Name of provider	OK	11	11
+JO80_CKAN_F902ECB431	https://data.qld.gov.au	829ea502-569d-49e7-9cdc-d1843fdda3c4	8	description	OK	8	8
 JO80_CKAN_F90429CBE0	https://catalog.data.metro.tokyo.lg.jp	f1e8bcf7-42c9-4627-8559-b63baadb6dc1	15	和暦	OK	15	15
 JO80_CKAN_F904767CA3	https://www.datosabiertos.gob.pa	f1cbf4c4-0119-4bad-b0a4-da4f8313d81a	25		OK	25	25
 JO80_CKAN_F90B30F6DC	https://data.qld.gov.au	72e266f8-5885-4f1e-9152-e034531764c0	20	SA4 Name	OK	20	20
@@ -14031,11 +14065,13 @@ JO80_CKAN_F9C2A51A79	https://catalog.data.metro.tokyo.lg.jp	6c2c7e3f-f28e-434a-a
 JO80_CKAN_F9C85FBFAC	https://data.qld.gov.au	745abd3a-7387-4b7f-9ff7-f878cc6c936a	10		OK	10	10
 JO80_CKAN_F9CCA0942E	https://catalog.data.metro.tokyo.lg.jp	6ccb1666-69bb-4154-b09c-2520c1862abb	70	国・地域(人)	OK	70	70
 JO80_CKAN_F9D93FA932	https://www.datosabiertos.gob.pa	fee49c51-2566-4915-a412-08fb9b6e585e	4	Nombre	OK	4	4
+JO80_CKAN_F9E052218A	https://data.qld.gov.au	fc5b508e-596a-4208-9fad-dfd4bce81aef	7	Values/Format	OK	7	7
 JO80_CKAN_F9E1692CD5	https://data.qld.gov.au	585a90b8-44c1-4014-ba5d-b2d5de175b5a	17520		OK	3000	3001
 JO80_CKAN_F9E68BA3C1	https://data.qld.gov.au	18441985-97d3-4553-8c26-4381d425b5c0	7		OK	7	7
 JO80_CKAN_F9E7892D42	https://catalog.data.metro.tokyo.lg.jp	f827fb67-2783-43ad-88c4-ad6ef8d35adb	53	品目 1	OK	53	53
 JO80_CKAN_F9ECF46296	https://catalog.data.metro.tokyo.lg.jp	acd76056-9126-46b9-8718-aca9875e326b	81	地域	OK	81	81
 JO80_CKAN_F9EF76FBB8	https://catalog.data.metro.tokyo.lg.jp	f3583c82-a62b-4664-a516-4d2c44ba2069	17	品目名称	OK	17	17
+JO80_CKAN_F9F80C5766	https://data.qld.gov.au	7e73c5c3-56ff-4733-8968-b6bb2daac63b	1		OK	1	1
 JO80_CKAN_FA0EE96135	https://catalog.data.metro.tokyo.lg.jp	b1781b7c-422e-418a-8190-79265c711c50	39		OK	39	39
 JO80_CKAN_FA12146E74	https://catalog.data.metro.tokyo.lg.jp	b1dca900-ba05-49ed-aee6-5bb4125b7f0d	3	内容	OK	3	3
 JO80_CKAN_FA1346E35D	https://data.qld.gov.au	ab02ebe6-b4bd-47b6-9ec1-78638ff05a2e	33	Month-Year	OK	33	33
@@ -14159,6 +14195,7 @@ JO80_CKAN_FC131DFDA1	https://data.qld.gov.au	b5a58dc4-05c8-456a-8964-3f51582d8c4
 JO80_CKAN_FC1EF4AAA0	https://data.qld.gov.au	bb01e619-e0af-40c4-ac40-c584b64d85f7	52560		OK	3000	3001
 JO80_CKAN_FC2331BB7D	https://catalog.data.metro.tokyo.lg.jp	c16ef2b1-fe5c-4318-b5d7-6383cd3fac35	49	種類	OK	49	49
 JO80_CKAN_FC2406FD8D	https://data.qld.gov.au	b700d6d6-31fa-43b1-ae89-1fa811765aff	17520		OK	3000	3001
+JO80_CKAN_FC250B67BB	https://www.datosabiertos.gob.pa	e907d7c8-c77f-4126-949f-da741841b74e	5	Nombre	OK	5	5
 JO80_CKAN_FC26948935	https://www.datosabiertos.gob.pa	6e2ab6c5-f4b0-4f3f-bf41-a8cbb6ada8fe	16		OK	16	16
 JO80_CKAN_FC26E15F9E	https://data.qld.gov.au	25906a3e-07bd-4033-bb0b-49958e150fe7	1	Period covered	OK	1	1
 JO80_CKAN_FC3121AB5C	https://catalog.data.metro.tokyo.lg.jp	5aa606a6-2438-4909-8ba1-ec147bf36b60	9		OK	9	9
@@ -14187,6 +14224,7 @@ JO80_CKAN_FCB5DF278A	https://data.qld.gov.au	973450e8-ef14-45ce-925d-d41e2cce1d5
 JO80_CKAN_FCB8F19479	https://data.qld.gov.au	8aab8e83-13f3-4814-b2af-47876d563ec0	1012	<!DOCTYPE html>	OK	1012	1012
 JO80_CKAN_FCBB1FF441	https://catalog.data.metro.tokyo.lg.jp	b56f5d47-14f2-415c-ac58-11d76a74bf27	77	年	OK	77	77
 JO80_CKAN_FCBB6F7D12	https://catalog.data.metro.tokyo.lg.jp	4f904c26-99e8-49f0-89ab-188ad01b4cab	3	その他（主な内容）	OK	3	3
+JO80_CKAN_FCC8032C57	https://data.qld.gov.au	b85b28a2-2e86-4fb6-b1b1-69f9280a5562	6	Consultancy category	OK	6	6
 JO80_CKAN_FCCE173D67	https://data.qld.gov.au	1d404e6d-e2c7-4caa-9060-f308aae2903f	8760		OK	3000	3001
 JO80_CKAN_FCD9BDD549	https://data.qld.gov.au	86edb950-065b-49b2-a602-de3c86d2613f	2813	Class of customer	OK	2813	2814
 JO80_CKAN_FCEC0F6773	https://data.qld.gov.au	5e4a9395-ec4d-4fd5-b2b5-f27fe4650d36	55	INSTRUMENT_TYPE	OK	55	55
@@ -14208,6 +14246,7 @@ JO80_CKAN_FD542ED8FD	https://catalog.data.metro.tokyo.lg.jp	53ea20f5-e4d2-4cf6-8
 JO80_CKAN_FD5446A02F	https://data.qld.gov.au	88bda3d8-bae6-4f4d-b71e-1dfffd40991c	85	Supplier address	OK	85	85
 JO80_CKAN_FD57DA0C10	https://data.qld.gov.au	5569d9b9-6156-4280-aea7-f31c1b56ab6c	1		OK	1	1
 JO80_CKAN_FD591946B4	https://data.qld.gov.au	31f723f3-0fde-4a8f-b377-1ceb7e9f4f4f	22		OK	22	22
+JO80_CKAN_FD5EF4B5D7	https://data.qld.gov.au	900df0c0-77af-44f5-9ac2-fe32c88c8187	6	Consultancy category	OK	6	6
 JO80_CKAN_FD643F839A	https://data.qld.gov.au	3ca87851-e73d-4b8d-baab-89c383398c50	2		OK	2	2
 JO80_CKAN_FD652AB54C	https://catalog.data.metro.tokyo.lg.jp	97c3739a-2a1c-43c1-a999-f183c54779d0	24	年月	OK	24	24
 JO80_CKAN_FD658001BA	https://catalog.data.metro.tokyo.lg.jp	304d1421-3b2a-465b-91f4-81e021f61901	44	年平均・月・前年同月比	OK	44	44
@@ -14289,6 +14328,7 @@ JO80_CKAN_FED88036D5	https://catalogodatos.gub.uy	1992bc82-228d-4575-9c47-ba92e7
 JO80_CKAN_FED942BD79	https://catalog.data.metro.tokyo.lg.jp	4b931640-eabb-42fe-803a-08ee00b7d02f	49	種類	OK	49	49
 JO80_CKAN_FEDD8E7F1A	https://data.qld.gov.au	3f2ce31c-882a-4bfa-a49a-3c8beffaa36d	78	Council Name	OK	78	78
 JO80_CKAN_FEE1D2C863	https://catalog.data.metro.tokyo.lg.jp	f5a78bd8-9156-440e-b3a2-ed404cd94e7d	44	年平均・月・前年同月比	OK	44	44
+JO80_CKAN_FEE6FB3A34	https://data.qld.gov.au	1d329c59-cc85-4df8-b50e-20ee15271122	5	Consultancy category	OK	5	5
 JO80_CKAN_FEF4EFA3A6	https://data.qld.gov.au	a82164f3-c0a1-473b-87d0-4847097339fa	3872		OK	3000	3001
 JO80_CKAN_FEF9E7F327	https://catalog.data.metro.tokyo.lg.jp	7252e110-27c9-439a-ad77-b1c84268f210	37	産業	OK	37	37
 JO80_CKAN_FEFF0225D2	https://data.qld.gov.au	ad2c79a3-5cba-4761-8cf5-c1d334e542ae	1		OK	1	1
@@ -14307,6 +14347,7 @@ JO80_CKAN_FF42AA1755	https://data.qld.gov.au	1d0d52ab-0e0f-4003-bc1d-6ddc1a0ab6f
 JO80_CKAN_FF451128E2	https://data.qld.gov.au	b1a8b5cd-28ff-4d4f-9859-5eab1b03debd	6	Consultancy category	OK	6	6
 JO80_CKAN_FF45FE324C	https://catalog.data.metro.tokyo.lg.jp	d8b4d7af-39d1-4e41-8aa3-3c01a21f9c7a	24	区分	OK	24	24
 JO80_CKAN_FF4730FDF7	https://data.qld.gov.au	68cbb103-301b-47d5-ae2b-d81f56fc7c9c	8760		OK	3000	3001
+JO80_CKAN_FF49ABE4D9	https://data.qld.gov.au	fb65fcd4-6c97-4f35-9c11-f25278ab9e09	34	Threat	OK	34	34
 JO80_CKAN_FF4B4BC98B	https://catalog.data.metro.tokyo.lg.jp	0730d9e4-cada-4c9f-a3cb-c1a587a5c04c	35	総平均・大類別/類別/品目数/ウエイト	OK	35	35
 JO80_CKAN_FF4C7766D8	https://data.qld.gov.au	bac6047f-c560-47a2-8c76-f86e4f24a342	1	Period covered	OK	1	1
 JO80_CKAN_FF50447BE2	https://data.qld.gov.au	19cc4051-2d0e-48c5-afae-4b4e4d68b4b8	81	LICENCE/APPROVAL/AUTHORITY TYPE	OK	81	81
