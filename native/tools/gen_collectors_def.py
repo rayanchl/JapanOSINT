@@ -230,6 +230,8 @@ OVERRIDES = {
     "hp3b62_eu": "grp_geo", "hp3b63_euwfs": "grp_geo",
     "hp3b86_wfslatam": "grp_geo", "hp3b86_wfsnamerica": "grp_geo", "hp3b86_wfsasiapac": "grp_geo",
     "hp3b86_wfsafrica": "grp_geo", "hp3b86_wfsintl": "grp_geo", "hp3b86_wfseurope": "grp_geo",
+    "hp3b87_wfslatam": "grp_geo", "hp3b87_wfsnamerica": "grp_geo", "hp3b87_wfsasiapac": "grp_geo",
+    "hp3b87_wfsafrica": "grp_geo", "hp3b87_wfsintl": "grp_geo", "hp3b87_wfseurope": "grp_geo",
     "hp3b63_euods": "grp_opendata",
     # Universities are Science by the group definition above (itgov_universita,
     # frgov_enseignement, hp3b41_jpuniwp, hp3b42_jpcptuni all are); hp3b57_jpedu is
@@ -581,6 +583,12 @@ LABELS_AUDIT = {
     "hp3b86_wfsafrica": "Africa — WFS layers from regional and national GeoServers (batch 86)",
     "hp3b86_wfsintl": "International bodies — WFS layers from open GeoServers (batch 86)",
     "hp3b86_wfseurope": "Europe — WFS layers from city, regional and agency GeoServers (batch 86)",
+    "hp3b87_wfslatam": "Latin America — more WFS layers from government GeoServers (batch 87)",
+    "hp3b87_wfsnamerica": "North America — more WFS layers from government and library GeoServers (batch 87)",
+    "hp3b87_wfsasiapac": "Asia-Pacific — more WFS layers from government GeoServers (batch 87)",
+    "hp3b87_wfsafrica": "Africa — more WFS layers from regional and national GeoServers (batch 87)",
+    "hp3b87_wfsintl": "International bodies — more WFS layers from open GeoServers (batch 87)",
+    "hp3b87_wfseurope": "Europe — more WFS layers from city, regional and agency GeoServers (batch 87)",
     "hp3b63_euods": "Europe — OpenDataSoft open-data datasets (batch 63)",
     "hp3b32_jparcgis": "Japan — local-government GIS: hydrants, permits, sensors (batch 32)",
     # government websites and feeds

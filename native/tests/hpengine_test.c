@@ -7085,6 +7085,39 @@ int main(void) {
     n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
     ok(rc == 0 && n64 == 1 && strstr(g_full[gi], "Z\":\"end\""),
        "67m: a 700-byte key is kept whole");
+
+    /* 67n: the same whole geometry through the STREAMING reader
+     *      (hp_run_json_stream, bodies of JO_HP_STREAM_MIN_BYTES or more). Its
+     *      emit pass freed each record before emitting it, while
+     *      hp_geom_capture() still pointed into it: a use-after-free that
+     *      segfaulted 119 of 564 batch-87 WFS rows. Forced here with a
+     *      threshold of 0; two features, so the second parse can reuse the
+     *      first record's memory. Run under ASan (CI) it is a report. */
+    RING(ring, 1000, 139.0, 35.0, 0.5, "139.123457");
+    snprintf(body, sizeof body,
+      "{\"type\":\"FeatureCollection\",\"features\":["
+      "{\"type\":\"Feature\",\"id\":\"s.1\",\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[%s]},"
+      "\"properties\":{\"name\":\"StreamA\"}},"
+      "{\"type\":\"Feature\",\"id\":\"s.2\",\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[%s]},"
+      "\"properties\":{\"name\":\"StreamB\"}}]}", ring, ring);
+    setenv("JO_HP_STREAM_MIN_BYTES", "0", 1);
+    {
+      long s0 = hp_json_streamed_pages();
+      fx_reset(); fx_add("/geo/features", 200, body);
+      g_ncap = 0;
+      rc = run_source("T_GEO", NULL);
+      int streamed = (int)(hp_json_streamed_pages() - s0);
+      int good = 0;
+      for (int i = 0; i < g_ncap; i++) {
+        int cm = 0;
+        for (const char *q = g_geomcap[i]; q && *q; q++) if (*q == ',') cm++;
+        if (g_geomcap[i] && strstr(g_geomcap[i], "\"Polygon\"") && strstr(g_geomcap[i], "139.123457") &&
+            cm == 1000 + 999 + 1) good++;
+      }
+      ok(rc == 0 && streamed == 1 && cap_count("t-geo", NULL) == 2 && good == 2,
+         "67n: a streamed page carries each record's whole geometry (no use-after-free)");
+    }
+    unsetenv("JO_HP_STREAM_MIN_BYTES");
     #undef RING
   }
 
