@@ -137,6 +137,14 @@ jobs:
         working-directory: native
         run: make collectors-def-check
 
+      # core/static_cadence.def is generated from the registry and nothing
+      # failed when it went stale: #127 swapped 260 CKAN tables, and the table
+      # kept naming the 260 it removed while the 260 it added ran at the
+      # policy cadence instead of their static one.
+      - name: The static-cadence table matches the registry (static-cadence-check)
+        working-directory: native
+        run: make static-cadence-check
+
       # The measuring tools' own fixtures: each tool's model of the engine
       # (request headers, wall vocabulary, JSON path, key resolution, page-2
       # arithmetic, C row reader, struct-field coverage). A tool whose model
