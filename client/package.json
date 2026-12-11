@@ -21,6 +21,7 @@
     "@loaders.gl/core": "^4.4.1",
     "@luma.gl/core": "^9.3.2",
     "@luma.gl/engine": "^9.3.2",
+    "hls.js": "^1.7.5",
     "maplibre-gl": "^6.11.2",
     "motion": "^15.0.2",
     "react": "^18.3.1",

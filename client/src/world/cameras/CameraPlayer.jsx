@@ -2,9 +2,8 @@
  * OSIRIS — the picture inside a camera viewer: one camera, whatever it is.
  *
  * JPEG snapshots re-requested with a cache-buster, server stills shown once,
- * MJPEG as an endless <img>, HLS where the browser plays it natively (this
- * client does not bundle hls.js; elsewhere an HLS camera says so and offers
- * its source page),
+ * MJPEG as an endless <img>, HLS natively or through a lazily loaded hls.js
+ * (where neither exists an HLS camera says so and offers its source page),
  * MP4 as a muted loop, and YouTube in a youtube-nocookie iframe. A camera that
  * is only a link to someone's page is resolved through
  * /api/world/cameras/resolve when it is a YouTube channel's live URL, and
@@ -16,7 +15,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { freshen } from './cameraPreview.js';
-import { canPlayHlsNatively } from './hls.js';
+import { attachHls } from './hls.js';
 import AuthedImg from './AuthedImg.jsx';
 import { isHostedOffPlatform, localEmbed, needsResolution, offPlatformView } from './cameraFeed.js';
 import { useLiveStreamEmbed, useResolvedLink } from './useLiveVideo.js';
@@ -62,11 +61,9 @@ function HlsVideo({ url, fitClass, onLoaded, onError, onUnsupported }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    if (!canPlayHlsNatively(el)) { onUnsupported(); return; }
-    el.src = url;
-    el.play().catch(() => {});
-  }, [url, onUnsupported]);
+    if (!el) return undefined;
+    return attachHls(el, url, { onError: () => onError(), onUnsupported });
+  }, [url, onError, onUnsupported]);
   return (
     <video ref={ref} className={fitClass} autoPlay muted playsInline onLoadedData={onLoaded} onError={onError} />
   );
@@ -183,7 +180,7 @@ function PlayerBody({ camera, fit, refreshKey, onState, view, declared, resolved
     body = (
       <Overlay>
         <p className="font-mono text-[11px] uppercase tracking-widest text-neon-cyan">HLS stream</p>
-        <p className="mt-1 font-mono text-[9px] uppercase text-osint-muted">This browser has no native HLS player (Safari does)</p>
+        <p className="mt-1 font-mono text-[9px] uppercase text-osint-muted">This browser cannot play HLS (no native player, no Media Source)</p>
         {(camera.external_url || camera.stream_url) && (
           <a
             href={camera.external_url || camera.stream_url}
