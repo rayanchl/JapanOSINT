@@ -1267,7 +1267,7 @@ struct SourceRow: View {
                     if let note = reasonLine {
                         Text(note)
                             .font(.caption2)
-                            .foregroundStyle(row.healthState == "gated" ? theme.warning : theme.textMuted)
+                            .foregroundStyle(row.healthState == "gated" ? StatusTone.gated.color(theme) : theme.textMuted)
                             .lineLimit(2)
                     }
                 }
