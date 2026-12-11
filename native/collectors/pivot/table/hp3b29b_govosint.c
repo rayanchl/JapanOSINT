@@ -530,9 +530,10 @@ static const hp_source HP3B29B_GOVOSINT[] = {
     .record_type = "campaign-contribution",
     .tags = "\"us\",\"oakland\",\"california\",\"fppc\",\"form460\",\"socrata\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.oaklandca.gov/resource/3xq4-ermg.json?$select=:*,*&$order=:id&$limit=5000",
+    .url = "https://data.oaklandca.gov/resource/3xq4-ermg.json?$select=*&$order=:id&$limit=5000",
     .date_keys = "rpt_date",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 73,043 rows was re-created on or after 2026-12-06, so the publisher replaces the dataset and :id re-mints on each replace. FPPC transaction id within a filer's report: 70,813 of the 70,813-record ceiling (73,043 rows, 2,230 byte-identical) over the whole dataset, none missing; filer_id+tran_id+rpt_date+report_num also 70,813 but filer_id is missing on 19. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "filer_naml+tran_id+rpt_date+thru_date",
     .interval = 604800,
     .page_max = 17,
     .page_param = "$offset",
@@ -841,7 +842,8 @@ static const hp_source HP3B29B_GOVOSINT[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.vermont.gov/resource/476u-uxxa.json?$select=:*,*&$order=:id&$limit=5000",
     .date_keys = "date_received",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 32,805 rows was re-created on or after 2026-11-23, so the publisher replaces the dataset and :id re-mints on each replace. foia_id 32,031 of 32,805 and missing on 774 rows. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .interval = 604800,
     .page_max = 9,
     .page_param = "$offset",

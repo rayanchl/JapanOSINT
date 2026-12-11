@@ -379,6 +379,9 @@ static void test_eligibility_dates(void) {
   /* out: the pipeline's own synthesis is model output, not a collected row */
   insert_row("e9-run",     "OSINT search: x", pub_recent, recent, NULL);
   sql("UPDATE intel_items SET record_type='osint_search_run' WHERE uid='e9-run'");
+  /* out: batch 72's monthly 18-million-row prescribing mirror (embed_pod.c) */
+  insert_row("e10-epd",    "A81001 - Atorvastatin 20mg tablets", NULL, recent, NULL);
+  sql("UPDATE intel_items SET record_type='prescribing-line' WHERE uid='e10-epd'");
   sweep_to_delta(6);
   assert(done_count() == 5);
   assert(sql_long("SELECT count(*) FROM intel_vec_done WHERE uid IN "
@@ -387,7 +390,8 @@ static void test_eligibility_dates(void) {
   assert(meta_long(&g_db, "eligible_count") == 5);
   unsetenv("JO_EMBED_ELIGIBLE_REFRESH_SEC");
   printf("  eligibility: epoch/dmy/RFC dates fall back to fetched_at, old ISO "
-         "dates excluded, eligible_count agrees (5 of 8): ok\n");
+         "dates excluded, a prescribing-line is not embedded, eligible_count "
+         "agrees (5 of 10): ok\n");
 }
 
 /* ---- 1: the delta cannot stall on unchanged re-fetches ------------------- */

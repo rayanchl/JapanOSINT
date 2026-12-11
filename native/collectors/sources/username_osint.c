@@ -39,7 +39,7 @@
 typedef struct {
   const char *name;
   const char *url_template;
-  const char *check_type;        /* status_code|response_text|message_check|regex_check */
+  const char *check_type;        /* status_code|response_text|message_check|regex_check|found_text */
   int   expected_status;         /* status_code */
   const char *needle;            /* response_text/message_check NOT-FOUND text or regex */
   const char *category;
@@ -132,6 +132,50 @@ static int emit_profile(intel_sink *sink, const char *user,
   return rc >= 0 ? 1 : 0;
 }
 
+/* A login wall or a bot wall is not a profile (2026-12-09). The redirects
+ * are followed, so a profile URL a site answers with "log in first" comes
+ * back as a 200 login page — www.facebook.com/<anything> 302s to
+ * /login/?next=… for a real handle and an impossible one alike — and a
+ * "NOT-FOUND text absent" check reads that page as a hit. These markers are
+ * the walls' own, never profile content. Pinned with recorded pages by
+ * tests/unit/test_username_osint.c. */
+static int page_is_wall(const char *body) {
+  static const char *const WALL[] = {
+    "<title>Log into Facebook", "<title>Log in to Facebook", "id=\"login_form\"",
+    "<title>Login \xe2\x80\xa2 Instagram", "<title>Just a moment...",
+    "cf_chl_opt", "<title>Attention Required! | Cloudflare",
+    "<title>DDoS-Guard", "px-captcha", NULL };
+  if (!body) return 0;
+  for (int i = 0; WALL[i]; i++) if (strstr(body, WALL[i])) return 1;
+  return 0;
+}
+
+/* The verdict on one fetched page, separate from the fetch so recorded pages
+ * can be judged offline. `found_text` is the one check where the needle is a
+ * marker of a REAL profile (found = present); `response_text` and
+ * `message_check` name the NOT-FOUND text (found = absent). Telegram was
+ * listed as response_text with `tgme_page_title` — the element only a real
+ * profile has — so every handle that does not exist was a hit. */
+static int judge_page(const platform_t *p, long status, const char *body) {
+  int ok_page = (status >= 200 && status < 400 && body && body[0]);
+  if (!ok_page || page_is_wall(body)) return 0;
+  if (strcmp(p->check_type, "found_text") == 0)
+    return (p->needle && *p->needle) ? strstr(body, p->needle) != NULL : 0;
+  if (strcmp(p->check_type, "response_text") == 0 ||
+      strcmp(p->check_type, "message_check") == 0)
+    return (p->needle && *p->needle) ? strstr(body, p->needle) == NULL : 0;
+  if (strcmp(p->check_type, "regex_check") == 0) {
+    regex_t re;
+    int found = 0;
+    if (p->needle && regcomp(&re, p->needle, REG_EXTENDED) == 0) {
+      found = (regexec(&re, body, 0, NULL, 0) == 0);
+      regfree(&re);
+    }
+    return found;
+  }
+  return 0;
+}
+
 /* Probe one platform for `user` using worker-private http_client `h`.
  * Returns 1 if the username is confirmed present, 0 otherwise. On a hit,
  * fills `url` (caller-owned, urlcap bytes) and *out_status / *out_ms. */
@@ -149,11 +193,10 @@ static int detect_platform(http_client *h, const platform_t *p, const char *user
   if (hc != 0 || !hr.body) { *out_status = hr.status; http_response_free(&hr); return 0; }
   long status = hr.status;
   *out_status = status;
-  int ok_page = (status >= 200 && status < 400 && hr.body[0]);
   int found = 0;
 
   if (strcmp(p->check_type, "status_code") == 0) {
-    if (status == p->expected_status) {
+    if (status == p->expected_status && !page_is_wall(hr.body)) {
       if (p->expected_status == 200) {
         /* Differential soft-404 guard: a site that returns 200 for a
          * known-nonexistent control username can't distinguish users, so a
@@ -174,16 +217,8 @@ static int detect_platform(http_client *h, const platform_t *p, const char *user
         found = 1; /* a specific non-200 expected status is already discriminating */
       }
     }
-  } else if (strcmp(p->check_type, "response_text") == 0 ||
-             strcmp(p->check_type, "message_check") == 0) {
-    /* Found = the NOT-FOUND needle is absent — but only on a real page. */
-    found = (ok_page && p->needle && *p->needle) ? (strstr(hr.body, p->needle) == NULL) : 0;
-  } else if (strcmp(p->check_type, "regex_check") == 0) {
-    regex_t re;
-    if (ok_page && p->needle && regcomp(&re, p->needle, REG_EXTENDED) == 0) {
-      found = (regexec(&re, hr.body, 0, NULL, 0) == 0);
-      regfree(&re);
-    }
+  } else {
+    found = judge_page(p, status, hr.body);
   }
 
   http_response_free(&hr);

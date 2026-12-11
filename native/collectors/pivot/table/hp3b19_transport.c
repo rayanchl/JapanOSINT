@@ -671,7 +671,8 @@ static const hp_source HP3B19_TRANSPORT[] = {
     .tags = "\"aviation\",\"airline\",\"t100\",\"traffic\",\"usa\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.transportation.gov/resource/q4tb-tbff.json?$limit=1000&$select=*,:id&$order=:id",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 40,612 rows was re-created on or after 2026-11-18, so the publisher replaces the dataset and :id re-mints on each replace. no carrier or route column is served; only traffic totals separate the 40,612 rows. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .date_keys = "reporting_month",
     .interval = 86400,
     .page_param = "$offset",

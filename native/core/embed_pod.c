@@ -294,7 +294,7 @@ cJSON *embed_coverage_json(db_handle *db) {
   if (rt) { cJSON *a = cJSON_Parse(rt); cJSON_AddItemToObject(o, "record_types", a ? a : cJSON_CreateNull()); free(rt); }
   else cJSON_AddStringToObject(o, "record_types",
          "all except collector-truncation-notice, collector-shape-notice, "
-         "osint_search_run");
+         "osint_search_run, prescribing-line");
   cJSON_AddStringToObject(o, "date_rule",
          "published_at when it is ISO-8601 text, else fetched_at");
   cJSON_AddNumberToObject(o, "max_chars", (double)max_chars());
@@ -426,11 +426,22 @@ static char *compose_text(const char *title, const char *summary,
  * LLM's prose about collected rows, written back as an intel item. Embedded,
  * it would come back from /api/intel/semantic ranked beside the records it
  * paraphrases, as if it had been collected — and the next synthesis would
- * cite it as evidence. Not a finding; not in the index. */
+ * cite it as evidence. Not a finding; not in the index.
+ *
+ * prescribing-line is batch 72's English Prescribing Data
+ * (hp3b72_nhsbsa_epd.c): about 18 million rows a month, each one practice x
+ * one presentation, mirrored whole and replaced monthly. Measured 2026-12-07:
+ * 5.8 KB a stored row before any vector, so a month is ~104 GB in the corpus;
+ * embedded at 1,024 dimensions it would add ~4 KB a row (~75 GB a month) and,
+ * at this pod's default 2,000 rows a 120 s tick (1.44 M a day), take about
+ * 12.5 days of the embedder per month while every other source's new rows
+ * queue behind it (the delta walks fetched_at oldest first). The rows stay
+ * stored and full-text searchable; an operator who wants them embedded names
+ * the type in JO_EMBED_RECORD_TYPES. */
 #define SEL_TYPE \
   "((?2 IS NULL AND (intel_items.record_type IS NULL OR intel_items.record_type " \
   "NOT IN ('collector-truncation-notice','collector-shape-notice'," \
-  "'osint_search_run'))) OR " \
+  "'osint_search_run','prescribing-line'))) OR " \
   "(?2 IS NOT NULL AND intel_items.record_type IN " \
   "(SELECT value FROM json_each(?2))))"
 

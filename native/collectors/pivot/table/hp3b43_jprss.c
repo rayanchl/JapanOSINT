@@ -7468,7 +7468,7 @@ static const hp_source HP3B43_JPRSS[] = {
     .tags = "\"japan\",\"municipal\",\"notice\",\"rss\",\"08\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     /* &amp; kept on purpose: decoding it stored less (2026-10-22, docs/amp-decode-2026-10-22.tsv) */
-    .url = "https://www.city.kasama.lg.jp/rss.php?mode=news&amp;type=2",
+    .url = "https://www.city.kasama.lg.jp/rss.php?mode=news&type=2",
     .array_path = "channel.item",
     .date_keys = "pubDate,dc:date",
     .id_keys = "guid,link",
@@ -7489,7 +7489,7 @@ static const hp_source HP3B43_JPRSS[] = {
     .tags = "\"japan\",\"municipal\",\"notice\",\"rss\",\"08\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     /* &amp; kept on purpose: decoding it stored less (2026-10-22, docs/amp-decode-2026-10-22.tsv) */
-    .url = "https://www.city.kasama.lg.jp/rss.php?mode=news&amp;type=1",
+    .url = "https://www.city.kasama.lg.jp/rss.php?mode=news&type=1",
     .array_path = "channel.item",
     .date_keys = "pubDate,dc:date",
     .id_keys = "guid,link",
@@ -7590,7 +7590,7 @@ static const hp_source HP3B43_JPRSS[] = {
     .tags = "\"japan\",\"municipal\",\"notice\",\"rss\",\"08\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     /* &amp; kept on purpose: decoding it stored less (2026-10-22, docs/amp-decode-2026-10-22.tsv) */
-    .url = "https://www.city.hokota.lg.jp/rss.php?mode=news&amp;type=1",
+    .url = "https://www.city.hokota.lg.jp/rss.php?mode=news&type=1",
     .array_path = "channel.item",
     .date_keys = "pubDate,dc:date",
     .id_keys = "guid,link",
@@ -7611,7 +7611,7 @@ static const hp_source HP3B43_JPRSS[] = {
     .tags = "\"japan\",\"municipal\",\"notice\",\"rss\",\"08\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     /* &amp; kept on purpose: decoding it stored less (2026-10-22, docs/amp-decode-2026-10-22.tsv) */
-    .url = "https://www.city.hokota.lg.jp/rss.php?mode=news&amp;type=2",
+    .url = "https://www.city.hokota.lg.jp/rss.php?mode=news&type=2",
     .array_path = "channel.item",
     .date_keys = "pubDate,dc:date",
     .id_keys = "guid,link",

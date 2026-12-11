@@ -281,7 +281,16 @@ static void bands_write(sqlite3 *h, const char *uid, uint64_t fp) {
  * fingerprint has to be read anyway to confirm the true Hamming distance, and
  * putting the tenant predicate here rather than denormalising a tenant column
  * into simhash_bands means there is exactly one place it can be wrong.
- * The UNION arms are four independent seeks on the band primary key. */
+ * The UNION arms are four independent seeks on the band primary key.
+ *
+ * The `+` on tenant_id is load-bearing: it keeps the tenant column out of
+ * index selection. Without it SQLite's planner took idx_intel_items_tenant_*
+ * and walked EVERY row of the tenant testing `uid IN (…)`, stopping only at
+ * the LIMIT, which a record with no near-duplicate never reaches — 25 ms a
+ * lookup on a 158,266-row database against 1 ms by the uid index, growing
+ * with the corpus, and run inside the sink's write transaction. Measured
+ * 2026-12-07: that transaction held 82% of all write-lock time at 64
+ * scheduler workers. test_simhash_candidate_plan pins the plan. */
 static const char *CAND_SQL =
   "SELECT i.uid,i.simhash,i.cluster_id FROM intel_items i"
   " WHERE i.uid IN ("
@@ -289,7 +298,7 @@ static const char *CAND_SQL =
   "  UNION SELECT uid FROM simhash_bands WHERE band_idx=1 AND band_val=?2"
   "  UNION SELECT uid FROM simhash_bands WHERE band_idx=2 AND band_val=?3"
   "  UNION SELECT uid FROM simhash_bands WHERE band_idx=3 AND band_val=?4)"
-  " AND i.tenant_id=?5 AND i.uid<>?6"
+  " AND +i.tenant_id=?5 AND i.uid<>?6"
   " AND i.simhash IS NOT NULL AND i.simhash<>0"
   " LIMIT ?7";
 

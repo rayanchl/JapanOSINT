@@ -702,6 +702,9 @@ static const hp_source HP3B19_LEGALIP[] = {
     .tags = "\"mexico\",\"gazette\",\"dof\",\"official-publication\",\"legal\"",
     .mode = HP_JSON, .want = HP_NUMERIC, .free_tier = 1,
     .url = "https://sidofqa.segob.gob.mx/dof/sidof/notas/nota/{qd}",
+    /* `Accept: application/json` answers 406; any type answers the JSON
+     * (measured 2026-12-07, nota 5806445 of the 2026-12-02 evening edition). */
+    .headers = { "Accept: */*" },
     .array_path = "Nota",
     .date_keys = "fecha",
     .id_keys = "codNota",
@@ -1258,6 +1261,10 @@ static const hp_source HP3B19_LEGALIP[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://fedlex.data.admin.ch/sparqlendpoint?query=PREFIX%20jolux%3A%20%3Chttp%3A%2F%2Fdata.legilux.public.lu%2Fresource%2Fontology%2Fjolux%23%3E%20SELECT%20%3Fact%20%3Fdate%20WHERE%20%7B%20%3Fact%20a%20jolux%3AAct%20.%20%3Fact%20jolux%3AdateDocument%20%3Fdate%20.%20FILTER%28STRSTARTS%28STR%28%3Fdate%29%2C%22{q}%22%29%29%20%7D&format=application%2Fsparql-results%2Bjson",
     .array_path = "results.bindings",
+    /* The engine's JSON Accept is refused: `Accept: application/json` answers
+     * 406, `application/sparql-results+json` 200 with 46,942 bytes for
+     * 2024-01 (measured 2026-12-07). */
+    .headers = { "Accept: application/sparql-results+json" },
     .date_keys = "date.value",
     .id_keys = "act.value",
     .title_keys = "act.value",

@@ -140,11 +140,16 @@ static const hp_source HP_CHAINFIN[] = {
       "public attribution layer over ransom wallets" },
 
   /* ── GLEIF: regulator-verified corporate ownership ─────────────────────── */
+  /* array_path "." on the three single-record rows below: a JSON:API answer
+   * is ONE resource under `data`, and without a declared path the engine
+   * took the densest array inside it — `data.attributes.entity.eventGroups`
+   * — so each parent lookup stored a legal-address change EVENT titled by
+   * nothing (measured 2026-12-07 on 254900T08ZHOL4DL9005). */
   { .id = "GLEIF_LEI_RECORD", .name = "GLEIF — LEI record",
     .name_ja = "GLEIF — LEIレコード", .category = "economy",
     .portal = "https://www.gleif.org", .record_type = "lei-record",
     .tags = "\"lei\",\"corporate\"", .free_tier = 1,
-    .url = "https://api.gleif.org/api/v1/lei-records/{qU}",
+    .url = "https://api.gleif.org/api/v1/lei-records/{qU}", .array_path = ".",
     .title_keys = "data.attributes.entity.legalName.name", .id_keys = "data.id",
     .date_keys = "data.attributes.registration.initialRegistrationDate",
     .description = "The full LEI record — legal and transliterated names, legal form, "
@@ -155,7 +160,7 @@ static const hp_source HP_CHAINFIN[] = {
     .name_ja = "GLEIF — 直接親会社", .category = "economy",
     .portal = "https://www.gleif.org", .record_type = "lei-parent",
     .tags = "\"lei\",\"ownership\"", .free_tier = 1,
-    .url = "https://api.gleif.org/api/v1/lei-records/{qU}/direct-parent",
+    .url = "https://api.gleif.org/api/v1/lei-records/{qU}/direct-parent", .array_path = ".",
     .title_keys = "data.attributes.entity.legalName.name", .id_keys = "data.id",
     .description = "The immediate accounting-consolidating parent of an entity, as "
       "reported to its LEI issuer — regulator-facing ownership, not a press-release "
@@ -165,7 +170,7 @@ static const hp_source HP_CHAINFIN[] = {
     .name_ja = "GLEIF — 最終親会社", .category = "economy",
     .portal = "https://www.gleif.org", .record_type = "lei-parent",
     .tags = "\"lei\",\"ownership\"", .free_tier = 1,
-    .url = "https://api.gleif.org/api/v1/lei-records/{qU}/ultimate-parent",
+    .url = "https://api.gleif.org/api/v1/lei-records/{qU}/ultimate-parent", .array_path = ".",
     .title_keys = "data.attributes.entity.legalName.name", .id_keys = "data.id",
     .description = "The top of the consolidation chain above an entity — the single "
       "field that answers 'who ultimately owns this' for any LEI-registered company "

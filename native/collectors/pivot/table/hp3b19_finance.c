@@ -731,6 +731,9 @@ static const hp_source HP3B19_FINANCE[] = {
     .tags = "\"corporate\",\"lei\",\"identifier\",\"provenance\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://api.gleif.org/api/v1/lei-records/{qU}/managing-lou",
+    /* one JSON:API resource: the record is the root, not its densest array */
+    .array_path = ".", .title_keys = "data.attributes.entity.legalName.name",
+    .id_keys = "data.id",
     .description = "Given an LEI this returns the full legal-entity record of the "
       "operating unit that maintains it, with its address, "
       "jurisdiction, legal form and registration status. Provenance of "
@@ -1480,7 +1483,13 @@ static const hp_source HP3B19_FINANCE[] = {
     .record_type = "economic-indicator",
     .tags = "\"sweden\",\"centralbank\",\"rates\",\"statistics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.riksbank.se/swea/v1/Observations/{q}/{qd}/{qd}",
+    /* The series id, then a FROM date: the old template filled both dates
+     * with the digits of the series id, which has none, so the row could
+     * never fire. A year back from today is the window; the API takes the
+     * end date as optional (measured 2026-12-07: SECBREPOEFF from 2024-01-01
+     * answered every business day since). */
+    .url = "https://api.riksbank.se/swea/v1/Observations/{qU}/{date:%Y-%m-%d:-365}",
+    .array_path = ".", .id_keys = "date", .date_keys = "date",
     .description = "Every published observation of one Riksbank series between two "
       "dates, each a date and a value. The Riksbank serves policy rate, "
       "all cross rates and the KIX index through the same interface "

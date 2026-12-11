@@ -18,7 +18,7 @@
 RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_department_o_9, "us-b50-federalregister-gov-api-v1-documents-conditions-5bagencies-5d-5b-5d-department-o-9",
      "Fed Register DOJ", "Fed Register DOJ",
      "crime", "safety",
-     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=department-of-justice",
+     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=justice-department",
      "en", "[\"gov\",\"country:us\",\"publisher:Fed Register DOJ\",\"safety\",\"batch:50\"]",
      3600,
      "Fed Register DOJ — safety feed (200 entries at probe)")
@@ -68,7 +68,7 @@ RSSX(us_b50_dla_mil_desktopmodules_articlecs_rss_ashx_contenttype_1_site_760_max
 RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_department_o_3, "us-b50-federalregister-gov-api-v1-documents-conditions-5bagencies-5d-5b-5d-department-o-3",
      "Fed Register DOD", "Fed Register DOD",
      "defense", "defense",
-     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=department-of-defense",
+     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=defense-department",
      "en", "[\"gov\",\"country:us\",\"publisher:Fed Register DOD\",\"defense\",\"batch:50\"]",
      3600,
      "Fed Register DOD — defense feed (200 entries at probe)")
@@ -176,7 +176,7 @@ RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_
 RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_department_o_13, "us-b50-federalregister-gov-api-v1-documents-conditions-5bagencies-5d-5b-5d-department-o-13",
      "Fed Register Treasury", "Fed Register Treasury",
      "finreg", "finance",
-     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=department-of-the-treasury",
+     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=treasury-department",
      "en", "[\"gov\",\"country:us\",\"publisher:Fed Register Treasury\",\"finance\",\"batch:50\"]",
      3600,
      "Fed Register Treasury — finance feed (200 entries at probe)")
@@ -308,7 +308,7 @@ RSSX(us_b50_federalregister_gov_api_v1_documents, "us-b50-federalregister-gov-ap
 RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_department_o, "us-b50-federalregister-gov-api-v1-documents-conditions-5bagencies-5d-5b-5d-department-o",
      "Fed Register USDA", "Fed Register USDA",
      "us_government", "government",
-     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=department-of-agriculture",
+     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=agriculture-department",
      "en", "[\"gov\",\"country:us\",\"publisher:Fed Register USDA\",\"government\",\"batch:50\"]",
      3600,
      "Fed Register USDA — government agency feed (200 entries at probe)")
@@ -316,7 +316,7 @@ RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_
 RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_department_o_10, "us-b50-federalregister-gov-api-v1-documents-conditions-5bagencies-5d-5b-5d-department-o-10",
      "Fed Register DOL", "Fed Register DOL",
      "us_government", "government",
-     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=department-of-labor",
+     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=labor-department",
      "en", "[\"gov\",\"country:us\",\"publisher:Fed Register DOL\",\"government\",\"batch:50\"]",
      3600,
      "Fed Register DOL — government agency feed (200 entries at probe)")
@@ -324,7 +324,7 @@ RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_
 RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_department_o_11, "us-b50-federalregister-gov-api-v1-documents-conditions-5bagencies-5d-5b-5d-department-o-11",
      "Fed Register State", "Fed Register State",
      "us_government", "government",
-     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=department-of-state",
+     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=state-department",
      "en", "[\"gov\",\"country:us\",\"publisher:Fed Register State\",\"government\",\"batch:50\"]",
      3600,
      "Fed Register State — government agency feed (200 entries at probe)")
@@ -332,7 +332,7 @@ RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_
 RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_department_o_12, "us-b50-federalregister-gov-api-v1-documents-conditions-5bagencies-5d-5b-5d-department-o-12",
      "Fed Register Interior", "Fed Register Interior",
      "us_government", "government",
-     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=department-of-the-interior",
+     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=interior-department",
      "en", "[\"gov\",\"country:us\",\"publisher:Fed Register Interior\",\"government\",\"batch:50\"]",
      3600,
      "Fed Register Interior — government agency feed (200 entries at probe)")
@@ -340,7 +340,7 @@ RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_
 RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_department_o_14, "us-b50-federalregister-gov-api-v1-documents-conditions-5bagencies-5d-5b-5d-department-o-14",
      "Fed Register DOT", "Fed Register DOT",
      "us_government", "government",
-     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=department-of-transportation",
+     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=transportation-department",
      "en", "[\"gov\",\"country:us\",\"publisher:Fed Register DOT\",\"government\",\"batch:50\"]",
      3600,
      "Fed Register DOT — government agency feed (200 entries at probe)")
@@ -348,7 +348,7 @@ RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_
 RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_department_o_2, "us-b50-federalregister-gov-api-v1-documents-conditions-5bagencies-5d-5b-5d-department-o-2",
      "Fed Register Commerce", "Fed Register Commerce",
      "us_government", "government",
-     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=department-of-commerce",
+     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=commerce-department",
      "en", "[\"gov\",\"country:us\",\"publisher:Fed Register Commerce\",\"government\",\"batch:50\"]",
      3600,
      "Fed Register Commerce — government agency feed (200 entries at probe)")
@@ -356,7 +356,7 @@ RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_
 RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_department_o_4, "us-b50-federalregister-gov-api-v1-documents-conditions-5bagencies-5d-5b-5d-department-o-4",
      "Fed Register Education", "Fed Register Education",
      "us_government", "government",
-     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=department-of-education",
+     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=education-department",
      "en", "[\"gov\",\"country:us\",\"publisher:Fed Register Education\",\"government\",\"batch:50\"]",
      3600,
      "Fed Register Education — government agency feed (200 entries at probe)")
@@ -364,7 +364,7 @@ RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_
 RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_department_o_5, "us-b50-federalregister-gov-api-v1-documents-conditions-5bagencies-5d-5b-5d-department-o-5",
      "Fed Register DOE", "Fed Register DOE",
      "us_government", "government",
-     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=department-of-energy",
+     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=energy-department",
      "en", "[\"gov\",\"country:us\",\"publisher:Fed Register DOE\",\"government\",\"batch:50\"]",
      3600,
      "Fed Register DOE — government agency feed (200 entries at probe)")
@@ -372,7 +372,7 @@ RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_
 RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_department_o_7, "us-b50-federalregister-gov-api-v1-documents-conditions-5bagencies-5d-5b-5d-department-o-7",
      "Fed Register DHS", "Fed Register DHS",
      "us_government", "government",
-     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=department-of-homeland-security",
+     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=homeland-security-department",
      "en", "[\"gov\",\"country:us\",\"publisher:Fed Register DHS\",\"government\",\"batch:50\"]",
      3600,
      "Fed Register DHS — government agency feed (200 entries at probe)")
@@ -380,7 +380,7 @@ RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_
 RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_department_o_8, "us-b50-federalregister-gov-api-v1-documents-conditions-5bagencies-5d-5b-5d-department-o-8",
      "Fed Register HUD", "Fed Register HUD",
      "us_government", "government",
-     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=department-of-housing-and-urban-development",
+     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=housing-and-urban-development-department",
      "en", "[\"gov\",\"country:us\",\"publisher:Fed Register HUD\",\"government\",\"batch:50\"]",
      3600,
      "Fed Register HUD — government agency feed (200 entries at probe)")
@@ -1462,7 +1462,7 @@ RSSX(us_b50_fda_gov_about_fda_contact_fda_stay_informed_rss_feeds_food_safety_re
 RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_department_o_15, "us-b50-federalregister-gov-api-v1-documents-conditions-5bagencies-5d-5b-5d-department-o-15",
      "Fed Register VA", "Fed Register VA",
      "us_health", "health",
-     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=department-of-veterans-affairs",
+     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=veterans-affairs-department",
      "en", "[\"gov\",\"country:us\",\"publisher:Fed Register VA\",\"health\",\"batch:50\"]",
      3600,
      "Fed Register VA — health feed (200 entries at probe)")
@@ -1470,7 +1470,7 @@ RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_
 RSSX(us_b50_federalregister_gov_api_v1_documents_conditions_5bagencies_5d_5b_5d_department_o_6, "us-b50-federalregister-gov-api-v1-documents-conditions-5bagencies-5d-5b-5d-department-o-6",
      "Fed Register HHS", "Fed Register HHS",
      "us_health", "health",
-     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=department-of-health-and-human-services",
+     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=health-and-human-services-department",
      "en", "[\"gov\",\"country:us\",\"publisher:Fed Register HHS\",\"health\",\"batch:50\"]",
      3600,
      "Fed Register HHS — health feed (200 entries at probe)")

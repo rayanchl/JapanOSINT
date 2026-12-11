@@ -115,7 +115,7 @@ int main(void) {
     assert(c->send.len == 0 && "under one batch and not done: nothing committed");
     assert(xs_write(x, batch, sizeof batch) == 0);
     xs_on_io(c);
-    assert(has(c, "HTTP/1.1 200 OK\r\nContent-Type: text/csv\r\nTransfer-Encoding: chunked\r\n\r\n"));
+    assert(has(c, "HTTP/1.1 200 OK\r\nContent-Type: text/csv\r\nX-Content-Type-Options: nosniff\r\nTransfer-Encoding: chunked\r\n\r\n"));
     assert(has(c, "5\r\na,b\r\n\r\n") && has(c, "10000\r\nxxxx"));
     assert(!ends_with_terminator(c));
     finish(x, 200, 0);

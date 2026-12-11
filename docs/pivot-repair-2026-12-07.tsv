@@ -1,0 +1,110 @@
+id	before	before_entity	before_cause	after	after_entity	after_basis	records	label_added	change
+us-ma-ocpf-report-detail	FETCH_FAILED	320193	http404	FETCH_FAILED	320193	want:numeric	0		
+us-ca-dcc-cannabis-detail	FETCH_FAILED	320193	http404	FETCH_FAILED	320193	want:numeric	0		
+AT_DATA_GV_AT	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+KH_LA_MM_REGISTRY	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	label:company	0		
+NL_STAATSCOURANT	FETCH_FAILED	Toyota	http400	FETCH_FAILED	Toyota	keyword	0		
+ES_CNMV_ENTITIES	FETCH_FAILED	Toyota	http400	FETCH_FAILED	Toyota	label:company	0		
+CA_SEMA_SANCTIONS_CSV	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+CA_ON_BUSINESS_REGISTRY	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	label:company	0		
+US_TX_TCEQ_ENFORCEMENT	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	label:company	0		
+US_NHTSA_INVESTIGATIONS	FETCH_FAILED	Toyota	http400	FETCH_FAILED	Toyota	keyword	0		
+MX_DATOS_ABIERTOS	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+US_CMS_OPEN_PAYMENTS	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	label:company	0		
+US_CMS_PROVIDER_ENROLMENT	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	label:company	0		
+US_TREASURY_JUDGMENTS	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+AR_AFIP_PADRON	FETCH_FAILED	320193	http404	FETCH_FAILED	320193	want:numeric	0		
+PY_DNCP_TENDERS	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+OSV_VULN_QUERY	DATA	CVE-2021-44228		DATA	GHSA-jfh8-c2jp-5v3q	label:sample	1	identifier|cve	{qU} -> {q} (same GHSA case defect; 404 for upper case), array_path .
+NVD_CVE_HISTORY	DATA	CVE-2021-44228		DATA	CVE-2021-44228	label:sample	71	cve	
+US_CA_DFPI_ACTIONS	FETCH_FAILED	Toyota	botwall	DATA	Toyota	label:sample	1	company|*	host_agents.def HA_NOCOLLECTOR (engine agent 301 twice)
+CIRCL_CVE_SEARCH	DATA	CVE-2021-44228		FETCH_FAILED	CVE-2021-44228	label:sample	0	cve	DATA on --dispatch (53 records); the sweep reading an hour later FETCH_FAILED (circl hosts 429)
+BR_COMPRASNET_TENDERS	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+AP19_PH_PSA_OPENSTAT_NODE	FETCH_FAILED	Toyota	http404	DATA	2E	label:sample	5	identifier	
+PY_DNCP_SUPPLIERS	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	label:company	0		
+GH_KNUST_REPOSITORY	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+UBUNTU_CVE_DETAIL	DATA	CVE-2021-44228		DATA	CVE-2021-44228	label:sample	8	cve	
+PALOALTO_PSIRT_CVE	DATA	CVE-2021-44228		DATA	CVE-2024-3400	label:sample	15	cve	
+VULNLOOKUP_VULN	DATA	CVE-2021-44228		DATA	CVE-2021-44228	label:cve	53	cve	
+ARCHLINUX_SEC_CVE	DATA	CVE-2021-44228		DATA	CVE-2021-44228	label:sample	1	cve	
+DOCKERHUB_REPO_TAGS	FETCH_FAILED	Toyota	http404	DATA	library/nginx	label:sample	300	package	{ql} -> {qa}/{qb} (library%2Fnginx 400)
+DEPSDEV_V3_PACKAGE	FETCH_FAILED	Toyota	http404	DATA	npm:react	label:sample	3035		
+VULNLOOKUP_SEARCH_PRODUCT	FETCH_FAILED	CVE-2021-44228	http404	DATA	apache/log4j	label:sample	164	identifier	{q} -> {qa}/{qb} (vendor/product is two path segments)
+RIPE_ATLAS_ANCHOR_DETAIL	FETCH_FAILED	320193	http404	DATA	2182	label:sample	1	identifier	
+IHR_HEGEMONY_PREFIXES	DATA	320193		DATA	AS2497	label:sample	972	asn	
+DEPSDEV_ADVISORY	FETCH_FAILED	Toyota	http404	DATA	GHSA-jfh8-c2jp-5v3q	label:sample	1	identifier	{qU} -> {q} (GHSA suffix is lower case; upper case 404), array_path . (aliases were mined as records)
+UBUNTU_USN_BY_CVE	DATA	CVE-2021-44228		DATA	CVE-2021-44228	label:sample	3	cve	
+NORDPOOL_DAYAHEAD_PRICES	FETCH_FAILED	Toyota	http400	FETCH_FAILED	Toyota	keyword	0		
+UNCOMTRADE_ARMS_AMMO_EXP	FETCH_FAILED	320193	http400	DATA	842	label:sample	157	country	want numeric -> any: an M49 reporter code is 3 digits, the gate wanted 4
+RS_DATAGOV_DATASET	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+UA_DREAM_PROJECT_DETAIL	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+IE_MARINE_TIDES	FETCH_FAILED	Toyota	http400	DATA	2027-06-01	label:sample	950	date	
+AL_OPENDATA_DATASET	FETCH_FAILED	Toyota	http400	FETCH_FAILED	Toyota	keyword	0		
+GLEIF_MANAGING_LOU	DATA	5493006W3QUS5LMH6R84		DATA	5493006W3QUS5LMH6R84	label:sample	1		array_path ., title/id keys (same defect)
+AZ_OPENDATA_DATASET	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+UA_DREAM_COMPANY	FETCH_FAILED	320193	http404	DATA	38016400	label:sample	4	tax_id	
+UNCOMTRADE_ARMS_AMMO_IMP	FETCH_FAILED	320193	http400	DATA	842	label:sample	82	country	want numeric -> any (as _EXP)
+GLEIF_LEI_RECORD	DATA	5493006W3QUS5LMH6R84		DATA	5493006W3QUS5LMH6R84	label:sample	1		array_path . (same densest-array defect; was not failing)
+FI_PRH_BY_REGDATE	FETCH_FAILED	Toyota	http400	DATA	2024-01-02	label:sample	55	date	
+NBP_RATE_HISTORY	FETCH_FAILED	320193	http404	DATA	USD	label:sample	255		
+FR_IGN_CADASTRE_PARCELS	FETCH_FAILED	320193	http400	FETCH_FAILED	320193	token:qd	0		
+RIKSBANK_SERIES_OBS	FETCH_FAILED	320193	http400	DATA	SECBREPOEFF	label:sample	250	identifier	template filled both dates with the series id's digits: now series + a year back
+GLEIF_DIRECT_PARENT	FETCH_FAILED	Toyota	http404	DATA	254900T08ZHOL4DL9005	label:sample	1	tax_id	array_path . (stored an eventGroups event, not the parent)
+MX_DOF_NOTA	FETCH_FAILED	320193	http406	DATA	5806445	label:sample	1	identifier	Accept: */* (application/json 406)
+KE_MACHAKOS_REPOSITORY	FETCH_FAILED	Toyota	http404	DATA	Toyota	keyword	45		
+JODI_OIL_PRIMARY_ANNUAL	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+CH_FEDLEX_ACTS_BY_DATE	FETCH_FAILED	Toyota	http406	DATA	2024-01	label:sample	236	date	Accept: application/sparql-results+json (application/json 406)
+GLEIF_ULTIMATE_PARENT	FETCH_FAILED	Toyota	http404	DATA	254900T08ZHOL4DL9005	label:sample	1	tax_id	array_path . (as _DIRECT_PARENT)
+LATAM_CEPALSTAT_INDICATOR	FETCH_FAILED	320193	http400	DATA	2204	label:sample	2101	identifier	sample only: indicator ids under 4 digits fail the numeric gate; 2204 passes
+JODI_OIL_SECONDARY_ANNUAL	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+FDSN_AVAILABILITY_BGR	FETCH_FAILED	Toyota	http400	FETCH_FAILED	Toyota	keyword	0		
+HAMDB_CALLSIGN	DATA	Toyota		DATA	W1AW	label:sample	1	identifier	
+VIAGGIATRENO_STATION_SEARCH	FETCH_FAILED	Toyota	http403	DATA	ROMA	label:sample	20	|*	host_agents.def HA_CONTACT (engine agent 403 twice)
+FDSN_AVAILABILITY_GEOFON	FETCH_FAILED	Toyota	http400	DATA	WLF	label:sample	24	identifier	
+SWH_ORIGIN_VISITS_PIVOT	FETCH_FAILED	Toyota	http404	DATA	https://github.com/python/cpython	label:sample	100	url	
+SEC_EDGAR_CIK_DIRECTORY_PIVOT	DATA	320193		DATA	320193	label:sample	2288	identifier	
+SWH_ORIGIN_LATEST_VISIT_PIVOT	FETCH_FAILED	Toyota	http404	DATA	https://github.com/python/cpython	label:sample	1	url	
+JPC_MYJVN_OVERVIEW_KEYWORD_PIVOT	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+JP25_JPMEDIA_MAUD_TAG	FETCH_FAILED	Toyota	http422	FETCH_FAILED	Toyota	keyword	0		
+TW_DATA_GOV_CATALOG	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+JPC_MYJVN_OVERVIEW_KEYWORD_PIVOT_EN	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+FDSN_AVAILABILITY_LMU	FETCH_FAILED	Toyota	http400	DATA	ALFT	label:sample	12	identifier	
+EE_LAND_BOARD_CADASTRE	FETCH_FAILED	Toyota	http410	FETCH_FAILED	Toyota	keyword	0		
+EU_FISHING_FLEET_REGISTER	FETCH_FAILED	EVER GIVEN	http404	FETCH_FAILED	EVER GIVEN	param:vesselname	0		
+CLIMATE_TRACE_ASSETS	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+WORLDBANK_CONTRACT_AWARDS	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	label:company	0		
+MAVENCENTRAL_ARTIFACT_METADATA	FETCH_FAILED	Toyota	http404	DATA	org/apache/commons/commons-lang3	label:sample	1	package	
+ORCID_PUBLIC_RECORD	(not swept)			DATA	0000-0002-1825-0097	label:sample	1	identifier	
+OPENALEX_WORK_BY_DOI	(not swept)			DATA	10.1038/nature12373	label:sample	1	document	
+S2_PAPER_BY_DOI	(not swept)			DATA	10.1038/nature12373	label:sample	1	document	
+NPM_PACKAGE_LATEST	(not swept)			DATA	react	label:sample	1	package	
+SEC_COMPANY_FACTS	DATA	320193		DATA	320193	label:sample	341	identifier	
+OPENALEX_AUTHOR_BY_ORCID	(not swept)			DATA	0000-0002-1825-0097	label:sample	1	identifier	
+US_EPA_ECHO	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	label:company	0		
+SEC_COMPANY_CONCEPT	DATA	320193		DATA	320193	label:sample	11	identifier	
+SG_DATA_REGISTRY	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+MEMPOOL_ADDRESS_UTXO	FETCH_FAILED	1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa	http400	DATA	1HB5XMLmzFVj8ALj6mfBsbifRoD4miY36v	label:sample	45	crypto	
+FR_HATVP_DECLARATIONS	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		
+UA_PROZORRO_AWARDS	FETCH_FAILED	Toyota	http405	FETCH_FAILED	Toyota	keyword	0		
+HR_SUDREG_SUBJECT	FETCH_FAILED	320193	http404	FETCH_FAILED	320193	want:numeric	0		
+HUDSON_ROCK_EMAIL	FETCH_FAILED	test@example.com	http400	FETCH_FAILED	test@example.com	type	0		
+OSM_USER_CHANGESETS	FETCH_FAILED	torvalds	http404	DATA	woodpeck_fixbot	label:sample	50	username	
+HR_SUDREG	SERVICE_ERROR	Toyota	http404	SERVICE_ERROR	Toyota	keyword	0		
+NASA_CMR_GRANULES	FETCH_FAILED	Toyota	http400	DATA	MOD11A1	label:sample	40		
+JP_MLIT_KAWABOU_OBS_DETAIL	FETCH_FAILED	320193	http404	FETCH_FAILED	320193	want:numeric	0		
+HEXDB_REG_LOOKUP	FETCH_FAILED	3c6444	http404	FETCH_FAILED	3c6444	label:flight	0		
+RIPE_BLOCKLIST	FETCH_FAILED	8.8.8.8	http404	FETCH_FAILED	8.8.8.8	param:resource	0		
+MNEMONIC_PASSIVE_DNS	DATA	github.com		DATA	example.com	label:sample	100	domain|ip	
+HEXDB_CALLSIGN_ROUTE	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0	identifier	NOT repaired: plain-text endpoint; JSON form is HEXDB_ROUTE_CALLSIGN (a removal for the owner)
+KEYBASE_DISCOVER	FETCH_FAILED	torvalds	http404	FETCH_FAILED	torvalds	label:username	0		
+GLOBALFUND_GRANTS	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	label:company	0		
+RANSOMLOOK_SEARCH	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	label:company	0		
+OPENAQ_GLOBAL	SERVICE_ERROR	Toyota	http410	SERVICE_ERROR	Toyota	keyword	0		
+ETH_BLOCKSCOUT	SERVICE_ERROR	Toyota	http422	SERVICE_ERROR	Toyota	keyword	0		
+GLOBAL_WATER_QUALITY_PORTAL	FETCH_FAILED	Toyota	http400	DATA	USGS-CO	label:sample	38895	identifier	
+EU_TRANSPARENCY	SERVICE_ERROR	Toyota	http404	SERVICE_ERROR	Toyota	keyword	0		
+COURTLISTENER	SERVICE_ERROR	Toyota	http405	SERVICE_ERROR	Toyota	keyword	0		
+STOOQ_QUOTES	SERVICE_ERROR	Toyota	http404	SERVICE_ERROR	Toyota	keyword	0		
+PL_SEJM_ELI_MONITOR_POLSKI	FETCH_FAILED	320193	http404	TIMEOUT	2024	label:sample		date	sample answered DATA via --dispatch (1,112 records, ~150 s); sweep 120 s kill
+TFL_STOPPOINTS_BY_MODE	FETCH_FAILED	Toyota	http400	TIMEOUT	tube	label:sample		identifier	sample answered DATA via --dispatch (1,748 records, 16 MB); sweep 120 s kill
+TFL_MODE_ARRIVALS	FETCH_FAILED	Toyota	http404	FETCH_FAILED	Toyota	keyword	0		

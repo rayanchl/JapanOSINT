@@ -182,3 +182,24 @@ cancelled. `tests/unit/run.sh` takes `JO_UNIT_SKIP=<regex>` beside
   it already rotates mirrors per tile.
 
 On the audit branch the sink is `flush_buf()`/`txn_write()`, not `batch_flush()`: the bounded retry lives in `txn_write()` (BUSY/LOCKED on BEGIN or COMMIT, same `JO_SINK_BUSY_RETRIES`), behind the in-process writer gate, and a batch whose retries are spent is counted failed at once instead of being redone a record at a time against the same lock. `test_intel_busy_retry.c` is main's, unchanged.
+
+**What held the write lock was the simhash candidate query scanning the
+tenant** (2026-12-07, `docs/infra-lock-and-batch72-2026-12-07.md`). No single
+transaction held SQLite's write lock past 2.24 s at 64 workers; the lock was
+held 95% of the time, and SQLite's busy handler polls rather than queues, so a
+waiter could lose for 30 s. `$JO_DB_LOCK_TRACE_MS` (`core/dblocktrace.c`,
+opt-in) attributed 82% of the hold time to the sink's simhash transaction,
+whose `CAND_SQL` was planned through `idx_intel_items_tenant_tsnorm` and walked
+the whole tenant for every record with no near-duplicate (25 ms against 1 ms at
+158,266 rows, growing with the corpus). `+i.tenant_id` keeps the uid index
+(`test_simhash_candidate_plan`); with the retry off, 64 workers went from 12–35
+refused batches and ~2.2 runs/s to 0 and 5.1 runs/s in one 240 s run. The lock
+is still ~87% held, and **autocommit writes (fetch_log, source_sched_state)
+have no retry** and waited up to 30 s, so that is the next thing to look at.
+**Batch 72's month is ~104 GB, not 55** (5.76 KB a stored line measured over
+60,000 lines), the two-month peak ~208 GB, and supersede returns nothing to
+the disk (`auto_vacuum` off); `prescribing-line` is out of the embedding pod's
+default set, because embedding a month would take ~12.5 days of the embedder
+and ~74 GB more. **A tracer's first span boundary is a claim**: the first
+version counted a `BEGIN IMMEDIATE`'s wait as a hold and reported waiters as
+holders.

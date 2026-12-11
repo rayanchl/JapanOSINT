@@ -302,16 +302,36 @@ static int emit_vehicle_record(intel_sink *sink, const char *svc, const char *rk
   return rc >= 0 ? 1 : 0;
 }
 
-/* Recalls then complaints for a verified make/model/year. Folds into n/failed. */
+/* What a run stores: VEHICLE_LOOKUP all three; NHTSA_RECALLS_VEHICLE and
+ * NHTSA_COMPLAINTS one list each (see their defs at the end). */
+#define NH_VEHICLE   1
+#define NH_RECALL    2
+#define NH_COMPLAINT 4
+#define NH_ALL       (NH_VEHICLE | NH_RECALL | NH_COMPLAINT)
+
+/* Recalls and/or complaints for a verified make/model/year. Folds into n/failed. */
+static void nhtsa_lists(const source_ctx *ctx, intel_sink *sink, const char *svc,
+                        const char *mk, const char *md, const char *yr, int mask,
+                        int *n, int *failed) {
+  if (mask & NH_RECALL)
+    jo_acc(emit_nhtsa_list(ctx, sink, svc, "recall", mk, md, yr), n, failed);
+  if (mask & NH_COMPLAINT)
+    jo_acc(emit_nhtsa_list(ctx, sink, svc, "complaint", mk, md, yr), n, failed);
+}
 static void recalls_and_complaints(const source_ctx *ctx, intel_sink *sink, const char *svc,
                                    const char *mk, const char *md, const char *yr,
                                    int *n, int *failed) {
-  jo_acc(emit_nhtsa_list(ctx, sink, svc, "recall", mk, md, yr), n, failed);
-  jo_acc(emit_nhtsa_list(ctx, sink, svc, "complaint", mk, md, yr), n, failed);
+  nhtsa_lists(ctx, sink, svc, mk, md, yr, NH_RECALL | NH_COMPLAINT, n, failed);
 }
 
 /* "2020 Ford F-150" → vPIC-verified make/model → recalls + complaints. */
+static int run_ymm_mask(const source_ctx *ctx, intel_sink *sink, const char *svc,
+                        const char *q, int mask);
 static int run_ymm(const source_ctx *ctx, intel_sink *sink, const char *svc, const char *q) {
+  return run_ymm_mask(ctx, sink, svc, q, NH_ALL);
+}
+static int run_ymm_mask(const source_ctx *ctx, intel_sink *sink, const char *svc,
+                        const char *q, int mask) {
   char year[8], words[VEH_MAX_WORDS][64];
   int nw = 0;
   if (!parse_ymm(q, year, sizeof year, words, &nw)) return 0;   /* not this shape */
@@ -333,20 +353,23 @@ static int run_ymm(const source_ctx *ctx, intel_sink *sink, const char *svc, con
     return vpic_failed ? -1 : 0;
   }
   int n = 0, failed = 0;
-  cJSON *data = cJSON_CreateObject();
-  cJSON_AddStringToObject(data, "source", "NHTSA vPIC");
-  cJSON_AddStringToObject(data, "query", q);
-  cJSON_AddStringToObject(data, "make", mk);
-  cJSON_AddStringToObject(data, "model", md);
-  cJSON_AddStringToObject(data, "model_year", year);
-  cJSON_AddItemToObject(data, "vpic_model", match);
-  char rk[300], title[320];
-  snprintf(rk, sizeof rk, "ymm:%s:%s:%s", year, mk, md);
-  snprintf(title, sizeof title, "%s %s %s", year, mk, md);
-  n += emit_vehicle_record(sink, svc, rk, title, "vehicle model (NHTSA vPIC)", data);
-  cJSON_Delete(data);
-  recalls_and_complaints(ctx, sink, svc, mk, md, year, &n, &failed);
-  return 0;
+  if (mask & NH_VEHICLE) {
+    cJSON *data = cJSON_CreateObject();
+    cJSON_AddStringToObject(data, "source", "NHTSA vPIC");
+    cJSON_AddStringToObject(data, "query", q);
+    cJSON_AddStringToObject(data, "make", mk);
+    cJSON_AddStringToObject(data, "model", md);
+    cJSON_AddStringToObject(data, "model_year", year);
+    cJSON_AddItemToObject(data, "vpic_model", match);
+    char rk[300], title[320];
+    snprintf(rk, sizeof rk, "ymm:%s:%s:%s", year, mk, md);
+    snprintf(title, sizeof title, "%s %s %s", year, mk, md);
+    n += emit_vehicle_record(sink, svc, rk, title, "vehicle model (NHTSA vPIC)", data);
+    cJSON_Delete(data);
+  } else cJSON_Delete(match);
+  nhtsa_lists(ctx, sink, svc, mk, md, year, mask, &n, &failed);
+  /* the one list this row is for did not answer: a refused fetch, not "none" */
+  return (failed && n == 0) ? -1 : 0;
 }
 
 /* VIN → decode (→ recalls + complaints when `chain`). Exposed for NHTSA_VIN
@@ -408,3 +431,70 @@ static const source_def vehicle_lookup_def = {
   .layer = NULL, .free_tier = 1,
 };
 REGISTER_SOURCE(vehicle_lookup_def)
+
+/* ---- NHTSA_RECALLS_VEHICLE and NHTSA_COMPLAINTS (2026-12-09) -------------
+ * These were hpengine rows in hp3b19_northam.c whose URL froze
+ * `model=f-150&modelYear=2020` and put only the make in a token, so any make
+ * asked about came back as that make's 2020 F-150 (Ford's eleven recalls for
+ * "ford"; an empty 200 for "toyota", read as "no recalls"). hpengine cannot
+ * split "<year> <make> <model>" into three parameters, and a split would not
+ * be enough anyway: NHTSA answers a misspelt model with an empty 200, so the
+ * model has to be checked against vPIC first. They run VEHICLE_LOOKUP's chain
+ * (year/make/model, vPIC model match, then the one list each row is for) and
+ * keep their ids, so nothing registered was removed (rule 1b). A VIN is
+ * decoded for its make/model/year and that one list is asked; a bare make,
+ * which is all the old rows took, is not a vehicle and is not asked.
+ * Pinned by tests/unit/test_vehicle_lookup.c. */
+static int run_one_list(const source_ctx *ctx, intel_sink *sink, const char *svc, int mask) {
+  const char *q = ctx->entity;
+  if (!q || !*q) return 0;
+  if (strlen(q) == 17 && !strchr(q, ' ')) {
+    int ok = 0;
+    cJSON *v = validate_vin(q, &ok);
+    if (v) cJSON_Delete(v);
+    if (!ok) return 0;
+    int dfail = 0;
+    cJSON *vi = decode_vin_nhtsa(ctx, q, svc, &dfail);
+    if (!vi) return dfail ? -1 : 0;
+    const char *mk = jo_sv(vi, "Make"), *md = jo_sv(vi, "Model"), *yr = jo_sv(vi, "ModelYear");
+    int n = 0, failed = 0;
+    if (mk && md && yr) nhtsa_lists(ctx, sink, svc, mk, md, yr, mask, &n, &failed);
+    cJSON_Delete(vi);
+    return (failed && n == 0) ? -1 : 0;
+  }
+  return run_ymm_mask(ctx, sink, svc, q, mask);
+}
+static int run_recalls(const source_ctx *ctx, intel_sink *sink) {
+  return run_one_list(ctx, sink, "NHTSA_RECALLS_VEHICLE", NH_RECALL);
+}
+static int run_complaints(const source_ctx *ctx, intel_sink *sink) {
+  return run_one_list(ctx, sink, "NHTSA_COMPLAINTS", NH_COMPLAINT);
+}
+
+static const source_def nhtsa_recalls_vehicle_def = {
+  .id = "NHTSA_RECALLS_VEHICLE", .collector = "osint_" "transport",
+  .name = "NHTSA — vehicle safety recalls", .name_ja = "NHTSA 車両リコール",
+  .update_interval_sec = 0, .run = run_recalls,
+  .category = "transport", .type = "api",
+  .url = "https://api.nhtsa.gov/recalls/recallsByVehicle",
+  .description = "Safety recalls for a vehicle (\"2020 Ford F-150\" or a VIN), with the "
+    "NHTSA campaign number, the manufacturer's own campaign number, the component "
+    "affected, the defect summary, the consequence and the remedy. The model is "
+    "checked against NHTSA vPIC for that make and year before it is asked.",
+  .layer = NULL, .free_tier = 1,
+};
+REGISTER_SOURCE(nhtsa_recalls_vehicle_def)
+
+static const source_def nhtsa_complaints_def = {
+  .id = "NHTSA_COMPLAINTS", .collector = "osint_" "transport",
+  .name = "NHTSA — consumer safety complaints", .name_ja = "NHTSA 消費者苦情",
+  .update_interval_sec = 0, .run = run_complaints,
+  .category = "transport", .type = "api",
+  .url = "https://api.nhtsa.gov/complaints/complaintsByVehicle",
+  .description = "Consumer-filed safety complaints for a vehicle (\"2020 Ford F-150\" or "
+    "a VIN) with the incident date, the component, whether a crash, fire or injury "
+    "occurred, and the narrative. The model is checked against NHTSA vPIC for that "
+    "make and year before it is asked.",
+  .layer = NULL, .free_tier = 1,
+};
+REGISTER_SOURCE(nhtsa_complaints_def)

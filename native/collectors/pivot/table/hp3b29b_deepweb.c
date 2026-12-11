@@ -612,7 +612,8 @@ static const hp_source HP3B29B_DEEPWEB[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.novascotia.ca/resource/m6ps-8j6u.json?$select=:*,*&$order=:id&$limit=5000",
     .date_keys = "awarded_date",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 33,961 rows was re-created on or after 2026-11-19, so the publisher replaces the dataset and :id re-mints on each replace. tender_id 32,150 of 33,959; +awarded_amount+awarded_date 32,961. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .interval = 604800,
     .page_max = 9,
     .page_param = "$offset",
