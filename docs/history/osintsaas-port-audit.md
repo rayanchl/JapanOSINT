@@ -196,7 +196,7 @@ rc 0" had two fused collectors left that returned 0 whatever their legs met:
   for every query (twice today); "no points" for every entity. A NULL body is
   now `jo_fail_rc` (-1 on a query URL). GDELT_GEO is marked down.
 
-The other hand-written pivots from that replay were re-run live: eleven
+The other hand-written pivots from that replay were re-run live: ten
 already return -1 or are judged not_obtained (credential notices, the
 dispatcher's refused rule); ADSBDB_CALLSIGN, ASSET_DISCLOSURE,
 BGP_PREFIX_SEARCH, EUROSTAT (404), RPKI_VALIDITY, TECH_STACK_DETECTION (400)
