@@ -118,6 +118,7 @@ typedef struct {
   long   owed_rec, owed_notice;  /* refusals not yet returned by an emit()  */
   long   failed_total;        /* every record the database refused          */
   int    trace;               /* JO_SINK_TRACE: report each flush's cost    */
+  void  *prev_cur;            /* the thread's previous current sink (below) */
 } sink_state;
 
 static void fts_stmts_free(fts_stmts *f) {
@@ -1178,6 +1179,27 @@ void intel_sink_set_batch(intel_sink *k, int n) {
   st->batch_max = n < 1 ? 1 : n;
 }
 
+/* The sink most recently made on THIS thread and not yet freed, so code that
+ * is about to READ what the run wrote (a camera merge reading its master row,
+ * the scheduler storing a reading position) can write the buffered rows first
+ * without being handed the sink. A stack, because a run can make another sink
+ * (a pivot's rebind) inside its own; a sink freed out of order is unlinked
+ * wherever it sits. */
+static __thread sink_state *t_cur;
+
+static void cur_unlink(sink_state *st) {
+  if (t_cur == st) { t_cur = st->prev_cur; return; }
+  for (sink_state *c = t_cur; c; c = c->prev_cur)
+    if (c->prev_cur == st) { c->prev_cur = st->prev_cur; return; }
+}
+
+long intel_batch_flush_current(void) {
+  sink_state *st = t_cur;
+  if (!st) return 0;
+  if (st->nbuf > 0) flush_buf(st, NULL);
+  return st->failed_total;
+}
+
 long intel_sink_failed(const intel_sink *k) {
   if (!k || !k->ctx || k->emit != emit) return -1;
   return ((const sink_state *)k->ctx)->failed_total;
@@ -1229,6 +1251,8 @@ intel_sink intel_sink_make(db_handle *db, const char *source_id,
   st->batch_bytes = (size_t)jo_env_int("JO_SINK_BATCH_BYTES", 8 << 20, 1 << 16, 1 << 30);
   snprintf(st->source_id, sizeof st->source_id, "%s", source_id ? source_id : "unknown");
   if (tenant_id) snprintf(st->tenant_id, sizeof st->tenant_id, "%s", tenant_id);
+  st->prev_cur = t_cur;
+  t_cur = st;
   intel_sink k; k.ctx = st; k.emit = emit;
   return k;
 }
@@ -1299,6 +1323,7 @@ void intel_sink_free(intel_sink *k) {
    * dropped them would be the silent loss this file exists to prevent. Only a
    * sink this file made has a buffer (emit_oom has no ctx at all). */
   if (k->emit == emit) intel_sink_flush(k);
+  if (k->emit == emit) cur_unlink(st);
   free(st->buf);
   /* Before the connection closes: sqlite3_close() refuses (SQLITE_BUSY) a
    * connection that still has prepared statements. */

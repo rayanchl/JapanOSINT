@@ -174,6 +174,10 @@ enum { HTTP_TLS_NONE = 0,
                                       * cipher or security level              */
        HTTP_TLS_OTHER };             /* a verification failure none of the above */
 int http_last_tls_cause(void);
+/* The host that answered this thread's last request, after any redirects
+ * ("" when none was made). A body of the wrong shape that came from ANOTHER
+ * host is a redirect, not a changed envelope. */
+const char *http_last_effective_host(void);
 /* Clear this thread's last transport error and TLS cause (start of a run). */
 void http_reset_last_error(void);
 /* One clause naming the cause, and one naming what to do about it. Both are

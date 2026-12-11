@@ -198,7 +198,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   snprintf(url, sizeof url,
     API_BASE "?appId=%s&statsDataId=%s&metaGetFlg=Y&limit=100000", id, sdid);
   cJSON *json = feed_get_json(ctx->http, url, 20000);
-  if (!json) { fprintf(stderr, "[estat-crime] api unreachable\n"); return 0; }
+  if (!json) { fprintf(stderr, "[estat-crime] api unreachable — reporting a failed fetch\n"); return -1; }
 
   cJSON *stat = cJSON_GetObjectItem(
                   cJSON_GetObjectItem(json, "GET_STATS_DATA"),
@@ -207,7 +207,12 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   cJSON *clsObj = clsInf ? cJSON_GetObjectItem(clsInf, "CLASS_OBJ") : NULL;
   cJSON *dataInf = stat ? cJSON_GetObjectItem(stat, "DATA_INF") : NULL;
   cJSON *valArr = dataInf ? cJSON_GetObjectItem(dataInf, "VALUE") : NULL;
-  if (!cJSON_IsArray(valArr)) { cJSON_Delete(json); return 0; }
+  if (!cJSON_IsArray(valArr)) {
+    /* e-Stat answers a bad appId or table id with an error envelope and no
+     * VALUE array; a statistics table is never honestly empty. */
+    fprintf(stderr, "[estat-crime] the answer carries no VALUE array — reporting a failed fetch\n");
+    cJSON_Delete(json); return -1;
+  }
 
   /* classMaps[@id] = {code:name} */
   cJSON *maps = cJSON_CreateObject();

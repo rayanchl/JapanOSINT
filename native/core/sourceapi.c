@@ -1515,7 +1515,7 @@ static cJSON *field_inventory(db_handle *db, const char *id) {
   int sampled = 0;
   sqlite3_stmt *st;
   if (sqlite3_prepare_v2(db->h,
-        "SELECT properties FROM intel_items WHERE source_id=?1 ORDER BY fetched_at DESC LIMIT ?2",
+        "SELECT properties FROM intel_items WHERE source_id=?1 AND tenant_id='legacy' ORDER BY fetched_at DESC LIMIT ?2",
         -1, &st, NULL) == SQLITE_OK) {
     sqlite3_bind_text(st, 1, id, -1, SQLITE_TRANSIENT);
     sqlite3_bind_int(st, 2, FIELD_SAMPLE);
@@ -1576,7 +1576,7 @@ static cJSON *notices_json(db_handle *db, const char *id) {
   /* the newest notice of each kind, verbatim */
   if (sqlite3_prepare_v2(db->h,
         "SELECT record_type,title,fetched_at,properties,uid FROM intel_items i "
-        "WHERE source_id=?1 AND record_type LIKE 'collector-%' AND fetched_at = "
+        "WHERE source_id=?1 AND tenant_id='legacy' AND record_type LIKE 'collector-%' AND fetched_at = "
         "(SELECT MAX(fetched_at) FROM intel_items j WHERE j.source_id=i.source_id AND j.record_type=i.record_type) "
         "ORDER BY fetched_at DESC LIMIT 12", -1, &st, NULL) == SQLITE_OK) {
     sqlite3_bind_text(st, 1, id, -1, SQLITE_TRANSIENT);

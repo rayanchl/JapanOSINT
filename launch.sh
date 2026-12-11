@@ -489,8 +489,11 @@ cmd_llama(){
 # ---- suggest llama pod (small fast model, /api/search/suggest only) -------
 cmd_llama_suggest(){
   alive llama-suggest && { warn "suggest-llama pod already running (pid $(cat "$(pidfile llama-suggest)"))"; return; }
-  [ -x "$LLAMA_BIN" ]            || die "llama-server missing/not executable: $LLAMA_BIN"
-  [ -f "$LLAMA_SUGGEST_MODEL" ]  || die "suggest model missing: $LLAMA_SUGGEST_MODEL (see plan: download qwen2.5-1.5b-instruct-q4_k_m.gguf into models/)"
+  # Optional pod: the binary falls back to LLM_BASE_URL for suggestions, so a
+  # missing server or model skips it instead of aborting `up` before the
+  # status report (which `up --no-llama` on a machine without llama did).
+  [ -x "$LLAMA_BIN" ]            || { warn "suggest-llama skipped: llama-server missing ($LLAMA_BIN)"; return; }
+  [ -f "$LLAMA_SUGGEST_MODEL" ]  || { warn "suggest-llama skipped: model missing: $LLAMA_SUGGEST_MODEL (download qwen2.5-1.5b-instruct-q4_k_m.gguf into models/)"; return; }
   local lg; lg="$(logfile llama-suggest)"; : >"$lg"
   say "suggest-llama: $(basename "$LLAMA_BIN")  $(basename "$LLAMA_SUGGEST_MODEL")  :$LLAMA_SUGGEST_PORT (ctx $LLAMA_SUGGEST_CTX)"
   # same exec-chain/dyld pattern as cmd_llama; --jinja for /v1/chat/completions

@@ -6,11 +6,16 @@
 #include "source.h"
 #include "lib/feedlib.h"
 #include "lib/geojson.h"
+#include "_timefmt.inc"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
-#define API_URL "https://www.land.mlit.go.jp/webland/api/TradeListSearch?from=20234&to=20234&area=13"
+/* The quarter is rendered each run (YYYYQ, six months back, which is the
+ * publication lag reinfolib.c uses): the URL carried a literal 20234, so the
+ * row re-fetched Tokyo's Q4 2023 every day. */
+#define API_BASE "https://www.land.mlit.go.jp/webland/api/TradeListSearch"
 
 /* The query is hardwired to area=13 (Tokyo-to), so every transaction really is
  * somewhere in Tokyo prefecture — but MLIT anonymises transaction locations and
@@ -43,7 +48,15 @@ static cJSON *str_or_null(cJSON *v) {
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
-  cJSON *data = feed_get_json(ctx->http, API_URL, 10000);
+  time_t t = time(NULL);
+  struct tm tm;
+  if (!jo_tm_local(t, &tm)) return -1;
+  int m = tm.tm_mon - 6, y = tm.tm_year + 1900;
+  while (m < 0) { m += 12; y -= 1; }
+  char url[160];
+  snprintf(url, sizeof url, API_BASE "?from=%d%d&to=%d%d&area=13",
+           y, m / 3 + 1, y, m / 3 + 1);
+  cJSON *data = feed_get_json(ctx->http, url, 10000);
   if (!data) return -1;
 
   cJSON *items = cJSON_GetObjectItem(data, "data");

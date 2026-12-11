@@ -125,7 +125,7 @@ struct SourceSearchRow: Decodable, Identifiable, Hashable {
 
     /// An on-demand entity pivot: it only answers for an entity, so running it
     /// with none stores nothing (the server answers 422 `needs_entity`).
-    var needsEntity: Bool { kind == "pivot" }
+    var needsEntity: Bool { kind == "pivot" || kind == "scheduled-pivot" }
 
     var isInternal: Bool { kind == "internal" }
 

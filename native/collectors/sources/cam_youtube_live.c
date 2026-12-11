@@ -47,6 +47,7 @@
 #include "lib/geojson.h"
 #include "lib/jocore.h"
 #include "source.h"
+#include "_credential_notice.inc"
 #include "core/camera_store.h"
 #include "lib/feedlib.h"
 #include "third_party/cJSON.h"
@@ -125,7 +126,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (!apiKey || !*apiKey) {
     fprintf(stderr,
       "[cam-youtube_live] YOUTUBE_API_KEY not set, skipping (0 cameras)\n");
-    return 0;                          /* if (!apiKey) return [] */
+    return jo_needs_credential(sink, ctx->source_id, "YouTube live cameras", (const char *const[]){"YOUTUBE_API_KEY", NULL}, NULL, NULL);
   }
   char ek[256];
   url_enc(apiKey, ek, sizeof ek);
@@ -176,7 +177,10 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   free(idlist);
   cJSON *videos = feed_get_json_h(ctx->http, vurl, NULL, 20000);
   free(vurl);
-  if (!videos) return 0;               /* JS: videos?.items || [] → []  */
+  if (!videos) {                       /* the details call failed: not an empty result */
+    fprintf(stderr, "[cam-youtube_live] videos lookup failed — reporting a failed fetch\n");
+    return -1;
+  }
 
   cJSON *vitems = cJSON_GetObjectItem(videos, "items");
   int count = 0;

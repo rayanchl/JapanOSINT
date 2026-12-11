@@ -38,7 +38,7 @@ static const hp_source HP_AMERICAS[] = {
     .portal = "https://www.usaspending.gov", .record_type = "us-federal-award",
     .tags = "\"us\",\"procurement\",\"spending\"", .free_tier = 1,
     .url = "https://api.usaspending.gov/api/v2/search/spending_by_award/",
-    .post_body = "{\"filters\":{\"keywords\":[\"{Q}\"],\"award_type_codes\":"
+    .post_body = "{\"filters\":{\"keywords\":[\"{qjson}\"],\"award_type_codes\":"
                  "[\"A\",\"B\",\"C\",\"D\"]},\"fields\":[\"Award ID\",\"Recipient Name\","
                  "\"Awarding Agency\",\"Award Amount\",\"Start Date\",\"End Date\","
                  "\"Description\"],\"page\":{page},\"limit\":100,\"sort\":\"Award Amount\","
@@ -56,7 +56,7 @@ static const hp_source HP_AMERICAS[] = {
     .portal = "https://www.usaspending.gov", .record_type = "us-recipient",
     .tags = "\"us\",\"spending\"", .free_tier = 1,
     .url = "https://api.usaspending.gov/api/v2/autocomplete/recipient/",
-    .post_body = "{\"search_text\":\"{Q}\",\"limit\":25}",
+    .post_body = "{\"search_text\":\"{qjson}\",\"limit\":25}",
     .array_path = "results", .title_keys = "recipient_name",
     .id_keys = "recipient_id,duns,uei",
     .description = "Resolves a recipient name to USAspending's canonical recipient "
@@ -179,7 +179,7 @@ static const hp_source HP_AMERICAS[] = {
     .portal = "https://bizfileonline.sos.ca.gov", .record_type = "us-state-company",
     .tags = "\"us\",\"registry\",\"california\"", .free_tier = 1,
     .url = "https://bizfileonline.sos.ca.gov/api/Records/businesssearch",
-    .post_body = "{\"SEARCH_VALUE\":\"{Q}\",\"SEARCH_FILTER_TYPE_ID\":\"0\","
+    .post_body = "{\"SEARCH_VALUE\":\"{qjson}\",\"SEARCH_FILTER_TYPE_ID\":\"0\","
                  "\"SEARCH_TYPE_ID\":\"1\",\"FILING_TYPE_ID\":\"\",\"STATUS_ID\":\"\","
                  "\"FILING_DATE\":{\"start\":null,\"end\":null},\"CORPORATION_BANKRUPTCY_YN\":false,"
                  "\"OFFICER_OWNER_NAMES\":[],\"NUMBER_OF_FILINGS\":null}",

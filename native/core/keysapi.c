@@ -66,21 +66,24 @@ static void row_keys_build(void) {
   int n = registry_count();
   const source_def **all = registry_all();
   if (n <= 0 || !all) return;
-  g_row_keys = calloc((size_t)n, sizeof *g_row_keys);
-  g_row_sched = calloc((size_t)n, 1);
+  /* two per row at most: key_env and key_env2 */
+  g_row_keys = calloc((size_t)n * 2, sizeof *g_row_keys);
+  g_row_sched = calloc((size_t)n * 2, 1);
   if (!g_row_keys || !g_row_sched) {
     free(g_row_keys); free(g_row_sched); g_row_keys = NULL; g_row_sched = NULL;
     return;
   }
   for (int i = 0; i < n; i++) {
     const hp_source *h = all[i] ? hp_source_get(all[i]->id) : NULL;
-    const char *k = h ? h->key_env : NULL;
-    if (!k || !*k) continue;
-    int sched = all[i]->update_interval_sec > 0;
-    int at = -1;
-    for (int j = 0; j < g_row_nkeys && at < 0; j++) if (!strcmp(g_row_keys[j], k)) at = j;
-    if (at < 0) { at = g_row_nkeys++; g_row_keys[at] = k; }
-    if (sched) g_row_sched[at] = 1;
+    for (int w = 0; w < 2; w++) {
+      const char *k = h ? (w ? h->key_env2 : h->key_env) : NULL;
+      if (!k || !*k) continue;
+      int sched = all[i]->update_interval_sec > 0;
+      int at = -1;
+      for (int j = 0; j < g_row_nkeys && at < 0; j++) if (!strcmp(g_row_keys[j], k)) at = j;
+      if (at < 0) { at = g_row_nkeys++; g_row_keys[at] = k; }
+      if (sched) g_row_sched[at] = 1;
+    }
   }
 }
 
@@ -579,31 +582,38 @@ char *keysapi_tenant(db_handle *db, const tenant_ctx *t, const char *method,
     cJSON *jb=(body&&*body)?cJSON_Parse(body):NULL;
     cJSON *jv=jb?cJSON_GetObjectItem(jb,"value"):NULL;
     const char *val=(jv&&cJSON_IsString(jv))?jv->valuestring:"";
-    sqlite3_stmt *s;
+    sqlite3_stmt *s = NULL;
+    int wrote = 0;   /* answering "set"/"cleared" and auditing it needs the write to have happened */
     if (val[0]==0) {
-      sqlite3_prepare_v2(db->h,
-        "DELETE FROM tenant_secrets WHERE tenant_id=?1 AND key_name=?2",-1,&s,NULL);
-      sqlite3_bind_text(s,1,t->tenant_id,-1,SQLITE_TRANSIENT);
-      sqlite3_bind_text(s,2,seg,-1,SQLITE_TRANSIENT);
-      sqlite3_step(s); sqlite3_finalize(s);
+      if (sqlite3_prepare_v2(db->h,
+        "DELETE FROM tenant_secrets WHERE tenant_id=?1 AND key_name=?2",-1,&s,NULL)==SQLITE_OK) {
+        sqlite3_bind_text(s,1,t->tenant_id,-1,SQLITE_TRANSIENT);
+        sqlite3_bind_text(s,2,seg,-1,SQLITE_TRANSIENT);
+        wrote = sqlite3_step(s)==SQLITE_DONE;
+      }
+      sqlite3_finalize(s);
     } else {
       int bl=0; unsigned char *blob=secret_encrypt(t->tenant_id,val,&bl);
       if (!blob){ if(jb)cJSON_Delete(jb); cJSON_Delete(ov);
         return jerr(st,500,"Failed to write key"); }
-      sqlite3_prepare_v2(db->h,
+      if (sqlite3_prepare_v2(db->h,
         "INSERT INTO tenant_secrets (tenant_id,key_name,encrypted_value,"
         "fallback_to_platform,created_by) VALUES (?1,?2,?3,1,?4) "
         "ON CONFLICT(tenant_id,key_name) DO UPDATE SET "
         "encrypted_value=excluded.encrypted_value,"
         "fallback_to_platform=excluded.fallback_to_platform,last_used_at=NULL",
-        -1,&s,NULL);
-      sqlite3_bind_text(s,1,t->tenant_id,-1,SQLITE_TRANSIENT);
-      sqlite3_bind_text(s,2,seg,-1,SQLITE_TRANSIENT);
-      sqlite3_bind_blob(s,3,blob,bl,SQLITE_TRANSIENT);
-      sqlite3_bind_text(s,4,t->user_id,-1,SQLITE_TRANSIENT);
-      sqlite3_step(s); sqlite3_finalize(s);
+        -1,&s,NULL)==SQLITE_OK) {
+        sqlite3_bind_text(s,1,t->tenant_id,-1,SQLITE_TRANSIENT);
+        sqlite3_bind_text(s,2,seg,-1,SQLITE_TRANSIENT);
+        sqlite3_bind_blob(s,3,blob,bl,SQLITE_TRANSIENT);
+        sqlite3_bind_text(s,4,t->user_id,-1,SQLITE_TRANSIENT);
+        wrote = sqlite3_step(s)==SQLITE_DONE;
+      }
+      sqlite3_finalize(s);
       free(blob);
     }
+    if (!wrote) { if(jb)cJSON_Delete(jb); cJSON_Delete(ov);
+      return jerr(st,503,"The key was not saved (the database was busy); try again"); }
     int byok = val[0]!=0;
     int platform = env_set_trim(ov,seg);
     audit_write(db,t->tenant_id,t->user_id,

@@ -87,6 +87,8 @@ GROUP_KEYS = {g[0] for g in GROUPS}
 # Explicit key -> group.
 OVERRIDES = {
     "osint": "grp_osint", "intelligence": "grp_osint",
+    # batch 70's third pass: mixed beats, filed with the OSINTsaas pivots.
+    "hp3b70_recovered": "grp_osint", "hp3b70_refapi": "grp_osint", "hp3b70_refhtml": "grp_osint",
     # Round 3 (2026-10-18): the 951 SCHEDULED feeds that were labelled "osint"
     # — Google News editions, outlets, arXiv, think tanks, threat feeds — now
     # carry the collector of what they are. Pivots keep "osint".
@@ -655,6 +657,10 @@ LABELS_AUDIT = {
     "hp3b70_directories": "World — directory and register pages carried over from OSINTsaas, HTML (batch 70)",
     "hp3b70_reffeeds2": "World — feeds declared by OSINTsaas reference-row sites, second reading (batch 70)",
     "hp3b70_coords": "World — lookups by coordinate pair carried over from OSINTsaas (batch 70)",
+    "hp3b70_recovered": "World — OSINTsaas lookups made expressible by the 2026-12-06 engine tokens (batch 70)",
+    "hp3b70_refwp": "World — WordPress REST collections of OSINTsaas reference-row sites (batch 70)",
+    "hp3b70_refapi": "World — feeds and APIs linked from OSINTsaas reference-row homepages (batch 70)",
+    "hp3b70_refhtml": "World — feeds and data files found on the HTML pages OSINTsaas reference rows link to (batch 70)",
     "hp3b81_refforms": "World — search forms of OSINTsaas reference-row sites, re-asked with a register-suited word (Batch 81)",
     "hp3b81_refapi": "World — JSON and feed endpoints linked as APIs by OSINTsaas reference-row sites (Batch 81)",
     "hp3b81_refwp": "World — WordPress collections of OSINTsaas reference-row sites (Batch 81)",

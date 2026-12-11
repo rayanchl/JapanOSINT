@@ -1144,6 +1144,189 @@ answering 503, 5 unreachable from this container's egress). `MAX_SOURCES` went
 131,072 → 524,288 before this batch: 128,048 rows would have left it 3,024
 short of silently dropping registrations.
 
+
+## From this branch, merged 2026-12-07: batch 70 passes three to six, batch 75, the counts (moved verbatim from CLAUDE.md)
+
+**The registered count is 129,693** (2026-12-07, `make source-count` on the merge of main's batch 74 with this branch, both floors re-recorded from that build): main's 129,150 plus this branch's 543; the arithmetic and the measurement agree to the row. Main's batch 74 (Socrata) landed while this branch's PR waited, so this branch's parties, unions, airports, ports and exchanges beat is batch 75 now, the second renumbering of the same beat in one day. It includes the 13 commercial keyed rows of batch 70's sixth pass (below).
+
+**This branch's count was 115,090** (2026-12-07, before the 13 rows of the sixth pass; `make source-count` on the merge of main's batches 72 and 73, its pivot repair and its sink retry with this branch, both floors re-recorded from that build). This branch's own batch 72 is batch 75 now (below). The batch-sink write path met itself in the merge: this branch had put batched writes on one process-wide mutex (2026-11-29), main had retried a BUSY batch with a growing pause (2026-12-01); `batch_flush()` keeps both, the mutex released while it pauses, plus this branch's stop on a whole-transaction rollback. `$record` is `jo_record_key_ex()` in `lib/jocore.h` for both engines, with this branch's `$record-A-B` exclusion carried into it.
+
+**Main's count was 129,150** (2026-12-07, `make source-count` on the
+
+**This branch's count was 115,085** (2026-12-07, `make source-count`, both
+floors re-recorded): 115,077 plus **eight workbook rows** that read their
+landing page first (below: "The fifth pass").
+
+**The registered count was 115,077** (2026-12-06, `make source-count`, the
+binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
+floors re-recorded): 115,007 plus **70 rows of batch 70's fourth pass** (below:
+"The fourth pass").
+
+**The registered count was 115,007** (2026-12-06, `make source-count`, the
+binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
+floors re-recorded): 114,965 plus **42 rows of batch 70's third pass** (the
+OSINTsaas import, below: "The third pass").
+
+**The registered count was 114,965** (2026-12-06, `make source-count`, the
+binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
+floors re-recorded): 114,555 plus **batch 75's 410 feeds** of political
+parties, labour unions, airports, ports and exchanges in 86 countries, each
+declared on the organisation's own homepage and read by the engine (410 OK,
+9,004 stored, 0 collapsed;
+`native/collectors/OSINT_SOURCES_BATCH_75_PARTIES_UNIONS_TRANSPORT_EXCHANGES.md`).
+One lesson from it: **a Wikidata official website can point at a domain that
+now belongs to someone else, and no record count shows it.** Reading every row
+whose feed title shares no word with the organisation's name found eleven:
+an airport domain publishing Spanish "sustainability" posts, a law firm on a
+defunct exchange's name, a heliport operator filed as a port. That check
+costs no requests. It was authored as batch 72 and renumbered to 74 at merge time, because main's batches 72 (NHSBSA prescribing) and 73 (cameras) landed first, and to 75 on the next merge, because main's batch 74 (14,590 Socrata datasets) landed while this branch's PR waited.
+
+**Main's count was 114,560** (2026-12-06, `make source-count`, both
+
+each in `hptest` 78–78f (66–66f on main, renumbered at the merge because this branch's 66 is another test): **`index_capture`** turns the edition a landing page
+
+**The third pass (2026-12-06), after the owner asked for the left-overs above to
+be fixed where possible.** 42 rows, 32 of them read by the engine
+(`docs/verified-sources-batch70.tsv`), each re-measured item annotated in place
+in the two rejection files ("Third pass 2026-12-06: …"):
+
+* **Engine: five tokens, a second key variable and an OAuth exchange**
+  (`lib/hpengine.{c,h}`, `hptest` 71–75). `{qptr}` is the reverse-DNS name of an
+  IP entity (in-addr.arpa or ip6.arpa); `{qpath}` is the entity as path segments
+  with '/' kept and "." / ".." refused; `key_env2` names a second credential
+  variable, so `{key1}`/`{key2}` are a client id and secret or an e-mail and
+  password (without it one variable stored "first:second" is split at its first
+  ':'); `{keybasic}` is base64 of that pair as basic credentials; and
+  `token_url`/`token_body`/`token_path` POST the credential once a run and
+  offer the returned access token as `{token}`, for a header only. A refused
+  token request is rc=-1 and no data request; a transport failure says nothing
+  was judged. `tools/lint_sources.py` skips `.token_url` in `dup-endpoint`
+  (a token endpoint is not a source) and `core/keysapi.c` lists `key_env2` names.
+* **What that made expressible**: `DNS_GOOGLE_PTR` (engine OK),
+  `OPENCORPORATES_COMPANY_BY_NUMBER`, `ABR_ABN_DETAILS` (the engine already
+  unwraps JSONP; `require_keys=Abn` keeps the blank record a bad GUID returns),
+  `ACLED_EVENTS_BY_COUNTRY` (ACLED moved to an OAuth password grant; the engine
+  reached the token endpoint and was refused a made-up account, HTTP 400),
+  `TWILIO_LOOKUP_PHONE`. All four keyed rows are in
+  `docs/unproven-sources-batch70.tsv`. **`OPENSKY_FLIGHT_HISTORY` could never
+  have worked**: OpenSky accepts only OAuth2 client credentials now and refuses
+  a `/flights/aircraft` interval over two days, and the row sent basic auth for
+  2015–2033. It reads `OPENSKY_CLIENT_ID`/`OPENSKY_CLIENT_SECRET` (the names
+  `flight_adsb.c` already uses) and asks for `{date-2d:@s}`..`{date:@s}` —
+  **`{date:@s}` already rendered epoch seconds, so the OpenSky handler the first
+  pass called inexpressible never was.** The QR readers were not either:
+  `DOCUMENT_ANALYZER` already makes that call.
+* **WordPress sweep of the 1,597 reference hosts**: 76 answered with a REST root
+  and a post-shaped collection, 45 on hosts no registered row reads; 25
+  collections registered (`hp3b70_refwp.c`). **A REST root can live on another
+  host** (`caa.cz` → `caa.gov.cz`, `politicalmoneyline.com` → `info.cq.com`,
+  `ke-la.com` → `kelacyber.com`), so the "already read" check must be run on the
+  root's host too — it caught Constella's posts, already read through its feed.
+  20 store exactly their X-WP-Total; the five Amnesty USA collections answered
+  the probe and were served a Cloudflare challenge by the engine, and are
+  registered down (`docs/down-sources.tsv`). Four hosts' collections are
+  unrelated content and are recorded as takeover suspects.
+* **The 1,179 API-worded links**: collected again with their URLs (2,179 on 489
+  answering roots) and each fetched once. 37 served data, 248 were API
+  documentation pages, and those were read for an OpenAPI or Swagger document
+  (16 found). Registered (`hp3b70_refapi.c`): six official feeds the homepages
+  link but do not declare, the U.S. House Clerk's `MemberData.xml` (441 seats,
+  every field named), Open Archives' keyless record search, the TON account
+  lookup and NewsData.io (keyed). ORIAS's register CSVs were not, because their
+  document ids change each edition and the links carry no text to select by.
+* **POST forms**: 229 collected, 57 search-shaped, 25 asked a real and an
+  impossible word. One separates results: Website Informer, which answers the
+  same search as a GET and is registered. Four homepages carry an injected
+  "artist_search" form posting to another domain, recorded as takeover suspects.
+* **The 239 "not a source" handler pages: the first reading asked every one
+  about a generic word**, so a callsign register was asked "Smith" and a
+  postcode page "Tokyo". 45 were asked again with an entity of the type each
+  takes. KAKEN then showed a result list (registered, 694 grant pages over four
+  pages); arXiv's author search did too and is covered by the registered arXiv
+  API; the rest still show none. `tools/classify_search_candidates.py` had two
+  defects, both fixed: it imported tools from another checkout's path, and it
+  judged only the most common link prefix, so arXiv's `/search/` navigation hid
+  its `/abs/` results.
+* **Re-checked and still out**: the six taken-over reference domains (all still
+  serve the same spam; the Anguilla regulator now lives at `fsc.org.ai`, which
+  declares no feed), Proxycurl (shut down), UniCourt (the auth is documented, a
+  current case-search endpoint is not), IMEI.info (its API page answers 401),
+  nostr.watch (Payment Required), searchcode (POST-only, needs a repository).
+
+**The fourth pass (2026-12-06), the three items the third left open.**
+* **The 1,722 HTML pages were read one by one** (`docs/batch70-html-read-2026-12-06.tsv`,
+  one row per candidate with its decision). Each page was asked for the feeds it
+  declares, the data files it links and the API URLs written in it: 885 distinct
+  candidates on paths the registry does not read, each fetched once. **70 rows
+  ship** (`hp3b70_refhtml.c`, engine 70 of 70 OK, 1,028,157 stored, 0 collapsed):
+  21 FortiGuard service feeds and Fortinet's firmware feed, the Czech Supreme
+  Court's two feeds, nine Spanish tax-agency (AEAT) feeds, six INPS feeds, twelve
+  ARCEP feeds, five RIPE NCC feeds, four NIST feeds, the 17TRACK carrier register,
+  the Census API and GSA data catalogues, PACER's CM/ECF court directory, four
+  WhoisXML API daily free samples read by date token, the OurAirports comment
+  archive and the Tranco top-1M list. **Tranco is the expensive one**: 1,000,000
+  rows in 202 s and about 2.2 GB of database, so it is weekly. Not kept: 23 NIST
+  topic feeds (slices of the news feed already registered), nine ARCEP feeds whose
+  every item is in another kept ARCEP feed, documentation and vendor samples, and
+  two workbooks renamed every edition (IMF WEO, Turkey's SHGM operator list),
+  registered in the fifth pass below.
+* **The HTML pivots page where their site pages**: Ghostarchive, onion.live, the
+  UCI ML repository and VirtualBox Trac read every result page (220, 92, 461 of
+  461, 167 at the ceiling). The other HTML pivots were asked page 2 under each
+  spelling their result page links, and none answers a different page.
+* **The sanitizers**: `make asan-test` passes (0 failing). `make tsan` ran the
+  whole suite (111 tests) with 0 failing and no ThreadSanitizer report. **The macOS job runs only on a pull request or a push to main**,
+  and the workflow-dispatch API is refused to this integration (403).
+
+**The fifth pass (2026-12-07), the three items the fourth left open.**
+* **Two new tokens** (`lib/hpengine.c`). `{qbin}` is the first 6 to 8 digits of
+  a numeric entity, and a row using it does not fire for fewer than 6 (`hptest`
+  77–77c): `BINLIST_BIN_LOOKUP` sends the bank prefix, never a whole card
+  number. `{qaddr}` is the entity host's first PUBLIC address, resolved once a
+  run; a host resolving only to a private, loopback, link-local or metadata
+  address does not fire (`hptest` 76–76e).
+* **SSL Labs reads stored reports only.** `analyze?fromCache=on` still STARTS an
+  assessment when no cached report exists; `getEndpointData?host=…&s={qaddr}&fromCache=on`
+  never does, and answers "Endpoint not found" (stored as nothing) instead.
+* **Eight workbook rows read their landing page first** (`index_url`, in
+  `hp3b70_refhtml.c`): four sheets of the IMF WEO database and three of its
+  historical vintages, found from `data.imf.org`'s dataset page, and the SHGM
+  heliport register (86 heliports — the file the HTML read had called the
+  operator list), found from `web.shgm.gov.tr`. `probe_hp_batch.py`'s xlsx
+  check now honours `csv_no_header`.
+
+**The sixth pass (2026-12-07): the commercial keyed APIs.** 13 rows in
+`hp3b70_keyed.c`, each read off the publisher's OpenAPI document or API
+reference and listed in `docs/unproven-sources-batch70.tsv`: PublicWWW's
+source-code search, four Anymailfinder calls (reverse e-mail, verify, a
+company's addresses, the address of a LinkedIn profile), PhoneValidator's
+lookup, and seven BuiltWith calls (domain technologies, relationships, company
+to URL, tags, redirects in and out, the free summary; the key goes in the
+`Authorization: API` header, never the URL). Without a key each stores one
+needs-credential notice and makes no request; each was also asked with a dummy
+key, answered a refusal, and stored nothing but a fetch-failure record. Two
+things came of that:
+* **A row with no `array_path` stored BuiltWith's bad-key answer as a
+  record**: `{"Errors":[{"Message":…,"Code":-2}]}` is an array of objects, so
+  discovery took it as the record set and the error-document check never ran.
+  When discovery's only candidate is the root's `error`/`errors`/`fault`
+  member, there are no records now (`hptest` 80, which fails without the fix;
+  80b is the control, records beside a partial-errors list kept).
+* **`{qjson}`** puts the entity inside a quoted JSON string in a POST body,
+  escaping `"`, `\` and control characters (`hptest` 79). `{Q}` inserts it raw,
+  so an entity carrying a quote broke the body. The 21 JSON bodies that used
+  `{Q}` (19 pivots) use `{qjson}` now; `{Q}` stays in URLs and in one form
+  body. Measured through the engine before and after: the 19 answer exactly
+  as before for an ordinary entity (11 with data, 8 gated or refused as
+  before), and for an entity carrying a quote EUIPO, USAspending recipients
+  and Grants.gov went from a failed request to 28, 2 and 37 records while
+  NIH RePORTER went from a failure to an honest empty.
+
+Not registered: portscanner.online (a call starts an active scan of a host we
+name, and the flow is start, poll, fetch) and BuiltWith's x402 endpoints (paid
+per request in a cryptocurrency micropayment, which no row can express).
+
+**Renumbered 2026-12-09:** the parties, unions, airports, ports and exchanges beat called batch 75 above is batch 84 now (`JO84_*`, `hp3b84_*.c`, `docs/*-batch84.*`), because main merged its own batches 75 to 83 (CKAN datastore tables) first.
 **Batch 81 closed batch 70's "not done" list** (2026-12-07,
 `native/collectors/OSINT_SOURCES_BATCH_81_REFERENCE_COVERAGE.md`): 40 rows on
 the OSINTsaas reference hosts, every one engine-measured with stored equal to
@@ -1165,6 +1348,8 @@ only tickets while pages 15–16 held changesets), so narrow the query to the
 record type rather than the anchor.
 
 Batch 81 was generated as 74 (73 was taken by `hp3b73_cameras.c`), renumbered to 75 when main merged its own batch 74 (14,590 Socrata datasets), and renumbered again to 81 when main merged batches 75–80 (CKAN datastore tables) while PR #112 waited: `docs/verified-sources-batch75.tsv` collided. The ninth and tenth renumberings this tree records.
+
+**Renumbered again 2026-12-11:** that beat became batch 87 because main merged batches 84 to 86 (PR #106) first, then batch 88 the same day because main merged its own batch 87 (WFS layers, PR #128), then batch 89 (`JO89_*`, `hp3b89_*.c`, `docs/*-batch89.*`) because main merged its batch 88 (more WFS layers, PR #130).
 
 ## 2026-12-11: batch 70 re-tested live; the template probe
 

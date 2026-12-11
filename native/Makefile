@@ -505,7 +505,7 @@ also-listed-check:
 TOOLS_SELFTEST := lint_clock ctable jo_http hpjson gen_hp_batch audit_idkeys \
                   diagnose_emit_keys audit_page_two audit_batch_reachable \
                   probe_hp_batch measure_thresholds threshold_label wfs_sweep \
-                  static_cadence_sweep
+                  static_cadence_sweep audit_batch_emit
 # Also (OPS-13): every tool byte-compiles warning-free, the fake-binary audit
 # tests run offline, and the test-coverage audit checks itself.
 tools-selftest:

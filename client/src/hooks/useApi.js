@@ -11,11 +11,20 @@ import { api } from '../api/client.js';
  * `transform` maps the raw body before it lands in `data`.
  */
 export function useApi(path, { deps = [], transform, enabled = true, poll = 0 } = {}) {
-  const [data, setData] = useState(null);
+  const [data, setDataRaw] = useState(null);
+  /* The path `data` was loaded FROM. A body belongs to the path that answered
+   * it: when `path` changes (another :id, another filter) the old body is not
+   * shown while the new one loads, nor under the new path's error. A reload of
+   * the SAME path — silent or not — keeps it, which is what pages rely on. */
+  const [dataPath, setDataPath] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(Boolean(path) && enabled);
   const [loadedAt, setLoadedAt] = useState(null);
   const seq = useRef(0);
+  const lastPath = useRef(path);
+  /* The path the current error belongs to, as STATE: reading the ref during
+   * render is what react-hooks/refs forbids. */
+  const [errPath, setErrPath] = useState(path);
   const transformRef = useRef(transform);
   useLayoutEffect(() => { transformRef.current = transform; });
 
@@ -26,11 +35,17 @@ export function useApi(path, { deps = [], transform, enabled = true, poll = 0 } 
   const load = useCallback(async ({ silent = false, query } = {}) => {
     if (!path || !enabled) { setLoading(false); return; }
     const my = ++seq.current;
+    if (lastPath.current !== path) {               // a different resource: drop the old one's body and error
+      lastPath.current = path;
+      setErrPath(path);
+      setDataRaw(null); setDataPath(null); setError(null); setLoadedAt(null);
+    }
     if (!silent) setLoading(true);
     try {
       const j = await api.get(path, query ? { query } : undefined);
       if (my !== seq.current) return;
-      setData(transformRef.current ? transformRef.current(j) : j);
+      setDataRaw(transformRef.current ? transformRef.current(j) : j);
+      setDataPath(path);
       setError(null);
       setLoadedAt(Date.now());
     } catch (e) {
@@ -58,7 +73,11 @@ export function useApi(path, { deps = [], transform, enabled = true, poll = 0 } 
     };
   }, [poll, path, enabled, load]);
 
-  return { data, error, loading, loadedAt, reload: load, setData };
+  const setData = useCallback((v) => { setDataRaw(v); setDataPath(path); }, [path]);
+  /* Masked as well as cleared: the render BETWEEN a path change and the
+   * effect that starts the new request must not show the old body either. */
+  const current = dataPath === path;
+  return { data: current ? data : null, error: errPath === path ? error : null, loading, loadedAt: current ? loadedAt : null, reload: load, setData };
 }
 
 /** Imperative mutation wrapper: `const { run, busy, error } = useMutation(fn)`. */

@@ -264,3 +264,35 @@ one container. One reading per configuration.
   sink still commits per record.
 * **More workers will not reach the 6-hour policy on their own**, because the
   extra workers queue behind the same writer.
+
+## Throughput after the merge with main (2026-11-29 to 2026-12-01)
+
+Same method (300 s boot, fresh database, boot ramp off), on the tree that
+carries both the batched writes and main's #75. One reading per row.
+
+| workers | runs/s | records stored/s | lost batches |
+| --- | --- | --- | --- |
+| 24, before the write queue | 1.78 | 724 | 11 ("database is locked") |
+| 24, with the write queue | 1.77 | 620 | 0 |
+| 48 | 2.38 | 643 | 0 |
+| 96 | 2.57 | 406 | 0 |
+
+The 24-worker row with the queue spans a pause of the measuring container, so
+its rate is a floor, not a reading.
+
+* **Batches were being dropped under load.** A batch that waited longer than
+  the connection's 30 s busy timeout was discarded: 11 batches (up to 64
+  records each) in one 300 s boot. Batched sinks now queue on one mutex and a
+  busy `BEGIN` is retried, and the three later boots lost none.
+* **More workers buy little**: 24 to 96 workers is 1.77 to 2.57 runs/s. Six
+  stack snapshots of the 24-worker run show why: of 103 worker samples, 42
+  were inside a request and 59 were waiting for the write queue.
+* **What holds the queue is the near-duplicate lookup, not the row write.** In
+  the snapshots where a worker held the queue it was in
+  `simhash.c:join_cluster`, the per-record candidate query over the four
+  fingerprint bands (up to 256 candidates, each a row lookup). That is the
+  next thing to change if the 6 h policy (about 4.5 runs/s) is to be met on
+  one database: either the lookup is made cheaper, or fingerprinting moves off
+  the ingest path to the existing `simhash_backfill` pod. Neither is done
+  here; the earlier 2.69 runs/s reading predates the merge and was taken on a
+  different mix of sources, so the two are not comparable row for row.

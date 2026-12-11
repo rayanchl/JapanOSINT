@@ -23,6 +23,9 @@
 #include "../third_party/cJSON.h"
 #include "jsonbig.h"      /* exact integers beyond 2^53: ids must not collide */
 #include <ctype.h>
+#include <arpa/inet.h>  /* inet_pton: {qptr} */
+#include <netdb.h>      /* getaddrinfo: {qaddr} */
+#include <sys/socket.h>
 #include <limits.h>
 #include <errno.h>
 #include <stdio.h>
@@ -118,6 +121,30 @@ static char *hp_urlenc(const char *s) {
 
 /* base64 of "<s>:" — HTTP Basic with an empty password, which is how the
  * Companies House / Prozorro style key-as-username APIs authenticate. */
+/* base64 of `s` AS GIVEN: {keybasic}. For a basic-auth pair the operator
+ * stores whole ("ACxxxx:token", Twilio), where {keyb64} would append a second
+ * ':' and send the wrong credentials. */
+static char *hp_b64_raw(const char *s) {
+  static const char T[] =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  if (!s) s = "";
+  size_t n = strlen(s);
+  char *out = malloc(((n + 2) / 3) * 4 + 1);
+  if (!out) return NULL;
+  size_t o = 0;
+  for (size_t i = 0; i < n; i += 3) {
+    unsigned v = (unsigned char)s[i] << 16;
+    if (i + 1 < n) v |= (unsigned char)s[i + 1] << 8;
+    if (i + 2 < n) v |= (unsigned char)s[i + 2];
+    out[o++] = T[(v >> 18) & 63];
+    out[o++] = T[(v >> 12) & 63];
+    out[o++] = (i + 1 < n) ? T[(v >> 6) & 63] : '=';
+    out[o++] = (i + 2 < n) ? T[v & 63]        : '=';
+  }
+  out[o] = 0;
+  return out;
+}
+
 static char *hp_b64_userpass(const char *s) {
   static const char T[] =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -176,6 +203,89 @@ static void hp_latlon_of(const char *e, char **lat, char **lon) {
   memcpy(*lon, b, n2); (*lon)[n2] = 0;
 }
 
+/* {qptr}: the reverse-DNS name of an IP address entity — "8.8.8.8" →
+ * "8.8.8.8.in-addr.arpa" reversed, an IPv6 address → its 32 nibbles reversed
+ * under ip6.arpa. A PTR question needs the octets REVERSED, which no other
+ * token does (batch 70 recorded two OSINTsaas PTR lookups as inexpressible).
+ * Anything that is not an address leaves it NULL, and hp_needs_missing() keeps
+ * the row from firing. */
+static char *hp_ptr_of(const char *e) {
+  if (!e) return NULL;
+  while (*e == ' ') e++;
+  char buf[64];
+  size_t n = strlen(e);
+  while (n && e[n - 1] == ' ') n--;
+  if (!n || n >= sizeof buf) return NULL;
+  memcpy(buf, e, n); buf[n] = 0;
+  unsigned char a4[4], a6[16];
+  if (inet_pton(AF_INET, buf, a4) == 1) {
+    char *o = malloc(40);
+    if (o) snprintf(o, 40, "%u.%u.%u.%u.in-addr.arpa", a4[3], a4[2], a4[1], a4[0]);
+    return o;
+  }
+  if (inet_pton(AF_INET6, buf, a6) == 1) {
+    static const char H[] = "0123456789abcdef";
+    char *o = malloc(64 + 9 + 1), *q = o;
+    if (!o) return NULL;
+    for (int i = 15; i >= 0; i--) {
+      *q++ = H[a6[i] & 15]; *q++ = '.';
+      *q++ = H[a6[i] >> 4]; *q++ = '.';
+    }
+    strcpy(q, "ip6.arpa");
+    return o;
+  }
+  return NULL;
+}
+
+/* {qaddr}: one public address the host entity resolves to, for an API that
+ * names an endpoint by host AND address (SSL Labs' getEndpointData, whose
+ * fromCache=on answers only from a stored report and never starts a scan).
+ * Resolved only when a row's template uses the token, so no other row makes a
+ * DNS query. IPv4 is preferred, as SSL Labs assesses it first. A name that
+ * resolves only to loopback, private, link-local, CGNAT or unique-local space
+ * yields NULL: handing an internal address to a third party is a leak, and
+ * hp_needs_missing() then keeps the row from firing. */
+static int hp_addr_public4(const unsigned char *a) {
+  if (a[0] == 0 || a[0] == 10 || a[0] == 127) return 0;
+  if (a[0] == 169 && a[1] == 254) return 0;
+  if (a[0] == 172 && (a[1] & 0xf0) == 16) return 0;
+  if (a[0] == 192 && a[1] == 168) return 0;
+  if (a[0] == 100 && (a[1] & 0xc0) == 64) return 0;
+  if (a[0] >= 224) return 0;
+  return 1;
+}
+static int hp_addr_public6(const unsigned char *a) {
+  static const unsigned char z[16] = {0};
+  if (!memcmp(a, z, 15) && (a[15] == 0 || a[15] == 1)) return 0;   /* :: ::1 */
+  if ((a[0] & 0xfe) == 0xfc) return 0;                              /* fc00::/7 */
+  if (a[0] == 0xfe && (a[1] & 0xc0) == 0x80) return 0;              /* fe80::/10 */
+  if (a[0] == 0xff) return 0;                                       /* multicast */
+  if (!memcmp(a, z, 10) && a[10] == 0xff && a[11] == 0xff)          /* v4-mapped */
+    return hp_addr_public4(a + 12);
+  return 1;
+}
+static char *hp_addr_of(const char *host) {
+  if (!host || !*host) return NULL;
+  struct addrinfo hints, *res = NULL;
+  memset(&hints, 0, sizeof hints);
+  hints.ai_family = AF_UNSPEC; hints.ai_socktype = SOCK_STREAM;
+  if (getaddrinfo(host, NULL, &hints, &res) != 0 || !res) return NULL;
+  char buf[INET6_ADDRSTRLEN] = {0}; int found = 0;
+  for (int pass = 0; pass < 2 && !found; pass++) {      /* IPv4 first, then IPv6 */
+    for (struct addrinfo *ai = res; ai && !found; ai = ai->ai_next) {
+      if (pass == 0 && ai->ai_family == AF_INET) {
+        const unsigned char *a = (const unsigned char *)&((struct sockaddr_in *)ai->ai_addr)->sin_addr;
+        if (hp_addr_public4(a) && inet_ntop(AF_INET, a, buf, sizeof buf)) found = 1;
+      } else if (pass == 1 && ai->ai_family == AF_INET6) {
+        const unsigned char *a = (const unsigned char *)&((struct sockaddr_in6 *)ai->ai_addr)->sin6_addr;
+        if (hp_addr_public6(a) && inet_ntop(AF_INET6, a, buf, sizeof buf)) found = 1;
+      }
+    }
+  }
+  freeaddrinfo(res);
+  return found ? strdup(buf) : NULL;
+}
+
 /* A two-part entity, "system:name" or "system/name": the text before the
  * FIRST ':' or '/' (lower-cased) and everything after it, each URL-encoded.
  * For an endpoint whose path takes two identifiers that one entity has to
@@ -206,9 +316,17 @@ typedef struct {
   char *raw, *enc, *digits, *cik10, *host, *user, *lower, *upper, *nospace,
        *key, *keyb64;
   char *lat, *lon;   /* {qlat}/{qlon}: the two numbers of a "lat,lon" entity  */
+  char *ptr;         /* {qptr}: the reverse-DNS name of an IP entity          */
+  char *addr;        /* {qaddr}: a public address the host resolves to        */
+  char *bin;         /* {qbin}: at most the first 8 digits, NULL under 6      */
+  char *path;        /* {qpath}: the entity encoded as PATH SEGMENTS ('/' kept) */
+  char *key1, *key2; /* {key1}/{key2}: a key stored "a:b", split at the 1st ':' */
+  char *keybasic;    /* {keybasic}: base64 of the key exactly as stored       */
+  char *token;       /* {token}: the access token token_url exchanged for     */
   char *pa, *pb;     /* {qa}/{qb}: the halves of a "system:name" entity       */
   char *idx;         /* {idx}: the edition index_capture read off the index  */
   char *sqls;        /* {qsql}: the entity as a SQL string literal's inside  */
+  char *jsons;       /* {qjson}: the entity as a JSON string literal's inside */
   time_t now;        /* the run's instant; {date…} tokens are relative to it */
   int    tz_min;     /* minutes east of UTC the date is rendered in          */
   int    day_shift;  /* steps taken back by date_back …                      */
@@ -306,7 +424,9 @@ static void hp_vars_free(hp_vars *v) {
   free(v->raw); free(v->enc); free(v->digits); free(v->cik10); free(v->host);
   free(v->user); free(v->lower); free(v->upper); free(v->nospace);
   free(v->key); free(v->keyb64);
-  free(v->lat); free(v->lon); free(v->idx); free(v->sqls);
+  free(v->lat); free(v->lon); free(v->ptr); free(v->addr); free(v->bin); free(v->path);
+  free(v->key1); free(v->key2); free(v->keybasic); free(v->token);
+  free(v->idx); free(v->sqls); free(v->jsons);
   free(v->pa); free(v->pb);
   memset(v, 0, sizeof *v);
 }
@@ -368,6 +488,16 @@ static void hp_vars_build(hp_vars *v, const char *entity, const char *key) {
   char *d = hp_digits_of(entity);
   if (d) {
     v->digits = d;
+    /* {qbin}: a card's issuer is named by its first 6 to 8 digits (the BIN/
+     * IIN), so a row asking an issuer lookup never needs more. Sending a
+     * whole card number to a third party for an answer its prefix gives
+     * would be a leak the row's description could only warn about; this
+     * token makes it impossible. Fewer than 6 digits is not a BIN at all. */
+    if (strlen(d) >= 6) {
+      size_t bn = strlen(d) > 8 ? 8 : strlen(d);
+      v->bin = malloc(bn + 1);
+      if (v->bin) { memcpy(v->bin, d, bn); v->bin[bn] = 0; }
+    }
     size_t n = strlen(d);
     if (n <= 10) {
       v->cik10 = malloc(11);
@@ -382,6 +512,46 @@ static void hp_vars_build(hp_vars *v, const char *entity, const char *key) {
   char *U = hp_case_of(entity, 1); if (U) { v->upper = hp_urlenc(U); free(U); }
   char *ns = hp_nospace_of(entity); if (ns) { v->nospace = hp_urlenc(ns); free(ns); }
   hp_latlon_of(entity, &v->lat, &v->lon);
+  v->ptr = hp_ptr_of(entity);
+  /* {qpath}: "gb/00102498" for an API that names a record by two path
+   * segments (OpenCorporates' jurisdiction and number). Each segment is
+   * percent-encoded and the '/' between them kept. An empty segment, a "."
+   * or ".." segment, or a leading/trailing '/' leaves it NULL, so the entity
+   * can never walk the URL out of the path the row wrote. */
+  if (entity && *entity && entity[0] != '/' && entity[strlen(entity) - 1] != '/' &&
+      !strstr(entity, "//")) {
+    int bad = 0;
+    for (const char *p = entity; *p && !bad; ) {
+      const char *e = strchr(p, '/'); size_t n = e ? (size_t)(e - p) : strlen(p);
+      if ((n == 1 && p[0] == '.') || (n == 2 && p[0] == '.' && p[1] == '.')) bad = 1;
+      p = e ? e + 1 : p + n;
+    }
+    if (!bad) {
+      char *enc = hp_urlenc(entity);
+      if (enc) {
+        char *w = enc;
+        for (char *r = enc; *r; ) {
+          if (r[0] == '%' && r[1] == '2' && (r[2] == 'F' || r[2] == 'f')) { *w++ = '/'; r += 3; }
+          else *w++ = *r++;
+        }
+        *w = 0;
+        v->path = enc;
+      }
+    }
+  }
+  if (key) {
+    v->key = hp_urlenc(key); v->keyb64 = hp_b64_userpass(key);
+    v->keybasic = hp_b64_raw(key);
+    /* Two credentials in one variable, "first:second" — a client id and its
+     * secret, an account e-mail and its password. Split at the FIRST ':' so a
+     * secret may contain one; with no ':' both stay NULL and a row naming them
+     * does not fire (hp_needs_missing). */
+    const char *c = strchr(key, ':');
+    if (c && c > key && c[1]) {
+      char *a = hp_dup(key); if (a) { a[c - key] = 0; v->key1 = hp_urlenc(a); free(a); }
+      v->key2 = hp_urlenc(c + 1);
+    }
+  }
   hp_pair_of(entity, &v->pa, &v->pb);
   /* {qsql}: for an entity placed INSIDE a quoted SQL string ('{qsql}'). A
    * quote or backslash is backslash-escaped (BigQuery and MySQL string
@@ -404,7 +574,26 @@ static void hp_vars_build(hp_vars *v, const char *entity, const char *key) {
       free(e);
     }
   }
-  if (key) { v->key = hp_urlenc(key); v->keyb64 = hp_b64_userpass(key); }
+  /* {qjson}: for an entity placed INSIDE a quoted JSON string in a POST body
+   * ("{\"email\":\"{qjson}\"}"). A quote or backslash is backslash-escaped
+   * and a control character becomes \u00XX; nothing is URL-encoded, because a
+   * JSON body is not a URL. {Q} is inserted raw, so an entity carrying a
+   * quote ended the string and the body no longer parsed - or, worse, the
+   * rest of the entity was read as JSON keys. */
+  if (entity) {
+    size_t n = strlen(entity);
+    char *e = malloc(n * 6 + 1);
+    if (e) {
+      char *o = e;
+      for (const unsigned char *p = (const unsigned char *)entity; *p; p++) {
+        if (*p < 0x20 || *p == 0x7f) { o += sprintf(o, "\\u%04x", *p); continue; }
+        if (*p == '"' || *p == '\\') *o++ = '\\';
+        *o++ = (char)*p;
+      }
+      *o = 0;
+      v->jsons = e;
+    }
+  }
 }
 
 /* Set `key=value` in a URL's query string: REPLACE an existing occurrence,
@@ -564,8 +753,17 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
         else if (!strcmp(tok, "qb"))     sub = v->pb;
         else if (!strcmp(tok, "key"))    sub = v->key;
         else if (!strcmp(tok, "keyb64")) sub = v->keyb64;
+        else if (!strcmp(tok, "qptr"))     sub = v->ptr;
+        else if (!strcmp(tok, "qaddr"))    sub = v->addr;
+        else if (!strcmp(tok, "qbin"))     sub = v->bin;
+        else if (!strcmp(tok, "qpath"))    sub = v->path;
+        else if (!strcmp(tok, "key1"))     sub = v->key1;
+        else if (!strcmp(tok, "key2"))     sub = v->key2;
+        else if (!strcmp(tok, "keybasic")) sub = v->keybasic;
+        else if (!strcmp(tok, "token"))    sub = v->token;
         else if (!strcmp(tok, "idx"))    sub = v->idx;
         else if (!strcmp(tok, "qsql"))   sub = v->sqls;
+        else if (!strcmp(tok, "qjson"))  sub = v->jsons;
         else if (extra_name && !strcmp(tok, extra_name)) sub = extra_val;
         if (sub) skip = tn + 2;
       }
@@ -588,8 +786,10 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
  * name). Such a row must not fire a request against a half-built URL. */
 static int hp_needs_missing(const char *tmpl, const hp_vars *v) {
   static const char *toks[] = { "{qd}", "{qc}", "{qh}", "{qu}", "{qlat}", "{qlon}",
+                                "{qptr}", "{qpath}", "{key1}", "{key2}", "{qaddr}", "{qbin}",
                                 "{qa}", "{qb}", NULL };
   const char *vals[] = { v->digits, v->cik10, v->host, v->user, v->lat, v->lon,
+                         v->ptr, v->path, v->key1, v->key2, v->addr, v->bin,
                          v->pa, v->pb };
   if (!tmpl) return 0;
   for (int i = 0; toks[i]; i++)
@@ -1266,10 +1466,11 @@ static const char *hp_pick_s(const cJSON *flat, const char *csv_keys,
        * platform's system fields), '_' (engine annotations) and `detail.` (a
        * merged second hop). Two byte-identical rows are one record under this
        * key, which is the ceiling any key has. */
-      if (ident && !strcmp(tok, "$record")) {
-        /* jo_record_key() (lib/jocore.h) is the one copy; the VJSON_IDKEYS
-         * shim reads it too. */
-        if (!jo_record_key(flat, scratch, cap)) continue;
+      if (ident && (!strcmp(tok, "$record") || !strncmp(tok, "$record-", 8))) {
+        /* jo_record_key_ex() (lib/jocore.h) is the one copy; the VJSON_IDKEYS
+         * shim reads it too. `$record-A-B` also leaves out fields A and B
+         * (see jocore.h for why a per-request id has to be left out). */
+        if (!jo_record_key_ex(flat, scratch, cap, tok[7] == '-' ? tok + 8 : "")) continue;
         return scratch;
       }
       /* `a+b+c` is a COMPOSITE: every named part joined with '|', in order.
@@ -1451,6 +1652,7 @@ typedef struct {
    * condition did not occur. */
   int   sh_path_missing;    /* pages where the declared array_path resolved to nothing */
   int   sh_unlabelled;      /* anchors that matched href_must and had no label >=3 ch */
+  char  sh_redirect_host[128]; /* page 1 was answered by ANOTHER host ("" = no) */
   char  sh_path_kind[96];   /* what it resolved to instead ("absent", "string", …) */
   int   sh_fb_pages;        /* pages where the densest-array guess had ≥2 candidates */
   hp_arrfind sh_fb;         /* the last such guess, for the notice's numbers    */
@@ -2538,7 +2740,9 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
    * 2026-12-01 before this line: Hawaii's non-candidate expenditures stored
    * 28,329 for 24,889 distinct records. (`occurrence_rows` does not combine
    * with `$record`: its occurrence numbers hash the row id too.) */
-  int record_keyed = s->id_keys && !strcmp(s->id_keys, "$record") && !strncmp(kpart, "r:", 2);
+  int record_keyed = s->id_keys &&
+                     (!strcmp(s->id_keys, "$record") || !strncmp(s->id_keys, "$record-", 8)) &&
+                     !strchr(s->id_keys, ',') && !strncmp(kpart, "r:", 2);
   if (!record_keyed && st->dup_map && st->dup_map[st->rec_idx]) {
     char chash[17];
     hp_content_hash(flat, title, chash);
@@ -3496,6 +3700,20 @@ static int hp_run_json(hp_run_state *st, const char *body) {
     hp_arrfind f = { 0 };
     hp_find_array(doc, 0, "", &f);
     arr = f.best;
+    /* Discovery must not mine an ERROR REPORT as the record set. BuiltWith
+     * answers a bad key with HTTP 200 and {"Errors":[{"Message":…,"Code":-2}]}
+     * (measured 2026-12-07 with a dummy key): an array of objects, so on a row
+     * that declares no array_path it was the only candidate and its one error
+     * object was stored as a finding. When the sole candidate IS the root's
+     * error/errors/fault member, there are no records, and the error-document
+     * check below names the refusal. With another candidate beside it the
+     * guess is left alone, so a document that carries records and a list of
+     * partial errors keeps its records. */
+    if (arr && f.cands == 1 && cJSON_IsObject(doc)) {
+      static const char *EK[] = { "error", "errors", "fault", NULL };
+      for (int i = 0; EK[i]; i++)
+        if (cJSON_GetObjectItem(doc, EK[i]) == arr) { arr = NULL; break; }
+    }
     /* Shape notice (b): the guess was made between several arrays. One
      * candidate is not a guess; a root array is the document itself. */
     if (arr && arr != doc && f.cands >= 2) {
@@ -5357,14 +5575,30 @@ static void hp_shape_notices(hp_run_state *st, intel_sink *sink,
     cJSON_AddNumberToObject(p, "pages_affected", st->sh_path_missing);
     cJSON_AddNumberToObject(p, "pages_read", st->page);
     cJSON_AddNumberToObject(p, "records_emitted", emitted);
+    /* The body came from ANOTHER HOST: nine OpenGov-hosted CKAN portals
+     * redirected every API call to the vendor's status page, which answers a
+     * JSON client with well-formed JSON ("Major System Outage") of its own
+     * shape (2026-12-02, 745 rows). That is not a changed envelope, and
+     * "re-point array_path" sends the reader after a move that never
+     * happened. */
+    if (st->sh_redirect_host[0]) {
+      cJSON_AddStringToObject(p, "redirected_to_host", st->sh_redirect_host);
+      cJSON_AddStringToObject(p, "remedy",
+        "the request was REDIRECTED to another host and that host's document "
+        "is what was read: open the row's URL and read where it lands. A "
+        "status or maintenance page means wait and re-read; do not re-point "
+        "array_path on this reading");
+    } else
     cJSON_AddStringToObject(p, "remedy",
       "the upstream's envelope changed: re-point array_path in the manifest "
       "(tools/diagnose_emit_keys.py), or the row is not a record source");
     snprintf(title, sizeof title,
-             "%s: declared array_path \"%s\" resolved to %s on %d of %d page(s); "
+             "%s: declared array_path \"%s\" resolved to %s on %d of %d page(s)%s%s; "
              "%d record(s) emitted",
              s->id, s->array_path ? s->array_path : "", st->sh_path_kind,
-             st->sh_path_missing, st->page, emitted);
+             st->sh_path_missing, st->page,
+             st->sh_redirect_host[0] ? " — the request was redirected to " : "",
+             st->sh_redirect_host, emitted);
     jo_shape_notice(sink, s->id, "array-path-missing", title, p, TAGS);
   }
 
@@ -5779,13 +6013,42 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
        * the other copies of any bug you fix. Constant remote_key, so a row
        * gated for a year holds one notice however often it ticks. */
       return jo_needs_credential(sink, s->id, s->name ? s->name : s->id,
-                                 (const char *[]){ s->key_env, NULL },
+                                 (const char *[]){ s->key_env, s->key_env2, NULL },
                                  s->url, NULL);
     }
+  }
+  /* key_env2: the second half of a two-value credential. jo_getenv() so a
+   * workspace's own key reaches it the way it reaches a bespoke collector, and
+   * is scrubbed from what the run stores (lib/joenv.c). */
+  const char *key2v = NULL;
+  if (s->key_env2 && *s->key_env2) {
+    key2v = jo_getenv(s->key_env2);
+    if (!key2v || !*key2v)
+      return jo_needs_credential(sink, s->id, s->name ? s->name : s->id,
+                                 (const char *[]){ s->key_env ? s->key_env : s->key_env2,
+                                                   s->key_env ? s->key_env2 : NULL, NULL },
+                                 s->url, NULL);
   }
 
   hp_vars vars;
   hp_vars_build(&vars, e, key);
+  /* {qaddr} costs a DNS lookup, so only a row that names it pays for one. */
+  if (vars.host && ((s->url && strstr(s->url, "{qaddr}")) ||
+                    (s->post_body && strstr(s->post_body, "{qaddr}")))) {
+    char *hn = hp_host_of(e);
+    vars.addr = hp_addr_of(hn);
+    free(hn);
+  }
+  if (key2v) {
+    /* Two variables: {key1}/{key2} are theirs, not a split of the first. */
+    free(vars.key1); free(vars.key2); free(vars.keybasic);
+    vars.key1 = hp_urlenc(key ? key : "");
+    vars.key2 = hp_urlenc(key2v);
+    size_t pl = strlen(key ? key : "") + strlen(key2v) + 2;
+    char *pair = malloc(pl);
+    if (pair) { snprintf(pair, pl, "%s:%s", key ? key : "", key2v); vars.keybasic = hp_b64_raw(pair); free(pair); }
+    else vars.keybasic = NULL;
+  }
   vars.now = time(NULL);                 /* one instant for the whole run */
   vars.tz_min = s->tz_minutes;
   vars.shift_unit = (s->date_step && strchr("dwmy", s->date_step[0]) && s->date_step[0])
@@ -5797,6 +6060,69 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
     fprintf(stderr, "[hp:%s] entity yields no value for a required token — skipped\n", s->id);
     hp_vars_free(&vars);
     return 0;
+  }
+  /* A key that must be "first:second" and is not: the operator stored one
+   * value where the row needs two. That is a credential problem, and saying
+   * so beats firing a token request that can only be refused. */
+  if (s->token_url && hp_needs_missing(s->token_body, &vars)) {
+    fprintf(stderr, "[hp:%s] %s must hold two values as \"first:second\" — "
+                    "not run\n", s->id, s->key_env ? s->key_env : "the key");
+    hp_vars_free(&vars);
+    return -1;
+  }
+  if (s->token_url && s->token_url[0]) {
+    /* ── OAUTH: exchange the credential for an access token, once a run ──
+     * For an upstream that refuses the credential itself and wants a token
+     * minted from it (OpenSky's client-credentials flow, ACLED's password
+     * grant). The token goes in {token}; the row puts it in a HEADER, never
+     * the URL, so it cannot reach a stored notice's failed_page_url. A body
+     * starting with '{' is sent as JSON, anything else as a form, whose
+     * values {key1}/{key2} are already percent-encoded for. */
+    char *tb = hp_expand(s->token_body ? s->token_body : "", &vars, NULL, NULL);
+    const char *th[3] = {
+      (tb && tb[0] == '{') ? "Content-Type: application/json"
+                           : "Content-Type: application/x-www-form-urlencoded",
+      "Accept: application/json", NULL };
+    http_response tr = {0};
+    int trc = http_request(ctx->http, "POST", s->token_url, th, tb,
+                           tb ? strlen(tb) : 0,
+                           s->timeout_ms > 0 ? s->timeout_ms : HP_HTTP_TIMEOUT,
+                           1, &tr);
+    free(tb);
+    char *tok = NULL;
+    if (trc == 0 && tr.status >= 200 && tr.status < 300 && tr.body) {
+      cJSON *tj = cJSON_Parse(tr.body);
+      const cJSON *tn = tj ? hp_path(tj, s->token_path && s->token_path[0]
+                                         ? s->token_path : "access_token") : NULL;
+      if (cJSON_IsString(tn) && tn->valuestring[0]) tok = hp_dup(tn->valuestring);
+      cJSON_Delete(tj);
+    }
+    if (!tok) {
+      /* Never quote the body: a refused token endpoint can echo the
+       * credential back. The status says which side to look at. */
+      if (trc != 0 || tr.status == 0)
+        /* No status: nothing was refused. In a proxied container a reset is
+         * as likely our own egress as the publisher (CLAUDE.md, rule 1). */
+        fprintf(stderr, "[hp:%s] token request to %s failed at the transport "
+                        "level (rc=%d, no HTTP status) — nothing was judged, "
+                        "the credential included; not run\n",
+                s->id, s->token_url, trc);
+      else if (tr.status >= 200 && tr.status < 300)
+        fprintf(stderr, "[hp:%s] token endpoint %s answered HTTP %ld with no "
+                        "string at \"%s\" — token_path is wrong or the endpoint "
+                        "changed shape; not run\n", s->id, s->token_url, tr.status,
+                s->token_path && s->token_path[0] ? s->token_path : "access_token");
+      else
+        fprintf(stderr, "[hp:%s] token endpoint %s refused the credential in %s%s%s: "
+                        "HTTP %ld; not run\n", s->id, s->token_url,
+                s->key_env ? s->key_env : "key_env",
+                s->key_env2 ? " / " : "", s->key_env2 ? s->key_env2 : "", tr.status);
+      http_response_free(&tr);
+      hp_vars_free(&vars);
+      return -1;
+    }
+    http_response_free(&tr);
+    vars.token = tok;
   }
 
   /* ── THIS RUN'S DATE WINDOW (hpengine.h's window_days) ──────────────────
@@ -6222,6 +6548,11 @@ dated_restart:;
    * asked, 200 = served, -1 = transport failure, otherwise the status. */
   long first_status = 0;
   int  first_nodata = 0;   /* page 1 was served and declared itself EMPTY */
+  /* Page 1 arrived with HTTP 200 and was NOT the data: its body could not be
+   * read in the row's mode, it was an error DOCUMENT (hp_json_error_doc), or
+   * it was a ZIP whose first entry would not open. `first_status` is 200 for
+   * all three, so nothing that keys on the status alone can see them. */
+  int  first_unreadable = 0, first_errdoc = 0, first_zip_bad = 0;
   /* WHICH TLS failure, if page 1 failed at the transport level (open item
    * D1-bis). Captured here rather than read at notice time because
    * http_last_tls_cause() is the LAST attempt on this thread, and a detail hop
@@ -6300,6 +6631,17 @@ dated_restart:;
                         req_body, req_body ? strlen(req_body) : 0,
                         s->timeout_ms > 0 ? s->timeout_ms : HP_HTTP_TIMEOUT,
                         1, &hr);
+    }
+    if (page == 0 && rc == 0) {
+      /* Who answered page 1, read here — a detail hop inside the mode driver
+       * overwrites it. "www." alone is not another host. */
+      const char *eff = http_last_effective_host();
+      char *want = hp_host_of(page_url);
+      const char *e2 = eff && !strncmp(eff, "www.", 4) ? eff + 4 : eff;
+      const char *w2 = want && !strncmp(want, "www.", 4) ? want + 4 : want;
+      if (e2 && *e2 && w2 && *w2 && strcasecmp(e2, w2) != 0)
+        snprintf(st.sh_redirect_host, sizeof st.sh_redirect_host, "%s", eff);
+      free(want);
     }
     if (rc != 0 || hr.status != 200 || !hr.body) {
       long fst = rc != 0 ? -1 : hr.status;
@@ -6556,7 +6898,12 @@ dated_restart:;
                         "inflated (unsupported compression or malformed)\n", s->id);
       }
     }
-    char *utf8 = s->mode == HP_XLSX ? NULL
+    /* A ZIP whose first entry would not open is a body we could not read. The
+     * raw `PK..` bytes used to go on to the mode driver as text, where a CSV
+     * row parsed archive bytes and a JSON row filed a shape notice about a
+     * document that was never a document. */
+    int zip_bad = zip_body && !unz;
+    char *utf8 = s->mode == HP_XLSX || zip_bad ? NULL
                : hp_body_to_utf8(s, page_url, rawb, rawlen);
     const char *pbody = utf8 ? utf8 : rawb;
     char *xcsv = NULL;
@@ -6567,7 +6914,10 @@ dated_restart:;
         (s->mode == HP_XML || s->mode == HP_CSV || s->mode == HP_NDJSON ||
          s->mode == HP_RECJAR) &&
         hp_body_is_html(pbody);
-    if (html_for_feed) {
+    if (zip_bad) {
+      st.unreadable = 1;
+      if (page == 0) first_zip_bad = 1;
+    } else if (html_for_feed) {
       hp_body_refusal(&st, pbody);          /* main's one word test (all five shapes) */
       st.unreadable = 1;
       {
@@ -6665,7 +7015,11 @@ dated_restart:;
     http_response_free(&hr);
     /* Page 1's size, for the repeated-page diagnosis. Captured after the parse
      * because only the parse knows how many records the page held. */
-    if (page == 0) { first_page_records = st.page_records; first_status = 200; }
+    if (page == 0) {
+      first_page_records = st.page_records; first_status = 200;
+      first_unreadable = st.unreadable;
+      first_errdoc = st.upstream_error;
+    }
     prev_page_records = st.page_records;
 
     /* The records guard in hp_run_json found this page repeating the last
@@ -6863,7 +7217,12 @@ dated_restart:;
      * matched" status never advances, so the row re-reads that empty window
      * for ever and never reaches the records on the other side of it — the
      * exact opposite of the refusal case this clause exists for. */
-    int served = (first_status == 200 || first_nodata) && !hard_error;
+    /* ...and a 200 is SERVED only when page 1 was the data. `first_status` is
+     * 200 after any parse attempt, so a wall, a rate-limit or maintenance page
+     * and an HTTP-200 error document all read as served, the window advanced,
+     * and its records were never asked for again. */
+    int served = (first_status == 200 || first_nodata) && !hard_error &&
+                 !first_unreadable && !first_errdoc;
     long next = served ? win_at + s->window_days : win_at;
     /* The STORED position is clamped to today, not to this run's tail. The
      * tail moves a day every day, so a stored tail is behind it by the next
@@ -6981,6 +7340,7 @@ date_step_back:
     out = 0; hard_error = 0; failed_midwalk = 0; failed_status = 0;
     failed_unreadable = 0; failed_page = 0; free(failed_url); failed_url = NULL;
     pw_stuck = 0; pw_repeat = 0;
+    first_unreadable = 0; first_errdoc = 0; first_zip_bad = 0;
     tmpl_step = s->page_size > 0 ? s->page_size : 0;
     goto dated_restart;
   }
@@ -7318,7 +7678,8 @@ date_step_back:
                         "screen or the environment — SEC answers 403 to a "
                         "User-Agent without one");
     hard_error = 0;       /* gated is a state, not a failure — rc 0 like key_env */
-  } else if (out == 0 && (first_status != 200 || st.unreadable || st.upstream_error) &&
+  } else if (out == 0 && (first_status != 200 || st.unreadable || st.upstream_error ||
+                             first_errdoc) &&
              !first_nodata &&
              /* An error document that says "nothing matched" in the upstream's
               * own words (the 404 rule above, read from the document's code and
@@ -7400,6 +7761,13 @@ date_step_back:
           "the path says anything: measured on www.finmac.or.jp, two real "
           "paths answered 200 and an impossible one answered 404 with the same "
           "7,249 bytes, byte for byte"
+      : first_errdoc
+        ? "the upstream answered HTTP 200 and the body was an error document, "
+          "not data — its own code and message are body_error_code and "
+          "body_error_message"
+      : first_zip_bad
+        ? "the upstream answered 200 with a ZIP archive whose first file entry "
+          "could not be read (unsupported compression, or malformed)"
       : first_status == 200
         ? "the upstream answered 200 and the body did not parse in this row's "
           "declared mode — a redirect to an HTML notice does this"
@@ -7480,6 +7848,14 @@ date_step_back:
           "(docs/refused-403-sample-2026-11-11.tsv). Read the body's own "
           "wording first, and if no agent clears it, record the row as "
           "unmeasurable from here rather than guessing at a gap"
+      : first_errdoc
+        ? "read body_error_message: the upstream is saying what it refused "
+          "(a query parameter, a quota, a stopped service). Send the row's URL "
+          "by hand and correct what the message names"
+      : first_zip_bad
+        ? "list the archive by hand: the row reads its FIRST file entry, so an "
+          "archive re-packed with another compression method or member order "
+          "needs the row re-pointed"
       : first_status == 200
         ? "re-read the body by hand: the endpoint may have moved, started "
           "redirecting to an HTML page, or changed shape"
@@ -7512,6 +7888,10 @@ date_step_back:
       snprintf(title, sizeof title,
                "%s stored nothing: a bot wall answered HTTP %ld instead of the "
                "data", s->id, first_status);
+    else if (first_errdoc)
+      snprintf(title, sizeof title,
+               "%s stored nothing: HTTP 200 carried an error document (code %ld)",
+               s->id, st.err_code);
     else if (first_status == 200)
       snprintf(title, sizeof title,
                "%s stored nothing: the body did not parse in its declared mode",
@@ -7765,7 +8145,7 @@ static void hp_desc_int(cJSON *o, const char *k, int v) {
  * POST-body form; the rest are the {q…} family hp_vars renders. */
 static void hp_desc_tokens(cJSON *arr, const char *tmpl) {
   static const char *toks[] = { "{q}", "{qd}", "{qc}", "{qh}", "{qu}", "{ql}",
-                                "{qU}", "{qn}", "{qsql}", "{qlat}", "{qlon}", "{qa}", "{qb}",
+                                "{qU}", "{qn}", "{qsql}", "{qjson}", "{qlat}", "{qlon}", "{qa}", "{qb}",
                                 "{Q}", NULL };
   if (!tmpl) return;
   for (int i = 0; toks[i]; i++) {
@@ -7825,6 +8205,9 @@ char *hp_describe_json(const char *id) {
     cJSON_AddItemToObject(req, "headers", h);
   }
   hp_desc_str(req, "key_env", s->key_env);
+  hp_desc_str(req, "key_env2", s->key_env2);
+  hp_desc_str(req, "token_url", s->token_url);
+  hp_desc_str(req, "token_path", s->token_path);
   hp_desc_str(req, "index_url", s->index_url);
   hp_desc_str(req, "index_href_must", s->index_href_must);
   hp_desc_str(req, "index_capture", s->index_capture);

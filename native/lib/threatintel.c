@@ -75,8 +75,11 @@ int threatintel_collect(const source_ctx *ctx, intel_sink *sink,
   cJSON *features = run(key, ctx, ud);
   if (!features || !cJSON_IsArray(features)) {  /* JS "<id>_error" */
     if (features) cJSON_Delete(features);
-    fprintf(stderr, "[threatintel] %s no features\n", ctx->source_id);
-    return 0;
+    /* NULL is every fetcher's failed-fetch answer (an empty result is an
+     * empty ARRAY), so it is a failed run: -1 lets the scheduler disclose it
+     * instead of reading rc=0 records=0 like a quiet feed. */
+    fprintf(stderr, "[threatintel] %s fetch failed — no features\n", ctx->source_id);
+    return -1;
   }
   int n = geojson_emit_features(sink, ctx->source_id, features);
   cJSON_Delete(features);

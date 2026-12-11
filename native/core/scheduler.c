@@ -516,7 +516,19 @@ static void sched_resume_store(db_handle *db, const char *id, const char *token)
 static _Thread_local int g_resume_left;
 static void sched_resume_out(const source_ctx *ctx, const char *token) {
   g_resume_left = token && token[0];
-  if (ctx) sched_resume_store(ctx->db, ctx->source_id, token);
+  if (!ctx) return;
+  /* The position must not move past records that are not rows yet: the batch
+   * is written first, and if this run has lost any record the position stays
+   * where it was, so the next run re-reads the slice instead of skipping it
+   * until the cycle comes round again. */
+  long lost = intel_batch_flush_current();
+  if (lost > 0) {
+    fprintf(stderr, "[sched] %s reading position NOT advanced: %ld record(s) "
+                    "of this run were not stored\n",
+            ctx->source_id ? ctx->source_id : "?", lost);
+    return;
+  }
+  sched_resume_store(ctx->db, ctx->source_id, token);
 }
 
 /* A snapshot row read a whole edition: replace the previous one (source.h). */

@@ -237,6 +237,9 @@ int                registry_duplicate_count(void);
 int                registry_never_runs_count(void);
 const source_def **registry_all(void);
 const source_def  *registry_get(const char *id);
+/* 1 when a test knob (JO_TEST_REGISTRY_STRIDE) left sources out of this
+ * process's registry, so "not registered" does not mean "retired". */
+int                registry_is_sampled(void);
 /* THE one definition of "entity pivot" — the set the OSINT dispatcher offers
  * the analysis LLM and service_vec indexes. House rule 3's distinction: a row
  * is a pivot because it takes an entity, and scheduled because it declares an

@@ -97,10 +97,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     }
     if (!cJSON_IsArray(ports)) { cJSON_Delete(j); continue; }
 
-    int idx = 0;
     cJSON *pt;
     cJSON_ArrayForEach(pt, ports) {
-      if (idx++ >= 500) break;                      /* slice(0,500) */
       double lat = num_of(pt, "lat", "latitude", NULL);
       double lon = num_of(pt, "lng", "longitude", "lon");
       if (!isfinite(lat) || !isfinite(lon)) continue;

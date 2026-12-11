@@ -77,6 +77,7 @@ static int parse_count(const char *html, long *out) {
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
   cJSON *features = cJSON_CreateArray();
+  int counted = 0;
   for (int i = 0; i < NPREF; i++) {
     char url[128];
     snprintf(url, sizeof url, "https://suumo.jp/chintai/%s/", PREFS[i].slug);
@@ -84,6 +85,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
     long count = 0; int have = 0;
     if (html) { have = parse_count(html, &count); free(html); }
+    if (have) counted++;
 
     cJSON *f = gj_point_feature(PREFS[i].lon, PREFS[i].lat);
 
@@ -120,6 +122,13 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     cJSON_AddItemToArray(features, f);
   }
 
+  if (!counted) {
+    /* No prefecture gave a count: 47 "unavailable" rows would be placeholders
+     * standing in for a failed fetch, so store none and fail the run. */
+    cJSON_Delete(features);
+    fprintf(stderr, "[suumo-rental-density] no prefecture page gave a count — reporting a failed fetch\n");
+    return -1;
+  }
   int n = geojson_emit_features(sink, ctx->source_id, features);
   cJSON_Delete(features);
   fprintf(stderr, "[suumo-rental-density] emitted %d\n", n);

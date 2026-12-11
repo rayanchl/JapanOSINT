@@ -423,7 +423,12 @@ IMPOSSIBLE = {
     "qU": "ZZQX9NONEXISTENT7Q",
     "qn": "Zzqx9NonexistentEntity7Q",
     "qsql": "zzqx9nonexistent7q",
+    "qjson": "zzqx9nonexistent7q",
     "Q":  "zzqx9nonexistent7q",
+    # {qbin}: a prefix no card scheme issues under. {qaddr}: TEST-NET-1, an
+    # address reserved for documentation, so no endpoint report exists for it.
+    "qbin": "00000000",
+    "qaddr": "192.0.2.1",
 }
 # Every entity token hp_expand() (lib/hpengine.c) recognises: {q} {qd} {qc}
 # {qh} {qu} {ql} {qU} {qn} plus the raw POST form {Q} -- the same list
@@ -433,7 +438,7 @@ IMPOSSIBLE = {
 # --check-filter silently skipped the honoured-filter check for it entirely
 # -- a PASS that never actually asked the question, which is exactly the
 # failure class rule 4d exists to catch.
-TOKEN_RE = re.compile(r"\{(qlat|qlon|qsql|q[cdhlnuU]?|Q)\}")
+TOKEN_RE = re.compile(r"\{(qlat|qlon|qbin|qaddr|qsql|qjson|q[cdhlnuU]?|Q)\}")
 # What a pivot row's POST body is probed with. The manifest's `probe` field
 # carries a URL with the author's entity already inlined, but a body template
 # has no such field, so it gets one fixed, common term.
@@ -716,8 +721,17 @@ def verify_xlsx(r, sid, url, raw, status, nbytes):
     if not rd:
         return (sid, url, "EMPTY_RESULTSET", "xlsx:" + tab, 0, status, nbytes,
                 "no header row after csv_skip_lines=%d" % skip)
-    header = [h.strip() for h in rd[0]]
-    data = [row for row in rd[1:] if any(c.strip() for c in row)]
+    # csv_no_header: the engine names cells col0..colN and every row is a
+    # record. Reading the first row as a header here instead took heliport 1
+    # of Turkey's register for column names and reported the row KEY_MISSING
+    # while the engine stored all 86 (2026-12-06).
+    if (opt(r, "csv_no_header", "0") or "0") not in ("0", ""):
+        width = max(len(row) for row in rd)
+        header = ["col%d" % i for i in range(width)]
+        data = [row for row in rd if any(c.strip() for c in row)]
+    else:
+        header = [h.strip() for h in rd[0]]
+        data = [row for row in rd[1:] if any(c.strip() for c in row)]
     wanted = []
     for k in ("title_keys", "id_keys", "date_keys"):
         v = opt(r, k, "") or ""

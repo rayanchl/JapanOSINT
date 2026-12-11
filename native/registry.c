@@ -287,3 +287,5 @@ int registry_is_entity_pivot(const source_def *d) {
     return hp_source_uses_entity(d->id);
   return 1;
 }
+
+int registry_is_sampled(void) { return g_skipped > 0; }

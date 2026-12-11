@@ -48,6 +48,12 @@ long intel_sink_failed(const intel_sink *k);
  * later emit came). A caller that counts emit() failures adds this after
  * reading intel_sink_stored(), which is what flushes. -1 for a foreign sink. */
 long intel_sink_failed_pending(const intel_sink *k);
+
+/* Write whatever the sink THIS THREAD made most recently (and has not freed)
+ * still holds, and answer how many records that sink has failed to store so
+ * far (0 when the thread has no sink). For code that reads back what the run
+ * wrote, or that must not record progress past records that were lost. */
+long intel_batch_flush_current(void);
 /* intel_sink_rebind(), but the rows are written under `tenant_id` instead of
  * the base sink's tenant. For a pivot run with a WORKSPACE's own key
  * (core/osint_dispatch.c): its records are that workspace's, not the shared

@@ -1024,8 +1024,30 @@ static inline void jo_ws_oversize_notice(intel_sink *sink, const char *source_id
  * finaliser is what stops a +1 in one figure cancelling a -1 in another
  * (measured on Oakland's Form 460 summary: 83,609 keys for 97,258 distinct
  * records without it). */
+/* `ex` is a '-'-separated list of field names left out of the hash, matched
+ * against a field's LAST dotted segment case-insensitively, as hp_flat_get
+ * matches ("" leaves nothing out). It is for `$record-A-B`: an upstream whose
+ * "id" is minted per REQUEST rather than per row — on BfG's ArcGIS query
+ * layers ESRI_OID differs between two identical requests (418 of 1,000 shared,
+ * the records themselves identical, measured 2026-12-02), so a key including
+ * it re-keys the layer every run. */
+static inline int jo_record_key_excluded(const char *name, const char *ex) {
+  if (!ex || !*ex) return 0;
+  const char *seg = strrchr(name, '.');
+  seg = seg ? seg + 1 : name;
+  size_t sl = strlen(seg);
+  for (const char *e = ex; *e; ) {
+    const char *ce = strchr(e, '-');
+    size_t el = ce ? (size_t)(ce - e) : strlen(e);
+    if (el == sl && !strncasecmp(e, seg, el)) return 1;
+    e = ce ? ce + 1 : e + el;
+  }
+  return 0;
+}
+
 static inline void jo_record_key_walk(const cJSON *v, const char *name,
-                                      unsigned long long *h, int *present) {
+                                      unsigned long long *h, int *present,
+                                      const char *ex) {
   if (!v) return;
   if (cJSON_IsObject(v) || cJSON_IsArray(v)) {
     int idx = 0;
@@ -1036,7 +1058,7 @@ static inline void jo_record_key_walk(const cJSON *v, const char *name,
       if (!*name && (leaf[0] == ':' || leaf[0] == '_')) continue;
       snprintf(sub, sizeof sub, "%s%s%s", name, *name ? "." : "", leaf);
       if (!strncmp(sub, "detail.", 7) || !strcmp(sub, "detail")) continue;
-      jo_record_key_walk(c, sub, h, present);
+      jo_record_key_walk(c, sub, h, present, ex);
     }
     return;
   }
@@ -1052,6 +1074,7 @@ static inline void jo_record_key_walk(const cJSON *v, const char *name,
     val = buf;
   } else if (cJSON_IsBool(v)) val = cJSON_IsTrue(v) ? "true" : "false";
   if (!val || !*val) return;
+  if (jo_record_key_excluded(name, ex)) return;
   (*present)++;
   unsigned long long fh = 1469598103934665603ULL;
   for (const unsigned char *c = (const unsigned char *)name; *c; c++) { fh ^= *c; fh *= 1099511628211ULL; }
@@ -1065,12 +1088,16 @@ static inline void jo_record_key_walk(const cJSON *v, const char *name,
 
 /* Writes "r:<16 hex>" into `out`; returns 0 when the record has no field to
  * hash (the caller then falls back as for any unmatched key). */
-static inline int jo_record_key(const cJSON *rec, char *out, size_t cap) {
+static inline int jo_record_key_ex(const cJSON *rec, char *out, size_t cap,
+                                   const char *ex) {
   unsigned long long h = 0; int present = 0;
-  jo_record_key_walk(rec, "", &h, &present);
+  jo_record_key_walk(rec, "", &h, &present, ex);
   if (!present) return 0;
   snprintf(out, cap, "r:%016llx", h);
   return 1;
+}
+static inline int jo_record_key(const cJSON *rec, char *out, size_t cap) {
+  return jo_record_key_ex(rec, out, cap, "");
 }
 
 #endif /* JO_CORE_H */
