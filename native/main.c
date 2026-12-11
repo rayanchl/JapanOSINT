@@ -480,6 +480,10 @@ int main(int argc, char **argv) {
         printf("outcome=%s%s%s provenance=%s\n", r.outcome ? r.outcome : "-",
                r.outcome_why[0] ? "/" : "", r.outcome_why, pj ? pj : "null");
         free(pj); cJSON_Delete(pv); }
+      /* The answer's shape, last (2026-12-11): what `pivot_sweep.py
+       * template` compares between two impossible entities
+       * (core/answer_template.h). "-" when it cannot be compared. */
+      printf("shape=%d:%s\n", r.emitted, r.shape[0] ? r.shape : "-");
       osint_result_free(&r);
       intel_sink_free(&sink);
       http_client_free(hc);
