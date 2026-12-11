@@ -1227,10 +1227,10 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
   if (fsblock) {
     char d[300];
     snprintf(d, sizeof d,
-      "the analysis model was shown %d of %d routing examples: the %d whose "
-      "query is nearest this one by embedding similarity, plus %d always "
-      "included (multi-entity, typos)", fsn.chosen, fsn.total,
-      fsn.by_similarity, fsn.spine);
+      "the analysis model was shown %d of %d routing examples: %d always "
+      "included first (one per main entity type, multi-entity, typos), then "
+      "the %d whose query is nearest this one by embedding similarity",
+      fsn.chosen, fsn.total, fsn.spine, fsn.by_similarity);
     progress_stage_note(rp, "analysis", "fewshot_examples_selected", d);
     fprintf(stderr, "[pipeline] %s %s\n", request_id, d);
   }

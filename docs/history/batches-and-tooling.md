@@ -1165,3 +1165,14 @@ only tickets while pages 15–16 held changesets), so narrow the query to the
 record type rather than the anchor.
 
 Batch 81 was generated as 74 (73 was taken by `hp3b73_cameras.c`), renumbered to 75 when main merged its own batch 74 (14,590 Socrata datasets), and renumbered again to 81 when main merged batches 75–80 (CKAN datastore tables) while PR #112 waited: `docs/verified-sources-batch75.tsv` collided. The ninth and tenth renumberings this tree records.
+
+## 2026-12-11: batch 70 re-tested live; the template probe
+
+All 137 batch-70 rows re-run (`docs/batch70-resweep-2026-12-11.{md,tsv}`): 31
+of 32 keyless pivots data (the 32nd is SEC, gated by design), 15 keyed pivots
+not called (no key), 88 of 90 scheduled feeds stored; BLINKX (503, publishing
+paused) and WN (transport failure) marked down. `pivot_sweep.py run
+--impossible` + `template` is the new probe for answers a source gives for any
+entity (see `docs/history/osintsaas-mechanics.md`, 2026-12-11); over batch 70
+it found HACKERTARGET_REVERSE_IP's error line and OPENIBAN_VALIDATE's
+`valid:false`, both now declared with `outcome_when`.

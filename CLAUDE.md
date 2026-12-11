@@ -118,7 +118,8 @@ The Makefile globs `collectors/` recursively; do not flatten it. Batch tooling t
 - Every pivot result is judged `data`, `empty` or `not_obtained` (`core/result_judge.{c,h}`); `success` means data, confidence 0 otherwise. A collector record may declare `"jo_outcome"`; an hpengine row may declare `outcome_when = "path=value:outcome"`. A row whose payload is mostly static text, links or the echoed entity must say so rather than rely on the fallback.
 - Every finding carries a `provenance` block (how obtained, host, HTTP status, time, `is_evidence`); what is not known is `unknown`, never `live_query`.
 - A graph edge without evidence is refused and counted. Search records one `reported_by` edge per finding that actually obtained the value, weighted by its provenance — never seed × discovered fan-out.
-- Analysis and follow-up prompts keep everything fixed first and the fenced query last, so llama-server reuses the prefix (`cache_prompt`, `id_slot`, `LLAMA_PARALLEL`). Do not put per-query text ahead of the examples. `test_prompt_prefix` pins it.
+- Analysis and follow-up prompts keep everything fixed first and the fenced query last, so llama-server reuses the prefix (`cache_prompt`, `id_slot`, `LLAMA_PARALLEL`). Do not put per-query text ahead of the examples; with an embedding server the example block opens with the fixed `core`/`spine` examples and the retrieved ones follow. `test_prompt_prefix` pins it.
+- An answer a source gives for ANY entity is not a finding: `pivot_sweep.py run --impossible` + `template` asks two impossible values and compares answer shapes; `native/data/answer-templates.tsv` lists the measured templates, judged not_obtained (`core/answer_template.h`). Prefer fixing the row (`href_must`, `outcome_when`) when the template has a declarative cure.
 
 History and measurements: `docs/history/osintsaas-mechanics.md`.
 ## Code ported from OSINTsaas
