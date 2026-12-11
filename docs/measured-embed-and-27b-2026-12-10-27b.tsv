@@ -1,0 +1,7 @@
+# Qwen3.8-27B-UD-IQ3_XXS (not production Q8_0), CPU only, 4 threads, llama_cpp.server 0.3.38, n_ctx 12288, KV q8_0, flash_attn, use_mlock off; json_schema sent as json_object+schema (non-lazy grammar)
+query	prompt_tokens	server_found_shared_prefix	prompt_tokens_evaluated	prompt_eval_s	output_tokens	gen_s_per_token	wall_s	entities_chosen	expected_pivots_chosen
+8.8.8.8	5738	-	5738	676.6	116	19.35	2974.0	8.8.8.8(ip)	4/4
+1.1.1.1	5950	1596	5950	673.8	97	8.26	1481.6	1.1.1.1(ip)	2/3 (SHODAN_SEARCH offered, SHODAN_INTERNETDB chosen)
+github.com	5235	1480	5235	541.2	112	6.70	1297.8	github.com(domain)	4/4
+who owns example.org and is 8.8.8.8 malicious	5959	5958	5959	791.3	137	8.65	2091.1	example.org(domain),8.8.8.8(ip)	2/2 (DOMAIN_WHOIS, IP_REPUTATION)
+find the company Toyota Motor Corporation and its LEI	8003	1255	8003	979.7	76	9.53	1711.3	Toyota Motor Corporation(company)	2/2 (COMPANY_SEARCH, LEI_SEARCH)

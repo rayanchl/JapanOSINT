@@ -144,9 +144,31 @@ def read_cards(path):
     return out
 
 
-def build_pools(db, cards, cap):
+def read_questions_file(path):
+    """Questions from a file, never written into the database as fake search
+    history. A TSV such as docs/routing-eval.tsv (population <TAB> query <TAB>
+    ...) gives its second column; a plain file gives one question per line.
+    '#' lines and blank lines are skipped, duplicates kept once."""
+    out = []
+    if not path:
+        return out
+    for ln in open(path, encoding="utf-8"):
+        ln = ln.rstrip("\n")
+        if not ln.strip() or ln.lstrip().startswith("#"):
+            continue
+        f = ln.split("\t")
+        q = (f[1] if len(f) >= 2 else f[0]).strip()
+        if q and q not in out:
+            out.append(q)
+    return out
+
+
+def build_pools(db, cards, cap, file_questions=None):
     recs = pool_records(db, cap)
     q = pool_questions(db, cap)
+    for x in file_questions or []:
+        if x not in q:
+            q.append(x)
     aq = pool_alert_queries(db, cap) or q
     return {
         "questions": [{"text": x} for x in q],
@@ -204,7 +226,7 @@ def choose_pairs(key, A, B, n, rng, embed=None):
 def cmd_candidates(args):
     db = sqlite3.connect(args.db)
     cards = read_cards(args.cards)
-    pools = build_pools(db, cards, args.pool)
+    pools = build_pools(db, cards, args.pool, read_questions_file(args.questions_file))
     rng = random.Random(args.seed)
     embed = Embedder(args.embed_url) if args.embed_url else None
     keys = args.key or list(KEYS)
@@ -390,6 +412,15 @@ def self_test():
     db.commit()
     pools = build_pools(db, [], 100)
     check(len(pools["questions"]) == 3, "questions come from the runs actually asked")
+    qf = os.path.join(d, "q.tsv")
+    with open(qf, "w") as f:
+        f.write("# comment\nbare\t8.8.8.8\tIP_GEOLOCATION\n\nsentence\tport congestion\tX\nplain line only\n")
+    fq = read_questions_file(qf)
+    check(fq == ["8.8.8.8", "port congestion", "plain line only"],
+          "a questions file gives the query column, skipping comments and blanks")
+    pf = build_pools(db, [], 100, fq)
+    check(len(pf["questions"]) == 5 and "8.8.8.8" in [x["text"] for x in pf["questions"]],
+          "file questions join the asked ones, a duplicate kept once")
     check(all("notice" not in r["text"] for r in pools["records"]), "notices are never offered as records")
     check(pools["alert_queries"] == pools["questions"], "no semantic alert rules: questions stand in")
     rng = random.Random(1)
@@ -433,6 +464,8 @@ def main():
     c = sub.add_parser("candidates", help="draw pairs to label from a populated database")
     c.add_argument("--db", required=True)
     c.add_argument("--cards", help="output of ./bin/japanosint --dump-source-cards")
+    c.add_argument("--questions-file", help="questions to pair, e.g. ../docs/routing-eval.tsv "
+                   "(its query column); joined to the database's own search history")
     c.add_argument("--embed-url", default=os.environ.get("JO_EMBED_URL"))
     c.add_argument("--key", action="append", help="limit to these keys (repeatable)")
     c.add_argument("--per-key", type=int, default=40)

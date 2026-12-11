@@ -85,6 +85,8 @@ the upstream, exactly the ceiling's gap.
   kept, 4 moved, 12 gone). That does not grow a table — the uid is reused —
   but it overwrites one record with another. 809 of the 826 measured were
   stable and 4 more changed content under the same `_id`s (a real update).
-  Choosing a key for the `1..N` class is per dataset and was not attempted.
+  Choosing a key for the `1..N` class is per dataset and was not attempted
+  here; the nine observed tables were re-keyed on 2026-12-11
+  (`docs/ckan-id-reuse-2026-12-11.tsv`).
 * The 81,000 CKAN rows unchanged for thirty days were not range-read, nor the
   1,051 above; the 29 failed Socrata reads were not re-keyed.
