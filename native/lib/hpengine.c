@@ -3571,11 +3571,15 @@ static int hp_run_json_stream(hp_run_state *st, const char *body) {
       break;
     }
     cJSON *flat = hp_json_flat(s, rec);
-    cJSON_Delete(rec);
-    if (!flat) { ri++; continue; }
+    /* `rec` lives until the emit: hp_geom_capture() keeps a pointer to the
+     * record's geometry, which hp_emit_record() prints whole. Freeing it
+     * first was a use-after-free on every streamed GeoJSON page (bodies of
+     * 1 MiB or more): 119 of 564 batch-87 WFS rows segfaulted. */
+    if (!flat) { cJSON_Delete(rec); ri++; continue; }
     st->rec_idx = ri;
     hp_emit_record(st, flat);     /* spends the detail budget itself */
     cJSON_Delete(flat);
+    cJSON_Delete(rec);
     ri++;
   }
   free(it.buf);
