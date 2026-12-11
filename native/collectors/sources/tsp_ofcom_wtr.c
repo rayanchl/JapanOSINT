@@ -12,16 +12,12 @@
  *   coordinates.
  *
  * TRAPS handled, quoted from the manifest:
- *  - "53.9 MB — MUST be streamed line-by-line; do not buffer." There is no
- *    streaming HTTP reader in this codebase, so instead of silently pulling
- *    54 MB into RAM this collector issues an HTTP Range request for the first
- *    RANGE_BYTES and, when the server honours it (206), DISCARDS the final
- *    partial line. That is a STATED BOUND, not a silent truncation: the byte
- *    bound is written into every emitted row's properties AND emitted as a
- *    collector-truncation-notice row. (There is no row cap: the 12,000-row one
- *    this collector used to carry discarded rows it had already parsed out of
- *    the prefix it had already paid for.) If the server ignores Range and returns 200, the whole
- *    file is parsed, still line-by-line and in place with no second copy.
+ *  - "53.9 MB — MUST be streamed line-by-line; do not buffer." This collector
+ *    used to ask for the first 16 MB only (an HTTP Range request), disclose
+ *    the bound on every row and in a truncation notice, and never fetch the
+ *    other 38 MB of the register. Since 2026-12-02 it reads the WHOLE file
+ *    (the owner's decision: no byte cap on what a source answers). The body
+ *    is parsed line by line, in place, with no second copy.
  *  - "Geo is given twice: DMS ... and, more conveniently, as decimal
  *    'Latitude(Deg)' and 'Longitude(Deg)' in the LAST TWO columns. These are
  *    the station site, not the licensee address." That is the R2 trap for this
@@ -48,7 +44,6 @@
 #include <string.h>
 
 #define WTR_URL "https://static.ofcom.org.uk/static/radiolicensing/html/register/WTR.csv"
-#define RANGE_BYTES (16 * 1024 * 1024)   /* stated prefix bound, see header */
 #define MAXCOL 64
 
 /* RFC4180 splitter, in place (licensee company names contain commas). */
@@ -95,29 +90,16 @@ static void add_num(cJSON *o, const char *k, const char *v) {
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
-  char range[64];
-  snprintf(range, sizeof range, "Range: bytes=0-%d", RANGE_BYTES - 1);
-  const char *hdrs[] = { range, NULL };
   http_response hr = {0};
-  int rc = http_request(ctx->http, "GET", WTR_URL, hdrs, NULL, 0, 120000, 1, &hr);
-  if (rc != 0 || (hr.status != 200 && hr.status != 206) || !hr.body) {
+  int rc = http_request(ctx->http, "GET", WTR_URL, NULL, NULL, 0, 600000, 1, &hr);
+  if (rc != 0 || hr.status != 200 || !hr.body) {
     fprintf(stderr, "[ofcom-wtr] http status=%ld\n", hr.status);
     http_response_free(&hr);
     return -1;
   }
-  int bounded = (hr.status == 206);
   char *body = hr.body;
-  size_t blen = hr.body_len;
   hr.body = NULL;
   http_response_free(&hr);
-
-  /* a Range response ends mid-record: drop the trailing partial line */
-  if (bounded && blen) {
-    char *last = NULL;
-    for (size_t i = blen; i > 0; i--)
-      if (body[i - 1] == '\n') { last = body + i; break; }
-    if (last) *last = '\0';
-  }
 
   char *p = body;
   char *head = jo_next_line_cr(&p);
@@ -241,8 +223,6 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       cJSON_AddStringToObject(pr, "geo_subject",
         "licensed station site (Ofcom SID coordinates), not the licensee address");
     }
-    cJSON_AddBoolToObject(pr, "extract_byte_bounded", bounded ? 1 : 0);
-    if (bounded) cJSON_AddNumberToObject(pr, "extract_bytes_fetched", RANGE_BYTES);
     cJSON_AddStringToObject(pr, "source", "Ofcom Wireless Telegraphy Register");
     char *pj = cJSON_PrintUnformatted(pr);
     cJSON_Delete(pr);
@@ -293,16 +273,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
   seen_free(&keyseen);
   free(body);
-  if (bounded)
-    jo_trunc_notice(sink, "ofcom-wtr", WTR_URL, n, -1,
-      "the WTR is 53.9 MB and there is no streaming CSV reader on this path, so "
-      "only the first 16 MB was requested (HTTP Range); the rows beyond it were "
-      "never fetched",
-      "raise RANGE_BYTES in collectors/sources/tsp_ofcom_wtr.c, or wire the CSV "
-      "leg through lib/bigfile.c — see docs/SOURCE_EXHAUSTIVENESS.md");
-  fprintf(stderr, "[ofcom-wtr] emitted %d of %d rows read (%s prefix, "
-                  "%d rows without site coordinates)\n",
-          n, seen, bounded ? "byte-bounded" : "full-file", nogeo);
+  fprintf(stderr, "[ofcom-wtr] emitted %d of %d rows read (whole file, "
+                  "%d rows without site coordinates)\n", n, seen, nogeo);
   return 0;
 }
 

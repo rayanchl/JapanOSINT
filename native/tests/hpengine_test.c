@@ -237,6 +237,8 @@ static int g_ncap = 0;
  * and a record carrying thousands of fields puts its `_fields_dropped` stamp
  * past the bound (test 36). */
 static char *g_full[MAXCAP];
+/* The item's geometry column, whole (test 67). */
+static char *g_geomcap[MAXCAP];
 
 /* A cancel the watchdog would set mid-run: after this many records (0 = never). */
 static volatile int g_cancel_flag;
@@ -247,6 +249,8 @@ static int cap_emit(struct intel_sink *s, const intel_item *it) {
   if (g_cancel_after && g_ncap + 1 >= g_cancel_after) g_cancel_flag = 1;
   free(g_full[g_ncap]);
   g_full[g_ncap] = strdup(it->properties_json ? it->properties_json : "");
+  free(g_geomcap[g_ncap]);
+  g_geomcap[g_ncap] = it->geometry_geojson ? strdup(it->geometry_geojson) : NULL;
   cap *c = &g_cap[g_ncap++];
   snprintf(c->title, sizeof c->title, "%s", it->title ? it->title : "");
   snprintf(c->key,   sizeof c->key,   "%s", it->remote_key ? it->remote_key : "");
@@ -393,7 +397,7 @@ static const hp_source T[] = {
     .next_path = "next_page_token",
     .next_body = "{\"pkg\":\"{Q}\",\"page_token\":\"{v}\"}", .page_max = 5,
     .record_type = "t-bodycur", .free_tier = 1, .description = "d" },
-  /* 66. A snapshot of one EDITION: the edition is read off an index page
+  /* 68. A snapshot of one EDITION: the edition is read off an index page
    * (index_capture), the walk cycles, and a completed cycle supersedes. */
   { .id = "T_SNAP", .name = "snapshot of the newest edition",
     .index_url = "https://x.test/edidx", .index_href_must = "/ed_", .index_capture = "/ed_",
@@ -402,7 +406,7 @@ static const hp_source T[] = {
     .page_param = "offset", .page_size = 2, .page_max = 2, .page_resume = 1,
     .snapshot = 1, .interval = 3600,
     .record_type = "t-snap", .free_tier = 1, .description = "d" },
-  /* 66f. An entity inside a quoted SQL string. */
+  /* 68f. An entity inside a quoted SQL string. */
   { .id = "T_QSQL", .name = "sql literal", .url = "https://x.test/sql?w='{qsql}'",
     .array_path = "rows", .id_keys = "id", .record_type = "t-qsql",
     .free_tier = 1, .description = "d" },
@@ -867,6 +871,25 @@ static const hp_source T[] = {
    * answering an over-quota query with HTTP 200 and {"error":{"code":429}}:
    * `results` did not resolve, so the engine fell through to "root IS the
    * record" and filed a finding titled `<record_type> 429`. */
+  /* An Overpass row: `elements` resolves to an EMPTY array both for a query
+   * that matched nothing and for one that timed out — the second carries the
+   * cause in a root `remark` (test 66). */
+  { .id = "T_OVERPASS", .name = "overpass", .url = "https://x.test/op/interpreter?data=x",
+    .array_path = "elements", .title_keys = "tags.name", .id_keys = "id",
+    .record_type = "t-overpass", .interval = 3600, .free_tier = 1, .description = "d" },
+
+  /* GeoJSON features and an Esri-JSON layer: a shape is stored whole (test 67). */
+  { .id = "T_GEO", .name = "geo features", .url = "https://x.test/geo/features",
+    .array_path = "features", .title_keys = "properties.name", .id_keys = "id",
+    .record_type = "t-geo", .interval = 3600, .free_tier = 1, .description = "d" },
+  { .id = "T_GEO_PT", .name = "geo points", .url = "https://x.test/geo/points",
+    .array_path = "features", .title_keys = "properties.name", .id_keys = "id",
+    .lon_key = "geometry.coordinates.0", .lat_key = "geometry.coordinates.1",
+    .record_type = "t-geopt", .interval = 3600, .free_tier = 1, .description = "d" },
+  { .id = "T_ESRI", .name = "esri layer", .url = "https://x.test/geo/esri",
+    .array_path = "features", .title_keys = "attributes.name", .id_keys = "attributes.OBJECTID",
+    .record_type = "t-esri", .interval = 3600, .free_tier = 1, .description = "d" },
+
   { .id = "T_ERRDOC", .name = "declared shape", .url = "https://x.test/ed?q={q}",
     .array_path = "results", .title_keys = "name", .id_keys = "id",
     .record_type = "t-errdoc", .free_tier = 1, .description = "d" },
@@ -3661,8 +3684,12 @@ int main(void) {
     fx_reset();
     fx_add("/dr", 200, deep);
     rc = run_source("T_DEEPREC", "");
-    ok(rc == 0 && g_ncap >= 1 && strstr(g_cap[0].props, "_fields_dropped") != NULL,
-       "32: the deep JSON record itself is stamped");
+    /* Since 2026-12-06 nothing is dropped below the recursion bound (32), so
+     * this eleven-deep record flattens whole and is not stamped; the cases
+     * below still pin that no record inherits another's counters. */
+    ok(rc == 0 && g_ncap >= 1 && strstr(g_full[0], "\"a.b.c.d.e.f.g.h.i.j.k\":1") &&
+       !strstr(g_cap[0].props, "_fields_dropped"),
+       "32: an eleven-deep JSON record is flattened whole, not stamped");
     fx_reset();
     fx_add("/x?q=", 200,
       "<list><target><ref>A1</ref><name>Alpha</name></target>"
@@ -4157,9 +4184,12 @@ int main(void) {
       fx_reset();
       fx_add("/xf.xml", 200, x);
       rc = run_source("T_XML_FLAT", "");
-      /* depth 0 is n0, so n0..n32 are walked and n33..n39 (7 elements) are not */
-      ok(rc == 0 && g_ncap == 1 && strstr(g_full[0], "\"_fields_dropped\":7"),
-         "36b: past the recursion guard the record is stamped with what was kept out");
+      /* depth 0 is n0, so n0..n32 are walked and n33..n39 (7 elements) are
+       * stored whole as markup — they used to be dropped and counted. */
+      ok(rc == 0 && g_ncap == 1 &&
+         strstr(g_full[0], "n31.n32.#xml\":\"<n33><n34><n35><n36><n37><n38><n39>v</n39>") &&
+         !strstr(g_full[0], "_fields_dropped"),
+         "36b: past the recursion bound the subtree's markup is stored whole, nothing dropped");
       free(x);
     }
 
@@ -4185,8 +4215,8 @@ int main(void) {
            "36c: 500 fields and a container after them are all flattened (the old bound was 400, unstamped)");
       else
         ok(rc == 0 && g_ncap == 1 && strstr(g_full[0], "\"f2045\":\"v2045\"") &&
-           !strstr(g_full[0], "\"f2046\"") && strstr(g_full[0], "\"_fields_dropped\":52"),
-           "36c: past HP_MAX_PROPS the record keeps 2,048 fields and stamps the 52 it did not");
+           strstr(g_full[0], "\"f2097\":\"v2097\"") && !strstr(g_full[0], "_fields_dropped"),
+           "36c: 2,100 fields are all kept (the bound was 2,048 until 2026-12-06)");
       free(x);
     }
 
@@ -6798,7 +6828,267 @@ int main(void) {
       ok(g_ncap == 1 && hp_json_streamed_pages() == s0, "66q: a body under the default 1 MiB threshold is read as a tree"); }
   }
 
-  /* 66. index_capture: the newest edition named by the index page becomes
+  /* 66. OVERPASS REPORTS A FAILED QUERY INSIDE A PARSEABLE HTTP 200.
+   *
+   *     The REAL bytes, measured 2026-11-29 on maps.mail.ru's mirror: a query
+   *     forced to time out answers 200 with an empty `elements` and the cause
+   *     in `remark`. `elements` resolves, to nothing, so the error-document
+   *     check never ran and the row read rc=0 — an honest empty for a query
+   *     the mirror never finished. */
+  fx_reset();
+  fx_add("/op/interpreter", 200,
+    "{\"version\":0.6,\"generator\":\"Overpass API 0.7.62.4 2390de5a\","
+    "\"osm3s\":{\"timestamp_osm_base\":\"2026-11-29T21:34:43Z\"},\"elements\":[],"
+    "\"remark\":\"runtime error: Query timed out in \\\"query\\\" at line 1 after 2 seconds.\"}");
+  g_ncap = 0;
+  rc = run_source("T_OVERPASS", NULL);
+  ok(rc == -1 && cap_count("t-overpass", NULL) == 0,
+     "66: an Overpass timeout inside a 200 is an errored run, not an honest empty");
+  /* 66b: the out-of-memory wording, also measured, same prefix. */
+  fx_reset();
+  fx_add("/op/interpreter", 200,
+    "{\"version\":0.6,\"elements\":[],\"remark\":\"runtime error: Query ran out of memory "
+    "in \\\"query\\\" at line 1. It would need at least 32 MB of RAM to continue.\"}");
+  rc = run_source("T_OVERPASS", NULL);
+  ok(rc == -1, "66b: the out-of-memory remark is read the same way");
+  /* 66c control: the SAME envelope with no remark — a query that matched
+   * nothing — stays an honest empty. This is what makes 66 safe. */
+  fx_reset();
+  fx_add("/op/interpreter", 200,
+    "{\"version\":0.6,\"generator\":\"Overpass API 0.7.62.4 2390de5a\",\"elements\":[]}");
+  rc = run_source("T_OVERPASS", NULL);
+  ok(rc == 0 && cap_count("t-overpass", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 0,
+     "66c control: an empty result with no remark is still an honest empty");
+  /* 66d control: a remark that is NOT a runtime error is a note, not a failure. */
+  fx_reset();
+  fx_add("/op/interpreter", 200,
+    "{\"version\":0.6,\"elements\":[],\"remark\":\"served from a replica 3 minutes behind\"}");
+  rc = run_source("T_OVERPASS", NULL);
+  ok(rc == 0, "66d control: a remark with other wording does not fail the run");
+  /* 66e control: records beside a runtime-error remark are kept — that shape
+   * is unmeasured, and a guess must not drop data. */
+  fx_reset();
+  fx_add("/op/interpreter", 200,
+    "{\"elements\":[{\"type\":\"node\",\"id\":7,\"tags\":{\"name\":\"A\"}}],"
+    "\"remark\":\"runtime error: Query timed out in \\\"print\\\" at line 1 after 26 seconds.\"}");
+  g_ncap = 0;
+  rc = run_source("T_OVERPASS", NULL);
+  ok(rc == 0 && cap_count("t-overpass", NULL) == 1,
+     "66e control: elements handed over beside a remark are stored");
+
+  /* 67. A SHAPE IS STORED WHOLE.
+   *
+   *     The flatten cut every array at 256 elements, so a polygon ring kept
+   *     its first 256 vertices (stamped `_array_truncated`), and a polygon of
+   *     several rings spent the whole 2,048-field budget on coordinates and
+   *     dropped the properties that came after it. Measured on NatureScot's
+   *     SSSI layer: `geometry.coordinates.0.0.0.0 … .255.1` and nothing more.
+   *     The geometry now goes whole to the item's geometry column. */
+  {
+    /* one ring of n vertices on a circle round (lon0, lat0); the LAST vertex
+     * is written with a marker value so its presence is checkable by text */
+    #define RING(buf, n, lon0, lat0, scale, lastx) do { \
+      char *w_ = (buf); w_ += sprintf(w_, "["); \
+      for (int i_ = 0; i_ < (n); i_++) { \
+        double a_ = 6.283185307179586 * i_ / (n); \
+        if (i_ == (n) - 1) w_ += sprintf(w_, "%s[%s,%.6f]", i_ ? "," : "", (lastx), (lat0)); \
+        else w_ += sprintf(w_, "%s[%.6f,%.6f]", i_ ? "," : "", \
+                           (lon0) + (scale) * cos(a_), (lat0) + (scale) * sin(a_)); \
+      } \
+      sprintf(w_, "]"); } while (0)
+    static char ring[64000], body[400000];
+    const cap *c = NULL;
+
+    /* 67: 1,000 vertices in one ring. */
+    RING(ring, 1000, 139.0, 35.0, 0.5, "139.123457");
+    snprintf(body, sizeof body,
+      "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"id\":\"f.1\","
+      "\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[%s]},"
+      "\"properties\":{\"name\":\"Big\",\"after\":\"kept\"}}]}", ring);
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    int n64 = cap_count("t-geo", &c);
+    int gi = c ? (int)(c - g_cap) : 0;
+    const char *gg = (n64 == 1) ? g_geomcap[gi] : NULL;
+    int commas = 0;
+    for (const char *q = gg; q && *q; q++) if (*q == ',') commas++;
+    ok(rc == 0 && n64 == 1 && gg && strstr(gg, "\"Polygon\"") && strstr(gg, "139.123457") &&
+       commas == 1000 + 999 + 1,
+       "67: a 1,000-vertex ring reaches the geometry column whole");
+    ok(n64 == 1 && !strstr(g_full[gi], "_array_truncated") && !strstr(g_full[gi], "_fields_dropped") &&
+       strstr(g_full[gi], "\"properties.after\":\"kept\"") && !strstr(g_full[gi], "geometry.coordinates"),
+       "67b: the record is not stamped truncated, keeps its properties, and does "
+       "not carry the coordinates a second time");
+    ok(n64 == 1 && c->has_geo && c->lat > 34.4 && c->lat < 35.6 && c->lon > 138.4 && c->lon < 139.6,
+       "67c: a row declaring no lat/lon is placed at the shape's representative point");
+
+    /* 67d: twelve rings of 200 vertices — under 256 a ring, so nothing was
+     * "truncated", and the 4,800 numbers used to exhaust the field budget
+     * before `properties` was reached. */
+    {
+      char *w = body;
+      w += sprintf(w, "{\"features\":[{\"type\":\"Feature\",\"id\":\"f.2\",\"geometry\":"
+                      "{\"type\":\"MultiPolygon\",\"coordinates\":[");
+      for (int r = 0; r < 12; r++) {
+        RING(ring, 200, 10.0 + r, 50.0, 0.2, "10.5");
+        w += sprintf(w, "%s[%s]", r ? "," : "", ring);
+      }
+      sprintf(w, "]},\"properties\":{\"name\":\"Many rings\",\"after\":\"kept\"}}]}");
+    }
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && !strcmp(c->title, "Many rings") &&
+       strstr(g_full[gi], "\"properties.after\":\"kept\"") && !strstr(g_full[gi], "_fields_dropped") &&
+       g_geomcap[gi] && strstr(g_geomcap[gi], "\"MultiPolygon\""),
+       "67d: a many-ring polygon no longer spends the field budget on coordinates");
+
+    /* 67e control: a SMALL polygon is flattened exactly as before (and is in
+     * the column too), so a record that was complete keeps its properties. */
+    fx_reset();
+    fx_add("/geo/features", 200,
+      "{\"features\":[{\"type\":\"Feature\",\"id\":\"f.3\",\"geometry\":{\"type\":\"Polygon\","
+      "\"coordinates\":[[[1,2],[3,2],[3,4],[1,4],[1,2]]]},\"properties\":{\"name\":\"Small\"}}]}");
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && strstr(g_full[gi], "\"geometry.coordinates.0.4.1\":2") &&
+       strstr(g_full[gi], "\"geometry.coordinates.0.2.0\":3") &&
+       g_geomcap[gi] && !strcmp(g_geomcap[gi],
+         "{\"type\":\"Polygon\",\"coordinates\":[[[1,2],[3,2],[3,4],[1,4],[1,2]]]}"),
+       "67e control: a small polygon keeps its flattened coordinates unchanged");
+
+    /* 67f control: a point row's DECLARED lat/lon keys still decide. */
+    fx_reset();
+    fx_add("/geo/points", 200,
+      "{\"features\":[{\"type\":\"Feature\",\"id\":\"p.1\",\"geometry\":{\"type\":\"Point\","
+      "\"coordinates\":[139.75,35.5]},\"properties\":{\"name\":\"Pt\"}}]}");
+    g_ncap = 0;
+    rc = run_source("T_GEO_PT", NULL);
+    n64 = cap_count("t-geopt", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && c->has_geo && c->lat == 35.5 && c->lon == 139.75 &&
+       strstr(g_full[gi], "\"geometry.coordinates.0\":139.75"),
+       "67f control: declared lat_key/lon_key still place a point, from the same flat keys");
+
+    /* 67g: a PROJECTED CRS served as GeoJSON (metres) is not a position on
+     * Earth: it stays out of the geometry column and off the map, and its
+     * coordinates are kept whole in the properties instead of cut. */
+    RING(ring, 1000, 500000.0, 4000000.0, 900.0, "500123.456");
+    snprintf(body, sizeof body,
+      "{\"features\":[{\"type\":\"Feature\",\"id\":\"f.4\",\"geometry\":{\"type\":\"Polygon\","
+      "\"coordinates\":[%s]},\"properties\":{\"name\":\"Projected\"}}]}", ring);
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && !c->has_geo && !g_geomcap[gi] &&
+       strstr(g_full[gi], "\"geometry.coordinates\":\"[[[") && strstr(g_full[gi], "500123.456") &&
+       !strstr(g_full[gi], "_array_truncated"),
+       "67g: a projected shape is not pinned, and is kept whole in the properties");
+
+    /* 67h: Esri JSON has no GeoJSON `type`; its 1,000-vertex path is kept
+     * whole under its own key. */
+    RING(ring, 1000, 2.0, 48.0, 0.3, "2.987654");
+    snprintf(body, sizeof body,
+      "{\"features\":[{\"attributes\":{\"OBJECTID\":9,\"name\":\"Line\"},"
+      "\"geometry\":{\"paths\":[%s]}}]}", ring);
+    fx_reset(); fx_add("/geo/esri", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_ESRI", NULL);
+    n64 = cap_count("t-esri", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && strstr(g_full[gi], "\"geometry.paths\":\"[[[") &&
+       strstr(g_full[gi], "2.987654") && !strstr(g_full[gi], "_array_truncated") && !g_geomcap[gi],
+       "67h: an Esri path of 1,000 vertices is kept whole in the properties");
+
+    /* 67i: two features sharing an id and differing ONLY in a vertex past the
+     * old cut are two records — the content hash must see the whole shape. */
+    {
+      static char ring2[64000];
+      RING(ring,  1000, 139.0, 35.0, 0.5, "139.111111");
+      RING(ring2, 1000, 139.0, 35.0, 0.5, "139.222222");
+      snprintf(body, sizeof body,
+        "{\"features\":["
+        "{\"type\":\"Feature\",\"id\":\"same\",\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[%s]},"
+        "\"properties\":{\"name\":\"Twin\"}},"
+        "{\"type\":\"Feature\",\"id\":\"same\",\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[%s]},"
+        "\"properties\":{\"name\":\"Twin\"}}]}", ring, ring2);
+    }
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 2 && strcmp(g_cap[gi].key, g_cap[gi + 1].key) != 0,
+       "67i: same-id features differing only past vertex 256 keep distinct uids");
+
+    /* 67j: an array of 300 STRINGS is not a coordinate array. It was cut at
+     * 256 and stamped until 2026-12-06; every element is kept now. */
+    {
+      char *w = body;
+      w += sprintf(w, "{\"features\":[{\"type\":\"Feature\",\"id\":\"f.5\",\"properties\":{\"name\":\"Tags\",\"tags\":[");
+      for (int i = 0; i < 300; i++) w += sprintf(w, "%s\"t%d\"", i ? "," : "", i);
+      sprintf(w, "]}}]}");
+    }
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && !strstr(g_full[gi], "_array_truncated") &&
+       strstr(g_full[gi], "\"properties.tags.255\":\"t255\"") &&
+       strstr(g_full[gi], "\"properties.tags.299\":\"t299\""),
+       "67j: a long array of strings is flattened whole, not cut at 256");
+
+    /* 67k: 3,000 named fields — the 2,048-field bound is gone. */
+    {
+      char *w = body;
+      w += sprintf(w, "{\"features\":[{\"type\":\"Feature\",\"id\":\"f.6\",\"properties\":{\"name\":\"Wide\"");
+      for (int i = 0; i < 3000; i++) w += sprintf(w, ",\"k%d\":%d", i, i);
+      sprintf(w, ",\"after\":\"kept\"}}]}");
+    }
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && strstr(g_full[gi], "\"properties.k2999\":2999") &&
+       strstr(g_full[gi], "\"properties.after\":\"kept\"") && !strstr(g_full[gi], "_fields_dropped"),
+       "67k: a record of 3,000 fields keeps every one, and the field after them");
+
+    /* 67l: forty levels of nesting. Past the recursion bound the subtree is
+     * stored as its JSON text, so the leaf at the bottom is still there. */
+    {
+      char *w = body;
+      w += sprintf(w, "{\"features\":[{\"type\":\"Feature\",\"id\":\"f.7\",\"properties\":{\"name\":\"Deep\",\"d\":");
+      for (int i = 0; i < 40; i++) w += sprintf(w, "{\"n%d\":", i);
+      w += sprintf(w, "\"bottom\"");
+      for (int i = 0; i < 40; i++) *w++ = '}';
+      sprintf(w, "}}]}");
+    }
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && strstr(g_full[gi], "bottom") && !strstr(g_full[gi], "_fields_dropped"),
+       "67l: a forty-deep subtree is stored whole as text past the recursion bound");
+
+    /* 67m: a key longer than the 512-byte stack buffer is built on the heap,
+     * never cut. */
+    {
+      char *w = body;
+      w += sprintf(w, "{\"features\":[{\"type\":\"Feature\",\"id\":\"f.8\",\"properties\":{\"name\":\"LongKey\",\"");
+      for (int i = 0; i < 700; i++) *w++ = (char)('a' + i % 26);
+      sprintf(w, "Z\":\"end\"}}]}");
+    }
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && strstr(g_full[gi], "Z\":\"end\""),
+       "67m: a 700-byte key is kept whole");
+    #undef RING
+  }
+
+  /* 68. index_capture: the newest edition named by the index page becomes
    *     {idx}; a snapshot row stores "s=<cycle start> <url>" and does not
    *     supersede a cycle it has not finished. */
   const char *IDX = "<a href=\"/files/ed_202506.csv\">June</a><a href=\"/files/ed_202505.csv\">May</a>";
@@ -6811,22 +7101,22 @@ int main(void) {
   fx_add("sn?ed=202506&all=1", 200, P1);
   rc = run_source_resume("T_SNAP", NULL, NULL);
   ok(rc == 0 && cap_count("t-snap", NULL) == 4 && strstr(g_last_url, "ed=202506"),
-     "66: the edition the index names first is the one read");
+     "68: the edition the index names first is the one read");
   ok(g_res_set && !strncmp(g_res_out, "s=", 2) && strstr(g_res_out, " https://x.test/sn?ed=202506") &&
      strstr(g_res_out, "offset=4") && g_sup_calls == 0,
-     "66: the position carries the cycle start, and an unfinished cycle supersedes nothing");
-  /* 66b. The run that finds the end supersedes, with the cycle start it was
+     "68: the position carries the cycle start, and an unfinished cycle supersedes nothing");
+  /* 68b. The run that finds the end supersedes, with the cycle start it was
    *      handed, and clears the position. */
   rc = run_source_resume("T_SNAP", NULL, "s=12345 https://x.test/sn?ed=202506&all=1&offset=2");
   ok(rc == 0 && g_sup_calls == 1 && g_sup_start == 12345 && g_res_set && g_res_out[0] == 0,
-     "66b: a completed cycle supersedes everything not seen since it began");
-  /* 66c. A position for another edition is dropped: the new edition starts at
+     "68b: a completed cycle supersedes everything not seen since it began");
+  /* 68c. A position for another edition is dropped: the new edition starts at
    *      its first page with a new cycle start. */
   rc = run_source_resume("T_SNAP", NULL, "s=12345 https://x.test/sn?ed=202505&all=1&offset=2");
   ok(rc == 0 && g_cap_ids_has("1") && g_sup_calls == 0 &&
      !strncmp(g_res_out, "s=", 2) && strtoll(g_res_out + 2, NULL, 10) > 12345,
-     "66c: a stored position of another edition starts a new cycle");
-  /* 66d. A transient failure keeps the failed page as the position; nothing
+     "68c: a stored position of another edition starts a new cycle");
+  /* 68d. A transient failure keeps the failed page as the position; nothing
    *      is superseded, because the edition was not read whole. */
   fx_reset();
   fx_add("offset=2", 503, NULL);
@@ -6834,25 +7124,25 @@ int main(void) {
   fx_add("sn?ed=202506&all=1", 200, P1);
   rc = run_source_resume("T_SNAP", NULL, "s=99 https://x.test/sn?ed=202506&all=1");
   ok(g_sup_calls == 0 && g_res_set && !strncmp(g_res_out, "s=99 ", 5) && strstr(g_res_out, "offset=2"),
-     "66d: a 503 keeps the page that failed, with the same cycle start");
-  /* 66e. THE CONTROL: a 400 is not transient and clears, as for any cycle. */
+     "68d: a 503 keeps the page that failed, with the same cycle start");
+  /* 68e. THE CONTROL: a 400 is not transient and clears, as for any cycle. */
   fx_reset();
   fx_add("offset=2", 400, NULL);
   fx_add("/edidx", 200, IDX);
   fx_add("sn?ed=202506&all=1", 200, P1);
   rc = run_source_resume("T_SNAP", NULL, "s=99 https://x.test/sn?ed=202506&all=1");
   ok(g_sup_calls == 0 && g_res_set && g_res_out[0] == 0,
-     "66e: a 400 clears the position and supersedes nothing (the control)");
-  /* 66e-ii. No index match: the row fails rather than reading a stale URL. */
+     "68e: a 400 clears the position and supersedes nothing (the control)");
+  /* 68e-ii. No index match: the row fails rather than reading a stale URL. */
   fx_reset();
   fx_add("/edidx", 200, "<a href=\"/other.csv\">x</a>");
   rc = run_source_resume("T_SNAP", NULL, NULL);
-  ok(rc < 0 && g_ncalls == 1 && g_sup_calls == 0, "66e-ii: no edition on the index page is a failure");
-  /* 66f. {qsql}: a quote and a backslash are escaped before URL encoding. */
+  ok(rc < 0 && g_ncalls == 1 && g_sup_calls == 0, "68e-ii: no edition on the index page is a failure");
+  /* 68f. {qsql}: a quote and a backslash are escaped before URL encoding. */
   fx_reset();
   fx_add("w='O%5C%27Br%5C%5Cien'", 200, "{\"rows\":[{\"id\":\"1\"}]}");
   g_ncap = 0; rc = run_source("T_QSQL", "O'Br\\ien");
-  ok(rc == 0 && g_ncap == 1, "66f: {qsql} escapes a quote and a backslash for a SQL literal");
+  ok(rc == 0 && g_ncap == 1, "68f: {qsql} escapes a quote and a backslash for a SQL literal");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

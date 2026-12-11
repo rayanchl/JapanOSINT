@@ -218,6 +218,7 @@ typedef struct {
   char src[256]; int failures, empties, quarantined; long effective; long long backoff_until;
   long freshness;   /* the adaptive measurement (freshness_interval), 0 = none */
   long long last_probe, last_run;   /* last_run = source_sched_state.updated_at */
+  int stable_runs, cycling;         /* the stability measure; a cycle in progress */
 } sched_t;
 
 static const sched_t *sched_find(const sched_t *S, int ns, const char *id) {
@@ -238,6 +239,8 @@ static sched_state sched_as_state(const sched_t *r) {
   st.last_probe           = (time_t)r->last_probe;
   st.freshness_interval   = r->freshness;
   st.last_run             = (time_t)r->last_run;
+  st.stable_runs          = r->stable_runs;
+  st.cycling              = r->cycling;
   return st;
 }
 
@@ -246,7 +249,8 @@ static sched_t *load_sched(db_handle *db, int *out_n) {
   sqlite3_stmt *s;
   if (sqlite3_prepare_v2(db->h,
         "SELECT source_id,consecutive_failures,consecutive_empties,quarantined,"
-        "effective_interval,backoff_until,freshness_interval,last_probe,updated_at "
+        "effective_interval,backoff_until,freshness_interval,last_probe,updated_at,"
+        "stable_runs,resume_token IS NOT NULL AND resume_token<>'' "
         "FROM source_sched_state",
         -1, &s, NULL) != SQLITE_OK) return NULL;
   int cap = 64, n = 0;
@@ -269,6 +273,8 @@ static sched_t *load_sched(db_handle *db, int *out_n) {
     r->freshness   = (long)sqlite3_column_int64(s,6);   /* NULL -> 0 */
     r->last_probe  = sqlite3_column_int64(s,7);
     r->last_run    = sqlite3_column_int64(s,8);
+    r->stable_runs = sqlite3_column_int(s,9);
+    r->cycling     = sqlite3_column_int(s,10);
   }
   sqlite3_finalize(s);
   *out_n = n;
