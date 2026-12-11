@@ -1,0 +1,15 @@
+id	stage	reason	url
+JO87_AIRP_Q1444563	name-check	the feed belongs to another publisher than the Wikidata item names ("Manistee County Blacker Airport (US) - Sostenibilidad y diversidad")	https://manisteeairport.com/feed/
+JO87_AIRP_Q16894112	name-check	the feed belongs to another publisher than the Wikidata item names ("Léré Airport (TD) - JetMate Aviation")	https://jetmate.aero/feed/
+JO87_AIRP_Q2901886	name-check	the feed belongs to another publisher than the Wikidata item names ("John Bell Williams Airport (US) - Hinds Community College")	https://www.hindscc.edu/feed
+JO87_AIRP_Q1936910	name-check	the feed belongs to another publisher than the Wikidata item names ("Alfonso López Pumarejo Airport (CO) - Aerooriente")	https://aerooriente.com.co/feed/
+JO87_AIRP_Q3273845	name-check	the feed belongs to another publisher than the Wikidata item names ("Hinton-Alderson Airport (US) - On Course Aviation, LLC")	https://oncourseaviationllc.com/feed/
+JO87_EXCH_Q6003405	name-check	the feed belongs to another publisher than the Wikidata item names ("International Martime Exchange (NO) - Imarex Technology")	https://www.imarex.no/blog-feed.xml
+JO87_EXCH_Q114586981	name-check	the feed belongs to another publisher than the Wikidata item names ("Nomisma (Liechtenstein) AG (LI) - Niedermüller Rechtsanwälte")	https://www.niedermueller.law/de/feed/
+JO87_PART_Q3021536	name-check	the feed belongs to another publisher than the Wikidata item names ("Communist Labour Party (SY) - اخر عدد الحوا")	https://www.ahewar.org/rss/default.asp?lt=2
+JO87_PART_Q19683	name-check	the feed belongs to another publisher than the Wikidata item names ("Puerto Rican Independence Party (US) - PatriaNueva'2024")	https://www.patrianuevapr.com/blog-feed.xml
+JO87_PORT_Q2901611	name-check	the feed belongs to another publisher than the Wikidata item names ("Ogden Point (CA) - Helijet.com")	https://helijet.com/feed/
+JO87_UNIO_Q2288813	name-check	the feed belongs to another publisher than the Wikidata item names ("Italian National Syndicate of Film Journalists (IT) - Cinemagazine web")	https://www.cinemagazineweb.it/feed/
+JO87_PORT_Q124072547	emit	FETCH_FAILED twice (2026-12-06, 120 s and 180 s): no certificate judged and no status measured, which is also what this container's egress looks like; unmeasured from here, never stored	https://baculmolovata.md/feed/
+JO87_UNIO_Q11788403	emit	FETCH_FAILED twice (2026-12-06, 120 s and 180 s): no certificate judged and no status measured, which is also what this container's egress looks like; unmeasured from here, never stored	https://nszzfipw.org.pl/feed
+JO87_PART_Q110949286	read	the feed's one item is the platform placeholder "No feed items at the moment"	https://jubiladospensionistas.jimdofree.com/rss/blog
