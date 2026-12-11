@@ -168,3 +168,38 @@ runs.
 Tests: `test_vehicle_lookup` (+4 checks that fail on the old rows),
 `test_crypto_world4` (recorded V1/V2 bodies), `test_username_osint` (excerpts
 of the recorded pages).
+
+## 2026-12-11: all legs refused is -1 (PASTE_SITE_SEARCH, COMPANY_SEARCH, GDELT)
+
+The audit's rule "a refused or failed upstream returns -1, not 0 records with
+rc 0" had two fused collectors left that returned 0 whatever their legs met:
+
+- **PASTE_SITE_SEARCH** (`pastebin_monitor.c`, `test_paste_site_refused`):
+  psbdmp.ws does not resolve (proxy 502), grep.app answers 403 with a Vercel
+  Security Checkpoint, the archive.org CDX does not connect — measured today,
+  "no leaks found". Each leg now says whether its upstream ANSWERED (JSON of
+  the right kind, or a declared empty); none answered and nothing emitted is
+  -1. Live: `rc=-1 hosts=3 hosts_ok=0`, not_obtained.
+- **COMPANY_SEARCH** (`people_finder.c`, `test_company_search_refused`): both
+  registers are keyed. OpenCorporates' officer search has no keyless tier
+  (401 "Invalid Api Token", measured) though the comment said it did;
+  Companies House never had one. Unset keys file needs-credential notices and
+  make no request (live: not_obtained / not_configured, `hosts=0`); a refusal
+  is -1 (`ps_failed` → `jo_fail_rc`); an answered nothing stays empty. The
+  shared `ps_*` helpers PERSON_SEARCH uses return -1 on a refused leg too
+  (a 404 on a path entity stays 0), which its `jo_acc` total already expected;
+  PERSON_SEARCH skips the two keyed legs silently without a key, so its
+  outcome is decided by its keyless legs.
+- **GDELT_GEO / GDELT_DOC** (`gdelt_world.c`, `test_gdelt_refused`), found by
+  replaying the 12-06 sweep for hand-written pivots that answered nothing
+  with no host answering: the GEO 2.0 endpoint answers 404 with an empty body
+  for every query (twice today); "no points" for every entity. A NULL body is
+  now `jo_fail_rc` (-1 on a query URL). GDELT_GEO is marked down.
+
+The other hand-written pivots from that replay were re-run live: ten
+already return -1 or are judged not_obtained (credential notices, the
+dispatcher's refused rule); ADSBDB_CALLSIGN, ASSET_DISCLOSURE,
+BGP_PREFIX_SEARCH, EUROSTAT (404), RPKI_VALIDITY, TECH_STACK_DETECTION (400)
+answer one host with a 4xx that may be an honest "no such entity" for the
+sample asked; they were not changed (one leg each, not this pattern, and not
+measured with an entity that exists).

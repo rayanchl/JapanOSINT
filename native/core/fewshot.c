@@ -21,7 +21,8 @@ VECINDEX_REGISTER(fewshot_spec)
 typedef struct {
   char *query, *response;
   char key[17];
-  int spine;
+  int spine;      /* teaches behaviour every query needs (multi-entity, typos) */
+  int core;       /* one canonical example of a main entity type            */
 } fs_example;
 
 static pthread_mutex_t g_mu = PTHREAD_MUTEX_INITIALIZER;
@@ -74,6 +75,7 @@ static void load_locked(void) {
     e->query = strdup(q->valuestring);
     e->response = strdup(r->valuestring);
     e->spine = cJSON_IsTrue(cJSON_GetObjectItem(o, "spine"));
+    e->core = cJSON_IsTrue(cJSON_GetObjectItem(o, "core"));
     cJSON_Delete(o);
     if (!e->query || !e->response) { free(e->query); free(e->response); break; }
     size_t kl = strlen(e->query) + strlen(e->response) + 2;
@@ -174,17 +176,34 @@ char *fewshot_select(db_handle *db, const char *query, fewshot_note *note) {
   free(qv);
   if (k <= 0) { vecindex_hits_free(h, k > 0 ? k : 0); return NULL; }
 
-  /* g_ex is immutable once loaded, so it is read without the lock. */
+  /* g_ex is immutable once loaded, so it is read without the lock.
+   *
+   * ORDER (2026-12-11): the FIXED examples first — every `core` and `spine`
+   * example, in file order, the same bytes for every query — then the
+   * retrieved ones. llama-server reuses the longest common token prefix of
+   * two requests; with the retrieved examples first (they used to be merged
+   * into file order) two searches shared only the ~1,200 tokens before the
+   * block and re-evaluated every example after it. Measured with bge-m3 and
+   * eight different searches: re-evaluated 3,619-7,103 tokens a search
+   * before, see docs/history/osintsaas-mechanics.md (2026-12-11) for after.
+   * The retrieved examples are capped at FEWSHOT_RETRIEVED, not counting a
+   * hit that is already in the fixed part, so the block stays about the size
+   * it was (the bytes it costs come out of the menu budget). */
   char *pick = calloc((size_t)n, 1);
   if (!pick) { vecindex_hits_free(h, k); return NULL; }
-  int sim = 0, spine = 0;
+  int sim = 0, fixed = 0;
+  for (int j = 0; j < n; j++)
+    if (g_ex[j].spine || g_ex[j].core) { pick[j] = 2; fixed++; }
+  int live = 0;                      /* hits that name a loaded example */
   for (int i = 0; i < k; i++)
     for (int j = 0; j < n; j++)
-      if (!pick[j] && !strcmp(g_ex[j].key, h[i].key)) { pick[j] = 1; sim++; break; }
+      if (!strcmp(g_ex[j].key, h[i].key)) {
+        live++;
+        if (!pick[j] && sim < FEWSHOT_RETRIEVED) { pick[j] = 1; sim++; }
+        break;
+      }
   vecindex_hits_free(h, k);
-  if (sim == 0) { free(pick); return NULL; }     /* only stale keys: say nothing */
-  for (int j = 0; j < n; j++)
-    if (g_ex[j].spine && !pick[j]) { pick[j] = 2; spine++; }
+  if (live == 0) { free(pick); return NULL; }  /* only stale keys: say nothing */
 
   size_t cap = 1;
   for (int j = 0; j < n; j++)
@@ -194,16 +213,17 @@ char *fewshot_select(db_handle *db, const char *query, fewshot_note *note) {
   size_t len = 0;
   out[0] = 0;
   int chosen = 0;
-  for (int j = 0; j < n; j++) {
-    if (!pick[j]) continue;
-    len += (size_t)snprintf(out + len, cap - len, "Query: %s\n%s\n\n",
-                            g_ex[j].query, g_ex[j].response);
-    chosen++;
-  }
+  for (int pass = 2; pass >= 1; pass--)          /* fixed first, then retrieved */
+    for (int j = 0; j < n; j++) {
+      if (pick[j] != pass) continue;
+      len += (size_t)snprintf(out + len, cap - len, "Query: %s\n%s\n\n",
+                              g_ex[j].query, g_ex[j].response);
+      chosen++;
+    }
   free(pick);
   if (note) {
     note->total = n; note->chosen = chosen;
-    note->by_similarity = sim; note->spine = spine;
+    note->by_similarity = sim; note->spine = fixed;
   }
   return out;
 }
