@@ -1,5 +1,6 @@
 /* core/cadence.c — see cadence.h. */
 #include "cadence.h"
+#include "static_cadence.h"
 #include "../lib/jocore.h"
 #include "scheduler.h"         /* sched_is_pod: pods are exempt from the policy */
 #include "source_interval.h"   /* a per-source interval outranks the policy */
@@ -19,17 +20,18 @@
 /* The compiled default when the database holds no policy and the environment
  * sets none. History: from 2026-10-22 it was ONE system-wide cadence of six
  * hours (the owner's "this interval system should be osint software wide").
- * Owner's decision 2026-12-06 (ENG-18): each row runs at its DECLARED interval,
- * but never more often than every six hours - a FLOOR, not a global. Measured
- * that day at the owner's 40 workers: the global 6 h forced 36,948 rows that
- * declare weekly and 31,781 that declare daily to run four times a day, which
- * needs about 61 busy workers (run times of a 15-minute boot, 2,868 rows
- * measured, the rest at the 9.65 s mean); honouring the longer declared
- * intervals needs about 34, inside 40. Real-time rows (declared under an hour)
- * stay outside the policy. A row that must be fresher is set from its own
- * page (core/source_interval.h), which outranks this; an operator who wants
- * the global back saves global_interval_sec from the Sources page. */
-#define CAD_DEFAULT_MIN_SEC 21600L
+ * On 2026-12-06 the owner took two decisions that met in a merge: each row
+ * runs at its DECLARED interval with a FLOOR, not a global (ENG-18: the
+ * global 6 h forced 36,948 rows that declare weekly and 31,781 that declare
+ * daily to run four times a day, about 61 busy workers against the 40 the
+ * owner runs), and "make the 6 hours base cadence 24h". The merged default,
+ * the owner's choice of 2026-12-09, is that floor at a DAY: a row declared
+ * hourly runs daily, one declared weekly or monthly keeps its own slower
+ * cadence. Real-time rows (declared under an hour, or transport), pods and
+ * static rows stay outside the floor. A row that must be fresher is set from
+ * its own page (core/source_interval.h), which outranks this; an operator who
+ * wants a global saves global_interval_sec from the Sources page. */
+#define CAD_DEFAULT_MIN_SEC 86400L
 /* A scheduled row whose DECLARED interval is at or below this is a real-time
  * feed (wolfx-eew 10 s, jma-tsunami 60 s, odpt-train 30 s, ...) and the policy
  * does not apply to it. 0 disables the exemption. A per-source override still
@@ -114,7 +116,7 @@ void cadence_init(db_handle *db) {
       p = (cadence_policy){0, 0, 0, env_realtime()};
     }
     if (p.global_sec || p.min_sec || p.max_sec) src = "env";
-    else p.min_sec = CAD_DEFAULT_MIN_SEC;   /* the compiled default: declared, floor 6 h */
+    else p.min_sec = CAD_DEFAULT_MIN_SEC;   /* the compiled default: declared, floor 24 h */
   }
   pthread_mutex_lock(&g_mu);
   g_pol = p; g_src = src;
@@ -178,9 +180,39 @@ const char *cadence_exempt_reason(const struct source_def *d) {
   return NULL;
 }
 
+int cadence_row_is_static(const struct source_def *d, long base) {
+  if (!d || base < CAD_STATIC_SEC) return 0;
+  if (static_cadence_for(d->id, NULL) > 0) return 1;
+  return d->adaptive_interval != 0;   /* a measured (or authored) slow feed */
+}
+
+long cadence_stable_max(void) {
+  long v = jo_env_long_strict("JO_SCHED_STABLE_MAX_SEC", 0, 0, LONG_MAX);
+  if (v <= 0) v = 365L * 86400L;
+  return v < CAD_STATIC_SEC ? CAD_STATIC_SEC : v;
+}
+
+/* A static row runs at its base; only an operator's CEILING moves it. */
+static long apply_static(const cadence_policy *p, long base) {
+  return p->max_sec > 0 && base > p->max_sec ? p->max_sec : base;
+}
+
 long cadence_apply_for(const struct source_def *d, long base) {
   if (base <= 0) return base;
-  return cadence_exempt_reason(d) ? base : cadence_apply_row(d ? d->update_interval_sec : base, base);
+  if (cadence_exempt_reason(d)) return base;
+  if (cadence_row_is_static(d, base)) {
+    cadence_policy p = cadence_get();
+    return apply_static(&p, base);
+  }
+  return cadence_apply_row(d ? d->update_interval_sec : base, base);
+}
+
+const char *cadence_mode_for_def(const struct source_def *d, long base) {
+  if (d && cadence_row_is_static(d, base)) {
+    cadence_policy p = cadence_get();
+    return apply_static(&p, base) != base ? "clamped" : "static";
+  }
+  return cadence_mode_for_row(d ? d->update_interval_sec : base, base);
 }
 
 long cadence_apply_row(long declared, long base) {
@@ -295,7 +327,8 @@ char *cadence_json(db_handle *db) {
   pthread_mutex_unlock(&g_mu);
   /* what it costs, measured over the registry */
   const source_def **a = registry_all(); int n = registry_count();
-  long rows = 0, rt_rows = 0, exempt_rows = 0; double decl = 0, eff = 0, exempt_rpd = 0;
+  long rows = 0, rt_rows = 0, exempt_rows = 0, static_rows = 0;
+  double decl = 0, eff = 0, exempt_rpd = 0;
   long fastest = 0, slowest = 0;
   for (int i = 0; i < n; i++) {
     long d = a[i]->update_interval_sec;
@@ -306,8 +339,12 @@ char *cadence_json(db_handle *db) {
      * realtime row runs as declared), else the policy */
     long ov = source_interval_for(a[i]->id);
     int ex = ov <= 0 && cadence_exempt_reason(a[i]) != NULL;
-    long e = ov > 0 ? ov : ex ? d : apply(&p, d);
+    long sc = static_cadence_for(a[i]->id, NULL);
+    long b = sc > d ? sc : d;            /* the classified base, as sched_row_base */
+    int st = ov <= 0 && !ex && cadence_row_is_static(a[i], b);
+    long e = ov > 0 ? ov : ex ? d : st ? apply_static(&p, b) : apply(&p, d);
     if (ex) { exempt_rows++; exempt_rpd += 86400.0 / (double)d; }
+    if (st) static_rows++;
     if (ov <= 0 && !sched_is_pod(a[i]) && is_realtime(&p, d)) rt_rows++;
     rows++; decl += 86400.0 / (double)d; eff += 86400.0 / (double)e;
     if (!fastest || e < fastest) fastest = e;
@@ -322,7 +359,8 @@ char *cadence_json(db_handle *db) {
   cJSON_AddNumberToObject(est, "slowest_effective_sec", (double)slowest);
   cJSON_AddNumberToObject(est, "exempt_rows", (double)exempt_rows);
   cJSON_AddNumberToObject(est, "exempt_runs_per_day", (double)(long)(exempt_rpd + 0.5));
-  cJSON_AddStringToObject(est, "basis", "every scheduled row's declared interval with the policy applied, except rows with a per-source interval (that interval), real-time rows (a transport source, or declared at or below realtime_max_sec: outside the policy, as declared) and maintenance pods (exempt: as declared); pivots excluded; adaptive re-measurement, backoff and quarantine not counted");
+  cJSON_AddNumberToObject(est, "static_rows", (double)static_rows);
+  cJSON_AddStringToObject(est, "basis", "every scheduled row's declared interval with the policy applied, except rows with a per-source interval (that interval), real-time rows (a transport source, or declared at or below realtime_max_sec: outside the policy, as declared), maintenance pods (exempt: as declared) and static rows (core/static_cadence.def: their classified interval, only a ceiling moves it); pivots excluded; adaptive re-measurement, the stability stretch, cycles in progress, backoff and quarantine not counted");
   cJSON_AddItemToObject(o, "estimate", est);
   char *js = cJSON_PrintUnformatted(o);
   cJSON_Delete(o);

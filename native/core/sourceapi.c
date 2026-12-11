@@ -142,6 +142,7 @@ typedef struct {
   int failures, empties, quarantined; long effective; long long backoff_until;
   long freshness;   /* the adaptive measurement (source_sched_state.freshness_interval), 0 = none */
   long long last_probe, last_run;   /* last_run = source_sched_state.updated_at */
+  int stable_runs, cycling;         /* the stability measure; a cycle in progress */
 } sched_t;
 
 /* The snapshot row as the scheduler's own struct, so every figure below comes
@@ -158,6 +159,8 @@ static sched_state sched_as_state(const sched_t *r) {
   st.last_probe           = (time_t)r->last_probe;
   st.freshness_interval   = r->freshness;
   st.last_run             = (time_t)r->last_run;
+  st.stable_runs          = r->stable_runs;
+  st.cycling              = r->cycling;
   return st;
 }
 
@@ -279,7 +282,8 @@ static void snap_load(db_handle *db, snapshot *s) {
   }
   if (sqlite3_prepare_v2(db->h,
         "SELECT source_id,consecutive_failures,consecutive_empties,quarantined,"
-        "effective_interval,backoff_until,freshness_interval,last_probe,updated_at "
+        "effective_interval,backoff_until,freshness_interval,last_probe,updated_at,"
+        "stable_runs,resume_token IS NOT NULL AND resume_token<>'' "
         "FROM source_sched_state", -1, &st, NULL) == SQLITE_OK) {
     int cap = 0;
     while (sqlite3_step(st) == SQLITE_ROW) {
@@ -296,6 +300,8 @@ static void snap_load(db_handle *db, snapshot *s) {
       r->freshness = (long)sqlite3_column_int64(st, 6);   /* NULL -> 0 */
       r->last_probe = sqlite3_column_int64(st, 7);
       r->last_run = sqlite3_column_int64(st, 8);
+      r->stable_runs = sqlite3_column_int(st, 9);
+      r->cycling = sqlite3_column_int(st, 10);
     }
     sqlite3_finalize(st);
     qsort(s->sched, (size_t)s->nsched, sizeof *s->sched, id_cmp_sched);

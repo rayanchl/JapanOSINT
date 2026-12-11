@@ -1,12 +1,13 @@
 /* tests/unit/test_cadence.c — the system-wide cadence policy (core/cadence.h).
  *
  * Pins: a pivot (interval 0) is never touched; the compiled default is a
- * global 6 h and "declared" is a saved choice of zeros;
+ * global 24 h and "declared" is a saved choice of zeros;
  * a global interval replaces every declared value; a floor/ceiling clamps;
  * the policy persists and comes back after a re-init; the environment
  * bootstraps only an empty database; bad values are refused by name; the
  * JSON names what the policy costs. */
 #include "../../core/cadence.h"
+#include "../../core/static_cadence.h"
 #include "../../core/db.h"
 #include "../../core/scheduler.h"
 #include "../../source.h"
@@ -27,14 +28,16 @@ int main(void) {
   cadence_init(&db);
   assert(!strcmp(cadence_source(), "default"));
   assert(cadence_apply(0) == 0 && cadence_apply(-1) == -1);          /* pivots untouched */
-  /* The compiled default (the owner's decision of 2026-12-06, ENG-18): each
-   * row at its DECLARED interval, never more often than every 21600 s. A weekly
-   * row stays weekly (the old global 6 h ran it four times a day); an hourly
-   * row is held to six hours. */
-  assert(cadence_get().global_sec == 0 && cadence_get().min_sec == 21600);
-  assert(cadence_apply(3600) == 21600 && cadence_apply(604800) == 604800 && cadence_apply(86400) == 86400);
+  /* The compiled default (the owner's decisions of 2026-12-06, ENG-18 and
+   * "make the 6 hours base cadence 24h", merged 2026-12-09): each row at its
+   * DECLARED interval, never more often than every 86400 s. A weekly row stays
+   * weekly (the old global ran it every day or more); an hourly row is held
+   * to a day. */
+  assert(cadence_get().global_sec == 0 && cadence_get().min_sec == 86400);
+  assert(cadence_apply(3600) == 86400 && cadence_apply(21600) == 86400 &&
+         cadence_apply(604800) == 604800 && cadence_apply(86400) == 86400);
   assert(!strcmp(cadence_mode_for(3600), "clamped") && !strcmp(cadence_mode_for(604800), "declared"));
-  printf("  empty db, no env: the compiled default is declared with a 21600 floor\n");
+  printf("  empty db, no env: the compiled default is declared with an 86400 floor\n");
 
   /* ENG-17 / the owner's decision of 2026-11-14: a row DECLARED under an hour
    * (at or below sched.realtime_max_sec, default CAD_DEFAULT_REALTIME_SEC =
@@ -46,10 +49,10 @@ int main(void) {
   assert(cadence_apply(10) == 10 && cadence_apply(60) == 60 && cadence_apply(300) == 300);
   assert(cadence_apply(301) == 301 && cadence_apply(3599) == 3599 &&
          "anything under an hour keeps its own cadence");
-  assert(cadence_apply(3600) == 21600 && "3600 s is not real-time");
+  assert(cadence_apply(3600) == 86400 && "3600 s is not real-time");
   assert(!strcmp(cadence_mode_for(60), "realtime") && !strcmp(cadence_mode_for(3600), "clamped"));
   /* an adaptive row's measurement does not make it real-time, nor stop it being so */
-  assert(cadence_apply_row(3600, 60) == 21600 && "a feed that merely went quiet is not real-time");
+  assert(cadence_apply_row(3600, 60) == 86400 && "a feed that merely went quiet is not real-time");
   assert(cadence_apply_row(60, 3600) == 3600 && !strcmp(cadence_mode_for_row(60, 3600), "realtime"));
   printf("  realtime: declared < 3600 s keeps its interval under the default floor\n");
   /* "declared" is a CHOICE now: an operator saves zeros, which stores a policy
@@ -134,13 +137,18 @@ int main(void) {
    * run at their own cadence (2026-11-14), and the estimate counts them so:
    * recomputed here from the registry by the same rule, not from the reply. */
   double ex_rows = cJSON_GetObjectItem(est, "exempt_rows")->valuedouble;
-  double want = 0, want_ex = 0; const source_def **all = registry_all();
+  double want = 0, want_ex = 0, want_st = 0; const source_def **all = registry_all();
   for (int i = 0; i < registry_count(); i++) {
     long d = all[i]->update_interval_sec;
     if (d <= 0) continue;
+    long sc = static_cadence_for(all[i]->id, NULL), b = sc > d ? sc : d;
     if (cadence_exempt_reason(all[i])) { want += 86400.0 / (double)d; want_ex++; }
+    else if (cadence_row_is_static(all[i], b)) { want += 86400.0 / (double)b; want_st++; }
     else want += 1.0;
   }
+  /* a static row (core/static_cadence.def, or adaptive at a week or slower)
+   * runs at its own base above a global, since 2026-12-06 */
+  assert(cJSON_GetObjectItem(est, "static_rows")->valuedouble == want_st && want_st > 0);
   assert(rows > 0 && ex_rows > 0 && ex_rows < rows && ex_rows == want_ex);
   assert(eff == (double)(long)(want + 0.5));
   printf("  json: %0.f scheduled rows, %0.f runs/day under a daily global policy "
@@ -155,7 +163,7 @@ int main(void) {
   assert(!strcmp(cadence_source(), "env") && cadence_apply(3600) == 7200 && cadence_apply(60) == 60);
   unsetenv("JO_SCHED_INTERVAL_SEC"); setenv("JO_SCHED_MAX_INTERVAL_SEC", "5", 1);
   cadence_init(&db);
-  assert(!strcmp(cadence_source(), "default") && cadence_apply(3600) == 21600 && cadence_apply(60) == 60);
+  assert(!strcmp(cadence_source(), "default") && cadence_apply(3600) == 86400 && cadence_apply(60) == 60);
   unsetenv("JO_SCHED_MAX_INTERVAL_SEC");
 
   /* ---- sched.realtime_max_sec as a policy field (ENG-17) -------------------
@@ -225,7 +233,11 @@ int main(void) {
       /* the ONE exemption rule (cadence_exempt_reason): a pod, a transport
        * source, or a row declaring at or below realtime_max_sec (300 here) */
       int exempt = cadence_exempt_reason(all[i]) != NULL;
-      want += exempt ? 86400.0 / (double)d : 86400.0 / 21600.0;
+      /* a STATIC row runs at its classified base, which a global does not
+       * speed up (cadence_row_is_static; this policy sets no ceiling) */
+      long sc = static_cadence_for(all[i]->id, NULL), b = sc > d ? sc : d;
+      int st = !exempt && cadence_row_is_static(all[i], b);
+      want += exempt ? 86400.0 / (double)d : st ? 86400.0 / (double)b : 86400.0 / 21600.0;
       if (exempt) want_ex++;
       if (!sched_is_pod(all[i]) && d <= 300) want_rt++;
     }
@@ -240,7 +252,7 @@ int main(void) {
     assert(db_exec(&db, "DELETE FROM app_settings WHERE key LIKE 'sched.%'", NULL) == 0);
     setenv("JO_SCHED_REALTIME_MAX_SEC", "0", 1);
     cadence_init(&db);
-    assert(!strcmp(cadence_source(), "default") && cadence_get().realtime_max_sec == 0 && cadence_apply(10) == 21600);
+    assert(!strcmp(cadence_source(), "default") && cadence_get().realtime_max_sec == 0 && cadence_apply(10) == 86400);
     setenv("JO_SCHED_REALTIME_MAX_SEC", "abc", 1);
     cadence_init(&db);
     assert(cadence_get().realtime_max_sec == CAD_DEFAULT_REALTIME_SEC && "an unparsable value is the default");

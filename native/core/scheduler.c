@@ -2,6 +2,7 @@
  * decides WHEN each source is due (sched_next_due — the one rule), and a
  * worker pool per lane that runs them (skip-if-running, health backoff). */
 #include "cadence.h"
+#include "static_cadence.h"
 #include "source_interval.h"
 #include "scheduler.h"
 #include <limits.h>
@@ -287,6 +288,40 @@ long sched_state_base(const sched_state *st, long declared, int adaptive) {
   return declared;
 }
 
+long sched_stable_stretch(long base, int stable_runs) {
+  if (base < CAD_STATIC_SEC || stable_runs <= 0) return base;
+  long lim = cadence_stable_max();
+  if (base * 12 < lim) lim = base * 12;
+  if (lim <= base) return base;   /* a base already at the cap is not stretched */
+  long v = base;
+  for (int i = 0; i < stable_runs && v < lim; i++) v *= 2;
+  return v > lim ? lim : v;
+}
+
+long sched_row_base(const sched_state *st, const source_def *d) {
+  if (!d) return 0;
+  long declared = d->update_interval_sec;
+  if (declared <= 0) return declared;
+  int cycling = st && st->cycling;
+  long sc = static_cadence_for(d->id, NULL);
+  if (sc > declared) declared = sc;
+  long base = sched_state_base(st, declared, d->adaptive_interval);
+  /* Part-way through a cycle the row is not static: it runs at the cadence
+   * the policy gives any row until the collection has been read once, or a
+   * 14-million-record cycle at 200 pages a run would take years. */
+  if (cycling) return base >= CAD_STATIC_SEC ? 86400 : base;
+  return cadence_row_is_static(d, base)
+       ? sched_stable_stretch(base, st ? st->stable_runs : 0) : base;
+}
+
+void sched_stable_apply(sched_state *st, const char *status, long records,
+                        long changed, int complete) {
+  if (!st || !status || strcmp(status, "ok") != 0) return;
+  if (changed > 0) { st->stable_runs = 0; return; }
+  if (complete && records > 0 && changed == 0 && st->stable_runs < 64)
+    st->stable_runs++;
+}
+
 /* The ONE composition of the two mechanisms that can move a row's cadence
  * (2026-10-20, when they met in a merge): the row's own measurement inside,
  * the operator's system-wide policy outside.
@@ -395,7 +430,8 @@ int sched_state_load_one(db_handle *db, const char *id, sched_state *st) {
   if (sqlite3_prepare_v2(db->h,
         "SELECT consecutive_failures,consecutive_empties,effective_interval,"
         "backoff_until,quarantined,quarantined_at,last_probe,freshness_interval,"
-        "updated_at FROM source_sched_state WHERE source_id=?1", -1, &s, NULL) != SQLITE_OK)
+        "updated_at,stable_runs,resume_token IS NOT NULL AND resume_token<>'' "
+        "FROM source_sched_state WHERE source_id=?1", -1, &s, NULL) != SQLITE_OK)
     return -1;
   sqlite3_bind_text(s, 1, id, -1, SQLITE_TRANSIENT);
   int rc = 0;
@@ -409,6 +445,8 @@ int sched_state_load_one(db_handle *db, const char *id, sched_state *st) {
     st->last_probe           = (time_t)sqlite3_column_int64(s, 6);
     st->freshness_interval   = (long)sqlite3_column_int64(s, 7);   /* NULL → 0 */
     st->last_run             = (time_t)sqlite3_column_int64(s, 8);
+    st->stable_runs          = sqlite3_column_int(s, 9);           /* NULL → 0 */
+    st->cycling              = sqlite3_column_int(s, 10);
     rc = 1;
   }
   sqlite3_finalize(s);
@@ -472,7 +510,12 @@ static void sched_resume_store(db_handle *db, const char *id, const char *token)
   sqlite3_finalize(s);
 }
 
+/* Whether THIS thread's run left a reading position behind, for the
+ * stability measure: a run that stopped part-way through a cycle did not read
+ * the whole collection, so "nothing changed" says nothing about it. */
+static _Thread_local int g_resume_left;
 static void sched_resume_out(const source_ctx *ctx, const char *token) {
+  g_resume_left = token && token[0];
   if (!ctx) return;
   /* The position must not move past records that are not rows yet: the batch
    * is written first, and if this run has lost any record the position stays
@@ -503,8 +546,9 @@ int sched_state_save(db_handle *db, const char *id, const sched_state *st,
   if (sqlite3_prepare_v2(db->h,
         "INSERT INTO source_sched_state(source_id,consecutive_failures,"
         "consecutive_empties,declared_interval,effective_interval,backoff_until,"
-        "quarantined,quarantined_at,last_probe,updated_at,freshness_interval) "
-        "VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11) ON CONFLICT(source_id) DO UPDATE SET "
+        "quarantined,quarantined_at,last_probe,updated_at,freshness_interval,"
+        "stable_runs) "
+        "VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12) ON CONFLICT(source_id) DO UPDATE SET "
         "consecutive_failures=excluded.consecutive_failures,"
         "consecutive_empties=excluded.consecutive_empties,"
         "declared_interval=excluded.declared_interval,"
@@ -512,8 +556,10 @@ int sched_state_save(db_handle *db, const char *id, const sched_state *st,
         "backoff_until=excluded.backoff_until,quarantined=excluded.quarantined,"
         "quarantined_at=excluded.quarantined_at,last_probe=excluded.last_probe,"
         "updated_at=excluded.updated_at,"
-        "freshness_interval=excluded.freshness_interval", -1, &s, NULL) != SQLITE_OK)
+        "freshness_interval=excluded.freshness_interval,"
+        "stable_runs=excluded.stable_runs", -1, &s, NULL) != SQLITE_OK)
     return -1;
+  sqlite3_bind_int(s, 12, st->stable_runs);
   if (st->freshness_interval > 0)
     sqlite3_bind_int64(s, 11, (sqlite3_int64)st->freshness_interval);
   else
@@ -545,7 +591,8 @@ int sched_state_save(db_handle *db, const char *id, const sched_state *st,
 static void sched_publish(const source_def *d, const sched_state *st, time_t now);
 
 static void sched_state_record(db_handle *db, const source_def *d,
-                               const char *status, long records) {
+                               const char *status, long records,
+                               long changed, int complete, int cycling) {
   if (!d || d->update_interval_sec <= 0) return;
   sched_policy pol; sched_policy_load(&pol);
   sched_state st;
@@ -570,7 +617,18 @@ static void sched_state_record(db_handle *db, const source_def *d,
    * the row's measured base inside, the operator's cadence policy outside.
    * A person's floor outranks a measurement, a global cadence outranks both,
    * and the health backoff then stretches from the result. */
+  /* The stability measure, and whether this run left a cycle open: both
+   * change the base below, so they are folded in first. */
+  int was_stable = st.stable_runs;
+  st.cycling = cycling;
+  sched_stable_apply(&st, status, records, changed, complete);
   long base = sched_row_interval(&st, d);
+  if (st.stable_runs != was_stable && cadence_row_is_static(d, sched_state_base(&st,
+        static_cadence_for(d->id, NULL) > d->update_interval_sec
+          ? static_cadence_for(d->id, NULL) : d->update_interval_sec,
+        d->adaptive_interval)))
+    fprintf(stderr, "[sched] %s stability: %d complete read(s) without a change; "
+                    "next in %ld s\n", d->id, st.stable_runs, base);
   sched_state_apply(&st, &pol, base, status, records, now);
   if (sched_state_save(db, d->id, &st, base, now) != 0)
     fprintf(stderr, "[sched] %s: could not persist sched state\n", d->id);
@@ -941,6 +999,7 @@ int scheduler_run_source(db_handle *db, const source_def *d,
   if (!entity && sched_resume_load(db, d->id, resume_tok, sizeof resume_tok))
     ctx.resume_in = resume_tok;
   if (!entity) ctx.resume_out = sched_resume_out;
+  g_resume_left = 0;
   if (!entity) ctx.supersede = sched_supersede;
   struct timespec t0, t1;
   clock_gettime(CLOCK_MONOTONIC, &t0);
@@ -1075,6 +1134,13 @@ int scheduler_run_source(db_handle *db, const source_def *d,
    * counting sink. Reading the stored count above flushed; whatever that flush
    * refused is added here so `failed=` on the run line stays the whole truth. */
   { long pend = intel_sink_failed_pending(&inner); if (pend > 0) cs.failed += pend; }
+  /* The stability measure's inputs (sched_stable_apply): what the run changed,
+   * and whether it read the collection whole — from the start (no position
+   * handed in), to the end (none left behind), with no truncation notice. */
+  long run_changed = intel_sink_changed(&inner);
+  long run_truncs  = intel_sink_truncations(&inner);
+  int  run_cycling = g_resume_left;
+  int  run_complete = rc == 0 && !ctx.resume_in && !run_cycling && run_truncs == 0;
   intel_sink_free(&inner);        /* make() heap-allocates; nothing freed it */
 
   /* ── the run line, and why `stored=` sits at the END of it ───────────────
@@ -1154,7 +1220,9 @@ int scheduler_run_source(db_handle *db, const source_def *d,
                        why ? why : (disclosed ? disc_why : NULL));
     /* the empties streak is fed what the COLLECTOR emitted (collector_records), not the
      * scheduler's own disclosure */
-    if (!entity) sched_state_record(db, d, status, collector_records);
+    if (!entity) sched_state_record(db, d, status, collector_records,
+                                    run_changed < 0 ? 1 : run_changed,
+                                    run_complete, run_cycling);
   }
   return rc;
 }

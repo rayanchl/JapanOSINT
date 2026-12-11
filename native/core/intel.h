@@ -93,6 +93,15 @@ long intel_sink_stored(const intel_sink *k, int *exact);
  * stored MINUS this. Same -1 contract as intel_sink_stored(). */
 long intel_sink_stored_notices(const intel_sink *k);
 
+/* What this run CHANGED: records (notices excluded) whose row was written
+ * because it was new or its content differs from the stored row — an
+ * unchanged re-fetch is not counted. And how many collector-truncation-notice
+ * records it emitted, which say the read was not whole. The scheduler's
+ * stability measure reads both (core/scheduler.c, sched_stable_stretch).
+ * Same -1 contract as intel_sink_stored(). */
+long intel_sink_changed(const intel_sink *k);
+long intel_sink_truncations(const intel_sink *k);
+
 /* Per-sink override of the batch size (main's API, kept for its callers):
  * n > 1 batches n records to a transaction, n <= 1 writes each record at once
  * (the JO_SINK_BATCH=1 behaviour: emit() returns the real 1/0/-1). The default

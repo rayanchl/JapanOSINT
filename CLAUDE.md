@@ -2,7 +2,7 @@
 
 Rules and pointers only; this is the summary. Each section names its full current rule text in `docs/rules/` (read it before working on that topic). Dated history lives in `docs/history/`. Where history contradicts this file, this file is current. Both core rules are one idea: what we display is exactly what we actually obtained.
 
-**Registered source count: 253,768** (measured 2026-12-10, `make source-count` on the merge of main's 253,231 with the batch-70/87 branch: its 543 rows less 6 that main's batch 81 already reads, `docs/removed-sources-2026-12-10-merge-duplicates.tsv`). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
+**Registered source count: 254,975** (measured 2026-12-11, `make source-count` on the merge of main's 254,438 (batches 84–86 from PR #106 included) with the batch-70/87 branch's 537 rows; that branch's 6 duplicates of main's batch 81 are in `docs/removed-sources-2026-12-10-merge-duplicates.tsv`). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
 
 ## 1. Never fabricate data
 
@@ -136,8 +136,8 @@ History: `docs/history/osintsaas-port-audit.md`.
 
 Every source declares `update_interval_sec`; `sched_row_interval()` is the one composition and `sched_next_due()` the one next-due function. Source settings keys are a CLOSED set. Every similarity threshold lives in `core/thresholds.{c,h}` (`threshold_get`), never a bare constant. CORS is an explicit allow-list (`JO_CORS_ORIGINS`). Measure a search-routing change with `japanosint --route-eval docs/routing-eval.tsv` before and after.
 
-Detail: `docs/rules/cadence.md`, `docs/rules/source-pages-api.md`, `docs/rules/embeddings-thresholds-tenancy.md` — read the one for your topic. History: `docs/history/cadence-and-scheduling.md`, `docs/history/source-pages-api-and-settings.md`, `docs/history/embeddings-and-thresholds.md`, `docs/history/infra-audit.md`.
+Detail: `docs/rules/cadence.md`, `docs/rules/source-pages-api.md`, `docs/rules/embeddings-thresholds-tenancy.md` — read the one for your topic. History: `docs/history/cadence-and-scheduling.md`, `docs/history/batches-84-86-caps-static-cadence.md`, `docs/history/source-pages-api-and-settings.md`, `docs/history/embeddings-and-thresholds.md`, `docs/history/infra-audit.md`.
 
 ## Pointers
 
-`docs/SOURCE_EXHAUSTIVENESS.md` (rule 2), `docs/SOURCE_COUNT_LEDGER.md`, `native/collectors/SOURCE_REALITY_REPORT.md`, `docs/OPEN_ITEMS_2026-10-20.md`, `docs/registry-health-sweep-2026-10-25.tsv`, `docs/source-scheduling-audit-2026-11-14.md`, `docs/DOCS_PRUNE_2026-11-16.md`, and `docs/history/*.md` (15 topic files named in the sections above).
+`docs/SOURCE_EXHAUSTIVENESS.md` (rule 2), `docs/SOURCE_COUNT_LEDGER.md`, `native/collectors/SOURCE_REALITY_REPORT.md`, `docs/OPEN_ITEMS_2026-10-20.md`, `docs/registry-health-sweep-2026-10-25.tsv`, `docs/source-scheduling-audit-2026-11-14.md`, `docs/DOCS_PRUNE_2026-11-16.md`, and `docs/history/*.md` (the topic files named in the sections above).

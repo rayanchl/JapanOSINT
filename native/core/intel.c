@@ -96,6 +96,13 @@ typedef struct {
   seen_hset seen;             /* distinct uids stored this run (lib/seenset); n is a
                                * floor once .inexact is set                    */
   size_t seen_notice_n;       /* ...of which collector-*-notice records       */
+  /* What a run CHANGED, for the scheduler's stability measure (2026-12-06):
+   * records whose row was written (new, or its content differs from the
+   * stored row), notices excluded; and truncation notices emitted, which say
+   * the read was not whole. An unchanged re-fetch only touches last_seen_at
+   * and counts in neither. */
+  long   changed_n;
+  long   truncation_n;
   sqlite3      *stmt_db;      /* the connection the statements below belong to */
   sqlite3_stmt *q_probe, *q_upsert, *q_touch;
   fts_stmts     fts;
@@ -910,6 +917,7 @@ static int flush_buf(sink_state *st, int *new_out) {
      * COMMIT has succeeded, so the set holds exactly the uids that are now
      * rows. */
     if (seen_note(st, b[i]->uid) && b[i]->is_notice) st->seen_notice_n++;
+    if (res[i] == RW_WRITTEN && !b[i]->is_notice) st->changed_n++;
     if (res[i] == RW_WRITTEN) nsimhash++;
   }
   /* Alert matching (roadmap P0.1) — AFTER the commit, never inside it. An
@@ -995,6 +1003,8 @@ static int emit_raw(struct intel_sink *self, const intel_item *it) {
    * (never done today) must not step a statement from the old one. */
   if (st->stmt_db != h) { sink_stmts_free(st); st->stmt_db = h; }
 
+  if (it && it->record_type && !strcmp(it->record_type, "collector-truncation-notice"))
+    st->truncation_n++;
   int no_uid = 0;
   pend *p = pend_make(st, it, &no_uid);
   if (!p) return -1;
@@ -1260,6 +1270,17 @@ long intel_sink_stored(const intel_sink *k, int *exact) {
   const sink_state *st = k->ctx;
   if (exact) *exact = !st->seen.inexact;
   return (long)st->seen.n;
+}
+
+long intel_sink_changed(const intel_sink *k) {
+  if (!k || !k->ctx || k->emit != emit) return -1;
+  intel_sink_flush((intel_sink *)k);
+  return ((const sink_state *)k->ctx)->changed_n;
+}
+
+long intel_sink_truncations(const intel_sink *k) {
+  if (!k || !k->ctx || k->emit != emit) return -1;
+  return ((const sink_state *)k->ctx)->truncation_n;
 }
 
 long intel_sink_stored_notices(const intel_sink *k) {
