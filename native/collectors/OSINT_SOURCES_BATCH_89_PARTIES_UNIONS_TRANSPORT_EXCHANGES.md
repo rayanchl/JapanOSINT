@@ -1,23 +1,24 @@
-# Batch 88: parties, unions, airports, ports and exchanges (2026-12-06)
+# Batch 89: parties, unions, airports, ports and exchanges (2026-12-06)
 
 Authored as batch 72, renumbered to 74, 75 and 84 at earlier merges, to 87
 on 2026-12-11 because main merged batches 84 to 86 (PR #106) while this
-branch's PR waited, and to 88 the same day because main merged its own batch
-87 (WFS layers, PR #128). Ids are `JO88_*`, tables `hp3b88_*.c`.
+branch's PR waited, to 88 the same day because main merged its own batch
+87 (WFS layers, PR #128), and to 89 because main then merged its batch 88
+(more WFS layers, PR #130). Ids are `JO89_*`, tables `hp3b89_*.c`.
 
 410 RSS/Atom feeds that each organisation publishes on its own website, from
 86 countries, in five beats:
 
 | Beat | Table | Rows | Category |
 | --- | --- | --- | --- |
-| Political parties | `hp3b88_parties.c` | 127 | politics |
-| Labour unions | `hp3b88_unions.c` | 108 | labour |
-| Airports and airfields | `hp3b88_airports.c` | 105 | aviation |
-| Ports and port authorities | `hp3b88_ports.c` | 45 | maritime |
-| Stock and commodity exchanges | `hp3b88_exchanges.c` | 25 | markets |
+| Political parties | `hp3b89_parties.c` | 127 | politics |
+| Labour unions | `hp3b89_unions.c` | 108 | labour |
+| Airports and airfields | `hp3b89_airports.c` | 105 | aviation |
+| Ports and port authorities | `hp3b89_ports.c` | 45 | maritime |
+| Stock and commodity exchanges | `hp3b89_exchanges.c` | 25 | markets |
 
 All 410 were run through the engine: 410 OK, 9,004 records stored, and no
-record lost to a uid collision. Per row: `docs/verified-sources-batch88.tsv`.
+record lost to a uid collision. Per row: `docs/verified-sources-batch89.tsv`.
 
 ## How they were found
 
@@ -37,14 +38,14 @@ record lost to a uid collision. Per row: `docs/verified-sources-batch88.tsv`.
 5. **Freshness.** Only feeds whose newest item is dated 2026-06-01 or later,
    and within each beat the freshest up to a quota (parties 130, unions 110,
    airports 110, ports 60, exchanges 40). 424 rows. The other 1,039 fresh
-   feeds are recorded, not registered, in `docs/staging-sources-batch88.tsv`.
+   feeds are recorded, not registered, in `docs/staging-sources-batch89.tsv`.
 6. **Gates.** `batch_exclusions.py --bin` found no collisions against the
    114,555 registered ids and endpoints. `probe_hp_batch.py`: 407 of 413
    passed. The engine sweep: 410 OK; one fetch failure recovered on a re-run.
 
 ## What was removed, and why
 
-The removals are in `docs/rejected-sources-batch88.tsv`.
+The removals are in `docs/rejected-sources-batch89.tsv`.
 
 * **Eleven feeds belonged to a different publisher than the Wikidata item
   names.** They were found by listing every row whose feed title shares no

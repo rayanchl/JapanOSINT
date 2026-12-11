@@ -1349,7 +1349,7 @@ record type rather than the anchor.
 
 Batch 81 was generated as 74 (73 was taken by `hp3b73_cameras.c`), renumbered to 75 when main merged its own batch 74 (14,590 Socrata datasets), and renumbered again to 81 when main merged batches 75–80 (CKAN datastore tables) while PR #112 waited: `docs/verified-sources-batch75.tsv` collided. The ninth and tenth renumberings this tree records.
 
-**Renumbered again 2026-12-11:** that beat became batch 87 because main merged batches 84 to 86 (PR #106) first, then batch 88 (`JO88_*`, `hp3b88_*.c`, `docs/*-batch88.*`) the same day because main merged its own batch 87 (WFS layers, PR #128).
+**Renumbered again 2026-12-11:** that beat became batch 87 because main merged batches 84 to 86 (PR #106) first, then batch 88 the same day because main merged its own batch 87 (WFS layers, PR #128), then batch 89 (`JO89_*`, `hp3b89_*.c`, `docs/*-batch89.*`) because main merged its batch 88 (more WFS layers, PR #130).
 
 ## 2026-12-11: batch 70 re-tested live; the template probe
 
