@@ -185,3 +185,52 @@ synthesis, the graph) — only phase 1 was run with a model; the judge cannot
 see a static template it has not been told about (`TELEGRAM_CHANNEL_PREVIEW`
 answers "Download" for any word).
 
+
+### Third pass (2026-12-11): a fixed core of examples ahead of the retrieved ones
+
+**With an embedding server the example block now opens with a fixed core**
+(`core/fewshot.c`, `grammars/fewshot_analysis.jsonl` `"core": true`,
+`test_prompt_prefix` part 4, `test_fewshot`). `fewshot_select()` merged the
+8 nearest examples and the 2 spine examples into file order, so the block
+opened with whatever was retrieved and two searches shared nothing past the
+instructions. Now: every `core` example (one canonical example each of ip,
+domain, email, person, company, phone) and every `spine` one, in file order
+and identical for every query, then at most `FEWSHOT_RETRIEVED` (4) of the
+`FEWSHOT_TOP_K` (8) nearest that are not already fixed, then the menu, then
+the fenced query. The fence is unchanged (only examples moved). The static
+path (no embedding server) is untouched.
+
+Measured with bge-m3 Q8 served by `llama-server --embedding --parallel 2
+--ctx-size 16384 --batch-size 8192 --ubatch-size 8192` (launch.sh's
+`cmd_llama_embed`), on a scratch DB whose pivot index and few-shot index were
+rebuilt against that server; prompts built by the new `japanosint
+--analysis-prompt <query>` (the pipeline's own selection, budget, menu and
+prompt functions), rendered with the chat template and tokenized by
+llama-server's `/apply-template` + `/tokenize` — the method of the 12-09
+measurement, but with the **Qwen2.5-1.5B tokenizer** (the 27B GGUF is not on
+this machine; the same tokenizer is used before and after). Eight searches in
+sequence (`8.8.8.8`, `Shinya Yamanaka`, `who owns example.org and is 8.8.8.8
+malicious`, `github.com`, `john.doe@example.org`, `Toyota Motor
+Corporation`, `+81 3-1234-5678`, `CVE-2021-44228`), each against the one
+before:
+
+| | prompt tokens | shared with the previous search | re-evaluated by the next search |
+|---|---|---|---|
+| before | 4,814 – 8,298 | 1,195 – 1,311 | **3,619 – 7,103** (mean 5,217) |
+| after | 5,005 – 8,451 | 2,036 | **2,969 – 6,415** (mean 4,635) |
+| no embedding server, before / after | 12,213 – 12,223 | | 192 – 211 / 195 – 211 |
+
+11 % fewer tokens re-evaluated per later search, at +153 – +311 tokens per
+prompt (12 examples instead of 10). `--route-eval docs/routing-eval.tsv`
+with the embedding server is unchanged: 35/36 bare, 25/27 sentences, 99/103
+pivots; mean menu 59 ids; menu budget 30,659–31,704 → 29,997–30,525 bytes
+(`JA8089`'s menu 49 → 46 ids, a miss both ways).
+
+**What is left is the menu**, and it is most of it: ~2,900–6,400 tokens of a
+later search are the 60-service menu. It shares nothing even between two
+searches of one TYPE (`8.8.8.8` then `1.1.1.1`: 3,859 re-evaluated) because
+the typed share and the similarity picks are interleaved by score, so the
+first line already differs. A stable order for the typed share (listed first,
+in a fixed order, then the similarity picks) would make same-type searches
+share most of the menu; not done here — the order is a relevance cue to the
+model, and that change wants a model run, not only a token count.
