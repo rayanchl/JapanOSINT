@@ -766,6 +766,21 @@ const hp_source *hp_source_get(const char *id);
  * caller keeps both alive across the run and clears before freeing. lib/ holds
  * no database code, so the value is handed down rather than looked up. */
 void hp_run_key_set(const char *name, const char *value);
+/* A DERIVED PIVOT run (lib/derive_pivot.h, 2026-12-09): THIS THREAD's next
+ * hp_run() with an entity reads `url` (a template carrying {q}) instead of the
+ * row's own URL, under the row's own id, keys and title rules — except where
+ * the derived endpoint answers in another envelope (array_path, id_keys,
+ * title_keys; NULL keeps the row's). The run is an entity run: no page_resume
+ * position, no date window, no index_url hop. Set by core/osint_dispatch.c
+ * around one call; NULL url clears. Strings are not copied. */
+void hp_run_derived_set(const char *url, const char *array_path,
+                        const char *id_keys, const char *title_keys);
+/* What hp_run_key_set() last set on THIS thread (both NULL when nothing is).
+ * For a collector that fans a pivot out to other rows on worker threads
+ * (collectors/sources/platform_families.c): the worker re-sets the same pair,
+ * so a workspace's key reaches the member row exactly as it would have
+ * reached a direct dispatch. */
+void hp_run_key_get(const char **name, const char **value);
 /* 1 when `id` is an hpengine row whose URL or POST body carries an entity
  * token, or that declares filter_query (a bulk fetch filtered by the entity
  * locally), i.e. it is dispatchable as an entity pivot. 0 for a fixed-endpoint

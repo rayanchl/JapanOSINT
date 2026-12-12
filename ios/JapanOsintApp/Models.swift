@@ -912,6 +912,66 @@ struct SimilarityThresholdsEnvelope: Decodable {
 /// `PUT /api/admin/thresholds/:key` — `{data:{…}}`, the row as now resolved.
 struct SimilarityThresholdEnvelope: Decodable { let data: SimilarityThreshold }
 
+/// `GET /api/admin/models` and the answer to
+/// `PUT /api/admin/models/:role?model=` (core/modelsapi.c): which model file
+/// each llama pod runs, every `.gguf` the server has, and the state of a
+/// switch in progress.
+struct LLMModelsListing: Decodable {
+    struct Role: Decodable, Identifiable, Hashable {
+        let role: String
+        let label: String
+        let purpose: String?
+        /// The file the pod is running; nil when the pod was never started.
+        let active: String?
+        /// The file the next start will load (the operator's choice).
+        let selected: String?
+        let switchable: Bool
+        let lockedReason: String?
+        var id: String { role }
+        private enum CodingKeys: String, CodingKey {
+            case role, label, purpose, active, selected, switchable
+            case lockedReason = "locked_reason"
+        }
+    }
+    struct File: Decodable, Identifiable, Hashable {
+        let file: String
+        let sizeBytes: Double
+        let usedBy: [String]
+        var id: String { file }
+        private enum CodingKeys: String, CodingKey {
+            case file, sizeBytes = "size_bytes", usedBy = "used_by"
+        }
+    }
+    struct Switch: Decodable, Hashable {
+        /// `idle`, `switching` or `failed`.
+        let state: String
+        let role: String?
+        let model: String?
+        let elapsedS: Double?
+        let detail: String?
+        private enum CodingKeys: String, CodingKey {
+            case state, role, model, elapsedS = "elapsed_s", detail
+        }
+    }
+    let switchable: Bool
+    let reason: String?
+    let modelsDir: String?
+    let roles: [Role]
+    let models: [File]
+    let switchState: Switch?
+
+    private enum CodingKeys: String, CodingKey {
+        case switchable, reason, modelsDir = "models_dir", roles, models
+        case switchState = "switch"
+    }
+
+    /// Files a role may be switched to: every model except the embedding one.
+    func choices(for role: Role) -> [File] {
+        guard role.switchable else { return [] }
+        return models.filter { !$0.usedBy.contains("embed") }
+    }
+}
+
 /// `GET /api/admin/breach/catalog/preview` — what the seed parser produced,
 /// without writing anything.
 struct BreachCatalogPreview: Decodable {

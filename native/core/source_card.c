@@ -2,6 +2,7 @@
  * source's card. */
 #include "source_card.h"
 #include "service_aliases.h"
+#include "source_accepts.h"
 #include "source_registry.h"
 #include "../lib/vecindex.h"
 #include "../lib/hpengine.h"
@@ -11,6 +12,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 
 /* A sentence shared verbatim by at least this many sources' descriptions is
  * template boilerplate (source_card.h). Measured 2026-10-12 over the 18,883
@@ -292,7 +294,7 @@ char *source_card_clean(const char *desc) {
 
 static const char *const ET_NAMES[SC_ET_COUNT] = {
   "person", "company", "domain_ip", "email", "phone", "vessel", "aircraft",
-  "place", "document" };
+  "place", "document", "text" };
 
 const char *source_entity_type_name(int bit) {
   return (bit >= 0 && bit < SC_ET_COUNT) ? ET_NAMES[bit] : NULL;
@@ -376,6 +378,79 @@ static const struct { const char *name; unsigned bit; } ET_PARAMS[] = {
   { "patentnumber", SC_ET_DOCUMENT }, { "docket", SC_ET_DOCUMENT },
   { "casenumber", SC_ET_DOCUMENT }, { "document", SC_ET_DOCUMENT },
   { "documentnumber", SC_ET_DOCUMENT },
+  /* FREE-TEXT parameters (SC_ET_TEXT). The comment above says why `q`,
+   * `query`, `search`, `term` and `name` name no TYPE; they do name what the
+   * row does with the value — search for it — and that is what TEXT says.
+   * `id`, `number`, `registration`, `callsign` and `entity` stay absent: they
+   * look a value UP rather than search for it. */
+  { "q", SC_ET_TEXT }, { "query", SC_ET_TEXT }, { "search", SC_ET_TEXT },
+  { "searchterm", SC_ET_TEXT }, { "searchtext", SC_ET_TEXT },
+  { "searchword", SC_ET_TEXT }, { "searchwords", SC_ET_TEXT },
+  { "keyword", SC_ET_TEXT }, { "keywords", SC_ET_TEXT }, { "kw", SC_ET_TEXT },
+  { "kywd", SC_ET_TEXT }, { "term", SC_ET_TEXT }, { "terms", SC_ET_TEXT },
+  { "text", SC_ET_TEXT }, { "fulltext", SC_ET_TEXT }, { "freetext", SC_ET_TEXT },
+  { "srsearch", SC_ET_TEXT }, { "suchworte", SC_ET_TEXT },
+  { "querystring", SC_ET_TEXT }, { "word", SC_ET_TEXT }, { "words", SC_ET_TEXT },
+  { "title", SC_ET_TEXT }, { "name", SC_ET_TEXT }, { "titel", SC_ET_TEXT },
+  { "searchquery", SC_ET_TEXT }, { "qs", SC_ET_TEXT }, { "s", SC_ET_TEXT },
+  /* The same two words in the registry's other languages, read off the
+   * parameters the unlabelled rows bind (2026-12-06): name — nome (pt/it),
+   * nom (fr), nombre (es), navn (no/da), naam (nl), namn (sv), nimi (fi),
+   * nm; search — buscar/busqueda (es), texto (pt/es), suche (de), recherche
+   * (fr), zoeken (nl), sok (sv); and the compound spellings of both. */
+  { "nome", SC_ET_TEXT }, { "nom", SC_ET_TEXT }, { "nombre", SC_ET_TEXT },
+  { "navn", SC_ET_TEXT }, { "naam", SC_ET_TEXT }, { "namn", SC_ET_TEXT },
+  { "nimi", SC_ET_TEXT }, { "nm", SC_ET_TEXT }, { "buscar", SC_ET_TEXT },
+  { "busqueda", SC_ET_TEXT }, { "texto", SC_ET_TEXT }, { "suche", SC_ET_TEXT },
+  { "recherche", SC_ET_TEXT }, { "zoeken", SC_ET_TEXT }, { "sok", SC_ET_TEXT },
+  { "any", SC_ET_TEXT }, { "qterm", SC_ET_TEXT }, { "searchvalue", SC_ET_TEXT },
+  { "searchphrase", SC_ET_TEXT }, { "searchapifulltext", SC_ET_TEXT },
+  { "namecontains", SC_ET_TEXT }, { "entityname", SC_ET_TEXT },
+  { "querytext", SC_ET_TEXT }, { "searchstring", SC_ET_TEXT },
+  { "queryparameterssearchterm", SC_ET_TEXT }, { "filtertitle", SC_ET_TEXT },
+  { "k", SC_ET_TEXT },
+  /* razón social: the registered legal name of a company. */
+  { "razonsocial", SC_ET_COMPANY },
+  /* Read off the names the still-unlabelled rows bind (2026-12-10), each
+   * kept only where the name alone says what the value is. Free text: the
+   * same "name" / "search" words in more languages (nazev cs, nazwa pl, nev
+   * hu, suchtext/suchbegriff de, zoekwoorden nl, txtpesquisa pt, descripcion
+   * and denominacion es) and compound spellings; NDL's `anywhere=` index. */
+  { "nazev", SC_ET_TEXT }, { "nazwa", SC_ET_TEXT }, { "nev", SC_ET_TEXT },
+  { "suchtext", SC_ET_TEXT }, { "suchbegriff", SC_ET_TEXT },
+  { "zoekwoorden", SC_ET_TEXT }, { "txtpesquisa", SC_ET_TEXT },
+  { "descripcion", SC_ET_TEXT }, { "denominacion", SC_ET_TEXT },
+  { "keywordsearch", SC_ET_TEXT }, { "searchname", SC_ET_TEXT },
+  { "searchentity", SC_ET_TEXT }, { "filtersearchterm", SC_ET_TEXT },
+  { "queryterm", SC_ET_TEXT }, { "searchqueries", SC_ET_TEXT },
+  { "filterfulltext", SC_ET_TEXT }, { "patenttitle", SC_ET_TEXT },
+  { "anywhere", SC_ET_TEXT },
+  /* An organisation's name or registration number: nazevOrg (cs "název
+   * organizace"), OBMENO (sk "obchodné meno", business name), estName
+   * (establishment), nomeEntidade (pt), supplier_biin (KZ business id),
+   * Business_Accounting_NO (TW unified business number), and the firm /
+   * organisation fields of openFDA, PatentsView, INSEE, the LDA filings,
+   * Open Payments and the Global Fund. */
+  { "organizationname", SC_ET_COMPANY }, { "organisationname", SC_ET_COMPANY },
+  { "nazevorg", SC_ET_COMPANY }, { "obmeno", SC_ET_COMPANY },
+  { "estname", SC_ET_COMPANY }, { "nomeentidade", SC_ET_COMPANY },
+  { "supplierbiin", SC_ET_COMPANY }, { "businessaccountingno", SC_ET_COMPANY },
+  { "recallingfirm", SC_ET_COMPANY }, { "manufacturername", SC_ET_COMPANY },
+  { "assigneeorganization", SC_ET_COMPANY },
+  { "denominationunitelegale", SC_ET_COMPANY },
+  { "clientname", SC_ET_COMPANY }, { "registrantname", SC_ET_COMPANY },
+  { "teachinghospitalname", SC_ET_COMPANY },
+  { "amgpomakingpaymentname", SC_ET_COMPANY },
+  { "principalrecipientname", SC_ET_COMPANY },
+  { "affiliation", SC_ET_COMPANY }, { "affil", SC_ET_COMPANY },
+  { "ror", SC_ET_COMPANY }, { "rorid", SC_ET_COMPANY },
+  /* A person: ORCID iD; Open Payments' physician_last_name; name_last. */
+  { "orcid", SC_ET_PERSON }, { "physicianlastname", SC_ET_PERSON },
+  { "namelast", SC_ET_PERSON },
+  /* A place: a port's name; an Indian PIN code / post office. (Not
+   * `rawaddr`: blockchain.info's raw wallet address.) */
+  { "portname", SC_ET_PLACE }, { "pincode", SC_ET_PLACE },
+  { "postoffice", SC_ET_PLACE },
 };
 
 static int is_entity_token(const char *t, size_t n) {
@@ -434,10 +509,155 @@ static void bound_name(const char *s, size_t p, char *key, size_t cap) {
   key[k] = 0;
 }
 
+/* ---- names behind quotes, operators and functions (2026-12-10) ----------
+ * bound_name() reads `name={q}`, `/name/{q}` and `"name":"{Q}"`. Many query
+ * languages put the token behind quotes or an operator instead; for those
+ * the name is still in the template, only further back:
+ *   field:%22{q}%22             Lucene / openFDA / Solr (last dotted part)
+ *   name=%22{q}%22, '%{q}%'     quoted or wildcarded values
+ *   %7B%22field%22%3A%22{q}     URL-encoded JSON
+ *   field LIKE '%{q}%', UPPER(field) LIKE UPPER('%{q}%'), field eq {q}
+ *   contains(field,'{q}'), suggest(field,"{q}"), substringof('{q}',field)
+ *   search("{q}")               the function's own name
+ *   conditions[0][property]=field&conditions[0][value]={q}   (DKAN)
+ * The result is a NAME looked up in ET_PARAMS like any other; nothing is
+ * read from the row's id or description. */
+
+static size_t decode_ascii(const char *s, size_t n, char *out, size_t cap) {
+  size_t k = 0;
+  for (size_t i = 0; i < n && k + 1 < cap; i++) {
+    if (s[i] == '%' && i + 2 < n && isxdigit((unsigned char)s[i + 1]) &&
+        isxdigit((unsigned char)s[i + 2])) {
+      char hx[3] = { s[i + 1], s[i + 2], 0 };
+      long v = strtol(hx, NULL, 16);
+      if (v >= 0x20 && v < 0x7f) { out[k++] = (char)v; i += 2; continue; }
+    }
+    out[k++] = s[i] == '+' ? ' ' : s[i];
+  }
+  out[k] = 0;
+  return k;
+}
+
+static int ident_ch(int c) {
+  return isalnum(c) || c == '_' || c == '.' || c == '-' || c == '[' || c == ']';
+}
+
+static size_t ident_start(const char *b, size_t e) {
+  while (e > 0 && ident_ch((unsigned char)b[e - 1])) e--;
+  return e;
+}
+
+static void norm_key(const char *s, size_t n, char *key, size_t cap) {
+  size_t k = 0;
+  for (size_t i = 0; i < n && k + 1 < cap; i++)
+    if (isalnum((unsigned char)s[i])) key[k++] = (char)tolower((unsigned char)s[i]);
+  key[k] = 0;
+}
+
+/* `p` is the token's '{', `q` one past its '}'. */
+static void bound_name_wrapped(const char *s, size_t p, size_t q, char *key,
+                               size_t cap) {
+  key[0] = 0;
+  enum { WIN = 3000 };
+  size_t from = p > WIN ? p - WIN : 0;
+  char b[WIN + 8];
+  size_t e = decode_ascii(s + from, p - from, b, sizeof b);
+  int paren = 0;
+  for (;;) {
+    while (e > 0 && strchr("\"'%*( ", b[e - 1])) { if (b[e - 1] == '(') paren = 1; e--; }
+    size_t st = ident_start(b, e);
+    if (paren && e - st == 5 && (!strncasecmp(b + st, "upper", 5) ||
+                                 !strncasecmp(b + st, "lower", 5))) {
+      e = st; paren = 0; continue;
+    }
+    break;
+  }
+  if (e == 0) return;
+  size_t st = ident_start(b, e);
+  if (paren && st < e) {                           /* fn('{q}' …) */
+    if (e - st == 11 && !strncasecmp(b + st, "substringof", 11)) {
+      char a[128];
+      size_t n = decode_ascii(s + q, strnlen(s + q, 120), a, sizeof a), i = 0;
+      while (i < n && (a[i] == '\'' || a[i] == '"' || a[i] == ' ')) i++;
+      if (i >= n || a[i] != ',') return;
+      i++;
+      while (i < n && a[i] == ' ') i++;
+      size_t j = i;
+      while (j < n && ident_ch((unsigned char)a[j])) j++;
+      norm_key(a + i, j - i, key, cap);
+    } else {
+      norm_key(b + st, e - st, key, cap);
+    }
+    return;
+  }
+  if (st < e && ((e - st == 4 && !strncasecmp(b + st, "like", 4)) ||
+                 (e - st == 2 && !strncasecmp(b + st, "eq", 2))) &&
+      st > 0 && b[st - 1] == ' ') {                /* field LIKE … */
+    e = st;
+    while (e > 0 && (b[e - 1] == ' ' || b[e - 1] == ')')) e--;
+    st = ident_start(b, e);
+    norm_key(b + st, e - st, key, cap);
+    return;
+  }
+  if (st != e) return;                             /* no operator before */
+  char op = b[e - 1];
+  e--;
+  if (op == ',') {                                 /* fn(field,'{q}') */
+    while (e > 0 && b[e - 1] == ' ') e--;
+    st = ident_start(b, e);
+    if (st == 0 || b[st - 1] != '(') return;
+    norm_key(b + st, e - st, key, cap);
+  } else if (op == ':' && e > 0 && b[e - 1] == '"') {   /* "field":"{q}" */
+    e--;
+    st = e;
+    while (st > 0 && b[st - 1] != '"') st--;
+    norm_key(b + st, e - st, key, cap);
+  } else if (op == ':') {                          /* a.b.field:{q} */
+    st = ident_start(b, e);
+    const char *dot = NULL;
+    for (size_t i = st; i < e; i++) if (b[i] == '.') dot = b + i;
+    if (dot) st = (size_t)(dot - b) + 1;
+    norm_key(b + st, e - st, key, cap);
+  } else if (op == '=') {                          /* name='{q}' */
+    st = ident_start(b, e);
+    char raw[64];
+    snprintf(raw, sizeof raw, "%.*s", (int)(e - st), b + st);
+    const char *br = strstr(raw, "[value]");
+    if (br && br[7] == 0) {                        /* DKAN conditions */
+      char want[80];
+      snprintf(want, sizeof want, "%.*s[property]=", (int)(br - raw), raw);
+      const char *hit = strstr(b, want);
+      if (!hit) return;
+      hit += strlen(want);
+      size_t n = 0;
+      while (hit[n] && hit[n] != '&') n++;
+      norm_key(hit, n, key, cap);
+    } else {
+      norm_key(b + st, e - st, key, cap);
+    }
+  }
+}
+
 /* `wallet`: the row's gate is a blockchain-address shape, so a parameter
  * named `address` is the wallet and not a place (2026-12-06: seven ETH/BTC
  * rows were labelled `place`, pivot sweep finding B). */
-static unsigned scan_template_x(const char *s, char *prov, size_t cap, int wallet) {
+/* Append `key` to the comma list `b` once (bound names, for the router). */
+static void bound_add(char *b, size_t cap, const char *key) {
+  if (!b || !cap || !key[0]) return;
+  size_t kl = strlen(key);
+  for (const char *p = b; *p; ) {
+    const char *e = strchr(p, ',');
+    size_t l = e ? (size_t)(e - p) : strlen(p);
+    if (l == kl && !strncmp(p, key, kl)) return;
+    p = e ? e + 1 : p + l;
+  }
+  size_t n = strlen(b);
+  if (n + kl + 2 > cap) return;
+  snprintf(b + n, cap - n, "%s%s", n ? "," : "", key);
+}
+
+static unsigned scan_template_x(const char *s, char *prov, size_t cap, int wallet,
+                                char *bound, size_t bcap) {
   unsigned m = 0;
   if (!s) return 0;
   for (size_t i = 0; s[i]; i++) {
@@ -450,25 +670,33 @@ static unsigned scan_template_x(const char *s, char *prov, size_t cap, int walle
     if (!strcmp(tok, "qh")) { m |= SC_ET_DOMAIN_IP; prov_add(prov, cap, "token", "qh"); }
     if (!strcmp(tok, "qu")) { m |= SC_ET_EMAIL; prov_add(prov, cap, "token", "qu"); }
     char key[48];
-    bound_name(s, i, key, sizeof key);
-    if (wallet && !strcmp(key, "address")) key[0] = 0;
-    for (size_t t = 0; key[0] && t < sizeof ET_PARAMS / sizeof *ET_PARAMS; t++)
-      if (!strcmp(ET_PARAMS[t].name, key)) {
-        m |= ET_PARAMS[t].bit;
-        prov_add(prov, cap, "param", key);
-        break;
-      }
+    for (int pass = 0; pass < 2; pass++) {
+      if (pass == 0) bound_name(s, i, key, sizeof key);
+      else bound_name_wrapped(s, i, j + 1, key, sizeof key);
+      if (wallet && !strcmp(key, "address")) key[0] = 0;
+      bound_add(bound, bcap, key);
+      size_t t = 0;
+      for (; key[0] && t < sizeof ET_PARAMS / sizeof *ET_PARAMS; t++)
+        if (!strcmp(ET_PARAMS[t].name, key)) {
+          m |= ET_PARAMS[t].bit;
+          prov_add(prov, cap, "param", key);
+          break;
+        }
+      if (key[0] && t < sizeof ET_PARAMS / sizeof *ET_PARAMS) break;
+    }
     i = j;
   }
   return m;
 }
 
 static inline unsigned scan_template(const char *s, char *prov, size_t cap) {
-  return scan_template_x(s, prov, cap, 0);
+  return scan_template_x(s, prov, cap, 0, NULL, 0);
 }
 
-static unsigned derive_entity_types(const source_def *d, char *prov, size_t cap) {
+static unsigned derive_entity_types(const source_def *d, char *prov, size_t cap,
+                                    char *bound, size_t bcap) {
   prov[0] = 0;
+  if (bound && bcap) bound[0] = 0;
   const hp_source *h = hp_spec_get(d->id);
   if (!h) return 0;                       /* hand-written: nothing declared */
   unsigned m = 0;
@@ -481,8 +709,8 @@ static unsigned derive_entity_types(const source_def *d, char *prov, size_t cap)
     default: break;          /* NUMERIC/HASH/ETH/BTC/ANY name no listed type */
   }
   int wallet = h->want == HP_ETH || h->want == HP_BTC;
-  m |= scan_template_x(h->url, prov, cap, wallet);
-  m |= scan_template_x(h->post_body, prov, cap, wallet);
+  m |= scan_template_x(h->url, prov, cap, wallet, bound, bcap);
+  m |= scan_template_x(h->post_body, prov, cap, wallet, bound, bcap);
   return m;
 }
 
@@ -575,8 +803,27 @@ static void build_cards(void) {
     cards[i].text = t;
     cards[i].hash = vecindex_hash(t);
     if (cards[i].kind == SC_KIND_PIVOT) {
-      char prov[512];
-      cards[i].entity_types = derive_entity_types(d, prov, sizeof prov);
+      char prov[512], bound[256];
+      cards[i].entity_types = derive_entity_types(d, prov, sizeof prov,
+                                                  bound, sizeof bound);
+      if (bound[0]) cards[i].bound_params = strdup(bound);
+      /* What the source DECLARES (source_def.accepts) adds to what its row
+       * says. A name this file does not define is reported and ignored —
+       * never mapped to a guess. */
+      /* The definition's own `accepts`, else the evidence table for
+       * hand-written pivots (core/source_accepts.c). */
+      const char *acc = (d->accepts && *d->accepts) ? d->accepts
+                                                    : source_accepts_for(d->id);
+      if (acc && *acc) {
+        long dm = source_entity_types_parse(acc);
+        if (dm < 0) {
+          fprintf(stderr, "[card] %s: accepts \"%s\" names an unknown entity "
+                          "type — ignored\n", d->id, acc);
+        } else if (dm) {
+          cards[i].entity_types |= (unsigned)dm;
+          prov_add(prov, sizeof prov, "declared", acc);
+        }
+      }
       if (cards[i].entity_types) cards[i].entity_provenance = strdup(prov);
     }
   }

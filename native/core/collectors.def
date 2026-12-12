@@ -67,7 +67,7 @@ COLLECTOR("grp_unassigned", "Unassigned — add to core/collectors.def", "未分
           "Collectors the registry carries that collectors.def does not list yet. Should be empty.", NULL)
 
 /* ── collectors (parent = group) ─────────────────────────────────────── */
-/* Government & public administration: 173 collector(s), 26156 sources */
+/* Government & public administration: 174 collector(s), 26171 sources */
 COLLECTOR("frgov_mairies", "France — mairies (municipal councils)", "フランス — 市町村役場", "Town halls (mairies, mairies déléguées) from the service-public.fr local directory; municipal news feeds.", "grp_government")  /* 6185 src; local-gov 6185 */
 COLLECTOR("hp3b44_ukgov", "United Kingdom — councils, parish & town councils (batch 44)", NULL, NULL, "grp_government")  /* 1714 src; government 1714 */
 COLLECTOR("usgov_cities", "United States — cities & towns (.gov)", "米国 — 市・町", "City and town sites from the .gov registry.", "grp_government")  /* 1167 src; government 1167 */
@@ -112,8 +112,8 @@ COLLECTOR("wdgov_ministries", "World — ministries & departments", "世界 — 
 COLLECTOR("hp3b66_socrata_government", "Socrata (b66): government, elections & councils datasets", "Socrata (b66): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 138 src; open-data 138 */
 COLLECTOR("hp3b30_jpprefcity2", "Japan — prefecture & city facility data and BODIK catalogues (batch 30)", NULL, NULL, "grp_government")  /* 133 src; government 53, disaster 26, health 8 */
 COLLECTOR("uk_gov_inquiries_reviews", "UK — inquiries, reviews & commissioners (mostly closed)", "英国 — 調査委員会・レビュー", NULL, "grp_government")  /* 133 src; government 133 */
+COLLECTOR("government", "Government feeds", "政府・自治体フィード", "Scheduled feeds from national and municipal government sites.", "grp_government")  /* 130 src; government 102,  11, environment 8 */
 COLLECTOR("hp3b23_jpnational", "Japan — national bodies: NDL, PMDA, ministries (batch 23)", NULL, NULL, "grp_government")  /* 127 src; government 58, archive 39, health 19 */
-COLLECTOR("government", "Government feeds", "政府・自治体フィード", "Scheduled feeds from national and municipal government sites.", "grp_government")  /* 126 src; government 99,  11, environment 8 */
 COLLECTOR("fr_prefectural", "France — prefectures", "フランス 県", NULL, "grp_government")  /* 121 src; government 121 */
 COLLECTOR("usgov_states", "United States — states, territories & interstate bodies (.gov)", "米国 — 州・準州・州際機関", NULL, "grp_government")  /* 121 src; government 121 */
 COLLECTOR("usgov_federal", "United States — federal bodies (.gov)", "米国 — 連邦機関", NULL, "grp_government")  /* 118 src; government 118 */
@@ -197,6 +197,7 @@ COLLECTOR("hp3b31_assetreg", "Asset registers — forest concessions, land deals
 COLLECTOR("world_gov_intergovernmental", "World — banks, UN & multilateral bodies", "世界 — 国際機関・開発銀行", NULL, "grp_government")  /* 12 src; road 5, transparency 4, statistics 2 */
 COLLECTOR("hp3b19_northam", "North America — FCC, EPA & NHTSA records (batch 19)", NULL, NULL, "grp_government")  /* 11 src; government 5, environment 3, reference 1 */
 COLLECTOR("hp3b67_ods_government", "OpenDataSoft (b67): government, elections & councils datasets", "OpenDataSoft (b67): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 11 src; open-data 11 */
+COLLECTOR("hp3b73_cngov", "cngov (batch 73)", NULL, NULL, "grp_government")  /* 11 src; government 11 */
 COLLECTOR("hp3b69_wwgovfeeds", "World — government bodies, feeds declared on hosts already read (batch 69)", NULL, NULL, "grp_government")  /* 10 src; government 10 */
 COLLECTOR("hp3b31_intlbody", "International bodies — OECD, IAEA, World Bank (batch 31)", NULL, NULL, "grp_government")  /* 9 src; government 8, finance 1 */
 COLLECTOR("jp_government", "Japan — government", NULL, NULL, "grp_government")  /* 9 src; government 9 */
@@ -442,14 +443,14 @@ COLLECTOR("pk_anti-corruption", "Pakistan — anti corruption", NULL, NULL, "grp
 COLLECTOR("pl_procurement", "Poland — procurement", NULL, NULL, "grp_procurement")  /* 1 src; procurement 1 */
 
 /* Open data portals & statistics: 108 collector(s), 143653 sources */
-COLLECTOR("hp3b75_ckan", "World — CKAN datastore tables of every portal already read (batch 75)", NULL, NULL, "grp_opendata")  /* 17218 src; open-data 17218 */
-COLLECTOR("hp3b82_ckan", "World — CKAN datastore tables of every portal already read (batch 82)", NULL, NULL, "grp_opendata")  /* 17124 src; open-data 17124 */
-COLLECTOR("hp3b76_ckan", "World — CKAN datastore tables of every portal already read (batch 76)", NULL, NULL, "grp_opendata")  /* 17066 src; open-data 17066 */
-COLLECTOR("hp3b77_ckan", "World — CKAN datastore tables of every portal already read (batch 77)", NULL, NULL, "grp_opendata")  /* 16919 src; open-data 16919 */
-COLLECTOR("hp3b78_ckan", "World — CKAN datastore tables of every portal already read (batch 78)", NULL, NULL, "grp_opendata")  /* 16567 src; open-data 16567 */
-COLLECTOR("hp3b79_ckan", "World — CKAN datastore tables of every portal already read (batch 79)", NULL, NULL, "grp_opendata")  /* 16530 src; open-data 16530 */
-COLLECTOR("hp3b80_ckan", "World — CKAN datastore tables of every portal already read (batch 80)", NULL, NULL, "grp_opendata")  /* 14341 src; open-data 14341 */
-COLLECTOR("hp3b83_ckan", "World — CKAN datastore tables of every portal already read (batch 83)", NULL, NULL, "grp_opendata")  /* 8298 src; open-data 8298 */
+COLLECTOR("hp3b75_ckan", "World — CKAN datastore tables of every portal already read (batch 75)", NULL, NULL, "grp_opendata")  /* 17204 src; open-data 17204 */
+COLLECTOR("hp3b82_ckan", "World — CKAN datastore tables of every portal already read (batch 82)", NULL, NULL, "grp_opendata")  /* 17120 src; open-data 17120 */
+COLLECTOR("hp3b76_ckan", "World — CKAN datastore tables of every portal already read (batch 76)", NULL, NULL, "grp_opendata")  /* 17052 src; open-data 17052 */
+COLLECTOR("hp3b77_ckan", "World — CKAN datastore tables of every portal already read (batch 77)", NULL, NULL, "grp_opendata")  /* 16912 src; open-data 16912 */
+COLLECTOR("hp3b79_ckan", "World — CKAN datastore tables of every portal already read (batch 79)", NULL, NULL, "grp_opendata")  /* 16546 src; open-data 16546 */
+COLLECTOR("hp3b78_ckan", "World — CKAN datastore tables of every portal already read (batch 78)", NULL, NULL, "grp_opendata")  /* 16542 src; open-data 16542 */
+COLLECTOR("hp3b80_ckan", "World — CKAN datastore tables of every portal already read (batch 80)", NULL, NULL, "grp_opendata")  /* 14382 src; open-data 14382 */
+COLLECTOR("hp3b83_ckan", "World — CKAN datastore tables of every portal already read (batch 83)", NULL, NULL, "grp_opendata")  /* 8305 src; open-data 8305 */
 COLLECTOR("hp3b74_socrata", "World — Socrata datasets of every portal not yet read (batch 74)", NULL, NULL, "grp_opendata")  /* 6683 src; open-data 6683 */
 COLLECTOR("hp3b71_socrata", "socrata (batch 71)", NULL, NULL, "grp_opendata")  /* 2745 src; open-data 2745 */
 COLLECTOR("hp3b67_socrata", "socrata (batch 67)", NULL, NULL, "grp_opendata")  /* 1383 src; open-data 1383 */
@@ -584,7 +585,7 @@ COLLECTOR("hp3b81_refapi", "World — JSON and feed endpoints linked as APIs by 
 COLLECTOR("it_research", "Italy — research", NULL, NULL, "grp_science")  /* 2 src; research 2 */
 COLLECTOR("hp3b28_jpdb", "Japan — CiNii Research (batch 28)", "日本 CiNii Research", NULL, "grp_science")  /* 1 src; reference 1 */
 
-/* Health, food & agriculture: 59 collector(s), 9617 sources */
+/* Health, food & agriculture: 59 collector(s), 9564 sources */
 COLLECTOR("hp3b74_socrata_health", "Socrata (b74): health, food & agriculture datasets", "Socrata (b74): 保健・食品・農業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_health")  /* 1675 src; open-data 1675 */
 COLLECTOR("hp3b49_jpwpmedical", "Japan — medical, pharmacist, nursing & veterinary associations (batch 49)", "日本 医師会・薬剤師会・看護協会・獣医師会", NULL, "grp_health")  /* 1041 src; health 1041 */
 COLLECTOR("hp3b57_jpheal", "Japan — hospitals & clinics: WordPress and site feeds (batch 57)", NULL, NULL, "grp_health")  /* 928 src; health 928 */
@@ -611,7 +612,6 @@ COLLECTOR("hp3b19_health", "Health — drug & provider databases (batch 19)", NU
 COLLECTOR("eu_gis_health_social", "Europe GIS — health, care & social services", "欧州 GIS — 保健・福祉・医療", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_health")  /* 107 src; geospatial 85, infrastructure 10, environment 5 */
 COLLECTOR("hp3b65_ods_health", "OpenDataSoft (b65): health, food & agriculture datasets", "OpenDataSoft (b65): 保健・食品・農業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_health")  /* 103 src; open-data 103 */
 COLLECTOR("hp3b84_openpay", "United States — CMS Open Payments datasets (batch 84)", NULL, NULL, "grp_health")  /* 74 src; health 74 */
-COLLECTOR("hp3b71_nhsbsa", "England — NHSBSA open data read from each resource's CSV: contracts, commercial pipeline, secondary-care medicines (batch 71)", NULL, NULL, "grp_health")  /* 69 src; health 69 */
 COLLECTOR("us_gis_health_social", "United States GIS — health, care & social services", "米国 GIS — 保健・福祉・医療", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_health")  /* 50 src; geospatial 34, infrastructure 11, transport 4 */
 COLLECTOR("uk_gov_health_social", "UK — health & social-care bodies", "英国 — 保健・福祉", NULL, "grp_health")  /* 40 src; government 37, regulator 3 */
 COLLECTOR("hp3b25_jpkaigo", "Japan — long-term care provider registers (batch 25)", NULL, NULL, "grp_health")  /* 35 src; health 35 */
@@ -620,6 +620,7 @@ COLLECTOR("hp3b84_hcgov", "United States — HealthCare.gov datasets (batch 84)"
 COLLECTOR("hp3b67_ods_health", "OpenDataSoft (b67): health, food & agriculture datasets", "OpenDataSoft (b67): 保健・食品・農業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_health")  /* 19 src; open-data 19 */
 COLLECTOR("int_health", "International — health", NULL, NULL, "grp_health")  /* 19 src; health 19 */
 COLLECTOR("hp3b21_healthpay", "Health payments — CMS Open Payments (batch 21)", NULL, NULL, "grp_health")  /* 16 src; health 16 */
+COLLECTOR("hp3b71_nhsbsa", "England — NHSBSA open data read from each resource's CSV: contracts, commercial pipeline, secondary-care medicines (batch 71)", NULL, NULL, "grp_health")  /* 16 src; health 16 */
 COLLECTOR("agriculture", "Agriculture & wildlife", "農業・野生生物", NULL, "grp_health")  /* 11 src; agriculture 6,  5 */
 COLLECTOR("hp3b21_providerreg", "Health providers — CMS provider data (batch 21)", NULL, NULL, "grp_health")  /* 10 src; health 10 */
 COLLECTOR("osint_health", "OSINT pivots — health", "OSINTピボット — health", "Hand-written entity pivots whose category is health (collectors/sources/, DEFR/DEF rows).", "grp_health")  /* 10 src; health 10 */
@@ -1079,10 +1080,11 @@ COLLECTOR("hp_exposure_geo", "Exposure & code search — Nominatim, grep.app, co
 COLLECTOR("hp3b31_survcam", "Road cameras — transport agencies' public cameras (batch 31)", NULL, NULL, "grp_surveillance")  /* 13 src; surveillance 13 */
 COLLECTOR("hp3b31_survsensor", "Environmental sensors — GDACS, air-quality station inventories (batch 31)", NULL, NULL, "grp_surveillance")  /* 10 src; surveillance 10 */
 
-/* Investigation pivots & reference: 10 collector(s), 321 sources */
+/* Investigation pivots & reference: 11 collector(s), 339 sources */
 COLLECTOR("hp3b22_deeparchive", "Web archives (batch 22)", "ウェブアーカイブ", NULL, "grp_osint")  /* 190 src; investigation 123, cyber 41, government 20 */
 COLLECTOR("osint_investigation", "OSINT pivots — investigation", "OSINTピボット — investigation", "Hand-written entity pivots whose category is investigation (collectors/sources/, DEFR/DEF rows).", "grp_osint")  /* 62 src; investigation 62 */
 COLLECTOR("hp3b19_reference", "Reference — Wikidata classes: refineries, prisons, parties (batch 19)", NULL, NULL, "grp_osint")  /* 28 src; government 7, energy 4, maritime 4 */
+COLLECTOR("osint_platform", "OSINT pivots — platform", "OSINTピボット — platform", "Hand-written entity pivots whose category is platform (collectors/sources/, DEFR/DEF rows).", "grp_osint")  /* 18 src; cyber 7, government 4, culture 3 */
 COLLECTOR("hp3b19_idbridge", "Identifier bridges — Wikidata ticker, ICAO & GRID bridges (batch 19)", NULL, NULL, "grp_osint")  /* 15 src; corporate 5, aviation 2, economy 2 */
 COLLECTOR("intelligence", "Intelligence & event data", "インテリジェンス・イベントデータ", NULL, "grp_osint")  /* 11 src; intelligence 10,  1 */
 COLLECTOR("hp3b20_standards", "Standards — BIPM KCDB, RFC errata (batch 20)", NULL, NULL, "grp_osint")  /* 10 src; reference 10 */
@@ -1095,3 +1097,202 @@ COLLECTOR("osint", "Hand-written OSINT pivots", "手書きOSINTピボット", "E
 COLLECTOR("_maint", "Maintenance pods", "保守ポッド", "Internal pipeline pods — not data sources.", "grp_internal")  /* 15 src; maintenance 15 */
 COLLECTOR("_enrich", "Enrichment pods", "エンリッチメントポッド", "Internal enrichment pods — not data sources.", "grp_internal")  /* 3 src; enrichment 3 */
 COLLECTOR("_probe", "Probe tools", "プローブ", "Operator probe tools — not data sources.", "grp_internal")  /* 1 src; cyber 1 */
+
+/* ── category -> topic (per source; collectortab.c source_topic_of) ── */
+#ifdef CATEGORY_TOPIC
+CATEGORY_TOPIC("accessibility", "grp_government")
+CATEGORY_TOPIC("advisory", "grp_cyber")
+CATEGORY_TOPIC("agriculture", "grp_health")
+CATEGORY_TOPIC("aid", "grp_procurement")
+CATEGORY_TOPIC("airquality", "grp_environment")
+CATEGORY_TOPIC("airspace", "grp_transport")
+CATEGORY_TOPIC("analysis", "grp_osint")
+CATEGORY_TOPIC("animal-health", "grp_health")
+CATEGORY_TOPIC("anti-corruption", "grp_procurement")
+CATEGORY_TOPIC("archive", "grp_culture")
+CATEGORY_TOPIC("armscontrol", "grp_safety")
+CATEGORY_TOPIC("astronomy", "grp_space")
+CATEGORY_TOPIC("aviation", "grp_transport")
+CATEGORY_TOPIC("aviation-safety", "grp_transport")
+CATEGORY_TOPIC("biodiversity", "grp_science")
+CATEGORY_TOPIC("breach", "grp_cyber")
+CATEGORY_TOPIC("business", "grp_corporate")
+CATEGORY_TOPIC("cameras", "grp_surveillance")
+CATEGORY_TOPIC("care", "grp_health")
+CATEGORY_TOPIC("censorship", "grp_telecom")
+CATEGORY_TOPIC("charity", "grp_procurement")
+CATEGORY_TOPIC("childcare", "grp_health")
+CATEGORY_TOPIC("civil-society", "grp_social")
+CATEGORY_TOPIC("civilian", "grp_geo")
+CATEGORY_TOPIC("classifieds", "grp_social")
+CATEGORY_TOPIC("clinical", "grp_health")
+CATEGORY_TOPIC("commerce", "grp_corporate")
+CATEGORY_TOPIC("commercial", "grp_corporate")
+CATEGORY_TOPIC("commodities", "grp_corporate")
+CATEGORY_TOPIC("company-registry", "grp_corporate")
+CATEGORY_TOPIC("conflict", "grp_safety")
+CATEGORY_TOPIC("construction", "grp_infrastructure")
+CATEGORY_TOPIC("consumer-safety", "grp_safety")
+CATEGORY_TOPIC("corporate", "grp_corporate")
+CATEGORY_TOPIC("courts", "grp_legal")
+CATEGORY_TOPIC("crime", "grp_safety")
+CATEGORY_TOPIC("culture", "grp_culture")
+CATEGORY_TOPIC("customs", "grp_procurement")
+CATEGORY_TOPIC("cyber", "grp_cyber")
+CATEGORY_TOPIC("defence", "grp_safety")
+CATEGORY_TOPIC("defense", "grp_safety")
+CATEGORY_TOPIC("demographics", "grp_opendata")
+CATEGORY_TOPIC("directory", "grp_culture")
+CATEGORY_TOPIC("disaster", "grp_environment")
+CATEGORY_TOPIC("disciplinary", "grp_legal")
+CATEGORY_TOPIC("disclosure", "grp_corporate")
+CATEGORY_TOPIC("dispute-resolution", "grp_legal")
+CATEGORY_TOPIC("dns", "grp_telecom")
+CATEGORY_TOPIC("earthobs", "grp_environment")
+CATEGORY_TOPIC("economy", "grp_corporate")
+CATEGORY_TOPIC("education", "grp_education")
+CATEGORY_TOPIC("elections", "grp_government")
+CATEGORY_TOPIC("emergency", "grp_safety")
+CATEGORY_TOPIC("energy", "grp_infrastructure")
+CATEGORY_TOPIC("energy-grid", "grp_infrastructure")
+CATEGORY_TOPIC("enforcement", "grp_safety")
+CATEGORY_TOPIC("enrichment", "grp_internal")
+CATEGORY_TOPIC("environment", "grp_environment")
+CATEGORY_TOPIC("events", "grp_culture")
+CATEGORY_TOPIC("exploitation", "grp_cyber")
+CATEGORY_TOPIC("finance", "grp_corporate")
+CATEGORY_TOPIC("flood", "grp_environment")
+CATEGORY_TOPIC("food", "grp_health")
+CATEGORY_TOPIC("foreign-affairs", "grp_government")
+CATEGORY_TOPIC("fraud-alert", "grp_safety")
+CATEGORY_TOPIC("funding", "grp_science")
+CATEGORY_TOPIC("gazette", "grp_government")
+CATEGORY_TOPIC("genomics", "grp_science")
+CATEGORY_TOPIC("geo", "grp_geo")
+CATEGORY_TOPIC("geodata", "grp_geo")
+CATEGORY_TOPIC("geography", "grp_geo")
+CATEGORY_TOPIC("geology", "grp_environment")
+CATEGORY_TOPIC("geospatial", "grp_geo")
+CATEGORY_TOPIC("gov", "grp_government")
+CATEGORY_TOPIC("gov-publications", "grp_government")
+CATEGORY_TOPIC("government", "grp_government")
+CATEGORY_TOPIC("hazard", "grp_environment")
+CATEGORY_TOPIC("health", "grp_health")
+CATEGORY_TOPIC("health-regulator", "grp_health")
+CATEGORY_TOPIC("heritage", "grp_culture")
+CATEGORY_TOPIC("humanitarian", "grp_procurement")
+CATEGORY_TOPIC("hydrology", "grp_environment")
+CATEGORY_TOPIC("industry", "grp_corporate")
+CATEGORY_TOPIC("infrastructure", "grp_infrastructure")
+CATEGORY_TOPIC("insolvency", "grp_corporate")
+CATEGORY_TOPIC("intelligence", "grp_osint")
+CATEGORY_TOPIC("international", "grp_government")
+CATEGORY_TOPIC("internet", "grp_cyber")
+CATEGORY_TOPIC("investigation", "grp_osint")
+CATEGORY_TOPIC("ip", "grp_legal")
+CATEGORY_TOPIC("ip-registry", "grp_legal")
+CATEGORY_TOPIC("labor", "grp_government")
+CATEGORY_TOPIC("labour", "grp_government")
+CATEGORY_TOPIC("land", "grp_geo")
+CATEGORY_TOPIC("law-enforcement", "grp_safety")
+CATEGORY_TOPIC("legacy-gov", "grp_government")
+CATEGORY_TOPIC("legal", "grp_legal")
+CATEGORY_TOPIC("legal-record", "grp_legal")
+CATEGORY_TOPIC("legislative", "grp_legal")
+CATEGORY_TOPIC("library", "grp_culture")
+CATEGORY_TOPIC("licensing", "grp_legal")
+CATEGORY_TOPIC("lifestyle", "grp_media")
+CATEGORY_TOPIC("literature", "grp_science")
+CATEGORY_TOPIC("local-gov", "grp_government")
+CATEGORY_TOPIC("local-history", "grp_culture")
+CATEGORY_TOPIC("logistics", "grp_transport")
+CATEGORY_TOPIC("maintenance", "grp_internal")
+CATEGORY_TOPIC("malware", "grp_cyber")
+CATEGORY_TOPIC("maritime", "grp_transport")
+CATEGORY_TOPIC("maritime-safety", "grp_transport")
+CATEGORY_TOPIC("marketplace", "grp_social")
+CATEGORY_TOPIC("markets", "grp_corporate")
+CATEGORY_TOPIC("materials", "grp_science")
+CATEGORY_TOPIC("media", "grp_media")
+CATEGORY_TOPIC("microdata", "grp_opendata")
+CATEGORY_TOPIC("migration", "grp_government")
+CATEGORY_TOPIC("navwarning", "grp_transport")
+CATEGORY_TOPIC("network", "grp_telecom")
+CATEGORY_TOPIC("news", "grp_media")
+CATEGORY_TOPIC("ocean", "grp_environment")
+CATEGORY_TOPIC("open-data", "grp_opendata")
+CATEGORY_TOPIC("opendata", "grp_opendata")
+CATEGORY_TOPIC("ordinance", "grp_legal")
+CATEGORY_TOPIC("organization", "grp_government")
+CATEGORY_TOPIC("organizations", "grp_government")
+CATEGORY_TOPIC("osint", "grp_osint")
+CATEGORY_TOPIC("outage", "grp_infrastructure")
+CATEGORY_TOPIC("outbreak", "grp_health")
+CATEGORY_TOPIC("parliament", "grp_legal")
+CATEGORY_TOPIC("payments", "grp_procurement")
+CATEGORY_TOPIC("payroll", "grp_procurement")
+CATEGORY_TOPIC("people", "grp_social")
+CATEGORY_TOPIC("permits", "grp_government")
+CATEGORY_TOPIC("phishing", "grp_cyber")
+CATEGORY_TOPIC("physics", "grp_space")
+CATEGORY_TOPIC("piracy", "grp_cyber")
+CATEGORY_TOPIC("police", "grp_safety")
+CATEGORY_TOPIC("policy", "grp_government")
+CATEGORY_TOPIC("politics", "grp_government")
+CATEGORY_TOPIC("preprint", "grp_science")
+CATEGORY_TOPIC("procurement", "grp_procurement")
+CATEGORY_TOPIC("professional-register", "grp_legal")
+CATEGORY_TOPIC("projects", "grp_government")
+CATEGORY_TOPIC("property", "grp_government")
+CATEGORY_TOPIC("public-finance", "grp_procurement")
+CATEGORY_TOPIC("public-safety", "grp_safety")
+CATEGORY_TOPIC("public-works", "grp_infrastructure")
+CATEGORY_TOPIC("radiation", "grp_environment")
+CATEGORY_TOPIC("ransomware", "grp_cyber")
+CATEGORY_TOPIC("recall", "grp_health")
+CATEGORY_TOPIC("reference", "grp_osint")
+CATEGORY_TOPIC("regional", "grp_government")
+CATEGORY_TOPIC("registry", "grp_corporate")
+CATEGORY_TOPIC("regulator", "grp_government")
+CATEGORY_TOPIC("regulatory", "grp_government")
+CATEGORY_TOPIC("repository", "grp_science")
+CATEGORY_TOPIC("research", "grp_science")
+CATEGORY_TOPIC("road", "grp_transport")
+CATEGORY_TOPIC("routing", "grp_telecom")
+CATEGORY_TOPIC("safety", "grp_safety")
+CATEGORY_TOPIC("sanctions", "grp_sanctions")
+CATEGORY_TOPIC("satellite", "grp_space")
+CATEGORY_TOPIC("science", "grp_science")
+CATEGORY_TOPIC("security", "grp_cyber")
+CATEGORY_TOPIC("seismic", "grp_environment")
+CATEGORY_TOPIC("shipping", "grp_transport")
+CATEGORY_TOPIC("social", "grp_social")
+CATEGORY_TOPIC("society", "grp_social")
+CATEGORY_TOPIC("space", "grp_space")
+CATEGORY_TOPIC("spaceflight", "grp_space")
+CATEGORY_TOPIC("spaceweather", "grp_space")
+CATEGORY_TOPIC("spending", "grp_procurement")
+CATEGORY_TOPIC("statistics", "grp_opendata")
+CATEGORY_TOPIC("surveillance", "grp_surveillance")
+CATEGORY_TOPIC("tax", "grp_procurement")
+CATEGORY_TOPIC("technology", "grp_media")
+CATEGORY_TOPIC("telecom", "grp_telecom")
+CATEGORY_TOPIC("test", "grp_internal")
+CATEGORY_TOPIC("threat", "grp_cyber")
+CATEGORY_TOPIC("tourism", "grp_culture")
+CATEGORY_TOPIC("trade", "grp_corporate")
+CATEGORY_TOPIC("transient", "grp_space")
+CATEGORY_TOPIC("transit", "grp_transport")
+CATEGORY_TOPIC("transparency", "grp_procurement")
+CATEGORY_TOPIC("transport", "grp_transport")
+CATEGORY_TOPIC("travel-expenses", "grp_procurement")
+CATEGORY_TOPIC("utility", "grp_infrastructure")
+CATEGORY_TOPIC("volcano", "grp_environment")
+CATEGORY_TOPIC("vulnerability", "grp_cyber")
+CATEGORY_TOPIC("watchlist", "grp_sanctions")
+CATEGORY_TOPIC("weather", "grp_environment")
+CATEGORY_TOPIC("webcam", "grp_surveillance")
+CATEGORY_TOPIC("wildfire", "grp_environment")
+CATEGORY_TOPIC("wildlife", "grp_environment")
+CATEGORY_TOPIC("wire", "grp_media")
+#endif

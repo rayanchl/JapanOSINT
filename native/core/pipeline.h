@@ -39,6 +39,9 @@ typedef struct {
   char types[96];      /* "ip" / "person, company or username"; "" = none    */
   int bare;            /* the query IS the entity                            */
   int guessed;         /* the types are a guess from plain words, not a shape */
+  int derived;         /* derived pivots appended (pipeline_menu_add_derived);
+                        * -1: the index could not route scheduled sources   */
+  char derived_why[160]; /* why none, when derived <= 0                      */
 } osint_menu_info;
 
 /* The service menu the phase-1 analysis model is shown for `query`, cut to
@@ -63,5 +66,26 @@ long osint_phase1_menu_budget(size_t ctx_chars, const char *query,
  * (core/llmcache.h) on `db` when JO_LLM_CACHE_TTL_SEC is set; `db` NULL = no
  * cache. (The cache-less osint_suggest() had no caller; removed 2026-11-07.) */
 char *osint_suggest_db(db_handle *db, llm_client *llm, const char *query);
+
+/* Which scheduled sources answer `entity` live as DERIVED pivots
+ * (lib/derive_pivot.h): the service index's nearest scheduled cards to
+ * "type: entity\nquery", keeping the first k that osint_derived_pivot()
+ * accepts. Returns how many (ids malloc'd into *out_ids, free with
+ * service_vec_free_ids), or -1 with the index's reason in `why` (no
+ * embedding server, index not built, model changed). */
+int pipeline_route_derived(db_handle *db, const char *entity,
+                           const char *type, const char *query, int k,
+                           char ***out_ids, char *why, size_t why_cap);
+
+/* Append a "derived pivots" section to a menu: the JO_DERIVED_ROUTE_K
+ * (default 8) derivable scheduled sources nearest `drive`, with their
+ * descriptions, cut to `budget` bytes (0 = no cap). Their ids are appended to
+ * *ids / *n (the menu's enum vocabulary; the schema builders admit them).
+ * Returns how many were listed, 0 when none (or K=0), -1 when the index could
+ * not route scheduled sources (`why` says why). The phase-1 menu and every
+ * follow-up round's menu call it, so a later round's entities reach them. */
+int pipeline_menu_add_derived(db_handle *db, const char *drive, size_t budget,
+                              char **menu, char ***ids, int *n,
+                              char *why, size_t why_cap);
 
 #endif

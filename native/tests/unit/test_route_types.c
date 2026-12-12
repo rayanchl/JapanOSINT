@@ -262,6 +262,43 @@ static void test_labels_and_gate(void) {
          "an unlabelled pivot is never judged\n");
 }
 
+/* 2026-12-12: a bound name the card's coarse table does not know still
+ * labels the pivot here (source_card bound_params), and a free-text
+ * parameter makes a row with no type `*`, never a typed row. */
+static void test_bound_params(void) {
+  if (getenv("JO_TEST_REGISTRY_STRIDE")) return;
+  static const struct { const char *id; unsigned bit; } C[] = {
+    { "REDHAT_CVE_BY_PACKAGE", RT_PACKAGE },   /* ?package={q}: dead before */
+    { "NVD_CVE_HISTORY", RT_CVE },             /* ?cveId={qU}               */
+    { "HUDSON_ROCK_USERNAME", RT_USERNAME },   /* ?username={qn}            */
+    { "IN_GST_TAXPAYER", RT_TAX_ID },          /* ?gstin={qn}               */
+    { "US_SAM_EXCLUSIONS", RT_PERSON | RT_COMPANY },
+  };
+  for (size_t i = 0; i < sizeof C / sizeof *C; i++) {
+    if (!registry_get(C[i].id)) continue;
+    unsigned t = route_pivot_types(C[i].id, NULL, NULL);
+    CHECK((t & C[i].bit) == C[i].bit, "%s: label 0x%x lacks 0x%x", C[i].id, t, C[i].bit);
+  }
+  /* a row whose only card type is TEXT (`?q=`…) and no router type is `*` */
+  int any = 0, seen = 0;
+  const source_card *c = NULL;
+  int nc = source_cards_all(&c);
+  for (int i = 0; i < nc; i++) {
+    if (c[i].kind != SC_KIND_PIVOT || c[i].entity_types != SC_ET_TEXT ||
+        !c[i].bound_params) continue;           /* hpengine rows: their own words */
+    if (route_pivot_types(c[i].def->id, NULL, &any)) continue;
+    CHECK(any, "%s: text-only row is not `*`", c[i].def->id);
+    seen++;
+  }
+  CHECK(seen > 100, "only %d text-only rows", seen);
+  /* a typed row that also binds a search word stays typed, not `*` */
+  if (registry_get("CLOUDFLARE_DNS_QUERY")) {
+    unsigned t = route_pivot_types("CLOUDFLARE_DNS_QUERY", NULL, &any);
+    CHECK((t & RT_DOMAIN) && !any, "CLOUDFLARE_DNS_QUERY became free text");
+  }
+  printf("  ok: bound names reach the router; text-only rows are `*`, typed rows stay typed\n");
+}
+
 static char *slurp(const char *rel) {
   char path[1024];
   snprintf(path, sizeof path, "%s/%s", JO_REPO_ROOT, rel);
@@ -422,6 +459,7 @@ static void test_eval_set_ids(void) {
   int rows = 0, ids = 0, bare = 0, sent = 0;
   char *save = NULL;
   for (char *line = strtok_r(all, "\n", &save); line; line = strtok_r(NULL, "\n", &save)) {
+    line[strcspn(line, "\r")] = 0;   /* a Windows checkout (autocrlf) */
     if (!line[0] || line[0] == '#') continue;
     char *q = strchr(line, '\t');
     char *e = q ? strchr(q + 1, '\t') : NULL;
@@ -542,6 +580,7 @@ int main(void) {
   test_grounding();
   test_table_ids();
   test_labels_and_gate();
+  test_bound_params();
   test_fewshot_is_never_contradicted();
   test_fewshot_routes_fit();
   test_eval_set_ids();

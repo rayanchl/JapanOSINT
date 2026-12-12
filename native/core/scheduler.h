@@ -194,4 +194,9 @@ int  sched_state_save(db_handle *db, const char *id, const sched_state *st,
  * both entry points honour one answer — see the note at the definition. */
 int sched_is_quarantined(db_handle *db, const char *id);
 
+/* collectors/pod/wal_checkpoint_pod.c: the write-ahead-log checkpoint on its
+ * own thread and connection, so it never waits for a maintenance worker.
+ * Idempotent. JO_NO_WAL_THREAD=1 leaves only the scheduled pod. */
+void wal_checkpoint_thread_start(void);
+
 #endif

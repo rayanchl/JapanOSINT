@@ -157,6 +157,33 @@ export async function attachRun(requestId) {
   return id;
 }
 
+/**
+ * Pick the caller's still-running searches back up after a page reload.
+ *
+ * A run lives on the server, not in this tab: leaving the Search page inside
+ * the app keeps this module (and its streams) alive, but a reload or a new tab
+ * starts with an empty store, and the run then showed only as a row under
+ * "Workspace runs" until someone pressed Open. This asks the server for the
+ * caller's recent runs once per page load and re-attaches every one that is
+ * still running, stream included. A failure is silent and is retried on the
+ * next call — the list below still offers each run by hand.
+ */
+let resumed = false;
+export async function resumeRunningSearches() {
+  if (resumed) return;
+  resumed = true;
+  try {
+    const res = await fetch(apiUrl('/api/search/runs?mine=1&limit=20'));
+    if (!res.ok) { resumed = false; return; }
+    const j = await res.json();
+    const rows = Array.isArray(j?.data) ? j.data : [];
+    for (const r of rows) {
+      if (r?.status !== 'running' || !r.request_id) continue;
+      try { await attachRun(r.request_id); } catch { /* gone since the list was built */ }
+    }
+  } catch { resumed = false; }
+}
+
 export async function fetchSuggestions(query) {
   try {
     const res = await fetch(apiUrl(`/api/search/suggest?q=${encodeURIComponent(query)}`));
@@ -210,6 +237,7 @@ export function resetSearchStore() {
   state.active = [];
   state.completed = [];
   state.lastError = null;
+  resumed = false;   // the next account's running searches are its own
   emit();
 }
 

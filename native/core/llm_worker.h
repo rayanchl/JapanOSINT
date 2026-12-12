@@ -1,18 +1,33 @@
 /* core/llm_worker.h — global per-server LLM execution worker.
  *
- * Every llama-server generation call funnels through one dedicated worker
- * thread per target base_url (lazily created on first use). Exactly one request
- * is in flight per server (FIFO), so all callers — the OSINT search pipeline,
- * the entity enricher, the maintenance triage/repair pods, the suggest path —
- * never race one another onto the single-slot server. This supersedes the old
- * per-call mutex: instead of "lock → call → unlock", a caller enqueues a job
- * and parks until the worker runs it.
+ * Every llama-server generation call funnels through one worker per target
+ * base_url (lazily created on first use), so all callers — the OSINT search
+ * pipeline, the entity enricher, the maintenance triage/repair pods, the
+ * suggest path — queue here instead of racing one another onto the server. A
+ * caller enqueues a job and parks until a worker thread runs it.
  *
- * One worker per base_url (not one global): the main 20B server (:8080) and the
- * fast suggest server (:8081) get independent threads, so a slow 20B job never
- * delays typeahead. Each worker owns its own http_client for stable keep-alive
- * and prompt-cache locality to that server. Because the caller blocks on its
- * job, all input pointers may be borrowed (no copies needed). */
+ * One worker per base_url (not one global): the main server (:8080) and the
+ * fast suggest server (:8081) are independent, so a slow analysis never delays
+ * typeahead. Because the caller blocks on its job, all input pointers may be
+ * borrowed (no copies needed).
+ *
+ * HOW MANY AT ONCE. A worker runs as many exchanges in parallel as its server
+ * has slots, and it has to be told, because a llama-server started with
+ * `--parallel N` is indistinguishable from one without it until a request
+ * queues inside it:
+ *   JO_LLM_PARALLEL          for LLM_BASE_URL          (default 1)
+ *   JO_LLM_SUGGEST_PARALLEL  for LLM_SUGGEST_BASE_URL  (default 1)
+ * Every other base_url (the embedding servers) keeps one thread. launch.sh
+ * exports both to match the --parallel it starts each server with.
+ *
+ * With more than one thread, background work may hold at most all-but-one of
+ * them, so an interactive job never finds every slot busy with a backlog.
+ *
+ * JO_LLM_CTX_POOL_TOKENS (LLM_BASE_URL only; 0/unset = no limit): the server's
+ * slots share ONE context of this many tokens (`--kv-unified`). Jobs carry an
+ * estimated cost and a second one starts only if it fits beside what is
+ * already running; a job that would not fit waits its turn, exactly as it did
+ * when there was one slot. A job larger than the pool still runs, alone. */
 #ifndef JO_LLM_WORKER_H
 #define JO_LLM_WORKER_H
 
@@ -40,6 +55,10 @@ typedef struct {
    * bounded by llm_worker_queue_wait_ms(timeout_ms) instead and the exchange
    * gets its full timeout. */
   int max_wait_ms;
+  /* Estimated context this exchange needs, prompt plus completion, in tokens.
+   * Only read when the server's worker has a JO_LLM_CTX_POOL_TOKENS budget;
+   * 0 = unknown, counted as free. */
+  long cost_tokens;
 } llm_worker_req;
 
 typedef enum {
@@ -47,6 +66,9 @@ typedef enum {
   LLM_Q_TIMEOUT,       /* withdrawn unsent: it waited out its queue deadline  */
   LLM_Q_FULL,          /* refused unsent: its lane already held JO_LLM_QUEUE_MAX */
   LLM_Q_DIRECT,        /* no worker could be created; ran unserialized here   */
+  LLM_Q_CANCELLED,     /* withdrawn unsent: the caller's client went away
+                        * (core/reqcancel.h). A job already running is aborted
+                        * instead and comes back LLM_Q_RAN with a failed rc. */
 } llm_queue_verdict;
 
 typedef struct {

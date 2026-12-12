@@ -16,7 +16,9 @@
 #include "service_vec.h"    /* the resolver's embedding fallback asks the router */
 #include "qembed.h"
 #include "keysapi.h"        /* a workspace's own key for its pivots */
+#include "source_family.h"
 #include "../lib/hpengine.h" /* hp_source_get, hp_run_key_set */
+#include "../lib/derive_pivot.h" /* a scheduled row answering an entity */
 #include <openssl/crypto.h>  /* OPENSSL_cleanse */
 #include <time.h>
 #include "../third_party/cJSON.h"
@@ -471,12 +473,19 @@ static int catalogue_budget_chars(void) {
  * and the schema enum, because "the first N" must be the same N in both. When
  * nothing is cut the order is immaterial. Returns the pivot count; `idx` must
  * hold registry_count() ints. */
+/* An entity pivot the MENU may offer: every pivot except a platform member,
+ * which is offered as its family (core/source_family.h). Members stay
+ * dispatchable by id — this governs what the model is shown, not what runs. */
+static int is_offered_pivot(const source_def *d) {
+  return is_entity_pivot(d) && !source_family_of(d->id);
+}
+
 static int pivot_order(int *idx) {
   const source_def **all = registry_all();
   int n = registry_count(), k = 0;
   for (int pass = 0; pass < 2; pass++)
     for (int i = 0; i < n; i++) {
-      if (!is_entity_pivot(all[i])) continue;
+      if (!is_offered_pivot(all[i])) continue;
       int hand = all[i]->collector && !strncmp(all[i]->collector, "osint_", 6);
       if ((pass == 0) == hand) idx[k++] = i;
     }
@@ -491,7 +500,7 @@ char *osint_services_list_bounded(osint_catalogue_note *note) {
   int total = 0;
   size_t full_len = 0;
   for (int i = 0; i < n; i++) {
-    if (!is_entity_pivot(all[i])) continue;
+    if (!is_offered_pivot(all[i])) continue;
     total++;
     const char *desc = (all[i]->description && *all[i]->description)
                          ? all[i]->description : "(no description)";
@@ -651,6 +660,15 @@ char *osint_analysis_schema_dynamic_limited(int limit) {
   return osint_schema_with_ids(osint_service_id_array(limit));
 }
 
+/* What an enum built from a menu may name: an entity pivot, or a scheduled
+ * row the dispatcher will run as a DERIVED pivot (osint_derived_pivot, the
+ * dispatcher's own rule). The menus list derived pivots in a section of their
+ * own; an id the dispatcher would refuse is never admitted. */
+static int schema_may_name(const source_def *d) {
+  char url[4096];
+  return is_entity_pivot(d) || osint_derived_pivot(d, url, sizeof url, NULL);
+}
+
 /* The semantic router's counterpart: the vocabulary is exactly the `n` ids it
  * put in the catalogue, in the order it ranked them. An id that is not a
  * registered entity pivot is skipped rather than trusted — the enum must never
@@ -660,7 +678,7 @@ char *osint_analysis_schema_dynamic_ids(const char *const *ids, int n) {
   for (int i = 0; i < n; i++) {
     if (!ids[i]) continue;
     const source_def *d = registry_get(ids[i]);
-    if (d && is_entity_pivot(d)) cJSON_AddItemToArray(a, cJSON_CreateString(ids[i]));
+    if (d && schema_may_name(d)) cJSON_AddItemToArray(a, cJSON_CreateString(ids[i]));
   }
   if (cJSON_GetArraySize(a) == 0) { cJSON_Delete(a); return NULL; }
   return osint_schema_with_ids(a);
@@ -706,7 +724,7 @@ char *osint_phase2_schema_dynamic_ids(const char *const *ids, int n) {
   for (int i = 0; i < n; i++) {
     if (!ids[i]) continue;
     const source_def *d = registry_get(ids[i]);
-    if (d && is_entity_pivot(d)) cJSON_AddItemToArray(a, cJSON_CreateString(ids[i]));
+    if (d && schema_may_name(d)) cJSON_AddItemToArray(a, cJSON_CreateString(ids[i]));
   }
   return osint_phase2_schema_with_ids(a);
 }
@@ -1097,6 +1115,21 @@ static int ws_route_emit(intel_sink *self, const intel_item *it) {
   return dst->emit(dst, it);
 }
 
+int osint_derived_pivot(const source_def *def, char *url, size_t cap,
+                        derive_info *di) {
+  derive_info tmp;
+  if (!di) di = &tmp;
+  memset(di, 0, sizeof *di);
+  if (url && cap) url[0] = 0;
+  if (!def || !url || cap == 0 || is_entity_pivot(def) ||
+      def->update_interval_sec <= 0)
+    return 0;
+  const hp_source *h = hp_source_get(def->id);
+  if (!h || !h->url) return 0;
+  return derive_pivot_url(h->url, h->post_body != NULL, url, cap, di) &&
+         di->enabled;
+}
+
 static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
                          const char *entity, const char *entity_type,
                          intel_sink *persist, osint_result *out,
@@ -1121,7 +1154,14 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
    * attributed to the entity it was asked about (rule 4d), and naming
    * PORT_SCANNER got a connect scan its collector="_probe" was meant to keep
    * out of the request path. Refused by name, before anything runs. */
-  if (def && !operator_call && !is_entity_pivot(def)) {
+  /* A DERIVED PIVOT (lib/derive_pivot.h, 2026-12-09): a scheduled hp row on
+   * a platform whose search parameter has been MEASURED to honour the filter
+   * answers the entity through its own URL with that parameter set. Only an
+   * exact id reaches this — the near-name resolver stays pivot-only. */
+  char drv_url[4096];
+  derive_info drv = {0};
+  int derived = osint_derived_pivot(def, drv_url, sizeof drv_url, &drv);
+  if (def && !operator_call && !is_entity_pivot(def) && !derived) {
     fprintf(stderr, "[dispatch] \"%s\" is registered but is not an entity "
                     "pivot (collector=%s, interval=%d); refused\n", canon,
             def->collector ? def->collector : "(none)", def->update_interval_sec);
@@ -1264,11 +1304,16 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   evidence_scope_begin(db, def->id, entity);
   content_change_scope_begin(db, def->id);
 
+  if (derived) {
+    hp_run_derived_set(drv_url, drv.array_path, drv.id_keys, drv.title_keys);
+    fprintf(stderr, "[dispatch] %s: derived pivot (%s) %s\n", def->id, drv.family, drv_url);
+  }
   /* Generation calls the collector makes while it runs (this thread): any
    * at all makes its answer model_inferred (osint_provenance_json). */
   long llm_before = llm_generation_count();
   int rc = def->run(&ctx, run_sink);
   out->llm_calls = (int)(llm_generation_count() - llm_before);
+  if (derived) hp_run_derived_set(NULL, NULL, NULL, NULL);
   if (tkey) hp_run_key_set(NULL, NULL);
   if (lazy) jo_env_resolver_set(NULL, NULL);
 

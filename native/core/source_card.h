@@ -82,7 +82,16 @@ enum {
   SC_ET_AIRCRAFT  = 1u << 6,
   SC_ET_PLACE     = 1u << 7,
   SC_ET_DOCUMENT  = 1u << 8,
-  SC_ET_COUNT     = 9
+  /* FREE TEXT: the entity is bound to a search parameter that takes any term
+   * (`?q=`, `query=`, `keyword=`, `srsearch=`, …). It says what the row
+   * DOES with the value — searches for it — not what the value is, so it is
+   * compatible with every entity type: a router excludes a pivot for a type
+   * only when the pivot is labelled, carries no TEXT bit, and accepts none of
+   * the types asked about. Before it existed those rows were simply
+   * unlabelled, which made "takes any word" indistinguishable from "nobody
+   * has read this row". */
+  SC_ET_TEXT      = 1u << 9,
+  SC_ET_COUNT     = 10
 };
 /* "person", "company", "domain_ip", … for bit i; NULL past the end. */
 const char *source_entity_type_name(int bit);
@@ -97,6 +106,12 @@ typedef struct {
   unsigned long long hash;         /* vecindex_hash(text)                  */
   unsigned entity_types;           /* SC_ET_* mask; 0 = unlabelled          */
   char *entity_provenance;         /* NULL when entity_types is 0          */
+  /* Every name an hpengine row binds an entity token to, normalised as
+   * ET_PARAMS compares them ("cveid,package"), whether or not ET_PARAMS
+   * knows it; NULL when none. The router reads it against its own finer
+   * table (core/route_types.c RT_PARAMS): a name with no type among the
+   * card's ten (package, tax_id, cve, username…) still labels a pivot there. */
+  char *bound_params;
 } source_card;
 
 /* Every registered source's card, in registry order. Built once per process

@@ -103,6 +103,11 @@ typedef struct {
    * fusion over an over-fetched candidate list (vec0 metadata has no
    * bitwise operator), and that bound is stated in info->filtered_from. */
   unsigned entity_types;
+  /* SC_ET_* mask of the entity types the CALLER is asking about; 0 = no
+   * constraint. Unlike entity_types this never requires a label: it drops
+   * only pivots that are labelled, take no free text and accept none of
+   * these (svec_compatible). What the search pipeline passes. */
+  unsigned compatible_with;
 } service_vec_filter;
 
 typedef struct {

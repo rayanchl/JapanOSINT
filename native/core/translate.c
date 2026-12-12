@@ -651,35 +651,110 @@ int translate_run_ex(db_handle *db, llm_client *llm, int limit,
   trow *rows = calloc((size_t)limit, sizeof *rows);
   if (!rows) { free(nsrc); return 0; }
   int nr = 0;
+  /* THE NARROWED READ IS THREE SHORT INDEX-DRIVEN STATEMENTS, NOT ONE SCAN.
+   *
+   * It used to be a single statement over the pending index:
+   *   ... WHERE <pending> AND (uid IN (viewed) OR lower(source_id) IN (rules))
+   *       ORDER BY fetched_at DESC LIMIT n
+   * which walks EVERY pending row, newest first, until n of them match — and
+   * when fewer than n match it walks them all. Measured 2026-12-06 on the
+   * 117 GB database: one sqlite3_step() of it had been running for 1,705 s.
+   * A statement holds its snapshot for as long as it runs, the write-ahead
+   * log cannot be folded past a held snapshot, and the log grew 8 GB in those
+   * 28 minutes (the wal-checkpoint thread named this statement).
+   *
+   * Now the small sets drive: the viewed uids are looked up by uid, and each
+   * watched source is read through idx(source_id, published_at). Order is
+   * viewed items first, then each watched source newest first. */
+#define TR_SEL "SELECT i.uid,i.title,i.body,i.summary,i.language FROM "
+#define TR_COND \
+  " AND i.translated_at IS NULL AND i.translate_failed >= 0" \
+  " AND i.translate_failed < 3" \
+  " AND (i.record_type IS NULL OR i.record_type <> 'osint_search_run')" \
+  " AND (i.title IS NOT NULL OR i.body IS NOT NULL OR i.summary IS NOT NULL)"
   sqlite3_stmt *s;
-  if (sqlite3_prepare_v2(h, narrowed
-      ? "SELECT uid,title,body,summary,language FROM intel_items"
-        " WHERE " TR_PENDING_WHERE " AND " TR_ELIGIBLE_TYPE
-        "   AND (title IS NOT NULL OR body IS NOT NULL OR summary IS NOT NULL)"
-        "   AND (uid IN (SELECT uid FROM item_views WHERE viewed_at >= datetime('now',?2))"
-        "        OR lower(source_id) IN (SELECT lower(value) FROM json_each(?3)))"
-        " ORDER BY fetched_at DESC LIMIT ?1"
-      : "SELECT uid,title,body,summary,language FROM intel_items"
-        " WHERE " TR_PENDING_WHERE " AND " TR_ELIGIBLE_TYPE
-        "   AND (title IS NOT NULL OR body IS NOT NULL OR summary IS NOT NULL)"
-        " ORDER BY fetched_at DESC LIMIT ?1", -1, &s, NULL) == SQLITE_OK) {
-    sqlite3_bind_int(s, 1, limit);
-    if (narrowed) {
-      char ago[32];
-      snprintf(ago, sizeof ago, "-%d days", view_days);
+  if (!narrowed) {
+    if (sqlite3_prepare_v2(h,
+          "SELECT uid,title,body,summary,language FROM intel_items"
+          " WHERE " TR_PENDING_WHERE " AND " TR_ELIGIBLE_TYPE
+          "   AND (title IS NOT NULL OR body IS NOT NULL OR summary IS NOT NULL)"
+          " ORDER BY fetched_at DESC LIMIT ?1", -1, &s, NULL) == SQLITE_OK) {
+      sqlite3_bind_int(s, 1, limit);
+      while (nr < limit && sqlite3_step(s) == SQLITE_ROW) {
+        rows[nr].uid     = dupcol(s, 0);
+        rows[nr].title   = dupcol(s, 1);
+        rows[nr].body    = dupcol(s, 2);
+        rows[nr].summary = dupcol(s, 3);
+        rows[nr].lang    = dupcol(s, 4);
+        if (rows[nr].uid) nr++;
+      }
+      sqlite3_finalize(s);
+    }
+  } else {
+    char ago[32];
+    snprintf(ago, sizeof ago, "-%d days", view_days);
+    /* 1. items somebody opened */
+    if (sqlite3_prepare_v2(h,
+          /* CROSS JOIN fixes the order: item_views (small) outside, one
+           * primary-key lookup inside. Left to itself the planner walked the
+           * pending index of intel_items and probed item_views per row:
+           * 342 s for one step on the live database, snapshot held. */
+          TR_SEL "item_views v CROSS JOIN intel_items i ON i.uid = v.uid"
+          " WHERE v.viewed_at >= datetime('now',?2)" TR_COND
+          " ORDER BY v.viewed_at DESC LIMIT ?1", -1, &s, NULL) == SQLITE_OK) {
+      sqlite3_bind_int(s, 1, limit);
       sqlite3_bind_text(s, 2, ago, -1, SQLITE_TRANSIENT);
-      sqlite3_bind_text(s, 3, nsrc, -1, SQLITE_TRANSIENT);
+      while (nr < limit && sqlite3_step(s) == SQLITE_ROW) {
+        rows[nr].uid     = dupcol(s, 0);
+        rows[nr].title   = dupcol(s, 1);
+        rows[nr].body    = dupcol(s, 2);
+        rows[nr].summary = dupcol(s, 3);
+        rows[nr].lang    = dupcol(s, 4);
+        if (rows[nr].uid) nr++;
+      }
+      sqlite3_finalize(s);
     }
-    while (nr < limit && sqlite3_step(s) == SQLITE_ROW) {
-      rows[nr].uid     = dupcol(s, 0);
-      rows[nr].title   = dupcol(s, 1);
-      rows[nr].body    = dupcol(s, 2);
-      rows[nr].summary = dupcol(s, 3);
-      rows[nr].lang    = dupcol(s, 4);
-      if (rows[nr].uid) nr++;
+    /* 2. the watched sources. The old statement compared lower(source_id),
+     *    which no index can serve; here each rule's id is tried in the
+     *    spelling the registry stores, as written, and in both cases. */
+    char *ids[64]; int nid = 0;
+    if (nr < limit && sqlite3_prepare_v2(h,
+          "SELECT id FROM sources WHERE lower(id) IN"
+          " (SELECT lower(value) FROM json_each(?1))"
+          " UNION SELECT value FROM json_each(?1)"
+          " UNION SELECT upper(value) FROM json_each(?1)"
+          " UNION SELECT lower(value) FROM json_each(?1)", -1, &s, NULL) == SQLITE_OK) {
+      sqlite3_bind_text(s, 1, nsrc, -1, SQLITE_TRANSIENT);
+      while (nid < 64 && sqlite3_step(s) == SQLITE_ROW)
+        if ((ids[nid] = dupcol(s, 0))) nid++;
+      sqlite3_finalize(s);
     }
-    sqlite3_finalize(s);
+    /* 3. each watched source's pending rows, newest first */
+    for (int k = 0; k < nid; k++) {
+      if (nr < limit && sqlite3_prepare_v2(h,
+            TR_SEL "intel_items i WHERE i.source_id = ?2" TR_COND
+            " ORDER BY i.published_at DESC LIMIT ?1", -1, &s, NULL) == SQLITE_OK) {
+        sqlite3_bind_int(s, 1, limit);
+        sqlite3_bind_text(s, 2, ids[k], -1, SQLITE_TRANSIENT);
+        while (nr < limit && sqlite3_step(s) == SQLITE_ROW) {
+          const char *u = (const char *) sqlite3_column_text(s, 0);
+          int dup = 0;
+          for (int r = 0; u && r < nr && !dup; r++) dup = !strcmp(rows[r].uid, u);
+          if (!u || dup) continue;
+          rows[nr].uid     = dupcol(s, 0);
+          rows[nr].title   = dupcol(s, 1);
+          rows[nr].body    = dupcol(s, 2);
+          rows[nr].summary = dupcol(s, 3);
+          rows[nr].lang    = dupcol(s, 4);
+          if (rows[nr].uid) nr++;
+        }
+        sqlite3_finalize(s);
+      }
+      free(ids[k]);
+    }
   }
+#undef TR_SEL
+#undef TR_COND
   free(nsrc);
 
   /* Optional response_format json_schema (grammars/translation.schema.json).

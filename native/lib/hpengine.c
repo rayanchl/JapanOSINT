@@ -5709,15 +5709,47 @@ void hp_run_key_set(const char *name, const char *value) {
   g_run_key_name = (name && *name && value && *value) ? name : NULL;
   g_run_key_val  = g_run_key_name ? value : NULL;
 }
+void hp_run_key_get(const char **name, const char **value) {
+  if (name)  *name  = g_run_key_name;
+  if (value) *value = g_run_key_val;
+}
 static const char *hp_run_key_for(const char *name) {
   return (g_run_key_name && name && !strcmp(g_run_key_name, name))
          ? g_run_key_val : NULL;
+}
+
+/* See hp_run_derived_set() in hpengine.h. */
+static __thread const char *g_drv_url, *g_drv_ap, *g_drv_ik, *g_drv_tk;
+void hp_run_derived_set(const char *url, const char *array_path,
+                        const char *id_keys, const char *title_keys) {
+  g_drv_url = (url && *url) ? url : NULL;
+  g_drv_ap = g_drv_url ? array_path : NULL;
+  g_drv_ik = g_drv_url ? id_keys : NULL;
+  g_drv_tk = g_drv_url ? title_keys : NULL;
 }
 
 static int hp_run(const source_ctx *ctx, intel_sink *sink) {
   const hp_source *s = hp_lookup(ctx->source_id);
   if (!s) return -1;
   const char *e = ctx->entity;
+  /* A derived pivot: a temporary copy of the row, its URL replaced by the
+   * search template and every scheduled-only mechanism off, so the run below
+   * is an ordinary entity pivot of the same source. */
+  hp_source drv;
+  if (g_drv_url && e && *e) {
+    drv = *s;
+    drv.url = g_drv_url;
+    drv.post_body = NULL;
+    drv.interval = 0;
+    drv.page_resume = 0;
+    drv.window_days = 0;
+    drv.index_url = NULL;
+    drv.index_href_must = NULL;
+    if (g_drv_ap) drv.array_path = g_drv_ap;
+    if (g_drv_ik) drv.id_keys = g_drv_ik;
+    if (g_drv_tk) drv.title_keys = g_drv_tk;
+    s = &drv;
+  }
   http_credential_refusal_reset();   /* this run's refusals only (httpclient.h) */
 
   /* Two ways in. A pivot run carries an entity. A SCHEDULED run does not, and
