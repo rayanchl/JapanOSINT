@@ -479,4 +479,16 @@ body {
 @keyframes drawer-in {
   from { transform: translateX(24px); opacity: 0; }
   to { transform: none; opacity: 1; }
-}
+}
+/* Top-right map panels (feature stats, travel time): they end above the
+ * bottom-centre dock, whose clearance MapPage measures into --map-dock-clear
+ * (components/map/overlays/useDockClearance.js). Top offset matches the
+ * panels' top-14 / md:top-3. */
+.map-side-panel {
+  max-height: calc(100% - 3.5rem - var(--map-dock-clear, 6rem));
+}
+@media (min-width: 768px) {
+  .map-side-panel {
+    max-height: calc(100% - 0.75rem - var(--map-dock-clear, 6rem));
+  }
+}
