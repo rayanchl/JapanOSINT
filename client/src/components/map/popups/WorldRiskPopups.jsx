@@ -1,6 +1,7 @@
 import React from 'react';
 import { isSafeUrl } from '../../../utils/safeUrl.js';
 import { fmtAbs, relativeTime } from '../../../utils/time.js';
+import { Table } from '../../ui/kit.jsx';
 
 // MapLibre hands nested feature properties back as JSON strings; the layer's
 // own fetch hands them back as objects. Accept both.
@@ -59,6 +60,12 @@ export function ConflictZoneDetail({ properties: p }) {
 
 /** One country's published risk indicators (core/country_risk.h), each with
  *  its edition/year and source — no composite. */
+const RISK_COLUMNS = [
+  { key: 'label', header: 'Indicator', className: 'text-osint-muted', render: ([, o]) => o.label },
+  { key: 'value', header: 'Value', align: 'right', className: 'font-mono text-osint-text', render: ([, o]) => fmt(o.value, 3) },
+  { key: 'as_of', header: 'As of', className: 'font-mono text-osint-muted', render: ([, o]) => <span title={`${o.source_id} · ${o.record_uid}`}>{o.as_of}</span> },
+];
+
 export function CountryRiskDetail({ properties: p }) {
   const inds = nested(p.indicators) || {};
   const rows = Object.entries(inds);
@@ -66,17 +73,9 @@ export function CountryRiskDetail({ properties: p }) {
     <div className="space-y-2 text-xs">
       <p className="text-sm font-medium text-osint-text">{p.country_name || p.country_iso2}</p>
       {rows.length === 0 && <p className="text-osint-muted">No published indicator stored for this country.</p>}
-      <table className="w-full">
-        <tbody>
-          {rows.map(([k, o]) => (
-            <tr key={k} className="border-t border-osint-border/30 align-top">
-              <td className="pr-2 py-0.5 text-osint-muted">{o.label}</td>
-              <td className="pr-2 py-0.5 font-mono text-right text-osint-text">{fmt(o.value, 3)}</td>
-              <td className="py-0.5 font-mono text-osint-muted text-[10px]" title={`${o.source_id} · ${o.record_uid}`}>{o.as_of}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {rows.length > 0 && (
+        <Table dense framed={false} scroll="none" caption="Published risk indicators" rowKey={(r) => r[0]} rows={rows} columns={RISK_COLUMNS} />
+      )}
       <p className="text-[10px] text-osint-muted">{p.composite_note}</p>
     </div>
   );
