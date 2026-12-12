@@ -449,3 +449,110 @@ struct JSONCodeBlock: View {
         return out
     }
 }
+
+// MARK: - Measured timing (core/progress.c services[] readings)
+
+/// "0.4 s" / "12 s" / "2 min 05 s"; nil for a missing reading.
+func formatElapsedMs(_ ms: Double?) -> String? {
+    guard let v = ms, v.isFinite, v >= 0 else { return nil }
+    if v < 10_000 { return String(format: "%.1f s", v / 1000) }
+    let s = Int(v / 1000)
+    if s < 60 { return "\(s) s" }
+    return String(format: "%d min %02d s", s / 60, s % 60)
+}
+
+/// "querying SRC · 3.2 s" while running, "3.2 s" after: the engine's own
+/// elapsed figure from the latest snapshot (the stream sends one every
+/// 500 ms), and the source it is asking. "" when nothing was measured.
+func serviceTimingText(_ s: ServiceProgress) -> String {
+    var parts: [String] = []
+    if s.isTimedRunning {
+        let ids = s.queryingSourceIDs
+        if let first = ids.first {
+            parts.append(ids.count == 1 ? "querying \(first)" : "querying \(first) +\(ids.count - 1) more")
+        }
+    }
+    if let el = formatElapsedMs(s.elapsed_ms) { parts.append(el) }
+    return parts.joined(separator: " · ")
+}
+
+// MARK: - Entity review between rounds (OSINTsaas EntityReviewPanel)
+
+/// Shown under a run that opted into review while the engine waits
+/// (snapshot.awaiting_user_action + snapshot.review). Untick entities, then
+/// continue with the rest, finish with what was gathered, or cancel the run.
+/// Nothing can be added: the engine dispatches only what the round proposed.
+struct EntityReviewSection: View {
+    let requestId: String
+    let review: ReviewRequest
+    let api: API
+    @Environment(\.theme) private var theme
+    @State private var off: Set<String> = []
+    @State private var busy: String?
+    @State private var error: String?
+
+    private var entities: [ReviewEntity] { review.entities ?? [] }
+    private var kept: [ReviewEntity] { entities.filter { !off.contains($0.id) } }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Text("Review before round \(review.round ?? 0)")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(theme.accent)
+            Text("The round proposed \(entities.count) entit\(entities.count == 1 ? "y" : "ies"). Untick the ones not worth a query.")
+                .font(.caption2)
+                .foregroundStyle(theme.textMuted)
+            ForEach(entities) { e in
+                Button {
+                    if off.contains(e.id) { off.remove(e.id) } else { off.insert(e.id) }
+                } label: {
+                    HStack(spacing: Space.sm) {
+                        Image(systemName: off.contains(e.id) ? "circle" : "checkmark.circle.fill")
+                            .foregroundStyle(off.contains(e.id) ? theme.textMuted : theme.success)
+                        Pill(text: e.type, tone: .neutral)
+                        Text(e.value)
+                            .font(.caption)
+                            .lineLimit(1)
+                            .strikethrough(off.contains(e.id))
+                            .foregroundStyle(off.contains(e.id) ? theme.textMuted : theme.text)
+                        Spacer(minLength: 0)
+                        if let n = e.services?.count, n > 0 {
+                            Text("\(n) svc").font(.caption2).foregroundStyle(theme.textMuted)
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+            }
+            if let error {
+                Text(error).font(.caption2).foregroundStyle(theme.danger)
+            }
+            HStack(spacing: Space.sm) {
+                Button("Cancel run") { send("cancel") }
+                    .foregroundStyle(theme.danger)
+                Button("Finish now") { send("finish") }
+                Spacer(minLength: 0)
+                Button("Continue with \(kept.count)") { send("continue") }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(kept.isEmpty)
+            }
+            .font(.caption.weight(.semibold))
+            .disabled(busy != nil)
+        }
+        .padding(Space.sm)
+        .background(RoundedRectangle(cornerRadius: Radius.md).fill(theme.surfaceElevated))
+    }
+
+    private func send(_ action: String) {
+        busy = action
+        error = nil
+        let keep: [ReviewEntity]? = (action == "continue" && kept.count < entities.count) ? kept : nil
+        Task {
+            do {
+                _ = try await api.searchReview(requestId, action: action, keep: keep)
+            } catch {
+                self.error = "Review failed: \(error.localizedDescription)"
+            }
+            busy = nil
+        }
+    }
+}

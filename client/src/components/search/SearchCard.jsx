@@ -10,6 +10,7 @@ import PipelineView, { searchedValues } from './PipelineView.jsx';
 import RunActions from './RunActions.jsx';
 import { LinkHoverProvider } from './LinkHover.jsx';
 import { StatsPills, ServiceStrip, ResultsPanel, SynthesisSkeleton } from './RunPanels.jsx';
+import EntityReviewPanel from './EntityReviewPanel.jsx';
 import { runEntities } from './links.js';
 import { RunLoader } from '../ui/LiveStatus.jsx';
 import { Button, cx } from '../ui/kit.jsx';
@@ -25,7 +26,7 @@ const PHASE_ICON = {
   queued: LuClock, image_analyzing: LuImage, gpt_analyzing: LuFlaskConical, services_assigned: LuCpu,
   services_launching: LuRocket, agents_working: LuCog, preliminary_results: LuFileSearch,
   awaiting_review: LuMessageSquareMore, followup_analyzing: LuFlaskConical, aggregating: LuChartColumn,
-  completed: LuCircleCheck, error: LuCircleX,
+  completed: LuCircleCheck, error: LuCircleX, cancelled: LuCircleX,
 };
 const PHASE_DESC = {
   queued: 'Waiting for a pipeline slot.',
@@ -40,12 +41,14 @@ const PHASE_DESC = {
   aggregating: 'Combining every answer into the synthesis.',
   completed: 'Finished. Everything below is what the services actually returned.',
   error: 'The run stopped with an error.',
+  cancelled: 'Cancelled by its owner at an entity review. Everything below is what was gathered before that.',
 };
 const PHASE_BORDER = {
   queued: 'border-l-osint-muted', image_analyzing: 'border-l-neon-purple', gpt_analyzing: 'border-l-accent',
   services_assigned: 'border-l-osint-border-bright', services_launching: 'border-l-neon-cyan', agents_working: 'border-l-neon-cyan',
   preliminary_results: 'border-l-neon-green', awaiting_review: 'border-l-accent', followup_analyzing: 'border-l-neon-purple',
   aggregating: 'border-l-accent', completed: 'border-l-neon-green', error: 'border-l-neon-red',
+  cancelled: 'border-l-osint-muted',
 };
 
 // Expanded/folded per run, kept for the life of the tab so a card that moves
@@ -133,7 +136,7 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
   const working = !finished && !streamError;
   const pct = Math.max(0, Math.min(100, s.progress_percent || 0));
   const runObj = run || { request_id: requestId, snapshot: s, status: finished ? (isError ? 'error' : 'completed') : 'running' };
-  const phaseKey = finished && !isError ? 'completed' : s.phase;
+  const phaseKey = finished && !isError && s.phase !== 'cancelled' ? 'completed' : s.phase;
   const PhaseIcon = PHASE_ICON[phaseKey] || LuCog;
   const started = fmtTime(s.created_at);
   const ended = finished ? fmtTime(s.updated_at) : null;
@@ -234,6 +237,8 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
             ))}
           </div>
         )}
+
+        {s.awaiting_user_action && s.review && <EntityReviewPanel requestId={requestId} snap={s} />}
 
         {!expanded && (
           <motion.div key="folded" className="space-y-3" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
