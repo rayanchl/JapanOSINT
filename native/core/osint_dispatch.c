@@ -16,6 +16,7 @@
 #include "qembed.h"
 #include "keysapi.h"        /* a workspace's own key for its pivots */
 #include "source_family.h"
+#include "progress.h"         /* progress_source_begin/_end (no-op outside a search) */
 #include "../lib/hpengine.h" /* hp_source_get, hp_run_key_set */
 #include <openssl/crypto.h>  /* OPENSSL_cleanse */
 #include <time.h>
@@ -1255,7 +1256,9 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   /* Generation calls the collector makes while it runs (this thread): any
    * at all makes its answer model_inferred (osint_provenance_json). */
   long llm_before = llm_generation_count();
+  progress_source_begin(def->id);     /* the search run view: "querying <id>" */
   int rc = def->run(&ctx, run_sink);
+  progress_source_end(def->id);
   out->llm_calls = (int)(llm_generation_count() - llm_before);
   if (tkey) hp_run_key_set(NULL, NULL);
   if (lazy) jo_env_resolver_set(NULL, NULL);
