@@ -106,6 +106,12 @@ typedef struct {
   unsigned long long hash;         /* vecindex_hash(text)                  */
   unsigned entity_types;           /* SC_ET_* mask; 0 = unlabelled          */
   char *entity_provenance;         /* NULL when entity_types is 0          */
+  /* Every name an hpengine row binds an entity token to, normalised as
+   * ET_PARAMS compares them ("cveid,package"), whether or not ET_PARAMS
+   * knows it; NULL when none. The router reads it against its own finer
+   * table (core/route_types.c RT_PARAMS): a name with no type among the
+   * card's ten (package, tax_id, cve, username…) still labels a pivot there. */
+  char *bound_params;
 } source_card;
 
 /* Every registered source's card, in registry order. Built once per process

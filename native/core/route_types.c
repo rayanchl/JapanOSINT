@@ -677,6 +677,41 @@ static const struct { const char *name; unsigned bits; } RT_PARAMS[] = {
   { "oib", RT_TAX_ID }, { "ico", RT_TAX_ID }, { "ruc", RT_TAX_ID },
   { "rut", RT_TAX_ID }, { "inn", RT_TAX_ID }, { "abn", RT_TAX_ID },
   { "taxid", RT_TAX_ID }, { "tin", RT_TAX_ID }, { "ein", RT_TAX_ID },
+  /* 2026-12-12: read off the names the router-unlabelled rows bind, each
+   * kept only where the name alone says what the value is (as above). A
+   * party, payee, beneficiary or sanctioned/excluded name is a person OR a
+   * company: both, never a guess between them. */
+  { "contributorname", RT_PERSON }, { "candidatename", RT_PERSON },
+  { "lobbyistname", RT_PERSON }, { "namelast", RT_PERSON },
+  { "namelasticontains", RT_PERSON }, { "personnamelasticontains", RT_PERSON },
+  { "politicianlabelcn", RT_PERSON },
+  { "companynameincludes", RT_COMPANY }, { "legalbusinessname", RT_COMPANY },
+  { "contributoremployer", RT_COMPANY }, { "denominationunitelegale", RT_COMPANY },
+  { "clientname", RT_COMPANY },
+  { "registrantname", RT_PERSON | RT_COMPANY }, { "payeename", RT_PERSON | RT_COMPANY },
+  { "exclusionname", RT_PERSON | RT_COMPANY }, { "nomesancionado", RT_PERSON | RT_COMPANY },
+  { "beneficiario", RT_PERSON | RT_COMPANY }, { "partyname", RT_PERSON | RT_COMPANY },
+  { "party", RT_PERSON | RT_COMPANY }, { "parties", RT_PERSON | RT_COMPANY },
+  { "pdefendant", RT_PERSON | RT_COMPANY },
+  { "gstin", RT_TAX_ID }, { "nroruc", RT_TAX_ID }, { "prif", RT_TAX_ID },
+  { "cnpjcontratada", RT_TAX_ID }, { "payeredrpou", RT_TAX_ID }, { "edrpou", RT_TAX_ID },
+  { "slegalpersonidnumber", RT_TAX_ID }, { "supplierbiin", RT_TAX_ID },
+  { "cveid", RT_CVE }, { "cve", RT_CVE },
+  { "flightiata", RT_FLIGHT }, { "username", RT_USERNAME },
+  { "originasn", RT_ASN }, { "idlist", RT_DOCUMENT },
+  /* not the bare `date`: PL_VAT_BY_REGON binds its REGON both to the path
+   * and to `date=` (regon/{qd}?date={q}), a row defect, not a date pivot */
+  { "datestart", RT_DATE }, { "dateend", RT_DATE },
+  { "registrationdatestart", RT_DATE }, { "registrationdateend", RT_DATE },
+  { "startperiod", RT_DATE },
+  { "postnr", RT_ADDRESS }, { "postcodenumeriek", RT_ADDRESS },
+  { "propertyaddresspostcode", RT_ADDRESS },
+  /* the source's OWN record id: never offered by type, refused for a shape */
+  { "station", RT_IDENTIFIER }, { "sta", RT_IDENTIFIER }, { "corpcode", RT_IDENTIFIER },
+  { "companyid", RT_IDENTIFIER }, { "licenceid", RT_IDENTIFIER },
+  { "geonameid", RT_IDENTIFIER }, { "logindex", RT_IDENTIFIER },
+  { "disposerid", RT_IDENTIFIER }, { "canonicalid", RT_IDENTIFIER },
+  { "referentiecoderdw", RT_IDENTIFIER }, { "volgnummer", RT_IDENTIFIER },
 };
 
 typedef struct {
@@ -756,23 +791,35 @@ static void build_labels(void) {
       unsigned wb = want_bits((int)h->want);
       lab[i].types |= wb;
       lab[i].primary |= wb;
-      /* "want:asn,param:autnum,token:qh" — core/source_card.c's own record
-       * of what the row declared. */
-      const char *p = c[i].entity_provenance;
+      /* Every name the row binds an entity token to (core/source_card.c
+       * bound_params). Read from there and not from the card's provenance,
+       * which records only the names the card's own coarser table knows:
+       * until 2026-12-12 that left RT_PARAMS' package, vin, cuit, isin, …
+       * entries unreachable. */
+      const char *p = c[i].bound_params;
       while (p && *p) {
         const char *e = strchr(p, ',');
         size_t il = e ? (size_t)(e - p) : strlen(p);
-        if (il > 6 && !strncmp(p, "param:", 6)) {
-          char key[48];
-          snprintf(key, sizeof key, "%.*s", (int)(il - 6), p + 6);
-          /* `address=` on an ETH/BTC row is a wallet, not a street */
-          if (!strcmp(key, "address") && (wb & RT_CRYPTO)) key[0] = 0;
-          for (size_t k = 0; key[0] && k < sizeof RT_PARAMS / sizeof *RT_PARAMS; k++)
-            if (!strcmp(RT_PARAMS[k].name, key)) { lab[i].types |= RT_PARAMS[k].bits; break; }
-        } else if (il == 8 && !strncmp(p, "token:qh", 8)) lab[i].types |= RT_DOMAIN;
-        else if (il == 8 && !strncmp(p, "token:qu", 8)) lab[i].types |= RT_EMAIL;
+        char key[48];
+        snprintf(key, sizeof key, "%.*s", (int)il, p);
+        /* `address=` on an ETH/BTC row is a wallet, not a street */
+        if (!strcmp(key, "address") && (wb & RT_CRYPTO)) key[0] = 0;
+        for (size_t k = 0; key[0] && k < sizeof RT_PARAMS / sizeof *RT_PARAMS; k++)
+          if (!strcmp(RT_PARAMS[k].name, key)) { lab[i].types |= RT_PARAMS[k].bits; break; }
         p = e ? e + 1 : NULL;
       }
+      /* "token:qh" / "token:qu" — the card's record of the token's shape. */
+      const char *pv = c[i].entity_provenance;
+      if (pv && strstr(pv, "token:qh")) lab[i].types |= RT_DOMAIN;
+      if (pv && strstr(pv, "token:qu")) lab[i].types |= RT_EMAIL;
+      /* The card's TEXT: the row binds its token to a search word (`q`,
+       * `query`, `keyword`, …; core/source_card.c ET_PARAMS) — it searches
+       * for whatever it is given. That is this table's `*`, written by hand
+       * on the same kind of row in route_labels.def: never refused by type,
+       * offered for no type. Only for a row with no type otherwise: a DNS
+       * lookup gated on a domain that also binds `name=` is a domain pivot,
+       * not a free-text one. */
+      if ((c[i].entity_types & SC_ET_TEXT) && !lab[i].types) lab[i].any = 1;
     }
     if (lab[i].types || lab[i].any) g_labelled++;
   }

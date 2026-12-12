@@ -641,7 +641,23 @@ static void bound_name_wrapped(const char *s, size_t p, size_t q, char *key,
 /* `wallet`: the row's gate is a blockchain-address shape, so a parameter
  * named `address` is the wallet and not a place (2026-12-06: seven ETH/BTC
  * rows were labelled `place`, pivot sweep finding B). */
-static unsigned scan_template_x(const char *s, char *prov, size_t cap, int wallet) {
+/* Append `key` to the comma list `b` once (bound names, for the router). */
+static void bound_add(char *b, size_t cap, const char *key) {
+  if (!b || !cap || !key[0]) return;
+  size_t kl = strlen(key);
+  for (const char *p = b; *p; ) {
+    const char *e = strchr(p, ',');
+    size_t l = e ? (size_t)(e - p) : strlen(p);
+    if (l == kl && !strncmp(p, key, kl)) return;
+    p = e ? e + 1 : p + l;
+  }
+  size_t n = strlen(b);
+  if (n + kl + 2 > cap) return;
+  snprintf(b + n, cap - n, "%s%s", n ? "," : "", key);
+}
+
+static unsigned scan_template_x(const char *s, char *prov, size_t cap, int wallet,
+                                char *bound, size_t bcap) {
   unsigned m = 0;
   if (!s) return 0;
   for (size_t i = 0; s[i]; i++) {
@@ -658,6 +674,7 @@ static unsigned scan_template_x(const char *s, char *prov, size_t cap, int walle
       if (pass == 0) bound_name(s, i, key, sizeof key);
       else bound_name_wrapped(s, i, j + 1, key, sizeof key);
       if (wallet && !strcmp(key, "address")) key[0] = 0;
+      bound_add(bound, bcap, key);
       size_t t = 0;
       for (; key[0] && t < sizeof ET_PARAMS / sizeof *ET_PARAMS; t++)
         if (!strcmp(ET_PARAMS[t].name, key)) {
@@ -673,11 +690,13 @@ static unsigned scan_template_x(const char *s, char *prov, size_t cap, int walle
 }
 
 static inline unsigned scan_template(const char *s, char *prov, size_t cap) {
-  return scan_template_x(s, prov, cap, 0);
+  return scan_template_x(s, prov, cap, 0, NULL, 0);
 }
 
-static unsigned derive_entity_types(const source_def *d, char *prov, size_t cap) {
+static unsigned derive_entity_types(const source_def *d, char *prov, size_t cap,
+                                    char *bound, size_t bcap) {
   prov[0] = 0;
+  if (bound && bcap) bound[0] = 0;
   const hp_source *h = hp_spec_get(d->id);
   if (!h) return 0;                       /* hand-written: nothing declared */
   unsigned m = 0;
@@ -690,8 +709,8 @@ static unsigned derive_entity_types(const source_def *d, char *prov, size_t cap)
     default: break;          /* NUMERIC/HASH/ETH/BTC/ANY name no listed type */
   }
   int wallet = h->want == HP_ETH || h->want == HP_BTC;
-  m |= scan_template_x(h->url, prov, cap, wallet);
-  m |= scan_template_x(h->post_body, prov, cap, wallet);
+  m |= scan_template_x(h->url, prov, cap, wallet, bound, bcap);
+  m |= scan_template_x(h->post_body, prov, cap, wallet, bound, bcap);
   return m;
 }
 
@@ -784,8 +803,10 @@ static void build_cards(void) {
     cards[i].text = t;
     cards[i].hash = vecindex_hash(t);
     if (cards[i].kind == SC_KIND_PIVOT) {
-      char prov[512];
-      cards[i].entity_types = derive_entity_types(d, prov, sizeof prov);
+      char prov[512], bound[256];
+      cards[i].entity_types = derive_entity_types(d, prov, sizeof prov,
+                                                  bound, sizeof bound);
+      if (bound[0]) cards[i].bound_params = strdup(bound);
       /* What the source DECLARES (source_def.accepts) adds to what its row
        * says. A name this file does not define is reported and ignored —
        * never mapped to a guess. */
