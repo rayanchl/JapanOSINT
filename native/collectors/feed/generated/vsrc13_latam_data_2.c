@@ -174,7 +174,15 @@ VJSON_IDKEYS(lat_co_medicamentos, "lat-co-medicamentos", "Datos Abiertos Colombi
   "",
   "es", "[\"col\",\"health\",\"data\"]", 86400,
   "INVIMA's register of medicines with a currently valid unique medicine code (CUM).",
-  "expediente+expedientecum+consecutivocum+principioactivo+nombrerol");
+  /* Collision queue 2026-12-07, read WHOLE (156,281 rows in four
+     $offset reads, 156,281 distinct whole records): the five-part key above
+     was 143,197 — 13,084 short; + viaadministracion 152,419; + tiporol
+     154,236; + atc 156,007, every row carrying all eight fields. Adding
+     `cantidad` reaches 156,281, and is NOT taken: it is a quantity, and a key
+     that only reaches with an amount is the one this tree declines. The 274
+     groups left differ in cantidad and are kept apart inside a page by the
+     content-hash guard. */
+  "expediente+expedientecum+consecutivocum+principioactivo+nombrerol+viaadministracion+tiporol+atc");
 
 VJSON(lat_co_pdet, "lat-co-pdet", "Datos Abiertos Colombia - PDET priority municipalities", "コロンビア：データ - Datos Abiertos Colombia - PDET priority municipalities",
   "latam_data", "conflict",
@@ -188,14 +196,22 @@ VJSON(lat_co_pdet, "lat-co-pdet", "Datos Abiertos Colombia - PDET priority munic
    1,230 of 1,500 over the pages read, in a body holding no byte-identical
    records. The in-page guard hid most of that, and every pair split across
    two pages collapsed: different records lost, with rc=0.
-   Evidence for this key: every sampled row created 2026-04-10. */
+   Evidence for this key: every sampled row created 2026-04-10.
+   RE-KEYED 2026-12-07 to `$record`: every one of the 42,678 rows now reads
+   :created_at 2026-11-24, so the dataset was replaced wholesale after that
+   reading and every :id was minted again — keyed on :id, one replace stores
+   the whole register twice. Read whole the same day: 42,673 distinct whole
+   records, and the best key short of all seven fields is 42,671
+   (name+start+end+post+entity+CV link); the document number is 34,359
+   distinct (one person, several posts). No identity is published, so the
+   record itself is the key. */
 VJSON_IDKEYS(lat_co_pep, "lat-co-pep", "Datos Abiertos Colombia - Politically exposed persons (PEP) register", "コロンビア：治安 - Datos Abiertos Colombia - Politically exposed persons (PEP) register",
   "latam_data", "security",
   "https://www.datos.gov.co/resource/3qxn-uc22.json?$select=*,:id&$limit=500&$order=:id",
   "",
   "es", "[\"col\",\"security\",\"data\"]", 86400,
   "Colombian officials classified as politically exposed persons, with post and entity.",
-  ":id");
+  "$record");
 
 VJSON(lat_co_precio_max_medic, "lat-co-precio-max-medic", "Datos Abiertos Colombia - Regulated maximum medicine prices", "コロンビア：保健 - Datos Abiertos Colombia - Regulated maximum medicine prices",
   "latam_data", "health",

@@ -42,6 +42,19 @@ WHAT IT DOES.
   summary  the outcome classes, the sanitizer findings by first in-tree
            frame, and the lists a reader wants.
 
+  template (2026-12-11) asks whether a pivot answers a PAGE TEMPLATE: `run
+           --impossible` calls each selected pivot twice, with two different
+           values that cannot exist (the --check-filter impossible value of
+           probe_hp_batch.py and a second one, in the sample's own shape);
+           `template` compares the two answers' SHAPE — the dispatcher's
+           `shape=` line, every record's text with the entity blanked and links
+           dropped (core/result_judge.c rj_record_shape). Records for both and
+           the same shape: TEMPLATE, the answer this source gives for ANY
+           entity. `--write` puts those in native/data/answer-templates.tsv,
+           which the dispatcher reads (core/answer_template.h) to judge exactly
+           that answer not_obtained. Then `rejudge` the recorded sweeps to see
+           what it changes.
+
 SAMPLE ENTITIES are public infrastructure, documentation values, reserved
 test numbers and one globally public figure — never a private individual. See
 TYPE_SAMPLE. The email is example.com's and the phone is from the range
@@ -442,6 +455,8 @@ _ERR = re.compile(r"^error=(\S+)$", re.M)
 # the answering host's last status, from the --dispatch provenance line; the
 # rejudge needs it to replay the refused-vs-empty rule (osint_rejudge)
 _STATUS = re.compile(r'^outcome=\S+ provenance=.*?"http_status":(-?\d+)', re.M)
+# the answer's shape (2026-12-11): `shape=<records>:<16 hex | ->`, the last line
+_SHAPE = re.compile(r"^shape=(\d+):([0-9a-f]{16}|-)$", re.M)
 SAMPLE_ROWS = 32          # relevance.h RELEV_SAMPLE_MAX: all the lexical step reads
 FIELD_MAX = 6000
 ANSWER_HEAD = 2000
@@ -512,6 +527,8 @@ def run_one(a, tmpl, item, slot):
         argv = ["/bin/sh", "-c", 'ulimit -f %d; exec "$0" "$@"' % a.file_limit_blocks] + argv
     rec = {k: item[k] for k in ("id", "type", "entity", "basis", "host", "want",
                                 "collector", "engine", "provenance")}
+    if item.get("asked_for"):
+        rec["asked_for"] = item["asked_for"]
     rec["key_env"] = item["key_env"] if item["key_env"] != "-" else None
     rec["key_set"] = bool(rec["key_env"] and os.environ.get(rec["key_env"]))
     rec["gate_conflict"] = item["gate_conflict"]
@@ -545,6 +562,11 @@ def run_one(a, tmpl, item, slot):
         st = _STATUS.search(out)
         if st:
             rec["dispatch"]["http_status"] = int(st.group(1))
+        sh = _SHAPE.search(out)
+        if sh:
+            rec["dispatch"]["shape"] = sh.group(2) if sh.group(2) != "-" else None
+            # the template table keys on the records the shape was taken over
+            rec["dispatch"]["shape_records"] = int(sh.group(1))
         body = out[m.end():].lstrip("\n")
         rec["answer_head"] = body[:ANSWER_HEAD]
         rec["answer_bytes"] = len(body)
@@ -751,6 +773,138 @@ class HostQueue:
             self.cv.notify_all()
 
 
+# ── impossible entities (template probe) ──────────────────────────────────
+# The first value of each pair is probe_hp_batch.py's --check-filter one where
+# it has one (IMPOSSIBLE, one copy); the second differs in every character
+# class a template could echo, so two template answers differ ONLY by the
+# entity — which the shape blanks.
+sys.path.insert(0, TOOLS)
+try:
+    from probe_hp_batch import IMPOSSIBLE as _PHB_IMPOSSIBLE   # noqa: E402
+except Exception:                                            # pragma: no cover
+    _PHB_IMPOSSIBLE = {"q": "zzqx9nonexistent7q", "qd": "99999999999999999",
+                       "qn": "Zzqx9NonexistentEntity7Q"}
+_IMP_WORD2 = "qzx7vkw2pmj9tfr4lhyd"
+
+
+def impossible_pair(sample):
+    """Two values that cannot exist, in the SHAPE of `sample` (so a shape gate
+    that admits the sample admits them): an email stays an email, an IP an
+    IP, a number a number of the same length, a name two words."""
+    e = (sample or "").strip()
+    w1 = _PHB_IMPOSSIBLE["q"]
+    if re.fullmatch(r"[^@\s]+@[^@\s]+\.[a-z]{2,}", e, re.I):
+        return (w1 + "@example.com", _IMP_WORD2 + "@example.com")
+    if re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", e):
+        return ("192.0.2.77", "198.51.100.211")            # RFC 5737 documentation
+    if re.fullmatch(r"AS\d+", e, re.I):
+        return ("AS4294967001", "AS4294967002")            # RFC 6996 private use
+    if re.fullmatch(r"-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?", e):
+        return ("-48.8767,-123.3933", "-60.5,-140.25")      # open ocean
+    if re.fullmatch(r"\+\d{7,15}", e):
+        return ("+14155550199", "+14155550177")            # 555-01xx: fiction
+    if re.fullmatch(r"\d+", e):
+        n = len(e)
+        return ("9" * n, ("8" * (n - 1) + "1") if n > 1 else "8")
+    if re.fullmatch(r"10\.\d{4,9}/\S+", e):
+        return ("10.99999/" + w1, "10.99999/" + _IMP_WORD2)
+    if re.fullmatch(r"[0-9a-f]{6}", e, re.I):
+        return ("f99991", "f99992")                         # >= 4 digits, as the gate wants
+    if re.fullmatch(r"[0-9a-f]{32,64}", e, re.I):
+        return ("f" * (len(e) - 1) + "1", "e" * (len(e) - 1) + "2")
+    if re.fullmatch(r"(?=.*\.)[a-z0-9.-]+\.[a-z]{2,}", e, re.I) and " " not in e:
+        return (w1 + ".com", _IMP_WORD2 + ".com")
+    if " " in e:
+        return ("Zzqx Nonexistentperson", "Qzxv Kwpmjtfrlhyd")
+    return (w1, _IMP_WORD2)
+
+
+def impossible_plan(plan, only_data_in=None):
+    """Each (pivot, type) item as two calls, type `impossible1:<type>` and
+    `impossible2:<type>`. With `only_data_in`, only the (id, type) lines that
+    recorded sweep judged DATA — a template is a false finding, and a pivot
+    that answered nothing cannot have been one."""
+    keep = None
+    if only_data_in:
+        keep = set()
+        for path in only_data_in:
+            for r in reclass(load(path)):
+                if r.get("verdict") == "DATA":
+                    keep.add((r["id"], r["type"]))
+    out = []
+    for p in plan:
+        if keep is not None and (p["id"], p["type"]) not in keep:
+            continue
+        for k, v in enumerate(impossible_pair(p["entity"]), 1):
+            out.append(dict(p, type="impossible%d:%s" % (k, p["type"]), entity=v,
+                            basis="impossible", asked_for=p["entity"]))
+    return out
+
+
+# A template answer is shown by records for BOTH impossible values and the
+# same shape. Anything else is not one, and says why.
+def template_verdict(a, b):
+    """(verdict, why) for the two impossible-value lines of one pivot."""
+    for r in (a, b):
+        if r is None:
+            return "UNMEASURED", "one of the two calls is missing"
+        if r.get("verdict") in ("SANITIZER", "CRASH", "TIMEOUT", "NO_ANSWER"):
+            return "UNMEASURED", "%s answered %s" % (r["entity"], r["verdict"])
+    da, db = a["dispatch"], b["dispatch"]
+    na, nb = da.get("emitted", 0), db.get("emitted", 0)
+    if na == 0 or nb == 0:
+        return "HONOURED", "an impossible value -> %s / %s records" % (na, nb)
+    sa, sb = da.get("shape"), db.get("shape")
+    if not sa or not sb:
+        return "UNMEASURED", "a shape could not be taken (an unreadable record)"
+    if sa == sb and da.get("shape_records") == db.get("shape_records"):
+        return "TEMPLATE", ("%s and %s -> the same %d record(s), shape %s"
+                            % (a["entity"], b["entity"], na, sa))
+    return "ANSWERS_DIFFER", ("impossible values -> %d / %d records, shapes differ"
+                              % (na, nb))
+
+
+def cmd_template(a):
+    recs = load(a.sweep)
+    pairs = collections.defaultdict(dict)
+    for r in recs:
+        m = re.match(r"impossible([12]):(.*)$", r.get("type", ""))
+        if m:
+            pairs[(r["id"], m.group(2))][m.group(1)] = r
+    rows, counts = [], collections.Counter()
+    for (sid, typ), pr in sorted(pairs.items()):
+        v, why = template_verdict(pr.get("1"), pr.get("2"))
+        counts[v] += 1
+        a1 = pr.get("1") or {}
+        rows.append((sid, typ, v, why, a1.get("asked_for", ""),
+                     ((a1.get("dispatch") or {}).get("shape_records") or 0),
+                     ((a1.get("dispatch") or {}).get("shape") or "")))
+        print("%s\t%s\t%s\t%s" % (sid, typ, v, why))
+    sys.stderr.write("template probe: %d pivot(s): %s\n" % (len(rows), dict(counts)))
+    if a.write:
+        have = {}
+        if os.path.exists(a.write):
+            for ln in open(a.write, encoding="utf-8"):
+                if ln.startswith("#") or ln.startswith("source_id\t") or not ln.strip():
+                    continue
+                f = ln.rstrip("\n").split("\t")
+                have[(f[0], f[1], f[2])] = ln.rstrip("\n")
+        for sid, typ, v, why, asked, n, sh in rows:
+            if v == "TEMPLATE":
+                have[(sid, str(n), sh)] = "\t".join(
+                    [sid, str(n), sh, a.measured, "%s (type %s; real sample %s)" % (why, typ, asked)])
+        with open(a.write, "w", encoding="utf-8") as fh:
+            fh.write("# The answer a source gives for ANY entity, measured by asking two\n"
+                     "# impossible entities (tools/audit-harness/pivot_sweep.py template).\n"
+                     "# core/answer_template.h: a dispatch with exactly this (source,\n"
+                     "# records, shape) is judged not_obtained, why `template`.\n"
+                     "source_id\trecords\tshape\tmeasured\tevidence\n")
+            for k in sorted(have):
+                fh.write(have[k] + "\n")
+        sys.stderr.write("wrote %d template(s) to %s\n" % (len(have), a.write))
+    return 0
+
+
 def done_keys(path):
     keys = set()
     if os.path.exists(path):
@@ -777,6 +931,8 @@ def cmd_run(a):
         if missing:
             raise SystemExit("not an entity pivot (per --list-pivots): %s"
                              % ", ".join(sorted(missing)))
+    if a.impossible:
+        plan = impossible_plan(plan, a.only_data_in)
     if a.probe_shapes:
         # second pass: the unlabelled pivots the recorded sweep never got to
         # ask, offered each shape in turn under type "shape:<name>"
@@ -898,7 +1054,7 @@ def replay_record(rec, key):
         for rt, n in rec["stored"].get("by_type", {}).items():
             if n > shown[rt]:
                 items.append({"record_type": rt, "n": n - shown[rt]})
-    out = {"key": key, "entity": rec["entity"], "rc": dp["rc"],
+    out = {"key": key, "id": rec.get("id"), "entity": rec["entity"], "rc": dp["rc"],
            "hosts": dp["hosts"], "hosts_ok": dp["hosts_ok"], "items": items}
     if dp.get("http_status") is not None:
         out["http_status"] = dp["http_status"]
@@ -1250,6 +1406,33 @@ SUMMARY: AddressSanitizer: heap-use-after-free
     check("then the host's next", i3["id"], "b")
     check("after its gap", time.monotonic() - t0 >= 0.045, True)
 
+    # 3. the template probe (2026-12-11)
+    for smp in ("test@example.com", "8.8.8.8", "AS15169", "35.6812,139.7671",
+                "+14155550132", "9074729", "10.1038/nature12373", "3c6444",
+                "github.com", "Linus Torvalds", "Toyota"):
+        i1, i2 = impossible_pair(smp)
+        check("impossible pair for %s differs" % smp, i1 != i2, True)
+        for w in WANT_SAMPLE:
+            if want_ok(w, smp):
+                check("impossible %s keeps %s's gate %s" % (i1, smp, w), want_ok(w, i1), True)
+    check("an email stays an email", impossible_pair("test@example.com")[1],
+          "qzx7vkw2pmj9tfr4lhyd@example.com")
+    def tl(ent, n, sh, verdict="DATA"):
+        return {"entity": ent, "verdict": verdict,
+                "dispatch": {"emitted": n, "shape": sh, "shape_records": n}}
+    check("same shape, records -> TEMPLATE",
+          template_verdict(tl("a", 2, "00ff"), tl("b", 2, "00ff"))[0], "TEMPLATE")
+    check("no records -> HONOURED",
+          template_verdict(tl("a", 0, None, "NO_DATA"), tl("b", 2, "00ff"))[0], "HONOURED")
+    check("different shapes -> ANSWERS_DIFFER",
+          template_verdict(tl("a", 2, "00ff"), tl("b", 2, "00fe"))[0], "ANSWERS_DIFFER")
+    check("a crash -> UNMEASURED",
+          template_verdict(tl("a", 2, "00ff", "CRASH"), tl("b", 2, "00ff"))[0], "UNMEASURED")
+    check("an unreadable shape -> UNMEASURED",
+          template_verdict(tl("a", 2, None), tl("b", 2, None))[0], "UNMEASURED")
+    check("the shape line is parsed",
+          _SHAPE.search("x\nshape=2:00000000000000ff\n").group(2), "00000000000000ff")
+
     if bad:
         print("pivot_sweep self-test FAILED:")
         for b in bad:
@@ -1292,6 +1475,18 @@ def main():
     p.add_argument("--redo-stale", action="store_true",
                    help="with --resume: call again any (id,type) whose recorded entity "
                         "is not the one today's plan would ask (a changed sample table)")
+    p.add_argument("--impossible", action="store_true",
+                   help="call each selected pivot with two impossible values in its "
+                        "sample's shape (types impossible1:/impossible2:), for `template`")
+    p.add_argument("--only-data-in", nargs="+",
+                   help="with --impossible: only the (id, type) lines these recorded "
+                        "sweeps judged DATA")
+    p = sub.add_parser("template", help="which pivots answer a page template")
+    p.add_argument("sweep", help="a `run --impossible` output")
+    p.add_argument("--write", help="merge the TEMPLATE rows into this table "
+                                   "(native/data/answer-templates.tsv)")
+    p.add_argument("--measured", default=time.strftime("%Y-%m-%d"),
+                   help="the date written beside each row")
     p = sub.add_parser("rejudge", help="replay a recorded sweep offline")
     p.add_argument("sweep")
     p.add_argument("--bin", required=True, help="any current build; it runs no source")
@@ -1304,7 +1499,7 @@ def main():
     p.add_argument("--tsv", help="also write one row per call to this file")
     a = ap.parse_args()
     return {"plan": cmd_plan, "run": cmd_run, "rejudge": cmd_rejudge,
-            "summary": cmd_summary}[a.cmd](a)
+            "summary": cmd_summary, "template": cmd_template}[a.cmd](a)
 
 
 if __name__ == "__main__":

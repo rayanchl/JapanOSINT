@@ -152,8 +152,11 @@ int main(void) {
     m[0].n = strlen(m[0].data); m[1].n = strlen(m[1].data);
     size_t zn; unsigned char *z = mkzip(m, 4, &zn, 0);
     char *csv = NULL; size_t cl = 0; char err[256];
+    /* No ceiling by default since 2026-12-06; an operator who sets one gets
+     * the refusal before any output is built. */
+    setenv("JO_XLSX_MAX_BYTES", "536870912", 1);
     int rc = xlsx_to_csv((char *)z, zn, 0, NULL, &csv, &cl, err, sizeof err);
-    ok(rc != 0 && csv == NULL && strstr(err, "JO_XLSX_MAX_BYTES"), "LIB-01: shared-string reuse (3 GB of output) is refused by the byte ceiling");
+    ok(rc != 0 && csv == NULL && strstr(err, "JO_XLSX_MAX_BYTES"), "LIB-01: shared-string reuse (3 GB of output) is refused by a byte ceiling the operator set");
     setenv("JO_XLSX_MAX_BYTES", "4000000000", 1);
     sw = sprintf(sheet, "<worksheet><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData></worksheet>");
     m[3].n = sw; free(z); z = mkzip(m, 4, &zn, 0);

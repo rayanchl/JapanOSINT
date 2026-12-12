@@ -37,7 +37,13 @@ static int url_log_len(const char *u) {
   size_t n = strcspn(u, "?#");
   return n > 400 ? 400 : (int)n;
 }
-#define LOGURL(u) url_log_len(u), (u) ? (u) : "", ((u) && strpbrk((u), "?#")) ? "?[query not logged]" : ""
+static const char *url_log_str(const char *u) { return u ? u : ""; }
+static const char *url_log_tail(const char *u) {
+  return u && strpbrk(u, "?#") ? "?[query not logged]" : "";
+}
+/* Functions rather than inline ternaries: a caller passing a char ARRAY made
+ * `(u) ? …` an always-true test, which -Waddress reports. */
+#define LOGURL(u) url_log_len(u), url_log_str(u), url_log_tail(u)
 
 /* `status`: the LAST HTTP status this host answered (0 = no exchange
  * completed). Kept for the per-finding provenance block (osint_dispatch.h),
@@ -1133,8 +1139,9 @@ static int do_follow(http_client *c, const char *method, const char *url,
       while (hdrs[nh]) nh++;
       const char **ns = malloc((nh + 1) * sizeof *ns);
       if (!ns) {                                /* fail closed, as the override path */
+        const char *next_url = next;   /* LOGURL null-checks; an array never is */
         fprintf(stderr, "[http] refusing redirect to %.*s%s: cannot build a "
-                        "credential-free header list\n", LOGURL(next));
+                        "credential-free header list\n", LOGURL(next_url));
         http_response_free(out);
         free(stripped);
         return 1;

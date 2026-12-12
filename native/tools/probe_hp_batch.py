@@ -73,16 +73,13 @@ HOST_AGENTS = jo_http.HOST_AGENTS
 import hpjson                      # noqa: E402  (THE engine JSON path model)
 
 
-# verify_feeds caps a body at 8 MB on the reasoning that "a feed that big is not
-# a feed". That was true of the RSS-shaped sources it was written for, but this
-# tree has since grown lib/jsonstream.c precisely so that bulk registers in the
-# tens of megabytes ARE reachable -- the MITRE ATT&CK STIX bundle, the
-# Exploit-DB index and the CIRCL CVE dump are all real, live, record-dense
-# sources that the engine streams without difficulty. Rejecting them here would
-# record a working endpoint as dead, which is the same false-negative class the
-# non-ASCII-URL bug produced. The cap is raised, not removed: a body over this
-# is still refused rather than held in memory.
-MAXBYTES = 64 * 1024 * 1024
+# No body cap (2026-12-02). verify_feeds capped a body at 8 MB, this probe at
+# 64 MB "raised, not removed" — and the engine's own ceiling, which that
+# mirrored, has been gone since 2026-11-30. A probe that refuses a body the
+# engine reads records a working endpoint as dead (`TOO_BIG`), which is the
+# false-negative class the non-ASCII-URL bug produced. The probe now reads what
+# the engine reads.
+MAXBYTES = None
 
 
 def row_headers(r):
@@ -1007,8 +1004,6 @@ def _judge(r, url, shift=0, entity=None):
         return (sid, url, "ERR", "", 0, 0, 0, ("%s: %s" % (type(e).__name__, e))[:60])
 
     nbytes = len(raw)
-    if nbytes > MAXBYTES:
-        return (sid, url, "TOO_BIG", "", 0, status, nbytes, "over probe cap")
     if r["mode"] == "xlsx":
         return verify_xlsx(r, sid, url, raw, status, nbytes)
     if raw[:4] == b"PK\x03\x04":

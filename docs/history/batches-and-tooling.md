@@ -545,6 +545,7 @@ says why.
 | `tools/audit_manifest_drift.py` | how far the shipped C has moved from its manifests, ROW by row: each manifest row rendered with `gen_hp_batch.emit_row()` and compared field by field with the row of the same id in the C (comments stripped; an omitted `mode`/`want` is its zero value). `SAME` / `DESC_ONLY` (prose) / `ANNOTATED` (only `lang`) / `DRIFTED` / `NOT_IN_C` / `UNRENDERED`. Read-only. 2026-12-07: 4,981 DRIFTED in 140 beats before the mirror below; 0 after |
 | `tools/mirror_c_to_manifest.py` | the "mirror a change back into the manifest" step of this section, done for every row at once: rewrites each DRIFTED/ANNOTATED manifest LINE so `emit_row()` renders the C's behaviour (url, mode, want, category, portal, record_type, tags, every known opt, header1..3); prose columns and doc opts untouched; an expression, a `|` or newline in a value, or a field the generator cannot emit is reported, never written. Never touches the C. `--dry-run` first. Re-run `audit_manifest_drift.py` after |
 
+| `tools/ckan/` | the CKAN datastore pipeline that built batches 75-83 (129,992 tables): enumerate every datastore-active resource of the portals the registry reads (`package_search` to the end of each catalogue), probe one `datastore_search` each, generate `hp3b<N>_ckan_*.c`, find duplicates (same title: `ckan_dupcand.py` + `ckan_dupcheck.py`; any title: `ckan_dupcontent.py` over `ckan_fullscan.py`'s head and tail digests), write the verified TSV and the removal evidence, and check paging to the end (`ckan_paging_check.py`). Requests go through `jo_http.py` (the engine's agent, `jo_tls.py`) paced per host; every step works in `$CKAN_WORKDIR` and resumes. `ckan_gen.py` reproduces batch 83's three files byte-for-byte from the probe readings. `tools/ckan/README.md` has the order and the commands |
 
 
 ## Added on main, 2026-11-14 to 2026-11-29
@@ -1144,3 +1145,36 @@ that failed twice and are kept marked down under rule 1b (11 NYC datasets
 answering 503, 5 unreachable from this container's egress). `MAX_SOURCES` went
 131,072 → 524,288 before this batch: 128,048 rows would have left it 3,024
 short of silently dropping registrations.
+
+**Batch 81 closed batch 70's "not done" list** (2026-12-07,
+`native/collectors/OSINT_SOURCES_BATCH_81_REFERENCE_COVERAGE.md`): 40 rows on
+the OSINTsaas reference hosts, every one engine-measured with stored equal to
+emitted. **The API-worded links were 2,037 once the per-host cap of 10 was
+lifted, and they yielded 2 rows**: 737 are documentation of keyed products and
+794 only matched an API word in a URL — on vendor sites an "API" link is a sales
+page, and the body's own `api key` says so. **The 466 forms re-asked with a
+register-suited word and as POSTs yielded 5**: of batch 70's 89 empty forms 75
+are still empty for every word tried, and 48 POST forms carry session-bound
+state; the two that paid were POST forms that redirect to a stateless GET
+(Brønnøysund announcements by organisation number, Poland's court-judgment
+portal and its stateless grid pager). **The WordPress sweep of 2,073 reference
+hosts found 76 REST roots and shipped 33 collections**, after dropping 20
+`posts` collections whose `/feed/` was already registered and 15 on taken-over
+or injected domains. Paging went onto three batch-70 HTML pivots, and one of
+them showed a shape worth knowing: **a mixed-result search page with no link
+matching `href_must` ends an HTML walk silently** (VirtualBox's page 14 held
+only tickets while pages 15–16 held changesets), so narrow the query to the
+record type rather than the anchor.
+
+Batch 81 was generated as 74 (73 was taken by `hp3b73_cameras.c`), renumbered to 75 when main merged its own batch 74 (14,590 Socrata datasets), and renumbered again to 81 when main merged batches 75–80 (CKAN datastore tables) while PR #112 waited: `docs/verified-sources-batch75.tsv` collided. The ninth and tenth renumberings this tree records.
+
+## 2026-12-11: batch 70 re-tested live; the template probe
+
+All 137 batch-70 rows re-run (`docs/batch70-resweep-2026-12-11.{md,tsv}`): 31
+of 32 keyless pivots data (the 32nd is SEC, gated by design), 15 keyed pivots
+not called (no key), 88 of 90 scheduled feeds stored; BLINKX (503, publishing
+paused) and WN (transport failure) marked down. `pivot_sweep.py run
+--impossible` + `template` is the new probe for answers a source gives for any
+entity (see `docs/history/osintsaas-mechanics.md`, 2026-12-11); over batch 70
+it found HACKERTARGET_REVERSE_IP's error line and OPENIBAN_VALIDATE's
+`valid:false`, both now declared with `outcome_when`.

@@ -235,7 +235,11 @@ static const hp_source HP3B19_CYBER[] = {
     .record_type = "vulnerability-record",
     .tags = "\"vulnerability\",\"circl\",\"product\",\"cpe\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://vulnerability.circl.lu/api/search/{q}",
+    /* /api/search/<vendor>/<product> is TWO path segments; {q} encoded the
+     * slash of "apache/log4j" and a bare word is not a route (404 for both,
+     * measured 2026-12-07). {qa}/{qb} split a "vendor/product" entity and do
+     * not fire for one without a separator. */
+    .url = "https://vulnerability.circl.lu/api/search/{qa}/{qb}",
     .title_keys = "id",
     .description = "All vulnerabilities CIRCL holds for one vendor and product pair, "
       "grouped by the source database that supplied them so NVD, "
@@ -1030,7 +1034,13 @@ static const hp_source HP3B19_CYBER[] = {
     .record_type = "advisory-record",
     .tags = "\"supplychain\",\"depsdev\",\"advisory\",\"ghsa\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.deps.dev/v3alpha/advisories/{qU}",
+    /* {q}, not {qU}: a GHSA id's suffix is lower case and the API is
+     * case-sensitive — GHSA-JFH8-C2JP-5V3Q answers 404 "advisory not found",
+     * GHSA-jfh8-c2jp-5v3q answers the record (measured 2026-12-07).
+     * array_path "." because the answer is ONE object whose densest array is
+     * its own `aliases`. */
+    .url = "https://api.deps.dev/v3alpha/advisories/{q}", .array_path = ".",
+    .id_keys = "advisoryKey.id", .title_keys = "title",
     .description = "One advisory as Open Source Insights holds it: the aliases "
       "across GHSA and CVE space, the title, the CVSS vector and score "
       "and the severity. It is the join point between the dependency "
@@ -1071,7 +1081,11 @@ static const hp_source HP3B19_CYBER[] = {
     .record_type = "container-record",
     .tags = "\"supplychain\",\"container\",\"docker\",\"registry\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hub.docker.com/v2/repositories/{ql}/tags?page_size=100",
+    /* {qa}/{qb}, not {ql}: the repository is `namespace/name` and {ql}
+     * percent-encodes the slash — library%2Fnginx answers 400, library/nginx
+     * 1,437 tags (measured 2026-12-07). A bare official image is asked as
+     * `library/<name>`. */
+    .url = "https://hub.docker.com/v2/repositories/{qa}/{qb}/tags?page_size=100",
     .array_path = "results",
     .next_path = "next",
     .description = "Every tag of one Docker Hub repository with the digest, the "

@@ -141,7 +141,7 @@ static void reply_json_bytes(hs_conn *c, int code,
                              const char *body, size_t len) {
   hs_printf(c,
     "HTTP/1.1 %d %s\r\nContent-Type: application/json\r\n"
-    "%sContent-Length: %lu\r\n\r\n",
+    "X-Content-Type-Options: nosniff\r\n%sContent-Length: %lu\r\n\r\n",
     code, reply_reason(code), cors_h(c), (unsigned long) len);
   hs_send(c, body, len);
   c->is_resp = 0;                     /* framing is ours, as on the SSE path */
@@ -430,6 +430,7 @@ static struct { hs_conn *c; char id[SSTREAM_ID_MAX]; uint64_t next; }
 static void search_stream_open(hs_conn *c, const char *id,
                                const char *tenant, const char *key) {
   hs_printf(c, "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n"
+    "X-Content-Type-Options: nosniff\r\n"
     "Cache-Control: no-cache, no-transform\r\nConnection: keep-alive\r\n"
     "X-Accel-Buffering: no\r\n%s\r\n", cors_h(c));
   c->is_resp = 0;
@@ -1391,8 +1392,8 @@ static void xs_pump(hs_conn *c, xstream *x) {
       xs_unlink(x); xs_release(x);
       return;
     }
-    hs_printf(c, "HTTP/1.1 200 OK\r\n%s%sTransfer-Encoding: chunked\r\n\r\n",
-              x->hdr, cors_h(c));
+    hs_printf(c, "HTTP/1.1 200 OK\r\n%s%s%sTransfer-Encoding: chunked\r\n\r\n",
+              x->hdr, hs_nosniff(x->hdr), cors_h(c));
     x->headers_sent = 1;
   }
   for (xs_chunk *ch = list, *nx; ch; ch = nx) {
@@ -1856,6 +1857,7 @@ static void fleet_reply_cached(hs_conn *c, const char *body,
   size_t len = strlen(body);
   hs_printf(c,
     "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n"
+    "X-Content-Type-Options: nosniff\r\n"
     "%sAge: %ld\r\nX-Cache: hit; age=%ldms\r\n"
     "Content-Length: %lu\r\n\r\n",
     cors_h(c), age_ms / 1000, age_ms, (unsigned long) len);
@@ -3030,8 +3032,9 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       if (!img) { reply_json(c, 500, "{\"error\":\"reply_lost\"}"); return; }
       /* Content-Length is added here, not parked: only the loop knows what it
        * is about to send. */
-      hs_printf(c, "HTTP/1.1 %d %s\r\n%s%sContent-Length: %lu\r\n\r\n",
-                status, reply_reason(status), ihdr, cors_h(c), (unsigned long) ilen);
+      hs_printf(c, "HTTP/1.1 %d %s\r\n%s%s%sContent-Length: %lu\r\n\r\n",
+                status, reply_reason(status), ihdr, hs_nosniff(ihdr), cors_h(c),
+                (unsigned long) ilen);
       hs_send(c, img, ilen);
       c->is_resp = 0;
       free(img);

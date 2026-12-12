@@ -19,8 +19,19 @@
  * (remote_key="paste:<id>"), a grep.app code hit
  * (remote_key="codehit:<repo>/<path>"), or an archive.org page
  * (remote_key="archive:<url>"). Body = that finding's JSON; link set when
- * available. No aggregate/note row. If nothing is found, emits nothing and
- * returns 0 (honest empty). */
+ * available. No aggregate/note row.
+ *
+ * EMPTY vs REFUSED (2026-12-11). Each of the three legs says whether its
+ * upstream ANSWERED (a JSON reply, or a declared "nothing" — 204 / a 404 in
+ * the service's own words, feed_status_declared_empty) or not (a refusal, a
+ * bot wall, a transport failure, a 2xx that is not JSON). Nothing found by
+ * upstreams that answered is an honest empty: 0. Every leg refused and
+ * nothing emitted is -1, so the dispatcher judges it not_obtained and files
+ * the fetch-failure disclosure. It used to return 0 then too: measured
+ * 2026-12-11, psbdmp.ws does not resolve (proxy 502), grep.app answers 403
+ * with a Vercel Security Checkpoint page and web.archive.org's CDX does not
+ * connect — "no leaks found" for a search that reached nothing
+ * (tests/unit/test_paste_site_refused.c). */
 #include "lib/jocore.h"
 #include "source.h"
 #include "lib/feedlib.h"
@@ -30,8 +41,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+/* Did the fetch that returned `json` reach an upstream that ANSWERED? A
+ * parsed reply did; so did a declared empty (204, or a 404 in the service's
+ * own no-data wording). Anything else — a refusal, a transport failure, a 2xx
+ * that was not JSON — did not. */
+static int pb_answered(const cJSON *json) {
+  return json != NULL || feed_status_declared_empty(feed_last_json_status());
+}
+
 /* psbdmp.ws/api/v3/search/<q> → JSON array of paste IDs (every one) */
-static cJSON *search_psbdmp(http_client *http, const char *query) {
+static cJSON *search_psbdmp(http_client *http, const char *query, int *answered) {
   cJSON *results = cJSON_CreateArray();
   char *enc = jo_urlencode(query);
   if (!enc) return results;
@@ -39,7 +58,10 @@ static cJSON *search_psbdmp(http_client *http, const char *query) {
   snprintf(url, sizeof url, "https://psbdmp.ws/api/v3/search/%s", enc);
   free(enc);
 
+  feed_last_json_status_reset();
   cJSON *json = feed_get_json(http, url, 30000);
+  /* an object (an error envelope) is not the array this API answers with */
+  if (pb_answered(json) && (!json || cJSON_IsArray(json))) *answered = 1;
   if (json && cJSON_IsArray(json)) {
     int count = cJSON_GetArraySize(json);
     for (int i = 0; i < count; i++) {
@@ -61,7 +83,7 @@ static cJSON *search_psbdmp(http_client *http, const char *query) {
 /* grep.app/api/search → hits.hits[]._source {repo,path}, every page.
  * Reading page 1 and then keeping only its first 10 hits meant a query that
  * matched 400 repositories reported 10 (docs/SOURCE_EXHAUSTIVENESS.md). */
-static cJSON *search_grep_app(http_client *http, const char *query) {
+static cJSON *search_grep_app(http_client *http, const char *query, int *answered) {
   cJSON *results = cJSON_CreateArray();
   char *enc = jo_urlencode(query);
   if (!enc) return results;
@@ -71,7 +93,11 @@ static cJSON *search_grep_app(http_client *http, const char *query) {
   snprintf(url, sizeof url, "https://grep.app/api/search?q=%s&page=%d", enc, page);
 
   int page_hits = 0;
+  feed_last_json_status_reset();
   cJSON *json = feed_get_json(http, url, 30000);
+  if (page == 1 && pb_answered(json) &&
+      (!json || cJSON_IsObject(cJSON_GetObjectItem(json, "hits"))))
+    *answered = 1;
   if (!json) break;
   {
     cJSON *hits = cJSON_GetObjectItem(json, "hits");
@@ -107,7 +133,8 @@ static cJSON *search_grep_app(http_client *http, const char *query) {
 }
 
 /* web.archive.org CDX: rows of [urlkey,timestamp,original,...]; skip header */
-static cJSON *search_breach_compilations(http_client *http, const char *query) {
+static cJSON *search_breach_compilations(http_client *http, const char *query,
+                                         int *answered) {
   cJSON *results = cJSON_CreateArray();
   char *enc = jo_urlencode(query);
   if (!enc) return results;
@@ -116,7 +143,9 @@ static cJSON *search_breach_compilations(http_client *http, const char *query) {
     "https://web.archive.org/cdx/search/cdx?url=*%s*&output=json&limit=5", enc);
   free(enc);
 
+  feed_last_json_status_reset();
   cJSON *json = feed_get_json(http, url, 30000);
+  if (pb_answered(json) && (!json || cJSON_IsArray(json))) *answered = 1;
   if (json && cJSON_IsArray(json)) {
     int count = cJSON_GetArraySize(json);
     for (int i = 1; i < count && i < 6; i++) {
@@ -177,11 +206,11 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   const char *entity = ctx->entity;
   if (!entity || !*entity) return -1;
 
-  int emitted = 0;
+  int emitted = 0, answered = 0;
   char rk[640], title[640];
 
   /* 1. psbdmp pastes — remote_key="paste:<id>" */
-  cJSON *psbdmp = search_psbdmp(ctx->http, entity), *f;
+  cJSON *psbdmp = search_psbdmp(ctx->http, entity, &answered), *f;
   cJSON_ArrayForEach(f, psbdmp) {
     const char *id  = jstr(f, "paste_id");
     const char *url = jstr(f, "url");
@@ -193,7 +222,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   cJSON_Delete(psbdmp);
 
   /* 2. grep.app code hits — remote_key="codehit:<repo>/<path>" */
-  cJSON *grep = search_grep_app(ctx->http, entity);
+  cJSON *grep = search_grep_app(ctx->http, entity, &answered);
   cJSON_ArrayForEach(f, grep) {
     const char *repo = jstr(f, "repository");
     const char *path = jstr(f, "file_path");
@@ -205,7 +234,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   cJSON_Delete(grep);
 
   /* 3. archive.org pages — remote_key="archive:<url>" */
-  cJSON *breach = search_breach_compilations(ctx->http, entity);
+  cJSON *breach = search_breach_compilations(ctx->http, entity, &answered);
   cJSON_ArrayForEach(f, breach) {
     const char *url = jstr(f, "archived_url");
     if (!url) continue;
@@ -215,8 +244,15 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   }
   cJSON_Delete(breach);
 
-  (void)emitted;
-  return 0;                  /* nothing found → honest empty, not an error */
+  /* An upstream that answered "nothing" is an honest empty; three that did
+   * not answer are a failed search, never "no leaks found". Records from any
+   * leg are kept whatever the others did (a fusion is partial, not failed). */
+  if (emitted == 0 && !answered) {
+    fprintf(stderr, "[PASTE_SITE_SEARCH] no upstream answered "
+                    "(psbdmp, grep.app, archive.org CDX)\n");
+    return -1;
+  }
+  return 0;
 }
 
 static const source_def pastebin_monitor_def = {

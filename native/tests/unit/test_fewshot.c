@@ -7,8 +7,11 @@
  *      "Query: q\nresponse\n\n" shape, and prompt_analysis() is
  *      prompt_analysis_with(…, NULL) — the old prompt.
  *   2. INERT: no JO_EMBED_URL → fewshot_select() is NULL and sends nothing.
- *   3. With a server: the examples nearest the query plus the spine, in file
- *      order, a fraction of the bytes; a second search re-embeds no example.
+ *   3. With a server: the fixed examples (core + spine) first, in file order,
+ *      then up to FEWSHOT_RETRIEVED of the nearest not already fixed; a
+ *      fraction of the bytes; a second search re-embeds no example. (Until
+ *      2026-12-11 nearest + spine were merged into file order, so the block
+ *      opened with whatever was retrieved; test_prompt_prefix pins why.)
  *
  * FEWSHOT_DUMP_PROMPT=<path> writes the inert analysis prompt there, for a
  * byte comparison against a build from before the move.
@@ -77,14 +80,16 @@ int main(void) {
   /* 3. retrieval */
   char *sel = fewshot_select(&db, Q_VIN, &note);
   assert(sel);
-  assert(note.total == 90 && note.by_similarity == FEWSHOT_TOP_K);
-  assert(note.spine == 2 && note.chosen == FEWSHOT_TOP_K + 2);
+  assert(note.total == 90 && note.by_similarity == FEWSHOT_RETRIEVED);
+  assert(note.spine == 8 && note.chosen == FEWSHOT_RETRIEVED + 8);   /* 6 core + 2 spine */
   assert(strstr(sel, "Query: decode vin 1HGBH41JXMN109186\n"));
   assert(strstr(sel, "Query: recalls for vin JH4KA8260MC000000\n"));
   assert(strstr(sel, "Query: can u find info on the email addy"));   /* spine */
   assert(strstr(sel, "Query: john barker, 0782327674"));             /* spine */
-  /* file order is kept: the spine's two lines are the last two */
+  assert(strstr(sel, "Query: 8.8.8.8\n") == sel);                   /* core, first */
+  /* file order within the fixed part; the retrieved ones follow it */
   assert(strstr(sel, "Query: john barker") < strstr(sel, "Query: can u find"));
+  assert(strstr(sel, "Query: can u find") < strstr(sel, "Query: decode vin"));
   char *c = prompt_analysis_with(Q_VIN, "X: y", sel);
   char *full = prompt_analysis(Q_VIN, "X: y");
   printf("  phase-1 prompt %zu bytes with all %d examples, %zu with %d "
@@ -99,7 +104,7 @@ int main(void) {
   assert(estub_posts() == posts + 1);        /* the query only */
   free(sel);
   assert(vecindex_count(&db, "fewshot_vec") == 90);
-  printf("  retrieval: nearest + spine in file order, second search embeds "
+  printf("  retrieval: fixed core + spine first, then the nearest; second search embeds "
          "only the query: ok\n");
 
   free(a);
