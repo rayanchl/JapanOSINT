@@ -5,6 +5,7 @@ import {
 } from 'react-icons/lu';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
+import Fold from './Fold.jsx';
 import { cx, Pill } from '../ui/kit.jsx';
 import { EntityPill, entityProfilePath } from './EntityChips.jsx';
 import CodeBlock from '../ui/CodeBlock.jsx';
@@ -28,7 +29,7 @@ import { chipPop, skeletonBar } from './motionPresets.js';
 
 export function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
 
-/** Header + body that folds with a grid-rows transition. The body stays
+/** Header + body that folds with a height tween (Fold). The body stays
  *  mounted while folded (find-in-page and tests still see it). */
 export function Collapsible({ icon: Icon, title, count, right, open, onToggle, children, className }) {
   return (
@@ -40,11 +41,9 @@ export function Collapsible({ icon: Icon, title, count, right, open, onToggle, c
         <span className="ml-auto flex items-center gap-2">{right}</span>
         <LuChevronDown size={13} className={cx('text-osint-muted transition-transform duration-200', !open && '-rotate-90')} />
       </button>
-      <div className={cx('grid transition-[grid-template-rows] duration-300 ease-in-out', open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
-        <div className={cx('overflow-hidden transition-opacity duration-300', open ? 'opacity-100' : 'opacity-0')} aria-hidden={!open}>
-          <div className="px-3 pb-3">{children}</div>
-        </div>
-      </div>
+      <Fold open={open} keepMounted>
+        <div className="px-3 pb-3">{children}</div>
+      </Fold>
     </section>
   );
 }

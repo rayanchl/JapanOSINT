@@ -92,3 +92,10 @@ export const layoutGlide = { layout: { duration: 0.3, ease: 'easeOut' } };
 export function skeletonBar(i) {
   return { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { delay: i * 0.1 } };
 }
+
+/** Folding panels (collapsibles, the card's folded/expanded body, the
+ *  pipeline diagram, LLM reasoning): height 0 <-> auto with a fade, 0.28 s.
+ *  `MotionConfig reducedMotion="user"` does not cover height (it only drops
+ *  transforms and layout), so `Fold` reads the preference itself and snaps. */
+export const heightFold = { duration: 0.28, ease: [0.4, 0, 0.2, 1] };
+export const heightFoldReduced = { duration: 0 };
