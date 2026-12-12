@@ -6,7 +6,7 @@ import { usePagedList } from '../../hooks/usePagedList.js';
 import { Page, Card, Pill, Button, Input, Select, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, cx } from '../ui/kit.jsx';
 import SourcesPanel from '../panels/SourcesPanel.jsx';
 import Typeahead from '../ui/Typeahead.jsx';
-import RunControl, { isEntityPivot } from './RunControl.jsx';
+import RunControl from './RunControl.jsx';
 import { relativeTime } from '../../utils/time.js';
 import CadenceCard from './CadenceCard.jsx';
 import { useAuthOptional } from '../../auth/AuthContext.jsx';
@@ -102,7 +102,7 @@ export function SemanticSourceResults({ q, k = 50, kind = '' }) {
                   <td className="px-3 py-2 font-mono text-[11px] text-osint-muted">{r.category || '—'}</td>
                   <td className="px-3 py-2 text-right font-mono">{Number.isFinite(r.score) ? r.score.toFixed(4) : '—'}</td>
                   <td className="px-3 py-2 text-right font-mono text-osint-muted">{r.vector_rank ?? '—'} · {r.keyword_rank ?? '—'}</td>
-                  <td className="px-3 py-2"><RunControl source={{ id: r.id, kind: r.kind }} compact /></td>
+                  <td className="px-3 py-2"><RunControl source={{ id: r.id, kind: r.kind, is_entity_pivot: r.is_entity_pivot }} compact /></td>
                 </tr>
               ))}
             </tbody>
@@ -110,60 +110,6 @@ export function SemanticSourceResults({ q, k = 50, kind = '' }) {
         </Card>
       )}
     </div>
-  );
-}
-
-/* Find a source — a pivot above all — by what it does rather than by its id:
- * GET /api/sources/semantic?q=&kind=&k=. The answer says what it searched; a
- * 503 (index not ready) is shown as such, never as "no pivot matches". Each
- * pivot hit carries its own entity form, so the entity goes straight in. */
-function PivotFinder() {
-  const [draft, setDraft] = useState('');
-  const [kind, setKind] = useState('pivot');
-  const [state, setState] = useState({ busy: false, error: null, data: null, asked: null });
-  const ask = async (e) => {
-    e.preventDefault();
-    const q = draft.trim();
-    if (!q) return;
-    setState({ busy: true, error: null, data: null, asked: q });
-    try {
-      const sp = new URLSearchParams({ q, k: '10' });
-      if (kind) sp.set('kind', kind);
-      setState({ busy: false, error: null, data: await api.get(`/api/sources/semantic?${sp.toString()}`), asked: q });
-    } catch (err) { setState({ busy: false, error: err, data: null, asked: q }); }
-  };
-  const results = Array.isArray(state.data?.results) ? state.data.results : [];
-  return (
-    <Card className="space-y-2" data-testid="pivot-finder">
-      <form onSubmit={ask} className="flex flex-wrap items-center gap-2">
-        <span className="text-[10px] uppercase tracking-widest text-osint-muted">find by meaning</span>
-        <Input className="flex-1 min-w-[220px]" aria-label="Describe what you want to look up" placeholder="e.g. company ownership registry, sanctions list, vessel tracking…" value={draft} onChange={(e) => setDraft(e.target.value)} />
-        <Select value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Kind of source to find">
-          <option value="pivot">entity pivots</option>
-          <option value="scheduled">scheduled feeds</option>
-          <option value="">any kind</option>
-        </Select>
-        <Button type="submit" busy={state.busy} disabled={!draft.trim()}>Find</Button>
-      </form>
-      {state.error && <ErrorNotice error={state.error} title={state.error.status === 503 ? 'The meaning index is not ready' : 'Could not search by meaning'} />}
-      {state.data && results.length === 0 && <div className="text-xs text-osint-muted">Nothing in the index matches “{state.asked}”.</div>}
-      {results.length > 0 && (
-        <>
-          <BoundNote shown={results.length} total={null} noun="matches" />
-          <ul className="divide-y divide-osint-border/40">
-            {results.map((r) => (
-              <li key={r.id} className="py-2 flex flex-wrap items-center justify-between gap-2">
-                <div className="min-w-0">
-                  <Link to={`/console/sources/${encodeURIComponent(r.id)}`} className="text-sm text-osint-text hover:text-accent">{r.name || r.id}</Link>
-                  <div className="font-mono text-[10px] text-osint-muted truncate">{r.id} · {r.kind}{r.category ? ` · ${r.category}` : ''}{(r.entity_types || []).length ? ` · for ${r.entity_types.join(', ')}` : ''}</div>
-                </div>
-                {isEntityPivot(r) && <RunControl source={{ id: r.id, kind: r.kind, is_entity_pivot: r.is_entity_pivot }} compact />}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </Card>
   );
 }
 

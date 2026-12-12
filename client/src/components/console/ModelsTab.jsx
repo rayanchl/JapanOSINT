@@ -50,7 +50,9 @@ export function RoleCard({ role, models, sw, onPick }) {
   const switchingThis = sw?.state === 'switching' && sw.role === role.role;
   const anySwitching = sw?.state === 'switching';
   const [draft, setDraft] = useState(role.selected || '');
-  useEffect(() => { setDraft(role.selected || ''); }, [role.selected]);
+  // The server's selection drives the picker: re-seed the draft when it changes (derived while rendering).
+  const [seenSelected, setSeenSelected] = useState(role.selected || '');
+  if (seenSelected !== (role.selected || '')) { setSeenSelected(role.selected || ''); setDraft(role.selected || ''); }
   const size = (file) => fileSize(models.find((m) => m.file === file)?.size_bytes);
   const dirty = draft && draft !== role.active;
 
@@ -97,7 +99,9 @@ export default function ModelsTab() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const wasSwitching = useRef(false);
-  useEffect(() => { if (loaded) setData(loaded); }, [loaded]);
+  // Each fresh load replaces the local copy (derived while rendering, not in an effect).
+  const [seenLoaded, setSeenLoaded] = useState(null);
+  if (loaded && loaded !== seenLoaded) { setSeenLoaded(loaded); setData(loaded); }
 
   const sw = data?.switch;
   const switching = sw?.state === 'switching';
@@ -133,7 +137,7 @@ export default function ModelsTab() {
     <div className="space-y-4">
       <Section label={`Models · ${models.length} file${models.length === 1 ? '' : 's'}`} right={<Button size="sm" variant="ghost" onClick={() => reload()}><LuRefreshCw size={12} /></Button>} padded={false}>
         <div className="px-3 pt-2 text-[11px] text-osint-muted">
-          Which model file each llama pod runs. Every .gguf file in {data?.models_dir ? <span className="font-mono">{data.models_dir}</span> : 'the models directory'} is offered. Switching restarts that one pod: it answers nothing until the new file has loaded (about two minutes for a 16 GB file), and a search running at that moment comes back degraded. The choice is kept for the next start of the stack and written to the audit log. A model that fits entirely in the graphics card's memory generates several times faster than one that does not.
+          Which model file each llama pod runs. Every .gguf file in {data?.models_dir ? <span className="font-mono">{data.models_dir}</span> : 'the models directory'} is offered. Switching restarts that one pod: it answers nothing until the new file has loaded (about two minutes for a 16 GB file), and a search running at that moment comes back degraded. The choice is kept for the next start of the stack and written to the audit log. A model that fits entirely in the graphics card&apos;s memory generates several times faster than one that does not.
         </div>
         {loading && !data && <LoadingState />}
         {error && !data && <div className="p-2"><ErrorNotice error={error} title={error instanceof ApiError && error.status === 403 ? 'The server refused this account (platform-operator allowlist)' : 'Could not load the models'} onRetry={reload} /></div>}
