@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { LuArrowDown, LuArrowLeft, LuArrowUp, LuChevronsUpDown, LuRefreshCw, LuSearch, LuX } from 'react-icons/lu';
 import { errorMessage } from '../../api/client.js';
@@ -692,7 +693,7 @@ export function Drawer({ open, onClose, title, subtitle, actions, footer, childr
   useEffect(() => {
     if (!open) return undefined;
     const opener = document.activeElement;
-    panel.current?.focus();
+    panel.current?.focus({ preventScroll: true });
     const onKey = (e) => { if (e.key === 'Escape') closeRef.current?.(); };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -701,7 +702,9 @@ export function Drawer({ open, onClose, title, subtitle, actions, footer, childr
     };
   }, [open]);
   if (!open) return null;
-  return (
+  // Portalled to <body>: a page ancestor that creates a containing block
+  // (the shell's scroll area) would otherwise offset a fixed overlay.
+  return createPortal(
     <div className="fixed inset-0 z-[100] flex justify-end bg-black/40"
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose?.(); }}>
       <aside ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label || (typeof title === 'string' ? title : undefined)}
@@ -717,7 +720,8 @@ export function Drawer({ open, onClose, title, subtitle, actions, footer, childr
         <div className="flex-1 min-h-0 overflow-auto">{children}</div>
         {footer && <div className="flex-shrink-0 px-4 py-2 border-t border-osint-border">{footer}</div>}
       </aside>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

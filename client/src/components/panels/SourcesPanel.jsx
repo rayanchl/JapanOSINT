@@ -9,6 +9,7 @@ import {
   ErrorNotice, EmptyState, LoadingState, PagedFooter, statusTone, cx,
 } from '../ui/kit.jsx';
 import { relativeTime } from '../../utils/time.js';
+import { fmtCount } from '../../utils/sourceFormat.js';
 
 /* Probe detail: the last live probe of each registered source (request,
  * response, credentials, scheduled-probing consent), opened from the Sources
@@ -247,7 +248,7 @@ export default function SourcesPanel({ open, onClose }) {
   const rows = list.rows;
   const summary = sum.data?.summary;
   // A count the server did not send is not measured, never 0.
-  const n = (v) => (v == null ? null : v);
+  const n = (v) => (v == null ? null : fmtCount(v));
 
   return (
     <Drawer open={open} onClose={onClose} title="Probe detail"
@@ -271,7 +272,7 @@ export default function SourcesPanel({ open, onClose }) {
         )}
         {sum.loading && !summary && <LoadingState label="Loading counters…" className="py-2" />}
         {summary && (
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             <StatTile label="Online" value={n(summary.online)} tone="success" />
             <StatTile label="Degraded" value={n(summary.degraded)} tone="warning" />
             <StatTile label="Offline" value={n(summary.offline)} tone="danger" />
