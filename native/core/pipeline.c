@@ -933,7 +933,9 @@ int pipeline_menu_add_derived(db_handle *db, const char *drive, size_t budget,
     char *ns = realloc(sec, len + need + 1);
     if (!ns) break;
     sec = ns;
-    len += (size_t)snprintf(sec + len, need + 1, "%s: %s\n", dids[i], ds);
+    int w = snprintf(sec + len, need + 1, "%s: %s\n", dids[i], ds);
+    if (w < 0 || (size_t)w > need) { sec[len] = 0; break; }   /* never past the line's room */
+    len += (size_t)w;
     (*ids)[(*n)++] = dids[i];
     dids[i] = NULL;                                       /* handed over */
     added++;
@@ -1562,10 +1564,10 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
   if (fsblock) {
     char d[300];
     snprintf(d, sizeof d,
-      "the analysis model was shown %d of %d routing examples: the %d whose "
-      "query is nearest this one by embedding similarity, plus %d always "
-      "included (multi-entity, typos)", fsn.chosen, fsn.total,
-      fsn.by_similarity, fsn.spine);
+      "the analysis model was shown %d of %d routing examples: %d always "
+      "included first (one per main entity type, multi-entity, typos), then "
+      "the %d whose query is nearest this one by embedding similarity",
+      fsn.chosen, fsn.total, fsn.spine, fsn.by_similarity);
     progress_stage_note(rp, "analysis", "fewshot_examples_selected", d);
     fprintf(stderr, "[pipeline] %s %s\n", request_id, d);
   }

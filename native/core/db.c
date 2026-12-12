@@ -3,6 +3,7 @@
 #include <stdatomic.h>
 #include "../lib/joenv.h"
 #include "db.h"
+#include "dblocktrace.h"     /* $JO_DB_LOCK_TRACE_MS */
 #include "entitystore.h"
 /* sqlite3_vec_init is declared here rather than via third_party/sqlite-vec.h:
  * that header pulls in sqlite3ext.h unless SQLITE_CORE is defined, and this
@@ -477,8 +478,9 @@ long db_busy_ms_get(sqlite3 *h) {
 typedef struct { long limit_ms; long long tw; char first[140]; int in_txn; long nstmt; } db_trace_ctx;
 static long long db_trace_now(void) { return jo_mono_ms(); }
 static int db_slow_trace(unsigned mask, void *ctx, void *p, void *x) {
-  (void)mask;
   db_trace_ctx *c = (db_trace_ctx *)ctx;
+  if (mask == SQLITE_TRACE_CLOSE) { free(c); return 0; }   /* the connection is closing */
+  if (mask != SQLITE_TRACE_PROFILE) return 0;
   long long ms = *(sqlite3_int64 *)x / 1000000;
   const char *sql = sqlite3_sql((sqlite3_stmt *)p);
   if (!sql) return 0;
@@ -511,11 +513,17 @@ static int db_slow_trace(unsigned mask, void *ctx, void *p, void *x) {
 }
 
 static void db_apply_pragmas(sqlite3 *h) {
-  { long slow = jo_env_long("JO_DB_SLOW_MS", 0, 0, 3600000);
-    if (slow > 0) {
-      db_trace_ctx *c = (db_trace_ctx *)calloc(1, sizeof *c);   /* lives as long as the handle; diagnostic only */
-      if (c) { c->limit_ms = slow; sqlite3_trace_v2(h, SQLITE_TRACE_PROFILE, db_slow_trace, c); }
-    } }
+  /* Both diagnostics use the connection's ONE SQLITE_TRACE_PROFILE slot, so
+   * a second sqlite3_trace_v2 would silently replace the first. The lock
+   * tracer, when asked for, wins; JO_DB_SLOW_MS applies otherwise. */
+  { const char *lt = jo_env_str("JO_DB_LOCK_TRACE_MS", NULL);
+    if (lt && *lt) dblocktrace_install(h);
+    else {
+      long slow = jo_env_long("JO_DB_SLOW_MS", 0, 0, 3600000);
+      if (slow > 0) {
+        db_trace_ctx *c = (db_trace_ctx *)calloc(1, sizeof *c);   /* freed on SQLITE_TRACE_CLOSE */
+        if (c) { c->limit_ms = slow; sqlite3_trace_v2(h, SQLITE_TRACE_PROFILE | SQLITE_TRACE_CLOSE, db_slow_trace, c); }
+      } } }
   sqlite3_exec(h, "PRAGMA journal_mode=WAL;",  NULL, NULL, NULL);
   sqlite3_exec(h, "PRAGMA foreign_keys=ON;",   NULL, NULL, NULL);
   /* How long a writer waits for the single WAL writer lock. 5 s was measured
@@ -815,7 +823,7 @@ static void anomaly_verdict_migrate(db_handle *db);       /* below db_open */
  * create indexes over columns migration 2 adds. ALTER TABLE ADD COLUMN calls
  * in OTHER modules (collector_ttl, entity_stats, tenantapi, station_merges,
  * vecindex) are likewise still ad hoc. */
-#define JO_SCHEMA_VERSION 2
+#define JO_SCHEMA_VERSION 3
 
 typedef struct {
   int version;
@@ -926,8 +934,15 @@ static void mig_boot_columns(db_handle *db) {
   ensure_column(db, "intel_items", "last_seen_at", "TEXT");
 }
 
+/* 3: consecutive complete reads that changed nothing (core/scheduler.c,
+ * sched_stable_apply): what stretches a static row's cadence. NULL = 0. */
+static void mig_stable_runs(db_handle *db) {
+  ensure_column(db, "source_sched_state", "stable_runs", "INTEGER");
+}
+
 static const db_migration DB_MIGRATIONS[] = {
   { 2, "boot-columns",             0, mig_boot_columns },
+  { 3, "stable-runs",              0, mig_stable_runs },
 };
 
 /* Run the migrations above `from`. 0 = every one applied and stamped. */

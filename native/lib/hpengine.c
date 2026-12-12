@@ -15,8 +15,10 @@
 #include "osintemit.h"   /* jo_shape_notice(): schema drift reported as data */
 #include "_credential_notice.inc"  /* jo_needs_credential — the key_env gate below */
 #include "htmlparse.h"   /* the one anchor scanner + dedupe set */
+#include "seenset.h"     /* the XML flatten's key index: no field bound, so no linear lookup */
 #include "datetok.h"     /* {date…} tokens, shared with the VJSON fleet */
 #include "jocore.h"      /* jo_memmem: memmem() is not declared without _GNU_SOURCE */
+#include "geompoint.h"   /* geo_representative_point: one copy, shared with lib/geojson.c */
 #include "../core/httpclient.h"
 #include "../third_party/cJSON.h"
 #include "jsonbig.h"      /* exact integers beyond 2^53: ids must not collide */
@@ -32,15 +34,35 @@
 #include <pthread.h>    /* the lazily-sorted spec table (hp_lookup) */
 #include "joenv.h"
 
-/* Bounds exist only to keep one pathological response from exhausting memory —
- * they are NOT an editorial filter. Per the exhaustive-use rule
- * (docs/SOURCE_EXHAUSTIVENESS.md) they are set well above any real record, and
- * whenever one of them actually bites the record says so in-band
- * (`_fields_dropped`, `_array_truncated`, `_records_truncated`) so a consumer
- * can never mistake a truncated record for a complete one. */
-#define HP_MAX_PROPS     2048   /* exhaustive-ok: memory guard, stamped     */
-#define HP_MAX_ARR        256   /* exhaustive-ok: memory guard, stamped     */
-#define HP_MAX_DEPTH        8   /* exhaustive-ok: memory guard, stamped     */
+/* NOTHING IN A RECORD IS DROPPED BY THE FLATTEN (2026-12-06, the owner's
+ * decision: "keep all data"). It had three bounds, each stamped when it bit:
+ * 2,048 fields a record (`_fields_dropped`), 256 elements an array
+ * (`_array_truncated`) and 8 levels of nesting. They date from the engine's
+ * first day (2026-07-30), when they were 160 / 12 / 4 and silent, and were
+ * raised and stamped the same day; the reasoning was "set well above any real
+ * record", made for records of named fields. It was not true of GEOMETRY: a
+ * GeoJSON or Esri shape flattens to one key per coordinate, so every polygon
+ * of more than 256 vertices a ring was cut, and a polygon of a dozen rings
+ * spent the whole field budget and lost the properties after it.
+ *
+ * What replaces them keeps every value and bounds only the SHAPE of what is
+ * stored:
+ *   - no field count and no array length: every scalar is flattened;
+ *   - a nested numeric array too large to be worth one key a number (more
+ *     than HP_WHOLE_NUM_ELEMS elements at a level, or HP_MAT_FLAT_LEAVES
+ *     numbers) is stored whole as its JSON text under its own key — a shape,
+ *     a long numeric series — and a GeoJSON geometry goes whole to the item's
+ *     geometry column (hp_geom_capture);
+ *   - past HP_FLAT_DEPTH levels a subtree is stored whole as its JSON text
+ *     rather than walked, so the recursion is bounded by a constant on a
+ *     512 KB thread stack (macOS's default for a secondary thread) and still
+ *     nothing is lost.
+ * Below those sizes a record flattens byte for byte as it always did, so a
+ * row's keys and every stored uid are unchanged. `_fields_dropped` now means
+ * only an allocation that failed. */
+#define HP_WHOLE_NUM_ELEMS  256
+#define HP_MAT_FLAT_LEAVES 1024
+#define HP_FLAT_DEPTH        32   /* exhaustive-ok: recursion bound; deeper subtrees are stored whole, not dropped */
 #define HP_HTTP_TIMEOUT 20000
 /* The page ceiling for a row that declares its own paging is jo_page_max()
  * (lib/pagewalk.c) — the SAME bound and the same $JO_PAGE_MAX knob as the
@@ -964,36 +986,151 @@ static void hp_find_array(cJSON *node, int depth, const char *path, hp_arrfind *
 /* Flatten every scalar under `node` into `out` with dotted keys.
  *
  * "Every" is the point: a record is emitted whole, not reduced to the handful
- * of fields a row happens to name. The three memory bounds below are set far
- * above any real record, and hitting one is recorded in `*drops`/`*trunc` so the
- * caller can stamp the record instead of shipping a quietly incomplete one. */
+ * of fields a row happens to name, and since 2026-12-06 nothing in it is
+ * dropped by a bound (the note at the top of this file). `*drops` counts only
+ * an allocation that failed, and the caller stamps the record when it does. */
+/* How many numbers a nested array holds, when it holds NOTHING ELSE: -1 as
+ * soon as a string, object, bool or null turns up, or past eight levels. Sets
+ * *too_long when any level has more than HP_WHOLE_NUM_ELEMS elements. */
+static long hp_matrix_leaves(const cJSON *a, int depth, int *too_long) {
+  if (depth > 8 || !cJSON_IsArray(a)) return -1;
+  long n = 0; int len = 0;
+  const cJSON *ch;
+  cJSON_ArrayForEach(ch, a) {
+    len++;
+    if (cJSON_IsNumber(ch)) n++;
+    else if (cJSON_IsArray(ch)) {
+      long m = hp_matrix_leaves(ch, depth + 1, too_long);
+      if (m < 0) return -1;
+      n += m;
+    } else return -1;
+  }
+  if (len > HP_WHOLE_NUM_ELEMS) *too_long = 1;
+  return n;
+}
+
+/* Is `a` a numeric array the flatten cannot hold whole? */
+static int hp_keep_whole(const cJSON *a) {
+  int too_long = 0;
+  long n = hp_matrix_leaves(a, 0, &too_long);
+  return n > 0 && (too_long || n > HP_MAT_FLAT_LEAVES);
+}
+
+/* The record's own GeoJSON geometry, when it has one that places on Earth.
+ *
+ * A VGEO row has always stored a feature's geometry whole in the item's
+ * `geometry` column (lib/geojson.c); an hpengine row reading the same
+ * FeatureCollection flattened it into `geometry.coordinates.0.0.N.0` and cut
+ * each ring at 256 elements. The geometry goes to the column here too, whole,
+ * and gives the record its representative point when the row declares no
+ * `lat_key`/`lon_key` of its own.
+ *
+ * Narrow on purpose: a top-level `geometry` OBJECT whose `type` is one of the
+ * six coordinate-bearing GeoJSON types, whose representative point computes,
+ * and whose point is inside lon +-180 / lat +-90. A projected CRS served as
+ * GeoJSON fails the last test and stays out of the column, as it does in
+ * lib/geojson.c (a wrong shape on the map is worse than none); its
+ * coordinates are then kept whole in the properties by hp_keep_whole().
+ *
+ * These point INTO the record being flattened, so they are valid from the
+ * flatten to the emit that follows it and no longer: hp_flat_reset() clears
+ * them, and so do hp_emit_record() and hp_collision_map() on the way out.
+ * _Thread_local for the reason g_flat_drops is. */
+static _Thread_local const cJSON *g_kept_geom = NULL;
+static _Thread_local double g_kept_lat = 0, g_kept_lon = 0;
+static _Thread_local int g_in_kept_geom = 0;   /* the walk is inside that geometry      */
+static _Thread_local int g_geom_omitted = 0;   /* its coordinates are NOT in the flat   */
+
+static void hp_geom_clear(void) {
+  g_kept_geom = NULL; g_kept_lat = g_kept_lon = 0;
+  g_in_kept_geom = 0; g_geom_omitted = 0;
+}
+
+static void hp_geom_capture(const cJSON *rec) {
+  hp_geom_clear();
+  if (!cJSON_IsObject(rec)) return;
+  cJSON *g = cJSON_GetObjectItemCaseSensitive((cJSON *)rec, "geometry");
+  if (!cJSON_IsObject(g)) return;
+  const cJSON *t = cJSON_GetObjectItemCaseSensitive(g, "type");
+  if (!cJSON_IsString(t) || !t->valuestring) return;
+  static const char *TYPES[] = { "Point", "MultiPoint", "LineString",
+                                 "MultiLineString", "Polygon", "MultiPolygon", NULL };
+  int known = 0;
+  for (int i = 0; TYPES[i] && !known; i++) known = !strcmp(t->valuestring, TYPES[i]);
+  if (!known) return;
+  if (!cJSON_IsArray(cJSON_GetObjectItemCaseSensitive(g, "coordinates"))) return;
+  double lat = 0, lon = 0;
+  if (!geo_representative_point(g, &lat, &lon)) return;
+  if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return;
+  g_kept_geom = g; g_kept_lat = lat; g_kept_lon = lon;
+}
+
+/* `prefix.seg`, or `prefix.N` for an array element (an EMPTY prefix still
+ * gives `.N`, as it always has), into `buf` when it fits and into a heap
+ * string otherwise. A key used to be cut at 255 bytes by snprintf, and two
+ * long paths cut to one prefix then shared a key. The caller frees a result
+ * that is not `buf`. */
+static char *hp_key_make(char *buf, size_t cap, const char *prefix,
+                         const char *seg, int idx) {
+  char num[24];
+  int is_idx = (seg == NULL);
+  if (is_idx) { snprintf(num, sizeof num, "%d", idx); seg = num; }
+  size_t pl = prefix ? strlen(prefix) : 0;
+  int dot = is_idx || pl > 0;
+  size_t need = pl + (size_t)dot + strlen(seg) + 1;
+  char *k = need <= cap ? buf : malloc(need);
+  if (!k) return NULL;
+  if (pl) memcpy(k, prefix, pl);
+  if (dot) k[pl] = '.';
+  memcpy(k + pl + (size_t)dot, seg, strlen(seg) + 1);
+  return k;
+}
+
+/* A subtree stored whole as its JSON text under `key`; on an allocation
+ * failure it is counted into *drops, the one thing that stamp means now. */
+static void hp_put_whole(cJSON *out, const char *key, const cJSON *node, int *drops) {
+  char *js = cJSON_PrintUnformatted(node);
+  if (js) { cJSON_AddStringToObject(out, key, js); free(js); }
+  else if (drops) (*drops)++;
+}
+
 static void hp_flatten_c(const cJSON *node, const char *prefix, cJSON *out,
                          int depth, int *drops, int *trunc) {
+  (void)trunc;
   if (!node) return;
-  if (depth > HP_MAX_DEPTH) { if (drops) (*drops)++; return; }
-  if (cJSON_GetArraySize(out) >= HP_MAX_PROPS) { if (drops) (*drops)++; return; }
-  char key[256];
+  char kbuf[512];
   const cJSON *ch;
   int idx = 0;
+  int is_arr = cJSON_IsArray(node);
   cJSON_ArrayForEach(ch, node) {
-    if (cJSON_GetArraySize(out) >= HP_MAX_PROPS) { if (drops) (*drops)++; return; }
-    if (cJSON_IsArray(node)) {
-      if (idx >= HP_MAX_ARR) { if (trunc) (*trunc)++; return; }
-      snprintf(key, sizeof key, "%s.%d", prefix, idx++);
-    } else if (ch->string) {
-      if (prefix && *prefix) snprintf(key, sizeof key, "%s.%s", prefix, ch->string);
-      else                   snprintf(key, sizeof key, "%s", ch->string);
-    } else {
-      continue;
-    }
+    char *key;
+    if (is_arr)          key = hp_key_make(kbuf, sizeof kbuf, prefix, NULL, idx++);
+    else if (ch->string) key = hp_key_make(kbuf, sizeof kbuf, prefix, ch->string, 0);
+    else continue;
+    if (!key) { if (drops) (*drops)++; continue; }
     if (cJSON_IsString(ch) && ch->valuestring && ch->valuestring[0])
       cJSON_AddStringToObject(out, key, ch->valuestring);
     else if (cJSON_IsNumber(ch))
       cJSON_AddNumberToObject(out, key, ch->valuedouble);
     else if (cJSON_IsBool(ch))
       cJSON_AddBoolToObject(out, key, cJSON_IsTrue(ch));
-    else if (cJSON_IsObject(ch) || cJSON_IsArray(ch))
+    else if (cJSON_IsArray(ch) && hp_keep_whole(ch)) {
+      /* Kept whole, never cut. Inside the geometry that is going to the
+       * item's `geometry` column the coordinates are already kept there, so
+       * they are not copied into the properties a second time; anywhere else
+       * the array is stored under its own key as the JSON text it arrived as. */
+      if (g_in_kept_geom) g_geom_omitted = 1;
+      else hp_put_whole(out, key, ch, drops);
+    }
+    else if ((cJSON_IsObject(ch) || cJSON_IsArray(ch)) && depth + 1 > HP_FLAT_DEPTH)
+      hp_put_whole(out, key, ch, drops);      /* deeper than the walk goes: whole */
+    else if (cJSON_IsObject(ch) || cJSON_IsArray(ch)) {
+      int kept = (g_kept_geom && ch == g_kept_geom);
+      if (kept) g_in_kept_geom++;
       hp_flatten_c(ch, key, out, depth + 1, drops, trunc);
+      if (kept) g_in_kept_geom--;
+    }
+    if (key != kbuf) free(key);
   }
 }
 
@@ -1010,7 +1147,9 @@ static void hp_flatten_c(const cJSON *node, const char *prefix, cJSON *out,
 static _Thread_local int g_flat_drops = 0, g_flat_trunc = 0;
 
 static void hp_flatten(const cJSON *node, const char *prefix, cJSON *out, int depth) {
-  if (depth == 0) { g_flat_drops = 0; g_flat_trunc = 0; }
+  /* Depth 0 is a new record: its counters start at zero and its geometry, if
+   * it has one, is found before the walk so the walk knows not to cut it. */
+  if (depth == 0) { g_flat_drops = 0; g_flat_trunc = 0; hp_geom_capture(node); }
   hp_flatten_c(node, prefix, out, depth, &g_flat_drops, &g_flat_trunc);
 }
 
@@ -1020,7 +1159,7 @@ static void hp_flatten(const cJSON *node, const char *prefix, cJSON *out, int de
  * last JSON record flattened on this thread had left there: an XML or IANA
  * record was stamped `_fields_dropped` it never had and filed a false
  * id-keys-truncated notice. Called per record, before hp_emit_record. */
-static void hp_flat_reset(void) { g_flat_drops = 0; g_flat_trunc = 0; }
+static void hp_flat_reset(void) { g_flat_drops = 0; g_flat_trunc = 0; hp_geom_clear(); }
 
 /* Value for `name` in a flattened map: exact dotted key first, then any key
  * whose last segment matches (so "siege.nom" answers a "nom" request).
@@ -1319,7 +1458,8 @@ typedef struct {
   int   sh_title_pages, sh_title_n;  /* pages where title_keys matched 0 of N   */
   int   sh_id_pages,    sh_id_n;     /* same for id_keys                        */
   /* Records whose DECLARED id_keys resolved to nothing AND whose flatten hit
-   * a memory guard (HP_MAX_PROPS / the array bound). These are not "the field
+   * a failed allocation (it was HP_MAX_PROPS / the array bound until
+   * 2026-12-06, when the flatten stopped dropping). These are not "the field
    * is gone" — the field may be sitting just past where hp_flatten stopped —
    * so they do not belong in sh_id_pages, which reports a schema change. They
    * matter because the record then falls back to the generic id list and, at
@@ -1772,6 +1912,30 @@ static void hp_fnv_hex(const char *s, char out[17]) {
   snprintf(out, 17, "%016llx", h);
 }
 
+/* The content hash of the record just flattened: its flattened JSON, plus its
+ * geometry when the coordinates were kept out of the flat (hp_geom_capture).
+ * Without the second half two features sharing a key and differing only in a
+ * large shape would hash alike and collapse as "byte-identical". A record
+ * whose coordinates ARE in the flat hashes exactly as it always did. Used by
+ * the collision guard and by the emitter, which must agree. */
+static void hp_content_hash(const cJSON *flat, const char *fallback, char out[17]) {
+  char *js = cJSON_PrintUnformatted(flat);
+  if (js && g_geom_omitted && g_kept_geom) {
+    char *gs = cJSON_PrintUnformatted(g_kept_geom);
+    if (gs) {
+      size_t a = strlen(js), b = strlen(gs);
+      char *cat = malloc(a + b + 2);
+      if (cat) {
+        memcpy(cat, js, a); cat[a] = '\n'; memcpy(cat + a + 1, gs, b + 1);
+        free(js); js = cat;
+      }
+      free(gs);
+    }
+  }
+  hp_fnv_hex(js ? js : (fallback ? fallback : ""), out);
+  free(js);
+}
+
 /* ── the uid collision guard ──────────────────────────────────────────────
  *
  * `records=N` in a run line counts emit() CALLS. It says nothing about how many
@@ -1840,8 +2004,9 @@ typedef cJSON *(*hp_flat_fn)(const hp_source *s, cJSON *rec);
 /* Put the keys this ROW declares into `flat` when the flatten budget did not
  * reach them.
  *
- * hp_flatten walks a record in document order and stops at HP_MAX_PROPS. That
- * bound is a memory guard, and a record that hits it is stamped — but the id is
+ * hp_flatten walked a record in document order and stopped at HP_MAX_PROPS
+ * until 2026-12-06 (it no longer stops; this stays as the guarantee for a
+ * flatten an allocation failure cut short). A record that hit it was stamped — but the id is
  * resolved from the flattened map afterwards, so when one huge unrelated field
  * exhausts the budget first, the DECLARED key is simply absent and the record
  * falls back to its first scalar. Measured on IE_CSO_COLLECTION: twelve PxStat
@@ -2023,13 +2188,9 @@ static void hp_cmap_add(hp_run_state *st, hp_cmap *cm, cJSON *flat) {
    * input (the flattened record's JSON) and same function, for the reason
    * the note below gives about deriving a key twice. */
   if (s->occurrence_rows) {
-    char *js = cJSON_PrintUnformatted(flat);
-    if (js) {
-      if (hp_cmap_grow(&cm->ck, &cm->ckcap, cm->cm + 1)) {
-        hp_fnv_hex(js, cm->ck[cm->cm].key); cm->ck[cm->cm].idx = i; cm->cm++;
-      } else cm->oom = 1;
-      free(js);
-    }
+    if (hp_cmap_grow(&cm->ck, &cm->ckcap, cm->cm + 1)) {
+      hp_content_hash(flat, NULL, cm->ck[cm->cm].key); cm->ck[cm->cm].idx = i; cm->cm++;
+    } else cm->oom = 1;
   }
   /* Buffer sizes and pick modes IDENTICAL to hp_emit_record's, so the key
    * this guard derives is the key the emitter derives. */
@@ -2127,6 +2288,7 @@ static unsigned char *hp_cmap_finish(hp_run_state *st, hp_cmap *cm) {
 out:
   free(k); free(ck); free(ord);
   memset(cm, 0, sizeof *cm);
+  hp_geom_clear();   /* the last record's geometry pointer must not outlive this pass */
   return dup;
 }
 
@@ -2378,10 +2540,8 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
    * with `$record`: its occurrence numbers hash the row id too.) */
   int record_keyed = s->id_keys && !strcmp(s->id_keys, "$record") && !strncmp(kpart, "r:", 2);
   if (!record_keyed && st->dup_map && st->dup_map[st->rec_idx]) {
-    char *js = cJSON_PrintUnformatted(flat);
     char chash[17];
-    hp_fnv_hex(js ? js : title, chash);
-    free(js);
+    hp_content_hash(flat, title, chash);
     /* A content hash separates records that merely SHARE a key. It cannot
      * separate records that share their content, and on an occurrence register
      * those are different events — see hp_source.occurrence_rows. The
@@ -2447,6 +2607,17 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
   if (geo_named && (lat != 0.0 || lon != 0.0)) {
     it.has_geo = 1; it.lat = lat; it.lon = lon;
   }
+  /* The record's own GeoJSON geometry, whole (hp_geom_capture). The row's
+   * declared coordinates win when it has them; otherwise the geometry's
+   * representative point places the record, as it does for a VGEO row. */
+  char *geomtxt = NULL;
+  if (g_kept_geom) {
+    geomtxt = cJSON_PrintUnformatted(g_kept_geom);
+    if (geomtxt) {
+      it.geometry_geojson = geomtxt;
+      if (!it.has_geo) { it.has_geo = 1; it.lat = g_kept_lat; it.lon = g_kept_lon; }
+    }
+  }
   /* A record the SINK refused is a discard too, and it was invisible: the run
    * line just showed a smaller `emitted` and looked like a shortfall with no
    * cause. Counted so the two reasons a record does not land — no content, and
@@ -2454,6 +2625,8 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
   if (st->sink->emit(st->sink, &it) >= 0) st->emitted++;
   else                                    st->refused++;
   free(props);
+  free(geomtxt);
+  hp_geom_clear();
 }
 
 /* ── per-mode drivers ────────────────────────────────────────────────────── */
@@ -3194,11 +3367,15 @@ static int hp_run_json_stream(hp_run_state *st, const char *body) {
       break;
     }
     cJSON *flat = hp_json_flat(s, rec);
-    cJSON_Delete(rec);
-    if (!flat) { ri++; continue; }
+    /* `rec` lives until the emit: hp_geom_capture() keeps a pointer to the
+     * record's geometry, which hp_emit_record() prints whole. Freeing it
+     * first was a use-after-free on every streamed GeoJSON page (bodies of
+     * 1 MiB or more): 119 of 564 batch-87 WFS rows segfaulted. */
+    if (!flat) { cJSON_Delete(rec); ri++; continue; }
     st->rec_idx = ri;
     hp_emit_record(st, flat);     /* spends the detail budget itself */
     cJSON_Delete(flat);
+    cJSON_Delete(rec);
     ri++;
   }
   free(it.buf);
@@ -3393,6 +3570,24 @@ static int hp_run_json(hp_run_state *st, const char *body) {
   }
 
   int arr_n = cJSON_GetArraySize(arr);
+  /* Overpass: a query that timed out or ran out of memory answers HTTP 200
+   * with an EMPTY `elements` and the cause in a root `remark` (measured
+   * 2026-11-29, lib/jocore.h). The error-document check above cannot see it,
+   * because the records array resolved — to nothing. Judged like an error
+   * document that carried no code: an errored run, not a successful empty
+   * one. Only an empty array reaches the test, so a response that handed over
+   * records is never reclassified. */
+  if (arr_n == 0) {
+    const char *rm = jo_overpass_runtime_error(doc);
+    if (rm) {
+      st->upstream_error = 1;
+      st->err_code = -1;
+      fprintf(stderr, "[hp:%s] HTTP 200 carrying an Overpass runtime error: %.200s\n",
+              s->id, rm);
+      cJSON_Delete(doc);
+      return st->emitted;
+    }
+  }
   /* Did the upstream actually move? Checked on the RECORDS, before anything is
    * counted or emitted, exactly as jsonlist_emit_paged() checks a VJSON walk.
    * hp_run's byte-identical test cannot see a server that ignores the cursor
@@ -3808,52 +4003,49 @@ void hp_xml_decode(char *s) {
  *
  * `p` points just past the tag NAME, `gt` at the closing '>' (or at the '/' of
  * a self-closing tag — a trailing slash carries no '=' and is skipped). */
-/* One XML record's flatten state. `nfields` mirrors the object's size so the
- * property bound is a counter, not a walk of the object per child; `drops`
- * counts what a memory bound kept out — every element (or attribute) not
- * flattened — and becomes the record's `_fields_dropped` stamp, exactly as
- * the JSON flattener's does. */
-typedef struct { cJSON *flat; int nfields; int drops; } hp_xml_ctx;
+/* One XML record's flatten state. `nfields` mirrors the object's size;
+ * `drops` counts only an allocation that failed (nothing is dropped by a
+ * bound since 2026-12-06) and becomes the record's `_fields_dropped` stamp,
+ * exactly as the JSON flattener's does. */
+/* `keys` indexes the keys already in `flat`: with no field bound a record of
+ * N fields would otherwise cost N object scans per field. */
+typedef struct { cJSON *flat; int nfields; int drops; seen_set keys; int noindex; } hp_xml_ctx;
 
 /* Recursion guard for hp_xml_flatten. It was 4, which real records exceed —
  * a MODS name part, a DataCite affiliation identifier, an EAD component —
  * and everything below it vanished with no stamp. 32 is a stack bound, not
- * an editorial one; hitting it is counted into `drops`. */
-#define HP_XML_MAX_DEPTH   32   /* exhaustive-ok: recursion guard, stamped  */
-
-/* Start tags in markup `p`..`end` (not closers, comments, CDATA, PIs) — the
- * elements a bound kept out of the record, for its `_fields_dropped`. */
-static int hp_xml_count_elems(const char *p, const char *end) {
-  int n = 0;
-  while (p < end && (p = memchr(p, '<', (size_t)(end - p))) != NULL) {
-    if (p + 1 < end && p[1] == '!') { p = hp_xml_skip_bang(p, end); continue; }
-    if (p + 1 < end && p[1] != '/' && p[1] != '?') n++;
-    p++;
-  }
-  return n;
-}
+ * an editorial one. Past it the subtree's markup is stored whole under
+ * `<key>.#xml` (2026-12-06); it used to be dropped and counted. */
+#define HP_XML_MAX_DEPTH   32   /* exhaustive-ok: recursion bound; deeper markup is stored whole, not dropped */
+/* An element name or a dotted key. 96 and 256 bytes used to cut them, and a
+ * cut NAME broke the close-tag match it is also used to build. */
+#define HP_XML_NAME 512
+#define HP_XML_KEY 4096
 
 /* Add `val` under `key`, or under the first free `key.N` when `key` is taken.
  * A taken key used to drop the second value in silence; two distinct XML
  * paths can flatten to one dotted string (`<a.b>` beside `<a><b>`), and a
  * repeated leaf that reaches here must not lose its value either. */
+static int hp_xml_key_free(hp_xml_ctx *x, const char *k) {
+  return x->noindex ? !cJSON_GetObjectItem(x->flat, k) : !seen_has(&x->keys, k);
+}
+static void hp_xml_key_take(hp_xml_ctx *x, const char *k, const char *val) {
+  cJSON_AddStringToObject(x->flat, k, val);
+  x->nfields++;
+  if (!x->noindex) {
+    seen_add(&x->keys, k);
+    /* The index could not grow: scan the object from here on, which is
+     * slower and still keeps every value. */
+    if (!seen_has(&x->keys, k)) { x->noindex = 1; seen_free(&x->keys); }
+  }
+}
 static void hp_xml_put(hp_xml_ctx *x, const char *key, const char *val) {
-  if (x->nfields >= HP_MAX_PROPS) { x->drops++; return; }
-  if (!cJSON_GetObjectItem(x->flat, key)) {
-    cJSON_AddStringToObject(x->flat, key, val);
-    x->nfields++;
-    return;
-  }
-  char alt[300];
-  for (int i = 1; i < HP_MAX_PROPS; i++) {
+  if (hp_xml_key_free(x, key)) { hp_xml_key_take(x, key, val); return; }
+  char alt[HP_XML_KEY + 16];
+  for (int i = 1; ; i++) {             /* no bound: every value is kept */
     snprintf(alt, sizeof alt, "%s.%d", key, i);
-    if (!cJSON_GetObjectItem(x->flat, alt)) {
-      cJSON_AddStringToObject(x->flat, alt, val);
-      x->nfields++;
-      return;
-    }
+    if (hp_xml_key_free(x, alt)) { hp_xml_key_take(x, alt, val); return; }
   }
-  x->drops++;
 }
 
 /* Decode, trim and add one text value (element text or attribute value). */
@@ -3874,7 +4066,7 @@ static void hp_xml_put_text(hp_xml_ctx *x, const char *key, const char *vs, size
 
 static void hp_xml_attrs(const char *p, const char *gt, const char *prefix,
                          hp_xml_ctx *x) {
-  char key[256];
+  char key[HP_XML_KEY];
   while (p < gt) {
     while (p < gt && !(isalpha((unsigned char)*p) || *p == '_' || *p == ':')) p++;
     const char *ns = p;
@@ -3914,9 +4106,8 @@ static void hp_xml_attrs(const char *p, const char *gt, const char *prefix,
  * unchanged.
  *
  * Nothing in it is dropped any more without a count. What used to be:
- *   - anything below depth 4, and every field past the 400th — now the
- *     shared HP_MAX_PROPS bound and HP_XML_MAX_DEPTH, both counted into
- *     `_fields_dropped`;
+ *   - anything below depth 4, and every field past the 400th — now no field
+ *     bound at all, and below HP_XML_MAX_DEPTH the markup stored whole;
  *   - a value of 4 KB or more (an abstract, a description) — now kept whole;
  *   - a REPEATED child — the second <dc:subject>, the second <author> and
  *     every field under it — because its key already existed. The first
@@ -3944,10 +4135,20 @@ static void hp_buf_add(char **b, size_t *n, size_t *cap, const char *s, size_t s
 
 static void hp_xml_flatten(const char *p, const char *end, const char *prefix,
                            hp_xml_ctx *x, int depth) {
-  if (depth > HP_XML_MAX_DEPTH) { x->drops += hp_xml_count_elems(p, end); return; }
-  char name[96], key[256];
+  if (depth > HP_XML_MAX_DEPTH) {
+    /* Deeper than the walk goes: the subtree's markup, whole. */
+    char k[HP_XML_KEY];
+    snprintf(k, sizeof k, "%s%s#xml", prefix && *prefix ? prefix : "", prefix && *prefix ? "." : "");
+    char *raw = (char *)malloc((size_t)(end - p) + 1);
+    if (!raw) { x->drops++; return; }
+    memcpy(raw, p, (size_t)(end - p)); raw[end - p] = 0;
+    hp_xml_put(x, k, raw);
+    free(raw);
+    return;
+  }
+  char name[HP_XML_NAME], key[HP_XML_KEY];
   /* Child names seen at THIS level, for the repeat index. Grown on demand. */
-  struct hp_xml_seen { char name[96]; int n; } *seen = NULL;
+  struct hp_xml_seen { char name[HP_XML_NAME]; int n; } *seen = NULL;
   int nseen = 0, cseen = 0;
   /* This element's own text: its content with every child element replaced
    * by one space and comments removed. CDATA stays raw for hp_xml_decode. */
@@ -3983,15 +4184,9 @@ static void hp_xml_flatten(const char *p, const char *end, const char *prefix,
     if (!gt) break;
     hp_buf_add(&own, &own_n, &own_cap, " ", 1);          /* the child's place */
     /* The repeat index: 0 for the first child of this name, then 1, 2 … */
-    /* Once the property bound is reached every further element is DROPPED
-     * (and counted) and its key is never used, so the per-name counter is not
-     * consulted at all: with N distinct sibling names the scan below was O(N^2)
-     * for keys nobody reads. */
     int occ = 0, i = 0;
-    int capped = x->nfields >= HP_MAX_PROPS;
-    if (!capped)
-      for (; i < nseen; i++) if (!strcmp(seen[i].name, name)) { occ = ++seen[i].n; break; }
-    if (!capped && i == nseen) {
+    for (; i < nseen; i++) if (!strcmp(seen[i].name, name)) { occ = ++seen[i].n; break; }
+    if (i == nseen) {
       if (nseen == cseen) {
         int nc = cseen ? cseen * 2 : 16;
         struct hp_xml_seen *g = realloc(seen, (size_t)nc * sizeof *g);
@@ -4011,12 +4206,11 @@ static void hp_xml_flatten(const char *p, const char *end, const char *prefix,
     if (prefix && *prefix) snprintf(key, sizeof key, "%s.%s%s", prefix, name, idx);
     else                   snprintf(key, sizeof key, "%s%s", name, idx);
     if (gt > p && gt[-1] == '/') {                         /* self-closing */
-      if (x->nfields >= HP_MAX_PROPS) x->drops++;
-      else hp_xml_attrs(p + nl, gt, key, x);
+      hp_xml_attrs(p + nl, gt, key, x);
       p = gt + 1;
       continue;
     }
-    char close[100];
+    char close[HP_XML_NAME + 4];
     int cl = snprintf(close, sizeof close, "</%s>", name);
     const char *vs = gt + 1, *ve = vs;
     /* find this element's matching close, allowing one level of same-name nest */
@@ -4039,17 +4233,11 @@ static void hp_xml_flatten(const char *p, const char *end, const char *prefix,
       }
     }
     const char *eend = (ve < end) ? ve + cl : end;
-    if (x->nfields >= HP_MAX_PROPS) {
-      /* The property bound: this element and everything under it stay out,
-       * and are counted. */
-      x->drops += hp_xml_count_elems(lt, eend);
-    } else {
-      hp_xml_attrs(p + nl, gt, key, x);
-      if (hp_xml_has_markup(vs, ve))
-        hp_xml_flatten(vs, ve, key, x, depth + 1);         /* nested element */
-      else if (ve > vs)
-        hp_xml_put_text(x, key, vs, (size_t)(ve - vs));
-    }
+    hp_xml_attrs(p + nl, gt, key, x);
+    if (hp_xml_has_markup(vs, ve))
+      hp_xml_flatten(vs, ve, key, x, depth + 1);           /* nested element */
+    else if (ve > vs)
+      hp_xml_put_text(x, key, vs, (size_t)(ve - vs));
     p = eend;
   }
   /* Own text beside (or instead of) children. This function only runs on
@@ -4085,9 +4273,9 @@ static void hp_xml_flatten(const char *p, const char *end, const char *prefix,
  * whose leaf field is more numerous than its record (a list of <target>s each
  * holding many <name>s). */
 static int hp_xml_record_tag(const char *body, char *out, size_t cap) {
-  struct { char n[96]; int c; } tally[64];
+  struct { char n[HP_XML_NAME]; int c; } tally[64];
   int nt = 0;
-  char name[96];
+  char name[HP_XML_NAME];
   const char *bend = body + strlen(body);
   for (const char *p = body; (p = strchr(p, '<')) != NULL; ) {
     if (p[1] == '!') { p = hp_xml_skip_bang(p, bend); continue; } /* CDATA payload is not markup */
@@ -4169,7 +4357,7 @@ static int hp_run_xml(hp_run_state *st, const char *body) {
   int found = 0;
   cJSON *flats = cJSON_CreateArray();
   if (!flats) return 0;
-  /* Per record, what the flatten bounds kept out — the records are flattened
+  /* Per record, what a failed allocation kept out — the records are flattened
    * here and emitted below, so the count travels beside them and is handed to
    * hp_emit_record's `_fields_dropped` stamp at emit time. */
   int *drops = NULL, ndrops = 0, cdrops = 0;
@@ -4198,6 +4386,7 @@ static int hp_run_xml(hp_run_state *st, const char *body) {
        * than on the first prose field. */
       hp_xml_attrs(after, gt, "", &x);
       if (!selfclose) hp_xml_flatten(gt + 1, endrec, "", &x, 0);
+      seen_free(&x.keys);
       /* Collected rather than emitted here: the collision guard needs every
        * record of the page keyed BEFORE the first one is emitted, exactly as
        * the JSON and CSV paths do it. */
@@ -5283,21 +5472,20 @@ static void hp_shape_notices(hp_run_state *st, intel_sink *sink,
     cJSON_AddStringToObject(p, "query", q);
     cJSON_AddStringToObject(p, "declared_id_keys", s->id_keys ? s->id_keys : "");
     cJSON_AddNumberToObject(p, "records_affected", st->sh_id_trunc);
-    cJSON_AddNumberToObject(p, "flatten_property_cap", HP_MAX_PROPS);
     cJSON_AddNumberToObject(p, "pages_read", st->page);
     cJSON_AddNumberToObject(p, "records_emitted", emitted);
     cJSON_AddStringToObject(p, "remedy",
-      "these records are large enough that flattening stopped before reaching "
-      "the declared key, so they were keyed on the fallback list instead — for "
-      "a statistical document that is a dimension label shared by every "
-      "record, and the sink then collapses them onto one row. Declare a "
-      "shorter id_keys that appears early in the record, or split the source "
-      "so single records stay under the property cap");
+      "flattening these records was cut short by a failed allocation before "
+      "it reached the declared key, so they were keyed on the fallback list "
+      "instead — for a statistical document that is a dimension label shared "
+      "by every record, and the sink then collapses them onto one row. The "
+      "flatten drops nothing by design, so this is the machine's memory: "
+      "re-run, and read the run's memory use if it repeats");
     snprintf(title, sizeof title,
              "%s: id_keys \"%s\" was unreachable on %d record(s) whose flatten "
-             "hit the %d-property cap — those records were keyed on the "
-             "fallback, not on the declaration",
-             s->id, s->id_keys ? s->id_keys : "", st->sh_id_trunc, HP_MAX_PROPS);
+             "failed part-way — those records were keyed on the fallback, not "
+             "on the declaration",
+             s->id, s->id_keys ? s->id_keys : "", st->sh_id_trunc);
     jo_shape_notice(sink, s->id, "id-keys-truncated", title, p, TAGS);
   }
 
@@ -5435,7 +5623,7 @@ static void hp_shape_notices(hp_run_state *st, intel_sink *sink,
     cJSON_AddBoolToObject(p, "rows_capped", (st->sh_table_capped & 1) != 0);
     cJSON_AddBoolToObject(p, "width_capped", (st->sh_table_capped & 2) != 0);
     cJSON_AddStringToObject(p, "reason",
-      "the HTML table claimed more rows (HT_MAX_ROWS, 1,000,000) or a wider row "
+      "the HTML table claimed more rows (HT_MAX_ROWS, the int overflow guard) or a wider row "
       "(HT_MAX_WIDTH, 65,536 cells) than lib/htmlparse.c will allocate for "
       "untrusted input, and was cut at that bound");
     cJSON_AddStringToObject(p, "remedy",
@@ -6503,7 +6691,7 @@ dated_restart:;
      * and the truncation notice then said 0 records were used while the sink
      * held every record of the earlier pages. */
     out = st.emitted;
-    /* The inflated ZIP entry — up to JO_ZIP_MAX_OUT (256 MB) per page, and it
+    /* The inflated ZIP entry — as large as the archive makes it ($JO_ZIP_MAX_OUT bounds it when set), and it
      * was never freed: 30 runs of a row serving a 2 MB entry held 60 MB. */
     free(unz);
     http_response_free(&hr);

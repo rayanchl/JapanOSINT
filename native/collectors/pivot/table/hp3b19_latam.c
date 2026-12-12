@@ -857,7 +857,8 @@ static const hp_source HP3B19_LATAM[] = {
      * `:id` system column is exact, and `$order=:id` also pins the sort so
      * offset paging cannot re-serve or skip a row. Verified live 2026-09-11:
      * pages 1-2 return 2,000 records and 2,000 distinct `:id`. */
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 5,909 rows was re-created on or after 2026-11-30, so the publisher replaces the dataset and :id re-mints on each replace. only precio+fecha_de_resolucion+mineral reaches the 5,865 ceiling, and a price is an amount. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .title_keys = "mineral,precio",
     .description = "The resolution-by-resolution base prices Colombia's mining and "
       "energy planning unit sets for each mineral, with the resolution "
@@ -992,8 +993,9 @@ static const hp_source HP3B19_LATAM[] = {
     /* 2026-11-07: `$order=:id`: a paged walk with no order; `id_keys = ":id"` + `$select=*,:id`: no id_keys was declared, so a record keyed on a fallback field or its title and could collapse across pages; Socrata serves its row id only when asked (CLAUDE.md, TCEQ). Measured on www.datos.gov.co: $order=frobnicate is HTTP 400,
      * :id ascending and descending answer different pages, every row
      * carries a distinct :id, and $offset pages are disjoint. */
-    .url = "https://www.datos.gov.co/resource/fs36-azrv.json?%24limit=1000&%24select=*,:id&%24order=%3Aid",
-    .id_keys = ":id",
+    .url = "https://www.datos.gov.co/resource/fs36-azrv.json?%24limit=1000&%24select=*&%24order=%3Aid",
+    /* 2026-12-07: re-keyed from :id. Every one of the 1,452 rows was re-created on or after 2026-11-17, so the publisher replaces the dataset and :id re-mints on each replace. the accountant's identity number + the sanction resolution: 1,452 of 1,452 over the whole dataset, none missing (c_dula+proceso_jur_dico 1,451). docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "c_dula+resoluci_n",
     .interval = 3600,
     .page_param = "%24offset",
     .page_size = 1000,
@@ -1045,7 +1047,8 @@ static const hp_source HP3B19_LATAM[] = {
      * :id ascending and descending answer different pages, every row
      * carries a distinct :id, and $offset pages are disjoint. */
     .url = "https://www.datos.gov.co/resource/8hqm-7fdt.json?%24limit=1000&%24order=%3Aid&%24select=*,:id",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 215,058 rows was re-created on or after 2026-11-24, so the publisher replaces the dataset and :id re-mints on each replace. the only column reaching the 215,058 ceiling is id, a serial 1..215,058 whose survival of a replace is unmeasured. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .interval = 86400,
     .page_param = "%24offset",
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */

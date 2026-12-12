@@ -1,0 +1,171 @@
+id	platform	dataset	id_reading_2026_12_09	id_observed_across_two_reads	key_chosen	distinct_ceiling	engine_read_expected_distinct	engine_stored	verdict
+JO74_SOCRATA_0B52941C4F	socrata	www.datos.gov.co/qxc2-itbp	oldest :created_at 2026-12-07, 4301 rows		$record	4301 of 4301 rows (whole)	4301	4301	CONFIRMED
+JO74_SOCRATA_105C2EA5E2	socrata	www.datos.gov.co/s34r-vs6z	oldest :created_at 2026-12-07, 175 rows		$record	175 of 175 rows (whole)	175	175	CONFIRMED
+JO74_SOCRATA_1B2F92DA67	socrata	data.bayareametro.gov/mcq4-ezqk	oldest :created_at 2026-12-08, 259558 rows		$record	not read whole	20000	20000	CONFIRMED
+JO74_SOCRATA_234342D11C	socrata	www.data.act.gov.au/namn-x5n9	oldest :created_at 2026-12-07, 160 rows		$record	160 of 160 rows (whole)	160	160	CONFIRMED
+JO74_SOCRATA_3836895B2D	socrata	health.data.ny.gov/ebmi-8ctw	oldest :created_at 2026-12-08, 9339 rows		$record	9335 of 9339 rows (whole)	9335	9335	CONFIRMED
+JO74_SOCRATA_4149004DCE	socrata	www.datos.gov.co/t3bg-w8xw	oldest :created_at 2026-12-09, 956 rows		$record	956 of 956 rows (whole)	956	956	CONFIRMED
+JO74_SOCRATA_48D1CBC0A9	socrata	data.texas.gov/azae-8krr	oldest :created_at 2026-12-07, 106996 rows		$record	106992 of 106996 rows (whole)	20000	20000	CONFIRMED
+JO74_SOCRATA_5089338F57	socrata	data.kcmo.org/wvm2-yavt	oldest :created_at 2026-12-07, 53553 rows		$record	53553 of 53553 rows (whole)	20000	20000	CONFIRMED
+JO74_SOCRATA_5801AE478A	socrata	www.datos.gov.co/vwqt-xc3z	oldest :created_at 2026-12-07, 107 rows		$record	107 of 107 rows (whole)	107	107	CONFIRMED
+JO74_SOCRATA_58CE1A2C5A	socrata	datahub.austintexas.gov/t4xg-fnyp	oldest :created_at 2026-12-07, 942 rows		commendation_number	941 of 942 rows (whole)	941	941	CONFIRMED
+JO74_SOCRATA_5905143CB5	socrata	data.cityofnewyork.us/ebb7-mvp5	oldest :created_at 2026-12-07, 25414 rows		$record	25414 of 25414 rows (whole)	20000	20000	CONFIRMED
+JO74_SOCRATA_5C43E71DC7	socrata	www.datos.gov.co/r85m-vv6c	oldest :created_at 2026-12-07, 79929 rows		$record	79925 of 79929 rows (whole)	19999	19999	CONFIRMED
+JO74_SOCRATA_737327554E	socrata	datahub.austintexas.gov/qwt7-pfwv	oldest :created_at 2026-12-07, 353139 rows		$record	not read whole	20000	20000	CONFIRMED
+JO74_SOCRATA_858CE4381E	socrata	data.ny.gov/nhjr-rpi2	oldest :created_at 2026-12-07, 54515 rows		$record	54514 of 54515 rows (whole)	19999	19999	CONFIRMED
+JO74_SOCRATA_8A6661D7A9	socrata	www.datos.gov.co/gwqv-sqvs	oldest :created_at 2026-12-07, 93489 rows		matricula	93489 of 93489 rows (whole)	20000	20000	CONFIRMED
+JO74_SOCRATA_909F14E876	socrata	www.datos.gov.co/vet4-zq8i	oldest :created_at 2026-12-07, 246 rows		$record	246 of 246 rows (whole)	246	246	CONFIRMED
+JO74_SOCRATA_A66241110C	socrata	datahub.austintexas.gov/pfjx-tjrm	oldest :created_at 2026-12-07, 9 rows		$record	9 of 9 rows (whole)	9	9	CONFIRMED
+JO74_SOCRATA_C5F64ADDE8	socrata	datainsights.encinitasca.gov/tmka-rcvu	oldest :created_at 2026-12-07, 17 rows		$record	17 of 17 rows (whole)	17	17	CONFIRMED
+JO74_SOCRATA_D6E4B318D9	socrata	data.texas.gov/c4xz-httr	oldest :created_at 2026-12-07, 2089807 rows		$record	not read whole	19891	19891	CONFIRMED
+JO74_SOCRATA_E11E822651	socrata	data.modestogov.com/qrkz-b85q	oldest :created_at 2026-12-08, 189 rows		$record	189 of 189 rows (whole)	189	189	CONFIRMED
+JO74_SOCRATA_E1B4E3D1D5	socrata	data.cityofnewyork.us/tm9k-c4na	oldest :created_at 2026-12-08, 1144 rows		$record	1050 of 1144 rows (whole)	1050	1050	CONFIRMED
+JO74_SOCRATA_E4C1E5B1E5	socrata	datahub.austintexas.gov/vchz-d9ng	oldest :created_at 2026-12-07, 352390 rows		$record	not read whole	20000	20000	CONFIRMED
+JO74_SOCRATA_E987C9FD73	socrata	datahub.austintexas.gov/y77z-cte5	oldest :created_at 2026-12-07, 948 rows		cadetid	948 of 948 rows (whole)	948	948	CONFIRMED
+JO74_SOCRATA_F0FE983DED	socrata	data.bayareametro.gov/rivh-jm2a	oldest :created_at 2026-12-06, 2 rows		$record	2 of 2 rows (whole)	2	2	CONFIRMED
+JO75_CKAN_030CA7A35E	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 493087..502084 for 8998 rows (seq_continued)		$record	8982 of 8998 rows (whole)	8982	8982	CONFIRMED
+JO75_CKAN_0A1AEAE172	ckan	datosabiertos.malaga.eu	_id 160..171 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO75_CKAN_0BB1D07EB6	ckan	data.ontario.ca	_id 154..204 for 51 rows (seq_continued)		$record	51 of 51 rows (whole)	51	51	CONFIRMED
+JO75_CKAN_125715C404	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 1975716..1977147 for 1432 rows (seq_continued)		POLL_ID	1432 of 1432 rows (whole)	1432	1432	CONFIRMED
+JO75_CKAN_15859CFEBB	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 1353416..1383100 for 29685 rows (seq_continued)		$record	29665 of 29685 rows (whole)	19984	19984	CONFIRMED
+JO75_CKAN_16CDB6D1E3	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 3068630..3085036 for 16407 rows (seq_continued)		$record	16407 of 16407 rows (whole)	16407	16407	CONFIRMED
+JO75_CKAN_1733793CED	ckan	data.ontario.ca	_id 53..104 for 52 rows (seq_continued)		$record	52 of 52 rows (whole)	52	52	CONFIRMED
+JO75_CKAN_22B809275E	ckan	datosabiertos.malaga.eu	_id 2406..2590 for 185 rows (seq_continued)		$record	185 of 185 rows (whole)	185	185	CONFIRMED
+JO75_CKAN_232F38144B	ckan	data.wprdc.org	_id 229483..231457 for 1975 rows (seq_continued)		$record	1975 of 1975 rows (whole)	1975	1975	CONFIRMED
+JO75_CKAN_25133FC1F2	ckan	data.ontario.ca	_id 52..102 for 51 rows (seq_continued)		$record	51 of 51 rows (whole)	51	51	CONFIRMED
+JO75_CKAN_293C9C4562	ckan	data.gov.gr	_id 70636..161328 for 90693 rows (seq_continued)		$record	90693 of 90693 rows (whole)	20000	20000	CONFIRMED
+JO75_CKAN_2F1271D10B	ckan	datosabiertos.malaga.eu	_id 157..168 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO75_CKAN_3038396CFE	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 20105816..20195328 for 89513 rows (seq_continued)		PERMIT_NUMBER	89513 of 89513 rows (whole)	20000	20000	CONFIRMED
+JO75_CKAN_49EAADE869	ckan	api.neso.energy	_id 1..4043503 for 1918503 rows (gaps)		$record	not read whole	20000	20000	CONFIRMED
+JO75_CKAN_4D3D42AA25	ckan	data.gov.gr	_id 86781..177469 for 90689 rows (seq_continued)		$record	90689 of 90689 rows (whole)	20000	20000	CONFIRMED
+JO75_CKAN_5D61B2E8DC	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 55884..57246 for 1363 rows (seq_continued)		$record	1363 of 1363 rows (whole)	1363	1363	CONFIRMED
+JO75_CKAN_5FD59A38F0	ckan	datosabiertos.malaga.eu	_id 13460..14425 for 966 rows (seq_continued)		ID_ZONAVERDE	966 of 966 rows (whole)	966	966	CONFIRMED
+JO75_CKAN_60646EDADF	ckan	datosabiertos.malaga.eu	_id 157..168 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO75_CKAN_6521E14B19	ckan	data.wprdc.org	_id 1..50576 for 4706 rows (gaps)		license_number	4706 of 4706 rows (whole)	4706	4706	CONFIRMED
+JO75_CKAN_6B8B52D3FD	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 54877..56088 for 1212 rows (seq_continued)		sign_id	1212 of 1212 rows (whole)	1212	1212	CONFIRMED
+JO75_CKAN_6BF2E3F90E	ckan	data.ontario.ca	_id 154..204 for 51 rows (seq_continued)		$record	51 of 51 rows (whole)	51	51	CONFIRMED
+JO75_CKAN_70D8628647	ckan	data.wprdc.org	_id 657064..739281 for 82218 rows (seq_continued)		$record	82218 of 82218 rows (whole)	20000	20000	CONFIRMED
+JO75_CKAN_70EE75231E	ckan	datosabiertos.malaga.eu	_id 177..187 for 11 rows (seq_continued)		$record	11 of 11 rows (whole)	11	11	CONFIRMED
+JO75_CKAN_72B7F40F22	ckan	datosabiertos.malaga.eu	_id 449694..474076 for 24383 rows (seq_continued)		ID_DELCALZADA	24383 of 24383 rows (whole)	20000	20000	CONFIRMED
+JO75_CKAN_7C93568984	ckan	data.gov.gr	_id 877071..967741 for 90671 rows (seq_continued)		$record	90671 of 90671 rows (whole)	20000	20000	CONFIRMED
+JO75_CKAN_7F9C06A453	ckan	datosabiertos.malaga.eu	_id 100222..107954 for 7733 rows (seq_continued)		ID_MANZANA	7733 of 7733 rows (whole)	7733	7733	CONFIRMED
+JO75_CKAN_83E9846B06	ckan	data.ontario.ca	_id 52..102 for 51 rows (seq_continued)		$record	51 of 51 rows (whole)	51	51	CONFIRMED
+JO75_CKAN_85C7611F78	ckan	data.ontario.ca	_id 53..104 for 52 rows (seq_continued)		$record	52 of 52 rows (whole)	52	52	CONFIRMED
+JO75_CKAN_87FFCA3B8D	ckan	data.ontario.ca	_id 53..104 for 52 rows (seq_continued)		$record	52 of 52 rows (whole)	52	52	CONFIRMED
+JO75_CKAN_89D871A968	ckan	data.ontario.ca	_id 53..104 for 52 rows (seq_continued)		$record	52 of 52 rows (whole)	52	52	CONFIRMED
+JO75_CKAN_A8093678C2	ckan	datosabiertos.malaga.eu	_id 2406..2590 for 185 rows (seq_continued)		$record	185 of 185 rows (whole)	185	185	CONFIRMED
+JO75_CKAN_ADBC51BBD0	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 192243..195853 for 3611 rows (seq_continued)		$record	3611 of 3611 rows (whole)	3611	3611	CONFIRMED
+JO75_CKAN_AE508EEE9F	ckan	datosabiertos.malaga.eu	_id 160..171 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO75_CKAN_B040E42FF8	ckan	data.wprdc.org	_id 29918065..33085110 for 584996 rows (seq_continued)		$record	not read whole	20000	20000	CONFIRMED
+JO75_CKAN_B5BEB63F38	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 7509..7670 for 162 rows (seq_continued)		$record	162 of 162 rows (whole)	162	162	CONFIRMED
+JO75_CKAN_BED95D9788	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 58764..60213 for 1450 rows (seq_continued)		$record	1450 of 1450 rows (whole)	1450	1450	CONFIRMED
+JO75_CKAN_C1AE60C850	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 613125..626268 for 13144 rows (seq_continued)		$record	13133 of 13144 rows (whole)	13133	13133	CONFIRMED
+JO75_CKAN_C1B3CC66A4	ckan	datosabiertos.malaga.eu	_id 5670..6110 for 441 rows (seq_continued)		ID_SECCENSAL	441 of 441 rows (whole)	441	441	CONFIRMED
+JO75_CKAN_CD5B5963AF	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 65232..66822 for 1591 rows (seq_continued)		$record	1591 of 1591 rows (whole)	1591	1591	CONFIRMED
+JO75_CKAN_CFB43B77A0	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 1804516..1836409 for 31894 rows (seq_continued)		$record	31741 of 31894 rows (whole)	19847	19847	CONFIRMED
+JO75_CKAN_D4C95702F8	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 654852..669020 for 14169 rows (seq_continued)		location_id	14169 of 14169 rows (whole)	14169	14169	CONFIRMED
+JO75_CKAN_D67C392A04	ckan	data.wprdc.org	_id 1..85304 for 8480 rows (gaps)		license_number	8480 of 8480 rows (whole)	8480	8480	CONFIRMED
+JO75_CKAN_D92FBD6A2F	ckan	data.wprdc.org	_id 1..58390 for 5656 rows (gaps)		license_number	5656 of 5656 rows (whole)	5656	5656	CONFIRMED
+JO75_CKAN_E517ACB118	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 40398..40578 for 181 rows (seq_continued)		PERMIT_NUM	181 of 181 rows (whole)	181	181	CONFIRMED
+JO75_CKAN_E5AF9320C6	ckan	data.ontario.ca	_id 54..106 for 53 rows (seq_continued)		$record	53 of 53 rows (whole)	53	53	CONFIRMED
+JO75_CKAN_E8D4A46834	ckan	data.gov.gr	_id 90121..180974 for 90854 rows (seq_continued)		$record	90679 of 90854 rows (whole)	20000	20000	CONFIRMED
+JO75_CKAN_E8D650E455	ckan	datosabiertos.malaga.eu	_id 177..187 for 11 rows (seq_continued)		$record	11 of 11 rows (whole)	11	11	CONFIRMED
+JO75_CKAN_F400B01BBD	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 3986921..4004916 for 17996 rows (seq_continued)		$record	17996 of 17996 rows (whole)	17996	17996	CONFIRMED
+JO75_CKAN_F6233141F8	ckan	data.ontario.ca	_id 53..104 for 52 rows (seq_continued)		$record	52 of 52 rows (whole)	52	52	CONFIRMED
+JO75_CKAN_FC0AF35578	ckan	data.ontario.ca	_id 54..106 for 53 rows (seq_continued)		$record	53 of 53 rows (whole)	53	53	CONFIRMED
+JO75_CKAN_FCEB9D62BF	ckan	data.ontario.ca	_id 53..104 for 52 rows (seq_continued)		$record	52 of 52 rows (whole)	52	52	CONFIRMED
+JO75_CKAN_FEA2E033DB	ckan	datosabiertos.malaga.eu	_id 5670..6110 for 441 rows (seq_continued)		ID_SECCENSAL	441 of 441 rows (whole)	441	441	CONFIRMED
+JO75_CKAN_FF8B5037D3	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 42723..43764 for 1042 rows (seq_continued)		$record	1042 of 1042 rows (whole)	1042	1042	CONFIRMED
+JO76_CKAN_04749B5532	ckan	api.neso.energy	_id 2..10592 for 10590 rows (seq_continued)		$record	10590 of 10590 rows (whole)	10590	10590	CONFIRMED
+JO76_CKAN_0D8E0926FB	ckan	api.neso.energy	_id 1..600 for 216 rows (gaps)	stable: 20 of first 20 rows kept their _id, 0 moved, 0 gone (2026-12-09T01:02 -> 2026-12-09T03:03)	$record	216 of 216 rows (whole)	216	216	CONFIRMED
+JO76_CKAN_115F839C12	ckan	api.neso.energy	_id 609..242521 for 175863 rows (seq_continued)		$record	171777 of 175863 rows (whole)	18723	18723	CONFIRMED
+JO76_CKAN_1B7427D9BD	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 769980..772936 for 2957 rows (seq_continued)		$record	2957 of 2957 rows (whole)	2957	2957	CONFIRMED
+JO76_CKAN_25D88D1526	ckan	api.neso.energy	_id 97..206018 for 119637 rows (seq_continued)		$record	106771 of 119637 rows (whole)	17890	17890	CONFIRMED
+JO76_CKAN_2B61C183B1	ckan	data.wprdc.org	_id 1393723..1406392 for 12670 rows (seq_continued)		$record	12670 of 12670 rows (whole)	12670	12670	CONFIRMED
+JO76_CKAN_2D1C30147A	ckan	data.wprdc.org	_id 62155699..62190713 for 35015 rows (seq_continued)	stable: 20 of first 20 rows kept their _id, 0 moved, 0 gone (2026-12-09T01:00 -> 2026-12-09T03:03)	$record	35015 of 35015 rows (whole)	20000	20000	CONFIRMED
+JO76_CKAN_42CDC8DA3C	ckan	api.neso.energy	_id 76387..1767927 for 37368 rows (seq_continued)		$record	37368 of 37368 rows (whole)	20000	20000	CONFIRMED
+JO76_CKAN_42E66D7503	ckan	data.wprdc.org	_id 1..34171 for 8211 rows (gaps)	stable: 20 of first 20 rows kept their _id, 0 moved, 0 gone (2026-12-09T01:00 -> 2026-12-09T03:03)	$record	8211 of 8211 rows (whole)	8211	8211	CONFIRMED
+JO76_CKAN_53F8C4EF7D	ckan	api.neso.energy	_id 1..2359802 for 33092 rows (gaps)		$record	33092 of 33092 rows (whole)	20000	20000	CONFIRMED
+JO76_CKAN_570630B541	ckan	data.wprdc.org	_id 136885..136925 for 41 rows (seq_continued)	ids_changed: 0 of first 20 rows kept their _id, 20 moved, 0 gone (2026-12-09T01:00 -> 2026-12-09T03:03)	$record	41 of 41 rows (whole)	41	41	CONFIRMED
+JO76_CKAN_579E510479	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 1832291..1864870 for 32580 rows (seq_continued)		$record	32580 of 32580 rows (whole)	20000	20000	CONFIRMED
+JO76_CKAN_59CC36346D	ckan	data.wprdc.org	_id 587071..1174118 for 587048 rows (seq_continued)		$record	not read whole	20000	20000	CONFIRMED
+JO76_CKAN_5D4EE92F1B	ckan	data.wprdc.org	_id 4885..4893 for 9 rows (seq_continued)		$record	9 of 9 rows (whole)	9	9	CONFIRMED
+JO76_CKAN_613F87F375	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 27811..28398 for 588 rows (seq_continued)		$record	588 of 588 rows (whole)	588	588	CONFIRMED
+JO76_CKAN_6B8E8BFD3C	ckan	api.neso.energy	_id 1..2861927 for 40595 rows (gaps)		$record	40595 of 40595 rows (whole)	20000	20000	CONFIRMED
+JO76_CKAN_6FCD9FE941	ckan	data.wprdc.org	_id 12407836..12420293 for 12458 rows (seq_continued)	stable: 20 of first 20 rows kept their _id, 0 moved, 0 gone (2026-12-09T01:00 -> 2026-12-09T03:03)	$record	12458 of 12458 rows (whole)	12458	12458	CONFIRMED
+JO76_CKAN_725C94F30C	ckan	api.neso.energy	_id 149752..2426893 for 32481 rows (seq_continued)		$record	32481 of 32481 rows (whole)	20000	20000	CONFIRMED
+JO76_CKAN_827D037266	ckan	api.neso.energy	_id 188101..2428135 for 45799 rows (seq_continued)		$record	45799 of 45799 rows (whole)	20000	20000	CONFIRMED
+JO76_CKAN_8A933565ED	ckan	data.wprdc.org	_id 119494..119534 for 41 rows (seq_continued)	ids_changed: 0 of first 20 rows kept their _id, 20 moved, 0 gone (2026-12-09T01:00 -> 2026-12-09T03:03)	$record	41 of 41 rows (whole)	41	41	CONFIRMED
+JO76_CKAN_8D9DB5930A	ckan	ckan0.cf.opendata.inter.prod-toronto.ca	_id 49522..50555 for 1034 rows (seq_continued)		$record	1034 of 1034 rows (whole)	1034	1034	CONFIRMED
+JO76_CKAN_9EFFB5FE26	ckan	data.wprdc.org	_id 116656..116696 for 41 rows (seq_continued)	ids_changed: 0 of first 20 rows kept their _id, 20 moved, 0 gone (2026-12-09T01:00 -> 2026-12-09T03:03)	$record	41 of 41 rows (whole)	41	41	CONFIRMED
+JO76_CKAN_A83D74E2F2	ckan	api.neso.energy	_id 1..149453345 for 99139 rows (gaps)	stable: 20 of first 20 rows kept their _id, 0 moved, 0 gone (2026-12-09T01:03 -> 2026-12-09T03:04)	$record	99139 of 99139 rows (whole)	20000	20000	CONFIRMED
+JO76_CKAN_B3B88EFFD6	ckan	api.neso.energy	_id 97..250460 for 149372 rows (seq_continued)		$record	134930 of 149372 rows (whole)	19687	19687	CONFIRMED
+JO76_CKAN_B71B3283C6	ckan	data.wprdc.org	_id 2782528..2783631 for 1104 rows (seq_continued)	ids_changed: 0 of first 20 rows kept their _id, 20 moved, 0 gone (2026-12-09T01:00 -> 2026-12-09T03:03)	$record	828 of 828 rows (whole)	828	828	CONFIRMED
+JO76_CKAN_BBA3EE6598	ckan	data.wprdc.org	_id 362..722 for 361 rows (seq_continued)		$record	361 of 361 rows (whole)	361	361	CONFIRMED
+JO76_CKAN_BD89C4E171	ckan	data.wprdc.org	_id 1..33742 for 8136 rows (gaps)	stable: 20 of first 20 rows kept their _id, 0 moved, 0 gone (2026-12-09T01:00 -> 2026-12-09T03:03)	$record	8136 of 8136 rows (whole)	8136	8136	CONFIRMED
+JO76_CKAN_C5439C6644	ckan	api.neso.energy	_id 1562..185196 for 152652 rows (seq_continued)		$record	144856 of 152652 rows (whole)	19140	19140	CONFIRMED
+JO76_CKAN_C8B86A3392	ckan	api.neso.energy	_id 1..4403407 for 65409 rows (gaps)		$record	65409 of 65409 rows (whole)	20000	20000	CONFIRMED
+JO76_CKAN_D6A1C4EEDB	ckan	api.neso.energy	_id 26..45770 for 45745 rows (seq_continued)		$record	45745 of 45745 rows (whole)	20000	20000	CONFIRMED
+JO76_CKAN_D8977CECB4	ckan	data.wprdc.org	_id 8251..8346 for 96 rows (seq_continued)		pin	96 of 96 rows (whole)	96	96	CONFIRMED
+JO76_CKAN_EA5D6C7F76	ckan	api.neso.energy	_id 97..211067 for 139311 rows (seq_continued)		$record	128725 of 139311 rows (whole)	19780	19780	CONFIRMED
+JO76_CKAN_F2EA29C0A0	ckan	data.wprdc.org	_id 1981..1989 for 9 rows (seq_continued)		$record	9 of 9 rows (whole)	9	9	CONFIRMED
+JO76_CKAN_F381B35C70	ckan	data.wprdc.org	_id 560539..590015 for 29477 rows (seq_continued)		node_id	29477 of 29477 rows (whole)	20000	20000	CONFIRMED
+JO76_CKAN_F58CB94FF8	ckan	api.neso.energy	_id 101..178911 for 138353 rows (seq_continued)		$record	130157 of 138353 rows (whole)	19443	19443	CONFIRMED
+JO77_CKAN_08B8745BE6	ckan	data.wprdc.org	_id 450319..476739 for 26421 rows (seq_continued)		ar_id	26421 of 26421 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_0DB771E9BD	ckan	data.wprdc.org	_id 642940..682569 for 39630 rows (seq_continued)		ar_id	39630 of 39630 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_12E4CF5CD0	ckan	data.wprdc.org	_id 475597..505244 for 29648 rows (seq_continued)		ar_id	29648 of 29648 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_153D9CC11E	ckan	data.wprdc.org	_id 4254889..4317673 for 62785 rows (seq_continued)		$record	62755 of 62785 rows (whole)	19997	19997	CONFIRMED
+JO77_CKAN_1559BA5B37	ckan	data.wprdc.org	_id 102499..105953 for 3455 rows (seq_continued)		$record	3357 of 3455 rows (whole)	3357	3357	CONFIRMED
+JO77_CKAN_156FB02C62	ckan	data.wprdc.org	_id 495232..524296 for 29065 rows (seq_continued)		ar_id	29065 of 29065 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_2C002DE6BF	ckan	data.wprdc.org	_id 4524895..4592554 for 67660 rows (seq_continued)		$record	67600 of 67660 rows (whole)	19989	19989	CONFIRMED
+JO77_CKAN_359E6B64BF	ckan	data.wprdc.org	_id 3605020..3631224 for 26205 rows (seq_continued)		pin	26205 of 26205 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_3FDBBF5037	ckan	api.neso.energy	_id 448823..3127222 for 2678400 rows (seq_continued)		$record	not read whole	20000	20000	CONFIRMED
+JO77_CKAN_43CA820679	ckan	data.wprdc.org	_id 498202..529237 for 31036 rows (seq_continued)		ar_id	31036 of 31036 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_4CCE327B24	ckan	data.wprdc.org	_id 2074381..2078173 for 3793 rows (seq_continued)		store_id	3793 of 3793 rows (whole)	3793	3793	CONFIRMED
+JO77_CKAN_4F994DB72C	ckan	data.wprdc.org	_id 841435..845028 for 3594 rows (seq_continued)	stable: 20 of first 20 rows kept their _id, 0 moved, 0 gone (2026-12-09T01:00 -> 2026-12-09T03:03)	$record	3565 of 3594 rows (whole)	3565	3565	CONFIRMED
+JO77_CKAN_518AC32BA4	ckan	data.wprdc.org	_id 484408..512827 for 28420 rows (seq_continued)		ar_id	28420 of 28420 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_5A0D6B987C	ckan	data.wprdc.org	_id 9014162..9086345 for 72184 rows (seq_continued)		$record	72115 of 72184 rows (whole)	19993	19993	CONFIRMED
+JO77_CKAN_5A36F2AB1D	ckan	data.wprdc.org	_id 558229..592829 for 34601 rows (seq_continued)		ar_id	34601 of 34601 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_5AA9049EBC	ckan	data.wprdc.org	_id 488500..518944 for 30445 rows (seq_continued)		ar_id	30445 of 30445 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_6471C763AB	ckan	data.wprdc.org	_id 9857959..10399593 for 541635 rows (seq_continued)		$record	not read whole	20000	20000	CONFIRMED
+JO77_CKAN_68EFE67315	ckan	data.wprdc.org	_id 3593569..3653594 for 60026 rows (seq_continued)	stable: 20 of first 20 rows kept their _id, 0 moved, 0 gone (2026-12-09T01:00 -> 2026-12-09T03:03)	$record	59991 of 60026 rows (whole)	19992	19992	CONFIRMED
+JO77_CKAN_6EA4896060	ckan	data.wprdc.org	_id 488203..516847 for 28645 rows (seq_continued)		ar_id	28645 of 28645 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_79B9B8AB62	ckan	data.wprdc.org	_id 743425..748475 for 5051 rows (seq_continued)		pin	5051 of 5051 rows (whole)	5051	5051	CONFIRMED
+JO77_CKAN_7F46786221	ckan	data.wprdc.org	_id 511501..543335 for 31835 rows (seq_continued)		ar_id	31835 of 31835 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_82E4B8C9C2	ckan	data.wprdc.org	_id 503449..533083 for 29635 rows (seq_continued)		ar_id	29635 of 29635 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_92CCA1581A	ckan	data.wprdc.org	_id 11940358..11979739 for 39382 rows (seq_continued)		device_id	39382 of 39382 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_95B3D19E95	ckan	data.wprdc.org	_id 463387..490567 for 27181 rows (seq_continued)		ar_id	27181 of 27181 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_97F97146F0	ckan	data.wprdc.org	_id 3433..3571 for 139 rows (seq_continued)		$record	139 of 139 rows (whole)	139	139	CONFIRMED
+JO77_CKAN_9945295764	ckan	data.wprdc.org	_id 12066286..12148739 for 82454 rows (seq_continued)		$record	82331 of 82454 rows (whole)	19969	19969	CONFIRMED
+JO77_CKAN_9D3BA88F1E	ckan	data.wprdc.org	_id 459889..486869 for 26981 rows (seq_continued)		ar_id	26981 of 26981 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_AC983D98F1	ckan	data.wprdc.org	_id 2740..2813 for 74 rows (seq_continued)		$record	74 of 74 rows (whole)	74	74	CONFIRMED
+JO77_CKAN_B399CC923C	ckan	data.wprdc.org	_id 30680365..30747854 for 67490 rows (seq_continued)	stable: 20 of first 20 rows kept their _id, 0 moved, 0 gone (2026-12-09T01:00 -> 2026-12-09T03:03)	permit_id	67490 of 67490 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_CD849B3503	ckan	data.wprdc.org	_id 31048216..31099047 for 50832 rows (seq_continued)	stable: 20 of first 20 rows kept their _id, 0 moved, 0 gone (2026-12-09T01:00 -> 2026-12-09T03:03)	$record	50741 of 50832 rows (whole)	19983	19983	CONFIRMED
+JO77_CKAN_D20FF4A4E5	ckan	data.wprdc.org	_id 607300..644800 for 37501 rows (seq_continued)		ar_id	37501 of 37501 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_D2A4DDAA69	ckan	data.wprdc.org	_id 685675..730566 for 44892 rows (seq_continued)		ar_id	44892 of 44892 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_DA5420D9D0	ckan	data.wprdc.org	_id 11099947..11175923 for 75977 rows (seq_continued)		$record	75885 of 75977 rows (whole)	19987	19987	CONFIRMED
+JO77_CKAN_EADC488709	ckan	data.wprdc.org	_id 535063..568284 for 33222 rows (seq_continued)		ar_id	33222 of 33222 rows (whole)	20000	20000	CONFIRMED
+JO77_CKAN_EF75E31877	ckan	data.wprdc.org	_id 1..19871 for 2150 rows (gaps)		$record	2150 of 2150 rows (whole)	2150	2150	CONFIRMED
+JO77_CKAN_F4247F9DFA	ckan	data.wprdc.org	_id 91644334..91855717 for 211384 rows (seq_continued)		$record	not read whole	20000	20000	CONFIRMED
+JO77_CKAN_FD3BA1D4F5	ckan	data.wprdc.org	_id 522325..554801 for 32477 rows (seq_continued)		ar_id	32477 of 32477 rows (whole)	20000	20000	CONFIRMED
+JO78_CKAN_06A3572F0A	ckan	data.qld.gov.au	_id 11..20 for 10 rows (seq_continued)		$record	10 of 10 rows (whole)	10	10	CONFIRMED
+JO78_CKAN_1262A538A0	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO78_CKAN_2619CDD410	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO78_CKAN_30B19005CC	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO78_CKAN_DDA94A1CC3	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO78_CKAN_E0315B2B46	ckan	data.chhs.ca.gov	_id 1..5347 for 611 rows (gaps)	stable: 20 of first 20 rows kept their _id, 0 moved, 0 gone (2026-12-09T01:00 -> 2026-12-09T03:03)	$record	611 of 611 rows (whole)	611	611	CONFIRMED
+JO78_CKAN_FBDE04BC98	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO78_CKAN_FCD10E7A82	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO79_CKAN_3E2370EE88	ckan	data.qld.gov.au	_id 211..420 for 210 rows (seq_continued)		$record	210 of 210 rows (whole)	210	210	CONFIRMED
+JO79_CKAN_8B62C3C6F8	ckan	data.qld.gov.au	_id 211..420 for 210 rows (seq_continued)		$record	210 of 210 rows (whole)	210	210	CONFIRMED
+JO79_CKAN_E4E2C9BE9F	ckan	data.qld.gov.au	_id 211..420 for 210 rows (seq_continued)		$record	210 of 210 rows (whole)	210	210	CONFIRMED
+JO80_CKAN_2705166EDF	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO80_CKAN_309AF70C13	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO80_CKAN_63C90E1928	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO80_CKAN_6EB3D6A4BE	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO80_CKAN_8D22C526B7	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO80_CKAN_8D374ADE27	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO80_CKAN_91FEFED64D	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO80_CKAN_BEED14AB96	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO80_CKAN_C9A93928CD	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED
+JO80_CKAN_DD261E91B1	ckan	data.qld.gov.au	_id 13..24 for 12 rows (seq_continued)		$record	12 of 12 rows (whole)	12	12	CONFIRMED

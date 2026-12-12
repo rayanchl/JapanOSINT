@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-541 variables. A first-boot subset, with example values, is in `.env.example`.
+543 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
@@ -101,7 +101,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `ESTAT_EMPLOYMENT_STATS_DATA_ID` |  |  | `collectors/sources/estat_employment.c` |
 | `ESTAT_HOUSEHOLD_STATS_DATA_ID` |  |  | `collectors/sources/estat_household.c` |
 | `ESTAT_INDUSTRY_STATS_DATA_ID` |  |  | `collectors/sources/estat_industry.c` |
-| `ETHERSCAN_API_KEY` |  |  | `collectors/sources/crypto_onchain.c` |
+| `ETHERSCAN_API_KEY` |  |  | `collectors/sources/crypto_onchain.c`, `collectors/sources/crypto_world4.c` |
 | `FACEBOOK_ACCESS_TOKEN` |  |  | `collectors/sources/facebook_geo.c`, `collectors/sources/social_platforms.c` |
 | `FCA_API_KEY` |  |  | `collectors/pivot/table/hp3b31_ukie.c` |
 | `FCC_API_KEY` |  |  | `collectors/pivot/table/hp3b19_northam.c`, `collectors/pivot/table/hp3b31_usfed.c` |
@@ -187,6 +187,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_CUZK_API_KEY` |  |  | `collectors/pivot/table/hp3b31_assetreg.c` |
 | `JO_DB` |  |  | `core/db.c` |
 | `JO_DB_BUSY_MS` | `20000` | `1000..600000` | `core/db.c` |
+| `JO_DB_LOCK_TRACE_MS` |  |  | `core/db.c`, `core/dblocktrace.c` |
 | `JO_DB_RESEED` |  |  | `core/db.c` |
 | `JO_DB_SLOW_MS` | `0` | `0..3600000` | `core/db.c` |
 | `JO_DOCS_DIR` |  |  | `core/sourceapi.c` |
@@ -292,11 +293,11 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_ROUTE_TOPK` |  | `1..INT_MAX` | `core/service_vec.c` |
 | `JO_ROUTE_TYPED` |  |  | `core/pipeline.c` |
 | `JO_RSS_MAX_ITEMS` | `500` | `1..499`, `1..INT_MAX` | `collectors/feed/generated/vsrc16_jp_research_1.c`, `lib/rss_atom.c` |
-| `JO_SANC_MAX_ITEMS` | `2000` | `1..INT_MAX` | `collectors/sources/sanc_common.inc` |
-| `JO_SANC_MAX_ROWS` | `5000` | `1..INT_MAX` | `collectors/sources/sanc_common.inc`, `collectors/sources/sanc_hhs_oig_exclusions.c`, `collectors/sources/sanc_ofac_consolidated.c` and 3 more |
-| `JO_SANC_OIG_MB` | `4` | `1..INT_MAX` | `collectors/sources/sanc_hhs_oig_exclusions.c` |
-| `JO_SANC_OS_MB` | `12` | `1..INT_MAX` | `collectors/sources/sanc_common.inc` |
-| `JO_SANC_SDN_TAIL_MB` | `48` | `1..INT_MAX` | `collectors/sources/sanc_ofac_sdn_advanced.c` |
+| `JO_SANC_MAX_ITEMS` |  | `1..INT_MAX` | `collectors/sources/sanc_common.inc` |
+| `JO_SANC_MAX_ROWS` |  | `1..INT_MAX` | `collectors/sources/sanc_common.inc`, `collectors/sources/sanc_uk_sanctions_list.c` |
+| `JO_SANC_OIG_MB` |  |  | `collectors/sources/sanc_hhs_oig_exclusions.c` |
+| `JO_SANC_OS_MB` |  |  | `collectors/sources/sanc_common.inc` |
+| `JO_SANC_SDN_TAIL_MB` | `0` | `0..INT_MAX` | `collectors/sources/sanc_ofac_sdn_advanced.c` |
 | `JO_SCHED_BACKOFF_CAP_SEC` | `86400` | `1..LONG_MAX / 4` | `core/scheduler.c` |
 | `JO_SCHED_CANCEL_MAX_SEC` | `900` | `1..INT_MAX` | `core/scheduler.c` |
 | `JO_SCHED_DB_BUSY_MS` | `120000` | `1000..3600000` | `core/db.c`, `core/scheduler.c` |
@@ -311,6 +312,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_SCHED_QUARANTINE_PROBE_SEC` |  | `1..LONG_MAX / 4` | `core/scheduler.c` |
 | `JO_SCHED_RAMP_SEC` | `900` | `0..7L * 86400L` | `core/scheduler.c` |
 | `JO_SCHED_REALTIME_MAX_SEC` |  | `0..LONG_MAX` | `core/cadence.c` |
+| `JO_SCHED_STABLE_MAX_SEC` | `0` | `0..LONG_MAX` | `core/cadence.c` |
 | `JO_SCHED_STAGGER_SEC` | `3` | `0..86400` | `core/scheduler.c` |
 | `JO_SCHED_WORKERS` | `40` | `1..256` | `core/scheduler.c` |
 | `JO_SCHEMA` |  |  | `core/db.c` |
@@ -347,9 +349,9 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_VISION_EMBED_TIMEOUT_MS` | `120000` | `1..LONG_MAX` | `core/image_vec.c` |
 | `JO_VISION_EMBED_URL` |  |  | `core/image_vec.c` |
 | `JO_VISION_QUERY_TIMEOUT_MS` | `15000` | `1..LONG_MAX` | `core/image_vec.c` |
-| `JO_WS_MAX_MSG_BYTES` |  | `1024..LLONG_MAX` | `lib/ws.c` |
-| `JO_XLSX_MAX_BYTES` |  | `1..LLONG_MAX` | `lib/xlsx.c` |
-| `JO_XLSX_MAX_CELLS` | `2000000` | `1..LLONG_MAX` | `lib/xlsx.c` |
+| `JO_WS_MAX_MSG_BYTES` | `0` | `1024..LLONG_MAX` | `lib/ws.c` |
+| `JO_XLSX_MAX_BYTES` | `0` | `1..LLONG_MAX` | `lib/xlsx.c` |
+| `JO_XLSX_MAX_CELLS` | `0` | `1..LLONG_MAX` | `lib/xlsx.c` |
 | `JO_ZIP_MAX_OUT` |  | `1024..4096LL * 1024 * 1024` | `lib/zipread.c` |
 | `JSTAT_MAP_STATS_DATA_ID` |  |  | `collectors/sources/jstat_map.c` |
 | `KASPERSKY_API_KEY` |  |  | `collectors/pivot/table/hp3b70_keyed.c` |

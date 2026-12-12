@@ -204,8 +204,10 @@ int main(void) {
         n += (size_t)sprintf(tall + n, "<table>");
         for (size_t k = 0; k < rows; k++) { memcpy(tall + n, "<tr><td>y", 9); n += 9; }
         n += (size_t)sprintf(tall + n, "</table>");
-        ok(html_table_parse(tall, NULL, 0, &tb) && tb.capped_rows && tb.nrows == 1000000,
-           "a table taller than HT_MAX_ROWS is cut there AND flagged");
+        /* The 1,000,000-row bound was lifted on 2026-12-06 ("keep all data");
+         * HT_MAX_ROWS is now only the int overflow guard. */
+        ok(html_table_parse(tall, NULL, 0, &tb) && !tb.capped_rows && tb.nrows == (int)rows,
+           "a table of a million and four rows is read whole, not cut at 1,000,000");
         html_table_free(&tb);
         free(tall);
       } }
