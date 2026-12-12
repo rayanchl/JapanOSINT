@@ -933,7 +933,9 @@ int pipeline_menu_add_derived(db_handle *db, const char *drive, size_t budget,
     char *ns = realloc(sec, len + need + 1);
     if (!ns) break;
     sec = ns;
-    len += (size_t)snprintf(sec + len, need + 1, "%s: %s\n", dids[i], ds);
+    int w = snprintf(sec + len, need + 1, "%s: %s\n", dids[i], ds);
+    if (w < 0 || (size_t)w > need) { sec[len] = 0; break; }   /* never past the line's room */
+    len += (size_t)w;
     (*ids)[(*n)++] = dids[i];
     dids[i] = NULL;                                       /* handed over */
     added++;
