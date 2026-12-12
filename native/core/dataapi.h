@@ -67,4 +67,16 @@ char *dataapi_layer_fc_ex(db_handle *db, const char *layer_id,
  * rule (and fusion is on), so both clients read the same entities. */
 int dataapi_layer_is_fused(const char *id);
 
+/* What the fusion cache knows about a fused layer, WITHOUT building it: the
+ * entity count of its last grouping (`features`), the stored rows that
+ * grouping covered (`rows`), the groups with more than one member, and the
+ * grouping's age in seconds. Returns 1 when a grouping is cached, 0 when none
+ * is (the layer has not been served since start-up or its entry was evicted)
+ * — then nothing is written. GET /api/layers reads this so its counts are
+ * entity-aware at no cost; a count it cannot read cheaply is null there,
+ * never estimated. */
+int dataapi_fusion_cached(const char *layer_id, long long *features,
+                          long long *rows, long long *fused_groups,
+                          long long *age_s);
+
 #endif
