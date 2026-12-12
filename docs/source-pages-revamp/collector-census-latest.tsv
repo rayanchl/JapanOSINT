@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 255566 sources)
+# collector census - ./bin/japanosint --collector-census (registry 255546 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	3	enrichment:3
@@ -173,7 +173,7 @@ gh_company-registry	1	company-registry:1
 gh_statistics	3	statistics:3
 gnews	545	news:545
 gnews_monitors	70	news:70
-government	126	government:99;:11;environment:8
+government	130	government:102;:11;environment:8
 gr_government	2	government:2
 gr_procurement	1	procurement:1
 health	192	health:67;clinical:53;literature:25
@@ -601,6 +601,7 @@ hp3b71_nhsbsa	16	health:16
 hp3b71_socrata	2745	open-data:2745
 hp3b72_nhsbsa_epd	5	health:5
 hp3b73_cameras	1	infrastructure:1
+hp3b73_cngov	11	government:11
 hp3b74_socrata	6683	open-data:6683
 hp3b74_socrata_budget	661	open-data:661
 hp3b74_socrata_culture	419	open-data:419
@@ -616,17 +617,17 @@ hp3b74_socrata_population	260	open-data:260
 hp3b74_socrata_safety	467	open-data:467
 hp3b74_socrata_telecom	51	open-data:51
 hp3b74_socrata_transport	985	open-data:985
-hp3b75_ckan	17218	open-data:17218
-hp3b76_ckan	17066	open-data:17066
-hp3b77_ckan	16919	open-data:16919
-hp3b78_ckan	16567	open-data:16567
-hp3b79_ckan	16530	open-data:16530
-hp3b80_ckan	14341	open-data:14341
+hp3b75_ckan	17204	open-data:17204
+hp3b76_ckan	17052	open-data:17052
+hp3b77_ckan	16912	open-data:16912
+hp3b78_ckan	16542	open-data:16542
+hp3b79_ckan	16546	open-data:16546
+hp3b80_ckan	14382	open-data:14382
 hp3b81_refapi	2	research:1;transport:1
 hp3b81_refforms	5	cyber:3;corporate:1;legal:1
 hp3b81_refwp	33	procurement:10;cyber:8;politics:6
-hp3b82_ckan	17124	open-data:17124
-hp3b83_ckan	8298	open-data:8298
+hp3b82_ckan	17120	open-data:17120
+hp3b83_ckan	8305	open-data:8305
 hp3b84_cmspd	208	health:208
 hp3b84_hcgov	20	health:20
 hp3b84_openpay	74	health:74
@@ -830,6 +831,7 @@ osint_infrastructure	6	infrastructure:6
 osint_investigation	62	investigation:62
 osint_media	9	media:9
 osint_news	11	news:11
+osint_platform	18	cyber:7;government:4;culture:3
 osint_safety	1	safety:1
 osint_satellite	4	satellite:4
 osint_social	17	social:17
