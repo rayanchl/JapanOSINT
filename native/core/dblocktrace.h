@@ -32,6 +32,14 @@
 /* Installs the tracer on h when $JO_DB_LOCK_TRACE_MS is set; else nothing. */
 void dblocktrace_install(sqlite3 *h);
 
+/* The same tracer, built but NOT installed, for a caller that already owns
+ * the connection's one trace slot (core/db.c's connection registry) and
+ * forwards SQLITE_TRACE_PROFILE and SQLITE_TRACE_CLOSE to it. Returns 1 with
+ * fn and ctx set when $JO_DB_LOCK_TRACE_MS is set, else 0. *ctx is freed by the
+ * CLOSE event, so the caller must deliver exactly one. */
+typedef int (*dblocktrace_fn)(unsigned, void *, void *, void *);
+int dblocktrace_make(dblocktrace_fn *fn, void **ctx);
+
 /* Totals since the process started: write transactions seen, and the sum of
  * their hold times in ms. Both 0 while the tracer is off. */
 void dblocktrace_totals(long long *txn, long long *hold_ms);

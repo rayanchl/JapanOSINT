@@ -512,18 +512,27 @@ static int db_slow_trace(unsigned mask, void *ctx, void *p, void *x) {
   return 0;
 }
 
+/* The opt-in diagnostic trace for a connection, built but not installed.
+ * A connection has ONE trace slot (a second sqlite3_trace_v2 silently replaces
+ * the first), and the connection registry below owns it: reg_add() installs
+ * its own hook and forwards PROFILE and CLOSE to this one. The lock tracer,
+ * when asked for, wins; JO_DB_SLOW_MS applies otherwise. Returns 1 with
+ * fn and ctx set, 0 when neither is asked for; *ctx is freed by CLOSE. */
+static int db_diag_trace(dblocktrace_fn *fn, void **ctx) {
+  if (dblocktrace_make(fn, ctx)) return 1;
+  long slow = jo_env_long("JO_DB_SLOW_MS", 0, 0, 3600000);
+  if (slow <= 0) return 0;
+  db_trace_ctx *c = (db_trace_ctx *)calloc(1, sizeof *c);
+  if (!c) return 0;
+  c->limit_ms = slow;
+  *fn = db_slow_trace;
+  *ctx = c;
+  return 1;
+}
+
 static void db_apply_pragmas(sqlite3 *h) {
-  /* Both diagnostics use the connection's ONE SQLITE_TRACE_PROFILE slot, so
-   * a second sqlite3_trace_v2 would silently replace the first. The lock
-   * tracer, when asked for, wins; JO_DB_SLOW_MS applies otherwise. */
-  { const char *lt = jo_env_str("JO_DB_LOCK_TRACE_MS", NULL);
-    if (lt && *lt) dblocktrace_install(h);
-    else {
-      long slow = jo_env_long("JO_DB_SLOW_MS", 0, 0, 3600000);
-      if (slow > 0) {
-        db_trace_ctx *c = (db_trace_ctx *)calloc(1, sizeof *c);   /* freed on SQLITE_TRACE_CLOSE */
-        if (c) { c->limit_ms = slow; sqlite3_trace_v2(h, SQLITE_TRACE_PROFILE | SQLITE_TRACE_CLOSE, db_slow_trace, c); }
-      } } }
+  /* The diagnostic trace is not set here: reg_add(), which every caller runs
+   * right after, owns the connection's trace slot and chains it. */
   sqlite3_exec(h, "PRAGMA journal_mode=WAL;",  NULL, NULL, NULL);
   sqlite3_exec(h, "PRAGMA foreign_keys=ON;",   NULL, NULL, NULL);
   /* How long a writer waits for the single WAL writer lock. 5 s was measured
@@ -587,6 +596,8 @@ typedef struct {
   sqlite3 *h;
   pthread_mutex_t mu;
   struct { sqlite3_stmt *st; time_t t0; char sql[112]; } run[DB_REG_STMTS];
+  dblocktrace_fn diag;   /* db_diag_trace()'s hook, or NULL: gets PROFILE and CLOSE */
+  void *diag_ctx;
 } db_reg_entry;
 
 static pthread_mutex_t g_reg_mu = PTHREAD_MUTEX_INITIALIZER;
@@ -594,9 +605,13 @@ static db_reg_entry *g_reg[DB_REG_MAX];
 static int g_reg_n;
 
 static int reg_trace(unsigned what, void *ctx, void *p, void *x) {
-  (void) x;
   db_reg_entry *e = ctx;
   sqlite3_stmt *st = p;
+  if (e->diag && what == SQLITE_TRACE_PROFILE) e->diag(what, e->diag_ctx, p, x);
+  if (what == SQLITE_TRACE_CLOSE) {                      /* only when reg_del never ran */
+    if (e->diag) { e->diag(what, e->diag_ctx, p, x); e->diag = NULL; }
+    return 0;
+  }
   pthread_mutex_lock(&e->mu);
   if (what == SQLITE_TRACE_STMT) {
     int slot = -1;
@@ -618,18 +633,35 @@ static int reg_trace(unsigned what, void *ctx, void *p, void *x) {
   return 0;
 }
 
+/* Registers h and takes its one trace slot, chaining the opt-in diagnostic
+ * trace (JO_DB_LOCK_TRACE_MS / JO_DB_SLOW_MS) behind the registry's own hook.
+ * Installing the registry hook alone used to replace the diagnostic one that
+ * db_apply_pragmas had set, so neither diagnostic saw a single statement on
+ * any connection (test_dblocktrace: 0 write transactions counted). */
 static void reg_add(sqlite3 *h) {
   if (!h) return;
+  dblocktrace_fn diag = NULL;
+  void *diag_ctx = NULL;
+  if (!db_diag_trace(&diag, &diag_ctx)) diag = NULL;
   db_reg_entry *e = calloc(1, sizeof *e);
-  if (!e) return;
-  e->h = h;
-  pthread_mutex_init(&e->mu, NULL);
-  pthread_mutex_lock(&g_reg_mu);
-  int ok = g_reg_n < DB_REG_MAX;
-  if (ok) g_reg[g_reg_n++] = e;
-  pthread_mutex_unlock(&g_reg_mu);
-  if (!ok) { pthread_mutex_destroy(&e->mu); free(e); return; }
-  sqlite3_trace_v2(h, SQLITE_TRACE_STMT | SQLITE_TRACE_PROFILE, reg_trace, e);
+  int ok = 0;
+  if (e) {
+    e->h = h;
+    pthread_mutex_init(&e->mu, NULL);
+    pthread_mutex_lock(&g_reg_mu);
+    ok = g_reg_n < DB_REG_MAX;
+    if (ok) g_reg[g_reg_n++] = e;
+    pthread_mutex_unlock(&g_reg_mu);
+    if (!ok) { pthread_mutex_destroy(&e->mu); free(e); }
+  }
+  if (!ok) {                       /* unregistered: the diagnostic gets the slot alone */
+    if (diag) sqlite3_trace_v2(h, SQLITE_TRACE_PROFILE | SQLITE_TRACE_CLOSE, diag, diag_ctx);
+    return;
+  }
+  e->diag = diag;
+  e->diag_ctx = diag_ctx;
+  sqlite3_trace_v2(h, SQLITE_TRACE_STMT | SQLITE_TRACE_PROFILE | SQLITE_TRACE_CLOSE,
+                   reg_trace, e);
 }
 
 /* Unhook and forget the connection; call before closing it. */
@@ -641,6 +673,9 @@ static void reg_del(sqlite3 *h) {
   pthread_mutex_unlock(&g_reg_mu);
   if (!e) return;
   sqlite3_trace_v2(h, 0, NULL, NULL);     /* no callback can start after this */
+  /* Unhooked, so sqlite3_close will not send CLOSE: deliver it here, the one
+   * event that frees the diagnostic's context. */
+  if (e->diag) e->diag(SQLITE_TRACE_CLOSE, e->diag_ctx, h, NULL);
   pthread_mutex_destroy(&e->mu);
   free(e);
 }
