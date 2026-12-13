@@ -5,6 +5,7 @@
 #include "osint_dispatch.h"
 #include "service_vec.h"
 #include "route_types.h"
+#include "source_card.h"
 #include "prompt_rank.h"
 #include "fewshot.h"
 #include "llmcache.h"
@@ -48,10 +49,11 @@ static cJSON *extract_json(const char *raw) {
  * CPU-only one: prompt-eval of the ~18k-token analysis request runs about 100 s
  * at 190 tok/s, so every analysis timed out — and, before the status split in
  * llm.c, reported itself as "llama-server is not running". Env-overridable so
- * the operator can match it to their host without a rebuild; the default is
- * unchanged so no existing deployment moves. */
+ * the operator can match it to their host without a rebuild. The default is
+ * 10 minutes: a model that does not fit the GPU reads the ~26k-token analysis
+ * prompt in about a minute and then writes up to 2048 tokens at ~6 tok/s. */
 static int llm_timeout_ms(void) {
-  return jo_env_int_strict("JO_LLM_TIMEOUT_MS", 60000, 1, INT_MAX);
+  return jo_env_int_strict("JO_LLM_TIMEOUT_MS", 600000, 1, INT_MAX);
 }
 
 /* A bounded, single-line, printable excerpt of whatever the model DID say, for
@@ -300,6 +302,21 @@ typedef struct {
 
 /* Builds one task's result object. Runs on a worker; touches only `job`,
  * `rp` (thread-safe) and the resources passed in, all worker-owned. */
+/* The run view's status for one finished dispatch. A service that ANSWERED
+ * with nothing for this entity ("no_data") is "empty", not "failed": the
+ * screen used to draw "Konan University's repository holds no thesis by this
+ * name" in the same red as "the host is down", so a person search with no
+ * academic footprint read as a wall of broken collectors. "gated" is a
+ * service that needs a credential and made no request. "failed" is kept for
+ * what really failed: service_error, fetch_failed and anything else the
+ * dispatcher names. */
+static const char *pipeline_service_status(const osint_result *r) {
+  if (r->success) return "completed";
+  if (r->error && !strcmp(r->error, "no_data")) return "empty";
+  if (r->error && !strcmp(r->error, "needs_credential")) return "gated";
+  return "failed";
+}
+
 static void dispatch_one(disp_pool *p, disp_job *job, db_handle *db,
                          llm_client *llm, intel_sink *sink) {
   task_t *t = job->t;
@@ -368,9 +385,9 @@ static void dispatch_one(disp_pool *p, disp_job *job, db_handle *db,
     progress_service_status(p->rp, t->service, "skipped", "not_implemented",
                             0, t->entity);
   else
-    progress_service_status(p->rp, t->service, r.success ? "completed" : "failed",
+    progress_service_status(p->rp, t->service, pipeline_service_status(&r),
                             r.error ? r.error : "done",
-                            r.success ? 1 : 0, t->entity);
+                            r.success ? r.records : 0, t->entity);
   osint_result_free(&r);
 }
 
@@ -413,10 +430,8 @@ static int prompt_records_per_service(void) {
  * order) unless `pr` is a live ranker (core/prompt_rank.h), in which case the
  * ones most similar to the query — and the view says which rule chose them.
  * `pr` NULL is the positional path byte for byte. */
-static char *results_view_for_prompt(const cJSON *results, prompt_rank *pr) {
-  cJSON *wrap = cJSON_CreateObject();
+static cJSON *results_view_tree(const cJSON *results, prompt_rank *pr, int keep) {
   cJSON *svcs = cJSON_Duplicate(results, 1);
-  int keep = prompt_records_per_service();
   cJSON *svc;
   cJSON_ArrayForEach(svc, svcs) {
     cJSON *data = cJSON_GetObjectItem(svc, "data");
@@ -426,7 +441,7 @@ static char *results_view_for_prompt(const cJSON *results, prompt_rank *pr) {
     cJSON_AddNumberToObject(data, "records_shown", total > keep ? keep : total);
     if (total > keep) {
       int ranked = 0;
-      int by_sim = prompt_rank_select(pr, recs, keep, &ranked);
+      int by_sim = keep > 0 ? prompt_rank_select(pr, recs, keep, &ranked) : 0;
       for (int i = cJSON_GetArraySize(recs) - 1; i >= keep; i--)
         cJSON_DeleteItemFromArray(recs, i);
       cJSON_AddBoolToObject(data, "prompt_truncated", 1);
@@ -443,14 +458,103 @@ static char *results_view_for_prompt(const cJSON *results, prompt_rank *pr) {
               "served by /api/search/results");
       } else
         cJSON_AddStringToObject(data, "prompt_truncated_note",
-          "only the first records are shown here; ALL record_count records were "
-          "fetched, stored and are served by /api/search/results");
+          keep == 0
+            ? "no records are shown here, for lack of room in the prompt; ALL "
+              "record_count records were fetched, stored and are served by "
+              "/api/search/results"
+            : "only the first records are shown here; ALL record_count records "
+              "were fetched, stored and are served by /api/search/results");
     }
   }
-  cJSON_AddItemToObject(wrap, "services", svcs);
-  char *out = cJSON_PrintUnformatted(wrap);
-  cJSON_Delete(wrap);
+  return svcs;
+}
+
+/* What results_view_for_prompt() had to give up to fit, for the stage note. */
+typedef struct {
+  int keep;          /* records per service actually shown */
+  int keep_wanted;   /* JO_PROMPT_RECORDS_PER_SERVICE */
+  int omitted;       /* services left out of the view entirely */
+  int services;      /* services in the results */
+  size_t bytes, max_bytes;
+} view_fit;
+
+/* The per-service bound alone does not bound the VIEW: every follow-up round
+ * adds services, and 8 records of each grew past the server's context by round
+ * 2 — the round's menu was squeezed to its 2,048-byte floor, the prompt still
+ * did not fit, and llama-server answered 400 for the round and for the
+ * synthesis (seen 2026-12-09). So with a measured `max_bytes` the view is
+ * fitted to it, giving up in this order, each step stated in-band:
+ *   1. fewer records per service (8, 4, 2, 1);
+ *   2. no records, only each service's own counts and status;
+ *   3. services left out, the latest first, with how many were left out.
+ * max_bytes 0 = unknown context: the per-service bound only, as before. */
+static char *results_view_for_prompt(const cJSON *results, prompt_rank *pr,
+                                     size_t max_bytes, view_fit *fit) {
+  view_fit lf;
+  if (!fit) fit = &lf;
+  memset(fit, 0, sizeof *fit);
+  fit->keep_wanted = prompt_records_per_service();
+  fit->services = cJSON_GetArraySize(results);
+  fit->max_bytes = max_bytes;
+  char *out = NULL;
+  for (int keep = fit->keep_wanted;; keep = keep > 1 ? keep / 2 : 0) {
+    cJSON *wrap = cJSON_CreateObject();
+    cJSON *svcs = results_view_tree(results, pr, keep);
+    cJSON_AddItemToObject(wrap, "services", svcs);
+    int omitted = 0;
+    for (;;) {
+      if (omitted) {
+        cJSON_DeleteItemFromObject(wrap, "services_not_shown");
+        cJSON_DeleteItemFromObject(wrap, "services_not_shown_note");
+        cJSON_AddNumberToObject(wrap, "services_not_shown", omitted);
+        cJSON_AddStringToObject(wrap, "services_not_shown_note",
+          "the prompt has no room for every service that ran: the most recent "
+          "ones are left out of this view; ALL their records were fetched, "
+          "stored and are served by /api/search/results");
+      }
+      free(out);
+      out = cJSON_PrintUnformatted(wrap);
+      if (!out || max_bytes == 0 || strlen(out) <= max_bytes) break;
+      if (keep > 0) break;                       /* shrink records first */
+      int n = cJSON_GetArraySize(svcs);
+      if (n == 0) break;                         /* nothing left to give up */
+      cJSON_DeleteItemFromArray(svcs, n - 1);
+      omitted++;
+    }
+    cJSON_Delete(wrap);
+    fit->keep = keep;
+    fit->omitted = omitted;
+    if (!out || max_bytes == 0 || strlen(out) <= max_bytes || keep == 0) break;
+  }
+  fit->bytes = out ? strlen(out) : 0;
   return out;
+}
+
+/* A stage note when the view had to give up more than the per-service bound. */
+static void note_view_fit(osint_request *rp, const char *stage,
+                          const view_fit *f) {
+  if (f->keep >= f->keep_wanted && !f->omitted) return;
+  char d[400];
+  snprintf(d, sizeof d,
+    "the gathered results did not fit the model's context (%zu-byte budget): "
+    "the prompt shows %d record%s per service instead of %d%s%d of %d "
+    "services left out; every record is still stored and shown in the results",
+    f->max_bytes, f->keep, f->keep == 1 ? "" : "s", f->keep_wanted,
+    f->omitted ? ", and " : ", ", f->omitted, f->services);
+  progress_stage_note(rp, stage, "results_view_bounded", d);
+  fprintf(stderr, "[pipeline] %s: %s\n", stage, d);
+}
+
+/* The byte budget for the results view inside a prompt built by `build` with
+ * an empty view: what the server's context leaves after that preamble, times
+ * `share` percent (a round keeps the rest for its menu). 0 = unknown. */
+static size_t results_view_budget(llm_client *llm, int reserve_tokens,
+                                  size_t preamble, int share) {
+  size_t ctx_chars = llm_ctx_chars(llm, reserve_tokens);
+  if (ctx_chars == 0) return 0;
+  long room = (long)ctx_chars - (long)preamble - 512;
+  if (room < 1024) room = 1024;     /* tiny, but the view says what it left out */
+  return (size_t)(room * share / 100);
 }
 
 static void run_tasks(osint_request *rp, db_handle *db, llm_client *llm,
@@ -532,6 +636,7 @@ typedef struct {
   char *menu;                 /* prefix line + catalogue, what the prompt gets */
   char *schema;               /* NULL: no enum could be built (said on record) */
   int semantic;               /* 1: ranked by the embedding index */
+  int derived;                /* derived pivots listed (-1: index could not) */
   osint_catalogue_note cat;
 } round_menu;
 
@@ -569,6 +674,59 @@ static char *round_drive_text(const char *query, cJSON *qents,
   return b;
 }
 
+/* The SC_ET_* types a round's menu must stay compatible with: one bit per
+ * known entity, from the analysis schema's type words. Returns 0 — no
+ * constraint — as soon as ANY entity's type maps to no bit (username, hash,
+ * crypto, iban, …): a pivot for that entity may carry a label this function
+ * cannot predict, and dropping it would be a guess. Only a fully mapped set
+ * narrows the menu, and then only by svec_compatible's rule (labelled, no
+ * free text, none of these types). */
+static unsigned round_compat_mask(cJSON *qents, cJSON *discovered) {
+  static const struct { const char *w; unsigned bit; } MAP[] = {
+    { "person", SC_ET_PERSON }, { "company", SC_ET_COMPANY },
+    { "email", SC_ET_EMAIL }, { "phone", SC_ET_PHONE },
+    { "ip", SC_ET_DOMAIN_IP }, { "domain", SC_ET_DOMAIN_IP },
+    { "url", SC_ET_DOMAIN_IP }, { "dns", SC_ET_DOMAIN_IP },
+    { "asn", SC_ET_DOMAIN_IP }, { "subnet", SC_ET_DOMAIN_IP },
+    { "address", SC_ET_PLACE }, { "coordinates", SC_ET_PLACE },
+    { "vessel", SC_ET_VESSEL }, { "flight", SC_ET_AIRCRAFT },
+  };
+  unsigned m = 0;
+  int any = 0;
+  cJSON *lists[2] = { qents, discovered };
+  for (int l = 0; l < 2; l++) {
+    cJSON *e;
+    if (!lists[l] || !cJSON_IsArray(lists[l])) continue;
+    cJSON_ArrayForEach(e, lists[l]) {
+      cJSON *t = cJSON_GetObjectItem(e, "type");
+      if (!cJSON_IsString(t)) return 0;
+      unsigned bit = 0;
+      for (size_t i = 0; i < sizeof MAP / sizeof *MAP && !bit; i++)
+        if (!strcmp(MAP[i].w, t->valuestring)) bit = MAP[i].bit;
+      if (!bit) return 0;
+      m |= bit;
+      any = 1;
+    }
+  }
+  return any ? m : 0;
+}
+
+static size_t derived_share(long allow);
+
+/* Does `ents` hold an entity with no shape — a name, a word — that a search
+ * over words (the derived pivots' platforms) could hold? See
+ * osint_phase1_menu for the measurement behind it. */
+static int has_word_entity(cJSON *ents) {
+  cJSON *e;
+  if (!ents || !cJSON_IsArray(ents)) return 0;
+  cJSON_ArrayForEach(e, ents) {
+    cJSON *v = cJSON_GetObjectItem(e, "value");
+    if (cJSON_IsString(v) && v->valuestring[0] && !route_shape_type(v->valuestring))
+      return 1;
+  }
+  return 0;
+}
+
 static void round_menu_build(round_menu *m, db_handle *db, llm_client *llm,
                              const char *request_id, int round,
                              const char *query, const char *rj,
@@ -591,11 +749,21 @@ static void round_menu_build(round_menu *m, db_handle *db, llm_client *llm,
   }
 
   char **ids = NULL; int nids = 0;
-  char *svcs = drive ? service_vec_catalogue_bounded(db, drive, 0, (size_t)allow,
-                                                     &m->cat, &ids, &nids)
+  service_vec_filter vf = { .kind = "pivot",
+                            .compatible_with = round_compat_mask(qents, discovered) };
+  size_t dshare = derived_share(allow);
+  size_t pivot_allow = allow > 0 ? (size_t)allow - dshare : 0;
+  char *svcs = drive ? service_vec_catalogue_filtered(db, drive, 0, pivot_allow,
+                                                      &vf, &m->cat, &ids, &nids)
                      : NULL;
   if (svcs && nids > 0) {
     m->semantic = 1;
+    /* The entities found so far are in `drive`, so this is where an entity
+     * discovered in a later round reaches a derived pivot. */
+    char why[160];
+    if (has_word_entity(qents) || has_word_entity(discovered))
+      m->derived = pipeline_menu_add_derived(db, drive, dshare, &svcs, &ids,
+                                             &nids, why, sizeof why);
     m->schema = osint_phase2_schema_dynamic_ids((const char *const *)ids, nids);
   } else {
     free(svcs);
@@ -632,9 +800,162 @@ static void round_menu_build(round_menu *m, db_handle *db, llm_client *llm,
   free(svcs);
   free(drive);
   fprintf(stderr, "[pipeline] %s round %d menu: %d of %d services (%s, %d "
-                  "entities), %s\n", request_id, round, m->cat.shown,
-          m->cat.total, m->semantic ? "semantic" : "registry order", nent,
+                  "entities) + %d derived pivot%s, %s\n", request_id, round,
+          m->cat.shown, m->cat.total, m->semantic ? "semantic" : "registry order",
+          nent, m->derived > 0 ? m->derived : 0, m->derived == 1 ? "" : "s",
           m->schema ? "enum-constrained" : "UNCONSTRAINED (no schema)");
+}
+
+/* ── derived pivots (lib/derive_pivot.h) ────────────────────────────────
+ *
+ * A scheduled row on a search platform whose filter was MEASURED to be
+ * honoured (CKAN, OpenDataSoft, Socrata, WordPress, MediaWiki, Japan Search)
+ * can answer an entity live: the dispatcher runs its own URL with the search
+ * parameter set to the entity. Its STORED records already reach the entity
+ * through JP_CORPUS_LOOKUP; this adds the live question, for the sources
+ * closest in meaning to the entity and the query.
+ *
+ * 58,869 rows fit no menu, so the service index does for them what it does
+ * for the pivots: each menu (phase 1, and every follow-up round, whose drive
+ * text carries the entities found so far) gets a section of its own listing
+ * the derivable rows closest to that menu's drive text, with their
+ * descriptions, and their ids join the schema enum
+ * (osint_dispatch.c schema_may_name). The MODEL then decides whether any of
+ * them is worth asking, exactly as for a pivot. JO_DERIVED_ROUTE_K (default
+ * 8, 0 disables, clamped to 20) is how many a menu lists; the section gets
+ * DERIVED_MENU_SHARE of the menu's byte budget. A similarity floor is
+ * deliberately not applied: route_min_cos was measured on 2026-10-23 to
+ * admit every unrelated pair, so a floor here would reject nothing. */
+/* Over-fetch: most scheduled cards are not derivable (feeds, files, keyed
+ * APIs), so the K derivable ones are read out of a wider candidate list, and
+ * that bound is part of what the menu header discloses. */
+#define DERIVED_ROUTE_SCAN(k) ((k) * 20 < 200 ? (k) * 20 : 200)
+#define DERIVED_MENU_SHARE_PCT 15
+
+static int derived_route_k(void) {
+  int v = jo_env_int("JO_DERIVED_ROUTE_K", 8, 0, INT_MAX);
+  if (v > 20) {
+    fprintf(stderr, "[pipeline] JO_DERIVED_ROUTE_K=%d clamped to 20\n", v);
+    v = 20;
+  }
+  return v;
+}
+
+static int route_derived_text(db_handle *db, const char *drive, int k,
+                              char ***out_ids, char *why, size_t why_cap);
+
+int pipeline_route_derived(db_handle *db, const char *entity,
+                           const char *type, const char *query, int k,
+                           char ***out_ids, char *why, size_t why_cap) {
+  if (out_ids) *out_ids = NULL;
+  if (why && why_cap) why[0] = 0;
+  if (!db || !entity || !*entity || !out_ids || k <= 0) return -1;
+  const char *ety = (type && *type) ? type : "unknown";
+  size_t dl = strlen(entity) + strlen(ety) + (query ? strlen(query) : 0) + 8;
+  char *drive = malloc(dl);
+  if (!drive) return -1;
+  snprintf(drive, dl, "%s: %s\n%s", ety, entity, query ? query : "");
+  int n = route_derived_text(db, drive, k, out_ids, why, why_cap);
+  free(drive);
+  return n;
+}
+
+static int route_derived_text(db_handle *db, const char *drive, int k,
+                              char ***out_ids, char *why, size_t why_cap) {
+  if (out_ids) *out_ids = NULL;
+  if (why && why_cap) why[0] = 0;
+  if (!db || !drive || !*drive || !out_ids || k <= 0) return -1;
+  const int scan = DERIVED_ROUTE_SCAN(k);
+  service_vec_filter f = { .kind = "scheduled" };
+  service_vec_hit *hits = NULL;
+  service_vec_info info;
+  memset(&info, 0, sizeof info);
+  int nh = service_vec_search(db, drive, &f, scan, &hits, &info);
+  if (nh < 0) {
+    if (why && why_cap)
+      snprintf(why, why_cap, "%s", info.reason[0] ? info.reason : "unavailable");
+    return -1;
+  }
+  char **ids = calloc((size_t)k, sizeof *ids);
+  if (!ids) { service_vec_hits_free(hits, nh); return -1; }
+  int got = 0;
+  for (int h = 0; h < nh && got < k; h++) {
+    const source_def *d = registry_get(hits[h].id);
+    char url[4096];
+    if (!d || !osint_derived_pivot(d, url, sizeof url, NULL)) continue;
+    ids[got++] = strdup(d->id);
+  }
+  service_vec_hits_free(hits, nh);
+  *out_ids = ids;
+  return got;
+}
+
+int pipeline_menu_add_derived(db_handle *db, const char *drive, size_t budget,
+                              char **menu, char ***ids, int *n,
+                              char *why, size_t why_cap) {
+  if (why && why_cap) why[0] = 0;
+  int k = derived_route_k();
+  if (k == 0) {
+    if (why && why_cap) snprintf(why, why_cap, "JO_DERIVED_ROUTE_K=0");
+    return 0;
+  }
+  if (!menu || !ids || !n) return -1;
+  char **dids = NULL;
+  int got = route_derived_text(db, drive, k, &dids, why, why_cap);
+  if (got <= 0) { service_vec_free_ids(dids, got > 0 ? got : 0); return got; }
+
+  char head[400];
+  int hl = snprintf(head, sizeof head,
+    "\n[SCHEDULED SOURCES THAT ALSO ANSWER A SEARCH (derived pivots): each runs "
+    "its own published search, filtered by the entity you give it, on a "
+    "platform whose search parameter was measured to filter. Listed: the "
+    "closest of the %d scheduled sources nearest this query by embedding "
+    "similarity that can do this. Name one like any service, only if its "
+    "collection could hold the entity.]\n", DERIVED_ROUTE_SCAN(k));
+  size_t cap = (size_t)hl + 1, len = 0;
+  char *sec = malloc(cap);
+  char **nids = realloc(*ids, sizeof(char *) * (size_t)(*n + got));
+  if (!sec || !nids) {
+    free(sec);
+    if (nids) *ids = nids;
+    service_vec_free_ids(dids, got);
+    return -1;
+  }
+  *ids = nids;
+  memcpy(sec, head, (size_t)hl + 1);
+  len = (size_t)hl;
+  int added = 0;
+  for (int i = 0; i < got; i++) {
+    const source_def *d = registry_get(dids[i]);
+    const char *ds = (d && d->description) ? d->description : "";
+    size_t need = strlen(dids[i]) + strlen(ds) + 4;
+    if (budget && len + need > budget) break;            /* the section's share */
+    char *ns = realloc(sec, len + need + 1);
+    if (!ns) break;
+    sec = ns;
+    int w = snprintf(sec + len, need + 1, "%s: %s\n", dids[i], ds);
+    if (w < 0 || (size_t)w > need) { sec[len] = 0; break; }   /* never past the line's room */
+    len += (size_t)w;
+    (*ids)[(*n)++] = dids[i];
+    dids[i] = NULL;                                       /* handed over */
+    added++;
+  }
+  service_vec_free_ids(dids, got);
+  if (added == 0) { free(sec); return 0; }
+  size_t ml = *menu ? strlen(*menu) : 0;
+  char *nm = realloc(*menu, ml + len + 1);
+  if (!nm) { free(sec); return added; }    /* ids stay valid enum entries */
+  memcpy(nm + ml, sec, len + 1);
+  *menu = nm;
+  free(sec);
+  return added;
+}
+
+/* The share of a menu's byte budget the derived section gets. */
+static size_t derived_share(long allow) {
+  if (allow <= 0) return 0;                  /* no measured budget: no cap */
+  size_t s = (size_t)allow * DERIVED_MENU_SHARE_PCT / 100;
+  return s < 1024 ? 1024 : s;
 }
 
 static void round_menu_free(round_menu *m) {
@@ -1142,13 +1463,29 @@ char *osint_phase1_menu(db_handle *db, const char *query, size_t max_bytes,
     .by_similarity = !rq.bare, .why = why };
 
   int ntyped = 0;
-  char *svcs = service_vec_catalogue_typed(db, query, 0, max_bytes,
+  size_t dshare = max_bytes ? derived_share((long)max_bytes) : 0;
+  if (dshare >= max_bytes) dshare = 0;        /* a tiny budget: pivots only */
+  char *svcs = service_vec_catalogue_typed(db, query, 0, max_bytes - dshare,
                                            ncand > 0 ? &typed : NULL, cat, ids,
                                            n, &ntyped);
   free((void *)cand);
   if (svcs) {
     info->semantic = 1;
     info->typed = ntyped;
+    /* Derived pivots (see pipeline_menu_add_derived): only on this path,
+     * because the enum that admits them is built from `ids` — and only when
+     * the query is not an identifier recognised by its SHAPE. Measured
+     * 2026-12-10 over docs/routing-eval.tsv: for an IP, hash, email, phone or
+     * URL the "nearest" derivable rows are unrelated open-data tables, since a
+     * CKAN/Socrata/WordPress search holds words, not identifiers. */
+    if (rq.count > 0 && !rq.guessed)
+      snprintf(info->derived_why, sizeof info->derived_why,
+               "the query is an identifier by its shape (%.60s), which "
+               "open-data and site searches do not hold", info->types);
+    else if (ids && n && (max_bytes == 0 || dshare > 0))   /* 0: no budget */
+      info->derived = pipeline_menu_add_derived(db, query, dshare, &svcs, ids,
+                                                n, info->derived_why,
+                                                sizeof info->derived_why);
     return svcs;
   }
   /* Registry order. NOT typed, and it does not need to be for a pivot to be
@@ -1244,6 +1581,26 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
                   "(server ctx ~%zu bytes, preamble %zu measured)\n",
           request_id, minfo.semantic ? "semantic" : "registry-order",
           svcs ? strlen(svcs) : (size_t)0, allow, ctx_chars, preamble);
+  { /* What the derived-pivot section of the menu held, on the record. */
+    char d[320];
+    if (minfo.derived > 0)
+      snprintf(d, sizeof d,
+        "the analysis model was also shown %d scheduled source%s that answer a "
+        "search live (derived pivots), the closest to this query among those on "
+        "a platform whose search filter is measured", minfo.derived,
+        minfo.derived == 1 ? "" : "s");
+    else if (minfo.semantic)
+      snprintf(d, sizeof d, "no derived pivot was offered to the analysis "
+               "model: %s", minfo.derived < 0 ? minfo.derived_why
+               : minfo.derived_why[0] ? minfo.derived_why
+               : "none of the nearest scheduled sources is on a measured "
+                 "search platform");
+    else
+      snprintf(d, sizeof d, "no derived pivot was offered to the analysis "
+               "model: the service index is unavailable (registry-order menu)");
+    progress_stage_note(rp, "analysis", "derived_pivots", d);
+    fprintf(stderr, "[pipeline] %s %s\n", request_id, d);
+  }
   char *p1 = prompt_analysis_with(query, svcs ? svcs : "", fsblock);
   free(fsblock);
   /* The size of the request we are about to make, on the record. The analysis
@@ -1433,7 +1790,17 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
     int pct = 60 + round * 6; if (pct > 85) pct = 85;
     progress_set_phase(rp, "followup_analyzing", pct);
 
-    char *rj = results_view_for_prompt(results, prank);   /* labelled, bounded view */
+    /* The results take at most 60% of what the context leaves, so the
+     * round's menu (measured against this view in round_menu_build) keeps
+     * the rest. */
+    char stage_r[32];
+    snprintf(stage_r, sizeof stage_r, "followup_round_%d", round);
+    char *rprobe = prompt_phase2(query, "", "");
+    size_t rbudget = results_view_budget(llm, 2048, rprobe ? strlen(rprobe) : 0, 60);
+    free(rprobe);
+    view_fit rfit;
+    char *rj = results_view_for_prompt(results, prank, rbudget, &rfit);
+    note_view_fit(rp, stage_r, &rfit);
     round_menu rm;
     round_menu_build(&rm, db, llm, request_id, round, query, rj, qents,
                      discovered);
@@ -1562,7 +1929,15 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
    * schema. Any failure falls back to the counts template. */
   char *synth_llm = NULL;
   {
-    char *rj = results_view_for_prompt(results, prank);   /* labelled, bounded view */
+    /* The synthesis had no budget at all: the same view as the rounds, sent
+     * whatever its size. Fitted to the context now, 1024 tokens kept for the
+     * answer (the max_tokens below). */
+    char *sprobe = prompt_synthesis(query, "");
+    size_t sbudget = results_view_budget(llm, 1024, sprobe ? strlen(sprobe) : 0, 90);
+    free(sprobe);
+    view_fit sfit;
+    char *rj = results_view_for_prompt(results, prank, sbudget, &sfit);
+    note_view_fit(rp, "synthesis", &sfit);
     char *ps = rj ? prompt_synthesis(query, rj) : NULL;
     free(rj);
     char *ms = ps ? prompt_to_messages(ps) : NULL;

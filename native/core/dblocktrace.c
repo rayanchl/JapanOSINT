@@ -117,16 +117,25 @@ static int on_profile(unsigned t, void *c, void *p, void *x) {
   return 0;
 }
 
-void dblocktrace_install(sqlite3 *h) {
+int dblocktrace_make(dblocktrace_fn *fn, void **ctx) {
   const char *e = jo_env_str("JO_DB_LOCK_TRACE_MS", NULL);
-  if (!h || !e || !*e) return;
+  if (!fn || !ctx || !e || !*e) return 0;
   /* One small block per connection, freed by the SQLITE_TRACE_CLOSE event
    * sqlite3_close sends (SQLite gives a trace callback no other destructor). */
   locktr *L = calloc(1, sizeof *L);
-  if (!L) return;
+  if (!L) return 0;
   int ms = atoi(e);
   L->ms = ms < 0 ? 0 : ms;
-  sqlite3_trace_v2(h, SQLITE_TRACE_PROFILE | SQLITE_TRACE_CLOSE, on_profile, L);
+  *fn = on_profile;
+  *ctx = L;
+  return 1;
+}
+
+void dblocktrace_install(sqlite3 *h) {
+  dblocktrace_fn fn;
+  void *ctx;
+  if (h && dblocktrace_make(&fn, &ctx))
+    sqlite3_trace_v2(h, SQLITE_TRACE_PROFILE | SQLITE_TRACE_CLOSE, fn, ctx);
 }
 
 void dblocktrace_totals(long long *txn, long long *hold_ms) {

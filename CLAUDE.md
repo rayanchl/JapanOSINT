@@ -2,7 +2,7 @@
 
 Rules and pointers only; this is the summary. Each section names its full current rule text in `docs/rules/` (read it before working on that topic). Dated history lives in `docs/history/`. Where history contradicts this file, this file is current. Both core rules are one idea: what we display is exactly what we actually obtained.
 
-**Registered source count: 255,566** (measured 2026-12-11, `make source-count`: 255,001 plus batch 88's 565 WFS layers, the types batch 87 measured and left over its per-server cap, each stored by the engine, `docs/verified-sources-batch88.tsv`, `native/collectors/OSINT_SOURCES_BATCH_88_WFS_WORLD_REST.md`). It was 255,001 after batch 87's 563 WFS layers from the batch 86 GeoServers (`docs/verified-sources-batch87.tsv`), and 254,438 on 2026-12-10 (`make source-count` on the merge of main's 253,231 (259,160 less 5,929 CKAN cross-title duplicates, #125, `docs/removed-sources-2026-12-10-duplicate.tsv`) with PR #106: batches 84–86 (1,226 rows: CMS/HealthCare.gov DKAN, Medicaid DKAN, world WFS layers; first generated as 75–77), less 19 CKAN twin rows that branch removed). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
+**Registered source count: 255,546** (measured 2026-12-12 on the merge of main 66988431 into concurrency-models-wal: the binary's registry, `make registry-floor`; `make source-count`, which reads the C statically, gives 255,528 because it does not see the 18 platform-family rows `collectors/sources/platform_families.c` registers from its table at load time. Against main: less 53 NHSBSA SCMD tables removed on that branch (5f43799d), plus its 15 batch-73 Chinese sources and the 18 family rows). Main measured 255,566 on 2026-12-11: 255,001 plus batch 88's 565 WFS layers, the types batch 87 measured and left over its per-server cap, each stored by the engine, `docs/verified-sources-batch88.tsv`, `native/collectors/OSINT_SOURCES_BATCH_88_WFS_WORLD_REST.md`). It was 255,001 after batch 87's 563 WFS layers from the batch 86 GeoServers (`docs/verified-sources-batch87.tsv`), and 254,438 on 2026-12-10 (`make source-count` on the merge of main's 253,231 (259,160 less 5,929 CKAN cross-title duplicates, #125, `docs/removed-sources-2026-12-10-duplicate.tsv`) with PR #106: batches 84–86 (1,226 rows: CMS/HealthCare.gov DKAN, Medicaid DKAN, world WFS layers; first generated as 75–77), less 19 CKAN twin rows that branch removed). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
 
 ## 1. Never fabricate data
 
@@ -50,6 +50,15 @@ Probe PASS does not say the engine emits; run `python3 native/tools/audit_batch_
 - Entity pivots run only when asked: sweep them under ASan+UBSan with `tools/audit-harness/pivot_sweep.py` (`make sweep-san`). `jo_sv()` points into its cJSON tree: log before `cJSON_Delete()` (`lint-sources` `use-after-delete`). A probe `CHALLENGE` is a reading of urllib: give the row an engine run before rejecting it.
 
 Detail: `docs/rules/rule4-emit-store-identity.md` — read it before authoring or auditing rows. History: `docs/history/rule4-emit-store-identity.md`, `docs/history/manifest-parser-and-tls.md`.
+
+## 5. One service per platform; every pivot says what it accepts
+
+A platform many institutions run (WEKO3, DSpace, CKAN, FDSN, …) is ONE routable service: a family in `core/source_family.c`, members matched by URL pattern (or listed, for fused exact-duplicate endpoints), hidden from the LLM's menu and fanned out to by `collectors/sources/platform_families.c`. Members keep their ids and stay runnable by id. A new tenant row joins its family automatically; a new platform with several tenants gets a family row, not N menu entries.
+
+- Every entity pivot should carry an entity-type label: derived from the parameter its `{q}` is bound to (hpengine rows), declared with `source_def.accepts`, or recorded with its evidence in `core/source_accepts.c` (hand-written run()). `text` means a free-text search. Never guess a label from a source's name.
+- An empty answer is `empty`, not `failed`; a missing key is `gated`.
+
+Detail and what is still open: `docs/catalogue-audit-2026-12-06.md`.
 
 ## Engine subtleties for row authors
 

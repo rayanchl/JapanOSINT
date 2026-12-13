@@ -142,6 +142,7 @@ TYPE_SAMPLE = {
     "aircraft":  "3c6444",                  # an airliner's ICAO24 address
     "place":     "Tokyo",
     "document":  "10.1038/nature12373",     # a DOI
+    "text":      "Toyota",                  # a free-text search: the word the unlabelled rows were swept with
 }
 # A more exact sample where the card's PROVENANCE names the parameter the
 # entity is bound to: `?imo={qd}` wants a number, `?shipname={q}` a name.

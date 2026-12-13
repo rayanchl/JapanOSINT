@@ -6,6 +6,7 @@ import { useApi } from '../../hooks/useApi.js';
 import { useMoreRows } from '../../hooks/usePagedList.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import ThresholdsTab from './ThresholdsTab.jsx';
+import ModelsTab from './ModelsTab.jsx';
 import RunControl from '../sources/RunControl.jsx';
 import CollectorTtlsTab from './CollectorTtlsTab.jsx';
 import StationMergesTab from './StationMergesTab.jsx';
@@ -24,6 +25,7 @@ const TABS = [
   { value: 'maintenance', label: 'Maintenance' },
   { value: 'breach', label: 'Breach corpus' },
   { value: 'pagination', label: 'Pagination' },
+  { value: 'models', label: 'Models' },
   { value: 'thresholds', label: 'Thresholds' },
   { value: 'ttls', label: 'Cache TTLs' },
   { value: 'station-merges', label: 'Station merges' },
@@ -101,6 +103,7 @@ export default function AdminPage() {
       {tab === 'maintenance' && <MaintenanceTab onOpenSource={setPipelineId} />}
       {tab === 'breach' && <BreachTab />}
       {tab === 'pagination' && <PaginationTab />}
+      {tab === 'models' && <ModelsTab />}
       {tab === 'thresholds' && <ThresholdsTab />}
       {tab === 'ttls' && <CollectorTtlsTab />}
       {tab === 'station-merges' && <StationMergesTab />}

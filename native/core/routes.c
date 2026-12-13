@@ -116,6 +116,8 @@ static const route_row ROUTES[] = {
   R(RM_ANY,  "/api/admin/station-merges",         RG_OPERATOR, RR_LOOP,   0, "admin-station-merges"),
   R(RM_ANY,  "/api/admin/station-merges/:id/approve", RG_OPERATOR, RR_LOOP, 0, "admin-station-merge-approve"),
   R(RM_ANY,  "/api/admin/station-merges/:id/reject",  RG_OPERATOR, RR_LOOP, 0, "admin-station-merge-reject"),
+  R(RM_ANY,  "/api/admin/models",                 RG_OPERATOR, RR_WORKER, 0, "admin-models"),
+  R(RM_ANY,  "/api/admin/models/:role",           RG_OPERATOR, RR_WORKER, 0, "admin-model-switch"),
   R(RM_ANY,  "/api/admin/restart",                RG_OPERATOR, RR_LOOP,   0, "admin-restart"),
   R(RM_ANY,  "/api/admin/maintenance",            RG_OPERATOR, RR_LOOP,   0, "admin-maintenance"),
   R(RM_ANY,  "/api/admin/maintenance/lists/:name", RG_OPERATOR, RR_LOOP,  0, "admin-maintenance-list"),

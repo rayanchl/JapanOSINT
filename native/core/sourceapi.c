@@ -12,6 +12,7 @@
 #include "../source.h"
 #include "source_registry.h"
 #include "source_trust.h"
+#include "source_aggs.h"
 #include "statusapi.h"
 #include "collectortab.h"
 #include "also_listed.h"
@@ -126,11 +127,9 @@ static const reg_ent *reg_find(const char *id) {
 
 /* ── the dynamic snapshot (DB facts, 10 s) ──────────────────────────────── */
 
-typedef struct {
-  char id[256];
-  long items, geocoded, notices;
-  char last_fetched[32];
-} agg_t;
+/* per-source totals over intel_items: core/source_aggs.h, never scanned on
+ * a request (a full GROUP BY took over 15 minutes on the live database) */
+typedef source_agg agg_t;
 typedef struct {
   char id[256];
   char status[16], last_check[32], last_success[32], error[200];
@@ -208,12 +207,12 @@ typedef struct {
   source_trust *trust; int ntrust;
   long long built_ms;
   char built_at[40];
+  long long agg_built_ms;   /* when the totals in agg were computed; 0 = none yet */
 } snapshot;
 
 static snapshot g_snap;
 static pthread_mutex_t g_snap_mu = PTHREAD_MUTEX_INITIALIZER;
 
-static int id_cmp_agg(const void *a, const void *b)   { return strcmp(((const agg_t *)a)->id, ((const agg_t *)b)->id); }
 static int id_cmp_srow(const void *a, const void *b)  { return strcmp(((const srow_t *)a)->id, ((const srow_t *)b)->id); }
 static int id_cmp_sched(const void *a, const void *b) { return strcmp(((const sched_t *)a)->id, ((const sched_t *)b)->id); }
 static int id_cmp_health(const void *a, const void *b) { return strcmp(((const health_t *)a)->id, ((const health_t *)b)->id); }
@@ -225,7 +224,7 @@ static int key_sched(const void *k, const void *e) { return strcmp((const char *
 static int key_trust(const void *k, const void *e) { return strcmp((const char *)k, ((const source_trust *)e)->source_id); }
 
 static void snap_free(snapshot *s) {
-  free(s->agg); free(s->srow); free(s->sched); free(s->health); free(s->trust);
+  free(s->srow);   /* agg is borrowed from source_aggs, not owned */ free(s->sched); free(s->health); free(s->trust);
   memset(s, 0, sizeof *s);
 }
 
@@ -235,27 +234,6 @@ static void snap_free(snapshot *s) {
 static void snap_load(db_handle *db, snapshot *s) {
   sqlite3_stmt *st;
   memset(s, 0, sizeof *s);
-  /* intel_items aggregates: one GROUP BY, the same scan statusapi makes */
-  if (sqlite3_prepare_v2(db->h,
-        "SELECT source_id,COUNT(*),SUM(lat IS NOT NULL),"
-        "SUM(record_type LIKE 'collector-%'),MAX(fetched_at) "
-        "FROM intel_items GROUP BY source_id", -1, &st, NULL) == SQLITE_OK) {
-    int cap = 0;
-    while (sqlite3_step(st) == SQLITE_ROW) {
-      GROW(s->agg, s->nagg, cap, agg_t);
-      if (s->nagg == cap) break;
-      agg_t *r = &s->agg[s->nagg++];
-      memset(r, 0, sizeof *r);
-      snprintf(r->id, sizeof r->id, "%s", (const char *)sqlite3_column_text(st, 0));
-      r->items = (long)sqlite3_column_int64(st, 1);
-      r->geocoded = (long)sqlite3_column_int64(st, 2);
-      r->notices = (long)sqlite3_column_int64(st, 3);
-      const char *lf = ctext(st, 4);
-      if (lf) snprintf(r->last_fetched, sizeof r->last_fetched, "%s", lf);
-    }
-    sqlite3_finalize(st);
-    qsort(s->agg, (size_t)s->nagg, sizeof *s->agg, id_cmp_agg);
-  }
   if (sqlite3_prepare_v2(db->h,
         "SELECT id,status,last_check,last_success,response_time_ms,records_count,"
         "error_message,schedule_mode FROM sources", -1, &st, NULL) == SQLITE_OK) {
@@ -413,9 +391,25 @@ static snapshot *snap_lock(db_handle *db) {
     snap_free(&g_snap);
     g_snap = fresh;
   }
+  /* The totals come from core/source_aggs.c, held under its read lock until
+   * snap_unlock(). With its background thread running this never scans. */
+  const source_agg *arr = NULL; int n = 0; long long built = 0;
+  source_aggs_acquire(db, snap_ttl_ms(), &arr, &n, &built);
+  g_snap.agg = (agg_t *)arr; g_snap.nagg = n; g_snap.agg_built_ms = built;
   return &g_snap;
 }
-static void snap_unlock(void) { pthread_mutex_unlock(&g_snap_mu); }
+static void snap_unlock(void) {
+  g_snap.agg = NULL; g_snap.nagg = 0;
+  source_aggs_release();
+  pthread_mutex_unlock(&g_snap_mu);
+}
+/* "item totals as of": an ISO time, or null when the background pass has not
+ * finished yet - so a 0 on the page is never mistaken for an empty source. */
+static void add_agg_as_of(cJSON *meta, const snapshot *s) {
+  if (!s->agg_built_ms) { cJSON_AddNullToObject(meta, "item_totals_at"); return; }
+  char b[32]; jo_iso_epoch_s((time_t)(s->agg_built_ms / 1000), b, sizeof b);
+  cJSON_AddStringToObject(meta, "item_totals_at", b);
+}
 
 static const agg_t *snap_agg(const snapshot *s, const char *id) {
   return s->agg ? bsearch(id, s->agg, (size_t)s->nagg, sizeof *s->agg, key_agg) : NULL;
@@ -881,6 +875,7 @@ static cJSON *search_obj(db_handle *db, const sourceapi_query *q, const char *fo
   char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddStringToObject(meta, "snapshot_at", s->built_at);
+  add_agg_as_of(meta, s);
   cJSON_AddNumberToObject(meta, "registry_total", g_nreg);
   if (qq.include_also && (nonempty(qq.collector) || nonempty(qq.group))) {
     /* in-band: how many of the matched rows are secondary listings (the facets count own rows only) */
@@ -1202,6 +1197,7 @@ char *sourceapi_collectors_q(db_handle *db, const char *fq) {
   char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddStringToObject(meta, "snapshot_at", s->built_at);
+  add_agg_as_of(meta, s);
   cJSON_AddNumberToObject(meta, "total", shown);
   if (fq) {
     cJSON_AddStringToObject(meta, "q", fq);
@@ -1752,12 +1748,16 @@ char *sourceapi_detail(db_handle *db, const char *id) {
     cJSON_AddItemToObject(o, "engine", ej);
   }
 
+  /* This source's own totals, counted now through the source_id index:
+   * one page about one source does not wait for the fleet-wide pass. */
+  source_agg one;
+  const agg_t *a = source_aggs_one(db->h, id, &one) == 0 && one.items > 0 ? &one : NULL;
+
   /* dynamic facts from the shared snapshot */
   snapshot *s = snap_lock(db);
   const srow_t *r = snap_srow(s, id);
   const sched_t *sc = snap_sched(s, id);
   const source_trust *t = snap_trust(s, id);
-  const agg_t *a = snap_agg(s, id);
 
   cJSON *schedule = sched_json(sc, d, now);
   add_str_or_null(schedule, "schedule_mode", r && r->schedule_mode[0] ? r->schedule_mode : NULL);

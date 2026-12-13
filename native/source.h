@@ -199,6 +199,17 @@ typedef struct source_def {
    * declared. A '_' collector with a kind that is not POD/PROBE (and the
    * reverse) is a registry KIND-MISMATCH, which `make registry-floor` fails. */
   source_def_kind kind;
+  /* WHAT AN ENTITY PIVOT ACCEPTS, declared: a comma-separated list of the
+   * entity-type names core/source_card.h defines ("person", "company",
+   * "domain_ip", "email", "phone", "vessel", "aircraft", "place", "document",
+   * "text"). For a source whose URL the card cannot read — a hand-written
+   * run(), a platform family (core/source_family.h) — this is the only way to
+   * say it, and an unlabelled pivot is one the router cannot keep away from
+   * an entity it cannot answer for. An hpengine row's label is DERIVED from
+   * its declaration and this field adds to it. An unknown name is reported at
+   * card build and ignored. NULL = say nothing. Appended last so every
+   * existing initializer keeps compiling. */
+  const char *accepts;
 } source_def;
 
 /* The `category` vocabulary — ONE list, for both registries.
@@ -281,6 +292,9 @@ const char        *jo_getenv(const char *name);
 typedef const char *(*jo_env_resolver_fn)(void *ctx, const char *name);
 /* Installs (fn non-NULL) or clears the calling thread's resolver. */
 void               jo_env_resolver_set(jo_env_resolver_fn fn, void *ctx);
+/* This thread's resolver, for a collector that hands work to its own worker
+ * threads and must carry the run's credential view with it. */
+void               jo_env_resolver_get(jo_env_resolver_fn *fn, void **ctx);
 
 #define REGISTER_SOURCE(defsym) \
   __attribute__((constructor)) static void reg_##defsym(void) { \

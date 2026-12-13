@@ -751,6 +751,24 @@ struct API: Sendable {
         return env.data
     }
 
+    // MARK: Model picker (core/modelsapi.c)
+
+    /// Which model file each llama pod runs, and every `.gguf` on the server.
+    func llmModels() async throws -> LLMModelsListing {
+        try await get("/api/admin/models")
+    }
+
+    /// Choose `file` for `role` (`main` or `suggest`). 202: the pod is
+    /// restarting on it; poll `llmModels()` until `switchState.state` leaves
+    /// `switching`. The file name travels in the query, not the body.
+    func switchLLMModel(role: String, file: String) async throws -> LLMModelsListing {
+        let url = try makeURL("/api/admin/models/\(API.thresholdPathSegment(role))",
+                              query: [URLQueryItem(name: "model", value: file)])
+        let data = try await request(url, method: "PUT", body: Data("{}".utf8))
+        do { return try JSONDecoder().decode(LLMModelsListing.self, from: data) }
+        catch { throw APIError.decoding(error) }
+    }
+
     /// Threshold keys are `[a-z_]`, but a path segment is escaped anyway.
     private static func thresholdPathSegment(_ s: String) -> String {
         s.addingPercentEncoding(withAllowedCharacters: .alphanumerics
