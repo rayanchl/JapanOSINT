@@ -21,4 +21,8 @@ Use everything a call returns: every record, field, page, and the detail endpoin
 - A pager the walk does not know reads ONE page of a long collection (DHS `perpage`/`page`, declared total `RecordCount`); add to `PAGERS` and both declared-total lists together. A key list over 512 bytes is cut by `hp_pick_s` (registration prints `KEY LIST TOO LONG`). A path-valued detail key keeps its slashes.
 - Detail budget is a count OR a clock (`JO_HP_DETAIL_SEC`); size `page_max` so the clock does not leave `_detail_pending` on a cycling row.
 
-History: `docs/history/rule2-exhaustiveness-and-paging.md`.
+- Nothing a source answers is capped by size (owner, 2026-12-02 and "keep all data" 2026-12-06): the sanctions collectors read their files whole (`sanc_max_rows()`, `sanc_prefix_range()`; the `JO_SANC_*` variables still bound a deployment that sets them), and lifting a row bound can expose the key under it (the screening list's `id` is unique per LIST: `id+source`).
+- The hpengine flatten drops nothing: no field count, no array length; a numeric array over 256 elements at a level (or 1,024 numbers) is stored whole as JSON text under its own key, a subtree past 32 levels as text (`<key>.#xml` for XML); `_fields_dropped` means only a failed allocation. A record's GeoJSON `geometry` goes whole to the item's geometry column and places it at its representative point (`hp_geom_capture`, `lib/geompoint.c`); the collision guard's content hash covers the geometry (`hp_content_hash`).
+- A page is sized by what it costs to HOLD (a parsed tree is about thirteen times its text): a WFS page is the largest step whose measured response stays near 32 MB (`tools/wfs_sweep.py`), a DKAN page under 2.5 MB because wide pages are cut short under concurrency and the cut is cached (`tools/dkan_sweep.py`).
+
+History: `docs/history/rule2-exhaustiveness-and-paging.md`, `docs/history/batches-84-86-caps-static-cadence.md`.

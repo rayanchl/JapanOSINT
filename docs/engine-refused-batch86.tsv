@@ -1,0 +1,1 @@
+geo.pacioos.hawaii.edu	the engine refused the TLS handshake twice (OpenSSL: dh key too small); the probe had accepted it at the lower cipher security level tools/jo_tls.py uses

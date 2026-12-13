@@ -1313,25 +1313,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
 
-  { .id = "JO66_CKANDS_546B89456A", .name = "ckan.pref.akita.lg.jp - ②県・県内25市町村の年齢各歳、男女別人口及び人口動態",
-    .name_ja = "ckan.pref.akita.lg.jp - ②県・県内25市町村の年齢各歳、男女別人口及び人口動態",
-    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.pref.akita.lg.jp",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ckan.pref.akita.lg.jp/api/3/action/datastore_search?resource_id=d9999c29-93ea-4268-b07a-7fa342bad173&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "県・市町村,_id",
-    .description = "CKAN datastore resource d9999c29-93ea-4268-b07a-7fa342bad173 "
-      "(②県・県内25市町村の年齢各歳、男女別人口及び人口動態) on ckan.pref.akita.lg.jp. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
   { .id = "JO66_CKANDS_EE3C18F23F", .name = "dados.prefeitura.sp.gov.br - Dados do SP156 - 2º TRI 2022",
     .name_ja = "dados.prefeitura.sp.gov.br - Dados do SP156 - 2º TRI 2022",
     .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://dados.prefeitura.sp.gov.br",
@@ -5641,25 +5622,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(金沢市_町丁別・年齢5歳階級別人口（2017年08月）.csv) on "
       "catalog-data.city.kanazawa.ishikawa.jp. datastore_search API, "
       "offset paging, deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_EF63961F59", .name = "catalog.city.utsunomiya.tochigi.jp - 感染症動向調査（その他感染症・定点当たり患者数）",
-    .name_ja = "catalog.city.utsunomiya.tochigi.jp - 感染症動向調査（その他感染症・定点当たり患者数）",
-    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://catalog.city.utsunomiya.tochigi.jp",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://catalog.city.utsunomiya.tochigi.jp/api/3/action/datastore_search?resource_id=77fbcad3-b468-4368-83e0-bd9f43fb7f28&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "病名,_id",
-    .description = "CKAN datastore resource 77fbcad3-b468-4368-83e0-bd9f43fb7f28 "
-      "(感染症動向調査（その他感染症・定点当たり患者数）) on "
-      "catalog.city.utsunomiya.tochigi.jp. datastore_search API, offset "
-      "paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_32C1C8D702", .name = "dados.recife.pe.gov.br - IPTU - 2023",
     .name_ja = "dados.recife.pe.gov.br - IPTU - 2023",
@@ -15022,24 +14984,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(令和6年（2024年）7月1日付入所 利用調整後の空枠情報) on data.city.sendai.jp. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_A5065DABBA", .name = "data.data4citizen.jp - 2026",
-    .name_ja = "data.data4citizen.jp - 2026",
-    .category = "open-data", .portal = "https://data.data4citizen.jp",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.data4citizen.jp/api/3/action/datastore_search?resource_id=16366cd1-c32f-44bd-a597-a0c30764e3db&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "town_name,_id",
-    .description = "CKAN datastore resource 16366cd1-c32f-44bd-a597-a0c30764e3db "
-      "(2026) on data.data4citizen.jp. datastore_search API, offset "
-      "paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_8117CFB08A", .name = "data.gov.lv - 19. Dokumentu metadati par telpu grupām",
     .name_ja = "data.gov.lv - 19. Dokumentu metadati par telpu grupām",
@@ -27885,24 +27829,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(令和7年（2025年）1月1日付入所 利用調整後の空枠情報) on data.city.sendai.jp. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_A5A5AFED91", .name = "data.data4citizen.jp - 2026",
-    .name_ja = "data.data4citizen.jp - 2026",
-    .category = "open-data", .portal = "https://data.data4citizen.jp",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.data4citizen.jp/api/3/action/datastore_search?resource_id=9043868f-a1cb-4701-86fc-5179efd6e5cb&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 9043868f-a1cb-4701-86fc-5179efd6e5cb "
-      "(2026) on data.data4citizen.jp. datastore_search API, offset "
-      "paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_444BDF65F6", .name = "data.gov.lv - trips.csv",
     .name_ja = "data.gov.lv - trips.csv",

@@ -62,9 +62,29 @@ rj_outcome rj_judge_record(const intel_item *it, const char *entity,
 typedef struct {
   int data, empty, not_obtained;
   const char *why_empty, *why_not;      /* first reason seen of each class */
+  /* THE ANSWER'S SHAPE (2026-12-11): an order-independent hash of every
+   * record's text with the entity blanked (rj_record_shape). Two answers with
+   * the same shape for two DIFFERENT entities said the same thing about both
+   * — a page template, not a finding (core/answer_template.h). `shape_unread`
+   * counts records it could not read (a replay's counted-only rows): any
+   * such record and the shape is not compared with anything. */
+  unsigned long long shape;
+  int shape_n, shape_unread;
 } rj_tally;
 
 void rj_tally_add(rj_tally *t, const intel_item *it, const char *entity);
+
+/* One record's shape: FNV-1a over its title, summary and every string or
+ * number leaf of its JSON payload, skipping the request-echo / engine keys
+ * judged above and every value that is only a link (an http(s) URL — a
+ * session token in a download link must not make two template answers
+ * differ), with each occurrence of `entity` (ASCII case-insensitive) replaced
+ * by one marker. 0 when there is nothing to read (*h untouched). */
+int rj_record_shape(const intel_item *it, const char *entity, unsigned long long *h);
+
+/* The tally's shape as 16 hex digits into out[17]; "" when it cannot be
+ * compared (no records, or a record that could not be read). */
+void rj_tally_shape_hex(const rj_tally *t, char out[17]);
 
 /* The run's outcome from what it returned (`rc`), how many RECORDS the sink
  * accepted (`n_records`, notices excluded), the per-record tally, and the

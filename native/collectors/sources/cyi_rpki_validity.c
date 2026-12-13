@@ -7,7 +7,9 @@
  *   - "AS13335 1.1.1.0/24" (asn and prefix in one entity) is used directly;
  *   - a bare ASN has its announced prefixes enumerated first from RIPEstat
  *     (https://stat.ripe.net/data/announced-prefixes/data.json?resource=ASn,
- *     keyless), and the first MAX_PREFIXES of them are validated.
+ *     keyless), and EVERY one is validated — one request a prefix, paced by
+ *     core/hostgate.c. It was the first 8 until 2026-12-06 ("keep all data"),
+ *     with nothing saying the rest were never asked.
  * parse_notes: "ASN may be given bare (13335) or as AS13335" — both accepted.
  * "unmatched_as / unmatched_length arrays explain WHY a route is invalid —
  * carry them, an 'invalid' with unmatched_length is usually a config error
@@ -27,7 +29,6 @@
 #include "_jp_osint.inc"
 #include "cyi_common.inc"
 
-#define MAX_PREFIXES 8
 
 static unsigned long parse_asn_prefix(const char *s, char *prefix, size_t plen) {
   if (!s) return 0;
@@ -152,7 +153,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   int n = 0, tried = 0;
   const cJSON *e;
   cJSON_ArrayForEach(e, pfxs) {
-    if (tried >= MAX_PREFIXES) break;   /* exhaustive-ok: one validator request per prefix is our own probing budget; the unvalidated remainder is disclosed below as a collector-truncation-notice */
+    if (ctx->cancel && *ctx->cancel) break;
     const char *pf = jo_sv(e, "prefix");
     if (!pf || !strchr(pf, '/')) continue;
     tried++;

@@ -81,6 +81,17 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
+          # Some ubuntu-26.04 runners boot without the Ubuntu archive in their apt
+          # sources (only packages.microsoft.com answers, then every package is
+          # "Unable to locate": PRs #123 and #126, 2026-12-10). Add it back.
+          if ! apt-cache policy | grep -q 'archive\.ubuntu\.com'; then
+            echo "::warning::runner has no Ubuntu archive in its apt sources; adding archive.ubuntu.com"
+            ls -l /etc/apt/sources.list /etc/apt/sources.list.d/ || true
+            . /etc/os-release
+            printf 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: %s %s-updates %s-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
+              "$VERSION_CODENAME" "$VERSION_CODENAME" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/jo-ubuntu-archive.sources
+            sudo apt-get update
+          fi
           sudo apt-get install -y --no-install-recommends \
             libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev \
             mecab-ipadic-utf8 ffmpeg
@@ -325,6 +336,17 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
+          # Some ubuntu-26.04 runners boot without the Ubuntu archive in their apt
+          # sources (only packages.microsoft.com answers, then every package is
+          # "Unable to locate": PRs #123 and #126, 2026-12-10). Add it back.
+          if ! apt-cache policy | grep -q 'archive\.ubuntu\.com'; then
+            echo "::warning::runner has no Ubuntu archive in its apt sources; adding archive.ubuntu.com"
+            ls -l /etc/apt/sources.list /etc/apt/sources.list.d/ || true
+            . /etc/os-release
+            printf 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: %s %s-updates %s-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
+              "$VERSION_CODENAME" "$VERSION_CODENAME" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/jo-ubuntu-archive.sources
+            sudo apt-get update
+          fi
           sudo apt-get install -y --no-install-recommends \
             libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev \
             mecab-ipadic-utf8 ffmpeg
@@ -481,6 +503,17 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
+          # Some ubuntu-26.04 runners boot without the Ubuntu archive in their apt
+          # sources (only packages.microsoft.com answers, then every package is
+          # "Unable to locate": PRs #123 and #126, 2026-12-10). Add it back.
+          if ! apt-cache policy | grep -q 'archive\.ubuntu\.com'; then
+            echo "::warning::runner has no Ubuntu archive in its apt sources; adding archive.ubuntu.com"
+            ls -l /etc/apt/sources.list /etc/apt/sources.list.d/ || true
+            . /etc/os-release
+            printf 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: %s %s-updates %s-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
+              "$VERSION_CODENAME" "$VERSION_CODENAME" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/jo-ubuntu-archive.sources
+            sudo apt-get update
+          fi
           sudo apt-get install -y --no-install-recommends \
             libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev \
             mecab-ipadic-utf8 util-linux
@@ -523,6 +556,17 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
+          # Some ubuntu-26.04 runners boot without the Ubuntu archive in their apt
+          # sources (only packages.microsoft.com answers, then every package is
+          # "Unable to locate": PRs #123 and #126, 2026-12-10). Add it back.
+          if ! apt-cache policy | grep -q 'archive\.ubuntu\.com'; then
+            echo "::warning::runner has no Ubuntu archive in its apt sources; adding archive.ubuntu.com"
+            ls -l /etc/apt/sources.list /etc/apt/sources.list.d/ || true
+            . /etc/os-release
+            printf 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: %s %s-updates %s-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
+              "$VERSION_CODENAME" "$VERSION_CODENAME" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/jo-ubuntu-archive.sources
+            sudo apt-get update
+          fi
           sudo apt-get install -y --no-install-recommends \
             libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev \
             mecab-ipadic-utf8 util-linux
@@ -563,6 +607,17 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
+          # Some ubuntu-26.04 runners boot without the Ubuntu archive in their apt
+          # sources (only packages.microsoft.com answers, then every package is
+          # "Unable to locate": PRs #123 and #126, 2026-12-10). Add it back.
+          if ! apt-cache policy | grep -q 'archive\.ubuntu\.com'; then
+            echo "::warning::runner has no Ubuntu archive in its apt sources; adding archive.ubuntu.com"
+            ls -l /etc/apt/sources.list /etc/apt/sources.list.d/ || true
+            . /etc/os-release
+            printf 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: %s %s-updates %s-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
+              "$VERSION_CODENAME" "$VERSION_CODENAME" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/jo-ubuntu-archive.sources
+            sudo apt-get update
+          fi
           sudo apt-get install -y --no-install-recommends \
             libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev \
             mecab-ipadic-utf8 util-linux
@@ -724,6 +779,17 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
+          # Some ubuntu-26.04 runners boot without the Ubuntu archive in their apt
+          # sources (only packages.microsoft.com answers, then every package is
+          # "Unable to locate": PRs #123 and #126, 2026-12-10). Add it back.
+          if ! apt-cache policy | grep -q 'archive\.ubuntu\.com'; then
+            echo "::warning::runner has no Ubuntu archive in its apt sources; adding archive.ubuntu.com"
+            ls -l /etc/apt/sources.list /etc/apt/sources.list.d/ || true
+            . /etc/os-release
+            printf 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: %s %s-updates %s-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
+              "$VERSION_CODENAME" "$VERSION_CODENAME" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/jo-ubuntu-archive.sources
+            sudo apt-get update
+          fi
           sudo apt-get install -y --no-install-recommends \
             libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev \
             mecab-ipadic-utf8
@@ -760,6 +826,17 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
+          # Some ubuntu-26.04 runners boot without the Ubuntu archive in their apt
+          # sources (only packages.microsoft.com answers, then every package is
+          # "Unable to locate": PRs #123 and #126, 2026-12-10). Add it back.
+          if ! apt-cache policy | grep -q 'archive\.ubuntu\.com'; then
+            echo "::warning::runner has no Ubuntu archive in its apt sources; adding archive.ubuntu.com"
+            ls -l /etc/apt/sources.list /etc/apt/sources.list.d/ || true
+            . /etc/os-release
+            printf 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: %s %s-updates %s-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
+              "$VERSION_CODENAME" "$VERSION_CODENAME" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/jo-ubuntu-archive.sources
+            sudo apt-get update
+          fi
           sudo apt-get install -y --no-install-recommends \
             clang libclang-rt-dev libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev
       - name: Fuzz smoke (20 s per target)

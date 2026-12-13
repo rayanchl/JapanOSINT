@@ -109,7 +109,6 @@ JO78_CKAN_018AC18DF7	https://catalog.data.metro.tokyo.lg.jp	3d523575-d312-4418-b
 JO78_CKAN_0191288AA9	https://catalogodatos.gub.uy	8ca8daba-85a7-4195-8872-d5a83a016609	2	Sexo	OK	2	2
 JO78_CKAN_019243AFC8	https://catalogodatos.gub.uy	8253d191-ebdd-492c-8ec8-448cbff418c1	48		OK	48	48
 JO78_CKAN_0197F28395	https://opendata.city.minato.tokyo.jp	b118faa9-7d5d-4360-bf7a-1264b32d7946	10		OK	10	10
-JO78_CKAN_019D7AA9FB	https://data.virginia.gov	80c4e0a5-067b-4ef3-86e7-1756f82b9b51	8282		OK	3000	3001
 JO78_CKAN_019FFDC2FC	https://data.qld.gov.au	d02dbe62-6d67-4723-9c08-0731e1cef572	68	Name of officer/member	OK	68	68
 JO78_CKAN_01A163B651	https://data.gov.lv	3de187a0-f246-474e-8949-304b91994eb0	2	Iniciativas_nosaukums	OK	2	2
 JO78_CKAN_01A282521C	https://gifu-opendata.pref.gifu.lg.jp	ad4f41d5-ca2c-43df-affa-bd21af535ddd	13	名称	OK	13	13
@@ -153,7 +152,6 @@ JO78_CKAN_022021B3E6	https://opendata.city.minato.tokyo.jp	3113e65e-ed1c-4468-a7
 JO78_CKAN_0224B062D6	https://datos.madrid.es	300094-12-areas-caninas-csv	166		OK	166	166
 JO78_CKAN_02260A4107	https://ckan.pf-sapporo.jp	96930583-f20b-4927-b5db-77f577cfc4a1	45	種別	OK	45	45
 JO78_CKAN_022B4C8456	https://www.datosabiertos.gob.pa	15b18efa-03b8-4573-8f4b-46f4de501162	104	Descripción	OK	104	104
-JO78_CKAN_022C01BDA6	https://data.gov.lv	34f50472-0afe-40ea-bd4c-f2f46f6f85be	7	Iniciativas_nosaukums	OK	7	7
 JO78_CKAN_022D4A29F9	https://catalog.data.metro.tokyo.lg.jp	9ef37fd4-137c-4cfe-84d1-aceb4d14eb7c	28	年月	OK	28	28
 JO78_CKAN_022DD9D90D	https://data.qld.gov.au	cdebc6f1-b06f-4f36-b1b3-9eb7a7016e33	35		OK	35	35
 JO78_CKAN_023167BB8A	https://opendata.city.minato.tokyo.jp	85adf202-f832-4401-aed6-d808f2396255	38	科目	OK	38	38
@@ -222,7 +220,6 @@ JO78_CKAN_03039665C6	https://data.qld.gov.au	62d67178-f0f6-4854-b90d-1724b05c0ce
 JO78_CKAN_03055C0EB8	https://datos.madrid.es	300118-2-retirada-vehiculos-via-publica-csv	32250	idVehiculo	OK	3000	3001
 JO78_CKAN_030A2B76DC	https://catalog.data.metro.tokyo.lg.jp	7e564b8e-a615-419d-8778-9b6756ccf428	3		OK	3	3
 JO78_CKAN_0310A97B33	https://dati.comune.milano.it	7116139d-ce0b-4758-8b08-d2301b768a9f	51	CONSIGLIERE	OK	51	51
-JO78_CKAN_03145FAADF	https://catalogodatos.gub.uy	6e7e7059-32e5-4ab2-a4a6-db6cc8e179fa	64	Nombre Jerarca	OK	64	64
 JO78_CKAN_03168BB746	https://datos.madrid.es	300114-3-madrid-decide	5958	name	OK	3000	3001
 JO78_CKAN_0316E4C757	https://dati.comune.milano.it	fde83393-9a1f-4934-896a-8e3622ed97a7	420	Cittadinanza precedente	OK	420	420
 JO78_CKAN_031872A0A1	https://gifu-opendata.pref.gifu.lg.jp	dffed190-e8d7-4d35-a12a-b418f98476d4	61		OK	61	61
@@ -514,13 +511,10 @@ JO78_CKAN_07186535F0	https://data.qld.gov.au	e92368a0-425f-40f7-becf-52626354dde
 JO78_CKAN_0723FC22DF	https://datos.madrid.es	300025-55-inventario-bienes-csv	1475	Situacion	OK	1475	1475
 JO78_CKAN_072BABDEDC	https://data.qld.gov.au	3c8c41be-7826-477b-b133-a324c16c573a	1	Period covered	OK	1	1
 JO78_CKAN_072EBE11BF	https://dati.comune.milano.it	288a03b7-2bf9-42db-9e3d-81250f152ff4	1205	CorsoNOME	OK	1205	1205
-JO78_CKAN_07304288DD	https://data.qld.gov.au	e363e6df-646a-4f25-97c1-e03bbeab4141	3	Consultancy category	OK	3	3
-JO78_CKAN_0735B02F8E	https://data.gov.lv	05940037-613c-4294-9271-cb9aaa60ade6	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_07362F5189	https://datos.madrid.es	300352-27-meteorologicos-horarios-csv	2640		OK	2640	2641
 JO78_CKAN_07365538DC	https://gifu-opendata.pref.gifu.lg.jp	44367dac-5483-4312-91ec-065b2e7b933a	39	名称	OK	39	39
 JO78_CKAN_07389B997C	https://www.datosabiertos.gob.pa	526765c7-a06d-4318-8049-444a318e8819	20		OK	20	20
 JO78_CKAN_073E694457	https://datos.madrid.es	300201-6-calle30-accidentes-historico-csv	2206	Descripcion del accidente	OK	2206	2207
-JO78_CKAN_073ECAA513	https://data.virginia.gov	df3d90ed-930a-4dba-bfa9-ab1a7472f858	13	Medicare Newly Enrolled Beneficiaries	OK	13	13
 JO78_CKAN_073FA74D97	https://catalog.data.metro.tokyo.lg.jp	9ca96aa4-4bf6-4987-a638-81339a74ba7b	1	系統番号	OK	1	1
 JO78_CKAN_07412196AB	https://data.virginia.gov	da4ac372-9220-42af-b06b-c16374886702	67	Address Provided	OK	67	67
 JO78_CKAN_0745887C42	https://data.qld.gov.au	422de05c-aef8-487d-8931-175153d07803	1	Period covered	OK	1	1
@@ -743,7 +737,6 @@ JO78_CKAN_0A7708BB4D	https://www.datosabiertos.gob.pa	56b719de-6022-4271-815d-15
 JO78_CKAN_0A7A405671	https://data.qld.gov.au	4e9d1f33-6b1b-4e1d-bfde-85066e7c9b44	103	Girl Names	OK	103	103
 JO78_CKAN_0A7DF1F9F5	https://catalog.data.metro.tokyo.lg.jp	c4cde8b6-1cea-41f1-add3-478ed694a276	24	年次・月次	OK	24	24
 JO78_CKAN_0A7F1AFD39	https://opendata.city.minato.tokyo.jp	2881a151-0661-4908-8ba5-8269b7a72009	40	選択肢	OK	40	40
-JO78_CKAN_0A81324F6A	https://data.gov.lv	c32b887d-7789-4547-b66b-563842f2778e	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_0A85976ABB	https://dati.comune.milano.it	46e84e1b-a4d1-4172-923d-aa57c4d5e513	6079		OK	3000	3001
 JO78_CKAN_0A8666F975	https://catalog.data.metro.tokyo.lg.jp	7b37d223-380b-4743-81de-8be15406bbab	47	年平均・月・前年同月比	OK	47	47
 JO78_CKAN_0A88EC1A77	https://dati.comune.milano.it	ebb097fc-69c7-40de-9e86-91e001c1d392	457		OK	457	457
@@ -839,7 +832,6 @@ JO78_CKAN_0BCAB0FDC1	https://datos.madrid.es	300436-8-covid-mercamadrid-volumen-
 JO78_CKAN_0BCC65B4B1	https://www.datosabiertos.gob.pa	af58112f-b901-4ebc-a19f-e2765ed1f362	61	Raz¢n Social	OK	61	61
 JO78_CKAN_0BCE3B5BCB	https://dati.comune.milano.it	698899c1-38b6-4777-bb9d-b0febeae4aec	16	Denominazione	OK	16	16
 JO78_CKAN_0BD8A5B53B	https://gifu-opendata.pref.gifu.lg.jp	5faad103-2715-4aa7-9ca9-92fd3f0b7410	109		OK	109	109
-JO78_CKAN_0BD9848A10	https://data.gov.lv	320e7f65-432c-4336-8fae-59dcee798a69	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_0BDA9293D9	https://datos.madrid.es	300560-7-encuesta-sugerencias_policia-csv	260		OK	260	260
 JO78_CKAN_0BDB698398	https://opendata.city.minato.tokyo.jp	cb574220-9ca5-4b5a-8183-c366a28f08a3	6	調査項目	OK	6	6
 JO78_CKAN_0BE075AF40	https://www.datosabiertos.gob.pa	7d9aa666-432c-4ce9-b1f6-aa54c2e90335	2431	WEB DEL MES DE SEPTIEMBRE 2026	OK	2431	2432
@@ -958,7 +950,6 @@ JO78_CKAN_0E2B8E8475	https://ckan.pf-sapporo.jp	0921c74b-68fb-4b23-9d61-f402fe06
 JO78_CKAN_0E2FF9F0E6	https://www.datosabiertos.gob.pa	354d742b-c2b1-45c0-a10a-90efb1e71763	85	nombreActoPublico	OK	85	85
 JO78_CKAN_0E35E2779C	https://data.gov.lv	9809c037-2e97-4f3e-a6f3-9edd2c2b897a	38	City	OK	38	38
 JO78_CKAN_0E37B025E4	https://catalogodatos.gub.uy	46fb3192-db4a-4863-9908-165b400463b9	31		OK	31	31
-JO78_CKAN_0E3AF39565	https://data.gov.lv	8e1bae6c-4ead-4c85-bb81-98c2144ae275	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_0E3C5AFB40	https://www.datosabiertos.gob.pa	c04a6253-5c28-4169-be4f-30720594d5ed	39	nombre de tarea	OK	39	39
 JO78_CKAN_0E3F8C906A	https://data.virginia.gov	b9efbf32-48cd-44db-92fc-0bfe7efae6d4	99892		OK	3000	3001
 JO78_CKAN_0E41FDF0F6	https://gifu-opendata.pref.gifu.lg.jp	74376dd3-ca58-4215-a453-bb8631690973	39		OK	39	39
@@ -1212,7 +1203,6 @@ JO78_CKAN_121CEE7DD3	https://ckan.pf-sapporo.jp	7c76629a-f665-4930-b062-eae3958b
 JO78_CKAN_121F2E99A9	https://gifu-opendata.pref.gifu.lg.jp	cecb92b4-b643-4b06-8b3a-17c1f1aa5a22	34	薬局数	OK	34	34
 JO78_CKAN_122190DF49	https://opendata.city.minato.tokyo.jp	6b928c19-d018-48d6-af2b-dfec60a140db	65	区分	OK	65	65
 JO78_CKAN_1228DCC65B	https://data.gov.lv	eae5e382-f5d8-4bbc-ab63-bbc5be026caf	8	Iepriekšējā/nākamā osta	OK	8	8
-JO78_CKAN_1228F6D306	https://data.gov.lv	12a8e639-ebe2-4ca2-bfee-4e0a698099cd	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_1233B00FFB	https://gifu-opendata.pref.gifu.lg.jp	4d950a40-261d-4e59-8674-a10a38b67d9c	4	営業者氏名（名称）	OK	4	4
 JO78_CKAN_123E86E764	https://data.gov.gr	27ad7e7a-60d1-417c-9569-51c6ff2c7d14	11	Titlos	OK	11	11
 JO78_CKAN_1246617B46	https://www.datosabiertos.gob.pa	59097220-527f-4243-9f41-674e20515536	12	DETALLE	OK	12	12
@@ -1296,7 +1286,6 @@ JO78_CKAN_13654DDAE4	https://catalog.data.metro.tokyo.lg.jp	3bbdfc35-3330-49ba-a
 JO78_CKAN_136592E52B	https://catalog.data.metro.tokyo.lg.jp	a20859f0-661f-4e07-8646-113b79798cc5	5	行先	OK	5	5
 JO78_CKAN_13721EDE66	https://data.gov.lv	153cb688-bff9-47c5-8afa-ab95cee7cadc	27		OK	27	27
 JO78_CKAN_1373929A0E	https://dati.comune.milano.it	538d4ac2-9d84-48cd-ade1-803908011314	18	Parametro	OK	18	18
-JO78_CKAN_13789DA0F8	https://data.gov.lv	f7fc5444-577d-4184-b494-9332ca920bac	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_137BEE1EFB	https://catalogodatos.gub.uy	5eac8700-ed0d-47de-b1ab-9e6953fb5ea4	298	Nombre	OK	298	298
 JO78_CKAN_138166B8AB	https://datos.madrid.es	300057-8-encuesta-atencion-adicciones-csv	359		OK	359	359
 JO78_CKAN_1383FDC7F6	https://www.datosabiertos.gob.pa	b3be9a96-6d40-4c71-8ae9-eba7d714b9b4	13	Mes	OK	13	13
@@ -1420,7 +1409,6 @@ JO78_CKAN_152E30149A	https://catalog.data.metro.tokyo.lg.jp	6e7f1b6b-cefb-4156-a
 JO78_CKAN_152F64F653	https://www.datosabiertos.gob.pa	58272dc5-9460-4605-9714-7f790683de53	9	Planillas	OK	9	9
 JO78_CKAN_1537BCA4C9	https://catalogodatos.gub.uy	7505edb4-4bbb-450b-84f4-d5738542e102	30		OK	30	30
 JO78_CKAN_153896F155	https://data.virginia.gov	c74dbf9a-a311-4cee-a2a6-22dba4ba0867	32	AddressCAPS	OK	32	32
-JO78_CKAN_153B226CBC	https://data.gov.lv	e0f86438-4b8e-4ac5-be56-ba0c52f01496	4	Iniciativas_nosaukums	OK	4	4
 JO78_CKAN_153F4D0CF2	https://datos.madrid.es	300025-0-inventario-bienes-csv	10477		OK	3000	3001
 JO78_CKAN_153F770422	https://ckan.pf-sapporo.jp	766ba927-345d-4b8e-882a-3c89412de5cc	33	区	OK	33	33
 JO78_CKAN_1541BF38FB	https://catalogodatos.gub.uy	54cc1ccf-1f88-43c8-8b7d-3f5a8781f085	6	Cuidador	OK	6	6
@@ -1493,7 +1481,6 @@ JO78_CKAN_163B784E83	https://catalog.data.metro.tokyo.lg.jp	3c602211-52c9-461a-a
 JO78_CKAN_163BEE7382	https://catalog.data.metro.tokyo.lg.jp	6122bff7-e43b-47de-9066-d01725ff65d2	44	都道府県	OK	44	44
 JO78_CKAN_163CC15EB9	https://data.qld.gov.au	b11748da-a5b1-41e5-acf2-156cba284241	1731	Service provider name	OK	1731	1731
 JO78_CKAN_1640247552	https://datos.madrid.es	300304-13-servicios-sociales-urgencias-csv	5298	Barrio	OK	3000	3001
-JO78_CKAN_1640EC95EC	https://data.gov.lv	4e893427-38a7-436f-b63c-8108bd01f24d	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_1642951FE8	https://dati.comune.milano.it	9f6a3fb6-c3a3-423c-9087-72a57aa8f4a9	560	CODICESCUOLA	OK	560	560
 JO78_CKAN_164A76A0C6	https://datos.madrid.es	300264-72-arbolado-parques-historico-csv	21	DISTRITO	OK	21	21
 JO78_CKAN_1651B7BAC8	https://data.gov.lv	7e442c8b-7d3d-4557-969d-4ade896c015f	286	Teritorija	OK	286	286
@@ -1600,7 +1587,6 @@ JO78_CKAN_17D40CC0B7	https://data.gov.gr	a39f75a8-008e-41b4-83fb-3b9f1338bb44	26
 JO78_CKAN_17D4696A16	https://data.virginia.gov	295c9308-7324-4cc1-b715-5d4e512a1409	133	AgencyTitle	OK	133	133
 JO78_CKAN_17D604A1AB	https://data.gov.lv	55d9eb89-a333-420a-8811-894671c94f34	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_17D7E3E859	https://opendata.city.minato.tokyo.jp	2a547bc2-7bab-415a-bf7c-a55b30797a2a	51	調査回答者の属性	OK	51	51
-JO78_CKAN_17D864D7E6	https://data.qld.gov.au	356ebb04-a08f-4ec8-ba17-35d85cb61255	4	Condition grade	OK	4	4
 JO78_CKAN_17DA1B104A	https://catalogodatos.gub.uy	8d1de74f-24b4-4f2f-941d-e8f8bfad0395	19	departamento	OK	19	19
 JO78_CKAN_17DA447DAF	https://catalog.data.metro.tokyo.lg.jp	7aa7d224-a6cc-4dfe-8e10-c2a0ac08b374	30		OK	30	30
 JO78_CKAN_17DC21C662	https://datos.madrid.es	212995-145-atencion_personalizada_linea_mad	982894	Codigo de atencion de la SS	OK	3000	3001
@@ -1618,7 +1604,6 @@ JO78_CKAN_1807A286A9	https://opendata.city.minato.tokyo.jp	3ab815db-2239-4e33-b0
 JO78_CKAN_181048D759	https://data.gov.lv	07f16c46-8451-4533-8865-6ee71b79724b	363	Administratīvā teritorija	OK	363	363
 JO78_CKAN_181333FB28	https://catalog.data.metro.tokyo.lg.jp	fa2d9855-5140-4140-88b8-0dea204cfbf8	2	内容	OK	2	2
 JO78_CKAN_18136E4960	https://catalog.data.metro.tokyo.lg.jp	8ec7359e-f92c-466f-b1b0-44f7384109dc	108	バース名	OK	108	108
-JO78_CKAN_181501E64A	https://data.virginia.gov	3ab7b759-a6ff-4c92-a7b2-7bd058b6aa1a	11160		OK	3000	3001
 JO78_CKAN_1816FA81D7	https://www.datosabiertos.gob.pa	f6214293-0706-4557-983c-2cb70b1fe6d9	6		OK	6	6
 JO78_CKAN_18184330C9	https://ckan.pf-sapporo.jp	eed20dbc-4c4f-4d78-8234-ca8931e5464d	133	国籍・地域	OK	133	133
 JO78_CKAN_1818DAC35A	https://gifu-opendata.pref.gifu.lg.jp	ae04c317-9a65-447f-9c1e-12f4d9c6f49b	780		OK	780	780
@@ -1988,7 +1973,6 @@ JO78_CKAN_1DA566B354	https://data.gov.il	d6b9634d-8e79-4fdf-80e4-678cd583a116	17
 JO78_CKAN_1DA6B2B474	https://www.datosabiertos.gob.pa	367dda25-11ed-4a7d-8317-6bab99abf868	446	NOMBRE	OK	446	446
 JO78_CKAN_1DAEACCD2B	https://catalogodatos.gub.uy	393ae2ad-8ecb-44a0-a8e4-5f9a8ecdd9ac	31		OK	31	31
 JO78_CKAN_1DAEBD1B27	https://data.qld.gov.au	ef95ffd6-83a8-41ee-aa9d-3f55d5f2b910	218	origin_desc	OK	218	218
-JO78_CKAN_1DBC083455	https://www.datosabiertos.gob.pa	d3e99b1c-f0b5-4103-a129-c61642dff2ed	5		OK	5	5
 JO78_CKAN_1DC04745EF	https://data.virginia.gov	b15c45e9-9675-458f-ab6b-6e69453fb51f	2024865		OK	3000	3001
 JO78_CKAN_1DC56CB6A6	https://www.datosabiertos.gob.pa	eb02e490-a408-4659-8d5e-5e26e94a31cd	27	PAGOS REALIZADOS	OK	27	27
 JO78_CKAN_1DC5B1D2D3	https://catalogodatos.gub.uy	6038d4f5-809a-4f3e-8743-2be2410dd50a	365		OK	365	365
@@ -2045,7 +2029,6 @@ JO78_CKAN_1E6ADA0A47	https://ckan.pf-sapporo.jp	75114572-4748-41e0-9b02-601d27a9
 JO78_CKAN_1E6B3E7338	https://gifu-opendata.pref.gifu.lg.jp	636909aa-ea68-49df-a3f7-5b8420174a54	5	営業者氏名（名称）	OK	5	5
 JO78_CKAN_1E6CC0484A	https://data.qld.gov.au	3e5ed82c-2882-4b80-b788-7ff03d5ef0f2	1	Period covered	OK	1	1
 JO78_CKAN_1E6D859E89	https://www.datosabiertos.gob.pa	3ebdff58-1943-4fe5-9777-c5bbfcb63ce4	90	Superintendencia del Mercado de Valores	OK	90	90
-JO78_CKAN_1E6ED255BA	https://data.gov.lv	fbd438de-8fb5-44e1-841e-90b899ab7960	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_1E7350C823	https://data.gov.il	92327358-0d20-47aa-bfe2-a0f08108f8a0	102	רשות	OK	102	102
 JO78_CKAN_1E776E2339	https://ckan.pf-sapporo.jp	1890ce96-3b00-473d-a362-912ed3465311	1408		OK	1408	1408
 JO78_CKAN_1E7BD7BD6E	https://data.gov.lv	b0a57015-7541-4ba6-9901-94271a4a4f2b	2	Iniciativas_nosaukums	OK	2	2
@@ -2115,6 +2098,7 @@ JO78_CKAN_1F7E3457C2	https://data.gov.gr	518113ea-ab79-4f19-8bef-908958801d36	2	
 JO78_CKAN_1F8089D633	https://opendata.city.minato.tokyo.jp	c14deb04-e73e-4fc2-893e-1981ace7da91	108		OK	108	108
 JO78_CKAN_1F83C42A74	https://www.datosabiertos.gob.pa	d095edd3-20b5-43b5-89cc-3d1209d6578e	111	Nombre Comercial	OK	111	111
 JO78_CKAN_1F8508172F	https://data.qld.gov.au	fdde613d-6a2e-4f5d-8438-30b590a2c863	18	Site type	OK	18	18
+JO78_CKAN_1F86C7BC98	https://data.gov.lv	27f50580-4437-473d-9f5f-63c2c13aca49	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_1F8780CAAD	https://data.virginia.gov	26fdb176-6b0f-4ae5-9b19-ad297ed3ca45	55	GlobalID	OK	55	55
 JO78_CKAN_1F89718483	https://catalogodatos.gub.uy	34459648-f025-4079-a31a-3e5c476b58e8	96		OK	96	96
 JO78_CKAN_1F89D1BEB4	https://dati.comune.milano.it	4770e04e-bd20-411f-8146-4cba7d3ecd09	48		OK	48	48
@@ -2202,7 +2186,6 @@ JO78_CKAN_20F92A981A	https://dati.comune.milano.it	1a2fb626-f928-4301-a599-08125
 JO78_CKAN_20FAA022F0	https://www.datosabiertos.gob.pa	3c1cd43a-15ba-46bc-98d3-02c3fd6fcd79	15	PROCESOS ADMINISTRATIVOS SANCIONATORIOS	OK	15	15
 JO78_CKAN_20FD5FE2BB	https://catalogodatos.gub.uy	5c937bd7-7d71-4a5c-9edb-9d1c1c4883f6	114		OK	114	114
 JO78_CKAN_20FFDC5D14	https://catalog.data.metro.tokyo.lg.jp	83435059-6146-4e06-8a01-a511b5617bf9	44	年平均・月・前年同月比	OK	44	44
-JO78_CKAN_210342802E	https://data.qld.gov.au	f2b87908-442e-4186-a35c-ae32f8a05ab7	1	Name of officer/member	OK	1	1
 JO78_CKAN_2108E5B12E	https://catalog.data.metro.tokyo.lg.jp	f4fcc7ab-cb9e-4e04-86b7-fc67038324c2	67	年	OK	67	67
 JO78_CKAN_211C0AE8EA	https://catalogodatos.gub.uy	9d18e250-9409-4cc3-836a-fd92a73d96c2	5	Controles en el Embarazo	OK	5	5
 JO78_CKAN_211C97CF53	https://data.gov.lv	5fd8efdc-cdfc-4922-b2f2-699b68695b77	30	Iepriekšējā/nākamā osta	OK	30	30
@@ -2219,7 +2202,6 @@ JO78_CKAN_213D7A6374	https://gifu-opendata.pref.gifu.lg.jp	93501dc6-324e-402c-b0
 JO78_CKAN_21408C64D6	https://datos.madrid.es	300177-8-bomberos-actuaciones-csv	259		OK	259	259
 JO78_CKAN_2142D9657C	https://data.qld.gov.au	23540191-3236-4ca0-852d-589c605ae00e	50265		OK	3000	3001
 JO78_CKAN_2145256949	https://data.qld.gov.au	77f8de45-d7a4-4d3a-9860-f84107e5f50a	1	Type: Given Received Hospitality	OK	1	1
-JO78_CKAN_214F53FBC1	https://data.gov.lv	29f040c4-0fe5-4f04-bcc7-a28abf68fd72	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_2152696E79	https://gifu-opendata.pref.gifu.lg.jp	6c2b91c5-a81a-4cd7-919a-7c32d66c627b	17	名称	OK	17	17
 JO78_CKAN_21532EF32A	https://catalogodatos.gub.uy	1264bda1-76a2-4c3f-94fe-2f65aa941968	24		OK	24	24
 JO78_CKAN_2154B946A0	https://datos.madrid.es	300177-6-bomberos-actuaciones-csv	263		OK	263	263
@@ -2330,7 +2312,6 @@ JO78_CKAN_22DBE8A8F8	https://data.virginia.gov	01e51a88-e156-42c6-8390-52e417d64
 JO78_CKAN_22E1AB9D99	https://data.gov.lv	a02fe87e-b343-44a6-bdf0-4ac0c6c2e0d1	2	Osta	OK	2	2
 JO78_CKAN_22E36EFD65	https://ckan.pf-sapporo.jp	8d22d566-354d-4e71-a83c-e33dd8387a4a	98		OK	98	98
 JO78_CKAN_22E418A64A	https://data.virginia.gov	4be5d118-29ee-4916-aafc-11657f826ad4	24		OK	24	24
-JO78_CKAN_22E79B769F	https://data.gov.lv	4d570177-fba7-4657-94c9-030a32ef8c97	8	Iniciativas_nosaukums	OK	8	8
 JO78_CKAN_22E8FFFF05	https://catalogodatos.gub.uy	ffdf9099-fc5b-45a2-89f8-0eef0fdd4d4d	6	Tipo de situación	OK	6	6
 JO78_CKAN_22ECF0895B	https://data.virginia.gov	78660055-6e9a-4eb5-bfc5-e6f3af7914da	13	Secretariat	OK	13	13
 JO78_CKAN_22F314CEE8	https://data.gov.lv	ca69caa0-9715-4128-8f14-5dbf546563f2	17381		OK	3000	3001
@@ -2339,7 +2320,6 @@ JO78_CKAN_22F53E0A0F	https://data.qld.gov.au	d595bb3e-7c7c-435e-b08d-448ed5f5fa2
 JO78_CKAN_22F672707A	https://www.datosabiertos.gob.pa	46e92af2-d976-41dc-9d60-f56958fda6d4	12	column_1	OK	12	12
 JO78_CKAN_22FAFAFE8A	https://opendata.city.minato.tokyo.jp	9b08410c-b3c1-4ec3-9af0-32e06160764c	7	調査項目	OK	7	7
 JO78_CKAN_22FEF6FC60	https://opendata.city.minato.tokyo.jp	7b745b28-a120-46b4-b6b0-fde10490d28f	7		OK	7	7
-JO78_CKAN_23043C895C	https://www.datosabiertos.gob.pa	05546471-a1e6-4e4e-9981-84f25ae54632	3	nombre	OK	3	3
 JO78_CKAN_2305D5FF2B	https://data.gov.lv	10e7b228-845e-4345-b3c7-4d1774e27b85	76715	Buvniecibas_lietas_numurs	OK	3000	3001
 JO78_CKAN_2309C1A748	https://gifu-opendata.pref.gifu.lg.jp	bcba259e-77b7-4b6d-9b61-f40e7b7d9ba2	1131	政治団体の名称	OK	1131	1131
 JO78_CKAN_230DF137F3	https://data.virginia.gov	43316b9a-b625-4ef6-9a2f-11045dd0029a	147	LOCALITY	OK	147	147
@@ -2621,6 +2601,7 @@ JO78_CKAN_2762F8EABA	https://data.gov.lv	3ce89c06-c6a9-4898-89de-7377fe7139c6	36
 JO78_CKAN_2763FDB235	https://datos.madrid.es	300087-0-indicadores-distritos-csv	134657	indicador_completo	OK	3000	3001
 JO78_CKAN_276540113F	https://data.gov.il	0601a8c6-91e6-4520-805f-731fdfb738a2	238050	שורה	OK	3000	3001
 JO78_CKAN_27682ED4A0	https://data.gov.lv	a53b4a63-d1a7-46c1-abc0-8eb54ef6b1bc	361	First user source / medium	OK	361	361
+JO78_CKAN_2769471EAB	https://data.gov.lv	880a8c0d-e7ca-4079-ac38-09482a8655fb	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_2769B3463D	https://ckan.pf-sapporo.jp	5c53b307-59ba-493d-9914-e6ea6ff1da8f	36	施設名	OK	36	36
 JO78_CKAN_276D56A6B0	https://datos.madrid.es	300272-3-pagos-terceros-csv	8534	Texto	OK	3000	3001
 JO78_CKAN_27758B20C3	https://ckan.pf-sapporo.jp	96a4b258-8afa-41e9-b98f-0103e48c68a0	52		OK	52	52
@@ -2872,7 +2853,6 @@ JO78_CKAN_2B604E2729	https://data.qld.gov.au	a58e915f-bc4f-46ad-b038-24d860f2829
 JO78_CKAN_2B68A79178	https://www.datosabiertos.gob.pa	e1496660-935c-47cc-bf21-6f366816b79d	16	Superintendencia del Mercado de Valores	OK	16	16
 JO78_CKAN_2B6975A4AE	https://catalog.data.metro.tokyo.lg.jp	3c6161bc-818b-4e5a-a647-05eb51fd49e2	67	年	OK	67	67
 JO78_CKAN_2B6AAFDAD6	https://gifu-opendata.pref.gifu.lg.jp	9a68a4ca-8f0b-4e82-af8b-bb8bbf981e5f	20	名称	OK	20	20
-JO78_CKAN_2B6EF1C2E5	https://data.qld.gov.au	f21fd7ec-1a24-413e-a02a-f51a0f79b492	2		OK	2	2
 JO78_CKAN_2B70F90D9E	https://dati.comune.milano.it	80819086-c607-4fa0-8c5c-878060ae263a	472	CODICESCUOLA	OK	472	472
 JO78_CKAN_2B71FDCDCC	https://catalog.data.metro.tokyo.lg.jp	3ea995f9-ee2a-4ef6-bd21-cdccbf16f02d	2	人口	OK	2	2
 JO78_CKAN_2B7381EAB3	https://ckan.pf-sapporo.jp	40bfcb0c-77ca-44e6-9c8e-76eac9e643d7	53		OK	53	53
@@ -3010,7 +2990,6 @@ JO78_CKAN_2D5C66CA88	https://ckan.pf-sapporo.jp	324126b6-6c83-4175-99b2-59c2e542
 JO78_CKAN_2D6292620E	https://opendata.city.minato.tokyo.jp	a567350a-3778-4208-89de-d3315c707e56	6		OK	6	6
 JO78_CKAN_2D64511889	https://opendata.city.minato.tokyo.jp	b7f4da92-1e5e-43cb-95c0-4615354e13b0	44	職種	OK	44	44
 JO78_CKAN_2D68E8BB79	https://data.gov.lv	1db20f15-9ccd-4aca-8561-52d1d3594076	3	Iniciativas_nosaukums	OK	3	3
-JO78_CKAN_2D692F504A	https://data.gov.lv	9c92e504-5bd1-475e-911e-74261b326e10	6	Iniciativas_nosaukums	OK	6	6
 JO78_CKAN_2D6AE6E249	https://ckan.pf-sapporo.jp	45cc460a-3056-4640-8a1c-206d36c51c27	45		OK	45	45
 JO78_CKAN_2D7047C9F6	https://catalogodatos.gub.uy	526705a2-f95c-4ffe-86d7-d3fc8143e548	360		OK	360	360
 JO78_CKAN_2D706AFBF7	https://dati.comune.milano.it	6adbfb52-8bc6-49a2-bf47-50f39c075660	9		OK	9	9
@@ -3474,7 +3453,6 @@ JO78_CKAN_340A72A833	https://data.gov.lv	dd5c3cf0-e08a-4e47-8e7c-0c4fbb56bce0	3	
 JO78_CKAN_34163D9D1D	https://data.gov.lv	1eaa61a4-c086-444f-b26c-243cc83240cd	2	Iniciativas_nosaukums	OK	2	2
 JO78_CKAN_341912A05A	https://data.gov.gr	35c6c933-8ef6-4cdf-93d5-26e61449dbcd	85	Onoma Emporike Eponumia	OK	85	85
 JO78_CKAN_341B390B11	https://data.qld.gov.au	3151e8b5-05ce-455b-b557-82fdb4a2562b	6	Consultancy category	OK	6	6
-JO78_CKAN_341C926533	https://data.qld.gov.au	bdf853f5-94b9-462f-a730-797618e304fe	20	Values/Format	OK	20	20
 JO78_CKAN_342398DEFD	https://data.gov.il	ffd28f3c-b83d-47a5-8d98-faf171f1e5df	31	Name_Hebrew	OK	31	31
 JO78_CKAN_342BAAE88F	https://ckan.pf-sapporo.jp	fd924470-8d06-4fbc-9775-5d4ba347731c	52		OK	52	52
 JO78_CKAN_342E3EA9AE	https://catalog.data.metro.tokyo.lg.jp	0541aebf-de88-495a-aa3f-0f28e8bfed08	44	都道府県	OK	44	44
@@ -3746,6 +3724,7 @@ JO78_CKAN_37EA41883D	https://data.virginia.gov	b0a364ea-1bb1-4456-9d83-00c07929a
 JO78_CKAN_37ED9B4F36	https://gifu-opendata.pref.gifu.lg.jp	8f8986ae-2660-47bf-b3e5-c0448c017fb8	20	名称	OK	20	20
 JO78_CKAN_37EDD402A2	https://www.datosabiertos.gob.pa	3d551a1c-3d9d-4e20-83e4-bccb99778609	2822	NOMBRE	OK	2822	2823
 JO78_CKAN_37F21A8048	https://dati.comune.milano.it	1e6eded8-a719-4913-a939-814c9bccefbb	1249		OK	1249	1249
+JO78_CKAN_37F6B76F29	https://data.gov.lv	f70e540a-9135-4927-802d-d4107676168a	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_37F70F33F6	https://www.datosabiertos.gob.pa	339c4f9b-246d-4f6c-9cc6-c05989c966ad	11	DETALLE	OK	11	11
 JO78_CKAN_3807AC860C	https://data.qld.gov.au	3190f781-7d18-4ee0-89b5-32d2ef994f12	88930		OK	3000	3001
 JO78_CKAN_3808E14EC0	https://datos.madrid.es	300301-1-ranking-vulnerabilidad-csv	63	Distrito	OK	63	63
@@ -3790,7 +3769,6 @@ JO78_CKAN_38BC38A348	https://www.datosabiertos.gob.pa	21678ed1-bba5-4e18-a558-3c
 JO78_CKAN_38BF6BF81D	https://data.qld.gov.au	30026b85-0102-4a55-8c4b-a53de647f1d0	202	Supplier name	OK	202	202
 JO78_CKAN_38C4D14FDD	https://data.gov.il	63835719-8b17-4524-8c98-8a6069467a3e	44	סוג המידע	OK	44	44
 JO78_CKAN_38C5EFFAF2	https://data.gov.lv	9daf181c-f5cb-4964-9b4a-45f26cd656e4	75		OK	75	75
-JO78_CKAN_38C8E01E90	https://data.gov.lv	0d7e4cb6-4ea6-41c8-b7bc-f86eaca1b890	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_38CB0D26A5	https://datos.madrid.es	300525-68-presupuestos-proyecto-historico-csv	700	Denominacion	OK	700	700
 JO78_CKAN_38D0187D56	https://data.gov.lv	f7059e88-24d5-47d5-9122-385c2c5d31ab	9	Pakalpojums	OK	9	9
 JO78_CKAN_38DC00296E	https://data.gov.lv	4fe8cda1-09c0-48ab-adaf-19a5b0959b05	395	First_user_source_medium	OK	395	395
@@ -4027,7 +4005,6 @@ JO78_CKAN_3C54B40971	https://data.virginia.gov	7c192b78-89eb-4950-95c1-3e2eaa292
 JO78_CKAN_3C565C47E5	https://catalog.data.metro.tokyo.lg.jp	ce763b9b-840c-4d1b-9f01-8dc67a16ef9b	88	地域名称	OK	88	88
 JO78_CKAN_3C56BA9956	https://catalogodatos.gub.uy	0cca64a0-c3d6-45eb-b61d-fe14972b1cf3	19	departamento	OK	19	19
 JO78_CKAN_3C5CE007CE	https://data.virginia.gov	a59f630a-8ed0-4f99-9891-ccd1cd30cfda	1459372		OK	3000	3001
-JO78_CKAN_3C64024F2F	https://www.datosabiertos.gob.pa	6fc9a89a-4350-4adb-993a-a76c481fdc01	126	nombre	OK	126	126
 JO78_CKAN_3C66D015A1	https://catalog.data.metro.tokyo.lg.jp	4e59ed22-70d1-47cb-85a1-8c5dc8a5ae3f	28	年月	OK	28	28
 JO78_CKAN_3C6CE9D13E	https://data.gov.il	eea54e96-d51e-4def-b975-bd409eda7c64	49141		OK	3000	3001
 JO78_CKAN_3C6D0DD9D3	https://www.datosabiertos.gob.pa	1780d551-ce64-4957-a611-a9004a81b847	4	Nombre	OK	4	4
@@ -4222,7 +4199,6 @@ JO78_CKAN_3F06004118	https://www.datosabiertos.gob.pa	8e90deff-8de5-4bf4-9739-7b
 JO78_CKAN_3F0610FF7E	https://data.gov.il	2d218594-73e3-40de-b36b-23b22f0a2627	1482	שם יישוב	OK	1482	1482
 JO78_CKAN_3F08ED3F8D	https://opendata.city.minato.tokyo.jp	62c7fb4e-8d15-4b2e-bdd2-ed38c9c179a8	8	地区	OK	8	8
 JO78_CKAN_3F0F9D4C85	https://www.datosabiertos.gob.pa	43e57d51-785f-4fd7-ae96-13baa974d3e7	2808	NOMBRE	OK	2808	2809
-JO78_CKAN_3F1D3378EA	https://data.gov.il	ce353fc7-2ffb-4e7e-8f14-e780ed728ad6	21967	Remarks	OK	3000	3001
 JO78_CKAN_3F1FA0DB57	https://ckan.pf-sapporo.jp	58060155-75ab-4809-9a59-b6b944f8752b	48		OK	48	48
 JO78_CKAN_3F2D290DEE	https://catalogodatos.gub.uy	cc5f19fd-9722-4859-a1af-e726a75a0ea1	6638	TITULO	OK	3000	3001
 JO78_CKAN_3F3AF6BCB7	https://ckan.pf-sapporo.jp	2c0cbc04-77d0-469f-8436-ed3a78936d1d	1061		OK	1061	1061
@@ -4707,7 +4683,6 @@ JO78_CKAN_46EEFE5E9F	https://datos.madrid.es	300154-12-calidad-aguas-regenerada-
 JO78_CKAN_46F57C0A40	https://data.virginia.gov	440d19ca-d68d-400c-87b1-7999617f1181	43	General Departmental Management Activities	OK	43	43
 JO78_CKAN_46F640E62B	https://datos.madrid.es	300085-7-deportes_abonos-csv	77228		OK	3000	3001
 JO78_CKAN_46FFBAC5ED	https://opendata.city.minato.tokyo.jp	50cec6fc-7258-4134-ac2a-f18e0f5ad41d	6	調査項目	OK	6	6
-JO78_CKAN_47001D9E85	https://www.datosabiertos.gob.pa	cf281e52-e3ca-4e89-8229-47e9ccda62a9	94	Superintendencia del Mercado de Valores	OK	94	94
 JO78_CKAN_4707D7DC95	https://data.virginia.gov	ecfa7da8-b2b0-4856-bddb-db21cbfcfcab	27670	MUSYM	OK	3000	3001
 JO78_CKAN_4709160E7F	https://www.datosabiertos.gob.pa	b2c65430-6949-44c1-b8ed-36600d674cf0	21	NOMBRE	OK	21	21
 JO78_CKAN_470A1C2C1A	https://opendata.city.minato.tokyo.jp	74b5e336-f974-4d10-adbe-ccf25a0bc3bc	7	調査項目	OK	7	7
@@ -4752,7 +4727,6 @@ JO78_CKAN_4780339F65	https://gifu-opendata.pref.gifu.lg.jp	bd09edaa-5739-402a-a6
 JO78_CKAN_4783388505	https://catalog.data.metro.tokyo.lg.jp	068d0ee2-339b-4211-b815-44512d814953	37	産業	OK	37	37
 JO78_CKAN_4785D8C51B	https://catalogodatos.gub.uy	f351aa78-ae57-4e25-9073-39a302b3e43e	12		OK	12	12
 JO78_CKAN_47873AC140	https://data.gov.il	61de50d3-ab3a-42cd-9846-ddf4b4661c39	151516		OK	3000	3001
-JO78_CKAN_4791C8E00F	https://data.qld.gov.au	197617de-89d2-4591-a9fc-54c42929fa9f	7	Consultancy category	OK	7	7
 JO78_CKAN_4799F1074E	https://data.gov.lv	6d4cc1de-df2c-47a4-9d28-2e99e7174a6f	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_479AB9189F	https://ckan.pf-sapporo.jp	f63e9913-561b-4f7b-9efd-de39c1a06d2c	21	統計結果	OK	21	21
 JO78_CKAN_47A125386D	https://data.gov.lv	a2da1551-b237-46cb-8fc8-40db2d4685c6	20		OK	20	20
@@ -4795,6 +4769,7 @@ JO78_CKAN_482AF7716C	https://catalog.data.metro.tokyo.lg.jp	08a0a842-0f3d-4725-b
 JO78_CKAN_482C9E264C	https://catalogodatos.gub.uy	c7cb83a3-8009-4b76-a1e2-3f82f2a588f6	144		OK	144	144
 JO78_CKAN_482E8993AE	https://opendata.city.minato.tokyo.jp	2155a91a-ca32-445d-9e79-4e16501a328b	39	科目	OK	39	39
 JO78_CKAN_483306C747	https://catalogodatos.gub.uy	4480d529-292a-4c8d-9280-356751411012	1072		OK	1072	1072
+JO78_CKAN_483483B1D1	https://data.gov.lv	9beb71c8-e130-480b-aab1-17537a8e0b2e	6	Iniciativas_nosaukums	OK	6	6
 JO78_CKAN_4834A68947	https://dati.comune.milano.it	96ca9d1d-12ff-4904-9912-275095f883df	471753		OK	3000	3001
 JO78_CKAN_4837663B20	https://www.datosabiertos.gob.pa	1110a066-b34a-4616-a177-fe33514d8c4e	4	Mes	OK	4	4
 JO78_CKAN_48379C3DE7	https://opendata.city.minato.tokyo.jp	2f3530bb-dbd7-4804-a385-94a59dd796fc	858	建物名等	OK	858	858
@@ -4871,6 +4846,7 @@ JO78_CKAN_4965C77B11	https://www.datosabiertos.gob.pa	2aaf76be-c027-4cdb-a764-b0
 JO78_CKAN_4967CCF017	https://ckan.pf-sapporo.jp	785c5434-f4d0-426d-a6b2-3c1ce61d59ba	1408		OK	1408	1408
 JO78_CKAN_4969BC753F	https://ckan.pf-sapporo.jp	be0bf09d-59bb-4320-b6a2-0f360afb8104	98		OK	98	98
 JO78_CKAN_496C2BCD95	https://catalogodatos.gub.uy	5c95ee88-0024-4b73-bb43-c7d8ebe99841	20		OK	20	20
+JO78_CKAN_496CDD8922	https://data.gov.gr	8aa8079e-c5bd-4fef-af34-ff8d1e1d52c6	8	Kategoriopoiese (Basei Egkukliou)	OK	8	8
 JO78_CKAN_496FC8595F	https://www.datosabiertos.gob.pa	9e267cb2-27c6-47ad-8262-33ba17a8b847	7	DENUNCIAS RECIBIDAS Y ATENDIDAS POR LA DIRECCION DE LEGAL Y JUS	OK	7	7
 JO78_CKAN_4970B5B47E	https://data.qld.gov.au	fd517041-fc28-44dc-ba34-f4ef26cea340	345	A description of the goods or services procured	OK	345	345
 JO78_CKAN_4975082772	https://data.qld.gov.au	001d8b1d-5293-44e5-be17-283f18027094	17520		OK	3000	3001
@@ -4904,7 +4880,6 @@ JO78_CKAN_49C78A1F3C	https://datos.madrid.es	300382-13-inspecciones-salud-public
 JO78_CKAN_49D1E8E413	https://data.gov.lv	7a67734d-9af7-4dfe-a3a4-e2bc58a56ce4	226	Table_name	OK	226	226
 JO78_CKAN_49D80E08D8	https://gifu-opendata.pref.gifu.lg.jp	3798c7d0-986c-4f20-9e2a-01b4103e8d96	72		OK	72	72
 JO78_CKAN_49E23C0AF0	https://data.qld.gov.au	5f6d3b5b-541f-4dec-b47a-6beaf84a36e6	52560		OK	3000	3001
-JO78_CKAN_49EF85A98A	https://data.virginia.gov	14551c01-b52b-41f0-b6a9-91425c0354bc	8	Medicare Deaths	OK	8	8
 JO78_CKAN_49F2C25FD2	https://gifu-opendata.pref.gifu.lg.jp	4b3c0d1d-8dc4-4ee1-bb39-dfd9986d5d91	2250	名称	OK	2250	2251
 JO78_CKAN_49F64EF7E7	https://ckan.pf-sapporo.jp	8543100f-3f06-4788-851e-3a213fb6cb97	98		OK	98	98
 JO78_CKAN_49FAF3B1C4	https://gifu-opendata.pref.gifu.lg.jp	24f18bee-eb6f-4f77-bfaf-006009c48ab6	15	名称	OK	15	15
@@ -4962,7 +4937,6 @@ JO78_CKAN_4AB7BD77AF	https://datos.madrid.es	300385-7-servicios-sociales-atencio
 JO78_CKAN_4ABE65A01A	https://gifu-opendata.pref.gifu.lg.jp	dc40cdc2-70cd-4332-b8e4-01afb4a801c0	71		OK	71	71
 JO78_CKAN_4ABEC2AF23	https://opendata.city.minato.tokyo.jp	6a431a5c-c4b4-42a0-8d33-85f2f6dd2552	552	施設名称	OK	552	552
 JO78_CKAN_4ACC54B90F	https://opendata.city.minato.tokyo.jp	b0319bc1-1d08-4abb-be28-c36cb9d8911a	9		OK	9	9
-JO78_CKAN_4AD01F6E2D	https://data.gov.lv	80dd429a-2592-4c4a-804b-95ff9a657287	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_4AD0D2B900	https://catalogodatos.gub.uy	897b590d-6f3f-405c-9b85-f7e0e68d0c6c	144		OK	144	144
 JO78_CKAN_4AD55A7D66	https://www.datosabiertos.gob.pa	80bf2352-f101-404f-8797-2768315939f3	39		OK	39	39
 JO78_CKAN_4AD8AA205C	https://data.gov.lv	8cb651c8-35cc-400f-b826-bd15f1904470	254	Teritorija	OK	254	254
@@ -5216,7 +5190,6 @@ JO78_CKAN_4ECE560C2A	https://data.gov.lv	d063fb67-8ea7-4b9b-ba31-f7dcfd8f3da2	17
 JO78_CKAN_4ED8249CA9	https://catalog.data.metro.tokyo.lg.jp	e2280ea6-b6fc-4191-815d-195c231e83f4	20	産業	OK	20	20
 JO78_CKAN_4ED9D2E1B0	https://data.gov.lv	29b83119-a2a5-4163-9c84-fc08ba5bbefb	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_4EE5444B55	https://data.chhs.ca.gov	771dd365-1b28-423a-b172-bfb433a01843	58	Facility_Name	OK	58	58
-JO78_CKAN_4EE70F1D8F	https://data.qld.gov.au	f7f3f663-5da8-47df-82fd-a6d68bb3e003	7	Values/Format	OK	7	7
 JO78_CKAN_4EE94D1002	https://catalog.data.metro.tokyo.lg.jp	0b650708-c392-4d3f-94a8-099c5f793e7e	24	年 月	OK	24	24
 JO78_CKAN_4EECE44396	https://data.virginia.gov	e7aca9f1-06a1-4569-acc4-90154e1ab400	538	Name	OK	538	538
 JO78_CKAN_4EECFF44C7	https://catalog.data.metro.tokyo.lg.jp	ae30a37a-83e4-4e0c-8ba0-61fe4edde77f	12	年度	OK	12	12
@@ -5726,7 +5699,6 @@ JO78_CKAN_56F7C27B7A	https://www.datosabiertos.gob.pa	bd5c830f-f8c8-4fe2-9c28-7f
 JO78_CKAN_56F9E5CEEB	https://catalog.data.metro.tokyo.lg.jp	f502cfc7-9950-4a26-9087-ff68ec710f11	1	nԍ	OK	1	1
 JO78_CKAN_56FCFB240A	https://dati.comune.milano.it	b0ff2987-26f0-4c9e-bbd0-b00f53ba647f	2780		OK	2780	2781
 JO78_CKAN_5705312157	https://catalog.data.metro.tokyo.lg.jp	bb41679c-9bf5-474e-8a9f-58acac922548	24	年月	OK	24	24
-JO78_CKAN_5706051481	https://data.qld.gov.au	a5a100e8-8a3d-41bb-af66-5eab41c3c21a	6	Consultancy category	OK	6	6
 JO78_CKAN_57070F0A7D	https://data.virginia.gov	398a7230-dc96-47e6-9901-be3f1f14adaf	86	Column name	OK	86	86
 JO78_CKAN_571195B02D	https://data.chhs.ca.gov	1f387967-3cdd-4b9f-aafd-244ee710a962	602		OK	602	602
 JO78_CKAN_571560DAB6	https://data.qld.gov.au	d75049f3-54aa-4170-9192-13fd8dad8c85	20	Name of donor	OK	20	20
@@ -5738,6 +5710,7 @@ JO78_CKAN_5736AC3E5F	https://catalogodatos.gub.uy	05a0512d-b496-46a0-8e9f-7ff4d1
 JO78_CKAN_5738CD81B6	https://opendata.city.minato.tokyo.jp	e1ecb190-50dd-4ef5-aa02-6e04feb7e9ff	12	選択肢	OK	12	12
 JO78_CKAN_5739DF6ADD	https://datos.madrid.es	300352-47-meteorologicos-horarios-csv	2632		OK	2632	2633
 JO78_CKAN_573BA789B2	https://www.datosabiertos.gob.pa	680060c4-bb60-4a26-bcde-6d2e50a601c4	6	Asunto	OK	6	6
+JO78_CKAN_5743EC185B	https://gifu-opendata.pref.gifu.lg.jp	72036d96-3911-446b-b39c-0709731ce7a9	7		OK	7	7
 JO78_CKAN_5746D781BC	https://datos.madrid.es	300281-7-inspecciones-veterinarios-csv	813	DIRECCION	OK	813	813
 JO78_CKAN_574983AFEF	https://data.gov.lv	65b2fa97-47d1-4463-8299-ff357b2fbc5b	344851		OK	3000	3001
 JO78_CKAN_574CCA77C7	https://datos.madrid.es	300233-112-aforo-trafico-permanentes-csv	120	Nombre	OK	120	120
@@ -5769,7 +5742,6 @@ JO78_CKAN_57A0F02F7F	https://opendata.city.minato.tokyo.jp	ed278e6b-1f9c-4c8c-8e
 JO78_CKAN_57A595A787	https://ckan.pf-sapporo.jp	593408d1-024f-4437-9600-febc31520878	98		OK	98	98
 JO78_CKAN_57A66A850D	https://opendata.city.minato.tokyo.jp	aa873da5-3bfa-4288-a080-f5584a02ef77	25	公式アカウント名	OK	25	25
 JO78_CKAN_57ACB35A4A	https://catalog.data.metro.tokyo.lg.jp	8003855a-2b84-4902-87f8-33d9777d1ba6	24	年次・月次	OK	24	24
-JO78_CKAN_57AE63E26D	https://data.virginia.gov	a9644185-1a35-4ec0-949c-07c5f11dc344	1	Shape__Area	OK	1	1
 JO78_CKAN_57B03F6BB1	https://data.gov.lv	c6aed1c6-94bc-4c83-936f-3c37648aca4b	282739	Pozicijas_nr	OK	3000	3001
 JO78_CKAN_57B0A27934	https://catalog.data.metro.tokyo.lg.jp	55027f1f-8981-46fa-9f16-be252ff8d96c	24	年次・月次	OK	24	24
 JO78_CKAN_57B8950B5E	https://opendata.city.minato.tokyo.jp	36a83fce-acf4-40db-b4ba-09e2a6fd4553	8	施設名称	OK	8	8
@@ -6115,7 +6087,6 @@ JO78_CKAN_5CD0EBF536	https://opendata.city.minato.tokyo.jp	1e5ddf77-1608-4bcf-82
 JO78_CKAN_5CD14A9177	https://www.datosabiertos.gob.pa	0784ac18-f90a-48ac-9bc8-ef5332ac42d2	13	REGIONES	OK	13	13
 JO78_CKAN_5CD38EEAA2	https://opendata.city.minato.tokyo.jp	eef9ed96-d37d-4b7e-9af4-dc1695205635	7		OK	7	7
 JO78_CKAN_5CD750E026	https://gifu-opendata.pref.gifu.lg.jp	fe424966-778d-4ca4-9235-49170175bad1	16		OK	16	16
-JO78_CKAN_5CD7E732F5	https://www.datosabiertos.gob.pa	1b0d9ad8-948c-48c3-b9c8-d8d41991dbaa	165	NOMBRE	OK	165	165
 JO78_CKAN_5CD8AA715A	https://data.chhs.ca.gov	73fe32b6-6bf0-4e3e-a548-749db57e478b	93	State of California	OK	93	93
 JO78_CKAN_5CD9C066BC	https://ckan.pf-sapporo.jp	dd3d2fb4-a7ce-4577-80b6-b23f5ec2f8b8	31		OK	31	31
 JO78_CKAN_5CE0BC4CF0	https://ckan.pf-sapporo.jp	068538b1-97e3-43f6-b5f0-a7d5d530bc22	49		OK	49	49
@@ -6401,7 +6372,7 @@ JO78_CKAN_60F4529C6A	https://ckan.pf-sapporo.jp	4a4ca90f-26e9-4dd3-a041-63dc631e
 JO78_CKAN_60F9949620	https://datos.madrid.es	300142-10-poda-arbolado-csv	756	Localizacion	OK	756	756
 JO78_CKAN_60FADC6685	https://catalog.data.metro.tokyo.lg.jp	32083093-c496-4726-bb29-8e9af2b10b26	2	行先	OK	2	2
 JO78_CKAN_60FB0187CD	https://opendata.city.minato.tokyo.jp	0112dd54-1bcd-455e-949f-eaebebae2a61	118	町丁名	OK	118	118
-JO78_CKAN_60FFC19BF9	https://data.gov.il	9ff0496a-1494-43fd-aafd-8fcceb1418df	21928	Remarks	OK	3000	3001
+JO78_CKAN_60FC6AF658	https://data.gov.gr	d0bbcb8b-3a86-4f7b-a279-882febc33786	12	Titlos	OK	12	12
 JO78_CKAN_61021BA6E3	https://ckan.pf-sapporo.jp	2069943c-8309-41c3-8d2f-98b4b0c7d5ac	45	種別	OK	45	45
 JO78_CKAN_61074403B1	https://opendata.city.minato.tokyo.jp	c51b75b7-2c4b-491b-b7d5-c1ad998cce45	9	区分	OK	9	9
 JO78_CKAN_610AA271D4	https://data.virginia.gov	e83a4f23-5981-4374-8710-18b9a8ff60a8	9308		OK	3000	3001
@@ -6587,7 +6558,6 @@ JO78_CKAN_638CA4E99A	https://data.virginia.gov	c57f98ad-f60f-464e-824b-28d20227d
 JO78_CKAN_63925BD73A	https://datos.madrid.es	300525-72-presupuestos-proyecto-historico-csv	10	Descripcion Seccion	OK	10	10
 JO78_CKAN_6392AD263D	https://data.qld.gov.au	889be87d-82c0-4333-8467-9ba818c2856d	30407		OK	3000	3001
 JO78_CKAN_63939E0656	https://opendata.city.minato.tokyo.jp	8f91698e-0f23-42b5-9a8c-db8686a74dd9	12	課税標準額段階	OK	12	12
-JO78_CKAN_6395134F24	https://data.gov.lv	6ca4d408-4e56-40a9-892f-236917579974	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_6398DB8B5F	https://data.gov.il	a36a85cc-9354-4e6e-8641-e933497190d6	829000		OK	3000	3001
 JO78_CKAN_639F7D1EA0	https://data.qld.gov.au	f60c42ec-3b0f-4e6d-a210-0406aaa64f59	17520		OK	3000	3001
 JO78_CKAN_63A53B0636	https://www.datosabiertos.gob.pa	b831f18e-049b-4bdd-843c-bcc70cc50f5e	5		OK	5	5
@@ -6710,7 +6680,6 @@ JO78_CKAN_65453C1131	https://dati.comune.milano.it	38ea2e72-561b-46fe-b763-6e68a
 JO78_CKAN_654F04599C	https://data.virginia.gov	05a15503-bb65-4dbb-85eb-f5bdb8cf4636	7589	License	OK	3000	3001
 JO78_CKAN_65502BACFB	https://catalogodatos.gub.uy	066c5305-fe2a-41ac-86fa-5588899727f5	15	Categoría	OK	15	15
 JO78_CKAN_6555B23AC1	https://ckan.pf-sapporo.jp	b3efc4d7-fb01-475e-9c8a-dd185484b480	52		OK	52	52
-JO78_CKAN_65639E04B1	https://www.datosabiertos.gob.pa	16a9b8f2-90e2-44ad-a315-7e8b4b93f23b	126	nombre	OK	126	126
 JO78_CKAN_6567CAFDF6	https://data.qld.gov.au	f223a5c9-8a66-43ec-96be-ec08baca1b64	2	Name of officer/member	OK	2	2
 JO78_CKAN_656DA7FAD8	https://data.gov.il	2e9ae3b7-35df-4461-b8f2-2a3ad5780562	5	service_name	OK	5	5
 JO78_CKAN_657A1DDA7A	https://www.datosabiertos.gob.pa	b6582a98-e7dd-417a-a28a-e96e8f9a7186	1828	nombre	OK	1828	1828
@@ -6823,6 +6792,7 @@ JO78_CKAN_6758FF9CC4	https://opendata.city.minato.tokyo.jp	fa047649-90a3-4877-8f
 JO78_CKAN_6764421ACD	https://data.virginia.gov	ef286c0f-6ce7-4e7d-90ac-15621ed6f926	12	DESCRIPTION	OK	12	12
 JO78_CKAN_676455CCD3	https://catalog.data.metro.tokyo.lg.jp	7f69f150-c928-4630-8a3e-312afa4bad0c	8	敪	OK	8	8
 JO78_CKAN_67666A0580	https://catalog.data.metro.tokyo.lg.jp	cc98a4ca-b890-4932-9e83-4a99dbc4556f	81	地域	OK	81	81
+JO78_CKAN_6768F83110	https://data.gov.il	4dff9aae-4799-4540-9d82-fb5bad19c34c	21928	Remarks	OK	3000	3001
 JO78_CKAN_676D2B2088	https://ckan.pf-sapporo.jp	ef6f846b-7bb3-498a-b165-ed9fbc1d9165	33	区	OK	33	33
 JO78_CKAN_676E088A4F	https://opendata.city.minato.tokyo.jp	d4739717-6e00-4cba-b117-fe8c27b86018	80	科目	OK	80	80
 JO78_CKAN_676EE3B56A	https://datos.madrid.es	300160-1-inspecciones-industrias-lepar-csv	20268	Vial (Industria)	OK	3000	3001
@@ -6836,7 +6806,6 @@ JO78_CKAN_678A6A716A	https://catalog.data.metro.tokyo.lg.jp	212dc81b-f005-4524-9
 JO78_CKAN_678B9A611E	https://data.gov.lv	ec0c656c-e875-439e-9b8e-32dd84706c3b	2	Port (Name)	OK	2	2
 JO78_CKAN_678F6C79A5	https://catalog.data.metro.tokyo.lg.jp	67e550dd-8e08-49d6-82ee-619cb38b6c10	75	年平均・月・前年比・前年同月比	OK	75	75
 JO78_CKAN_6793FE2D29	https://www.datosabiertos.gob.pa	2c3405c6-15e3-453a-9b04-a957cc7aaa57	8473		OK	3000	3001
-JO78_CKAN_6799DF7896	https://data.virginia.gov	b5ca0b3d-b590-47e8-aeb1-e8f5af515815	4	Medicare Part D Enrollment	OK	4	4
 JO78_CKAN_679E27BF0F	https://datos.madrid.es	300352-166-meteorologicos-horarios-csv	2639		OK	2639	2640
 JO78_CKAN_679FDCC515	https://opendata.city.minato.tokyo.jp	34331b12-b502-4470-8bd5-29ccf5d360c1	7		OK	7	7
 JO78_CKAN_67A14FB143	https://www.datosabiertos.gob.pa	e9b06b78-e94a-4cf0-aa0f-f214d7babd80	22214		OK	3000	3001
@@ -6883,6 +6852,7 @@ JO78_CKAN_682B44214F	https://data.gov.lv	fdf677fc-1cbd-47b7-83aa-e16977de6545	29
 JO78_CKAN_682F15BB89	https://data.virginia.gov	53435c6a-7ce5-4ccc-af91-5614b858d387	56	Street Name	OK	56	56
 JO78_CKAN_683B995352	https://catalog.data.metro.tokyo.lg.jp	22d59ee4-b6ec-4542-b98f-207910ad78ee	2		OK	2	2
 JO78_CKAN_683D632F7E	https://dati.comune.milano.it	f1acb239-56c6-408d-a960-2859a6e0ce81	9	Sportello tributi	OK	9	9
+JO78_CKAN_683E4C5AE8	https://www.datosabiertos.gob.pa	c58bcf57-130e-4f35-a82a-661ebb711973	165	NOMBRE	OK	165	165
 JO78_CKAN_683F12BCF5	https://data.qld.gov.au	99da8da4-7c9e-4385-bd3b-17a39f20f86a	90120		OK	3000	3001
 JO78_CKAN_6843831C2C	https://data.gov.lv	9403c900-c021-419f-a6e9-4ba360bed1f3	38	City	OK	38	38
 JO78_CKAN_684B6A0332	https://data.virginia.gov	0b09da49-8bb4-437f-8f11-6348649ca085	268	Reporting area	OK	268	268
@@ -7027,7 +6997,6 @@ JO78_CKAN_6A6E304036	https://data.qld.gov.au	6a748084-d032-4425-9e7a-524b018ee7f
 JO78_CKAN_6A7171FE30	https://catalog.data.metro.tokyo.lg.jp	5fa048e8-99a4-47f6-998c-8dfb0f1fee32	14		OK	14	14
 JO78_CKAN_6A73F63B7F	https://dati.comune.milano.it	9ace640e-dcff-471d-94ea-e83c0f440075	45914		OK	3000	3001
 JO78_CKAN_6A76927C56	https://ckan.pf-sapporo.jp	80b6e66b-0fa6-4501-a7a8-2969141c5a83	131	国籍・地域	OK	131	131
-JO78_CKAN_6A7958BD3E	https://datos.madrid.es	218490-265-catalogo-datasets-csv	670	Nombre	OK	670	670
 JO78_CKAN_6A86644FAA	https://catalogodatos.gub.uy	3787bc76-e18e-4db8-813f-3ff1dae8b320	418		OK	418	418
 JO78_CKAN_6A866B306D	https://data.gov.il	a256dee4-1bde-4054-aae7-80046eb60ec0	21072	RequirementDesc	OK	3000	3001
 JO78_CKAN_6A8798DDA1	https://dati.comune.milano.it	440e0dcc-5752-4e92-9116-55257e1ccf09	6245		OK	3000	3001
@@ -7041,7 +7010,6 @@ JO78_CKAN_6A97B6FBFD	https://opendata.city.minato.tokyo.jp	3f4a65cf-ed3a-402b-92
 JO78_CKAN_6A9E69542F	https://opendata.city.minato.tokyo.jp	82ddae3e-b195-4207-9e94-9f1fa82e725a	6	調査項目	OK	6	6
 JO78_CKAN_6AA0D50651	https://data.qld.gov.au	fc7534e8-f596-46f7-b86c-a0f3c8f94264	3	Name of provider	OK	3	3
 JO78_CKAN_6AA3665C2A	https://dati.comune.milano.it	6d6beb4b-4b75-4d9d-9f03-b49746d081b4	213		OK	213	213
-JO78_CKAN_6AA4F7BF8C	https://catalogodatos.gub.uy	5a184344-f773-411d-ae76-020e5c2d64bd	7	NOMBREFUNCIONARIO	OK	7	7
 JO78_CKAN_6AAE123F4A	https://dati.comune.milano.it	b4c42d8f-8b3e-4606-8dbb-fb642b354b8d	6	Tipologia	OK	6	6
 JO78_CKAN_6AB11CBBD5	https://data.gov.il	6a7d110e-c376-48a6-a8f4-fb5bafa24665	4	Name_Hebrew	OK	4	4
 JO78_CKAN_6AB878A1AE	https://ckan.pf-sapporo.jp	158a370d-d2d7-48b6-888a-f9d906f1a0a6	12		OK	12	12
@@ -7062,7 +7030,6 @@ JO78_CKAN_6AE6E7CA73	https://data.qld.gov.au	8f1d70af-dbaf-46b7-b6d3-8a4389f7284
 JO78_CKAN_6AE765E18F	https://opendata.city.minato.tokyo.jp	ab47c548-6372-4873-b66a-14d6914f0785	13	職種	OK	13	13
 JO78_CKAN_6AEE19A5B9	https://catalog.data.metro.tokyo.lg.jp	1c996b23-5af8-47f1-8ae7-342226838b8f	2		OK	2	2
 JO78_CKAN_6AF3EBA29A	https://catalogodatos.gub.uy	08c00f9e-8891-4256-96da-36742fe697cf	31		OK	31	31
-JO78_CKAN_6AF620D91C	https://data.virginia.gov	b4e2e6ab-adb4-4a17-b6a0-93cf92fcdeff	7	Medicare Advantage and Other Health Plan Enrollment	OK	7	7
 JO78_CKAN_6AFAC8FBF3	https://opendata.city.minato.tokyo.jp	1f504e11-29b8-4cff-921f-0e0ec4885232	13		OK	13	13
 JO78_CKAN_6B0229C115	https://ckan.pf-sapporo.jp	d7648adf-83a4-48e7-9096-6fb2d7c1e6d9	12	項目	OK	12	12
 JO78_CKAN_6B0596BFB0	https://data.virginia.gov	39c0f3b0-c969-41f1-897c-e42a03a1a4a5	562	TERMINAL_NAME	OK	562	562
@@ -7349,6 +7316,7 @@ JO78_CKAN_6F4A5298E8	https://data.qld.gov.au	1e0c8e71-9d83-4d2b-88b2-849b71785bc
 JO78_CKAN_6F4B5B91C9	https://catalogodatos.gub.uy	9e34cfc9-2001-436e-9dee-d04ac70ce508	365		OK	365	365
 JO78_CKAN_6F4F450413	https://data.gov.il	55a7aba5-49b7-49a3-a1b0-4abdccf0135a	10	שם התכנית	OK	10	10
 JO78_CKAN_6F56FAA96D	https://ckan.pf-sapporo.jp	7ec334e3-163b-4957-a5a0-32c0cbd1b6bc	97		OK	97	97
+JO78_CKAN_6F5769BDD4	https://data.gov.lv	94734f4d-18e4-480b-8bb0-b775fbf3287a	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_6F604A3FE7	https://ckan.pf-sapporo.jp	688e0ee3-da61-47cb-a724-b72bbff915ac	33	区	OK	33	33
 JO78_CKAN_6F6909B3FE	https://catalog.data.metro.tokyo.lg.jp	50355041-2d94-4a97-a165-808bc3207f02	16		OK	16	16
 JO78_CKAN_6F6F1A8442	https://www.datosabiertos.gob.pa	b538f08e-40a9-466e-9aeb-fae4d44d4183	414	Nombre	OK	414	414
@@ -7359,7 +7327,6 @@ JO78_CKAN_6F85CB1083	https://data.virginia.gov	12f3b87f-f4e6-47d2-9d3e-dffa0ca06
 JO78_CKAN_6F86EB3207	https://ckan.pf-sapporo.jp	6bc3363a-3d15-4fbd-be31-0863f58c070e	45	種別	OK	45	45
 JO78_CKAN_6F8889B0D6	https://www.datosabiertos.gob.pa	12a99896-2d82-4e7d-a698-4335c7e1f2bc	412	Nombre	OK	412	412
 JO78_CKAN_6F90C91556	https://dati.comune.milano.it	6c4ee58c-1d31-49fa-99b0-74d29040c743	20	x1_città/regione	OK	20	20
-JO78_CKAN_6F980819C7	https://data.virginia.gov	eda7c351-b08b-4be6-ab2d-cea1f632addb	340	Business Name	OK	340	340
 JO78_CKAN_6F9AD02530	https://datos.madrid.es	300096-11-mobiliario-papeleras-csv	92068		OK	3000	3001
 JO78_CKAN_6FA0412AE2	https://www.datosabiertos.gob.pa	9ba4fac2-31f1-4266-957c-3c7ae695af7c	59	Descripcción del articulo comprado	OK	59	59
 JO78_CKAN_6FA88D44EF	https://data.gov.lv	e05bd62b-737d-4b67-8406-dd05975e8e78	130198	AllAreaLV	OK	3000	3001
@@ -7659,7 +7626,6 @@ JO78_CKAN_740C7EEEFE	https://data.gov.il	a9588029-8dd6-4c6f-b4ff-e8ca6413642f	81
 JO78_CKAN_740DF344CB	https://ckan.pf-sapporo.jp	fb5891d2-5dae-4faa-b5b0-0f876c06cd7b	45		OK	45	45
 JO78_CKAN_74117E4F79	https://data.virginia.gov	d78625a5-63f7-4ed3-9fbb-75367308a13b	21	Station_Name	OK	21	21
 JO78_CKAN_74167854A1	https://data.gov.lv	403fbf94-983e-41da-a1c7-6cba53bfee21	7040		OK	3000	3001
-JO78_CKAN_7417C8E5A6	https://data.qld.gov.au	3beb38ca-9e19-422e-a7e6-404007727967	5	Consultancy category	OK	5	5
 JO78_CKAN_7421C8FCC2	https://ckan.pf-sapporo.jp	301c6f66-367a-4f59-96b3-1d289dc9645d	12		OK	12	12
 JO78_CKAN_74226C9947	https://dati.comune.milano.it	8c4b0e18-9470-4d6f-bedc-aa7a18556c49	2	x1_fonte	OK	2	2
 JO78_CKAN_7423486023	https://www.datosabiertos.gob.pa	34484fc6-460c-4dd4-be5d-397bf9e4594b	150	Nombre	OK	150	150
@@ -7713,7 +7679,6 @@ JO78_CKAN_74C7E0D52E	https://data.virginia.gov	dcfc2e24-ad48-40bb-97de-183e3d1ba
 JO78_CKAN_74D2F96C84	https://data.gov.il	5f2073fb-f4e7-4a44-922c-e0beb3e77e10	9595		OK	3000	3001
 JO78_CKAN_74D560A285	https://catalog.data.metro.tokyo.lg.jp	90c5ced8-2196-4ef2-a255-a25ca0e136df	4	行先	OK	4	4
 JO78_CKAN_74D9C16679	https://data.gov.lv	0b677f49-8029-40e3-b586-74b6e2379609	5	Osta	OK	5	5
-JO78_CKAN_74DAFAC27F	https://data.qld.gov.au	606c5a67-6566-4235-a928-91d73a24646b	1		OK	1	1
 JO78_CKAN_74E1F60FE4	https://dati.comune.milano.it	d62f1ee3-f519-4d18-82cb-7830e5aab704	49	CONSIGLIERE	OK	49	49
 JO78_CKAN_74E7DA970A	https://data.virginia.gov	bf2674d2-aed2-4399-9dfb-1d03d868c7f2	372511		OK	3000	3001
 JO78_CKAN_74EB634ACC	https://data.virginia.gov	6dd6d16f-84f0-4d8b-b055-29e3beb80231	1000000	LOCATION	OK	3000	3001
@@ -7866,7 +7831,6 @@ JO78_CKAN_77562B12C4	https://gifu-opendata.pref.gifu.lg.jp	7d4bc8a4-f8d2-4185-aa
 JO78_CKAN_77591CA9C5	https://www.datosabiertos.gob.pa	96741cff-47b0-410f-be6c-8eb1c32541c5	620	Primer Nombre	OK	620	620
 JO78_CKAN_7764544B47	https://ckan.pf-sapporo.jp	71654720-e411-470d-b56e-ac84acf686d9	49		OK	49	49
 JO78_CKAN_7765C18FA0	https://data.virginia.gov	ae0040e1-7b59-470a-a644-980cf53f83d9	579		OK	579	579
-JO78_CKAN_77663FBFCD	https://data.qld.gov.au	b0ff0769-1e57-4cdf-b728-50d76fc39a9e	5	Consultancy category	OK	5	5
 JO78_CKAN_776C036049	https://www.datosabiertos.gob.pa	5b1661bc-29cc-4250-996f-2fa8251c6aa4	13	Provincia	OK	13	13
 JO78_CKAN_77752F6AFD	https://data.qld.gov.au	fceb1f83-d38d-4c00-899c-8707f03726bc	109288	City	OK	3000	3001
 JO78_CKAN_7781F72AF8	https://datos.madrid.es	300233-166-aforo-trafico-permanentes-csv	6608		OK	3000	3001
@@ -7912,7 +7876,6 @@ JO78_CKAN_78094FAA8B	https://opendata.city.minato.tokyo.jp	0f004306-fef0-4145-8a
 JO78_CKAN_780BAB757B	https://data.gov.gr	ab3de6c6-d195-45a5-af8d-663e9d09e3a7	6	EKBASE	OK	6	6
 JO78_CKAN_780E065387	https://data.gov.lv	ba2206d9-610a-4d78-a7b1-b5682722d562	447	First_user_source_medium	OK	447	447
 JO78_CKAN_781227AB35	https://data.virginia.gov	05360fa6-5d21-410f-81b8-bd8095ca2cac	1886	Street Address	OK	1886	1886
-JO78_CKAN_7812564543	https://data.gov.lv	21e18cb7-dcb5-4cf6-a681-f48419546f08	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_78133C34B3	https://gifu-opendata.pref.gifu.lg.jp	72df1bc4-2abb-4425-aaa3-d6e6cc093663	9	営業者氏名（名称）	OK	9	9
 JO78_CKAN_78150080D7	https://catalog.data.metro.tokyo.lg.jp	59c2eebc-1b76-4e26-98b2-bff63b366a97	24	年次・月次	OK	24	24
 JO78_CKAN_781860F4AD	https://gifu-opendata.pref.gifu.lg.jp	9e85b1bc-8c42-4616-8c26-954ae3308982	1105	申請者名(漢字)	OK	1105	1105
@@ -7926,6 +7889,7 @@ JO78_CKAN_78376EAFA4	https://catalog.data.metro.tokyo.lg.jp	4952e785-f35e-473e-a
 JO78_CKAN_783FCBE73A	https://datos.madrid.es	213592-3-cartografia-distritos-1-20000-csv	66	ELEMENTO NOMBRE	OK	66	66
 JO78_CKAN_7845A5E5B9	https://data.gov.lv	e383f9ed-48cc-467b-b5dd-31d1dc78bc35	2	Iniciativas_nosaukums	OK	2	2
 JO78_CKAN_784B12FD22	https://catalog.data.metro.tokyo.lg.jp	2a2a3f0b-bad1-41de-80ce-501d2c0c79cb	2	行先	OK	2	2
+JO78_CKAN_784C9D096E	https://www.datosabiertos.gob.pa	72883298-3692-4397-9d60-241c673ba0d4	126	nombre	OK	126	126
 JO78_CKAN_78507AE14D	https://data.qld.gov.au	1101e87f-55de-457f-95af-6ba6c0c4bb30	10		OK	10	10
 JO78_CKAN_78554EB9E0	https://dati.comune.milano.it	d8118628-1bb7-40ba-9214-dababde38f20	3075		OK	3000	3001
 JO78_CKAN_78557F6816	https://www.datosabiertos.gob.pa	da048aaf-70de-4cb0-b4a5-2e47c0f1219e	48	None_1	OK	48	48
@@ -7934,8 +7898,8 @@ JO78_CKAN_7859CAA66A	https://opendata.city.minato.tokyo.jp	8c29e7b4-cc10-4b0c-8d
 JO78_CKAN_785D8CA63A	https://www.datosabiertos.gob.pa	977557cb-e5a3-492b-bb3a-28771af2cabb	88	Nombre	OK	88	88
 JO78_CKAN_785DBB648B	https://catalog.data.metro.tokyo.lg.jp	65a0c565-69ed-472d-ad75-8d400230c5c4	54		OK	54	54
 JO78_CKAN_78607F3EE9	https://www.datosabiertos.gob.pa	1d229696-8757-416c-b540-12968024883d	2397	nombre	OK	2397	2398
+JO78_CKAN_7868F7F61C	https://data.gov.lv	cb986239-3fd5-445c-8a35-3c8647eab15c	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_78732C33FF	https://data.gov.lv	efc476fe-d97b-45a9-abf1-6d0fc91ae8f4	646		OK	646	646
-JO78_CKAN_7875D9390F	https://data.virginia.gov	865d576d-8626-427a-862f-6ec370c71c9d	10	Population 25 years and over	OK	10	10
 JO78_CKAN_78818A49FD	https://catalogodatos.gub.uy	f5a9dd07-0a9d-4a65-901c-3db5b5a533e3	57	NOMBRE UNIDAD	OK	57	57
 JO78_CKAN_7882429721	https://www.datosabiertos.gob.pa	939e0bcb-0b5e-4a3d-8e14-31b3f29cd6ce	34483	Nombre	OK	3000	3001
 JO78_CKAN_7887EF7A53	https://catalog.data.metro.tokyo.lg.jp	8d5205c4-3983-4c64-a7bc-fbb7aaf85566	81	地域	OK	81	81
@@ -8078,6 +8042,7 @@ JO78_CKAN_7AD8E7213F	https://catalog.data.metro.tokyo.lg.jp	c7aeee47-33f8-43cc-a
 JO78_CKAN_7ADF9B941C	https://www.datosabiertos.gob.pa	6be119b2-02bb-4e0d-9d87-75cc2fba170f	9	Nombre	OK	9	9
 JO78_CKAN_7AEB85EB9D	https://data.gov.lv	507f928b-84d3-44a2-aba6-fdaf45e80e28	7	Osta	OK	7	7
 JO78_CKAN_7AECF0743E	https://catalog.data.metro.tokyo.lg.jp	01f24650-6708-4ccc-89c4-cae08aa25fb3	642	名称	OK	642	642
+JO78_CKAN_7AEF272D5F	https://catalogodatos.gub.uy	fbd5d777-697f-43e0-81d0-63781ee28269	7	NOMBREFUNCIONARIO	OK	7	7
 JO78_CKAN_7AF4444634	https://datos.madrid.es	216876-19-contratos-actividad-csv	2486	OBJETO CB/CESDA	OK	2486	2487
 JO78_CKAN_7AF6B18CAF	https://data.gov.lv	f8422182-c9a7-4cce-ae10-7bbe18eb1cbb	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_7AF71626C2	https://www.datosabiertos.gob.pa	5aa0d7a8-4b62-4810-89c1-955f93ed78ab	33	FUNCIONARIO/A	OK	33	33
@@ -8121,6 +8086,7 @@ JO78_CKAN_7B9F452F00	https://catalog.data.metro.tokyo.lg.jp	e9624fe4-8896-47e3-a
 JO78_CKAN_7B9FC820B9	https://gifu-opendata.pref.gifu.lg.jp	ee686e95-5165-4344-a8f0-1da7b157fd8e	20	名称	OK	20	20
 JO78_CKAN_7BA159011C	https://dati.comune.milano.it	413a56e7-cd70-45aa-b665-6508502b1e1c	3	city	OK	3	3
 JO78_CKAN_7BA28F5AEE	https://opendata.city.minato.tokyo.jp	244cc81f-2afd-43ee-b11d-181e565eef0b	7		OK	7	7
+JO78_CKAN_7BA77458DD	https://data.gov.lv	d705a41c-2dd4-454b-ad60-d83c92c6476c	8	Iniciativas_nosaukums	OK	8	8
 JO78_CKAN_7BA8EDAB49	https://gifu-opendata.pref.gifu.lg.jp	a2b0afd9-e7f7-4efc-8330-13bda309b3bb	55		OK	55	55
 JO78_CKAN_7BAA5B4D79	https://opendata.city.minato.tokyo.jp	7b841d91-1f01-4611-87a5-db4ba5d4dbe1	14	選択肢	OK	14	14
 JO78_CKAN_7BAD57BBAC	https://gifu-opendata.pref.gifu.lg.jp	5cfb314f-bd6a-4f8a-9441-30c013883866	10	名称	OK	10	10
@@ -8153,7 +8119,6 @@ JO78_CKAN_7C2842D11C	https://dati.comune.milano.it	4589197e-9b95-477d-82dd-6dbc0
 JO78_CKAN_7C295FDC62	https://opendata.city.minato.tokyo.jp	e2f76577-48dc-4434-abba-399262f11a29	7		OK	7	7
 JO78_CKAN_7C2AD028F9	https://www.datosabiertos.gob.pa	7212e078-4b10-4612-ab91-98599d347d78	7	None_1	OK	7	7
 JO78_CKAN_7C2C53F2AF	https://data.virginia.gov	829414c7-d52f-4a5e-a82d-883fb84260c8	36	Start Label	OK	36	36
-JO78_CKAN_7C2D7F27EF	https://www.datosabiertos.gob.pa	b07b73e2-a750-49ce-9275-2137b378193c	2	Pa!s de Origen	OK	2	2
 JO78_CKAN_7C31994038	https://data.qld.gov.au	9a55e2d8-541f-4f56-9de0-68215e8e0016	24	SoE Drainage Division	OK	24	24
 JO78_CKAN_7C34A524BC	https://data.gov.lv	96bb3394-292b-445b-9ca0-00f49c46eeec	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_7C36595A36	https://data.virginia.gov	acd5877f-6891-45d1-8e98-81cf2743c477	250		OK	250	250
@@ -8789,6 +8754,7 @@ JO78_CKAN_85940DBE00	https://www.datosabiertos.gob.pa	103a8119-dfad-4321-bdc7-cd
 JO78_CKAN_859455F67B	https://data.virginia.gov	33f3404f-b630-487d-867f-48728e5c4c48	377553		OK	3000	3001
 JO78_CKAN_8595B09843	https://catalogodatos.gub.uy	928b2c47-dd09-4875-bd54-1370aea5c146	365		OK	365	365
 JO78_CKAN_8599B8E35B	https://data.gov.gr	01f59d81-243d-4e52-a385-df41f1598654	8733	Onomasia Skholeiou	OK	3000	3001
+JO78_CKAN_859E50728F	https://data.gov.lv	bfed3433-073a-45c3-88bb-d427c177d50d	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_859FE7F35E	https://www.datosabiertos.gob.pa	5618aa2d-8928-441f-8d33-07a1842c8a45	3	CORREDOR	OK	3	3
 JO78_CKAN_859FF6B919	https://opendata.city.minato.tokyo.jp	a3c19311-391e-4c02-89ff-5e27bc0ec9ad	32		OK	32	32
 JO78_CKAN_85A22307B8	https://datos.madrid.es	300079-0-inspecciones-consumo-csv	9920	NOMBRE_VIA_ACCESO_PRINCIPAL	OK	3000	3001
@@ -8899,6 +8865,7 @@ JO78_CKAN_872AD0FD9F	https://catalog.data.metro.tokyo.lg.jp	84fd002c-5c45-4daa-8
 JO78_CKAN_872B5B8841	https://gifu-opendata.pref.gifu.lg.jp	cb74ab99-b866-4b63-8f22-fcfe3838012a	1073	政治団体の名称	OK	1073	1073
 JO78_CKAN_872F330E7C	https://opendata.city.minato.tokyo.jp	ab4d62e0-ac7d-42e6-83d5-63f40aa17845	80	科目	OK	80	80
 JO78_CKAN_8734D404B1	https://data.virginia.gov	58238b55-596c-4d4b-8184-50eb4bc37d44	346	School Name	OK	346	346
+JO78_CKAN_8736E3321A	https://data.qld.gov.au	bf094c4d-611d-4cee-9a55-ccd359eef5df	1	Name of officer/member	OK	1	1
 JO78_CKAN_8737A50129	https://dati.comune.milano.it	920de1d4-2d1e-45d1-aae9-edb2c43b67c2	15	città	OK	15	15
 JO78_CKAN_8739E7973C	https://data.gov.lv	405f7942-b7af-4aff-b537-a3e6f2339219	5828	Name	OK	3000	3001
 JO78_CKAN_873C00C515	https://data.virginia.gov	a17d62b2-bb56-4feb-ae4a-1ef243bb7029	39	Name	OK	39	39
@@ -9067,7 +9034,6 @@ JO78_CKAN_89C4A2E051	https://gifu-opendata.pref.gifu.lg.jp	25d48fd0-6d93-4597-bf
 JO78_CKAN_89C7746DDF	https://opendata.city.minato.tokyo.jp	7f8f4ea9-d759-4a09-b2c2-b635152dcd3c	14	職種	OK	14	14
 JO78_CKAN_89CA4FE06A	https://catalogodatos.gub.uy	f0177a69-c6c0-4e38-a5c8-fd919a107624	62864		OK	3000	3001
 JO78_CKAN_89CB0F6D33	https://gifu-opendata.pref.gifu.lg.jp	f5bdf047-4c00-4ab4-afbb-4896dd20f64f	16		OK	16	16
-JO78_CKAN_89CD657A56	https://data.virginia.gov	9afece35-3ee5-43b5-9a9c-78c6694f7feb	426	GlobalID	OK	426	426
 JO78_CKAN_89D8562F68	https://www.datosabiertos.gob.pa	c65ea6ab-6a40-49e7-9f0b-5d630fab4af5	7		OK	7	7
 JO78_CKAN_89DB856E85	https://datos.madrid.es	216876-117-contratos-actividad-csv	4012	OBJETO CB/CESDA	OK	3000	3001
 JO78_CKAN_89DC985EE7	https://data.qld.gov.au	7ad74e46-9e8b-47cd-8487-fe5891f924c8	46	Program title	OK	46	46
@@ -9204,7 +9170,6 @@ JO78_CKAN_8BC8A87424	https://catalogodatos.gub.uy	f8238d57-4494-4d93-9403-ff715a
 JO78_CKAN_8BCDB0E2DB	https://opendata.city.minato.tokyo.jp	31bc3f96-d64b-4054-83b6-b00a27d89f58	12	選択肢	OK	12	12
 JO78_CKAN_8BCDB221C8	https://data.virginia.gov	d7e2a9d7-dc95-4db3-97e2-79147fcf8ea5	500	FULL_NAME	OK	500	500
 JO78_CKAN_8BD375F63B	https://ckan.pf-sapporo.jp	10e0619f-d77f-4c0f-a0f0-8f6c51263807	33	区	OK	33	33
-JO78_CKAN_8BDDA2ADB4	https://data.virginia.gov	087725ff-55d8-46a4-bd7c-81b04e65b90d	7	Original Medicare Enrollment	OK	7	7
 JO78_CKAN_8BE2850DCF	https://catalog.data.metro.tokyo.lg.jp	c0b4fb9c-8e14-4ac7-b3b3-de603da81eca	30		OK	30	30
 JO78_CKAN_8BE9C2AE1A	https://dati.comune.milano.it	00324b5c-cfe3-4d6a-bc1f-d9aac112f3ad	16	Tipologia_Esercizio	OK	16	16
 JO78_CKAN_8BEB75FCF6	https://catalog.data.metro.tokyo.lg.jp	42f70476-028d-47cd-9340-beb23aa156e8	24	年 月	OK	24	24
@@ -9397,6 +9362,7 @@ JO78_CKAN_8F2F140AA6	https://data.qld.gov.au	d3ba5b0d-0cb0-438f-8cf5-3e396f3bc7a
 JO78_CKAN_8F334A150C	https://datos.madrid.es	212995-140-atencion_personalizada_linea_mad-csv	560627		OK	3000	3001
 JO78_CKAN_8F352021BA	https://data.qld.gov.au	2f7201a5-0fcf-4764-9047-a00764d139d3	330		OK	330	330
 JO78_CKAN_8F360E33A1	https://opendata.city.minato.tokyo.jp	eaa05c97-83eb-44ff-9474-f9e5115ec067	6		OK	6	6
+JO78_CKAN_8F45D5FDD0	https://data.gov.lv	2fcbef56-d7e0-4794-ab1e-66f64709c65e	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_8F4C054EEE	https://data.virginia.gov	746882af-1b72-4f8c-b29b-5a1ee2dcb9fb	407126		OK	3000	3001
 JO78_CKAN_8F4C348E24	https://opendata.city.minato.tokyo.jp	bf81fc67-8d48-46ae-bb8d-43f05602c219	6		OK	6	6
 JO78_CKAN_8F513EEE40	https://dati.comune.milano.it	616839a8-c1cb-4ea7-a1c5-8d1a223828e7	860	CODICESCUOLA	OK	860	860
@@ -9620,7 +9586,6 @@ JO78_CKAN_92D7C525C6	https://datos.madrid.es	216876-6-contratos-actividad-csv	16
 JO78_CKAN_92D9287BDF	https://data.gov.lv	202df079-db9b-4e19-bab7-2d4556641e6d	16	Ferry flag state (Name)	OK	16	16
 JO78_CKAN_92DB2C0C44	https://datos.madrid.es	300281-3-inspecciones-veterinarios-csv	738	DIRECCION	OK	738	738
 JO78_CKAN_92EE17D3CF	https://data.virginia.gov	8580f532-fde6-4e41-b337-9eba22a8f992	21	GlobalID	OK	21	21
-JO78_CKAN_92EEB5D483	https://data.qld.gov.au	03632c9d-8395-4790-a72b-6b419c772352	1	PM1b Clients requiring language support (%)	OK	1	1
 JO78_CKAN_92F74FF0B9	https://www.datosabiertos.gob.pa	24981403-d87d-4205-a1e2-fb525e51d611	12	Mes	OK	12	12
 JO78_CKAN_92FA4DB01D	https://gifu-opendata.pref.gifu.lg.jp	65bfcce8-b781-4eeb-8ab7-6bd0a71448ad	11		OK	11	11
 JO78_CKAN_92FA65EB50	https://data.virginia.gov	a3064d83-8962-44df-86fb-df27edb02531	1052	Handle	OK	1052	1052
@@ -9693,6 +9658,7 @@ JO78_CKAN_9452B3B638	https://catalog.data.metro.tokyo.lg.jp	d989026a-871b-44c3-b
 JO78_CKAN_945557696B	https://data.qld.gov.au	763b59c8-1d80-485a-90a8-b958ab3929ba	32	Values/Format	OK	32	32
 JO78_CKAN_9456F20E66	https://dati.comune.milano.it	539279f2-bd6c-4ea3-889c-a1e22dba0d58	105665		OK	3000	3001
 JO78_CKAN_9457338914	https://catalog.data.metro.tokyo.lg.jp	5ba2c76d-ab80-4a3d-be58-ac8799563723	30	総平均・大類別/類別/品目数/ウエイト	OK	30	30
+JO78_CKAN_9468CBD976	https://data.gov.il	71452e9d-0a6d-430e-9852-efb3e1791f9d	21967	Remarks	OK	3000	3001
 JO78_CKAN_946BFAB2F9	https://dati.comune.milano.it	1606b421-92b6-4559-87f0-305ecaf797b9	929	ClasseNUMERO	OK	929	929
 JO78_CKAN_946D26765C	https://www.datosabiertos.gob.pa	787e0dda-3dab-4ed4-98b6-0d6b01c8093d	2822	NOMBRE	OK	2822	2823
 JO78_CKAN_9477A7C501	https://data.gov.gr	0d1c7e7a-824e-42bc-b374-43e407c1bd9a	107	regionalUnitName	OK	107	107
@@ -9902,6 +9868,7 @@ JO78_CKAN_97AE201A5A	https://data.virginia.gov	d6acc9f9-d3b8-4f81-9e04-30f04f523
 JO78_CKAN_97B60CFE81	https://ckan.pf-sapporo.jp	d15ef6b4-7002-4a6f-b552-89013b29ac88	45		OK	45	45
 JO78_CKAN_97B7BEB67E	https://gifu-opendata.pref.gifu.lg.jp	414685bb-eb96-4dd8-b80c-b5ce9b262751	5	氏名	OK	5	5
 JO78_CKAN_97BA6612A3	https://data.virginia.gov	23f78503-d777-4e26-a510-42716d84c81c	29		OK	29	29
+JO78_CKAN_97BA7205D4	https://datos.madrid.es	218490-188-catalogo-datasets-csv	670	Nombre	OK	670	670
 JO78_CKAN_97C3F82B86	https://dati.comune.milano.it	7d1975a7-4967-4935-9fb8-d0071fd4864a	13	Divisione	OK	13	13
 JO78_CKAN_97C714E561	https://www.datosabiertos.gob.pa	f6a91e6f-fc59-4c82-9fa1-79dc892fbf45	27	PAGOS REALIZADOS	OK	27	27
 JO78_CKAN_97C78718F4	https://datos.madrid.es	300057-1-encuesta-atencion-adicciones-csv	379		OK	379	379
@@ -9933,6 +9900,7 @@ JO78_CKAN_98509443CA	https://catalogodatos.gub.uy	8434da6f-9d99-44c9-9c04-c5f530
 JO78_CKAN_98514F2C1D	https://opendata.city.minato.tokyo.jp	25bf7b72-cb69-4762-8802-09cfb9807aa2	7		OK	7	7
 JO78_CKAN_9854BABFB3	https://ckan.pf-sapporo.jp	febbfd5f-64b7-40bc-9f36-370de00be09d	52		OK	52	52
 JO78_CKAN_9855C1AE48	https://data.gov.gr	36e0fd4b-08db-48cb-818e-708b5ddca321	6	EKBASE	OK	6	6
+JO78_CKAN_985D1ACA30	https://data.gov.lv	82d29419-2e66-46e1-9e3f-770984aab764	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_985D67F647	https://data.gov.lv	f0b1c49e-ad32-49c3-88f3-b8a78fadce02	4	Iniciativas_nosaukums	OK	4	4
 JO78_CKAN_985DAA2E0E	https://catalogodatos.gub.uy	0ee41924-969f-4ca6-a637-ea0178b8ab23	31		OK	31	31
 JO78_CKAN_9863F4A2D4	https://catalogodatos.gub.uy	2519486c-ec91-4f52-97cd-a4027f9b3e07	2		OK	2	2
@@ -10126,6 +10094,7 @@ JO78_CKAN_9B6BCB5A85	https://data.virginia.gov	c736ebb2-317e-479a-9150-02243984d
 JO78_CKAN_9B6E3C8063	https://gifu-opendata.pref.gifu.lg.jp	96d983dc-7bbc-4b7a-a915-7aa87ce0beaf	54	県 計	OK	54	54
 JO78_CKAN_9B71F9464C	https://catalogodatos.gub.uy	f22d162b-fdaf-4888-a434-a488478a5258	365		OK	365	365
 JO78_CKAN_9B76FD53B1	https://opendata.city.minato.tokyo.jp	fe2c73ac-74d8-4d69-87eb-a288e38c9fc6	7		OK	7	7
+JO78_CKAN_9B7ABF77C8	https://data.gov.lv	9aaf6fc8-eec7-4369-91cc-ae79b4649b89	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_9B7CB14C52	https://data.gov.il	c5d2f1b9-c4f6-4e58-ba3d-ef02ba6d43c8	42	Transition_station_Name	OK	42	42
 JO78_CKAN_9B8510D4DC	https://www.datosabiertos.gob.pa	f3182353-9f90-4ee0-a518-e033a920bdc9	316		OK	316	316
 JO78_CKAN_9B86663BF0	https://www.datosabiertos.gob.pa	099528f3-660a-45a2-b69e-9420a1c4f05f	15		OK	15	15
@@ -10372,6 +10341,7 @@ JO78_CKAN_9F32C93A30	https://gifu-opendata.pref.gifu.lg.jp	4023f9eb-7789-4c31-8e
 JO78_CKAN_9F3418A554	https://data.virginia.gov	cdcc9b31-09a8-4293-9100-2aa0beba5121	132		OK	132	132
 JO78_CKAN_9F35F5A9FF	https://catalog.data.metro.tokyo.lg.jp	115f2554-4c86-4c87-af3f-403715a63fe2	14	痴漢撲滅キャンペーンの認知ルート-年代別	OK	14	14
 JO78_CKAN_9F394A439F	https://data.qld.gov.au	c91a361a-f90f-4bad-b1b0-93c53dad635a	108632		OK	3000	3001
+JO78_CKAN_9F3B90489C	https://data.gov.gr	5b0c4a08-44f3-4f9b-8234-63fcca9ed8e9	8	Titlos	OK	8	8
 JO78_CKAN_9F4141DA9E	https://data.qld.gov.au	af26e757-9ea0-4654-9b3e-dd264d581f29	62	WORK CLASSIFICATION	OK	62	62
 JO78_CKAN_9F41B50F4C	https://www.datosabiertos.gob.pa	466d9a4a-8bc8-48ed-9fb9-3e0ff02d82f5	2	RECLAMOS RESUELTOS*	OK	2	2
 JO78_CKAN_9F42733C01	https://data.virginia.gov	cf9d0b03-3c35-4915-808d-2f2bdadb313a	346	School Name	OK	346	346
@@ -10619,7 +10589,6 @@ JO78_CKAN_A33FE23977	https://www.datosabiertos.gob.pa	e66bc362-2863-4f3d-aa47-94
 JO78_CKAN_A34B7E0E65	https://data.qld.gov.au	85cad5a4-0a4c-40b8-acf2-65ec95812198	6	Consultancy category	OK	6	6
 JO78_CKAN_A351CA1ECA	https://datos.madrid.es	300076-25-deportes-ocupacion-csv	64801	Denominacion de la clase	OK	3000	3001
 JO78_CKAN_A352F3B31D	https://ckan.pf-sapporo.jp	39ef799f-004d-44c6-ad7e-12c1cfa9f014	49		OK	49	49
-JO78_CKAN_A36153997E	https://www.datosabiertos.gob.pa	044c1d64-d0af-462e-98bc-ee7ca83e248f	14	Nombre	OK	14	14
 JO78_CKAN_A3667FD065	https://dati.comune.milano.it	8b6be5f8-e6f0-409f-aa9d-2ea1d2c1bbb9	5		OK	5	5
 JO78_CKAN_A3674D30D6	https://datos.madrid.es	300178-11-samur-activaciones-csv	149904		OK	3000	3001
 JO78_CKAN_A372029EE7	https://data.virginia.gov	e84ae20b-e6f8-41f9-a4d5-941112840fdf	17		OK	17	17
@@ -10830,6 +10799,7 @@ JO78_CKAN_A67E4FCA92	https://catalogodatos.gub.uy	cb66b6c5-5fc0-42c8-a137-723ac5
 JO78_CKAN_A6873ADC13	https://dati.comune.milano.it	6eb5fdc4-4399-4271-8893-eda2e2a442ae	1526	descrizione_codice_	OK	1526	1526
 JO78_CKAN_A68A73CD95	https://ckan.pf-sapporo.jp	b783b888-164d-49c0-81b7-babfb05c0acc	52		OK	52	52
 JO78_CKAN_A68B026AA5	https://data.gov.lv	cd72c723-96b3-438c-a5ad-fdf5cc07ef81	37	City	OK	37	37
+JO78_CKAN_A68D828ED2	https://data.gov.lv	a26c7430-8ae7-40b5-93db-1dee955ccddd	4	Iniciativas_nosaukums	OK	4	4
 JO78_CKAN_A68E6F19FE	https://gifu-opendata.pref.gifu.lg.jp	d9267381-d129-4a25-91e2-7acea262ca1c	4	名称	OK	4	4
 JO78_CKAN_A693799D1F	https://data.chhs.ca.gov	2be5663e-8862-42e8-bd0e-3476d8baf7c3	564	drug_prod_desc	OK	564	564
 JO78_CKAN_A6A2DE6347	https://data.qld.gov.au	236fdaf0-1e7a-4c05-8bfc-7a263f55811b	23	Lodgements	OK	23	23
@@ -10955,7 +10925,6 @@ JO78_CKAN_A8BAD49B3F	https://www.datosabiertos.gob.pa	885356da-0d4b-4df9-8071-73
 JO78_CKAN_A8BB4F91F6	https://catalog.data.metro.tokyo.lg.jp	be0a6798-5db1-4ea3-a46d-3f4af3dc4b70	4		OK	4	4
 JO78_CKAN_A8BB5AD419	https://www.datosabiertos.gob.pa	b864d8b8-ae5c-4d08-9a96-39d327223823	10	EXPEDICIàN DE CERTIFICADOS	OK	10	10
 JO78_CKAN_A8BCBA955C	https://catalog.data.metro.tokyo.lg.jp	1c11da22-4523-404e-9047-77cac13d77b9	75		OK	75	75
-JO78_CKAN_A8C4B63220	https://data.qld.gov.au	ff7cd8ec-dc07-40e1-b1bb-b59446bf2a41	68	Threat	OK	68	68
 JO78_CKAN_A8C82C44DB	https://datos.madrid.es	300533-6-inversiones-principales-csv	203	Denominacion	OK	203	203
 JO78_CKAN_A8C8793298	https://www.datosabiertos.gob.pa	ff50fedb-7b14-4899-93d8-10e50f44998b	49		OK	49	49
 JO78_CKAN_A8C99D8871	https://opendata.city.minato.tokyo.jp	e3660f39-3187-47ef-b0c6-836c4d0741cd	8		OK	8	8
@@ -10973,6 +10942,7 @@ JO78_CKAN_A90B0B6E5C	https://opendata.city.minato.tokyo.jp	28f57d00-d038-48c3-aa
 JO78_CKAN_A90B2C2C41	https://dati.comune.milano.it	7fcfa026-a2bc-4f49-b7a7-f8656e13b192	834	CODICESCUOLA	OK	834	834
 JO78_CKAN_A90EE834B9	https://ckan.pf-sapporo.jp	f8afccdc-8a32-4ee6-a344-15e70b660f04	35	項目	OK	35	35
 JO78_CKAN_A9113AA74D	https://datos.madrid.es	300534-1-jjddmm-participantes-historico-csv	1816	Nombre_Equipo	OK	1816	1816
+JO78_CKAN_A916F9E49E	https://data.gov.lv	44820ba5-3a79-4aa5-b772-b3311289f2e4	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_A9185DC58C	https://catalogodatos.gub.uy	2803a307-8858-4622-9b86-4ffb36d08488	365		OK	365	365
 JO78_CKAN_A91B10528E	https://data.gov.lv	b890585c-b3d3-4245-a8fb-0dd6500e346d	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_A91B3B8212	https://opendata.city.minato.tokyo.jp	b17a1442-321c-4d82-bb83-9ec6053c3af2	6		OK	6	6
@@ -11070,7 +11040,6 @@ JO78_CKAN_AA8B3892E6	https://opendata.city.minato.tokyo.jp	a59995ac-939b-4d8f-93
 JO78_CKAN_AA8ED9B341	https://data.qld.gov.au	e846b765-cb19-4f54-9e82-9094c09c3da8	52560		OK	3000	3001
 JO78_CKAN_AA901C3721	https://datos.madrid.es	300277-2-tratamiento-datos-personales-csv	6	Tratamiento	OK	6	6
 JO78_CKAN_AA925389DE	https://www.datosabiertos.gob.pa	7a638fb0-3353-4bc6-8f51-5dcd169e223c	1	Cedula	OK	1	1
-JO78_CKAN_AA9325852F	https://data.virginia.gov	372edb82-f6db-4fd9-9dab-f4e2445bf9c3	9	Total Medicare Enrollment	OK	9	9
 JO78_CKAN_AA950752F8	https://www.datosabiertos.gob.pa	7b931f65-4ec6-41d9-b33d-b2862343335d	80		OK	80	80
 JO78_CKAN_AA95833358	https://www.datosabiertos.gob.pa	99b42b55-a937-444e-832c-55763e2b12bf	311		OK	311	311
 JO78_CKAN_AA9B843068	https://data.qld.gov.au	fdc28cb0-f84d-4abc-9a55-07f02b4b8fa7	6	Project Description	OK	6	6
@@ -11090,6 +11059,7 @@ JO78_CKAN_AAB6EBB706	https://data.qld.gov.au	5af7d974-0496-45cf-a76b-ab6c6778def
 JO78_CKAN_AABAFD6716	https://data.virginia.gov	37f21871-baf2-4d6b-b3af-80748d0914ee	14		OK	14	14
 JO78_CKAN_AABBB956F4	https://catalogodatos.gub.uy	5b0d9d48-1ef4-49ad-89e5-941238a63cd1	154		OK	154	154
 JO78_CKAN_AABEAFD56E	https://ckan.pf-sapporo.jp	4cbf4577-05d7-4d85-8cc3-6e89f0f4135c	31	項目	OK	31	31
+JO78_CKAN_AAC4520D2F	https://www.datosabiertos.gob.pa	a6cfc8e4-4373-41f9-b725-0d916eb28fba	14	Nombre	OK	14	14
 JO78_CKAN_AAC4D1B2EB	https://data.virginia.gov	0f6166a0-1025-4ca0-ac19-e44e93dd0f02	326		OK	326	326
 JO78_CKAN_AAD2A7987C	https://data.gov.lv	d90c549c-a33e-409e-93d7-1b83465b6eae	1	Osta	OK	1	1
 JO78_CKAN_AAD45C96CC	https://ckan.pf-sapporo.jp	ceca8c2d-9db2-4514-ab84-d70c1806271f	33	区	OK	33	33
@@ -11267,6 +11237,7 @@ JO78_CKAN_AD98637093	https://catalog.data.metro.tokyo.lg.jp	b289afef-6b62-449a-a
 JO78_CKAN_AD98D4A65E	https://data.gov.gr	c060a69c-8392-40b3-b2ee-aedd2a500b2c	26	SKhOLEIO	OK	26	26
 JO78_CKAN_AD9EABDF2C	https://catalog.data.metro.tokyo.lg.jp	0d52fc13-d0b4-43af-8918-03cfbb2d27ec	24	年次・月次	OK	24	24
 JO78_CKAN_ADA230BA3D	https://datos.madrid.es	300085-4-deportes_abonos-csv	140516		OK	3000	3001
+JO78_CKAN_ADA2603DBE	https://data.gov.lv	0acc5d8e-2421-4d86-a33a-b431b1652390	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_ADB649AA34	https://data.qld.gov.au	8bea24b6-a22a-4435-a52b-d5041133ac89	8760		OK	3000	3001
 JO78_CKAN_ADB9F04829	https://catalogodatos.gub.uy	39252e50-9bad-4f7f-99cb-aa83c45e1d82	45		OK	45	45
 JO78_CKAN_ADBB30A165	https://data.qld.gov.au	7a48d06c-d19d-42e2-8800-1686814c6f04	100	Girl Names	OK	100	100
@@ -11625,7 +11596,6 @@ JO78_CKAN_B34B360F09	https://www.datosabiertos.gob.pa	924abae6-e67b-4837-816d-bb
 JO78_CKAN_B34F261333	https://www.datosabiertos.gob.pa	d5abe2f6-dee1-4cba-8122-85a438601ac8	90	Superintendencia del Mercado de Valores	OK	90	90
 JO78_CKAN_B350788240	https://catalog.data.metro.tokyo.lg.jp	4043099d-8b7d-49cd-947e-2419d5f3549b	8	行先	OK	8	8
 JO78_CKAN_B354FD480A	https://gifu-opendata.pref.gifu.lg.jp	59f222ef-600a-42bc-86d6-1c76e307b57c	5	名称	OK	5	5
-JO78_CKAN_B355504A6A	https://data.gov.lv	cb6aeccb-0e2a-4f41-984b-8815c6ed4ed0	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_B35917B1EB	https://datos.madrid.es	300064-2-encuesta-proteccion-animal-csv	358		OK	358	358
 JO78_CKAN_B35F4E6650	https://catalogodatos.gub.uy	74235b1b-1413-4f3f-a1ab-e6bd8161afc6	195		OK	195	195
 JO78_CKAN_B3637A42EF	https://catalogodatos.gub.uy	ccd10fb1-aaab-4e20-b401-9a442ff9523b	17	NOMBRE	OK	17	17
@@ -11796,13 +11766,13 @@ JO78_CKAN_B624EC60FA	https://catalogodatos.gub.uy	4991986b-8aee-4e96-a9c0-132884
 JO78_CKAN_B62E33CC0C	https://gifu-opendata.pref.gifu.lg.jp	757fad07-6ec9-4775-a5f7-d528555646b5	9	営業者氏名（名称）	OK	9	9
 JO78_CKAN_B62F4715A3	https://catalog.data.metro.tokyo.lg.jp	fdf93b23-a2cc-48ff-95c3-088543be0c27	5	行先	OK	5	5
 JO78_CKAN_B63A6D4979	https://dati.comune.milano.it	c3200df5-50df-4bbc-8ba7-55f2ce4eee29	49	CONSIGLIERE	OK	49	49
-JO78_CKAN_B646F2A95F	https://data.gov.lv	c06f817b-42e7-4111-b9e2-9f608fd0c87d	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_B64F34F269	https://ckan.pf-sapporo.jp	2d0ea99a-e8b5-4014-8991-2fe8b64050c9	98		OK	98	98
 JO78_CKAN_B6542667CF	https://data.qld.gov.au	29075507-4a11-4543-90d6-d9f1953dcac7	352	A description of the goods or services procured	OK	352	352
 JO78_CKAN_B65875E02E	https://www.datosabiertos.gob.pa	014e7ae5-5af6-41b1-ac74-5d9929f9bbe2	4		OK	4	4
 JO78_CKAN_B65B1DB4F0	https://data.qld.gov.au	44f9e116-184b-4b4c-a6d6-863dd2086513	52704		OK	3000	3001
 JO78_CKAN_B65BAA7EFC	https://opendata.city.minato.tokyo.jp	7745d52a-5093-404e-a3f8-182631003fa1	43	投票所名	OK	43	43
 JO78_CKAN_B6639616D6	https://data.virginia.gov	4b68ff34-4d19-4cb8-b9d1-e1219bfc6247	619		OK	619	619
+JO78_CKAN_B6687DA544	https://data.gov.lv	f639c663-a4bf-4218-90fe-0d9ba2758113	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_B672E9BCF3	https://catalog.data.metro.tokyo.lg.jp	2b497e4f-0f89-447d-88b6-e57b1048d09f	635	項目名	OK	635	635
 JO78_CKAN_B67420AA79	https://dati.comune.milano.it	a4cece9c-edde-4fe0-b97b-35dfee528a2d	2	SU20_DEN	OK	2	2
 JO78_CKAN_B6753496D4	https://gifu-opendata.pref.gifu.lg.jp	5bbe979f-69a7-4e04-9d22-b632ddb595bc	34		OK	34	34
@@ -12021,6 +11991,7 @@ JO78_CKAN_B9B0A89270	https://data.virginia.gov	a9c264f4-a01a-4fb4-9584-ccf6fb9c3
 JO78_CKAN_B9B0F11F1A	https://datos.madrid.es	300148-14-carta-servicios-csv	1363	Denominacion	OK	1363	1363
 JO78_CKAN_B9B1ABD056	https://www.datosabiertos.gob.pa	86d05e14-07bf-4927-b2a5-42c03ec36cd0	4838	nombre	OK	3000	3001
 JO78_CKAN_B9B51FBEE2	https://data.qld.gov.au	4bb06cf9-4b00-4d5d-a944-ca8f05744ea3	1	Note	OK	1	1
+JO78_CKAN_B9B8E1D400	https://data.virginia.gov	3a11d051-e81e-4f43-9935-4bc581010be4	11107		OK	3000	3001
 JO78_CKAN_B9B8F92596	https://gifu-opendata.pref.gifu.lg.jp	3336319c-d8a7-4c0a-baba-5ac0c329f3ad	3	営業者氏名（名称）	OK	3	3
 JO78_CKAN_B9BA2D1251	https://catalogodatos.gub.uy	92d8f8b5-df33-4cf3-afce-79c9c0e37611	5	descripción	OK	5	5
 JO78_CKAN_B9BDEE9C49	https://opendata.city.minato.tokyo.jp	72779328-0b62-460b-b36a-50d261eada5c	5	調査項目	OK	5	5
@@ -12412,7 +12383,6 @@ JO78_CKAN_BFB6E3DF2F	https://catalogodatos.gub.uy	51bac216-fc25-4604-9b34-cf3e8b
 JO78_CKAN_BFBBECEB13	https://ckan.pf-sapporo.jp	0a4a9c50-2a40-4a7e-8a02-a99bae98a18e	12		OK	12	12
 JO78_CKAN_BFBDF2E234	https://data.qld.gov.au	ccca3a4e-c44e-4190-8a85-f27286820ab1	8760		OK	3000	3001
 JO78_CKAN_BFE0138AC3	https://opendata.city.minato.tokyo.jp	e2484fe0-123d-4383-a90a-b084ba9edf7d	33	答申番号	OK	33	33
-JO78_CKAN_BFE39CCFE4	https://www.datosabiertos.gob.pa	753b27e5-8e93-4daa-886b-d9bdedf6da23	1		OK	1	1
 JO78_CKAN_BFE9DEEF9D	https://ckan.pf-sapporo.jp	e9546ed9-5672-4a60-bf7e-521670976a8f	33	区	OK	33	33
 JO78_CKAN_BFEECBB231	https://gifu-opendata.pref.gifu.lg.jp	24e5a5ac-7d4d-4014-a896-0af053e16144	53		OK	53	53
 JO78_CKAN_BFEF84AC46	https://www.datosabiertos.gob.pa	4d9de1bb-885a-4951-8a6c-ed2a3b38e140	4	Nombre	OK	4	4
@@ -12436,7 +12406,6 @@ JO78_CKAN_C03289D209	https://opendata.city.minato.tokyo.jp	1c70aac7-cc0d-425f-b2
 JO78_CKAN_C039D0584C	https://data.gov.lv	107f73a1-e966-452d-91aa-7501c3801ecf	4	Iniciativas_nosaukums	OK	4	4
 JO78_CKAN_C03B02B119	https://www.datosabiertos.gob.pa	62464aba-6aac-43fc-8a6e-4ac0d2908903	162	NOMBRE	OK	162	162
 JO78_CKAN_C03B8B81F4	https://ckan.pf-sapporo.jp	ac965fbc-40ef-4c65-aa82-355d10444159	128	国籍・地域	OK	128	128
-JO78_CKAN_C03C39907A	https://data.virginia.gov	5ee92675-3acc-4e05-b65b-cbaf3433457a	13016		OK	3000	3001
 JO78_CKAN_C044FB515B	https://data.qld.gov.au	932fb641-3400-41f4-9b5e-7b5aada3c6e6	591045		OK	3000	3001
 JO78_CKAN_C045553DB1	https://data.gov.gr	2b3008a5-fe8a-4ce7-adbe-902588788125	7	Tupos Skholikes Monadas	OK	7	7
 JO78_CKAN_C046EB2377	https://catalogodatos.gub.uy	09ccfdb4-b0bc-41ab-8483-009e082ffd69	6	Tramo de edad	OK	6	6
@@ -12543,6 +12512,7 @@ JO78_CKAN_C1E5C1DB8B	https://data.gov.gr	f92f425a-61c4-42d5-a30c-1b7253febe2d	11
 JO78_CKAN_C1E60F3FFE	https://data.gov.lv	ca09f898-37fd-43c7-be68-70167eb79666	45		OK	45	45
 JO78_CKAN_C1E77DE95D	https://catalogodatos.gub.uy	7d02de6a-dc3b-42b6-9e3d-9ce9889b929b	108500		OK	3000	3001
 JO78_CKAN_C1EC2EFCB2	https://www.datosabiertos.gob.pa	80deb0dc-4053-47af-9c4c-4b11a61d7bc5	316	Nombre	OK	316	316
+JO78_CKAN_C1ECA48B5F	https://www.datosabiertos.gob.pa	8459b709-4a69-4d05-be8b-d8aede778fe1	126	nombre	OK	126	126
 JO78_CKAN_C1F22F8F9C	https://opendata.city.minato.tokyo.jp	84974a66-a747-40c8-a2ab-5d592872114d	112		OK	112	112
 JO78_CKAN_C1F41927A1	https://datos.madrid.es	300321-4-aforos-peatones-bicicletas-csv	55632		OK	3000	3001
 JO78_CKAN_C1F6D8BC62	https://data.qld.gov.au	3db9a60c-af40-48ca-8b27-75b306beb3fc	20691	Case Number	OK	3000	3001
@@ -12733,6 +12703,7 @@ JO78_CKAN_C50488CC0C	https://data.gov.gr	fdb7de66-19cd-4e59-ac41-964188cb863c	9	
 JO78_CKAN_C504C3F13D	https://catalogodatos.gub.uy	66b190dc-937c-47a7-b58d-ad53a99ded85	499	ENTIDAD_NOMBRE	OK	499	499
 JO78_CKAN_C50626FE8A	https://ckan.pf-sapporo.jp	37eee636-924b-49a0-8a80-3a2b9c96d5f9	52		OK	52	52
 JO78_CKAN_C507D1B31B	https://catalog.data.metro.tokyo.lg.jp	48d18f0c-8708-4c5d-9ee6-3408dcd1775c	57	地域	OK	57	57
+JO78_CKAN_C509F1B452	https://data.gov.lv	19bf4639-9759-4792-83ad-404acec0ccfc	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_C513324532	https://catalog.data.metro.tokyo.lg.jp	bea78cca-81fb-47e1-80ab-5e6c85a55c37	214	項目名	OK	214	214
 JO78_CKAN_C5140B52A9	https://www.datosabiertos.gob.pa	e27b68e5-67be-4505-97c4-df81c7580a7f	16	None_1	OK	16	16
 JO78_CKAN_C51B4424F0	https://datos.madrid.es	300258-5-deportes-colectivos-historico-csv	8973		OK	3000	3001
@@ -12741,7 +12712,6 @@ JO78_CKAN_C522436122	https://ckan.pf-sapporo.jp	4304c6cc-d61b-4f59-bbd3-591a81ea
 JO78_CKAN_C524483858	https://catalog.data.metro.tokyo.lg.jp	c233f06d-ad15-47b4-a833-83f995624b56	143	施設名称	OK	143	143
 JO78_CKAN_C526249642	https://catalog.data.metro.tokyo.lg.jp	ab35c538-b23f-4115-95d4-fe69b0dd12d9	140	項目名	OK	140	140
 JO78_CKAN_C526443E24	https://www.datosabiertos.gob.pa	fde4a48b-dd48-4f78-9fe7-57be68504fdd	20	REGIONES/AGENCIAS/COMARCA	OK	20	20
-JO78_CKAN_C52A090E3A	https://data.virginia.gov	2ee2fc46-10d4-4fda-b2f1-7f62135fae6e	10	Medicare-Medicaid Enrollment	OK	10	10
 JO78_CKAN_C52AE5853A	https://data.qld.gov.au	3eaf1669-a6ea-4b3d-9408-78f1a0488119	80	Supplier name	OK	80	80
 JO78_CKAN_C52C70C530	https://opendata.city.minato.tokyo.jp	49f8f879-19be-4ffa-a7e7-80dd6ea02eae	7		OK	7	7
 JO78_CKAN_C532229580	https://datos.madrid.es	216876-94-contratos-actividad-csv	2054	Objeto Derivado	OK	2054	2055
@@ -12927,7 +12897,6 @@ JO78_CKAN_C8256B2B9A	https://ckan.pf-sapporo.jp	dedc199b-c3d8-4757-b12f-0ad68444
 JO78_CKAN_C82F07F5D6	https://data.virginia.gov	43c979fe-08ac-44e6-a447-a7d328393196	2385	GlobalID	OK	2385	2386
 JO78_CKAN_C831D57F1D	https://datos.madrid.es	300189-11-formacion-interna-csv	624	Destinatarios (Descripcion)	OK	624	624
 JO78_CKAN_C834306BA5	https://datos.madrid.es	212995-97-atencion_personalizada_linea_mad-csv	689192		OK	3000	3001
-JO78_CKAN_C840BD15BB	https://data.gov.lv	d2e86098-7755-4712-8fb2-c432652cc8cd	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_C841DD522B	https://www.datosabiertos.gob.pa	61bf7081-42a9-4867-ade5-fc6c2f2b8f5c	30	PRODUCTO	OK	30	30
 JO78_CKAN_C844D5DB95	https://www.datosabiertos.gob.pa	e801d25b-93e3-47cb-b081-0cb5880bf7e6	11	Descripci¢n	OK	11	11
 JO78_CKAN_C84F58F2D4	https://data.qld.gov.au	1f7b3ce5-74ce-44c8-96b9-6634eaa767e6	20	Period covered	OK	20	20
@@ -13486,6 +13455,7 @@ JO78_CKAN_D08A8FDFDF	https://opendata.city.minato.tokyo.jp	9638f8a3-a59a-4ab3-ad
 JO78_CKAN_D08C3393EF	https://data.gov.gr	04ef03b8-3eae-4f28-8ea0-de9a0bc5503d	664	Demos	OK	664	664
 JO78_CKAN_D08EE8AD2D	https://data.gov.il	28d176ce-012b-462b-9960-a729c492ea6d	9	בש והדרום	OK	9	9
 JO78_CKAN_D09821FD1C	https://datos.madrid.es	214440-4-farmacias-guardia-csv	15307	Direccion	OK	3000	3001
+JO78_CKAN_D09EA92163	https://data.gov.gr	0c541e95-6194-48ba-8dcc-57b773f08b34	1	Titlos	OK	1	1
 JO78_CKAN_D0A3BC1185	https://data.qld.gov.au	ad770828-4d04-445f-9ef8-f4b1f9cd4d6a	15228	COMPLAINT PRODUCT	OK	3000	3001
 JO78_CKAN_D0A71E3929	https://opendata.city.minato.tokyo.jp	bdba754f-15b4-48ba-b77c-d64d381ef099	9		OK	9	9
 JO78_CKAN_D0A855155A	https://ckan.pf-sapporo.jp	85993153-1c29-48d3-8d1d-94db037b6a90	52		OK	52	52
@@ -13520,7 +13490,6 @@ JO78_CKAN_D10F628646	https://opendata.city.minato.tokyo.jp	ebffebb5-bc14-42a5-a5
 JO78_CKAN_D10FD35D1F	https://www.datosabiertos.gob.pa	3214cb19-3e3e-43c7-bf31-f2d93315d427	42	Descripcción del articulo comprado	OK	42	42
 JO78_CKAN_D111C9ADCC	https://catalogodatos.gub.uy	578c7587-0136-4fca-9da9-b39377985a98	38		OK	38	38
 JO78_CKAN_D1123B4A35	https://www.datosabiertos.gob.pa	cb6c00e2-ff3e-4fe4-ba6a-14b9221f6a43	20		OK	20	20
-JO78_CKAN_D11D043DC1	https://data.qld.gov.au	bcebc2d9-e87f-419a-a248-f0db82d2200b	5	Consultancy category	OK	5	5
 JO78_CKAN_D124C54F3B	https://data.chhs.ca.gov	d99abb19-5de1-486a-bfae-351dc76955da	126	State of California	OK	126	126
 JO78_CKAN_D130382D07	https://www.datosabiertos.gob.pa	33aef61a-00a4-4214-9f2e-bc34f3b6f7fe	28	Mes de Registro	OK	28	28
 JO78_CKAN_D13121E1A9	https://data.gov.gr	2c1b5d17-4eb9-43b3-a27e-57108efa2db3	5	Stokhos	OK	5	5
@@ -13874,6 +13843,7 @@ JO78_CKAN_D6A5BDDF1F	https://data.virginia.gov	c6b5d0aa-3a63-478b-ad0f-712511e69
 JO78_CKAN_D6AA24516A	https://datos.madrid.es	300485-3-estudio-impacto-covid-csv	2443		OK	2443	2444
 JO78_CKAN_D6AADA50A8	https://www.datosabiertos.gob.pa	891f949e-6a3b-4c2f-a952-254575a48584	3	Nombre	OK	3	3
 JO78_CKAN_D6ADD5461F	https://ckan.pf-sapporo.jp	bc81b68b-b7b6-4c38-8e77-717cff782880	8624		OK	3000	3001
+JO78_CKAN_D6AFB8F779	https://data.gov.lv	bb4a445f-a203-44de-b813-c21411a79c97	7	Iniciativas_nosaukums	OK	7	7
 JO78_CKAN_D6B18B10F6	https://catalog.data.metro.tokyo.lg.jp	49b4e652-518f-4fdb-b45c-b5fa43a03035	309		OK	309	309
 JO78_CKAN_D6B21944E1	https://data.gov.lv	09d69473-2b6c-40d2-8c44-bcd69ba4863d	2	Iniciativas_nosaukums	OK	2	2
 JO78_CKAN_D6B27FCD0B	https://www.datosabiertos.gob.pa	1a45633c-86dd-422c-b8e9-09e5b98108ca	8	None_2	OK	8	8
@@ -14012,6 +13982,7 @@ JO78_CKAN_D8EB06086A	https://catalog.data.metro.tokyo.lg.jp	2f528744-6ffe-4ef1-b
 JO78_CKAN_D8ECC574CB	https://data.virginia.gov	59410e30-12d6-443e-ba8b-a34e33a4f819	792	Project Name	OK	792	792
 JO78_CKAN_D8ED590FD3	https://dati.comune.milano.it	f0cad951-7eb0-49fa-bf1d-8a40df52bda0	17		OK	17	17
 JO78_CKAN_D8F17EF374	https://data.gov.lv	ca023a5b-00ab-4bde-b076-dc321b60c554	3	Iniciativas_nosaukums	OK	3	3
+JO78_CKAN_D8F4F26FE7	https://www.datosabiertos.gob.pa	81506699-d668-437f-9c9e-670982f7408b	5		OK	5	5
 JO78_CKAN_D8F4F69BF5	https://catalog.data.metro.tokyo.lg.jp	9e96ed23-c789-4719-8c31-dec0518febbf	3	行先	OK	3	3
 JO78_CKAN_D8F530AA77	https://datos.madrid.es	300044-8-syrg-syrt-csv	5441		OK	3000	3001
 JO78_CKAN_D8FB3ACEE3	https://ckan.pf-sapporo.jp	ce011f3b-4a50-4c28-95a8-4b58a09b9e40	3749		OK	3000	3001
@@ -14233,6 +14204,7 @@ JO78_CKAN_DC4914819B	https://data.virginia.gov	81f5df44-76e4-40f1-87a1-9f4c915ff
 JO78_CKAN_DC4BF8F091	https://catalog.data.metro.tokyo.lg.jp	44c9b599-9a44-4064-a19c-a38f0e20e068	304	駅	OK	304	304
 JO78_CKAN_DC4FF53528	https://catalog.data.metro.tokyo.lg.jp	aa97ff87-3603-498c-813a-88000ef3e3b0	56	項目名	OK	56	56
 JO78_CKAN_DC574F0D37	https://www.datosabiertos.gob.pa	a0bfb99a-c279-4b18-b16b-02bb886cb665	16		OK	16	16
+JO78_CKAN_DC578766BF	https://data.gov.lv	cc7b5323-6811-48a7-aca4-3a898a588556	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_DC59E8C79F	https://data.virginia.gov	176d79c0-941b-4bbf-bb70-b0c4fe4b074c	136	Division Name	OK	136	136
 JO78_CKAN_DC5D4B958D	https://catalog.data.metro.tokyo.lg.jp	64400310-3049-4134-86a9-2c82140bf0ce	4	即時調達倉庫名	OK	4	4
 JO78_CKAN_DC6BCA5238	https://catalogodatos.gub.uy	43922892-4843-4d1a-83b3-ded7613bc714	2750		OK	2750	2751
@@ -14432,7 +14404,6 @@ JO78_CKAN_DFA309FAE7	https://data.qld.gov.au	1b68aa0a-2e47-4a4f-8082-9f2cf631e17
 JO78_CKAN_DFA7711F28	https://data.virginia.gov	65b7963c-705c-4cae-8568-d17fe7c53726	100875		OK	3000	3001
 JO78_CKAN_DFA7C4558E	https://data.gov.lv	834e21d5-defc-48ee-82a5-08cd4dd37445	38	City	OK	38	38
 JO78_CKAN_DFA7F4FA98	https://datos.madrid.es	300234-52-urbanismo-sanciones-medidas-csv	83	Nombre Via	OK	83	83
-JO78_CKAN_DFA806D4F1	https://data.virginia.gov	4fac3a67-fcb5-4ab1-9c46-893f7f4faee3	832	May 2025 OEWS Estimates Title	OK	832	832
 JO78_CKAN_DFA896DBAA	https://catalog.data.metro.tokyo.lg.jp	df8a60aa-8a44-4c0e-a591-7be363dfb9c3	24	年 月	OK	24	24
 JO78_CKAN_DFA96F5EA1	https://data.qld.gov.au	818abd66-8386-4514-9830-a80a03a5a365	8	Office	OK	8	8
 JO78_CKAN_DFAA4E7D00	https://ckan.pf-sapporo.jp	e9b9fa22-1bc0-4f94-9d6b-fc2c0697d491	26	項目	OK	26	26
@@ -14543,7 +14514,6 @@ JO78_CKAN_E13D26B1C4	https://data.gov.lv	b6a0660f-50ad-4504-a529-695aab8a6ece	10
 JO78_CKAN_E14882BBC3	https://dati.comune.milano.it	b5a63c19-4a34-4ba0-8b49-04696372d8d2	1	Stagione termica invernale	OK	1	1
 JO78_CKAN_E14B9234C8	https://dati.comune.milano.it	5f99c37d-5f11-488e-92ad-051715254b7e	22		OK	22	22
 JO78_CKAN_E14F887AF8	https://ckan.pf-sapporo.jp	bb318376-28e9-4720-88b2-f5f877b7c7fa	4	項目	OK	4	4
-JO78_CKAN_E15F7FC724	https://data.qld.gov.au	2d4ec742-9fdf-483f-82e8-87f5ab8ce186	6	Consultancy category	OK	6	6
 JO78_CKAN_E15FBB424F	https://data.gov.gr	a53b7ab8-65e1-4441-8c1b-d480390c527b	175	Company Name	OK	175	175
 JO78_CKAN_E160688CF2	https://catalogodatos.gub.uy	614d3105-2c09-4879-be0b-a5fcaf8b46df	347	Breve descripcion	OK	347	347
 JO78_CKAN_E16DBE2850	https://data.virginia.gov	0f6ab4c9-0b1b-41c6-87fe-9e6904f6080b	52	Street Name	OK	52	52
@@ -14606,7 +14576,6 @@ JO78_CKAN_E22E130809	https://datos.madrid.es	212995-147-atencion_personalizada_l
 JO78_CKAN_E23804CDF9	https://data.qld.gov.au	33faedbf-4c22-488d-8a6d-680cf27c5172	52560		OK	3000	3001
 JO78_CKAN_E23B0E6518	https://catalog.data.metro.tokyo.lg.jp	cdb49305-6d98-4d41-90c2-ed141048c18d	18	地区	OK	18	18
 JO78_CKAN_E23FDF1815	https://data.virginia.gov	a2932d32-7db6-460d-95c6-0a0e9812ece4	133	County/City	OK	133	133
-JO78_CKAN_E2408F5BCE	https://data.qld.gov.au	83a01934-dbad-49fa-964c-fb23698e926e	5	Consultancy category	OK	5	5
 JO78_CKAN_E242162A36	https://gifu-opendata.pref.gifu.lg.jp	14d4aa90-5fa8-49e6-b78f-0c010d4c01f9	33	名称	OK	33	33
 JO78_CKAN_E2537F433E	https://catalog.data.metro.tokyo.lg.jp	9a7424c9-7b3e-4b81-a62a-2927ab4fc43b	24	年次・月次	OK	24	24
 JO78_CKAN_E253D07662	https://dati.comune.milano.it	db2ed29b-e289-4064-b581-46f0617667a7	7	Tipologia di prodotto	OK	7	7
@@ -14711,6 +14680,7 @@ JO78_CKAN_E364900F5A	https://opendata.city.minato.tokyo.jp	9ae00c96-d890-4393-b7
 JO78_CKAN_E364C4DD1B	https://www.datosabiertos.gob.pa	48c9abb8-6a3c-42d3-9526-4e92626b3e0c	5	Nombre	OK	5	5
 JO78_CKAN_E36512B2C2	https://data.qld.gov.au	93252e4f-0ae3-498a-a85e-c7f9e894b1f6	184	Page	OK	184	184
 JO78_CKAN_E365919B89	https://gifu-opendata.pref.gifu.lg.jp	4e4cf88c-1298-4299-8bff-bf2ac96bed77	19		OK	19	19
+JO78_CKAN_E365BCA9E3	https://data.gov.lv	5cb241cd-4c69-4593-b75d-6d5a5cf7f029	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_E36ACD3ED5	https://ckan.pf-sapporo.jp	0861fec3-c574-4757-ae03-512750a2bc93	135	国籍・地域	OK	135	135
 JO78_CKAN_E36EC2E7F9	https://catalogodatos.gub.uy	f22fcaaa-48ef-46f9-abcd-30b30190abea	26515	Descripción	OK	3000	3001
 JO78_CKAN_E36F297A6D	https://datos.madrid.es	300076-11-deportes-ocupacion-csv	98082	Clase	OK	3000	3001
@@ -14843,6 +14813,7 @@ JO78_CKAN_E545EB339E	https://data.qld.gov.au	d8ac828d-b5b1-47fa-9798-95effaa5f39
 JO78_CKAN_E5495A0164	https://www.datosabiertos.gob.pa	4c22a2c0-601f-455e-b559-84b1d62908ed	51	NOMBRE	OK	51	51
 JO78_CKAN_E54DFCB50B	https://dati.comune.milano.it	5a519659-5a38-4811-b4c5-051a9b7169be	259	CODICESCUOLA	OK	259	259
 JO78_CKAN_E54E8CB93E	https://catalogodatos.gub.uy	6d8ba585-8f53-4eb8-af3e-91038afbb0d9	38		OK	38	38
+JO78_CKAN_E552F41773	https://data.gov.lv	18219ddd-5e9a-4a31-9ee6-e3e7878756a0	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_E557A38D79	https://datos.madrid.es	300250-3-encuesta-trafico-granvia-csv	452	URN/ID	OK	452	452
 JO78_CKAN_E55F94B6BA	https://catalogodatos.gub.uy	05865e7e-806b-4384-ba1d-2a18b5ee506f	3000		OK	3000	3001
 JO78_CKAN_E5633CB4D8	https://data.virginia.gov	e37638cd-4fc6-4c34-ba86-dbd005592166	6626	WATER_NAME	OK	3000	3001
@@ -15109,6 +15080,7 @@ JO78_CKAN_E9B3F0C8BF	https://www.datosabiertos.gob.pa	da3d9a06-885a-49cf-b847-01
 JO78_CKAN_E9B7724C3C	https://data.gov.gr	a2cf0f4a-8b0d-4d4b-b709-dbce6484dfec	43	Titlos	OK	43	43
 JO78_CKAN_E9B9729A29	https://ckan.pf-sapporo.jp	4348f110-b9f7-4497-94d4-c4e80854311b	1408		OK	1408	1408
 JO78_CKAN_E9BA451AE5	https://opendata.city.minato.tokyo.jp	f72a46f9-66d1-4913-a758-72c49a5f2ec9	7		OK	7	7
+JO78_CKAN_E9C014D006	https://data.chhs.ca.gov	9d7a0eb5-c9bb-4a25-a211-eb6086b3b4f1	1126	Facility Name	OK	1126	1126
 JO78_CKAN_E9C69A746D	https://datos.madrid.es	300070-11-plan-gobierno-csv	856	Denominacion de la actuacion	OK	856	856
 JO78_CKAN_E9C7548E7D	https://opendata.city.minato.tokyo.jp	a17e5fe4-e3c4-4886-9670-1c49b093437b	9		OK	9	9
 JO78_CKAN_E9CD387F63	https://catalog.data.metro.tokyo.lg.jp	980965af-5ded-4249-a555-4fe711e40f26	64		OK	64	64
@@ -15345,6 +15317,7 @@ JO78_CKAN_ED0C9DA88A	https://dati.comune.milano.it	0168ff96-9dc1-457b-98a7-66164
 JO78_CKAN_ED1325995F	https://gifu-opendata.pref.gifu.lg.jp	4a159f12-a083-4d49-b37b-4734ae7edd7f	1037	介護サービス事業所名称	OK	1037	1037
 JO78_CKAN_ED1C260E07	https://dati.comune.milano.it	26d97130-d9ac-4c80-ba56-8c8fbc36aee5	12	city	OK	12	12
 JO78_CKAN_ED1E55C0AD	https://gifu-opendata.pref.gifu.lg.jp	ba3b4404-28ef-484d-b725-6ee577594d8a	57		OK	57	57
+JO78_CKAN_ED1FCCAEEF	https://data.virginia.gov	aacad1bb-30c2-4670-b9d1-60ee337d7da9	426	GlobalID	OK	426	426
 JO78_CKAN_ED2B4F8DBB	https://datos.madrid.es	300233-57-aforo-trafico-permanentes-csv	7316		OK	3000	3001
 JO78_CKAN_ED2B5A00FE	https://catalog.data.metro.tokyo.lg.jp	9da644c0-2d6b-4693-977c-79e6181290c2	81	地域	OK	81	81
 JO78_CKAN_ED2F0AAE91	https://data.gov.lv	3231bdc9-a9e8-448f-8445-bd28a420c87c	2	Osta	OK	2	2
@@ -15502,6 +15475,7 @@ JO78_CKAN_EF9D54F959	https://opendata.city.minato.tokyo.jp	19426240-f94b-4459-af
 JO78_CKAN_EFA30F57A1	https://dati.comune.milano.it	35525699-1736-48c8-8df7-69e0bdaea514	536	Descrizione	OK	536	536
 JO78_CKAN_EFA55D10C1	https://data.chhs.ca.gov	11fa525e-1c7b-4cf5-99e1-d4141ea590e4	8148		OK	3000	3001
 JO78_CKAN_EFAD744C17	https://data.gov.gr	50db7197-c237-473f-9d24-7714766a2239	9	Perigraphe drases	OK	9	9
+JO78_CKAN_EFB2A7EC80	https://data.gov.lv	d3e075e8-8756-4fc9-9b64-f4438cb7b517	3	Iniciativas_nosaukums	OK	3	3
 JO78_CKAN_EFB3D8D228	https://dati.comune.milano.it	8af39cd2-41d5-4dc3-8d88-2fc469ab2eb4	28080		OK	3000	3001
 JO78_CKAN_EFB6A4DEEF	https://datos.madrid.es	300346-5-aparcamientos-ocupa-historico-csv	640		OK	640	640
 JO78_CKAN_EFB6B3E5C4	https://opendata.city.minato.tokyo.jp	6089d9e5-99e9-4535-ad5d-5b003a8d7412	72		OK	72	72
@@ -16206,6 +16180,7 @@ JO78_CKAN_FA469098B9	https://gifu-opendata.pref.gifu.lg.jp	e27af10c-7f18-49fe-91
 JO78_CKAN_FA477231E3	https://www.datosabiertos.gob.pa	0f6013a1-7495-4f81-8632-116be0e6f406	91	Superintendencia del Mercado de Valores	OK	91	91
 JO78_CKAN_FA49057F6B	https://catalog.data.metro.tokyo.lg.jp	9cb11c4a-7dbf-4012-b607-2962a77eeef7	9		OK	9	9
 JO78_CKAN_FA49D960FC	https://opendata.city.minato.tokyo.jp	082fd0b2-2227-4a48-9b0a-de27e69ef9c9	8761		OK	3000	3001
+JO78_CKAN_FA5050BD58	https://www.datosabiertos.gob.pa	8a009398-280d-40a1-a67a-c99393bf60ee	94	Superintendencia del Mercado de Valores	OK	94	94
 JO78_CKAN_FA5800E262	https://www.datosabiertos.gob.pa	5e96762e-1561-4c20-b65b-96471960081e	7	IV TRISMESTRE	OK	7	7
 JO78_CKAN_FA6121D8C1	https://www.datosabiertos.gob.pa	ad920f18-1acc-4406-a5c2-ebd9bdc40a97	13	MES	OK	13	13
 JO78_CKAN_FA62D9F56D	https://data.virginia.gov	309753f5-9302-44e2-a3b1-ee472ac7f027	95745	SECTION IDENTIFICATION	OK	3000	3001

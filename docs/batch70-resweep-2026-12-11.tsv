@@ -1,0 +1,138 @@
+id	kind	key_env	entity_asked	outcome	records	http_status	note
+ANNUALREPORTS_COMPANY_SEARCH	pivot	-	Toyota	data	2	200	impossible probes: zzqx9nonexistent7q:NO_DATA / qzx7vkw2pmj9tfr4lhyd:NO_DATA
+ARQUIVO_PT_CDX	pivot	-	https://example.org/	data	1532	200	impossible probes: zzqx9nonexistent7q:NO_DATA / qzx7vkw2pmj9tfr4lhyd:NO_DATA
+ARXIV_ID_LOOKUP	pivot	-	Toyota	data	0	400	sweep sample Toyota -> FETCH_FAILED; manifest entity 1706.03762 -> data (sample, not source); impossible probes: zzqx9nonexistent7q:FETCH_FAILED / qzx7vkw2pmj9tfr4lhyd:FETCH_FAILED
+BINLIST_BIN_LOOKUP	pivot	-	320193	data	0	200	sweep sample 320193 -> NO_DATA; manifest entity 45717360 -> data (sample, not source); impossible probes: 999999:NO_DATA / 888881:NO_DATA
+BISHOPFOX_SITE_SEARCH	pivot	-	Toyota	data	0	200	sweep sample Toyota -> NO_DATA; manifest entity bank -> data (sample, not source); impossible probes: zzqx9nonexistent7q:NO_DATA / qzx7vkw2pmj9tfr4lhyd:NO_DATA
+CHAINALYSIS_SANCTIONS_ADDRESS	pivot	CHAINALYSIS_API_KEY		skipped			keyed; key not set in this environment, not called
+EMAIL_FORMAT_DOMAIN_SEARCH	pivot	-	github.com	data	1	200	sweep sample github.com -> NOT_OBTAINED; manifest entity data -> data (sample, not source); github.com -> a link to its own domain page only (not_obtained, link); keyword data -> 5,926 domains; impossible probes: zzqx9nonexistent7q.com:NO_DATA / qzx7vkw2pmj9tfr4lhyd.com:NO_DATA
+EPO_OPS_BIBLIO_BY_PUBLICATION	pivot	EPO_OPS_KEY		skipped			keyed; key not set in this environment, not called
+GHOSTARCHIVE_SEARCH	pivot	-	github.com	data	60	200	impossible probes: zzqx9nonexistent7q.com:NO_DATA / qzx7vkw2pmj9tfr4lhyd.com:NO_DATA
+GITLAB_CODE_SEARCH	pivot	GITLAB_TOKEN		skipped			keyed; key not set in this environment, not called
+HACKERTARGET_REVERSE_IP	pivot	-	8.8.8.8	data	1	200	TEMPLATE (error line for any unusable address) -> outcome_when not_obtained; quota line also declared; sweep answer was the quota line "API count exceeded", judged data -> declared not_obtained; 8.8.8.8 re-asked: 500 records; impossible probes: 192.0.2.77:DATA / 198.51.100.211:DATA
+HYBRID_ANALYSIS_HASH_SEARCH	pivot	HYBRIDANALYSIS_API_KEY		skipped			keyed; key not set in this environment, not called
+IPLOCATION_NET_SITE_SEARCH	pivot	-	Toyota	data	8	200	impossible probes: zzqx9nonexistent7q:NO_DATA / qzx7vkw2pmj9tfr4lhyd:NO_DATA
+KASPERSKY_OPENTIP_HASH	pivot	KASPERSKY_API_KEY		skipped			keyed; key not set in this environment, not called
+LIBRARIES_IO_NPM_PACKAGE	pivot	LIBRARIES_IO_API_KEY		skipped			keyed; key not set in this environment, not called
+LOCALCALLINGGUIDE_NPA_PREFIXES	pivot	-	320193	data	0	200	sweep sample 320193 -> NO_DATA; manifest entity 907 -> data (sample, not source); impossible probes: 999999:NO_DATA / 888881:NO_DATA
+MAGNET_FORENSICS_SITE_SEARCH	pivot	-	Toyota	data	0	200	sweep sample Toyota -> FETCH_FAILED; manifest entity data -> data (sample, not source); impossible probes: zzqx9nonexistent7q:FETCH_FAILED / qzx7vkw2pmj9tfr4lhyd:FETCH_FAILED
+NEWSNOW_UK_SEARCH	pivot	-	Toyota	data	19	200	impossible probes: zzqx9nonexistent7q:FETCH_FAILED / qzx7vkw2pmj9tfr4lhyd:FETCH_FAILED
+NOMINATIM_REVERSE	pivot	-	Toyota	data	0		sweep sample Toyota -> NOT_ASKED; manifest entity 35.6812,139.7671 -> data (sample, not source); impossible probes: zzqx9nonexistent7q:NOT_ASKED / qzx7vkw2pmj9tfr4lhyd:NOT_ASKED
+NPM_PACKAGE_LATEST	pivot	-	react	data	1	200	impossible probes: zzqx9nonexistent7q:FETCH_FAILED / qzx7vkw2pmj9tfr4lhyd:FETCH_FAILED
+ONION_LIVE_SEARCH	pivot	-	Toyota	data	1	200	impossible probes: zzqx9nonexistent7q:NO_DATA / qzx7vkw2pmj9tfr4lhyd:NO_DATA
+OPENALEX_AUTHOR_BY_ORCID	pivot	-	0000-0002-1825-0097	data	1	200	impossible probes: zzqx9nonexistent7q:FETCH_FAILED / qzx7vkw2pmj9tfr4lhyd:FETCH_FAILED
+OPENALEX_WORK_BY_DOI	pivot	-	10.1038/nature12373	data	1	200	impossible probes: 10.99999/zzqx9nonexistent7q:FETCH_FAILED / 10.99999/qzx7vkw2pmj9tfr4lhyd:FETCH_FAILED
+OPENIBAN_VALIDATE	pivot	-	Toyota	data	1	200	TEMPLATE (valid:false for any non-IBAN) -> outcome_when empty; Toyota is not an IBAN: now empty/declared; DE89370400440532013000 -> data; impossible probes: zzqx9nonexistent7q:DATA / qzx7vkw2pmj9tfr4lhyd:DATA
+OPENLIBRARY_ISBN	pivot	-	9780131103627	data	1	200	impossible ISBN 8888888888881 -> HTTP 404 HTML page stored as a fetch failure (an honest "no such ISBN" read as refused; open); impossible probes: 9999999999999:DATA / 8888888888881:FETCH_FAILED
+OPENWEATHERMAP_CURRENT_AT_POINT	pivot	OPENWEATHERMAP_API_KEY		skipped			keyed; key not set in this environment, not called
+ORCID_PUBLIC_RECORD	pivot	-	0000-0002-1825-0097	data	1	200	impossible probes: zzqx9nonexistent7q:FETCH_FAILED / qzx7vkw2pmj9tfr4lhyd:FETCH_FAILED
+OSV_PACKAGE_VULNS_PURL	pivot	-	CVE-2021-44228	data	0	400	sweep sample CVE-2021-44228 -> FETCH_FAILED; manifest entity pkg:npm/lodash -> data (sample, not source); impossible probes: zzqx9nonexistent7q:FETCH_FAILED / qzx7vkw2pmj9tfr4lhyd:FETCH_FAILED
+PROXYCHECK_IP	pivot	-	8.8.8.8	data	1	200	impossible probes: 192.0.2.77:NO_DATA / 198.51.100.211:NO_DATA
+RECEITAWS_CNPJ	pivot	-	320193	data	0	400	sweep sample 320193 -> FETCH_FAILED; manifest entity 00000000000191 -> data (sample, not source); impossible probes: 999999:FETCH_FAILED / 888881:FETCH_FAILED
+S2_PAPER_BY_DOI	pivot	-	10.1038/nature12373	data	1	200	impossible probes: 10.99999/zzqx9nonexistent7q:FETCH_FAILED / 10.99999/qzx7vkw2pmj9tfr4lhyd:FETCH_FAILED
+SECURITYTRAILS_DNS_HISTORY_A	pivot	SECURITYTRAILS_API_KEY		skipped			keyed; key not set in this environment, not called
+SECURITYTRAILS_DOMAIN	pivot	SECURITYTRAILS_API_KEY		skipped			keyed; key not set in this environment, not called
+SEC_EDGAR_COMPANY_NAME_SEARCH	pivot	-	Toyota	not_obtained	0		SEC_CONTACT unset: gated by design (process rules); impossible probes: zzqx9nonexistent7q:GATED / qzx7vkw2pmj9tfr4lhyd:GATED
+SHODAN_HOST_BY_IP	pivot	SHODAN_API_KEY		skipped			keyed; key not set in this environment, not called
+SNUSBASE_SEARCH	pivot	SNUSBASE_API_KEY		skipped			keyed; key not set in this environment, not called
+SSLLABS_ANALYZE_CACHED	pivot	-	github.com	data	1	200	impossible probes: zzqx9nonexistent7q.com:NOT_OBTAINED / qzx7vkw2pmj9tfr4lhyd.com:NOT_OBTAINED
+TEAM_CYMRU_SITE_SEARCH	pivot	-	Toyota	data	0	200	sweep sample Toyota -> NO_DATA; manifest entity data -> data (sample, not source); impossible probes: zzqx9nonexistent7q:NO_DATA / qzx7vkw2pmj9tfr4lhyd:NO_DATA
+TRIAGE_SANDBOX_SEARCH	pivot	TRIAGE_API_KEY		skipped			keyed; key not set in this environment, not called
+UCI_ML_DATASET_SEARCH	pivot	-	Toyota	data	1	200	impossible probes: zzqx9nonexistent7q:NO_DATA / qzx7vkw2pmj9tfr4lhyd:NO_DATA
+UK_COMPANIESINTHEUK_SEARCH	pivot	-	Toyota	data	29	200	impossible probes: zzqx9nonexistent7q:NO_DATA / qzx7vkw2pmj9tfr4lhyd:NO_DATA
+USGS_EARTHQUAKES_NEAR_POINT	pivot	-	Toyota	data	0		sweep sample Toyota -> NOT_ASKED; manifest entity 35.6812,139.7671 -> data (sample, not source); impossible probes: zzqx9nonexistent7q:NOT_ASKED / qzx7vkw2pmj9tfr4lhyd:NOT_ASKED
+US_FEC_SCHEDULE_A_BY_EMPLOYER	pivot	FEC_API_KEY		skipped			keyed; key not set in this environment, not called
+US_NHTSA_VPIC_DECODE_WMI	pivot	-	Toyota	data	0	200	sweep sample Toyota -> NO_DATA; manifest entity 1FD -> data (sample, not source); impossible probes: zzqx9nonexistent7q:NO_DATA / qzx7vkw2pmj9tfr4lhyd:NO_DATA
+VIRTUALBOX_TRAC_SEARCH	pivot	-	Toyota	data	0	200	sweep sample Toyota -> NO_DATA; manifest entity data -> data (sample, not source); impossible probes: zzqx9nonexistent7q:NO_DATA / qzx7vkw2pmj9tfr4lhyd:NO_DATA
+WEATHERAPI_CURRENT	pivot	WEATHERAPI_KEY		skipped			keyed; key not set in this environment, not called
+WHOXY_REVERSE_WHOIS_EMAIL	pivot	WHOXY_API_KEY		skipped			keyed; key not set in this environment, not called
+JO70_REF_29A_CH_CA51C	scheduled	-		data	50		
+JO70_REF_ANDREWMOHAWK_COM_8E1E3	scheduled	-		data	58		
+JO70_REF_API_FOURSQUARE_COM_D8128	scheduled	-		data	10		
+JO70_REF_API_SEARCH_BRAVE_COM_BA534	scheduled	-		data	1		
+JO70_REF_APP_REGRID_COM_EE163	scheduled	-		data	110		
+JO70_REF_ATTACKERKB_COM_26806	scheduled	-		data	20		
+JO70_REF_BERLA_CO_726D3	scheduled	-		data	10		
+JO70_REF_BLINKX_COM_FEED	scheduled	-		not_obtained	1		HTTP 503 twice, body "Article publishing is temporarily unavailable. Please try again later." -> marked down (wait)
+JO70_REF_BLOG_DIDIERSTEVENS_COM_33878	scheduled	-		data	10		
+JO70_REF_BSMOU_ORG_E989A	scheduled	-		data	10		
+JO70_REF_CAACAYMAN_COM_A8C51	scheduled	-		data	10		
+JO70_REF_CAA_KZ_F2177	scheduled	-		data	10		
+JO70_REF_CENSYS_IO_3A536	scheduled	-		data	10		
+JO70_REF_CIRT_NET_CA582	scheduled	-		data	5		
+JO70_REF_CITIZENEVIDENCE_ORG_616A1	scheduled	-		data	12		
+JO70_REF_CLEARVIEW_AI_40C20	scheduled	-		data	20		
+JO70_REF_COLOMBIACOMPRA_GOV_CO_F56DB	scheduled	-		data	10		
+JO70_REF_COMPANIES_GOVMU_ORG_DAE77	scheduled	-		data	4		
+JO70_REF_CONSTELLAINTELLIGENCE_COM_B80D0	scheduled	-		data	10		
+JO70_REF_DBPEDIA_ORG_FEED	scheduled	-		data	10		
+JO70_REF_DECALAGE_INFO_4F77D	scheduled	-		data	93		
+JO70_REF_DEVELOPER_MOZILLA_ORG_6E471	scheduled	-		data	71		
+JO70_REF_DIGITALARKIVET_NO_827E1	scheduled	-		data	7		
+JO70_REF_DOMAINCRAWLER_COM_AD8DE	scheduled	-		data	10		
+JO70_REF_EBRA_BE_AC468	scheduled	-		data	10		
+JO70_REF_ENZOIC_COM_A2666	scheduled	-		data	10		
+JO70_REF_ETERNAL_TODO_COM_3F79D	scheduled	-		data	15		
+JO70_REF_EXCHANGE_XFORCE_IBMCLOUD_COM_44E48	scheduled	-		data	185		
+JO70_REF_FACTCHECK_ORG_1E397	scheduled	-		data	10		
+JO70_REF_FCCID_IO_67669	scheduled	-		data	22		
+JO70_REF_FLARE_IO_37138	scheduled	-		data	10		
+JO70_REF_FRANCAIS_A_LONDRES_ORG_FF18E	scheduled	-		data	15		
+JO70_REF_FSRC_KN_0BFFB	scheduled	-		data	4		
+JO70_REF_FULLCONTACT_COM_41AF0	scheduled	-		data	10		
+JO70_REF_FUNCTIONS_ONLINE_COM_AA8C4	scheduled	-		data	10		
+JO70_REF_GENEALOGY_NET_0A05D	scheduled	-		data	20		
+JO70_REF_GENEALOGY_ORG_IL_A97EF	scheduled	-		data	10		
+JO70_REF_GENYMOTION_COM_D9FC9	scheduled	-		data	10		
+JO70_REF_GEOCODE_EARTH_3D99D	scheduled	-		data	10		
+JO70_REF_GEOPORTAL_GOV_PL_B76DF	scheduled	-		data	10		
+JO70_REF_GEOSETTER_DE_48CFF	scheduled	-		data	10		
+JO70_REF_GETGREENSHOT_ORG_60030	scheduled	-		data	10		
+JO70_REF_GETI2P_NET_3538A	scheduled	-		data	737		
+JO70_REF_HARDENIZE_COM_2B1D9	scheduled	-		data	49		
+JO70_REF_HOOKED_ON_MNEMONICS_BLOGSPOT_COM_7FED1	scheduled	-		data	26		
+JO70_REF_IP_CHECK_INFO_1D3C6	scheduled	-		data	26		
+JO70_REF_KALI_ORG_787E7	scheduled	-		data	10		
+JO70_REF_KENTIK_COM_2F337	scheduled	-		data	137		
+JO70_REF_KENTIK_COM_9C066	scheduled	-		data	620		
+JO70_REF_LABNOL_ORG_EEC0E	scheduled	-		data	200		
+JO70_REF_LAZYSCHOLAR_ORG_B4BD0	scheduled	-		data	10		
+JO70_REF_MALTEGO_COM_92316	scheduled	-		data	244		
+JO70_REF_MALWARECONFIG_COM_5491F	scheduled	-		data	15		
+JO70_REF_MALWAREDOMAINS_COM_DA22D	scheduled	-		data	10		
+JO70_REF_MEND_IO_9321D	scheduled	-		data	10		
+JO70_REF_MORNINGSTARSECURITY_COM_37F4D	scheduled	-		data	20		
+JO70_REF_MOZ_COM_D8AAF	scheduled	-		data	10		
+JO70_REF_NETRESEC_COM_91F7B	scheduled	-		data	8		
+JO70_REF_NMC_ORG_UK_7B92C	scheduled	-		data	1		
+JO70_REF_OPENRAILWAYMAP_ORG_28A99	scheduled	-		data	33		
+JO70_REF_OPENRAILWAYMAP_ORG_DE0E0	scheduled	-		data	31		
+JO70_REF_POLITIFACT_COM_4F01A	scheduled	-		data	10		
+JO70_REF_PRIVACYGUIDES_ORG_26BA9	scheduled	-		data	15		
+JO70_REF_PRIVACYGUIDES_ORG_B0D83	scheduled	-		data	15		
+JO70_REF_PROJECT44_COM_F0FDA	scheduled	-		data	10		
+JO70_REF_QKB_GOV_AL_7FA42	scheduled	-		data	10		
+JO70_REF_REGISTER_IRI_COM_C8048	scheduled	-		data	10		
+JO70_REF_REGISTRO_PUBLICO_GOB_PA_EB704	scheduled	-		data	12		
+JO70_REF_REPORTERSLAB_ORG_602B3	scheduled	-		data	10		
+JO70_REF_RITETAG_COM_5E5F0	scheduled	-		data	10		
+JO70_REF_ROBTEX_COM_F7BAF	scheduled	-		data	100		
+JO70_REF_ROUTERPASSWORDS_COM_C6187	scheduled	-		data	10		
+JO70_REF_SAYARI_COM_A0AEF	scheduled	-		data	12		first run left no run line (scratch DB); re-run: stored
+JO70_REF_SCRIBBLEMAPS_COM_D774F	scheduled	-		data	500		first run left no run line (scratch DB); re-run: stored
+JO70_REF_SETAR_AW_D1076	scheduled	-		data	200		first run left no run line (scratch DB); re-run: stored
+JO70_REF_SOCRADAR_IO_815BC	scheduled	-		data	10		first run left no run line (scratch DB); re-run: stored
+JO70_REF_STATSCROP_COM_C414D	scheduled	-		data	91		first run left no run line (scratch DB); re-run: stored
+JO70_REF_STOPFAKE_ORG_329E9	scheduled	-		data	10		first run left no run line (scratch DB); re-run: stored
+JO70_REF_TAGS_HAWKSEY_INFO_1911E	scheduled	-		data	10		first run left no run line (scratch DB); re-run: stored
+JO70_REF_THESCIPUB_COM_421D5	scheduled	-		data	5		first run left no run line (scratch DB); re-run: stored
+JO70_REF_UKDATA_COM_BE454	scheduled	-		data	6		first run left no run line (scratch DB); re-run: stored
+JO70_REF_UMBRELLA_CISCO_COM_74D71	scheduled	-		data	10		first run left no run line (scratch DB); re-run: stored
+JO70_REF_URBANDICTIONARY_COM_3DA8A	scheduled	-		data	10		
+JO70_REF_URSB_GO_UG_14F14	scheduled	-		data	10		
+JO70_REF_WEBZ_IO_EA5D4	scheduled	-		data	7		
+JO70_REF_WEVERIFY_EU_3FAB6	scheduled	-		data	10		
+JO70_REF_WIGLE_NET_A4D44	scheduled	-		data	6		
+JO70_REF_WIGLE_NET_ECD8E	scheduled	-		data	19		
+JO70_REF_WINDWARD_AI_0B99B	scheduled	-		data	12		
+JO70_REF_WN_COM_PHOTOWN	scheduled	-		not_obtained	1		transport failure twice (rss.wn.com; curl through the proxy: no response) -> marked down

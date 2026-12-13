@@ -17,6 +17,15 @@
  * teach behaviour every query needs, in file order. The bytes saved go back
  * to the service catalogue.
  *
+ * FIXED FIRST (2026-12-11). The block is the FIXED examples — every `"core"`
+ * (one canonical example of each main entity type: ip, domain, email,
+ * person, company, phone) and every `"spine"` one, in file order, identical
+ * for every query — followed by at most FEWSHOT_RETRIEVED of the
+ * FEWSHOT_TOP_K nearest that are not already fixed. Merged into file order,
+ * the retrieved examples came first and two searches shared nothing past the
+ * instructions (llama-server reuses only a common PREFIX); the fixed part is
+ * now shared. tests/unit/test_prompt_prefix.c pins it.
+ *
  * INDEX. `fewshot_vec` (lib/vecindex, key = hash of query+response, text =
  * the example's query), synced with vecindex_sync() on first use in a
  * process — unchanged examples cost a hash compare. An edited file re-embeds
@@ -33,15 +42,16 @@
 #include "../lib/vecindex.h"
 
 #define FEWSHOT_FILE   "grammars/fewshot_analysis.jsonl"
-#define FEWSHOT_TOP_K  8
+#define FEWSHOT_TOP_K  8      /* nearest examples asked of the index          */
+#define FEWSHOT_RETRIEVED 4   /* of those, at most this many not already fixed */
 
 extern const vecindex_spec fewshot_spec;
 
 typedef struct {
   int total;           /* examples in the file                              */
   int chosen;          /* examples in the block                             */
-  int by_similarity;   /* of those, chosen by the KNN                       */
-  int spine;           /* of those, always-included spine examples          */
+  int by_similarity;   /* of those, chosen by the KNN (after the fixed ones) */
+  int spine;           /* of those, the fixed ones (core + spine), first    */
 } fewshot_note;
 
 /* Every example, in file order, as "Query: q\nresponse\n\n" — what the

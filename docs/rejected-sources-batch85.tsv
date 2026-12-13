@@ -1,0 +1,444 @@
+site	dataset_id	title	verdict	detail
+medicaid	601a8897-1453-5282-81cd-be49d7ec7503	Express Lane Eligibility for Medicaid and CHIP Coverage	BELOW_MIN_ROWS	15 rows, under --min-rows 20
+medicaid	0e203dba-396e-5f9f-a695-e702303dc713	category_tiles	BELOW_MIN_ROWS	6 rows, under --min-rows 20
+medicaid	afea55ca-bf11-525a-93ea-891339cc44f7	featAuto_topicArea_measureDisplayGroups	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	d8dc4c8b-3174-5aba-a777-f1ea0f4bdc7f	featAuto_tafVersion	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	f13ada0f-65b7-5d55-b4bd-2f9ff0855201	featAuto_states_measures_download	NON_PRODUCTION	the feat copy of an application table (featAuto_*)
+medicaid	8f7c327d-2add-5168-9837-6c55a6826f37	featAuto_states_measures	NON_PRODUCTION	the feat copy of an application table (featAuto_*)
+medicaid	78430aaa-df0a-5343-92a5-395dcf7c5e33	featAuto_measure_concernLevel	NON_PRODUCTION	the feat copy of an application table (featAuto_*)
+medicaid	ec0abffe-206c-506c-8d53-5df5524758d5	featAuto_measure_compare_download	NON_PRODUCTION	the feat copy of an application table (featAuto_*)
+medicaid	935a5667-0da1-56a5-8a7a-e5e4135abd06	featAuto_measure_compare	NON_PRODUCTION	the feat copy of an application table (featAuto_*)
+medicaid	fc93a1e1-dca9-557b-95bf-ba92017c8794	featAuto_measure_backgroundAndMethods	NON_PRODUCTION	the feat copy of an application table (featAuto_*)
+medicaid	e93bf3fa-e92e-5bfe-b8e8-552ca8f9d499	featAuto_measure_allStates_downloadLink	NON_PRODUCTION	the feat copy of an application table (featAuto_*)
+medicaid	63e60221-3cef-552a-8d1e-39baf4c2bd4b	featAuto_measure_allStates_download	NON_PRODUCTION	the feat copy of an application table (featAuto_*)
+medicaid	156125e3-48b1-5d33-a5e5-9191a9588a66	featAuto_measure_allStates	NON_PRODUCTION	the feat copy of an application table (featAuto_*)
+medicaid	9e407144-9ed9-5cee-937a-17d65b07a9a7	featAuto_map	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	315310e1-367d-51cd-ac6d-ecf42f828960	featAuto_files_topicSnapshot	HTTP_404	{'message': 'No resource found for dataset 315310e1-367d-51cd-ac6d-ecf42f828960 at index 0'}
+medicaid	3606023c-6e7f-53b5-b1ff-1757ca9da64e	featAuto_files_stateSnapshot	HTTP_404	{'message': 'No resource found for dataset 3606023c-6e7f-53b5-b1ff-1757ca9da64e at index 0'}
+medicaid	5e2eb7ef-c735-5aa0-9e78-da25fa18ff2f	featAuto_files_allDownloads	HTTP_400	{'message': 'Could not instantiate the table due to a lack of schema.', 'status': 400, 'timestamp': '2026-11-28T20:00:33-05:00'}
+medicaid	f1c9d3a8-f9e8-556d-a9ea-fe31a38037ff	featAuto_fileType_measureDisplayGroups	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	a49b8d56-2f5a-5990-a1a3-bc154ca04570	featAuto_concernLevel	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	cf8cfb80-9c92-5582-adbc-11c22f5ed9bc	devAuto_topicArea_measureDisplayGroups	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	d4063f55-6da8-587b-8279-8ff627b2318b	devAuto_tafVersion	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	113f1a9c-59a6-5b84-a166-0524eeafda2b	devAuto_states_measures_download	NON_PRODUCTION	the dev copy of an application table (devAuto_*)
+medicaid	c21bff91-35f5-5333-9bf5-ffd895d96c6a	devAuto_states_measures	NON_PRODUCTION	the dev copy of an application table (devAuto_*)
+medicaid	96856bde-4550-55cd-b032-8eda102fa32a	devAuto_states	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	97ad1e5c-235e-5fcb-b7f0-be14d8d5c804	devAuto_measure_concernLevel	NON_PRODUCTION	the dev copy of an application table (devAuto_*)
+medicaid	0ae93c4e-85f9-5ecb-a850-61cc5875f824	devAuto_measure_compare_download	NON_PRODUCTION	the dev copy of an application table (devAuto_*)
+medicaid	cb8d7614-bf80-5ffd-a166-4f3903f1ddd4	devAuto_measure_compare	NON_PRODUCTION	the dev copy of an application table (devAuto_*)
+medicaid	cfaaa35e-901c-5d78-a11d-b8e59d0225f5	devAuto_measure_backgroundAndMethods	NON_PRODUCTION	the dev copy of an application table (devAuto_*)
+medicaid	4bc725b5-e88e-525c-880b-8547f0edd081	devAuto_measure_allStates_downloadLink	NON_PRODUCTION	the dev copy of an application table (devAuto_*)
+medicaid	a1a4d739-514c-5952-a6e0-8bc9a2bb2709	devAuto_measure_allStates_download	NON_PRODUCTION	the dev copy of an application table (devAuto_*)
+medicaid	a29cf229-575a-531a-adaa-cf3dbf77defd	devAuto_measure_allStates	NON_PRODUCTION	the dev copy of an application table (devAuto_*)
+medicaid	23254130-7c29-51ff-a442-32f7fd9b9bde	devAuto_map	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	3380bed6-24ce-568e-982c-99951e1d7db0	devAuto_files_topicSnapshot	HTTP_404	{'message': 'No resource found for dataset 3380bed6-24ce-568e-982c-99951e1d7db0 at index 0'}
+medicaid	53426d8c-82b5-5dec-b44b-0f935b4603e5	devAuto_files_stateSnapshot	HTTP_404	{'message': 'No resource found for dataset 53426d8c-82b5-5dec-b44b-0f935b4603e5 at index 0'}
+medicaid	26a6154a-3e36-58bd-aef3-6bcc465687c0	devAuto_files_allDownloads	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	8f77310d-ef45-5bb6-bcb0-6da9a1bdb3cd	devAuto_fileType_measureDisplayGroups	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	fe72018c-0f13-5f58-b58b-20bf988645bc	devAuto_concernLevel	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	90b4f584-cdf9-5d81-a106-f1781f8ba706	implAuto_topicArea_measureDisplayGroups	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	842c5980-37e0-5a3f-989d-a54b60436d34	implAuto_tafVersion	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	d2469e00-b3f0-568b-8f66-658ee6e67c86	implAuto_states_measures_download	NON_PRODUCTION	the impl copy of an application table (implAuto_*)
+medicaid	f48c4dc5-80d3-5528-8d79-238c124fe10d	implAuto_states_measures	NON_PRODUCTION	the impl copy of an application table (implAuto_*)
+medicaid	b0ba435a-a21a-5283-a470-7051321da5b1	implAuto_states	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	44cf9d94-81fa-5190-8541-de8f16fc43d5	implAuto_measure_concernLevel	NON_PRODUCTION	the impl copy of an application table (implAuto_*)
+medicaid	9701e19c-7e6f-51f4-95cd-4ce1d568e93f	implAuto_measure_compare_download	NON_PRODUCTION	the impl copy of an application table (implAuto_*)
+medicaid	9001e41d-13c2-589d-b62f-1712298c8c35	implAuto_measure_compare	NON_PRODUCTION	the impl copy of an application table (implAuto_*)
+medicaid	b07feac7-335b-5675-b4de-e483ad948e89	implAuto_measure_backgroundAndMethods	NON_PRODUCTION	the impl copy of an application table (implAuto_*)
+medicaid	a66fa666-3854-5bc3-b8f8-9367a10cb40f	implAuto_measure_allStates_downloadLink	NON_PRODUCTION	the impl copy of an application table (implAuto_*)
+medicaid	7a7af4ad-3403-5ad7-8983-b2db6c203a82	implAuto_measure_allStates	NON_PRODUCTION	the impl copy of an application table (implAuto_*)
+medicaid	58e99d2d-ea9f-5a30-a509-43c0c350072f	implAuto_map	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	edbb579b-1056-5cb6-99b9-16f4dafbd27e	implAuto_fileType_measureDisplayGroups	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	2e201fad-8bc8-51b2-b810-e14bb45dd65c	implAuto_concernLevel	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	a4d6c830-21c6-5194-81b3-e69a3606ac78	prodAuto_topicArea_measureDisplayGroups	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	cd577ff7-f5a3-599d-9fc9-102d5e220d7c	prodAuto_tafVersion	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	bd43096f-1e66-5037-9100-4eb2aa907367	prodAuto_states	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	46ea08d0-c3cc-5ecd-b665-18e50c2854fe	prodAuto_map	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	5fe32037-4a6f-5c53-80e8-26414747c39c	prodAuto_files_topicSnapshot	BELOW_MIN_ROWS	11 rows, under --min-rows 20
+medicaid	fe0d958b-bf89-590c-bfcf-b3eb0175f4ff	prodAuto_files_allDownloads	HTTP_400	{'message': 'Could not instantiate the table due to a lack of schema.', 'status': 400, 'timestamp': '2026-11-28T20:01:20-05:00'}
+medicaid	9a44a67b-4623-5bf5-941e-2d28a9874023	prodAuto_fileType_measureDisplayGroups	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	e55bd3f1-1645-5751-8b2e-803f5c1b76ef	prodAuto_concernLevel	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	622fd82e-d2cb-5204-9a97-ba4df56ffcc6	featAuto_files_allDownloadsSSBtn	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	d55ac067-44dd-5ea0-ab04-d06b5985b540	devAuto_files_allDownloadsSSBtn	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	6175e915-68d0-50b0-820a-0d016087eeb5	implAuto_files_allDownloadsSSBtn	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	0f4dd698-2ac9-5a6c-bbd2-c7d23f4110e8	prodAuto_files_allDownloadsSSBtn	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	f2be0940-700b-5b90-94ce-b1751ed24c29	featAuto_measureSearchInfo	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	cf603cd1-db1f-533f-acad-d03954787bab	devAuto_measureSearchInfo	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	bbd82935-a2ad-54b9-ad95-fbbee436a4e7	implAuto_measureSearchInfo	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	9f53c963-b4c3-581e-ae56-4067452ea599	prodAuto_measureSearchInfo	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	3badba63-9497-512e-b2ed-c8d3be0ea213	featAuto_states	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	9ec430cb-fefd-5985-a232-841f9ea55deb	Scorecard measure	NON_PRODUCTION	an application table whose title names no environment
+medicaid	6ac0cd59-34dd-5a2b-aca9-6f9322fbf7be	Scorecard measure	NON_PRODUCTION	an application table whose title names no environment
+medicaid	59144314-e1b2-5e50-9a00-a17b0eec7d0b	Scorecard measure_value v3.9.22 (Development)	NON_PRODUCTION	the 'Development' copy of an application table
+medicaid	90196fbe-8c6f-5260-9c9d-02b1b455cf0f	Scorecard pillar	BELOW_MIN_ROWS	6 rows, under --min-rows 20
+medicaid	3f3dd079-167e-58ac-ac1b-dbbed02ae596	Scorecard state v3.9.22 (Development)	NON_PRODUCTION	the 'Development' copy of an application table
+medicaid	047d3943-6ed3-532e-8eb4-eb67e9b6afc3	Scorecard TAG v0.2.4-1 (dev)	NON_PRODUCTION	the 'dev' copy of an application table
+medicaid	79953b14-7831-55e3-826e-e536e797c75c	Scorecard filters v3.3.1 (dev)	NON_PRODUCTION	the 'dev' copy of an application table
+medicaid	75fe7241-d60e-525f-bf3e-e94acfda708b	Scorecard measure v3.9.22 (Development)	NON_PRODUCTION	the 'Development' copy of an application table
+medicaid	e8ec5dc4-7904-52d4-8ce9-73c2fb188514	Scorecard measure	NON_PRODUCTION	an application table whose title names no environment
+medicaid	3f3a2024-8f74-5d4f-80d8-3ce4c1b72dce	featAuto_footnotes	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	78d44223-b50f-5a31-91d3-ac9b2b609556	Scorecard pillar v3.9.22 (Development)	BELOW_MIN_ROWS	6 rows, under --min-rows 20
+medicaid	a7c8e38d-baa6-5f37-b1ce-5ce1a55a36e7	Scorecard pillar v3.9.166 (ETL Test)	BELOW_MIN_ROWS	6 rows, under --min-rows 20
+medicaid	7a2f3f40-7955-5018-be8a-9bc3347fd05c	Scorecard state v3.9.166 (ETL Test)	NON_PRODUCTION	the 'ETL Test' copy of an application table
+medicaid	9dcfc4fd-2d71-55fc-bd59-7b7524186c88	Scorecard measure_value v3.9.166 (ETL Test)	NON_PRODUCTION	the 'ETL Test' copy of an application table
+medicaid	0833a46e-3155-5b38-a029-2d05abe6721c	Scorecard measure v3.9.166 (ETL Test)	NON_PRODUCTION	the 'ETL Test' copy of an application table
+medicaid	e9c931e7-55b5-570c-bdee-aa0b5fe87e1f	Scorecard filters v3.3.1 (etl-test)	NON_PRODUCTION	the 'etl-test' copy of an application table
+medicaid	efd0a509-1e9e-583c-90c8-63cac4338c19	Scorecard TAG v0.2.4-1 (etl_test)	NON_PRODUCTION	the 'etl_test' copy of an application table
+medicaid	df89cf2b-2298-5529-8d1b-eb7de7851b6b	Scorecard example_small_source_data_file	HTTP_400	{'message': 'No datastore storage found for 3014ffdf2a3b052b81998c91afd0eb07:1732062690.', 'status': 400, 'timestamp': '2026-11-28T20:03:01-05:00'}
+medicaid	197a420c-9b82-5108-b9ba-c2bf27da20c6	Scorecard pillar v3.9.160 (CMS Development)	BELOW_MIN_ROWS	6 rows, under --min-rows 20
+medicaid	942d804c-6c1d-5912-a61f-08d42927ee9b	Scorecard state v3.9.160 (CMS Development)	NON_PRODUCTION	the 'CMS Development' copy of an application table
+medicaid	a7145ad2-4779-506c-8823-7651a651e031	Scorecard measure_value v3.9.160 (CMS Development)	NON_PRODUCTION	the 'CMS Development' copy of an application table
+medicaid	1632da10-d16e-57f6-8e2d-29bdd77949de	Scorecard measure v3.9.160 (CMS Development)	NON_PRODUCTION	the 'CMS Development' copy of an application table
+medicaid	08b59dc2-a89b-512a-bab9-e8f83e4b7848	Scorecard filters v3.3.1 (cmsdev)	NON_PRODUCTION	the 'cmsdev' copy of an application table
+medicaid	1e34c475-7147-5318-838f-a31ed3fcff9b	Scorecard TAG v0.2.4-1 (dev0)	NON_PRODUCTION	the 'dev0' copy of an application table
+medicaid	095672d6-0a1f-520c-a59a-a87227801cf4	devAuto_footnotes	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	8099abf0-ddac-552c-b539-fd623bd17ec2	Scorecard Example	BELOW_MIN_ROWS	6 rows, under --min-rows 20
+medicaid	e0c7b1d9-44a1-565a-b975-1a4c61855914	Scorecard TAG v0.3.0-1 (etl_test)	NON_PRODUCTION	the 'etl_test' copy of an application table
+medicaid	b5cdefdb-4031-575a-8bb4-8607fabf6cb3	Scorecard TAG v0.2.4-1 (dev0)	NON_PRODUCTION	the 'dev0' copy of an application table
+medicaid	4000fb2c-f5ac-5599-81ed-9443b7135416	Scorecard TAG v0.3.0-1 (etl_test)	NON_PRODUCTION	the 'etl_test' copy of an application table
+medicaid	6982e042-595d-54a8-ab18-7e1b4f69f9ca	Scorecard TAG v0.2.4-1 (dev)	NON_PRODUCTION	the 'dev' copy of an application table
+medicaid	ed77b0e4-49a3-5f10-a2e2-b3878abb7c76	implAuto_footnotes	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	78827f1a-9877-5d7d-9319-ac1f298d86d5	prodAuto_footnotes	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	10ebe487-2deb-5e03-88bc-9d847fca5d76	Scorecard TAG v0.3.1-1 (etl_test)	NON_PRODUCTION	the 'etl_test' copy of an application table
+medicaid	f2845568-e795-5d58-9c4b-a4271c9a8df4	Scorecard version v3.9.160 (CMS Development)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	3aa5d241-b6e1-5614-8313-1088c06c7509	Scorecard version v3.9.22 (Development)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	a2c8ca85-8fd0-5a5d-8cca-b034c49d713a	Scorecard pillar v3.9.162 (Implementation)	BELOW_MIN_ROWS	6 rows, under --min-rows 20
+medicaid	cfc2c875-2278-5ef4-b7f3-75099ce8add9	Scorecard state v3.9.162 (Implementation)	NON_PRODUCTION	the 'Implementation' copy of an application table
+medicaid	c3d4ec55-f9ea-5b76-9eba-93cc3664c1f1	Scorecard measure_value v3.9.162 (Implementation)	NON_PRODUCTION	the 'Implementation' copy of an application table
+medicaid	e1f19f91-424b-5769-81a4-5878fb5fefd9	Scorecard measure v3.9.162 (Implementation)	NON_PRODUCTION	the 'Implementation' copy of an application table
+medicaid	076d0bf4-50f5-52f4-b142-f49d558e1bcd	Scorecard filters v3.3.1 (imp)	NON_PRODUCTION	the 'imp' copy of an application table
+medicaid	ba1910df-24b8-5d09-9490-356d1b06c0ae	Scorecard version v3.9.162 (Implementation)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	2ed1141f-e940-58f2-b9ff-6a3b15c081db	Scorecard pillar v3.9.61 (Production)	BELOW_MIN_ROWS	6 rows, under --min-rows 20
+medicaid	2eb2dbeb-08d4-56a3-b081-2c87d0353027	Scorecard version v3.9.61 (Production)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	6f27ead3-bc9e-529a-a2b1-2cf5efea881e	CoreSet pillar v2.11.19-test (local)	BELOW_MIN_ROWS	6 rows, under --min-rows 20
+medicaid	7a7c087d-83f5-5056-94c9-6d479b7b7b49	CoreSet state v2.11.19-test (local)	NON_PRODUCTION	the 'local' copy of an application table
+medicaid	4cc85461-9e3a-5914-979d-189492472e18	CoreSet measure_value v2.11.19-test (local)	NON_PRODUCTION	the 'local' copy of an application table
+medicaid	13793c80-067b-5cf9-a0aa-751c387a10d4	CoreSet measure v2.11.19-test (local)	NON_PRODUCTION	the 'local' copy of an application table
+medicaid	d1e8f0b9-7dbb-5840-974a-959a45bd100e	CoreSet filters v2.11.19-test (local)	NON_PRODUCTION	the 'local' copy of an application table
+medicaid	c6957298-4fec-5d1d-9cf0-5fcd3024bf15	CoreSet version v2.11.19-test (local)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	f84a8b57-39db-538b-9603-8e049bab7d8f	Scorecard PILLAR v0.3.58-test (local)	BELOW_MIN_ROWS	6 rows, under --min-rows 20
+medicaid	f0729254-a759-531f-940e-5bb531ccd2cf	Scorecard STATE v0.3.58-test (local)	NON_PRODUCTION	the 'local' copy of an application table
+medicaid	3b56f633-6976-505f-89e4-31d04b742b50	Scorecard MEASURE_VALUE v0.3.58-test (local)	NON_PRODUCTION	the 'local' copy of an application table
+medicaid	7fe15297-18ce-5295-a9ba-9ab1f4eb8fb3	Scorecard MEASURE v0.3.58-test (local)	NON_PRODUCTION	the 'local' copy of an application table
+medicaid	ec9aaf6f-f7e4-560d-8db1-a297ace39b5f	Scorecard FILTERS v0.3.58-test (local)	NON_PRODUCTION	the 'local' copy of an application table
+medicaid	b087ed0a-861b-5562-aac7-239348af8c82	Scorecard VERSION v0.3.58-test (local)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	d9fb4ebc-7ff5-5376-ae96-f7d08c294929	Scorecard SELECTIONS v0.drew.2-test (local)	NON_PRODUCTION	the 'local' copy of an application table
+medicaid	f489a2dd-aef4-5fc8-b0ea-95d0308e3ee3	Scorecard PILLAR vCORESET.1.1-test (coreset-local)	BELOW_MIN_ROWS	6 rows, under --min-rows 20
+medicaid	56d78962-1395-5e57-a336-b485a630f390	Scorecard STATE vCORESET.1.1-test (coreset-local)	NON_PRODUCTION	the 'coreset-local' copy of an application table
+medicaid	4b7403de-2d4b-5b0e-a3c3-af9e6a0152d7	Scorecard MEASURE_VALUE vCORESET.1.1-test (coreset-local)	NON_PRODUCTION	the 'coreset-local' copy of an application table
+medicaid	c4bfc9fa-9248-5500-bcd6-07a471c8e959	Scorecard MEASURE vCORESET.1.1-test (coreset-local)	NON_PRODUCTION	the 'coreset-local' copy of an application table
+medicaid	08e4a98e-066a-54b3-b2e7-0fede5c8f5d9	Scorecard FILTERS vCORESET.1.1-test (coreset-local)	NON_PRODUCTION	the 'coreset-local' copy of an application table
+medicaid	7dd7d8bd-d353-5836-b7bd-33d034afbd50	Scorecard VERSION vCORESET.1.1-test (coreset-local)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	0e155159-225c-538f-b3c7-641b965c0fb9	Scorecard version v3.9.166 (ETL Test)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	5e020af5-c00c-5055-8aaa-3c2f11ba3cfe	devAuto_briefType	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	5937b2be-32a4-5dc9-b9dc-b1f97e38e935	devAuto_brief	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	f2872f69-7ad7-5863-a87d-f95199d333be	featAuto_briefType	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	277374e9-ce53-53cd-81d0-d8d27edac2c4	featAuto_brief	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	cb573493-01ed-531e-9a99-c1197f4db8e0	implAuto_briefType	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	103806a7-aed4-5f01-ad27-c3fccbe2694a	prodAuto_brief	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	c9de5ddc-5651-5e76-83e1-e132e0826839	prodAuto_briefType	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	a462b2cc-d767-5975-8c8d-9e7493c3112d	CoreSEt pillar v2.10.6 (coreset-etl-test)	HTTP_400	{'message': 'No datastore storage found for d3a5d49a0ee16af0fbfa316144c481fe:1729792250.', 'status': 400, 'timestamp': '2026-11-28T20:04:56-05:00'}
+medicaid	4a0b8c8d-3725-5ab7-af6e-a67025589f85	CoreSEt state v2.10.6 (coreset-etl-test)	HTTP_400	{'message': 'No datastore storage found for 5527f499f2ff44ce83e20674985c9468:1729792331.', 'status': 400, 'timestamp': '2026-11-28T20:04:57-05:00'}
+medicaid	582424b1-9548-5ebe-9a0d-9e50031fbfaa	CoreSEt measure_value v2.10.6 (coreset-etl-test)	HTTP_400	{'message': 'No datastore storage found for da4510eb86deb837a35bb1527094905e:1729792385.', 'status': 400, 'timestamp': '2026-11-28T20:04:58-05:00'}
+medicaid	c5a62c7c-5c25-5ba3-b3f3-82f7f9c5a9a3	CoreSEt measure v2.10.6 (coreset-etl-test)	HTTP_400	{'message': 'No datastore storage found for 00d93a907a6ba461b034e1a7ec3c4a31:1729792441.', 'status': 400, 'timestamp': '2026-11-28T20:04:59-05:00'}
+medicaid	f93854eb-8150-515f-a05f-c318ed49af66	CoreSEt filters v2.10.6 (coreset-etl-test)	HTTP_400	{'message': 'No datastore storage found for 2a37fc1b15e579edfb5cbc29beaba912:1729792519.', 'status': 400, 'timestamp': '2026-11-28T20:05:00-05:00'}
+medicaid	142041ba-885c-517e-be08-53cc86a13f9a	CoreSEt version v2.10.6 (coreset-etl-test)	HTTP_400	{'message': 'No datastore storage found for 9ba99e1df5f3db273d6db2ba96fe80b0:1729792605.', 'status': 400, 'timestamp': '2026-11-28T20:05:02-05:00'}
+medicaid	f768cec0-26a6-5a21-ba76-94e1d3387f34	CoreSEt pillar v2.10.6 (coreset-etl-test)	HTTP_400	{'message': 'No datastore storage found for d3a5d49a0ee16af0fbfa316144c481fe:1729792250.', 'status': 400, 'timestamp': '2026-11-28T20:05:03-05:00'}
+medicaid	3470acd5-0658-5971-bed7-80019b8a8ee2	CoreSEt state v2.10.6 (coreset-etl-test)	HTTP_400	{'message': 'No datastore storage found for 5527f499f2ff44ce83e20674985c9468:1729792331.', 'status': 400, 'timestamp': '2026-11-28T20:05:04-05:00'}
+medicaid	8a655f73-c702-571c-9bb0-f100c4323e5d	CoreSEt measure_value v2.10.6 (coreset-etl-test)	HTTP_400	{'message': 'No datastore storage found for da4510eb86deb837a35bb1527094905e:1729792385.', 'status': 400, 'timestamp': '2026-11-28T20:05:05-05:00'}
+medicaid	58af1996-6af7-5b7c-82a8-6d69c5652420	CoreSEt measure v2.10.6 (coreset-etl-test)	NON_PRODUCTION	the 'coreset-etl-test' copy of an application table
+medicaid	9eb3008a-70a1-5f32-8f3e-c9aa10b62f1e	CoreSEt pillar v2.10.6 (coreset-etl-test)	HTTP_400	{'message': 'No datastore storage found for d3a5d49a0ee16af0fbfa316144c481fe:1729792250.', 'status': 400, 'timestamp': '2026-11-28T20:05:07-05:00'}
+medicaid	9285d2b8-866e-5760-ac92-c2628ac59e2e	CoreSEt state v2.10.6 (coreset-etl-test)	HTTP_400	{'message': 'No datastore storage found for 5527f499f2ff44ce83e20674985c9468:1729792331.', 'status': 400, 'timestamp': '2026-11-28T20:05:08-05:00'}
+medicaid	67ed2b07-ecd9-5506-84a7-b5613ae185c9	CoreSEt measure_value v2.10.6 (coreset-etl-test)	HTTP_400	{'message': 'No datastore storage found for da4510eb86deb837a35bb1527094905e:1729792385.', 'status': 400, 'timestamp': '2026-11-28T20:05:09-05:00'}
+medicaid	75ff3421-7f51-5d22-af3c-83c71affd5eb	CoreSEt measure v2.10.6 (coreset-etl-test)	HTTP_400	{'message': 'No datastore storage found for 00d93a907a6ba461b034e1a7ec3c4a31:1729792441.', 'status': 400, 'timestamp': '2026-11-28T20:05:10-05:00'}
+medicaid	4256aa88-c7ba-582e-aec6-f6f905c70cb3	CoreSEt filters v2.10.6 (coreset-etl-test)	HTTP_400	{'message': 'No datastore storage found for 2a37fc1b15e579edfb5cbc29beaba912:1729792519.', 'status': 400, 'timestamp': '2026-11-28T20:05:11-05:00'}
+medicaid	95e685aa-6e0e-51c0-b4ab-2dd1a229c18a	CoreSet pillar v3.9.144 (ETL Test)	BELOW_MIN_ROWS	8 rows, under --min-rows 20
+medicaid	749f6075-a81d-5309-9b49-b213d4170882	CoreSet state v3.9.144 (ETL Test)	NON_PRODUCTION	the 'ETL Test' copy of an application table
+medicaid	58d9a2f4-82e2-5603-af3f-90338b11fbe7	CoreSet measure_value v3.9.144 (ETL Test)	NON_PRODUCTION	the 'ETL Test' copy of an application table
+medicaid	fbf6f052-37cf-5512-914c-f732124a7a99	CoreSet measure v3.9.144 (ETL Test)	NON_PRODUCTION	the 'ETL Test' copy of an application table
+medicaid	1a05ec18-59b9-5d39-a2aa-1e642ca1e192	CoreSet filters v3.1.7 (etl-test)	NON_PRODUCTION	the 'etl-test' copy of an application table
+medicaid	8f705c5d-9b20-548a-bb44-849d2839aa91	CoreSet version v3.9.144 (ETL Test)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	77bfc8f8-bd07-5ac2-895b-546636b7c458	CoreSet pillar v3.9.142 (Development)	BELOW_MIN_ROWS	8 rows, under --min-rows 20
+medicaid	19233349-77b4-5f99-8e60-beb0aa1165de	CoreSet state v3.9.142 (Development)	NON_PRODUCTION	the 'Development' copy of an application table
+medicaid	d12a6469-b3df-5b52-a980-f7613823e8a3	CoreSet measure_value v3.9.142 (Development)	NON_PRODUCTION	the 'Development' copy of an application table
+medicaid	c57ee71b-bbf2-5406-aef4-3ac15f0554ce	CoreSet measure v3.9.142 (Development)	NON_PRODUCTION	the 'Development' copy of an application table
+medicaid	e9aa0d65-4e3e-5872-be66-c2edd3447f24	CoreSet filters v3.1.1 (dev)	NON_PRODUCTION	the 'dev' copy of an application table
+medicaid	7b094759-dc32-5e07-98a7-40dba23b1605	CoreSet version v3.9.142 (Development)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	b6cbcfc5-f4d3-5cf2-b374-5be14f16d8ba	CoreSEt pillar v2.10.14 (coreset-dev)	BELOW_MIN_ROWS	9 rows, under --min-rows 20
+medicaid	e707d154-79f4-5aea-a692-1a51a540007f	CoreSEt state v2.10.14 (coreset-dev)	NON_PRODUCTION	the 'coreset-dev' copy of an application table
+medicaid	49948457-e2d0-55a4-be39-82f0de8d72e1	CoreSEt measure_value v2.10.14 (coreset-dev)	NON_PRODUCTION	the 'coreset-dev' copy of an application table
+medicaid	98ff950b-2dc6-592e-bbc2-56be79cb2841	CoreSEt measure v2.10.14 (coreset-dev)	NON_PRODUCTION	the 'coreset-dev' copy of an application table
+medicaid	0ca65533-a457-57ec-b080-9ab30597929c	CoreSEt filters v2.10.14 (coreset-dev)	NON_PRODUCTION	the 'coreset-dev' copy of an application table
+medicaid	d605e8ea-553c-50b2-83ac-238f1734c257	CoreSEt version v2.10.14 (coreset-dev)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	253c29a7-f6dd-5d91-8c1f-142e1a436a66	CoreSet pillar v3.9.142 (CMS Development)	BELOW_MIN_ROWS	8 rows, under --min-rows 20
+medicaid	08befceb-ef7c-5329-b140-4f2246f4da75	CoreSet state v3.9.142 (CMS Development)	NON_PRODUCTION	the 'CMS Development' copy of an application table
+medicaid	4804ca61-bb86-564d-83ab-51fcb94f0981	CoreSet measure_value v3.9.142 (CMS Development)	NON_PRODUCTION	the 'CMS Development' copy of an application table
+medicaid	bdab949c-913c-53b1-935a-991453fd4f65	CoreSet measure v3.9.142 (CMS Development)	NON_PRODUCTION	the 'CMS Development' copy of an application table
+medicaid	fe676dcf-c49f-592c-a11c-2c0f3e9ab684	CoreSet filters v3.1.1 (cmsdev)	NON_PRODUCTION	the 'cmsdev' copy of an application table
+medicaid	c4bc3468-b66c-5329-9c18-bc76ddc57859	CoreSet version v3.9.142 (CMS Development)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	6e9ec91c-c298-5a59-bc0a-51f3b20f6c80	CoreSEt pillar v2.10.16 (coreset-dev0)	BELOW_MIN_ROWS	9 rows, under --min-rows 20
+medicaid	51548560-0fd0-501d-8bbc-e5695b2ebcfa	CoreSEt state v2.10.16 (coreset-dev0)	NON_PRODUCTION	the 'coreset-dev0' copy of an application table
+medicaid	a8647354-7dcb-5949-9582-b40e7a985bef	CoreSEt measure_value v2.10.16 (coreset-dev0)	NON_PRODUCTION	the 'coreset-dev0' copy of an application table
+medicaid	cb4bb49c-2cae-510d-8220-caa48fe4f99e	CoreSEt measure v2.10.16 (coreset-dev0)	NON_PRODUCTION	the 'coreset-dev0' copy of an application table
+medicaid	7081da9c-0c0a-5099-a546-a57e2896fd5f	CoreSEt filters v2.10.16 (coreset-dev0)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	792f9cf5-a4c9-5d41-a267-14ff9962456b	CoreSEt version v2.10.16 (coreset-dev0)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	4acd783c-272d-5db4-b86d-361a297722de	CoreSEt pillar v2.10.22 (coreset-impl)	BELOW_MIN_ROWS	9 rows, under --min-rows 20
+medicaid	7ef3fd19-f2a2-5fbe-93c3-c9efd7247872	CoreSEt measure_value v2.10.22 (coreset-impl)	NON_PRODUCTION	the 'coreset-impl' copy of an application table
+medicaid	1109e8a3-8da6-581a-9241-52938b196807	CoreSet measure v3.9.97 (Implementation)	NON_PRODUCTION	the 'Implementation' copy of an application table
+medicaid	de0dc5a3-76a0-5531-a07d-282c9404173b	CoreSEt pillar v2.10.22 (coreset-impl)	BELOW_MIN_ROWS	9 rows, under --min-rows 20
+medicaid	d6a1edcf-eec9-5eef-82e2-a4d68cc940c4	CoreSEt version v2.10.22 (coreset-impl)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	10012a8e-f16e-5acd-bc7e-209cb7aa94e2	CoreSEt filters v2.10.22 (coreset-impl)	NON_PRODUCTION	the 'coreset-impl' copy of an application table
+medicaid	c25ba6cf-541c-5090-9a4f-88f686bab55e	CoreSEt version v2.10.22 (coreset-impl)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	6ecbdafe-abf9-5744-8a5c-b63ee27a5ab2	CoreSEt state v2.10.22 (coreset-impl)	NON_PRODUCTION	the 'coreset-impl' copy of an application table
+medicaid	7973548e-1362-5969-8ee7-8e9ea0cda0fe	CoreSEt filters v2.10.22 (coreset-impl)	NON_PRODUCTION	the 'coreset-impl' copy of an application table
+medicaid	4a9e6829-475e-53e4-9f8e-4070ec39bdf1	CoreSEt version v2.10.22 (coreset-impl)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	abb567c0-42bd-5851-870e-8dad158d97e2	CoreSEt measure_value v2.10.22 (coreset-impl)	NON_PRODUCTION	the 'coreset-impl' copy of an application table
+medicaid	933971be-11d4-50e3-bcb0-38388796ac24	CoreSEt filters v2.10.22 (coreset-impl)	NON_PRODUCTION	the 'coreset-impl' copy of an application table
+medicaid	b4e5caf6-bdb0-5700-9c29-eff99f1298cf	CoreSet pillar v3.9.97 (Implementation)	BELOW_MIN_ROWS	8 rows, under --min-rows 20
+medicaid	be80f45d-6dd9-56b9-b01e-1506bc875327	CoreSet state v3.9.97 (Implementation)	NON_PRODUCTION	the 'Implementation' copy of an application table
+medicaid	05abc6c7-8d36-521a-82a8-3182ea85a1ea	CoreSEt measure_value v2.10.22 (coreset-impl)	NON_PRODUCTION	the 'coreset-impl' copy of an application table
+medicaid	78950031-dea0-53d7-9247-d5affba75d96	CoreSet measure_value v3.9.97 (Implementation)	NON_PRODUCTION	the 'Implementation' copy of an application table
+medicaid	7df7c585-cbc3-5e87-aadc-b690718fbe41	CoreSet filters v2.10.64 (coreset-impl)	NON_PRODUCTION	the 'coreset-impl' copy of an application table
+medicaid	73bc163e-e689-5e09-bd18-95f96234a8c9	CoreSet version v3.9.97 (Implementation)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	c407d189-9d2e-55a7-b0df-526f29fb96ba	CoreSet pillar v3.9.97 (Production)	BELOW_MIN_ROWS	8 rows, under --min-rows 20
+medicaid	34d677c8-e62a-589b-b48e-0b33bc126271	CoreSet version v3.9.97 (Production)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	1bcfbd13-cd0f-5218-9ed8-24df44aabde9	CoreSet pillar v3.1.24 (feature-dev)	BELOW_MIN_ROWS	8 rows, under --min-rows 20
+medicaid	8a2dbcff-101c-5321-b91d-0e7c48008e32	CoreSet measure v3.1.24 (feature-dev)	NON_PRODUCTION	the 'feature-dev' copy of an application table
+medicaid	d65d9a4f-2270-56e9-a08f-6e2f906ee382	CoreSet version v3.1.24 (feature-dev)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	8c750b58-adf8-560d-976e-8b1b3778b83b	CoreSet measure_value v3.1.24 (feature-dev)	NON_PRODUCTION	the 'feature-dev' copy of an application table
+medicaid	f3713443-bbec-59ad-a660-fb6c599f23d3	CoreSet state v3.1.24 (feature-dev)	NON_PRODUCTION	the 'feature-dev' copy of an application table
+medicaid	97bbc293-2708-5317-abed-e8cb3a591367	Scorecard pillar v3.1.16 (feature-dev)	BELOW_MIN_ROWS	6 rows, under --min-rows 20
+medicaid	44dbd0ee-54d0-5dff-b7a8-3dcdaf0f0b90	Scorecard measure_value v3.1.16 (feature-dev)	NON_PRODUCTION	the 'feature-dev' copy of an application table
+medicaid	1d5fe014-6777-5ba1-bc4d-724beda8d465	Scorecard version v3.1.16 (feature-dev)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	68729dc1-7b62-513e-8598-ed5b572dfbfb	Scorecard measure v3.1.16 (feature-dev)	NON_PRODUCTION	the 'feature-dev' copy of an application table
+medicaid	6912bd1d-053c-5277-a20f-c5a0a0be375e	Scorecard state v3.1.16 (feature-dev)	NON_PRODUCTION	the 'feature-dev' copy of an application table
+medicaid	959f9156-2db5-508e-9476-b8ee43c30286	CoreSet state v3.3.4 (etl-test)	NON_PRODUCTION	the 'etl-test' copy of an application table
+medicaid	1f5e943d-095b-567f-9aa0-ddc34210ea32	CoreSet filters v3.3.4 (etl-test)	NON_PRODUCTION	the 'etl-test' copy of an application table
+medicaid	67a8b351-ceda-570d-9138-e8390ddd42da	CoreSet pillar v3.3.4 (etl-test)	BELOW_MIN_ROWS	8 rows, under --min-rows 20
+medicaid	773d8176-6149-5fa0-a950-8a480824e467	CoreSet version v3.3.4 (etl-test)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	c216cbc6-cea3-5111-94c2-c5059c2f94cf	CoreSet measure_value v3.3.4 (etl-test)	NON_PRODUCTION	the 'etl-test' copy of an application table
+medicaid	38bb4862-fce2-55aa-bf95-85c8643ab688	CoreSet measure v3.3.4 (etl-test)	NON_PRODUCTION	the 'etl-test' copy of an application table
+medicaid	2eedd3cc-5c00-5e2c-9a3d-15ca50395c62	CoreSet state v3.3.5 (imp)	NON_PRODUCTION	the 'imp' copy of an application table
+medicaid	2c549f1c-7c84-5390-a1c7-4289ccd26a93	CoreSet filters v3.3.5 (imp)	NON_PRODUCTION	the 'imp' copy of an application table
+medicaid	7e3eda5c-94ed-54c0-9473-fc8f48024706	CoreSet pillar v3.3.5 (imp)	BELOW_MIN_ROWS	8 rows, under --min-rows 20
+medicaid	4f445894-a3bf-59dc-8d82-625db6d88736	CoreSet measure v3.3.5 (imp)	NON_PRODUCTION	the 'imp' copy of an application table
+medicaid	d9053057-1d55-5c91-945b-b4ca01d6bdb9	CoreSet version v3.3.5 (imp)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	94a2f884-5136-5a6a-b5eb-0976e51d907d	CoreSet measure_value v3.3.5 (imp)	NON_PRODUCTION	the 'imp' copy of an application table
+medicaid	062df548-c91d-48c1-a6f9-b3138c6bfc7b	Product Data for Newly Reported Drugs in the Medicaid Drug Rebate Program 11-03-2025-to-11-09-2025	BELOW_MIN_ROWS	15 rows, under --min-rows 20
+medicaid	826aca92-46da-52ae-b8b9-bccd7f45a31f	Scorecard measure_value v3.9.8 (CMS Test)	HTTP_400	{'message': 'No datastore storage found for 3d0fef3bdc86849233d11f4d253c837c:1764102628.', 'status': 400, 'timestamp': '2026-11-28T20:06:37-05:00'}
+medicaid	6a5ca926-1f13-55c0-b970-66caa0f3be35	Scorecard version v3.9.8 (CMS Test)	HTTP_400	{'message': 'No datastore storage found for 7f29af16dd9561ddf89e167ca1a0a545:1764102628.', 'status': 400, 'timestamp': '2026-11-28T20:06:38-05:00'}
+medicaid	d84e14e5-6bbb-5c4c-b55d-ecb830eb1783	Scorecard pillar v3.9.8 (CMS Test)	HTTP_400	{'message': 'No datastore storage found for 952a8bba278f4548a744fc67cfd424ea:1764102628.', 'status': 400, 'timestamp': '2026-11-28T20:06:39-05:00'}
+medicaid	21971aad-6417-50b6-9fb3-e80e58de2a45	Scorecard state v3.9.8 (CMS Test)	HTTP_400	{'message': 'No datastore storage found for 6fe1500bb73c8210a2e6acada311aae1:1764102628.', 'status': 400, 'timestamp': '2026-11-28T20:06:40-05:00'}
+medicaid	4d874db2-76d2-56d8-abca-d4029bc7fda7	Scorecard measure v3.9.8 (CMS Test)	HTTP_400	{'message': 'No datastore storage found for 330695345d082a44b10479e3c9a9dd2a:1764102628.', 'status': 400, 'timestamp': '2026-11-28T20:06:41-05:00'}
+medicaid	29b30323-2716-5330-b1af-0dc8fd69db85	Scorecard state v3.9.9 (CMS Test)	HTTP_400	{'message': 'No datastore storage found for 53ae572b813921b5d78ba2d170855fc8:1764104483.', 'status': 400, 'timestamp': '2026-11-28T20:06:42-05:00'}
+medicaid	e19ca1bc-0e8c-5901-b039-c41748fd44fe	Scorecard measure_value v3.9.9 (CMS Test)	HTTP_400	{'message': 'No datastore storage found for 278b4e899ca85a2f6c5495e38bab390d:1764104483.', 'status': 400, 'timestamp': '2026-11-28T20:06:43-05:00'}
+medicaid	75a6a471-abf9-530c-b195-3e330b1fd3ef	Scorecard version v3.9.9 (CMS Test)	HTTP_400	{'message': 'No datastore storage found for 6e6ccafc3e078c9ab243763eaffd743f:1764104483.', 'status': 400, 'timestamp': '2026-11-28T20:06:44-05:00'}
+medicaid	0ad2eac6-e469-5392-8d08-c5c7c8b9afec	Scorecard pillar v3.9.9 (CMS Test)	HTTP_400	{'message': 'No datastore storage found for b919ca955d5439af12b18586442c654b:1764104483.', 'status': 400, 'timestamp': '2026-11-28T20:06:45-05:00'}
+medicaid	1c14e5e3-b3d9-5cc7-abcb-9004cf2ce33b	Scorecard measure v3.9.9 (CMS Test)	HTTP_400	{'message': 'No datastore storage found for b19302979ac338f8ebc0afe438a98dc3:1764104483.', 'status': 400, 'timestamp': '2026-11-28T20:06:46-05:00'}
+medicaid	f5af2ce4-5a41-5d43-a0aa-11785f928bf3	Scorecard version v3.9.9 (CMS Test)	HTTP_400	{'message': 'No datastore storage found for 6e6ccafc3e078c9ab243763eaffd743f:1764104483.', 'status': 400, 'timestamp': '2026-11-28T20:06:47-05:00'}
+medicaid	bd54f16d-ee3a-5204-a7bd-e868fbe38a57	Scorecard measure_value v3.9.9 (CMS Test)	HTTP_400	{'message': 'No datastore storage found for 278b4e899ca85a2f6c5495e38bab390d:1764104483.', 'status': 400, 'timestamp': '2026-11-28T20:06:48-05:00'}
+medicaid	24c1df63-c908-54e2-9ec5-ec0d78e5912b	Scorecard pillar v3.9.9 (CMS Test)	HTTP_400	{'message': 'No datastore storage found for b919ca955d5439af12b18586442c654b:1764104483.', 'status': 400, 'timestamp': '2026-11-28T20:06:49-05:00'}
+medicaid	2298e031-3644-509c-be92-8ee7401c1b4a	Scorecard state v3.9.9 (CMS Test)	HTTP_400	{'message': 'No datastore storage found for 53ae572b813921b5d78ba2d170855fc8:1764104483.', 'status': 400, 'timestamp': '2026-11-28T20:06:50-05:00'}
+medicaid	524d9d50-13e6-5974-821c-d80a08706e71	Scorecard measure v3.9.9 (CMS Test)	HTTP_400	{'message': 'No datastore storage found for b19302979ac338f8ebc0afe438a98dc3:1764104483.', 'status': 400, 'timestamp': '2026-11-28T20:06:51-05:00'}
+medicaid	09998ea9-e7ae-5f49-8947-b70799847d02	Scorecard measure_value v3.9.166 (CMS Test)	NON_PRODUCTION	the 'CMS Test' copy of an application table
+medicaid	7ca40c25-d5ac-5336-a4ef-4f553797eb8e	Scorecard state v3.9.166 (CMS Test)	NON_PRODUCTION	the 'CMS Test' copy of an application table
+medicaid	e28e9628-8a85-5df6-9ed3-b224e79e484a	Scorecard pillar v3.9.166 (CMS Test)	BELOW_MIN_ROWS	6 rows, under --min-rows 20
+medicaid	d8a9b56a-8ae5-5a85-b06f-439f74a9d7f2	Scorecard version v3.9.166 (CMS Test)	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	dbc1b91e-4b0f-5e3b-b49d-8f668ddcc2fe	Scorecard measure v3.9.166 (CMS Test)	NON_PRODUCTION	the 'CMS Test' copy of an application table
+medicaid	408360ff-07d7-4ffb-ba36-77b6291f2d76	Test UTF-8	BELOW_MIN_ROWS	1 rows, under --min-rows 20
+medicaid	f1fa7f5d-7b06-45d0-bf90-ca6c43ccceb1	Product Data for Newly Reported Drugs in the Medicaid Drug Rebate Program 05-04-2026 to 05-10-2026	BELOW_MIN_ROWS	14 rows, under --min-rows 20
+medicaid	142031c0-4177-542e-b77e-e74a00fd63d1	CoreSet spa v3.9.144 (ETL Test)	NON_PRODUCTION	the 'ETL Test' copy of an application table
+medicaid	e06c5f21-915a-5281-a8c7-f3a2894cf5f3	CoreSet spa v3.9.142 (Development)	NON_PRODUCTION	the 'Development' copy of an application table
+medicaid	170f90a4-602e-54c8-9ac0-b56d91b84b0d	CoreSet spa v3.9.142 (CMS Development)	NON_PRODUCTION	the 'CMS Development' copy of an application table
+hcgov	e4rr-zk4i	Agent Broker Registration Tracker	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	wb6u-x2ny	AB Registration Completion List	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	e8uy-7rnp	AB Suspension and Termination List	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	dwyq-rebe	Rolling Draft ECP List	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	6z38-ihx4	Auto-population File	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	tfpe-r7fa	Issuer Partner Directory - Reference Text	BELOW_MIN_ROWS	11 rows, under --min-rows 20
+hcgov	3thg-9i7f	Response Codes	BELOW_MIN_ROWS	2 rows, under --min-rows 20
+hcgov	h2na-k6uv	County Service Areas	BELOW_MIN_ROWS	5 rows, under --min-rows 20
+hcgov	dmk4-diif	QHP Landscape PY2021 Individual Dental	HTTP_400	{'message': 'No datastore storage found for a41f7e5a415ac88813981726ee181e3e:1754059281.', 'status': 400, 'timestamp': '2026-11-28T20:03:04-05:00'}
+hcgov	jzae-njub	QHP Landscape PY2021 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 9839a6b2a825585e8928e0eef2c77596:1754059164.', 'status': 400, 'timestamp': '2026-11-28T20:03:05-05:00'}
+hcgov	iqae-s8gw	QHP Landscape PY2021 SHOP Medical	HTTP_400	{'message': 'No datastore storage found for aec25a79ea5e9be0a335b4ceec6a4ddb:1754074717.', 'status': 400, 'timestamp': '2026-11-28T20:03:07-05:00'}
+hcgov	vbuh-eeh3	QHP Landscape PY2021 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 69f85037ad3cda4f44e5000546f43174:1754074693.', 'status': 400, 'timestamp': '2026-11-28T20:03:08-05:00'}
+hcgov	8q2a-a5s7	QHP Landscape Instructions PY2021 SHOP Medical	HTTP_400	{'message': 'No datastore storage found for fc9efc4e0f8a80f969a82cf5e43d3e48:1754074727.', 'status': 400, 'timestamp': '2026-11-28T20:03:09-05:00'}
+hcgov	geqt-h5st	QHP Landscape Instructions PY2021 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 43d2f3d649b824bb5d8661c8b8bac30f:1629259659.', 'status': 400, 'timestamp': '2026-11-28T20:03:10-05:00'}
+hcgov	pwv8-ad2e	QHP Landscape Instructions PY2021 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 6ee72775e1a985c7b5685119d1cabb6b:1629259659.', 'status': 400, 'timestamp': '2026-11-28T20:03:11-05:00'}
+hcgov	y23u-8emb	QHP Landscape Instructions PY2021 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 1fd7b1ef38cb7cedfa0fb203998e1911:1629259659.', 'status': 400, 'timestamp': '2026-11-28T20:03:12-05:00'}
+hcgov	g639-28ar	QHP Landscape PY2020 SHOP Medical	HTTP_400	{'message': 'No datastore storage found for 31bd0b6f8d1e4fb530712359d5f83039:1754074706.', 'status': 400, 'timestamp': '2026-11-28T20:03:13-05:00'}
+hcgov	i8bt-8jr2	QHP Landscape PY2020 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 25581ae8e43394b129c565070f8f8936:1754074737.', 'status': 400, 'timestamp': '2026-11-28T20:03:14-05:00'}
+hcgov	kxp2-7zyr	QHP Landscape PY2020 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 8ba87d01bd5bcf02440e93ac38471c35:1754059174.', 'status': 400, 'timestamp': '2026-11-28T20:03:15-05:00'}
+hcgov	x2qq-i82p	QHP Landscape PY2020 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 149980299024f8ac40ba250fce4c8e9d:1754059273.', 'status': 400, 'timestamp': '2026-11-28T20:03:16-05:00'}
+hcgov	ixz7-4nhp	QHP Landscape Instructions PY2020 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for b9323af67c08fa93abf06ec37cdc9e32:1629259659.', 'status': 400, 'timestamp': '2026-11-28T20:03:17-05:00'}
+hcgov	mibd-6jin	QHP Landscape Instructions PY2020 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 9c811af513e4fffccb058385591ec6af:1629259659.', 'status': 400, 'timestamp': '2026-11-28T20:03:18-05:00'}
+hcgov	n7cn-8ryw	QHP Landscape Instructions PY2020 Individual Medical	HTTP_400	{'message': 'No datastore storage found for af92937da9f6e1eaffd274be8d6caf3b:1629259659.', 'status': 400, 'timestamp': '2026-11-28T20:03:19-05:00'}
+hcgov	n2pf-y4nw	QHP Landscape PY2019 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 8a8f7721f03f67abf78e268eb091adbf:1754076193.', 'status': 400, 'timestamp': '2026-11-28T20:03:20-05:00'}
+hcgov	32ei-4grr	QHP Landscape PY2019 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 9a8000b973c9bed812ce0c570056b1b9:1754072217.', 'status': 400, 'timestamp': '2026-11-28T20:03:21-05:00'}
+hcgov	t29b-tixn	QHP Landscape PY2019 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 21df38082964c0ee691713c0b8aab10e:1754064906.', 'status': 400, 'timestamp': '2026-11-28T20:03:22-05:00'}
+hcgov	m2uk-wyvh	QHP Landscape PY2019 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 366b26ccff205d946b681f1c341adaf3:1754074381.', 'status': 400, 'timestamp': '2026-11-28T20:03:24-05:00'}
+hcgov	pgbj-nhkh	QHP Landscape Instructions PY2019 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for fc9efc4e0f8a80f969a82cf5e43d3e48:1754064545.', 'status': 400, 'timestamp': '2026-11-28T20:03:25-05:00'}
+hcgov	aiaw-cnn3	QHP Landscape Instructions PY2019 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 6ee72775e1a985c7b5685119d1cabb6b:1754064575.', 'status': 400, 'timestamp': '2026-11-28T20:03:26-05:00'}
+hcgov	5s8w-8rjc	QHP Landscape Instructions PY2019 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 43d2f3d649b824bb5d8661c8b8bac30f:1754064605.', 'status': 400, 'timestamp': '2026-11-28T20:03:27-05:00'}
+hcgov	8iqs-tvaj	QHP Landscape Instructions PY2019 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 1fd7b1ef38cb7cedfa0fb203998e1911:1754064633.', 'status': 400, 'timestamp': '2026-11-28T20:03:28-05:00'}
+hcgov	tsvh-2fbc	QHP Landscape Instructions PY2018 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for f9c41dca2a74e8ed330fe1ca7a46d537:1754072567.', 'status': 400, 'timestamp': '2026-11-28T20:03:29-05:00'}
+hcgov	r3qr-rwrn	QHP Landscape Instructions PY2018 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for af191122e06f4b145cf5a6b44d81914b:1754072588.', 'status': 400, 'timestamp': '2026-11-28T20:03:30-05:00'}
+hcgov	q5zh-26b2	QHP Landscape PY2018 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for a3910dc20ff3ae05c9f1320d99b5e105:1754072309.', 'status': 400, 'timestamp': '2026-11-28T20:03:31-05:00'}
+hcgov	h2n2-f3vs	QHP Landscape PY2018 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 3a97a0eca507e336dd2c4da70a32f08c:1754079166.', 'status': 400, 'timestamp': '2026-11-28T20:03:32-05:00'}
+hcgov	wx9m-cnxp	QHP Landscape Instructions PY2018 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 89b10eb283f37cf5452d030176294062:1754074421.', 'status': 400, 'timestamp': '2026-11-28T20:03:33-05:00'}
+hcgov	qujg-gtme	QHP Landscape Instructions PY2018 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 1e83dc9fe3638926c82c8990f10453fb:1754074629.', 'status': 400, 'timestamp': '2026-11-28T20:03:34-05:00'}
+hcgov	g27k-9fm5	QHP Landscape PY2018 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 1f586628ccee598e6db22a164c0b59aa:1754072265.', 'status': 400, 'timestamp': '2026-11-28T20:03:35-05:00'}
+hcgov	uq9k-q56k	QHP Landscape PY2018 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 8a1213347ec6337280069c212a32828c:1754079208.', 'status': 400, 'timestamp': '2026-11-28T20:03:36-05:00'}
+hcgov	5gqy-8jnf	QHP Landscape Instructions PY2017 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for cb8b5eac51d73efa8f4716d5758b63cd:1754076074.', 'status': 400, 'timestamp': '2026-11-28T20:03:37-05:00'}
+hcgov	7t6s-5f2x	QHP Landscape Instructions PY2017 Individual Dental	HTTP_400	{'message': 'No datastore storage found for f47fcdf9d539a24dd33bc9ced8c36f5f:1754075362.', 'status': 400, 'timestamp': '2026-11-28T20:03:38-05:00'}
+hcgov	kezr-bg23	QHP Landscape Instructions PY2017 Individual Medical	HTTP_400	{'message': 'No datastore storage found for cabf03defb0134bbe5d67db2bbccddc4:1754075323.', 'status': 400, 'timestamp': '2026-11-28T20:03:39-05:00'}
+hcgov	pekv-h4eb	QHP Landscape Instructions PY2017 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 49746a71611666119f9b2f78af9dd808:1754076093.', 'status': 400, 'timestamp': '2026-11-28T20:03:40-05:00'}
+hcgov	auys-8mdg	QHP Landscape PY2017 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for a1137b065f12d007c8953df633de4b65:1754076113.', 'status': 400, 'timestamp': '2026-11-28T20:03:41-05:00'}
+hcgov	f6am-7dvb	QHP Landscape PY2017 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 7530bc79d6e3fe8f9965a71d57788c84:1754075303.', 'status': 400, 'timestamp': '2026-11-28T20:03:42-05:00'}
+hcgov	nem2-ryhk	QHP Landscape PY2017 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 358d321751d6ef0684241d351e717b72:1754075181.', 'status': 400, 'timestamp': '2026-11-28T20:03:44-05:00'}
+hcgov	t99m-dgwg	QHP Landscape PY2017 Individual Medical	HTTP_400	{'message': 'No datastore storage found for f1a4731173ea85e149916543ef3cf5d2:1754075427.', 'status': 400, 'timestamp': '2026-11-28T20:03:45-05:00'}
+hcgov	kcq3-w8xz	QHP Landscape Instructions PY2016 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 701d0d74dac99c281bfbc1307af61cb7:1754075408.', 'status': 400, 'timestamp': '2026-11-28T20:03:46-05:00'}
+hcgov	8dmy-3x2v	QHP Landscape Instructions PY2016 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 9130730f966a72f34454c468144d175d:1754075058.', 'status': 400, 'timestamp': '2026-11-28T20:03:47-05:00'}
+hcgov	6vhe-5q6n	QHP Landscape Instructions PY2016 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 0b230849bcc433d73f3862efed9ca950:1754075281.', 'status': 400, 'timestamp': '2026-11-28T20:03:48-05:00'}
+hcgov	93dn-k94a	QHP Landscape Instructions PY2016 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 1aa7094a6084794157f856b6d2ce1c1e:1754075030.', 'status': 400, 'timestamp': '2026-11-28T20:03:49-05:00'}
+hcgov	vcra-66c2	QHP Landscape PY2016 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 5ab374c71fde9f1f0abe4ff23fd29ae5:1754075383.', 'status': 400, 'timestamp': '2026-11-28T20:03:50-05:00'}
+hcgov	k2hw-8vcp	QHP Landscape PY2016 Individual Medical	HTTP_400	{'message': 'No datastore storage found for f41dbd4f742116548e35ebdefd586334:1754075006.', 'status': 400, 'timestamp': '2026-11-28T20:03:51-05:00'}
+hcgov	kir8-ychy	QHP Landscape PY2016 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 1e9986e099b7e896efe14f6eae88eeec:1754075234.', 'status': 400, 'timestamp': '2026-11-28T20:03:52-05:00'}
+hcgov	vsn4-8n7e	QHP Landscape PY2016 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 0d9f9ec436da6078b7f4616aa817269c:1754074985.', 'status': 400, 'timestamp': '2026-11-28T20:03:53-05:00'}
+hcgov	f8dj-re97	QHP Landscape PY2016 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for a33773106f444a8823f25f0b2e53c450:1754075199.', 'status': 400, 'timestamp': '2026-11-28T20:03:54-05:00'}
+hcgov	qgfv-ku86	QHP Landscape Instructions PY2016 HI Individual Medical	HTTP_400	{'message': 'No datastore storage found for d69c7ca31e65a067d99f1ddcb78687e6:1754077857.', 'status': 400, 'timestamp': '2026-11-28T20:03:55-05:00'}
+hcgov	t5rn-h86n	QHP Landscape Instructions PY2016 HI Individual Dental	HTTP_400	{'message': 'No datastore storage found for 22cbf27d4cd7170e0f35f64e1dfe6ebc:1754077808.', 'status': 400, 'timestamp': '2026-11-28T20:03:56-05:00'}
+hcgov	pwzx-pjmx	QHP Landscape PY2016 OR Individual Medical	HTTP_400	{'message': 'No datastore storage found for c744ed186e07c215aa695514e627a587:1754077310.', 'status': 400, 'timestamp': '2026-11-28T20:03:57-05:00'}
+hcgov	m9db-u5fp	QHP Landscape Instructions PY2016 OR Individual Dental	HTTP_400	{'message': 'No datastore storage found for fad80a74daf0b05002c978e07913d160:1754077342.', 'status': 400, 'timestamp': '2026-11-28T20:03:58-05:00'}
+hcgov	n5rn-769d	QHP Landscape Instructions PY2016 NV Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 03f9eb0b19362b76fb49a52765b77686:1754078089.', 'status': 400, 'timestamp': '2026-11-28T20:03:59-05:00'}
+hcgov	mrnm-biu5	QHP Landscape Instructions PY2016 NV Individual Medical	HTTP_400	{'message': 'No datastore storage found for 3fcfe4135f8a2b9aadb64e9f4d4d6816:1754077360.', 'status': 400, 'timestamp': '2026-11-28T20:04:00-05:00'}
+hcgov	2qsb-qitj	QHP Landscape Instructions PY2016 NV Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 9e1d94c9c46302f56327b5a750255011:1754077419.', 'status': 400, 'timestamp': '2026-11-28T20:04:01-05:00'}
+hcgov	hxw8-c85n	QHP Landscape Instructions PY2016 NV Individual Dental	HTTP_400	{'message': 'No datastore storage found for d045b4dea1318b0fbebe60e26ae0a4c9:1754078060.', 'status': 400, 'timestamp': '2026-11-28T20:04:02-05:00'}
+hcgov	xjz7-rxir	QHP Landscape Instructions PY2016 NM Individual Medical	HTTP_400	{'message': 'No datastore storage found for 53e30056a9754d150cee8875582bba85:1754078006.', 'status': 400, 'timestamp': '2026-11-28T20:04:03-05:00'}
+hcgov	t2q5-smmd	QHP Landscape Instructions PY2016 NM Individual Dental	HTTP_400	{'message': 'No datastore storage found for 8567a26cd230fee0d7c407eafccfe272:1754077988.', 'status': 400, 'timestamp': '2026-11-28T20:04:04-05:00'}
+hcgov	dep5-tze9	QHP Landscape PY2016 HI Individual Medical	HTTP_400	{'message': 'No datastore storage found for abc7fdb8ca9daa0a0e7eb58fe1bd06a1:1754077915.', 'status': 400, 'timestamp': '2026-11-28T20:04:05-05:00'}
+hcgov	dsiy-9knw	QHP Landscape PY2016 HI Individual Dental	HTTP_400	{'message': 'No datastore storage found for 09afd8c833c7ad0ab771076d9fdae090:1754077821.', 'status': 400, 'timestamp': '2026-11-28T20:04:06-05:00'}
+hcgov	uact-q2pb	QHP Landscape PY2016 OR Individual Medical	HTTP_400	{'message': 'No datastore storage found for 478a49751d82e26e9d8945fc6a4f3ea2:1754075254.', 'status': 400, 'timestamp': '2026-11-28T20:04:08-05:00'}
+hcgov	q9sg-4maa	QHP Landscape PY2016 OR Individual Dental	HTTP_400	{'message': 'No datastore storage found for 9dd70049f27f0f1a8ec3a391ca8ddae4:1754078499.', 'status': 400, 'timestamp': '2026-11-28T20:04:09-05:00'}
+hcgov	pmci-fk93	QHP Landscape PY2016 NV Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 54e347edb7ffb9f2126028fd55129594:1754078475.', 'status': 400, 'timestamp': '2026-11-28T20:04:10-05:00'}
+hcgov	fhsg-psgt	QHP Landscape PY2016 NV Individual Medical	HTTP_400	{'message': 'No datastore storage found for 3cbf26316ab094e6313079bcf29a58c4:1754077958.', 'status': 400, 'timestamp': '2026-11-28T20:04:11-05:00'}
+hcgov	nuhs-jx5b	QHP Landscape PY2016 NV Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 99b916ba3a7fbd3a36848d9ff936a133:1754078109.', 'status': 400, 'timestamp': '2026-11-28T20:04:12-05:00'}
+hcgov	8cf7-qrv6	QHP Landscape PY2016 NV Individual Dental	HTTP_400	{'message': 'No datastore storage found for 6efe0e4b5ac11440639df4b938bad832:1754077943.', 'status': 400, 'timestamp': '2026-11-28T20:04:13-05:00'}
+hcgov	eyjq-bpgy	QHP Landscape PY2016 NM Individual Medical	HTTP_400	{'message': 'No datastore storage found for a841d7997620b30f9e458e57eb2d8041:1754077928.', 'status': 400, 'timestamp': '2026-11-28T20:04:14-05:00'}
+hcgov	tx4m-ewwu	QHP Landscape PY2016 NM Individual Dental	HTTP_400	{'message': 'No datastore storage found for 99e93029df6dca5a5c7bcfced8256ca0:1754077835.', 'status': 400, 'timestamp': '2026-11-28T20:04:15-05:00'}
+hcgov	drds-fxfy	QHP Landscape Instructions PY2015 OR Individual Medical	HTTP_400	{'message': 'No datastore storage found for df5fdb6ae5d8c61541328241abb3746d:1754077683.', 'status': 400, 'timestamp': '2026-11-28T20:04:16-05:00'}
+hcgov	8dcm-4bzw	QHP Landscape Instructions PY2015 OR Individual Dental	HTTP_400	{'message': 'No datastore storage found for 70a6979ac4c348bb710875cc952324db:1754077782.', 'status': 400, 'timestamp': '2026-11-28T20:04:17-05:00'}
+hcgov	y75b-i9bb	QHP Landscape Instructions PY2015 NV Medical SHOP	HTTP_400	{'message': 'No datastore storage found for e97bc667fb675cf7894d2d810c12e8e9:1754072876.', 'status': 400, 'timestamp': '2026-11-28T20:04:18-05:00'}
+hcgov	7n3t-f984	QHP Landscape Instructions PY2015 NV Individual Medical	HTTP_400	{'message': 'No datastore storage found for 525b0f9a06445326378fa2a1d7e34633:1754077643.', 'status': 400, 'timestamp': '2026-11-28T20:04:19-05:00'}
+hcgov	5mza-bezz	QHP Landscape Instructions PY2015 NV Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 8c2a248526ed33d5d64409454f5f6d36:1754077619.', 'status': 400, 'timestamp': '2026-11-28T20:04:20-05:00'}
+hcgov	brk5-3rpz	QHP Landscape Instructions PY2015 NV Individual Dental	HTTP_400	{'message': 'No datastore storage found for 3b986c0eaccb2e52e93d8cecd796c7ce:1754077600.', 'status': 400, 'timestamp': '2026-11-28T20:04:21-05:00'}
+hcgov	3r89-dc9s	QHP Landscape Instructions PY2015 NM Individual Medical	HTTP_400	{'message': 'No datastore storage found for c370f5cf5b7af57374e211047f36f790:1754077505.', 'status': 400, 'timestamp': '2026-11-28T20:04:23-05:00'}
+hcgov	57n9-x7ym	QHP Landscape Instructions PY2015 NM Individual Dental	HTTP_400	{'message': 'No datastore storage found for e79e409d50d4128976542d738fcc3076:1754077474.', 'status': 400, 'timestamp': '2026-11-28T20:04:24-05:00'}
+hcgov	v36e-g3wx	QHP Landscape Instructions PY2015 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 646ee2efc495ed4389ca643dca1135bb:1754072900.', 'status': 400, 'timestamp': '2026-11-28T20:04:25-05:00'}
+hcgov	iii8-r222	QHP Landscape Instructions PY2015 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 8158b8e2ebfd21f67b5c2be5dbce95fc:1754074950.', 'status': 400, 'timestamp': '2026-11-28T20:04:26-05:00'}
+hcgov	3ped-rtwb	QHP Landscape Instructions PY2015 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 100225098d2b6c8d9b1a874d9a528811:1754072832.', 'status': 400, 'timestamp': '2026-11-28T20:04:27-05:00'}
+hcgov	szvd-caa9	QHP Landscape Instructions PY2015 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 758a61980ea5b5e6ead2742bac653605:1754064695.', 'status': 400, 'timestamp': '2026-11-28T20:04:28-05:00'}
+hcgov	5te9-xxtp	QHP Landscape PY2015 OR Individual Medical	HTTP_400	{'message': 'No datastore storage found for 9661d04e61ebcc707d4a0e638176b5bd:1754077761.', 'status': 400, 'timestamp': '2026-11-28T20:04:29-05:00'}
+hcgov	uwvd-ermr	QHP Landscape PY2015 OR Individual Dental	HTTP_400	{'message': 'No datastore storage found for 188173cf09a27d94b5e4b0c66a660ce2:1754077746.', 'status': 400, 'timestamp': '2026-11-28T20:04:30-05:00'}
+hcgov	axtm-2c9r	QHP Landscape PY2015 NV Medical SHOP	HTTP_400	{'message': 'No datastore storage found for c18b7f0ae8584c9a55454da8c538850b:1754072751.', 'status': 400, 'timestamp': '2026-11-28T20:04:31-05:00'}
+hcgov	itre-68bw	QHP Landscape PY2015 NV Individual Medical	HTTP_400	{'message': 'No datastore storage found for c9efb72abf5a10fa048d3362d5737834:1754077581.', 'status': 400, 'timestamp': '2026-11-28T20:04:32-05:00'}
+hcgov	3r5z-rcc4	QHP Landscape PY2015 NV Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 14cf8f7796e21995751028982e134a5f:1754072703.', 'status': 400, 'timestamp': '2026-11-28T20:04:33-05:00'}
+hcgov	kty9-8vvq	QHP Landscape PY2015 NV Individual Dental	HTTP_400	{'message': 'No datastore storage found for 73bbcc31300bf309ab85d6adea86a4e2:1754077660.', 'status': 400, 'timestamp': '2026-11-28T20:04:34-05:00'}
+hcgov	srdt-wkat	QHP Landscape PY2015 NM Individual Medical	HTTP_400	{'message': 'No datastore storage found for 5079d1f210fd87a32cf3495144620f48:1754077561.', 'status': 400, 'timestamp': '2026-11-28T20:04:35-05:00'}
+hcgov	s8rp-rr6e	QHP Landscape PY2015 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 7772a8da7ef8fe40764135ac0671b29d:1754074967.', 'status': 400, 'timestamp': '2026-11-28T20:04:36-05:00'}
+hcgov	gvyn-pfdi	QHP Landscape PY2015 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for aba94f37ba5b77e42cf46c5f91afb7b8:1754072803.', 'status': 400, 'timestamp': '2026-11-28T20:04:37-05:00'}
+hcgov	rhcu-34h4	QHP Landscape PY2015 NM Individual Dental	HTTP_400	{'message': 'No datastore storage found for d1f4a109f2623fa33291407d4f22c6de:1754077527.', 'status': 400, 'timestamp': '2026-11-28T20:04:38-05:00'}
+hcgov	e4qu-n34i	QHP Landscape PY2015 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for f2c0dc4391142ccfab521991b8aa921c:1754072779.', 'status': 400, 'timestamp': '2026-11-28T20:04:39-05:00'}
+hcgov	p464-jeaq	QHP Landscape PY2015 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 68366aaa56f6477c63cb76ec5a8889fa:1754074920.', 'status': 400, 'timestamp': '2026-11-28T20:04:40-05:00'}
+hcgov	ga2z-ezhp	QHP Landscape PY2014 Individual Medical	HTTP_400	{'message': 'No datastore storage found for a1013b64158f358c38370fd4b98555b8:1754074873.', 'status': 400, 'timestamp': '2026-11-28T20:04:41-05:00'}
+hcgov	c9pf-ens2	QHP Landscape PY2014 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 950b9b18ed5a46e11333d36414bb7f77:1754074886.', 'status': 400, 'timestamp': '2026-11-28T20:04:42-05:00'}
+hcgov	p2s5-qnvx	QHP Landscape PY2014 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 5fff0f8b6ac5c3e641209b3d0c13b857:1754072447.', 'status': 400, 'timestamp': '2026-11-28T20:04:44-05:00'}
+hcgov	6z4k-y7ir	QHP Landscape PY2014 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 80ddcad4ca0d9478743ba079f1c8221a:1754072544.', 'status': 400, 'timestamp': '2026-11-28T20:04:45-05:00'}
+hcgov	v3zc-mkgu	QHP Landscape PY2014 ID Individual Dental	HTTP_400	{'message': 'No datastore storage found for 3e2fcf3f835acd1fa7bd3b1135f215d9:1754077295.', 'status': 400, 'timestamp': '2026-11-28T20:04:46-05:00'}
+hcgov	mudy-c8dk	QHP Landscape PY2014 ID Individual Medical	HTTP_400	{'message': 'No datastore storage found for 1cdd19d1468807030fdebf36488d1cb9:1754077241.', 'status': 400, 'timestamp': '2026-11-28T20:04:47-05:00'}
+hcgov	752w-f3nq	QHP Landscape PY2014 ID Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 6624955857a35f3444f969669ca7a3a4:1754077264.', 'status': 400, 'timestamp': '2026-11-28T20:04:48-05:00'}
+hcgov	y82d-2a52	QHP Landscape PY2014 ID Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 5546a8f7a20b191a504206bb42e6653b:1754077277.', 'status': 400, 'timestamp': '2026-11-28T20:04:49-05:00'}
+hcgov	yupm-u9bv	QHP Landscape PY2014 NM Individual Dental	HTTP_400	{'message': 'No datastore storage found for 2f19dc7cd58f970a1c7bb5b307ef7fec:1754074760.', 'status': 400, 'timestamp': '2026-11-28T20:04:50-05:00'}
+hcgov	q3bc-76k2	QHP Landscape PY2014 NM Individual Medical	HTTP_400	{'message': 'No datastore storage found for 276cb6f9956d5594b32d4f2098e50718:1754077219.', 'status': 400, 'timestamp': '2026-11-28T20:04:51-05:00'}
+hcgov	e5af98d2-deda-48c2-a6e3-4be667f938d3	Transparency in Coverage PUF - PY2022	HTTP_400	{'message': 'No datastore storage found for 0d676ce362fdf26151e0e63d00ce4138:1648648011.', 'status': 400, 'timestamp': '2026-11-28T20:04:58-05:00'}
+hcgov	6044cb77-5350-4ffc-908e-5c9283da5056	Machine Readable PUF - PY2022	HTTP_400	{'message': 'No datastore storage found for 78ebbaae6103e0630589d2227ecc29ec:1640204580.', 'status': 400, 'timestamp': '2026-11-28T20:05:00-05:00'}
+hcgov	fb97ce4a-5e5b-4e18-bab8-27299e56d5cf	QHP Landscape PY2022 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 5ed4a8d1e550b871caa6ab81086a40c8:1660744082.', 'status': 400, 'timestamp': '2026-11-28T20:05:01-05:00'}
+hcgov	8ada60fc-9bf0-4034-912e-de57e0624ecb	QHP Landscape PY2022 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 6c8d33950066089cca1f99c91756759d:1660744053.', 'status': 400, 'timestamp': '2026-11-28T20:05:02-05:00'}
+hcgov	0ad77e97-5a72-46a0-ba74-37a159d100f7	QHP Landscape PY2022 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 8882adb71a67798acd14286f8ed847dd:1660744168.', 'status': 400, 'timestamp': '2026-11-28T20:05:03-05:00'}
+hcgov	b2b221ae-4285-4e05-b70b-13e09e7d65cf	QHP Landscape PY2022 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 661a1c337d87bc98244cc26b8c21adf5:1660744194.', 'status': 400, 'timestamp': '2026-11-28T20:05:04-05:00'}
+hcgov	7322f647-1be7-4e61-a91f-f5bced1d7795	QHP Landscape Instructions PY2022 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 6dd4c235c41e85ff5b2adab5452bc159:1660743997.', 'status': 400, 'timestamp': '2026-11-28T20:05:05-05:00'}
+hcgov	385f17c1-f03d-4927-947d-854cfcd07c00	QHP Landscape Instructions PY2022 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 0685c80c85d288454a732113d7f29cfd:1660744024.', 'status': 400, 'timestamp': '2026-11-28T20:05:06-05:00'}
+hcgov	5fce65a2-11d2-493d-9c68-f576d09d0ce1	QHP Landscape Instructions PY2022 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 63ac8e6dd3d212e50adccc486a83861d:1660744108.', 'status': 400, 'timestamp': '2026-11-28T20:05:07-05:00'}
+hcgov	66b55b41-152e-44c2-9727-158401c2e526	QHP Landscape Instructions PY2022 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for b3c4cfb868ef6a4b9a6cb472472c4fe7:1660744140.', 'status': 400, 'timestamp': '2026-11-28T20:05:08-05:00'}
+hcgov	731b5a4b-02ce-4e87-91fc-18854d3f3301	QHP Landscape Instructions PY2023 Individual Medical	HTTP_400	{'message': 'No datastore storage found for b89650fff0c4571bf5fbb309e3a773aa:1693232095.', 'status': 400, 'timestamp': '2026-11-28T20:05:11-05:00'}
+hcgov	cfbbddd9-b405-4c4a-b679-fd2986945b88	QHP Landscape PY2023 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 15f5f1354a4787c863abe7a6b380ec1a:1693232151.', 'status': 400, 'timestamp': '2026-11-28T20:05:13-05:00'}
+hcgov	aa2cf0c7-ff39-484a-9472-764e243ffea9	QHP Landscape PY2023 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 8700e9de7087b0df479d677cb3801f3e:1692193392.', 'status': 400, 'timestamp': '2026-11-28T20:05:14-05:00'}
+hcgov	a1e624b6-764b-449f-ae88-05aacd5162cd	QHP Landscape Instructions PY2023 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for cd3e6430b58a30247941e69085623ca1:1692193419.', 'status': 400, 'timestamp': '2026-11-28T20:05:15-05:00'}
+hcgov	e023a113-2c4a-4e4f-b177-0544e2dccccd	QHP Landscape PY2023 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 86975f9057e86bbdd5b760a9683d757e:1692193444.', 'status': 400, 'timestamp': '2026-11-28T20:05:16-05:00'}
+hcgov	492db9fe-b288-4c5b-a75b-72c642fbc4bf	QHP Landscape Instructions PY2023 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 1c6ce05b009628036cdd6d0242c18091:1692193468.', 'status': 400, 'timestamp': '2026-11-28T20:05:17-05:00'}
+hcgov	5eb5f179-5e8c-433e-85a3-2a38d2c75ba2	QHP Landscape PY2023 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 00bedf79ef5f3296f4618b333eb8fde1:1692193520.', 'status': 400, 'timestamp': '2026-11-28T20:05:18-05:00'}
+hcgov	253ecd82-4a43-4150-bd1e-3de6de1e2953	QHP Landscape Instructions PY2023 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 01fffd1492045a87726d88c4792f206d:1692193491.', 'status': 400, 'timestamp': '2026-11-28T20:05:19-05:00'}
+hcgov	a96baa25-9d80-49b3-9339-97e6726e9d81	Machine Readable PUF - PY2023	HTTP_400	{'message': 'No datastore storage found for b14ddeb2399260550542c604fe067d90:1679490779.', 'status': 400, 'timestamp': '2026-11-28T20:05:27-05:00'}
+hcgov	d722880d-4526-4f54-a87d-e25bdf7891d2	Transparency in Coverage PUF - PY2023	HTTP_400	{'message': 'No datastore storage found for c8b468e965f7da0777ad13d4e8947f4a:1777385393.', 'status': 400, 'timestamp': '2026-11-28T20:05:28-05:00'}
+hcgov	4605f9bd-2d2c-46d5-9568-973545baf6e1	Quality PUF - PY2023	HTTP_400	{'message': 'No datastore storage found for 4bed5c80624099b193ec2ff95dcdb6ea:1775850681.', 'status': 400, 'timestamp': '2026-11-28T20:05:29-05:00'}
+hcgov	3ddf85bc-f71b-4417-b271-410cbf9e0905	Find Local Help	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	2cfb30f4-7c65-42bd-bc4c-a3fbcf1cb2cd	QHP Landscape PY2024 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 88cda40c318edc882c5b3e24ff12a43c:1723646530.', 'status': 400, 'timestamp': '2026-11-28T20:05:32-05:00'}
+hcgov	4d8a3f9d-ce6b-4e1c-a1a3-3903393d44ed	QHP Landscape Instructions PY2024 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 042a4af1d575a92852936eeb0dd95137:1723646560.', 'status': 400, 'timestamp': '2026-11-28T20:05:33-05:00'}
+hcgov	e68d9ef0-549c-4fec-a91b-781eb865c60e	QHP Landscape PY2024 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for c4d9314aef3a09d41124af0f7cd9db8f:1723646758.', 'status': 400, 'timestamp': '2026-11-28T20:05:34-05:00'}
+hcgov	77bae5d1-43da-4348-9679-82b7d1ce3eb8	QHP Landscape Instructions PY2024 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for c3e4453e324d51ae24ac408dbfea6179:1723646655.', 'status': 400, 'timestamp': '2026-11-28T20:05:35-05:00'}
+hcgov	d3ea6f2d-a517-4f9b-a2fb-1ffcaebc3107	QHP Landscape PY2024 Individual Dental	HTTP_400	{'message': 'No datastore storage found for c9aaa662b8f7c63c001e2e5e32f1f59e:1723646628.', 'status': 400, 'timestamp': '2026-11-28T20:05:36-05:00'}
+hcgov	6b755d82-519a-4b5c-b04d-04013c1a2d9c	QHP Landscape Instructions PY2024 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 9802bf3aff0f7fe40d05d2b19bd7087b:1723646716.', 'status': 400, 'timestamp': '2026-11-28T20:05:37-05:00'}
+hcgov	0e706798-a495-4121-b1b6-feb319e39726	QHP Landscape PY2024 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for b586ad40c0cf5e6404e7bed652813b5f:1723646593.', 'status': 400, 'timestamp': '2026-11-28T20:05:38-05:00'}
+hcgov	bcaea23a-7ece-4c8c-8e53-c1f10231eb95	QHP Landscape Instructions PY2024 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for a1adf649c033f7251b6f16cf19891d95:1723646688.', 'status': 400, 'timestamp': '2026-11-28T20:05:39-05:00'}
+hcgov	79409395-1868-4895-8601-e39a6a9266fe	Machine Readable PUF - PY2024	HTTP_400	{'message': 'No datastore storage found for 7afcbf6f801c9fa34d0cf60f4b98f23d:1779823611.', 'status': 400, 'timestamp': '2026-11-28T20:05:47-05:00'}
+hcgov	5c232812-fc30-4dd7-8af7-015ce0073eb8	Transparency in Coverage PUF - PY2024	HTTP_400	{'message': 'No datastore storage found for 764fa268b16ec5d2775366a925a3a1d5:1761689491.', 'status': 400, 'timestamp': '2026-11-28T20:05:48-05:00'}
+hcgov	da3fb89d-6de1-4ece-9ff1-8ff119e22cc4	Quality PUF - PY2024	HTTP_400	{'message': 'No datastore storage found for 7b7bb49138a8e2de8179931d49286590:1775850686.', 'status': 400, 'timestamp': '2026-11-28T20:05:49-05:00'}
+hcgov	735facd9-1df8-400e-b650-da881c728a2b	QHP Landscape PY2025 Individual Medical	HTTP_400	{'message': 'No datastore storage found for d897464682157e37a53c6e22e48759d3:1755005656.', 'status': 400, 'timestamp': '2026-11-28T20:05:50-05:00'}
+hcgov	d7865dc4-7c70-4bee-9e88-eaf6d4c7da28	QHP Landscape Instructions PY2025 Individual Medical	HTTP_400	{'message': 'No datastore storage found for b4b08fb2b8b06c8e687a5acbaca43d66:1755005961.', 'status': 400, 'timestamp': '2026-11-28T20:05:51-05:00'}
+hcgov	2ffb5a20-8b08-48cb-b0ba-115de4381ca1	QHP Landscape PY2025 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for e038bf087a674b952e7546c5a9a191e5:1755005798.', 'status': 400, 'timestamp': '2026-11-28T20:05:52-05:00'}
+hcgov	2df89ece-d8f2-489f-9baf-b039cd676ce3	QHP Landscape Instructions PY2025 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 11fbf0956fc096baca8f1a2f8f4cf1c3:1755005876.', 'status': 400, 'timestamp': '2026-11-28T20:05:53-05:00'}
+hcgov	fade0e37-50d8-418b-92a0-46828980a384	QHP Landscape PY2025 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 468db6aac5c258c4e36dd3fdc06ce866:1755005711.', 'status': 400, 'timestamp': '2026-11-28T20:05:55-05:00'}
+hcgov	c0b5f0c0-87d8-4a3f-b637-b114e482d329	QHP Landscape Instructions PY2025 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 7e091089f8b679aa041bfd1b1d01832b:1755005842.', 'status': 400, 'timestamp': '2026-11-28T20:05:56-05:00'}
+hcgov	ebbf57d1-2e47-4289-9799-d251e79b2ff6	QHP Landscape PY2025 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 7324d9c961c586217fbdd0c25188d1f7:1755005916.', 'status': 400, 'timestamp': '2026-11-28T20:05:57-05:00'}
+hcgov	c4b9735c-68d0-4f8e-9563-cba97783618e	QHP Landscape Instructions PY2025 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for a94d8035a6657b9bbfd28f4168946d94:1755005994.', 'status': 400, 'timestamp': '2026-11-28T20:05:58-05:00'}
+hcgov	e839d4df-6c9c-435d-a48d-fd790b2897a6	Machine Readable PUF - PY2025	HTTP_400	{'message': 'No datastore storage found for 10468856393e9cbf7a6f21016844f368:1761689321.', 'status': 400, 'timestamp': '2026-11-28T20:06:05-05:00'}
+hcgov	230fcdc8-3a0b-48d5-98d9-36744a87906e	Transparency in Coverage PUF - PY2025	HTTP_400	{'message': 'No datastore storage found for e7aec51ffefdc29e1008424b2118ee9d:1761689274.', 'status': 400, 'timestamp': '2026-11-28T20:06:07-05:00'}
+hcgov	147e50d3-7710-4706-a7c8-796413ef459d	Quality PUF - PY2025	HTTP_400	{'message': 'No datastore storage found for f47e06ab21f788ad92cf31752b13e08b:1775850687.', 'status': 400, 'timestamp': '2026-11-28T20:06:08-05:00'}
+hcgov	e2181b47-0db2-4006-8389-3e5bf09a3765	QHP Landscape Instructions PY2014 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 0e73f883139f3cf07fad96f9d918a41e:1754062062.', 'status': 400, 'timestamp': '2026-11-28T20:06:09-05:00'}
+hcgov	bb74019a-af2a-4eba-a88e-190c9241080b	QHP Landscape Instructions PY2014 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 4ca3c46a5ee4e24c42f0346e44499885:1754078673.', 'status': 400, 'timestamp': '2026-11-28T20:06:10-05:00'}
+hcgov	ed2e896a-d54c-48a3-b617-e26931b7a6eb	QHP Landscape Instructions PY2014 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 3645101071997b1e9ef5574920165f4b:1754078814.', 'status': 400, 'timestamp': '2026-11-28T20:06:11-05:00'}
+hcgov	116335a2-6251-4576-96d0-c5919817381f	QHP Landscape Instructions PY2014 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 979558bf11ab0408e53beeb69925100b:1754078916.', 'status': 400, 'timestamp': '2026-11-28T20:06:12-05:00'}
+hcgov	6fe7fb77-7291-4104-952f-7c7e2c5d0c45	QHP Landscape PY2026 Individual Medical	HTTP_400	{'message': 'No datastore storage found for b7f5ca88743ec46fcd2799263510d2d7:1787751586.', 'status': 400, 'timestamp': '2026-11-28T20:06:14-05:00'}
+hcgov	dfc1a61d-6e77-4c62-bee1-44422a42cf06	Transparency in Coverage PUF - PY2026	HTTP_400	{'message': 'No datastore storage found for 7b9ab0cffb3d96fb3152e7bf98eb949b:1761686227.', 'status': 400, 'timestamp': '2026-11-28T20:06:16-05:00'}
+hcgov	57b37731-ceda-48d0-a467-0c8f044e8f18	Benefits and Cost Sharing PUF - PY2026	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	6df89be6-915d-4c0d-b53e-e1bf9cb4eab6	Business Rules PUF - PY2026	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	596f82b3-d48c-436f-9c84-6b195b05441c	Network PUF - PY2026	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	ca253298-c4ef-4a77-9c44-0de0bbe91941	Plan Attributes PUF - PY2026	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	477ffb11-db39-44ae-9f96-40d9db2ba79f	Rate PUF – PY2026	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	55c47876-cfdd-438c-964e-7f88093b7ef2	Service Area PUF – PY2026	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	42a3801a-841f-43d9-b878-95b7a19a08b5	Machine Readable PUF - PY2026	HTTP_400	{'message': 'No datastore storage found for 8339af6d10ffa5eca8d2b932d9e882cd:1779821261.', 'status': 400, 'timestamp': '2026-11-28T20:06:23-05:00'}
+hcgov	bbc0ecb6-03bb-4f3d-8721-dd5d2c4eefd8	QHP Landscape Instructions PY2026 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 1485b6a6b0906ad1a606518d6877001e:1787751703.', 'status': 400, 'timestamp': '2026-11-28T20:06:25-05:00'}
+hcgov	d1241e9c-2a73-435c-afb0-f231645b63c8	QHP Landscape PY2026 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 8d371005179ada3877aa9a9b3b45deb9:1786371009.', 'status': 400, 'timestamp': '2026-11-28T20:06:26-05:00'}
+hcgov	c75bbb11-b640-4022-bd19-547ff6a1b2f7	QHP Landscape Instructions PY2026 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for c084844b3c36572164fc7046c64d6b39:1786370945.', 'status': 400, 'timestamp': '2026-11-28T20:06:27-05:00'}
+hcgov	0c494938-ccdb-412a-be89-9cb69fd82e28	QHP Landscape PY2026 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 66c3f4f1867c6f2a1e8c9a9e62e2745a:1786371056.', 'status': 400, 'timestamp': '2026-11-28T20:06:28-05:00'}
+hcgov	b0b89edb-c6a6-41ab-acec-deb829b8b002	QHP Landscape Instructions PY2026 Individual Dental	HTTP_400	{'message': 'No datastore storage found for f3a27ebb0e3d5147643cb2a75c1ca278:1786371281.', 'status': 400, 'timestamp': '2026-11-28T20:06:29-05:00'}
+hcgov	1e4852dd-a489-4ef0-ab71-b424bfca516e	QHP Landscape PY2026 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for ef9977ccc9beeba4508b107c4766a6ce:1786371092.', 'status': 400, 'timestamp': '2026-11-28T20:06:30-05:00'}
+hcgov	83f4f224-db32-4af9-913d-adc7b21f396b	QHP Landscape Instructions PY2026 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 293e79c291a119c8723f65d7b67965dc:1786371204.', 'status': 400, 'timestamp': '2026-11-28T20:06:31-05:00'}
+hcgov	11fc49d3-15d6-4917-9ad4-79f2d4d072a6	Quality PUF - PY2027	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	41dc577b-fb49-4281-82d7-864390197812	QHP Landscape PY2027 Individual Medical	HTTP_400	{'message': 'No datastore storage found for dd06c2a2f756f6d80726c752503f53ff:1794840704.', 'status': 400, 'timestamp': '2026-11-28T20:06:35-05:00'}
+hcgov	07086a56-c905-440c-ad9c-0e91d966c3e8	QHP Landscape Instructions PY2027 Individual Medical	HTTP_400	{'message': 'No datastore storage found for 49dbf5d3978b0adf829020dcefeb3829:1794840670.', 'status': 400, 'timestamp': '2026-11-28T20:06:36-05:00'}
+hcgov	ebd12fec-336e-4ad3-a96c-6d119ce20b8e	QHP Landscape PY2027 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 5a1d10923a319ff082cdb6a22b832d2e:1794840636.', 'status': 400, 'timestamp': '2026-11-28T20:06:37-05:00'}
+hcgov	8e20cce9-8414-41e7-a43b-aefc3d660874	QHP Landscape Instructions PY2027 Medical SHOP	HTTP_400	{'message': 'No datastore storage found for 9d6abcd9166c55e9ab5c22afd5fdb9c6:1794840601.', 'status': 400, 'timestamp': '2026-11-28T20:06:38-05:00'}
+hcgov	38590add-63cf-4ed1-b980-5a398d4b78b5	QHP Landscape PY2027 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 617a1499fa2c8008a61c8604da42febd:1794840250.', 'status': 400, 'timestamp': '2026-11-28T20:06:39-05:00'}
+hcgov	bd514a50-e1b2-401e-a8d4-4397f08d5a10	QHP Landscape Instructions PY2027 Individual Dental	HTTP_400	{'message': 'No datastore storage found for 120f992200ead4e4b4441e865fb199ca:1794840199.', 'status': 400, 'timestamp': '2026-11-28T20:06:40-05:00'}
+hcgov	959eeb2b-c069-4f63-815a-86e29a825dc5	QHP Landscape PY2027 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 75a71b3fb5efd8671b9e3f9ef3b2fb1c:1794840530.', 'status': 400, 'timestamp': '2026-11-28T20:06:41-05:00'}
+hcgov	2afc56cf-2454-423a-821a-4e548b67934c	QHP Landscape Instructions PY2027 Dental SHOP	HTTP_400	{'message': 'No datastore storage found for 37936fd3b3f8b8a1e32794e251be8a32:1794840561.', 'status': 400, 'timestamp': '2026-11-28T20:06:42-05:00'}
+hcgov	846c68d5-9b76-453e-a29f-659378fed9b5	Benefits and Cost Sharing PUF - PY2027	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	0ec58cf1-3c97-40a6-8fa5-f8819cc5a291	Business Rules PUF - PY2027	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	d3afd6c9-ef6a-455a-8960-00a1dc3d9ec3	Network PUF - PY2027	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	9c1ab46b-95da-4aac-9a04-2bf363a28d9e	Plan Attributes PUF - PY2027	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	570909ba-339e-4f96-8c31-7883511e8237	Rate PUF – PY2027	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	f3235661-5cce-4a9a-bcc7-be3243d8fd5f	Service Area PUF – PY2027	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	0fbac6c0-9db7-4207-bdf3-ab4a1d7fdd84	Plan ID Crosswalk PUF – PY2027	ALREADY_REGISTERED	a registered row already reads this datastore
+hcgov	7db96372-70d8-4d7d-8019-9c50b496ac8c	Machine Readable PUF - PY2027	HTTP_400	{'message': 'No datastore storage found for 992ad122908b356ff041be7b4d63bea9:1793371848.', 'status': 400, 'timestamp': '2026-11-28T20:06:50-05:00'}
+hcgov	c2133a54-a9b2-492d-a088-27475a049988	Transparency in Coverage PUF - PY2027	HTTP_400	{'message': 'No datastore storage found for 73eb467c11962d98b04d5d46f4b78fac:1793372019.', 'status': 400, 'timestamp': '2026-11-28T20:06:51-05:00'}

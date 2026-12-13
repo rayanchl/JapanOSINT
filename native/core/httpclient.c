@@ -37,7 +37,13 @@ static int url_log_len(const char *u) {
   size_t n = strcspn(u, "?#");
   return n > 400 ? 400 : (int)n;
 }
-#define LOGURL(u) url_log_len(u), (u) ? (u) : "", ((u) && strpbrk((u), "?#")) ? "?[query not logged]" : ""
+static const char *url_log_str(const char *u) { return u ? u : ""; }
+static const char *url_log_tail(const char *u) {
+  return u && strpbrk(u, "?#") ? "?[query not logged]" : "";
+}
+/* Functions rather than inline ternaries: a caller passing a char ARRAY made
+ * `(u) ? …` an always-true test, which -Waddress reports. */
+#define LOGURL(u) url_log_len(u), url_log_str(u), url_log_tail(u)
 
 /* `status`: the LAST HTTP status this host answered (0 = no exchange
  * completed). Kept for the per-finding provenance block (osint_dispatch.h),

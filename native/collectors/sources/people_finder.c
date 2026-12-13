@@ -58,13 +58,31 @@ static char *ps_b64(const char *in) {
   return out;
 }
 
+/* The status behind this thread's last ps_get_json(): the HTTP status, 0 for
+ * no response, -2 for a 200 that was not JSON. */
+static __thread long ps_last_status;
+
 static cJSON *ps_get_json(http_client *http, const char *url, const char **hdrs) {
   http_response hr = {0};
-  if (http_request(http, "GET", url, hdrs, NULL, 0, 15000, 1, &hr) != 0 ||
-      hr.status != 200 || !hr.body) { http_response_free(&hr); return 0; }
+  int rc = http_request(http, "GET", url, hdrs, NULL, 0, 15000, 1, &hr);
+  ps_last_status = rc != 0 ? 0 : hr.status;
+  if (rc != 0 || hr.status != 200 || !hr.body) { http_response_free(&hr); return 0; }
   cJSON *j = cJSON_Parse(hr.body);
   http_response_free(&hr);
+  if (!j) ps_last_status = -2;
   return j;
+}
+
+/* What a helper returns when ps_get_json() gave NULL (2026-12-11). Every
+ * helper here returned 0 — "nothing found" — for a refusal, a rate limit or
+ * no connection, so COMPANY_SEARCH answered "no such officer" for a search
+ * that reached no register, and PERSON_SEARCH's run total could not see a
+ * dead leg. Now: 0 only for an honest "no such entity" (204; a 404 where the
+ * entity is in the URL PATH — `path_entity`), else -1, which jo_acc() counts
+ * as a failed leg. jo_fail_rc() is the rule; a 200 that was not JSON is a
+ * failure too. */
+static int ps_failed(int path_entity) {
+  return ps_last_status == -2 ? -1 : jo_fail_rc(ps_last_status, path_entity);
 }
 
 /* Emit one parsed-data row from a real API. sub_source_id = provider so the
@@ -109,7 +127,7 @@ static int ps_wikipedia(const source_ctx *ctx, intel_sink *sink, const char *nam
   char url[400];
   snprintf(url, sizeof url, "https://en.wikipedia.org/api/rest_v1/page/summary/%s", enc);
   cJSON *j = ps_get_json(ctx->http, url, NULL);
-  if (!j) return 0;
+  if (!j) return ps_failed(1);              /* 404 = no such article */
   cJSON *t = cJSON_GetObjectItem(j, "title");
   cJSON *ex = cJSON_GetObjectItem(j, "extract");
   int emitted = 0;
@@ -131,7 +149,7 @@ static int ps_duckduckgo(const source_ctx *ctx, intel_sink *sink, const char *na
   char url[400];
   snprintf(url, sizeof url, "https://api.duckduckgo.com/?q=%s&format=json&no_html=1", enc);
   cJSON *j = ps_get_json(ctx->http, url, NULL);
-  if (!j) return 0;
+  if (!j) return ps_failed(0);
   cJSON *ab = cJSON_GetObjectItem(j, "Abstract");
   cJSON *hd = cJSON_GetObjectItem(j, "Heading");
   cJSON *au = cJSON_GetObjectItem(j, "AbstractURL");
@@ -156,7 +174,7 @@ static int ps_hackernews(const source_ctx *ctx, intel_sink *sink, const char *na
   char url[256];
   snprintf(url, sizeof url, "https://hacker-news.firebaseio.com/v0/user/%s.json", enc);
   cJSON *j = ps_get_json(ctx->http, url, NULL);
-  if (!j) return 0;
+  if (!j) return ps_failed(1);       /* no such user is a 200 `null` here */
   cJSON *id = cJSON_GetObjectItem(j, "id");
   int emitted = 0;
   if (id && cJSON_IsString(id)) {
@@ -183,7 +201,7 @@ static int ps_stackoverflow(const source_ctx *ctx, intel_sink *sink, const char 
   snprintf(url, sizeof url,
     "https://api.stackexchange.com/2.3/users?order=desc&sort=reputation&inname=%s&site=stackoverflow&pagesize=5", enc);
   cJSON *j = ps_get_json(ctx->http, url, NULL);
-  if (!j) return 0;
+  if (!j) return ps_failed(0);
   cJSON *items = cJSON_GetObjectItem(j, "items");
   int emitted = 0, n = (items && cJSON_IsArray(items)) ? cJSON_GetArraySize(items) : 0;
   for (int i = 0; i < n && i < 5; i++) {
@@ -213,7 +231,7 @@ static int ps_reddit(const source_ctx *ctx, intel_sink *sink, const char *name, 
   char url[256];
   snprintf(url, sizeof url, "https://www.reddit.com/user/%s/about.json", enc);
   cJSON *j = ps_get_json(ctx->http, url, NULL);
-  if (!j) return 0;
+  if (!j) return ps_failed(1);              /* 404 = no such user */
   cJSON *d = cJSON_GetObjectItem(j, "data");
   int emitted = 0;
   if (d && cJSON_IsObject(d)) {
@@ -240,10 +258,21 @@ static int ps_reddit(const source_ctx *ctx, intel_sink *sink, const char *name, 
  * WATCHLIST_CHECK_NEW (pep_watchlist.c) — both folded into person_run below,
  * so the earlier inline approximations were removed. */
 
-/* UK Companies House officer search (key-gated). */
-static int ps_uk_companies(const source_ctx *ctx, intel_sink *sink, const char *name, const char *svc) {
+/* UK Companies House officer search (key-gated). `notice`: file the
+ * needs-credential notice when the key is unset. COMPANY_SEARCH does (these
+ * two keyed registers are all it asks, so without keys it obtained nothing
+ * and must say why); PERSON_SEARCH does not — its outcome is decided by its
+ * keyless legs, and a notice there would judge an empty person search
+ * not_obtained. Either way no request is made without the key. */
+static int ps_uk_companies(const source_ctx *ctx, intel_sink *sink, const char *name,
+                           const char *svc, int notice) {
   const char *key = jo_getenv("COMPANIES_HOUSE_API_KEY");
-  if (!key || !*key) return 0;
+  if (!key || !*key)
+    return notice ? jo_needs_credential(sink, svc, "UK Companies House",
+                      (const char *const[]){"COMPANIES_HOUSE_API_KEY", NULL},
+                      "https://api.company-information.service.gov.uk/search/officers",
+                      NULL)
+                  : 0;
   char enc[256]; jo_urlencode_buf(name, enc, sizeof enc);
   char url[500];
   snprintf(url, sizeof url,
@@ -254,7 +283,7 @@ static int ps_uk_companies(const source_ctx *ctx, intel_sink *sink, const char *
   free(b);
   const char *hdr[] = { auth, NULL };
   cJSON *j = ps_get_json(ctx->http, url, hdr);
-  if (!j) return 0;
+  if (!j) return ps_failed(0);
   cJSON *items = cJSON_GetObjectItem(j, "items");
   int emitted = 0, n = (items && cJSON_IsArray(items)) ? cJSON_GetArraySize(items) : 0;
   for (int i = 0; i < n && i < 5; i++) {
@@ -276,17 +305,27 @@ static int ps_uk_companies(const source_ctx *ctx, intel_sink *sink, const char *
   return emitted;
 }
 
-/* OpenCorporates officer search (keyless public tier; honest-empty on limit). */
-static int ps_opencorporates(const source_ctx *ctx, intel_sink *sink, const char *name, const char *svc) {
+/* OpenCorporates officer search (key-gated). There is no keyless tier any
+ * more: measured 2026-12-11, v0.4/officers/search without a token answers
+ * 401 {"error":{"message":"Invalid Api Token. ..."}} — and the old comment's
+ * "honest-empty on limit" turned that into "no such officer". `notice` as
+ * for ps_uk_companies. */
+static int ps_opencorporates(const source_ctx *ctx, intel_sink *sink, const char *name,
+                             const char *svc, int notice) {
+  const char *tok = jo_getenv("OPENCORPORATES_API_KEY");
+  if (!tok || !*tok)
+    return notice ? jo_needs_credential(sink, svc, "OpenCorporates",
+                      (const char *const[]){"OPENCORPORATES_API_KEY", NULL},
+                      "https://api.opencorporates.com/v0.4/officers/search", NULL)
+                  : 0;
   char enc[256]; jo_urlencode_buf(name, enc, sizeof enc);
   char url[400];
   snprintf(url, sizeof url,
     "https://api.opencorporates.com/v0.4/officers/search?q=%s&per_page=5", enc);
-  const char *tok = jo_getenv("OPENCORPORATES_API_KEY");
   char tokurl[480];
-  if (tok && *tok) { snprintf(tokurl, sizeof tokurl, "%s&api_token=%s", url, tok); }
-  cJSON *j = ps_get_json(ctx->http, (tok && *tok) ? tokurl : url, NULL);
-  if (!j) return 0;
+  snprintf(tokurl, sizeof tokurl, "%s&api_token=%s", url, tok);
+  cJSON *j = ps_get_json(ctx->http, tokurl, NULL);
+  if (!j) return ps_failed(0);
   cJSON *ro = cJSON_GetObjectItem(j, "results");
   cJSON *offs = ro ? cJSON_GetObjectItem(ro, "officers") : NULL;
   int emitted = 0, n = (offs && cJSON_IsArray(offs)) ? cJSON_GetArraySize(offs) : 0;
@@ -350,8 +389,8 @@ static int person_run(const source_ctx *ctx, intel_sink *sink) {
   jo_acc(ps_stackoverflow(ctx, sink, name, "PERSON_SEARCH"), &t, &failed);
   jo_acc(ps_reddit(ctx, sink, name, "PERSON_SEARCH"), &t, &failed);
   /* company / officer APIs (shared with COMPANY_SEARCH) */
-  jo_acc(ps_uk_companies(ctx, sink, name, "PERSON_SEARCH"), &t, &failed);
-  jo_acc(ps_opencorporates(ctx, sink, name, "PERSON_SEARCH"), &t, &failed);
+  jo_acc(ps_uk_companies(ctx, sink, name, "PERSON_SEARCH", 0), &t, &failed);
+  jo_acc(ps_opencorporates(ctx, sink, name, "PERSON_SEARCH", 0), &t, &failed);
   /* sanctions / PEP (PEP_CHECK, WATCHLIST_CHECK_NEW) + US court records */
   jo_acc(jo_pep_run(ctx, sink), &t, &failed);
   jo_acc(jo_watchlist_run(ctx, sink), &t, &failed);
@@ -374,8 +413,13 @@ static int company_run(const source_ctx *ctx, intel_sink *sink) {
   const char *name = ctx->entity;
   if (!name || !*name) return 0;
   int t = 0, failed = 0;   /* jo_acc: see person_run */
-  jo_acc(ps_uk_companies(ctx, sink, name, "COMPANY_SEARCH"), &t, &failed);
-  jo_acc(ps_opencorporates(ctx, sink, name, "COMPANY_SEARCH"), &t, &failed);
+  /* Both legs keyed (2026-12-11). Unset keys: two needs-credential notices,
+   * no request, rc 0 — judged not_obtained (not_configured). A key and a
+   * register that refused: -1, judged not_obtained (service_error). Only a
+   * register that answered "nothing" is an empty. It used to return 0 with
+   * no record in all three cases (tests/unit/test_company_search_refused.c). */
+  jo_acc(ps_uk_companies(ctx, sink, name, "COMPANY_SEARCH", 1), &t, &failed);
+  jo_acc(ps_opencorporates(ctx, sink, name, "COMPANY_SEARCH", 1), &t, &failed);
   /* No fabrication: business-registry lookup-link cards removed (constructed
    * URLs were never fetched); only real officer-API results above emit. */
   return (failed && t == 0) ? -1 : 0;          /* see person_run(): 0 == ok, <0 == error */
