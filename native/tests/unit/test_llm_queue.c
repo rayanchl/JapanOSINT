@@ -30,6 +30,9 @@
 
 static atomic_int g_delay_ms = 0;
 static atomic_int g_hits = 0;
+/* Exchanges the server holds at once, and the most it ever held: whether two
+ * requests overlapped, read where it happens, not inferred from a sleep. */
+static atomic_int g_inflight = 0, g_inflight_max = 0;
 static int g_port = 0;
 static pthread_mutex_t g_body_mu = PTHREAD_MUTEX_INITIALIZER;
 static char g_last_body[8192];
@@ -55,8 +58,12 @@ static void *serve_one(void *vp) {
     snprintf(g_last_body, sizeof g_last_body, "%s", eoh ? eoh + 4 : "");
     pthread_mutex_unlock(&g_body_mu); }
   atomic_fetch_add(&g_hits, 1);
+  int now = atomic_fetch_add(&g_inflight, 1) + 1;
+  for (int m = atomic_load(&g_inflight_max);
+       now > m && !atomic_compare_exchange_weak(&g_inflight_max, &m, now); ) {}
   int d = atomic_load(&g_delay_ms);
   if (d > 0) usleep((useconds_t)d * 1000);
+  atomic_fetch_sub(&g_inflight, 1);   /* before the reply: the caller may send its next at once */
   const char *body = "{\"choices\":[{\"message\":{\"content\":\"ok\"}}]}";
   char resp[512];
   int n = snprintf(resp, sizeof resp,
@@ -96,6 +103,14 @@ static int listen_any(int *port) {
 }
 
 static long long now_ms(void) { return jo_mono_ms(); }
+
+/* An exchange an earlier test gave up on (timeout, cancel) still sleeps in
+ * its server thread: wait those out before counting overlaps afresh. */
+static void reset_inflight_max(void) {
+  for (int i = 0; i < 100 && atomic_load(&g_inflight) > 0; i++) usleep(50 * 1000);
+  assert(atomic_load(&g_inflight) == 0 && "the server drained");
+  atomic_store(&g_inflight_max, 0);
+}
 
 /* ---- a background job that occupies the worker ---------------------------- */
 typedef struct {
@@ -336,20 +351,28 @@ static void test_shared_context_pool(void) {
   bg a = { .base = g_par, .timeout = 5000, .hi = 1, .cost = 600 },
      b = { .base = g_par, .timeout = 5000, .hi = 1, .cost = 600 };
   pthread_t ta, tb;
+  reset_inflight_max();
   assert(pthread_create(&ta, NULL, bg_call, &a) == 0);
   usleep(100 * 1000);
   assert(pthread_create(&tb, NULL, bg_call, &b) == 0);
   pthread_join(ta, NULL); pthread_join(tb, NULL);
   assert(a.rc == 0 && b.rc == 0);
-  assert(b.wi.queued_ms >= 300 && "it did not fit beside the first");
+  /* Which of the two the pool admits first depends on when each thread is
+   * scheduled (a loaded macOS runner), so the wait is read from whichever came
+   * second, and the turn-taking from the server. */
+  assert(atomic_load(&g_inflight_max) == 1 && "it did not fit beside the first");
+  long waited = a.wi.queued_ms > b.wi.queued_ms ? a.wi.queued_ms : b.wi.queued_ms;
+  assert(waited > 0 && "the second one queued");
   /* 600 + 300 <= 1000: together. */
   bg c = { .base = g_par, .timeout = 5000, .hi = 1, .cost = 600 },
      d = { .base = g_par, .timeout = 5000, .hi = 1, .cost = 300 };
+  reset_inflight_max();
   assert(pthread_create(&ta, NULL, bg_call, &c) == 0);
   usleep(100 * 1000);
   assert(pthread_create(&tb, NULL, bg_call, &d) == 0);
   pthread_join(ta, NULL); pthread_join(tb, NULL);
   assert(c.rc == 0 && d.rc == 0);
+  assert(atomic_load(&g_inflight_max) == 2 && "it fits: they ran together");
   assert(d.wi.queued_ms < 200 && "it fits: no wait");
   /* Larger than the whole pool: still runs, alone. */
   bg e = { .base = g_par, .timeout = 5000, .hi = 1, .cost = 5000 };
@@ -357,7 +380,7 @@ static void test_shared_context_pool(void) {
   assert(e.rc == 0 && e.wi.verdict == LLM_Q_RAN);
   atomic_store(&g_delay_ms, 0);
   printf("  shared context: 600+600 took turns (%ld ms queued), 600+300 "
-         "overlapped (%ld ms): ok\n", b.wi.queued_ms, d.wi.queued_ms);
+         "overlapped (%ld ms): ok\n", waited, d.wi.queued_ms);
 }
 
 /* ---- the caller's client goes away (core/reqcancel.h) --------------------- */
