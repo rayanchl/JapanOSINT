@@ -364,7 +364,7 @@ struct IconTile: View {
     let systemImage: String
     var size: CGFloat = 56
 
-    @Environment(.theme) private var theme
+    @Environment(\.theme) private var theme
 
     var body: some View {
         RoundedRectangle(cornerRadius: Radius.md)
@@ -387,8 +387,8 @@ struct SkeletonBar: View {
     var height: CGFloat = 8
     var index: Int = 0
 
-    @Environment(.theme) private var theme
-    @Environment(.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.theme) private var theme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shown = false
     @State private var dim = false
 
