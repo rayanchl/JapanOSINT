@@ -960,6 +960,24 @@ static const hp_source T[] = {
     .mode = HP_CSV, .csv_skip_lines = 1, .interval = 3600,
     .title_keys = "name", .id_keys = "code",
     .record_type = "t-skip", .free_tier = 1, .description = "d" },
+  /* ── tests 67-68: a JavaScript-literal body, and a page whose records are
+   * its images (docs/rejected-sources-batch30.jpcam.tsv: UNPARSEABLE_JSON5 and
+   * IMG_ONLY) ── */
+  { .id = "T_JSON5", .name = "javascript literal", .url = "https://x.test/point.json5",
+    .json_lenient = 1, .array_path = ".", .title_keys = "name", .id_keys = "point_id",
+    .lat_key = "lat", .lon_key = "lng", .interval = 3600,
+    .link_keys = "point_id", .link_tmpl = "https://x.test/snapshot/{v}.jpg",
+    .link_prop = "snapshot_url",
+    .record_type = "t-json5", .free_tier = 1, .description = "d" },
+  { .id = "T_JSON5_OFF", .name = "the same body, not declared lenient", .url = "https://x.test/strict.json5",
+    .array_path = ".", .title_keys = "name", .id_keys = "point_id", .interval = 3600,
+    .record_type = "t-json5-off", .free_tier = 1, .description = "d" },
+  { .id = "T_IMG", .name = "image wall", .url = "https://x.test/cam/list/wall.aspx",
+    .mode = HP_HTML, .img_must = "/cameraImage/", .img_id_basename = 1, .interval = 3600,
+    .record_type = "t-img", .free_tier = 1, .description = "d" },
+  { .id = "T_IMG_URL", .name = "image wall keyed on the url", .url = "https://x.test/traffic/camera.html",
+    .mode = HP_HTML, .img_must = "cdn-pic.x.test/l/", .interval = 3600,
+    .record_type = "t-imgurl", .free_tier = 1, .description = "d" },
   /* Every relative-reference form, resolved against the page URL. */
   { .id = "T_HTML_REL", .name = "relative hrefs", .url = "https://x.test/a/b/list.htm?q={q}",
     .mode = HP_HTML, .record_type = "t-rel", .free_tier = 1, .description = "d" },
@@ -6874,6 +6892,82 @@ int main(void) {
   fx_add("w='O%5C%27Br%5C%5Cien'", 200, "{\"rows\":[{\"id\":\"1\"}]}");
   g_ncap = 0; rc = run_source("T_QSQL", "O'Br\\ien");
   ok(rc == 0 && g_ncap == 1, "66f: {qsql} escapes a quote and a backslash for a SQL literal");
+
+
+  /* 67. A JavaScript literal (hp_source.json_lenient, lib/json5.c). */
+  fx_reset();
+  fx_add("/point.json5", 200,
+    "// road cameras\n"
+    "var points = [{point_id:'0101',office_id:'matsue',name:'\xE5\xA4\xA7\xE5\xB7\x9D\xE7\xAB\xAF',"
+    "note:'he said \"hi\" it\\'s',lat:35.378334,lng:133.031665,camera_stat:0,},\n"
+    " /* second */ {point_id:'0102', name:'B', \"quoted\": \"a: b, c\", lat:+35.5, lng:.5,"
+    " hex:0x1F, n:NaN, tags:['x','y',],},\n];\n");
+  g_ncap = 0; rc = run_source("T_JSON5", NULL);
+  ok(rc == 0 && cap_count("t-json5", NULL) == 2,
+     "67a: unquoted keys, single quotes, comments, a trailing comma and `var x =` read as two records");
+  ok(g_ncap >= 1 && !strcmp(g_cap[0].title, "\xE5\xA4\xA7\xE5\xB7\x9D\xE7\xAB\xAF") &&
+     strstr(g_cap[0].key, "T_JSON5|0101") != NULL &&
+     strstr(g_cap[0].props, "\"office_id\":\"matsue\"") != NULL,
+     "67a: the record keeps its name, its id and every other field");
+  ok(g_ncap >= 1 && strstr(g_cap[0].props, "\"snapshot_url\":\"https://x.test/snapshot/0101.jpg\"") != NULL,
+     "67a: link_prop stamps the link the row built into the record");
+  ok(g_ncap >= 1 && strstr(g_cap[0].props, "he said \\\"hi\\\" it's") != NULL,
+     "67b: a double quote inside a single-quoted string is escaped, an escaped apostrophe is not");
+  ok(g_ncap >= 2 && strstr(g_cap[1].props, "\"quoted\":\"a: b, c\"") != NULL &&
+     strstr(g_cap[1].props, "\"hex\":31") != NULL && strstr(g_cap[1].props, "\"tags.1\":\"y\"") != NULL,
+     "67c: text inside a JSON string is left alone; hex is re-spelled; a nested trailing comma is dropped");
+  ok(g_ncap >= 2 && strstr(g_cap[1].props, "\"n\":") == NULL,
+     "67c: NaN reads as null, not as a number");
+  /* 67d. THE CONTROL: the same body on a row that did not declare it is not
+   * read, so a strict row cannot start accepting what is not JSON. */
+  fx_reset();
+  fx_add("/strict.json5", 200, "[{point_id:'0101',name:'A'}]");
+  g_ncap = 0; rc = run_source("T_JSON5_OFF", NULL);
+  ok(cap_count("t-json5-off", NULL) == 0, "67d: a row that is not declared lenient still refuses a literal");
+  /* 67e. A page that is not a literal stays unread on a lenient row too. */
+  fx_reset();
+  fx_add("/point.json5", 200, "<html><body>Access Denied</body></html>");
+  g_ncap = 0; rc = run_source("T_JSON5", NULL);
+  ok(cap_count("t-json5", NULL) == 0, "67e: an HTML page served for a lenient row is not data");
+
+  /* 68. A page whose records are its images (hp_source.img_must). */
+  fx_reset();
+  fx_add("/cam/list/wall.aspx", 200,
+    "<html><body><img src=\"/logo.png\" alt=\"site logo\">"
+    "<table><tr><td><a href=\"javascript:open('001')\">"
+    "<img class=\"Image\" src=\"../../img/cameraImage/20261211/0910/133500000001_M.jpg\" alt=\"\" /></a>"
+    "<table><tr><th>\xE5\xB1\x80</th><td>Station One</td></tr><tr><th>river</th><td>Nishiki</td></tr></table></td>"
+    "<td><img class=\"Image\" src=\"../../img/cameraImage/20261211/0910/133500000002_M.jpg\" alt=\"\" />"
+    "<script>var x = '<b>not text</b>';</script><div>Station Two</div></td>"
+    "<td><img src=\"../../img/cameraImage/20261211/0920/133500000001_M.jpg\" alt=\"\" /><div>Station One again</div></td>"
+    "</tr></table></body></html>");
+  g_ncap = 0; rc = run_source("T_IMG", NULL);
+  ok(rc == 0 && cap_count("t-img", NULL) == 2,
+     "68a: one record per matching <img>; the logo is not one; a camera seen twice is one record");
+  ok(g_ncap >= 1 && strstr(g_cap[0].key, "T_IMG|133500000001_M.jpg") != NULL &&
+     strstr(g_cap[0].props, "\"image_url\":\"https://x.test/img/cameraImage/20261211/0910/133500000001_M.jpg\"") != NULL,
+     "68a: img_id_basename keys on the file name; the src is resolved against the page");
+  ok(g_ncap >= 1 && strstr(g_cap[0].title, "Station One") != NULL && strstr(g_cap[0].title, "Nishiki") != NULL &&
+     strstr(g_cap[0].title, "Station Two") == NULL,
+     "68b: an image with no alt is titled by the page text that follows it, up to the next camera");
+  ok(g_ncap >= 2 && strstr(g_cap[1].props, "Station Two") != NULL && strstr(g_cap[1].props, "not text") == NULL,
+     "68b: a script between two images is not the camera's text");
+  fx_reset();
+  fx_add("/traffic/camera.html", 200,
+    "<h2>E5A</h2><figure><img src=\"https://cdn-pic.x.test/l/HN009.jpg\" alt=\"Asari IC - Zenibako IC\"></figure>"
+    "<div><h3>Asari IC - Zenibako IC</h3><p>camera: Hariusu</p></div>"
+    "<figure><img data-src=\"https://cdn-pic.x.test/l/HN001.jpg\" src=\"data:image/gif;base64,R0lG\"></figure>"
+    "<p>camera: Shinkawa</p><a href=\"/other.html\">elsewhere</a>");
+  g_ncap = 0; rc = run_source("T_IMG_URL", NULL);
+  ok(rc == 0 && cap_count("t-imgurl", NULL) == 2,
+     "68c: two stills are two records, and the page's anchor is not a third");
+  ok(g_ncap >= 1 && !strcmp(g_cap[0].title, "Asari IC - Zenibako IC") &&
+     strstr(g_cap[0].key, "T_IMG_URL|https://cdn-pic.x.test/l/HN009.jpg") != NULL &&
+     strstr(g_cap[0].props, "camera: Hariusu") != NULL,
+     "68c: the alt text is the title, the url is the identity, the text beside it is kept as context");
+  ok(g_ncap >= 2 && strstr(g_cap[1].props, "\"image_url\":\"https://cdn-pic.x.test/l/HN001.jpg\"") != NULL &&
+     strstr(g_cap[1].title, "Shinkawa") != NULL,
+     "68d: a lazy-loaded image is read from data-src, not from its placeholder");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

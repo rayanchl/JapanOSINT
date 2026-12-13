@@ -207,12 +207,6 @@ VJSON(us_phl_carto_rtt_summary, "us-phl-carto-rtt-summary", "Philadelphia Realty
   "en", "[\"us\",\"legal\",\"batch16\",\"high-penetrancy\"]", 43200,
   "Recorder-of-deeds records: document_id, document_type (DEED, MORTGAGE, SHERIFF DEED...), display_date, street_address, zip_code, opa_account_num, grantors and grantees, cash consideration and total consideration. This is the transaction layer that links a parcel to the buying/selling entity.");
 
-VRSS(us_scotus_slip_opinions_rss, "us-scotus-slip-opinions-rss", "US Supreme Court — slip opinions feed", "US Supreme Court — slip opinions feed",
-  "us_legal", "legal",
-  "https://www.supremecourt.gov/rss/slipopinion.xml",
-  "en", "[\"us\",\"legal\",\"batch16\",\"high-penetrancy\",\"detail-hop\"]", 43200,
-  "Newest SCOTUS slip opinions with title, link to the PDF on supremecourt.gov and pubDate. The docket numbers in the titles feed straight into the SCOTUS docket JSON endpoint above.  A per-record detail endpoint was verified for this source; see docs/verified-sources-batch16.md. This collector fetches the list endpoint only.");
-
 VRSS(us_uscourts_news_rss, "us-uscourts-news-rss", "US Courts (AO) — judiciary news feed", "US Courts (AO) — judiciary news feed",
   "us_legal", "legal",
   "https://www.uscourts.gov/rss.xml",

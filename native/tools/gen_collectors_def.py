@@ -262,6 +262,9 @@ OVERRIDES = {
     #   bh_statistics, qa_statistics: one row each, air-quality / coastal environmental
     #     monitoring stations, not statistics offices.
     "hp3b68_webcams": "grp_surveillance", "hp3b68_jpdisaster": "grp_environment",
+    # hp3b89_jpcam: operator-published Japanese cameras read from image walls and
+    #   JavaScript-literal point files (batch 89), beside hp3b30_jpcam.
+    "hp3b89_jpcam": "grp_surveillance",
     "hp3b57_jpinfra": "grp_media", "korea_gov": "grp_media", "taiwan_gov": "grp_corporate",
     "ua_legal": "grp_safety", "hp3b52_statsgov": "grp_opendata",
     "bh_statistics": "grp_environment", "qa_statistics": "grp_environment",
@@ -586,6 +589,7 @@ LABELS_AUDIT = {
     "hp3b57_jppolice": "Japan — prefectural police websites (batch 57)",
     "hp3b57_jpinfra": "Japan — community radio, airports, railways & tourism offices (batch 57)",
     "hp3b68_webcams": "Webcams — river, road and municipal public cameras (batch 68)",
+    "hp3b89_jpcam": "Japan — prefectural and expressway cameras read from image walls and point files (batch 89)",
     "hp3b68_jpdisaster": "Japan — disaster data: flood depth, damage and shelters (ISUT / NIED) (batch 68)",
     "hp3b48_igo": "International organisations, associations & institutions (batch 48)",
     # Japan institutions

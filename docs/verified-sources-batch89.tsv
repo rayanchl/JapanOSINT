@@ -1,0 +1,10 @@
+# batch 89 (jpcam): every row run through the engine by tools/audit_batch_emit.py on 2026-12-13, and the Shimane/Yamaguchi/NEXCO Hokkaido rows also run with --run into a scratch database and read back (stored = distinct uids).
+# The rows were rejected in docs/rejected-sources-batch30.jpcam.tsv for the page shape (UNPARSEABLE_JSON5, IMG_ONLY), not the data; lib/json5.c and hpengine img_must read them.
+id	verdict	emitted	available	entity
+JO89_CAM_SHIMANE_ROADI_POINTS	OK	121	121	
+JO89_CAM_SHIMANE_ROADI_EXTERNAL	OK	87	87	
+JO89_CAM_YAMAGUCHI_KRC_RIVER	OK	58	58	
+JO89_CAM_NEXCO_EAST_HOKKAIDO	OK	25	25	
+JO89_CAM_NEXCO_EAST_TOHOKU	OK	48	48	
+JO89_CAM_NEXCO_EAST_KANTO	OK	43	43	
+JO89_CAM_NEXCO_EAST_SHINETSU	OK	24	24	

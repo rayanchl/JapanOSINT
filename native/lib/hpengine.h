@@ -735,6 +735,46 @@ typedef struct hp_source {
    * a PATH segment (t.me/s/{qn}). Adds to the derived label, never replaces
    * it. Appended last so no existing initializer moves. */
   const char *accepts;
+  /* ── the body is a JavaScript literal, not JSON (lib/json5.h) ─────────────
+   * 1 = rewrite the body to strict JSON before it is parsed: unquoted keys,
+   * single-quoted strings, trailing commas, comments, a `var x =` in front.
+   * Shimane's road cameras are `/data/point.json5` in that spelling and were
+   * rejected as UNPARSEABLE_JSON5. The rewrite changes spelling only, so a
+   * body that is not a literal (a bot wall, an error page) still fails the
+   * parse and is reported as it always was. HP_JSON only. Appended last. */
+  int         json_lenient;
+  /* ── HP_HTML: the records are the page's IMAGES, not its links ────────────
+   * A camera wall is a page of `<img>` stills with no anchor per camera:
+   * Yamaguchi's river cameras (58 stills), NEXCO East's motorway cameras.
+   * HTML mode reads anchors, so those pages emitted nothing (IMG_ONLY in
+   * docs/rejected-sources-batch30.jpcam.tsv).
+   *
+   * With `img_must` set, every `<img>` whose src (as written, or resolved)
+   * contains it is ONE record: `image_url` (resolved src), `alt`, `title_attr`
+   * and `context` — the page's own text between this image and the next
+   * matching one, which is where such pages put the camera's name. The title
+   * is the alt text, else the title attribute, else the context, else the
+   * image's file name: an unnamed still is still a record. Anchors are not
+   * read in this mode; declare a second row for them if a page has both.
+   *
+   * `img_id_basename = 1` keys the record on the file name alone. Yamaguchi
+   * writes the capture time into the path (`…/20261211/0910/1335…01_M.jpg`),
+   * so the resolved URL names a different record every ten minutes while the
+   * file name is the camera. Leave it 0 where the whole URL is the identity.
+   * Appended last. */
+  const char *img_must;
+  int         img_id_basename;
+  /* ── the built link is also a FIELD of the record ─────────────────────────
+   * `link_tmpl` builds the record's link from one of its fields and stores it
+   * in the item's link column only. Consumers that read the record itself —
+   * core/camera_feed.c resolving a camera's still from its properties — never
+   * see it: Shimane's camera points store 121 records whose still is
+   * `data/snapshot/<point_id>.jpg`, a URL that exists nowhere in the record.
+   * With `link_prop = "snapshot_url"` the built link is stamped into the
+   * properties under that name. The name is the row's to choose because it
+   * says what the link IS; an upstream field of the same name is never
+   * overwritten. Appended last. */
+  const char *link_prop;
 } hp_source;
 
 /* Register `n` rows. `defs` must be static storage of at least n entries owned

@@ -1,0 +1,6 @@
+# Removed 2026-12-13 for WRONG DATA (CLAUDE.md rule 1b: a source is removed only for wrong or duplicate data, with evidence).
+# Re-read 2026-12-13 13:02 UTC with the engine UA (and a browser UA by the detail-hop agent the same day): HTTP 200, text/xml, Last-Modified Fri, 26 Sep 2014 23:48:22 GMT, Content-Length 3552.
+# The body is a sample RSS feed for xefteri.com (<title>xefteri.com</title>, copyright 2005, lastBuildDate 07 Mar 2005) whose items are programming articles such as 'Improving an XML feed display through CSS and XSLT'. It is not Supreme Court opinions and carries no docket number.
+# The docket detail endpoint https://www.supremecourt.gov/rss/cases/JSON/{v}.json still works and is already in the tree as an entity pivot; the slip-opinion list exists only as an HTML table (https://www.supremecourt.gov/opinions/slipopinion/25).
+date	id	file	url	evidence
+2026-12-13	us-scotus-slip-opinions-rss	native/collectors/feed/generated/vsrc16_us_legal_2.c	https://www.supremecourt.gov/rss/slipopinion.xml	wrong data: a 2005 xefteri.com sample feed served at this URL since 2014 (header comment above)

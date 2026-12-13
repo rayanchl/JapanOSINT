@@ -15,6 +15,7 @@
 #include "osintemit.h"   /* jo_shape_notice(): schema drift reported as data */
 #include "_credential_notice.inc"  /* jo_needs_credential — the key_env gate below */
 #include "htmlparse.h"   /* the one anchor scanner + dedupe set */
+#include "json5.h"       /* json_lenient: a JavaScript literal re-spelled as JSON */
 #include "datetok.h"     /* {date…} tokens, shared with the VJSON fleet */
 #include "jocore.h"      /* jo_memmem: memmem() is not declared without _GNU_SOURCE */
 #include "../core/httpclient.h"
@@ -2464,6 +2465,10 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
   cJSON_AddStringToObject(flat, "source_id", s->id);
   if (st->vars->raw) cJSON_AddStringToObject(flat, "query", st->vars->raw);
   cJSON_AddStringToObject(flat, "endpoint", st->url ? st->url : "");
+  /* hp_source.link_prop: the link this row BUILT is part of the record too. */
+  if (s->link_prop && *s->link_prop && linkbuf[0] &&
+      !cJSON_GetObjectItemCaseSensitive(flat, s->link_prop))
+    cJSON_AddStringToObject(flat, s->link_prop, linkbuf);
   cJSON_AddBoolToObject(flat, "real_fetch", 1);
   if (st->page > 1) cJSON_AddNumberToObject(flat, "_page", st->page);
 
@@ -3292,7 +3297,7 @@ static int hp_run_json_stream(hp_run_state *st, const char *body) {
   return st->emitted;
 }
 
-static int hp_run_json(hp_run_state *st, const char *body) {
+static int hp_run_json_strict(hp_run_state *st, const char *body) {
   const hp_source *s = st->s;
   /* Every leading UTF-8 BOM, not one: cJSON skips a single BOM itself, and a
    * WordPress install whose theme and a plugin each emit one serves TWO —
@@ -3587,6 +3592,17 @@ static int hp_run_json(hp_run_state *st, const char *body) {
   cJSON_Delete(arr_owned);
   cJSON_Delete(doc);
   return st->emitted;
+}
+
+/* A row that says its body is a JavaScript literal (hp_source.json_lenient)
+ * has it re-spelled as strict JSON first — lib/json5.h. Spelling only: what
+ * is not a literal still fails the parse inside and is reported there. */
+static int hp_run_json(hp_run_state *st, const char *body) {
+  if (!st->s->json_lenient || !body) return hp_run_json_strict(st, body);
+  char *strict = json5_to_json(body);
+  int out = hp_run_json_strict(st, strict ? strict : body);
+  free(strict);
+  return out;
 }
 
 static int hp_emit_rows(hp_run_state *st, cJSON *rows);
@@ -5024,6 +5040,129 @@ static int hp_run_table(hp_run_state *st, const char *body) {
   return hp_emit_rows(st, rows);
 }
 
+/* Next `<img …>` start tag at/after `from`; NULL when there is none. `*end`
+ * is set just past its `>`. */
+static const char *hp_img_next(const char *from, const char **end) {
+  for (const char *p = from; (p = strchr(p, '<')) != NULL; p++) {
+    if (strncasecmp(p, "<img", 4) || (p[4] != ' ' && p[4] != '\t' && p[4] != '\n' &&
+                                      p[4] != '\r' && p[4] != '/')) continue;
+    const char *gt = strchr(p, '>');
+    if (!gt) return NULL;
+    *end = gt + 1;
+    return p;
+  }
+  return NULL;
+}
+
+/* The image's source as the page wrote it: `src`, else the lazy-loading
+ * spellings. 1 when one was found. */
+static int hp_img_src(const char *tag, size_t taglen, char *out, size_t cap) {
+  char tbuf[4096];
+  if (taglen >= sizeof tbuf) return 0;
+  memcpy(tbuf, tag, taglen); tbuf[taglen] = 0;
+  static const char *const attrs[] = { "src", "data-src", "data-original", "data-lazy-src", NULL };
+  for (int i = 0; attrs[i]; i++)
+    if (html_attr(tbuf, attrs[i], out, cap) && *out && strncmp(out, "data:", 5)) return 1;
+  out[0] = 0;
+  return 0;
+}
+
+/* HP_HTML with `img_must`: one record per matching `<img>`. See hpengine.h.
+ * Returns the number of records this page produced. */
+static int hp_html_emit_imgs(hp_run_state *st, const char *html, const char *base_url,
+                             int max) {
+  const hp_source *s = st->s;
+  int page_hits = 0;
+  const char *end = NULL;
+  for (const char *tag = hp_img_next(html, &end); tag; tag = hp_img_next(end, &end)) {
+    char src[1024], link[2048];
+    if (!hp_img_src(tag, (size_t)(end - tag), src, sizeof src)) continue;
+    if (!strncmp(src, "http", 4)) snprintf(link, sizeof link, "%s", src);
+    else hp_url_resolve(base_url, src, link, sizeof link);
+    if (!strstr(src, s->img_must) && !strstr(link, s->img_must)) continue;
+
+    char tbuf[4096], alt[512] = "", tattr[512] = "";
+    size_t tl = (size_t)(end - tag);
+    memcpy(tbuf, tag, tl); tbuf[tl] = 0;             /* hp_img_src bounded tl */
+    html_attr(tbuf, "alt", alt, sizeof alt);
+    html_attr(tbuf, "title", tattr, sizeof tattr);
+
+    /* The page's own text up to the next matching image: the camera's name
+     * sits there on every page of this shape. The window is the page's, not a
+     * record's field, so it is bounded and says so when the bound bites. */
+    const char *stop = NULL, *e2 = NULL;
+    for (const char *nx = hp_img_next(end, &e2); nx; nx = hp_img_next(e2, &e2)) {
+      char s2[1024], l2[2048];
+      if (!hp_img_src(nx, (size_t)(e2 - nx), s2, sizeof s2)) continue;
+      if (!strncmp(s2, "http", 4)) snprintf(l2, sizeof l2, "%s", s2);
+      else hp_url_resolve(base_url, s2, l2, sizeof l2);
+      if (strstr(s2, s->img_must) || strstr(l2, s->img_must)) { stop = nx; break; }
+    }
+    size_t win = stop ? (size_t)(stop - end) : strlen(end);
+    int ctx_cut = 0;
+    enum { HP_IMG_CTX_RAW = 8192 };                   /* exhaustive-ok: borrowed page text, stamped context_truncated */
+    if (win > HP_IMG_CTX_RAW) { win = HP_IMG_CTX_RAW; ctx_cut = 1; }
+    char *raw = malloc(win + 1), *ctx = NULL;
+    if (raw) {
+      memcpy(raw, end, win); raw[win] = 0;
+      /* a cut may land inside a tag or a multi-byte character: drop the tail
+       * back to the last complete tag boundary */
+      if (ctx_cut) { char *lt = strrchr(raw, '<'); if (lt) *lt = 0; }
+      /* scripts and styles are not text the page shows */
+      for (char *sc = raw; (sc = strstr(sc, "<script")) != NULL; ) {
+        char *se = strstr(sc, "</script>");
+        if (!se) { *sc = 0; break; }
+        memmove(sc, se + 9, strlen(se + 9) + 1);
+      }
+      ctx = html_strip(raw);
+      free(raw);
+    }
+
+    const char *base = strrchr(link, '/');
+    char fname[512];
+    snprintf(fname, sizeof fname, "%s", base ? base + 1 : link);
+    fname[strcspn(fname, "?#")] = 0;
+
+    const char *title = strlen(alt) >= 3 ? alt : strlen(tattr) >= 3 ? tattr
+                      : (ctx && strlen(ctx) >= 3) ? ctx : fname;
+    const char *id = (s->img_id_basename && *fname) ? fname : link;
+
+    if (s->filter_query && st->vars->raw && !hp_icontains(title, st->vars->raw) &&
+        !(ctx && hp_icontains(ctx, st->vars->raw)) && !hp_icontains(link, st->vars->raw)) {
+      free(ctx);
+      continue;
+    }
+    st->available++;
+    if (!html_seen_add(&st->hseen, id)) { st->duplicate++; free(ctx); continue; }
+    if (max && st->emitted >= max) { st->truncated = 1; free(ctx); continue; }
+    page_hits++;
+    cJSON *flat = cJSON_CreateObject();
+    /* the title is a label, bounded like an anchor's; the whole text is `context` */
+    char tshort[512];
+    snprintf(tshort, sizeof tshort, "%s", title);
+    if (strlen(title) >= sizeof tshort) {             /* cut: do not end inside a UTF-8 character */
+      size_t n = strlen(tshort);
+      while (n > 0 && ((unsigned char)tshort[n - 1] & 0xC0) == 0x80) n--;
+      if (n > 0 && (unsigned char)tshort[n - 1] >= 0xC0) n--;
+      tshort[n] = 0;
+    }
+    cJSON_AddStringToObject(flat, "title", tshort);
+    cJSON_AddStringToObject(flat, "url", link);
+    cJSON_AddStringToObject(flat, "id", id);
+    cJSON_AddStringToObject(flat, "image_url", link);
+    cJSON_AddStringToObject(flat, "image_file", fname);
+    if (*alt)   cJSON_AddStringToObject(flat, "alt", alt);
+    if (*tattr) cJSON_AddStringToObject(flat, "title_attr", tattr);
+    if (ctx && *ctx) cJSON_AddStringToObject(flat, "context", ctx);
+    if (ctx_cut) cJSON_AddTrueToObject(flat, "context_truncated");
+    hp_flat_reset();
+    hp_emit_record(st, flat);
+    cJSON_Delete(flat);
+    free(ctx);
+  }
+  return page_hits;
+}
+
 static int hp_run_html(hp_run_state *st, const char *html) {
   if (st->s->table_must && *st->s->table_must) return hp_run_table(st, html);
   const hp_source *s = st->s;
@@ -5045,6 +5184,12 @@ static int hp_run_html(hp_run_state *st, const char *html) {
   html_anchor a;
   const char *p = html;
   int page_hits = 0;
+  /* A page whose records are its images (hp_source.img_must): no anchor is
+   * read, and the loops below see an empty page. */
+  if (s->img_must && *s->img_must) {
+    page_hits = hp_html_emit_imgs(st, html, base_url, max);
+    p = html + strlen(html);
+  }
   /* The whole page is scanned before anything is emitted, so each link is
    * emitted once with the STRONGEST label any of its anchors carried — see
    * html_label_offer() in lib/htmlparse.h. It used to emit at the first
@@ -7744,6 +7889,7 @@ char *hp_describe_json(const char *id) {
   hp_desc_str(pa, "outcome_when", s->outcome_when);
   hp_desc_str(pa, "link_keys", s->link_keys);
   hp_desc_str(pa, "link_tmpl", s->link_tmpl);
+  hp_desc_str(pa, "link_prop", s->link_prop);
   hp_desc_str(pa, "date_keys", s->date_keys);
   hp_desc_str(pa, "body_keys", s->body_keys);
   hp_desc_str(pa, "lat_key", s->lat_key);
@@ -7754,6 +7900,9 @@ char *hp_describe_json(const char *id) {
   hp_desc_str(pa, "csv_delim", s->csv_delim);
   hp_desc_str(pa, "csv_comment", s->csv_comment);
   hp_desc_int(pa, "csv_skip_lines", s->csv_skip_lines);
+  hp_desc_int(pa, "json_lenient", s->json_lenient);
+  hp_desc_str(pa, "img_must", s->img_must);
+  hp_desc_int(pa, "img_id_basename", s->img_id_basename);
   hp_desc_str(pa, "xlsx_sheet", s->xlsx_sheet);
   hp_desc_int(pa, "xlsx_sheet_index", s->xlsx_sheet_index);
   hp_desc_int(pa, "xlsx_sheet_all", s->xlsx_sheet_all);

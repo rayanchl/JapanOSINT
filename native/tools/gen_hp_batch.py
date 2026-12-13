@@ -134,6 +134,10 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when
             # as an unknown opt because of it.
             "row_header_path",
             "csv_delim", "csv_comment", "xlsx_sheet",
+            # HP_HTML: the records are the page's <img> stills (hpengine.h img_must)
+            "img_must",
+            # the link built by link_tmpl, stamped into the record (hpengine.h link_prop)
+            "link_prop",
             "date_keys", "body_keys", "lat_key", "lon_key",
             "latlon_key", "lonlat_key", "href_must",
             "base", "detail_url", "detail_key", "detail_path", "next_path",
@@ -168,6 +172,9 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when
 INT_OPTS = {"detail_max", "page_start", "page_size", "page_max", "max_items",
             "timeout_ms",
             "page_zero_based", "csv_skip_lines", "xlsx_sheet_index",
+            # a JavaScript-literal body re-spelled as JSON (lib/json5.h); the
+            # img record keyed on its file name (hpengine.h img_id_basename)
+            "json_lenient", "img_id_basename",
             "xlsx_sheet_all", "zip_all_entries",
             "filter_query", "csv_no_header", "free_tier", "interval",
             # this file is a register of EVENTS, so two byte-identical rows are
