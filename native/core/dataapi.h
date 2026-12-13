@@ -62,6 +62,14 @@ char *dataapi_layer_fc(db_handle *db, const char *layer_id,
 char *dataapi_layer_fc_ex(db_handle *db, const char *layer_id,
                           int limit, int offset, int fuse);
 
+/* The same, with the time window chosen: window_sec < 0 = the layer's
+ * declared default (layers.def LAYER_WINDOW; none = whole layer), 0 = the
+ * whole layer, > 0 = records whose published_at (else fetched_at) is within
+ * the last window_sec seconds. A windowed response carries _meta.window
+ * {seconds, from, basis, declared, records_total, records_outside}. */
+char *dataapi_layer_fc_win(db_handle *db, const char *layer_id,
+                           int limit, int offset, int fuse, long window_sec);
+
 /* 1 when GET /api/data/<id> must be served by the fused layer builder rather
  * than a per-source or sweep path: `id` is a curated layer with a fusion
  * rule (and fusion is on), so both clients read the same entities. */

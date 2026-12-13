@@ -331,12 +331,11 @@ static int lnk_emit(const source_ctx *ctx, intel_sink *sink, const lnk_t *L,
 typedef struct { char sha[72]; cJSON *payload; } lnk_seen;   /* per-run cache */
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
-  const char *key = jo_getenv("ABUSECH_AUTH_KEY");
-  if (!key || !*key) key = jo_getenv("ABUSE_CH_AUTH_KEY");
-  if (!key || !*key)
+  const char *key = jo_env("ABUSECH_AUTH_KEY");   /* legacy names: aliases (lib/joenv.c) */
+  if (!key)
     return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : LNK_ID,
       "abuse.ch ThreatFox + URLhaus API",
-      (const char *const[]){"ABUSECH_AUTH_KEY", "ABUSE_CH_AUTH_KEY", NULL},
+      (const char *const[]){"ABUSECH_AUTH_KEY", NULL},
       TF_API, "free Auth-Key at https://auth.abuse.ch/");
   if (!ctx->db || !ctx->db->h) {
     fprintf(stderr, "[" LNK_ID "] no database handle: nothing to read the C2 IOCs from\n");

@@ -1,6 +1,6 @@
 /* collectors/cyber/sources/threatfox_jp.c
  * Port of server/src/collectors/threatfoxJp.js (createThreatIntelCollector).
- * env ABUSE_CH_AUTH_KEY (fallback THREATFOX_AUTH_KEY) → POST get_iocs days=N,
+ * env ABUSECH_AUTH_KEY (legacy names resolve as aliases) → POST get_iocs days=N,
  * JP-relevant + confidence filter, slice 300, TOKYO points. */
 #include "lib/jocore.h"
 #include "source.h"
@@ -140,8 +140,7 @@ static cJSON *run_fetch(const char *key, const source_ctx *ctx, void *ud) {
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
-  const char *fb[] = { "THREATFOX_AUTH_KEY", NULL };
-  int n = threatintel_collect(ctx, sink, "ABUSE_CH_AUTH_KEY", fb,
+  int n = threatintel_collect(ctx, sink, "ABUSECH_AUTH_KEY", NULL,
                               run_fetch, NULL);
   return n >= 0 ? 0 : -1;
 }

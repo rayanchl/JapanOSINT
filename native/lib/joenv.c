@@ -173,11 +173,40 @@ void jo_env_resolver_get(jo_env_resolver_fn *fn, void **ctx) {
   if (ctx) *ctx = g_ctx;
 }
 
-const char *jo_getenv(const char *name) {
-  if (!name || !*name) return NULL;
+static const char *getenv_one(const char *name) {
   if (g_fn) {
     const char *v = g_fn(g_ctx, name);
     if (v) return v;
   }
   return getenv(name);
+}
+
+/* One credential, one name (2026-12-11). abuse.ch issues ONE Auth-Key for
+ * ThreatFox, URLhaus, MalwareBazaar and the exports, and the tree read it
+ * under three spellings: ABUSECH_AUTH_KEY (threatfeeds_world, world_c2_links,
+ * HASH_LOOKUP), ABUSE_CH_AUTH_KEY (lib/threatintel.c, IOC_LOOKUP, the -jp
+ * collectors), THREATFOX_AUTH_KEY, URLHAUS_AUTH_KEY and MALWAREBAZAAR_AUTH_KEY
+ * (older per-product fallbacks). A collector or an hp
+ * row's key_env now names the canonical spelling only; a deployment (or a
+ * workspace key) saved under an old spelling still resolves, here, in one
+ * place, instead of in a hand-rolled fallback chain per collector. Asked only
+ * when the canonical name is unset or empty, and each alias goes through the
+ * same per-thread resolver first. */
+static const struct { const char *canon; const char *alias[5]; } ENV_ALIASES[] = {
+  { "ABUSECH_AUTH_KEY", { "ABUSE_CH_AUTH_KEY", "THREATFOX_AUTH_KEY",
+                          "URLHAUS_AUTH_KEY", "MALWAREBAZAAR_AUTH_KEY", NULL } },
+};
+
+const char *jo_getenv(const char *name) {
+  if (!name || !*name) return NULL;
+  const char *v = getenv_one(name);
+  if (v && *v) return v;
+  for (size_t i = 0; i < sizeof ENV_ALIASES / sizeof ENV_ALIASES[0]; i++) {
+    if (strcmp(name, ENV_ALIASES[i].canon) != 0) continue;
+    for (int k = 0; ENV_ALIASES[i].alias[k]; k++) {
+      const char *a = getenv_one(ENV_ALIASES[i].alias[k]);
+      if (a && *a) return a;
+    }
+  }
+  return v;
 }

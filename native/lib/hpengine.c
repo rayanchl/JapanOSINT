@@ -487,6 +487,18 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
         sub = dbuf;
         skip = (size_t)(close - p) + 1;
       }
+    } else if (*p == '{' && !strncmp(p + 1, "epoch", 5) && p[6] && strchr("}+-:", p[6])) {
+      /* {epoch}, {epoch-7d}, {epoch-6h:ms}: epoch instants relative to the
+       * run's one `now` (lib/datetok.c datetok_epoch). For a windowed upstream
+       * that takes from=/until= as Unix seconds (IODA), whose window was
+       * otherwise frozen at authoring. UTC and not stepped by date_back. */
+      const char *close = strchr(p, '}');
+      if (close && close - p < 24 &&
+          !memchr(p + 1, '{', (size_t)(close - p - 1)) &&
+          datetok_epoch(p + 1, (size_t)(close - p - 1), v->now, dbuf, sizeof dbuf)) {
+        sub = dbuf;
+        skip = (size_t)(close - p) + 1;
+      }
     } else if (*p == '{' && !strncmp(p + 1, "date", 4) && p[5] && strchr("}+-:", p[5])) {
       const char *close = strchr(p, '}');
       /* A '{' in the body: this token was never closed and the '}' is the
@@ -6031,8 +6043,8 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
       fprintf(stderr, "[hp:%s] page_resume ignored for the entity run \"%s\": a "
                       "pivot answers from the start of that entity's results\n",
               s->id, ctx->entity);
-    else if (hp_has_date_token(s->url) || hp_has_date_token(s->post_body))
-      fprintf(stderr, "[hp:%s] page_resume with a {date…}/{ago…} token — a "
+    else if (datetok_moving_present(s->url) || datetok_moving_present(s->post_body))
+      fprintf(stderr, "[hp:%s] page_resume with a {date…}/{ago…}/{epoch…} token — a "
                       "stored URL would pin one day forever; ignored\n", s->id);
     else if (path_paged)
       /* A {page}/{offset} token lives in the PATH or the body, so the position
@@ -6825,9 +6837,14 @@ dated_restart:;
      * complete read, and deleting on one would be deleting real records. */
     if (s->snapshot && !keep && !failed_midwalk && !hard_error && !st.truncated &&
         out > 0 && ctx->supersede) {
-      long long del = ctx->supersede(ctx, cycle_start);
-      fprintf(stderr, "[hp:%s] snapshot complete (cycle began %lld): %lld record(s) "
-                      "of the previous edition removed\n", s->id, cycle_start, del);
+      /* The caller carries it out AFTER this run's batched writes are flushed
+       * (core/scheduler.c sched_supersede_after_flush): deleting now would
+       * catch this run's own records, still stamped with the previous run's
+       * last_seen_at, and the flush would re-insert them. */
+      long long r = ctx->supersede(ctx, cycle_start);
+      fprintf(stderr, "[hp:%s] snapshot complete (cycle began %lld): the previous "
+                      "edition's records are removed after this run's writes are "
+                      "stored%s\n", s->id, cycle_start, r < 0 ? " (request refused)" : "");
     }
   }
   free(page_url);
@@ -7704,8 +7721,9 @@ char *hp_describe_json(const char *id) {
   hp_desc_tokens(toks, s->post_body);
   cJSON_AddItemToObject(o, "entity_tokens", toks);
   {
-    int dt = (s->url && (strstr(s->url, "{date") || strstr(s->url, "{ago:")))
-          || (s->post_body && (strstr(s->post_body, "{date") || strstr(s->post_body, "{ago:")));
+    int dt = (s->url && (strstr(s->url, "{date") || strstr(s->url, "{ago:") || strstr(s->url, "{epoch")))
+          || (s->post_body && (strstr(s->post_body, "{date") || strstr(s->post_body, "{ago:") ||
+                               strstr(s->post_body, "{epoch")));
     cJSON_AddBoolToObject(o, "uses_date_tokens", dt);
   }
 
@@ -7816,8 +7834,8 @@ char *hp_describe_json(const char *id) {
     const char *why_not =
         s->window_days > 0
           ? "window_days owns this row's reading position"
-      : (hp_has_date_token(s->url) || hp_has_date_token(s->post_body))
-          ? "a {date…}/{ago…} token: a stored URL would pin one day forever"
+      : (datetok_moving_present(s->url) || datetok_moving_present(s->post_body))
+          ? "a {date…}/{ago…}/{epoch…} token: a stored URL would pin one day forever"
       : (hp_has_page_token(s->url) || hp_has_page_token(s->post_body))
           ? "a {page}/{offset} token: the position is not readable from the URL"
       : (!s->page_param && !s->next_path && !s->page_walk)
