@@ -31,15 +31,34 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     if (bare_) fprintf(stderr, "[%s] %d features lack geo_precision\n", ctx->source_id, bare_); }
   int n = cJSON_GetArraySize(feats) ? geojson_emit_features(sink, CR_ID, feats) : 0;
   fprintf(stderr, "[" CR_ID "] read inform=%ld wgi=%ld advisories=%ld (no alpha-2: %d); "
+          "mofa risk notices=%ld mapped=%d (calling codes from countryInfo: %d); "
           "%d countries, emitted %d\n", st.inform_rows, st.wgi_rows, st.advisory_rows,
-          st.unmatched, st.countries, n);
+          st.unmatched, st.mofa_rows, st.mofa_mapped, st.phone_codes, st.countries, n);
+  /* Rule 2, in-band: MOFA notices read but not placed on a country, and why. */
+  int mofa_left = st.mofa_shared_code + st.mofa_no_code + st.mofa_multi_country;
+  if (mofa_left > 0 || (st.mofa_rows > 0 && st.phone_codes == 0)) {
+    cJSON *ex = cJSON_CreateObject();
+    cJSON_AddNumberToObject(ex, "mofa_shared_calling_code", st.mofa_shared_code);
+    cJSON_AddNumberToObject(ex, "mofa_code_no_country", st.mofa_no_code);
+    cJSON_AddNumberToObject(ex, "mofa_multi_country_notice", st.mofa_multi_country);
+    cJSON_AddNumberToObject(ex, "countryinfo_phone_codes", st.phone_codes);
+    jo_truncation_notice_ex(sink, CR_ID, "mofa-risk-unmapped", st.mofa_mapped, st.mofa_rows,
+      st.phone_codes == 0
+        ? "no GeoNames countryInfo rows stored (world-geonames-places has not run): "
+          "MOFA country codes cannot be mapped"
+        : "MOFA risk notices whose calling-code country number is shared by several "
+          "countries (+1, +7: the notice names its country in Japanese, the stored "
+          "countryInfo in English, so nothing citable decides it), matches no country, "
+          "or whose notice names several countries are not placed",
+      "a citable Japanese-name -> ISO 3166 table would decide the shared codes", ex);
+  }
   cJSON_Delete(feats);
   return n < 0 ? -1 : 0;
 }
 
 static const source_def derived_country_risk_def = {
   .id = CR_ID, .collector = "intelligence",
-  .name = "Country risk indicators (INFORM, WGI, U.S. advisories) by country",
+  .name = "Country risk indicators (INFORM, WGI, U.S. and Japan advisories) by country",
   .name_ja = "国別リスク指標（INFORM・WGI・米国渡航勧告）",
   .update_interval_sec = 21600, .run = run,
   .category = "safety", .type = "dataset", .url = "internal://derived/country-risk",
