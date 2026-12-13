@@ -114,7 +114,10 @@ function connectStream(requestId, streamKey) {
   es.addEventListener('close', () => { dropStream(requestId); reconcile(requestId); });
 }
 
-export async function startSearch(query) {
+/** Start a run. `review: true` opts this run into the entity review between
+ *  rounds (POST /api/search/:id/review answers it); without it the run is
+ *  exactly what it always was. */
+export async function startSearch(query, { review = false } = {}) {
   const q = String(query || '').trim();
   if (!q) return null;
   state.lastError = null;
@@ -123,7 +126,7 @@ export async function startSearch(query) {
     res = await fetch(apiUrl('/api/search/analyze'), {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ query: q }),
+      body: JSON.stringify(review ? { query: q, review: true } : { query: q }),
     });
   } catch (e) {
     state.lastError = `could not reach the backend (${e?.message || 'network error'})`;
@@ -141,6 +144,29 @@ export async function startSearch(query) {
   upsertActive(request_id, { query: q, snapshot: null, status: 'starting', startedAt: Date.now() });
   connectStream(request_id, stream_key);
   return request_id;
+}
+
+/**
+ * Answer a run paused for entity review (core/progress.h):
+ * `{ action: 'continue' | 'finish' | 'cancel', entities?, skip? }` where
+ * entities / skip are [{value, type}] narrowing what the round dispatches.
+ * Resolves to the engine's answer; throws with its status on refusal (409:
+ * the run is no longer waiting).
+ */
+export async function submitReview(requestId, body) {
+  const res = await fetch(apiUrl(`/api/search/${encodeURIComponent(requestId)}/review`), {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body || {}),
+  });
+  let j = null;
+  try { j = await res.json(); } catch { /* no body */ }
+  if (!res.ok) {
+    const err = new Error(`review failed (HTTP ${res.status}${j?.error ? `: ${j.error}` : ''})`);
+    err.status = res.status;
+    throw err;
+  }
+  return j;
 }
 
 /** Re-attach to a run by id (a permalink or a history row). Fetches the

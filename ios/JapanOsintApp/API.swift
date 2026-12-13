@@ -892,9 +892,21 @@ struct API: Sendable {
     }
 
     // ── OSINT search + entity graph ────────────────────────────────────────
-    func searchAnalyze(_ query: String) async throws -> SearchStartResponse {
-        let body = try JSONSerialization.data(withJSONObject: ["query": query])
+    /// `review: true` opts the run into the entity review between rounds
+    /// (core/progress.h); off, the body is exactly what it always was.
+    func searchAnalyze(_ query: String, review: Bool = false) async throws -> SearchStartResponse {
+        var obj: [String: Any] = ["query": query]
+        if review { obj["review"] = true }
+        let body = try JSONSerialization.data(withJSONObject: obj)
         return try await post("/api/search/analyze", body: body, timeout: 20)
+    }
+    /// Answer a run paused for entity review: action continue | finish |
+    /// cancel; `keep` (continue only) narrows the round to those entities.
+    func searchReview(_ id: String, action: String, keep: [ReviewEntity]? = nil) async throws -> ReviewResponse {
+        var obj: [String: Any] = ["action": action]
+        if let keep { obj["entities"] = keep.map { ["value": $0.value, "type": $0.type] } }
+        let body = try JSONSerialization.data(withJSONObject: obj)
+        return try await post("/api/search/\(id)/review", body: body, timeout: 20)
     }
     /// `cheap` is true when the server answered by retrieval, so the caller
     /// may ask again sooner; an LLM-generated answer is not cheap.

@@ -472,6 +472,26 @@ int dataapi_layer_is_fused(const char *id) {
   return fusion_enabled() && id && fusion_rule_for_layer(id) != NULL;
 }
 
+int dataapi_fusion_cached(const char *layer_id, long long *features,
+                          long long *rows, long long *fused_groups,
+                          long long *age_s) {
+  if (!layer_id || !*layer_id) return 0;
+  int found = 0;
+  pthread_mutex_lock(&g_fz_mu);
+  for (int i = 0; i < FUSION_CACHE_SLOTS; i++) {
+    const fz_entry *e = &g_fz[i];
+    if (!e->layer[0] || strcmp(e->layer, layer_id) != 0) continue;
+    if (features) *features = e->ngroups;
+    if (rows) *rows = e->nrows;
+    if (fused_groups) *fused_groups = e->fused_groups;
+    if (age_s) *age_s = (long long)(time(NULL) - e->built);
+    found = 1;
+    break;
+  }
+  pthread_mutex_unlock(&g_fz_mu);
+  return found;
+}
+
 /* COUNT(*) and MAX(rowid) of `where` in one pass; 0 on success. */
 static int count_max_where(db_handle *db, const char *where,
                            long long *count, long long *maxrow) {

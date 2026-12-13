@@ -302,6 +302,24 @@ int main(void) {
     free_all(f, 3);
   }
 
+  printf("-- host alias (cameras): AZ511 icons on az511.com, the list on az511.gov\n");
+  {
+    cJSON *f[3] = {
+      feat("camera-discovery|az", "cam-world-ibi511", 33.45, -112.07, "2026-12-11T00:00:00Z",
+           "{\"name\":\"I-10 at 7th St\",\"platform_host\":\"az511.gov\",\"upstream_id\":\"501\"}"),
+      feat("JO29A|az501", "JO29A_CAM_AZ511_MAPICONS", 33.45001, -112.07001, "2026-12-11T00:00:00Z",
+           "{\"itemId\":\"501\",\"endpoint\":\"https://az511.com/map/mapIcons/Cameras\"}"),
+      /* NVRoads 501 is another deployment's camera, aliased or not */
+      feat("JO29A|nv501", "JO29A_CAM_NVROADS_MAPICONS", 36.1, -115.1, "2026-12-11T00:00:00Z",
+           "{\"itemId\":\"501\",\"endpoint\":\"https://nvroads.com/map/mapIcons/Cameras\"}"),
+    };
+    int gof[3]; unsigned char bof[3];
+    int g = group_feats(cam, f, 3, gof, bof);
+    ok(g == 2 && gof[1] == 0 && gof[2] == 2 && bof[0] == FUSION_BASIS_ID,
+       "a declared host alias makes az511.com 501 the az511.gov camera 501; NVRoads 501 stays apart");
+    free_all(f, 3);
+  }
+
   printf("-- chain guard: src1:A ~ src2:B ~ src1:C does not make A and C one\n");
   {
     cJSON *f[3] = {

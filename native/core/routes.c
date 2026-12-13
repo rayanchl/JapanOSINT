@@ -48,6 +48,8 @@ static const route_row ROUTES[] = {
   R(RM_ANY,  "/api/search/suggest",      RG_AUTH,   RR_WORKER, 0, "search-suggest"),
   R(RM_ANY,  "/api/search/runs",         RG_TENANT, RR_LOOP,   0, "search-runs"),
   R(RM_ANY,  "/api/search/results/:id",  RG_TENANT, RR_LOOP,   0, "search-result"),
+  /* The owner's answer to a run paused for entity review (core/progress.h). */
+  R(RM_POST, "/api/search/:id/review",   RG_TENANT, RR_LOOP,   0, "search-review"),
   R(RM_ANY,  "/api/reports/template",    RG_TENANT, RR_LOOP,   0, "reports-template"),   /* main, merged 2026-11-30: members read; owner/admin is checked inside the PUT */
 
   /* ---- sources / collectors (registry pages) -------------------------- */

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   LuChevronDown, LuTag, LuWrench, LuChartNoAxesColumn, LuSparkles, LuCog, LuSearch, LuGlobe,
   LuExternalLink, LuArrowRight, LuCheck, LuUserRound,
@@ -18,6 +18,40 @@ import { formatPayload } from '../ui/jsonTokens.js';
 import { SearchLinks, serviceDisplayName } from './pipeline.js';
 import { entityVisual } from '../../utils/entityVisuals.js';
 import { chipPop, skeletonBar } from './motionPresets.js';
+import { formatElapsed, isTimedRunning, queryingLabel, serviceElapsedMs } from './serviceTiming.js';
+
+/**
+ * Milliseconds since the snapshot carrying `snap.snapshot_at_ms` arrived,
+ * re-rendered every 250 ms while any service is running. A running row's
+ * elapsed figure is the engine's reading plus this — never the client's own
+ * guess of when the service started (serviceTiming.js).
+ */
+export function useSinceSnapshot(snap) {
+  const at = snap?.snapshot_at_ms ?? null;
+  const received = useRef({ at: null, t: 0 });
+  if (received.current.at !== at) received.current = { at, t: Date.now() };
+  const live = (snap?.services || []).some(isTimedRunning);
+  const [, tick] = useState(0);
+  useEffect(() => {
+    if (!live) return undefined;
+    const h = setInterval(() => tick((n) => n + 1), 250);
+    return () => clearInterval(h);
+  }, [live]);
+  return at == null ? 0 : Date.now() - received.current.t;
+}
+
+/** "querying X · 3.2 s" / "4.1 s" for a row, from the engine's readings. */
+function TimingNote({ svc, since, className }) {
+  const el = formatElapsed(serviceElapsedMs(svc, since));
+  const q = isTimedRunning(svc) ? queryingLabel(svc) : '';
+  if (!el && !q) return null;
+  return (
+    <span className={cx('font-mono text-[10px] tabular-nums truncate', className)}
+      title={q ? (svc.querying || []).map((s) => s.source_id).join(', ') : 'measured by the engine'}>
+      {q}{q && el ? ' · ' : ''}{el}
+    </span>
+  );
+}
 
 /* ------------------------------------------------------------------------
  * The expanded run sections, transposed from OSINTsaas SearchCard:
@@ -260,7 +294,7 @@ function SourcesList({ sources }) {
   );
 }
 
-function ServiceCard({ svc, snap }) {
+function ServiceCard({ svc, snap, since = 0 }) {
   const ctx = useLinkContext();
   const name = serviceDisplayName(svc.name);
   const view = serviceStatusView(svc);
@@ -291,6 +325,7 @@ function ServiceCard({ svc, snap }) {
         {svc.is_followup && <Pill tone="purple">follow-up</Pill>}
         <span className="ml-auto flex items-center gap-1.5 flex-shrink-0">
           {view.note && <span className={cx('text-[10px] font-mono truncate max-w-[140px]', view.live ? 'text-neon-cyan/80' : 'text-osint-muted')}>{view.note}</span>}
+          <TimingNote svc={svc} since={since} className={cx('max-w-[200px]', view.live ? 'text-neon-cyan/80' : 'text-osint-muted')} />
           <LiveStatusBadge status={svc.status} title={view.note || undefined} />
         </span>
       </div>
@@ -313,6 +348,7 @@ function ServiceCard({ svc, snap }) {
 
 export function ServicesPanel({ snap, defaultOpen = true }) {
   const [open, setOpen] = useState(defaultOpen);
+  const since = useSinceSnapshot(snap);
   const svcs = snap?.services || [];
   if (!svcs.length) return null;
   const c = statusCounts(svcs);
@@ -331,7 +367,7 @@ export function ServicesPanel({ snap, defaultOpen = true }) {
         <AnimatePresence initial={false}>
           {svcs.map((s) => (
             <motion.div key={s.name + (s.entities || '')} layout="position" {...chipPop}>
-              <ServiceCard svc={s} snap={snap} />
+              <ServiceCard svc={s} snap={snap} since={since} />
             </motion.div>
           ))}
         </AnimatePresence>
@@ -342,6 +378,7 @@ export function ServicesPanel({ snap, defaultOpen = true }) {
 
 /** Compact live strip for the folded card: every service with its own mark. */
 export function ServiceStrip({ snap }) {
+  const since = useSinceSnapshot(snap);
   const svcs = snap?.services || [];
   if (!svcs.length) return null;
   return (
@@ -351,7 +388,7 @@ export function ServiceStrip({ snap }) {
         <AnimatePresence initial={false}>
           {svcs.map((s) => (
             <motion.span key={s.name + (s.entities || '')} className="inline-flex" layout="position" {...chipPop}>
-              <StripItem svc={s} />
+              <StripItem svc={s} since={since} />
             </motion.span>
           ))}
         </AnimatePresence>
@@ -360,7 +397,7 @@ export function ServiceStrip({ snap }) {
   );
 }
 
-function StripItem({ svc }) {
+function StripItem({ svc, since = 0 }) {
   const name = serviceDisplayName(svc.name);
   const view = serviceStatusView(svc);
   const { state, bind } = useLink({ kind: 'service', name });
@@ -375,6 +412,7 @@ function StripItem({ svc }) {
       {svc.entities && <span className="opacity-60 truncate max-w-[140px]">({svc.entities})</span>}
       <span className="opacity-60">· {view.label}</span>
       {svc.results_count > 0 && <span className="opacity-60">· {svc.results_count}</span>}
+      <TimingNote svc={svc} since={since} className="opacity-60 max-w-[220px]" />
     </span>
   );
 }
