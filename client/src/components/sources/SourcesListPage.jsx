@@ -1,9 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { LuRefreshCw, LuSearch } from 'react-icons/lu';
 import { useApi } from '../../hooks/useApi.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
-import { Page, Card, Pill, Button, Input, Select, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, cx } from '../ui/kit.jsx';
+import { Page, Card, Pill, Button, Select, Segmented, Toggle, Toolbar, SearchInput, StatTile, LinkButton, RefreshButton, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, cx } from '../ui/kit.jsx';
 import SourcesPanel from '../panels/SourcesPanel.jsx';
 import Typeahead from '../ui/Typeahead.jsx';
 import RunControl from './RunControl.jsx';
@@ -49,13 +48,7 @@ export function categoryFooter(j) {
 }
 
 function Tile({ label, value, sub, tone }) {
-  return (
-    <Card className="flex flex-col">
-      <span className="text-[10px] uppercase tracking-widest text-osint-muted">{label}</span>
-      <span className={cx('text-xl font-mono font-bold', tone || 'text-osint-text')}>{value}</span>
-      {sub && <span className="text-[10px] text-osint-muted mt-0.5">{sub}</span>}
-    </Card>
-  );
+  return <StatTile label={label} value={value} hint={sub} tone={tone} />;
 }
 
 function FacetSelect({ label, value, onChange, facet, labelled }) {
@@ -96,7 +89,7 @@ export function SemanticSourceResults({ q, k = 50, kind = '' }) {
             <thead><tr className="border-b border-osint-border text-osint-muted uppercase tracking-wider text-left"><th className="px-3 py-2">Source</th><th className="px-3 py-2">Kind</th><th className="px-3 py-2">Category</th><th className="px-3 py-2 text-right">Score</th><th className="px-3 py-2 text-right">Vector · keyword rank</th><th className="px-3 py-2 text-right">Run</th></tr></thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id} className="border-b border-osint-border/40 hover:bg-white/5">
+                <tr key={r.id} className="border-b border-osint-border/40 hover:bg-osint-panel">
                   <td className="px-3 py-2"><Link to={`/console/sources/${encodeURIComponent(r.id)}`} className="text-osint-text hover:text-accent">{r.name || r.id}</Link><div className="font-mono text-[10px] text-osint-muted">{r.id}</div></td>
                   <td className="px-3 py-2 font-mono text-[11px] text-osint-muted">{r.kind}</td>
                   <td className="px-3 py-2 font-mono text-[11px] text-osint-muted">{r.category || '—'}</td>
@@ -139,12 +132,13 @@ export default function SourcesListPage() {
   const registryTotal = list.meta?.registry_total ?? collectors.data?.meta?.registry_total ?? null;
 
   return (
-    <Page wide title="Sources"
-      subtitle={<span>Every registered source, searched on the server · <Link to="/console/collectors" className="text-accent hover:underline">collectors</Link></span>}
-      actions={<div className="flex items-center gap-2">
-        <Button size="sm" onClick={() => setShowProbe((v) => !v)} className={cx(showProbe && 'border-accent/40 text-accent')} title="Live probe detail (operator tool)">Probe detail</Button>
-        <Button size="sm" onClick={() => { list.reload(); summary.reload({ silent: true }); }} title="Reload" aria-label="Reload"><LuRefreshCw size={12} /></Button>
-      </div>}
+    <Page title="Sources"
+      subtitle="Every registered source, searched on the server."
+      actions={<>
+        <LinkButton to="/console/collectors">Collectors</LinkButton>
+        <Button onClick={() => setShowProbe((v) => !v)} aria-pressed={showProbe} className={cx(showProbe && 'border-accent/40 text-accent')} title="Live probe detail (operator tool)">Probe detail</Button>
+        <RefreshButton onClick={() => { list.reload(); summary.reload({ silent: true }); }} label="Reload sources" />
+      </>}
     >
       {showProbe && <div className="absolute top-3 right-3 z-40"><SourcesPanel onClose={() => setShowProbe(false)} /></div>}
       <CadenceCard canEdit={canEditCadence} />
@@ -152,28 +146,28 @@ export default function SourcesListPage() {
       {summary.error && <ErrorNotice error={summary.error} title="Could not load the fleet summary" onRetry={summary.reload} />}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2">
         <Tile label="Registered" value={registryTotal != null ? fmtCount(registryTotal) : NOT_MEASURED} sub={[collectors.data?.meta ? `${fmtCount(collectors.data.meta.total)} collectors` : null, sum && registryTotal != null && sum.total !== registryTotal ? `status tallies cover ${fmtCount(sum.total)} rows (incl. breach catalog)` : null].filter(Boolean).join(' · ') || undefined} />
-        <Tile label="Online" value={sum ? fmtCount(sum.online) : NOT_MEASURED} tone="text-neon-green" sub="last run stored records" />
-        <Tile label="Degraded" value={sum ? fmtCount(sum.degraded) : NOT_MEASURED} tone="text-accent" sub="last run stored nothing" />
-        <Tile label="Offline" value={sum ? fmtCount(sum.offline) : NOT_MEASURED} tone="text-neon-red" sub="last run failed" />
+        <Tile label="Online" value={sum ? fmtCount(sum.online) : NOT_MEASURED} tone="success" sub="last run stored records" />
+        <Tile label="Degraded" value={sum ? fmtCount(sum.degraded) : NOT_MEASURED} tone="warning" sub="last run stored nothing" />
+        <Tile label="Offline" value={sum ? fmtCount(sum.offline) : NOT_MEASURED} tone="danger" sub="last run failed" />
         <Tile label="Pending" value={sum ? fmtCount(sum.pending) : NOT_MEASURED} sub="never run" />
         <Tile label="Needs key" value={sum ? fmtCount(sum.missingKey) : NOT_MEASURED} sub={sum ? `${fmtCount(sum.requiresKey)} require one` : undefined} />
         <Tile label="Summary age" value={summary.loadedAt ? relativeTime(new Date(summary.loadedAt).toISOString()) : NOT_MEASURED} sub="refreshes every 30 s" />
       </div>
 
-      <form onSubmit={(e) => { e.preventDefault(); set({ q: draft.trim() }); }} className="flex flex-wrap items-center gap-2">
-        <div className="relative flex-1 min-w-[220px]">
-          <LuSearch aria-hidden="true" size={13} className="absolute left-2 top-2.5 text-osint-muted" />
-          <Input className="pl-7 w-full" aria-label="Search sources" placeholder="search id, name, 日本語, description, collector, host…" value={draft} onChange={(e) => setDraft(e.target.value)} />
-        </div>
-        <Button type="submit" variant="primary">Search</Button>
-        <Toggle on={semantic} onChange={setSemantic} label="by meaning" />
-        {semantic && (
-          <Select value={semKind} onChange={(e) => setSemKind(e.target.value)} aria-label="Kind of source to find">
-            <option value="">any kind</option>
-            <option value="pivot">entity pivots</option>
-            <option value="scheduled">scheduled feeds</option>
-          </Select>
-        )}
+      <form onSubmit={(e) => { e.preventDefault(); set({ q: draft.trim() }); }} className="space-y-2">
+        <Toolbar>
+          <SearchInput aria-label="Search sources" placeholder="search id, name, 日本語, description, collector, host…" value={draft} onChange={(e) => setDraft(e.target.value)} />
+          <Button type="submit" variant="primary">Search</Button>
+          <Toggle on={semantic} onChange={setSemantic} label="By meaning" />
+          {semantic && (
+            <Select value={semKind} onChange={(e) => setSemKind(e.target.value)} aria-label="Kind of source to find">
+              <option value="">any kind</option>
+              <option value="pivot">entity pivots</option>
+              <option value="scheduled">scheduled feeds</option>
+            </Select>
+          )}
+        </Toolbar>
+        <Toolbar>
         <FacetSelect label="all groups" value={filters.group} onChange={(v) => set({ group: v })} facet={facets?.groups} labelled />
         {/* ~640 collectors but the facet carries the top N: a typeahead on the
             collectors route reaches every one of them. */}
@@ -194,13 +188,17 @@ export default function SourcesListPage() {
         <FacetSelect label="all statuses" value={filters.status} onChange={(v) => set({ status: v })} facet={facets?.statuses} />
         {/* "broken" is every state that is not ok — one query, so a state added
             later cannot be missed by adding four counts together. */}
-        {filters.key && <Button size="sm" type="button" className="border-accent/40 text-accent font-mono" title="Only sources that need this credential (click to clear)" onClick={() => set({ key: '' })}>needs {filters.key} ✕</Button>}
+        {filters.key && <Button type="button" className="border-accent/40 text-accent font-mono" title="Only sources that need this credential (click to clear)" onClick={() => set({ key: '' })}>needs {filters.key} ✕</Button>}
         <FacetSelect label="all health" value={filters.health} onChange={(v) => set({ health: v })} facet={facets?.healths} />
-        <Button size="sm" type="button" aria-pressed={filters.kind === 'pivot'} className={cx(filters.kind === 'pivot' && 'border-accent/40 text-accent')} title="Entity pivots: sources you run with an entity" onClick={() => set({ kind: filters.kind === 'pivot' ? '' : 'pivot' })}>pivots only</Button>
-        <Toggle on={Boolean(filters.has_items)} onChange={(v) => set({ has_items: v })} label="with items only" />
-        <Segmented value={filters.sort || 'name'} onChange={(v) => set({ sort: v })} options={[{ value: 'name', label: 'name' }, { value: 'items', label: 'items' }, { value: 'fetched', label: 'fetched' }, { value: 'grade', label: 'grade' }, { value: 'collector', label: 'collector' }]} />
-        <Toggle on={Boolean(filters.desc)} onChange={(v) => set({ desc: v })} label="desc" />
-        {Object.keys(filters).length > 0 && <Button size="sm" variant="ghost" onClick={() => setSp(new URLSearchParams(), { replace: true })}>clear</Button>}
+        <Button type="button" aria-pressed={filters.kind === 'pivot'} className={cx(filters.kind === 'pivot' && 'border-accent/40 text-accent')} title="Entity pivots: sources you run with an entity" onClick={() => set({ kind: filters.kind === 'pivot' ? '' : 'pivot' })}>pivots only</Button>
+        <Toggle on={Boolean(filters.has_items)} onChange={(v) => set({ has_items: v })} label="With items only" />
+        </Toolbar>
+        <Toolbar>
+        <span className="text-xs text-osint-muted">Sort</span>
+        <Segmented label="Sort sources by" value={filters.sort || 'name'} onChange={(v) => set({ sort: v })} options={[{ value: 'name', label: 'name' }, { value: 'items', label: 'items' }, { value: 'fetched', label: 'fetched' }, { value: 'grade', label: 'grade' }, { value: 'collector', label: 'collector' }]} />
+        <Toggle on={Boolean(filters.desc)} onChange={(v) => set({ desc: v })} label="Descending" />
+        {Object.keys(filters).length > 0 && <Button variant="ghost" onClick={() => setSp(new URLSearchParams(), { replace: true })}>Clear filters</Button>}
+        </Toolbar>
       </form>
 
       {semantic && <SemanticSourceResults q={filters.q || ''} kind={semKind} />}
@@ -228,7 +226,7 @@ export default function SourcesListPage() {
             </thead>
             <tbody>
               {list.rows.map((s) => (
-                <tr key={s.id} className="border-b border-osint-border/40 hover:bg-white/5">
+                <tr key={s.id} className="border-b border-osint-border/40 hover:bg-osint-panel">
                   <td className="px-3 py-2">
                     <Pill tone={statusTone(s.status)}>{s.status || 'pending'}</Pill>
                     {/* WHY it is not working, next to the fact that it is not.

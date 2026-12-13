@@ -9,6 +9,7 @@
 #include "lib/feedlib.h"
 #include "lib/geojson.h"
 #include "_timefmt.inc"
+#include "_opensky_auth.inc"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -191,28 +192,11 @@ static const char *CATEGORY_LABELS[] = {
   "Point Obstacle", "Cluster Obstacle", "Line Obstacle",
 };
 
-/* OAuth2 client-credentials token; NULL when creds absent or request fails. */
-static char *opensky_token(const source_ctx *ctx) {
-  const char *cid = jo_getenv("OPENSKY_CLIENT_ID");
-  const char *csec = jo_getenv("OPENSKY_CLIENT_SECRET");
-  if (!cid || !*cid || !csec || !*csec) return NULL;
-  char body[1024];
-  snprintf(body, sizeof body,
-    "grant_type=client_credentials&client_id=%s&client_secret=%s", cid, csec);
-  const char *hdrs[] = { "Content-Type: application/x-www-form-urlencoded", NULL };
-  cJSON *j = feed_post_json(ctx->http,
-    "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token",
-    body, hdrs, 15000);
-  if (!j) return NULL;
-  cJSON *at = cJSON_GetObjectItem(j, "access_token");
-  char *tok = (at && cJSON_IsString(at)) ? strdup(at->valuestring) : NULL;
-  cJSON_Delete(j);
-  return tok;
-}
+/* OAuth2 client-credentials token: _opensky_auth.inc (shared with world-aircraft). */
 
 /* Returns cJSON array of Features, or NULL on failure (JS returns null). */
 static cJSON *try_opensky(const source_ctx *ctx) {
-  char *tok = opensky_token(ctx);
+  char *tok = opensky_oauth_token(ctx);
   cJSON *data = NULL;
   if (tok) {
     char auth[2048];

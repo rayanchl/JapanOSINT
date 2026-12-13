@@ -290,7 +290,7 @@ static int pod_run(const source_ctx *ctx, intel_sink *sink) {
     }
     char prov[64] = {0};
     double lat = 0, lon = 0;
-    char *json = geoproxy_geocode_forward(q, NULL);
+    char *json = geoproxy_geocode_forward_online(q, NULL);
     int ok = first_jp_hit(json, &lat, &lon, prov, sizeof prov,
                           alat[i], alon[i], (double)max_km);
     free(json);

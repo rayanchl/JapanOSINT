@@ -52,4 +52,19 @@ char *dataapi_layer_admit(db_handle *db, const char *id,
 char *dataapi_layer_fc(db_handle *db, const char *layer_id,
                        int limit, int offset);
 
+/* The same, with entity fusion chosen explicitly. A layer whose data_type has
+ * a row in core/fusion_keys.def is served FUSED by dataapi_layer_fc(): one
+ * feature per entity, every member kept (core/entity_fusion.h), limit/offset
+ * and records_available counted in FEATURES, the stored row count beside it
+ * as records_raw, and the fusion's own figures in _meta.fusion. fuse=0 serves
+ * the stored rows one by one (the raw view, `?fuse=0` on the route).
+ * JO_FUSION=0 turns fusion off server-wide. */
+char *dataapi_layer_fc_ex(db_handle *db, const char *layer_id,
+                          int limit, int offset, int fuse);
+
+/* 1 when GET /api/data/<id> must be served by the fused layer builder rather
+ * than a per-source or sweep path: `id` is a curated layer with a fusion
+ * rule (and fusion is on), so both clients read the same entities. */
+int dataapi_layer_is_fused(const char *id);
+
 #endif

@@ -11,7 +11,7 @@ struct SchedulerView: View {
     var body: some View {
         Group {
             if loading, jobs.isEmpty {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                LoadingStateView()
             } else if errorMessage != nil, jobs.isEmpty {
                 OfflineStateView(retry: { Task { await load() } })
             } else if jobs.isEmpty {
@@ -22,7 +22,7 @@ struct SchedulerView: View {
                 )
             } else {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 12) {
+                    VStack(alignment: .leading, spacing: Space.md) {
                         Text("Cron jobs").font(.headline).foregroundStyle(theme.text)
                         ForEach(jobs) { job in
                             jobCard(job)
@@ -47,7 +47,7 @@ struct SchedulerView: View {
     }
 
     private func jobCard(_ job: SchedulerJob) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Space.xs) {
             HStack {
                 Text(job.id).font(.subheadline.bold()).foregroundStyle(theme.text)
                 Spacer()
@@ -62,7 +62,7 @@ struct SchedulerView: View {
             if let d = job.description {
                 Text(d).font(.caption).foregroundStyle(theme.textMuted)
             }
-            HStack(spacing: 12) {
+            HStack(spacing: Space.md) {
                 if let last = job.last_run {
                     Label(relativeTime(last), systemImage: "clock.arrow.circlepath")
                         .font(.caption2)
@@ -77,7 +77,7 @@ struct SchedulerView: View {
         }
         .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 10))
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
     }
 
     private func load() async {

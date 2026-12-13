@@ -152,6 +152,13 @@ static const hg_override g_over_builtin[] = {
    * a failed page clears the cycle position rather than bookmarking a refused
    * page, so it re-read the same 25 accounts of 10,000 every day. */
   { "apilist.tronscanapi.com", 1000 },
+  /* opendata.adsb.fi allows about one request a second and, above that,
+   * soft-throttles by answering 200 with an EMPTY aircraft list rather than a
+   * 429 (OSIRIS src/app/api/flights/route.ts pacer, ported 2026-12-09). An
+   * empty list from a 250 NM circle over a busy corridor is that throttle,
+   * not a quiet sky. world-aircraft's 30-circle sweep, sec-adsb-fi-mil and the
+   * ADSB_FI pivot all share the host, so the floor sits at the fetch. */
+  { "opendata.adsb.fi", 1100 },
 };
 #define HG_N_BUILTIN ((int)(sizeof g_over_builtin / sizeof g_over_builtin[0]))
 static hg_override g_over[HG_MAX_OVERRIDES];

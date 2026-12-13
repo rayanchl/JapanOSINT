@@ -42,6 +42,18 @@ export function categoryLabel(cat) {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+// Country scope as the server states it (GET /api/layers `countries`,
+// `global`, `countries_basis`). Absent keys stay absent: "no claim" is a
+// different fact from "no countries" (layerCountryScope.js reads the gap).
+function countryFields(srv) {
+  if (!srv) return {};
+  const out = {};
+  if (Array.isArray(srv.countries)) out.countries = srv.countries.filter((c) => typeof c === 'string');
+  if (typeof srv.global === 'boolean') out.global = srv.global;
+  if (typeof srv.countries_basis === 'string') out.countries_basis = srv.countries_basis;
+  return out;
+}
+
 function pickModality(v) {
   return MODALITIES.includes(v) ? v : null;
 }
@@ -94,6 +106,7 @@ export function buildCatalog(serverLayers, clientDefs) {
       kind: srv ? (srv.kind || null) : 'client',
       sources: srv && Array.isArray(srv.sources) ? srv.sources : [],
       records_geocoded: srv && Number.isFinite(srv.records_geocoded) ? srv.records_geocoded : null,
+      ...countryFields(srv),
       temporal: srv?.temporal || (def.temporal ? { field: def.temporalKey || 'year_month' } : null),
       // The temporal WINDOW selector in the panel filters on year_month-style
       // strings and only for layers the client table declared temporal; the
@@ -124,6 +137,7 @@ export function buildCatalog(serverLayers, clientDefs) {
       kind: srv.kind || null,
       sources: Array.isArray(srv.sources) ? srv.sources : [],
       records_geocoded: Number.isFinite(srv.records_geocoded) ? srv.records_geocoded : null,
+      ...countryFields(srv),
       temporal: srv.temporal || null,
       temporalKey: null,
       clientTemporal: false,

@@ -12,6 +12,7 @@
 #include "sourceapi.h"
 #include "source_settings.h"
 #include "miscapi.h"
+#include "countrygeo.h"
 #include "entityapi.h"
 #include "tenantapi.h"
 #include "alertsapi.h"
@@ -58,11 +59,14 @@
 #include "dbexplorerapi.h"
 #include "maintenanceapi.h"
 #include "geoproxyapi.h"
+#include "worldmobapi.h"
+#include "windapi.h"
 #include "sweepapi.h"
 #include "searchapi.h"
 #include "progress.h"
 #include "dataapi.h"
 #include "transitapi.h"
+#include "worldapi.h"
 #include "camera_store.h"
 #include "breach_store.h"
 #include "breach_jobs.h"
@@ -1578,7 +1582,7 @@ static int export_offload(hs_conn *c, exp_arg *ea) {
  * re-hash it before a byte is served; OB_BREACH_VERIFY asks a DNS-over-HTTPS
  * resolver for a TXT record. All three ran inline until 2026-12-05. */
 typedef enum { OB_GEOCODE, OB_REVERSE, OB_PLATEAU, OB_PROBE, OB_CAMPROXY,
-               OB_BREACH_SEARCH, OB_BREACH_RESCAN,
+               OB_BREACH_SEARCH, OB_BREACH_RESCAN, OB_WORLDMOB, OB_WIND,
                OB_EVIDENCE_RAW, OB_STILL_RAW, OB_BREACH_VERIFY } ob_kind;
 
 typedef struct {
@@ -1672,6 +1676,13 @@ static void *ob_thread(void *vp) {
       else    wakeup_reply_raw(a->mgr, a->cid, img, ilen, ict);
       break;
     }
+    case OB_WORLDMOB: {          /* s1 = live|aircraft|route|resolve, s2 = arg */
+      int st = 500;
+      char *b = worldmob_lookup(a->s1, a->s2, &st);
+      if (b) wakeup_reply_big(a->mgr, a->cid, st, b);
+      else   wakeup_reply(a->mgr, a->cid, 500, "{\"error\":\"server_error\"}");
+      break;
+    }
     case OB_BREACH_SEARCH: {
       db_handle own;
       db_handle *db = db_worker_open(&own, g_db);
@@ -1680,6 +1691,14 @@ static void *ob_thread(void *vp) {
       db_worker_close(&own);
       if (b) wakeup_reply_big(a->mgr, a->cid, 200, b);
       else   wakeup_reply(a->mgr, a->cid, 400, "{\"error\":\"invalid breach query\"}");
+      break;
+    }
+    case OB_WIND: {              /* NOMADS download + GRIB2 decode, up to 30 s */
+      int st = 200;
+      char *b = a->s2[0] ? windapi_at(a->s1, a->s2, &st)
+                                     : windapi_index(&st);
+      if (b) wakeup_reply_big(a->mgr, a->cid, st, b);
+      else   wakeup_reply(a->mgr, a->cid, 500, "{\"error\":\"server_error\"}");
       break;
     }
     case OB_BREACH_RESCAN: {
@@ -2179,7 +2198,12 @@ static char *layer_geojson_route(db_handle *db, const char *tenant, const char *
   if (hs_get_var(&q, "limit", v, sizeof v) > 0) lim = atoi(v);
   v[0] = 0;
   if (hs_get_var(&q, "offset", v, sizeof v) > 0) off = atoi(v);
-  char *body = dataapi_layer_fc(db, id, lim, off);
+  /* ?fuse=0: the stored rows one by one (an entity layer is otherwise served
+   * one feature per entity — core/entity_fusion.h). */
+  int fuse = 1;
+  v[0] = 0;
+  if (hs_get_var(&q, "fuse", v, sizeof v) > 0 && (v[0] == '0' || v[0] == 'f')) fuse = 0;
+  char *body = dataapi_layer_fc_ex(db, id, lim, off, fuse);
   if (!body) {
     *status = 404;
     return strdup("{\"error\":\"Layer not found\"}");
@@ -2551,7 +2575,14 @@ static void *datarun_thread(void *vp) {
   auth_email_verified_set(a->email_verified);
   db_handle own;
   db_handle *db = db_worker_open(&own, a->db);
-  char *body = sweepapi_data(db, a->id);
+  /* An entity layer (core/fusion_keys.def) is served by the fused layer
+   * builder on BOTH routes, so /api/data/<id> (the app's first page) and
+   * /api/layers/<id>/geojson (the site, and the app's next pages) are one
+   * collection with one cursor. Before this, /api/data/cameras served the
+   * camera keyspace and /api/data/unified-flights only the re-emit source. */
+  char *body = dataapi_layer_is_fused(a->id) ? dataapi_layer_fc(db, a->id, 0, 0)
+                                             : NULL;
+  if (!body) body = sweepapi_data(db, a->id);
   int refused = 0;
   a->wdb = db;
   if (!body) body = dataapi_layer_admit(db, a->id, data_allow_run, a, &refused);
@@ -3464,6 +3495,32 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
      * contract fixture tests/contract/_api_layers_v2.json. */
     if (eq(u, "/api/layers")) {
       sem_spawn(c, hm, layers_list_route, "", "", 0);
+      return;
+    }
+
+    /* GET /api/countries/at?lat=&lon= — the ACTIVE country for a map centre
+     * (core/countrygeo.h's point rule: inside a polygon, else the nearest
+     * coast within 200 nmi, else none) + its neighbours and the layer-panel
+     * scope. GET /api/countries — the whole neighbour table
+     * (data/geo/country_neighbours.tsv). Offline, compiled-in data; cheap. */
+    if (eq(u, "/api/countries/at")) {
+      char la[32] = {0}, lo[32] = {0};
+      if (hs_get_var(&hm->query, "lat", la, sizeof la) <= 0 ||
+          hs_get_var(&hm->query, "lon", lo, sizeof lo) <= 0) {
+        reply_json(c, 400, "{\"error\":\"lat and lon are required\"}");
+        return;
+      }
+      char *e1 = NULL, *e2 = NULL;
+      double dla = strtod(la, &e1), dlo = strtod(lo, &e2);
+      char *b = (e1 && !*e1 && e2 && !*e2) ? countrygeo_at_json(dla, dlo) : NULL;
+      if (!b) { reply_json(c, 400, "{\"error\":\"lat/lon out of range\"}"); return; }
+      reply_json(c, 200, b); free(b);
+      return;
+    }
+    if (eq(u, "/api/countries")) {
+      char *b = countrygeo_table_json();
+      if (!b) { reply_json(c, 500, "{\"error\":\"country table unavailable\"}"); return; }
+      reply_json(c, 200, b); free(b);
       return;
     }
 
@@ -4674,6 +4731,24 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       if (ob_offload(c, &oa)) return;
       char *b=geoproxy_geocode_reverse(lat,lon);
       reply_json(c,200,b); free(b); return;
+    }
+    /* GET /api/world/weather/wind — NOAA GFS 10 m wind (core/windapi.c).
+     * No params: {run, times[]}; ?run=&time= (or ?time=): the decoded grid,
+     * u/v in tenths of m/s. Off-loop: a miss downloads from NOMADS. */
+    if (eq(u,"/api/world/weather/wind")) {
+      ob_arg oa = {0};
+      oa.kind = OB_WIND;
+      int ht = hs_get_var(&hm->query,"time",oa.s2,sizeof oa.s2);
+      if (ht <= 0) ht = hs_get_var(&hm->query,"t",oa.s2,sizeof oa.s2);
+      hs_get_var(&hm->query,"run",oa.s1,sizeof oa.s1);
+      if (ht <= 0) oa.s2[0] = 0;
+      if (oa.s1[0] && !oa.s2[0]) {
+        reply_json(c,400,"{\"error\":\"time is required with run\"}"); return;
+      }
+      if (ob_offload(c, &oa)) return;
+      int st = 200;
+      char *b = oa.s2[0] ? windapi_at(oa.s1, oa.s2, &st) : windapi_index(&st);
+      reply_json(c, st, b ? b : "{\"error\":\"server_error\"}"); free(b); return;
     }
     if (eq(u,"/api/plateau/tilesets")) {
       char lv[16]={0}; int hl=hs_get_var(&hm->query,"lod",lv,sizeof lv);
@@ -5921,6 +5996,43 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       return;
     }
 
+    /* GET /api/world/{aviation,cameras}/... — OSIRIS aircraft card + camera
+     * viewer lookups (core/worldmobapi.c). Upstream lookups run off-loop. */
+    if (eq(u, "/api/world/cameras/details")) {
+      char *ids = NULL;
+      {
+        size_t cap = 8192;
+        ids = calloc(1, cap);
+        if (ids) hs_get_var(&hm->query, "ids", ids, cap);
+      }
+      int st = 500;
+      char *body = ids ? worldmob_camera_details(g_db, ids, &st) : NULL;
+      free(ids);
+      if (!body) { reply_json(c, 500, "{\"error\":\"camera details failed\"}"); return; }
+      reply_json(c, st, body); free(body); return;
+    }
+    if (eq(u, "/api/world/aviation/live") || eq(u, "/api/world/aviation/aircraft") ||
+        eq(u, "/api/world/aviation/route") || eq(u, "/api/world/cameras/resolve")) {
+      ob_arg oa = {0};
+      oa.kind = OB_WORLDMOB;
+      const char *what = eq(u, "/api/world/aviation/live") ? "live"
+                       : eq(u, "/api/world/aviation/aircraft") ? "aircraft"
+                       : eq(u, "/api/world/aviation/route") ? "route" : "resolve";
+      const char *param = !strcmp(what, "route") ? "callsign"
+                        : !strcmp(what, "resolve") ? "url" : "hex";
+      snprintf(oa.s1, sizeof oa.s1, "%s", what);
+      int got = hs_get_var(&hm->query, param, oa.s2, sizeof oa.s2);
+      if (got < 0 || (size_t)got >= sizeof oa.s2 - 1) {
+        reply_json(c, 400, "{\"error\":\"missing or over-long parameter\"}");
+        return;
+      }
+      if (ob_offload(c, &oa)) return;
+      int st = 500;
+      char *body = worldmob_lookup(oa.s1, oa.s2, &st);
+      if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
+      reply_json(c, st, body); free(body); return;
+    }
+
     /* GET /api/data/cameras/proxy?camera_uid= — port of data.js cameras/proxy.
      * Serves the upstream camera image over our own origin so iOS doesn't need
      * an ATS exception per discovered IP. Bytes are from an arbitrary internet
@@ -6154,7 +6266,9 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         /* Thread spawn failed (rare): run inline rather than drop the request.
          * This is the old behaviour, freeze included, and it is the right
          * trade for an allocation failure that should not happen. */
-        char *body = sweepapi_data(g_db, did);
+        char *body = dataapi_layer_is_fused(did) ? dataapi_layer_fc(g_db, did, 0, 0)
+                                                 : NULL;
+        if (!body) body = sweepapi_data(g_db, did);
         datarun_arg ia = {0};
         snprintf(ia.uid, sizeof ia.uid, "%s", usr.id);
         snprintf(ia.id, sizeof ia.id, "%s", did);
@@ -6170,6 +6284,30 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
           "{\"error\":\"collector_run_rate_limited\"}"); return; }
         if (body) { reply_json(c, 200, body); free(body); return; }
       }
+    }
+
+    /* /api/world/{places,sanctions,dossier} — core/worldapi.h (OSIRIS places,
+     * sanctions screen and region dossier). Off-loop: each may call one
+     * upstream (Wikidata, OSRM/Valhalla, OpenSanctions) or scan a radius. */
+    if (starts(u, "/api/world/places/") || starts(u, "/api/world/sanctions") ||
+        starts(u, "/api/world/dossier") || starts(u, "/api/world/digest")) {
+      char wp[256] = {0};
+      size_t pre = strlen("/api/world");
+      size_t sl = u.len - pre;
+      if (sl >= sizeof wp) {
+        reply_json(c, 414, "{\"error\":\"uri_too_long\"}");
+        return;
+      }
+      memcpy(wp, u.buf + pre, sl); wp[sl] = 0;
+      /* dossier and digest read intel_items, which is tenant-scoped */
+      if (starts(u, "/api/world/dossier") || starts(u, "/api/world/digest")) {
+        tenant_ctx tc;
+        if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
+        sem_spawn(c, hm, worldapi_route, tc.tenant_id, wp, opgate_check(&usr) == 0);
+      } else {
+        sem_spawn(c, hm, worldapi_route, "", wp, opgate_check(&usr) == 0);
+      }
+      return;
     }
 
     /* /api/transit* — port of routes/transit.js (transport sweep + gtfs_*). */

@@ -730,6 +730,11 @@ typedef struct hp_source {
    * walk over every registered row (hp_outcome_when_check). Off when NULL.
    * Appended last. */
   const char *outcome_when;
+  /* What an entity pivot accepts (source_def.accepts, core/source_card.h names),
+   * for a row whose {q} is bound to no named parameter the card can read:
+   * a PATH segment (t.me/s/{qn}). Adds to the derived label, never replaces
+   * it. Appended last so no existing initializer moves. */
+  const char *accepts;
 } hp_source;
 
 /* Register `n` rows. `defs` must be static storage of at least n entries owned

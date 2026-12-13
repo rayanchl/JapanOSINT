@@ -51,7 +51,7 @@ struct AlertInboxView: View {
     var body: some View {
         Group {
             if model.loading && model.events.isEmpty {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                LoadingStateView()
             } else if model.events.isEmpty {
                 emptyState
             } else {
@@ -382,7 +382,7 @@ struct AlertInboxRow: View {
                 }
             }
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, Space.xs)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(event.unread ? "Unread. \(title)" : title)
     }

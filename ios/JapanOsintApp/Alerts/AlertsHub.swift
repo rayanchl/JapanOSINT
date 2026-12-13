@@ -33,6 +33,7 @@ struct AlertsHub: View {
             switch mapNav.alertsSegment {
             case .inbox:    AlertInboxView(model: inbox)
             case .rules:    AlertsTab()
+            case .digest:   AlertDigestView()
             case .timeline: TimelineScreen()
             }
         }

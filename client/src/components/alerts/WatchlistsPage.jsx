@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { LuRefreshCw, LuEye, LuTrash2, LuPencil, LuX } from 'react-icons/lu';
+import { LuEye, LuTrash2, LuPencil, LuX } from 'react-icons/lu';
 import { usePaged } from '../../hooks/useCases.js';
 import { api, errorMessage } from '../../api/client.js';
 import { useEntitySearch } from '../../hooks/useSearch.js';
@@ -11,8 +11,7 @@ import { canWriteWorkspace, readOnlyNote } from '../../auth/roles.js';
 import { useMemberNames, authorLabel } from '../../hooks/useMembers.js';
 import {
   Page, Card, Pill, Button, Input, Field, Toggle, Sheet, ConfirmDialog, ErrorNotice, EmptyState, LoadingState,
-  BoundNote, CopyButton, toast, cx,
-} from '../ui/kit.jsx';
+  BoundNote, CopyButton, toast, cx, RefreshButton } from '../ui/kit.jsx';
 import { isMuted, muteLabel } from './alertShared.jsx';
 
 /**
@@ -71,7 +70,7 @@ export default function WatchlistsPage() {
       subtitle="Entities this workspace is following — every member sees every watchlist. Any new item that mentions one of them fires the watchlist's alert rule."
       actions={(
         <>
-          <Button onClick={() => reload()} title="Refresh watchlists"><LuRefreshCw size={13} /></Button>
+          <RefreshButton onClick={() => reload()} label="Refresh watchlists" />
           {canWrite && <Button variant="primary" onClick={() => setEditing('new')}><LuEye size={13} /> New watchlist</Button>}
         </>
       )}
@@ -224,7 +223,7 @@ function WatchlistEditor({ open, watchlist, onClose, onSaved }) {
               const on = selected.some((s) => s.id === e.entity_id);
               return (
                 <li key={e.entity_id}>
-                  <button type="button" disabled={on} onClick={() => add(e)} className="w-full flex items-center gap-2 px-2 py-1.5 text-left hover:bg-white/5 disabled:opacity-40">
+                  <button type="button" disabled={on} onClick={() => add(e)} className="w-full flex items-center gap-2 px-2 py-1.5 text-left hover:bg-osint-panel disabled:opacity-40">
                     <span className={cx('px-1.5 py-0.5 rounded border text-[10px]', v.color)}>{v.label}</span>
                     <span className="text-sm text-osint-text flex-1 truncate">{e.value}</span>
                     <span className="text-[11px] text-osint-muted font-mono">{e.mention_count} mentions</span>

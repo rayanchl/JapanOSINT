@@ -162,6 +162,6 @@ static const source_def mar_nga_world_port_index_def = {
   .category = "transport", .type = "dataset", .url = WPI_URL,
   .description = "The authoritative ~3,700-entry world port reference: location, harbour type and size, channel/anchorage/cargo-pier depths, max vessel dimensions, pilotage, tugs, repair and medical facilities for every major port.",
   .license = "US Government work (NGA), public domain",
-  .layer = NULL, .free_tier = 1,
+  .layer = "unified-port-infra", .free_tier = 1,   /* world ports on the Ports layer (2026-12-09) */
 };
 REGISTER_SOURCE(mar_nga_world_port_index_def)

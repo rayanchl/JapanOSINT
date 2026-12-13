@@ -63,7 +63,7 @@ struct TimeSliderView: View {
                 stepAndPickerRow
             }
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Space.md)
         .padding(.vertical, 10)
         // Same color + material as the system tab bar (Map / Intel / Search …).
         // Shared with the map's top bar — see `mapBarSurface` in Theme.swift.
@@ -101,7 +101,7 @@ struct TimeSliderView: View {
 
     private var compactRow: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 8) {
+            HStack(spacing: Space.sm) {
                 livePill
                     .fixedSize()
                 timeLabel
@@ -129,7 +129,7 @@ struct TimeSliderView: View {
                     // Padding reserves room so the slider's thumb (8pt
                     // radius idle, 11pt while dragging) never butts up
                     // against the trailing window chip.
-                    .padding(.trailing, 4)
+                    .padding(.trailing, Space.xs)
                 windowChipCompact
                     .fixedSize()
             }
@@ -149,7 +149,7 @@ struct TimeSliderView: View {
         } label: {
             HStack(spacing: 6) {
                 Circle()
-                    .fill(playback.isReplaying ? Color.secondary : Color.red)
+                    .fill(playback.isReplaying ? theme.textMuted : theme.danger)
                     .frame(width: 8, height: 8)
                     .scaleEffect(playback.isReplaying ? 1.0 : pulseScale)
                 Text(playback.isReplaying ? relativeAgo(playback.at) : "LIVE")
@@ -166,8 +166,8 @@ struct TimeSliderView: View {
             // gray during replay so it visually steps back while the replay
             // window indicator (the outer card glow) carries the accent.
             .overlay(
-                Capsule().stroke(playback.isReplaying ? Color.secondary.opacity(0.3)
-                                                      : Color.red.opacity(0.55),
+                Capsule().stroke(playback.isReplaying ? theme.textMuted.opacity(0.3)
+                                                      : theme.danger.opacity(0.55),
                                   lineWidth: 1)
             )
         }
@@ -359,8 +359,8 @@ struct TimeSliderView: View {
                 .font(.caption.weight(.semibold).monospacedDigit())
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
+                .padding(.horizontal, Space.sm)
+                .padding(.vertical, Space.xs)
                 .mapBarSurface(in: Capsule())
         }
         .buttonStyle(.plain)
@@ -481,8 +481,8 @@ private struct TimeScrubber: View {
     private var bubble: some View {
         Text(bubbleText)
             .font(.caption2.weight(.semibold).monospacedDigit())
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
+            .padding(.horizontal, Space.sm)
+            .padding(.vertical, Space.xs)
             .mapBarSurface(in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)

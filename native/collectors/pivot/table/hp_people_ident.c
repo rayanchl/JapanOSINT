@@ -229,6 +229,10 @@ static const hp_source HP_PEOPLE[] = {
     .portal = "https://t.me", .record_type = "telegram-post",
     .tags = "\"telegram\",\"channels\"", .free_tier = 1,
     .url = "https://t.me/s/{qn}", .base = "https://t.me",
+    /* {qn} is a channel HANDLE in a path segment, which the card cannot read.
+     * core/source_card.h has no username/handle type; "text" (a word the
+     * upstream takes as given) is the nearest it defines (owner, 2026-12-09). */
+    .accepts = "text",
     /* 2026-12-11: only links into t.me itself — the channel and its posts
      * (`https://t.me/<channel>/<n>`). A name that is not a public channel is
      * redirected to t.me's "Contact @x" page, whose only anchors are a

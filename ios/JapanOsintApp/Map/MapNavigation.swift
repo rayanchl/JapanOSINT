@@ -36,12 +36,13 @@ enum CasesSegment: String, CaseIterable, Identifiable {
 
 /// Segments of Console › Alerts (`AlertsHub`).
 enum AlertsSegment: String, CaseIterable, Identifiable {
-    case inbox, rules, timeline
+    case inbox, rules, digest, timeline
     var id: String { rawValue }
     var label: String {
         switch self {
         case .inbox:    return "Inbox"
         case .rules:    return "Rules"
+        case .digest:   return "Digest"
         case .timeline: return "Timeline"
         }
     }

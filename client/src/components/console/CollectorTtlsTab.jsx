@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { LuRefreshCw, LuRotateCcw, LuSave, LuPlus } from 'react-icons/lu';
+import { LuRotateCcw, LuSave, LuPlus } from 'react-icons/lu';
 import { api, ApiError } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
-import { Section, Pill, Button, Input, Field, ErrorNotice, EmptyState, LoadingState, toast } from '../ui/kit.jsx';
+import { Section, Pill, Button, Input, Field, ErrorNotice, EmptyState, LoadingState, toast, RefreshButton } from '../ui/kit.jsx';
 
 /**
  * Per-source cache TTLs — GET /api/admin/collector-ttls and
@@ -117,7 +117,7 @@ export default function CollectorTtlsTab() {
         {addInvalid && <div className="text-[11px] text-neon-red mt-1">{addInvalid}</div>}
         {addErr && <div className="mt-2"><ErrorNotice error={addErr} title={forbidden(addErr) ? 'The server refused this account (platform-operator allowlist)' : 'Could not set'} /></div>}
       </Section>
-      <Section label={`Stored TTLs · ${rows.length}`} right={<Button size="sm" variant="ghost" onClick={() => reload()}><LuRefreshCw size={12} /></Button>} padded={false}>
+      <Section label={`Stored TTLs · ${rows.length}`} right={<RefreshButton size="sm" onClick={() => reload()} />} padded={false}>
         {loading && !data && <LoadingState />}
         {error && <div className="p-2"><ErrorNotice error={error} title={forbidden(error) ? 'The server refused this account (platform-operator allowlist)' : 'Could not load TTLs'} onRetry={reload} /></div>}
         {!error && data && rows.length === 0 && <EmptyState title={`No stored TTLs — every source uses the ${humanMs(meta.default_ttl_ms)} default.`} />}

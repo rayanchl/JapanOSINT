@@ -2,9 +2,9 @@ import React, { useCallback, useMemo, useRef, useState } from 'react';
 import useLoadOnChange from '../../hooks/useLoadOnChange.js';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { LuRefreshCw, LuMapPin, LuFileText, LuAtSign, LuBell, LuX } from 'react-icons/lu';
+import { LuMapPin, LuFileText, LuAtSign, LuBell, LuX } from 'react-icons/lu';
 import { api } from '../../api/client.js';
-import { Page, Card, Button, Input, Field, Segmented, ErrorNotice, EmptyState, LoadingState, CopyButton, cx } from '../ui/kit.jsx';
+import { Page, Card, Button, Input, Field, Segmented, ErrorNotice, EmptyState, LoadingState, CopyButton, cx, RefreshButton } from '../ui/kit.jsx';
 import Typeahead from '../ui/Typeahead.jsx';
 import { fmtAbs } from '../../utils/time.js';
 
@@ -153,10 +153,9 @@ export default function TimelinePage() {
 
   return (
     <Page
-      wide
       title="Timeline"
       subtitle="Intel items, entity mentions and alert events merged into one temporal stream. Times shown in JST."
-      actions={<Button onClick={load} title="Reload timeline"><LuRefreshCw size={13} /></Button>}
+      actions={<RefreshButton onClick={load} label="Reload timeline" />}
     >
       <Card className="space-y-3">
         <div className="flex flex-wrap items-end gap-3">

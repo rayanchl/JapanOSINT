@@ -139,6 +139,8 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when
             "base", "detail_url", "detail_key", "detail_path", "next_path",
             "page_param", "post_body", "content_type", "key_env", "type",
             "collector",
+            # what an entity pivot accepts (source_def.accepts), for a {q} in a path
+            "accepts",
             # The data URL is published on a landing page that re-links it
             # each edition (monthly attachment ids): hp_run fetches index_url
             # first and follows its first href containing index_href_must.

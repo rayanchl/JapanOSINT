@@ -15,6 +15,47 @@ final class LayerRegistry: ObservableObject {
     @Published private(set) var isLoading = false
     @Published private(set) var lastError: String?
 
+    /// The country under the Map tab's centre (GET /api/countries/at), which
+    /// scopes the Layers tab. nil until first answered; `activeCountryError`
+    /// is set when the request failed (the tab then hides nothing).
+    @Published private(set) var activeCountry: ActiveCountry?
+    @Published private(set) var activeCountryError: String?
+    /// Answers memoised per 0.1° cell, so small pans cost nothing.
+    private var countryMemo: [String: ActiveCountry] = [:]
+    private var countryRequestSeq = 0
+
+    /// Called by the Map tab when the camera settles.
+    func updateActiveCountry(lat: Double, lon: Double, baseURL: String) async {
+        guard lat.isFinite, lon.isFinite else { return }
+        var l = lon
+        while l > 180 { l -= 360 }
+        while l < -180 { l += 360 }
+        let key = "\(Int((lat * 10).rounded())):\(Int((l * 10).rounded()))"
+        if let hit = countryMemo[key] {
+            activeCountry = hit
+            activeCountryError = nil
+            return
+        }
+        countryRequestSeq += 1
+        let mine = countryRequestSeq
+        do {
+            let ans = try await API(baseURL: baseURL).countryAt(lat: lat, lon: l)
+            guard mine == countryRequestSeq else { return }
+            countryMemo[key] = ans
+            activeCountry = ans
+            activeCountryError = nil
+        } catch {
+            guard mine == countryRequestSeq else { return }
+            activeCountryError = error.localizedDescription
+        }
+    }
+
+    /// The scope the Layers tab filters on; nil = unknown (hide nothing).
+    var activeScope: Set<String>? {
+        if activeCountryError != nil { return nil }
+        return activeCountry?.scopeSet
+    }
+
     private let cacheKey = "layerRegistryCache.v1"
     private let categoryOrderKey = "layerRegistryCategoryOrder.v1"
 
@@ -83,6 +124,8 @@ final class LayerRegistry: ObservableObject {
         "unified-station-footprints": "Station Footprints",
         "unified-airports": "Airports",
         "unified-flights": "Flights",
+        "transit-vehicles": "Transit (World)",
+        "maritime-chokepoints": "Chokepoints",
         "unified-highway": "Expressways",
         "mlit-n05-rail-history": "Abandoned Rail",
     ]
@@ -142,6 +185,8 @@ final class LayerRegistry: ObservableObject {
         "nowphas-wave":         semanticBlue,
         "tsunami":              semanticBlue,
         "submarine-cables":     semanticBlue,
+        "maritime-chokepoints": semanticOrange,
+        "transit-vehicles":     semanticGreen,
 
         "volcano":              semanticRed,
         "fire-station-map":     semanticRed,
@@ -192,6 +237,24 @@ final class LayerRegistry: ObservableObject {
         "cyber":                semanticRed,
         "emergency":            semanticRed,
         "shipping":             semanticBlue,
+        // World hazards / conflict layers (core/layers.def hazards block)
+        "disaster-alerts":      semanticOrange,
+        "natural-events":       semanticYellow,
+        "weather-alerts":       "#ab47bc",
+        "conflict-frontlines":  semanticRed,
+        "conflict-zones":       "#c62828",
+        "conflict-events":      "#ad1457",
+        "country-risk":         "#8e24aa",
+        "gdelt":                "#ff8a65",
+        "satellite-ground-stations": semanticGreen,
+        "world-places":         "#78909c",
+        "malware-c2":           semanticRed,
+        // world/scm-arcs-tv block (core/layers.def)
+        "supply-chain-facilities": "#8d6e63",
+        "malware-links":        "#ff1744",
+        "live-tv":              "#7e57c2",
+        "news-geotagged":       semanticOrange,
+        "telegram-geotagged":   "#29b6f6",
         "unassigned-geocoded":  "#78909c",
     ]
 
@@ -211,6 +274,36 @@ final class LayerRegistry: ObservableObject {
             h &*= 16_777_619
         }
         return Color(hex: palette[Int(h % UInt32(palette.count))])
+    }
+
+    /// Per-feature colour for the layers whose features carry their own
+    /// measured value (same ramps as the site's MapView overrides):
+    ///   conflict-zones  the zone's `event_count`
+    ///   country-risk    `inform_risk`, INFORM's published 0-10 score
+    /// A feature without the value is grey (unmeasured), never shaded as if
+    /// it had one. Every other layer keeps its layer colour.
+    func color(for feature: GeoFeature) -> Color {
+        func num(_ key: String) -> Double? {
+            let v = feature.properties[key]?.value
+            if let d = v as? Double { return d }
+            if let i = v as? Int { return Double(i) }
+            return nil
+        }
+        func ramp(_ x: Double, _ stops: [(Double, String)]) -> Color {
+            var hex = stops[0].1
+            for (t, h) in stops where x >= t { hex = h }
+            return Color(hex: hex)
+        }
+        switch feature.layerId {
+        case "conflict-zones":
+            guard let n = num("event_count") else { return Color(hex: "#6b7280") }
+            return ramp(n, [(0, "#ffcc80"), (20, "#ff7043"), (100, "#e53935"), (500, "#8e0000")])
+        case "country-risk":
+            guard let r = num("inform_risk") else { return Color(hex: "#6b7280") }
+            return ramp(r, [(0, "#e8f5e9"), (2, "#a5d6a7"), (4, "#fff176"), (6, "#ff8a65"), (8, "#c62828")])
+        default:
+            return color(for: feature.layerId)
+        }
     }
 
     /// Hand-picked SF Symbol per layer id. Keeps the substring heuristic
@@ -256,6 +349,14 @@ final class LayerRegistry: ObservableObject {
         "government-data":      "building.columns.fill",
         "geodata":              "map.fill",
         "defense":              "shield.fill",
+        "disaster-alerts":      "exclamationmark.triangle.fill",
+        "natural-events":       "tornado",
+        "weather-alerts":       "cloud.bolt.rain.fill",
+        "conflict-frontlines":  "flag.2.crossed.fill",
+        "conflict-zones":       "flame.fill",
+        "conflict-events":      "burst.fill",
+        "country-risk":         "shield.lefthalf.filled",
+        // "gdelt" and "satellite-ground-stations" already have symbols below.
         "unassigned-geocoded":  "mappin.and.ellipse",
 
         // Safety / hazard / crime
@@ -287,6 +388,8 @@ final class LayerRegistry: ObservableObject {
         "unified-station-footprints": "square.dashed",
         "unified-airports":           "airplane",
         "unified-flights":            "airplane",
+        "transit-vehicles":           "bus.fill",
+        "maritime-chokepoints":       "scope",
         "unified-highway":            "car.2.fill",
         "highway-traffic":            "car.2.fill",
         "jartic-traffic":             "car.2.fill",
@@ -414,6 +517,13 @@ final class LayerRegistry: ObservableObject {
         "strava-heatmap-bases": "figure.run",
         "greynoise-jp":         "network.badge.shield.half.filled",
         "cyber":                "network",
+        "malware-c2":           "server.rack",
+        "supply-chain-facilities": "building.2.fill",
+        "malware-links":        "point.3.connected.trianglepath.dotted",
+        "live-tv":              "tv.fill",
+        "world-places":         "mappin.circle",
+        "news-geotagged":       "newspaper.fill",
+        "telegram-geotagged":   "paperplane.fill",
         "camera-discovery":     "video.fill",
 
         // Social / news

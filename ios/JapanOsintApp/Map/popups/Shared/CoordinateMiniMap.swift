@@ -11,6 +11,7 @@ struct CoordinateMiniMap: View {
     var spanDegrees: Double = 0.02
 
     @State private var cameraPosition: MapCameraPosition
+    @Environment(\.theme) private var theme
 
     init(coordinate: CLLocationCoordinate2D, height: CGFloat = 160, spanDegrees: Double = 0.02) {
         self.coordinate = coordinate
@@ -29,15 +30,15 @@ struct CoordinateMiniMap: View {
             MapKit.Annotation("", coordinate: coordinate) {
                 Image(systemName: "mappin.circle.fill")
                     .font(.title2)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(theme.danger)
                     .background(Circle().fill(.white).frame(width: 22, height: 22))
             }
         }
         .mapStyle(.standard(elevation: .realistic, pointsOfInterest: .excludingAll))
         .frame(height: height)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
+            RoundedRectangle(cornerRadius: Radius.md, style: .continuous)
                 .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5)
         )
     }

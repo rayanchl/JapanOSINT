@@ -30,7 +30,7 @@ struct KeyPolicySettingsView: View {
     var body: some View {
         Group {
             if loading {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                LoadingStateView()
             } else {
                 form
             }

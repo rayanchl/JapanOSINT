@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { LuCheck, LuX, LuChevronDown, LuChevronUp, LuZap, LuArrowRightToLine, LuMinus, LuLock } from 'react-icons/lu';
-import EntityChips from './EntityChips.jsx';
+import { LuCheck, LuX, LuChevronDown, LuChevronUp, LuSparkles } from 'react-icons/lu';
 import EntityHighlighter from './EntityHighlighter.jsx';
-import { cx, Spinner, SectionLabel, Pill } from '../ui/kit.jsx';
+import { cx, SectionLabel, Pill } from '../ui/kit.jsx';
+import { ClaudeSpinner } from '../ui/LiveStatus.jsx';
+import { EntitiesPanel, ServicesPanel, SynthesisSkeleton } from './RunPanels.jsx';
+import { runEntities, parseServiceEntities, entityKey } from './links.js';
 import {
   STAGES, LAST_STAGE, pipelineStages, targetStageIndex, roundSuffix, isTerminal,
-  stageFailures, stageErrorHeadline, stageErrorStageLabel, SearchLinks, serviceDisplayName,
+  stageFailures, stageErrorHeadline, stageErrorStageLabel,
 } from './pipeline.js';
 
 /* ------------------------------------------------------------------------
@@ -37,7 +39,7 @@ export function useStageAnimator(snap, finished) {
 
 function StageGlyph({ state }) {
   if (state === 'done') return <span className="w-5 h-5 rounded-full bg-neon-green/15 text-neon-green flex items-center justify-center"><LuCheck size={12} /></span>;
-  if (state === 'current') return <span className="w-5 h-5 flex items-center justify-center"><Spinner size={14} className="border-t-neon-cyan" /></span>;
+  if (state === 'current') return <span className="w-5 h-5 flex items-center justify-center text-[15px]"><ClaudeSpinner /></span>;
   if (state === 'error') return <span className="w-5 h-5 rounded-full bg-neon-red/15 text-neon-red flex items-center justify-center"><LuX size={12} /></span>;
   return <span className="w-5 h-5 flex items-center justify-center"><span className="w-2.5 h-2.5 rounded-full border border-osint-border-bright" /></span>;
 }
@@ -110,197 +112,29 @@ export function DegradedSection({ snap }) {
   );
 }
 
-export function SynthesisSection({ snap }) {
+/** Every lower-cased entity value some service was called for (the
+ *  OSINTsaas "searched" dot in highlighted text). */
+export function searchedValues(snap) {
+  const out = new Set();
+  for (const s of snap?.services || []) for (const e of parseServiceEntities(s.entities)) out.add(entityKey(e.value));
+  for (const r of snap?.results?.services || []) if (r.entity) out.add(entityKey(r.entity));
+  return out;
+}
+
+export function SynthesisSection({ snap, onPivot, finished }) {
   const text = snap?.results?.synthesis;
-  if (!text) return null;
+  // A run that is aggregating has not written its synthesis yet: say so
+  // instead of leaving a hole.
+  if (!text) return !finished && snap?.phase === 'aggregating' ? <SynthesisSkeleton /> : null;
   const degraded = stageFailures(snap).some((f) => f.stage === 'synthesis');
   return (
     <section className="space-y-1.5">
-      <SectionLabel right={degraded ? <Pill tone="danger">fallback synthesis</Pill> : null}>Synthesis</SectionLabel>
-      <div className="text-sm text-osint-text leading-relaxed whitespace-pre-wrap">
-        <EntityHighlighter text={text} entities={[...(snap.entities || []), ...(snap.discovered_entities || [])]} />
+      <SectionLabel right={degraded ? <Pill tone="danger">fallback synthesis</Pill> : null}>
+        <span className="inline-flex items-center gap-1 text-accent"><LuSparkles size={11} /> Synthesis</span>
+      </SectionLabel>
+      <div className="rounded-[10px] border border-accent/25 bg-gradient-to-r from-accent/10 to-accent/[0.02] p-3 text-sm text-osint-text leading-relaxed whitespace-pre-wrap">
+        <EntityHighlighter text={text} entities={runEntities(snap)} onPivot={onPivot} searched={searchedValues(snap)} />
       </div>
-    </section>
-  );
-}
-
-// "empty": the service answered and held nothing for this entity — an honest
-// answer, not a fault, so it is neutral rather than red. "gated": it needs a
-// credential and made no request.
-const SVC_TONE = { running: 'cyan', completed: 'success', failed: 'danger', error: 'danger', skipped: 'neutral', pending: 'neutral', empty: 'neutral', gated: 'warning' };
-
-// What the right-hand column says for a row with no results.
-const STATUS_NOTE = { no_data: 'nothing found', needs_credential: 'needs an API key' };
-
-function StatusIcon({ status }) {
-  if (status === 'running') return <LuZap size={11} />;
-  if (status === 'completed') return <LuCheck size={11} />;
-  if (status === 'failed' || status === 'error') return <LuX size={11} />;
-  if (status === 'skipped') return <LuArrowRightToLine size={11} />;
-  if (status === 'empty') return <LuMinus size={11} />;
-  if (status === 'gated') return <LuLock size={11} />;
-  return null;
-}
-
-function prettyPayload(data) {
-  if (data == null) return null;
-  if (typeof data === 'string') {
-    const t = data.trim();
-    if (!t || t === 'null') return null;
-    try { return JSON.stringify(JSON.parse(t), null, 2); } catch { return t; }
-  }
-  try { return JSON.stringify(data, null, 2); } catch { return String(data); }
-}
-
-function SourceLine({ src }) {
-  const ok = (src.status || 'ok') === 'ok';
-  return (
-    <div className="flex items-baseline gap-2 text-[11px] font-mono" title={src.detail || src.status}>
-      <span className={ok ? 'text-neon-green' : 'text-accent'}>{src.name}</span>
-      <span className="text-osint-muted">
-        {/* `records` is null when the server could only attribute by HTTP
-            host; printing 0 there would state a measurement nobody made. */}
-        {typeof src.records === 'number' ? `${src.records} rec` : typeof src.requests === 'number' ? `${src.requests} req` : 'rec n/a'}
-        {' · '}{src.status || 'ok'}
-      </span>
-      {src.detail && <span className="text-osint-muted truncate">{src.detail}</span>}
-    </div>
-  );
-}
-
-const RAW_CHARS = 1500;
-
-function ServiceRow({ svc, snap, onPivot }) {
-  const [open, setOpen] = useState(false);
-  const name = serviceDisplayName(svc.name);
-  const sources = SearchLinks.sourcesOf(name, snap);
-  const calls = SearchLinks.callsOf(name, snap);
-  const found = SearchLinks.entitiesDiscoveredBy(name, snap);
-  const canExpand = sources.length > 0 || calls.length > 0 || found.length > 0;
-  return (
-    <li className="rounded-md border border-osint-border bg-osint-bg/40">
-      <button type="button" disabled={!canExpand} onClick={() => setOpen((v) => !v)} className="w-full flex items-center gap-2 px-2.5 py-1.5 text-left disabled:cursor-default">
-        <Pill tone={SVC_TONE[svc.status] || 'neutral'}><StatusIcon status={svc.status} />{svc.status}</Pill>
-        <span className="text-xs font-mono text-osint-text truncate">{name}</span>
-        {svc.entities && <span className="text-[11px] text-osint-muted truncate">({svc.entities})</span>}
-        {svc.is_followup && <Pill tone="purple">follow-up</Pill>}
-        <span className="ml-auto text-[11px] font-mono text-osint-muted whitespace-nowrap">
-          {svc.results_count > 0 ? `${svc.results_count} result${svc.results_count === 1 ? '' : 's'}` : STATUS_NOTE[svc.status_message] || svc.status_message || ''}
-        </span>
-        {canExpand && (open ? <LuChevronUp size={12} className="text-osint-muted" /> : <LuChevronDown size={12} className="text-osint-muted" />)}
-      </button>
-      {open && (
-        <div className="px-2.5 pb-2.5 space-y-2 border-t border-osint-border pt-2">
-          {sources.length > 0 ? (
-            <div className="space-y-0.5">
-              <div className="text-[10px] uppercase tracking-wide text-osint-muted">Sources</div>
-              {sources.map((s) => <SourceLine key={s.name} src={s} />)}
-            </div>
-          ) : (
-            <div className="text-[11px] text-osint-muted">No source attribution (populates when the run completes).</div>
-          )}
-          {calls.length > 0 && (
-            <div className="space-y-1">
-              <div className="text-[10px] uppercase tracking-wide text-osint-muted">Calls</div>
-              {calls.map((c, i) => {
-                const full = prettyPayload(c.data);
-                const clipped = full && full.length > RAW_CHARS;
-                return (
-                  <div key={i} className="text-[11px] space-y-0.5">
-                    <div className="font-mono">
-                      <span className="text-osint-text">{c.entity || '—'}</span>
-                      <span className={c.success ? 'text-neon-green' : 'text-neon-red'}> · {c.success ? 'ok' : (c.error || 'no data')}</span>
-                      {typeof c.confidence === 'number' && c.confidence > 0 && <span className="text-osint-muted"> · {Math.round(c.confidence)}%</span>}
-                      {typeof c.record_count === 'number' && <span className="text-osint-muted"> · {c.record_count.toLocaleString()} record{c.record_count === 1 ? '' : 's'} stored</span>}
-                    </div>
-                    {full && (
-                      <details>
-                        <summary className="cursor-pointer text-osint-muted hover:text-osint-text">payload</summary>
-                        <pre className="mt-1 whitespace-pre-wrap break-all text-[11px] text-osint-muted max-h-64 overflow-auto">{clipped ? full.slice(0, RAW_CHARS) : full}</pre>
-                        {clipped && <div className="text-[10px] text-accent">Showing the first {RAW_CHARS.toLocaleString()} of {full.length.toLocaleString()} characters.</div>}
-                      </details>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-          {found.length > 0 && (
-            <div className="space-y-1">
-              <div className="text-[10px] uppercase tracking-wide text-osint-muted">Discovered</div>
-              <EntityChips discovered={found} onPivot={onPivot} />
-            </div>
-          )}
-        </div>
-      )}
-    </li>
-  );
-}
-
-export function ServiceQueueSection({ snap, onPivot }) {
-  const svcs = snap?.services || [];
-  if (!svcs.length) return null;
-  const st = snap.stats || {};
-  return (
-    <section className="space-y-1.5">
-      <SectionLabel right={(
-        <span className="font-mono text-[10px] text-osint-muted">
-          {typeof st.completed_services === 'number' ? `${st.completed_services}/${st.total_services ?? svcs.length} with data` : `${svcs.length}`}
-          {st.empty_services > 0 ? ` · ${st.empty_services} empty` : ''}
-          {st.gated_services > 0 ? ` · ${st.gated_services} need a key` : ''}
-          {st.failed_services > 0 ? ` · ${st.failed_services} failed` : ''}
-        </span>
-      )}>Service queue</SectionLabel>
-      <ul className="space-y-1">
-        {svcs.map((s) => <ServiceRow key={s.name + (s.entities || '')} svc={s} snap={snap} onPivot={onPivot} />)}
-      </ul>
-    </section>
-  );
-}
-
-function EntityCrossLinkRow({ entity, snap, onPivot, navigateTo }) {
-  const [open, setOpen] = useState(false);
-  const discoveredBy = SearchLinks.discoveredBy(entity, snap);
-  const calledFor = SearchLinks.servicesCalledFor(entity.value, snap);
-  const againBy = SearchLinks.encounteredAgainBy(entity.value, snap);
-  const canExpand = Boolean(discoveredBy) || calledFor.length > 0 || againBy.length > 0;
-  return (
-    <li className="rounded-md border border-osint-border bg-osint-bg/40">
-      <div className="flex items-center gap-2 px-2.5 py-1.5">
-        <EntityChips entities={entity._disc ? [] : [entity]} discovered={entity._disc ? [entity] : []} onPivot={onPivot} />
-        <span className="ml-auto" />
-        {navigateTo && <button type="button" onClick={() => navigateTo(entity)} className="text-[11px] text-osint-muted hover:text-accent">profile</button>}
-        {canExpand && (
-          <button type="button" onClick={() => setOpen((v) => !v)} className="text-osint-muted hover:text-osint-text" aria-label="Cross-links">
-            {open ? <LuChevronUp size={12} /> : <LuChevronDown size={12} />}
-          </button>
-        )}
-      </div>
-      {open && (
-        <div className="px-2.5 pb-2 text-[11px] space-y-0.5 border-t border-osint-border pt-1.5">
-          {discoveredBy && <div><span className="text-osint-muted">discovered by </span><span className="font-mono text-osint-text">{serviceDisplayName(discoveredBy)}</span></div>}
-          {calledFor.length > 0 && <div><span className="text-osint-muted">queried by </span><span className="font-mono text-osint-text">{calledFor.join(', ')}</span></div>}
-          {againBy.length > 0 && <div><span className="text-osint-muted">seen again in </span><span className="font-mono text-osint-text">{againBy.join(', ')}</span></div>}
-        </div>
-      )}
-    </li>
-  );
-}
-
-export function EntitySection({ snap, onPivot }) {
-  const all = [
-    ...(snap?.entities || []).map((e) => ({ ...e, _disc: false })),
-    ...(snap?.discovered_entities || []).map((e) => ({ ...e, _disc: true })),
-  ];
-  const seen = new Set();
-  const uniq = all.filter((e) => { const k = `${e.type}|${e.value}`; if (seen.has(k)) return false; seen.add(k); return true; });
-  if (!uniq.length) return null;
-  return (
-    <section className="space-y-1.5">
-      <SectionLabel right={<span className="font-mono text-[10px] text-osint-muted">{uniq.length}</span>}>Entities</SectionLabel>
-      <ul className="space-y-1">
-        {uniq.map((e) => <EntityCrossLinkRow key={`${e.type}|${e.value}`} entity={e} snap={snap} onPivot={onPivot} />)}
-      </ul>
     </section>
   );
 }
@@ -320,6 +154,10 @@ export function ThinkingSection({ snap }) {
 }
 
 /** The full detail view (SearchRunDetailView), used inside an expanded card. */
+/** The full detail view (SearchRunDetailView), used inside an expanded card:
+ *  the walked stage diagram, degraded banner, synthesis, the ENTITIES and
+ *  SERVICES panels (linked on hover) and the LLM reasoning. Raw results are
+ *  the card's own panel, so they exist folded or not. */
 export default function PipelineView({ run, onPivot }) {
   const snap = run?.snapshot;
   const finished = Boolean(run?.status === 'completed' || run?.status === 'error' || isTerminal(snap));
@@ -327,7 +165,7 @@ export default function PipelineView({ run, onPivot }) {
   const [collapsed, setCollapsed] = useState(false);
   const cur = STAGES[Math.min(animator.shown, LAST_STAGE)];
   return (
-    <div className="space-y-5">
+    <div className="space-y-3">
       <section className="space-y-1.5">
         <button type="button" onClick={() => setCollapsed((v) => !v)} className="w-full" aria-expanded={!collapsed}>
           <SectionLabel right={collapsed ? <LuChevronDown size={12} className="text-osint-muted" /> : <LuChevronUp size={12} className="text-osint-muted" />}>Pipeline</SectionLabel>
@@ -339,9 +177,9 @@ export default function PipelineView({ run, onPivot }) {
         )}
       </section>
       <DegradedSection snap={snap} />
-      <SynthesisSection snap={snap} />
-      <ServiceQueueSection snap={snap} onPivot={onPivot} />
-      <EntitySection snap={snap} onPivot={onPivot} />
+      <SynthesisSection snap={snap} onPivot={onPivot} finished={finished} />
+      <EntitiesPanel snap={snap} onPivot={onPivot} />
+      <ServicesPanel snap={snap} />
       <ThinkingSection snap={snap} />
     </div>
   );
