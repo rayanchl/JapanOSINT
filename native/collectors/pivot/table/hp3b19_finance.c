@@ -810,7 +810,7 @@ static const hp_source HP3B19_FINANCE[] = {
     .record_type = "tax-registration",
     .tags = "\"poland\",\"tax\",\"vat\",\"registry\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://wl-api.mf.gov.pl/api/search/regon/{qd}?date={q}",
+    .url = "https://wl-api.mf.gov.pl/api/search/regon/{qd}?date={date}",
     .description = "The official Polish taxpayer register keyed by REGON statistical "
       "number, returning legal name, NIP, KRS, VAT status, registered "
       "and trading addresses, the representatives, authorised clerks "

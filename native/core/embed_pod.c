@@ -487,8 +487,7 @@ static const char *SQL_DELTA =
   "AND (f.uid IS NULL OR f.failed_at <= intel_items.fetched_at) "
   "ORDER BY intel_items.fetched_at ASC, intel_items.uid ASC LIMIT ?5";
 
-static const char *SQL_ELIGIBLE =
-  "SELECT count(*) FROM intel_items WHERE " ROW_DATE " >= ?1 AND " SEL_TYPE;
+/* The eligible count is taken in rowid slices: see refresh_counts(). */
 
 /* Which walk a tick is on. */
 typedef enum { WALK_FULL_A, WALK_FULL_B, WALK_DELTA } walk_kind;
@@ -591,15 +590,40 @@ static void refresh_counts(db_handle *db, const char *since, const char *types,
     long long then = parse_iso_ms(at);
     if (then > 0 && jo_wall_ms() - then < refresh * 1000LL) return;
   }
+  /* COUNTED IN ROWID SLICES, each its own statement. As ONE statement this
+   * scan held a snapshot for as long as it ran — 2,078 s and still going on
+   * the 117 GB database (2026-12-06) — and the write-ahead log cannot be
+   * folded past a held snapshot: it was the oldest reader the wal-checkpoint
+   * thread named while the log grew 8 GB in half an hour. A slice ends in
+   * well under a second, the snapshot is released between slices, and a
+   * count taken across slices is as good as this lazily refreshed statistic
+   * ever was. */
+  long long maxid = 0, total = 0;
   sqlite3_stmt *s;
-  if (sqlite3_prepare_v2(db->h, SQL_ELIGIBLE, -1, &s, NULL) == SQLITE_OK) {
+  if (sqlite3_prepare_v2(db->h, "SELECT max(rowid) FROM intel_items", -1, &s,
+                         NULL) == SQLITE_OK) {
+    if (sqlite3_step(s) == SQLITE_ROW) maxid = sqlite3_column_int64(s, 0);
+    sqlite3_finalize(s);
+  }
+  static const char *SQL_SLICE =
+    "SELECT count(*) FROM intel_items WHERE intel_items.rowid > ?3 "
+    "AND intel_items.rowid <= ?4 AND " ROW_DATE " >= ?1 AND " SEL_TYPE;
+  long step = jo_env_long("JO_EMBED_ELIGIBLE_SLICE", 20000, LONG_MIN, LONG_MAX);
+  if (step < 1000) step = 1000;
+  int ok = sqlite3_prepare_v2(db->h, SQL_SLICE, -1, &s, NULL) == SQLITE_OK;
+  for (long long lo = 0; ok && lo < maxid; lo += step) {
     sqlite3_bind_text(s, 1, since, -1, SQLITE_STATIC);
     if (types) sqlite3_bind_text(s, 2, types, -1, SQLITE_STATIC); else sqlite3_bind_null(s, 2);
-    if (sqlite3_step(s) == SQLITE_ROW) {
-      meta_set_long(db, "eligible_count", sqlite3_column_int64(s, 0));
-      meta_set(db, "eligible_counted_at", now);
-    }
-    sqlite3_finalize(s);
+    sqlite3_bind_int64(s, 3, lo);
+    sqlite3_bind_int64(s, 4, lo + step);
+    if (sqlite3_step(s) == SQLITE_ROW) total += sqlite3_column_int64(s, 0);
+    else ok = 0;
+    sqlite3_reset(s);                       /* releases the snapshot */
+  }
+  if (s) sqlite3_finalize(s);
+  if (ok) {
+    meta_set_long(db, "eligible_count", (long) total);
+    meta_set(db, "eligible_counted_at", now);
   }
 }
 

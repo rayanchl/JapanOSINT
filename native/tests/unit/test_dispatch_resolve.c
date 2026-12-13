@@ -96,6 +96,17 @@ int main(void) {
       if (!d || !upper_id(d->id) || is_entity_pivot(d) || d->update_interval_sec <= 0)
         continue;
       if (strlen(d->id) >= 64) continue;          /* osint_canon's buffer */
+      /* A scheduled row on a MEASURED search platform is a derived pivot
+       * (lib/derive_pivot.h, 2026-12-09) and is meant to run: this case is
+       * about the feeds that cannot answer an entity. */
+      {
+        const hp_source *h = hp_source_get(d->id);
+        char tmp[4096]; derive_info di;
+        if (h && h->url &&
+            derive_pivot_url(h->url, h->post_body != NULL, tmp, sizeof tmp, &di) &&
+            di.enabled)
+          continue;
+      }
       osint_result r4;
       osint_dispatch(&db4, NULL, d->id, "john smith", "person", &ps, &r4);
       assert(r4.error && !strcmp(r4.error, "not_a_pivot"));
@@ -128,8 +139,14 @@ int main(void) {
     /* the follow-up round's schema names exactly the menu's pivots */
     const char *ids[3] = { "JP_CORPUS_LOOKUP", NULL, "NO_SUCH_SERVICE_X" };
     const char *sched = NULL;
-    for (int i = 0; i < n && !sched; i++)
-      if (all[i] && all[i]->id && !is_entity_pivot(all[i])) sched = all[i]->id;
+    /* a row the dispatcher would refuse: not a pivot AND not a derived pivot
+     * (a derived one is admitted by the enum, as the dispatcher runs it) */
+    for (int i = 0; i < n && !sched; i++) {
+      char durl[4096];
+      if (all[i] && all[i]->id && !is_entity_pivot(all[i]) &&
+          !osint_derived_pivot(all[i], durl, sizeof durl, NULL))
+        sched = all[i]->id;
+    }
     ids[1] = sched;
     char *sch = osint_phase2_schema_dynamic_ids(ids, 3);
     assert(sch);

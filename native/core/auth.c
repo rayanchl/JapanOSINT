@@ -452,6 +452,15 @@ static int email_verified_claim(cJSON *j) {
 
 int auth_email_verified(void) { return g_email_verified; }
 
+/* The flag above belongs to the thread auth_check() ran on. A handler that
+ * hands its request to a worker and lets the WORKER evaluate opgate_check()
+ * must carry it across, or an operator admitted by PLATFORM_OPERATOR_EMAILS
+ * is refused on the worker: the raw evidence and camera-still downloads
+ * answered 403 to every such operator once they moved off the event loop
+ * (found 2026-12-06 by calling them). Capture auth_email_verified() on the
+ * request thread, call this first thing on the worker. */
+void auth_email_verified_set(int verified) { g_email_verified = verified ? 1 : 0; }
+
 /* ── break-glass tokens ─────────────────────────────────────────────────────
  * keysapi_breakglass() mints an HS256 token with BREAK_GLASS_JWT_SECRET after
  * a TOTP login, for when Supabase auth is down — and nothing here ever
