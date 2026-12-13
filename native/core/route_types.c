@@ -699,8 +699,8 @@ static const struct { const char *name; unsigned bits; } RT_PARAMS[] = {
   { "cveid", RT_CVE }, { "cve", RT_CVE },
   { "flightiata", RT_FLIGHT }, { "username", RT_USERNAME },
   { "originasn", RT_ASN }, { "idlist", RT_DOCUMENT },
-  /* not the bare `date`: PL_VAT_BY_REGON binds its REGON both to the path
-   * and to `date=` (regon/{qd}?date={q}), a row defect, not a date pivot */
+  /* not the bare `date`: a row binding it is asked the day, not a date to
+   * look up (PL_VAT_BY_REGON bound its REGON to it until 2026-12-12) */
   { "datestart", RT_DATE }, { "dateend", RT_DATE },
   { "registrationdatestart", RT_DATE }, { "registrationdateend", RT_DATE },
   { "startperiod", RT_DATE },
@@ -819,6 +819,25 @@ static void build_labels(void) {
        * offered for no type. Only for a row with no type otherwise: a DNS
        * lookup gated on a domain that also binds `name=` is a domain pivot,
        * not a free-text one. */
+      if ((c[i].entity_types & SC_ET_TEXT) && !lab[i].types) lab[i].any = 1;
+    }
+    /* A pivot this table still cannot type, read through its card: what the
+     * source declares (source_def.accepts, core/source_accepts.c with its
+     * evidence) and the parameter names the card's own table knows. Accepted
+     * types only, like a parameter name above: they refuse a wrong type, they
+     * offer the row for none. SC_ET_DOMAIN_IP does not say which of the two,
+     * so it accepts both. Until 2026-12-12 the 211 hand-written pivots that
+     * declare a type were unlabelled here. */
+    if (lab[i].table_rank < 0 && !lab[i].types && !lab[i].any) {
+      static const struct { unsigned et, rt; } CARD_RT[] = {
+        { SC_ET_PERSON, RT_PERSON }, { SC_ET_COMPANY, RT_COMPANY },
+        { SC_ET_DOMAIN_IP, RT_DOMAIN | RT_IP }, { SC_ET_EMAIL, RT_EMAIL },
+        { SC_ET_PHONE, RT_PHONE }, { SC_ET_VESSEL, RT_VESSEL },
+        { SC_ET_AIRCRAFT, RT_FLIGHT }, { SC_ET_PLACE, RT_ADDRESS },
+        { SC_ET_DOCUMENT, RT_DOCUMENT },
+      };
+      for (size_t k = 0; k < sizeof CARD_RT / sizeof *CARD_RT; k++)
+        if (c[i].entity_types & CARD_RT[k].et) lab[i].types |= CARD_RT[k].rt;
       if ((c[i].entity_types & SC_ET_TEXT) && !lab[i].types) lab[i].any = 1;
     }
     if (lab[i].types || lab[i].any) g_labelled++;
