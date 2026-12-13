@@ -16,16 +16,24 @@ static unsigned long long rd64(const unsigned char *p) {
   return (unsigned long long)rd32(p) | ((unsigned long long)rd32(p + 4) << 32);
 }
 
-/* Hard ceiling on inflated output.
+/* Ceiling on one entry's inflated output.
  *
  * `uncomp` comes from the ZIP central directory — a 32-bit field the FILE
- * chooses, not something we measured. Trusting it meant a 300-byte archive
- * claiming 4 GiB caused a 4 GiB malloc, and the growth path below doubled
- * without any limit, so a deflate bomb could grow until the allocator gave
- * up. That was tolerable while the only callers were known feeds (GDELT,
- * GTFS-JP); it is not tolerable now that uploaded bytes can reach a ZIP
- * parser. Override with JO_ZIP_MAX_OUT if a legitimate feed needs more. */
-#define ZIP_DEFAULT_MAX_OUT (256UL * 1024UL * 1024UL)
+ * chooses, not something we measured — so it never decides an allocation on
+ * its own: inflate_raw() bounds the up-front buffer by what deflate can
+ * physically expand to (~1032:1) and grows from there.
+ *
+ * THE DEFAULT WAS 256 MB UNTIL 2026-12-02 and is now the format's own limit
+ * (the owner's decision: no byte cap on what a source answers). 256 MB was a
+ * bound a real file can pass — one GTFS `stop_times.txt` does — and passing it
+ * refused the whole entry. What is given up is what core/httpclient.c already
+ * gave up for a response body: an upstream can make one worker hold as much as
+ * the archive really inflates to. A deployment that wants a bound sets
+ * JO_ZIP_MAX_OUT (bytes). The 4 GiB figure is not a policy: this reader takes
+ * zlib's 32-bit counters, and a classic ZIP entry cannot declare more.
+ * (core/docmeta.c reads uploaded archives with its own reader and its own
+ * 1 MB bound; nothing a user uploads reaches this file.) */
+#define ZIP_DEFAULT_MAX_OUT ((size_t)0xFFFFFF00UL)
 static size_t zip_max_out(void) {
   return (size_t)jo_env_ll_strict("JO_ZIP_MAX_OUT", (long long)ZIP_DEFAULT_MAX_OUT, 1024,
                                   4096LL * 1024 * 1024);

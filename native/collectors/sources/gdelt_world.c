@@ -151,7 +151,11 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       "https://api.gdeltproject.org/api/v2/geo/geo?query=%s&mode=pointdata&format=geojson",
       enc);
     char *body = jo_get(ctx, url, hdrs, "gdelt-geo");
-    if (body) {
+    /* A refusal is not "no points" (2026-12-11): the GEO 2.0 endpoint answers
+     * 404 with an empty body for every query, measured today — a moved
+     * endpoint on a query URL, which jo_fail_rc reads as -1. */
+    if (!body) { free(enc); return jo_fail_rc(jo_last_status(), 0); }
+    {
       cJSON *root = cJSON_Parse(body);
       free(body);
       if (root) {
@@ -174,7 +178,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       "&maxrecords=50&sort=datedesc&format=json",
       enc);
     char *body = jo_get(ctx, url, hdrs, "gdelt-doc");
-    if (body) {
+    if (!body) { free(enc); return jo_fail_rc(jo_last_status(), 0); }
+    {
       cJSON *root = cJSON_Parse(body);
       free(body);
       if (root) {

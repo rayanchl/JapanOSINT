@@ -33,8 +33,16 @@ Largest portals: ckan.pbh.gov.br 1,465 (the same geotechnical survey file under 
 data.gov.lv 668 (one 3-row table republished 294 times as dated "historical data"),
 www.datosabiertos.gob.pa 633, data.qld.gov.au 510, gifu-opendata.pref.gifu.lg.jp 321.
 
-Caveat: where one member is a "latest" file the publisher keeps updating and another a frozen
-copy, the kept row may be the copy. The readings do not say which is which.
+Which member is kept (revised 2026-12-11). The first pass kept the earliest batch's row, which
+could keep a frozen copy and drop the file its publisher keeps updating. So `resource_show` was
+read for both members of every pair (8,856 resources; 8,812 answered) and each group's member
+with the newest resource date (`last_modified`, else `created`) was compared with the kept row.
+Where that member changed more than a day later than the kept row and within the 12 months
+before 2026-12-11, it is now the kept row: **276 groups swapped**. The member that was kept is
+removed in its place, and its evidence line records both dates. The 1,192 other members of
+those groups point at the new keeper. 1,945 removed rows were newer than their kept row in all;
+the rest changed more than 12 months ago, so both members are treated as frozen and the earlier
+choice stands. The count is unchanged.
 
 ## Down: 523 marked in docs/down-sources.tsv (rule 1b)
 

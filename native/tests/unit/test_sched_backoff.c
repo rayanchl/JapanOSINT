@@ -351,6 +351,77 @@ static void test_env_garbage(void) {
   unsetenv("JO_SCHED_QUARANTINE_AFTER"); unsetenv("JO_SCHED_BACKOFF_CAP_SEC");
 }
 
+/* 11. STATIC ROWS (2026-12-06): a row core/static_cadence.def names runs at
+ *     its classified interval above a global policy, at the policy's cadence
+ *     while a cycle is open, further out after complete reads that changed
+ *     nothing, and back on the first change. An operator's ceiling holds it.
+ *     A weekly declaration the sweep did NOT classify is the control. */
+static void test_static_rows(db_handle *db) {
+  const char *err = NULL, *cls = NULL;
+  cadence_init(db);
+  assert(static_cadence_count() > 0);
+  /* the table is sorted the way bsearch needs: every entry finds itself */
+  for (int i = 0; i < static_cadence_count(); i++) {
+    long iv = 0;
+    const char *id = static_cadence_at(i, &iv, NULL);
+    assert(static_cadence_for(id, NULL) == iv && iv >= CAD_STATIC_SEC);
+    if (i) assert(strcmp(static_cadence_at(i - 1, NULL, NULL), id) < 0);
+  }
+  long iv = 0;
+  const char *sid = NULL;
+  for (int i = 0; i < static_cadence_count() && !sid; i++) {
+    const char *id = static_cadence_at(i, &iv, &cls);
+    if (iv == 30L * 86400) sid = id;                      /* a monthly class */
+  }
+  assert(sid);
+  cadence_policy global = {21600, 0, 0};
+  assert(cadence_set(db, &global, "test", &err) == 0);
+  source_def d = { .id = sid, .collector = "c", .update_interval_sec = 86400 };
+  sched_state st = {0};
+  assert(sched_row_interval(&st, &d) == 30L * 86400);       /* the class, above a 6 h global */
+  assert(!strcmp(cadence_mode_for_def(&d, sched_row_base(&st, &d)), "static"));
+  st.cycling = 1;
+  assert(sched_row_interval(&st, &d) == 21600);             /* mid-cycle: the policy cadence */
+  st.cycling = 0;
+  /* the stability measure: complete + unchanged doubles, a change resets */
+  sched_stable_apply(&st, "ok", 100, 0, 1);
+  assert(st.stable_runs == 1 && sched_row_interval(&st, &d) == 60L * 86400);
+  sched_stable_apply(&st, "ok", 100, 0, 0);                 /* not complete: no step */
+  sched_stable_apply(&st, "error", 0, 0, 1);                /* a failure says nothing */
+  sched_stable_apply(&st, "ok", 0, 0, 1);                   /* nothing stored: no step */
+  assert(st.stable_runs == 1);
+  for (int i = 0; i < 20; i++) sched_stable_apply(&st, "ok", 100, 0, 1);
+  assert(sched_row_interval(&st, &d) == 12L * 30 * 86400);  /* capped: twelve times the base */
+  sched_stable_apply(&st, "ok", 100, 3, 1);
+  assert(st.stable_runs == 0 && sched_row_interval(&st, &d) == 30L * 86400);
+  /* an operator ceiling still holds a static row */
+  cadence_policy ceil = {0, 0, 7L * 86400};
+  assert(cadence_set(db, &ceil, "test", &err) == 0);
+  assert(sched_row_interval(&st, &d) == 7L * 86400);
+  assert(!strcmp(cadence_mode_for_def(&d, sched_row_base(&st, &d)), "clamped"));
+  assert(cadence_set(db, &global, "test", &err) == 0);
+  /* the control: weekly declared, not classified, not adaptive -> the policy */
+  source_def wk = { .id = "UNIT_NOT_IN_TABLE", .collector = "c", .update_interval_sec = 604800 };
+  assert(sched_row_interval(&st, &wk) == 21600);
+  /* an adaptive row whose newest item is a year old IS static: its measurement */
+  wk.adaptive_interval = 1;
+  sched_state ast = { .freshness_interval = 604800 };
+  assert(sched_row_interval(&ast, &wk) == 604800);
+  ast.freshness_interval = 86400;                           /* fresher: the policy again */
+  assert(sched_row_interval(&ast, &wk) == 21600);
+  /* the pure stretch: under a week it never moves; the cap is the env's */
+  assert(sched_stable_stretch(86400, 10) == 86400);
+  assert(sched_stable_stretch(604800, 0) == 604800);
+  assert(sched_stable_stretch(604800, 2) == 4L * 604800);
+  setenv("JO_SCHED_STABLE_MAX_SEC", "1209600", 1);
+  assert(sched_stable_stretch(604800, 5) == 1209600);
+  unsetenv("JO_SCHED_STABLE_MAX_SEC");
+  cadence_policy none = {0, 0, 0};
+  assert(cadence_set(db, &none, "test", &err) == 0);
+  (void)cls;
+  printf("  static rows: classified interval, cycle hold, stability stretch, ceiling\n");
+}
+
 int main(void) {
   db_handle db = {0};
   const char *path = getenv("JO_DB");
@@ -368,6 +439,7 @@ int main(void) {
   test_freshness_base();
   test_freshness_measure(&db);
   test_row_interval_composition(&db);
+  test_static_rows(&db);
   test_next_due(&db);
   test_env_garbage();
 

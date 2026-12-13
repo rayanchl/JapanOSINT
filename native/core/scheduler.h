@@ -91,6 +91,15 @@ typedef struct {
    * stands. Persisted so a restart does not drop a quiet feed back to its
    * authoring-time cadence. */
   long   freshness_interval;
+  /* The stability measure (2026-12-06): consecutive COMPLETE reads that
+   * changed nothing — no record new or different, no truncation notice, no
+   * page_resume cycle left open. Reset to 0 by the first run that changes
+   * anything. Only a static row (core/cadence.h) is stretched by it. */
+  int    stable_runs;
+  /* 1 while a page_resume / window cycle has a stored position: the row is
+   * part-way through its collection, so it is neither static nor stable.
+   * Read from source_sched_state.resume_token; never written from here. */
+  int    cycling;
   /* When the source's state row was last written, i.e. when its last
    * scheduled run finished (source_sched_state.updated_at); 0 = never ran.
    * Read-only: sched_state_save stamps the column with its own `now`. */
@@ -124,6 +133,24 @@ long sched_freshness_bucket(double age_days);
  * freshness interval when the source is adaptive and one has been measured,
  * else the declared one. Pure, for tests. */
 long sched_state_base(const sched_state *st, long declared, int adaptive);
+/* A static row's base stretched by its stability: doubled once per stable
+ * run, to at most twelve times `base` and cadence_stable_max(). Pure, for
+ * tests. A base under CAD_STATIC_SEC is returned unchanged. */
+long sched_stable_stretch(long base, int stable_runs);
+/* THE base a row's cadence is composed from, before the policy:
+ *   declared, raised to its static class (core/static_cadence.def) unless a
+ *   cycle is in progress — and then held under CAD_STATIC_SEC so the cycle
+ *   runs at the policy cadence;
+ *   replaced by the measured freshness for an adaptive row (sched_state_base);
+ *   stretched by its stability when static (sched_stable_stretch).
+ * source_interval_default() applies the policy to it. */
+long sched_row_base(const sched_state *st, const source_def *d);
+/* Fold one run into the stability measure: a failed run changes nothing; a
+ * run that changed any record resets it; a COMPLETE run (`complete`: no
+ * truncation notice, no cycle left open) that stored records and changed none
+ * adds one. Pure, for tests. */
+void sched_stable_apply(sched_state *st, const char *status, long records,
+                        long changed, int complete);
 /* The row's cadence under all THREE mechanisms: an interval the operator set
  * for this one source (core/source_interval.h) when there is one; else the
  * measured base above with the operator's system-wide cadence policy

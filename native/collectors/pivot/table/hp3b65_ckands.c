@@ -2520,25 +2520,6 @@ static const hp_source HP3B65_CKANDS[] = {
       "datastore_search API, offset paging, deeper pass beyond batch "
       "64's first 60/portal." },
 
-  { .id = "JO65_CKANDS_5B72897709", .name = "api.neso.energy - Embedded Solar and Wind Forecast",
-    .name_ja = "api.neso.energy - Embedded Solar and Wind Forecast",
-    .category = "open-data", .collector = "hp3b65_ckands_energy_utilities", .portal = "https://api.neso.energy",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.neso.energy/api/3/action/datastore_search?resource_id=db6c038f-98af-4570-ab60-24d71ebd0ae5&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource db6c038f-98af-4570-ab60-24d71ebd0ae5 "
-      "(Embedded Solar and Wind Forecast) from dataset Embedded Wind "
-      "and Solar Forecasts on api.neso.energy. datastore_search API, "
-      "offset paging, deeper pass beyond batch 64's first 60/portal." },
-
   { .id = "JO65_CKANDS_7BBCD468E8", .name = "catalog-data.city.kanazawa.ishikawa.jp - "
       "金沢市_町丁別・年齢5歳階級別人口（2014年12月）.csv",
     .name_ja = "catalog-data.city.kanazawa.ishikawa.jp - 金沢市_町丁別・年齢5歳階級別人口（2014年12月）.csv",
@@ -36250,26 +36231,6 @@ static const hp_source HP3B65_CKANDS[] = {
       "(札幌市円山動物園の入場者数（2025年12月1日～2025年12月31日）) from dataset "
       "札幌市円山動物園の入場者数 on ckan.pf-sapporo.jp. datastore_search API, "
       "offset paging, deeper pass beyond batch 64's first 60/portal." },
-
-  { .id = "JO65_CKANDS_2AC9C24575", .name = "ckan.pref.akita.lg.jp - あきた子育てふれあいカード協賛店一覧(R8.7.29時点）.csv",
-    .name_ja = "ckan.pref.akita.lg.jp - あきた子育てふれあいカード協賛店一覧(R8.7.29時点）.csv",
-    .category = "open-data", .portal = "https://ckan.pref.akita.lg.jp",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ckan.pref.akita.lg.jp/api/3/action/datastore_search?resource_id=755cd16b-b852-4028-b178-9d75250dcd2b&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "店舗名,サービス内容,_id",
-    .description = "CKAN datastore resource 755cd16b-b852-4028-b178-9d75250dcd2b "
-      "(あきた子育てふれあいカード協賛店一覧(R8.7.29時点）.csv) from dataset "
-      "【秋田県】あきた子育てふれあいカード協賛店一覧 on ckan.pref.akita.lg.jp. "
-      "datastore_search API, offset paging, deeper pass beyond batch "
-      "64's first 60/portal." },
 
   { .id = "JO65_CKANDS_300963EE14", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Traffic Signal",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Traffic Signal",

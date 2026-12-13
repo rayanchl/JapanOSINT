@@ -143,8 +143,31 @@ static void test_cell_ceiling(void) {
   unsetenv("JO_XLSX_MAX_CELLS");
 }
 
+/* The format's grid: a reference past XFD or row 1,048,576 is refused as
+ * malformed (a 1,454-byte fuzz input once named column 1,068,042,695 and
+ * padded its row with a gigabyte of empty cells), and the last real cell of
+ * the grid is still read. */
+static void test_grid_limit(void) {
+  printf("-- the format's grid\n");
+  char err[256];
+  unsigned mr, mc; size_t est;
+  const char *past = "<worksheet><sheetData><row r=\"1\"><c r=\"XFE1\"><v>1</v></c></row></sheetData></worksheet>";
+  err[0] = 0;
+  int rc = walk_sheet(past, strlen(past), NULL, 0, NULL, NULL, &mr, &mc, &est, err, sizeof err);
+  ok(rc == -1 && strstr(err, "past the format's last column"), "column XFE (16385) is refused as malformed");
+  const char *row = "<worksheet><sheetData><row r=\"1048577\"><c r=\"A1048577\"><v>1</v></c></row></sheetData></worksheet>";
+  err[0] = 0;
+  rc = walk_sheet(row, strlen(row), NULL, 0, NULL, NULL, &mr, &mc, &est, err, sizeof err);
+  ok(rc == -1 && strstr(err, "past the format's last row"), "row 1,048,577 is refused as malformed");
+  const char *edge = "<worksheet><sheetData><row r=\"1\"><c r=\"XFD1\"><v>1</v></c></row></sheetData></worksheet>";
+  err[0] = 0;
+  rc = walk_sheet(edge, strlen(edge), NULL, 0, NULL, NULL, &mr, &mc, &est, err, sizeof err);
+  ok(rc == 0 && mc == 16384 && mr == 1, "column XFD, the last one, is read");
+}
+
 int main(void) {
   test_sheet_names();
+  test_grid_limit();
   test_first_sheet();
   test_sheet_selection();
   test_not_xlsx();

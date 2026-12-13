@@ -53,13 +53,9 @@ static const za_portal PORTALS[] = {
 };
 static const int NPORTAL = (int)(sizeof(PORTALS) / sizeof(PORTALS[0]));
 
-/* NOT a page cap: it sits in the loop condition over PORTALS, so hitting it
- * ends the sweep and the portals after it go unqueried — reported as data by
- * jo_registry_sweep_notice(). (ZA_PER_PORT_CAP below is a real per-page cap
- * and jo_emit_anchors already discloses whatever it trims.) */
-#define ZA_TOTAL_CAP     500  /* exhaustive-ok: whole-run emit cap; the sweep it
-                               * cuts short is reported as a truncation notice */
-#define ZA_PER_PORT_CAP  15   /* exhaustive-ok: per-page cap; jo_emit_anchors_ex emits a collector-truncation-notice with emitted-of-matched when it trims */
+/* Every portal is asked and every matching anchor kept (2026-12-06, "keep all
+ * data"): a whole-run cap of 500 ended the sweep early and a per-portal cap of
+ * 15 trimmed each result page. jo_emit_anchors' max of 0 means every anchor. */
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
   const char *e = ctx->entity;
@@ -69,26 +65,24 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (!q) return 0;
 
   int total = 0, i = 0, cancelled = 0;
-  for (; i < NPORTAL && total < ZA_TOTAL_CAP; i++) {
+  for (; i < NPORTAL; i++) {
     if (ctx->cancel && *ctx->cancel) { cancelled = 1; break; }
     const za_portal *p = &PORTALS[i];
 
     char url[1200];
     snprintf(url, sizeof url, p->url, q);
 
-    int room = ZA_TOTAL_CAP - total;
-    int cap  = room < ZA_PER_PORT_CAP ? room : ZA_PER_PORT_CAP;
-
     /* Real fetch + real anchor extraction. Filter on the query bytes so we
      * only keep anchors whose visible text or href actually mentions the
      * entity — avoids site chrome. JS-only / login-gated rows return 0. */
     int got = jo_emit_anchors(ctx, sink, url, p->href, p->name, p->rtype,
-                              p->base, e, cap, p->name);
+                              p->base, e, 0, p->name);
     total += got;
   }
   free(q);
+  /* Now only a cancel can stop the sweep early, and the notice says so. */
   jo_registry_sweep_notice(sink, "ZA_CIPC", e, total, i, NPORTAL,
-                           "ZA_TOTAL_CAP", ZA_TOTAL_CAP, cancelled);
+                           "cancel", 0, cancelled);
   fprintf(stderr, "[za_cipc] total emitted %d across %d of %d portals\n",
           total, i, NPORTAL);
   return 0;   /* honest empty is not an error */

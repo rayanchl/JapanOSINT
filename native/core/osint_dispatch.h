@@ -88,6 +88,9 @@ typedef struct {
    * used to be success=1 at confidence 70. */
   const char *outcome;
   char  outcome_why[48];
+  /* The answer's shape (rj_tally_shape_hex; "" when it cannot be compared):
+   * what `pivot_sweep.py template` compares across impossible entities. */
+  char  shape[17];
   /* PROVENANCE OF THE ANSWER (2026-12-07) — what osint_provenance_json()
    * builds the per-finding block from: the upstream host that answered (the
    * first host that answered 2xx/3xx, else the first contacted; "" when the
