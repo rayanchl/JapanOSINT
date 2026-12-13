@@ -41968,9 +41968,10 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=11894a35-de36-4579-b084-d1191f551fbe&limit=32000",   /* one request: the table held 750 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
-    .array_path = "result.records",
-    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .url = "https://datos.transporte.gob.ar/datastore/dump/11894a35-de36-4579-b084-d1191f551fbe?format=json",   /* exhaustive-ok: the dump is the whole table in one response: 477,903 records = datastore_search total, 75 MB in 46 s (2026-12-13). datastore_search?limit=32000 read 32,000 of them, and it hides _id here even when fields= names it, so no key there was unique: 768 rows are identical but for _id. datastore_search_sql answers 500 on this host */
+    .array_path = "records",
+    .row_header_path = "fields",
+    .id_keys = "_id",
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
@@ -41978,7 +41979,7 @@ static const hp_source HP3B64_CKANDS[] = {
       "(Aterrizajes y despegues procesados por ANAC en el año 2022) "
       "from dataset Aterrizajes y despegues procesados por la "
       "Administración Nacional de Aviación Civil (ANAC) on "
-      "datos.transporte.gob.ar. datastore_search API, read whole in one request, "
+      "datos.transporte.gob.ar. the datastore dump, read whole in one response, "
       "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_7B0E049FC5", .name = "ckan.opendata.swiss - {'de': "

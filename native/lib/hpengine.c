@@ -2084,6 +2084,10 @@ static const char *hp_header_name(int i) {
     const cJSON *v = cJSON_GetObjectItem((cJSON *)h, "label");
     if (!cJSON_IsString(v) || !v->valuestring[0]) v = cJSON_GetObjectItem((cJSON *)h, "feld_name");
     if (!cJSON_IsString(v) || !v->valuestring[0]) v = cJSON_GetObjectItem((cJSON *)h, "name");
+    /* CKAN's /datastore/dump/<id>?format=json: {"fields":[{"type":"int",
+     * "id":"_id"},…],"records":[[1,…],…]} — the one read of a datastore
+     * table that carries `_id`, which datastore_search hides on some hosts. */
+    if (!cJSON_IsString(v) || !v->valuestring[0]) v = cJSON_GetObjectItem((cJSON *)h, "id");
     if (cJSON_IsString(v) && v->valuestring[0]) return v->valuestring;
   }
   return NULL;
