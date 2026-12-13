@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 255674 sources)
+# collector census - ./bin/japanosint --collector-census (registry 255636 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	4	enrichment:4
@@ -173,7 +173,7 @@ gh_company-registry	1	company-registry:1
 gh_statistics	3	statistics:3
 gnews	545	news:545
 gnews_monitors	70	news:70
-government	127	government:99;:11;environment:8
+government	131	government:102;:11;environment:8
 gr_government	2	government:2
 gr_procurement	1	procurement:1
 health	192	health:67;clinical:53;literature:25
@@ -597,10 +597,11 @@ hp3b70_keyed	14	cyber:6;threat:4;environment:1
 hp3b70_reffeeds	87	cyber:42;business:17;government:7
 hp3b70_refsearch	13	cyber:6;corporate:2;research:2
 hp3b70_unproven	2	media:1;news:1
-hp3b71_nhsbsa	69	health:69
+hp3b71_nhsbsa	16	health:16
 hp3b71_socrata	2745	open-data:2745
 hp3b72_nhsbsa_epd	5	health:5
 hp3b73_cameras	1	infrastructure:1
+hp3b73_cngov	11	government:11
 hp3b74_socrata	6683	open-data:6683
 hp3b74_socrata_budget	661	open-data:661
 hp3b74_socrata_culture	419	open-data:419

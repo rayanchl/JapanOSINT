@@ -8,6 +8,7 @@
 #ifndef JO_DB_H
 #define JO_DB_H
 
+#include <stddef.h>
 #include "../third_party/sqlite3.h"
 
 typedef struct { sqlite3 *h; } db_handle;
@@ -59,6 +60,25 @@ int  db_attach(db_handle *db, const char *db_path);
  * no-op in that case, so it is always safe to call. */
 db_handle *db_worker_open(db_handle *own, db_handle *fallback);
 void       db_worker_close(db_handle *own);
+
+/* Serve-path boot only, before any worker opens its own connection: a
+ * TRUNCATE checkpoint, which then has no reader to wait for. The scheduled
+ * wal-checkpoint pod is skipped whenever a collector holds a snapshot, so on
+ * a busy fleet the -wal only grows (66 GB in two days, 2026-12-05) and every
+ * later opener pays to read it. This bounds the log at each restart.
+ * JO_NO_BOOT_CHECKPOINT=1 skips it. Returns 0 when the log was truncated or
+ * the step was skipped, -1 otherwise (logged; never fatal). */
+int  db_boot_checkpoint(db_handle *db);
+
+/* The statements this process's connections have started and not finished
+ * (or stepped to a row and never reset), at least `min_age_sec` old, oldest
+ * information first come: "[3965s] SELECT ... | [12s] INSERT ...". `self`
+ * (may be NULL) is skipped. Lock-free with respect to SQLite: it reads what
+ * each connection's trace hook recorded, so it answers even while every
+ * connection is inside a call. Returns how many statements it listed. A
+ * diagnostic for the wal-checkpoint pod: the reader a TRUNCATE is waiting
+ * for is one of these. */
+int  db_readers_summary(char *buf, size_t cap, sqlite3 *self, int min_age_sec);
 
 /* PRAGMA integrity_check — returns 1 if "ok", else 0 (msg via out). */
 int  db_integrity_ok(db_handle *db, char *out, int out_sz);

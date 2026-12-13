@@ -12,6 +12,7 @@
  *     /api/layers serializes `countries` / `global` / `countries_basis` for a
  *     curated layer AND for a generated rt-* layer the code has never seen. */
 #include "../../core/countrygeo.h"
+#include "../../core/countrygeo_data.h"
 #include "../../core/layer_country.h"
 #include "../../core/miscapi.h"
 #include "../../core/layertab.h"
@@ -60,6 +61,17 @@ static cJSON *layer_by_id(cJSON *arr, const char *id) {
 }
 
 int main(void) {
+  /* ── the generated tables (core/country_geo.gen.c) are well formed ── */
+  assert(CG_NCOUNTRIES > 200 && CG_NRINGS > 0 && CG_NPTS > 0);
+  for (int i = 0; i < CG_NCOUNTRIES; i++) {
+    const cg_country_row *c = &CG_COUNTRIES[i];
+    assert(c->cc && strlen(c->cc) == 2 && c->a3 && c->name && *c->name);
+    assert(c->nrings >= 0 && c->ring0 >= 0 && c->ring0 + c->nrings <= CG_NRINGS);
+    if (c->nrings) assert(c->minx <= c->maxx && c->miny <= c->maxy);
+    for (int r = c->ring0; r < c->ring0 + c->nrings; r++)
+      assert(CG_RINGS[r].npts >= 3 && CG_RINGS[r].pt0 >= 0 && CG_RINGS[r].pt0 + CG_RINGS[r].npts <= CG_NPTS);
+    for (int k = 0; k < i; k++) assert(strcmp(CG_COUNTRIES[k].cc, c->cc) != 0);   /* one row per code */
+  }
   /* ── the point rule ── */
   cg_hit h;
   assert(countrygeo_at(35.68, 139.76, &h) && !strcmp(h.cc, "JP") && !strcmp(h.method, "inside"));
