@@ -925,7 +925,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=6652404c-7de4-45b5-8344-80f4bcc200f7&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=6652404c-7de4-45b5-8344-80f4bcc200f7&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -982,7 +982,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=57b16ac4-def4-4665-88a8-f3b73fdb7297&limit=32000",   /* one request: the table held 284 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=57b16ac4-def4-4665-88a8-f3b73fdb7297&limit=32000",   /* exhaustive-ok: one request reads the whole table: 284 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -1000,7 +1000,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=ebe52783-6a7f-4112-8a7f-a17c91cb6b4e&limit=32000",   /* one request: the table held 2304 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=ebe52783-6a7f-4112-8a7f-a17c91cb6b4e&limit=32000",   /* exhaustive-ok: one request reads the whole table: 2304 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -2465,7 +2465,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=c8da9549-ad13-4143-a192-56c2810bf39c&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=c8da9549-ad13-4143-a192-56c2810bf39c&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -2522,7 +2522,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=0e4724a8-2850-4842-946c-0a00f9a83cad&limit=32000",   /* one request: the table held 103 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=0e4724a8-2850-4842-946c-0a00f9a83cad&limit=32000",   /* exhaustive-ok: one request reads the whole table: 103 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -2540,7 +2540,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=7a2032fb-893d-4f5b-b05c-8049a21e9c2e&limit=32000",   /* one request: the table held 4 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=7a2032fb-893d-4f5b-b05c-8049a21e9c2e&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -3950,7 +3950,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=7849ffd0-4a00-4223-acf7-0cce652fb949&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=7849ffd0-4a00-4223-acf7-0cce652fb949&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -4010,7 +4010,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=7b45068c-5737-40ac-92e1-2bdbd219d35f&limit=32000",   /* one request: the table held 15095 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=7b45068c-5737-40ac-92e1-2bdbd219d35f&limit=32000",   /* exhaustive-ok: one request reads the whole table: 15,095 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -4028,7 +4028,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=417be9df-5e8d-4bf7-bc57-af0e698f2a04&limit=32000",   /* one request: the table held 4 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=417be9df-5e8d-4bf7-bc57-af0e698f2a04&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -5414,7 +5414,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=dc840e68-86fc-405f-87b6-904d292891ff&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=dc840e68-86fc-405f-87b6-904d292891ff&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -5472,7 +5472,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=1fe54125-9200-4d3a-ae05-e9537c7d759d&limit=32000",   /* one request: the table held 103 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=1fe54125-9200-4d3a-ae05-e9537c7d759d&limit=32000",   /* exhaustive-ok: one request reads the whole table: 103 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -5490,7 +5490,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=78934948-b837-481c-8673-4a076195276b&limit=32000",   /* one request: the table held 4 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=78934948-b837-481c-8673-4a076195276b&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -5510,7 +5510,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=1b4f569a-cab0-4560-993c-5bf96c3e7cf0&limit=32000",   /* one request: the table held 250 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=1b4f569a-cab0-4560-993c-5bf96c3e7cf0&limit=32000",   /* exhaustive-ok: one request reads the whole table: 250 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -6876,7 +6876,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=3be34cd6-7515-4b13-80b3-c83c7fc6579b&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=3be34cd6-7515-4b13-80b3-c83c7fc6579b&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -6935,7 +6935,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=df671710-6a2b-4a9a-a657-c40a6e5a9aa5&limit=32000",   /* one request: the table held 24444 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=df671710-6a2b-4a9a-a657-c40a6e5a9aa5&limit=32000",   /* exhaustive-ok: one request reads the whole table: 24,444 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -6953,7 +6953,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=9bfdbd29-d630-4207-a70c-7ee9fced6241&limit=32000",   /* one request: the table held 58 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=9bfdbd29-d630-4207-a70c-7ee9fced6241&limit=32000",   /* exhaustive-ok: one request reads the whole table: 58 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -8279,7 +8279,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=8b1c2310-564e-41e6-9a84-99cfa9939bbc&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=8b1c2310-564e-41e6-9a84-99cfa9939bbc&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -8337,7 +8337,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=a201f477-7021-4ba6-bbae-f218c100688c&limit=32000",   /* one request: the table held 56 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=a201f477-7021-4ba6-bbae-f218c100688c&limit=32000",   /* exhaustive-ok: one request reads the whole table: 56 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -8355,7 +8355,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=5bc3942f-12b7-46a3-819e-f15deb8515df&limit=32000",   /* one request: the table held 4 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=5bc3942f-12b7-46a3-819e-f15deb8515df&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -9733,7 +9733,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=ae4babf3-164c-4726-bc58-8ff1c192afab&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=ae4babf3-164c-4726-bc58-8ff1c192afab&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -9792,7 +9792,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=3ce17c66-ebee-4c30-89e5-b1966df367d5&limit=32000",   /* one request: the table held 10647 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=3ce17c66-ebee-4c30-89e5-b1966df367d5&limit=32000",   /* exhaustive-ok: one request reads the whole table: 10,647 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -9810,7 +9810,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=b8df36fc-23be-4f1c-817b-b9ede71fb358&limit=32000",   /* one request: the table held 27 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=b8df36fc-23be-4f1c-817b-b9ede71fb358&limit=32000",   /* exhaustive-ok: one request reads the whole table: 27 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -9830,7 +9830,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=3511fdd6-2c23-4069-8524-c66191becd06&limit=32000",   /* one request: the table held 2463 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=3511fdd6-2c23-4069-8524-c66191becd06&limit=32000",   /* exhaustive-ok: one request reads the whole table: 2,475 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -11184,7 +11184,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=1092c0b4-3be5-41dd-bc72-feba592afcdf&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=1092c0b4-3be5-41dd-bc72-feba592afcdf&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -11242,7 +11242,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=08d54f4f-44ee-4349-a86f-2a9c763bdc65&limit=32000",   /* one request: the table held 98 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=08d54f4f-44ee-4349-a86f-2a9c763bdc65&limit=32000",   /* exhaustive-ok: one request reads the whole table: 98 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -11260,7 +11260,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=7bd6e75f-28f9-48b0-becd-3a2a350614ab&limit=32000",   /* one request: the table held 58 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=7bd6e75f-28f9-48b0-becd-3a2a350614ab&limit=32000",   /* exhaustive-ok: one request reads the whole table: 58 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -11280,7 +11280,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=34cd80ba-4f91-418f-8edd-6dda2ea43d34&limit=32000",   /* one request: the table held 2463 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=34cd80ba-4f91-418f-8edd-6dda2ea43d34&limit=32000",   /* exhaustive-ok: one request reads the whole table: 2,475 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -12592,7 +12592,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=3eacc2c5-ba47-4ff2-841c-a69ef1e3c665&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=3eacc2c5-ba47-4ff2-841c-a69ef1e3c665&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -12651,7 +12651,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=e315eec7-1121-4449-acff-48bb2da2a33b&limit=32000",   /* one request: the table held 5257 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=e315eec7-1121-4449-acff-48bb2da2a33b&limit=32000",   /* exhaustive-ok: one request reads the whole table: 5,257 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -12669,7 +12669,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=ffacc629-629c-4449-b845-901e63f9a29e&limit=32000",   /* one request: the table held 4 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=ffacc629-629c-4449-b845-901e63f9a29e&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -12689,7 +12689,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=ca479a48-1ade-40c3-9681-933f5e644bb3&limit=32000",   /* one request: the table held 1250 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=ca479a48-1ade-40c3-9681-933f5e644bb3&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,250 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -13948,7 +13948,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=41510df2-8ad2-44b0-8acf-c526a97db66a&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=41510df2-8ad2-44b0-8acf-c526a97db66a&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -14006,7 +14006,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=3bfe4630-91e2-46cd-82ad-cf8dc94d3dfb&limit=32000",   /* one request: the table held 84 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=3bfe4630-91e2-46cd-82ad-cf8dc94d3dfb&limit=32000",   /* exhaustive-ok: one request reads the whole table: 84 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -14025,7 +14025,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=7f63fc12-89aa-4de0-a097-c750a2d50fe2&limit=32000",   /* one request: the table held 3 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=7f63fc12-89aa-4de0-a097-c750a2d50fe2&limit=32000",   /* exhaustive-ok: one request reads the whole table: 3 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -14045,7 +14045,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=c7dad6d8-8fe4-449e-82c9-18ed8574eae8&limit=32000",   /* one request: the table held 16750 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=c7dad6d8-8fe4-449e-82c9-18ed8574eae8&limit=32000",   /* exhaustive-ok: one request reads the whole table: 16,750 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -15342,7 +15342,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=06290d79-52a7-44e4-98d4-f9c8f7e58a0c&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=06290d79-52a7-44e4-98d4-f9c8f7e58a0c&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -15400,7 +15400,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=db0bfc1a-0bf4-43b6-a855-fec00bb1803c&limit=32000",   /* one request: the table held 20 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=db0bfc1a-0bf4-43b6-a855-fec00bb1803c&limit=32000",   /* exhaustive-ok: one request reads the whole table: 20 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -15419,7 +15419,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=cefa3d17-fcbc-4da6-8d4d-d7734781dfd5&limit=32000",   /* one request: the table held 27 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=cefa3d17-fcbc-4da6-8d4d-d7734781dfd5&limit=32000",   /* exhaustive-ok: one request reads the whole table: 27 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -15439,7 +15439,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=93410ab1-88df-457a-8e24-262d41211f9c&limit=32000",   /* one request: the table held 500 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=93410ab1-88df-457a-8e24-262d41211f9c&limit=32000",   /* exhaustive-ok: one request reads the whole table: 500 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -16757,7 +16757,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=b16ff684-189c-4e21-8bdc-e597cac5192a&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=b16ff684-189c-4e21-8bdc-e597cac5192a&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -16815,7 +16815,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=02c27dde-f8a9-4d76-925a-8c5c82371f0d&limit=32000",   /* one request: the table held 20 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=02c27dde-f8a9-4d76-925a-8c5c82371f0d&limit=32000",   /* exhaustive-ok: one request reads the whole table: 20 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -16834,7 +16834,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=3a3d79d9-0149-4868-9824-e5fa53e396f7&limit=32000",   /* one request: the table held 14 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=3a3d79d9-0149-4868-9824-e5fa53e396f7&limit=32000",   /* exhaustive-ok: one request reads the whole table: 14 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -18211,7 +18211,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=498fb9a5-5175-4f06-8209-a0a3ae9b3e6d&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=498fb9a5-5175-4f06-8209-a0a3ae9b3e6d&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -18270,7 +18270,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=ba694aa3-99d2-4d7d-9936-60f88e36ad9a&limit=32000",   /* one request: the table held 12602 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=ba694aa3-99d2-4d7d-9936-60f88e36ad9a&limit=32000",   /* exhaustive-ok: one request reads the whole table: 12,602 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -18289,7 +18289,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=2c2fbcb5-098a-4bfd-82ed-45e71edfa874&limit=32000",   /* one request: the table held 4 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=2c2fbcb5-098a-4bfd-82ed-45e71edfa874&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -19625,7 +19625,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=60ea3973-a2c1-4a69-88da-21f59f825d84&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=60ea3973-a2c1-4a69-88da-21f59f825d84&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -19684,7 +19684,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=60a9bb59-c37b-41a0-9ff0-47b94f92cd23&limit=32000",   /* one request: the table held 5075 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=60a9bb59-c37b-41a0-9ff0-47b94f92cd23&limit=32000",   /* exhaustive-ok: one request reads the whole table: 5,075 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -19703,7 +19703,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=2918a13b-68a3-4d5a-8ce4-b92826ae865b&limit=32000",   /* one request: the table held 3 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=2918a13b-68a3-4d5a-8ce4-b92826ae865b&limit=32000",   /* exhaustive-ok: one request reads the whole table: 3 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -19723,7 +19723,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=13e2a58c-e110-42e2-89fd-98e3ca900929&limit=32000",   /* one request: the table held 22250 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=13e2a58c-e110-42e2-89fd-98e3ca900929&limit=32000",   /* exhaustive-ok: one request reads the whole table: 22,250 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -21069,7 +21069,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=ec008ee6-00ce-498f-9a4d-33415d6c4154&limit=32000",   /* one request: the table held 104 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=ec008ee6-00ce-498f-9a4d-33415d6c4154&limit=32000",   /* exhaustive-ok: one request reads the whole table: 104 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -21130,7 +21130,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=e03f5a87-2e9c-4042-bdbf-b73f03d45946&limit=32000",   /* one request: the table held 3961 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=e03f5a87-2e9c-4042-bdbf-b73f03d45946&limit=32000",   /* exhaustive-ok: one request reads the whole table: 3,961 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -21149,7 +21149,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=a6877ab9-f468-4740-b584-3acd31c4849c&limit=32000",   /* one request: the table held 27 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=a6877ab9-f468-4740-b584-3acd31c4849c&limit=32000",   /* exhaustive-ok: one request reads the whole table: 27 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -22527,7 +22527,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=0f3dffdf-c857-418e-ac72-5b9e9422863a&limit=32000",   /* one request: the table held 107 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=0f3dffdf-c857-418e-ac72-5b9e9422863a&limit=32000",   /* exhaustive-ok: one request reads the whole table: 107 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -22567,7 +22567,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=2e9788fa-ca36-40c1-8f26-768de5a95dfa&limit=32000",   /* one request: the table held 56 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=2e9788fa-ca36-40c1-8f26-768de5a95dfa&limit=32000",   /* exhaustive-ok: one request reads the whole table: 56 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -22586,7 +22586,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=74f0ceaf-daa0-45f7-a216-7e26614fe120&limit=32000",   /* one request: the table held 14 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=74f0ceaf-daa0-45f7-a216-7e26614fe120&limit=32000",   /* exhaustive-ok: one request reads the whole table: 14 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -22606,7 +22606,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=e4e58a15-0fc9-4893-8366-3b5dc1387dae&limit=32000",   /* one request: the table held 500 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=e4e58a15-0fc9-4893-8366-3b5dc1387dae&limit=32000",   /* exhaustive-ok: one request reads the whole table: 500 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -23938,7 +23938,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=31018736-a8d5-4936-8495-00711965ca74&limit=32000",   /* one request: the table held 108 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=31018736-a8d5-4936-8495-00711965ca74&limit=32000",   /* exhaustive-ok: one request reads the whole table: 108 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -23998,7 +23998,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=2a1fe06a-e711-48a9-8b82-fae3b38bae20&limit=32000",   /* one request: the table held 12135 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=2a1fe06a-e711-48a9-8b82-fae3b38bae20&limit=32000",   /* exhaustive-ok: one request reads the whole table: 12,135 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -24017,7 +24017,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=a8e0114c-7dc5-48a6-8dc4-1522e3712f59&limit=32000",   /* one request: the table held 4 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=a8e0114c-7dc5-48a6-8dc4-1522e3712f59&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -24037,7 +24037,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=446b61e0-71d3-40c0-b2dd-cb44b0c391ad&limit=32000",   /* one request: the table held 500 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=446b61e0-71d3-40c0-b2dd-cb44b0c391ad&limit=32000",   /* exhaustive-ok: one request reads the whole table: 500 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -25372,7 +25372,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=202be489-f5ab-413f-a7a1-d90d85a61131&limit=32000",   /* one request: the table held 140 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=202be489-f5ab-413f-a7a1-d90d85a61131&limit=32000",   /* exhaustive-ok: one request reads the whole table: 140 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -25432,7 +25432,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=c4696e28-4e54-464b-bc3b-19c608371231&limit=32000",   /* one request: the table held 102 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=c4696e28-4e54-464b-bc3b-19c608371231&limit=32000",   /* exhaustive-ok: one request reads the whole table: 102 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -25451,7 +25451,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=cc44361a-d60b-4349-b129-9432953ff743&limit=32000",   /* one request: the table held 3 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=cc44361a-d60b-4349-b129-9432953ff743&limit=32000",   /* exhaustive-ok: one request reads the whole table: 3 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -26809,7 +26809,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=b6e040a5-be68-4317-b510-40f122e51224&limit=32000",   /* one request: the table held 121 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=b6e040a5-be68-4317-b510-40f122e51224&limit=32000",   /* exhaustive-ok: one request reads the whole table: 121 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -26891,7 +26891,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=bf485fcd-8444-4b64-8b41-26a7e33dc496&limit=32000",   /* one request: the table held 27 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=bf485fcd-8444-4b64-8b41-26a7e33dc496&limit=32000",   /* exhaustive-ok: one request reads the whole table: 27 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -26911,7 +26911,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=158e2d42-88bd-4d84-ab2d-7f9da94f96b9&limit=32000",   /* one request: the table held 135 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=158e2d42-88bd-4d84-ab2d-7f9da94f96b9&limit=32000",   /* exhaustive-ok: one request reads the whole table: 135 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -28203,7 +28203,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=f0fb68e1-e4e9-4af5-8b66-8d083a1c8fa1&limit=32000",   /* one request: the table held 10 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=f0fb68e1-e4e9-4af5-8b66-8d083a1c8fa1&limit=32000",   /* exhaustive-ok: one request reads the whole table: 10 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -28263,7 +28263,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=dc3ae069-af81-4bdd-82cb-2f57f2c296dd&limit=32000",   /* one request: the table held 103 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=dc3ae069-af81-4bdd-82cb-2f57f2c296dd&limit=32000",   /* exhaustive-ok: one request reads the whole table: 103 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -28282,7 +28282,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=637b465b-a9cc-4499-af8c-f29711bb0d7d&limit=32000",   /* one request: the table held 14 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=637b465b-a9cc-4499-af8c-f29711bb0d7d&limit=32000",   /* exhaustive-ok: one request reads the whole table: 14 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -28303,7 +28303,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=03b265af-e60f-4190-938e-171501fee65a&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=03b265af-e60f-4190-938e-171501fee65a&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -29642,7 +29642,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=df754861-da1c-41bf-9b5f-4e9b25d37b6d&limit=32000",   /* one request: the table held 185 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=df754861-da1c-41bf-9b5f-4e9b25d37b6d&limit=32000",   /* exhaustive-ok: one request reads the whole table: 185 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -29702,7 +29702,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=50f0edcc-4dfc-4afb-b78a-b164601d36ae&limit=32000",   /* one request: the table held 25231 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=50f0edcc-4dfc-4afb-b78a-b164601d36ae&limit=32000",   /* exhaustive-ok: one request reads the whole table: 25,231 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -29721,7 +29721,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=ba3e3cfa-93ee-4fcc-b10b-f7499f361f3f&limit=32000",   /* one request: the table held 4 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=ba3e3cfa-93ee-4fcc-b10b-f7499f361f3f&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -29742,7 +29742,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=faaf3cfa-9ce5-4f7a-8391-389ad9c2a83d&limit=32000",   /* one request: the table held 13000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=faaf3cfa-9ce5-4f7a-8391-389ad9c2a83d&limit=32000",   /* exhaustive-ok: one request reads the whole table: 13,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -31087,7 +31087,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=e42dfb92-144b-4913-bb71-a4fd62ab5c47&limit=32000",   /* one request: the table held 236 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=e42dfb92-144b-4913-bb71-a4fd62ab5c47&limit=32000",   /* exhaustive-ok: one request reads the whole table: 236 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -31146,7 +31146,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=473aa24d-fcf9-448f-a8a7-a3f2e6283abc&limit=32000",   /* one request: the table held 88 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=473aa24d-fcf9-448f-a8a7-a3f2e6283abc&limit=32000",   /* exhaustive-ok: one request reads the whole table: 88 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -31165,7 +31165,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=51d18cc9-e83f-44fc-945c-ad76962c0834&limit=32000",   /* one request: the table held 3 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=51d18cc9-e83f-44fc-945c-ad76962c0834&limit=32000",   /* exhaustive-ok: one request reads the whole table: 3 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -31184,7 +31184,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=86435ca4-916f-49fc-ba43-ef671f6b3bc8&limit=32000",   /* one request: the table held 8 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=86435ca4-916f-49fc-ba43-ef671f6b3bc8&limit=32000",   /* exhaustive-ok: one request reads the whole table: 8 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -32471,7 +32471,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=dc116c8d-7af5-4815-b7ed-968f43e3d709&limit=32000",   /* one request: the table held 192 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=dc116c8d-7af5-4815-b7ed-968f43e3d709&limit=32000",   /* exhaustive-ok: one request reads the whole table: 192 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -32530,7 +32530,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=d9b51ac0-5d0f-4adf-8f59-306a416952d9&limit=32000",   /* one request: the table held 78 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=d9b51ac0-5d0f-4adf-8f59-306a416952d9&limit=32000",   /* exhaustive-ok: one request reads the whole table: 78 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -32549,7 +32549,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=e886f535-5d51-4a3f-8a3a-054c79201720&limit=32000",   /* one request: the table held 27 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=e886f535-5d51-4a3f-8a3a-054c79201720&limit=32000",   /* exhaustive-ok: one request reads the whole table: 27 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -32568,7 +32568,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=646fea11-db00-4a36-ad52-fa6a0b9ea8a4&limit=32000",   /* one request: the table held 1500 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=646fea11-db00-4a36-ad52-fa6a0b9ea8a4&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,500 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -33878,7 +33878,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=15ef3bb3-2b0f-4794-834c-046c5e689b26&limit=32000",   /* one request: the table held 346 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=15ef3bb3-2b0f-4794-834c-046c5e689b26&limit=32000",   /* exhaustive-ok: one request reads the whole table: 346 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -33937,7 +33937,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=ca36e1c6-33e4-4fa5-b9b4-14307a193542&limit=32000",   /* one request: the table held 78 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=ca36e1c6-33e4-4fa5-b9b4-14307a193542&limit=32000",   /* exhaustive-ok: one request reads the whole table: 78 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -33956,7 +33956,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=275036da-3a16-4d78-8948-6dac470788fb&limit=32000",   /* one request: the table held 14 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=275036da-3a16-4d78-8948-6dac470788fb&limit=32000",   /* exhaustive-ok: one request reads the whole table: 14 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -33975,7 +33975,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=a357fd7e-ea64-4b93-bc29-c36da64f8273&limit=32000",   /* one request: the table held 1750 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=a357fd7e-ea64-4b93-bc29-c36da64f8273&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,750 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -35303,7 +35303,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=159bd196-c0ed-4808-a51a-c8e1d8bd19c0&limit=32000",   /* one request: the table held 318 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=159bd196-c0ed-4808-a51a-c8e1d8bd19c0&limit=32000",   /* exhaustive-ok: one request reads the whole table: 318 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -35363,7 +35363,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=372399b2-8219-4539-a869-eea386f8b528&limit=32000",   /* one request: the table held 18839 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=372399b2-8219-4539-a869-eea386f8b528&limit=32000",   /* exhaustive-ok: one request reads the whole table: 18,839 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -35382,7 +35382,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=a3aec97d-3541-4351-9b4b-4a00095163fe&limit=32000",   /* one request: the table held 5 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=a3aec97d-3541-4351-9b4b-4a00095163fe&limit=32000",   /* exhaustive-ok: one request reads the whole table: 5 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -35401,7 +35401,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=1f5cc5fd-a318-478f-944f-cfb0bf50d150&limit=32000",   /* one request: the table held 1500 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=1f5cc5fd-a318-478f-944f-cfb0bf50d150&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,500 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -36742,7 +36742,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=d075f6ab-5ed9-4f62-8b72-3c75dd16019c&limit=32000",   /* one request: the table held 92 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=d075f6ab-5ed9-4f62-8b72-3c75dd16019c&limit=32000",   /* exhaustive-ok: one request reads the whole table: 92 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -36802,7 +36802,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=7c8556f4-04f7-4b3f-8f2c-9f2d1717dda3&limit=32000",   /* one request: the table held 8422 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=7c8556f4-04f7-4b3f-8f2c-9f2d1717dda3&limit=32000",   /* exhaustive-ok: one request reads the whole table: 8,422 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -36821,7 +36821,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=3add00a4-1494-49db-bd20-cad899bfdebe&limit=32000",   /* one request: the table held 3 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=3add00a4-1494-49db-bd20-cad899bfdebe&limit=32000",   /* exhaustive-ok: one request reads the whole table: 3 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -36840,7 +36840,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=508403c1-602d-4456-8131-0aa792aa303e&limit=32000",   /* one request: the table held 1000 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=508403c1-602d-4456-8131-0aa792aa303e&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -38156,7 +38156,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=0d4f637c-e9f8-4326-a8bc-2481741d6328&limit=32000",   /* one request: the table held 68 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=0d4f637c-e9f8-4326-a8bc-2481741d6328&limit=32000",   /* exhaustive-ok: one request reads the whole table: 68 rows on 2026-12-13 (first answered 503, then 68 on a retry), under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -38216,7 +38216,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=b0f43fb1-3402-49b2-bf1c-20eb2c9c3e1d&limit=32000",   /* one request: the table held 15433 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=b0f43fb1-3402-49b2-bf1c-20eb2c9c3e1d&limit=32000",   /* exhaustive-ok: one request reads the whole table: 15,433 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -38235,7 +38235,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=c8641d1d-6524-46f3-af55-876a19b02f4e&limit=32000",   /* one request: the table held 27 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=c8641d1d-6524-46f3-af55-876a19b02f4e&limit=32000",   /* exhaustive-ok: one request reads the whole table: 27 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -38255,7 +38255,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=5c0765ed-8b0d-4a6c-8944-5bd62cb1c3a9&limit=32000",   /* one request: the table held 500 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=5c0765ed-8b0d-4a6c-8944-5bd62cb1c3a9&limit=32000",   /* exhaustive-ok: one request reads the whole table: 500 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -39572,7 +39572,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=9f9d4cd5-a5af-4c54-82ed-d9cd2f6b560e&limit=32000",   /* one request: the table held 68 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=9f9d4cd5-a5af-4c54-82ed-d9cd2f6b560e&limit=32000",   /* exhaustive-ok: one request reads the whole table: 68 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -39631,7 +39631,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=cb737197-9d24-4a7e-88ae-a8c8b3f5e358&limit=32000",   /* one request: the table held 91 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=cb737197-9d24-4a7e-88ae-a8c8b3f5e358&limit=32000",   /* exhaustive-ok: one request reads the whole table: 91 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -39650,7 +39650,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=8e8c490f-d2dd-4739-aa5a-afa2fa10e56e&limit=32000",   /* one request: the table held 14 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=8e8c490f-d2dd-4739-aa5a-afa2fa10e56e&limit=32000",   /* exhaustive-ok: one request reads the whole table: 14 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
@@ -41968,7 +41968,9 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=11894a35-de36-4579-b084-d1191f551fbe&limit=32000",   /* one request: the table held 750 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=11894a35-de36-4579-b084-d1191f551fbe&limit=32000&offset=0&sort=_id%20asc",   /* paged: 477,903 rows on 2026-12-13, past the 32,000 CKAN serves a request. The records list no _id but the datastore sorts on it: sort=_id asc answered in order at offsets 0, 32,000 and 477,902. An engine run read all 477,903 in 16 requests; 768 collapsed onto a uid already written because the table holds rows identical in every field (29 such in the first 32,000 alone), which $record keys as one */
+    .page_param = "offset",
+    .page_size = 32000,
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
