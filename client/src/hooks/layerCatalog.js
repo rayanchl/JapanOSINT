@@ -208,6 +208,25 @@ export function truncationNotice(fc) {
 }
 
 /**
+ * In-band statement of a TIME-WINDOWED view (server `_meta.window`, from a
+ * layer's declared default window in core/layers.def, e.g. GDELT's last 24
+ * hours): what the window is and how many stored records it leaves out.
+ * Null when the layer was served whole. An unknown count is said, not
+ * guessed.
+ */
+export function windowNotice(fc) {
+  const w = fc?._meta?.window;
+  if (!w || !Number.isFinite(w.seconds) || w.seconds <= 0) return null;
+  const s = w.seconds;
+  const span = s % 86400 === 0 ? `${s / 86400} day${s === 86400 ? '' : 's'}`
+    : s % 3600 === 0 ? `${s / 3600} h` : `${s} s`;
+  const outside = Number.isFinite(w.records_outside)
+    ? `${w.records_outside.toLocaleString()} older stored record${w.records_outside === 1 ? '' : 's'} not loaded`
+    : 'older stored records not counted';
+  return `Last ${span} only (by publication time, from ${w.from || 'unknown'}); ${outside}`;
+}
+
+/**
  * Per-layer loading progress from the collection's own `_meta` (written by
  * fetchLayerGeojsonPaged while pages are still arriving): "Loading 5,000 of
  * 123,456 records (page 1)". Null once the load is finished or not paged.

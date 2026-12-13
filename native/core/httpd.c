@@ -1949,7 +1949,16 @@ static char *layer_geojson_route(db_handle *db, const char *tenant, const char *
   int fuse = 1;
   v[0] = 0;
   if (hs_get_var(&q, "fuse", v, sizeof v) > 0 && (v[0] == '0' || v[0] == 'f')) fuse = 0;
-  char *body = dataapi_layer_fc_ex(db, id, lim, off, fuse);
+  /* ?window=<seconds>: the time window (0 = every stored record); absent =
+   * the layer's declared default (core/layers.def LAYER_WINDOW). */
+  long win = -1;
+  v[0] = 0;
+  if (hs_get_var(&q, "window", v, sizeof v) > 0) {
+    char *end = NULL;
+    long w = strtol(v, &end, 10);
+    if (end && end != v && *end == 0 && w >= 0) win = w;
+  }
+  char *body = dataapi_layer_fc_win(db, id, lim, off, fuse, win);
   if (!body) {
     *status = 404;
     return strdup("{\"error\":\"Layer not found\"}");

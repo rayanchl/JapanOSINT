@@ -6,6 +6,7 @@ import {
   categoryLabel,
   classifyLayerData,
   truncationNotice,
+  windowNotice,
   loadProgress,
 } from '../../hooks/layerCatalog.js';
 import { partitionByScope, scopeSetFrom, activeCountryLabel } from '../../hooks/layerCountryScope.js';
@@ -96,6 +97,7 @@ function LayerToggleItem({ id, def, state, onToggle, onOpacityChange, onTemporal
   })();
   const window = state.temporalWindow || null;
   const truncation = isActive ? truncationNotice(featureData) : null;
+  const windowed = isActive ? windowNotice(featureData) : null;
   const stillLoading = !!featureData?._meta?.client_loading;
   const progress = isActive ? loadProgress(featureData) : null;
 
@@ -161,6 +163,9 @@ function LayerToggleItem({ id, def, state, onToggle, onOpacityChange, onTemporal
         * drawing N of the M records the server holds. */}
       {progress && (
         <div className="ml-10 mt-1 text-[10px] text-accent" data-testid="load-progress" role="status">{progress}</div>
+      )}
+      {windowed && (
+        <div className="ml-10 mt-1 text-[10px] text-amber-400/80" data-testid="window-notice">{windowed}</div>
       )}
       {truncation && (
         <div className="ml-10 mt-1 text-[10px] text-amber-400/80" data-testid="truncation-notice">
