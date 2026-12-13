@@ -3362,6 +3362,1951 @@ static const hp_source HP3B35_JPWEKO[] = {
       "impossible-entity check (aichi-pu returned total 0 for an "
       "impossible entity, so the platform honours q). This tenant "
       "itself has not been measured." },
+
+  { .id = "JO35_WEKO_ASKA_R", .name = "Aichi Shukutoku Knowledge Archive Repository — repository records search",
+    .name_ja = "愛知淑徳大学 機関リポジトリ",
+    .category = "research", .portal = "https://aska-r.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://aska-r.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Aichi Shukutoku Knowledge Archive Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 1,958 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_ASKA_R_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_BIWAKO_SEIKEI", .name = "Biwako Seikei Sport College Repository — repository records search",
+    .name_ja = "Biwako Seikei Sport College Repository 機関リポジトリ",
+    .category = "research", .portal = "https://biwako-seikei.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://biwako-seikei.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Biwako Seikei Sport College Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 2,535 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_BIWAKO_SEIKEI_OAI; this row adds the ability to ASK it "
+      "about an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_FERRIS", .name = "Ferris University Institutional Repository — repository records search",
+    .name_ja = "Ferris University Institutional Repository 機関リポジトリ",
+    .category = "research", .portal = "https://ferris.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ferris.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Ferris University Institutional Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 859 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_FERRIS_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_FUKUOKA_EDU", .name = "University of Teacher Education Fukuoka Research information Repository — repository records search",
+    .name_ja = "University of Teacher Education Fukuoka Research information Repository 機関リポジトリ",
+    .category = "research", .portal = "https://fukuoka-edu.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://fukuoka-edu.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into University of Teacher Education Fukuoka Research "
+      "information Repository's institutional repository through the "
+      "WEKO3 (Invenio) records API that every JAIRO Cloud tenant runs: "
+      "given a name or term it returns the matching theses, bulletin "
+      "articles, reports and datasets, each with title, every creator "
+      "with affiliation, publisher, handle/DOI and file URL. Probed "
+      "2026-12-13: hits.total for 研究 was 1,578 and an impossible term "
+      "returned total 0, so the filter is honoured. The OAI-PMH harvest "
+      "of the same host is JPREPO_FUKUOKA_EDU_OAI; this row adds the "
+      "ability to ASK it about an entity instead of only harvesting it "
+      "whole." },
+
+  { .id = "JO35_WEKO_FUKUYAMA_U", .name = "福山大学学術情報リポジトリ — repository records search",
+    .name_ja = "福山大学 機関リポジトリ",
+    .category = "research", .portal = "https://fukuyama-u.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://fukuyama-u.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into 福山大学学術情報リポジトリ's institutional repository through "
+      "the WEKO3 (Invenio) records API that every JAIRO Cloud tenant "
+      "runs: given a name or term it returns the matching theses, "
+      "bulletin articles, reports and datasets, each with title, every "
+      "creator with affiliation, publisher, handle/DOI and file URL. "
+      "Probed 2026-12-13: hits.total for 研究 was 2,603 and an impossible "
+      "term returned total 0, so the filter is honoured. The OAI-PMH "
+      "harvest of the same host is JO32_REPO_FUKUYAMA_U_OAI; this row "
+      "adds the ability to ASK it about an entity instead of only "
+      "harvesting it whole." },
+
+  { .id = "JO35_WEKO_GEIDAI", .name = "Tokyo University of Arts Repository — repository records search",
+    .name_ja = "Tokyo University of Arts Repository 機関リポジトリ",
+    .category = "research", .portal = "https://geidai.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://geidai.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Tokyo University of Arts Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 577 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_GEIDAI_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_HOKUGA", .name = "Hokkai-Gakuen Organization of Knowledge Ubiquitous  through Gaining Archives. — repository records search",
+    .name_ja = "北海学園大学 機関リポジトリ",
+    .category = "research", .portal = "https://hokuga.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://hokuga.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Hokkai-Gakuen Organization of Knowledge "
+      "Ubiquitous  through Gaining Archives.'s institutional repository "
+      "through the WEKO3 (Invenio) records API that every JAIRO Cloud "
+      "tenant runs: given a name or term it returns the matching theses, "
+      "bulletin articles, reports and datasets, each with title, every "
+      "creator with affiliation, publisher, handle/DOI and file URL. "
+      "Probed 2026-12-13: hits.total for 研究 was 2,654 and an impossible "
+      "term returned total 0, so the filter is honoured. The OAI-PMH "
+      "harvest of the same host is JO32_REPO_HOKUGA_OAI; this row adds "
+      "the ability to ASK it about an entity instead of only harvesting "
+      "it whole." },
+
+  { .id = "JO35_WEKO_HOKUSEI", .name = "Hokusei Gakuen University Repository — repository records search",
+    .name_ja = "Hokusei Gakuen University Repository 機関リポジトリ",
+    .category = "research", .portal = "https://hokusei.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://hokusei.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Hokusei Gakuen University Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 523 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_HOKUSEI_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_HOKUSHO", .name = "Hokusho University Repository — repository records search",
+    .name_ja = "北翔大学 機関リポジトリ",
+    .category = "research", .portal = "https://hokusho.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://hokusho.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Hokusho University Repository's institutional "
+      "repository through the WEKO3 (Invenio) records API that every "
+      "JAIRO Cloud tenant runs: given a name or term it returns the "
+      "matching theses, bulletin articles, reports and datasets, each "
+      "with title, every creator with affiliation, publisher, handle/DOI "
+      "and file URL. Probed 2026-12-13: hits.total for 研究 was 3,199 and "
+      "an impossible term returned total 0, so the filter is honoured. "
+      "The OAI-PMH harvest of the same host is JO32_REPO_HOKUSHO_OAI; "
+      "this row adds the ability to ASK it about an entity instead of "
+      "only harvesting it whole." },
+
+  { .id = "JO35_WEKO_HSUH", .name = "Health Sciences University of Hokkaido Academic Repository — repository records search",
+    .name_ja = "北海道医療大学 機関リポジトリ",
+    .category = "research", .portal = "https://hsuh.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://hsuh.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Health Sciences University of Hokkaido Academic "
+      "Repository's institutional repository through the WEKO3 (Invenio) "
+      "records API that every JAIRO Cloud tenant runs: given a name or "
+      "term it returns the matching theses, bulletin articles, reports "
+      "and datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 916 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_HSUH_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_ISCT", .name = "Tokyo Medical and Dental University Institutional Repository — repository records search",
+    .name_ja = "東京科学大学 機関リポジトリ",
+    .category = "research", .portal = "https://isct.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://isct.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Tokyo Medical and Dental University "
+      "Institutional Repository's institutional repository through the "
+      "WEKO3 (Invenio) records API that every JAIRO Cloud tenant runs: "
+      "given a name or term it returns the matching theses, bulletin "
+      "articles, reports and datasets, each with title, every creator "
+      "with affiliation, publisher, handle/DOI and file URL. Probed "
+      "2026-12-13: hits.total for 研究 was 1,304 and an impossible term "
+      "returned total 0, so the filter is honoured. The OAI-PMH harvest "
+      "of the same host is JO32_REPO_ISCT_OAI; this row adds the ability "
+      "to ASK it about an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_JAIR", .name = "JAIR: Juntendo Academic Information Repository — repository records search",
+    .name_ja = "順天堂大学 機関リポジトリ",
+    .category = "research", .portal = "https://jair.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://jair.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into JAIR: Juntendo Academic Information Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 888 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_JAIR_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_JIR", .name = "JAMSTEC Repository — repository records search",
+    .name_ja = "海洋研究開発機構 機関リポジトリ",
+    .category = "research", .portal = "https://jir.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://jir.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into JAMSTEC Repository's institutional repository "
+      "through the WEKO3 (Invenio) records API that every JAIRO Cloud "
+      "tenant runs: given a name or term it returns the matching theses, "
+      "bulletin articles, reports and datasets, each with title, every "
+      "creator with affiliation, publisher, handle/DOI and file URL. "
+      "Probed 2026-12-13: hits.total for 研究 was 3,297 and an impossible "
+      "term returned total 0, so the filter is honoured. The OAI-PMH "
+      "harvest of the same host is JO32_REPO_JIR_OAI; this row adds the "
+      "ability to ASK it about an entity instead of only harvesting it "
+      "whole." },
+
+  { .id = "JO35_WEKO_JISSEN", .name = "Jissen Women's University institutional repository — repository records search",
+    .name_ja = "Jissen Women's University institutional repository 機関リポジトリ",
+    .category = "research", .portal = "https://jissen.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://jissen.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Jissen Women's University institutional "
+      "repository's institutional repository through the WEKO3 (Invenio) "
+      "records API that every JAIRO Cloud tenant runs: given a name or "
+      "term it returns the matching theses, bulletin articles, reports "
+      "and datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 553 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_JISSEN_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_JUEN", .name = "Joetsu University of Education Repository — repository records search",
+    .name_ja = "上越教育大学 機関リポジトリ",
+    .category = "research", .portal = "https://juen.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://juen.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Joetsu University of Education Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 3,869 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_JUEN_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_KANSAIGAIDAI", .name = "Kansai Gaidai University Repository — repository records search",
+    .name_ja = "Kansai Gaidai University Repository 機関リポジトリ",
+    .category = "research", .portal = "https://kansaigaidai.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kansaigaidai.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Kansai Gaidai University Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 2,381 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_KANSAIGAIDAI_OAI; this row adds the ability to ASK it about "
+      "an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_KEIAI", .name = "Keiai University & Chiba Keiai Junior College Repository — repository records search",
+    .name_ja = "敬愛大学 機関リポジトリ",
+    .category = "research", .portal = "https://keiai.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://keiai.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Keiai University & Chiba Keiai Junior College "
+      "Repository's institutional repository through the WEKO3 (Invenio) "
+      "records API that every JAIRO Cloud tenant runs: given a name or "
+      "term it returns the matching theses, bulletin articles, reports "
+      "and datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 2,631 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_KEIAI_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_KITAMI_IT", .name = "Kitami Institute of Technology Repository — repository records search",
+    .name_ja = "Kitami Institute of Technology Repository 機関リポジトリ",
+    .category = "research", .portal = "https://kitami-it.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kitami-it.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Kitami Institute of Technology Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 1,816 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_KITAMI_IT_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_KITASATO", .name = "Kitasato University Repository — repository records search",
+    .name_ja = "Kitasato University Repository 機関リポジトリ",
+    .category = "research", .portal = "https://kitasato.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kitasato.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Kitasato University Repository's institutional "
+      "repository through the WEKO3 (Invenio) records API that every "
+      "JAIRO Cloud tenant runs: given a name or term it returns the "
+      "matching theses, bulletin articles, reports and datasets, each "
+      "with title, every creator with affiliation, publisher, handle/DOI "
+      "and file URL. Probed 2026-12-13: hits.total for 研究 was 423 and an "
+      "impossible term returned total 0, so the filter is honoured. The "
+      "OAI-PMH harvest of the same host is JPREPO_KITASATO_OAI; this row "
+      "adds the ability to ASK it about an entity instead of only "
+      "harvesting it whole." },
+
+  { .id = "JO35_WEKO_KOBE_C", .name = "Kobe College Repository — repository records search",
+    .name_ja = "神戸女学院大学 機関リポジトリ",
+    .category = "research", .portal = "https://kobe-c.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kobe-c.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Kobe College Repository's institutional "
+      "repository through the WEKO3 (Invenio) records API that every "
+      "JAIRO Cloud tenant runs: given a name or term it returns the "
+      "matching theses, bulletin articles, reports and datasets, each "
+      "with title, every creator with affiliation, publisher, handle/DOI "
+      "and file URL. Probed 2026-12-13: hits.total for 研究 was 2,838 and "
+      "an impossible term returned total 0, so the filter is honoured. "
+      "The OAI-PMH harvest of the same host is JO32_REPO_KOBE_C_OAI; this "
+      "row adds the ability to ASK it about an entity instead of only "
+      "harvesting it whole." },
+
+  { .id = "JO35_WEKO_KOBE_CUFS", .name = "神戸市外国語大学学術情報リポジトリ — repository records search",
+    .name_ja = "神戸市外国語大学学術情報リポジトリ 機関リポジトリ",
+    .category = "research", .portal = "https://kobe-cufs.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kobe-cufs.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into 神戸市外国語大学学術情報リポジトリ's institutional repository "
+      "through the WEKO3 (Invenio) records API that every JAIRO Cloud "
+      "tenant runs: given a name or term it returns the matching theses, "
+      "bulletin articles, reports and datasets, each with title, every "
+      "creator with affiliation, publisher, handle/DOI and file URL. "
+      "Probed 2026-12-13: hits.total for 研究 was 2,064 and an impossible "
+      "term returned total 0, so the filter is honoured. The OAI-PMH "
+      "harvest of the same host is JPREPO_KOBE_CUFS_OAI; this row adds "
+      "the ability to ASK it about an entity instead of only harvesting "
+      "it whole." },
+
+  { .id = "JO35_WEKO_KOBE_SHINWA", .name = "Kobe Shinwa Women’s University Academic Repository — repository records search",
+    .name_ja = "Kobe Shinwa Women’s University Academic Repository 機関リポジトリ",
+    .category = "research", .portal = "https://kobe-shinwa.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kobe-shinwa.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Kobe Shinwa Women’s University Academic "
+      "Repository's institutional repository through the WEKO3 (Invenio) "
+      "records API that every JAIRO Cloud tenant runs: given a name or "
+      "term it returns the matching theses, bulletin articles, reports "
+      "and datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 2,407 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_KOBE_SHINWA_OAI; this row adds the ability to ASK it about "
+      "an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_KOBEGAKUIN", .name = "神戸学院大学機関リポジトリ — repository records search",
+    .name_ja = "神戸学院大学機関リポジトリ 機関リポジトリ",
+    .category = "research", .portal = "https://kobegakuin.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kobegakuin.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into 神戸学院大学機関リポジトリ's institutional repository through "
+      "the WEKO3 (Invenio) records API that every JAIRO Cloud tenant "
+      "runs: given a name or term it returns the matching theses, "
+      "bulletin articles, reports and datasets, each with title, every "
+      "creator with affiliation, publisher, handle/DOI and file URL. "
+      "Probed 2026-12-13: hits.total for 研究 was 191 and an impossible "
+      "term returned total 0, so the filter is honoured. The OAI-PMH "
+      "harvest of the same host is JPREPO_KOBEGAKUIN_OAI; this row adds "
+      "the ability to ASK it about an entity instead of only harvesting "
+      "it whole." },
+
+  { .id = "JO35_WEKO_KOKUBUNKEN", .name = "National Institute of Japanese Literature Repository — repository records search",
+    .name_ja = "人間文化研究機構国文学研究資料館 機関リポジトリ",
+    .category = "research", .portal = "https://kokubunken.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kokubunken.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into National Institute of Japanese Literature "
+      "Repository's institutional repository through the WEKO3 (Invenio) "
+      "records API that every JAIRO Cloud tenant runs: given a name or "
+      "term it returns the matching theses, bulletin articles, reports "
+      "and datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 2,775 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_KOKUBUNKEN_OAI; this row adds the ability to ASK it "
+      "about an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_KOKUSHIKAN", .name = "Kokushikan University Academic Information Repository — repository records search",
+    .name_ja = "国士舘大学 機関リポジトリ",
+    .category = "research", .portal = "https://kokushikan.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kokushikan.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Kokushikan University Academic Information "
+      "Repository's institutional repository through the WEKO3 (Invenio) "
+      "records API that every JAIRO Cloud tenant runs: given a name or "
+      "term it returns the matching theses, bulletin articles, reports "
+      "and datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 4,160 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_KOKUSHIKAN_OAI; this row adds the ability to ASK it "
+      "about an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_KUMAGAKU", .name = "Kumamoto Gakuen University Repository — repository records search",
+    .name_ja = "熊本学園大学 機関リポジトリ",
+    .category = "research", .portal = "https://kumagaku.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kumagaku.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Kumamoto Gakuen University Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 1,240 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_KUMAGAKU_OAI; this row adds the ability to ASK it about "
+      "an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_KURUME_IT", .name = "Kurume Institute of Technology Repository — repository records search",
+    .name_ja = "Kurume Institute of Technology Repository 機関リポジトリ",
+    .category = "research", .portal = "https://kurume-it.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kurume-it.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Kurume Institute of Technology Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 384 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_KURUME_IT_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_KWASSUI", .name = "Kwassui Women's University Repository — repository records search",
+    .name_ja = "Kwassui Women's University Repository 機関リポジトリ",
+    .category = "research", .portal = "https://kwassui.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kwassui.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Kwassui Women's University Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 167 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_KWASSUI_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_KWMED", .name = "Kawasaki Medical School Institutional Repository — repository records search",
+    .name_ja = "川崎医科大学 機関リポジトリ",
+    .category = "research", .portal = "https://kwmed.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kwmed.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Kawasaki Medical School Institutional "
+      "Repository's institutional repository through the WEKO3 (Invenio) "
+      "records API that every JAIRO Cloud tenant runs: given a name or "
+      "term it returns the matching theses, bulletin articles, reports "
+      "and datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 306 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_KWMED_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_KWMW", .name = "Kawasaki University of Medical Welfare Institutional Repository — repository records search",
+    .name_ja = "川崎医療福祉大学 機関リポジトリ",
+    .category = "research", .portal = "https://kwmw.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kwmw.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Kawasaki University of Medical Welfare "
+      "Institutional Repository's institutional repository through the "
+      "WEKO3 (Invenio) records API that every JAIRO Cloud tenant runs: "
+      "given a name or term it returns the matching theses, bulletin "
+      "articles, reports and datasets, each with title, every creator "
+      "with affiliation, publisher, handle/DOI and file URL. Probed "
+      "2026-12-13: hits.total for 研究 was 1,244 and an impossible term "
+      "returned total 0, so the filter is honoured. The OAI-PMH harvest "
+      "of the same host is JO32_REPO_KWMW_OAI; this row adds the ability "
+      "to ASK it about an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_KYOTOGAKUEN", .name = "Kyoto Gakuen University Academic Repository — repository records search",
+    .name_ja = "Kyoto Gakuen University Academic Repository 機関リポジトリ",
+    .category = "research", .portal = "https://kyotogakuen.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kyotogakuen.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Kyoto Gakuen University Academic Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 572 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_KYOTOGAKUEN_OAI; this row adds the ability to ASK it about "
+      "an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_KYUSAN_U", .name = "Kyushu Sangyo University Institutional Repository — repository records search",
+    .name_ja = "九州産業大学 機関リポジトリ",
+    .category = "research", .portal = "https://kyusan-u.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://kyusan-u.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Kyushu Sangyo University Institutional "
+      "Repository's institutional repository through the WEKO3 (Invenio) "
+      "records API that every JAIRO Cloud tenant runs: given a name or "
+      "term it returns the matching theses, bulletin articles, reports "
+      "and datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 1,965 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_KYUSAN_U_OAI; this row adds the ability to ASK it about "
+      "an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_MEIJI_U", .name = "Meiji University of Integrative Medicine Academic Repository — repository records search",
+    .name_ja = "Meiji University of Integrative Medicine Academic Repository 機関リポジトリ",
+    .category = "research", .portal = "https://meiji-u.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://meiji-u.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Meiji University of Integrative Medicine "
+      "Academic Repository's institutional repository through the WEKO3 "
+      "(Invenio) records API that every JAIRO Cloud tenant runs: given a "
+      "name or term it returns the matching theses, bulletin articles, "
+      "reports and datasets, each with title, every creator with "
+      "affiliation, publisher, handle/DOI and file URL. Probed "
+      "2026-12-13: hits.total for 研究 was 265 and an impossible term "
+      "returned total 0, so the filter is honoured. The OAI-PMH harvest "
+      "of the same host is JPREPO_MEIJI_U_OAI; this row adds the ability "
+      "to ASK it about an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_MEIKAI", .name = "Meikai University Repository — repository records search",
+    .name_ja = "Meikai University Repository 機関リポジトリ",
+    .category = "research", .portal = "https://meikai.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://meikai.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Meikai University Repository's institutional "
+      "repository through the WEKO3 (Invenio) records API that every "
+      "JAIRO Cloud tenant runs: given a name or term it returns the "
+      "matching theses, bulletin articles, reports and datasets, each "
+      "with title, every creator with affiliation, publisher, handle/DOI "
+      "and file URL. Probed 2026-12-13: hits.total for 研究 was 366 and an "
+      "impossible term returned total 0, so the filter is honoured. The "
+      "OAI-PMH harvest of the same host is JPREPO_MEIKAI_OAI; this row "
+      "adds the ability to ASK it about an entity instead of only "
+      "harvesting it whole." },
+
+  { .id = "JO35_WEKO_MUKOGAWA", .name = "Mukogawa Women’s University — repository records search",
+    .name_ja = "Mukogawa Women’s University 機関リポジトリ",
+    .category = "research", .portal = "https://mukogawa.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mukogawa.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Mukogawa Women’s University's institutional "
+      "repository through the WEKO3 (Invenio) records API that every "
+      "JAIRO Cloud tenant runs: given a name or term it returns the "
+      "matching theses, bulletin articles, reports and datasets, each "
+      "with title, every creator with affiliation, publisher, handle/DOI "
+      "and file URL. Probed 2026-12-13: hits.total for 研究 was 1,895 and "
+      "an impossible term returned total 0, so the filter is honoured. "
+      "The OAI-PMH harvest of the same host is JPREPO_MUKOGAWA_OAI; this "
+      "row adds the ability to ASK it about an entity instead of only "
+      "harvesting it whole." },
+
+  { .id = "JO35_WEKO_MY_PHARM", .name = "Meiji Pharmaceutical University Repository — repository records search",
+    .name_ja = "明治薬科大学 機関リポジトリ",
+    .category = "research", .portal = "https://my-pharm.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://my-pharm.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Meiji Pharmaceutical University Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 3,883 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_MY_PHARM_OAI; this row adds the ability to ASK it about "
+      "an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_NAGOYA_WU", .name = "名古屋女子大学リポジトリ — repository records search",
+    .name_ja = "名古屋葵大学 機関リポジトリ",
+    .category = "research", .portal = "https://nagoya-wu.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://nagoya-wu.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into 名古屋女子大学リポジトリ's institutional repository through "
+      "the WEKO3 (Invenio) records API that every JAIRO Cloud tenant "
+      "runs: given a name or term it returns the matching theses, "
+      "bulletin articles, reports and datasets, each with title, every "
+      "creator with affiliation, publisher, handle/DOI and file URL. "
+      "Probed 2026-12-13: hits.total for 研究 was 571 and an impossible "
+      "term returned total 0, so the filter is honoured. The OAI-PMH "
+      "harvest of the same host is JO32_REPO_NAGOYA_WU_OAI; this row adds "
+      "the ability to ASK it about an entity instead of only harvesting "
+      "it whole." },
+
+  { .id = "JO35_WEKO_NARA_U", .name = "Nara University — repository records search",
+    .name_ja = "奈良大学 機関リポジトリ",
+    .category = "research", .portal = "https://nara-u.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://nara-u.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Nara University's institutional repository "
+      "through the WEKO3 (Invenio) records API that every JAIRO Cloud "
+      "tenant runs: given a name or term it returns the matching theses, "
+      "bulletin articles, reports and datasets, each with title, every "
+      "creator with affiliation, publisher, handle/DOI and file URL. "
+      "Probed 2026-12-13: hits.total for 研究 was 2,221 and an impossible "
+      "term returned total 0, so the filter is honoured. The OAI-PMH "
+      "harvest of the same host is JO32_REPO_NARA_U_OAI; this row adds "
+      "the ability to ASK it about an entity instead of only harvesting "
+      "it whole." },
+
+  { .id = "JO35_WEKO_NARAGAKUEN", .name = "Naragakuen University Academic Repository — repository records search",
+    .name_ja = "Naragakuen University Academic Repository 機関リポジトリ",
+    .category = "research", .portal = "https://naragakuen.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://naragakuen.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Naragakuen University Academic Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 503 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_NARAGAKUEN_OAI; this row adds the ability to ASK it about "
+      "an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_NIIGATA_U", .name = "Niigata University Academic Repository — repository records search",
+    .name_ja = "Niigata University Academic Repository 機関リポジトリ",
+    .category = "research", .portal = "https://niigata-u.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://niigata-u.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Niigata University Academic Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 13,178 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_NIIGATA_U_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_NISHOGAKUSHA", .name = "Nishogakusha University Academic Repository — repository records search",
+    .name_ja = "二松学舎大学 機関リポジトリ",
+    .category = "research", .portal = "https://nishogakusha.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://nishogakusha.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Nishogakusha University Academic Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 1,648 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_NISHOGAKUSHA_OAI; this row adds the ability to ASK it "
+      "about an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_NODAI", .name = "Tokyo University of Agriculture Repository — repository records search",
+    .name_ja = "Tokyo University of Agriculture Repository 機関リポジトリ",
+    .category = "research", .portal = "https://nodai.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://nodai.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Tokyo University of Agriculture Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 666 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_NODAI_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_OBIRIN", .name = "J.F.Oberlin Academic Repository — repository records search",
+    .name_ja = "J.F.Oberlin Academic Repository 機関リポジトリ",
+    .category = "research", .portal = "https://obirin.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://obirin.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into J.F.Oberlin Academic Repository's institutional "
+      "repository through the WEKO3 (Invenio) records API that every "
+      "JAIRO Cloud tenant runs: given a name or term it returns the "
+      "matching theses, bulletin articles, reports and datasets, each "
+      "with title, every creator with affiliation, publisher, handle/DOI "
+      "and file URL. Probed 2026-12-13: hits.total for 研究 was 1,481 and "
+      "an impossible term returned total 0, so the filter is honoured. "
+      "The OAI-PMH harvest of the same host is JPREPO_OBIRIN_OAI; this "
+      "row adds the ability to ASK it about an entity instead of only "
+      "harvesting it whole." },
+
+  { .id = "JO35_WEKO_OKIU1972", .name = "Okinawa International University Repository — repository records search",
+    .name_ja = "沖縄国際大学 機関リポジトリ",
+    .category = "research", .portal = "https://okiu1972.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://okiu1972.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Okinawa International University Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 2,377 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_OKIU1972_OAI; this row adds the ability to ASK it about "
+      "an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_ONOMICHI_U", .name = "Onomichi City University Academic Repository — repository records search",
+    .name_ja = "尾道市立大学 機関リポジトリ",
+    .category = "research", .portal = "https://onomichi-u.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://onomichi-u.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Onomichi City University Academic Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 538 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_ONOMICHI_U_OAI; this row adds the ability to ASK it "
+      "about an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_OSAKA_SHOIN", .name = "大阪樟蔭女子大学リポジトリ — repository records search",
+    .name_ja = "大阪樟蔭女子大学リポジトリ 機関リポジトリ",
+    .category = "research", .portal = "https://osaka-shoin.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://osaka-shoin.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into 大阪樟蔭女子大学リポジトリ's institutional repository through "
+      "the WEKO3 (Invenio) records API that every JAIRO Cloud tenant "
+      "runs: given a name or term it returns the matching theses, "
+      "bulletin articles, reports and datasets, each with title, every "
+      "creator with affiliation, publisher, handle/DOI and file URL. "
+      "Probed 2026-12-13: hits.total for 研究 was 1,195 and an impossible "
+      "term returned total 0, so the filter is honoured. The OAI-PMH "
+      "harvest of the same host is JPREPO_OSAKA_SHOIN_OAI; this row adds "
+      "the ability to ASK it about an entity instead of only harvesting "
+      "it whole." },
+
+  { .id = "JO35_WEKO_OTEMAE", .name = "Otemae University & Otemae College Repository — repository records search",
+    .name_ja = "Otemae University & Otemae College Repository 機関リポジトリ",
+    .category = "research", .portal = "https://otemae.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://otemae.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Otemae University & Otemae College "
+      "Repository's institutional repository through the WEKO3 (Invenio) "
+      "records API that every JAIRO Cloud tenant runs: given a name or "
+      "term it returns the matching theses, bulletin articles, reports "
+      "and datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 655 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_OTEMAE_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_OTSUMA", .name = "Otsuma Women's University Repository — repository records search",
+    .name_ja = "Otsuma Women's University Repository 機関リポジトリ",
+    .category = "research", .portal = "https://otsuma.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://otsuma.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Otsuma Women's University Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 2,285 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_OTSUMA_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_REITAKU", .name = "麗澤大学学術リポジトリ — repository records search",
+    .name_ja = "麗澤大学学術リポジトリ 機関リポジトリ",
+    .category = "research", .portal = "https://reitaku.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://reitaku.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into 麗澤大学学術リポジトリ's institutional repository through "
+      "the WEKO3 (Invenio) records API that every JAIRO Cloud tenant "
+      "runs: given a name or term it returns the matching theses, "
+      "bulletin articles, reports and datasets, each with title, every "
+      "creator with affiliation, publisher, handle/DOI and file URL. "
+      "Probed 2026-12-13: hits.total for 研究 was 889 and an impossible "
+      "term returned total 0, so the filter is honoured. The OAI-PMH "
+      "harvest of the same host is JPREPO_REITAKU_OAI; this row adds the "
+      "ability to ASK it about an entity instead of only harvesting it "
+      "whole." },
+
+  { .id = "JO35_WEKO_SAITAMA_MED", .name = "Saitama Medical University Repository — repository records search",
+    .name_ja = "Saitama Medical University Repository 機関リポジトリ",
+    .category = "research", .portal = "https://saitama-med.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://saitama-med.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Saitama Medical University Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 120 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_SAITAMA_MED_OAI; this row adds the ability to ASK it about "
+      "an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_SEIKA", .name = "Kyoto Seika University Repository — repository records search",
+    .name_ja = "Kyoto Seika University Repository 機関リポジトリ",
+    .category = "research", .portal = "https://seika.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://seika.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Kyoto Seika University Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 31 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_SEIKA_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_SEIKEI", .name = "SEIKEI University Repository — repository records search",
+    .name_ja = "SEIKEI University Repository 機関リポジトリ",
+    .category = "research", .portal = "https://seikei.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://seikei.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into SEIKEI University Repository's institutional "
+      "repository through the WEKO3 (Invenio) records API that every "
+      "JAIRO Cloud tenant runs: given a name or term it returns the "
+      "matching theses, bulletin articles, reports and datasets, each "
+      "with title, every creator with affiliation, publisher, handle/DOI "
+      "and file URL. Probed 2026-12-13: hits.total for 研究 was 816 and an "
+      "impossible term returned total 0, so the filter is honoured. The "
+      "OAI-PMH harvest of the same host is JPREPO_SEIKEI_OAI; this row "
+      "adds the ability to ASK it about an entity instead of only "
+      "harvesting it whole." },
+
+  { .id = "JO35_WEKO_SEISEN", .name = "清泉女子大学学術機関リポジトリ — repository records search",
+    .name_ja = "清泉女子大学学術機関リポジトリ 機関リポジトリ",
+    .category = "research", .portal = "https://seisen.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://seisen.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into 清泉女子大学学術機関リポジトリ's institutional repository "
+      "through the WEKO3 (Invenio) records API that every JAIRO Cloud "
+      "tenant runs: given a name or term it returns the matching theses, "
+      "bulletin articles, reports and datasets, each with title, every "
+      "creator with affiliation, publisher, handle/DOI and file URL. "
+      "Probed 2026-12-13: hits.total for 研究 was 579 and an impossible "
+      "term returned total 0, so the filter is honoured. The OAI-PMH "
+      "harvest of the same host is JPREPO_SEISEN_OAI; this row adds the "
+      "ability to ASK it about an entity instead of only harvesting it "
+      "whole." },
+
+  { .id = "JO35_WEKO_SEITOKU", .name = "Seitoku University Repository — repository records search",
+    .name_ja = "Seitoku University Repository 機関リポジトリ",
+    .category = "research", .portal = "https://seitoku.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://seitoku.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Seitoku University Repository's institutional "
+      "repository through the WEKO3 (Invenio) records API that every "
+      "JAIRO Cloud tenant runs: given a name or term it returns the "
+      "matching theses, bulletin articles, reports and datasets, each "
+      "with title, every creator with affiliation, publisher, handle/DOI "
+      "and file URL. Probed 2026-12-13: hits.total for 研究 was 1,812 and "
+      "an impossible term returned total 0, so the filter is honoured. "
+      "The OAI-PMH harvest of the same host is JPREPO_SEITOKU_OAI; this "
+      "row adds the ability to ASK it about an entity instead of only "
+      "harvesting it whole." },
+
+  { .id = "JO35_WEKO_SETSUNAN", .name = "Setsunan University Academic Repository — repository records search",
+    .name_ja = "Setsunan University Academic Repository 機関リポジトリ",
+    .category = "research", .portal = "https://setsunan.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://setsunan.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Setsunan University Academic Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 1,530 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_SETSUNAN_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_SHOWA", .name = "Showa Medical University Academic Resource Repository — repository records search",
+    .name_ja = "昭和医科大学 機関リポジトリ",
+    .category = "research", .portal = "https://showa.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://showa.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Showa Medical University Academic Resource "
+      "Repository's institutional repository through the WEKO3 (Invenio) "
+      "records API that every JAIRO Cloud tenant runs: given a name or "
+      "term it returns the matching theses, bulletin articles, reports "
+      "and datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 550 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_SHOWA_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_SUICA", .name = "Kobe Women's University & Junior College Institutional Repository — repository records search",
+    .name_ja = "神戸女子大学 機関リポジトリ",
+    .category = "research", .portal = "https://suica.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://suica.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Kobe Women's University & Junior College "
+      "Institutional Repository's institutional repository through the "
+      "WEKO3 (Invenio) records API that every JAIRO Cloud tenant runs: "
+      "given a name or term it returns the matching theses, bulletin "
+      "articles, reports and datasets, each with title, every creator "
+      "with affiliation, publisher, handle/DOI and file URL. Probed "
+      "2026-12-13: hits.total for 研究 was 1,321 and an impossible term "
+      "returned total 0, so the filter is honoured. The OAI-PMH harvest "
+      "of the same host is JO32_REPO_SUICA_OAI; this row adds the ability "
+      "to ASK it about an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_SURUGADAI", .name = "Surugadai University Repository for Academic Resources — repository records search",
+    .name_ja = "Surugadai University Repository for Academic Resources 機関リポジトリ",
+    .category = "research", .portal = "https://surugadai.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://surugadai.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Surugadai University Repository for Academic "
+      "Resources's institutional repository through the WEKO3 (Invenio) "
+      "records API that every JAIRO Cloud tenant runs: given a name or "
+      "term it returns the matching theses, bulletin articles, reports "
+      "and datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 940 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_SURUGADAI_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_TAKUSHOKU_U", .name = "TAKUSHOKU-University Institutional Repository — repository records search",
+    .name_ja = "TAKUSHOKU-University Institutional Repository 機関リポジトリ",
+    .category = "research", .portal = "https://takushoku-u.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://takushoku-u.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into TAKUSHOKU-University Institutional Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 877 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_TAKUSHOKU_U_OAI; this row adds the ability to ASK it about "
+      "an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_TAMAGAWA", .name = "Tamagawa University Academic Repository — repository records search",
+    .name_ja = "Tamagawa University Academic Repository 機関リポジトリ",
+    .category = "research", .portal = "https://tamagawa.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://tamagawa.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Tamagawa University Academic Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 1,011 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_TAMAGAWA_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_TEZUKAYAMA", .name = "Tezukayama University Repository — repository records search",
+    .name_ja = "Tezukayama University Repository 機関リポジトリ",
+    .category = "research", .portal = "https://tezukayama.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://tezukayama.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Tezukayama University Repository's institutional "
+      "repository through the WEKO3 (Invenio) records API that every "
+      "JAIRO Cloud tenant runs: given a name or term it returns the "
+      "matching theses, bulletin articles, reports and datasets, each "
+      "with title, every creator with affiliation, publisher, handle/DOI "
+      "and file URL. Probed 2026-12-13: hits.total for 研究 was 465 and an "
+      "impossible term returned total 0, so the filter is honoured. The "
+      "OAI-PMH harvest of the same host is JPREPO_TEZUKAYAMA_OAI; this "
+      "row adds the ability to ASK it about an entity instead of only "
+      "harvesting it whole." },
+
+  { .id = "JO35_WEKO_TOHOKU_GAKUIN", .name = "Tohoku Gakuin University Repository for Academic Information — repository records search",
+    .name_ja = "Tohoku Gakuin University Repository for Academic Information 機関リポジトリ",
+    .category = "research", .portal = "https://tohoku-gakuin.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://tohoku-gakuin.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Tohoku Gakuin University Repository for Academic "
+      "Information's institutional repository through the WEKO3 (Invenio) "
+      "records API that every JAIRO Cloud tenant runs: given a name or "
+      "term it returns the matching theses, bulletin articles, reports "
+      "and datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 5,714 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_TOHOKU_GAKUIN_OAI; this row adds the ability to ASK it "
+      "about an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_TOKYO_FUKUSHI", .name = "Tokyo University of Social Welfare Repository — repository records search",
+    .name_ja = "Tokyo University of Social Welfare Repository 機関リポジトリ",
+    .category = "research", .portal = "https://tokyo-fukushi.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://tokyo-fukushi.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Tokyo University of Social Welfare Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 48 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_TOKYO_FUKUSHI_OAI; this row adds the ability to ASK it "
+      "about an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_TOKYO_KASEI", .name = "Tokyo Kasei University Institutional Repository — repository records search",
+    .name_ja = "Tokyo Kasei University Institutional Repository 機関リポジトリ",
+    .category = "research", .portal = "https://tokyo-kasei.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://tokyo-kasei.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Tokyo Kasei University Institutional "
+      "Repository's institutional repository through the WEKO3 (Invenio) "
+      "records API that every JAIRO Cloud tenant runs: given a name or "
+      "term it returns the matching theses, bulletin articles, reports "
+      "and datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 2,798 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_TOKYO_KASEI_OAI; this row adds the ability to ASK it about "
+      "an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_TSUDA", .name = "Tsuda College Repository — repository records search",
+    .name_ja = "Tsuda College Repository 機関リポジトリ",
+    .category = "research", .portal = "https://tsuda.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://tsuda.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Tsuda College Repository's institutional "
+      "repository through the WEKO3 (Invenio) records API that every "
+      "JAIRO Cloud tenant runs: given a name or term it returns the "
+      "matching theses, bulletin articles, reports and datasets, each "
+      "with title, every creator with affiliation, publisher, handle/DOI "
+      "and file URL. Probed 2026-12-13: hits.total for 研究 was 148 and an "
+      "impossible term returned total 0, so the filter is honoured. The "
+      "OAI-PMH harvest of the same host is JPREPO_TSUDA_OAI; this row "
+      "adds the ability to ASK it about an entity instead of only "
+      "harvesting it whole." },
+
+  { .id = "JO35_WEKO_TSUKUBA_TECH", .name = "NTUT Repository — repository records search",
+    .name_ja = "NTUT Repository 機関リポジトリ",
+    .category = "research", .portal = "https://tsukuba-tech.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://tsukuba-tech.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into NTUT Repository's institutional repository "
+      "through the WEKO3 (Invenio) records API that every JAIRO Cloud "
+      "tenant runs: given a name or term it returns the matching theses, "
+      "bulletin articles, reports and datasets, each with title, every "
+      "creator with affiliation, publisher, handle/DOI and file URL. "
+      "Probed 2026-12-13: hits.total for 研究 was 1,408 and an impossible "
+      "term returned total 0, so the filter is honoured. The OAI-PMH "
+      "harvest of the same host is JPREPO_TSUKUBA_TECH_OAI; this row adds "
+      "the ability to ASK it about an entity instead of only harvesting "
+      "it whole." },
+
+  { .id = "JO35_WEKO_TUAT", .name = "Tokyo University of Agriculture and Technology Repository — repository records search",
+    .name_ja = "Tokyo University of Agriculture and Technology Repository 機関リポジトリ",
+    .category = "research", .portal = "https://tuat.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://tuat.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into Tokyo University of Agriculture and Technology "
+      "Repository's institutional repository through the WEKO3 (Invenio) "
+      "records API that every JAIRO Cloud tenant runs: given a name or "
+      "term it returns the matching theses, bulletin articles, reports "
+      "and datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 1,083 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JPREPO_TUAT_OAI; this row adds the ability to ASK it about an "
+      "entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_U_HYOGO", .name = "University of Hyogo Academic Repository — repository records search",
+    .name_ja = "兵庫県立大学 機関リポジトリ",
+    .category = "research", .portal = "https://u-hyogo.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://u-hyogo.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into University of Hyogo Academic Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 3,292 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_U_HYOGO_OAI; this row adds the ability to ASK it about "
+      "an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_U_KOCHI", .name = "University of Kochi Repository for Academic Resources — repository records search",
+    .name_ja = "高知県立大学 機関リポジトリ",
+    .category = "research", .portal = "https://u-kochi.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://u-kochi.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into University of Kochi Repository for Academic "
+      "Resources's institutional repository through the WEKO3 (Invenio) "
+      "records API that every JAIRO Cloud tenant runs: given a name or "
+      "term it returns the matching theses, bulletin articles, reports "
+      "and datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 370 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_U_KOCHI_OAI; this row adds the ability to ASK it about "
+      "an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_U_RYUKYU", .name = "University of the Ryukyus Repository — repository records search",
+    .name_ja = "琉球大学 機関リポジトリ",
+    .category = "research", .portal = "https://u-ryukyu.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://u-ryukyu.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into University of the Ryukyus Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 7,684 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_U_RYUKYU_OAI; this row adds the ability to ASK it about "
+      "an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_U_SHIZUOKA_KEN", .name = "University of Shizuoka Repository — repository records search",
+    .name_ja = "静岡県立大学 機関リポジトリ",
+    .category = "research", .portal = "https://u-shizuoka-ken.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://u-shizuoka-ken.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into University of Shizuoka Repository's "
+      "institutional repository through the WEKO3 (Invenio) records API "
+      "that every JAIRO Cloud tenant runs: given a name or term it "
+      "returns the matching theses, bulletin articles, reports and "
+      "datasets, each with title, every creator with affiliation, "
+      "publisher, handle/DOI and file URL. Probed 2026-12-13: hits.total "
+      "for 研究 was 2,650 and an impossible term returned total 0, so the "
+      "filter is honoured. The OAI-PMH harvest of the same host is "
+      "JO32_REPO_U_SHIZUOKA_KEN_OAI; this row adds the ability to ASK it "
+      "about an entity instead of only harvesting it whole." },
+
+  { .id = "JO35_WEKO_YGU", .name = "WEKO — repository records search",
+    .name_ja = "山梨学院大学 機関リポジトリ",
+    .category = "research", .portal = "https://ygu.repo.nii.ac.jp",
+    .record_type = "repository-record",
+    .lang = "ja",
+    .tags = "\"japan\",\"repository\",\"jairo-cloud\",\"weko3\",\"academic\",\"thesis\",\"paper\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ygu.repo.nii.ac.jp/api/records/?q={q}&size=100",
+    .array_path = "hits.hits",
+    .date_keys = "metadata.publish_date,updated",
+    .id_keys = "id",
+    .link_keys = "links.self",
+    .next_path = "links.next",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .title_keys = "metadata.title.0,metadata.title",
+    .description = "Entity pivot into WEKO's institutional repository through the "
+      "WEKO3 (Invenio) records API that every JAIRO Cloud tenant runs: "
+      "given a name or term it returns the matching theses, bulletin "
+      "articles, reports and datasets, each with title, every creator "
+      "with affiliation, publisher, handle/DOI and file URL. Probed "
+      "2026-12-13: hits.total for 研究 was 2,365 and an impossible term "
+      "returned total 0, so the filter is honoured. The OAI-PMH harvest "
+      "of the same host is JO32_REPO_YGU_OAI; this row adds the ability "
+      "to ASK it about an entity instead of only harvesting it whole." },
 };
 
 HP_REGISTER_TABLE(HP3B35_JPWEKO)
