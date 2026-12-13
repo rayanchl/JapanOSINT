@@ -183,7 +183,8 @@ OVERRIDES = {
     "hp3_maritime": "grp_transport", "hp3b19_transport": "grp_transport", "aviation": "grp_transport",
     "hp3b25_jpkaigo": "grp_health", "hp3b21_healthpay": "grp_health", "hp3b21_medreg": "grp_health",
     "hp3b21_providerreg": "grp_health", "hp3b21_foodhygiene": "grp_health", "hp3b19_health": "grp_health",
-    "hp3b35_jpweko": "grp_science", "hp3b32_jprepo2": "grp_science", "hp3b25_jpacademic": "grp_science",
+    "hp3b35_jpweko": "grp_science", "hp3b91_jpweko": "grp_science", "hp3b32_jprepo2": "grp_science",
+    "hp3b25_jpacademic": "grp_science",
     "hp3b20_scholarly": "grp_science", "hp_research_ip": "grp_science", "hp3b19_science": "grp_science",
     "hp3_research": "grp_science", "space_sci": "grp_space",
     "hp3b31_intlbody": "grp_government", "hp3b19_intlorg": "grp_government", "hp3b31_assetreg": "grp_government",
@@ -530,6 +531,7 @@ LABELS = {
     "hp3b22_extortion": ("Extortion and ransomware leak sites (batch 22)", "恐喝・ランサムウェア", None),
     "hp3b22_deeparchive": ("Web archives (batch 22)", "ウェブアーカイブ", None),
     "hp3b35_jpweko": ("Japan — JAIRO Cloud repositories (batch 35)", "日本 機関リポジトリ", None),
+    "hp3b91_jpweko": ("Japan — more JAIRO Cloud repositories, records search (batch 91)", "日本 機関リポジトリ（検索）", None),
     "hp3b30_jplibrary": ("Japan — libraries (batch 30)", "日本 図書館", None),
     # batches 41/42: WordPress REST feeds read from the hosts' own route tables
     "hp3b41_jpcorpwp": ("Japan — company websites, WordPress feeds (batch 41)", "日本 企業サイト WordPress", None),
