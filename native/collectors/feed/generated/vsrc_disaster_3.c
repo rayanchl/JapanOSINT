@@ -453,14 +453,8 @@ VJSON(geo_nwps_gauges_small, "geo-nwps-gauges-small", "NOAA NWPS — river gauge
   "en", "[\"usa\",\"noaa\",\"flood\",\"gauges\"]", 1800,
   "National Water Prediction Service gauges with observed and forecast flood category.");
 
-VGEO(geo_nws_alerts_actual, "geo-nws-alerts-actual", "NWS US — active actual alerts", "米国NWS — 実発表中の警報",
-  "disaster", "weather",
-  "https://api.weather.gov/alerts/active?status=actual&message_type=alert",
-  "en", "[\"usa\",\"nws\",\"cap\",\"warning\"]", 900,
-  "Live US National Weather Service CAP alerts filtered to actual alerts.");
-
-VGEO(geo_nws_alerts_severe, "geo-nws-alerts-severe", "NWS US — active severe alerts", "米国NWS — 重大警報",
-  "disaster", "weather",
-  "https://api.weather.gov/alerts/active?severity=Severe",
-  "en", "[\"usa\",\"nws\",\"cap\",\"severe\"]", 900,
-  "US alerts at severity Severe and above.");
+/* geo-nws-alerts-actual and geo-nws-alerts-severe moved to
+ * collectors/sources/intel_gov_disaster.c (2026-12-11), same ids and URLs:
+ * most NWS alerts carry no geometry, only zone URLs, and a generic VGEO row
+ * stored them with no shape. They now share nws-alerts-us's reader, which
+ * gives such an alert its zones' polygons (_nws_zones.inc). */
