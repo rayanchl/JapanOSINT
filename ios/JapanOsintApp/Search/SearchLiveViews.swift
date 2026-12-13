@@ -318,7 +318,7 @@ struct EntityTypePill: View {
 
     var body: some View {
         let tint = entityTint(for: entity.type)
-        HStack(spacing: 4) {
+        HStack(spacing: Space.xs) {
             Image(systemName: entityIcon(for: entity.type)).font(.caption2)
                 .accessibilityHidden(true)
             (Text(entityTypeLabel(entity.type) + ": ").foregroundStyle(tint.opacity(0.75))
@@ -407,7 +407,7 @@ struct JSONCodeBlock: View {
                     Button("Show all") { showAll = true }
                         .font(Typography.monoSmall).buttonStyle(.plain).foregroundStyle(theme.textMuted)
                 }
-                .padding(.horizontal, Space.sm).padding(.vertical, 4)
+                .padding(.horizontal, Space.sm).padding(.vertical, Space.xs)
             }
         }
         .background(RoundedRectangle(cornerRadius: Radius.md).fill(theme.surface))

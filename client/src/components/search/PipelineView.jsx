@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import Fold from './Fold.jsx';
 import { LuCheck, LuX, LuChevronDown, LuChevronUp, LuSparkles } from 'react-icons/lu';
 import EntityHighlighter from './EntityHighlighter.jsx';
 import { cx, SectionLabel, Pill } from '../ui/kit.jsx';
@@ -145,10 +146,10 @@ export function ThinkingSection({ snap }) {
   if (!text) return null;
   return (
     <section className="space-y-1.5">
-      <button type="button" onClick={() => setOpen((v) => !v)} className="w-full">
+      <button type="button" onClick={() => setOpen((v) => !v)} className="w-full" aria-expanded={open}>
         <SectionLabel right={open ? <LuChevronUp size={12} className="text-osint-muted" /> : <LuChevronDown size={12} className="text-osint-muted" />}>LLM reasoning</SectionLabel>
       </button>
-      {open && <div className="text-xs text-osint-muted italic whitespace-pre-wrap leading-relaxed">{text}</div>}
+      <Fold open={open}><div className="text-xs text-osint-muted italic whitespace-pre-wrap leading-relaxed">{text}</div></Fold>
     </section>
   );
 }
@@ -170,11 +171,13 @@ export default function PipelineView({ run, onPivot }) {
         <button type="button" onClick={() => setCollapsed((v) => !v)} className="w-full" aria-expanded={!collapsed}>
           <SectionLabel right={collapsed ? <LuChevronDown size={12} className="text-osint-muted" /> : <LuChevronUp size={12} className="text-osint-muted" />}>Pipeline</SectionLabel>
         </button>
-        {collapsed ? (
+        {/* The diagram folds to its current stage with a height tween. */}
+        <Fold open={collapsed}>
           <StageRow stage={cur} state={animator.errored ? 'error' : (finished && animator.shown >= LAST_STAGE ? 'done' : 'current')} isLast connectorDone={false} suffix={cur.key === 'followup_analyzing' ? roundSuffix(snap) : ''} />
-        ) : (
+        </Fold>
+        <Fold open={!collapsed}>
           <StageDiagram snap={snap} finished={finished} animator={animator} />
-        )}
+        </Fold>
       </section>
       <DegradedSection snap={snap} />
       <SynthesisSection snap={snap} onPivot={onPivot} finished={finished} />

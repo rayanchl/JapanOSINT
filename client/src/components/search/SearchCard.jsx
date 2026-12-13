@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Fold from './Fold.jsx';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   LuChevronDown, LuChevronUp, LuClock, LuCpu, LuFlaskConical, LuRocket, LuCog, LuFileSearch,
@@ -240,8 +241,10 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
 
         {s.awaiting_user_action && s.review && <EntityReviewPanel requestId={requestId} snap={s} />}
 
-        {!expanded && (
-          <motion.div key="folded" className="space-y-3" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+        {/* Folded summary and expanded detail swap with a height tween
+            (Fold), so the card grows and shrinks instead of jumping. */}
+        <Fold open={!expanded}>
+          <div className="space-y-3">
             {s.gpt_thinking && <div className="text-xs text-osint-muted italic line-clamp-2">{s.gpt_thinking}</div>}
             <EntityChips entities={s.entities} discovered={s.discovered_entities} onPivot={onPivot} title="Entities" />
             <ServiceStrip snap={s} />
@@ -253,14 +256,14 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
                 </div>
               </div>
             ) : (working && s.phase === 'aggregating' ? <SynthesisSkeleton /> : null)}
-          </motion.div>
-        )}
+          </div>
+        </Fold>
 
-        {expanded && (
-          <motion.div key="expanded" className="border-t border-osint-border pt-3" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }}>
+        <Fold open={expanded}>
+          <div className="border-t border-osint-border pt-3">
             <PipelineView run={runObj} onPivot={onPivot} />
-          </motion.div>
-        )}
+          </div>
+        </Fold>
 
         <ResultsPanel snap={s} requestId={requestId} />
 

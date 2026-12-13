@@ -47,10 +47,10 @@ struct StationMergesView: View {
     }
 
     private var denied: some View {
-        ContentUnavailableView(
-            "Operator access only",
-            systemImage: "lock.shield",
-            description: Text("Station-merge review is restricted to the platform operator account.")
+        EmptyStateView(
+            title: "Operator access only",
+            message: "Station-merge review is restricted to the platform operator account.",
+            systemImage: "lock.shield"
         )
     }
 

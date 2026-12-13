@@ -1,10 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   LuChevronDown, LuTag, LuWrench, LuChartNoAxesColumn, LuSparkles, LuCog, LuSearch, LuGlobe,
   LuExternalLink, LuArrowRight, LuCheck, LuUserRound,
 } from 'react-icons/lu';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
+import Fold from './Fold.jsx';
 import { cx, Pill } from '../ui/kit.jsx';
 import { EntityPill, entityProfilePath } from './EntityChips.jsx';
 import CodeBlock from '../ui/CodeBlock.jsx';
@@ -28,16 +29,23 @@ import { formatElapsed, isTimedRunning, queryingLabel, serviceElapsedMs } from '
  */
 export function useSinceSnapshot(snap) {
   const at = snap?.snapshot_at_ms ?? null;
-  const received = useRef({ at: null, t: 0 });
-  if (received.current.at !== at) received.current = { at, t: Date.now() };
+  // Arrival time and the clock are both read in callbacks, never during
+  // render (react-hooks purity): `received` notes when this snapshot
+  // arrived, `now` is advanced by the 250 ms ticker while a row runs.
+  const [received, setReceived] = useState({ at: null, t: 0 });
+  const [now, setNow] = useState(0);
+  useEffect(() => {
+    const id = setTimeout(() => { const t = Date.now(); setReceived({ at, t }); setNow(t); }, 0);
+    return () => clearTimeout(id);
+  }, [at]);
   const live = (snap?.services || []).some(isTimedRunning);
-  const [, tick] = useState(0);
   useEffect(() => {
     if (!live) return undefined;
-    const h = setInterval(() => tick((n) => n + 1), 250);
+    const h = setInterval(() => setNow(Date.now()), 250);
     return () => clearInterval(h);
   }, [live]);
-  return at == null ? 0 : Date.now() - received.current.t;
+  if (at == null || received.at !== at) return 0;
+  return Math.max(0, now - received.t);
 }
 
 /** "querying X · 3.2 s" / "4.1 s" for a row, from the engine's readings. */
@@ -62,7 +70,7 @@ function TimingNote({ svc, since, className }) {
 
 export function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
 
-/** Header + body that folds with a grid-rows transition. The body stays
+/** Header + body that folds with a height tween (Fold). The body stays
  *  mounted while folded (find-in-page and tests still see it). */
 export function Collapsible({ icon: Icon, title, count, right, open, onToggle, children, className }) {
   return (
@@ -74,11 +82,9 @@ export function Collapsible({ icon: Icon, title, count, right, open, onToggle, c
         <span className="ml-auto flex items-center gap-2">{right}</span>
         <LuChevronDown size={13} className={cx('text-osint-muted transition-transform duration-200', !open && '-rotate-90')} />
       </button>
-      <div className={cx('grid transition-[grid-template-rows] duration-300 ease-in-out', open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
-        <div className={cx('overflow-hidden transition-opacity duration-300', open ? 'opacity-100' : 'opacity-0')} aria-hidden={!open}>
-          <div className="px-3 pb-3">{children}</div>
-        </div>
-      </div>
+      <Fold open={open} keepMounted>
+        <div className="px-3 pb-3">{children}</div>
+      </Fold>
     </section>
   );
 }
