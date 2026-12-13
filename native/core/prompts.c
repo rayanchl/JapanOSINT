@@ -298,7 +298,9 @@ char *prompt_analysis_with(const char *query, const char *services_list,
    * The examples name their services themselves and never refer to the list,
    * so they read the same without it above them; the header below says where
    * the descriptions are. Retrieved examples (an embedding server) vary per
-   * query too, and are no worse here than after the menu. */
+   * query too; core/fewshot.c puts a FIXED core (one per main entity type,
+   * plus the spine) at the head of that block and the retrieved ones after
+   * it, so the core is shared across searches as well (2026-12-11). */
   sb_add(&b,
     "Routing examples — for each entity, list EVERY service from the Available "
     "services list (given after these examples) whose description fits the "

@@ -1501,7 +1501,11 @@ static const hp_source HP3B19_DEFENCE[] = {
     .category = "economy", .portal = "https://comtradeplus.un.org",
     .record_type = "arms-transfer-record",
     .tags = "\"armstransfer\",\"trade\",\"weapons\",\"comtrade\",\"export\"",
-    .mode = HP_JSON, .want = HP_NUMERIC, .free_tier = 1,
+    /* HP_ANY, not HP_NUMERIC: an M49 reporter code is THREE digits (842 =
+     * USA) and the numeric gate wants four, so no real reporter could ever be
+     * asked (measured 2026-12-07: 842 → 157 records; 0842 → 400 "reporterCode
+     * is invalid"). {qd} still refuses an entity with no digits at all. */
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode={qd}&period=2022&cmdCode=93&flowCode=X",
     .array_path = "data",
     .date_keys = "period",
@@ -1523,7 +1527,11 @@ static const hp_source HP3B19_DEFENCE[] = {
     .category = "economy", .portal = "https://comtradeplus.un.org",
     .record_type = "arms-transfer-record",
     .tags = "\"armstransfer\",\"trade\",\"weapons\",\"comtrade\",\"import\"",
-    .mode = HP_JSON, .want = HP_NUMERIC, .free_tier = 1,
+    /* HP_ANY, not HP_NUMERIC: an M49 reporter code is THREE digits (842 =
+     * USA) and the numeric gate wants four, so no real reporter could ever be
+     * asked (measured 2026-12-07: 842 → 157 records; 0842 → 400 "reporterCode
+     * is invalid"). {qd} still refuses an entity with no digits at all. */
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode={qd}&period=2022&cmdCode=93&flowCode=M",
     .array_path = "data",
     .date_keys = "period",
@@ -1921,7 +1929,8 @@ static const hp_source HP3B19_DEFENCE[] = {
      * rather than silently ignored, which is what rule 4d says to check. */
     .url = "https://www.datos.gov.co/resource/rpmr-utcd.json?%24limit=100&%24where=upper%28nombre_de_la_entidad%29%20like%20%27%25DEFENSA%25%27&%24select=*,:id&%24order=%3Aid",
     .date_keys = "fecha_inicio_ejecuci_n",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 23,185,236 rows was re-created on or after 2026-11-24, so the publisher replaces the dataset and :id re-mints on each replace. 23,185,236 rows: not read whole, so no key is certified. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .interval = 21600,
     .page_param = "%24offset",
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */

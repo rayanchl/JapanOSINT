@@ -12,12 +12,14 @@
 #include "maint_detect.h"   /* anomaly_detect */
 #include "relevance.h"      /* run-time rule-4d check on a pivot's answer */
 #include "result_judge.h"   /* data / empty / not_obtained */
+#include "answer_template.h" /* answers a source gives for any entity */
 #include "service_vec.h"    /* the resolver's embedding fallback asks the router */
 #include "qembed.h"
 #include "keysapi.h"        /* a workspace's own key for its pivots */
 #include "source_family.h"
 #include "progress.h"         /* progress_source_begin/_end (no-op outside a search) */
 #include "../lib/hpengine.h" /* hp_source_get, hp_run_key_set */
+#include "../lib/derive_pivot.h" /* a scheduled row answering an entity */
 #include <openssl/crypto.h>  /* OPENSSL_cleanse */
 #include <time.h>
 #include "../third_party/cJSON.h"
@@ -659,6 +661,15 @@ char *osint_analysis_schema_dynamic_limited(int limit) {
   return osint_schema_with_ids(osint_service_id_array(limit));
 }
 
+/* What an enum built from a menu may name: an entity pivot, or a scheduled
+ * row the dispatcher will run as a DERIVED pivot (osint_derived_pivot, the
+ * dispatcher's own rule). The menus list derived pivots in a section of their
+ * own; an id the dispatcher would refuse is never admitted. */
+static int schema_may_name(const source_def *d) {
+  char url[4096];
+  return is_entity_pivot(d) || osint_derived_pivot(d, url, sizeof url, NULL);
+}
+
 /* The semantic router's counterpart: the vocabulary is exactly the `n` ids it
  * put in the catalogue, in the order it ranked them. An id that is not a
  * registered entity pivot is skipped rather than trusted — the enum must never
@@ -668,7 +679,7 @@ char *osint_analysis_schema_dynamic_ids(const char *const *ids, int n) {
   for (int i = 0; i < n; i++) {
     if (!ids[i]) continue;
     const source_def *d = registry_get(ids[i]);
-    if (d && is_entity_pivot(d)) cJSON_AddItemToArray(a, cJSON_CreateString(ids[i]));
+    if (d && schema_may_name(d)) cJSON_AddItemToArray(a, cJSON_CreateString(ids[i]));
   }
   if (cJSON_GetArraySize(a) == 0) { cJSON_Delete(a); return NULL; }
   return osint_schema_with_ids(a);
@@ -714,7 +725,7 @@ char *osint_phase2_schema_dynamic_ids(const char *const *ids, int n) {
   for (int i = 0; i < n; i++) {
     if (!ids[i]) continue;
     const source_def *d = registry_get(ids[i]);
-    if (d && is_entity_pivot(d)) cJSON_AddItemToArray(a, cJSON_CreateString(ids[i]));
+    if (d && schema_may_name(d)) cJSON_AddItemToArray(a, cJSON_CreateString(ids[i]));
   }
   return osint_phase2_schema_with_ids(a);
 }
@@ -863,7 +874,8 @@ static int refused_by_status(int hosts, int hosts_ok, long status) {
          status == 429 || status >= 500;
 }
 
-static const char *dispatch_verdict(int rc, int n_emit, const char *notice_status,
+static const char *dispatch_verdict(const char *service, int rc, int n_emit,
+                                    const char *notice_status,
                                     const rj_tally *tally, int refused,
                                     int *success, int *confidence,
                                     rj_outcome *outcome, const char **why) {
@@ -880,6 +892,18 @@ static const char *dispatch_verdict(int rc, int n_emit, const char *notice_statu
       !strcmp(*why, "no_records")) {
     *outcome = RJ_NOT_OBTAINED;
     *why = "refused";
+  }
+  /* The answer this source gives for ANY entity (2026-12-11): records whose
+   * shape — their text with the entity blanked, links dropped — is exactly
+   * the one measured for two impossible entities (core/answer_template.h).
+   * Only the exact measured answer is demoted. */
+  if (*outcome == RJ_DATA && tally && rc >= 0) {
+    char hex[17];
+    rj_tally_shape_hex(tally, hex);
+    if (hex[0] && answer_template_known(service, tally->shape_n, hex)) {
+      *outcome = RJ_NOT_OBTAINED;
+      *why = "template";
+    }
   }
   *success    = (rc >= 0 && n_emit > 0 && *outcome == RJ_DATA) ? 1 : 0;
   *confidence = *success ? 70 : 0;             /* JS default */
@@ -940,7 +964,9 @@ cJSON *osint_rejudge(const cJSON *rec) {
   int success = 0, confidence = 0;
   rj_outcome oc = RJ_DATA;
   const char *owhy = NULL;
-  const char *err = dispatch_verdict(rc, ds.n_emit, ds.notice_status, &ds.tally,
+  const cJSON *jid = cJSON_GetObjectItem(rec, "id");
+  const char *err = dispatch_verdict(cJSON_IsString(jid) ? jid->valuestring : NULL,
+                                     rc, ds.n_emit, ds.notice_status, &ds.tally,
                                      refused, &success, &confidence, &oc, &owhy);
   const char *why = NULL;
   const char *status = sched_run_status(rc, ds.n_emit, hosts, hosts_ok, &why);
@@ -954,6 +980,10 @@ cJSON *osint_rejudge(const cJSON *rec) {
   cJSON_AddStringToObject(o, "outcome", rj_outcome_name(oc));
   if (owhy) cJSON_AddStringToObject(o, "outcome_why", owhy);
   else cJSON_AddNullToObject(o, "outcome_why");
+  { char hex[17];
+    rj_tally_shape_hex(&ds.tally, hex);
+    if (hex[0]) cJSON_AddStringToObject(o, "shape", hex);
+    else cJSON_AddNullToObject(o, "shape"); }
   cJSON_AddStringToObject(o, "status", status);
   if (why) cJSON_AddStringToObject(o, "why", why);
   else cJSON_AddNullToObject(o, "why");
@@ -1086,6 +1116,21 @@ static int ws_route_emit(intel_sink *self, const intel_item *it) {
   return dst->emit(dst, it);
 }
 
+int osint_derived_pivot(const source_def *def, char *url, size_t cap,
+                        derive_info *di) {
+  derive_info tmp;
+  if (!di) di = &tmp;
+  memset(di, 0, sizeof *di);
+  if (url && cap) url[0] = 0;
+  if (!def || !url || cap == 0 || is_entity_pivot(def) ||
+      def->update_interval_sec <= 0)
+    return 0;
+  const hp_source *h = hp_source_get(def->id);
+  if (!h || !h->url) return 0;
+  return derive_pivot_url(h->url, h->post_body != NULL, url, cap, di) &&
+         di->enabled;
+}
+
 static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
                          const char *entity, const char *entity_type,
                          intel_sink *persist, osint_result *out,
@@ -1110,7 +1155,14 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
    * attributed to the entity it was asked about (rule 4d), and naming
    * PORT_SCANNER got a connect scan its collector="_probe" was meant to keep
    * out of the request path. Refused by name, before anything runs. */
-  if (def && !operator_call && !is_entity_pivot(def)) {
+  /* A DERIVED PIVOT (lib/derive_pivot.h, 2026-12-09): a scheduled hp row on
+   * a platform whose search parameter has been MEASURED to honour the filter
+   * answers the entity through its own URL with that parameter set. Only an
+   * exact id reaches this — the near-name resolver stays pivot-only. */
+  char drv_url[4096];
+  derive_info drv = {0};
+  int derived = osint_derived_pivot(def, drv_url, sizeof drv_url, &drv);
+  if (def && !operator_call && !is_entity_pivot(def) && !derived) {
     fprintf(stderr, "[dispatch] \"%s\" is registered but is not an entity "
                     "pivot (collector=%s, interval=%d); refused\n", canon,
             def->collector ? def->collector : "(none)", def->update_interval_sec);
@@ -1253,6 +1305,10 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   evidence_scope_begin(db, def->id, entity);
   content_change_scope_begin(db, def->id);
 
+  if (derived) {
+    hp_run_derived_set(drv_url, drv.array_path, drv.id_keys, drv.title_keys);
+    fprintf(stderr, "[dispatch] %s: derived pivot (%s) %s\n", def->id, drv.family, drv_url);
+  }
   /* Generation calls the collector makes while it runs (this thread): any
    * at all makes its answer model_inferred (osint_provenance_json). */
   long llm_before = llm_generation_count();
@@ -1260,6 +1316,7 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   int rc = def->run(&ctx, run_sink);
   progress_source_end(def->id);
   out->llm_calls = (int)(llm_generation_count() - llm_before);
+  if (derived) hp_run_derived_set(NULL, NULL, NULL, NULL);
   if (tkey) hp_run_key_set(NULL, NULL);
   if (lazy) jo_env_resolver_set(NULL, NULL);
 
@@ -1292,10 +1349,11 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   const char *owhy = NULL;
   int refused = refused_by_status(hosts, hosts_ok,
                                   hosts > 0 ? http_client_host_status(http, 0) : 0);
-  const char *verdict_err = dispatch_verdict(rc, ds.n_emit, ds.notice_status,
+  const char *verdict_err = dispatch_verdict(def->id, rc, ds.n_emit, ds.notice_status,
                                              &ds.tally, refused, &out->success,
                                              &out->confidence, &oc, &owhy);
   out->outcome = rj_outcome_name(oc);
+  rj_tally_shape_hex(&ds.tally, out->shape);
   snprintf(out->outcome_why, sizeof out->outcome_why, "%s", owhy ? owhy : "");
   /* The host the answer came from: the first that answered 2xx/3xx, else the
    * first contacted. With several hosts this names one of them; `sources`

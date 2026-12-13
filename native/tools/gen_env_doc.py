@@ -26,7 +26,7 @@ EXTS = (".c", ".h", ".inc")
 
 READER = r"jo_env_(?:ll|long|int|double)(?:_strict)?|jo_env_bool|jo_env_str"
 HELPERS = (r"(?:getenv|jo_getenv|jo_env|env_days|env_int|env_long|env_ll|env_double|env_pos|"
-           r"env_nonempty|env_truthy|env_str|sanc_env_int|" + READER + r")")
+           r"env_nonempty|env_truthy|env_str|sanc_env_int|sanc_prefix_range|" + READER + r")")
 CALL = re.compile(r'\b(' + HELPERS + r')\s*\(\s*"([A-Z][A-Z0-9_]*)"')
 # An hpengine row names its credential as data — `.key_env = "NAME"` — and
 # lib/hpengine.c reads it with getenv(s->key_env): a name the CALL scan above

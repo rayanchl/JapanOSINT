@@ -193,18 +193,6 @@ VRSS(cyb_certat_warnings_atom, "cyb-certat-warnings-atom", "CERT.at Warnungen (A
   "de", "[\"certat\",\"austria\",\"advisory\",\"warning\"]", 3600,
   "Austrian national CERT vulnerability warnings, Atom edition.");
 
-VRSS(cyb_certbe_fr, "cyb-certbe-fr", "CCB Belgium Advisories (French)", "ベルギー CCB アドバイザリ（フランス語）",
-  "security", "advisory",
-  "https://cert.be/fr/rss",
-  "fr", "[\"certbe\",\"belgium\",\"advisory\"]", 3600,
-  "Belgian Centre for Cybersecurity advisories in French.");
-
-VRSS(cyb_certbe_nl, "cyb-certbe-nl", "CCB Belgium Advisories (Dutch)", "ベルギー CCB アドバイザリ（オランダ語）",
-  "security", "advisory",
-  "https://cert.be/nl/rss",
-  "nl", "[\"certbe\",\"belgium\",\"advisory\"]", 3600,
-  "Belgian Centre for Cybersecurity advisories in Dutch.");
-
 VRSS(cyb_certbund_buerger, "cyb-certbund-buerger", "BSI Buerger-CERT", "ドイツ BSI 市民向け CERT",
   "security", "advisory",
   "https://wid.cert-bund.de/content/public/buergercert/rss",

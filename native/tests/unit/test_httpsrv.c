@@ -139,8 +139,15 @@ static void test_parse_and_reply(hs_mgr *m) {
                      "a=7:hello w len=0";
   /* "a=7:hello w len=0" is 17 bytes: recompute rather than trust the literal */
   char exp[256];
-  snprintf(exp, sizeof exp, "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: %zu\r\n\r\n%s",
+  /* hs_reply adds X-Content-Type-Options: nosniff after the caller's headers
+   * (2026-12-09: bodies carry upstream strings, scanner probes included). */
+  snprintf(exp, sizeof exp, "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n"
+           "X-Content-Type-Options: nosniff\r\nContent-Length: %zu\r\n\r\n%s",
            strlen("a=7:hello w len=0"), "a=7:hello w len=0");
+  /* ...once: a caller that already set it does not get a second copy. */
+  assert(!strcmp(hs_nosniff(NULL), "X-Content-Type-Options: nosniff\r\n"));
+  assert(!strcmp(hs_nosniff("Content-Type: text/plain\r\n"), "X-Content-Type-Options: nosniff\r\n"));
+  assert(!strcmp(hs_nosniff("Content-Type: image/png\r\nX-Content-Type-Options: nosniff\r\n"), ""));
   (void) want;
   assert(c->send.len == strlen(exp) && !memcmp(c->send.buf, exp, c->send.len) &&
          "reply helper output bytes");

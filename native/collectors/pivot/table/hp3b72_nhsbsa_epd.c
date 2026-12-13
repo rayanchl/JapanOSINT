@@ -22,6 +22,17 @@
  * (index_capture), which lists the files newest first. Columns differ across
  * the series (STP_NAME until mid-2022, ICB_NAME after), so the totals read
  * only the columns every month has. Measured 2026-12-06.
+ *
+ * SIZE, measured 2026-12-07 through the engine (three runs of one 20,000-line
+ * request against one scratch database): 115.4 and 115.1 MB of growth a
+ * request, 5.8 KB a stored line (intel_items 2.0 KB, FTS content and data
+ * 2.0 KB, indexes the rest). A month of 18,028,354 lines is therefore about
+ * 104 GB, and `snapshot` keeps the old month until the new one is whole, so
+ * the peak is about 208 GB; supersede frees pages to SQLite's freelist
+ * (auto_vacuum is off) and the file never shrinks. The rows are excluded from
+ * the embedding pod's default set (core/embed_pod.c SEL_TYPE). Read
+ * docs/infra-lock-and-batch72-2026-12-07.md before enabling this row on a
+ * disk smaller than that.
  */
 #include "lib/hpengine.h"
 
@@ -52,9 +63,11 @@ static const hp_source HP3B72_NHSBSA_EPD[] = {
            "cribing organisations and 21,430 presentations in June 2025). The month is the newest file the datas"
            "et page lists; it is read through the portal's SQL endpoint 20,000 lines a request in order of a SHA"
            "-256 of each line, 100 requests a run, resuming where the last run stopped. When a month has been re"
-           "ad whole the previous month's lines are deleted, so the store holds one month (about 55 GB). Measure"
-           "d 2026-12-06 on EPD_202506: 18,028,356 lines, 18,028,354 distinct, so two byte-identical lines colla"
-           "pse.", },
+           "ad whole the previous month's lines are deleted, so the store holds one month, and two while the next"
+           " is read. Measured 2026-12-06 on EPD_202506: 18,028,356 lines, 18,028,354 distinct, so two byte-iden"
+           "tical lines collapse. Measured 2026-12-07 over 60,000 lines: 5.8 KB of database a stored line with i"
+           "ts full-text index, so a month is about 104 GB and the two-month peak about 208 GB; deleted pages ar"
+           "e reused, not returned to the disk. Not embedded for semantic search by default.", },
   { .id = "UK_NHSBSA_EPD_PRACTICE_MONTHLY", .name = "NHSBSA English Prescribing Data - monthly totals per prescriber, every month",
     .name_ja = "NHSBSA English Prescribing Data - monthly totals per prescriber, every month",
     .category = "health", .portal = "https://opendata.nhsbsa.net/dataset/english-prescribing-data-epd",

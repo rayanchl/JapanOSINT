@@ -10886,7 +10886,7 @@ static const hp_source HP3B71_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://analisi.transparenciacatalunya.cat/resource/exh2-diuf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=1000&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 1000,
@@ -10894,7 +10894,7 @@ static const hp_source HP3B71_SOCRATA[] = {
     .timeout_ms = 60000,
     .title_keys = "objecte,:id",
     .description = "Socrata dataset exh2-diuf (Registre de convenis de col·laboració i cooperació) on analisi.transparenciacatalunya.cat: 58281 rows when probed on 2026-12-05, "
-                   "read 1,000 a page in :id order, over a cycle; keyed on :id (newest sampled row created 2026-02-13). Title column measured on its first 100 rows." },
+                   "read 1,000 a page in :id order, over a cycle; keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints; on 2026-12-05 the newest sampled row was created 2026-02-13). Title column measured on its first 100 rows." },
   { .id = "JO71_SOCRATA_C71DED59DF", .name = "data.cdp.net - 2022 Cities Sector Targets",
     .name_ja = "data.cdp.net - 2022 Cities Sector Targets",
     .category = "open-data", .portal = "https://data.cdp.net/",

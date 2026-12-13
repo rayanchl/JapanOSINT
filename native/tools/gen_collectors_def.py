@@ -229,6 +229,12 @@ OVERRIDES = {
     "hp3b58_arcgis2": "grp_geo", "hp3b58_arcgis3": "grp_geo", "hp3b59_jpgis": "grp_geo",
     "hp3b60_us": "grp_geo", "hp3b60_eu": "grp_geo", "hp3b61_us": "grp_geo", "hp3b61_jp": "grp_geo",
     "hp3b62_eu": "grp_geo", "hp3b63_euwfs": "grp_geo",
+    "hp3b86_wfslatam": "grp_geo", "hp3b86_wfsnamerica": "grp_geo", "hp3b86_wfsasiapac": "grp_geo",
+    "hp3b86_wfsafrica": "grp_geo", "hp3b86_wfsintl": "grp_geo", "hp3b86_wfseurope": "grp_geo",
+    "hp3b87_wfslatam": "grp_geo", "hp3b87_wfsnamerica": "grp_geo", "hp3b87_wfsasiapac": "grp_geo",
+    "hp3b87_wfsafrica": "grp_geo", "hp3b87_wfsintl": "grp_geo", "hp3b87_wfseurope": "grp_geo",
+    "hp3b88_wfsafrica": "grp_geo", "hp3b88_wfsintl": "grp_geo", "hp3b88_wfseurope": "grp_geo",
+    "hp3b88_wfslatam": "grp_geo", "hp3b88_wfsnamerica": "grp_geo", "hp3b88_wfsasiapac": "grp_geo",
     "hp3b63_euods": "grp_opendata",
     # Universities are Science by the group definition above (itgov_universita,
     # frgov_enseignement, hp3b41_jpuniwp, hp3b42_jpcptuni all are); hp3b57_jpedu is
@@ -351,6 +357,21 @@ CATEGORY_GROUP = {
     "surveillance": "grp_surveillance", "webcam": "grp_surveillance", "cameras": "grp_surveillance",
     "investigation": "grp_osint", "reference": "grp_osint", "osint": "grp_osint", "intelligence": "grp_osint",
     "maintenance": "grp_internal", "enrichment": "grp_internal", "test": "grp_internal",
+    # 2026-12-09: the 38 categories (818 sources) still unmapped once every SOURCE
+    # got a topic of its own (CATEGORY_TOPIC below), not only every collector.
+    "organization": "grp_government", "repository": "grp_science", "preprint": "grp_science",
+    "materials": "grp_science", "funding": "grp_science", "transient": "grp_space",
+    "flood": "grp_environment", "airquality": "grp_environment", "geology": "grp_environment",
+    "radiation": "grp_environment", "volcano": "grp_environment", "land": "grp_geo",
+    "humanitarian": "grp_procurement", "charity": "grp_procurement", "civil-society": "grp_social",
+    "society": "grp_social", "migration": "grp_government", "care": "grp_health",
+    "childcare": "grp_health", "animal-health": "grp_health", "recall": "grp_health",
+    "armscontrol": "grp_safety", "emergency": "grp_safety", "watchlist": "grp_sanctions",
+    "dns": "grp_telecom", "network": "grp_telecom", "censorship": "grp_telecom",
+    "exploitation": "grp_cyber", "phishing": "grp_cyber", "piracy": "grp_cyber",
+    "road": "grp_transport", "construction": "grp_infrastructure", "accessibility": "grp_government",
+    "events": "grp_culture", "ordinance": "grp_legal", "legacy-gov": "grp_government",
+    "analysis": "grp_osint",
     # 2026-11-14: categories that real sources carry and no rule mapped (they were
     # reaching a group only through the next category in a collector's histogram).
     "international": "grp_government", "regional": "grp_government", "organizations": "grp_government",
@@ -566,11 +587,34 @@ LABELS_AUDIT = {
     "hp3b58_arcgis3": "ArcGIS layers — state environment & natural-resources servers, set 3 (batch 58)",
     "hp3b59_jpgis": "Japan — municipal & prefectural ArcGIS layers (batch 59)",
     "hp3b60_us": "United States — city & county ArcGIS layers (batch 60)",
+    "hp3b84_cmspd": "United States — CMS Provider Data Catalog datasets (batch 84)",
+    "hp3b84_openpay": "United States — CMS Open Payments datasets (batch 84)",
+    "hp3b84_hcgov": "United States — HealthCare.gov datasets (batch 84)",
+    "hp3b85_medicaid": "United States — Medicaid and CHIP open data (data.medicaid.gov, batch 85)",
+    "hp3b85_hcgov": "United States — HealthCare.gov datasets, older editions (batch 85)",
     "hp3b60_eu": "Europe — council & municipal ArcGIS layers (batch 60)",
     "hp3b61_us": "United States — municipal & county ArcGIS layers (batch 61)",
     "hp3b61_jp": "Japan — prefectural & city GIS ArcGIS layers (batch 61)",
     "hp3b62_eu": "Europe — municipal & regional ArcGIS layers (batch 62)",
     "hp3b63_euwfs": "Europe — OGC WFS layers from national and regional geoportals (batch 63)",
+    "hp3b86_wfslatam": "Latin America — WFS layers from government GeoServers (batch 86)",
+    "hp3b86_wfsnamerica": "North America — WFS layers from government and library GeoServers (batch 86)",
+    "hp3b86_wfsasiapac": "Asia-Pacific — WFS layers from government GeoServers (batch 86)",
+    "hp3b86_wfsafrica": "Africa — WFS layers from regional and national GeoServers (batch 86)",
+    "hp3b86_wfsintl": "International bodies — WFS layers from open GeoServers (batch 86)",
+    "hp3b86_wfseurope": "Europe — WFS layers from city, regional and agency GeoServers (batch 86)",
+    "hp3b87_wfslatam": "Latin America — more WFS layers from government GeoServers (batch 87)",
+    "hp3b87_wfsnamerica": "North America — more WFS layers from government and library GeoServers (batch 87)",
+    "hp3b87_wfsasiapac": "Asia-Pacific — more WFS layers from government GeoServers (batch 87)",
+    "hp3b87_wfsafrica": "Africa — more WFS layers from regional and national GeoServers (batch 87)",
+    "hp3b87_wfsintl": "International bodies — more WFS layers from open GeoServers (batch 87)",
+    "hp3b87_wfseurope": "Europe — more WFS layers from city, regional and agency GeoServers (batch 87)",
+    "hp3b88_wfslatam": "Latin America — the rest of the measured WFS layers from government GeoServers (batch 88)",
+    "hp3b88_wfsnamerica": "North America — the rest of the measured WFS layers from government and library GeoServers (batch 88)",
+    "hp3b88_wfsasiapac": "Asia-Pacific — the rest of the measured WFS layers from government GeoServers (batch 88)",
+    "hp3b88_wfsafrica": "Africa — the rest of the measured WFS layers from regional and national GeoServers (batch 88)",
+    "hp3b88_wfsintl": "International bodies — the rest of the measured WFS layers from open GeoServers (batch 88)",
+    "hp3b88_wfseurope": "Europe — the rest of the measured WFS layers from city, regional and agency GeoServers (batch 88)",
     "hp3b63_euods": "Europe — OpenDataSoft open-data datasets (batch 63)",
     "hp3b32_jparcgis": "Japan — local-government GIS: hydrants, permits, sensors (batch 32)",
     # government websites and feeds
@@ -629,6 +673,9 @@ LABELS_AUDIT = {
     "hp3b70_directories": "World — directory and register pages carried over from OSINTsaas, HTML (batch 70)",
     "hp3b70_reffeeds2": "World — feeds declared by OSINTsaas reference-row sites, second reading (batch 70)",
     "hp3b70_coords": "World — lookups by coordinate pair carried over from OSINTsaas (batch 70)",
+    "hp3b81_refforms": "World — search forms of OSINTsaas reference-row sites, re-asked with a register-suited word (Batch 81)",
+    "hp3b81_refapi": "World — JSON and feed endpoints linked as APIs by OSINTsaas reference-row sites (Batch 81)",
+    "hp3b81_refwp": "World — WordPress collections of OSINTsaas reference-row sites (Batch 81)",
     "hp3b57_jpsci": "Japan — research institutes & university laboratories (batch 57)",
     "hp3b23_jpopendata": "Japan — G-Spatial Information Center CKAN, by organisation (batch 23)",
     "hp3b23_jplocal": "Japan — prefectural open-data catalogues (CKAN) (batch 23)",
@@ -1100,6 +1147,14 @@ def main():
             comment = f"  /* {n} src; {top} */" if top else f"  /* {n} src */"
             out.append(f"COLLECTOR({cstr(key)}, {cstr(lab)}, {cstr(lj)}, {cstr(desc)}, {cstr(grp)}){comment}")
         out.append("")
+    # Every category a SOURCE may carry -> its topic (a grp_* group). A collector's
+    # group is its majority category; a source's topic is its OWN category, so a
+    # university repository filed in a mixed table still reads as Science.
+    out.append("/* ── category -> topic (per source; collectortab.c source_topic_of) ── */")
+    out.append("#ifdef CATEGORY_TOPIC")
+    for c in sorted(CATEGORY_GROUP):
+        out.append(f"CATEGORY_TOPIC({cstr(c)}, {cstr(CATEGORY_GROUP[c])})")
+    out.append("#endif")
     sys.stdout.write("\n".join(out).rstrip("\n") + "\n")
     print(f"# {len(rows)} collectors, {len(GROUPS)} groups, {len(unassigned)} unassigned", file=sys.stderr)
     if unassigned:

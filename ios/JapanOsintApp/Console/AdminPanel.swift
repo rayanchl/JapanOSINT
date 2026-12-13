@@ -93,6 +93,9 @@ struct AdminPanel: View {
         navRow(icon: "lock.trianglebadge.exclamationmark",
                title: "Breach corpus",
                subtitle: "Request, parse, ingest datasets") { BreachCorpusView() }
+        navRow(icon: "cpu",
+               title: "Models",
+               subtitle: "Which model each llama pod runs") { ModelPickerView() }
         navRow(icon: "dial.medium",
                title: "Similarity thresholds",
                subtitle: "Embedding cut-offs, tunable live") { SimilarityThresholdsView() }

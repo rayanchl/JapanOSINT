@@ -6,7 +6,7 @@ import { useAuthOptional } from '../../auth/AuthContext.jsx';
 import { canWriteWorkspace } from '../../auth/roles.js';
 import { saveAsAlertPath } from '../../utils/saveAsAlert.js';
 import { useSearchStore, useSearchSuggestions } from '../../hooks/useSearch.js';
-import { attachRun } from '../../store/searchStore.js';
+import { attachRun, resumeRunningSearches } from '../../store/searchStore.js';
 import { api } from '../../api/client.js';
 import SearchCard from './SearchCard.jsx';
 import SearchAura from './SearchAura.jsx';
@@ -126,6 +126,8 @@ export default function SearchPage() {
     document.addEventListener('mousedown', onDown);
     return () => document.removeEventListener('mousedown', onDown);
   }, [historyOpen]);
+  // After a reload the tab has forgotten its runs; the server has not.
+  useEffect(() => { resumeRunningSearches(); }, []);
 
   // Consume a deep link exactly once, then strip it so a refresh doesn't
   // replay the run.

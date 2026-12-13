@@ -1,13 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { api } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
-import { Page, Card, Button, Input, Select, Segmented, Toggle, Toolbar, SearchInput, StatTile, LinkButton, RefreshButton, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, Table, cx } from '../ui/kit.jsx';
+import { Page, Button, Select, Segmented, Toggle, Toolbar, SearchInput, StatTile, LinkButton, RefreshButton, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, Table, cx } from '../ui/kit.jsx';
 import { sourceColumns, tableSort } from './sourceColumns.jsx';
 import SourcesPanel from '../panels/SourcesPanel.jsx';
 import Typeahead from '../ui/Typeahead.jsx';
-import RunControl, { isEntityPivot } from './RunControl.jsx';
+import RunControl from './RunControl.jsx';
 import { relativeTime } from '../../utils/time.js';
 import CadenceCard from './CadenceCard.jsx';
 import { useAuthOptional } from '../../auth/AuthContext.jsx';
@@ -26,6 +25,8 @@ const SEMANTIC_COLUMNS = [
     sortValue: (r) => (Number.isFinite(r.score) ? r.score : null), render: (r) => (Number.isFinite(r.score) ? r.score.toFixed(4) : '—') },
   { key: 'vector_rank', header: 'Vector · keyword rank', align: 'right', sortable: true, defaultDir: 'asc', className: 'font-mono text-osint-muted',
     render: (r) => `${r.vector_rank ?? '—'} · ${r.keyword_rank ?? '—'}` },
+  { key: 'run', header: 'Run', align: 'right',
+    render: (r) => <RunControl source={{ id: r.id, kind: r.kind, is_entity_pivot: r.is_entity_pivot }} compact /> },
 ];
 
 /* /console/sources — the registry, searched and paged on the server
@@ -84,8 +85,9 @@ function FacetSelect({ label, value, onChange, facet, labelled }) {
  * with its ranks, plus the coverage it searched. The route had no UI until
  * 2026-11-07. A 503 `service_index_unavailable` is the server saying the
  * index cannot answer, and is shown as such. */
-export function SemanticSourceResults({ q, k = 50 }) {
-  const res = useApi(q ? `/api/sources/semantic?q=${encodeURIComponent(q)}&k=${k}` : null, { deps: [q, k] });
+export function SemanticSourceResults({ q, k = 50, kind = '' }) {
+  const url = q ? `/api/sources/semantic?q=${encodeURIComponent(q)}&k=${k}${kind ? `&kind=${encodeURIComponent(kind)}` : ''}` : null;
+  const res = useApi(url, { deps: [q, k, kind] });
   if (!q) return <EmptyState title="Enter a query to search by meaning." />;
   if (res.loading && !res.data) return <LoadingState label="Searching the source index by meaning…" />;
   if (res.error) return <ErrorNotice error={res.error} title="Semantic source search failed" onRetry={res.reload} />;
@@ -106,60 +108,6 @@ export function SemanticSourceResults({ q, k = 50 }) {
   );
 }
 
-/* Find a source — a pivot above all — by what it does rather than by its id:
- * GET /api/sources/semantic?q=&kind=&k=. The answer says what it searched; a
- * 503 (index not ready) is shown as such, never as "no pivot matches". Each
- * pivot hit carries its own entity form, so the entity goes straight in. */
-function PivotFinder() {
-  const [draft, setDraft] = useState('');
-  const [kind, setKind] = useState('pivot');
-  const [state, setState] = useState({ busy: false, error: null, data: null, asked: null });
-  const ask = async (e) => {
-    e.preventDefault();
-    const q = draft.trim();
-    if (!q) return;
-    setState({ busy: true, error: null, data: null, asked: q });
-    try {
-      const sp = new URLSearchParams({ q, k: '10' });
-      if (kind) sp.set('kind', kind);
-      setState({ busy: false, error: null, data: await api.get(`/api/sources/semantic?${sp.toString()}`), asked: q });
-    } catch (err) { setState({ busy: false, error: err, data: null, asked: q }); }
-  };
-  const results = Array.isArray(state.data?.results) ? state.data.results : [];
-  return (
-    <Card className="space-y-2" data-testid="pivot-finder">
-      <form onSubmit={ask} className="flex flex-wrap items-center gap-2">
-        <span className="text-[10px] uppercase tracking-widest text-osint-muted">find by meaning</span>
-        <Input className="flex-1 min-w-[220px]" aria-label="Describe what you want to look up" placeholder="e.g. company ownership registry, sanctions list, vessel tracking…" value={draft} onChange={(e) => setDraft(e.target.value)} />
-        <Select value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Kind of source to find">
-          <option value="pivot">entity pivots</option>
-          <option value="scheduled">scheduled feeds</option>
-          <option value="">any kind</option>
-        </Select>
-        <Button type="submit" busy={state.busy} disabled={!draft.trim()}>Find</Button>
-      </form>
-      {state.error && <ErrorNotice error={state.error} title={state.error.status === 503 ? 'The meaning index is not ready' : 'Could not search by meaning'} />}
-      {state.data && results.length === 0 && <div className="text-xs text-osint-muted">Nothing in the index matches “{state.asked}”.</div>}
-      {results.length > 0 && (
-        <>
-          <BoundNote shown={results.length} total={null} noun="matches" />
-          <ul className="divide-y divide-osint-border/40">
-            {results.map((r) => (
-              <li key={r.id} className="py-2 flex flex-wrap items-center justify-between gap-2">
-                <div className="min-w-0">
-                  <Link to={`/console/sources/${encodeURIComponent(r.id)}`} className="text-sm text-osint-text hover:text-accent">{r.name || r.id}</Link>
-                  <div className="font-mono text-[10px] text-osint-muted truncate">{r.id} · {r.kind}{r.category ? ` · ${r.category}` : ''}{(r.entity_types || []).length ? ` · for ${r.entity_types.join(', ')}` : ''}</div>
-                </div>
-                {isEntityPivot(r) && <RunControl source={{ id: r.id, kind: r.kind, is_entity_pivot: r.is_entity_pivot }} compact />}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </Card>
-  );
-}
-
 export default function SourcesListPage() {
   const [sp, setSp] = useSearchParams();
   const filters = useMemo(() => readFilters(sp), [sp]);
@@ -169,6 +117,7 @@ export default function SourcesListPage() {
   if (draftQ !== (filters.q || '')) { setDraftQ(filters.q || ''); setDraft(filters.q || ''); }
   const [showProbe, setShowProbe] = useState(false);
   const [semantic, setSemantic] = useState(false);
+  const [semKind, setSemKind] = useState('');
 
   const set = (patch) => setSp(writeFilters({ ...filters, ...patch }), { replace: true });
   const path = useMemo(() => searchPath(filters), [filters]);
@@ -212,6 +161,13 @@ export default function SourcesListPage() {
           <SearchInput aria-label="Search sources" placeholder="search id, name, 日本語, description, collector, host…" value={draft} onChange={(e) => setDraft(e.target.value)} />
           <Button type="submit" variant="primary">Search</Button>
           <Toggle on={semantic} onChange={setSemantic} label="By meaning" />
+          {semantic && (
+            <Select value={semKind} onChange={(e) => setSemKind(e.target.value)} aria-label="Kind of source to find">
+              <option value="">any kind</option>
+              <option value="pivot">entity pivots</option>
+              <option value="scheduled">scheduled feeds</option>
+            </Select>
+          )}
         </Toolbar>
         <Toolbar>
         <FacetSelect label="all groups" value={filters.group} onChange={(v) => set({ group: v })} facet={facets?.groups} labelled />
@@ -247,9 +203,7 @@ export default function SourcesListPage() {
         </Toolbar>
       </form>
 
-      <PivotFinder />
-
-      {semantic && <SemanticSourceResults q={filters.q || ''} />}
+      {semantic && <SemanticSourceResults q={filters.q || ''} kind={semKind} />}
       {!semantic && <>
       {list.loading && list.rows.length === 0 && <LoadingState label="Searching the registry…" />}
       {list.error && <ErrorNotice error={list.error} title="Could not search sources" onRetry={list.reload} />}

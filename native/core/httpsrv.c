@@ -348,6 +348,11 @@ int hs_printf(hs_conn *c, const char *fmt, ...) {
   return ok;
 }
 
+const char *hs_nosniff(const char *headers) {
+  return headers && strstr(headers, "X-Content-Type-Options:")
+           ? "" : "X-Content-Type-Options: nosniff\r\n";
+}
+
 void hs_reply(hs_conn *c, int status, const char *headers, const char *fmt, ...) {
   va_list ap, ap2;
   va_start(ap, fmt);
@@ -356,8 +361,9 @@ void hs_reply(hs_conn *c, int status, const char *headers, const char *fmt, ...)
   va_end(ap2);
   if (bl < 0) bl = 0;
   size_t keep = c->send.len;
-  if (!hs_printf(c, "HTTP/1.1 %d %s\r\n%sContent-Length: %d\r\n%s\r\n", status,
-                 hs_status_str(status), headers ? headers : "", bl,
+  if (!hs_printf(c, "HTTP/1.1 %d %s\r\n%s%sContent-Length: %d\r\n%s\r\n", status,
+                 hs_status_str(status), headers ? headers : "",
+                 hs_nosniff(headers), bl,
                  c->close_after ? "Connection: close\r\n" : "") ||
       (!c->req_head && !buf_reserve(&c->send, (size_t) bl + 1))) {
     c->send.len = keep;                       /* never leave half a response */

@@ -299,7 +299,63 @@ def rows_from_hp(match):
                             csv_comment=opt('csv_comment'),
                             csv_skip=iopt('csv_skip_lines'),
                             csv_no_header=iopt('csv_no_header'),
-                            occurrence=iopt('occurrence_rows')))
+                            occurrence=iopt('occurrence_rows'),
+                            # A POST row's request is its URL AND its body;
+                            # read as a bare GET it is a different request.
+                            post_body=_c_unescape(opt('post_body')),
+                            content_type=opt('content_type')))
+    return out
+
+
+def _c_unescape(s):
+    """The bytes a C string literal denotes (\\" \\\\ \\n \\t), for a value
+    that is SENT (a POST body) rather than matched."""
+    return re.sub(r'\\(.)', lambda m: {'n': '\n', 't': '\t'}.get(m.group(1), m.group(1)), s)
+
+
+FEED_MACRO = re.compile(r'\b(VRSS|RSSX|VCSV|VCSV_IDKEYS)\s*\(')
+
+
+def feed_rows_from_text(txt, fname, match=''):
+    """VRSS / RSSX / VCSV rows of one C file. Positional, per
+    _verified_macros.inc and _source_macros.inc:
+       VRSS|RSSX|VCSV (SYM,ID,NAME,NAMEJA,COLL,CAT,URL,LANG,TAGS,IVAL,DESC)
+    A URL that is not a literal (a #define, a variable) is not read.
+    NOT part of all_rows(): this tool measures keys, and a VRSS/VCSV row's uid
+    is decided by lib/rss_atom.c / the VCSV macro, which it does not model.
+    audit_scheduled_filter.py reads these rows for their REQUEST only."""
+    out = []
+    for m in FEED_MACRO.finditer(txt):
+        kind = m.group(1)
+        args, _ = _args_of(txt, m.end() - 1)
+        if len(args) < 11:
+            continue
+        sid = _lit(args[1])
+        if not sid or (match and match not in sid):
+            continue
+        url = _lit(args[6])
+        if not url.startswith('http'):
+            continue
+        ival = re.sub(r'\s', '', args[9])
+        if not re.fullmatch(r'\d+', ival) or ival == '0':
+            continue
+        csv = kind.startswith('VCSV')
+        out.append(dict(id=sid, file=fname, key='', path='', url=url,
+                        engine='vcsv' if csv else 'vrss',
+                        mode='HP_CSV' if csv else 'HP_XML',
+                        csv_delim='', csv_comment='#', csv_skip=0,
+                        csv_no_header=0, post_body='', content_type=''))
+    return out
+
+
+def feed_macro_rows(match=''):
+    out = []
+    for f in sorted(glob.glob(os.path.join(NATIVE, 'collectors', '**', '*.c'),
+                              recursive=True)):
+        txt = open(f, encoding='utf-8', errors='replace').read()
+        if not FEED_MACRO.search(txt):
+            continue
+        out.extend(feed_rows_from_text(txt, os.path.basename(f), match))
     return out
 
 
@@ -510,12 +566,17 @@ def next_link(doc, row):
     return ''
 
 
-def fetch_raw(url, args):
+def fetch_raw(url, args, body=None, ctype=None):
+    """GET, or POST `body` (as hpengine posts: content type
+    application/json unless the row declares one)."""
     AK.paced(url.split('/')[2], args.host_gap_ms / 1000.0)
-    r = subprocess.run(['curl', *jo_tls.curl_args(), '-sSgL', '--compressed', '--max-time', str(args.timeout),
-                        '--max-filesize', str(args.max_bytes), *jo_http.curl_header_args(url),
-                        '-w', '\n%{http_code}', url],
-                       capture_output=True)
+    cmd = ['curl', *jo_tls.curl_args(), '-sSgL', '--compressed', '--max-time', str(args.timeout),
+           '--max-filesize', str(args.max_bytes), *jo_http.curl_header_args(url),
+           '-w', '\n%{http_code}']
+    if body is not None:
+        cmd += ['-H', 'Content-Type: ' + (ctype or 'application/json'),
+                '--data-binary', body]
+    r = subprocess.run(cmd + [url], capture_output=True)
     if r.returncode != 0:
         return None, r.stderr.decode('utf-8', 'replace').strip()[:70] or 'curl failed'
     b = r.stdout

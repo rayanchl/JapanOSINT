@@ -13,6 +13,7 @@
 #define JO_OSINT_DISPATCH_H
 #include "db.h"
 #include "../source.h"
+#include "../lib/derive_pivot.h"
 #include "../third_party/cJSON.h"
 
 typedef struct {
@@ -88,6 +89,9 @@ typedef struct {
    * used to be success=1 at confidence 70. */
   const char *outcome;
   char  outcome_why[48];
+  /* The answer's shape (rj_tally_shape_hex; "" when it cannot be compared):
+   * what `pivot_sweep.py template` compares across impossible entities. */
+  char  shape[17];
   /* PROVENANCE OF THE ANSWER (2026-12-07) — what osint_provenance_json()
    * builds the per-finding block from: the upstream host that answered (the
    * first host that answered 2xx/3xx, else the first contacted; "" when the
@@ -214,6 +218,15 @@ char *osint_analysis_schema_dynamic_ids(const char *const *ids, int n);
  * survives; the caller then sends the round unconstrained and says so. */
 char *osint_phase2_schema_dynamic_ids(const char *const *ids, int n);
 char *osint_phase2_schema_dynamic_limited(int limit);
+
+/* Is this registered SCHEDULED row answerable as a derived pivot
+ * (lib/derive_pivot.h)? The one rule the dispatcher and the pipeline's
+ * derived routing both use: a scheduled hp row whose URL derives to an
+ * ENABLED family (measured to honour its filter). On 1 the derived URL is in
+ * `url` and the family's overrides in *di (may be NULL). 0 for an entity
+ * pivot, a non-hp row, a POST row or an unmeasured family. */
+int osint_derived_pivot(const source_def *def, char *url, size_t cap,
+                        derive_info *di);
 
 /* Handler-dedup key (== JS handlerKey). Unified model: the canonical id IS
  * the key (distinct source_def per service); alias-grouping is an additive

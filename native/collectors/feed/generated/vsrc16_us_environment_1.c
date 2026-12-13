@@ -109,7 +109,7 @@ VJSON(us_ny_dec_remediation_spills, "us-ny-dec-remediation-spills", "New York St
    * resultOffset 0 and 1000 answer disjoint OBJECTID ranges under
    * orderByFields=OBJECTID (its esriFieldTypeOID field); the offset is bound
    * in the URL so page 1 sits on the same ordering as the rest. */
-  "https://gisservices.dec.ny.gov/arcgis/rest/services/dil/dil_clean_up/MapServer/2/query?where=1%3D1&outFields=*&orderByFields=OBJECTID&resultRecordCount=1000&resultOffset=0&f=geojson",
+  "https://gisservices.dec.ny.gov/arcgis/rest/services/dil/dil_clean_up/MapServer/2/query?where=1%3D1&outFields=*&orderByFields=OBJECTID&resultRecordCount=1000&resultOffset=0&f=geojson", /* exhaustive-ok: VJSON pages resultRecordCount/resultOffset (lib/jsonlist.c PAGERS) */
   "features",
   "en", "[\"us\",\"environment\",\"batch16\",\"high-penetrancy\"]", 10800,
   "NY Division of Environmental Remediation site register, ACTIVE sites (DECinfo Locator clean-up layer 2): SITECODE, SITENAME, PROGRAM, SITECLASS, ADDRESS1/2, LOCALITY, ZIPCODE, COUNTY, TOWN, REGION, UTMX/UTMY, METHOD, and per-record DETAIL_URL, DOC_URL, BROWN_URL, CLASS_URL fields that link straight to the DEC case file and documents. Rate-sensitive: it reset the connection on repeated rapid hits.");

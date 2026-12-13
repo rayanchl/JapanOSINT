@@ -100,8 +100,8 @@ private let runLoaderGlyphs = ["❊", "✖", "❉", "❖", "✱", "୦", "❄", 
 /// The web twin is LiveStatus.jsx `RunLoader`.
 struct RunLoader: View {
     var font: Font = .system(.title3, design: .monospaced).bold()
-    @Environment(.theme) private var theme
-    @Environment(.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.theme) private var theme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 0.4)) { ctx in

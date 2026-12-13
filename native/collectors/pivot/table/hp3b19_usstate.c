@@ -508,7 +508,8 @@ static const hp_source HP3B19_USSTATE[] = {
     .tags = "\"us\",\"newyork\",\"inspection\",\"food\",\"health\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.ny.gov/resource/d6dy-3h7r.json?$limit=1000&$select=*,:id&$order=:id",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 170,920 rows was re-created on or after 2026-11-27, so the publisher replaces the dataset and :id re-mints on each replace. best five-column key 49,454 of 170,908. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .date_keys = "inspection_date",
     .interval = 86400,
     .page_param = "$offset",
@@ -705,7 +706,8 @@ static const hp_source HP3B19_USSTATE[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.colorado.gov/resource/dxfk-9ifj.json?$limit=1000&$select=*,:id&$order=:id",
     .date_keys = "dateincomereceived",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 346,702 rows was re-created on or after 2026-12-06, so the publisher replaces the dataset and :id re-mints on each replace. best key without the income amount annuallobbyistregistrationid+reportduedate 128,032 of 345,416. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .interval = 86400,
     .page_param = "$offset",
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */
@@ -1278,7 +1280,8 @@ static const hp_source HP3B19_USSTATE[] = {
     .tags = "\"us\",\"washington\",\"procurement\",\"vendors\",\"spending\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wa.gov/resource/n8q6-4twj.json?$limit=1000&$select=*,:id&$order=:id",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 257,644 rows was re-created on or after 2026-12-01, so the publisher replaces the dataset and :id re-mints on each replace. only quarterly sales amounts separate the rows (best five-column key 239,385 of 257,640). docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .interval = 86400,
     .page_param = "$offset",
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */
@@ -1322,7 +1325,8 @@ static const hp_source HP3B19_USSTATE[] = {
      * :id ascending and descending answer different pages, every row
      * carries a distinct :id, and $offset pages are disjoint. */
     .url = "https://data.wa.gov/resource/vvfu-ry7f.json?$limit=1000&$order=:id&$select=*,:id",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 3,756 rows was re-created on or after 2026-11-24, so the publisher replaces the dataset and :id re-mints on each replace. only offence counts separate the rows (theft+location+indexyear+assault reaches 3,756). docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .date_keys = "indexyear",
     .interval = 604800,
     .page_param = "$offset",
@@ -1389,9 +1393,10 @@ static const hp_source HP3B19_USSTATE[] = {
     .record_type = "professional-licence",
     .tags = "\"us\",\"texas\",\"licence\",\"realestate\",\"trec\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.texas.gov/resource/s7ft-44qi.json?$limit=1000&$select=*,:id&$order=:id",
+    .url = "https://data.texas.gov/resource/s7ft-44qi.json?$limit=1000&$select=*&$order=:id",
     .date_keys = "original_license_date",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 328,398 rows was re-created on or after 2026-12-06, so the publisher replaces the dataset and :id re-mints on each replace. license_number 328,398 of 328,398 over the whole dataset (7 requests), none missing. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "license_number",
     .interval = 604800,
     .page_param = "$offset",
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */
@@ -1561,7 +1566,8 @@ static const hp_source HP3B19_USSTATE[] = {
     .tags = "\"us\",\"texas\",\"oil\",\"gas\",\"wells\",\"rrc\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.texas.gov/resource/uumf-5r4y.json?$limit=1000&$select=*,:id&$order=:id",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 1,398,197 rows was re-created on or after 2026-12-01, so the publisher replaces the dataset and :id re-mints on each replace. 1,398,197 rows: not read whole, so no key is certified. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .interval = 604800,
     .lat_key = "gis_lat83",
     .lon_key = "gis_long83",
@@ -1713,8 +1719,9 @@ static const hp_source HP3B19_USSTATE[] = {
     /* 2026-11-07: `id_keys = ":id"` + `$select=*,:id`: no id_keys was declared, so a record keyed on a fallback field or its title and could collapse across pages; Socrata serves its row id only when asked (CLAUDE.md, TCEQ). Measured on data.texas.gov: $order=frobnicate is HTTP 400,
      * :id ascending and descending answer different pages, every row
      * carries a distinct :id, and $offset pages are disjoint. */
-    .url = "https://data.texas.gov/resource/4v6c-qfkr.json?$limit=1000&$order=:id&$select=*,:id",
-    .id_keys = ":id",
+    .url = "https://data.texas.gov/resource/4v6c-qfkr.json?$limit=1000&$order=:id&$select=*",
+    /* 2026-12-07: re-keyed from :id. Every one of the 412 rows was re-created on or after 2026-12-06, so the publisher replaces the dataset and :id re-mints on each replace. 411 of the 411-record ceiling (412 rows, 1 byte-identical) over the whole dataset, none missing; customer_name alone 409. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "customer_name+customer_sector_sub_type",
     .interval = 604800,
     .page_param = "$offset",
     .page_size = 1000,
@@ -1806,7 +1813,8 @@ static const hp_source HP3B19_USSTATE[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.oregon.gov/resource/q32u-cmam.json?$limit=1000&$select=*,:id&$order=:id",
     .date_keys = "effective_date",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 3,746 rows was re-created on or after 2026-11-21, so the publisher replaces the dataset and :id re-mints on each replace. license_number 3,739 of 3,746; +license_status 3,742. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .interval = 86400,
     .page_param = "$offset",
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */
@@ -1870,9 +1878,10 @@ static const hp_source HP3B19_USSTATE[] = {
     .record_type = "public-contract",
     .tags = "\"us\",\"oregon\",\"procurement\",\"contracts\",\"spending\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.oregon.gov/resource/qyug-f2km.json?$limit=1000&$select=*,:id&$order=:id",
+    .url = "https://data.oregon.gov/resource/qyug-f2km.json?$limit=1000&$select=*&$order=:id",
     .date_keys = "sent_date",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 122,278 rows was re-created on or after 2026-12-04, so the publisher replaces the dataset and :id re-mints on each replace. record_id is the publisher's PO reference plus version (e.g. RPA145112:0|v00054905), not a serial: 122,278 of 122,278 over the whole dataset, none missing; po_nbr alone 107,414. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "record_id",
     .interval = 86400,
     .page_param = "$offset",
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */
@@ -1895,7 +1904,8 @@ static const hp_source HP3B19_USSTATE[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.ct.gov/resource/ah3s-bes7.json?$limit=1000&$select=*,:id&$order=:id",
     .date_keys = "filing_date",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 10,137,949 rows was re-created on or after 2026-12-02, so the publisher replaces the dataset and :id re-mints on each replace. 10,137,949 rows: not read whole, so no key is certified. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .interval = 43200,
     .page_param = "$offset",
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */
@@ -2313,7 +2323,8 @@ static const hp_source HP3B19_USSTATE[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.delaware.gov/resource/384s-wygj.json?$limit=1000&$select=*,:id&$order=:id",
     .date_keys = "insp_date",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 33,625 rows was re-created on or after 2026-12-04, so the publisher replaces the dataset and :id re-mints on each replace. best key restname+insp_date+insp_type+restcity 9,327 of 33,301. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .interval = 86400,
     .page_param = "$offset",
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */
@@ -2455,7 +2466,8 @@ static const hp_source HP3B19_USSTATE[] = {
     .page_param = "$offset",
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */
     .page_size = 1000,
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 412,880 rows was re-created on or after 2026-11-09, so the publisher replaces the dataset and :id re-mints on each replace. only amount+vendor_name+date+agency_name+fiscal_year comes near (412,874 of 412,876). docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .title_keys = "vendor_name",
     .description = "Maryland state payments from fiscal 2008 onward with the paying "
       "agency, the vendor name and vendor ZIP, the category, the "
@@ -2556,7 +2568,8 @@ static const hp_source HP3B19_USSTATE[] = {
     .tags = "\"us\",\"missouri\",\"liquor\",\"licence\",\"hospitality\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.mo.gov/resource/yyhn-562y.json?$limit=1000&$select=*,:id&$order=:id",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 37,126 rows was re-created on or after 2026-12-04, so the publisher replaces the dataset and :id re-mints on each replace. primary_license 15,937 of 37,122; secondary_license missing on 15,937 rows. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .interval = 86400,
     .page_param = "$offset",
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */
@@ -2620,8 +2633,9 @@ static const hp_source HP3B19_USSTATE[] = {
     /* 2026-11-07: `id_keys = ":id"` + `$select=*,:id`: no id_keys was declared, so a record keyed on a fallback field or its title and could collapse across pages; Socrata serves its row id only when asked (CLAUDE.md, TCEQ). Measured on data.mo.gov: $order=frobnicate is HTTP 400,
      * :id ascending and descending answer different pages, every row
      * carries a distinct :id, and $offset pages are disjoint. */
-    .url = "https://data.mo.gov/resource/cgbu-k38b.json?$limit=1000&$order=:id&$select=*,:id",
-    .id_keys = ":id",
+    .url = "https://data.mo.gov/resource/cgbu-k38b.json?$limit=1000&$order=:id&$select=*",
+    /* 2026-12-07: re-keyed from :id. Every one of the 593 rows was re-created on or after 2026-12-05, so the publisher replaces the dataset and :id re-mints on each replace. agency name 593 of 593 over the whole dataset, none missing; no agency code is published. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "name",
     .interval = 604800,
     .page_param = "$offset",
     .page_size = 1000,

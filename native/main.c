@@ -29,9 +29,13 @@
 #include "core/llm.h"
 #include "core/httpd.h"
 #include "core/scheduler.h"
+#include "core/source_aggs.h"
+#include "core/collectortab.h"
+#include "lib/derive_pivot.h"
 #include "core/osint_dispatch.h"
 #include "core/pipeline.h"
 #include "core/fewshot.h"
+#include "core/prompts.h"
 #include "core/intel.h"
 #include "core/keysapi.h"
 #include "core/breach_index.h"
@@ -76,6 +80,19 @@ static void load_dotenv(void) {
     char *key = s, *val = eq + 1;
     char *end = key + strlen(key);
     while (end > key && (end[-1] == ' ' || end[-1] == '\t')) *--end = '\0';
+    /* A trailing comment is not part of the value. The template writes
+     * `KEY=          # what it is` for an unset key, and until 2026-12-06 this
+     * parser kept the comment as the VALUE: an unset API key read as set
+     * (to its own description), PLATFORM_OPERATOR_EMAILS read as
+     * "# comma-separated, e.g. you@example.com" so no one was an operator,
+     * and an unset BREAK_GLASS_JWT_SECRET became a string published in the
+     * template. An unquoted value ends at a '#' that starts it or follows a
+     * blank; a '#' inside a value (a URL fragment, a password) is kept. */
+    while (*val == ' ' || *val == '\t') val++;
+    if (*val != '"' && *val != '\'') {
+      for (char *h = val; *h; h++)
+        if (*h == '#' && (h == val || h[-1] == ' ' || h[-1] == '\t')) { *h = '\0'; break; }
+    }
     size_t vl = strlen(val);
     while (vl && (val[vl - 1] == '\n' || val[vl - 1] == '\r' ||
                   val[vl - 1] == ' ' || val[vl - 1] == '\t')) val[--vl] = '\0';
@@ -106,7 +123,16 @@ static void usage(FILE *out) {
     "                             Prints every miss and a per-population summary; no\n"
     "                             LLM. [ctx] = the analysis model's context in tokens\n"
     "                             (default 16384), from which the menu budget is derived\n"
+    "  --analysis-prompt <query> [ctx]\n"
+    "                             print the phase-1 analysis prompt a search for\n"
+    "                             <query> would send (examples, menu and fenced query\n"
+    "                             chosen exactly as the pipeline chooses them); no LLM.\n"
+    "                             For measuring what two searches share (prefix reuse)\n"
     "  --list-sources             list the registered sources and exit\n"
+    "  --list-urls                TSV: id, kind, engine, category, collector,\n"
+    "                             interval, method, url for every source\n"
+    "  --source-meta              TSV of every scheduled row's cadence and what it reads\n"
+    "                             (for tools/static_cadence_sweep.py)\n"
     "  --schedule                 TSV: how each source is actually scheduled (interval\n"
     "                             that runs, what decided it, health, next due)\n"
     "  --collector-census         TSV of collector key, source count, top categories (for tools/gen_collectors_def.py)\n"
@@ -187,9 +213,9 @@ int main(int argc, char **argv) {
    * into a hard failure of the CI step that runs it, so the flag is now real:
    * an explicit request for the run that used to happen by accident. */
   static const char *KNOWN[] = {
-    "--serve", "--sched", "--list-sources", "--schedule", "--collector-census", "--dump-source-cards",
+    "--serve", "--sched", "--list-sources", "--list-urls", "--schedule", "--source-meta", "--collector-census", "--dump-source-cards",
     "--discover-feeds", "--jobs", "--host-agents",
-    "--run", "--dispatch", "--list-pivots", "--rejudge", "--route-eval",
+    "--run", "--dispatch", "--list-pivots", "--rejudge", "--route-eval", "--analysis-prompt",
     "--ingest", "--type", "--materialize", "--dry-run",
     "--selftest", "--help", "-h", NULL
   };
@@ -212,6 +238,7 @@ int main(int argc, char **argv) {
     int need = !strcmp(argv[i], "--run")      ? 1
              : !strcmp(argv[i], "--dispatch") ? 2
              : !strcmp(argv[i], "--route-eval") ? 1
+             : !strcmp(argv[i], "--analysis-prompt") ? 1
              : !strcmp(argv[i], "--ingest")   ? 2
              : !strcmp(argv[i], "--rejudge")  ? 1
              : !strcmp(argv[i], "--type")     ? 1 : 0;
@@ -428,9 +455,70 @@ int main(int argc, char **argv) {
     }
   }
 
+  /* --list-sources: the registry is compiled in, so this needs no database.
+   * It used to run after db_open() below, and launch.sh calls it on every
+   * start to count the registered sources — so each start opened the live
+   * database first, and with a large write-ahead log left by an unclean stop
+   * that meant reading the whole log (66 GB, about half an hour over /mnt/c,
+   * measured 2026-12-05) before the launcher could even start the server.
+   * `interval` is the compiled-in default, as it always was here; --schedule
+   * is the command that reports the interval that actually runs. */
+  /* --list-urls: no database, no network. Every registered source with the
+   * URL it is read from — the hp row's own template when it has one, else the
+   * source_def's url (for a hand-written collector that is the human-facing
+   * portal, not the request, and the `engine` column says which it is). The
+   * input of tools/audit_pivot_capability.py, which asks of every scheduled
+   * row whether its upstream could answer an entity, and of every pivot
+   * whether its collection could be read whole. */
+  for (int i = 1; i < argc; i++) {
+    if (strcmp(argv[i], "--list-urls")) continue;
+    const source_def **a = registry_all();
+    printf("id\tkind\tengine\tcategory\ttopic\tcollector\tinterval\tmethod\turl"
+           "\tderive_family\tderive_enabled\tderived\n");
+    for (int k = 0; k < registry_count(); k++) {
+      const source_def *d = a[k];
+      const hp_source *h = hp_spec_get(d->id);
+      const char *kind = d->collector && d->collector[0] == '_' ? "pod"
+                       : registry_is_entity_pivot(d) ? "pivot"
+                       : d->update_interval_sec > 0 ? "scheduled" : "never";
+      const char *url = h && h->url ? h->url : d->url ? d->url : "-";
+      printf("%s\t%s\t%s\t%s\t%s\t%s\t%d\t%s\t", d->id, kind,
+             d->engine ? d->engine : "native", d->category ? d->category : "-",
+             source_topic_of(d->category),
+             d->collector ? d->collector : "-", d->update_interval_sec,
+             h ? (h->post_body ? "POST" : "GET") : "-");
+      for (const char *p = url; *p; p++)
+        putchar(*p == '\t' || *p == '\n' || *p == '\r' ? ' ' : *p);
+      /* The derived-pivot template is the ENGINE's (lib/derive_pivot.c), so
+       * the audit tool measures exactly what a derived run would send. Only an
+       * hp row can RUN a derived URL (hp_run_derived_set); another engine's
+       * row gets its family and template for the audit, never `enabled`. */
+      char dv[4096];
+      derive_info di;
+      memset(&di, 0, sizeof di);
+      size_t dn = strcmp(url, "-") ? derive_pivot_url(url, h && h->post_body, dv, sizeof dv, &di) : 0;
+      if (!h) di.enabled = 0;
+      printf("\t%s\t%d\t", di.family ? di.family : "-", di.enabled);
+      for (const char *p = dn ? dv : "-"; *p; p++)
+        putchar(*p == '\t' || *p == '\n' || *p == '\r' ? ' ' : *p);
+      putchar('\n');
+    }
+    return 0;
+  }
+
+  for (int i = 1; i < argc; i++) {
+    if (strcmp(argv[i], "--list-sources")) continue;
+    const source_def **a = registry_all();
+    for (int k = 0; k < registry_count(); k++)
+      printf("%-22s collector=%-12s interval=%d kind=%s\n",
+             a[k]->id, a[k]->collector, a[k]->update_interval_sec,
+             source_def_kind_name(source_def_kind_of(a[k])));
+    return 0;
+  }
+
   db_handle db = {0};
   if (db_open(&db, NULL, NULL) != 0) return 1;
-  cadence_init(&db);          /* the system-wide cadence policy (core/cadence.h) */
+  cadence_init(&db);         /* the system-wide cadence policy (core/cadence.h) */
   source_interval_init(&db);  /* per-source interval overrides (core/source_interval.h) */
   url_override_reload(&db);   /* apply any verified collector URL-swap repairs */
 
@@ -471,6 +559,10 @@ int main(int argc, char **argv) {
         printf("outcome=%s%s%s provenance=%s\n", r.outcome ? r.outcome : "-",
                r.outcome_why[0] ? "/" : "", r.outcome_why, pj ? pj : "null");
         free(pj); cJSON_Delete(pv); }
+      /* The answer's shape, last (2026-12-11): what `pivot_sweep.py
+       * template` compares between two impossible entities
+       * (core/answer_template.h). "-" when it cannot be compared. */
+      printf("shape=%d:%s\n", r.emitted, r.shape[0] ? r.shape : "-");
       osint_result_free(&r);
       intel_sink_free(&sink);
       http_client_free(hc);
@@ -488,11 +580,41 @@ int main(int argc, char **argv) {
      * Exit 1 when the SET is wrong (an expected id that is not a registered
      * entity pivot), never for a low score — this is a measurement, not a
      * gate. */
+    /* --analysis-prompt <query> [ctx] → the phase-1 prompt, byte for byte as
+     * osint_pipeline_run() builds it: the same fewshot_select(), the same
+     * budget, the same osint_phase1_menu(), the same prompt_analysis_with().
+     * The fence id is random per call, as in a search. Written for measuring
+     * how much of one search's prompt the next one shares (llama-server
+     * reuses the longest common token prefix); no LLM is called. */
+    if (!strcmp(argv[i], "--analysis-prompt") && i + 1 < argc) {
+      const char *q = argv[i + 1];
+      int ctx_tokens = (i + 2 < argc && !is_flag(argv[i + 2]))
+                       ? atoi(argv[i + 2]) : 16384;
+      size_t ctx_chars = llm_ctx_chars_of(ctx_tokens, 2048);
+      fewshot_note fsn;
+      char *fsblock = fewshot_select(&db, q, &fsn);
+      long budget = osint_phase1_menu_budget(ctx_chars, q, fsblock, NULL);
+      char **ids = NULL; int n = 0;
+      osint_catalogue_note cat; osint_menu_info mi;
+      char *menu = osint_phase1_menu(&db, q, (size_t)budget, &cat, &ids, &n, &mi);
+      char *p = prompt_analysis_with(q, menu ? menu : "", fsblock);
+      fprintf(stderr, "analysis-prompt: %zu bytes; examples %s (%d of %d, %d by "
+                      "similarity); menu %d ids, %s; budget %ld bytes\n",
+              p ? strlen(p) : (size_t)0, fsblock ? "retrieved" : "static",
+              fsn.chosen, fsn.total, fsn.by_similarity, n,
+              mi.semantic ? "semantic" : "registry order", budget);
+      if (p) fputs(p, stdout);
+      free(p); free(menu); free(fsblock);
+      for (int k = 0; k < n; k++) free(ids[k]);
+      free(ids);
+      db_close(&db);
+      return p ? 0 : 1;
+    }
     if (!strcmp(argv[i], "--route-eval") && i + 1 < argc) {
       /* The budget is derived exactly as a search derives it, from a context
        * size in TOKENS: launch.sh's default LLAMA_CTX unless one is given. */
       int ctx_tokens = (i + 2 < argc && !is_flag(argv[i + 2]))
-                       ? atoi(argv[i + 2]) : 16384;
+                       ? atoi(argv[i + 2]) : 32768;
       size_t ctx_chars = llm_ctx_chars_of(ctx_tokens, 2048);
       long bud_min = -1, bud_max = 0, menu_sum = 0;
       FILE *f = fopen(argv[i + 1], "r");
@@ -500,6 +622,7 @@ int main(int argc, char **argv) {
       enum { NPOP = 8 };
       char popn[NPOP][32]; int popq[NPOP] = {0}, popok[NPOP] = {0}, npop = 0;
       int want_ids = 0, got_ids = 0, bad_ids = 0, nsem = 0, nq = 0;
+      long der_sum = 0; int nder = 0;
       char line[4096];
       while (fgets(line, sizeof line, f)) {
         line[strcspn(line, "\r\n")] = 0;
@@ -525,6 +648,15 @@ int main(int argc, char **argv) {
         free(menu);
         nq++; popq[pi]++; menu_sum += n;
         if (mi.semantic) nsem++;
+        /* The derived-pivot section is the tail of `ids` (osint_phase1_menu);
+         * listed so a reader can judge what was offered, not only count it. */
+        if (mi.derived > 0) {
+          der_sum += mi.derived; nder++;
+          printf("DERIVED\t%s\t%s\t", popn[pi], q);
+          for (int k = n - mi.derived; k < n; k++)
+            printf("%s%s", k > n - mi.derived ? "|" : "", ids[k]);
+          printf("\n");
+        }
         char missing[2048] = ""; int miss = 0;
         for (char *save = NULL, *e = strtok_r(exp, "|", &save); e;
              e = strtok_r(NULL, "|", &save)) {
@@ -566,17 +698,11 @@ int main(int argc, char **argv) {
              "the measured prompt)\n", nsem, nq,
              nsem == nq ? "" : " (the rest fell back to registry order)",
              nq ? menu_sum / nq : 0, bud_min < 0 ? 0 : bud_min, bud_max, ctx_tokens);
+      printf("derived    %d of %d queries offered derived pivots; %ld in all "
+             "(JO_DERIVED_ROUTE_K; they share the mean menu above)\n",
+             nder, nq, der_sum);
       db_close(&db);
       return bad_ids ? 1 : 0;
-    }
-    if (!strcmp(argv[i], "--list-sources")) {
-      const source_def **a = registry_all();
-      for (int k = 0; k < registry_count(); k++)
-        printf("%-22s collector=%-12s interval=%d kind=%s\n",
-               a[k]->id, a[k]->collector, a[k]->update_interval_sec,
-               source_def_kind_name(source_def_kind_of(a[k])));
-      db_close(&db);
-      return 0;
     }
     if (!strcmp(argv[i], "--schedule")) {
       /* How every registered source is ACTUALLY scheduled, from the functions
@@ -594,7 +720,7 @@ int main(int argc, char **argv) {
         sched_state st; sched_state_load_one(&db, d->id, &st);
         int sched = d->update_interval_sec > 0, pod = sched_is_pod(d);
         long ov = sched ? source_interval_for(d->id) : 0;
-        long base = sched_state_base(&st, d->update_interval_sec, d->adaptive_interval);
+        long base = sched_row_base(&st, d);
         /* a pod or a realtime row runs outside the policy: the same rule
          * source_interval_default() applies (cadence_exempt_reason) */
         const char *exempt = sched ? cadence_exempt_reason(d) : NULL;
@@ -602,8 +728,8 @@ int main(int argc, char **argv) {
                           : st.quarantined ? "quarantine-probe"
                           : st.consecutive_failures > 0 ? "backoff"
                           : exempt ? exempt   /* pod / realtime: runs as declared, outside the global interval */
-                          : strcmp(cadence_mode_for_row(d->update_interval_sec, base), "declared")
-                          ? cadence_mode_for_row(d->update_interval_sec, base)
+                          : strcmp(cadence_mode_for_def(d, base), "declared")
+                          ? cadence_mode_for_def(d, base)
                           : base != d->update_interval_sec ? "measured" : "declared";
         time_t due = sched_next_due(&st, &pol, d, st.last_run);
         printf("%s\t%s\t%s\t%s\t%d\t%d\t%ld\t%ld\t%ld\t%s\t%d\t%ld\t",
@@ -616,6 +742,34 @@ int main(int argc, char **argv) {
          * quarantine or a backoff is what decides `basis` ("-" = governed). */
         if (!sched) printf("\t%s\n", "-");
         else printf("%ld\t%s\n", due > now ? (long)(due - now) : 0L, exempt ? exempt : "-");
+      }
+      db_close(&db);
+      return 0;
+    }
+    if (!strcmp(argv[i], "--source-meta")) {
+      /* What tools/static_cadence_sweep.py classifies from: every scheduled
+       * row's declared cadence and what it reads. For an hpengine row the
+       * url, record_type and paging flags are the row's own declaration; a
+       * hand-written collector prints its source_def url (often a portal). */
+      const source_def **a = registry_all();
+      printf("id\tcollector\tengine\tcategory\tdeclared\tadaptive\t"
+             "record_type\tpage_resume\twindow_days\turl\tname\tdescription\n");
+      for (int k = 0; k < registry_count(); k++) {
+        const source_def *d = a[k];
+        if (d->update_interval_sec <= 0) continue;
+        const hp_source *h = hp_source_get(d->id);
+        const char *f[3] = { h && h->url ? h->url : d->url, d->name, d->description };
+        printf("%s\t%s\t%s\t%s\t%d\t%d\t%s\t%d\t%d",
+               d->id, d->collector ? d->collector : "", d->engine ? d->engine : "",
+               d->category ? d->category : "", d->update_interval_sec,
+               d->adaptive_interval, h && h->record_type ? h->record_type : "",
+               h ? h->page_resume : 0, h ? h->window_days : 0);
+        for (int j = 0; j < 3; j++) {
+          putchar('\t');
+          for (const char *p = f[j] ? f[j] : ""; *p; p++)
+            putchar(*p == '\t' || *p == '\n' || *p == '\r' ? ' ' : *p);
+        }
+        putchar('\n');
       }
       db_close(&db);
       return 0;
@@ -667,6 +821,11 @@ int main(int argc, char **argv) {
     /* P3 serve path: no heavy preamble (integrity scan + 5s llm probe would
      * delay the listener). PORT env overrides; default 4000. */
     int port = jo_env_int("PORT", 4000, 0, 65535);
+    /* Fold the write-ahead log back now, while this is the only connection
+     * in the process (see db_boot_checkpoint). */
+    fprintf(stderr, "[db] database open; folding the write-ahead log before "
+                    "listening\n");
+    db_boot_checkpoint(&db);
     /* Best-effort: load the breach catalog so breaches surface as intel sources.
      * Idempotent upsert; a missing file just logs and continues. The committed
      * seed TSV is the source of truth and needs no Node preprocessing step, so
@@ -685,6 +844,14 @@ int main(int argc, char **argv) {
      * fire. WITHOUT THIS LINE, WATCHLISTS DO NOT WORK. */
     alert_eval_sweep_start(&db);
     scheduler_start_background(&db);   /* serve + refresh collectors (Node parity) */
+    /* Only beside a scheduler: a server started with JO_NO_SCHED writes
+     * little, and is often a second process next to the one that owns this. */
+    { const char *ns = getenv("JO_NO_SCHED");
+      if (!(ns && *ns)) wal_checkpoint_thread_start(); }
+    /* Per-source item totals for the source pages and /api/status, computed
+     * off the request path (core/source_aggs.h). Every serving process needs
+     * them, scheduler or not. */
+    source_aggs_start();
     /* Alert delivery worker (P0.2). Started after the scheduler so a matched
      * event can be delivered as soon as ingest produces it; stopped BEFORE
      * db_close() so the worker is never holding a statement on a closed

@@ -212,7 +212,12 @@ static const hp_source HP3_NETINTEL[] = {
     .record_type = "package-vulnerability",
     .tags = "\"web\",\"vulnerability\",\"supply-chain\",\"osv\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.osv.dev/v1/vulns/{qU}",
+    /* {q}, not {qU}: a GHSA id's suffix is lower case and OSV matches ids
+     * case-sensitively — GHSA-JFH8-C2JP-5V3Q 404, GHSA-jfh8-c2jp-5v3q 200
+     * (measured 2026-12-07; CVE ids are upper case as published). One object,
+     * so array_path "." keeps `affected` from being mined as the records. */
+    .url = "https://api.osv.dev/v1/vulns/{q}", .array_path = ".",
+    .id_keys = "id", .title_keys = "summary,id",
     .description = "The open source vulnerability database record: precise affected "
       "version ranges per ecosystem expressed as introduced and fixed "
       "commits, aliases across CVE, GHSA and ecosystem advisories, "

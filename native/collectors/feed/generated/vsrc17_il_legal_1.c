@@ -36,13 +36,6 @@ VJSON(il_decisive_appraisals, "il-decisive-appraisals", "Israel — decisive lan
   "en", "[\"il\",\"legal\",\"batch17\",\"high-penetrancy\"]", 43200,
   "Betterment-levy appraisal rulings with English column names: appraisal_header naming both parties, appraisal_type, appraiser_type, block and parcel, and the local planning committee. Names private parties against municipal committees.");
 
-VJSON(il_inheritance_registrar, "il-inheritance-registrar", "Israel Registrar of Inheritance — applications filed", "Israel Registrar of Inheritance — applications filed",
-  "il_legal", "legal",
-  "https://data.gov.il/api/3/action/datastore_search?resource_id=7691b4a2-fe1d-44ec-9f1b-9f2f0a15381b&limit=100&sort=_id%20asc",
-  "result.records",
-  "he", "[\"il\",\"legal\",\"batch17\",\"high-penetrancy\"]", 43200,
-  "Succession applications: filing date, application type (succession order vs probate), district, whether represented by counsel, application status, publication date and the newspaper that published the notice.");
-
 /* Same defect as the KNS_* rows in vsrc17_il_legislative_1.c: no field the id
  * precedence knows, so the uid was a hash of (Name, link, date) and same-named
  * statutes on different $skip pages upserted over each other (sweep

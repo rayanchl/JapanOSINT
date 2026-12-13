@@ -297,9 +297,31 @@ int main(void) {
       put(&b, key, title, "body text");
     }
     assert(intel_sink_stored(&b, NULL) == 20 && intel_sink_failed(&b) == 0);
+    /* the stability measure's input: an unchanged re-fetch changed nothing */
+    assert(intel_sink_changed(&b) == 0 && intel_sink_truncations(&b) == 0);
     intel_sink_free(&b);
+    /* one record differs and a truncation notice is emitted: both counted,
+     * and the notice is not counted as a changed record */
+    b = intel_sink_make(&db, "t-batch", NULL);
+    intel_sink_set_batch(&b, 8);
+    for (int i = 0; i < 20; i++) {
+      snprintf(key, sizeof key, "b%d", i);
+      snprintf(title, sizeof title, i == 7 ? "batched record number %d, revised"
+                                           : "batched record number %d", i);
+      put(&b, key, title, "body text");
+    }
+    {
+      intel_item tn = {0};
+      tn.remote_key = "trunc"; tn.title = "truncated"; tn.properties_json = "{}";
+      tn.record_type = "collector-truncation-notice";
+      b.emit(&b, &tn);
+    }
+    assert(intel_sink_changed(&b) == 1 && intel_sink_truncations(&b) == 1);
+    intel_sink_free(&b);
+    printf("  changed/truncation counters: an unchanged re-fetch is 0, one "
+           "revised record is 1, a notice is not a change: ok\n");
     assert(int1("SELECT count(*) FROM intel_items WHERE source_id='t-batch' "
-                "AND ?1 IS NOT NULL", "x") == 21);
+                "AND ?1 IS NOT NULL", "x") == 22);
     printf("  batched writes: rows land per batch, stored() and free() flush, "
            "a refused row is counted: ok\n");
   }

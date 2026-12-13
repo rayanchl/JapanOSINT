@@ -31,7 +31,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.kingcounty.gov/resource/j56h-zgnm.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -39,8 +39,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset j56h-zgnm (Adult Jail Booking Nov 1, 2025 to Oct "
       "31, 2026 as of Nov 4, 2026) on data.kingcounty.gov. SODA records "
-      "API (/resource/j56h-zgnm.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/j56h-zgnm.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_5947B8736C", .name = "data.kingcounty.gov - 2010 General - Election Results by "
       "precinct (complete eCanvass dataset)",
@@ -419,7 +418,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.kingcounty.gov/resource/4kmt-kfqf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -427,8 +426,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 4kmt-kfqf (KCSO Offense Reports: 2020 to "
       "Present) on data.kingcounty.gov. SODA records API "
-      "(/resource/4kmt-kfqf.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/4kmt-kfqf.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2538C8B24E", .name = "data.kingcounty.gov - What do I do with...? Recycling options in "
       "King County",
@@ -678,7 +676,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.kingcounty.gov/resource/yaai-7frk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -686,8 +684,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset yaai-7frk (Lost, found, adoptable pets) on "
       "data.kingcounty.gov. SODA records API "
-      "(/resource/yaai-7frk.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/yaai-7frk.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_19F1D8C1BE", .name = "data.kingcounty.gov - 2012 Special February - Election Results "
       "by precinct (complete eCanvass dataset)",
@@ -1633,7 +1630,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.energystar.gov/resource/83eb-xbyy.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1641,8 +1638,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 83eb-xbyy (ENERGY STAR Certified Heat Pumps) on "
       "data.energystar.gov. SODA records API "
-      "(/resource/83eb-xbyy.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/83eb-xbyy.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3E3743ED89", .name = "data.energystar.gov - ENERGY STAR Certified Residential Clothes "
       "Washers",
@@ -1651,9 +1647,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/bghd-e2wd.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/bghd-e2wd.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1661,8 +1657,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset bghd-e2wd (ENERGY STAR Certified Residential "
       "Clothes Washers) on data.energystar.gov. SODA records API "
-      "(/resource/bghd-e2wd.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/bghd-e2wd.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0C3ED6588E", .name = "data.energystar.gov - ENERGY STAR Certified Smart Thermostats",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Smart Thermostats",
@@ -1670,9 +1665,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/7p2p-wkbf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/7p2p-wkbf.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1680,8 +1675,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 7p2p-wkbf (ENERGY STAR Certified Smart "
       "Thermostats) on data.energystar.gov. SODA records API "
-      "(/resource/7p2p-wkbf.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/7p2p-wkbf.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_1E80D0DE03", .name = "data.energystar.gov - ENERGY STAR Certified Commercial "
       "Dishwashers",
@@ -1690,9 +1684,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/pk8q-dim8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/pk8q-dim8.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1700,8 +1694,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset pk8q-dim8 (ENERGY STAR Certified Commercial "
       "Dishwashers) on data.energystar.gov. SODA records API "
-      "(/resource/pk8q-dim8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/pk8q-dim8.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2CE0A3D717", .name = "data.energystar.gov - ENERGY STAR Certified Residential "
       "Refrigerators",
@@ -1710,9 +1703,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/p5st-her9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/p5st-her9.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1720,8 +1713,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset p5st-her9 (ENERGY STAR Certified Residential "
       "Refrigerators) on data.energystar.gov. SODA records API "
-      "(/resource/p5st-her9.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/p5st-her9.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_36E65B8B94", .name = "data.energystar.gov - ENERGY STAR Certified Residential Clothes "
       "Dryers",
@@ -1730,9 +1722,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/t9u7-4d2j.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/t9u7-4d2j.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1740,8 +1732,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset t9u7-4d2j (ENERGY STAR Certified Residential "
       "Clothes Dryers) on data.energystar.gov. SODA records API "
-      "(/resource/t9u7-4d2j.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/t9u7-4d2j.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_21C05E7256", .name = "data.energystar.gov - ENERGY STAR Certified Geothermal Heat "
       "Pumps",
@@ -1750,9 +1741,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/acvd-5wvz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/acvd-5wvz.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1760,8 +1751,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset acvd-5wvz (ENERGY STAR Certified Geothermal Heat "
       "Pumps) on data.energystar.gov. SODA records API "
-      "(/resource/acvd-5wvz.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/acvd-5wvz.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0987493F3D", .name = "data.energystar.gov - ENERGY STAR Certified Boilers",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Boilers",
@@ -1769,9 +1759,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/6rww-hpns.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/6rww-hpns.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1779,8 +1769,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 6rww-hpns (ENERGY STAR Certified Boilers) on "
       "data.energystar.gov. SODA records API "
-      "(/resource/6rww-hpns.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/6rww-hpns.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_850C43195A", .name = "data.energystar.gov - ENERGY STAR Certified Ventilating Fans",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Ventilating Fans",
@@ -1788,9 +1777,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/8dv7-nngq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/8dv7-nngq.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1798,8 +1787,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 8dv7-nngq (ENERGY STAR Certified Ventilating "
       "Fans) on data.energystar.gov. SODA records API "
-      "(/resource/8dv7-nngq.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/8dv7-nngq.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_BC8D2DB87F", .name = "data.energystar.gov - ENERGY STAR Model Index",
     .name_ja = "data.energystar.gov - ENERGY STAR Model Index",
@@ -1809,7 +1797,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.energystar.gov/resource/8wj2-sec8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1817,8 +1805,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 8wj2-sec8 (ENERGY STAR Model Index) on "
       "data.energystar.gov. SODA records API "
-      "(/resource/8wj2-sec8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/8wj2-sec8.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D815BA0B5B", .name = "data.energystar.gov - ENERGY STAR Certified Imaging Equipment",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Imaging Equipment",
@@ -1826,9 +1813,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/t2v6-g4nf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/t2v6-g4nf.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1836,8 +1823,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset t2v6-g4nf (ENERGY STAR Certified Imaging "
       "Equipment) on data.energystar.gov. SODA records API "
-      "(/resource/t2v6-g4nf.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/t2v6-g4nf.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_B548CDB668", .name = "data.energystar.gov - ENERGY STAR Certified Furnaces",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Furnaces",
@@ -1845,9 +1831,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/i97v-e8au.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/i97v-e8au.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1855,8 +1841,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset i97v-e8au (ENERGY STAR Certified Furnaces) on "
       "data.energystar.gov. SODA records API "
-      "(/resource/i97v-e8au.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/i97v-e8au.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3D58FAC4C7", .name = "data.energystar.gov - ENERGY STAR Certified Residential Freezers",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Residential Freezers",
@@ -1864,9 +1849,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/8t9c-g3tn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/8t9c-g3tn.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1874,8 +1859,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 8t9c-g3tn (ENERGY STAR Certified Residential "
       "Freezers) on data.energystar.gov. SODA records API "
-      "(/resource/8t9c-g3tn.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/8t9c-g3tn.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4213B2DB68", .name = "data.energystar.gov - ENERGY STAR Certified Ceiling Fans",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Ceiling Fans",
@@ -1883,9 +1867,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/2te3-nmxp.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/2te3-nmxp.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1893,8 +1877,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2te3-nmxp (ENERGY STAR Certified Ceiling Fans) "
       "on data.energystar.gov. SODA records API "
-      "(/resource/2te3-nmxp.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/2te3-nmxp.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C17B0651F7", .name = "data.energystar.gov - ENERGY STAR Certified Commercial Clothes "
       "Washers",
@@ -1903,9 +1886,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/9g6r-cpdt.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/9g6r-cpdt.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "model_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1913,8 +1896,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 9g6r-cpdt (ENERGY STAR Certified Commercial "
       "Clothes Washers) on data.energystar.gov. SODA records API "
-      "(/resource/9g6r-cpdt.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/9g6r-cpdt.json), $offset paging, keyed on model_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2377184DE3", .name = "data.energystar.gov - ENERGY STAR Certified Products UPC Codes",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Products UPC Codes",
@@ -1924,7 +1906,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.energystar.gov/resource/8edu-y555.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1932,8 +1914,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 8edu-y555 (ENERGY STAR Certified Products UPC "
       "Codes) on data.energystar.gov. SODA records API "
-      "(/resource/8edu-y555.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/8edu-y555.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4C9684F567", .name = "data.energystar.gov - ENERGY STAR Certified Water Heaters",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Water Heaters",
@@ -1941,9 +1922,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/pbpq-swnu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/pbpq-swnu.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1951,8 +1932,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset pbpq-swnu (ENERGY STAR Certified Water Heaters) "
       "on data.energystar.gov. SODA records API "
-      "(/resource/pbpq-swnu.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/pbpq-swnu.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_9F14E17C83", .name = "data.energystar.gov - ENERGY STAR Certified Room Air "
       "Conditioners",
@@ -1961,9 +1941,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/5xn2-dv4h.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/5xn2-dv4h.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1971,8 +1951,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 5xn2-dv4h (ENERGY STAR Certified Room Air "
       "Conditioners) on data.energystar.gov. SODA records API "
-      "(/resource/5xn2-dv4h.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/5xn2-dv4h.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_DF4C5B1493", .name = "data.energystar.gov - ENERGY STAR Certified Displays",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Displays",
@@ -1980,9 +1959,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/qbg3-d468.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/qbg3-d468.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -1990,8 +1969,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qbg3-d468 (ENERGY STAR Certified Displays) on "
       "data.energystar.gov. SODA records API "
-      "(/resource/qbg3-d468.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qbg3-d468.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6C88224273", .name = "data.energystar.gov - ENERGY STAR Certified Commercial Ice "
       "Machines",
@@ -2000,9 +1978,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/nak5-fsjf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/nak5-fsjf.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2010,8 +1988,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset nak5-fsjf (ENERGY STAR Certified Commercial Ice "
       "Machines) on data.energystar.gov. SODA records API "
-      "(/resource/nak5-fsjf.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/nak5-fsjf.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3F7B9BD91D", .name = "data.energystar.gov - ENERGY STAR Certified Commercial Fryers",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Commercial Fryers",
@@ -2019,9 +1996,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/edi8-b5vk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/edi8-b5vk.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2029,8 +2006,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset edi8-b5vk (ENERGY STAR Certified Commercial "
       "Fryers) on data.energystar.gov. SODA records API "
-      "(/resource/edi8-b5vk.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/edi8-b5vk.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_06E2C1875A", .name = "data.energystar.gov - ENERGY STAR Certified Laboratory Grade "
       "Refrigerators and Freezers",
@@ -2039,9 +2015,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/g242-ysjw.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/g242-ysjw.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2049,8 +2025,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset g242-ysjw (ENERGY STAR Certified Laboratory "
       "Grade Refrigerators and Freezers) on data.energystar.gov. SODA "
-      "records API (/resource/g242-ysjw.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/g242-ysjw.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_706E566EE6", .name = "data.energystar.gov - ENERGY STAR Certified Enterprise Servers",
@@ -2059,9 +2034,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/qifb-fcj2.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/qifb-fcj2.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2069,8 +2044,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qifb-fcj2 (ENERGY STAR Certified Enterprise "
       "Servers) on data.energystar.gov. SODA records API "
-      "(/resource/qifb-fcj2.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qifb-fcj2.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_7ECE2552FA", .name = "data.energystar.gov - ENERGY STAR Certified Telephones",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Telephones",
@@ -2078,9 +2052,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/bpzy-9tg8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/bpzy-9tg8.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2088,8 +2062,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset bpzy-9tg8 (ENERGY STAR Certified Telephones) on "
       "data.energystar.gov. SODA records API "
-      "(/resource/bpzy-9tg8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/bpzy-9tg8.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_DC4D2D0B37", .name = "data.energystar.gov - ENERGY STAR Certified Commercial Griddles",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Commercial Griddles",
@@ -2097,9 +2070,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/nw5s-r5ca.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/nw5s-r5ca.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "model_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2107,8 +2080,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset nw5s-r5ca (ENERGY STAR Certified Commercial "
       "Griddles) on data.energystar.gov. SODA records API "
-      "(/resource/nw5s-r5ca.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/nw5s-r5ca.json), $offset paging, keyed on model_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F423780CC0", .name = "data.energystar.gov - ENERGY STAR Certified Light Commercial "
       "HVAC",
@@ -2117,9 +2089,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/e4mh-a2u3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/e4mh-a2u3.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2127,8 +2099,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset e4mh-a2u3 (ENERGY STAR Certified Light "
       "Commercial HVAC) on data.energystar.gov. SODA records API "
-      "(/resource/e4mh-a2u3.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/e4mh-a2u3.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6DAA4167A0", .name = "data.energystar.gov - ENERGY STAR Certified Commercial "
       "Refrigerators and Freezers",
@@ -2137,9 +2108,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/wati-2tfp.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/wati-2tfp.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2147,8 +2118,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset wati-2tfp (ENERGY STAR Certified Commercial "
       "Refrigerators and Freezers) on data.energystar.gov. SODA records "
-      "API (/resource/wati-2tfp.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/wati-2tfp.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A6C56306CE", .name = "data.energystar.gov - ENERGY STAR Certified Commercial Hot Food "
       "Holding Cabinet",
@@ -2157,9 +2127,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/wyw6-sr4d.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/wyw6-sr4d.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2167,8 +2137,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset wyw6-sr4d (ENERGY STAR Certified Commercial Hot "
       "Food Holding Cabinet) on data.energystar.gov. SODA records API "
-      "(/resource/wyw6-sr4d.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/wyw6-sr4d.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F4651D679D", .name = "data.energystar.gov - ENERGY STAR Certified Commercial Coffee "
       "Brewers",
@@ -2179,7 +2148,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.energystar.gov/resource/6xa2-5c2t.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2187,8 +2156,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 6xa2-5c2t (ENERGY STAR Certified Commercial "
       "Coffee Brewers) on data.energystar.gov. SODA records API "
-      "(/resource/6xa2-5c2t.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/6xa2-5c2t.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_13F536F338", .name = "data.energystar.gov - ENERGY STAR Certified Commercial Steam "
       "Cookers",
@@ -2197,9 +2165,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/vtsv-aq9u.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/vtsv-aq9u.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2207,8 +2175,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset vtsv-aq9u (ENERGY STAR Certified Commercial "
       "Steam Cookers) on data.energystar.gov. SODA records API "
-      "(/resource/vtsv-aq9u.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/vtsv-aq9u.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0377FEA0D2", .name = "data.energystar.gov - ENERGY STAR Certified Data Center Storage "
       "- Block I/O",
@@ -2217,9 +2184,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/3uec-2gqf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/3uec-2gqf.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2227,8 +2194,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 3uec-2gqf (ENERGY STAR Certified Data Center "
       "Storage - Block I/O) on data.energystar.gov. SODA records API "
-      "(/resource/3uec-2gqf.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/3uec-2gqf.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_78469C03F7", .name = "data.energystar.gov - ENERGY STAR Certified Televisions",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Televisions",
@@ -2236,9 +2202,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/pd96-rr3d.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/pd96-rr3d.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2246,8 +2212,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset pd96-rr3d (ENERGY STAR Certified Televisions) on "
       "data.energystar.gov. SODA records API "
-      "(/resource/pd96-rr3d.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/pd96-rr3d.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0520591B30", .name = "data.energystar.gov - ENERGY STAR Certified Commercial Boilers",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Commercial Boilers",
@@ -2255,9 +2220,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/3393-mxju.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/3393-mxju.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2265,8 +2230,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 3393-mxju (ENERGY STAR Certified Commercial "
       "Boilers) on data.energystar.gov. SODA records API "
-      "(/resource/3393-mxju.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/3393-mxju.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_BFE14C7328", .name = "data.energystar.gov - ENERGY STAR Certified Commercial Water "
       "Heaters",
@@ -2275,9 +2239,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/xmq6-bm79.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/xmq6-bm79.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2285,8 +2249,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xmq6-bm79 (ENERGY STAR Certified Commercial "
       "Water Heaters) on data.energystar.gov. SODA records API "
-      "(/resource/xmq6-bm79.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/xmq6-bm79.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2DEE60CE6B", .name = "data.energystar.gov - ENERGY STAR Certified Vending Machines",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Vending Machines",
@@ -2294,9 +2257,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/j624-u8ux.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/j624-u8ux.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2304,8 +2267,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset j624-u8ux (ENERGY STAR Certified Vending "
       "Machines) on data.energystar.gov. SODA records API "
-      "(/resource/j624-u8ux.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/j624-u8ux.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_834A535A11", .name = "data.energystar.gov - ENERGY STAR Certified Dehumidifiers",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Dehumidifiers",
@@ -2313,9 +2275,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/mgiu-hu4z.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/mgiu-hu4z.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2323,8 +2285,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset mgiu-hu4z (ENERGY STAR Certified Dehumidifiers) "
       "on data.energystar.gov. SODA records API "
-      "(/resource/mgiu-hu4z.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/mgiu-hu4z.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_80062DC9F5", .name = "data.energystar.gov - ENERGY STAR Certified Residential "
       "Dishwashers",
@@ -2333,9 +2294,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/q8py-6w3f.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/q8py-6w3f.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2343,8 +2304,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset q8py-6w3f (ENERGY STAR Certified Residential "
       "Dishwashers) on data.energystar.gov. SODA records API "
-      "(/resource/q8py-6w3f.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/q8py-6w3f.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_81B7934C5C", .name = "data.energystar.gov - ENERGY STAR Certified Pool Pumps",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Pool Pumps",
@@ -2352,9 +2312,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/m8cf-pkii.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/m8cf-pkii.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2362,8 +2322,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset m8cf-pkii (ENERGY STAR Certified Pool Pumps) on "
       "data.energystar.gov. SODA records API "
-      "(/resource/m8cf-pkii.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/m8cf-pkii.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_81238B8441", .name = "data.energystar.gov - ENERGY STAR Certified Large Network "
       "Equipment",
@@ -2372,9 +2331,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/n8cx-m62r.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/n8cx-m62r.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2382,8 +2341,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset n8cx-m62r (ENERGY STAR Certified Large Network "
       "Equipment) on data.energystar.gov. SODA records API "
-      "(/resource/n8cx-m62r.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/n8cx-m62r.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_884AF961D9", .name = "data.energystar.gov - ENERGY STAR Certified Uninterruptible "
       "Power Supplies",
@@ -2392,9 +2350,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/ifxy-2uty.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/ifxy-2uty.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2402,8 +2360,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ifxy-2uty (ENERGY STAR Certified Uninterruptible "
       "Power Supplies) on data.energystar.gov. SODA records API "
-      "(/resource/ifxy-2uty.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ifxy-2uty.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_BF85A54690", .name = "data.energystar.gov - ENERGY STAR Certified Storm Windows",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Storm Windows",
@@ -2411,9 +2368,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/qaxz-ikcb.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/qaxz-ikcb.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2421,8 +2378,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qaxz-ikcb (ENERGY STAR Certified Storm Windows) "
       "on data.energystar.gov. SODA records API "
-      "(/resource/qaxz-ikcb.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qaxz-ikcb.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_333D00A670", .name = "data.energystar.gov - ENERGY STAR Certified Commercial Ovens",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Commercial Ovens",
@@ -2430,9 +2386,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/c8av-ccf7.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/c8av-ccf7.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2440,8 +2396,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset c8av-ccf7 (ENERGY STAR Certified Commercial "
       "Ovens) on data.energystar.gov. SODA records API "
-      "(/resource/c8av-ccf7.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/c8av-ccf7.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2CC9921E4F", .name = "data.energystar.gov - ENERGY STAR Certified Water Coolers",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Water Coolers",
@@ -2449,9 +2404,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/qsc8-7f7k.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/qsc8-7f7k.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2459,8 +2414,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qsc8-7f7k (ENERGY STAR Certified Water Coolers) "
       "on data.energystar.gov. SODA records API "
-      "(/resource/qsc8-7f7k.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qsc8-7f7k.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_65DEA89288", .name = "data.energystar.gov - ENERGY STAR Certified Data Center Storage "
       "- File I/O",
@@ -2469,9 +2423,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/put7-uu67.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/put7-uu67.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "model_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2479,8 +2433,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset put7-uu67 (ENERGY STAR Certified Data Center "
       "Storage - File I/O) on data.energystar.gov. SODA records API "
-      "(/resource/put7-uu67.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/put7-uu67.json), $offset paging, keyed on model_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A616A460CB", .name = "data.energystar.gov - ENERGY STAR Certified Residential Electric "
       "Cooking Products",
@@ -2489,9 +2442,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/m6gi-ng33.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/m6gi-ng33.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2499,8 +2452,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset m6gi-ng33 (ENERGY STAR Certified Residential "
       "Electric Cooking Products) on data.energystar.gov. SODA records "
-      "API (/resource/m6gi-ng33.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/m6gi-ng33.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3E014E1C1B", .name = "data.energystar.gov - ENERGY STAR Certified Electric Vehicle "
       "Supply Equipment - AC-Output",
@@ -2509,9 +2461,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/5jwe-c8xm.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/5jwe-c8xm.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2520,7 +2472,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset 5jwe-c8xm (ENERGY STAR Certified Electric "
       "Vehicle Supply Equipment - AC-Output) on data.energystar.gov. "
       "SODA records API (/resource/5jwe-c8xm.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_B62794BFD3", .name = "data.energystar.gov - ENERGY STAR Certified Room Air Cleaners "
@@ -2530,9 +2482,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/gaa3-swy6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/gaa3-swy6.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2540,8 +2492,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset gaa3-swy6 (ENERGY STAR Certified Room Air "
       "Cleaners V3.0) on data.energystar.gov. SODA records API "
-      "(/resource/gaa3-swy6.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/gaa3-swy6.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_DC27A8267C", .name = "data.energystar.gov - ENERGY STAR Certified Light Fixtures - "
       "Downlights",
@@ -2550,9 +2501,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/ej6d-wb4c.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/ej6d-wb4c.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2560,8 +2511,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ej6d-wb4c (ENERGY STAR Certified Light Fixtures "
       "- Downlights) on data.energystar.gov. SODA records API "
-      "(/resource/ej6d-wb4c.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ej6d-wb4c.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C2BC99D506", .name = "data.energystar.gov - ENERGY STAR Certified Electric Vehicle "
       "Supply Equipment - DC-Output",
@@ -2570,9 +2520,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/t3a6-mkxz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/t3a6-mkxz.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2581,7 +2531,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset t3a6-mkxz (ENERGY STAR Certified Electric "
       "Vehicle Supply Equipment - DC-Output) on data.energystar.gov. "
       "SODA records API (/resource/t3a6-mkxz.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_6624E5066E", .name = "data.energystar.gov - ENERGY STAR Certified Computers V9.0",
@@ -2590,9 +2540,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/rxdj-2c88.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/rxdj-2c88.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "pd_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2600,8 +2550,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset rxdj-2c88 (ENERGY STAR Certified Computers V9.0) "
       "on data.energystar.gov. SODA records API "
-      "(/resource/rxdj-2c88.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/rxdj-2c88.json), $offset paging, keyed on pd_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_FB0838CD37", .name = "data.energystar.gov - ENERGY STAR Certified Insulation",
     .name_ja = "data.energystar.gov - ENERGY STAR Certified Insulation",
@@ -2629,9 +2578,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.energystar.gov/resource/nt9t-yxu3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.energystar.gov/resource/nt9t-yxu3.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "model_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2639,8 +2588,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset nt9t-yxu3 (ENERGY STAR Certified Commercial "
       "Electric Cooktops) on data.energystar.gov. SODA records API "
-      "(/resource/nt9t-yxu3.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/nt9t-yxu3.json), $offset paging, keyed on model_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0BF86CE047", .name = "data.energystar.gov - ENERGY STAR Certified Medical Imaging "
       "Equipment",
@@ -2651,7 +2599,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.energystar.gov/resource/wjtt-3zwd.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2659,8 +2607,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset wjtt-3zwd (ENERGY STAR Certified Medical Imaging "
       "Equipment) on data.energystar.gov. SODA records API "
-      "(/resource/wjtt-3zwd.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/wjtt-3zwd.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6D63DABBF8", .name = "internal.open.piercecountywa.gov - Veteran: County (ACS-5)",
     .name_ja = "internal.open.piercecountywa.gov - Veteran: County (ACS-5)",
@@ -2865,9 +2812,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://internal.open.piercecountywa.gov/resource/28i6-ncnt.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://internal.open.piercecountywa.gov/resource/28i6-ncnt.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "household_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2875,8 +2822,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 28i6-ncnt (HS Rental Assistance Applications) on "
       "internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/28i6-ncnt.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/28i6-ncnt.json), $offset paging, keyed on household_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_CEDE01984C", .name = "internal.open.piercecountywa.gov - Sheriff Restriction Areas",
     .name_ja = "internal.open.piercecountywa.gov - Sheriff Restriction Areas",
@@ -2925,7 +2871,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/sq46-e9ty.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2933,8 +2879,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset sq46-e9ty (FAC customer service WO performance "
       "v2) on internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/sq46-e9ty.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/sq46-e9ty.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_23434D070D", .name = "internal.open.piercecountywa.gov - MED Homeless Death Data",
     .name_ja = "internal.open.piercecountywa.gov - MED Homeless Death Data",
@@ -2942,9 +2887,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://internal.open.piercecountywa.gov/resource/dxga-rmrd.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://internal.open.piercecountywa.gov/resource/dxga-rmrd.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "case_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -2952,8 +2897,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset dxga-rmrd (MED Homeless Death Data) on "
       "internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/dxga-rmrd.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/dxga-rmrd.json), $offset paging, keyed on case_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_73815FF312", .name = "internal.open.piercecountywa.gov - Demographic - Population",
     .name_ja = "internal.open.piercecountywa.gov - Demographic - Population",
@@ -3179,7 +3123,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/cs7r-s6cf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -3187,8 +3131,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset cs7r-s6cf (COVID-19 2021 Expenditures) on "
       "internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/cs7r-s6cf.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/cs7r-s6cf.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_8F98B01A87", .name = "internal.open.piercecountywa.gov - Permits - Pierce County",
     .name_ja = "internal.open.piercecountywa.gov - Permits - Pierce County",
@@ -3217,7 +3160,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/tnmq-dd3f.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -3225,8 +3168,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset tnmq-dd3f (Number of New Housing Starts) on "
       "internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/tnmq-dd3f.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/tnmq-dd3f.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_272C84F0B9", .name = "internal.open.piercecountywa.gov - Economic Free Reduced School "
       "Lunch by County WA",
@@ -3356,7 +3298,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/9h52-qp7q.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -3364,8 +3306,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 9h52-qp7q (HR U.S. Bureau of Labor Statistics "
       "Turnover) on internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/9h52-qp7q.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/9h52-qp7q.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_CC60F8A12C", .name = "internal.open.piercecountywa.gov - FIN Public Records Requests "
       "Summary",
@@ -3376,7 +3317,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/3mak-4srx.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -3384,8 +3325,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 3mak-4srx (FIN Public Records Requests Summary) "
       "on internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/3mak-4srx.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/3mak-4srx.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D9322317CB", .name = "internal.open.piercecountywa.gov - HR Race/Ethnicity Diversity",
     .name_ja = "internal.open.piercecountywa.gov - HR Race/Ethnicity Diversity",
@@ -3395,7 +3335,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/swri-h6c9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -3403,8 +3343,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset swri-h6c9 (HR Race/Ethnicity Diversity) on "
       "internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/swri-h6c9.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/swri-h6c9.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4E7130F36F", .name = "internal.open.piercecountywa.gov - Demographic - Population "
       "Percent by Race Ethnicity by County WA",
@@ -3531,7 +3470,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/9wmg-abtz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -3539,8 +3478,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 9wmg-abtz (Nuisance Violations) on "
       "internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/9wmg-abtz.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/9wmg-abtz.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6A4C549377", .name = "internal.open.piercecountywa.gov - Public Access",
     .name_ja = "internal.open.piercecountywa.gov - Public Access",
@@ -3646,7 +3584,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/qyyv-qt8i.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -3654,8 +3592,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qyyv-qt8i (Monthly Unemployment Rate) on "
       "internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/qyyv-qt8i.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qyyv-qt8i.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_061CBC0F14", .name = "internal.open.piercecountywa.gov - School Districts",
     .name_ja = "internal.open.piercecountywa.gov - School Districts",
@@ -3745,7 +3682,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/gpe4-tin2.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -3754,8 +3691,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset gpe4-tin2 (FIN - Criminal Justice - Population "
       "and Arrest Percentages by Race) on "
       "internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/gpe4-tin2.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/gpe4-tin2.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D3FC0F90EF", .name = "internal.open.piercecountywa.gov - Open Checkbook Data",
     .name_ja = "internal.open.piercecountywa.gov - Open Checkbook Data",
@@ -3765,7 +3701,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/iwu2-biyj.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -3773,8 +3709,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset iwu2-biyj (Open Checkbook Data) on "
       "internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/iwu2-biyj.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/iwu2-biyj.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_99F0AD90C7", .name = "internal.open.piercecountywa.gov - HS Energy Households",
     .name_ja = "internal.open.piercecountywa.gov - HS Energy Households",
@@ -3784,7 +3719,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/r8ji-byvc.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -3792,8 +3727,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset r8ji-byvc (HS Energy Households) on "
       "internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/r8ji-byvc.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/r8ji-byvc.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6C6FCB2B0B", .name = "internal.open.piercecountywa.gov - High School Graduation Rates "
       "by County",
@@ -3843,7 +3777,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/5qhi-4aa8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -3852,7 +3786,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset 5qhi-4aa8 (FIN - Customer Transactions on Public "
       "Transparency Solutions) on internal.open.piercecountywa.gov. "
       "SODA records API (/resource/5qhi-4aa8.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_7A361FF7F5", .name = "internal.open.piercecountywa.gov - Plats and Short Plats",
@@ -3981,7 +3915,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/qghi-2efp.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -3989,8 +3923,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qghi-2efp (Homeless Persons Who Regain Housing) "
       "on internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/qghi-2efp.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qghi-2efp.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-17, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_AF92F4257A", .name = "internal.open.piercecountywa.gov - FAC Construction Project "
       "Schedule",
@@ -4060,7 +3993,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/ca5b-4xi9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -4068,8 +4001,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ca5b-4xi9 (FIN - Core IT Systems on Modern "
       "Platform) on internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/ca5b-4xi9.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ca5b-4xi9.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_732DF08A48", .name = "internal.open.piercecountywa.gov - South Sound 911 06092022",
     .name_ja = "internal.open.piercecountywa.gov - South Sound 911 06092022",
@@ -4098,7 +4030,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/rie7-qzpn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -4106,8 +4038,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset rie7-qzpn (HS Dataset MHR) on "
       "internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/rie7-qzpn.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/rie7-qzpn.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D166EC58AB", .name = "internal.open.piercecountywa.gov - Weekly Initial Unemployment "
       "Claims by County",
@@ -4118,7 +4049,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/3376-5in4.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -4126,8 +4057,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 3376-5in4 (Weekly Initial Unemployment Claims by "
       "County) on internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/3376-5in4.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/3376-5in4.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_12786AC6B2", .name = "internal.open.piercecountywa.gov - Guardrails",
     .name_ja = "internal.open.piercecountywa.gov - Guardrails",
@@ -4156,7 +4086,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/5ifv-ty5x.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -4164,8 +4094,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 5ifv-ty5x (HS WSU Snap-ed) on "
       "internal.open.piercecountywa.gov. SODA records API "
-      "(/resource/5ifv-ty5x.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/5ifv-ty5x.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D5E6F72BDC", .name = "internal.open.piercecountywa.gov - RSK Percent of Claim Files "
       "Closed within 60 Days of Receipt",
@@ -4176,7 +4105,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.open.piercecountywa.gov/resource/dyuw-3vig.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -4185,7 +4114,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset dyuw-3vig (RSK Percent of Claim Files Closed "
       "within 60 Days of Receipt) on internal.open.piercecountywa.gov. "
       "SODA records API (/resource/dyuw-3vig.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_BABF1D4550", .name = "internal.open.piercecountywa.gov - Criminal Justice - Jail "
@@ -4731,7 +4660,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/mbs9-56mm.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -4739,8 +4668,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset mbs9-56mm (Ecological Land Classification / "
       "Classification Écologique des Terres) on gnb.socrata.com. SODA "
-      "records API (/resource/mbs9-56mm.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/mbs9-56mm.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_3A8A7BF720", .name = "gnb.socrata.com - Property Assessment Map / Carte d'évaluation "
@@ -4752,7 +4680,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/r46k-5j2j.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -4760,8 +4688,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset r46k-5j2j (Property Assessment Map / Carte "
       "d'évaluation foncière) on gnb.socrata.com. SODA records API "
-      "(/resource/r46k-5j2j.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/r46k-5j2j.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_B3C6D3C9A1", .name = "gnb.socrata.com - Senior Executive Expenses 2024-2025 Q2 / Frais "
       "de déplacement et autres dépenses de l'exécutif supérieur "
@@ -4793,7 +4720,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/3zdh-v4xe.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -4801,7 +4728,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 3zdh-v4xe (Rural Districts / Rural Districts) on "
       "gnb.socrata.com. SODA records API (/resource/3zdh-v4xe.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_E3DAB5F976", .name = "gnb.socrata.com - 2025 - Payments to Medical Practitioners / "
@@ -4897,7 +4824,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/6akw-nues.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -4905,7 +4832,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 6akw-nues (Forest / Forêt) on gnb.socrata.com. "
       "SODA records API (/resource/6akw-nues.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_DDB35941D2", .name = "gnb.socrata.com - Local Service Districts / Districts de "
@@ -4917,7 +4844,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/kr8u-f6vk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -4925,8 +4852,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset kr8u-f6vk (Local Service Districts / Districts "
       "de services locaux) on gnb.socrata.com. SODA records API "
-      "(/resource/kr8u-f6vk.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/kr8u-f6vk.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0E8853347F", .name = "gnb.socrata.com - Mineral Claims / Claims miniers",
     .name_ja = "gnb.socrata.com - Mineral Claims / Claims miniers",
@@ -4976,7 +4902,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/su5g-fr6f.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -4984,8 +4910,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset su5g-fr6f (Crown Lands / Terres de la Couronne "
       "provinciale) on gnb.socrata.com. SODA records API "
-      "(/resource/su5g-fr6f.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/su5g-fr6f.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F5F496AA06", .name = "gnb.socrata.com - Licensed Early Learning and Childcare Sites",
     .name_ja = "gnb.socrata.com - Licensed Early Learning and Childcare Sites",
@@ -4995,7 +4920,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/46xa-wxhc.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5003,8 +4928,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 46xa-wxhc (Licensed Early Learning and Childcare "
       "Sites) on gnb.socrata.com. SODA records API "
-      "(/resource/46xa-wxhc.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/46xa-wxhc.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2F0E024E31", .name = "gnb.socrata.com - Senior Executive Expenses 2024-2025 Q4 / Frais "
       "de déplacement et autres dépenses de l'exécutif supérieur "
@@ -5149,7 +5073,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/de9u-dvzv.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5157,8 +5081,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset de9u-dvzv (Regional Service Commissions / "
       "Commission de services régionaux) on gnb.socrata.com. SODA "
-      "records API (/resource/de9u-dvzv.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/de9u-dvzv.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_07575F6B58", .name = "gnb.socrata.com - 1:50,000 Grid / Grille 1:50,000",
@@ -5169,7 +5092,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/fs8y-i4zq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5177,7 +5100,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset fs8y-i4zq (1:50,000 Grid / Grille 1:50,000) on "
       "gnb.socrata.com. SODA records API (/resource/fs8y-i4zq.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_97070FCAF3", .name = "gnb.socrata.com - Wetlands / Terres humides",
@@ -5188,7 +5111,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/k2yj-tprx.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5196,7 +5119,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset k2yj-tprx (Wetlands / Terres humides) on "
       "gnb.socrata.com. SODA records API (/resource/k2yj-tprx.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_12EE2BBFA7", .name = "gnb.socrata.com - 2021 - Supplier and Grant Payments by "
@@ -5251,7 +5174,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/keju-34p8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5259,8 +5182,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset keju-34p8 (New Brunswick Public Schools / Écoles "
       "publiques du Nouveau-Brunswick) on gnb.socrata.com. SODA records "
-      "API (/resource/keju-34p8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/keju-34p8.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-18, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_49ADFE8DA2", .name = "gnb.socrata.com - Senior Executive Expenses 2025-2026 Q2 / Frais "
       "de déplacement et autres dépenses de l'exécutif supérieur "
@@ -5292,7 +5214,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/t6hf-gbks.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5300,7 +5222,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset t6hf-gbks (Counties / Comtés) on "
       "gnb.socrata.com. SODA records API (/resource/t6hf-gbks.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_21D9020D5F", .name = "gnb.socrata.com - Military Bases / Bases militaires",
@@ -5311,7 +5233,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/7hgp-ubsz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5319,7 +5241,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 7hgp-ubsz (Military Bases / Bases militaires) on "
       "gnb.socrata.com. SODA records API (/resource/7hgp-ubsz.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_E3247D18D2", .name = "gnb.socrata.com - 1:10,000 Grid / Grille 1:10,000",
@@ -5330,7 +5252,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/5zbz-b44q.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5338,7 +5260,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 5zbz-b44q (1:10,000 Grid / Grille 1:10,000) on "
       "gnb.socrata.com. SODA records API (/resource/5zbz-b44q.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_ECBC19A358", .name = "gnb.socrata.com - Licensed Early Learning and Childcare "
@@ -5348,9 +5270,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://gnb.socrata.com/resource/q6ky-jc7a.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://gnb.socrata.com/resource/q6ky-jc7a.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "license_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5358,8 +5280,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset q6ky-jc7a (Licensed Early Learning and Childcare "
       "Facilities) on gnb.socrata.com. SODA records API "
-      "(/resource/q6ky-jc7a.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/q6ky-jc7a.json), $offset paging, keyed on license_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0E9AA778DE", .name = "gnb.socrata.com - Flood Risk Areas and Historical Floods / Zones "
       "inondables",
@@ -5411,7 +5332,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/k3v8-y3a5.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5420,7 +5341,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset k3v8-y3a5 (Dead Game (non-hunt mortality) "
       "data/Données de Gibier mort (mortalité non liée à la chasse)) on "
       "gnb.socrata.com. SODA records API (/resource/k3v8-y3a5.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-16, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_DF124D91AD", .name = "gnb.socrata.com - Mineral Occurrence / Base de données des "
@@ -5432,7 +5353,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/y6kx-pxd5.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5440,8 +5361,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset y6kx-pxd5 (Mineral Occurrence / Base de données "
       "des venues minérales) on gnb.socrata.com. SODA records API "
-      "(/resource/y6kx-pxd5.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/y6kx-pxd5.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0F4D47D720", .name = "gnb.socrata.com - 1:20,000 Grid / Grille 1:20,000",
     .name_ja = "gnb.socrata.com - 1:20,000 Grid / Grille 1:20,000",
@@ -5451,7 +5371,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/js6t-a99d.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5459,7 +5379,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset js6t-a99d (1:20,000 Grid / Grille 1:20,000) on "
       "gnb.socrata.com. SODA records API (/resource/js6t-a99d.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2F17CB4FCE", .name = "gnb.socrata.com - New Brunswick Consumer Price Index / Indice "
@@ -5576,7 +5496,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/3amk-9pnk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5584,8 +5504,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 3amk-9pnk (Lidar Index / Inventaire de donées "
       "Lidar) on gnb.socrata.com. SODA records API "
-      "(/resource/3amk-9pnk.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/3amk-9pnk.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_90DD14127A", .name = "gnb.socrata.com - 2023 - Payments to Members of the Legislative "
       "Assembly / Paiements aux députés de l'Assemblée législative",
@@ -5658,7 +5577,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/bfyp-ewsz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5666,7 +5585,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset bfyp-ewsz (Forest Soils / Sols forestiers) on "
       "gnb.socrata.com. SODA records API (/resource/bfyp-ewsz.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_FE87C01B1A", .name = "gnb.socrata.com - 2022 - Supplier and Grant Payments by "
@@ -5699,7 +5618,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/p6is-wfuj.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5707,7 +5626,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset p6is-wfuj (Non-forest / Non forestière) on "
       "gnb.socrata.com. SODA records API (/resource/p6is-wfuj.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_7073B2707D", .name = "gnb.socrata.com - Peatland / Tourbiere polygons",
@@ -5760,7 +5679,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/5nbi-4ve3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5768,8 +5687,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 5nbi-4ve3 (Wildlife Management Zones / Zones "
       "d’aménagement de la faune) on gnb.socrata.com. SODA records API "
-      "(/resource/5nbi-4ve3.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/5nbi-4ve3.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_8F6F7E3786", .name = "gnb.socrata.com - 2021 - Payments to Members of the Legislative "
       "Assembly / Paiements aux députés de l'Assemblée législative",
@@ -5821,7 +5739,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/ixbz-22zx.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5829,7 +5747,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ixbz-22zx (Provincial Parks / Parcs provinciaux) "
       "on gnb.socrata.com. SODA records API (/resource/ixbz-22zx.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_081DB656E9", .name = "gnb.socrata.com - Municipal Areas (Historical) / Zones "
@@ -5860,7 +5778,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gnb.socrata.com/resource/x8mg-22ju.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5868,7 +5786,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset x8mg-22ju (Health Regions / Régions de la santé) "
       "on gnb.socrata.com. SODA records API (/resource/x8mg-22ju.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_822A1084EE", .name = "gnb.socrata.com - NB Births By County 1980-2018 / Naissances au "
@@ -5898,9 +5816,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://bronx.lehman.cuny.edu/resource/8wbx-tsch.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://bronx.lehman.cuny.edu/resource/8wbx-tsch.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "vehicle_license_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5908,8 +5826,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 8wbx-tsch (For Hire Vehicles (FHV) - Active) on "
       "bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/8wbx-tsch.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/8wbx-tsch.json), $offset paging, keyed on vehicle_license_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_23B390D87A", .name = "bronx.lehman.cuny.edu - Civil Service List (Active)",
     .name_ja = "bronx.lehman.cuny.edu - Civil Service List (Active)",
@@ -5919,7 +5836,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://bronx.lehman.cuny.edu/resource/vx8i-nprf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5927,8 +5844,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset vx8i-nprf (Civil Service List (Active)) on "
       "bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/vx8i-nprf.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/vx8i-nprf.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C3B2051B8E", .name = "bronx.lehman.cuny.edu - DOB Job Application Filings",
     .name_ja = "bronx.lehman.cuny.edu - DOB Job Application Filings",
@@ -5955,9 +5871,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://bronx.lehman.cuny.edu/resource/xjfq-wh2d.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://bronx.lehman.cuny.edu/resource/xjfq-wh2d.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "license_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5965,8 +5881,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xjfq-wh2d (For Hire Vehicles (FHV) - Active "
       "Drivers) on bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/xjfq-wh2d.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/xjfq-wh2d.json), $offset paging, keyed on license_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2BCF0AE535", .name = "bronx.lehman.cuny.edu - TLC New Driver Application Status",
     .name_ja = "bronx.lehman.cuny.edu - TLC New Driver Application Status",
@@ -5974,9 +5889,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://bronx.lehman.cuny.edu/resource/dpec-ucu7.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://bronx.lehman.cuny.edu/resource/dpec-ucu7.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "app_no",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -5984,8 +5899,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset dpec-ucu7 (TLC New Driver Application Status) on "
       "bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/dpec-ucu7.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/dpec-ucu7.json), $offset paging, keyed on app_no (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_B68D550A1E", .name = "bronx.lehman.cuny.edu - 311 Service Requests from 2020 to "
       "Present",
@@ -6108,9 +6022,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://bronx.lehman.cuny.edu/resource/jb3k-j3gp.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://bronx.lehman.cuny.edu/resource/jb3k-j3gp.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "license_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -6118,8 +6032,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset jb3k-j3gp (Medallion Drivers - Active) on "
       "bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/jb3k-j3gp.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/jb3k-j3gp.json), $offset paging, keyed on license_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_5AA7FB0976", .name = "bronx.lehman.cuny.edu - DOHMH New York City Restaurant "
       "Inspection Results",
@@ -6130,7 +6043,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://bronx.lehman.cuny.edu/resource/43nn-pn8j.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -6138,8 +6051,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 43nn-pn8j (DOHMH New York City Restaurant "
       "Inspection Results) on bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/43nn-pn8j.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/43nn-pn8j.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2E893B7772", .name = "bronx.lehman.cuny.edu - OATH Hearings Division Case Status",
     .name_ja = "bronx.lehman.cuny.edu - OATH Hearings Division Case Status",
@@ -6167,9 +6079,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://bronx.lehman.cuny.edu/resource/5tub-eh45.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://bronx.lehman.cuny.edu/resource/5tub-eh45.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "license_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -6177,8 +6089,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 5tub-eh45 (Street Hail Livery (SHL) Drivers - "
       "Active) on bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/5tub-eh45.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/5tub-eh45.json), $offset paging, keyed on license_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_70F2AD6AFE", .name = "bronx.lehman.cuny.edu - Open Parking and Camera Violations",
     .name_ja = "bronx.lehman.cuny.edu - Open Parking and Camera Violations",
@@ -6205,9 +6116,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://bronx.lehman.cuny.edu/resource/rhe8-mgbb.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://bronx.lehman.cuny.edu/resource/rhe8-mgbb.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "license_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -6215,8 +6126,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset rhe8-mgbb (Medallion Vehicles - Authorized) on "
       "bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/rhe8-mgbb.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/rhe8-mgbb.json), $offset paging, keyed on license_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_E4CE81BB9B", .name = "bronx.lehman.cuny.edu - City Record Online",
     .name_ja = "bronx.lehman.cuny.edu - City Record Online",
@@ -6341,7 +6251,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://bronx.lehman.cuny.edu/resource/nzjr-3966.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -6349,8 +6259,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset nzjr-3966 (NYC Civil Service Titles) on "
       "bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/nzjr-3966.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/nzjr-3966.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4AFBBD13ED", .name = "bronx.lehman.cuny.edu - NYPD Complaint Data Historic",
     .name_ja = "bronx.lehman.cuny.edu - NYPD Complaint Data Historic",
@@ -6398,7 +6307,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://bronx.lehman.cuny.edu/resource/eabe-havv.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -6406,8 +6315,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset eabe-havv (DOB Complaints Received) on "
       "bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/eabe-havv.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/eabe-havv.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_61E17F5E3A", .name = "bronx.lehman.cuny.edu - NYPD Arrests Data (Historic)",
     .name_ja = "bronx.lehman.cuny.edu - NYPD Arrests Data (Historic)",
@@ -6532,7 +6440,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://bronx.lehman.cuny.edu/resource/kpav-sd4t.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -6540,8 +6448,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset kpav-sd4t (Jobs NYC Postings) on "
       "bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/kpav-sd4t.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/kpav-sd4t.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_EA33240163", .name = "bronx.lehman.cuny.edu - FHV Base Aggregate Report",
     .name_ja = "bronx.lehman.cuny.edu - FHV Base Aggregate Report",
@@ -6551,7 +6458,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://bronx.lehman.cuny.edu/resource/2v9c-2k7f.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -6559,8 +6466,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2v9c-2k7f (FHV Base Aggregate Report) on "
       "bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/2v9c-2k7f.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/2v9c-2k7f.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_86AD13BF00", .name = "bronx.lehman.cuny.edu - COVID-19 Daily Counts of Cases, "
       "Hospitalizations, and Deaths",
@@ -6571,7 +6477,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://bronx.lehman.cuny.edu/resource/rc75-m7u3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -6579,8 +6485,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset rc75-m7u3 (COVID-19 Daily Counts of Cases, "
       "Hospitalizations, and Deaths) on bronx.lehman.cuny.edu. SODA "
-      "records API (/resource/rc75-m7u3.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/rc75-m7u3.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_B5F29212DD", .name = "bronx.lehman.cuny.edu - TLC Approved LabCorp Patient Services "
@@ -6706,9 +6611,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://bronx.lehman.cuny.edu/resource/eccv-9dzr.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://bronx.lehman.cuny.edu/resource/eccv-9dzr.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "license_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -6716,8 +6621,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset eccv-9dzr (CURRENT BASES) on "
       "bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/eccv-9dzr.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/eccv-9dzr.json), $offset paging, keyed on license_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_ACB2EF6902", .name = "bronx.lehman.cuny.edu - Active Projects Under Construction",
     .name_ja = "bronx.lehman.cuny.edu - Active Projects Under Construction",
@@ -6784,7 +6688,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://bronx.lehman.cuny.edu/resource/64uk-42ks.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -6792,8 +6696,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 64uk-42ks (Primary Land Use Tax Lot Output "
       "(PLUTO)) on bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/64uk-42ks.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/64uk-42ks.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_29D177A9A5", .name = "bronx.lehman.cuny.edu - New York City Population by Borough, "
       "1950 - 2040",
@@ -7015,7 +6918,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://bronx.lehman.cuny.edu/resource/jgtb-hmpg.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7023,8 +6926,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset jgtb-hmpg (Medallion Vehicles - Inactive) on "
       "bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/jgtb-hmpg.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/jgtb-hmpg.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_301C1E4507", .name = "bronx.lehman.cuny.edu - Parks Properties",
     .name_ja = "bronx.lehman.cuny.edu - Parks Properties",
@@ -7034,7 +6936,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://bronx.lehman.cuny.edu/resource/enfh-gkve.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7042,8 +6944,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset enfh-gkve (Parks Properties) on "
       "bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/enfh-gkve.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/enfh-gkve.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-25, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3A6E25C30A", .name = "bronx.lehman.cuny.edu - DHS Daily Report",
     .name_ja = "bronx.lehman.cuny.edu - DHS Daily Report",
@@ -7110,7 +7011,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://bronx.lehman.cuny.edu/resource/uiay-nctu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7118,8 +7019,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset uiay-nctu (Open Streets Locations) on "
       "bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/uiay-nctu.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/uiay-nctu.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F802C4B7E4", .name = "bronx.lehman.cuny.edu - DOB Certificate Of Occupancy",
     .name_ja = "bronx.lehman.cuny.edu - DOB Certificate Of Occupancy",
@@ -7248,7 +7148,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://bronx.lehman.cuny.edu/resource/f7dc-2q9f.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7256,8 +7156,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset f7dc-2q9f (SARS-CoV-2 concentrations measured in "
       "NYC Wastewater) on bronx.lehman.cuny.edu. SODA records API "
-      "(/resource/f7dc-2q9f.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/f7dc-2q9f.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-24, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_03BBFF186C", .name = "bronx.lehman.cuny.edu - Automated Traffic Volume Counts",
     .name_ja = "bronx.lehman.cuny.edu - Automated Traffic Volume Counts",
@@ -7462,7 +7361,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/wmj4-ygbf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7470,8 +7369,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset wmj4-ygbf (City of Cincinnati Employees w/ "
       "Salaries) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/wmj4-ygbf.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/wmj4-ygbf.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0230187A71", .name = "data.cincinnati-oh.gov - Cincinnati Building Permits",
     .name_ja = "data.cincinnati-oh.gov - Cincinnati Building Permits",
@@ -7481,7 +7379,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/uhjb-xac9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7489,8 +7387,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset uhjb-xac9 (Cincinnati Building Permits) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/uhjb-xac9.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/uhjb-xac9.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4C936BAB3C", .name = "data.cincinnati-oh.gov - Cincinnati Fire Incidents (CAD) "
       "(including EMS: ALS/BLS)",
@@ -7501,7 +7398,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/vnsz-a3wp.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7509,8 +7406,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset vnsz-a3wp (Cincinnati Fire Incidents (CAD) "
       "(including EMS: ALS/BLS)) on data.cincinnati-oh.gov. SODA "
-      "records API (/resource/vnsz-a3wp.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/vnsz-a3wp.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-03, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_DE00D6CF74", .name = "data.cincinnati-oh.gov - City of Cincinnati Salary Schedule",
@@ -7521,7 +7417,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/yaws-h72m.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7529,8 +7425,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset yaws-h72m (City of Cincinnati Salary Schedule) "
       "on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/yaws-h72m.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/yaws-h72m.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D7EB7C97D5", .name = "data.cincinnati-oh.gov - Code Enforcement",
     .name_ja = "data.cincinnati-oh.gov - Code Enforcement",
@@ -7540,7 +7435,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/cncm-znd6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7548,8 +7443,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset cncm-znd6 (Code Enforcement) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/cncm-znd6.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/cncm-znd6.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C551196FC6", .name = "data.cincinnati-oh.gov - Private Lot Abatement Program",
     .name_ja = "data.cincinnati-oh.gov - Private Lot Abatement Program",
@@ -7559,7 +7453,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/pk9w-99n6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7567,8 +7461,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset pk9w-99n6 (Private Lot Abatement Program) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/pk9w-99n6.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/pk9w-99n6.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6A85FA835A", .name = "data.cincinnati-oh.gov - Cincinnati 311 (Non-Emergency) Service "
       "Requests",
@@ -7579,7 +7472,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/gcej-gmiw.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7587,8 +7480,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset gcej-gmiw (Cincinnati 311 (Non-Emergency) "
       "Service Requests) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/gcej-gmiw.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/gcej-gmiw.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C0DB6EC5CA", .name = "data.cincinnati-oh.gov - Cincinnati Food Safety Program",
     .name_ja = "data.cincinnati-oh.gov - Cincinnati Food Safety Program",
@@ -7598,7 +7490,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/rg6p-b3h3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7606,8 +7498,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset rg6p-b3h3 (Cincinnati Food Safety Program) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/rg6p-b3h3.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/rg6p-b3h3.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F88E6D2C4C", .name = "data.cincinnati-oh.gov - Fleet Preventative Maintenance & Repair "
       "Work Orders",
@@ -7618,7 +7509,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/2a8x-bxjm.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7626,8 +7517,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2a8x-bxjm (Fleet Preventative Maintenance & "
       "Repair Work Orders) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/2a8x-bxjm.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/2a8x-bxjm.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_919DDF376F", .name = "data.cincinnati-oh.gov - Vacant & Foreclosed Property "
       "Registration",
@@ -7636,9 +7526,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.cincinnati-oh.gov/resource/w3jp-dfxy.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.cincinnati-oh.gov/resource/w3jp-dfxy.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "number_key",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7646,8 +7536,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset w3jp-dfxy (Vacant & Foreclosed Property "
       "Registration) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/w3jp-dfxy.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/w3jp-dfxy.json), $offset paging, keyed on number_key (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_E1CC48C110", .name = "data.cincinnati-oh.gov - Cincinnati Building Permits (Combo) w/ "
       "Plan Review Comments",
@@ -7658,7 +7547,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/thvx-5mem.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7666,8 +7555,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset thvx-5mem (Cincinnati Building Permits (Combo) "
       "w/ Plan Review Comments) on data.cincinnati-oh.gov. SODA records "
-      "API (/resource/thvx-5mem.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/thvx-5mem.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_DC69629D4E", .name = "data.cincinnati-oh.gov - City of Cincinnati Vendor Payments",
     .name_ja = "data.cincinnati-oh.gov - City of Cincinnati Vendor Payments",
@@ -7677,7 +7565,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/qrj9-83t8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7685,8 +7573,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qrj9-83t8 (City of Cincinnati Vendor Payments) "
       "on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/qrj9-83t8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qrj9-83t8.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_5D2D2ADF40", .name = "data.cincinnati-oh.gov - Fire Hydrants (Greater Cincinnati Water "
       "Works)",
@@ -7697,7 +7584,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/qhw6-ujsg.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7705,8 +7592,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qhw6-ujsg (Fire Hydrants (Greater Cincinnati "
       "Water Works)) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/qhw6-ujsg.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qhw6-ujsg.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_80B0E1733B", .name = "data.cincinnati-oh.gov - Cincinnati Building Permits Contacts",
     .name_ja = "data.cincinnati-oh.gov - Cincinnati Building Permits Contacts",
@@ -7716,7 +7602,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/vmk6-gy84.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7724,8 +7610,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset vmk6-gy84 (Cincinnati Building Permits Contacts) "
       "on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/vmk6-gy84.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/vmk6-gy84.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_126C1067B2", .name = "data.cincinnati-oh.gov - Mortality Dataset",
     .name_ja = "data.cincinnati-oh.gov - Mortality Dataset",
@@ -7755,7 +7640,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/umfh-cri7.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7763,8 +7648,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset umfh-cri7 (Customer Service Requests (CSR) "
       "Survey Feedback Responses) on data.cincinnati-oh.gov. SODA "
-      "records API (/resource/umfh-cri7.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/umfh-cri7.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_252CF37933", .name = "data.cincinnati-oh.gov - Commercial Economic Incentives- City of "
@@ -7776,7 +7660,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/m76i-p5p9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7784,8 +7668,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset m76i-p5p9 (Commercial Economic Incentives- City "
       "of Cincinnati) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/m76i-p5p9.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/m76i-p5p9.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_8D9AD51D43", .name = "data.cincinnati-oh.gov - Business Licenses",
     .name_ja = "data.cincinnati-oh.gov - Business Licenses",
@@ -7795,7 +7678,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/7dk3-gngs.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7803,8 +7686,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 7dk3-gngs (Business Licenses) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/7dk3-gngs.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/7dk3-gngs.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_471D49D073", .name = "data.cincinnati-oh.gov - Cincinnati Building Permits Timeline",
     .name_ja = "data.cincinnati-oh.gov - Cincinnati Building Permits Timeline",
@@ -7814,7 +7696,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/94uh-66xv.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7822,8 +7704,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 94uh-66xv (Cincinnati Building Permits Timeline) "
       "on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/94uh-66xv.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/94uh-66xv.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2F54CD2FF5", .name = "data.cincinnati-oh.gov - City of Cincinnati- Residential Tax "
       "Abatements",
@@ -7832,9 +7713,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.cincinnati-oh.gov/resource/6ck4-ukva.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.cincinnati-oh.gov/resource/6ck4-ukva.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "cra_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7842,8 +7723,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 6ck4-ukva (City of Cincinnati- Residential Tax "
       "Abatements) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/6ck4-ukva.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/6ck4-ukva.json), $offset paging, keyed on cra_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_BCD0661A6D", .name = "data.cincinnati-oh.gov - Economic Inclusion Certified Vendors - "
       "MBE/WBE Program",
@@ -7854,7 +7734,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/2iq3-bugw.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7862,8 +7742,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2iq3-bugw (Economic Inclusion Certified Vendors "
       "- MBE/WBE Program) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/2iq3-bugw.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/2iq3-bugw.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_64F6BF974F", .name = "data.cincinnati-oh.gov - Premature Death Disparities by "
       "Neighborhood",
@@ -7913,7 +7792,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/a56y-rtyz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7921,8 +7800,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset a56y-rtyz (Cincinnati Open Data Website "
       "Analytics) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/a56y-rtyz.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/a56y-rtyz.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_AF67FDF5A8", .name = "data.cincinnati-oh.gov - Streetcar Ridership",
     .name_ja = "data.cincinnati-oh.gov - Streetcar Ridership",
@@ -7932,7 +7810,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/wkbu-npen.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7940,8 +7818,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset wkbu-npen (Streetcar Ridership) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/wkbu-npen.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/wkbu-npen.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_7B9BD9E7A0", .name = "data.cincinnati-oh.gov - Citizen Complaint Authority (CCA) "
       "Closed Complaints",
@@ -7952,7 +7829,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/ii65-eyg6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7960,8 +7837,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ii65-eyg6 (Citizen Complaint Authority (CCA) "
       "Closed Complaints) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/ii65-eyg6.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ii65-eyg6.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D9B73C4190", .name = "data.cincinnati-oh.gov - City of Cincinnati - Residential Tax "
       "Abatements (Current)",
@@ -7972,7 +7848,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/tkp7-yf64.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -7980,8 +7856,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset tkp7-yf64 (City of Cincinnati - Residential Tax "
       "Abatements (Current)) on data.cincinnati-oh.gov. SODA records "
-      "API (/resource/tkp7-yf64.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/tkp7-yf64.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3309B3A69A", .name = "data.cincinnati-oh.gov - City of Cincinnati Expenses by Object "
       "Code",
@@ -7992,7 +7867,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/55e3-bbia.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8000,8 +7875,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 55e3-bbia (City of Cincinnati Expenses by Object "
       "Code) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/55e3-bbia.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/55e3-bbia.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_336CC1A920", .name = "data.cincinnati-oh.gov - City of Cincinnati COVID-19 Response "
       "Report",
@@ -8032,7 +7906,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/5f3f-hgt9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8040,8 +7914,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 5f3f-hgt9 (Emergency Communications Center (ECC) "
       "Calls) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/5f3f-hgt9.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/5f3f-hgt9.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_519278E999", .name = "data.cincinnati-oh.gov - Cincinnati Health Department Health "
       "Care Centers",
@@ -8050,9 +7923,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.cincinnati-oh.gov/resource/v8yh-wpss.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.cincinnati-oh.gov/resource/v8yh-wpss.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "health_center_code",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8060,8 +7933,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset v8yh-wpss (Cincinnati Health Department Health "
       "Care Centers) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/v8yh-wpss.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/v8yh-wpss.json), $offset paging, keyed on health_center_code (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A89DE748B0", .name = "data.cincinnati-oh.gov - Licenses (and Use Permits)",
     .name_ja = "data.cincinnati-oh.gov - Licenses (and Use Permits)",
@@ -8069,9 +7941,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.cincinnati-oh.gov/resource/ehdi-ajku.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.cincinnati-oh.gov/resource/ehdi-ajku.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "number_key",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8079,8 +7951,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ehdi-ajku (Licenses (and Use Permits)) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/ehdi-ajku.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ehdi-ajku.json), $offset paging, keyed on number_key (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_259028DD92", .name = "data.cincinnati-oh.gov - Inspections & Certificates",
     .name_ja = "data.cincinnati-oh.gov - Inspections & Certificates",
@@ -8090,7 +7961,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/ivda-umw7.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8098,8 +7969,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ivda-umw7 (Inspections & Certificates) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/ivda-umw7.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ivda-umw7.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_CEABF7EA10", .name = "data.cincinnati-oh.gov - GCWW Private-Side One-off Lead Service "
       "Line Replacement",
@@ -8110,7 +7980,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/b4xq-u3su.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8118,8 +7988,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset b4xq-u3su (GCWW Private-Side One-off Lead "
       "Service Line Replacement) on data.cincinnati-oh.gov. SODA "
-      "records API (/resource/b4xq-u3su.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/b4xq-u3su.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_3549956E16", .name = "data.cincinnati-oh.gov - Cincinnati Elections Commission (CEC) "
@@ -8148,9 +8017,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.cincinnati-oh.gov/resource/m8ba-xmjz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.cincinnati-oh.gov/resource/m8ba-xmjz.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "eq_equip_no",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8158,8 +8027,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset m8ba-xmjz (Fleet Inventory) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/m8ba-xmjz.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/m8ba-xmjz.json), $offset paging, keyed on eq_equip_no (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_004067841D", .name = "data.cincinnati-oh.gov - Small Cell Permits: Right of Way",
     .name_ja = "data.cincinnati-oh.gov - Small Cell Permits: Right of Way",
@@ -8186,9 +8054,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.cincinnati-oh.gov/resource/gubx-p4qi.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.cincinnati-oh.gov/resource/gubx-p4qi.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "parcelid",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8196,8 +8064,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset gubx-p4qi (DCED Properties and RFPs) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/gubx-p4qi.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/gubx-p4qi.json), $offset paging, keyed on parcelid (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0D9CABE9E4", .name = "data.cincinnati-oh.gov - City of Cincinnati Revenue",
     .name_ja = "data.cincinnati-oh.gov - City of Cincinnati Revenue",
@@ -8207,7 +8074,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/a9hy-bv25.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8215,8 +8082,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset a9hy-bv25 (City of Cincinnati Revenue) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/a9hy-bv25.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/a9hy-bv25.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D702774E49", .name = "data.cincinnati-oh.gov - Street Centerlines (w/ PCI rating) 2015",
     .name_ja = "data.cincinnati-oh.gov - Street Centerlines (w/ PCI rating) 2015",
@@ -8246,7 +8112,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/txnn-6e6x.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8254,8 +8120,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset txnn-6e6x (City of Cincinnati Department "
       "Information) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/txnn-6e6x.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/txnn-6e6x.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_16D1A5A60F", .name = "data.cincinnati-oh.gov - Fleet Fuel Usage & Cost",
     .name_ja = "data.cincinnati-oh.gov - Fleet Fuel Usage & Cost",
@@ -8265,7 +8130,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/nsts-ehiz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8273,8 +8138,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset nsts-ehiz (Fleet Fuel Usage & Cost) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/nsts-ehiz.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/nsts-ehiz.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3F4B45C48C", .name = "data.cincinnati-oh.gov - Tax Increment Financing Districts",
     .name_ja = "data.cincinnati-oh.gov - Tax Increment Financing Districts",
@@ -8282,9 +8146,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.cincinnati-oh.gov/resource/jy3n-t8je.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.cincinnati-oh.gov/resource/jy3n-t8je.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "record_no",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8292,8 +8156,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset jy3n-t8je (Tax Increment Financing Districts) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/jy3n-t8je.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/jy3n-t8je.json), $offset paging, keyed on record_no (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D8004CDF4C", .name = "data.cincinnati-oh.gov - Cincinnati Recreation Commission "
       "Facility Listing",
@@ -8365,7 +8228,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/xvtz-r8an.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8373,8 +8236,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xvtz-r8an (Fleet Monthly Costs) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/xvtz-r8an.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/xvtz-r8an.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_877E4DD207", .name = "data.cincinnati-oh.gov - Permitted Industrial Users",
     .name_ja = "data.cincinnati-oh.gov - Permitted Industrial Users",
@@ -8384,7 +8246,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/vk4w-fyeh.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8392,8 +8254,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset vk4w-fyeh (Permitted Industrial Users) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/vk4w-fyeh.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/vk4w-fyeh.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_27B9C41D28", .name = "data.cincinnati-oh.gov - Fleet Procurement",
     .name_ja = "data.cincinnati-oh.gov - Fleet Procurement",
@@ -8401,9 +8262,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.cincinnati-oh.gov/resource/ucjy-ykv4.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.cincinnati-oh.gov/resource/ucjy-ykv4.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "request_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8411,8 +8272,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ucjy-ykv4 (Fleet Procurement) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/ucjy-ykv4.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ucjy-ykv4.json), $offset paging, keyed on request_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_FFF786D5E5", .name = "data.cincinnati-oh.gov - Streetcar Blockages and Delays",
     .name_ja = "data.cincinnati-oh.gov - Streetcar Blockages and Delays",
@@ -8422,7 +8282,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/2yd8-z8bq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8430,8 +8290,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2yd8-z8bq (Streetcar Blockages and Delays) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/2yd8-z8bq.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/2yd8-z8bq.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C2BBF11CC5", .name = "data.cincinnati-oh.gov - Community Perceptions Survey 2021",
     .name_ja = "data.cincinnati-oh.gov - Community Perceptions Survey 2021",
@@ -8460,7 +8319,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/srqs-cvdp.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8468,8 +8327,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset srqs-cvdp (Plan Cincinnati) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/srqs-cvdp.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/srqs-cvdp.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_98A1D83EC3", .name = "data.cincinnati-oh.gov - Vision Zero Projects",
     .name_ja = "data.cincinnati-oh.gov - Vision Zero Projects",
@@ -8479,7 +8337,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/qwp2-sism.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8487,8 +8345,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qwp2-sism (Vision Zero Projects) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/qwp2-sism.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qwp2-sism.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6E69C8E892", .name = "data.cincinnati-oh.gov - Smart 911 Enrollments",
     .name_ja = "data.cincinnati-oh.gov - Smart 911 Enrollments",
@@ -8498,7 +8355,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/rtu7-isj6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8506,8 +8363,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset rtu7-isj6 (Smart 911 Enrollments) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/rtu7-isj6.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/rtu7-isj6.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_250F77D93B", .name = "data.cincinnati-oh.gov - City of Cincinnati Budget",
     .name_ja = "data.cincinnati-oh.gov - City of Cincinnati Budget",
@@ -8517,7 +8373,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/hv35-hdk2.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8525,8 +8381,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset hv35-hdk2 (City of Cincinnati Budget) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/hv35-hdk2.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/hv35-hdk2.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D87D0F5906", .name = "data.cincinnati-oh.gov - 2020 NFIRS Cincinnati Fire Department "
       "Incident Data",
@@ -8557,7 +8412,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/wqxb-65fi.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8565,8 +8420,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset wqxb-65fi (Greenspace Maintenance Plan "
       "(2018-present)) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/wqxb-65fi.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/wqxb-65fi.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_8173092931", .name = "data.cincinnati-oh.gov - Waster Haulers",
     .name_ja = "data.cincinnati-oh.gov - Waster Haulers",
@@ -8576,7 +8430,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/igbj-eb77.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8584,8 +8438,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset igbj-eb77 (Waster Haulers) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/igbj-eb77.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/igbj-eb77.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4F84B0F89F", .name = "data.cincinnati-oh.gov - Historic Emergency Communications "
       "Center (ECC) Calls 2013-2017",
@@ -8616,7 +8469,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/isji-aqp7.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8624,8 +8477,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset isji-aqp7 (Current Greenspace Plan Cleanings) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/isji-aqp7.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/isji-aqp7.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0381B58EE9", .name = "data.cincinnati-oh.gov - Poles (City of Cincinnati owned)",
     .name_ja = "data.cincinnati-oh.gov - Poles (City of Cincinnati owned)",
@@ -8635,7 +8487,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/gtpz-5rqd.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8643,8 +8495,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset gtpz-5rqd (Poles (City of Cincinnati owned)) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/gtpz-5rqd.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/gtpz-5rqd.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6B3084FD17", .name = "data.cincinnati-oh.gov - 2021 NFIRS Cincinnati Fire Department "
       "Incident Data",
@@ -8674,7 +8525,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/rcr9-82q7.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8682,8 +8533,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset rcr9-82q7 (CincyInsights Website Analytics) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/rcr9-82q7.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/rcr9-82q7.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_98656FE5D8", .name = "data.cincinnati-oh.gov - Street Center lines with 2016 Street "
       "Rehab Contracts",
@@ -8812,7 +8662,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/h68y-9f7w.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8820,8 +8670,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset h68y-9f7w (Community Council Information) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/h68y-9f7w.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/h68y-9f7w.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F7A5ED2CDC", .name = "data.cincinnati-oh.gov - Housing Unit Activity",
     .name_ja = "data.cincinnati-oh.gov - Housing Unit Activity",
@@ -8829,9 +8678,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.cincinnati-oh.gov/resource/xedz-tk7q.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.cincinnati-oh.gov/resource/xedz-tk7q.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "number_key",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8839,8 +8688,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xedz-tk7q (Housing Unit Activity) on "
       "data.cincinnati-oh.gov. SODA records API "
-      "(/resource/xedz-tk7q.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/xedz-tk7q.json), $offset paging, keyed on number_key (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6556AB66FD", .name = "data.cincinnati-oh.gov - Cincinnati Police Department Reported "
       "Crime Dataset",
@@ -8851,7 +8699,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/t9kw-3jfx.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8859,8 +8707,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset t9kw-3jfx (Cincinnati Police Department Reported "
       "Crime Dataset) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/t9kw-3jfx.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/t9kw-3jfx.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_8C7BE7AC0C", .name = "data.cincinnati-oh.gov - ECC_Protocol_Study",
     .name_ja = "data.cincinnati-oh.gov - ECC_Protocol_Study",
@@ -8908,7 +8755,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/y8vb-stgi.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8916,8 +8763,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset y8vb-stgi (Cincinnati Police Calls for Service) "
       "on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/y8vb-stgi.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/y8vb-stgi.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-19, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_B01AB24494", .name = "data.cincinnati-oh.gov - Cincinnati Police Department Reported "
       "Shootings Dataset",
@@ -8928,7 +8774,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/dazd-t2f3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8936,8 +8782,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset dazd-t2f3 (Cincinnati Police Department Reported "
       "Shootings Dataset) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/dazd-t2f3.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/dazd-t2f3.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-19, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_E5B987D2C1", .name = "data.cincinnati-oh.gov - Cincinnati Police Department Reported "
       "Traffic Crashes",
@@ -8948,7 +8793,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/7iz8-ecuw.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8956,8 +8801,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 7iz8-ecuw (Cincinnati Police Department Reported "
       "Traffic Crashes) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/7iz8-ecuw.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/7iz8-ecuw.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-19, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_8AB46510E9", .name = "data.cincinnati-oh.gov - Cincinnati Police Department Contact "
       "Cards",
@@ -8968,7 +8812,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cincinnati-oh.gov/resource/unm9-wj3w.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8976,8 +8820,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset unm9-wj3w (Cincinnati Police Department Contact "
       "Cards) on data.cincinnati-oh.gov. SODA records API "
-      "(/resource/unm9-wj3w.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/unm9-wj3w.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-19, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_913318A6DF", .name = "data.cincinnati-oh.gov - Cincinnati Police Department Assaults "
       "or Threats on Police Officers",
@@ -8986,9 +8829,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.cincinnati-oh.gov/resource/564b-6sf8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.cincinnati-oh.gov/resource/564b-6sf8.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "reportnumber",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -8996,8 +8839,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 564b-6sf8 (Cincinnati Police Department Assaults "
       "or Threats on Police Officers) on data.cincinnati-oh.gov. SODA "
-      "records API (/resource/564b-6sf8.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/564b-6sf8.json), $offset paging, keyed on reportnumber (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-19, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_7724BF70ED", .name = "www.datahub.va.gov - National Cemetery Administration - "
@@ -10823,7 +10665,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://opendata.howardcountymd.gov/resource/b794-huf2.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -10831,8 +10673,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset b794-huf2 (Stormwater Management Inspections: "
       "January 2015 - Present) on opendata.howardcountymd.gov. SODA "
-      "records API (/resource/b794-huf2.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/b794-huf2.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-03, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_E5829C383A", .name = "opendata.howardcountymd.gov - Fire And Rescue Formal Classroom "
@@ -11810,7 +11651,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://opendata.howardcountymd.gov/resource/kkwn-mj6i.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -11818,8 +11659,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset kkwn-mj6i (Park and Ride Counts) on "
       "opendata.howardcountymd.gov. SODA records API "
-      "(/resource/kkwn-mj6i.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/kkwn-mj6i.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-16, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_38D24BAD36", .name = "opendata.howardcountymd.gov - RTA Public Transit Service "
       "Ridership",
@@ -11830,7 +11670,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://opendata.howardcountymd.gov/resource/6gdh-uwum.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -11838,8 +11678,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 6gdh-uwum (RTA Public Transit Service Ridership) "
       "on opendata.howardcountymd.gov. SODA records API "
-      "(/resource/6gdh-uwum.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/6gdh-uwum.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-16, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_55594DEC25", .name = "opendata.howardcountymd.gov - Recreation & Parks Program Totals: "
       "Winter 2019",
@@ -12252,7 +12091,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://educationtocareer.data.mass.gov/resource/5722-nbhm.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -12260,8 +12099,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 5722-nbhm (Commonwealth Cares for Children (C3) "
       "Funds by Program) on educationtocareer.data.mass.gov. SODA "
-      "records API (/resource/5722-nbhm.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/5722-nbhm.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_8225EA4029", .name = "educationtocareer.data.mass.gov - Enrollment: Grade, "
@@ -12334,7 +12172,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://educationtocareer.data.mass.gov/resource/787a-3wen.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -12342,8 +12180,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 787a-3wen (Advanced Placement (AP) Performance) "
       "on educationtocareer.data.mass.gov. SODA records API "
-      "(/resource/787a-3wen.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/787a-3wen.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_72E8375CA7", .name = "educationtocareer.data.mass.gov - Public Postsecondary Tuition "
       "and Fees",
@@ -12393,7 +12230,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://educationtocareer.data.mass.gov/resource/dn4d-tjbb.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -12401,8 +12238,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset dn4d-tjbb (Licensed and Funded Early Education "
       "and Care Programs) on educationtocareer.data.mass.gov. SODA "
-      "records API (/resource/dn4d-tjbb.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/dn4d-tjbb.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_53B68A1B0C", .name = "educationtocareer.data.mass.gov - MassCore Completion",
@@ -12491,9 +12327,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://educationtocareer.data.mass.gov/resource/iyks-y3g6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://educationtocareer.data.mass.gov/resource/iyks-y3g6.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "provider_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -12502,7 +12338,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset iyks-y3g6 (Current Licensed and Funded Early "
       "Education and Care Programs) on educationtocareer.data.mass.gov. "
       "SODA records API (/resource/iyks-y3g6.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on provider_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_80827F4B0E", .name = "educationtocareer.data.mass.gov - Advanced Placement (AP) "
@@ -12514,7 +12350,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://educationtocareer.data.mass.gov/resource/37cp-pad8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -12522,8 +12358,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 37cp-pad8 (Advanced Placement (AP) "
       "Participation) on educationtocareer.data.mass.gov. SODA records "
-      "API (/resource/37cp-pad8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/37cp-pad8.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3C30DA0FBC", .name = "educationtocareer.data.mass.gov - Public Postsecondary Fall "
       "Enrollment: Summary",
@@ -12819,7 +12654,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://educationtocareer.data.mass.gov/resource/wihy-jkek.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -12827,8 +12662,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset wihy-jkek (SAT Performance) on "
       "educationtocareer.data.mass.gov. SODA records API "
-      "(/resource/wihy-jkek.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/wihy-jkek.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_7288F6523F", .name = "educationtocareer.data.mass.gov - Early College Credits",
     .name_ja = "educationtocareer.data.mass.gov - Early College Credits",
@@ -13260,7 +13094,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://educationtocareer.data.mass.gov/resource/4684-cw3t.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -13268,8 +13102,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 4684-cw3t (Elementary and Secondary Teacher "
       "Data) on educationtocareer.data.mass.gov. SODA records API "
-      "(/resource/4684-cw3t.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/4684-cw3t.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-20, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D0F26866E5", .name = "educationtocareer.data.mass.gov - Legacy MCAS Achievement "
       "Results",
@@ -13321,7 +13154,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://educationtocareer.data.mass.gov/resource/fuam-di5w.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -13329,8 +13162,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset fuam-di5w (Early Childhood Educator Workforce) "
       "on educationtocareer.data.mass.gov. SODA records API "
-      "(/resource/fuam-di5w.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/fuam-di5w.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_9D5C71E7BD", .name = "educationtocareer.data.mass.gov - Class Size by Gender, "
       "Race/Ethnicity, and Selected Populations",
@@ -13462,7 +13294,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://educationtocareer.data.mass.gov/resource/dz9s-eep7.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -13471,8 +13303,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset dz9s-eep7 (Licensed and Funded Early Education "
       "and Care Program Openings and Closings) on "
       "educationtocareer.data.mass.gov. SODA records API "
-      "(/resource/dz9s-eep7.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/dz9s-eep7.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A6B202B3E9", .name = "educationtocareer.data.mass.gov - Public Postsecondary "
       "First-Year Retention and Persistence: Summary",
@@ -13525,7 +13356,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://educationtocareer.data.mass.gov/resource/yvqy-nszj.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -13534,8 +13365,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset yvqy-nszj (Children Enrolled in Formal Early "
       "Education and Care Statewide) on "
       "educationtocareer.data.mass.gov. SODA records API "
-      "(/resource/yvqy-nszj.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/yvqy-nszj.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6217ACA118", .name = "educationtocareer.data.mass.gov - MCAS Alternate Assessment "
       "(MCAS-Alt) Achievement Results",
@@ -13683,7 +13513,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://educationtocareer.data.mass.gov/resource/49fr-nu44.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -13691,8 +13521,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 49fr-nu44 (Early Childhood Educator Wages) on "
       "educationtocareer.data.mass.gov. SODA records API "
-      "(/resource/49fr-nu44.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/49fr-nu44.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_CF292EBF03", .name = "educationtocareer.data.mass.gov - Licensed Residential and "
       "Placement (R&P) Programs",
@@ -13703,7 +13532,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://educationtocareer.data.mass.gov/resource/wfrf-ryb9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -13711,8 +13540,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset wfrf-ryb9 (Licensed Residential and Placement "
       "(R&P) Programs) on educationtocareer.data.mass.gov. SODA records "
-      "API (/resource/wfrf-ryb9.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/wfrf-ryb9.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0BF7105602", .name = "educationtocareer.data.mass.gov - Public Postsecondary "
       "First-Year Retention and Persistence by Gender",
@@ -14198,9 +14026,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datadiscovery.nlm.nih.gov/resource/khy6-95gu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://datadiscovery.nlm.nih.gov/resource/khy6-95gu.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "resource_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -14208,8 +14036,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset khy6-95gu (Learning Resources Database) on "
       "datadiscovery.nlm.nih.gov. SODA records API "
-      "(/resource/khy6-95gu.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/khy6-95gu.json), $offset paging, keyed on resource_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F23B25329B", .name = "datadiscovery.nlm.nih.gov - MeSH 2024 Update - Split Report",
     .name_ja = "datadiscovery.nlm.nih.gov - MeSH 2024 Update - Split Report",
@@ -15950,7 +15777,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.marincounty.gov/resource/w7uw-fvda.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -15958,8 +15785,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset w7uw-fvda (Job Classifications and Pay Rates) on "
       "data.marincounty.gov. SODA records API "
-      "(/resource/w7uw-fvda.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/w7uw-fvda.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_E0B27B0592", .name = "data.marincounty.gov - Building Permit",
     .name_ja = "data.marincounty.gov - Building Permit",
@@ -16007,7 +15833,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.marincounty.gov/resource/ti2m-gwng.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -16015,8 +15841,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ti2m-gwng (Code Enforcement) on "
       "data.marincounty.gov. SODA records API "
-      "(/resource/ti2m-gwng.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ti2m-gwng.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_121D54EA77", .name = "data.marincounty.gov - Delegated Contracts",
     .name_ja = "data.marincounty.gov - Delegated Contracts",
@@ -16337,7 +16162,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.marincounty.gov/resource/ihh2-e4ix.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -16345,8 +16170,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ihh2-e4ix (Catalog of Enterprise Software SB272) "
       "on data.marincounty.gov. SODA records API "
-      "(/resource/ihh2-e4ix.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ihh2-e4ix.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-09, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_FD4F791DD4", .name = "data.marincounty.gov - COVID-19 Case Demographics (Gender) "
       "(archived)",
@@ -16395,7 +16219,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.marincounty.gov/resource/w7aq-ay3z.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -16403,8 +16227,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset w7aq-ay3z (Employee Jobs and Attributes) on "
       "data.marincounty.gov. SODA records API "
-      "(/resource/w7aq-ay3z.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/w7aq-ay3z.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_36EDA664B4", .name = "data.marincounty.gov - House Price",
     .name_ja = "data.marincounty.gov - House Price",
@@ -16452,7 +16275,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.marincounty.gov/resource/k3nv-s959.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -16460,8 +16283,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset k3nv-s959 (Handwash Educational Visits) on "
       "data.marincounty.gov. SODA records API "
-      "(/resource/k3nv-s959.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/k3nv-s959.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-15, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_E6605ECEBB", .name = "data.marincounty.gov - Commute Times",
     .name_ja = "data.marincounty.gov - Commute Times",
@@ -17621,7 +17443,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://controllerdata.lacity.org/resource/ngbk-qz9g.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -17629,8 +17451,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ngbk-qz9g (Neighborhood Council Financial Status "
       "Report) on controllerdata.lacity.org. SODA records API "
-      "(/resource/ngbk-qz9g.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ngbk-qz9g.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-10, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2715BBC38E", .name = "controllerdata.lacity.org - Assessed and Estimated Actual Value "
       "or Property",
@@ -18332,9 +18153,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://internal-data.ct.gov/resource/bqby-dyzr.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://internal-data.ct.gov/resource/bqby-dyzr.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "application_license_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -18342,8 +18163,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset bqby-dyzr (Cannabis Applications) on "
       "internal-data.ct.gov. SODA records API "
-      "(/resource/bqby-dyzr.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/bqby-dyzr.json), $offset paging, keyed on application_license_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D3211FCEF4", .name = "internal-data.ct.gov - Compiled CT Legislative Histories",
     .name_ja = "internal-data.ct.gov - Compiled CT Legislative Histories",
@@ -18390,9 +18210,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://internal-data.ct.gov/resource/42yd-3x3d.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://internal-data.ct.gov/resource/42yd-3x3d.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "license",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -18400,8 +18220,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 42yd-3x3d (Licensed Cannabis and Medical "
       "Marijuana Retail Locations) on internal-data.ct.gov. SODA "
-      "records API (/resource/42yd-3x3d.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/42yd-3x3d.json), $offset paging, keyed on license (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_2976669A43", .name = "internal-data.ct.gov - Current and Historical Connecticut State "
@@ -19040,7 +18859,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal-data.ct.gov/resource/id9g-p3mf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -19048,8 +18867,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset id9g-p3mf (Number of Businesses Holding a Small "
       "Business Certificate by Year) on internal-data.ct.gov. SODA "
-      "records API (/resource/id9g-p3mf.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/id9g-p3mf.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_C5ADAA5A66", .name = "internal-data.ct.gov - Index to CT Department of Heath "
@@ -19101,7 +18919,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal-data.ct.gov/resource/tjfe-s2x9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -19109,8 +18927,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset tjfe-s2x9 (Cannabis Credential Count) on "
       "internal-data.ct.gov. SODA records API "
-      "(/resource/tjfe-s2x9.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/tjfe-s2x9.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_BE632CA69E", .name = "internal-data.ct.gov - WPA Press Releases",
     .name_ja = "internal-data.ct.gov - WPA Press Releases",
@@ -19178,7 +18995,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal-data.ct.gov/resource/j42d-wp8p.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -19186,8 +19003,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset j42d-wp8p (Adult Use Cannabis Approved Unions) "
       "on internal-data.ct.gov. SODA records API "
-      "(/resource/j42d-wp8p.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/j42d-wp8p.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0F2E411263", .name = "internal-data.ct.gov - Cannabis Establishments",
     .name_ja = "internal-data.ct.gov - Cannabis Establishments",
@@ -19195,9 +19011,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://internal-data.ct.gov/resource/vw4a-3bnz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://internal-data.ct.gov/resource/vw4a-3bnz.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "license",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -19205,8 +19021,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset vw4a-3bnz (Cannabis Establishments) on "
       "internal-data.ct.gov. SODA records API "
-      "(/resource/vw4a-3bnz.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/vw4a-3bnz.json), $offset paging, keyed on license (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_87E3B39801", .name = "internal-data.ct.gov - DPH Indicators and Measures",
     .name_ja = "internal-data.ct.gov - DPH Indicators and Measures",
@@ -19216,7 +19031,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal-data.ct.gov/resource/eemc-7w3f.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -19224,8 +19039,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset eemc-7w3f (DPH Indicators and Measures) on "
       "internal-data.ct.gov. SODA records API "
-      "(/resource/eemc-7w3f.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/eemc-7w3f.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-03, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_178F89F4DC", .name = "internal-data.ct.gov - Federal Impact Reporting: Incidents by "
       "Problem Experienced",
@@ -19395,7 +19209,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://datahub.usac.org/resource/2kme-evqq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -19403,8 +19217,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2kme-evqq (Rural Health Care Commitments and "
       "Disbursements (FCC Form 462/466/466A)) on datahub.usac.org. SODA "
-      "records API (/resource/2kme-evqq.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/2kme-evqq.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-19, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_36DCD377ED", .name = "datahub.usac.org - E-Rate Supplemental Entity Information",
@@ -19556,7 +19369,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://datahub.usac.org/resource/jt8s-3q52.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -19564,7 +19377,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset jt8s-3q52 (E-Rate FCC Form 470 Tool Data) on "
       "datahub.usac.org. SODA records API (/resource/jt8s-3q52.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_02F3C22CCA", .name = "datahub.usac.org - E-Rate C2 Budget Tool Data FY2021+",
@@ -19779,7 +19592,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://datahub.usac.org/resource/bik4-z7ge.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -19787,8 +19600,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset bik4-z7ge (Cybersecurity Pilot FCC Form 470 Tool "
       "Data) on datahub.usac.org. SODA records API "
-      "(/resource/bik4-z7ge.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/bik4-z7ge.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A18605CF03", .name = "datahub.usac.org - CAF Disbursements and Locations Data",
     .name_ja = "datahub.usac.org - CAF Disbursements and Locations Data",
@@ -19991,7 +19803,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/dzpk-hxfb.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -19999,8 +19811,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset dzpk-hxfb (Building Permits) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/dzpk-hxfb.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/dzpk-hxfb.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_1179603113", .name = "citydata.mesaaz.gov - Code Compliance",
     .name_ja = "citydata.mesaaz.gov - Code Compliance",
@@ -20010,7 +19821,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/hgf6-yenu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20018,8 +19829,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset hgf6-yenu (Code Compliance) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/hgf6-yenu.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/hgf6-yenu.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-03, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F0EEB35815", .name = "citydata.mesaaz.gov - Code Compliance Investigation Response",
     .name_ja = "citydata.mesaaz.gov - Code Compliance Investigation Response",
@@ -20029,7 +19839,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/8t34-hz58.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20037,8 +19847,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 8t34-hz58 (Code Compliance Investigation "
       "Response) on citydata.mesaaz.gov. SODA records API "
-      "(/resource/8t34-hz58.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/8t34-hz58.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-03, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D4F185C740", .name = "citydata.mesaaz.gov - Code Enforcement Case Turn Around Time "
       "(TAT)",
@@ -20049,7 +19858,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/k9hp-cy2s.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20057,8 +19866,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset k9hp-cy2s (Code Enforcement Case Turn Around "
       "Time (TAT)) on citydata.mesaaz.gov. SODA records API "
-      "(/resource/k9hp-cy2s.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/k9hp-cy2s.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-03, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_659B429490", .name = "citydata.mesaaz.gov - Crime Reporting Statistics",
     .name_ja = "citydata.mesaaz.gov - Crime Reporting Statistics",
@@ -20164,7 +19972,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/ksen-g4gs.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20172,8 +19980,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ksen-g4gs (City Energy Usage) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/ksen-g4gs.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ksen-g4gs.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_AD6F809D88", .name = "citydata.mesaaz.gov - Tree Inventory",
     .name_ja = "citydata.mesaaz.gov - Tree Inventory",
@@ -20183,7 +19990,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/jcys-68y7.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20191,8 +19998,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset jcys-68y7 (Tree Inventory) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/jcys-68y7.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/jcys-68y7.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_E5789F75DA", .name = "citydata.mesaaz.gov - Phoenix Sky Harbor Daily Temps",
     .name_ja = "citydata.mesaaz.gov - Phoenix Sky Harbor Daily Temps",
@@ -20259,7 +20065,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/pdpe-wbxu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20267,8 +20073,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset pdpe-wbxu (Light Rail Ridership) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/pdpe-wbxu.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/pdpe-wbxu.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-03, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_7C8A099E2F", .name = "citydata.mesaaz.gov - City Revenues",
     .name_ja = "citydata.mesaaz.gov - City Revenues",
@@ -20297,7 +20102,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/pu4a-r93z.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20305,8 +20110,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset pu4a-r93z (DSD Planning Pre-submittals) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/pu4a-r93z.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/pu4a-r93z.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-03, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_B7C4DBE8B3", .name = "citydata.mesaaz.gov - Traffic Counts",
     .name_ja = "citydata.mesaaz.gov - Traffic Counts",
@@ -20335,7 +20139,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/ipea-qa5w.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20343,8 +20147,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ipea-qa5w (Arts and Culture Downtown Visitation) "
       "on citydata.mesaaz.gov. SODA records API "
-      "(/resource/ipea-qa5w.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ipea-qa5w.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_61611696D2", .name = "citydata.mesaaz.gov - Water Hydrants",
     .name_ja = "citydata.mesaaz.gov - Water Hydrants",
@@ -20354,7 +20157,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/r7t3-nh2k.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20362,8 +20165,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset r7t3-nh2k (Water Hydrants) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/r7t3-nh2k.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/r7t3-nh2k.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_80A9939A95", .name = "citydata.mesaaz.gov - Mesa Zip Code Boundaries",
     .name_ja = "citydata.mesaaz.gov - Mesa Zip Code Boundaries",
@@ -20392,7 +20194,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/evfd-t4ta.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20400,8 +20202,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset evfd-t4ta (Water Consumption) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/evfd-t4ta.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/evfd-t4ta.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-05, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_181FF8BA66", .name = "citydata.mesaaz.gov - DSD - Document Retrieval Applications",
     .name_ja = "citydata.mesaaz.gov - DSD - Document Retrieval Applications",
@@ -20411,7 +20212,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/knta-3f2w.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20419,8 +20220,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset knta-3f2w (DSD - Document Retrieval "
       "Applications) on citydata.mesaaz.gov. SODA records API "
-      "(/resource/knta-3f2w.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/knta-3f2w.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6FB65AD73C", .name = "citydata.mesaaz.gov - Arts & Culture - AZMNH Monthly "
       "Participation",
@@ -20431,7 +20231,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/mgcn-vqhd.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20439,8 +20239,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset mgcn-vqhd (Arts & Culture - AZMNH Monthly "
       "Participation) on citydata.mesaaz.gov. SODA records API "
-      "(/resource/mgcn-vqhd.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/mgcn-vqhd.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-11, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_7C8C0E122E", .name = "citydata.mesaaz.gov - Police Employee Staffing Sworn and "
       "Civilian",
@@ -20470,7 +20269,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/ddkr-5u2f.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20478,8 +20277,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ddkr-5u2f (Falcon Field Airport Operations) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/ddkr-5u2f.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ddkr-5u2f.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-25, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_BB0F262836", .name = "citydata.mesaaz.gov - Unsheltered Point-In-Time (PIT) Count 2022 "
       "Details Mesa Only",
@@ -20529,7 +20327,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/kaam-svck.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20537,8 +20335,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset kaam-svck (Arts & Culture - IDEA Monthly "
       "Participation) on citydata.mesaaz.gov. SODA records API "
-      "(/resource/kaam-svck.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/kaam-svck.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_9ABB3FBEC1", .name = "citydata.mesaaz.gov - Turn Around Time - Permits",
     .name_ja = "citydata.mesaaz.gov - Turn Around Time - Permits",
@@ -20548,7 +20345,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/fhtq-vpmm.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20556,8 +20353,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset fhtq-vpmm (Turn Around Time - Permits) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/fhtq-vpmm.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/fhtq-vpmm.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_67C477F285", .name = "citydata.mesaaz.gov - Temporary Traffic Control (TTC) Permits",
     .name_ja = "citydata.mesaaz.gov - Temporary Traffic Control (TTC) Permits",
@@ -20567,7 +20363,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/822f-avdk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20575,8 +20371,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 822f-avdk (Temporary Traffic Control (TTC) "
       "Permits) on citydata.mesaaz.gov. SODA records API "
-      "(/resource/822f-avdk.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/822f-avdk.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-03, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_AAA55318AD", .name = "citydata.mesaaz.gov - Library Programs",
     .name_ja = "citydata.mesaaz.gov - Library Programs",
@@ -20586,7 +20381,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/ky59-2xcq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20594,8 +20389,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ky59-2xcq (Library Programs) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/ky59-2xcq.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ky59-2xcq.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-12, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_5AFF112FF7", .name = "citydata.mesaaz.gov - School Teacher Salary",
     .name_ja = "citydata.mesaaz.gov - School Teacher Salary",
@@ -20700,7 +20494,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/24g5-hb8k.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20708,8 +20502,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 24g5-hb8k (Dobson Ranch Golf Rounds) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/24g5-hb8k.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/24g5-hb8k.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_7EB1080748", .name = "citydata.mesaaz.gov - Employment and Labor Force - Monthly",
     .name_ja = "citydata.mesaaz.gov - Employment and Labor Force - Monthly",
@@ -20738,7 +20531,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/jrtd-htue.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20746,8 +20539,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset jrtd-htue (Streetlight Fixtures) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/jrtd-htue.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/jrtd-htue.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4A0CC04796", .name = "citydata.mesaaz.gov - Feeding Mesa - Revenues and Expenditures",
     .name_ja = "citydata.mesaaz.gov - Feeding Mesa - Revenues and Expenditures",
@@ -20794,9 +20586,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://citydata.mesaaz.gov/resource/dfcn-ivuc.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://citydata.mesaaz.gov/resource/dfcn-ivuc.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "contract_no",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20804,8 +20596,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset dfcn-ivuc (Business Services - Purchasing - "
       "Solicitations) on citydata.mesaaz.gov. SODA records API "
-      "(/resource/dfcn-ivuc.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/dfcn-ivuc.json), $offset paging, keyed on contract_no (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_FDBB22E600", .name = "citydata.mesaaz.gov - Fleet Services - Preventative Maintenance",
     .name_ja = "citydata.mesaaz.gov - Fleet Services - Preventative Maintenance",
@@ -20815,7 +20606,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/2eie-xgwu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20823,8 +20614,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2eie-xgwu (Fleet Services - Preventative "
       "Maintenance) on citydata.mesaaz.gov. SODA records API "
-      "(/resource/2eie-xgwu.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/2eie-xgwu.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-07, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0CF386DBFE", .name = "citydata.mesaaz.gov - Census Variables (1-year Estimates)",
     .name_ja = "citydata.mesaaz.gov - Census Variables (1-year Estimates)",
@@ -20853,7 +20643,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/6kb8-8nqg.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20861,8 +20651,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 6kb8-8nqg (Human Resources - Pay Period "
       "Corrections) on citydata.mesaaz.gov. SODA records API "
-      "(/resource/6kb8-8nqg.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/6kb8-8nqg.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_43907E1BF5", .name = "citydata.mesaaz.gov - Homeless Outreach Project (HOP) - Police",
     .name_ja = "citydata.mesaaz.gov - Homeless Outreach Project (HOP) - Police",
@@ -20872,7 +20661,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/w8ps-9kpk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20880,8 +20669,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset w8ps-9kpk (Homeless Outreach Project (HOP) - "
       "Police) on citydata.mesaaz.gov. SODA records API "
-      "(/resource/w8ps-9kpk.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/w8ps-9kpk.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-03, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6C58AF6C10", .name = "citydata.mesaaz.gov - Transportation Graffiti",
     .name_ja = "citydata.mesaaz.gov - Transportation Graffiti",
@@ -20910,7 +20698,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/nmjv-498y.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20918,8 +20706,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset nmjv-498y (Bus Ridership) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/nmjv-498y.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/nmjv-498y.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-03, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_87FA9C99CA", .name = "citydata.mesaaz.gov - Citywide Tax Revenue by Report Month",
     .name_ja = "citydata.mesaaz.gov - Citywide Tax Revenue by Report Month",
@@ -20929,7 +20716,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/8y5v-kwui.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20937,8 +20724,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 8y5v-kwui (Citywide Tax Revenue by Report Month) "
       "on citydata.mesaaz.gov. SODA records API "
-      "(/resource/8y5v-kwui.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/8y5v-kwui.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_1C9BCC5A0D", .name = "citydata.mesaaz.gov - Electric Consumption",
     .name_ja = "citydata.mesaaz.gov - Electric Consumption",
@@ -20948,7 +20734,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/efwv-ff2w.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20956,8 +20742,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset efwv-ff2w (Electric Consumption) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/efwv-ff2w.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/efwv-ff2w.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A93A7B94BA", .name = "citydata.mesaaz.gov - City Parcel Polygons",
     .name_ja = "citydata.mesaaz.gov - City Parcel Polygons",
@@ -20965,9 +20750,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://citydata.mesaaz.gov/resource/8mhi-jyh8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://citydata.mesaaz.gov/resource/8mhi-jyh8.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "apn",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -20975,8 +20760,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 8mhi-jyh8 (City Parcel Polygons) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/8mhi-jyh8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/8mhi-jyh8.json), $offset paging, keyed on apn (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-12, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_08396AECD0", .name = "citydata.mesaaz.gov - Fleet Services - Repair",
     .name_ja = "citydata.mesaaz.gov - Fleet Services - Repair",
@@ -21005,7 +20789,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/tnac-x693.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -21013,8 +20797,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset tnac-x693 (Injury Accidents Per 1,000 Residents) "
       "on citydata.mesaaz.gov. SODA records API "
-      "(/resource/tnac-x693.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/tnac-x693.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_27D68C46AC", .name = "citydata.mesaaz.gov - Parks Locations And Amenities",
     .name_ja = "citydata.mesaaz.gov - Parks Locations And Amenities",
@@ -21063,7 +20846,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/kg7m-y6f3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -21072,7 +20855,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset kg7m-y6f3 (Development Services - Permit "
       "Submittals and Resubmittals Logged In) on citydata.mesaaz.gov. "
       "SODA records API (/resource/kg7m-y6f3.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_5C0C2B1440", .name = "citydata.mesaaz.gov - Municipal Court - Time to Disposition",
@@ -21121,7 +20904,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/fhcb-4bjs.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -21129,7 +20912,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset fhcb-4bjs (Site Address) on citydata.mesaaz.gov. "
       "SODA records API (/resource/fhcb-4bjs.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_993E74AEE5", .name = "citydata.mesaaz.gov - Open Budget Revenues",
@@ -21159,7 +20942,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/xs8f-aset.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -21167,8 +20950,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xs8f-aset (Solid Waste - Barrels Collected) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/xs8f-aset.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/xs8f-aset.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_7777C98943", .name = "citydata.mesaaz.gov - Council District",
     .name_ja = "citydata.mesaaz.gov - Council District",
@@ -21198,7 +20980,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/4m7h-3mde.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -21207,7 +20989,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset 4m7h-3mde (Utilization Rate of Housing Choice "
       "Vouchers and Voucher Budget Authority) on citydata.mesaaz.gov. "
       "SODA records API (/resource/4m7h-3mde.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_A6262F75CE", .name = "citydata.mesaaz.gov - Employee Turnover",
@@ -21218,7 +21000,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/6b4j-9t77.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -21226,8 +21008,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 6b4j-9t77 (Employee Turnover) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/6b4j-9t77.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/6b4j-9t77.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_1A0A905F19", .name = "citydata.mesaaz.gov - Fire 911 Calls Answered",
     .name_ja = "citydata.mesaaz.gov - Fire 911 Calls Answered",
@@ -21237,7 +21018,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/v34y-cgj5.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -21245,8 +21026,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset v34y-cgj5 (Fire 911 Calls Answered) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/v34y-cgj5.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/v34y-cgj5.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-10, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_78064B65C3", .name = "citydata.mesaaz.gov - Preschool Capacity per 1K (Nov 2025)",
     .name_ja = "citydata.mesaaz.gov - Preschool Capacity per 1K (Nov 2025)",
@@ -21334,7 +21114,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/aene-h56a.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -21342,8 +21122,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset aene-h56a (Transit Services Park and Rides "
       "Utilization) on citydata.mesaaz.gov. SODA records API "
-      "(/resource/aene-h56a.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/aene-h56a.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-03, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_7FA52BD699", .name = "citydata.mesaaz.gov - Electric Energy & Natural Gas Supply Costs",
     .name_ja = "citydata.mesaaz.gov - Electric Energy & Natural Gas Supply Costs",
@@ -21353,7 +21132,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/uaiy-c7rn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -21361,8 +21140,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset uaiy-c7rn (Electric Energy & Natural Gas Supply "
       "Costs) on citydata.mesaaz.gov. SODA records API "
-      "(/resource/uaiy-c7rn.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/uaiy-c7rn.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6061D46C51", .name = "citydata.mesaaz.gov - Energy Resources - Outage Frequency",
     .name_ja = "citydata.mesaaz.gov - Energy Resources - Outage Frequency",
@@ -21372,7 +21150,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/tpc2-wqbv.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -21380,8 +21158,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset tpc2-wqbv (Energy Resources - Outage Frequency) "
       "on citydata.mesaaz.gov. SODA records API "
-      "(/resource/tpc2-wqbv.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/tpc2-wqbv.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-07, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A17212584B", .name = "citydata.mesaaz.gov - Code Cases by Officer",
     .name_ja = "citydata.mesaaz.gov - Code Cases by Officer",
@@ -21391,7 +21168,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/akj6-u9kt.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -21399,8 +21176,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset akj6-u9kt (Code Cases by Officer) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/akj6-u9kt.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/akj6-u9kt.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-07, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_31AF3DF590", .name = "citydata.mesaaz.gov - Mesa Census Tracts To City Boundary v2022",
     .name_ja = "citydata.mesaaz.gov - Mesa Census Tracts To City Boundary v2022",
@@ -21429,7 +21205,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://citydata.mesaaz.gov/resource/6fji-qrbz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -21437,8 +21213,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 6fji-qrbz (Natural Gas Consumption) on "
       "citydata.mesaaz.gov. SODA records API "
-      "(/resource/6fji-qrbz.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/6fji-qrbz.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_EB0A856604", .name = "citydata.mesaaz.gov - CIP Budget",
     .name_ja = "citydata.mesaaz.gov - CIP Budget",
@@ -22283,7 +22058,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal-sandiegocounty.data.socrata.com/resource/vw4e-55mk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -22291,8 +22066,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset vw4e-55mk (Levine Act Report) on "
       "internal-sandiegocounty.data.socrata.com. SODA records API "
-      "(/resource/vw4e-55mk.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/vw4e-55mk.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_8E0367CE5B", .name = "internal-sandiegocounty.data.socrata.com - Building Permits - "
       "Status History",
@@ -24999,9 +24773,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://corstat.coronaca.gov/resource/2agx-camz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://corstat.coronaca.gov/resource/2agx-camz.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "permit_no",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -25009,8 +24783,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2agx-camz (CorStat - Building Permits) on "
       "corstat.coronaca.gov. SODA records API "
-      "(/resource/2agx-camz.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/2agx-camz.json), $offset paging, keyed on permit_no (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_1CA474C858", .name = "corstat.coronaca.gov - CorStat - Development Services Permits",
     .name_ja = "corstat.coronaca.gov - CorStat - Development Services Permits",
@@ -25367,7 +25140,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://corstat.coronaca.gov/resource/mdmf-aswt.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -25375,8 +25148,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset mdmf-aswt (CorStat - Corona Open Expenditures) "
       "on corstat.coronaca.gov. SODA records API "
-      "(/resource/mdmf-aswt.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/mdmf-aswt.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3EE279EDFF", .name = "corstat.coronaca.gov - CorStat - Population & Housing",
     .name_ja = "corstat.coronaca.gov - CorStat - Population & Housing",
@@ -26334,7 +26106,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.princegeorgescountymd.gov/resource/weik-ttee.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -26343,8 +26115,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset weik-ttee (Residential and Commercial Permits "
       "(July 2013 to Present)) on "
       "performance.princegeorgescountymd.gov. SODA records API "
-      "(/resource/weik-ttee.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/weik-ttee.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-17, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_38BC3C48BF", .name = "performance.princegeorgescountymd.gov - County Click 311 - "
       "QAlert",
@@ -26373,9 +26144,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://performance.princegeorgescountymd.gov/resource/xjru-idbe.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://performance.princegeorgescountymd.gov/resource/xjru-idbe.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "incident_case_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -26383,8 +26154,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xjru-idbe (Crime Incidents July 2023 to Present) "
       "on performance.princegeorgescountymd.gov. SODA records API "
-      "(/resource/xjru-idbe.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/xjru-idbe.json), $offset paging, keyed on incident_case_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_AD8C3C9A0E", .name = "performance.princegeorgescountymd.gov - Food Inspection",
     .name_ja = "performance.princegeorgescountymd.gov - Food Inspection",
@@ -26712,7 +26482,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.princegeorgescountymd.gov/resource/9tsa-iner.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -26720,8 +26490,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 9tsa-iner (LitterTRAK) on "
       "performance.princegeorgescountymd.gov. SODA records API "
-      "(/resource/9tsa-iner.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/9tsa-iner.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-17, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_9D4B8FBDDC", .name = "performance.princegeorgescountymd.gov - 137- FY19 Proposed, "
       "Performance Metrics, Obj 3.1",
@@ -27966,7 +27735,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.macoupincountyil.gov/resource/4b78-sjxk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -27974,8 +27743,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 4b78-sjxk (Monthly Board Checkbook Summaries) on "
       "data.macoupincountyil.gov. SODA records API "
-      "(/resource/4b78-sjxk.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/4b78-sjxk.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-18, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3103C1A17F", .name = "data.macoupincountyil.gov - Property Tax Reports",
     .name_ja = "data.macoupincountyil.gov - Property Tax Reports",
@@ -28102,7 +27870,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.macoupincountyil.gov/resource/9a9r-wt8m.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -28110,8 +27878,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 9a9r-wt8m (Animal Control Monthly Board Reports) "
       "on data.macoupincountyil.gov. SODA records API "
-      "(/resource/9a9r-wt8m.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/9a9r-wt8m.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-18, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3CFE633A4E", .name = "data.macoupincountyil.gov - Resolutions",
     .name_ja = "data.macoupincountyil.gov - Resolutions",
@@ -28121,7 +27888,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.macoupincountyil.gov/resource/9vyd-trsc.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -28129,8 +27896,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 9vyd-trsc (Resolutions) on "
       "data.macoupincountyil.gov. SODA records API "
-      "(/resource/9vyd-trsc.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/9vyd-trsc.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-18, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_63CE97232F", .name = "data.macoupincountyil.gov - County Board Appointments",
     .name_ja = "data.macoupincountyil.gov - County Board Appointments",
@@ -28870,9 +28636,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.somervillema.gov/resource/nneb-s3f7.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.somervillema.gov/resource/nneb-s3f7.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "application_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -28880,8 +28646,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset nneb-s3f7 (Applications for Permits and "
       "Licenses) on data.somervillema.gov. SODA records API "
-      "(/resource/nneb-s3f7.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/nneb-s3f7.json), $offset paging, keyed on application_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-20, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_ED8DA9BF9D", .name = "data.somervillema.gov - Permits",
     .name_ja = "data.somervillema.gov - Permits",
@@ -29458,9 +29223,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.ramseycountymn.gov/resource/ea8s-irrm.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.ramseycountymn.gov/resource/ea8s-irrm.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "payee_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -29468,8 +29233,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ea8s-irrm (Unclaimed Money) on "
       "data.ramseycountymn.gov. SODA records API "
-      "(/resource/ea8s-irrm.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ea8s-irrm.json), $offset paging, keyed on payee_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-12, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_CF8CD00A3C", .name = "data.ramseycountymn.gov - Missing Heirs",
     .name_ja = "data.ramseycountymn.gov - Missing Heirs",
@@ -29849,7 +29613,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.ramseycountymn.gov/resource/twsf-sw4v.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -29857,8 +29621,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset twsf-sw4v (Financial Assistance Services "
       "document processing timeline) on data.ramseycountymn.gov. SODA "
-      "records API (/resource/twsf-sw4v.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/twsf-sw4v.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_CF3C7C6EDA", .name = "data.ramseycountymn.gov - Service Delivery - Metrics",
@@ -29907,7 +29670,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.ramseycountymn.gov/resource/g5mu-s9vm.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -29915,8 +29678,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset g5mu-s9vm (Family Shelter Data) on "
       "data.ramseycountymn.gov. SODA records API "
-      "(/resource/g5mu-s9vm.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/g5mu-s9vm.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3C9440534D", .name = "data.ramseycountymn.gov - General Election Statistics 2018",
     .name_ja = "data.ramseycountymn.gov - General Election Statistics 2018",
@@ -30300,7 +30062,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.ramseycountymn.gov/resource/wu4m-wp9u.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -30308,8 +30070,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset wu4m-wp9u (Communications and Public Relations "
       "Metrics Data) on data.ramseycountymn.gov. SODA records API "
-      "(/resource/wu4m-wp9u.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/wu4m-wp9u.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_897388CE1B", .name = "data.ramseycountymn.gov - Pre-demolition Hazardous Waste Removal "
       "Data",
@@ -30689,7 +30450,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.ramseycountymn.gov/resource/begr-p4b5.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -30697,8 +30458,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset begr-p4b5 (Financial Assistance Services Call "
       "Center calls) on data.ramseycountymn.gov. SODA records API "
-      "(/resource/begr-p4b5.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/begr-p4b5.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_194FF520E1", .name = "data.ramseycountymn.gov - Bridges",
     .name_ja = "data.ramseycountymn.gov - Bridges",
@@ -30804,7 +30564,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.ramseycountymn.gov/resource/xyaj-qiq9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -30812,8 +30572,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xyaj-qiq9 (SARS-CoV-2 Variant Proportions) on "
       "data.ramseycountymn.gov. SODA records API "
-      "(/resource/xyaj-qiq9.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/xyaj-qiq9.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_414EDA5771", .name = "data.ramseycountymn.gov - Child Protection Dashboard",
     .name_ja = "data.ramseycountymn.gov - Child Protection Dashboard",
@@ -31496,7 +31255,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cstx.gov/resource/geui-qkfe.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -31504,8 +31263,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset geui-qkfe (Open Budget Revenue - Current Year "
       "Totals) on data.cstx.gov. SODA records API "
-      "(/resource/geui-qkfe.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/geui-qkfe.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_245867A014", .name = "data.cstx.gov - Liquor Licenses",
     .name_ja = "data.cstx.gov - Liquor Licenses",
@@ -31513,9 +31271,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.cstx.gov/resource/waq4-gs4m.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.cstx.gov/resource/waq4-gs4m.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "license_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -31523,7 +31281,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset waq4-gs4m (Liquor Licenses) on data.cstx.gov. "
       "SODA records API (/resource/waq4-gs4m.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on license_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_F993AC49B9", .name = "data.cstx.gov - Permits - Master Dataset",
@@ -31534,7 +31292,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cstx.gov/resource/hrbn-znt6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -31542,7 +31300,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset hrbn-znt6 (Permits - Master Dataset) on "
       "data.cstx.gov. SODA records API (/resource/hrbn-znt6.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_DA38F8FC2F", .name = "data.cstx.gov - City of College Station Outstanding Debt "
@@ -31574,7 +31332,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cstx.gov/resource/y2v6-fvti.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -31582,7 +31340,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset y2v6-fvti (Open Checkbook - Master Dataset) on "
       "data.cstx.gov. SODA records API (/resource/y2v6-fvti.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3837ADAAC2", .name = "data.cstx.gov - City of College Station - Business Type Debt "
@@ -31613,7 +31371,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cstx.gov/resource/u6cg-vpmz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -31621,7 +31379,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset u6cg-vpmz (Vendors - Master Dataset) on "
       "data.cstx.gov. SODA records API (/resource/u6cg-vpmz.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_57AD32DA35", .name = "data.cstx.gov - Permit Inspections - Master Dataset",
@@ -31632,7 +31390,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cstx.gov/resource/6npd-u87q.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -31640,7 +31398,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 6npd-u87q (Permit Inspections - Master Dataset) "
       "on data.cstx.gov. SODA records API (/resource/6npd-u87q.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6290479770", .name = "data.cstx.gov - Open Budget Expenditures - Master Dataset",
@@ -31651,7 +31409,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cstx.gov/resource/i5cx-63zy.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -31659,8 +31417,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset i5cx-63zy (Open Budget Expenditures - Master "
       "Dataset) on data.cstx.gov. SODA records API "
-      "(/resource/i5cx-63zy.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/i5cx-63zy.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_DCF7773AC2", .name = "data.cstx.gov - Public Safety Incidents",
     .name_ja = "data.cstx.gov - Public Safety Incidents",
@@ -31708,7 +31465,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cstx.gov/resource/axs4-fq3m.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -31716,7 +31473,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset axs4-fq3m (Open Budget Revenue - Master Dataset) "
       "on data.cstx.gov. SODA records API (/resource/axs4-fq3m.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F342F76B85", .name = "data.cstx.gov - Open Budget Expenditures - Current Year Totals",
@@ -31727,7 +31484,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cstx.gov/resource/ghaz-27rr.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -31735,8 +31492,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ghaz-27rr (Open Budget Expenditures - Current "
       "Year Totals) on data.cstx.gov. SODA records API "
-      "(/resource/ghaz-27rr.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ghaz-27rr.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_9017399177", .name = "data.cstx.gov - City of College Station - Tax Backed Debt "
       "Obligations",
@@ -31785,7 +31541,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cstx.gov/resource/hvb7-9bhy.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -31793,7 +31549,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset hvb7-9bhy (Shape College Station) on "
       "data.cstx.gov. SODA records API (/resource/hvb7-9bhy.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_03A06F30D0", .name = "data.cstx.gov - Found Property",
@@ -31804,7 +31560,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cstx.gov/resource/hmws-anem.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -31812,7 +31568,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset hmws-anem (Found Property) on data.cstx.gov. "
       "SODA records API (/resource/hmws-anem.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_C5CCFD03A5", .name = "data.cstx.gov - Bill tracking table - Dev",
@@ -31861,7 +31617,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cstx.gov/resource/qdse-yp4i.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -31869,7 +31625,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qdse-yp4i (Found Property) on data.cstx.gov. "
       "SODA records API (/resource/qdse-yp4i.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_3B73A13136", .name = "data.framinghamma.gov - Building Permits",
@@ -32357,7 +32113,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://policedata.coloradosprings.gov/resource/bc88-hemr.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -32365,8 +32121,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset bc88-hemr (Crime Level Data) on "
       "policedata.coloradosprings.gov. SODA records API "
-      "(/resource/bc88-hemr.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/bc88-hemr.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2F35B60777", .name = "policedata.coloradosprings.gov - Crash Data",
     .name_ja = "policedata.coloradosprings.gov - Crash Data",
@@ -32376,7 +32131,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://policedata.coloradosprings.gov/resource/bjpt-tkzq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -32384,8 +32139,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset bjpt-tkzq (Crash Data) on "
       "policedata.coloradosprings.gov. SODA records API "
-      "(/resource/bjpt-tkzq.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/bjpt-tkzq.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_790490D12A", .name = "policedata.coloradosprings.gov - Arrest Data with all Offenses "
       "and Demographic Detail",
@@ -32456,7 +32210,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://policedata.coloradosprings.gov/resource/a4wa-a9rs.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -32464,8 +32218,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset a4wa-a9rs (Ticket and Citation Data with "
       "Charges) on policedata.coloradosprings.gov. SODA records API "
-      "(/resource/a4wa-a9rs.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/a4wa-a9rs.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_EC7FCD1EB9", .name = "policedata.coloradosprings.gov - Ticket And Citation Data with "
       "Demographics",
@@ -32495,7 +32248,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://policedata.coloradosprings.gov/resource/stu9-jwhy.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -32503,8 +32256,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset stu9-jwhy (Demographics of Sworn Officers) on "
       "policedata.coloradosprings.gov. SODA records API "
-      "(/resource/stu9-jwhy.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/stu9-jwhy.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-20, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_00F2EBBDB7", .name = "policedata.coloradosprings.gov - Use of Force Reports",
     .name_ja = "policedata.coloradosprings.gov - Use of Force Reports",
@@ -34311,7 +34063,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/ey9v-j62i.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34319,8 +34071,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ey9v-j62i (Fulton County Jail Bookings (Public)) "
       "on data.fultoncountyga.gov. SODA records API "
-      "(/resource/ey9v-j62i.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ey9v-j62i.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_7BC4A1123F", .name = "data.fultoncountyga.gov - Superior Court: Current Pending Cases",
     .name_ja = "data.fultoncountyga.gov - Superior Court: Current Pending Cases",
@@ -34330,7 +34081,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/u8gi-zru8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34338,8 +34089,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset u8gi-zru8 (Superior Court: Current Pending "
       "Cases) on data.fultoncountyga.gov. SODA records API "
-      "(/resource/u8gi-zru8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/u8gi-zru8.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3CD64A6950", .name = "data.fultoncountyga.gov - FCSO App: Current Jail Inmates List",
     .name_ja = "data.fultoncountyga.gov - FCSO App: Current Jail Inmates List",
@@ -34349,7 +34099,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/3vfv-9mmr.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34357,8 +34107,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 3vfv-9mmr (FCSO App: Current Jail Inmates List) "
       "on data.fultoncountyga.gov. SODA records API "
-      "(/resource/3vfv-9mmr.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/3vfv-9mmr.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A7FA130BD8", .name = "data.fultoncountyga.gov - Election Results",
     .name_ja = "data.fultoncountyga.gov - Election Results",
@@ -34407,7 +34156,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/724f-xvzq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34415,8 +34164,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 724f-xvzq (Sheriff App: Inmate Advocacy Census "
       "Report (For Pie Chart)) on data.fultoncountyga.gov. SODA records "
-      "API (/resource/724f-xvzq.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/724f-xvzq.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2BE1BD145F", .name = "data.fultoncountyga.gov - "
       "geo_export_aa6fd65c-b2b2-449d-9338-7258845891cd",
@@ -34467,7 +34215,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/2x5x-x9k6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34475,8 +34223,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2x5x-x9k6 (Superior Court: Monthly Clearance "
       "Rates, per Case Category) on data.fultoncountyga.gov. SODA "
-      "records API (/resource/2x5x-x9k6.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/2x5x-x9k6.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_B801CB7CCA", .name = "data.fultoncountyga.gov - Neighborly ERA Applications",
@@ -34506,7 +34253,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/izc5-c4qc.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34514,8 +34261,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset izc5-c4qc (Juvenile Court: Cases Filed) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/izc5-c4qc.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/izc5-c4qc.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2C140B6C2F", .name = "data.fultoncountyga.gov - Superior Court, Pending Cases per "
       "Month",
@@ -34526,7 +34272,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/ajmt-n2dz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34534,8 +34280,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ajmt-n2dz (Superior Court, Pending Cases per "
       "Month) on data.fultoncountyga.gov. SODA records API "
-      "(/resource/ajmt-n2dz.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ajmt-n2dz.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_8007B97148", .name = "data.fultoncountyga.gov - City of Atlanta Crime Incidents",
     .name_ja = "data.fultoncountyga.gov - City of Atlanta Crime Incidents",
@@ -34602,7 +34347,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/e8ne-c2s2.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34610,8 +34355,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset e8ne-c2s2 (Superior Court Case Assignments) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/e8ne-c2s2.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/e8ne-c2s2.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_CC5F0C9BBE", .name = "data.fultoncountyga.gov - EMIS COVID19 Real Hospital Data",
     .name_ja = "data.fultoncountyga.gov - EMIS COVID19 Real Hospital Data",
@@ -34640,7 +34384,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/mxhc-krcg.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34648,8 +34392,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset mxhc-krcg (Vendor Payments) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/mxhc-krcg.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/mxhc-krcg.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4D585B1591", .name = "data.fultoncountyga.gov - Trips by Distance",
     .name_ja = "data.fultoncountyga.gov - Trips by Distance",
@@ -34678,7 +34421,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/kp4p-scak.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34686,8 +34429,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset kp4p-scak (Vendor Payments) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/kp4p-scak.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/kp4p-scak.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2B34665F41", .name = "data.fultoncountyga.gov - Fulton County Vendors",
     .name_ja = "data.fultoncountyga.gov - Fulton County Vendors",
@@ -34697,7 +34439,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/2jx8-2ffx.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34705,8 +34447,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2jx8-2ffx (Fulton County Vendors) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/2jx8-2ffx.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/2jx8-2ffx.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A56A8531E4", .name = "data.fultoncountyga.gov - Fulton County Population by Age and "
       "Sex, 2019",
@@ -34776,7 +34517,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/kb7r-9t75.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34784,8 +34525,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset kb7r-9t75 (Capital Projects) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/kb7r-9t75.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/kb7r-9t75.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_B1E0E0612F", .name = "data.fultoncountyga.gov - Revenue",
     .name_ja = "data.fultoncountyga.gov - Revenue",
@@ -34795,7 +34535,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/f59y-9f4e.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34803,7 +34543,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset f59y-9f4e (Revenue) on data.fultoncountyga.gov. "
       "SODA records API (/resource/f59y-9f4e.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_CBCB9B94A8", .name = "data.fultoncountyga.gov - Educational Attainment by Commission "
@@ -34834,7 +34574,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/tt9s-7amk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34842,8 +34582,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset tt9s-7amk (Budget and Expenditures) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/tt9s-7amk.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/tt9s-7amk.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_CF43212C0B", .name = "data.fultoncountyga.gov - Monthly Eviction Filings",
     .name_ja = "data.fultoncountyga.gov - Monthly Eviction Filings",
@@ -34853,7 +34592,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/cbu2-qs5w.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34861,8 +34600,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset cbu2-qs5w (Monthly Eviction Filings) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/cbu2-qs5w.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/cbu2-qs5w.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-28, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0354D404EF", .name = "data.fultoncountyga.gov - Sheriff/Jail: Admin Report Sick Call",
     .name_ja = "data.fultoncountyga.gov - Sheriff/Jail: Admin Report Sick Call",
@@ -34872,7 +34610,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/59d9-dh4y.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34880,8 +34618,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 59d9-dh4y (Sheriff/Jail: Admin Report Sick Call) "
       "on data.fultoncountyga.gov. SODA records API "
-      "(/resource/59d9-dh4y.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/59d9-dh4y.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_409A939905", .name = "data.fultoncountyga.gov - GDP for U.S. Counties",
     .name_ja = "data.fultoncountyga.gov - GDP for U.S. Counties",
@@ -34951,7 +34688,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/fmbf-cqxn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -34959,8 +34696,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset fmbf-cqxn (Election Ballot Applications) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/fmbf-cqxn.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/fmbf-cqxn.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D9A3178C5C", .name = "data.fultoncountyga.gov - Quarterly House Price Index for Large "
       "Metropolitan Areas",
@@ -35049,7 +34785,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/hf8e-sig8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35057,8 +34793,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset hf8e-sig8 (Total Daily Jail Population) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/hf8e-sig8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/hf8e-sig8.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_04DD4AA9BE", .name = "data.fultoncountyga.gov - Change in Fulton County Population by "
       "Age Group, 2010 to 2019",
@@ -35089,7 +34824,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/b4va-d69q.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35097,8 +34832,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset b4va-d69q (Jail Grady Stats) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/b4va-d69q.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/b4va-d69q.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D5778978B2", .name = "data.fultoncountyga.gov - Food Service Inspection Violation "
       "Comments",
@@ -35129,7 +34863,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/max9-fv4m.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35137,8 +34871,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset max9-fv4m (Average Weekly Wages for Fulton "
       "County, Atlanta MSA and U.S.) on data.fultoncountyga.gov. SODA "
-      "records API (/resource/max9-fv4m.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/max9-fv4m.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_FEA3969EA1", .name = "data.fultoncountyga.gov - State Court Public Dashboard: Total "
@@ -35150,7 +34883,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/nv47-w5cu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35159,7 +34892,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset nv47-w5cu (State Court Public Dashboard: Total "
       "Pending Criminal Cases by Month) on data.fultoncountyga.gov. "
       "SODA records API (/resource/nv47-w5cu.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_8ABC2ADB25", .name = "data.fultoncountyga.gov - Bi-Monthly Consumer Price Index for "
@@ -35171,7 +34904,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/jysc-3ygp.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35179,8 +34912,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset jysc-3ygp (Bi-Monthly Consumer Price Index for "
       "Atlanta Metro and U.S. Cities) on data.fultoncountyga.gov. SODA "
-      "records API (/resource/jysc-3ygp.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/jysc-3ygp.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-28, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_3D929B76F7", .name = "data.fultoncountyga.gov - Daily Jail Population by Location",
@@ -35191,7 +34923,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/qvxz-irr8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35199,8 +34931,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qvxz-irr8 (Daily Jail Population by Location) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/qvxz-irr8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qvxz-irr8.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_371803F7D6", .name = "data.fultoncountyga.gov - Fulton Department Performance Measures "
       "2",
@@ -35211,7 +34942,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/tnvh-pvxk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35219,8 +34950,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset tnvh-pvxk (Fulton Department Performance "
       "Measures 2) on data.fultoncountyga.gov. SODA records API "
-      "(/resource/tnvh-pvxk.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/tnvh-pvxk.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-12, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_8467497CB7", .name = "data.fultoncountyga.gov - Small Area Fair Market Rents - Metro "
       "Atlanta",
@@ -35310,7 +35040,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/nday-3c8i.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35318,8 +35048,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset nday-3c8i (Aging of Defendants in Jail) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/nday-3c8i.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/nday-3c8i.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A167E1A271", .name = "data.fultoncountyga.gov - SC All Judges, Defendants in Jail per "
       "Month, by Case Status and Availability for Trial",
@@ -35330,7 +35059,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/rwke-8znx.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35339,8 +35068,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset rwke-8znx (SC All Judges, Defendants in Jail per "
       "Month, by Case Status and Availability for Trial) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/rwke-8znx.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/rwke-8znx.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_AC503FD363", .name = "data.fultoncountyga.gov - Quarterly Census of Employment & Wages",
     .name_ja = "data.fultoncountyga.gov - Quarterly Census of Employment & Wages",
@@ -35350,7 +35078,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/x9jk-k6si.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35358,8 +35086,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset x9jk-k6si (Quarterly Census of Employment & "
       "Wages) on data.fultoncountyga.gov. SODA records API "
-      "(/resource/x9jk-k6si.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/x9jk-k6si.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_410C29ACED", .name = "data.fultoncountyga.gov - Project ORCA: Open and Closed Cases by "
       "JudgeName",
@@ -35390,7 +35117,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/3xh5-hqfs.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35398,8 +35125,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 3xh5-hqfs (Superior Court, Cases Pending Over 1 "
       "Year, Per Month) on data.fultoncountyga.gov. SODA records API "
-      "(/resource/3xh5-hqfs.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/3xh5-hqfs.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4CF2153391", .name = "data.fultoncountyga.gov - Superior Court Dashboard: Update "
       "History",
@@ -35410,7 +35136,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/iwcz-fkim.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35418,8 +35144,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset iwcz-fkim (Superior Court Dashboard: Update "
       "History) on data.fultoncountyga.gov. SODA records API "
-      "(/resource/iwcz-fkim.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/iwcz-fkim.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A44F714AFA", .name = "data.fultoncountyga.gov - Strategic Performance Measures",
     .name_ja = "data.fultoncountyga.gov - Strategic Performance Measures",
@@ -35449,7 +35174,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/id2i-g293.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35457,8 +35182,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset id2i-g293 (Monthly Unemployment Rate for Fulton "
       "County and Select Areas) on data.fultoncountyga.gov. SODA "
-      "records API (/resource/id2i-g293.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/id2i-g293.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_57F267EDC2", .name = "data.fultoncountyga.gov - Purchasing: Purchase Orders",
@@ -35488,7 +35212,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/y879-3vfy.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35496,8 +35220,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset y879-3vfy (Monthly Library Statistics) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/y879-3vfy.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/y879-3vfy.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-03, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_FF9BE82EFD", .name = "data.fultoncountyga.gov - U.S. County Populations (>65,000)",
     .name_ja = "data.fultoncountyga.gov - U.S. County Populations (>65,000)",
@@ -35608,7 +35331,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/xn6q-ew5j.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35616,8 +35339,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xn6q-ew5j (Jail Outsourcing Counts per Day) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/xn6q-ew5j.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/xn6q-ew5j.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C952910CEE", .name = "data.fultoncountyga.gov - State Court Public Dashboard: Pending "
       "Criminal Cases by Judge",
@@ -35628,7 +35350,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/dg7p-62bk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35636,8 +35358,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset dg7p-62bk (State Court Public Dashboard: Pending "
       "Criminal Cases by Judge) on data.fultoncountyga.gov. SODA "
-      "records API (/resource/dg7p-62bk.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/dg7p-62bk.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_9A0811D33C", .name = "data.fultoncountyga.gov - Health and Human Services: Food "
@@ -35688,7 +35409,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/crdt-384y.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35696,8 +35417,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset crdt-384y (County Advance Voting Summary) on "
       "data.fultoncountyga.gov. SODA records API "
-      "(/resource/crdt-384y.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/crdt-384y.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_BB6AF9E427", .name = "data.fultoncountyga.gov - Computers and Internet Subscriptions "
       "Among Fulton County Residents",
@@ -35750,7 +35470,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/bx9e-srw3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35758,8 +35478,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset bx9e-srw3 (Human Resources: Personnel Metrics by "
       "Month per Department) on data.fultoncountyga.gov. SODA records "
-      "API (/resource/bx9e-srw3.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/bx9e-srw3.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A9E6D1AD48", .name = "data.fultoncountyga.gov - Superior Court: Defendants in Jail "
       "Over 1 Year",
@@ -35770,7 +35489,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.fultoncountyga.gov/resource/uyss-ypna.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35778,8 +35497,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset uyss-ypna (Superior Court: Defendants in Jail "
       "Over 1 Year) on data.fultoncountyga.gov. SODA records API "
-      "(/resource/uyss-ypna.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/uyss-ypna.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_617E69EBB2", .name = "data.fultoncountyga.gov - Internet Access, U.S. Counties",
     .name_ja = "data.fultoncountyga.gov - Internet Access, U.S. Counties",
@@ -35866,9 +35584,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.everettwa.gov/resource/qvfa-2v26.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.everettwa.gov/resource/qvfa-2v26.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "registration",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35876,8 +35594,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qvfa-2v26 (Licensed Businesses within the City "
       "of Everett) on data.everettwa.gov. SODA records API "
-      "(/resource/qvfa-2v26.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qvfa-2v26.json), $offset paging, keyed on registration (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0ED163475E", .name = "data.everettwa.gov - Police Incidents",
     .name_ja = "data.everettwa.gov - Police Incidents",
@@ -35887,7 +35604,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.everettwa.gov/resource/f6vp-3svh.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35895,7 +35612,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset f6vp-3svh (Police Incidents) on "
       "data.everettwa.gov. SODA records API (/resource/f6vp-3svh.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_24EF32D6C6", .name = "data.everettwa.gov - Police Cases",
@@ -35904,9 +35621,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.everettwa.gov/resource/szww-y224.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.everettwa.gov/resource/szww-y224.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "casenumber",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35914,7 +35631,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset szww-y224 (Police Cases) on data.everettwa.gov. "
       "SODA records API (/resource/szww-y224.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on casenumber (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_2E661A0C20", .name = "data.everettwa.gov - Violent Crime Rates with Comparisons",
@@ -35925,7 +35642,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.everettwa.gov/resource/2n9n-zigr.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35933,8 +35650,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2n9n-zigr (Violent Crime Rates with Comparisons) "
       "on data.everettwa.gov. SODA records API "
-      "(/resource/2n9n-zigr.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/2n9n-zigr.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D2FB7F990C", .name = "data.everettwa.gov - ET Electric Fleet Statistics",
     .name_ja = "data.everettwa.gov - ET Electric Fleet Statistics",
@@ -35944,7 +35660,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.everettwa.gov/resource/7wtf-e2sy.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35952,7 +35668,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 7wtf-e2sy (ET Electric Fleet Statistics) on "
       "data.everettwa.gov. SODA records API (/resource/7wtf-e2sy.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4B2341F9B3", .name = "data.everettwa.gov - Fire 911 Unit Dispatches",
@@ -35963,7 +35679,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.everettwa.gov/resource/w35j-83t3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -35971,7 +35687,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset w35j-83t3 (Fire 911 Unit Dispatches) on "
       "data.everettwa.gov. SODA records API (/resource/w35j-83t3.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_CDAE105FA6", .name = "data.everettwa.gov - ET Transit Center 2024 Customer Activity",
@@ -36058,9 +35774,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.everettwa.gov/resource/3w3u-656c.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.everettwa.gov/resource/3w3u-656c.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "permitno",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -36068,7 +35784,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 3w3u-656c (Trakit Permits) on "
       "data.everettwa.gov. SODA records API (/resource/3w3u-656c.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on permitno (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4586953C23", .name = "data.everettwa.gov - Everett Prosecutor Hearing notifications",
@@ -36079,7 +35795,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.everettwa.gov/resource/ppic-abeb.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -36087,8 +35803,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ppic-abeb (Everett Prosecutor Hearing "
       "notifications) on data.everettwa.gov. SODA records API "
-      "(/resource/ppic-abeb.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ppic-abeb.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F7F6634E3A", .name = "data.everettwa.gov - Parcels",
     .name_ja = "data.everettwa.gov - Parcels",
@@ -36098,15 +35813,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.everettwa.gov/resource/4jqg-9hcc.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 4jqg-9hcc (Parcels) on data.everettwa.gov. SODA "
-      "records API (/resource/4jqg-9hcc.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/4jqg-9hcc.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_39E3CB57AA", .name = "data.everettwa.gov - Parking Infractions",
@@ -36194,7 +35908,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.everettwa.gov/resource/m267-sbt9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -36202,7 +35916,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset m267-sbt9 (Everett for Everett Dining Guide) on "
       "data.everettwa.gov. SODA records API (/resource/m267-sbt9.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_26628FA4D3", .name = "data.everettwa.gov - Traffic Safety",
@@ -36213,7 +35927,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.everettwa.gov/resource/vbkm-9kxc.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -36221,7 +35935,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset vbkm-9kxc (Traffic Safety) on "
       "data.everettwa.gov. SODA records API (/resource/vbkm-9kxc.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-03, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_943989EC9F", .name = "data.everettwa.gov - IT Performance Measures",
@@ -36232,7 +35946,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.everettwa.gov/resource/qy3w-q4hd.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -36240,7 +35954,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qy3w-q4hd (IT Performance Measures) on "
       "data.everettwa.gov. SODA records API (/resource/qy3w-q4hd.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C4A4084C3B", .name = "data.everettwa.gov - COE Parks and Amenities",
@@ -36422,7 +36136,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.everettwa.gov/resource/3xkd-4dbn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -36430,7 +36144,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 3xkd-4dbn (ET Bus Monthly Ridership) on "
       "data.everettwa.gov. SODA records API (/resource/3xkd-4dbn.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D6398BCAB9", .name = "data.everettwa.gov - Community Development Award Expenditure",
@@ -36441,7 +36155,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.everettwa.gov/resource/j8xy-cms8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -36449,8 +36163,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset j8xy-cms8 (Community Development Award "
       "Expenditure) on data.everettwa.gov. SODA records API "
-      "(/resource/j8xy-cms8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/j8xy-cms8.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-05, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_496F9C6034", .name = "data.everettwa.gov - Budget Expenses",
     .name_ja = "data.everettwa.gov - Budget Expenses",
@@ -36594,7 +36307,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.everettwa.gov/resource/mnw9-hyuh.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -36602,7 +36315,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset mnw9-hyuh (ET Paratransit Monthly Ridership) on "
       "data.everettwa.gov. SODA records API (/resource/mnw9-hyuh.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_34D6E6A403", .name = "data.everettwa.gov - Per Capita Income",
@@ -36632,7 +36345,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.everettwa.gov/resource/ticz-v6ug.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -36640,7 +36353,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ticz-v6ug (County Health Rankings) on "
       "data.everettwa.gov. SODA records API (/resource/ticz-v6ug.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_75A33C25A8", .name = "data.everettwa.gov - Shoreline Master Program Designations",
@@ -36763,9 +36476,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.everettwa.gov/resource/tw84-ci2y.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.everettwa.gov/resource/tw84-ci2y.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "parcel_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -36773,7 +36486,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset tw84-ci2y (Trakit Parcel) on data.everettwa.gov. "
       "SODA records API (/resource/tw84-ci2y.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on parcel_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-05, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_FC52D333CC", .name = "data.everettwa.gov - Access to Healthy Food",
@@ -37394,7 +37107,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://datahub.smcgov.org/resource/i4fw-626v.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -37402,7 +37115,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset i4fw-626v (Job Classification Table (JCT)) on "
       "datahub.smcgov.org. SODA records API (/resource/i4fw-626v.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C379B1878A", .name = "datahub.smcgov.org - Your Tax Dollars at Work",
@@ -38946,7 +38659,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://policeview.johnscreekga.gov/resource/ake9-ajui.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -38954,8 +38667,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ake9-ajui (Incident) on "
       "policeview.johnscreekga.gov. SODA records API "
-      "(/resource/ake9-ajui.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ake9-ajui.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-24, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_5C4C730F04", .name = "policeview.johnscreekga.gov - Accident",
     .name_ja = "policeview.johnscreekga.gov - Accident",
@@ -39211,9 +38923,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.richmondgov.com/resource/xqn7-jvv2.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.richmondgov.com/resource/xqn7-jvv2.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "contract_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -39221,8 +38933,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xqn7-jvv2 (City Contracts) on "
       "data.richmondgov.com. SODA records API "
-      "(/resource/xqn7-jvv2.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/xqn7-jvv2.json), $offset paging, keyed on contract_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_5706F459DF", .name = "data.richmondgov.com - City Budget - General Fund",
     .name_ja = "data.richmondgov.com - City Budget - General Fund",
@@ -39747,7 +39458,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/ey9v-j62i.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -39755,8 +39466,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ey9v-j62i (Fulton County Jail Bookings (Public)) "
       "on performance.fultoncountyga.gov. SODA records API "
-      "(/resource/ey9v-j62i.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ey9v-j62i.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_924382ED37", .name = "performance.fultoncountyga.gov - Jail Report: Bookings and "
       "Releases",
@@ -39767,7 +39477,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/8qau-g5ub.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -39775,8 +39485,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 8qau-g5ub (Jail Report: Bookings and Releases) "
       "on performance.fultoncountyga.gov. SODA records API "
-      "(/resource/8qau-g5ub.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/8qau-g5ub.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_8DBAAB189B", .name = "performance.fultoncountyga.gov - Superior Court: Current Pending "
       "Cases",
@@ -39787,7 +39496,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/u8gi-zru8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -39795,8 +39504,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset u8gi-zru8 (Superior Court: Current Pending "
       "Cases) on performance.fultoncountyga.gov. SODA records API "
-      "(/resource/u8gi-zru8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/u8gi-zru8.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A5BA4A6ADF", .name = "performance.fultoncountyga.gov - FCSO App: Current Jail Inmates "
       "List",
@@ -39807,7 +39515,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/3vfv-9mmr.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -39815,8 +39523,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 3vfv-9mmr (FCSO App: Current Jail Inmates List) "
       "on performance.fultoncountyga.gov. SODA records API "
-      "(/resource/3vfv-9mmr.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/3vfv-9mmr.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D91FD2084B", .name = "performance.fultoncountyga.gov - Fulton Department Performance "
       "Measures 2",
@@ -39827,7 +39534,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/9gsj-dpqe.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -39835,8 +39542,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 9gsj-dpqe (Fulton Department Performance "
       "Measures 2) on performance.fultoncountyga.gov. SODA records API "
-      "(/resource/9gsj-dpqe.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/9gsj-dpqe.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-12, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3840BDCAF7", .name = "performance.fultoncountyga.gov - Atlanta Police Zones_data",
     .name_ja = "performance.fultoncountyga.gov - Atlanta Police Zones_data",
@@ -39866,7 +39572,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/724f-xvzq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -39874,8 +39580,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 724f-xvzq (Sheriff App: Inmate Advocacy Census "
       "Report (For Pie Chart)) on performance.fultoncountyga.gov. SODA "
-      "records API (/resource/724f-xvzq.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/724f-xvzq.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_245D2EF1DA", .name = "performance.fultoncountyga.gov - Crime Rate By Jurisdiction",
@@ -39967,7 +39672,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/2x5x-x9k6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -39976,7 +39681,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset 2x5x-x9k6 (Superior Court: Monthly Clearance "
       "Rates, per Case Category) on performance.fultoncountyga.gov. "
       "SODA records API (/resource/2x5x-x9k6.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_40E675FAE5", .name = "performance.fultoncountyga.gov - Neighborly ERA Applications",
@@ -40006,7 +39711,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/izc5-c4qc.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40014,8 +39719,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset izc5-c4qc (Juvenile Court: Cases Filed) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/izc5-c4qc.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/izc5-c4qc.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A18F5E736C", .name = "performance.fultoncountyga.gov - Superior Court, Pending Cases "
       "per Month",
@@ -40026,7 +39730,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/ajmt-n2dz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40034,8 +39738,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ajmt-n2dz (Superior Court, Pending Cases per "
       "Month) on performance.fultoncountyga.gov. SODA records API "
-      "(/resource/ajmt-n2dz.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ajmt-n2dz.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C5CE48CB2E", .name = "performance.fultoncountyga.gov - City of Atlanta Crime Incidents",
     .name_ja = "performance.fultoncountyga.gov - City of Atlanta Crime Incidents",
@@ -40083,7 +39786,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/e8ne-c2s2.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40091,8 +39794,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset e8ne-c2s2 (Superior Court Case Assignments) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/e8ne-c2s2.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/e8ne-c2s2.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_85D4173EBD", .name = "performance.fultoncountyga.gov - EMIS COVID19 Real Hospital Data",
     .name_ja = "performance.fultoncountyga.gov - EMIS COVID19 Real Hospital Data",
@@ -40161,7 +39863,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/kp4p-scak.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40169,8 +39871,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset kp4p-scak (Vendor Payments) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/kp4p-scak.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/kp4p-scak.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_93EAEEEECC", .name = "performance.fultoncountyga.gov - Fulton County Population by Age "
       "and Sex, 2019",
@@ -40279,7 +39980,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/cbu2-qs5w.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40287,8 +39988,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset cbu2-qs5w (Monthly Eviction Filings) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/cbu2-qs5w.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/cbu2-qs5w.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-28, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6C3F344780", .name = "performance.fultoncountyga.gov - Sheriff/Jail: Admin Report Sick "
       "Call",
@@ -40299,7 +39999,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/59d9-dh4y.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40307,8 +40007,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 59d9-dh4y (Sheriff/Jail: Admin Report Sick Call) "
       "on performance.fultoncountyga.gov. SODA records API "
-      "(/resource/59d9-dh4y.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/59d9-dh4y.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_AC49A97EAF", .name = "performance.fultoncountyga.gov - GDP for U.S. Counties",
     .name_ja = "performance.fultoncountyga.gov - GDP for U.S. Counties",
@@ -40357,7 +40056,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/fmbf-cqxn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40365,8 +40064,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset fmbf-cqxn (Election Ballot Applications) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/fmbf-cqxn.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/fmbf-cqxn.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_B7188DAFD5", .name = "performance.fultoncountyga.gov - Quarterly House Price Index for "
       "Large Metropolitan Areas",
@@ -40437,7 +40135,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/hf8e-sig8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40445,8 +40143,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset hf8e-sig8 (Total Daily Jail Population) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/hf8e-sig8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/hf8e-sig8.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_89ED41B759", .name = "performance.fultoncountyga.gov - City of Atlanta Crime Incidents",
     .name_ja = "performance.fultoncountyga.gov - City of Atlanta Crime Incidents",
@@ -40515,7 +40212,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/b4va-d69q.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40523,8 +40220,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset b4va-d69q (Jail Grady Stats) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/b4va-d69q.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/b4va-d69q.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_DA9967FE89", .name = "performance.fultoncountyga.gov - Building Permits By Zip Code",
     .name_ja = "performance.fultoncountyga.gov - Building Permits By Zip Code",
@@ -40553,7 +40249,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/qcdw-9gmi.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40561,8 +40257,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qcdw-9gmi (TSPLOST Projects: Summary) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/qcdw-9gmi.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qcdw-9gmi.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_28643AE617", .name = "performance.fultoncountyga.gov - Budget (Wide Format)",
     .name_ja = "performance.fultoncountyga.gov - Budget (Wide Format)",
@@ -40592,7 +40287,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/max9-fv4m.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40601,7 +40296,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset max9-fv4m (Average Weekly Wages for Fulton "
       "County, Atlanta MSA and U.S.) on performance.fultoncountyga.gov. "
       "SODA records API (/resource/max9-fv4m.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_9D3BAE2DF3", .name = "performance.fultoncountyga.gov - Revenue Collections",
@@ -40632,7 +40327,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/nv47-w5cu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40641,8 +40336,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset nv47-w5cu (State Court Public Dashboard: Total "
       "Pending Criminal Cases by Month) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/nv47-w5cu.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/nv47-w5cu.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C9334BB84C", .name = "performance.fultoncountyga.gov - Bi-Monthly Consumer Price Index "
       "for Atlanta Metro and U.S. Cities",
@@ -40653,7 +40347,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/jysc-3ygp.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40662,8 +40356,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset jysc-3ygp (Bi-Monthly Consumer Price Index for "
       "Atlanta Metro and U.S. Cities) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/jysc-3ygp.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/jysc-3ygp.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-28, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_475035650F", .name = "performance.fultoncountyga.gov - Library Customer Service Survey",
     .name_ja = "performance.fultoncountyga.gov - Library Customer Service Survey",
@@ -40693,7 +40386,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/qvxz-irr8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40701,8 +40394,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qvxz-irr8 (Daily Jail Population by Location) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/qvxz-irr8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qvxz-irr8.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-02, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_B9DBFC2F18", .name = "performance.fultoncountyga.gov - Fulton Department Performance "
       "Measures 2",
@@ -40713,7 +40405,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/tnvh-pvxk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40721,8 +40413,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset tnvh-pvxk (Fulton Department Performance "
       "Measures 2) on performance.fultoncountyga.gov. SODA records API "
-      "(/resource/tnvh-pvxk.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/tnvh-pvxk.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-12, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_1055FFE1BB", .name = "performance.fultoncountyga.gov - Small Area Fair Market Rents - "
       "Metro Atlanta",
@@ -40813,7 +40504,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/nday-3c8i.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40821,8 +40512,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset nday-3c8i (Aging of Defendants in Jail) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/nday-3c8i.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/nday-3c8i.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_968E61F8AA", .name = "performance.fultoncountyga.gov - Law Enforcement Clearance Rates",
     .name_ja = "performance.fultoncountyga.gov - Law Enforcement Clearance Rates",
@@ -40852,7 +40542,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/rwke-8znx.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40861,8 +40551,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset rwke-8znx (SC All Judges, Defendants in Jail per "
       "Month, by Case Status and Availability for Trial) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/rwke-8znx.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/rwke-8znx.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_5606EE0B09", .name = "performance.fultoncountyga.gov - Quarterly Census of Employment "
       "& Wages",
@@ -40873,7 +40562,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/x9jk-k6si.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40881,8 +40570,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset x9jk-k6si (Quarterly Census of Employment & "
       "Wages) on performance.fultoncountyga.gov. SODA records API "
-      "(/resource/x9jk-k6si.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/x9jk-k6si.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_5EF2574951", .name = "performance.fultoncountyga.gov - Project ORCA: Open and Closed "
       "Cases by JudgeName",
@@ -40913,7 +40601,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/3xh5-hqfs.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40921,8 +40609,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 3xh5-hqfs (Superior Court, Cases Pending Over 1 "
       "Year, Per Month) on performance.fultoncountyga.gov. SODA records "
-      "API (/resource/3xh5-hqfs.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/3xh5-hqfs.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_397641ECEA", .name = "performance.fultoncountyga.gov - Superior Court Dashboard: "
       "Update History",
@@ -40933,7 +40620,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/iwcz-fkim.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40941,8 +40628,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset iwcz-fkim (Superior Court Dashboard: Update "
       "History) on performance.fultoncountyga.gov. SODA records API "
-      "(/resource/iwcz-fkim.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/iwcz-fkim.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_CD619CCEDC", .name = "performance.fultoncountyga.gov - Strategic Performance Measures",
     .name_ja = "performance.fultoncountyga.gov - Strategic Performance Measures",
@@ -40972,7 +40658,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/id2i-g293.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -40980,8 +40666,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset id2i-g293 (Monthly Unemployment Rate for Fulton "
       "County and Select Areas) on performance.fultoncountyga.gov. SODA "
-      "records API (/resource/id2i-g293.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/id2i-g293.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_4296D09BB2", .name = "performance.fultoncountyga.gov - Purchasing: Purchase Orders",
@@ -41011,7 +40696,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/y879-3vfy.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -41019,8 +40704,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset y879-3vfy (Monthly Library Statistics) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/y879-3vfy.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/y879-3vfy.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-03, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_86C187FC31", .name = "performance.fultoncountyga.gov - U.S. County Populations "
       "(>65,000)",
@@ -41051,7 +40735,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/s4zx-jhc9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -41059,8 +40743,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset s4zx-jhc9 (Jail Report: Average Length of Stay) "
       "on performance.fultoncountyga.gov. SODA records API "
-      "(/resource/s4zx-jhc9.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/s4zx-jhc9.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_5083DC7C52", .name = "performance.fultoncountyga.gov - Public Transportation Usage for "
       "Travel to Work by U.S. County",
@@ -41191,7 +40874,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/xn6q-ew5j.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -41199,8 +40882,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xn6q-ew5j (Jail Outsourcing Counts per Day) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/xn6q-ew5j.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/xn6q-ew5j.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_702CDEEF04", .name = "performance.fultoncountyga.gov - State Court Public Dashboard: "
       "Pending Criminal Cases by Judge",
@@ -41211,7 +40893,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/dg7p-62bk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -41219,8 +40901,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset dg7p-62bk (State Court Public Dashboard: Pending "
       "Criminal Cases by Judge) on performance.fultoncountyga.gov. SODA "
-      "records API (/resource/dg7p-62bk.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/dg7p-62bk.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_4F232F5B10", .name = "performance.fultoncountyga.gov - Health and Human Services: Food "
@@ -41271,7 +40952,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.fultoncountyga.gov/resource/crdt-384y.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -41279,8 +40960,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset crdt-384y (County Advance Voting Summary) on "
       "performance.fultoncountyga.gov. SODA records API "
-      "(/resource/crdt-384y.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/crdt-384y.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_34CFD04657", .name = "performance.fultoncountyga.gov - Computers and Internet "
       "Subscriptions Among Fulton County Residents",
@@ -41742,15 +41422,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/an3x-cnmw.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset an3x-cnmw (Parcels) on data.wcad.org. SODA "
-      "records API (/resource/an3x-cnmw.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/an3x-cnmw.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_915CE0AAD1", .name = "data.wcad.org - Agents of Record",
@@ -41761,7 +41440,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/rt65-q2b3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -41769,7 +41448,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset rt65-q2b3 (Agents of Record) on data.wcad.org. "
       "SODA records API (/resource/rt65-q2b3.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_BB83B4FD2A", .name = "data.wcad.org - Owner",
@@ -41780,15 +41459,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/bbia-wsxs.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset bbia-wsxs (Owner) on data.wcad.org. SODA records "
-      "API (/resource/bbia-wsxs.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/bbia-wsxs.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6F60A1DA41", .name = "data.wcad.org - Property - PropertyDataExport",
     .name_ja = "data.wcad.org - Property - PropertyDataExport",
@@ -41798,7 +41476,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/ij43-xknu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -41806,7 +41484,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ij43-xknu (Property - PropertyDataExport) on "
       "data.wcad.org. SODA records API (/resource/ij43-xknu.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_FE5673DC71", .name = "data.wcad.org - Property - Preliminary",
@@ -41817,7 +41495,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/553d-hn26.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -41825,7 +41503,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 553d-hn26 (Property - Preliminary) on "
       "data.wcad.org. SODA records API (/resource/553d-hn26.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_8B09C6A7AB", .name = "data.wcad.org - Property - Certified",
@@ -41836,7 +41514,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/ai3c-c9pf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -41844,7 +41522,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ai3c-c9pf (Property - Certified) on "
       "data.wcad.org. SODA records API (/resource/ai3c-c9pf.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4C56346E95", .name = "data.wcad.org - Appeals",
@@ -41874,7 +41552,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/2ckt-cqwj.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -41882,7 +41560,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2ckt-cqwj (Land - PropertyDataExport) on "
       "data.wcad.org. SODA records API (/resource/2ckt-cqwj.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0CDAAF7BB5", .name = "data.wcad.org - Property Characteristics",
@@ -41893,7 +41571,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/cvyp-ab5t.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -41901,7 +41579,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset cvyp-ab5t (Property Characteristics) on "
       "data.wcad.org. SODA records API (/resource/cvyp-ab5t.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_510CA4B549", .name = "data.wcad.org - Sale - PropertyDataExport",
@@ -41912,7 +41590,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/pvyy-mm8r.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -41920,7 +41598,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset pvyy-mm8r (Sale - PropertyDataExport) on "
       "data.wcad.org. SODA records API (/resource/pvyy-mm8r.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C5F351F7E1", .name = "data.wcad.org - Exemptions",
@@ -41931,15 +41609,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/nbn7-h4pp.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset nbn7-h4pp (Exemptions) on data.wcad.org. SODA "
-      "records API (/resource/nbn7-h4pp.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/nbn7-h4pp.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_B77EE2A3EE", .name = "data.wcad.org - Building Permits",
@@ -41950,7 +41627,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/fqhf-gyjx.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -41958,7 +41635,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset fqhf-gyjx (Building Permits) on data.wcad.org. "
       "SODA records API (/resource/fqhf-gyjx.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_EE8C89C961", .name = "data.wcad.org - AgentAppeals",
@@ -41988,15 +41665,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/em3v-vwsk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset em3v-vwsk (Subdivisions) on data.wcad.org. SODA "
-      "records API (/resource/em3v-vwsk.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/em3v-vwsk.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_55D0D8BC1F", .name = "data.wcad.org - Segment - PropertyDataExport",
@@ -42045,15 +41721,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/vgnm-5xkr.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset vgnm-5xkr (MUD) on data.wcad.org. SODA records "
-      "API (/resource/vgnm-5xkr.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/vgnm-5xkr.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_5CBA6CFEA1", .name = "data.wcad.org - ESD",
     .name_ja = "data.wcad.org - ESD",
@@ -42063,15 +41738,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/636c-i7s2.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 636c-i7s2 (ESD) on data.wcad.org. SODA records "
-      "API (/resource/636c-i7s2.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/636c-i7s2.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_08B0926290", .name = "data.wcad.org - Sale - Preliminary",
     .name_ja = "data.wcad.org - Sale - Preliminary",
@@ -42081,7 +41755,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/8p3y-6p23.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42089,7 +41763,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 8p3y-6p23 (Sale - Preliminary) on data.wcad.org. "
       "SODA records API (/resource/8p3y-6p23.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_AF1E40CF37", .name = "data.wcad.org - Sale - Certified",
@@ -42100,7 +41774,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/2k72-e257.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42108,7 +41782,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2k72-e257 (Sale - Certified) on data.wcad.org. "
       "SODA records API (/resource/2k72-e257.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_7E3F466FC0", .name = "data.wcad.org - Final Values - Certified",
@@ -42119,7 +41793,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/2a8c-uwfx.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42127,7 +41801,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2a8c-uwfx (Final Values - Certified) on "
       "data.wcad.org. SODA records API (/resource/2a8c-uwfx.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_DEFE9BF463", .name = "data.wcad.org - Asmt - Certified",
@@ -42138,7 +41812,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/yeqp-u7bx.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42146,7 +41820,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset yeqp-u7bx (Asmt - Certified) on data.wcad.org. "
       "SODA records API (/resource/yeqp-u7bx.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_D1203E77A5", .name = "data.wcad.org - Final Values - Preliminary",
@@ -42157,7 +41831,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/w6ik-bzmf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42165,7 +41839,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset w6ik-bzmf (Final Values - Preliminary) on "
       "data.wcad.org. SODA records API (/resource/w6ik-bzmf.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A4617440E6", .name = "data.wcad.org - Document Info",
@@ -42176,15 +41850,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/hfe8-ht8p.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset hfe8-ht8p (Document Info) on data.wcad.org. SODA "
-      "records API (/resource/hfe8-ht8p.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/hfe8-ht8p.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_47A47985B6", .name = "data.wcad.org - Improvement Real Property - Preliminary",
@@ -42195,7 +41868,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/nncq-auvt.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42203,8 +41876,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset nncq-auvt (Improvement Real Property - "
       "Preliminary) on data.wcad.org. SODA records API "
-      "(/resource/nncq-auvt.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/nncq-auvt.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_EE1CD131AC", .name = "data.wcad.org - Imp Seg Real Property - certified",
     .name_ja = "data.wcad.org - Imp Seg Real Property - certified",
@@ -42214,7 +41886,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/xs93-mfpk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42222,7 +41894,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xs93-mfpk (Imp Seg Real Property - certified) on "
       "data.wcad.org. SODA records API (/resource/xs93-mfpk.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_867FC6F787", .name = "data.wcad.org - Sales History - Certified",
@@ -42233,7 +41905,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/kdj3-9hpg.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42241,7 +41913,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset kdj3-9hpg (Sales History - Certified) on "
       "data.wcad.org. SODA records API (/resource/kdj3-9hpg.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_92A39BCF08", .name = "data.wcad.org - Sale History - Preliminary",
@@ -42252,7 +41924,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/imyw-kzx7.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42260,7 +41932,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset imyw-kzx7 (Sale History - Preliminary) on "
       "data.wcad.org. SODA records API (/resource/imyw-kzx7.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4906B674BD", .name = "data.wcad.org - 2025 Avg A & Avg HS",
@@ -42290,7 +41962,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/wdp6-f3zg.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42298,7 +41970,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset wdp6-f3zg (Recent Sales - Preliminary) on "
       "data.wcad.org. SODA records API (/resource/wdp6-f3zg.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_7E2A82B936", .name = "data.wcad.org - Improvement Real Property - Certified",
@@ -42309,7 +41981,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/2huh-jk3y.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42317,8 +41989,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2huh-jk3y (Improvement Real Property - "
       "Certified) on data.wcad.org. SODA records API "
-      "(/resource/2huh-jk3y.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/2huh-jk3y.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_49ACB30FF3", .name = "data.wcad.org - Imp Seg Real Property - Preliminary",
     .name_ja = "data.wcad.org - Imp Seg Real Property - Preliminary",
@@ -42328,7 +41999,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/xqvg-7nhz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42336,7 +42007,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xqvg-7nhz (Imp Seg Real Property - Preliminary) "
       "on data.wcad.org. SODA records API (/resource/xqvg-7nhz.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_ED1E3EAD95", .name = "data.wcad.org - Cities",
@@ -42347,15 +42018,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/iwdk-wcuk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset iwdk-wcuk (Cities) on data.wcad.org. SODA "
-      "records API (/resource/iwdk-wcuk.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/iwdk-wcuk.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_9431C3A452", .name = "data.wcad.org - TSGLand - Preliminary",
@@ -42366,7 +42036,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/7zhv-cmeg.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42374,7 +42044,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 7zhv-cmeg (TSGLand - Preliminary) on "
       "data.wcad.org. SODA records API (/resource/7zhv-cmeg.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_023D5C557C", .name = "data.wcad.org - Property Cama-Certified",
@@ -42385,7 +42055,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/xrxg-afjm.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42393,7 +42063,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xrxg-afjm (Property Cama-Certified) on "
       "data.wcad.org. SODA records API (/resource/xrxg-afjm.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_62D2B550A3", .name = "data.wcad.org - County Boundary",
@@ -42404,7 +42074,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/mnjq-32wk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42412,7 +42082,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset mnjq-32wk (County Boundary) on data.wcad.org. "
       "SODA records API (/resource/mnjq-32wk.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_8606B6CB6D", .name = "data.wcad.org - WS & ID",
@@ -42423,15 +42093,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/nmrn-ys4h.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset nmrn-ys4h (WS & ID) on data.wcad.org. SODA "
-      "records API (/resource/nmrn-ys4h.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/nmrn-ys4h.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_09A434E322", .name = "data.wcad.org - Imp Seg Commercial Property - Certified",
@@ -42442,7 +42111,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/wwak-u4ps.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42450,8 +42119,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset wwak-u4ps (Imp Seg Commercial Property - "
       "Certified) on data.wcad.org. SODA records API "
-      "(/resource/wwak-u4ps.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/wwak-u4ps.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_DF24C05D3A", .name = "data.wcad.org - Property Cama - Preliminary",
     .name_ja = "data.wcad.org - Property Cama - Preliminary",
@@ -42461,7 +42129,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/n6iu-m7q2.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42469,7 +42137,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset n6iu-m7q2 (Property Cama - Preliminary) on "
       "data.wcad.org. SODA records API (/resource/n6iu-m7q2.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4BD12A5507", .name = "data.wcad.org - Abstracts",
@@ -42480,15 +42148,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/mmbj-2sni.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset mmbj-2sni (Abstracts) on data.wcad.org. SODA "
-      "records API (/resource/mmbj-2sni.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/mmbj-2sni.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_2F401DEB01", .name = "data.wcad.org - PID",
@@ -42499,15 +42166,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/fbdh-ywys.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset fbdh-ywys (PID) on data.wcad.org. SODA records "
-      "API (/resource/fbdh-ywys.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/fbdh-ywys.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_5ABB146741", .name = "data.wcad.org - TSGLand - Certified",
     .name_ja = "data.wcad.org - TSGLand - Certified",
@@ -42517,7 +42183,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/bens-i2m7.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42525,7 +42191,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset bens-i2m7 (TSGLand - Certified) on "
       "data.wcad.org. SODA records API (/resource/bens-i2m7.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C9DAF56F6B", .name = "data.wcad.org - Process Summary Information",
@@ -42555,15 +42221,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/7bnq-gqjq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 7bnq-gqjq (ISD) on data.wcad.org. SODA records "
-      "API (/resource/7bnq-gqjq.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/7bnq-gqjq.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4FE3C78A1D", .name = "data.wcad.org - Property Link Information",
     .name_ja = "data.wcad.org - Property Link Information",
@@ -42592,7 +42257,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/8tew-hn9u.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42600,7 +42265,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 8tew-hn9u (Recent Sales - Certified) on "
       "data.wcad.org. SODA records API (/resource/8tew-hn9u.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_67CE15B9CB", .name = "data.wcad.org - Asmt",
@@ -42611,15 +42276,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/d96f-ma4e.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset d96f-ma4e (Asmt) on data.wcad.org. SODA records "
-      "API (/resource/d96f-ma4e.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/d96f-ma4e.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-05, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F7979E610A", .name = "data.wcad.org - Road Districts",
     .name_ja = "data.wcad.org - Road Districts",
@@ -42629,7 +42293,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/marq-fgs6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42637,7 +42301,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset marq-fgs6 (Road Districts) on data.wcad.org. "
       "SODA records API (/resource/marq-fgs6.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_9964691AE2", .name = "data.wcad.org - Property CamaPP - Preliminary",
@@ -42648,7 +42312,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/phjc-d4zu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42656,7 +42320,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset phjc-d4zu (Property CamaPP - Preliminary) on "
       "data.wcad.org. SODA records API (/resource/phjc-d4zu.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_AD6826154A", .name = "data.wcad.org - Imp Seg Mobile Home Only - certified",
@@ -42667,7 +42331,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/cxdt-fupp.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42675,7 +42339,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset cxdt-fupp (Imp Seg Mobile Home Only - certified) "
       "on data.wcad.org. SODA records API (/resource/cxdt-fupp.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_BDB5A6FACD", .name = "data.wcad.org - Imp Seg Mobile Home Only - Preliminary",
@@ -42724,15 +42388,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/n325-ctbt.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset n325-ctbt (Watershed) on data.wcad.org. SODA "
-      "records API (/resource/n325-ctbt.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/n325-ctbt.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_8DEE07619C", .name = "data.wcad.org - Improvement Mobile Home Only - Certified",
@@ -42743,7 +42406,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/uynm-yzqd.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42751,8 +42414,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset uynm-yzqd (Improvement Mobile Home Only - "
       "Certified) on data.wcad.org. SODA records API "
-      "(/resource/uynm-yzqd.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/uynm-yzqd.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_5F83953806", .name = "data.wcad.org - Imp Seg Commercial Property - Preliminary",
     .name_ja = "data.wcad.org - Imp Seg Commercial Property - Preliminary",
@@ -42762,7 +42424,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/t9au-8afa.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42770,8 +42432,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset t9au-8afa (Imp Seg Commercial Property - "
       "Preliminary) on data.wcad.org. SODA records API "
-      "(/resource/t9au-8afa.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/t9au-8afa.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_E136838B21", .name = "data.wcad.org - Cadastral Lines",
     .name_ja = "data.wcad.org - Cadastral Lines",
@@ -42781,7 +42442,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/vda3-vy7g.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42789,7 +42450,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset vda3-vy7g (Cadastral Lines) on data.wcad.org. "
       "SODA records API (/resource/vda3-vy7g.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_D35C22CFC3", .name = "data.wcad.org - Imp Seg Mobile Home - Preliminary",
@@ -42838,15 +42499,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/absk-uy9g.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset absk-uy9g (PropOwner) on data.wcad.org. SODA "
-      "records API (/resource/absk-uy9g.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/absk-uy9g.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-05, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_AE2BEDFC0F", .name = "data.wcad.org - Improvement Personal Property - Certified",
@@ -42857,7 +42517,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/i9eu-7itc.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42865,8 +42525,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset i9eu-7itc (Improvement Personal Property - "
       "Certified) on data.wcad.org. SODA records API "
-      "(/resource/i9eu-7itc.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/i9eu-7itc.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2616248F2A", .name = "data.wcad.org - WC & ID",
     .name_ja = "data.wcad.org - WC & ID",
@@ -42876,15 +42535,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/fzga-mm2z.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset fzga-mm2z (WC & ID) on data.wcad.org. SODA "
-      "records API (/resource/fzga-mm2z.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/fzga-mm2z.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_440AFB5A32", .name = "data.wcad.org - Defined Areas",
@@ -42895,15 +42553,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/7ezg-6767.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 7ezg-6767 (Defined Areas) on data.wcad.org. SODA "
-      "records API (/resource/7ezg-6767.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/7ezg-6767.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_D8FD158624", .name = "data.wcad.org - TIF",
@@ -42914,15 +42571,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/tj7t-2s76.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset tj7t-2s76 (TIF) on data.wcad.org. SODA records "
-      "API (/resource/tj7t-2s76.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/tj7t-2s76.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_280ADC0DD8", .name = "data.wcad.org - Imp Seg Mobile Home - certified",
     .name_ja = "data.wcad.org - Imp Seg Mobile Home - certified",
@@ -42932,7 +42588,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/ft7r-hfpk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42940,7 +42596,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ft7r-hfpk (Imp Seg Mobile Home - certified) on "
       "data.wcad.org. SODA records API (/resource/ft7r-hfpk.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_9E94D78799", .name = "data.wcad.org - Community College District",
@@ -42951,7 +42607,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/7vaa-f6rz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42959,7 +42615,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 7vaa-f6rz (Community College District) on "
       "data.wcad.org. SODA records API (/resource/7vaa-f6rz.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_EBEA7A6832", .name = "data.wcad.org - Improvement Personal Property - Preliminary",
@@ -42970,7 +42626,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/vzrg-4b76.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -42978,8 +42634,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset vzrg-4b76 (Improvement Personal Property - "
       "Preliminary) on data.wcad.org. SODA records API "
-      "(/resource/vzrg-4b76.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/vzrg-4b76.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_9C04B2A4EF", .name = "data.wcad.org - Agent BI Accounts",
     .name_ja = "data.wcad.org - Agent BI Accounts",
@@ -43027,7 +42682,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/u2bi-mkix.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -43035,8 +42690,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset u2bi-mkix (Improvement Mobile Home Only - "
       "Preliminary) on data.wcad.org. SODA records API "
-      "(/resource/u2bi-mkix.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/u2bi-mkix.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0278F125C9", .name = "data.wcad.org - Imp Seg Personal Property - certified",
     .name_ja = "data.wcad.org - Imp Seg Personal Property - certified",
@@ -43046,7 +42700,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/tqcu-bv9a.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -43054,8 +42708,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset tqcu-bv9a (Imp Seg Personal Property - "
       "certified) on data.wcad.org. SODA records API "
-      "(/resource/tqcu-bv9a.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/tqcu-bv9a.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_6D104DDE6A", .name = "data.wcad.org - Property CamaPP - Certified",
     .name_ja = "data.wcad.org - Property CamaPP - Certified",
@@ -43065,7 +42718,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/6gxr-fvn9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -43073,7 +42726,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 6gxr-fvn9 (Property CamaPP - Certified) on "
       "data.wcad.org. SODA records API (/resource/6gxr-fvn9.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_200AC34706", .name = "data.wcad.org - Page Index",
@@ -43084,15 +42737,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/ib5u-5j97.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ib5u-5j97 (Page Index) on data.wcad.org. SODA "
-      "records API (/resource/ib5u-5j97.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/ib5u-5j97.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_9A8D6594E5", .name = "data.wcad.org - Limited Districts",
@@ -43103,7 +42755,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/n7nm-89fv.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -43111,7 +42763,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset n7nm-89fv (Limited Districts) on data.wcad.org. "
       "SODA records API (/resource/n7nm-89fv.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_B77031BAE8", .name = "data.wcad.org - 2021 ARB values for lawsuits",
@@ -43141,15 +42793,14 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.wcad.org/resource/u3ut-ntz9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
     .timeout_ms = 40000,
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset u3ut-ntz9 (WilcoParcels) on data.wcad.org. SODA "
-      "records API (/resource/u3ut-ntz9.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/u3ut-ntz9.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_43D6108B20", .name = "data.wcad.org - Appeal Code Description",
@@ -44895,7 +44546,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.weho.org/resource/xd5y-dzvf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -44903,7 +44554,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xd5y-dzvf (WeHo Filming Activity) on "
       "data.weho.org. SODA records API (/resource/xd5y-dzvf.json), "
-      "$offset paging, keyed on Socrata :id. Discovered via the "
+      "$offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the "
       "api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_855511A414", .name = "data.weho.org - Planning Dashboard",
@@ -44971,7 +44622,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.weho.org/resource/fiyy-83j4.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -44979,7 +44630,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset fiyy-83j4 (Public Parking) on data.weho.org. "
       "SODA records API (/resource/fiyy-83j4.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-24, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_6B73BCCB7C", .name = "data.weho.org - Building and Safety Dashboard",
@@ -46702,7 +46353,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cityofberkeley.info/resource/rwnf-bu3w.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -46710,8 +46361,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset rwnf-bu3w (Business Licenses) on "
       "data.cityofberkeley.info. SODA records API "
-      "(/resource/rwnf-bu3w.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/rwnf-bu3w.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C836A939C2", .name = "data.cityofberkeley.info - Taxable Square Footage",
     .name_ja = "data.cityofberkeley.info - Taxable Square Footage",
@@ -46739,9 +46389,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.cityofberkeley.info/resource/5vy5-rwja.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://data.cityofberkeley.info/resource/5vy5-rwja.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "beso_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -46750,8 +46400,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset 5vy5-rwja (BESO Building Energy Data and "
       "Compliance Status - 15,000 sqft and greater) on "
       "data.cityofberkeley.info. SODA records API "
-      "(/resource/5vy5-rwja.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/5vy5-rwja.json), $offset paging, keyed on beso_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_61C472593A", .name = "data.cityofberkeley.info - Census Data 2000 And 2010",
     .name_ja = "data.cityofberkeley.info - Census Data 2000 And 2010",
@@ -48364,7 +48013,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://cthru.data.socrata.com/resource/9ttk-7vz6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -48372,8 +48021,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 9ttk-7vz6 (Commonwealth Of Massachusetts Payroll "
       "v4) on cthru.data.socrata.com. SODA records API "
-      "(/resource/9ttk-7vz6.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/9ttk-7vz6.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3EFC85F3CC", .name = "cthru.data.socrata.com - Settlements and Judgments",
     .name_ja = "cthru.data.socrata.com - Settlements and Judgments",
@@ -48476,9 +48124,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://cthru.data.socrata.com/resource/pnz5-htzq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://cthru.data.socrata.com/resource/pnz5-htzq.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "trans_no",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -48486,7 +48134,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset pnz5-htzq (New Hires) on cthru.data.socrata.com. "
       "SODA records API (/resource/pnz5-htzq.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on trans_no (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-22, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_1F482490A8", .name = "cthru.data.socrata.com - Commonwealth Revenue Collections",
@@ -48555,7 +48203,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -48564,8 +48212,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset kv7m-35wn "
       "(Budget_Actual_With_Other_Spending_Authorizationv3_Gen2) on "
       "cthru.data.socrata.com. SODA records API "
-      "(/resource/kv7m-35wn.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/kv7m-35wn.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_36482D88C0", .name = "cthru.data.socrata.com - Quasi Government Payroll As Of",
     .name_ja = "cthru.data.socrata.com - Quasi Government Payroll As Of",
@@ -48674,7 +48321,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://cthru.data.socrata.com/resource/2bxs-ytms.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -48682,8 +48329,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2bxs-ytms (Comptroller of the Commonwealth "
       "Spending) on cthru.data.socrata.com. SODA records API "
-      "(/resource/2bxs-ytms.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/2bxs-ytms.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_B0C8641CB5", .name = "cthru.data.socrata.com - Commonwealth Of Massachusetts Payroll "
       "v4",
@@ -48733,7 +48379,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.waterpointdata.org/resource/jfkt-jmqa.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -48741,8 +48387,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset jfkt-jmqa (Water Point Data Exchange "
       "(WPdx-Basic)) on data.waterpointdata.org. SODA records API "
-      "(/resource/jfkt-jmqa.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/jfkt-jmqa.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_AC35361279", .name = "data.waterpointdata.org - Water Point Data Exchange - Plus "
       "(WPdx+)",
@@ -48753,7 +48398,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.waterpointdata.org/resource/eqje-vguj.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -48761,8 +48406,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset eqje-vguj (Water Point Data Exchange - Plus "
       "(WPdx+)) on data.waterpointdata.org. SODA records API "
-      "(/resource/eqje-vguj.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/eqje-vguj.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_AF7D1AC8FA", .name = "data.waterpointdata.org - Archived WPDx+",
     .name_ja = "data.waterpointdata.org - Archived WPDx+",
@@ -49019,7 +48663,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.permits.performance.gov/resource/mcm3-xbid.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -49027,8 +48671,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset mcm3-xbid (Permitting Dashboard Full Dataset) on "
       "data.permits.performance.gov. SODA records API "
-      "(/resource/mcm3-xbid.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/mcm3-xbid.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_05D7825EE8", .name = "data.permits.performance.gov - FAA Categorical Exclusions",
     .name_ja = "data.permits.performance.gov - FAA Categorical Exclusions",
@@ -50242,7 +49885,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.roseville.ca.us/resource/buxi-gsvq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -50250,8 +49893,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset buxi-gsvq (Building Permits Issued) on "
       "data.roseville.ca.us. SODA records API "
-      "(/resource/buxi-gsvq.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/buxi-gsvq.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F567260322", .name = "data.roseville.ca.us - Average Monthly Electric Bill Comparison",
     .name_ja = "data.roseville.ca.us - Average Monthly Electric Bill Comparison",
@@ -50337,7 +49979,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.roseville.ca.us/resource/efci-2ssa.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -50345,8 +49987,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset efci-2ssa (Potholes Dataset) on "
       "data.roseville.ca.us. SODA records API "
-      "(/resource/efci-2ssa.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/efci-2ssa.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_FDD9CEB9F0", .name = "data.roseville.ca.us - Bus Ridership PW",
     .name_ja = "data.roseville.ca.us - Bus Ridership PW",
@@ -50356,7 +49997,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.roseville.ca.us/resource/hxsc-fv2m.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -50364,8 +50005,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset hxsc-fv2m (Bus Ridership PW) on "
       "data.roseville.ca.us. SODA records API "
-      "(/resource/hxsc-fv2m.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/hxsc-fv2m.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A320023C75", .name = "data.roseville.ca.us - Gallons per Capita Daily",
     .name_ja = "data.roseville.ca.us - Gallons per Capita Daily",
@@ -50508,7 +50148,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.roseville.ca.us/resource/ahf5-etm4.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -50516,8 +50156,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ahf5-etm4 (Cracks Sealed Dataset) on "
       "data.roseville.ca.us. SODA records API "
-      "(/resource/ahf5-etm4.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ahf5-etm4.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A33AE19D36", .name = "data.roseville.ca.us - Encampment_30Days",
     .name_ja = "data.roseville.ca.us - Encampment_30Days",
@@ -50604,7 +50243,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.roseville.ca.us/resource/vbbq-a756.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -50612,8 +50251,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset vbbq-a756 (Encampment_Historical) on "
       "data.roseville.ca.us. SODA records API "
-      "(/resource/vbbq-a756.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/vbbq-a756.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_16AFCA0E91", .name = "data.roseville.ca.us - Housing Choice Vouchers Available and "
       "Utilized",
@@ -54821,7 +54459,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.transparentrichmond.org/resource/k4y4-5quj.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -54829,8 +54467,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset k4y4-5quj (Richmond Police Department - CAD "
       "Events) on www.transparentrichmond.org. SODA records API "
-      "(/resource/k4y4-5quj.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/k4y4-5quj.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-12, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4506F52E94", .name = "www.transparentrichmond.org - Richmond Police Department - Crime "
       "Incidents",
@@ -54841,7 +54478,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.transparentrichmond.org/resource/t3nu-7bbq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -54849,8 +54486,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset t3nu-7bbq (Richmond Police Department - Crime "
       "Incidents) on www.transparentrichmond.org. SODA records API "
-      "(/resource/t3nu-7bbq.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/t3nu-7bbq.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_68185089B9", .name = "www.transparentrichmond.org - Richmond Police Department - "
       "Citywide Traffic Crashes",
@@ -54861,7 +54497,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.transparentrichmond.org/resource/af5y-3epb.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -54869,8 +54505,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset af5y-3epb (Richmond Police Department - Citywide "
       "Traffic Crashes) on www.transparentrichmond.org. SODA records "
-      "API (/resource/af5y-3epb.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/af5y-3epb.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_E1E288D9A2", .name = "www.transparentrichmond.org - Richmond Police Department - "
       "Arrest Reports",
@@ -54901,7 +54536,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.transparentrichmond.org/resource/wbyy-d6gi.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -54910,7 +54545,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset wbyy-d6gi (Richmond Police Department - "
       "Complaints and Investigations) on www.transparentrichmond.org. "
       "SODA records API (/resource/wbyy-d6gi.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_C3AE016F9F", .name = "www.transparentrichmond.org - Affordable Housing Developments",
@@ -54941,7 +54576,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.transparentrichmond.org/resource/d62r-nicg.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -54949,8 +54584,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset d62r-nicg (Richmond Police Department - Use Of "
       "Force Incidents) on www.transparentrichmond.org. SODA records "
-      "API (/resource/d62r-nicg.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/d62r-nicg.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D678402732", .name = "www.transparentrichmond.org - Permit TRAK",
     .name_ja = "www.transparentrichmond.org - Permit TRAK",
@@ -55037,7 +54671,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.transparentrichmond.org/resource/asfd-zcvn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -55045,8 +54679,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset asfd-zcvn (Richmond Police Department - Firearm "
       "Discharge Incidents) on www.transparentrichmond.org. SODA "
-      "records API (/resource/asfd-zcvn.json), $offset paging, keyed on "
-      "Socrata :id. Discovered via the api.us.socrata.com federated "
+      "records API (/resource/asfd-zcvn.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated "
       "catalog." },
 
   { .id = "JO66_SOCRATA_1580A22D67", .name = "www.transparentrichmond.org - Richmond Police Department - "
@@ -55058,7 +54691,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.transparentrichmond.org/resource/jvek-qbi3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -55066,8 +54699,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset jvek-qbi3 (Richmond Police Department - Police "
       "Pursuits) on www.transparentrichmond.org. SODA records API "
-      "(/resource/jvek-qbi3.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/jvek-qbi3.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_01852F85D2", .name = "www.transparentrichmond.org - Richmond Community Survey",
     .name_ja = "www.transparentrichmond.org - Richmond Community Survey",
@@ -55739,7 +55371,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.transparentrichmond.org/resource/cmt9-bsrf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -55747,8 +55379,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset cmt9-bsrf (Waste Tonnage by Month and Sector) on "
       "www.transparentrichmond.org. SODA records API "
-      "(/resource/cmt9-bsrf.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/cmt9-bsrf.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_81806C4DFF", .name = "www.transparentrichmond.org - RHNA Allocations",
     .name_ja = "www.transparentrichmond.org - RHNA Allocations",
@@ -56363,7 +55994,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/24uj-dj8v.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -56371,8 +56002,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 24uj-dj8v (General Building Permits) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/24uj-dj8v.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/24uj-dj8v.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_E19FE4F28E", .name = "openperformance.edmonton.ca - Property Assessment Data (Current "
       "Calendar Year)",
@@ -56383,7 +56013,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/q7d6-ambg.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -56391,8 +56021,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset q7d6-ambg (Property Assessment Data (Current "
       "Calendar Year)) on openperformance.edmonton.ca. SODA records API "
-      "(/resource/q7d6-ambg.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/q7d6-ambg.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4B8401E2D7", .name = "openperformance.edmonton.ca - City of Edmonton - Business "
       "Licences",
@@ -56403,7 +56032,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/qhi4-bdpu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -56411,8 +56040,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qhi4-bdpu (City of Edmonton - Business Licences) "
       "on openperformance.edmonton.ca. SODA records API "
-      "(/resource/qhi4-bdpu.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qhi4-bdpu.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_125A69B04B", .name = "openperformance.edmonton.ca - Snow and Ice Clearing Route Status",
     .name_ja = "openperformance.edmonton.ca - Snow and Ice Clearing Route Status",
@@ -56482,7 +56110,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/dkk9-cj3x.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -56490,8 +56118,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset dkk9-cj3x (Property Information (Current "
       "Calendar Year)) on openperformance.edmonton.ca. SODA records API "
-      "(/resource/dkk9-cj3x.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/dkk9-cj3x.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0B7156E3E3", .name = "openperformance.edmonton.ca - City of Edmonton - Neighbourhoods",
     .name_ja = "openperformance.edmonton.ca - City of Edmonton - Neighbourhoods",
@@ -56501,7 +56128,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/65fr-66s6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -56509,8 +56136,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 65fr-66s6 (City of Edmonton - Neighbourhoods) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/65fr-66s6.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/65fr-66s6.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F14F4917A7", .name = "openperformance.edmonton.ca - Residential Street Cleaning "
       "Schedule",
@@ -56578,9 +56204,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://openperformance.edmonton.ca/resource/2ccn-pwtu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://openperformance.edmonton.ca/resource/2ccn-pwtu.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "city_file_number",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -56588,8 +56214,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 2ccn-pwtu (Development Permits) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/2ccn-pwtu.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/2ccn-pwtu.json), $offset paging, keyed on city_file_number (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A0B31261B2", .name = "openperformance.edmonton.ca - Pet Licenses by Neighbourhood",
     .name_ja = "openperformance.edmonton.ca - Pet Licenses by Neighbourhood",
@@ -56599,7 +56224,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/5squ-mg4w.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -56607,8 +56232,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 5squ-mg4w (Pet Licenses by Neighbourhood) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/5squ-mg4w.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/5squ-mg4w.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_73DB3F0871", .name = "openperformance.edmonton.ca - Traffic Disruptions",
     .name_ja = "openperformance.edmonton.ca - Traffic Disruptions",
@@ -56618,7 +56242,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/k4tx-5k8p.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -56626,8 +56250,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset k4tx-5k8p (Traffic Disruptions) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/k4tx-5k8p.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/k4tx-5k8p.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_B07BC0B593", .name = "openperformance.edmonton.ca - Water Levels and Flows",
     .name_ja = "openperformance.edmonton.ca - Water Levels and Flows",
@@ -56694,7 +56317,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/eecg-fc54.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -56702,8 +56325,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset eecg-fc54 (Trees) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/eecg-fc54.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/eecg-fc54.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F472374323", .name = "openperformance.edmonton.ca - Historical: COVID-19 in Alberta: "
       "Rate of COVID-19 cases (per 100,000 population) in Alberta and "
@@ -56835,7 +56457,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/r9z6-7mh8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -56843,8 +56465,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset r9z6-7mh8 (Media Releases) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/r9z6-7mh8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/r9z6-7mh8.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_613B41AC11", .name = "openperformance.edmonton.ca - Rainfall History - (2013 - 2015)",
     .name_ja = "openperformance.edmonton.ca - Rainfall History - (2013 - 2015)",
@@ -56895,7 +56516,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/q8e4-6g4e.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -56903,8 +56524,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset q8e4-6g4e (Weather Station Locations - "
       "Environment Canada) on openperformance.edmonton.ca. SODA records "
-      "API (/resource/q8e4-6g4e.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/q8e4-6g4e.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_8460EC8268", .name = "openperformance.edmonton.ca - Historical: COVID-19 in Alberta: "
       "Current Outbreak Locations",
@@ -57054,7 +56674,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/xgwu-c37w.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57062,8 +56682,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xgwu-c37w (Bylaw Infractions) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/xgwu-c37w.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/xgwu-c37w.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D0DB7C7194", .name = "openperformance.edmonton.ca - 2017 Edmonton General Election - "
       "Official Results",
@@ -57093,7 +56712,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/kyni-rzw4.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57101,8 +56720,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset kyni-rzw4 (Memos to Council) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/kyni-rzw4.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/kyni-rzw4.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-26, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_7FBB205305", .name = "openperformance.edmonton.ca - Most Popular Books by Branch – "
       "Edmonton Public Library",
@@ -57153,9 +56771,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://openperformance.edmonton.ca/resource/ctwr-tvrd.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://openperformance.edmonton.ca/resource/ctwr-tvrd.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "trip_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57163,8 +56781,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ctwr-tvrd (ETS Bus Schedule GTFS Data Feed - "
       "Trips) on openperformance.edmonton.ca. SODA records API "
-      "(/resource/ctwr-tvrd.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ctwr-tvrd.json), $offset paging, keyed on trip_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_5DB12CD4CE", .name = "openperformance.edmonton.ca - City of Edmonton - Corporate "
       "Boundary (current)",
@@ -57193,9 +56810,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://openperformance.edmonton.ca/resource/7fnd-72gr.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://openperformance.edmonton.ca/resource/7fnd-72gr.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "site_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57203,8 +56820,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 7fnd-72gr (Intersection Safety Device Locations) "
       "on openperformance.edmonton.ca. SODA records API "
-      "(/resource/7fnd-72gr.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/7fnd-72gr.json), $offset paging, keyed on site_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A741476F63", .name = "openperformance.edmonton.ca - Parcel Addresses",
     .name_ja = "openperformance.edmonton.ca - Parcel Addresses",
@@ -57214,7 +56830,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/ut27-nrpn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57222,8 +56838,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset ut27-nrpn (Parcel Addresses) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/ut27-nrpn.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/ut27-nrpn.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D1E41708FA", .name = "openperformance.edmonton.ca - Historical: COVID-19 in Alberta: "
       "Current cases by local geographic area",
@@ -57275,7 +56890,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/jgsn-dhai.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57284,7 +56899,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset jgsn-dhai (The Register and Inventory of "
       "Historic Resources in Edmonton) on openperformance.edmonton.ca. "
       "SODA records API (/resource/jgsn-dhai.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-28, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_ED9DD7D5BA", .name = "openperformance.edmonton.ca - Historical - City of Edmonton/NAIT "
@@ -57376,7 +56991,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/7fus-qa4r.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57384,8 +56999,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 7fus-qa4r (Rainfall Gauge Results) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/7fus-qa4r.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/7fus-qa4r.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_8B2B293AE0", .name = "openperformance.edmonton.ca - Parks",
     .name_ja = "openperformance.edmonton.ca - Parks",
@@ -57395,7 +57009,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/gdd9-eqv9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57403,8 +57017,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset gdd9-eqv9 (Parks) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/gdd9-eqv9.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/gdd9-eqv9.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4A464E1F0C", .name = "openperformance.edmonton.ca - Front Yards In Bloom Nominations "
       "(1999 - 2013)",
@@ -57454,9 +57067,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://openperformance.edmonton.ca/resource/4vt2-8zrq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://openperformance.edmonton.ca/resource/4vt2-8zrq.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "stop_id",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57464,8 +57077,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 4vt2-8zrq (ETS Bus Schedule GTFS Data Feed - "
       "Stops) on openperformance.edmonton.ca. SODA records API "
-      "(/resource/4vt2-8zrq.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/4vt2-8zrq.json), $offset paging, keyed on stop_id (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-30, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_443A17D905", .name = "openperformance.edmonton.ca - Historical/Archived Images",
     .name_ja = "openperformance.edmonton.ca - Historical/Archived Images",
@@ -57494,7 +57106,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/jyra-si4k.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57502,8 +57114,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset jyra-si4k (Spray Parks) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/jyra-si4k.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/jyra-si4k.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_FD645FBC2A", .name = "openperformance.edmonton.ca - 2021 Federal Census: Population",
     .name_ja = "openperformance.edmonton.ca - 2021 Federal Census: Population",
@@ -57574,7 +57185,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/9j6k-uzig.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57582,8 +57193,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 9j6k-uzig (Deprecated - ETS - Bus Stops by "
       "Landmarks) on openperformance.edmonton.ca. SODA records API "
-      "(/resource/9j6k-uzig.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/9j6k-uzig.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C1FFECABE7", .name = "openperformance.edmonton.ca - Secondary Suites (Completed "
       "Permits)",
@@ -57594,7 +57204,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/uz9h-ceya.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57602,8 +57212,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset uz9h-ceya (Secondary Suites (Completed Permits)) "
       "on openperformance.edmonton.ca. SODA records API "
-      "(/resource/uz9h-ceya.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/uz9h-ceya.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_4A8F2428B8", .name = "openperformance.edmonton.ca - Approved Operating Budget - "
       "Expenses",
@@ -57614,7 +57223,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/da9s-v9j8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57622,8 +57231,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset da9s-v9j8 (Approved Operating Budget - Expenses) "
       "on openperformance.edmonton.ca. SODA records API "
-      "(/resource/da9s-v9j8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/da9s-v9j8.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-09, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A5A5E46F2E", .name = "openperformance.edmonton.ca - 2013-2017 Council And Committee "
       "Meetings - Voting Record",
@@ -57675,7 +57283,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/wj6v-epas.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57683,8 +57291,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset wj6v-epas (Transit Ridership) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/wj6v-epas.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/wj6v-epas.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-28, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F3F999730A", .name = "openperformance.edmonton.ca - 2016 Census - Population by Age "
       "Range (Neighbourhood/Ward)",
@@ -57798,7 +57405,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/vbxz-36ag.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57806,8 +57413,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset vbxz-36ag (Open City Wi-Fi Locations) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/vbxz-36ag.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/vbxz-36ag.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-23, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_5CED46BB47", .name = "openperformance.edmonton.ca - City of Edmonton - Financial "
       "Budget",
@@ -57837,7 +57443,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/9j8t-zm52.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57845,8 +57451,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 9j8t-zm52 (Road Network) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/9j8t-zm52.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/9j8t-zm52.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_D58CA673D3", .name = "openperformance.edmonton.ca - 2025 Edmonton Election - Advance "
       "Voting Stations",
@@ -57876,7 +57481,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://openperformance.edmonton.ca/resource/8c4b-u4a4.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57884,8 +57489,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 8c4b-u4a4 (Edmonton Business Census) on "
       "openperformance.edmonton.ca. SODA records API "
-      "(/resource/8c4b-u4a4.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/8c4b-u4a4.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-27, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_372D830FB1", .name = "openperformance.edmonton.ca - 2010 Edmonton Election - Official "
       "Results",
@@ -57972,7 +57576,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/quc5-s8s8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -57980,8 +57584,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset quc5-s8s8 (Federal Projects) on "
       "highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/quc5-s8s8.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/quc5-s8s8.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_E762A5508B", .name = "highways.hidot.hawaii.gov - HIDOT Project Route Geometry",
     .name_ja = "highways.hidot.hawaii.gov - HIDOT Project Route Geometry",
@@ -58010,7 +57613,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/5fv3-kv85.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -58018,8 +57621,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 5fv3-kv85 (Raised Crosswalks) on "
       "highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/5fv3-kv85.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/5fv3-kv85.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-29, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_8CB60E5D6E", .name = "highways.hidot.hawaii.gov - Fatal Crash Alternate",
     .name_ja = "highways.hidot.hawaii.gov - Fatal Crash Alternate",
@@ -58029,7 +57631,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/xr73-pg3t.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -58037,8 +57639,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xr73-pg3t (Fatal Crash Alternate) on "
       "highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/xr73-pg3t.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/xr73-pg3t.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_71B1F93567", .name = "highways.hidot.hawaii.gov - Bid Tab Data - Numeric Values",
     .name_ja = "highways.hidot.hawaii.gov - Bid Tab Data - Numeric Values",
@@ -58048,7 +57649,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/5f6v-rbhq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -58056,8 +57657,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 5f6v-rbhq (Bid Tab Data - Numeric Values) on "
       "highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/5f6v-rbhq.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/5f6v-rbhq.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-16, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_163C126050", .name = "highways.hidot.hawaii.gov - HIDOT HPMS Travel Time Metrics",
     .name_ja = "highways.hidot.hawaii.gov - HIDOT HPMS Travel Time Metrics",
@@ -58087,7 +57687,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/mmvn-5vj9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -58095,8 +57695,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset mmvn-5vj9 (Safety Counter Measure Summarized "
       "Data) on highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/mmvn-5vj9.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/mmvn-5vj9.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_13BC9D9CAD", .name = "highways.hidot.hawaii.gov - BUS_PADS",
     .name_ja = "highways.hidot.hawaii.gov - BUS_PADS",
@@ -58163,7 +57762,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/xtfd-ia4j.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -58171,8 +57770,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset xtfd-ia4j (BIKE-PM-FACILITY_REVISED) on "
       "highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/xtfd-ia4j.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/xtfd-ia4j.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_DE8B568667", .name = "highways.hidot.hawaii.gov - HiDOTFatalCrashEntry",
     .name_ja = "highways.hidot.hawaii.gov - HiDOTFatalCrashEntry",
@@ -58239,7 +57837,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/hpei-rw6y.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -58247,8 +57845,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset hpei-rw6y (BIKE-PM-ACT222) on "
       "highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/hpei-rw6y.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/hpei-rw6y.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-17, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_DE879410A3", .name = "highways.hidot.hawaii.gov - ROW_BARRIERS",
     .name_ja = "highways.hidot.hawaii.gov - ROW_BARRIERS",
@@ -58277,7 +57874,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/5wau-yi5k.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -58285,8 +57882,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 5wau-yi5k (Design_Projects_ShortEvents) on "
       "highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/5wau-yi5k.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/5wau-yi5k.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_58797F7736", .name = "highways.hidot.hawaii.gov - PED-PM-FACILITY",
     .name_ja = "highways.hidot.hawaii.gov - PED-PM-FACILITY",
@@ -58353,7 +57949,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/g9wz-pq3h.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -58361,8 +57957,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset g9wz-pq3h (Construction_ProjectsEvents) on "
       "highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/g9wz-pq3h.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/g9wz-pq3h.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_F534F20334", .name = "highways.hidot.hawaii.gov - Cost Per Mile Calculations",
     .name_ja = "highways.hidot.hawaii.gov - Cost Per Mile Calculations",
@@ -58448,7 +58043,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/cryy-ccbi.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -58456,8 +58051,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset cryy-ccbi (Design_ProjectsEvents) on "
       "highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/cryy-ccbi.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/cryy-ccbi.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_8D5BFC2CA5", .name = "highways.hidot.hawaii.gov - Construction_Projects_ShortEvents",
     .name_ja = "highways.hidot.hawaii.gov - Construction_Projects_ShortEvents",
@@ -58467,7 +58061,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/csh9-bx7r.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -58475,8 +58069,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset csh9-bx7r (Construction_Projects_ShortEvents) on "
       "highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/csh9-bx7r.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/csh9-bx7r.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_294E135D6A", .name = "highways.hidot.hawaii.gov - Act 100 Data: STIP Projects",
     .name_ja = "highways.hidot.hawaii.gov - Act 100 Data: STIP Projects",
@@ -58486,7 +58079,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/vyk7-ajcg.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -58494,8 +58087,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset vyk7-ajcg (Act 100 Data: STIP Projects) on "
       "highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/vyk7-ajcg.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/vyk7-ajcg.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_28BE377734", .name = "highways.hidot.hawaii.gov - Existing Tree Canopy Data / "
       "Statewide GIS Data",
@@ -58506,7 +58098,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/f87n-3mjc.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -58514,8 +58106,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset f87n-3mjc (Existing Tree Canopy Data / Statewide "
       "GIS Data) on highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/f87n-3mjc.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/f87n-3mjc.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_B71E0C15F6", .name = "highways.hidot.hawaii.gov - DELINEATORS",
     .name_ja = "highways.hidot.hawaii.gov - DELINEATORS",
@@ -58601,7 +58192,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/wbjt-g5c4.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -58609,8 +58200,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset wbjt-g5c4 (Bike_Ped_Expenditures_Act100) on "
       "highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/wbjt-g5c4.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/wbjt-g5c4.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-17, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_7A5557CF91", .name = "highways.hidot.hawaii.gov - Historical Pipeline Targets and "
       "Balances",
@@ -58678,7 +58268,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/yd9v-ger5.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -58686,8 +58276,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset yd9v-ger5 (Fire Risk Areas) on "
       "highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/yd9v-ger5.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/yd9v-ger5.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_B653CC9D38", .name = "highways.hidot.hawaii.gov - BRIDGES",
     .name_ja = "highways.hidot.hawaii.gov - BRIDGES",
@@ -58908,7 +58497,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/i3kx-mm3w.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -58916,8 +58505,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset i3kx-mm3w (Safety CounterMeasure Data - By "
       "Month) on highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/i3kx-mm3w.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/i3kx-mm3w.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_14672754A0", .name = "highways.hidot.hawaii.gov - "
       "Environmental_Justice_Designations_Oahu_2017",
@@ -59198,7 +58786,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://highways.hidot.hawaii.gov/resource/h5q7-i3wd.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -59206,8 +58794,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset h5q7-i3wd (Reserves / Statewide GIS Program) on "
       "highways.hidot.hawaii.gov. SODA records API "
-      "(/resource/h5q7-i3wd.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/h5q7-i3wd.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_616B9F9535", .name = "highways.hidot.hawaii.gov - LIGHT_BULBS",
     .name_ja = "highways.hidot.hawaii.gov - LIGHT_BULBS",
@@ -62043,7 +61630,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://nvof-open.data.socrata.com/resource/isgs-qdgi.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -62051,8 +61638,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset isgs-qdgi (OPENBUDGETEXPENSES) on "
       "nvof-open.data.socrata.com. SODA records API "
-      "(/resource/isgs-qdgi.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/isgs-qdgi.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_27614F7C69", .name = "nvof-open.data.socrata.com - PERS",
     .name_ja = "nvof-open.data.socrata.com - PERS",
@@ -63100,7 +62686,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.countyofriverside.us/resource/erej-xqr7.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -63108,8 +62694,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset erej-xqr7 (Open Data - Open Budget - Operating "
       "Expenses) on data.countyofriverside.us. SODA records API "
-      "(/resource/erej-xqr7.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/erej-xqr7.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-12, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_585CFF694D", .name = "data.countyofriverside.us - Animal Services -- Animal Impound "
       "Report",
@@ -63140,7 +62725,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.countyofriverside.us/resource/qkhd-6hsw.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -63148,8 +62733,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qkhd-6hsw (Open Data - Open Budget - Operating "
       "Revenues) on data.countyofriverside.us. SODA records API "
-      "(/resource/qkhd-6hsw.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qkhd-6hsw.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-11-12, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_22FFE6DB8F", .name = "data.countyofriverside.us - National Internet Usage",
     .name_ja = "data.countyofriverside.us - National Internet Usage",
@@ -65238,7 +64822,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://performance.smcgov.org/resource/i4fw-626v.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -65246,8 +64830,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset i4fw-626v (Job Classification Table (JCT)) on "
       "performance.smcgov.org. SODA records API "
-      "(/resource/i4fw-626v.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/i4fw-626v.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A4F0BEFFF0", .name = "performance.smcgov.org - Your Tax Dollars at Work",
     .name_ja = "performance.smcgov.org - Your Tax Dollars at Work",
@@ -66807,7 +66390,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://opendata.cityofmesquite.com/resource/6tva-azs5.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -66815,8 +66398,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 6tva-azs5 (Check Register for Open Checkbook) on "
       "opendata.cityofmesquite.com. SODA records API "
-      "(/resource/6tva-azs5.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/6tva-azs5.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_A9E232D96A", .name = "opendata.cityofmesquite.com - Openbudget Expenses",
     .name_ja = "opendata.cityofmesquite.com - Openbudget Expenses",
@@ -66826,7 +66408,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://opendata.cityofmesquite.com/resource/m45q-t8wm.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -66834,8 +66416,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset m45q-t8wm (Openbudget Expenses) on "
       "opendata.cityofmesquite.com. SODA records API "
-      "(/resource/m45q-t8wm.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/m45q-t8wm.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_CD4BAF3F3A", .name = "opendata.cityofmesquite.com - Vendor",
     .name_ja = "opendata.cityofmesquite.com - Vendor",
@@ -66843,9 +66424,9 @@ static const hp_source HP3B66_SOCRATA[] = {
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.cityofmesquite.com/resource/qnqi-i9bs.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .url = "https://opendata.cityofmesquite.com/resource/qnqi-i9bs.json?%24select=%2A&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "vendor_num",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -66853,8 +66434,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset qnqi-i9bs (Vendor) on "
       "opendata.cityofmesquite.com. SODA records API "
-      "(/resource/qnqi-i9bs.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/qnqi-i9bs.json), $offset paging, keyed on vendor_num (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_DF83534304", .name = "opendata.cityofmesquite.com - Open Budget Revenues",
     .name_ja = "opendata.cityofmesquite.com - Open Budget Revenues",
@@ -66864,7 +66444,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://opendata.cityofmesquite.com/resource/knf8-tn36.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -66872,8 +66452,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset knf8-tn36 (Open Budget Revenues) on "
       "opendata.cityofmesquite.com. SODA records API "
-      "(/resource/knf8-tn36.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/knf8-tn36.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_E2A84D2E9C", .name = "cityofcamas.demo.socrata.com - Camas Capital Project Details "
       "Dataset",
@@ -67037,7 +66616,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://fusioncenter.nhit.org/resource/au6i-gcx8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -67045,7 +66624,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset au6i-gcx8 (DR-4716-MP) on fusioncenter.nhit.org. "
       "SODA records API (/resource/au6i-gcx8.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_D933462656", .name = "fusioncenter.nhit.org - CDC - Provisional COVID 19 Death Counts "
@@ -67057,7 +66636,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://fusioncenter.nhit.org/resource/tg9j-vqnx.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -67066,7 +66645,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .description = "Socrata dataset tg9j-vqnx (CDC - Provisional COVID 19 Death "
       "Counts in the United States by County) on fusioncenter.nhit.org. "
       "SODA records API (/resource/tg9j-vqnx.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_5B7F8110D4", .name = "fusioncenter.nhit.org - CMS Medicare Monthly Enrollment "
@@ -67097,7 +66676,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://fusioncenter.nhit.org/resource/y2rq-m5rd.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -67105,7 +66684,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset y2rq-m5rd (DR-4882-IN) on fusioncenter.nhit.org. "
       "SODA records API (/resource/y2rq-m5rd.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_3011C595C9", .name = "fusioncenter.nhit.org - Telemedicine - COVID 19 Impact Survey",
@@ -67232,7 +66811,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://fusioncenter.nhit.org/resource/k9vd-2xvi.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -67240,7 +66819,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset k9vd-2xvi (DR-4620-AZ) on fusioncenter.nhit.org. "
       "SODA records API (/resource/k9vd-2xvi.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_BECDB8D10E", .name = "fusioncenter.nhit.org - CDC - Social Vulnerability Index (2018)",
@@ -67311,7 +66890,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://fusioncenter.nhit.org/resource/3vce-cn9r.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -67319,7 +66898,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 3vce-cn9r (DR-4721-OK) on fusioncenter.nhit.org. "
       "SODA records API (/resource/3vce-cn9r.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_12DF024F8C", .name = "fusioncenter.nhit.org - DR-4821-GA",
@@ -67330,7 +66909,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://fusioncenter.nhit.org/resource/6m3y-b2be.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -67338,7 +66917,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 6m3y-b2be (DR-4821-GA) on fusioncenter.nhit.org. "
       "SODA records API (/resource/6m3y-b2be.json), $offset paging, "
-      "keyed on Socrata :id. Discovered via the api.us.socrata.com "
+      "keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-04, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com "
       "federated catalog." },
 
   { .id = "JO66_SOCRATA_56973FC3E7", .name = "fusioncenter.nhit.org - CMS Medicare Part D Prescribers - by "
@@ -67709,7 +67288,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://fusioncenter.nhit.org/resource/tyqp-i5vn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -67717,8 +67296,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset tyqp-i5vn (Crime Incidents - 2020) on "
       "fusioncenter.nhit.org. SODA records API "
-      "(/resource/tyqp-i5vn.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/tyqp-i5vn.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_B09934B4E6", .name = "fusioncenter.nhit.org - Counties",
     .name_ja = "fusioncenter.nhit.org - Counties",
@@ -70535,7 +70113,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.opendata.clermontauditor.org/resource/gnjq-xf8x.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -70543,8 +70121,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset gnjq-xf8x (SALES) on "
       "internal.opendata.clermontauditor.org. SODA records API "
-      "(/resource/gnjq-xf8x.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/gnjq-xf8x.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_138E54F386", .name = "internal.opendata.clermontauditor.org - AC - Parcels",
     .name_ja = "internal.opendata.clermontauditor.org - AC - Parcels",
@@ -70554,7 +70131,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.opendata.clermontauditor.org/resource/dh49-9zqk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -70562,8 +70139,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset dh49-9zqk (AC - Parcels) on "
       "internal.opendata.clermontauditor.org. SODA records API "
-      "(/resource/dh49-9zqk.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/dh49-9zqk.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-01, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_35BF975055", .name = "internal.opendata.clermontauditor.org - Delinquent Tax Values",
     .name_ja = "internal.opendata.clermontauditor.org - Delinquent Tax Values",
@@ -70573,7 +70149,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.opendata.clermontauditor.org/resource/q52y-wzm4.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -70581,8 +70157,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset q52y-wzm4 (Delinquent Tax Values) on "
       "internal.opendata.clermontauditor.org. SODA records API "
-      "(/resource/q52y-wzm4.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/q52y-wzm4.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_7124ED0EEC", .name = "internal.opendata.clermontauditor.org - All Parcel Values",
     .name_ja = "internal.opendata.clermontauditor.org - All Parcel Values",
@@ -70592,7 +70167,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.opendata.clermontauditor.org/resource/rpbb-wy7g.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -70600,8 +70175,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset rpbb-wy7g (All Parcel Values) on "
       "internal.opendata.clermontauditor.org. SODA records API "
-      "(/resource/rpbb-wy7g.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/rpbb-wy7g.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_C176E2EAEE", .name = "internal.opendata.clermontauditor.org - TIF Data",
     .name_ja = "internal.opendata.clermontauditor.org - TIF Data",
@@ -70611,7 +70185,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.opendata.clermontauditor.org/resource/4h49-qn9c.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -70619,8 +70193,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 4h49-qn9c (TIF Data) on "
       "internal.opendata.clermontauditor.org. SODA records API "
-      "(/resource/4h49-qn9c.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/4h49-qn9c.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_2222D1E46C", .name = "internal.opendata.clermontauditor.org - Appeals",
     .name_ja = "internal.opendata.clermontauditor.org - Appeals",
@@ -70630,7 +70203,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.opendata.clermontauditor.org/resource/w729-m8j6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -70638,8 +70211,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset w729-m8j6 (Appeals) on "
       "internal.opendata.clermontauditor.org. SODA records API "
-      "(/resource/w729-m8j6.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/w729-m8j6.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0EC3AA7B8C", .name = "internal.opendata.clermontauditor.org - CRA and EZ Information",
     .name_ja = "internal.opendata.clermontauditor.org - CRA and EZ Information",
@@ -70649,7 +70221,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.opendata.clermontauditor.org/resource/7vqu-sjxw.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -70657,8 +70229,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 7vqu-sjxw (CRA and EZ Information) on "
       "internal.opendata.clermontauditor.org. SODA records API "
-      "(/resource/7vqu-sjxw.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/7vqu-sjxw.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_5C3A6E6392", .name = "internal.opendata.clermontauditor.org - Tax Program Credits",
     .name_ja = "internal.opendata.clermontauditor.org - Tax Program Credits",
@@ -70668,7 +70239,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.opendata.clermontauditor.org/resource/i3qy-jybd.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -70676,8 +70247,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset i3qy-jybd (Tax Program Credits) on "
       "internal.opendata.clermontauditor.org. SODA records API "
-      "(/resource/i3qy-jybd.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/i3qy-jybd.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_992D0F080E", .name = "internal.opendata.clermontauditor.org - TIF Tax Distribution",
     .name_ja = "internal.opendata.clermontauditor.org - TIF Tax Distribution",
@@ -70687,7 +70257,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.opendata.clermontauditor.org/resource/p3qk-3jb3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -70695,8 +70265,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset p3qk-3jb3 (TIF Tax Distribution) on "
       "internal.opendata.clermontauditor.org. SODA records API "
-      "(/resource/p3qk-3jb3.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/p3qk-3jb3.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_3014CD38B4", .name = "internal.opendata.clermontauditor.org - 2023 Triennial - "
       "Combined Parcel Values",
@@ -70707,7 +70276,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.opendata.clermontauditor.org/resource/cjrb-zd3q.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -70715,8 +70284,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset cjrb-zd3q (2023 Triennial - Combined Parcel "
       "Values) on internal.opendata.clermontauditor.org. SODA records "
-      "API (/resource/cjrb-zd3q.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/cjrb-zd3q.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_565F81A568", .name = "internal.opendata.clermontauditor.org - 2018-2020 Median Sale "
       "Price by Townships",
@@ -70747,7 +70315,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.opendata.clermontauditor.org/resource/94fc-2usj.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -70755,8 +70323,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 94fc-2usj (Total Taxes Due and Paid) on "
       "internal.opendata.clermontauditor.org. SODA records API "
-      "(/resource/94fc-2usj.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/94fc-2usj.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_0177220C57", .name = "internal.opendata.clermontauditor.org - 2018-2020 Residential "
       "Sales (Township)",
@@ -70970,7 +70537,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.opendata.clermontauditor.org/resource/77ey-nevf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -70978,8 +70545,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 77ey-nevf (Non-TIF Special Assessments) on "
       "internal.opendata.clermontauditor.org. SODA records API "
-      "(/resource/77ey-nevf.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "(/resource/77ey-nevf.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_77AF2F9A11", .name = "internal.opendata.clermontauditor.org - 2026 Reappraisal - "
       "Combined Parcel Values",
@@ -70990,7 +70556,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://internal.opendata.clermontauditor.org/resource/4zzk-y8r6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
     .array_path = ".",
-    .id_keys = ":id",
+    .id_keys = "$record",
     .interval = 604800,
     .page_param = "%24offset",
     .page_size = 100,
@@ -70998,8 +70564,7 @@ static const hp_source HP3B66_SOCRATA[] = {
     .title_keys = "name,title,nombre,nom,label,:id",
     .description = "Socrata dataset 4zzk-y8r6 (2026 Reappraisal - Combined Parcel "
       "Values) on internal.opendata.clermontauditor.org. SODA records "
-      "API (/resource/4zzk-y8r6.json), $offset paging, keyed on Socrata "
-      ":id. Discovered via the api.us.socrata.com federated catalog." },
+      "API (/resource/4zzk-y8r6.json), $offset paging, keyed on a hash of the row (re-keyed from :id on 2026-12-07: every row was re-created on or after 2026-12-06, so the dataset is replaced and :id re-mints). Discovered via the api.us.socrata.com federated catalog." },
 
   { .id = "JO66_SOCRATA_63C3AB82FB", .name = "internal.opendata.clermontauditor.org - 2022 Real Estate Total "
       "Tax Distribution",

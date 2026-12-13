@@ -43,7 +43,7 @@
   {"Bandcamp","https://{}.bandcamp.com/","status_code",200,"","music",1},
   {"Last.fm","https://www.last.fm/user/{}","status_code",200,"","music",1},
   {"Mixcloud","https://www.mixcloud.com/{}/","status_code",200,"","music",1},
-  {"Telegram","https://t.me/{}","response_text",0,"tgme_page_title","messaging",1},
+  {"Telegram","https://t.me/{}","found_text",0,"tgme_page_title","messaging",1},
   {"WhatsApp","https://wa.me/{}","status_code",200,"","messaging",1},
   {"Signal","https://signal.org/#{}","status_code",200,"","messaging",1},
   {"Skype","https://skype:{}","status_code",200,"","messaging",1},

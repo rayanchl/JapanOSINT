@@ -15,13 +15,6 @@
  * (409, or a 404 page on data.gov.il), and the total does not move. The
  * unsorted first page was already _id 1,2,3 on every one, so this is
  * STABILISING, not a recovery: 0 records were measured lost without it. */
-VJSON(il_databases_registry, "il-databases-registry", "Israel Privacy Protection Authority — registry of personal databases", "Israel Privacy Protection Authority — registry of personal databases",
-  "il_government", "government",
-  "https://data.gov.il/api/3/action/datastore_search?resource_id=fd56bf5b-7918-4906-99e4-b0e5102ae268&limit=100&sort=_id%20asc",
-  "result.records",
-  "he", "[\"il\",\"government\",\"batch17\",\"high-penetrancy\"]", 86400,
-  "Registered personal-data databases: database number, OWNER ID NUMBER (corporate registration number), owner full name, database name, and the owner's city, street, house number and postbox. Maps which company holds which personal dataset.");
-
 VJSON(il_knesset_gov_ministry, "il-knesset-gov-ministry", "Knesset — government ministries (KNS_GovMinistry)", "Knesset — government ministries (KNS_GovMinistry)",
   "il_government", "government",
   "https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_GovMinistry?$top=100&$format=json",

@@ -180,9 +180,17 @@ int hs_wakeup(hs_mgr *m, unsigned long conn_id, const void *buf, size_t len);
 int hs_send(hs_conn *c, const void *p, size_t n);
 int hs_printf(hs_conn *c, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 
+/* "X-Content-Type-Options: nosniff\r\n", or "" when `headers` already names
+ * that header. Every reply carries it: a JSON body holds strings the server
+ * obtained from upstreams (scanner probes such as `"><script>` included, read
+ * verbatim from published search logs), and nosniff is what keeps a browser
+ * from second-guessing application/json as markup. */
+const char *hs_nosniff(const char *headers);
+
 /* A complete response: status line, `headers` (zero or more lines, each ending
- * CRLF — may be NULL), Content-Length, the printf-formatted body. Clears
- * is_resp. A HEAD request gets the headers and no body. */
+ * CRLF — may be NULL), X-Content-Type-Options: nosniff (unless `headers` set
+ * it), Content-Length, the printf-formatted body. Clears is_resp. A HEAD
+ * request gets the headers and no body. */
 void hs_reply(hs_conn *c, int status, const char *headers, const char *fmt, ...)
   __attribute__((format(printf, 4, 5)));
 

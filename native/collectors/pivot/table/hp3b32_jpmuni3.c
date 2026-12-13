@@ -331,7 +331,11 @@ static const hp_source HP3B32_JPMUNI3[] = {
     .array_path = "result.records",
     .id_keys = "year+month+mesh_code",
     .interval = 604800,
-    .page_max = 14,
+    /* page_max 14 -> 40 (2026-12-01). The resource is extended in place each
+     * month and had grown to 14,120 rows, so a ceiling set to the pages it
+     * needed in September cut the read at exactly 14,000 (measured: 14,000
+     * stored, one truncation notice). Offset 14000 answers ids 14001..14120. */
+    .page_max = 40,
     .page_param = "offset",
     .page_size = 1000,
     .page_zero_based = 1,

@@ -37,7 +37,13 @@ static int url_log_len(const char *u) {
   size_t n = strcspn(u, "?#");
   return n > 400 ? 400 : (int)n;
 }
-#define LOGURL(u) url_log_len(u), (u) ? (u) : "", ((u) && strpbrk((u), "?#")) ? "?[query not logged]" : ""
+static const char *url_log_str(const char *u) { return u ? u : ""; }
+static const char *url_log_tail(const char *u) {
+  return u && strpbrk(u, "?#") ? "?[query not logged]" : "";
+}
+/* Functions rather than inline ternaries: a caller passing a char ARRAY made
+ * `(u) ? …` an always-true test, which -Waddress reports. */
+#define LOGURL(u) url_log_len(u), url_log_str(u), url_log_tail(u)
 
 /* `status`: the LAST HTTP status this host answered (0 = no exchange
  * completed). Kept for the per-finding provenance block (osint_dispatch.h),
@@ -286,6 +292,17 @@ void http_easy_harden(void *curl_easy) {
 
 /* usleep() takes a 32-bit useconds_t and POSIX allows EINVAL past one second;
  * a 30 s Retry-After is 3e10 µs. */
+/* libcurl's progress hook, used only to STOP: a non-zero return aborts the
+ * transfer (CURLE_ABORTED_BY_CALLBACK). The cancel flag was read once, before
+ * curl_easy_perform, so a run cancelled a second into a 120 s generation or a
+ * slow upstream still held its connection — and its llama-server slot — to
+ * the end. libcurl calls this about once a second while a transfer is idle. */
+static int on_xfer_cancel(void *p, curl_off_t dt, curl_off_t dn,
+                          curl_off_t ut, curl_off_t un) {
+  (void)p; (void)dt; (void)dn; (void)ut; (void)un;
+  return hostgate_cancelled();
+}
+
 static void sleep_ms(long ms) {
   if (ms <= 0) return;
   /* In slices, so a cancelled run does not sleep out a 30 s Retry-After. */
@@ -980,6 +997,8 @@ static int do_once(http_client *c, const char *method, const char *url,
     curl_easy_setopt(e, CURLOPT_USERAGENT, ua ? ua : JO_USER_AGENT);
   }
   curl_easy_setopt(e, CURLOPT_NOSIGNAL, 1L);
+  curl_easy_setopt(e, CURLOPT_XFERINFOFUNCTION, on_xfer_cancel);
+  curl_easy_setopt(e, CURLOPT_NOPROGRESS, 0L);
   if (c->share) curl_easy_setopt(e, CURLOPT_SHARE, c->share);
   if (hl) curl_easy_setopt(e, CURLOPT_HTTPHEADER, hl);
   if (strcmp(method, "GET") != 0)
@@ -1120,8 +1139,9 @@ static int do_follow(http_client *c, const char *method, const char *url,
       while (hdrs[nh]) nh++;
       const char **ns = malloc((nh + 1) * sizeof *ns);
       if (!ns) {                                /* fail closed, as the override path */
+        const char *next_url = next;   /* LOGURL null-checks; an array never is */
         fprintf(stderr, "[http] refusing redirect to %.*s%s: cannot build a "
-                        "credential-free header list\n", LOGURL(next));
+                        "credential-free header list\n", LOGURL(next_url));
         http_response_free(out);
         free(stripped);
         return 1;

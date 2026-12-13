@@ -50,12 +50,22 @@ VJSON(eur_ods_stras_prenom_nouveaux_nes, "eur-ods-stras-prenom-nouveaux-nes", "E
   "fr", "[\"fra\",\"opendata\"]", 86400,
   "Records of the 'Prénom des nouveaux nés à Strasbourg' dataset published by Eurometropole de Strasbourg open data.");
 
-VJSON(eur_ods_stras_signal_longitudinale, "eur-ods-stras-signal-longitudinale", "Eurometropole de Strasbourg open data — Signalisation longitudinale", "Eurometropole de Strasbourg open data — Signalisation longitudinale",
+/* Collision queue 2026-12-07: no key declared, and VJSON's fallback
+   (hash(title, link, date), an unmatched title being the first scalar) was 11
+   distinct over 400 records. The dataset publishes no identifier: read whole
+   through /exports/json (77,361 records, 47.5 MB), `id_sous_troncon` is the
+   road SECTION (18,196 distinct), geometry alone 77,359, and only the whole
+   record reaches 77,361 of 77,361. So the key is `$record` (jo_record_key):
+   what it gives up is that a marking the city re-measures arrives as a new
+   record. The walk itself is still an unordered offset read of the first
+   2,000; that is recorded, not changed here. */
+VJSON_IDKEYS(eur_ods_stras_signal_longitudinale, "eur-ods-stras-signal-longitudinale", "Eurometropole de Strasbourg open data — Signalisation longitudinale", "Eurometropole de Strasbourg open data — Signalisation longitudinale",
   "europe_data", "opendata",
   "https://data.strasbourg.eu/api/explore/v2.1/catalog/datasets/signal_longitudinale/records?limit=100",
   "results",
   "fr", "[\"fra\",\"opendata\"]", 86400,
-  "Records of the 'Signalisation longitudinale' dataset published by Eurometropole de Strasbourg open data.");
+  "Records of the 'Signalisation longitudinale' dataset published by Eurometropole de Strasbourg open data.",
+  "$record");
 
 
 VJSON(eur_ods_strasbourg, "eur-ods-strasbourg", "Eurometropole de Strasbourg open data — dataset catalogue", "Eurometropole de Strasbourg open data — dataset catalogue",

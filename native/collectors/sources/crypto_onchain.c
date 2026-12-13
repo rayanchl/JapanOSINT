@@ -55,6 +55,12 @@ static int etherscan_wei_ok(const cJSON *j, const char **wei) {
   return 1;
 }
 
+/* The same test, for crypto_world4.c's other-chain balance rows: one
+ * reading of what an Etherscan V2 balance answer is (2026-12-09). */
+int jo_etherscan_wei_ok(const cJSON *j, const char **wei) {
+  return etherscan_wei_ok(j, wei);
+}
+
 /* 1 when an Etherscan txlist answer is usable: status "1" with an array, or
  * the documented empty answer (status "0", message "No transactions found",
  * result []). Anything else (status "0" with a text result) is a refusal. */
