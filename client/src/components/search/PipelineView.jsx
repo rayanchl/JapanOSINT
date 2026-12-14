@@ -2,7 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { LuCheck, LuX, LuChevronDown, LuChevronUp, LuZap, LuArrowRightToLine, LuMinus, LuLock } from 'react-icons/lu';
 import EntityChips from './EntityChips.jsx';
 import EntityHighlighter from './EntityHighlighter.jsx';
+import { OutcomeText, ProvenanceLine } from './Outcome.jsx';
 import { cx, Spinner, SectionLabel, Pill } from '../ui/kit.jsx';
+import { useT } from '../../i18n/index.js';
 import {
   STAGES, LAST_STAGE, pipelineStages, targetStageIndex, roundSuffix, isTerminal,
   stageFailures, stageErrorHeadline, stageErrorStageLabel, SearchLinks, serviceDisplayName,
@@ -88,13 +90,14 @@ export function StageDiagram({ snap, finished, animator }) {
 }
 
 export function DegradedSection({ snap }) {
+  const { t } = useT();
   const failures = stageFailures(snap);
   if (!failures.length) return null;
   return (
     <section className="rounded-[10px] border border-neon-red/40 bg-neon-red/10 p-3 space-y-2">
-      <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-neon-red">Degraded run</div>
+      <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-neon-red">{t('pipeline.degraded')}</div>
       <p className="text-xs text-osint-text">
-        One or more pipeline stages produced nothing and the run continued on a fallback. What follows is what was actually collected, not a complete investigation.
+        {t('pipeline.degradedMsg')}
       </p>
       <ul className="space-y-1">
         {failures.map((f, i) => (
@@ -111,12 +114,13 @@ export function DegradedSection({ snap }) {
 }
 
 export function SynthesisSection({ snap }) {
+  const { t } = useT();
   const text = snap?.results?.synthesis;
   if (!text) return null;
   const degraded = stageFailures(snap).some((f) => f.stage === 'synthesis');
   return (
     <section className="space-y-1.5">
-      <SectionLabel right={degraded ? <Pill tone="danger">fallback synthesis</Pill> : null}>Synthesis</SectionLabel>
+      <SectionLabel right={degraded ? <Pill tone="danger">{t('pipeline.fallbackSynthesis')}</Pill> : null}>{t('pipeline.synthesis')}</SectionLabel>
       <div className="text-sm text-osint-text leading-relaxed whitespace-pre-wrap">
         <EntityHighlighter text={text} entities={[...(snap.entities || []), ...(snap.discovered_entities || [])]} />
       </div>
@@ -153,15 +157,18 @@ function prettyPayload(data) {
 }
 
 function SourceLine({ src }) {
-  const ok = (src.status || 'ok') === 'ok';
+  // No status from the server is "status not reported", in a neutral colour:
+  // never green, which would claim an answer nobody reported.
+  const status = src.status || null;
+  const tone = status === 'ok' ? 'text-neon-green' : status ? 'text-accent' : 'text-osint-text';
   return (
-    <div className="flex items-baseline gap-2 text-[11px] font-mono" title={src.detail || src.status}>
-      <span className={ok ? 'text-neon-green' : 'text-accent'}>{src.name}</span>
+    <div className="flex items-baseline gap-2 text-[11px] font-mono" title={src.detail || status || 'status not reported'}>
+      <span className={tone}>{src.name}</span>
       <span className="text-osint-muted">
         {/* `records` is null when the server could only attribute by HTTP
             host; printing 0 there would state a measurement nobody made. */}
         {typeof src.records === 'number' ? `${src.records} rec` : typeof src.requests === 'number' ? `${src.requests} req` : 'rec n/a'}
-        {' · '}{src.status || 'ok'}
+        {' · '}{status || 'status not reported'}
       </span>
       {src.detail && <span className="text-osint-muted truncate">{src.detail}</span>}
     </div>
@@ -171,6 +178,7 @@ function SourceLine({ src }) {
 const RAW_CHARS = 1500;
 
 function ServiceRow({ svc, snap, onPivot }) {
+  const { t } = useT();
   const [open, setOpen] = useState(false);
   const name = serviceDisplayName(svc.name);
   const sources = SearchLinks.sourcesOf(name, snap);
@@ -193,15 +201,15 @@ function ServiceRow({ svc, snap, onPivot }) {
         <div className="px-2.5 pb-2.5 space-y-2 border-t border-osint-border pt-2">
           {sources.length > 0 ? (
             <div className="space-y-0.5">
-              <div className="text-[10px] uppercase tracking-wide text-osint-muted">Sources</div>
+              <div className="text-[10px] uppercase tracking-wide text-osint-muted">{t('pipeline.sources')}</div>
               {sources.map((s) => <SourceLine key={s.name} src={s} />)}
             </div>
           ) : (
-            <div className="text-[11px] text-osint-muted">No source attribution (populates when the run completes).</div>
+            <div className="text-[11px] text-osint-muted">{t('pipeline.noAttribution')}</div>
           )}
           {calls.length > 0 && (
             <div className="space-y-1">
-              <div className="text-[10px] uppercase tracking-wide text-osint-muted">Calls</div>
+              <div className="text-[10px] uppercase tracking-wide text-osint-muted">{t('pipeline.calls')}</div>
               {calls.map((c, i) => {
                 const full = prettyPayload(c.data);
                 const clipped = full && full.length > RAW_CHARS;
@@ -209,10 +217,15 @@ function ServiceRow({ svc, snap, onPivot }) {
                   <div key={i} className="text-[11px] space-y-0.5">
                     <div className="font-mono">
                       <span className="text-osint-text">{c.entity || '—'}</span>
-                      <span className={c.success ? 'text-neon-green' : 'text-neon-red'}> · {c.success ? 'ok' : (c.error || 'no data')}</span>
-                      {typeof c.confidence === 'number' && c.confidence > 0 && <span className="text-osint-muted"> · {Math.round(c.confidence)}%</span>}
+                      <span> · </span><OutcomeText result={c} />
+                      {/* The server's own figure, labelled as such (0 included).
+                        * Not a measurement this page made. */}
+                      {typeof c.confidence === 'number' && Number.isFinite(c.confidence) && (
+                        <span className="text-osint-muted" title="Confidence as reported by the server for this call"> · server confidence {Math.round(c.confidence)}</span>
+                      )}
                       {typeof c.record_count === 'number' && <span className="text-osint-muted"> · {c.record_count.toLocaleString()} record{c.record_count === 1 ? '' : 's'} stored</span>}
                     </div>
+                    <ProvenanceLine provenance={c.provenance} />
                     {full && (
                       <details>
                         <summary className="cursor-pointer text-osint-muted hover:text-osint-text">payload</summary>
@@ -227,7 +240,7 @@ function ServiceRow({ svc, snap, onPivot }) {
           )}
           {found.length > 0 && (
             <div className="space-y-1">
-              <div className="text-[10px] uppercase tracking-wide text-osint-muted">Discovered</div>
+              <div className="text-[10px] uppercase tracking-wide text-osint-muted">{t('pipeline.discovered')}</div>
               <EntityChips discovered={found} onPivot={onPivot} />
             </div>
           )}
@@ -238,6 +251,7 @@ function ServiceRow({ svc, snap, onPivot }) {
 }
 
 export function ServiceQueueSection({ snap, onPivot }) {
+  const { t } = useT();
   const svcs = snap?.services || [];
   if (!svcs.length) return null;
   const st = snap.stats || {};
@@ -250,7 +264,7 @@ export function ServiceQueueSection({ snap, onPivot }) {
           {st.gated_services > 0 ? ` · ${st.gated_services} need a key` : ''}
           {st.failed_services > 0 ? ` · ${st.failed_services} failed` : ''}
         </span>
-      )}>Service queue</SectionLabel>
+      )}>{t('pipeline.serviceQueue')}</SectionLabel>
       <ul className="space-y-1">
         {svcs.map((s) => <ServiceRow key={s.name + (s.entities || '')} svc={s} snap={snap} onPivot={onPivot} />)}
       </ul>
@@ -288,6 +302,7 @@ function EntityCrossLinkRow({ entity, snap, onPivot, navigateTo }) {
 }
 
 export function EntitySection({ snap, onPivot }) {
+  const { t } = useT();
   const all = [
     ...(snap?.entities || []).map((e) => ({ ...e, _disc: false })),
     ...(snap?.discovered_entities || []).map((e) => ({ ...e, _disc: true })),
@@ -297,7 +312,7 @@ export function EntitySection({ snap, onPivot }) {
   if (!uniq.length) return null;
   return (
     <section className="space-y-1.5">
-      <SectionLabel right={<span className="font-mono text-[10px] text-osint-muted">{uniq.length}</span>}>Entities</SectionLabel>
+      <SectionLabel right={<span className="font-mono text-[10px] text-osint-muted">{uniq.length}</span>}>{t('pipeline.entities')}</SectionLabel>
       <ul className="space-y-1">
         {uniq.map((e) => <EntityCrossLinkRow key={`${e.type}|${e.value}`} entity={e} snap={snap} onPivot={onPivot} />)}
       </ul>
@@ -306,13 +321,14 @@ export function EntitySection({ snap, onPivot }) {
 }
 
 export function ThinkingSection({ snap }) {
+  const { t } = useT();
   const text = snap?.gpt_thinking;
   const [open, setOpen] = useState(false);
   if (!text) return null;
   return (
     <section className="space-y-1.5">
       <button type="button" onClick={() => setOpen((v) => !v)} className="w-full">
-        <SectionLabel right={open ? <LuChevronUp size={12} className="text-osint-muted" /> : <LuChevronDown size={12} className="text-osint-muted" />}>LLM reasoning</SectionLabel>
+        <SectionLabel right={open ? <LuChevronUp size={12} className="text-osint-muted" /> : <LuChevronDown size={12} className="text-osint-muted" />}>{t('pipeline.reasoning')}</SectionLabel>
       </button>
       {open && <div className="text-xs text-osint-muted italic whitespace-pre-wrap leading-relaxed">{text}</div>}
     </section>
@@ -321,6 +337,7 @@ export function ThinkingSection({ snap }) {
 
 /** The full detail view (SearchRunDetailView), used inside an expanded card. */
 export default function PipelineView({ run, onPivot }) {
+  const { t } = useT();
   const snap = run?.snapshot;
   const finished = Boolean(run?.status === 'completed' || run?.status === 'error' || isTerminal(snap));
   const animator = useStageAnimator(snap, finished);
@@ -330,7 +347,7 @@ export default function PipelineView({ run, onPivot }) {
     <div className="space-y-5">
       <section className="space-y-1.5">
         <button type="button" onClick={() => setCollapsed((v) => !v)} className="w-full" aria-expanded={!collapsed}>
-          <SectionLabel right={collapsed ? <LuChevronDown size={12} className="text-osint-muted" /> : <LuChevronUp size={12} className="text-osint-muted" />}>Pipeline</SectionLabel>
+          <SectionLabel right={collapsed ? <LuChevronDown size={12} className="text-osint-muted" /> : <LuChevronUp size={12} className="text-osint-muted" />}>{t('pipeline.pipeline')}</SectionLabel>
         </button>
         {collapsed ? (
           <StageRow stage={cur} state={animator.errored ? 'error' : (finished && animator.shown >= LAST_STAGE ? 'done' : 'current')} isLast connectorDone={false} suffix={cur.key === 'followup_analyzing' ? roundSuffix(snap) : ''} />

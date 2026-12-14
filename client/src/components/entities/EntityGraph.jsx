@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { entityVisual } from '../../utils/entityVisuals.js';
+import { identityLabel } from './identity.jsx';
 
 /**
  * Dependency-free relationship graph: a small fixed-step force-directed
@@ -118,8 +119,9 @@ export default function EntityGraph({ graph, rootId }) {
             onClick={() => !isRoot && navigate(`/entities/${encodeURIComponent(String(n.type).toLowerCase())}/${encodeURIComponent(n.id)}`)}
           >
             <circle r={isRoot ? 9 : 6} fill={v.dot} stroke={isRoot ? '#22d3ee' : '#0b0f14'} strokeWidth="2" />
-            <text x="0" y="-12" textAnchor="middle" fontSize="10" fill="#cbd5e1">
-              {String(n.label || n.value).slice(0, 22)}
+            <title>{`${n.label || n.value} — ${identityLabel(n.identity ?? null).title}`}</title>
+            <text x="0" y="-12" textAnchor="middle" fontSize="10" fill={n.identity === 'name_only' ? '#fcd34d' : '#cbd5e1'}>
+              {String(n.label || n.value).slice(0, 22)}{n.identity === 'name_only' ? ' (shared name)' : ''}
             </text>
           </g>
         );

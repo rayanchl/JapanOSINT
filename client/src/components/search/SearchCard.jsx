@@ -3,8 +3,10 @@ import { LuChevronDown, LuChevronUp } from 'react-icons/lu';
 import EntityChips from './EntityChips.jsx';
 import EntityHighlighter from './EntityHighlighter.jsx';
 import PipelineView from './PipelineView.jsx';
+import { OutcomeText, ProvenanceLine } from './Outcome.jsx';
 import RunActions from './RunActions.jsx';
 import { Spinner, cx } from '../ui/kit.jsx';
+import { useT } from '../../i18n/index.js';
 import { currentStageTitle, roundSuffix, isTerminal, serviceDisplayName } from './pipeline.js';
 
 const STATUS_COLOR = {
@@ -33,6 +35,7 @@ function renderPayload(data) {
  * cross-links, reasoning) one click away inside the same card.
  */
 export default function SearchCard({ snapshot, query, onPivot, run, defaultExpanded = false }) {
+  const { t } = useT();
   const s = snapshot;
   const [expanded, setExpanded] = useState(defaultExpanded);
   const requestId = run?.request_id || s?.request_id;
@@ -117,12 +120,12 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
       )}
 
       {!expanded && (
-        <EntityChips entities={s.entities} discovered={s.discovered_entities} onPivot={onPivot} title="Entities" />
+        <EntityChips entities={s.entities} discovered={s.discovered_entities} onPivot={onPivot} title={t('pipeline.entities')} />
       )}
 
       {!expanded && s.services?.length > 0 && (
         <div className="space-y-0.5">
-          <div className="text-[11px] uppercase tracking-wide text-osint-muted">Services</div>
+          <div className="text-[11px] uppercase tracking-wide text-osint-muted">{t('pipeline.services')}</div>
           <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs font-mono">
             {/* `entities` is which entity this service was dispatched ON — the
                 other half of the attribution. */}
@@ -157,13 +160,14 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
             {svc.map((r, i) => (
               <div key={i} className="rounded bg-osint-bg/60 p-2">
                 <div className="text-[11px] text-osint-muted font-mono">
-                  {serviceDisplayName(r.name)} · {r.entity} · {r.success ? 'ok' : (r.error || 'no data')}
+                  {serviceDisplayName(r.name)} · {r.entity} · <OutcomeText result={r} />
                 </div>
+                <ProvenanceLine provenance={r.provenance} className="mt-0.5" />
                 {/* Which upstream providers this service actually hit, and how
                     many records each returned (results.services[i].sources). */}
                 {Array.isArray(r.sources) && r.sources.length > 0 && (
                   <div className="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 text-[10px] font-mono">
-                    <span className="text-osint-muted uppercase tracking-wide">Sources</span>
+                    <span className="text-osint-muted uppercase tracking-wide">{t('pipeline.sources')}</span>
                     {r.sources.map((src, si) => (
                       <span key={si} className={src.status === 'ok' ? 'text-neon-green/80' : 'text-accent/80'} title={src.detail || src.status}>
                         {src.name}

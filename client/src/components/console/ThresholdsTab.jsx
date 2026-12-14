@@ -14,6 +14,13 @@ import { Section, Pill, Button, Input, ErrorNotice, EmptyState, LoadingState, to
 
 const SOURCE_TONE = { db: 'accent', env: 'warning', default: 'neutral' };
 const SOURCE_LABEL = { db: 'runtime override', env: 'environment', default: 'default' };
+// The server's per-key calibration state (core/thresholds.c). Unknown values
+// are shown verbatim rather than guessed at.
+const CALIBRATION_LABEL = {
+  'uncalibrated-for-bge-m3': 'not measured on the live model',
+  'not-an-embedding-threshold': 'not an embedding threshold',
+};
+const CALIBRATION_TONE = { 'uncalibrated-for-bge-m3': 'warning', 'not-an-embedding-threshold': 'neutral' };
 
 /** Slider step for a range: 0.01 for cosine ranges, finer for narrow ones. */
 export function stepFor(min, max) {
@@ -61,6 +68,11 @@ export function ThresholdRow({ t, onSaved }) {
         <span className="font-mono text-xs text-osint-text">{t.key}</span>
         <Pill tone={SOURCE_TONE[t.source] || 'neutral'} title={`resolved from: ${t.source}`}>{SOURCE_LABEL[t.source] || t.source}</Pill>
         <span className="text-[10px] font-mono text-osint-muted">{t.metric}</span>
+        {t.calibration && (
+          <Pill tone={CALIBRATION_TONE[t.calibration] || 'neutral'} title={`calibration: ${t.calibration}`}>
+            {CALIBRATION_LABEL[t.calibration] || t.calibration}
+          </Pill>
+        )}
         <span className="ml-auto text-[10px] font-mono text-osint-muted">
           default {fmt(t.default)} · range [{fmt(t.min)}, {fmt(t.max)}] · {t.env}{t.env_value != null ? `=${fmt(t.env_value)}` : ' unset'}
         </span>
@@ -96,7 +108,9 @@ export default function ThresholdsTab() {
     <div className="space-y-4">
       <Section label={`Similarity thresholds · ${rows.length}`} right={<Button size="sm" variant="ghost" onClick={() => reload()}><LuRefreshCw size={12} /></Button>} padded={false}>
         <div className="px-3 pt-2 text-[11px] text-osint-muted">
-          Every embedding cut-off the server judges a vector comparison against. Resolution is {data?.meta?.order || 'db > env > default'}; a saved value applies on the next comparison, with no restart, and is recorded in the audit log. Measured on the production embedding model on 2026-10-23 (docs/measured-thresholds-2026-10-23.md): unrelated query↔record pairs score 0.6874–0.8448 cosine, so a cut-off must be above about 0.85 before it rejects anything, and six of the eleven (relevance, suggest, route, resolve, repair floor, and the corpus L2 ceiling) admit essentially every unrelated pair at their current values. story_tau 0.85 separated known-same from unrelated pairs completely. Choosing the other values needs human-labelled positive pairs, which do not exist yet — nothing was changed on that reading.
+          Every embedding cut-off the server judges a vector comparison against. Resolution is {data?.meta?.order || 'db > env > default'}; a saved value applies on the next comparison, with no restart, and is recorded in the audit log.
+          {data?.meta?.calibration && <span className="block mt-1 text-status-degraded" data-testid="thresholds-calibration-note">{data.meta.calibration}</span>}
+          <span className="block mt-1">The 2026-10-23 measurement (docs/measured-thresholds-2026-10-23.md), on multilingual-e5-large, not the model the indexes use now: unrelated query↔record pairs score 0.6874–0.8448 cosine, so a cut-off must be above about 0.85 before it rejects anything, and six of the eleven (relevance, suggest, route, resolve, repair floor, and the corpus L2 ceiling) admit essentially every unrelated pair at their current values. story_tau 0.85 separated known-same from unrelated pairs completely. Choosing the other values needs human-labelled positive pairs, which do not exist yet — nothing was changed on that reading.</span>
         </div>
         {loading && !data && <LoadingState />}
         {error && <div className="p-2"><ErrorNotice error={error} title={error instanceof ApiError && error.status === 403 ? 'The server refused this account (platform-operator allowlist)' : 'Could not load thresholds'} onRetry={reload} /></div>}

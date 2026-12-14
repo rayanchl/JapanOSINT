@@ -57,7 +57,7 @@ function pickModality(v) {
  *
  * Entry shape:
  *   { id, serverId, name, category, modality, data_type, kind, sources,
- *     records_geocoded, temporal, color, icon, endpoint, hidden, sensitive,
+ *     records_geocoded, counts_as_of, temporal, color, icon, endpoint, hidden, sensitive,
  *     subtitle, clientOnly, temporalKey, serverOrder }
  *
  * `serverOrder` is the layer's index in the server's response (null for a
@@ -94,6 +94,8 @@ export function buildCatalog(serverLayers, clientDefs) {
       kind: srv ? (srv.kind || null) : 'client',
       sources: srv && Array.isArray(srv.sources) ? srv.sources : [],
       records_geocoded: srv && Number.isFinite(srv.records_geocoded) ? srv.records_geocoded : null,
+      // when the server measured that count (its /api/layers listing is cached)
+      counts_as_of: srv && typeof srv.counts_as_of === 'string' ? srv.counts_as_of : null,
       temporal: srv?.temporal || (def.temporal ? { field: def.temporalKey || 'year_month' } : null),
       // The temporal WINDOW selector in the panel filters on year_month-style
       // strings and only for layers the client table declared temporal; the
@@ -124,6 +126,7 @@ export function buildCatalog(serverLayers, clientDefs) {
       kind: srv.kind || null,
       sources: Array.isArray(srv.sources) ? srv.sources : [],
       records_geocoded: Number.isFinite(srv.records_geocoded) ? srv.records_geocoded : null,
+      counts_as_of: typeof srv.counts_as_of === 'string' ? srv.counts_as_of : null,
       temporal: srv.temporal || null,
       temporalKey: null,
       clientTemporal: false,

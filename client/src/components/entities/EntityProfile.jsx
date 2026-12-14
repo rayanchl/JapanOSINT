@@ -4,6 +4,7 @@ import apiUrl from '../../utils/apiUrl.js';
 import { entityVisual } from '../../utils/entityVisuals.js';
 import { useEntity, MENTION_LIMIT } from '../../hooks/useSearch.js';
 import EntityGraph from './EntityGraph.jsx';
+import { IdentityBadge } from './identity.jsx';
 import { isSafeUrl } from '../../utils/safeUrl.js';
 import EntityBreaches from './EntityBreaches.jsx';
 import SaveStarButton from '../saved/SaveStarButton.jsx';
@@ -17,33 +18,48 @@ function useResolvedId(type, id) {
   // The lookup's answer is stored with the (type, q) it answers, so a stale
   // answer never reads as the current one; a plain id needs no state at all.
   const lookupKey = `${type}\u0000${q}`;
-  const [answer, setAnswer] = React.useState({ key: null, resolved: null, missing: false });
+  const [answer, setAnswer] = React.useState({ key: null, resolved: null, missing: false, error: null });
+  const [attempt, setAttempt] = React.useState(0);
   React.useEffect(() => {
     if (!lookup || !q) return undefined;
     let live = true;
     (async () => {
       let next;
+      // Only a search that answered with no match is "not found"; a refused
+      // or failed search said nothing about the entity and reads as an error.
       try {
-        const r = await fetch(apiUrl(`/api/entities/search?q=${encodeURIComponent(q)}&type=${type}&limit=1`));
-        const j = r.ok ? await r.json() : { results: [] };
-        next = j.results?.[0] ? { resolved: j.results[0].entity_id, missing: false } : { resolved: null, missing: true };
-      } catch { next = { resolved: null, missing: true }; }
-      if (live) setAnswer({ key: lookupKey, ...next });
+        const r = await fetch(apiUrl(`/api/entities/search?q=${encodeURIComponent(q)}&type=${encodeURIComponent(type)}&limit=1`));
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const j = await r.json();
+        if (!j || !Array.isArray(j.results)) throw new Error('unreadable response');
+        next = j.results[0] ? { resolved: j.results[0].entity_id, missing: false, error: null } : { resolved: null, missing: true, error: null };
+      } catch (e) { next = { resolved: null, missing: false, error: e?.message || 'request failed' }; }
+      if (live) setAnswer({ key: `${lookupKey}\u0000${attempt}`, ...next });
     })();
     return () => { live = false; };
-  }, [type, lookup, q, lookupKey]);
-  const current = answer.key === lookupKey ? answer : null;
+  }, [type, lookup, q, lookupKey, attempt]);
+  const current = answer.key === `${lookupKey}\u0000${attempt}` ? answer : null;
   const resolved = lookup ? (current?.resolved ?? null) : id;
   const missing = lookup ? (!q || Boolean(current?.missing)) : false;
-  return { resolved, missing };
+  const error = lookup ? (current?.error ?? null) : null;
+  const retry = React.useCallback(() => setAttempt((n) => n + 1), []);
+  return { resolved, missing, error, retry };
 }
 
 export default function EntityProfile() {
   const { type, id } = useParams();
   const navigate = useNavigate();
-  const { resolved, missing } = useResolvedId(type, id);
+  const { resolved, missing, error, retry } = useResolvedId(type, id);
   const [tab, setTab] = React.useState('graph');
 
+  if (error) {
+    return (
+      <div className="p-8 text-sm text-red-400" role="alert">
+        Could not look the entity up: {error}.{' '}
+        <button type="button" onClick={retry} className="underline text-gray-300 hover:text-gray-100">Retry</button>
+      </div>
+    );
+  }
   if (missing) {
     return <div className="p-8 text-sm text-gray-500">Entity not found. It may not have been extracted yet.</div>;
   }
@@ -54,7 +70,7 @@ export default function EntityProfile() {
 }
 
 function Loaded({ type, entityId, tab, setTab, navigate }) {
-  const { profile, graph, mentions, depth, setDepth, loading, errors } = useEntity(type, entityId);
+  const { profile, graph, mentions, depth, setDepth, loading, errors, placeholder } = useEntity(type, entityId);
   const v = entityVisual(type);
 
   return (
@@ -74,15 +90,25 @@ function Loaded({ type, entityId, tab, setTab, navigate }) {
               {profile.mention_count} mention{profile.mention_count === 1 ? '' : 's'}
             </span>
           )}
-          <span className="ml-auto flex items-center gap-1">
-            <SaveStarButton size="sm" item={{ kind: 'entity', refId: entityId, displayName: profile?.value || entityId, properties: { type } }} />
-            <PinToCaseButton refType="entity" refId={entityId} label={profile?.value || entityId} />
-          </span>
+          {/* Save/pin take the name from this entity's own answer, never from
+            * an earlier answer still on show while it loads. */}
+          {!placeholder && !loading && (
+            <span className="ml-auto flex items-center gap-1">
+              <SaveStarButton size="sm" item={{ kind: 'entity', refId: entityId, displayName: profile?.value || entityId, properties: { type } }} />
+              <PinToCaseButton refType="entity" refId={entityId} label={profile?.value || entityId} />
+            </span>
+          )}
         </div>
 
         {errors.profile && (
           <div className="rounded border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
             Could not load this entity ({errors.profile}) — the fields below are missing, not empty.
+          </div>
+        )}
+
+        {profile && (
+          <div className="text-xs">
+            <IdentityBadge identity={profile.identity ?? null} note={profile.identity_note} showNote />
           </div>
         )}
 

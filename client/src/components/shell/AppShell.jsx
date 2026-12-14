@@ -5,6 +5,8 @@ import { useAuth } from '../../auth/AuthContext.jsx';
 import { WORKSPACE_NAV, TAB_BAR, visibleConsoleNav, groupBy } from './navConfig.js';
 import { cx, ConfirmDialog, Toaster } from '../ui/kit.jsx';
 import { useApi } from '../../hooks/useApi.js';
+import { utcString } from '../../utils/time.js';
+import { useT, navText, navGroupText } from '../../i18n/index.js';
 
 const COLLAPSE_KEY = 'osint:sidebar-collapsed';
 
@@ -20,12 +22,12 @@ export function useUnreadCount() {
   return Number.isFinite(Number(n)) ? Number(n) : 0;
 }
 
-function JSTClock({ className }) {
+/* UTC, labelled: every absolute time in the UI is UTC (owner's decision
+ * 2026-12-12), so the clock is the same zone the timestamps are read against. */
+function UTCClock({ className }) {
   const [time, setTime] = useState('');
   useEffect(() => {
-    const fmtT = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-    const fmtD = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' });
-    const update = () => { const now = new Date(); setTime(`${fmtD.format(now)} ${fmtT.format(now)} JST`); };
+    const update = () => setTime(utcString(new Date()));
     update();
     const t = setInterval(update, 1000);
     return () => clearInterval(t);
@@ -33,7 +35,12 @@ function JSTClock({ className }) {
   return <span className={cx('font-mono text-[11px] text-osint-muted tabular-nums', className)}>{time}</span>;
 }
 
-function NavItem({ to, end, label, icon: Icon, badge, collapsed, subtitle }) {
+function NavItem(row) {
+  const { t } = useT();
+  return <NavItemView {...row} label={navText(t, row)} subtitle={row.subtitle ? navText(t, row, 'subtitle') : row.subtitle} />;
+}
+
+function NavItemView({ to, end, label, icon: Icon, badge, collapsed, subtitle }) {
   return (
     <NavLink
       to={to}
@@ -81,6 +88,7 @@ export default function AppShell({ children, theme, onToggleTheme, status }) {
   const consoleRows = visibleConsoleNav(auth);
   const groups = groupBy(consoleRows);
   const isMap = location.pathname === '/';
+  const { t } = useT();
 
   return (
     <div className="h-screen w-screen flex bg-osint-bg text-osint-text overflow-hidden">
@@ -92,17 +100,17 @@ export default function AppShell({ children, theme, onToggleTheme, status }) {
               <span>Japan</span><span className="text-accent">OSINT</span>
             </NavLink>
           )}
-          <button type="button" onClick={() => setCollapsed((v) => !v)} className="text-osint-muted hover:text-osint-text" title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
+          <button type="button" onClick={() => setCollapsed((v) => !v)} className="text-osint-muted hover:text-osint-text" title={collapsed ? t('shell.expandSidebar') : t('shell.collapseSidebar')}>
             {collapsed ? <LuPanelLeftOpen size={16} /> : <LuPanelLeftClose size={16} />}
           </button>
         </div>
 
         <nav className="flex-1 overflow-y-auto px-2 py-1">
-          <SectionHeader collapsed={collapsed}>Workspace</SectionHeader>
+          <SectionHeader collapsed={collapsed}>{t('shell.workspace')}</SectionHeader>
           {WORKSPACE_NAV.map((r) => <NavItem key={r.to} {...r} collapsed={collapsed} />)}
           {groups.map((g) => (
             <React.Fragment key={g.group}>
-              <SectionHeader collapsed={collapsed}>{g.group === 'Operations' ? 'Console' : g.group}</SectionHeader>
+              <SectionHeader collapsed={collapsed}>{navGroupText(t, g.group)}</SectionHeader>
               {g.rows.map((r) => <NavItem key={r.to} {...r} collapsed={collapsed} badge={r.badge === 'unread' ? unread : 0} />)}
             </React.Fragment>
           ))}
@@ -112,27 +120,43 @@ export default function AppShell({ children, theme, onToggleTheme, status }) {
           {!collapsed && status && (
             <div className="px-1 space-y-0.5">
               <div className="flex items-center gap-2 text-[11px]">
-                <span className={cx('w-2 h-2 rounded-full', status.isConnected ? 'status-online pulse-live' : 'status-offline')} />
-                <span className={status.isConnected ? 'text-neon-green' : 'text-neon-red'}>{status.isConnected ? 'LIVE' : 'DISCONNECTED'}</span>
+                {status.liveAvailable === false ? (
+                  // No live stream on this server (native: no /ws). Nothing is
+                  // disconnected; what the shell has is the stats poll.
+                  <>
+                    <span className={cx('w-2 h-2 rounded-full', status.sourcesError ? 'bg-amber-400' : 'bg-gray-500')} />
+                    <span
+                      className={status.sourcesError ? 'text-amber-400' : 'text-osint-muted'}
+                      title={status.lastUpdate ? t('shell.lastPolled', { at: status.lastUpdate }) : ''}
+                    >
+                      {status.sourcesError ? t('shell.pollFailed') : t('shell.noLiveStream')}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span className={cx('w-2 h-2 rounded-full', status.isConnected ? 'status-online pulse-live' : 'status-offline')} />
+                    <span className={status.isConnected ? 'text-neon-green' : 'text-neon-red'}>{status.isConnected ? t('shell.live') : t('shell.disconnected')}</span>
+                  </>
+                )}
                 <span className="text-osint-muted ml-auto font-mono" title={status.sourcesError || ''}>
-                  {status.activeSources == null ? (status.sourcesError ? 'sources unavailable' : '—') : `${status.activeSources} online`}
+                  {status.activeSources == null ? (status.sourcesError ? t('shell.sourcesUnavailable') : '—') : t('shell.sourcesOnline', { n: status.activeSources })}
                 </span>
               </div>
-              <JSTClock />
+              <UTCClock />
             </div>
           )}
           <div className={cx('flex items-center gap-1', collapsed ? 'flex-col' : 'justify-between')}>
             {!collapsed && (
               <div className="min-w-0 px-1">
-                <div className="text-[11px] text-osint-text truncate font-mono" title={auth.accountEmail || ''}>{auth.accountEmail || 'signed in'}</div>
+                <div className="text-[11px] text-osint-text truncate font-mono" title={auth.accountEmail || ''}>{auth.accountEmail || t('shell.signedIn')}</div>
                 <div className="text-[10px] text-osint-muted truncate" title={auth.tenantName || ''}>{auth.tenantName || ''}{auth.role ? ` · ${auth.role}` : ''}</div>
               </div>
             )}
             <div className="flex items-center gap-0.5">
-              <button type="button" onClick={onToggleTheme} className="p-1.5 rounded text-osint-muted hover:text-accent" title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} aria-label="Toggle color theme">
+              <button type="button" onClick={onToggleTheme} className="p-1.5 rounded text-osint-muted hover:text-accent" title={theme === 'dark' ? t('shell.toLight') : t('shell.toDark')} aria-label={t('shell.toggleTheme')}>
                 {theme === 'dark' ? <LuSun size={14} /> : <LuMoon size={14} />}
               </button>
-              <button type="button" onClick={() => setConfirmOut(true)} className="p-1.5 rounded text-osint-muted hover:text-neon-red" title="Disconnect" aria-label="Disconnect">
+              <button type="button" onClick={() => setConfirmOut(true)} className="p-1.5 rounded text-osint-muted hover:text-neon-red" title={t('shell.disconnect')} aria-label={t('shell.disconnect')}>
                 <LuLogOut size={14} />
               </button>
             </div>
@@ -148,7 +172,7 @@ export default function AppShell({ children, theme, onToggleTheme, status }) {
             <NavLink to="/" className="font-mono text-sm font-bold"><span>Japan</span><span className="text-accent">OSINT</span></NavLink>
             <div className="flex items-center gap-2">
               <span className={cx('w-2 h-2 rounded-full', status?.isConnected ? 'status-online' : 'status-offline')} />
-              <button type="button" onClick={onToggleTheme} className="text-osint-muted" aria-label="Toggle color theme">
+              <button type="button" onClick={onToggleTheme} className="text-osint-muted" aria-label={t('shell.toggleTheme')}>
                 {theme === 'dark' ? <LuSun size={14} /> : <LuMoon size={14} />}
               </button>
             </div>
@@ -161,17 +185,17 @@ export default function AppShell({ children, theme, onToggleTheme, status }) {
 
       {/* Phone tab bar */}
       <nav className="md:hidden fixed bottom-0 inset-x-0 h-14 border-t border-osint-border bg-osint-surface/95 backdrop-blur flex items-stretch z-[90]">
-        {TAB_BAR.map((t) => (
+        {TAB_BAR.map((tab) => (
           <NavLink
-            key={t.to}
-            to={t.to}
-            end={t.end}
+            key={tab.to}
+            to={tab.to}
+            end={tab.end}
             className={({ isActive }) => cx('flex-1 flex flex-col items-center justify-center gap-0.5 text-[10px] relative',
-              isActive || (t.to === '/console' && location.pathname.startsWith('/console')) ? 'text-accent' : 'text-osint-muted')}
+              isActive || (tab.to === '/console' && location.pathname.startsWith('/console')) ? 'text-accent' : 'text-osint-muted')}
           >
-            <t.icon size={18} />
-            {t.label}
-            {t.badge === 'unread' && unread > 0 && (
+            <tab.icon size={18} />
+            {navText(t, tab)}
+            {tab.badge === 'unread' && unread > 0 && (
               <span className="absolute top-1.5 right-1/4 font-mono text-[9px] rounded-full bg-accent text-black px-1 min-w-[16px] text-center">{unread > 99 ? '99+' : unread}</span>
             )}
           </NavLink>
@@ -182,9 +206,9 @@ export default function AppShell({ children, theme, onToggleTheme, status }) {
         open={confirmOut}
         onClose={() => setConfirmOut(false)}
         onConfirm={() => { setConfirmOut(false); auth.signOut(); navigate('/'); }}
-        title="Disconnect?"
-        confirmLabel="Disconnect"
-        message="Signs you out and returns to the sign-in screen. Saved items and cached layers in this browser are kept."
+        title={t('shell.disconnectQ')}
+        confirmLabel={t('shell.disconnect')}
+        message={t('shell.disconnectMsg')}
       />
       <Toaster />
     </div>

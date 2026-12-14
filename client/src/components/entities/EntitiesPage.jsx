@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useEntitySearch } from '../../hooks/useSearch.js';
+import { IdentityBadge } from './identity.jsx';
 import { recordSearch, useRecordSearch } from '../../api/searchHistory.js';
 import { entityVisual } from '../../utils/entityVisuals.js';
 import { downloadExport } from '../../hooks/useCases.js';
@@ -87,6 +88,14 @@ export default function EntitiesPage() {
 
         {loading && <div className="text-xs text-osint-muted">searching…</div>}
 
+        {/* No entity matched every word, so the server answered entities that
+          * match ANY of them (filters.match = "any_token"): a weaker match. */}
+        {!loading && !error && meta?.filters?.match === 'any_token' && results.length > 0 && (
+          <div className="text-[11px] text-amber-300/90">
+            Matched any word: no entity matched every word of the query, so these match at least one.
+          </div>
+        )}
+
         {/* A search that could not be run says so. Rendering it as an empty
           * result list would be a claim about the corpus we never obtained. */}
         {!loading && error && (
@@ -107,6 +116,7 @@ export default function EntitiesPage() {
                 >
                   <span className={`px-1.5 py-0.5 rounded border text-[11px] ${v.color}`}>{v.label}</span>
                   <span className="text-sm text-osint-text flex-1 truncate">{e.value}</span>
+                  <IdentityBadge identity={e.identity ?? null} />
                   <span className="text-xs text-osint-muted">{e.mention_count} mentions</span>
                 </button>
               </li>

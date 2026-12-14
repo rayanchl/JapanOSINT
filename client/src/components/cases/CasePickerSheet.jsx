@@ -2,10 +2,17 @@ import React, { useState } from 'react';
 import { LuFolderPlus } from 'react-icons/lu';
 import { api, errorMessage } from '../../api/client.js';
 import { usePaged } from '../../hooks/useCases.js';
-import { parseServerTime } from '../../utils/time.js';
+import { parseServerTime, utcString } from '../../utils/time.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import { useMemberNames, authorLabel } from '../../hooks/useMembers.js';
 import { Sheet, Button, Input, ErrorNotice, LoadingState, EmptyState, BoundNote, cx, toast } from '../ui/kit.jsx';
+
+/** The UTC day of a server stamp, labelled; an unparsed value is shown as
+ *  sent, with no zone label it may not carry. */
+function utcDay(v) {
+  const s = utcString(parseServerTime(v));
+  return s ? `${s.slice(0, 10)} UTC` : String(v);
+}
 
 /**
  * "Pin to case" — the iOS `CasePickerSheet`. Lists open cases, lets the user
@@ -107,7 +114,7 @@ function CaseChoices({ cases, busy, onPick }) {
             <span className="min-w-0">
               <span className="block text-sm text-osint-text truncate">{c.name || c.id}</span>
               <span className="block text-[11px] text-osint-muted font-mono">
-                {c.status || 'open'}{c.item_count != null ? ` · ${c.item_count} items` : ''}{c.updated_at ? ` · ${parseServerTime(c.updated_at).toLocaleDateString('en-GB', { timeZone: 'Asia/Tokyo' })}` : ''}
+                {c.status || 'open'}{c.item_count != null ? ` · ${c.item_count} items` : ''}{c.updated_at ? ` · ${utcDay(c.updated_at)}` : ''}
                 {' · by '}<span title={c.created_by || undefined}>{authorLabel(c, names, { userId: myId })}</span>
               </span>
             </span>

@@ -5,6 +5,7 @@ import { usePagedList } from '../../hooks/usePagedList.js';
 import { useAuthOptional } from '../../auth/AuthContext.jsx';
 import { PagedFooter } from '../ui/kit.jsx';
 import { relativeTime } from '../../utils/time.js';
+import { isSafeUrl } from '../../utils/safeUrl.js';
 import StatusBadge from '../ui/StatusBadge';
 import LoadingSpinner from '../ui/LoadingSpinner';
 import CameraDiscoveryThread from './CameraDiscoveryThread';
@@ -356,14 +357,17 @@ function ApiRowBody({ api, expanded, onToggle, onApiUpdate }) {
           )}
           {api.url && (
             <div className="truncate">
-              <a
-                href={api.url}
-                target="_blank"
-                rel="noreferrer"
-                className="text-neon-cyan hover:underline"
-              >
-                {api.url}
-              </a>
+              {/* Only http(s) becomes a link; anything else is shown as text. */}
+              {isSafeUrl(api.url) ? (
+                <a
+                  href={api.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-neon-cyan hover:underline"
+                >
+                  {api.url}
+                </a>
+              ) : <span className="text-osint-muted font-mono">{api.url}</span>}
             </div>
           )}
           <ProbeDetail api={api} />

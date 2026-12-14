@@ -7,12 +7,6 @@ import ConsoleHubPage from './components/shell/ConsoleHubPage.jsx';
 import { SegmentRedirect } from './components/shell/SegmentHub.jsx';
 import OnboardingFlow from './components/auth/OnboardingFlow.jsx';
 import AuthCallback from './components/auth/AuthCallback.jsx';
-import SearchPage from './components/search/SearchPage';
-import EntitiesPage from './components/entities/EntitiesPage';
-import EntityProfile from './components/entities/EntityProfile';
-import CameraDiscoveryThread from './components/panels/CameraDiscoveryThread.jsx';
-import DatabasePanel from './components/panels/DatabasePanel.jsx';
-import FollowPanel from './components/panels/FollowPanel.jsx';
 import useDataSources from './hooks/useDataSources';
 import { Button, LoadingState, Page, EmptyState } from './components/ui/kit.jsx';
 import { ServerSettings } from './components/auth/OnboardingFlow.jsx';
@@ -37,6 +31,14 @@ const ApiKeysPage = lazy(() => import('./components/console/ApiKeysPage.jsx'));
 const WorkspacePage = lazy(() => import('./components/console/WorkspacePage.jsx'));
 const SettingsPage = lazy(() => import('./components/console/SettingsPage.jsx'));
 const AdminPage = lazy(() => import('./components/console/AdminPage.jsx'));
+const SearchPage = lazy(() => import('./components/search/SearchPage'));
+const EntitiesPage = lazy(() => import('./components/entities/EntitiesPage'));
+const EntityProfile = lazy(() => import('./components/entities/EntityProfile'));
+const CameraDiscoveryThread = lazy(() => import('./components/panels/CameraDiscoveryThread.jsx'));
+const DatabasePanel = lazy(() => import('./components/panels/DatabasePanel.jsx'));
+const FollowPanel = lazy(() => import('./components/panels/FollowPanel.jsx'));
+const MergeReviewPage = lazy(() => import('./components/entities/MergeReviewPage.jsx'));
+const ServerReadoutsPage = lazy(() => import('./components/console/ServerReadoutsPage.jsx'));
 
 const THEME_STORAGE_KEY = 'osint:theme';
 
@@ -102,7 +104,7 @@ function OperatorOnly({ children }) {
     return (
       <Page title="Platform operators only">
         <EmptyState title="This surface affects every workspace on the host.">
-          The server answered 403 for this account. Operators are listed in PLATFORM_OPERATOR_EMAILS / PLATFORM_OPERATOR_IDS.
+          The server answered 403 for this account. Operators are listed by user id in PLATFORM_OPERATOR_IDS.
         </EmptyState>
       </Page>
     );
@@ -113,9 +115,9 @@ function OperatorOnly({ children }) {
 function Fallback() { return <LoadingState />; }
 
 function Shell() {
-  const { stats, isConnected, lastUpdate, error: sourcesError } = useDataSources();
+  const { stats, isConnected, liveAvailable, lastUpdate, error: sourcesError } = useDataSources();
   const { theme, toggle } = useTheme();
-  const status = { isConnected, activeSources: stats?.online, sourcesError, lastUpdate };
+  const status = { isConnected, liveAvailable, activeSources: stats?.online, sourcesError, lastUpdate };
   const location = useLocation();
 
   // A page that throws while rendering fails inside the shell (navigation
@@ -147,6 +149,8 @@ function Shell() {
           <Route path="/console/aoi" element={<AOIPage />} />
           <Route path="/console/watchlists" element={<WatchlistsPage />} />
           <Route path="/console/breach-monitors" element={<BreachMonitorsPage />} />
+          <Route path="/console/merge-review" element={<MergeReviewPage />} />
+          <Route path="/console/readouts" element={<ServerReadoutsPage />} />
           <Route path="/console/api-keys" element={<ApiKeysPage />} />
           {/* Every member may open it: the Switch tab is the only place a
             * viewer/analyst can change workspace. WorkspacePage gates its

@@ -7,7 +7,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest",
-    "lint": "eslint src"
+    "lint": "eslint src scripts",
+    "gen:api": "node scripts/gen-api-routes.mjs",
+    "check:api": "node scripts/check-api-routes.mjs",
+    "check": "npm run lint && npm run check:api && vitest run"
   },
   "dependencies": {
     "@deck.gl/aggregation-layers": "^9.3.1",
@@ -25,9 +28,10 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-icons": "^5.6.0",
-    "react-router-dom": "^6.28.0",
+    "react-router-dom": "^6.30.6",
     "recharts": "^2.15.0",
-    "satellite.js": "^5.0.0"
+    "satellite.js": "^5.0.0",
+    "@tanstack/react-query": "^5.108.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
@@ -43,14 +47,20 @@
     "jsdom": "^29.0.2",
     "postcss": "^8.5.28",
     "tailwindcss": "^3.4.15",
-    "vite": "^6.4.3",
-    "vitest": "^4.1.4"
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
   },
   "overrides": {
-    "undici": "^7.30.0",
+    "undici": "^7.30.5",
     "fast-xml-builder": "^1.3.1",
     "nanoid": "^3.3.19",
     "browserslist": "^4.29.1",
-    "postcss-selector-parser": "^6.1.4"
+    "postcss-selector-parser": "^6.1.6",
+    "source-map-js": "^1.3.0",
+    "fflate": "^0.7.5",
+    "cross-spawn": "^7.1.2",
+    "image-size": "^2.3.0",
+    "fast-xml-parser": "^5.12.1",
+    "@babel/core": "^7.29.19"
   }
 }

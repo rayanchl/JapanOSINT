@@ -1,5 +1,7 @@
 import React, { useMemo, useState, useEffect, useRef, useCallback, memo } from 'react';
 import useCollectorFollowStream from '../../hooks/useCollectorFollowStream';
+import { parseServerTime, utcString } from '../../utils/time.js';
+import { isSafeUrl } from '../../utils/safeUrl.js';
 
 /* ── Helpers ───────────────────────────────────────────────────────────── */
 
@@ -19,9 +21,7 @@ function fmtLatency(ms) {
 
 function fmtTime(iso) {
   if (!iso) return '';
-  try {
-    return new Date(iso).toLocaleTimeString('en-GB', { hour12: false });
-  } catch { return ''; }
+  return utcString(parseServerTime(iso), { timeOnly: true });
 }
 
 function fmtElapsed(ms) {
@@ -34,6 +34,9 @@ function fmtElapsed(ms) {
 
 function statusClass(hit) {
   if (hit.error) return 'err';
+  // A run-granularity history row (/api/follow/recent): no HTTP status was
+  // recorded, and the run is over, so it is neither a code nor in flight.
+  if (hit.granularity === 'run') return hit.run_status === 'ok' ? 'run' : 'err';
   if (hit.status == null) return 'in-flight';
   if (hit.status >= 500) return '5xx';
   if (hit.status >= 400) return '4xx';
@@ -49,6 +52,7 @@ const STATUS_TEXT = {
   '5xx': 'text-neon-red',
   err: 'text-neon-red',
   'in-flight': 'text-neon-cyan',
+  run: 'text-status-online',
   other: 'text-osint-text',
 };
 
@@ -60,6 +64,7 @@ const FILTER_PILLS = [
   { key: '5xx', label: '5xx' },
   { key: 'err', label: 'Err' },
   { key: 'in-flight', label: 'Live' },
+  { key: 'run', label: 'Runs' },
 ];
 
 const DATA_TYPES = ['json', 'geojson', 'xml', 'html', 'csv', 'text', 'binary'];
@@ -67,6 +72,7 @@ const DATA_TYPES = ['json', 'geojson', 'xml', 'html', 'csv', 'text', 'binary'];
 /* ── Sub-components ────────────────────────────────────────────────────── */
 
 function MethodChip({ method }) {
+  if (!method) return <span className="text-[9px] font-mono text-osint-muted">—</span>;
   const colors = {
     GET: 'bg-status-online/15 text-status-online',
     POST: 'bg-neon-cyan/15 text-neon-cyan',
@@ -92,7 +98,10 @@ function StatusCell({ hit }) {
     );
   }
   if (klass === 'err') {
-    return <span className={`font-mono text-[10px] ${STATUS_TEXT.err}`}>×</span>;
+    return <span className={`font-mono text-[10px] ${STATUS_TEXT.err}`} title={hit.run_status || undefined}>×</span>;
+  }
+  if (klass === 'run') {
+    return <span className={`font-mono text-[10px] ${STATUS_TEXT.run}`} title="run ok (no HTTP status recorded)">run</span>;
   }
   return (
     <span className={`font-mono text-[10px] ${STATUS_TEXT[klass]}`}>
@@ -144,7 +153,7 @@ const HitRow = memo(function HitRow({ hit, hitKey, expanded, setExpanded }) {
           className="text-[10px] text-osint-muted truncate font-mono"
           title={hit.path}
         >
-          {hit.path || '/'}
+          {hit.path || (hit.url ? '/' : '—')}
         </span>
         <span className="text-[10px] text-osint-text font-mono text-right">
           {fmtLatency(hit.latency_ms)}
@@ -162,21 +171,27 @@ const HitRow = memo(function HitRow({ hit, hitKey, expanded, setExpanded }) {
 
       {expanded && (
         <div className="px-3 py-2 bg-black/30 border-t border-osint-border/30 space-y-1.5 text-[10px]">
-          <div className="font-mono text-osint-text break-all">
-            <span className={STATUS_TEXT[klass]}>{hit.method}</span>{' '}
-            <span className="text-osint-text">{hit.url}</span>
-          </div>
+          {hit.granularity === 'run' ? (
+            <div className="font-mono text-osint-muted" data-testid="follow-run-note">
+              One collector run (fetch_log): method, URL and HTTP status were not recorded.
+            </div>
+          ) : (
+            <div className="font-mono text-osint-text break-all">
+              <span className={STATUS_TEXT[klass]}>{hit.method}</span>{' '}
+              <span className="text-osint-text">{hit.url}</span>
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-x-4 gap-y-0.5 font-mono text-osint-muted">
             <div>
               Collector: <span className="text-osint-text">{hit.collector_key}</span>
             </div>
             <div>
-              Source: <span className="text-osint-text">{hit.source_name}</span>
+              Source: <span className="text-osint-text">{hit.source_name || hit.source_id || '—'}</span>
             </div>
             <div>
               Status:{' '}
               <span className={STATUS_TEXT[klass]}>
-                {hit.status ?? (hit.error ? 'NETWORK ERROR' : 'in-flight')}
+                {hit.status ?? (hit.granularity === 'run' ? `run ${hit.run_status || 'unknown'} (no HTTP status recorded)` : hit.error ? 'NETWORK ERROR' : 'in-flight')}
               </span>
             </div>
             <div>
@@ -200,7 +215,7 @@ const HitRow = memo(function HitRow({ hit, hitKey, expanded, setExpanded }) {
               Error: {hit.error}
             </div>
           )}
-          <div className="flex gap-2 pt-1">
+          {hit.url && <div className="flex gap-2 pt-1">
             <button
               type="button"
               onClick={(e) => {
@@ -211,7 +226,7 @@ const HitRow = memo(function HitRow({ hit, hitKey, expanded, setExpanded }) {
             >
               copy URL
             </button>
-            <a
+            {isSafeUrl(hit.url) && <a
               href={hit.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -219,8 +234,8 @@ const HitRow = memo(function HitRow({ hit, hitKey, expanded, setExpanded }) {
               className="px-1.5 py-0.5 rounded text-[9px] border border-osint-border/60 text-osint-muted hover:text-neon-cyan hover:border-neon-cyan/40 font-mono"
             >
               open ↗
-            </a>
-          </div>
+            </a>}
+          </div>}
         </div>
       )}
     </div>
@@ -284,6 +299,33 @@ function RunBanner({ activeRuns, runs }) {
   return (
     <div className="px-3 py-1.5 border-b border-osint-border/40 text-[10px] text-osint-muted italic">
       Waiting for first collector run…
+    </div>
+  );
+}
+
+/** What the /api/follow/recent seed obtained, said in-band: its granularity,
+ * the server's note, a failure, and whether older runs exist. */
+function HistoryStrip({ history, onOlder }) {
+  if (!history) return null;
+  if (history.error) {
+    const st = history.error?.status;
+    return (
+      <div className="px-3 py-1 border-b border-osint-border/40 text-[10px] font-mono text-neon-red" data-testid="follow-history-error">
+        Run history not loaded{st > 0 ? ` (HTTP ${st}${st === 403 ? ': platform operators only' : ''})` : ''}.
+      </div>
+    );
+  }
+  if (history.loading && history.count === 0) return null;
+  return (
+    <div className="px-3 py-1 border-b border-osint-border/40 text-[10px] font-mono text-osint-muted flex items-center gap-2" data-testid="follow-history">
+      <span title={history.note || undefined}>
+        {history.count} run{history.count === 1 ? '' : 's'} from history{history.granularity ? ` (${history.granularity} granularity: no per-request detail)` : ''}
+      </span>
+      {history.hasMore && (
+        <button type="button" onClick={onOlder} disabled={history.loading} className="ml-auto text-neon-cyan hover:underline disabled:opacity-50">
+          {history.loading ? 'loading…' : 'older runs'}
+        </button>
+      )}
     </div>
   );
 }
@@ -361,7 +403,7 @@ function FilterStrip({
 
 export default function FollowPanel({ onClose, embedded = false }) {
   const {
-    hits, runs, activeRuns, connected, liveAvailable, paused, setPaused, clear,
+    hits, hitsDropped, hitCap, runs, activeRuns, connected, liveAvailable, paused, setPaused, clear, history, loadOlder,
   } = useCollectorFollowStream();
 
   const [statusFilter, setStatusFilter] = useState('all');
@@ -496,6 +538,8 @@ export default function FollowPanel({ onClose, embedded = false }) {
 
       <RunBanner activeRuns={activeRuns} runs={runs} />
 
+      <HistoryStrip history={history} onOlder={loadOlder} />
+
       <FilterStrip
         statusFilter={statusFilter}
         setStatusFilter={setStatusFilter}
@@ -534,9 +578,11 @@ export default function FollowPanel({ onClose, embedded = false }) {
           <div className="text-osint-muted text-xs px-3 py-6 text-center italic">
             {hits.length > 0
               ? 'No hits match the current filter.'
-              : liveAvailable
+              : history?.loading
+                ? 'Loading collector run history…'
+                : liveAvailable
                     ? 'No collector traffic yet. Any collector run or /api/data/* call will appear here live.'
-                    : 'No collector traffic recorded, and this server has no live collector stream.'}
+                    : 'No collector runs recorded, and this server has no live collector stream.'}
           </div>
         ) : (
           filtered.map((h) => (
@@ -555,6 +601,11 @@ export default function FollowPanel({ onClose, embedded = false }) {
       <div className="px-3 py-1 border-t border-osint-border/40 text-[10px] font-mono text-osint-muted flex items-center justify-between flex-shrink-0">
         <span>
           {!liveAvailable ? 'live stream not available' : connected ? 'streaming' : 'reconnecting…'}
+          {hitsDropped > 0 && (
+            <span className="ml-2 text-accent" data-testid="follow-trimmed">
+              · list keeps the newest {hitCap.toLocaleString()} requests; {hitsDropped.toLocaleString()} older ones were dropped from view
+            </span>
+          )}
           {!atTop && (
             <button
               type="button"

@@ -15,6 +15,7 @@ import useCameraDiscoveryStream from '../../hooks/useCameraDiscoveryStream';
 import CameraVisualSearch from './CameraVisualSearch.jsx';
 import { isSafeUrl } from '../../utils/safeUrl.js';
 import { CAMERA_FAVORITES_KEY } from '../../auth/localData.js';
+import { utcString } from '../../utils/time.js';
 
 // Cleared on sign-out (auth/localData.js owns the key).
 const FAV_STORAGE_KEY = CAMERA_FAVORITES_KEY;
@@ -390,7 +391,7 @@ function EventRow({ ev, isFavorite, onToggleFavorite, onCardClick }) {
             <KindBadge kind={ev.kind} isLive={ev.isLive} />
             <ChannelChip channel={ev.channel} />
             <span className="text-[9px] text-gray-500 font-mono ml-auto">
-              {new Date(ev.ts).toLocaleTimeString('en-GB')}
+              {utcString(new Date(ev.ts), { timeOnly: true })}
             </span>
           </div>
           <div className="text-[11px] text-gray-200 truncate mt-1" title={p.name}>
@@ -729,7 +730,7 @@ function DiscoveryFilterBar({
 export default function CameraDiscoveryThread() {
   const {
     events, activeRun, lastRun, connected, wsAvailable, clearEvents, loadMore, hasMore, loadingMore,
-    seedError, loadMoreError,
+    seedError, loadMoreError, pollError, maxEvents, bufferTrimmed, headLimit, headTruncated,
   } = useCameraDiscoveryStream();
   const { favs, toggle: toggleFavorite } = useCameraFavorites();
 
@@ -911,6 +912,21 @@ export default function CameraDiscoveryThread() {
           <div className="text-status-offline text-[10px] px-2 py-1.5 leading-snug">
             Backfill failed ({seedError}) — the rows below are live events only,
             not the stored corpus.
+          </div>
+        )}
+        {pollError && (
+          <div className="text-status-offline text-[10px] px-2 py-1.5 leading-snug" data-testid="camera-poll-error">
+            Status poll failed ({pollError}). Run state and new discoveries shown here may be out of date.
+          </div>
+        )}
+        {headTruncated && (
+          <div className="text-gray-400 text-[10px] px-2 py-1.5 leading-snug" data-testid="camera-head-truncated">
+            The last run&apos;s re-read returned the full {headLimit.toLocaleString()} newest events; that run may have stored more than are listed here.
+          </div>
+        )}
+        {bufferTrimmed && (
+          <div className="text-gray-400 text-[10px] px-2 py-1.5 leading-snug" data-testid="camera-buffer-trimmed">
+            This thread keeps {maxEvents.toLocaleString()} events; older ones were dropped from this list.
           </div>
         )}
         {filteredEvents.length === 0 && (

@@ -13,6 +13,7 @@ import SearchHistoryDropdown from './SearchHistoryDropdown.jsx';
 import WorkspaceRuns from './WorkspaceRuns.jsx';
 import { isJapanese } from './pipeline.js';
 import { Button, Input, Pill, SectionLabel, ErrorNotice, EmptyState, cx } from '../ui/kit.jsx';
+import { useT } from '../../i18n/index.js';
 
 /**
  * Search tab — the ported entity-pivot search (iOS `SearchTab`). Query box +
@@ -28,6 +29,7 @@ import { Button, Input, Pill, SectionLabel, ErrorNotice, EmptyState, cx } from '
  * was the one thing only Console › Workspace › Queries could do.
  */
 export default function SearchPage() {
+  const { t } = useT();
   const { active, completed, lastError, startSearch } = useSearchStore();
   const [query, setQuery] = useState('');
   // Debounced suggestions (SUGGEST_DEBOUNCE_MS), plus the LLM's extra ideas
@@ -109,7 +111,7 @@ export default function SearchPage() {
       <SearchAura intensity={aura} />
       <div className="relative max-w-3xl mx-auto p-4 md:p-6 space-y-4">
         <header>
-          <h1 className="font-mono text-xl font-bold tracking-tight text-osint-text">OSINT Search</h1>
+          <h1 className="font-mono text-xl font-bold tracking-tight text-osint-text">{t('search.title')}</h1>
           <p className="text-xs text-osint-muted">
             Pivot on any entity — person, org, domain, IP, vessel, location — across external sources and the JapanOSINT corpus.
           </p>
@@ -124,7 +126,7 @@ export default function SearchPage() {
                 onChange={(e) => setQuery(e.target.value)}
                 onFocus={() => setHistoryOpen(false)}
                 onKeyDown={onKeyDown}
-                placeholder="email, IP, domain, name, company, vessel IMO…"
+                placeholder={t('search.placeholder')}
                 className="pl-8 pr-8"
                 autoComplete="off"
                 spellCheck={false}
@@ -132,18 +134,18 @@ export default function SearchPage() {
               <button
                 type="button"
                 onClick={() => setHistoryOpen((v) => !v)}
-                title="Recent searches"
-                aria-label="Recent searches"
+                title={t('search.recent')}
+                aria-label={t('search.recent')}
                 className={cx('absolute right-2 top-1/2 -translate-y-1/2', historyOpen ? 'text-accent' : 'text-osint-muted hover:text-accent')}
               >
                 <LuHistory size={14} />
               </button>
             </div>
-            <Button type="submit" variant="primary" size="lg" busy={busy} disabled={!query.trim()}>Investigate</Button>
+            <Button type="submit" variant="primary" size="lg" busy={busy} disabled={!query.trim()}>{t('search.investigate')}</Button>
             {canAlert && (
               <Button size="lg" disabled={!query.trim()} onClick={() => navigate(saveAsAlertPath({ mode: 'llm', nl_query: query }))}
-                title="Open the alert editor on a new rule that fires when new intel means the same thing as this query" aria-label="Save as alert">
-                <LuBellPlus size={14} /> <span className="hidden sm:inline">Save as alert</span>
+                title={t('search.saveAsAlertTitle')} aria-label={t('search.saveAsAlert')}>
+                <LuBellPlus size={14} /> <span className="hidden sm:inline">{t('search.saveAsAlert')}</span>
               </Button>
             )}
           </form>
@@ -161,8 +163,11 @@ export default function SearchPage() {
           </div>
         )}
 
-        {(err || lastError) && <ErrorNotice error={err || new Error(lastError)} title="Search could not start" />}
+        {(err || lastError) && <ErrorNotice error={err || new Error(lastError)} title={t('search.couldNotStart')} />}
         {linkNotice && <div className="text-xs text-accent border border-accent/40 bg-accent/10 rounded-md px-3 py-2">{linkNotice}</div>}
+        {sugg.set && !sugg.set.expanded && sugg.set.failed && (
+          <div className="text-[10px] text-osint-muted" data-testid="suggest-failed">Suggestions could not be fetched (request failed).</div>
+        )}
 
         {(items.length > 0 || sugg.canExpand || sugg.expanding) && (
           <div className="space-y-1" data-testid="search-suggestions">
@@ -218,7 +223,7 @@ export default function SearchPage() {
 
         {active.length > 0 && (
           <section className="space-y-2">
-            <SectionLabel right={<span className="font-mono text-[10px] text-osint-muted">{active.length}</span>}>Active</SectionLabel>
+            <SectionLabel right={<span className="font-mono text-[10px] text-osint-muted">{active.length}</span>}>{t('search.active')}</SectionLabel>
             {active.map((a) => (
               <SearchCard key={a.request_id} run={a} snapshot={a.snapshot} query={a.query} onPivot={run} defaultExpanded />
             ))}
@@ -227,7 +232,7 @@ export default function SearchPage() {
 
         {completed.length > 0 && (
           <section className="space-y-2">
-            <SectionLabel right={<span className="font-mono text-[10px] text-osint-muted">{completed.length} of the last 30 kept in this tab</span>}>Completed</SectionLabel>
+            <SectionLabel right={<span className="font-mono text-[10px] text-osint-muted">{t('search.completedKept', { n: completed.length })}</span>}>{t('search.completed')}</SectionLabel>
             {completed.map((c) => (
               <SearchCard key={c.request_id} run={c} snapshot={c.snapshot} query={c.query} onPivot={run} />
             ))}
@@ -235,7 +240,7 @@ export default function SearchPage() {
         )}
 
         {active.length === 0 && completed.length === 0 && (
-          <EmptyState title="No investigations open in this tab.">Enter an entity above to begin, or open any run from the workspace list below.</EmptyState>
+          <EmptyState title={t('search.noneOpen')}>{t('search.noneOpenHint')}</EmptyState>
         )}
 
         {/* Every member's runs, not just this tab's: a run is the workspace's,

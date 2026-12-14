@@ -32,6 +32,17 @@ const MIN_ROUTE_LENGTH_M = 500;
 // so the vehicles move smoothly, but we only re-serialize the GeoJSON at
 // this cadence to keep setState / source.setData cheap.
 const RENDER_MS = 100;
+// The vehicle layers are drawn from this zoom (MapView's minzoom); below it
+// nothing would be painted, so the loop does not serialize at all.
+export const LIVE_VEHICLE_MIN_ZOOM = 10;
+
+const EMPTY_FC = { type: 'FeatureCollection', features: [] };
+/** Trips asked of /api/transit/active-trips per poll (the route takes no cursor). */
+export const TRIPS_LIMIT = 500;
+
+function documentHidden() {
+  return typeof document !== 'undefined' && document.visibilityState === 'hidden';
+}
 
 function spawnVehiclesForRoute(feature, mode) {
   const coords = feature?.geometry?.coordinates;
@@ -63,8 +74,26 @@ function spawnVehiclesForRoute(feature, mode) {
   return vehicles;
 }
 
-export default function useLiveVehicles(mode, enabled, viewport = null) {
-  const [geojson, setGeojson] = useState({ type: 'FeatureCollection', features: [] });
+// Returns { geojson, errors }. `errors` lists the fetches that failed, as
+// { code, message } notices, so the map can state them next to the layer
+// toggle instead of drawing an empty layer that looks like "no vehicles".
+// `zoom`: below LIVE_VEHICLE_MIN_ZOOM (and while the tab is hidden) the
+// redraw loop is paused; the polls keep their last answer.
+export default function useLiveVehicles(mode, enabled, viewport = null, zoom = null) {
+  const [geojson, setGeojson] = useState(EMPTY_FC);
+  const [routesError, setRoutesError] = useState(null);
+  const [tripsError, setTripsError] = useState(null);
+  // The poll asks for at most TRIPS_LIMIT trips and the route has no paging:
+  // an answer that fills the limit may have left trips out, and says so.
+  const [tripsCapped, setTripsCapped] = useState(false);
+  const [hidden, setHidden] = useState(documentHidden);
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+    const onVis = () => setHidden(documentHidden());
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
+  const drawing = enabled && !hidden && (zoom == null || zoom >= LIVE_VEHICLE_MIN_ZOOM);
   const vehiclesRef = useRef([]);
   const scheduleTripsRef = useRef([]);
   const rafRef = useRef(null);
@@ -75,7 +104,11 @@ export default function useLiveVehicles(mode, enabled, viewport = null) {
   const [prevEnabled, setPrevEnabled] = useState(enabled);
   if (prevEnabled !== enabled) {
     setPrevEnabled(enabled);
-    if (!enabled) setGeojson({ type: 'FeatureCollection', features: [] });
+    if (!enabled) {
+      setGeojson(EMPTY_FC);
+      setRoutesError(null);
+      setTripsError(null);
+    }
   }
 
   // Stable viewport key — the poll effect only re-fires when the string
@@ -103,8 +136,11 @@ export default function useLiveVehicles(mode, enabled, viewport = null) {
           spawned.push(...routeVehicles);
         }
         vehiclesRef.current = spawned;
+        setRoutesError(null);
       } catch (err) {
-        console.error('[useLiveVehicles] routes fetch failed', errorMessage(err));
+        if (cancelled) return;
+        vehiclesRef.current = [];
+        setRoutesError(errorMessage(err));
       }
     })();
     return () => { cancelled = true; };
@@ -123,13 +159,23 @@ export default function useLiveVehicles(mode, enabled, viewport = null) {
       try {
         const qs = new URLSearchParams();
         if (viewportKey) qs.set('bbox', viewportKey);
-        qs.set('limit', '500');
+        qs.set('limit', String(TRIPS_LIMIT));
         const body = rejectBodyError(await api.get(`/api/transit/active-trips?${qs.toString()}`)) || {};
-        if (!cancelled) scheduleTripsRef.current = Array.isArray(body.trips) ? body.trips : [];
+        if (!cancelled) {
+          scheduleTripsRef.current = Array.isArray(body.trips) ? body.trips : [];
+          setTripsCapped(scheduleTripsRef.current.length >= TRIPS_LIMIT);
+          setTripsError(null);
+        }
       } catch (err) {
-        if (!cancelled) console.warn('[useLiveVehicles] active-trips', errorMessage(err));
+        if (!cancelled) {
+          // A failed poll must not keep showing the previous answer's
+          // positions as if they were current.
+          scheduleTripsRef.current = [];
+          setTripsCapped(false);
+          setTripsError(errorMessage(err));
+        }
       } finally {
-        if (!cancelled) timer = setTimeout(poll, 20_000);
+        if (!cancelled) timer = setTimeout(poll, documentHidden() ? 60_000 : 20_000);
       }
     }
     poll();
@@ -144,7 +190,7 @@ export default function useLiveVehicles(mode, enabled, viewport = null) {
   // smooth. Serialize GeoJSON at most every RENDER_MS to avoid thrashing
   // setState / source.setData at 60 Hz.
   useEffect(() => {
-    if (!enabled) return;
+    if (!drawing) return;
     const speed = MODE_SPEED_MPS[mode];
     let lastRenderAt = 0;
     const tick = (t) => {
@@ -245,7 +291,11 @@ export default function useLiveVehicles(mode, enabled, viewport = null) {
       rafRef.current = null;
       lastTickRef.current = null;
     };
-  }, [mode, enabled]);
+  }, [mode, drawing]);
 
-  return geojson;
+  const errors = [];
+  if (routesError) errors.push({ code: 'live_routes_failed', message: `Live ${mode} routes could not be fetched (${routesError}); no estimated vehicles are drawn.` });
+  if (tripsError) errors.push({ code: 'live_trips_failed', message: `Schedule-backed ${mode} positions could not be fetched (${tripsError}); only estimates, if any, are drawn.` });
+  if (enabled && !tripsError && tripsCapped) errors.push({ code: 'live_trips_capped', message: `Schedule-backed ${mode} positions: the server's answer filled the ${TRIPS_LIMIT}-trip limit, so trips beyond it in this view may not be drawn. Zoom in to see them all.` });
+  return { geojson, errors };
 }

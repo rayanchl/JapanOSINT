@@ -5,6 +5,7 @@ import { api } from '../../api/client.js';
 import { useMemberNames, authorLabel } from '../../hooks/useMembers.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 import { Pill, Button, Segmented, SectionLabel, ErrorNotice, LoadingState, BoundNote } from '../ui/kit.jsx';
+import { useT } from '../../i18n/index.js';
 
 /**
  * Every OSINT investigation started in this workspace, by any member —
@@ -39,6 +40,7 @@ export function synthesisLine(row) {
 export const RUNS_PAGE = 50;
 
 export default function WorkspaceRuns({ onOpen }) {
+  const { t } = useT();
   const names = useMemberNames();
   const [who, setWho] = useState('all');
   const [rows, setRows] = useState([]);
@@ -92,16 +94,16 @@ export default function WorkspaceRuns({ onOpen }) {
     <section className="space-y-2">
       <SectionLabel right={(
         <div className="flex items-center gap-1">
-          <Segmented value={who} onChange={setWho} options={[{ value: 'all', label: 'everyone' }, { value: 'mine', label: 'mine' }]} />
-          <Button size="sm" variant="ghost" onClick={() => load()} title="Reload"><LuRefreshCw size={11} /></Button>
+          <Segmented value={who} onChange={setWho} options={[{ value: 'all', label: t('runs.everyone') }, { value: 'mine', label: t('runs.mine') }]} />
+          <Button size="sm" variant="ghost" onClick={() => load()} title={t('common.reload')}><LuRefreshCw size={11} /></Button>
         </div>
-      )}>Workspace runs</SectionLabel>
+      )}>{t('runs.title')}</SectionLabel>
       <div className="text-[11px] text-osint-muted flex items-center gap-1">
-        <LuUsers size={11} /> {meta?.scope === 'user' ? 'Your investigations in this workspace.' : 'Every member’s investigations in this workspace, with who ran each one.'}
+        <LuUsers size={11} /> {meta?.scope === 'user' ? t('runs.scopeUser') : t('runs.scopeWorkspace')}
       </div>
-      {error && <ErrorNotice error={error} title="Could not load the workspace's runs" onRetry={load} />}
-      {loading && rows.length === 0 && <LoadingState label="Loading runs…" />}
-      {!loading && !error && rows.length === 0 && <div className="text-xs text-osint-muted">No investigations have been run in this workspace yet.</div>}
+      {error && <ErrorNotice error={error} title={t('runs.loadFailed')} onRetry={load} />}
+      {loading && rows.length === 0 && <LoadingState label={t('runs.loading')} />}
+      {!loading && !error && rows.length === 0 && <div className="text-xs text-osint-muted">{t('runs.none')}</div>}
       {rows.length > 0 && (
         <ul className="divide-y divide-osint-border rounded-[10px] border border-osint-border">
           {rows.map((r) => (
@@ -117,7 +119,7 @@ export default function WorkspaceRuns({ onOpen }) {
                 </div>
                 {synthesisLine(r) && <div className="text-[11px] text-osint-muted mt-1 line-clamp-2 break-words">{synthesisLine(r)}</div>}
               </div>
-              <Button size="sm" busy={opening === r.request_id} onClick={() => open(r)} title="Open this run">Open</Button>
+              <Button size="sm" busy={opening === r.request_id} onClick={() => open(r)} title={t('runs.openTitle')}>{t('runs.open')}</Button>
             </li>
           ))}
         </ul>
@@ -125,7 +127,7 @@ export default function WorkspaceRuns({ onOpen }) {
       {rows.length > 0 && (
         <div className="flex items-center justify-between gap-2">
           <BoundNote shown={rows.length} total={page?.total ?? null} more={Boolean(page?.next_cursor)} noun="runs" />
-          {page?.next_cursor && <Button size="sm" busy={loadingMore} onClick={more}>Load more</Button>}
+          {page?.next_cursor && <Button size="sm" busy={loadingMore} onClick={more}>{t('common.loadMore')}</Button>}
         </div>
       )}
     </section>

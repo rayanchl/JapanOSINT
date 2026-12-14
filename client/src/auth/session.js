@@ -336,7 +336,7 @@ export function installFetchInterceptor() {
     if (res.status === 403) { await noteTenantRejection(res, sentTid); return res; }
     if (res.status !== 401) return res;
     if (!sessionStore.hasSessionHint) {
-      // A 401 with nothing to refresh with (an expired break-glass / API
+      // A 401 with nothing to refresh with (an expired API
       // token, or tokens cleared in another tab) is the end of the session
       // too: say so, so the app can ask for a sign-in instead of every page
       // showing "HTTP 401". Only when this request actually carried a token

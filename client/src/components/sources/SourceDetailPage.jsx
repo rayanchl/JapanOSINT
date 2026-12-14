@@ -539,6 +539,14 @@ export default function SourceDetailPage() {
               ['published range', data.first_published || data.last_published ? `${data.first_published || '?'} → ${data.last_published || '?'}` : NOT_MEASURED],
               ['languages', (data.languages || []).map((l) => `${l.language} (${fmtCount(l.count)})`).join(', ') || 'none stored'],
               ['DB text size', `${fmtBytes(data.db_text_bytes)} (title + body + properties; not transfer size)`],
+              // Which rows the record types, languages and fields were read from
+              // (sourceapi.c rows_scope): your workspace's searches can see rows
+              // another workspace cannot, and an operator sees all of them.
+              ['measured over', data.rows_scope == null ? NOT_MEASURED
+                : data.rows_scope === 'all' ? 'every row (operator view)'
+                  : data.rows_scope === 'workspace_and_shared' ? 'shared corpus + this workspace’s search rows'
+                    : data.rows_scope === 'shared_corpus' ? 'shared corpus only'
+                      : String(data.rows_scope)],
             ]} />
           </Card>
           <Card>

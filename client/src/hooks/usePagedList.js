@@ -115,6 +115,16 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
     } catch (e) {
       if (my !== seq.current || e?.name === 'AbortError') return;
       setError(e);
+      // A full (non-silent) load is a new list: a new path, filter or a
+      // retry. Its failure must not leave the previous list's rows on screen
+      // beside the error as if they answered this one. A silent refresh of
+      // the same list keeps what is shown and states the error.
+      if (!silent) {
+        setRows([]);
+        setPage(null);
+        setMeta(null);
+        setLoaded(false);
+      }
     } finally {
       inflight.current.delete(ctl);
       if (my === seq.current) setLoading(false);
