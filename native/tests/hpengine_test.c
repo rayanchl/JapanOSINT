@@ -740,6 +740,13 @@ static const hp_source T[] = {
     .array_path = ".", .title_keys = "Path", .id_keys = "Path",
     .interval = 3600, .record_type = "t-ago", .free_tier = 1, .description = "d" },
 
+  /* {epoch-1d}/{epoch}: an epoch-seconds window rolled at run time (IODA's
+   * from=/until=, frozen at authoring until 2026-12-11). */
+  { .id = "T_EPOCH", .name = "epoch window",
+    .url = "https://x.test/epoch?from={epoch-1d}&until={epoch}&ms={epoch-6h:ms}",
+    .array_path = ".", .title_keys = "name", .id_keys = "name",
+    .interval = 3600, .record_type = "t-epoch", .free_tier = 1, .description = "d" },
+
   { .id = "T_IDKEYS_WIDE", .name = "wide composite with absent parts",
     .url = "https://x.test/wide", .array_path = "rows", .title_keys = "title",
     .id_keys = "aid+trans_id+trans_ref+trans_day+trans_value+trans_code+trans_sector+trans_country",
@@ -4131,6 +4138,29 @@ int main(void) {
      "{ago:N} is expanded, not passed through as a literal token");
   ok(strstr(g_last_url, "since=20") != NULL && strstr(g_last_url, "Z") != NULL,
      "and expands to an RFC 3339 UTC instant");
+
+  /* {epoch…}: the URL carries two real epoch instants exactly one day apart,
+   * from the run's one `now`, and a milliseconds instant six hours back. */
+  fx_reset();
+  fx_add("/epoch?from=", 200, "[{\"name\":\"e1\"}]");
+  rc = run_source("T_EPOCH", "");
+  {
+    long long from = -1, until = -1, ms = -1;
+    const char *f = strstr(g_last_url, "from="), *u = strstr(g_last_url, "until="),
+               *m = strstr(g_last_url, "ms=");
+    if (f) from = atoll(f + 5);
+    if (u) until = atoll(u + 6);
+    if (m) ms = atoll(m + 3);
+    long long now = (long long)time(NULL);
+    ok(rc == 0 && strstr(g_last_url, "{epoch") == NULL,
+       "{epoch…} is expanded, not passed through as a literal token");
+    ok(until > 1700000000LL && until <= now && now - until < 600 && until - from == 86400,
+       "{epoch-1d}&{epoch}: epoch seconds, now and exactly one day before");
+    ok(ms == (until - 21600) * 1000LL, "{epoch-6h:ms}: milliseconds, six hours back, same now");
+    int ne = 0;
+    for (int i = 0; i < g_ncap; i++) if (!strcmp(g_cap[i].rtype, "t-epoch")) ne++;
+    ok(ne == 1, "and the row fetches and emits");
+  }
 
   /* A refused fetch and an unparseable body both stored NOTHING before this —
    * identical in the database to a source that ran and found nothing. Measured

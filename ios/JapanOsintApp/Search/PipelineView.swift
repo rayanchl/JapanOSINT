@@ -541,6 +541,12 @@ private struct ServiceQueueSection: View {
     /// status | message | meta — the message flexes to fill, and the trailing
     /// meta cluster reserves fixed slots (follow-up tag, count, chevron) so
     /// streaming rows never reflow (no flicker).
+    /// The row's message, then the engine's timing ("querying X · 3.2 s").
+    private func serviceLine(_ s: ServiceProgress) -> String {
+        let parts = [serviceMessageText(s.status_message), serviceTimingText(s)].filter { !$0.isEmpty }
+        return parts.isEmpty ? " " : parts.joined(separator: " · ")
+    }
+
     @ViewBuilder
     private func serviceEntry(_ s: ServiceProgress) -> some View {
         let sources = SearchLinks.sourcesOf(s.displayName, in: snapshot)
@@ -553,7 +559,7 @@ private struct ServiceQueueSection: View {
                 Pill(text: s.displayName, tone: .neutral)
                     .fixedSize(horizontal: true, vertical: false)
                 ServiceStatusBadge(status: s.status)
-                Text(serviceMessageText(s.status_message).isEmpty ? " " : serviceMessageText(s.status_message))
+                Text(serviceLine(s))
                     .font(Typography.body(11))
                     .foregroundStyle(serviceStatusInfo(s.status).live ? theme.accentAlt : theme.textMuted)
                     .lineLimit(1)

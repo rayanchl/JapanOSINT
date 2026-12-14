@@ -40,6 +40,12 @@
 char *searchapi_analyze(db_handle *db, const char *tenant_id,
                         const char *user_id, const char *query, int max_rounds,
                         int *out_status);
+/* The same, with the run's opt-in entity review between rounds (`review`
+ * non-zero; core/progress.h). searchapi_analyze() is review off. The answer
+ * carries `"review": true|false`. */
+char *searchapi_analyze_ex(db_handle *db, const char *tenant_id,
+                           const char *user_id, const char *query,
+                           int max_rounds, int review, int *out_status);
 
 /* {"suggestions":[...]} (never NULL; "[]" on failure). Caller frees. */
 char *searchapi_suggest(const char *q);

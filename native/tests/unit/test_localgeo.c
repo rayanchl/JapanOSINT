@@ -205,6 +205,51 @@ int main(void) {
     cJSON_Delete(f);
   }
 
+  printf("-- recgeo: a line's or polygon's representative point (2026-12-11)\n");
+  {
+    const char *AG = "https://services2.arcgis.com/x/arcgis/rest/services/P/FeatureServer/4/query?where=1%3D1&outSR=4326&f=json";
+    recgeo_hit h;
+    /* a square 10..12 x 40..42: its centroid (11, 41) is inside */
+    cJSON *f = cJSON_Parse("{\"geometry.rings.0.0.0\":10,\"geometry.rings.0.0.1\":40,"
+      "\"geometry.rings.0.1.0\":10,\"geometry.rings.0.1.1\":42,\"geometry.rings.0.2.0\":12,"
+      "\"geometry.rings.0.2.1\":42,\"geometry.rings.0.3.0\":12,\"geometry.rings.0.3.1\":40,"
+      "\"geometry.rings.0.4.0\":10,\"geometry.rings.0.4.1\":40}");
+    ok(!recgeo_point(f, AG, &h), "a polygon has no point of its own (recgeo_point refuses)");
+    ok(recgeo_shape_point(f, AG, &h) && near(h.lon, 11, 1e-6) && near(h.lat, 41, 1e-6) &&
+       !strcmp(h.precision, "polygon-centroid"), "ArcGIS ring: the centroid, precision polygon-centroid");
+    ok(!recgeo_shape_point(f, "https://services2.arcgis.com/x/arcgis/rest/services/P/FeatureServer/4/query?f=json", &h),
+       "no outSR: refused, as for a point");
+    cJSON_AddNumberToObject(f, "_array_truncated", 1);
+    ok(!recgeo_shape_point(f, AG, &h), "a ring hpengine cut while flattening: refused");
+    cJSON_Delete(f);
+    /* a U (concave): 0..3 x 0..3 minus the notch 1..2 x 1..3; the area
+     * centroid (1.5, ~1.2) falls in the notch, so the label point is used */
+    f = cJSON_Parse("{\"geometry.rings.0.0.0\":0,\"geometry.rings.0.0.1\":0,"
+      "\"geometry.rings.0.1.0\":0,\"geometry.rings.0.1.1\":3,\"geometry.rings.0.2.0\":1,"
+      "\"geometry.rings.0.2.1\":3,\"geometry.rings.0.3.0\":1,\"geometry.rings.0.3.1\":1,"
+      "\"geometry.rings.0.4.0\":2,\"geometry.rings.0.4.1\":1,\"geometry.rings.0.5.0\":2,"
+      "\"geometry.rings.0.5.1\":3,\"geometry.rings.0.6.0\":3,\"geometry.rings.0.6.1\":3,"
+      "\"geometry.rings.0.7.0\":3,\"geometry.rings.0.7.1\":0,\"geometry.rings.0.8.0\":0,"
+      "\"geometry.rings.0.8.1\":0}");
+    int sp = recgeo_shape_point(f, AG, &h);
+    printf("        U-shape -> %s (%.4f, %.4f)\n", sp ? h.precision : "refused", h.lon, h.lat);
+    ok(sp && !strcmp(h.precision, "polygon-label-point") &&
+       !(h.lon > 1 && h.lon < 2 && h.lat > 1), "concave: a label point inside the shape, not the centroid in the notch");
+    cJSON_Delete(f);
+    /* a line 0,0 -> 0,2 -> 2,2 (lat/lon degrees near the equator): half its
+     * length is the corner (0, 2) */
+    f = cJSON_Parse("{\"geometry.type\":\"LineString\",\"geometry.coordinates.0.0\":0,"
+      "\"geometry.coordinates.0.1\":0.001,\"geometry.coordinates.1.0\":0,\"geometry.coordinates.1.1\":2,"
+      "\"geometry.coordinates.2.0\":2,\"geometry.coordinates.2.1\":2}");
+    sp = recgeo_shape_point(f, "https://x.example/wfs?service=WFS&srsName=EPSG:4326", &h);
+    printf("        line -> %s (%.4f, %.4f)\n", sp ? h.precision : "refused", h.lon, h.lat);
+    ok(sp && !strcmp(h.precision, "line-midpoint") && near(h.lon, 0, 0.05) && near(h.lat, 2, 0.05),
+       "GeoJSON LineString with a declared CRS: the point half-way along it");
+    ok(!recgeo_shape_point(f, "https://x.example/wfs?service=WFS", &h),
+       "GeoJSON line with no declared CRS: refused");
+    cJSON_Delete(f);
+  }
+
   printf("-- normalisation\n");
   {
     char o[256];

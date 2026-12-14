@@ -21,6 +21,7 @@ import useActiveCountry from '../../hooks/useActiveCountry.js';
 import apiUrl from '../../utils/apiUrl.js';
 import { api } from '../../api/client.js';
 import { CopyButton, cx } from '../ui/kit.jsx';
+import useDockClearance from './overlays/useDockClearance.js';
 
 export default function MapPage() {
   const {
@@ -93,6 +94,8 @@ export default function MapPage() {
 
   const [popup, setPopup] = useState(null);
   const mapRef = useRef(null);
+  const dockRef = useRef(null);
+  useDockClearance(dockRef);
   // A state counter so overlays that subscribe to the map instance re-run
   // their effects once the map exists (a ref alone would not re-render).
   const [mapReadyTick, setMapReadyTick] = useState(0);
@@ -310,8 +313,10 @@ export default function MapPage() {
         * location search. Centred in the map area right of the layer panel,
         * above the info bar, clear of the basemap switcher and zoom stack
         * (top-right) and the scale/attribution (bottom-right, under the bar).
-        * Hidden while an AOI is being drawn: that panel takes the same spot. */}
-      <div className={cx('absolute bottom-9 left-12 right-3 md:left-[17rem] z-30 flex flex-col items-center gap-2 pointer-events-none', aoiDrawing && 'invisible')}>
+        * Hidden while an AOI is being drawn: that panel takes the same spot.
+        * Its measured height is published as --map-dock-clear (useDockClearance)
+        * so the top-right panels stop above it at any viewport height. */}
+      <div ref={dockRef} className={cx('absolute bottom-9 left-12 right-3 md:left-[17rem] z-30 flex flex-col items-center gap-2 pointer-events-none', aoiDrawing && 'invisible')}>
         {timeOpen && (
           <div className="pointer-events-auto w-full max-w-[620px]">
             <TimeSlider tw={tw} report={timed.report} view={timed.view} layers={layers} catalog={catalog} collapsed={timeCollapsed} onToggleCollapsed={() => setTimeCollapsed((v) => !v)} />

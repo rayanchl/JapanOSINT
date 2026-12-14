@@ -104,7 +104,7 @@ struct WorldFieldGrid: View {
     var body: some View {
         VStack(spacing: 1) {
             ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
-                HStack(alignment: .top, spacing: 8) {
+                HStack(alignment: .top, spacing: Space.sm) {
                     Text(row.0)
                         .font(.caption.bold())
                         .foregroundStyle(theme.textMuted)
@@ -115,11 +115,11 @@ struct WorldFieldGrid: View {
                         .textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(8)
+                .padding(Space.sm)
                 .background(theme.surfaceElevated)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.md))
     }
 }
 

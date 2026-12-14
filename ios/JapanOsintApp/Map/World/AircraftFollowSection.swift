@@ -156,7 +156,7 @@ struct AircraftFollowSection: View {
                     if case .success(let img) = phase {
                         img.resizable().scaledToFit()
                             .frame(maxWidth: .infinity, maxHeight: 160)
-                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                            .clipShape(RoundedRectangle(cornerRadius: Radius.md))
                     }
                 }
             }

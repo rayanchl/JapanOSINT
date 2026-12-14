@@ -4,7 +4,7 @@
  *   - file hash (md5/sha1/sha256) → CIRCL hashlookup
  *   - ip / domain / url          → abuse.ch ThreatFox
  * CIRCL is free and keyless. ThreatFox is NO LONGER keyless — abuse.ch moved
- * every *-api.abuse.ch endpoint behind an Auth-Key (ABUSE_CH_AUTH_KEY), so
+ * every *-api.abuse.ch endpoint behind an Auth-Key (ABUSECH_AUTH_KEY), so
  * that leg is gated rather than silently returning "no match".
  * Honest-empty when the indicator is genuinely unknown. */
 #include "lib/jocore.h"
@@ -94,7 +94,7 @@ static int ioc_run(const source_ctx *ctx, intel_sink *sink) {
     free(body);
     return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "IOC_LOOKUP",
                                "ThreatFox (abuse.ch)",
-                               (const char *const[]){"ABUSE_CH_AUTH_KEY", "THREATFOX_AUTH_KEY", NULL},
+                               (const char *const[]){"ABUSECH_AUTH_KEY", NULL},
                                "https://threatfox-api.abuse.ch/api/v1/", "free abuse.ch account");
   }
   const char *headers[] = { "Content-Type: application/json", auth, NULL };
@@ -112,22 +112,27 @@ static int ioc_run(const source_ctx *ctx, intel_sink *sink) {
     int n = cJSON_GetArraySize(data);
     for (int i = 0; i < n; i++) {
       cJSON *d = cJSON_GetArrayItem(data, i);
-      cJSON *out = cJSON_CreateObject();
+      /* The whole IOC record (rule 2). A seven-field keep-list dropped
+       * last_seen, reporter, reference, ioc_type, threat_type_desc and
+       * malware_alias/malpedia -- the reporter and reference are what an
+       * analyst weighs an indicator by. */
+      cJSON *out = cJSON_Duplicate(d, 1);
+      if (!out) continue;
       cJSON_AddStringToObject(out, "source", "threatfox.abuse.ch");
-      const char *keep[] = {"ioc","threat_type","malware","malware_printable",
-                            "confidence_level","first_seen","tags",NULL};
-      for (int k = 0; keep[k]; k++) {
-        cJSON *v = cJSON_GetObjectItem(d, keep[k]);
-        if (v) cJSON_AddItemToObject(out, keep[k], cJSON_Duplicate(v, 1));
-      }
       emitted += emit(sink, e, "threatfox", out);
       cJSON_Delete(out);
     }
   }
   fprintf(stderr, "[IOC_LOOKUP] threatfox emitted %d (query_status=%s)\n",
           emitted, status ? status : "(none)");
+  /* ThreatFox's own "nothing matched" is `no_result` (URLhaus spells it
+   * `no_results`; both accepted, unmeasured here without a key); any other non-ok status
+   * (unknown_auth_key, illegal_search_term, ...) is a refusal, and a refused
+   * IOC check must not read as a clean one (rule 1). */
+  int refused = !(status && (!strcmp(status, "ok") || !strcmp(status, "no_result") ||
+                              !strcmp(status, "no_results")));
   cJSON_Delete(j);
-  return 0;
+  return refused ? -1 : 0;
 }
 
 static const source_def ioc_def = {
