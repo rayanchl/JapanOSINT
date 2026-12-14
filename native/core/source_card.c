@@ -719,11 +719,23 @@ static unsigned derive_entity_types(const source_def *d, char *prov, size_t cap,
 /* Open-addressed count of sentence hashes. */
 typedef struct { unsigned long long *k; int *c; size_t cap; } sc_counts;
 
+/* The slot for `h`, or NULL when the table is full. The probe is bounded by
+ * the capacity: the old loop had no bound and, with the table full, spun
+ * forever inside pthread_once — every later caller blocked behind it. Key 0
+ * marks an empty slot, so hash 0 is stored AND looked up as 1 (it was stored
+ * as 1 but looked up as 0, which never matched). The table is sized from the
+ * measured sentence total (build_cards), so NULL is a backstop. */
 static int *count_slot(sc_counts *t, unsigned long long h) {
+  if (!h) h = 1;
   size_t i = (size_t)(h ^ (h >> 29)) & (t->cap - 1);
-  while (t->k[i] && t->k[i] != h) i = (i + 1) & (t->cap - 1);
-  t->k[i] = h ? h : 1;
-  return &t->c[i];
+  for (size_t probes = 0; probes < t->cap; probes++) {
+    if (!t->k[i] || t->k[i] == h) {
+      t->k[i] = h;
+      return &t->c[i];
+    }
+    i = (i + 1) & (t->cap - 1);
+  }
+  return NULL;
 }
 
 static source_card *g_cards;
@@ -739,15 +751,10 @@ static void build_cards(void) {
   const char ***terms = calloc((size_t)n, sizeof *terms);
   int *nsent = calloc((size_t)n, sizeof *nsent);
   sc_counts cnt = { NULL, NULL, 0 };
-  size_t want = 1;
-  while (want < (size_t)n * 16) want <<= 1;
-  cnt.cap = want;
-  cnt.k = calloc(want, sizeof *cnt.k);
-  cnt.c = calloc(want, sizeof *cnt.c);
-  if (!cards || !sents || !terms || !nsent || !cnt.k || !cnt.c) goto out;
+  if (!cards || !sents || !terms || !nsent) goto out;
 
-  /* Pass 1: clean every description and count each distinct sentence once
-   * per source. */
+  /* Pass 1a: clean every description. */
+  size_t total_sent = 0;
   for (int i = 0; i < n; i++) {
     const source_def *d = all[i];
     const src_meta *m = d && d->id ? src_meta_get(d->id) : NULL;
@@ -757,11 +764,25 @@ static void build_cards(void) {
     terms[i] = calloc(SC_MAX_SENT, sizeof **terms);
     if (!sents[i] || !terms[i]) continue;
     nsent[i] = clean_sentences(desc, sents[i], terms[i]);
+    total_sent += (size_t)nsent[i];
+  }
+  /* The count table holds at most total_sent distinct keys: sized to twice
+   * that (load <= 0.5), so it cannot fill. */
+  size_t want = 16;
+  while (want < total_sent * 2) want <<= 1;
+  cnt.cap = want;
+  cnt.k = calloc(want, sizeof *cnt.k);
+  cnt.c = calloc(want, sizeof *cnt.c);
+  if (!cnt.k || !cnt.c) goto out;
+
+  /* Pass 1b: count each distinct sentence once per source. */
+  for (int i = 0; i < n; i++) {
     for (int j = 0; j < nsent[i]; j++) {
       unsigned long long h = vecindex_hash(sents[i][j]);
       int seen_here = 0;
       for (int q = 0; q < j && !seen_here; q++) seen_here = !strcmp(sents[i][q], sents[i][j]);
-      if (!seen_here) (*count_slot(&cnt, h))++;
+      int *slot = seen_here ? NULL : count_slot(&cnt, h);
+      if (slot) (*slot)++;
     }
   }
 
@@ -774,8 +795,10 @@ static void build_cards(void) {
                      : (d->name && *d->name ? d->name : NULL);
     const char *alias = service_alias_for(d->id);
     int keep_all = 1;               /* every sentence frequent: keep them all */
-    for (int j = 0; j < nsent[i]; j++)
-      if (*count_slot(&cnt, vecindex_hash(sents[i][j])) < SC_FREQ_MIN) keep_all = 0;
+    for (int j = 0; j < nsent[i]; j++) {
+      int *slot = count_slot(&cnt, vecindex_hash(sents[i][j]));
+      if (!slot || *slot < SC_FREQ_MIN) keep_all = 0;
+    }
     size_t cap = strlen(d->id) + (nm ? strlen(nm) : 0) + 32 +
                  (alias ? strlen(alias) + 24 : 0);
     for (int j = 0; j < nsent[i]; j++) cap += strlen(sents[i][j]) + 5;
@@ -790,8 +813,10 @@ static void build_cards(void) {
       len = sc_app(t, cap, len, ".");
     }
     for (int j = 0; j < nsent[i]; j++) {
-      if (!keep_all && *count_slot(&cnt, vecindex_hash(sents[i][j])) >= SC_FREQ_MIN)
-        continue;
+      { int *slot = count_slot(&cnt, vecindex_hash(sents[i][j]));
+        /* An uncounted sentence (no slot) is kept: dropping text on a
+         * failed count would be a silent cut. */
+        if (!keep_all && slot && *slot >= SC_FREQ_MIN) continue; }
       len = sc_app(t, cap, len, " %s%s", sents[i][j],
                               terms[i][j][0] ? terms[i][j] : ".");
     }
@@ -832,7 +857,7 @@ static void build_cards(void) {
   cards = NULL;
 out:
   for (int i = 0; sents && i < n; i++) {
-    for (int j = 0; j < nsent[i]; j++) free(sents[i][j]);
+    for (int j = 0; nsent && j < nsent[i]; j++) free(sents[i][j]);
     free(sents[i]);
     if (terms) free((void *)terms[i]);
   }

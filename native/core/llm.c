@@ -202,7 +202,7 @@ static char *post_json(llm_client *c, const char *path, cJSON *body,
 
 /* Anti-degeneration sampler floor, applied to every generation call.
  * llama-server's default repeat_penalty is 1.0 (disabled); with GBNF masking
- * pushing a reasoning model (gpt-oss-20b) off-distribution, generation can
+ * pushing a reasoning model (first seen on gpt-oss-20b, no longer used) off-distribution, generation can
  * collapse onto a repeating low-entropy token — the "i....i...." reasoning and
  * {"value":"i","type":"image"} junk-entity bug. A modest repeat penalty plus a
  * top-k / nucleus / min-p floor stops the loop without hurting normal output.
@@ -432,7 +432,7 @@ char *llm_chat_slot(llm_client *c, const char *messages_json,
     }
     /* Constrain the FINAL channel via response_format json_schema (NOT a raw
      * `grammar`): on a reasoning model launched with --jinja --reasoning-format,
-     * llama.cpp applies the schema lazily once the harmony final channel begins,
+     * llama.cpp applies the schema lazily once the final (answer) channel begins,
      * so the model still reasons in its own channel — a raw grammar engages from
      * token 0 and suppresses reasoning, collapsing extraction quality. */
     if (json_schema && *json_schema) {

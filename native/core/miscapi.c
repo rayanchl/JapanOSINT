@@ -2,6 +2,7 @@
 #include "../lib/jocore.h"
 #include "source_registry.h"
 #include "layertab.h"           /* curated taxonomy + source→layer resolver */
+#include "intel_attr.h"         /* which workspace's search produced a shared row */
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
 #include <stdio.h>
@@ -309,6 +310,51 @@ static void add_bare_source_ref(cJSON *sources, const char *id) {
   cJSON_AddItemToArray(sources, o);
 }
 
+/* The SHARED corpus the cached listing counts: 'legacy' rows no workspace's
+ * search produced (core/intel_attr.h). Another workspace's rows, and a
+ * shared row a search of theirs stored, are never in it; each caller's own
+ * part is added per request by miscapi_layers_overlay(). */
+#define LAYERS_SHARED_ONLY                                                    \
+  " AND tenant_id = 'legacy' AND NOT EXISTS (SELECT 1 FROM intel_item_tenant" \
+  " iat WHERE iat.uid = intel_items.uid)"
+
+/* Credit one (source, record_type) bucket of `cnt` geocoded rows to the
+ * source's resolved layer, or to its generated catch-all (`rt-<slug>` /
+ * `unassigned-geocoded`), created on first sight. Returns the layer credited;
+ * *created (may be NULL) says whether this call made it. */
+static cJSON *credit_bucket(cJSON *layers, const char *sid, const char *rt,
+                            long long cnt, int *created) {
+  if (created) *created = 0;
+  if (!sid) return NULL;
+  const char *lid = layertab_layer_for_source(sid);
+  cJSON *layer = lid ? find_layer(layers, lid) : NULL;
+  if (!layer) {
+    /* Catch-all. rt may be "" (record_type NULL/empty). */
+    char gid[160];
+    if (rt && rt[0]) {
+      char slug[128]; layertab_rt_slug(rt, slug, sizeof slug);
+      if (slug[0]) snprintf(gid, sizeof gid, "rt-%s", slug);
+      else snprintf(gid, sizeof gid, "unassigned-geocoded");
+    } else {
+      snprintf(gid, sizeof gid, "unassigned-geocoded");
+    }
+    layer = find_layer(layers, gid);
+    if (!layer) {
+      char name[256];
+      if (rt && rt[0]) titlecase_kebab(rt, name, sizeof name);
+      else snprintf(name, sizeof name, "Unassigned Geocoded");
+      layer = make_layer(gid, name, "uncurated",
+                         (rt && rt[0]) ? rt : NULL, NULL, "generated");
+      cJSON_AddItemToArray(layers, layer);
+      if (created) *created = 1;
+    }
+    cJSON *srcs = cJSON_GetObjectItem(layer, "sources");
+    if (!sources_has(srcs, sid)) add_bare_source_ref(srcs, sid);
+  }
+  bump_records(layer, cnt);
+  return layer;
+}
+
 char *miscapi_list_layers(db_handle *db) {
   cJSON *layers = cJSON_CreateArray();
 
@@ -357,40 +403,19 @@ char *miscapi_list_layers(db_handle *db) {
     sqlite3_stmt *s = NULL;
     if (sqlite3_prepare_v2(db->h,
           "SELECT source_id, COALESCE(record_type,''), COUNT(*)"
-          "  FROM intel_items WHERE lat IS NOT NULL"
+          "  FROM intel_items WHERE lat IS NOT NULL" LAYERS_SHARED_ONLY
           " GROUP BY source_id, record_type", -1, &s, NULL) == SQLITE_OK) {
-      tally_ok = 1;
-      while (sqlite3_step(s) == SQLITE_ROW) {
+      int rc;
+      while ((rc = sqlite3_step(s)) == SQLITE_ROW) {
         const char *sid = (const char *)sqlite3_column_text(s, 0);
         const char *rt  = (const char *)sqlite3_column_text(s, 1);
         long long cnt   = sqlite3_column_int64(s, 2);
-        if (!sid) continue;
-        const char *lid = layertab_layer_for_source(sid);
-        cJSON *layer = lid ? find_layer(layers, lid) : NULL;
-        if (!layer) {
-          /* Catch-all. rt may be "" (record_type NULL/empty). */
-          char gid[160];
-          if (rt && rt[0]) {
-            char slug[128]; layertab_rt_slug(rt, slug, sizeof slug);
-            if (slug[0]) snprintf(gid, sizeof gid, "rt-%s", slug);
-            else snprintf(gid, sizeof gid, "unassigned-geocoded");
-          } else {
-            snprintf(gid, sizeof gid, "unassigned-geocoded");
-          }
-          layer = find_layer(layers, gid);
-          if (!layer) {
-            char name[256];
-            if (rt && rt[0]) titlecase_kebab(rt, name, sizeof name);
-            else snprintf(name, sizeof name, "Unassigned Geocoded");
-            layer = make_layer(gid, name, "uncurated",
-                               (rt && rt[0]) ? rt : NULL, NULL, "generated");
-            cJSON_AddItemToArray(layers, layer);
-          }
-          cJSON *srcs = cJSON_GetObjectItem(layer, "sources");
-          if (!sources_has(srcs, sid)) add_bare_source_ref(srcs, sid);
-        }
-        bump_records(layer, cnt);
+        credit_bucket(layers, sid, rt, cnt, NULL);
       }
+      /* The step's own answer: a walk that ended on anything but DONE (busy,
+       * I/O, interrupt) did not count every row. sqlite3_errcode() after the
+       * loop read the connection's last code, which can be OK either way. */
+      tally_ok = rc == SQLITE_DONE;
     }
     sqlite3_finalize(s);
   }
@@ -416,16 +441,102 @@ char *miscapi_list_layers(db_handle *db) {
   return js;
 }
 
-char *miscapi_follow_recent(int limit) {
-  (void)limit;
-  /* No cross-process collector-tap ring buffer exists in the C server, so
-   * there is no backing store to read. Return an honest 501 (caller sets the
-   * status) rather than a fake-empty 200 clients can't distinguish. */
-  cJSON *o = cJSON_CreateObject();
-  cJSON_AddStringToObject(o, "error", "not_implemented");
-  cJSON_AddStringToObject(o, "detail",
-    "collector-tap history is not supported by the native server");
-  char *js = cJSON_PrintUnformatted(o);
-  cJSON_Delete(o);
-  return js;
+/* A workspace's own geocoded rows, by (source, record_type): rows stored
+ * under its key, plus shared rows a search of its own produced. Disjoint from
+ * LAYERS_SHARED_ONLY by construction (an attributed shared row is never in
+ * the shared tally), so base + this is exactly what INTEL_ATTR_VISIBLE shows
+ * the workspace — the same rows /api/layers/:id/geojson serves it. A
+ * workspace literally named 'legacy' owns every shared row: its part is the
+ * attributed ones, and the first two arms are empty for it. */
+static const char *OVERLAY_SQL =
+  "SELECT source_id, COALESCE(record_type,''), COUNT(*) FROM intel_items"
+  " WHERE lat IS NOT NULL AND tenant_id = ?1 AND tenant_id <> 'legacy'"
+  " GROUP BY source_id, record_type"
+  " UNION ALL "
+  "SELECT i.source_id, COALESCE(i.record_type,''), COUNT(*)"
+  "  FROM intel_item_tenant iat JOIN intel_items i ON i.uid = iat.uid"
+  " WHERE iat.tenant_id = ?1 AND i.tenant_id = 'legacy' AND i.lat IS NOT NULL"
+  " GROUP BY i.source_id, i.record_type"
+  " UNION ALL "
+  "SELECT source_id, COALESCE(record_type,''), COUNT(*) FROM intel_items"
+  " WHERE ?1 = 'legacy' AND lat IS NOT NULL AND tenant_id = 'legacy'"
+  "   AND EXISTS (SELECT 1 FROM intel_item_tenant iat"
+  "               WHERE iat.uid = intel_items.uid)"
+  " GROUP BY source_id, record_type";
+
+int miscapi_layers_overlay(db_handle *db, const char *tenant, const char *base,
+                           const char *as_of, char **out) {
+  *out = NULL;
+  if (!db || !db->h || !base || !tenant || !*tenant) return 0;
+  sqlite3_stmt *s = NULL;
+  if (sqlite3_prepare_v2(db->h, OVERLAY_SQL, -1, &s, NULL) != SQLITE_OK) s = NULL;
+  /* Read the rows first: most workspaces have no geocoded rows of their own,
+   * and for them the cached listing is served untouched (no parse). */
+  typedef struct { char *sid, *rt; long long n; } bucket;
+  bucket *bv = NULL; int bn = 0, bcap = 0, ok = s != NULL;
+  if (s) {
+    sqlite3_bind_text(s, 1, tenant, -1, SQLITE_TRANSIENT);
+    int rc;
+    while ((rc = sqlite3_step(s)) == SQLITE_ROW) {
+      const char *sid = (const char *)sqlite3_column_text(s, 0);
+      const char *rt  = (const char *)sqlite3_column_text(s, 1);
+      if (!sid) continue;
+      if (bn == bcap) {
+        int nc = bcap ? bcap * 2 : 16;
+        bucket *nb = realloc(bv, (size_t)nc * sizeof *nb);
+        if (!nb) { ok = 0; break; }
+        bv = nb; bcap = nc;
+      }
+      bv[bn].sid = strdup(sid);
+      bv[bn].rt  = strdup(rt ? rt : "");
+      bv[bn].n   = sqlite3_column_int64(s, 2);
+      if (!bv[bn].sid || !bv[bn].rt) { free(bv[bn].sid); free(bv[bn].rt); ok = 0; break; }
+      bn++;
+    }
+    if (ok && rc != SQLITE_DONE) ok = 0;
+  }
+  sqlite3_finalize(s);
+  if (ok && bn == 0) { free(bv); return 0; }
+
+  int built = 0;
+  cJSON *arr = cJSON_Parse(base);
+  if (cJSON_IsArray(arr)) {
+    char now[40]; jo_iso_now(now, sizeof now);
+    cJSON *l;
+    if (!ok) {
+      /* The workspace's own part was not measured: every count in this
+       * caller's view is unknown, null, never the shared figure passed off
+       * as theirs (rule 1). */
+      cJSON_ArrayForEach(l, arr)
+        if (cJSON_IsObject(l))
+          cJSON_ReplaceItemInObject(l, "records_geocoded", cJSON_CreateNull());
+    } else {
+      for (int i = 0; i < bn; i++) {
+        int created = 0;
+        cJSON *layer = credit_bucket(arr, bv[i].sid, bv[i].rt, bv[i].n, &created);
+        if (!layer) continue;
+        if (created) {
+          /* The disposition the cached listing gives every layer, by the
+           * created layer's own id (rt-<slug> / unassigned-geocoded). */
+          cJSON *lid = cJSON_GetObjectItem(layer, "id");
+          apply_temporal(layer, cJSON_IsString(lid) ? lid->valuestring : "");
+          cJSON_AddStringToObject(layer, "counts_as_of", now);
+        }
+        /* In-band: which part of records_geocoded is this workspace's own,
+         * measured now, beside the shared part measured at counts_as_of. */
+        cJSON *w = cJSON_GetObjectItem(layer, "records_geocoded_workspace");
+        if (w && cJSON_IsNumber(w)) cJSON_SetNumberValue(w, w->valuedouble + (double)bv[i].n);
+        else cJSON_AddNumberToObject(layer, "records_geocoded_workspace", (double)bv[i].n);
+        if (!cJSON_GetObjectItem(layer, "workspace_counts_as_of"))
+          cJSON_AddStringToObject(layer, "workspace_counts_as_of", now);
+      }
+    }
+    (void)as_of;
+    *out = cJSON_PrintUnformatted(arr);
+    built = *out != NULL;
+  }
+  cJSON_Delete(arr);
+  for (int i = 0; i < bn; i++) { free(bv[i].sid); free(bv[i].rt); }
+  free(bv);
+  return built ? 1 : -1;
 }

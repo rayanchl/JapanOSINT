@@ -105,6 +105,9 @@ typedef struct {
   long   truncation_n;
   sqlite3      *stmt_db;      /* the connection the statements below belong to */
   sqlite3_stmt *q_probe, *q_upsert, *q_touch;
+  sqlite3_stmt *q_unattr;     /* shared_store: DELETE FROM intel_item_tenant */
+  int    shared_store;        /* intel_sink_set_shared_store(): a SCHEDULED
+                               * store on an unbound connection             */
   fts_stmts     fts;
   EVP_MD_CTX   *md;           /* content-hash context, reused across emits */
   /* BATCHED WRITES (see the block above emit()). */
@@ -118,6 +121,8 @@ typedef struct {
   long   owed_rec, owed_notice;  /* refusals not yet returned by an emit()  */
   long   failed_total;        /* every record the database refused          */
   int    trace;               /* JO_SINK_TRACE: report each flush's cost    */
+  volatile int *cancel;       /* the run's cancel flag (intel_sink_set_cancel),
+                               * read between busy retries; NULL = none     */
 } sink_state;
 
 static void fts_stmts_free(fts_stmts *f) {
@@ -128,8 +133,8 @@ static void fts_stmts_free(fts_stmts *f) {
 
 static void sink_stmts_free(sink_state *st) {
   sqlite3_finalize(st->q_probe); sqlite3_finalize(st->q_upsert);
-  sqlite3_finalize(st->q_touch);
-  st->q_probe = st->q_upsert = st->q_touch = NULL;
+  sqlite3_finalize(st->q_touch); sqlite3_finalize(st->q_unattr);
+  st->q_probe = st->q_upsert = st->q_touch = st->q_unattr = NULL;
   fts_stmts_free(&st->fts);
   st->stmt_db = NULL;
 }
@@ -671,14 +676,25 @@ static int rec_write(sink_state *st, sqlite3 *h, const pend *p, int *is_new_out)
    * also sees the batch's own earlier writes (same connection), so a uid that
    * repeats within a batch is probed exactly as it would have been when each
    * record had its own commit. */
-  int is_new = 1, unchanged = 0;
+  int is_new = 1, unchanged = 0, seen_recently = 0;
   {
+    /* ?2: the last_seen_at step's cut-off (intel_last_seen_step_sec); a row
+     * stamped at or after it needs no touch. NULL when the step is 0. */
     sqlite3_stmt *ex = stmt_get(h, &st->q_probe,
       "SELECT i.content_hash,"
-      "       EXISTS(SELECT 1 FROM intel_items_fts_uid_map m WHERE m.uid=i.uid)"
+      "       EXISTS(SELECT 1 FROM intel_items_fts_uid_map m WHERE m.uid=i.uid),"
+      "       i.last_seen_at IS NOT NULL AND i.last_seen_at >= ?2"
       "  FROM intel_items i WHERE i.uid=?1");
     if (ex) {
       sqlite3_bind_text(ex, 1, uid, -1, SQLITE_TRANSIENT);
+      long step = intel_last_seen_step_sec();
+      if (step > 0) {
+        char cut[40];
+        jo_iso_fmt(time(NULL) - (time_t)step, 0, cut, sizeof cut);  /* ms shape, as last_seen_at */
+        sqlite3_bind_text(ex, 2, cut, -1, SQLITE_TRANSIENT);
+      } else {
+        sqlite3_bind_null(ex, 2);
+      }
       if (sqlite3_step(ex) == SQLITE_ROW) {
         is_new = 0;
         const void *old = sqlite3_column_blob(ex, 0);
@@ -686,8 +702,28 @@ static int rec_write(sink_state *st, sqlite3 *h, const pend *p, int *is_new_out)
                     sqlite3_column_bytes(ex, 0) == CONTENT_HASH_LEN &&
                     memcmp(old, p->ch, CONTENT_HASH_LEN) == 0 &&
                     sqlite3_column_int(ex, 1);
+        seen_recently = sqlite3_column_int(ex, 2);
       }
       sqlite3_reset(ex);
+    }
+  }
+
+  /* A SCHEDULED store of a row a workspace's search produced first (see
+   * intel_sink_set_shared_store): the scheduler obtained it too, so it is
+   * shared corpus now and its search attribution goes, whatever the write
+   * below does (an unchanged re-fetch included). Inside the record's own
+   * transaction. A failure leaves the row attributed, i.e. private to the
+   * workspaces that searched it: closed, never a leak. */
+  if (!is_new && st->shared_store) {
+    sqlite3_stmt *ua = stmt_get(h, &st->q_unattr,
+      "DELETE FROM intel_item_tenant WHERE uid=?1");
+    if (ua) {
+      sqlite3_bind_text(ua, 1, uid, -1, SQLITE_TRANSIENT);
+      if (sqlite3_step(ua) != SQLITE_DONE)
+        fprintf(stderr, "[intel] %s: search attribution of a scheduled row not "
+                        "cleared (%s); it stays private to its workspaces\n",
+                st->source_id, sqlite3_errmsg(h));
+      sqlite3_reset(ua);
     }
   }
 
@@ -712,7 +748,13 @@ static int rec_write(sink_state *st, sqlite3 *h, const pend *p, int *is_new_out)
    * in intel_sources_view() — reads last_seen_at.
    *
    * `stored` counts it exactly as before (distinct uids left behind), and it
-   * is not new, so no alert fires — the same answers the full path gives. */
+   * is not new, so no alert fires — the same answers the full path gives.
+   *
+   * last_seen_at moves in steps of intel_last_seen_step_sec(): an unchanged
+   * row already stamped within one step of now is left alone, so a feed
+   * re-read every few minutes writes nothing at all. sched_supersede()'s
+   * cut-off subtracts the same step, so such a row is never taken as gone. */
+  if (unchanged && seen_recently) return RW_UNCHANGED;
   if (unchanged) {
     sqlite3_stmt *t = stmt_get(h, &st->q_touch,
       "UPDATE intel_items SET last_seen_at=?2 WHERE uid=?1");
@@ -831,6 +873,23 @@ static int intel_busy_retries(void) {
   return jo_env_int("JO_SINK_BUSY_RETRIES", 6, 0, 50);
 }
 
+/* The TOTAL time one transaction may spend retrying a busy database, in
+ * seconds ($JO_SINK_BUSY_DEADLINE_SEC, default 60; audit #85). The ladder
+ * above is a count, and each attempt also waits out the connection's own busy
+ * limit, so a lock storm could hold a run in this loop for minutes past its
+ * scheduler deadline with nothing able to stop it. Past the deadline, or once
+ * the run's cancel flag is set (the watchdog, shutdown), the records are
+ * counted failed as when the retries are spent. */
+static long long intel_busy_deadline_ms(void) {
+  return 1000LL * jo_env_int("JO_SINK_BUSY_DEADLINE_SEC", 60, 1, 3600);
+}
+
+/* Granularity of last_seen_at on an unchanged re-fetch, in seconds (default
+ * one hour, 0 = stamp every time). See rec_write's UNCHANGED RE-FETCH. */
+long intel_last_seen_step_sec(void) {
+  return jo_env_long("JO_LAST_SEEN_STEP_SEC", 3600, 0, 86400);
+}
+
 /* txn_write_once(), retried with a growing pause while the refusal is BUSY or
  * LOCKED. rec_write() only reads the records and an attempt that did not
  * commit was rolled back, so a retry leaves no trace of the one before;
@@ -839,6 +898,7 @@ static int intel_busy_retries(void) {
 static int txn_write(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
                      int *res, int *isnew, int *begin_failed) {
   int tries = intel_busy_retries();
+  long long deadline = jo_mono_ms() + intel_busy_deadline_ms();
   for (int attempt = 0;; attempt++) {
     int busy = 0;
     if (txn_write_once(st, h, b, lo, hi, res, isnew, begin_failed, &busy)) return 1;
@@ -846,8 +906,22 @@ static int txn_write(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
     if (attempt >= tries) { *begin_failed = 2; return 0; }   /* 2: busy, retries spent */
     fprintf(stderr, "[intel] %s: database busy, retrying %d record(s) (attempt %d of %d)\n",
             st->source_id, hi - lo, attempt + 2, tries + 1);
-    struct timespec ts = { attempt + 1 < 5 ? attempt + 1 : 5, 0 };
-    nanosleep(&ts, NULL);
+    /* The pause, in 100 ms slices so a cancel or the deadline ends it. */
+    long long until = jo_mono_ms() + 1000LL * (attempt + 1 < 5 ? attempt + 1 : 5);
+    for (;;) {
+      long long now = jo_mono_ms();
+      if ((st->cancel && *st->cancel) || now >= deadline) {
+        fprintf(stderr, "[intel] %s: database busy, %d record(s) counted failed: %s\n",
+                st->source_id, hi - lo,
+                (st->cancel && *st->cancel) ? "the run was cancelled"
+                                            : "JO_SINK_BUSY_DEADLINE_SEC reached");
+        *begin_failed = 2;
+        return 0;
+      }
+      if (now >= until) break;
+      struct timespec ts = { 0, 100L * 1000000L };
+      nanosleep(&ts, NULL);
+    }
   }
 }
 
@@ -1060,16 +1134,76 @@ static int emit_raw(struct intel_sink *self, const intel_item *it) {
  * …_TOKEN, …_SECRET, …_PASSWORD, …APIKEY…, ≥ 12 characters so a short common
  * value is never mistaken for one) is replaced by "[redacted]" in each string
  * field before the row is written. Re-read every 60 s, because PUT /api/keys
- * sets a key at runtime. The request itself is untouched. */
+ * sets a key at runtime. The request itself is untouched.
+ *
+ * BY DECLARED NAME TOO (audit 2026-12-12). The suffix rule missed eleven
+ * names the registry itself declares as credentials (LAW_GO_KR_OC,
+ * ESTAT_APP_ID, NTA_HOUJIN_APP_ID, FMCSA_WEBKEY, …). Every `key_env` an
+ * hpengine row declares and every name in the credential table
+ * (core/credtab.c) is now a secret name as well, whatever its spelling; such
+ * a value is scrubbed from SECRET_MIN_DECLARED characters, since the name
+ * alone says it is a credential. And a workspace's saved key, handed to this
+ * thread's hp_run (hp_run_key_set) rather than set in the environment, is
+ * scrubbed from the records emitted on that thread. */
 #include <pthread.h>
 #include <ctype.h>
+#include "../source.h"          /* registry_all: the rows' declared key_env */
+#include "../lib/hpengine.h"    /* hp_source_get, hp_run_key_get */
+#include "credtab.h"            /* cred_known_vars: the credential table */
 extern char **environ;
-#define SECRET_MAX 128
+#define SECRET_MAX 512
+#define SECRET_MIN_SUFFIX   12  /* a name matched only by its spelling */
+#define SECRET_MIN_DECLARED 6   /* a name the registry declares a credential */
+/* The secret values, as an immutable refcounted SNAPSHOT (audit #83). The
+ * global g_sec_mu used to be held for the whole scrub of every emit, so every
+ * collector thread's every record queued on one lock behind ten strstr passes
+ * per secret. Now the lock covers only taking a reference to the current set
+ * (and, once a minute, swapping in a fresh one); the scrub runs outside it on
+ * a set nobody can free underneath it. */
+typedef struct sec_set {
+  int    refs;                  /* __atomic; the global holds one */
+  int    n;
+  char  *v[SECRET_MAX];
+  size_t len[SECRET_MAX];
+} sec_set;
 static pthread_mutex_t g_sec_mu = PTHREAD_MUTEX_INITIALIZER;
-static char  *g_sec[SECRET_MAX];
-static size_t g_sec_len[SECRET_MAX];
-static int    g_nsec;
+static sec_set *g_set;          /* current snapshot, under g_sec_mu */
 static time_t g_sec_at;
+static int    g_sec_overflow_said;
+
+/* The declared credential names, built once: they are string literals in the
+ * tables and the credential table, alive for the process. */
+static const char **g_decl;
+static int g_ndecl;
+static pthread_once_t g_decl_once = PTHREAD_ONCE_INIT;
+static void decl_add(int cap, const char *k) {
+  if (!k || !*k || g_ndecl >= cap) return;
+  for (int j = 0; j < g_ndecl; j++) if (!strcmp(g_decl[j], k)) return;
+  g_decl[g_ndecl++] = k;
+}
+static void decl_build(void) {
+  int n = registry_count();
+  const source_def **all = registry_all();
+  int ccap = cred_known_capacity();
+  int cap = (n > 0 ? n : 0) + (ccap > 0 ? ccap : 0);
+  if (cap <= 0 || !(g_decl = calloc((size_t)cap, sizeof *g_decl))) return;
+  for (int i = 0; all && i < n; i++) {
+    const hp_source *h = all[i] ? hp_source_get(all[i]->id) : NULL;
+    if (h) decl_add(cap, h->key_env);
+  }
+  if (ccap > 0) {
+    const char **N = calloc((size_t)ccap, sizeof *N), **R = calloc((size_t)ccap, sizeof *R);
+    int cn = (N && R) ? cred_known_vars(N, R, ccap) : -1;
+    for (int i = 0; i < cn; i++) decl_add(cap, N[i]);
+    free(N); free(R);
+  }
+}
+static int declared_name(const char *n, size_t len) {
+  pthread_once(&g_decl_once, decl_build);
+  for (int i = 0; i < g_ndecl; i++)
+    if (strlen(g_decl[i]) == len && !strncmp(g_decl[i], n, len)) return 1;
+  return 0;
+}
 
 static int secret_name(const char *n, size_t len) {
   char u[128];
@@ -1085,38 +1219,62 @@ static int secret_name(const char *n, size_t len) {
   return hit;
 }
 
+static void sec_set_unref(sec_set *s) {
+  if (!s || __atomic_sub_fetch(&s->refs, 1, __ATOMIC_ACQ_REL) > 0) return;
+  for (int i = 0; i < s->n; i++) free(s->v[i]);
+  free(s);
+}
+
 static void secrets_refresh_locked(time_t now) {
-  for (int i = 0; i < g_nsec; i++) free(g_sec[i]);
-  g_nsec = 0;
-  for (char **e = environ; e && *e && g_nsec < SECRET_MAX; e++) {
+  sec_set *ns = calloc(1, sizeof *ns);
+  if (!ns) return;              /* keep the old set; retried next emit */
+  ns->refs = 1;
+  int over = 0;
+  for (char **e = environ; e && *e; e++) {
     const char *eq = strchr(*e, '=');
-    if (!eq || !secret_name(*e, (size_t)(eq - *e))) continue;
-    size_t vl = strlen(eq + 1);
-    if (vl < 12) continue;
+    if (!eq) continue;
+    size_t nl = (size_t)(eq - *e), vl = strlen(eq + 1);
+    size_t floor = declared_name(*e, nl) ? SECRET_MIN_DECLARED
+                 : secret_name(*e, nl) ? SECRET_MIN_SUFFIX : 0;
+    if (!floor || vl < floor) continue;
+    if (ns->n >= SECRET_MAX) { over++; continue; }
     char *v = strdup(eq + 1);
     if (!v) continue;
-    g_sec[g_nsec] = v; g_sec_len[g_nsec] = vl; g_nsec++;
+    ns->v[ns->n] = v; ns->len[ns->n] = vl; ns->n++;
   }
+  /* Never a silent shortfall: a secret that does not fit is said, once. */
+  if (over && !g_sec_overflow_said) {
+    fprintf(stderr, "[intel] credential scrub: %d credential value(s) beyond the %d-slot table "
+            "are NOT scrubbed (raise SECRET_MAX)\n", over, SECRET_MAX);
+    g_sec_overflow_said = 1;
+  }
+  sec_set *old = g_set;
+  g_set = ns;
+  sec_set_unref(old);           /* freed when the last emit using it lets go */
   g_sec_at = now;
 }
 
 /* A malloc'd copy of `v` with every secret value replaced, or NULL when `v`
- * holds none (the common case, which costs one strstr per secret). Caller
- * holds g_sec_mu. */
-static char *secrets_scrub_locked(const char *v) {
-  if (!v || !*v || g_nsec == 0) return NULL;
+ * holds none (the common case, which costs one strstr per secret). `extra`
+ * (may be NULL) is one more secret: this thread's workspace key. `ss` is a
+ * referenced snapshot (may be NULL); no lock is needed. */
+static char *secrets_scrub(const sec_set *ss, const char *v, const char *extra) {
+  int ns = ss ? ss->n : 0;
+  if (!v || !*v || (ns == 0 && !extra)) return NULL;
   char *cur = NULL;
-  for (int i = 0; i < g_nsec; i++) {
+  for (int i = 0; i < ns + (extra ? 1 : 0); i++) {
+    const char *sec = i < ns ? ss->v[i] : extra;
+    size_t kl = i < ns ? ss->len[i] : strlen(extra);
     const char *src = cur ? cur : v;
-    if (!strstr(src, g_sec[i])) continue;
-    size_t n = 0, kl = g_sec_len[i];
-    for (const char *p = strstr(src, g_sec[i]); p; p = strstr(p + kl, g_sec[i])) n++;
+    if (!strstr(src, sec)) continue;
+    size_t n = 0;
+    for (const char *p = strstr(src, sec); p; p = strstr(p + kl, sec)) n++;
     static const char RED[] = "[redacted]";
     size_t ol = strlen(src) - n * kl + n * (sizeof RED - 1);
     char *o = malloc(ol + 1), *w = o;
     if (!o) continue;
     const char *r = src;
-    for (const char *p = strstr(r, g_sec[i]); p; p = strstr(r, g_sec[i])) {
+    for (const char *p = strstr(r, sec); p; p = strstr(r, sec)) {
       memcpy(w, r, (size_t)(p - r)); w += p - r;
       memcpy(w, RED, sizeof RED - 1); w += sizeof RED - 1;
       r = p + kl;
@@ -1132,7 +1290,14 @@ static int emit(struct intel_sink *self, const intel_item *it) {
   pthread_mutex_lock(&g_sec_mu);
   time_t now = time(NULL);
   if (now - g_sec_at >= 60) secrets_refresh_locked(now);
-  if (g_nsec == 0) { pthread_mutex_unlock(&g_sec_mu); return emit_raw(self, it); }
+  sec_set *ss = g_set;
+  if (ss) __atomic_add_fetch(&ss->refs, 1, __ATOMIC_ACQ_REL);
+  pthread_mutex_unlock(&g_sec_mu);
+  /* A workspace's saved key, set for this thread's hp_run only. */
+  const char *wk_name = NULL, *wk = NULL;
+  hp_run_key_get(&wk_name, &wk);
+  if (wk && strlen(wk) < SECRET_MIN_DECLARED) wk = NULL;
+  if ((!ss || ss->n == 0) && !wk) { sec_set_unref(ss); return emit_raw(self, it); }
   intel_item c = *it;
   const char **f[] = { &c.uid, &c.remote_key, &c.title, &c.body, &c.summary,
                        &c.link, &c.author, &c.properties_json, &c.tags_json,
@@ -1141,10 +1306,10 @@ static int emit(struct intel_sink *self, const intel_item *it) {
   char *own[NF] = {0};
   int any = 0;
   for (int i = 0; i < NF; i++) {
-    own[i] = secrets_scrub_locked(*f[i]);
+    own[i] = secrets_scrub(ss, *f[i], wk);
     if (own[i]) { *f[i] = own[i]; any = 1; }
   }
-  pthread_mutex_unlock(&g_sec_mu);
+  sec_set_unref(ss);
   int rc = emit_raw(self, any ? &c : it);
   for (int i = 0; i < NF; i++) free(own[i]);
   return rc;
@@ -1156,6 +1321,34 @@ void intel_secrets_reset(void) {
   pthread_mutex_lock(&g_sec_mu);
   g_sec_at = 0;
   pthread_mutex_unlock(&g_sec_mu);
+}
+
+/* See intel.h. */
+int intel_sink_set_shared_store(intel_sink *k, int on) {
+  if (!k || !k->ctx || k->emit != emit) return -1;
+  sink_state *st = k->ctx;
+  if (!on) { st->shared_store = 0; return 0; }
+  if (st->tenant_id[0] && strcmp(st->tenant_id, "legacy") != 0) return -1;
+  /* Never on a connection a search bound (core/intel_attr.c's TEMP trigger):
+   * there a store IS a search's, and must stay attributed. */
+  sqlite3_stmt *q = NULL;
+  int bound = 1;
+  if (st->db && st->db->h &&
+      sqlite3_prepare_v2(st->db->h,
+        "SELECT 1 FROM temp.sqlite_master WHERE type='trigger' AND name='jo_attr_ins'",
+        -1, &q, NULL) == SQLITE_OK) {
+    bound = sqlite3_step(q) == SQLITE_ROW;
+    sqlite3_finalize(q);
+  }
+  if (bound) return -1;
+  st->shared_store = 1;
+  return 0;
+}
+
+/* See intel.h. */
+void intel_sink_set_cancel(intel_sink *k, volatile int *cancel) {
+  if (!k || !k->ctx || k->emit != emit) return;
+  ((sink_state *)k->ctx)->cancel = cancel;
 }
 
 /* See intel.h. */

@@ -65,6 +65,29 @@ int main(void) {
   expect("s={ago:99999999999}", "s=1970-01-01T00:00:00Z");
   expect("s={ago:-5}", "s=2025-11-14T12:00:00Z");
 
+  /* 7. a unit suffix is a unit (it was read as seconds), any other tail is
+   *    not a token and is left verbatim so the typo shows */
+  expect("s={ago:7d}", "s=2025-11-07T12:00:00Z");
+  expect("s={ago:2h}&t={ago:30m}&u={ago:90s}",
+         "s=2025-11-14T10:00:00Z&t=2025-11-14T11:30:00Z&u=2025-11-14T11:58:30Z");
+  expect("s={ago:1w}", "s=2025-11-07T12:00:00Z");
+  expect("s={ago:x}", "s={ago:x}");
+  expect("s={ago:7days}", "s={ago:7days}");
+  expect("s={ago:}", "s={ago:}");
+
+  /* 8. {quarter} is the quarter of the day {date} renders (2025-11-14: Q4) */
+  expect("d={date:%Y}/QTR{quarter}/", "d=2025/QTR4/");
+  {
+    char *g = datetok_expand("{date:%Y}Q{quarter}", NOW, 0, 0, 'd');   /* no shift */
+    assert(g && !strcmp(g, "2025Q4")); free(g);
+    g = datetok_expand("{date:%Y}Q{quarter}", NOW, 0, 2, 'm');          /* 2 months back */
+    assert(g && !strcmp(g, "2025Q3")); free(g);
+    g = datetok_expand("{date:%Y}Q{quarter}", (time_t)1735689599, 0, 0, 'd'); /* 2024-12-31T23:59:59Z */
+    assert(g && !strcmp(g, "2024Q4")); free(g);
+    g = datetok_expand("{date:%Y}Q{quarter}", (time_t)1735689599, 540, 0, 'd'); /* same instant, JST: 2025-01-01 */
+    assert(g && !strcmp(g, "2025Q1")); free(g);
+  }
+
   printf("test_datetok: OK\n");
   return 0;
 }

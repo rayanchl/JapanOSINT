@@ -16,11 +16,14 @@
  *   --rejudge <file>      re-decide recorded dispatch answers offline
  *   --ingest <id> <file> [--type email|username|phone|password|auto]
  *                         offline breach-dump ingest (no DB, no network)
+ *   --live-db             with JO_DB unset, open the built-in (live) database;
+ *                         --serve/--sched imply it, other modes need JO_DB
  *   --help                print the usage text and exit
  *
  * An unrecognised flag or a missing operand is an error (exit 2), never a
  * silent fall-through to the self-test — see the validation block in main(). */
 #include "lib/joenv.h"
+#include "core/reporoot.h"
 #include "core/db.h"
 #include "core/cadence.h"
 #include "core/source_interval.h"
@@ -60,9 +63,6 @@
  * the Node entrypoint's `node --env-file=../.env`. Existing env wins; quotes
  * stripped; blank/`#` lines skipped. */
 static void load_dotenv(void) {
-#ifndef JO_REPO_ROOT
-#define JO_REPO_ROOT "/Users/rayan/OSINTsaas"
-#endif
   const char *p = getenv("JO_ENV_FILE");
   char path[1024];
   if (p && *p) snprintf(path, sizeof path, "%s", p);
@@ -128,6 +128,10 @@ static void usage(FILE *out) {
     "                             <query> would send (examples, menu and fenced query\n"
     "                             chosen exactly as the pipeline chooses them); no LLM.\n"
     "                             For measuring what two searches share (prefix reuse)\n"
+    "  --live-db                  with JO_DB unset, open the built-in database\n"
+    "                             (<repo>/data/japanmap.db, the live one); --serve\n"
+    "                             and --sched imply it, every other mode refuses to\n"
+    "                             open a database unless JO_DB names one\n"
     "  --list-sources             list the registered sources and exit\n"
     "  --list-urls                TSV: id, kind, engine, category, collector,\n"
     "                             interval, method, url for every source\n"
@@ -217,7 +221,7 @@ int main(int argc, char **argv) {
     "--discover-feeds", "--jobs", "--host-agents",
     "--run", "--dispatch", "--list-pivots", "--rejudge", "--route-eval", "--analysis-prompt",
     "--ingest", "--type", "--materialize", "--dry-run",
-    "--selftest", "--help", "-h", NULL
+    "--selftest", "--live-db", "--help", "-h", NULL
   };
   for (int i = 1; i < argc; i++) {
     if (argv[i][0] != '-') continue;              /* an operand, not a flag */
@@ -376,6 +380,16 @@ int main(int argc, char **argv) {
   int selftest = 1; /* P1 default */
   for (int i = 1; i < argc; i++)
     if (!strcmp(argv[i], "--serve")) selftest = 0;
+
+  /* Which database a process opens when JO_DB is unset (core/db.c
+   * db_default_path). The compiled-in default is the LIVE database, so only
+   * the modes that exist to run against it (--serve, --sched) or an explicit
+   * --live-db may fall back to it; every other mode, and every test or tool
+   * that links core/db.c, must name its file with JO_DB or is refused. */
+  for (int i = 1; i < argc; i++)
+    if (!strcmp(argv[i], "--serve") || !strcmp(argv[i], "--sched") ||
+        !strcmp(argv[i], "--live-db"))
+      db_allow_default_path();
 
   /* Offline breach-dump ingest (no DB, no network):
    *   --ingest <source_id> <file> [--type email|username|phone|password|auto]

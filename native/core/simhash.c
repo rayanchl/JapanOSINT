@@ -222,7 +222,13 @@ void simhash_ensure_schema(db_handle *db) {
     " PRIMARY KEY (band_idx, band_val, uid)) WITHOUT ROWID;"
     "CREATE INDEX IF NOT EXISTS idx_simhash_bands_lookup"
     " ON simhash_bands(band_idx, band_val);"
-    "CREATE INDEX IF NOT EXISTS idx_simhash_bands_uid ON simhash_bands(uid);";
+    "CREATE INDEX IF NOT EXISTS idx_simhash_bands_uid ON simhash_bands(uid);"
+    /* where a bound decided a row's cluster from part of what it could have
+     * seen (join_cluster): stated beside the row, never only in a log */
+    "CREATE TABLE IF NOT EXISTS simhash_truncation ("
+    " uid TEXT NOT NULL, kind TEXT NOT NULL, tenant_id TEXT,"
+    " bound INTEGER NOT NULL, noted_at TEXT NOT NULL DEFAULT (datetime('now')),"
+    " PRIMARY KEY (uid, kind)) WITHOUT ROWID;";
   char *e = NULL;
   if (sqlite3_exec(db->h, DDL, NULL, NULL, &e) != SQLITE_OK) {
     fprintf(stderr, "[simhash] schema: %s\n", e ? e : "?");
@@ -300,7 +306,74 @@ static const char *CAND_SQL =
   "  UNION SELECT uid FROM simhash_bands WHERE band_idx=3 AND band_val=?4)"
   " AND +i.tenant_id=?5 AND i.uid<>?6"
   " AND i.simhash IS NOT NULL AND i.simhash<>0"
-  " LIMIT ?7";
+  " ORDER BY i.uid LIMIT ?7";
+
+/* A BOUND THAT DECIDED A CLUSTER (2026-12-13). The candidate lookup is capped
+ * at SIMHASH_MAX_CANDIDATES and the merge at SIMHASH_MAX_MERGE_CLUSTERS. The
+ * cap used to have no ORDER BY — which 256 of a degenerate bucket were
+ * examined was the planner's choice, so the same row could cluster
+ * differently run to run — and no counter, so nobody could tell the cluster
+ * was decided from part of the bucket (rule 2). The lookup is now in uid
+ * order (deterministic), asks for one row past the cap to KNOW the cap was
+ * hit, and a hit is recorded beside the row in simhash_truncation, which
+ * simhash_cluster_truncated() reads back. A later join that is not bounded
+ * clears it. */
+static void trunc_note(sqlite3 *h, const char *uid, const char *tenant,
+                       const char *kind, int bound) {
+  sqlite3_stmt *s;
+  if (sqlite3_prepare_v2(h, "INSERT OR REPLACE INTO simhash_truncation"
+        "(uid,kind,tenant_id,bound,noted_at) VALUES(?1,?2,?3,?4,datetime('now'))",
+        -1, &s, NULL) != SQLITE_OK) return;
+  sqlite3_bind_text(s, 1, uid, -1, SQLITE_TRANSIENT);
+  sqlite3_bind_text(s, 2, kind, -1, SQLITE_STATIC);
+  sqlite3_bind_text(s, 3, tenant, -1, SQLITE_TRANSIENT);
+  sqlite3_bind_int(s, 4, bound);
+  sqlite3_step(s);
+  sqlite3_finalize(s);
+  fprintf(stderr, "[simhash] %s: cluster decided under the %s bound (%d)\n",
+          uid, kind, bound);
+}
+
+static void trunc_clear(sqlite3 *h, const char *uid) {
+  sqlite3_stmt *s;
+  if (sqlite3_prepare_v2(h, "DELETE FROM simhash_truncation WHERE uid=?1",
+                         -1, &s, NULL) != SQLITE_OK) return;
+  sqlite3_bind_text(s, 1, uid, -1, SQLITE_TRANSIENT);
+  sqlite3_step(s);
+  sqlite3_finalize(s);
+}
+
+int simhash_cluster_truncated(db_handle *db, const char *uid, char *why,
+                              size_t why_cap) {
+  if (why && why_cap) why[0] = 0;
+  if (!db || !db->h || !uid) return 0;
+  sqlite3_stmt *s;
+  if (sqlite3_prepare_v2(db->h, "SELECT kind,bound FROM simhash_truncation"
+        " WHERE uid=?1 ORDER BY kind", -1, &s, NULL) != SQLITE_OK) return 0;
+  sqlite3_bind_text(s, 1, uid, -1, SQLITE_TRANSIENT);
+  int n = 0;
+  size_t wl = 0;
+  while (sqlite3_step(s) == SQLITE_ROW) {
+    const char *k = (const char *)sqlite3_column_text(s, 0);
+    int b = sqlite3_column_int(s, 1);
+    if (why && why_cap > wl) {
+      int w = snprintf(why + wl, why_cap - wl, "%s%s",
+                       n ? "; " : "",
+                       k && !strcmp(k, "candidates")
+                         ? "more near-duplicate candidates than the lookup examines"
+                         : "the row bridged more clusters than one merge joins");
+      if (w > 0) wl += (size_t)w;
+      if (why_cap > wl) {
+        w = snprintf(why + wl, why_cap - wl, " (bound %d)", b);
+        if (w > 0) wl += (size_t)w;
+      }
+      if (wl >= why_cap) wl = why_cap - 1;
+    }
+    n++;
+  }
+  sqlite3_finalize(s);
+  return n;
+}
 
 static void set_cluster(sqlite3 *h, const char *uid, const char *cid) {
   sqlite3_stmt *s;
@@ -379,8 +452,14 @@ static void join_cluster(sqlite3 *h, const char *uid, const char *tenant,
     sqlite3_bind_int(s, i + 1, band_val(fp, i));
   sqlite3_bind_text(s, 5, tenant, -1, SQLITE_TRANSIENT);
   sqlite3_bind_text(s, 6, uid,    -1, SQLITE_TRANSIENT);
-  sqlite3_bind_int (s, 7, SIMHASH_MAX_CANDIDATES);
+  sqlite3_bind_int (s, 7, SIMHASH_MAX_CANDIDATES + 1);   /* +1: to KNOW it was hit */
+  trunc_clear(h, uid);
+  int seen = 0, merge_capped = 0;
   while (sqlite3_step(s) == SQLITE_ROW) {
+    if (++seen > SIMHASH_MAX_CANDIDATES) {
+      trunc_note(h, uid, tenant, "candidates", SIMHASH_MAX_CANDIDATES);
+      break;
+    }
     uint64_t ch = (uint64_t)sqlite3_column_int64(s, 1);
     if (simhash_distance(fp, ch) > SIMHASH_MAX_DISTANCE) continue;  /* FP */
     const char *cid = (sqlite3_column_type(s, 2) == SQLITE_NULL)
@@ -391,7 +470,12 @@ static void join_cluster(sqlite3 *h, const char *uid, const char *tenant,
     for (int i = 0; i < nreps; i++)
       if (strcmp(reps[i], cid) == 0) { dup = 1; break; }
     if (dup) continue;
-    if (nreps >= SIMHASH_MAX_MERGE_CLUSTERS) break;   /* drift/cost cap */
+    if (nreps >= SIMHASH_MAX_MERGE_CLUSTERS) {         /* drift/cost cap */
+      if (!merge_capped)
+        trunc_note(h, uid, tenant, "merge", SIMHASH_MAX_MERGE_CLUSTERS);
+      merge_capped = 1;
+      continue;                 /* keep counting, so the candidate cap is known */
+    }
     ccopy(reps[nreps++], UID_MAX, cid);
   }
   sqlite3_finalize(s);
@@ -681,6 +765,4 @@ long simhash_backfill(db_handle *db, int limit, volatile int *cancel) {
   }
   return done;
 }
-
-/* ── ?collapse=1 ──────────────────────────────────────────────────────────*/
 

@@ -409,6 +409,11 @@ void alert_eval_init(db_handle *db);
 void alert_eval_on_item(db_handle *db, const char *tenant_id,
                         const char *item_uid);
 
+/* Items, since boot, with more entity mentions than the evaluator reads for
+ * entity terms (2,000): each is also logged with its uid. A term naming an
+ * entity past that bound does not match on that item. */
+long alert_eval_entity_cap_hits(void);
+
 /* ── item 21: the entity-mention reconciling sweep ───────────────────────── */
 
 /* Start/stop the background sweep worker (default every 30s, override with

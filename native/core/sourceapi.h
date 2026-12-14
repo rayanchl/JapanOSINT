@@ -20,6 +20,17 @@
  * that id (the caller answers 404). */
 char *sourceapi_detail(db_handle *db, const char *id);
 
+/* The same page for one reader. Its row-level reads (record types, languages,
+ * field inventory, bbox, the verbatim notices) and its `health` see: every
+ * row for a platform operator (`op`); for a workspace member, its own rows
+ * plus the shared rows no other workspace's search produced
+ * (INTEL_ATTR_VISIBLE, core/intel_attr.h); with no workspace (`tenant` NULL
+ * or ""), the shared corpus only. data.rows_scope says which. A notice a
+ * search stored can name what was searched. sourceapi_detail() is the
+ * no-workspace view (what the shared summary cache is built from). */
+char *sourceapi_detail_scoped(db_handle *db, const char *id, const char *tenant,
+                              int op);
+
 /* The search / list parameters, parsed by the HTTP layer. Strings may be NULL
  * or "" (= no filter); `limit <= 0` means the default page (50, max 500). */
 typedef struct {
@@ -55,6 +66,11 @@ typedef struct {
                            * collector | interval                            */
   int         desc;       /* 1 = descending                                  */
   int         limit, offset;
+  int         op;         /* 1 = a platform operator: `health` is read from
+                           * every disclosure row. 0 (default) = from the
+                           * shared corpus only ('legacy' rows no workspace's
+                           * search produced, core/intel_attr.h): a failure
+                           * note a search stored can name what was searched. */
 } sourceapi_query;
 
 /* GET /api/sources/search — {data, page, facets, meta}. Never NULL. */

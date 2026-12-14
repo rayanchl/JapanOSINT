@@ -7,6 +7,8 @@
 #include "fts.h"
 #include "progress.h"
 #include "prompts.h"
+#include "llm_fault.h"      /* a transport failure is not the item's fault */
+#include "llmcache.h"       /* llmcache_model: the served model, recorded */
 #include "../lib/utf8.h"
 #include "../lib/vecindex.h"
 #include "embed_pod.h"
@@ -55,10 +57,13 @@ static char *err_env(int *st, int code, const char *msg) {
 
 
 /* Engine label written into the response so the UI can say WHAT translated
- * this, not merely that a machine did. */
-static const char *engine_id(void) {
-  const char *m = getenv("LLM_MODEL");
-  return (m && *m) ? m : "llama-server/local";
+ * this, not merely that a machine did: the served model recorded on the row
+ * when it was translated (intel_items.translated_by). It used to be the
+ * LLM_MODEL env name at READ time — neither the served model nor, after a
+ * model swap, the one that translated. Rows translated before the column
+ * existed, or when the server did not say, are "unknown". */
+static const char *engine_id(const char *translated_by) {
+  return (translated_by && *translated_by) ? translated_by : "unknown";
 }
 
 /* first balanced {...} → cJSON. Same tolerance as entity_enrich.c's
@@ -209,6 +214,8 @@ void translate_migrate(db_handle *db) {
   ensure_column(db, "intel_items", "summary_en",        "TEXT");
   ensure_column(db, "intel_items", "translated_at",     "TEXT");
   ensure_column(db, "intel_items", "translate_failed",  "INTEGER DEFAULT 0");
+  /* the served model that wrote the translation (NULL: not known) */
+  ensure_column(db, "intel_items", "translated_by",     "TEXT");
 
   static const char *DDL =
     "CREATE TABLE IF NOT EXISTS translate_state ("
@@ -763,7 +770,12 @@ int translate_run_ex(db_handle *db, llm_client *llm, int limit,
    * file degrades quality slightly rather than breaking the module. */
   const char *schema = schema_load("translation");
   if (schema && !*schema) schema = NULL;
-  int done = 0, skipped = 0, failed = 0;
+  int done = 0, skipped = 0, failed = 0, deferred = 0;
+  /* WHAT translated: the model the server says it serves (GET /v1/models),
+   * recorded on the row. NULL when it cannot be read — then the row says
+   * "unknown", never the LLM_MODEL env name, which is not the served model. */
+  char served[256] = "";
+  if (llmcache_model(llm, served, sizeof served) != 0) served[0] = 0;
 
   for (int r = 0; r < nr; r++) {
     if (cancel && *cancel) break;
@@ -780,8 +792,22 @@ int translate_run_ex(db_handle *db, llm_client *llm, int limit,
     free(bclip);
     if (!msgs) { mark_fail(h, tr->uid); failed++; continue; }
 
+    long t0 = llm_fault_now_ms();
     char *raw = llm_chat(llm, msgs, schema, max_tokens, 0.1, timeout);
+    long elapsed = llm_fault_now_ms() - t0;
     free(msgs);
+    /* translate_failed is a verdict on the ITEM (three and it is retired).
+     * A server that is down, restarting or timing out says nothing about
+     * the item, so a transport failure leaves this row and the rest of the
+     * batch for the next tick, uncounted — it used to retire up to a whole
+     * batch per outage. Only an answer the model gave is held against it. */
+    if (!raw && llm_fault_is_transport(llm, elapsed, timeout)) {
+      deferred = nr - r;
+      fprintf(stderr, "[translate] LLM unreachable or timed out; %d item(s) "
+                      "left for the next tick, not counted as failures\n",
+              deferred);
+      break;
+    }
     cJSON *out = extract_json(raw);
     free(raw);
 
@@ -809,12 +835,13 @@ int translate_run_ex(db_handle *db, llm_client *llm, int limit,
     int ok = 0;
     if (sqlite3_prepare_v2(h,
         "UPDATE intel_items SET title_en=?1, summary_en=?2, body_en=?3,"
-        " translated_at=datetime('now'), translate_failed=0"
+        " translated_at=datetime('now'), translate_failed=0, translated_by=?5"
         " WHERE uid=?4", -1, &s, NULL) == SQLITE_OK) {
       bind_txt_or_null(s, 1, et);
       bind_txt_or_null(s, 2, es);
       bind_txt_or_null(s, 3, eb);
       sqlite3_bind_text(s, 4, tr->uid, -1, SQLITE_TRANSIENT);
+      bind_txt_or_null(s, 5, served[0] ? served : NULL);
       ok = sqlite3_step(s) == SQLITE_DONE;
       sqlite3_finalize(s);
     }
@@ -834,7 +861,8 @@ int translate_run_ex(db_handle *db, llm_client *llm, int limit,
   free(rows);
   if (nr)
     fprintf(stderr, "[translate] batch: attempted=%d translated=%d "
-                    "not_japanese=%d failed=%d\n", nr, done, skipped, failed);
+                    "not_japanese=%d failed=%d deferred=%d\n",
+            nr - deferred, done, skipped, failed, deferred);
   return done;
 }
 
@@ -1075,7 +1103,8 @@ translate_view translate_view_parse(const char *lang_view) {
 }
 
 /* Attach the translation to one item object. `s` is a prepared, reusable
- * statement over (title_en, summary_en, body_en, translated_at) by uid. */
+ * statement over (title_en, summary_en, body_en, translated_at,
+ * translated_by) by uid. */
 static void attach_one(sqlite3_stmt *s, cJSON *item) {
   cJSON *uid = cJSON_GetObjectItem(item, "uid");
   if (!uid || !cJSON_IsString(uid) || !uid->valuestring) {
@@ -1090,13 +1119,13 @@ static void attach_one(sqlite3_stmt *s, cJSON *item) {
     return;
   }
   const char *t = ctext(s, 0), *sm = ctext(s, 1), *b = ctext(s, 2),
-             *at = ctext(s, 3);
+             *at = ctext(s, 3), *by = ctext(s, 4);
   if (!at) { cJSON_AddNullToObject(item, "translation"); return; }
 
   cJSON *tr = cJSON_CreateObject();
   cJSON_AddStringToObject(tr, "lang", "en");
   cJSON_AddBoolToObject(tr, "machine", 1);   /* never present this as human */
-  cJSON_AddStringToObject(tr, "engine", engine_id());
+  cJSON_AddStringToObject(tr, "engine", engine_id(by));
   cJSON_AddStringToObject(tr, "translated_at", at);
   cJSON_AddItemToObject(tr, "title",
                         t ? cJSON_CreateString(t) : cJSON_CreateNull());
@@ -1123,8 +1152,8 @@ char *translate_shape_items(db_handle *db, const char *envelope_json,
 
   sqlite3_stmt *s;
   if (sqlite3_prepare_v2(db->h,
-      "SELECT title_en,summary_en,body_en,translated_at FROM intel_items"
-      " WHERE uid=?1", -1, &s, NULL) != SQLITE_OK) {
+      "SELECT title_en,summary_en,body_en,translated_at,translated_by"
+      " FROM intel_items WHERE uid=?1", -1, &s, NULL) != SQLITE_OK) {
     cJSON_Delete(root);
     return NULL;
   }

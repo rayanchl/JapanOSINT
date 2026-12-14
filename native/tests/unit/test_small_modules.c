@@ -282,13 +282,39 @@ static void t_linegeom(void) {
   ok(cJSON_GetArraySize(c0) == 2, "bus mode: geometry not smoothed");
   cJSON_Delete(o);
 
-  /* rail: two fragments meeting at (1,1) stitch into one */
+  /* rail: two fragments of DIFFERENT lines meeting at (1,1) stay two */
   o = linegeom_stitch_smooth(in, "rail");
-  ok(cJSON_GetArraySize(o) == 1, "two fragments sharing a degree-2 endpoint stitch into one line");
+  ok(cJSON_GetArraySize(o) == 2, "fragments of two named lines are not stitched");
+  cJSON_Delete(o);
+  cJSON_Delete(in);
+
+  /* rail: two fragments of the SAME line meeting at (1,1) stitch into one */
+  in = cJSON_CreateArray();
+  cJSON_AddItemToArray(in, line_feat(2, A, "a"));
+  cJSON_AddItemToArray(in, line_feat(2, B, "a"));
+  o = linegeom_stitch_smooth(in, "rail");
+  ok(cJSON_GetArraySize(o) == 1, "two fragments of one line sharing a degree-2 endpoint stitch into one line");
   cJSON *cc = cJSON_GetObjectItem(cJSON_GetObjectItem(cJSON_GetArrayItem(o, 0), "geometry"), "coordinates");
   ok(cJSON_GetArraySize(cc) > 3, "stitched line is smoothed (more vertices)");
+  cJSON *sp = cJSON_GetObjectItem(cJSON_GetArrayItem(o, 0), "properties");
+  ok(cJSON_IsString(cJSON_GetObjectItem(sp, "geometry_smoothed")), "smoothing is stated on the feature");
+  ok(cJSON_GetObjectItem(sp, "stitched_fragments") &&
+     cJSON_GetObjectItem(sp, "stitched_fragments")->valueint == 2 &&
+     cJSON_GetArraySize(cJSON_GetObjectItem(sp, "fragment_properties")) == 2,
+     "every fragment's properties are kept");
   ok(cJSON_GetArraySize(in) == 2, "input is not consumed");
   cJSON_Delete(o);
+
+  /* endpoints 0.5 m apart are not one endpoint (the %.5f key fused them) */
+  {
+    const double P[] = { 0, 0, 1, 1 }, Q[] = { 1.000004, 1, 2, 0 };
+    cJSON *n2 = cJSON_CreateArray();
+    cJSON_AddItemToArray(n2, line_feat(2, P, "a"));
+    cJSON_AddItemToArray(n2, line_feat(2, Q, "a"));
+    o = linegeom_stitch_smooth(n2, "rail");
+    ok(cJSON_GetArraySize(o) == 2, "nearby but distinct endpoints do not join");
+    cJSON_Delete(o); cJSON_Delete(n2);
+  }
 
   /* a junction of three fragments (degree 3) is not stitched */
   const double C[] = { 1, 1, 1, 2 };
@@ -302,7 +328,7 @@ static void t_linegeom(void) {
   const double R1[] = { 0, 0, 1, 1 }, R2[] = { 2, 0, 1, 1 };
   in = cJSON_CreateArray();
   cJSON_AddItemToArray(in, line_feat(2, R1, "x"));
-  cJSON_AddItemToArray(in, line_feat(2, R2, "y"));
+  cJSON_AddItemToArray(in, line_feat(2, R2, "x"));
   o = linegeom_stitch_smooth(in, "rail");
   ok(cJSON_GetArraySize(o) == 1, "head-to-head fragments stitch");
   cJSON_Delete(o); cJSON_Delete(in);

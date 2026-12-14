@@ -5,9 +5,11 @@
 #include "story.h"
 #include "qembed.h"
 #include "fts.h"
+#include "intel_attr.h"   /* a workspace's search-derived shared rows */
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
 #include <openssl/rand.h>
+#include <stdatomic.h>
 #include <ctype.h>
 #include <math.h>
 #include <pthread.h>
@@ -39,6 +41,7 @@
  * case a watchlist misses a match on that one item, versus the alternative of
  * an unbounded allocation on the ingest path. */
 #define FACT_ENT_CAP      2000
+static atomic_long g_ent_cap_hits;   /* items whose mentions passed the cap */
 
 /* Item 21 sweep. LAG_SEC: entity_mentions.created_at is second-resolution, so
  * the upper bound of a pass must sit strictly in the past — otherwise a row
@@ -580,14 +583,27 @@ static void facts_entities(item_facts *f) {
     sqlite3_bind_text(s, 2, f->tenant, -1, SQLITE_TRANSIENT);
   else
     sqlite3_bind_null(s, 2);
-  sqlite3_bind_int(s, 3, FACT_ENT_CAP);
+  /* One row past the cap is read so a cut is KNOWN: it was silent, and a
+   * watchlist term naming an entity past the cap simply never matched. The
+   * cut is logged with the item and counted (alert_eval_entity_cap_hits). */
+  sqlite3_bind_int(s, 3, FACT_ENT_CAP + 1);
+  int nrow = 0;
   while (sqlite3_step(s) == SQLITE_ROW) {
+    if (++nrow > FACT_ENT_CAP) {
+      atomic_fetch_add(&g_ent_cap_hits, 1);
+      fprintf(stderr, "[alert] item %s has more than %d entity mentions: entity "
+                      "terms were matched against the first %d only\n",
+              f->uid, FACT_ENT_CAP, FACT_ENT_CAP);
+      break;
+    }
     const char *id = ctext(s, 0), *ty = ctext(s, 1);
     if (id && !strlist_has(&f->eids, id))   strlist_push(&f->eids, id);
     if (ty && !strlist_has(&f->etypes, ty)) strlist_push(&f->etypes, ty);
   }
   sqlite3_finalize(s);
 }
+
+long alert_eval_entity_cap_hits(void) { return atomic_load(&g_ent_cap_hits); }
 static void facts_from_row(item_facts *f, sqlite3_stmt *s, sqlite3 *h,
                            const char *tenant, int c_uid, int c_src,
                            int c_lat, int c_lon, int c_tags) {
@@ -777,24 +793,49 @@ static rule_set *ruleset_load(db_handle *db) {
 /* Hand out the current snapshot with a reference. Reloading happens under the
  * mutex; evaluation deliberately does not, so a slow FTS probe on one ingest
  * thread never blocks the others. */
+/* The probe and the load are DB I/O (and the load compiles every predicate,
+ * MeCab included), so they run OUTSIDE g_mu: holding it across them stalled
+ * every ingest thread's acquire/release behind one slow read. One thread at a
+ * time probes (g_probing); the others take the current snapshot meanwhile.
+ * The new snapshot is swapped in under the lock. */
+static int g_probing;
+static pthread_cond_t g_probe_cv = PTHREAD_COND_INITIALIZER;
 static rule_set *ruleset_acquire(db_handle *db) {
   struct timespec ts;
   clock_gettime(CLOCK_MONOTONIC, &ts);
   pthread_mutex_lock(&g_mu);
-  if (!g_set || !g_checked_set || ts.tv_sec - g_checked >= CACHE_RECHECK_SEC) {
+  /* No snapshot yet and another thread is loading the first: wait for it
+   * rather than evaluate this row against no rules at all. */
+  while (!g_set && g_probing) pthread_cond_wait(&g_probe_cv, &g_mu);
+  int probe = !g_probing &&
+              (!g_set || !g_checked_set || ts.tv_sec - g_checked >= CACHE_RECHECK_SEC);
+  char have_gen[256];
+  int have_set = g_set != NULL;
+  if (probe) {
+    g_probing = 1;
     g_checked = ts.tv_sec; g_checked_set = 1;
+    snprintf(have_gen, sizeof have_gen, "%s", g_gen);
+  }
+  pthread_mutex_unlock(&g_mu);
+
+  if (probe) {
     char gen[256];
     read_generation(db, gen, sizeof gen);
-    if (!g_set || strcmp(gen, g_gen) != 0) {
-      rule_set *ns = ruleset_load(db);
-      if (ns) {
-        rule_set *old = g_set;
-        g_set = ns;
-        snprintf(g_gen, sizeof g_gen, "%s", gen);
-        if (old && --old->refs == 0) ruleset_free(old);
-      }
+    rule_set *ns = NULL;
+    if (!have_set || strcmp(gen, have_gen) != 0) ns = ruleset_load(db);
+    pthread_mutex_lock(&g_mu);
+    if (ns) {
+      rule_set *old = g_set;
+      g_set = ns;
+      snprintf(g_gen, sizeof g_gen, "%s", gen);
+      if (old && --old->refs == 0) ruleset_free(old);
     }
+    g_probing = 0;
+    pthread_cond_broadcast(&g_probe_cv);
+    pthread_mutex_unlock(&g_mu);
   }
+
+  pthread_mutex_lock(&g_mu);
   rule_set *rs = g_set;
   if (rs) rs->refs++;
   pthread_mutex_unlock(&g_mu);
@@ -911,6 +952,34 @@ void alert_eval_init(db_handle *db) {
  * `entity_only` restricts the pass to rules that carry an entity term. The
  * sweep sets it because every other rule already had its chance at ingest;
  * re-running them here would double-fire any rule with dedup_window_sec=0. */
+/* Which workspaces' searches produced a shared row (core/intel_attr.h). A
+ * shared row is every tenant's only while NO search produced it; once one
+ * did, it is offered to the rules of those workspaces alone, or another
+ * workspace's alert would deliver the subject of that search. Returns 0 with
+ * `out` filled (empty = unattributed), -1 when it could not be read: the
+ * caller then offers the row to no other tenant (fail closed). */
+static int attr_tenants(sqlite3 *h, const char *uid, strlist *out) {
+  out->v = NULL; out->n = 0; out->cap = 0;
+  sqlite3_stmt *s = NULL;
+  if (sqlite3_prepare_v2(h, "SELECT tenant_id FROM intel_item_tenant WHERE uid=?1",
+                         -1, &s, NULL) != SQLITE_OK) return -1;
+  sqlite3_bind_text(s, 1, uid, -1, SQLITE_TRANSIENT);
+  int rc;
+  while ((rc = sqlite3_step(s)) == SQLITE_ROW)
+    if (!strlist_push(out, (const char *)sqlite3_column_text(s, 0))) { rc = SQLITE_NOMEM; break; }
+  sqlite3_finalize(s);
+  if (rc != SQLITE_DONE) { strlist_free(out); return -1; }
+  return 0;
+}
+/* 1 when rule tenant `rt` may meet a shared row attributed as `attr` (rc the
+ * attr_tenants() result). Exact match: tenant ids are not case-folded. */
+static int attr_admits(int rc, const strlist *attr, const char *rt) {
+  if (rc != 0) return 0;
+  if (attr->n == 0) return 1;
+  for (int i = 0; i < attr->n; i++) if (strcmp(attr->v[i], rt) == 0) return 1;
+  return 0;
+}
+
 static void eval_item(db_handle *db, rule_set *rs, const char *tenant_hint,
                       const char *uid, int entity_only) {
   sqlite3_stmt *s = NULL;
@@ -942,9 +1011,12 @@ static void eval_item(db_handle *db, rule_set *rs, const char *tenant_hint,
    * entities join is what keeps one tenant's private entities out of
    * another's match. */
   int shared = strcmp(tid, "legacy") == 0;
+  strlist attr = {0};
+  int attr_rc = shared ? attr_tenants(db->h, uid, &attr) : 0;
   for (int i = 0; i < rs->n; i++) {
     const rule_c *r = &rs->v[i];
     if (!shared && strcmp(r->tenant_id, tid) != 0) continue;
+    if (shared && !attr_admits(attr_rc, &attr, r->tenant_id)) continue;
     if (entity_only && !r->p.has_ent) continue;
     if (strcmp(f.tenant, r->tenant_id) != 0 && r->p.has_ent) {
       if (f.ents_ready) { strlist_free(&f.eids); strlist_free(&f.etypes); }
@@ -957,6 +1029,7 @@ static void eval_item(db_handle *db, rule_set *rs, const char *tenant_hint,
   }
 
   facts_clear(&f);
+  strlist_free(&attr);
   sqlite3_finalize(s);      /* keeps f's borrowed column pointers valid above */
 }
 
@@ -1023,12 +1096,15 @@ static void eval_semantic(db_handle *db, rule_set *rs, const char *uid,
   item_facts f;
   facts_from_row(&f, s, db->h, tid, 0, 1, 2, 3, 4);
   int shared = strcmp(tid, "legacy") == 0;
+  strlist attr = {0};
+  int attr_rc = shared ? attr_tenants(db->h, uid, &attr) : 0;
   int nov_ready = 0, nov_ok = 0;
   double nov = 0;
   for (int i = 0; i < rs->n; i++) {
     const rule_c *r = &rs->v[i];
     if (cs[i] < r->p.sem_thr) continue;
     if (!shared && strcmp(r->tenant_id, tid) != 0) continue;
+    if (shared && !attr_admits(attr_rc, &attr, r->tenant_id)) continue;
     if (strcmp(f.tenant, r->tenant_id) != 0 && r->p.has_ent) {
       if (f.ents_ready) { strlist_free(&f.eids); strlist_free(&f.etypes); }
       f.ents_ready = 0;
@@ -1047,6 +1123,7 @@ static void eval_semantic(db_handle *db, rule_set *rs, const char *uid,
     fire(db, r->id, r->tenant_id, uid);
   }
   facts_clear(&f);
+  strlist_free(&attr);
   sqlite3_finalize(s);
   free(cs);
 }
@@ -1405,7 +1482,11 @@ static char *preview_semantic(db_handle *db, const char *tenant_id,
   if (sqlite3_prepare_v2(db->h,
         "SELECT uid, source_id, title, link, published_at, lat, lon, tags, ts_ok"
         " FROM (SELECT uid, source_id, title, link, published_at, lat, lon, tags,"
-        "       fetched_at >= ?2 AS ts_ok, tenant_id FROM intel_items WHERE uid=?1)",
+        "       fetched_at >= ?2 AS ts_ok, tenant_id FROM intel_items WHERE uid=?1"
+        /* The KNN's partition admits every 'legacy' row; a shared row another
+         * workspace's search produced is theirs (core/intel_attr.h). */
+        "       AND " INTEL_ATTR_VISIBLE("intel_items.tenant_id", "intel_items.uid", "?3")
+        ")",
         -1, &s, NULL) != SQLITE_OK) {
     vecindex_hits_free(h, nh); free(qv); cJSON_Delete(sem);
     return err(status, 500, "server_error");
@@ -1422,11 +1503,15 @@ static char *preview_semantic(db_handle *db, const char *tenant_id,
     double c = vec_cosine(qv, v, qd);
     if (c < p->sem_thr) { free(v); last_cleared = 0; continue; }
     last_cleared = (i == nh - 1);
-    scanned++;
     sqlite3_reset(s);
     sqlite3_bind_text(s, 1, h[i].key, -1, SQLITE_TRANSIENT);
     sqlite3_bind_text(s, 2, bound, -1, SQLITE_TRANSIENT);
-    if (sqlite3_step(s) != SQLITE_ROW || !sqlite3_column_int(s, 8)) { free(v); continue; }
+    sqlite3_bind_text(s, 3, tenant_id, -1, SQLITE_TRANSIENT);
+    /* Counted only once the row is one the caller may read: how many of
+     * another workspace's rows match is itself about that workspace. */
+    if (sqlite3_step(s) != SQLITE_ROW) { free(v); continue; }
+    scanned++;
+    if (!sqlite3_column_int(s, 8)) { free(v); continue; }
     item_facts fa;
     facts_from_row(&fa, s, db->h, tenant_id, 0, 1, 5, 6, 7);
     int hit = facts_match_terms(p, &fa) &&
@@ -1535,12 +1620,17 @@ char *alert_eval_preview(db_handle *db, const char *tenant_id,
     " intel_items.lon, intel_items.tags"
     " FROM intel_items"
     " JOIN intel_items_fts ON intel_items_fts.uid = intel_items.uid"
-    " WHERE intel_items_fts MATCH ?1 AND intel_items.tenant_id IN (?2,'legacy')"
+    " WHERE intel_items_fts MATCH ?1 AND "
+    INTEL_ATTR_VISIBLE("intel_items.tenant_id", "intel_items.uid", "?2")
     "   AND intel_items.fetched_at >= ?3"
     " ORDER BY intel_items.fetched_at DESC LIMIT ?4";
+  /* The shared corpus as the live path offers it (attr_admits above): a
+   * shared row another workspace's search produced is not previewed. */
   static const char *SQL_PLAIN =
     "SELECT uid, source_id, title, link, published_at, lat, lon, tags"
-    " FROM intel_items WHERE tenant_id IN (?1,'legacy') AND fetched_at >= ?2"
+    " FROM intel_items WHERE "
+    INTEL_ATTR_VISIBLE("intel_items.tenant_id", "intel_items.uid", "?1")
+    " AND fetched_at >= ?2"
     " ORDER BY fetched_at DESC LIMIT ?3";
 
   s = NULL;

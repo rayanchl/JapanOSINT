@@ -141,20 +141,26 @@ char *sweepapi_build(db_handle *db, const char *id) {
 static int sweep_limit(void) {
   return jo_env_int_strict("JO_SWEEP_LIMIT", 10000, 1, INT_MAX);
 }
-static char *cold_points_fc(db_handle *db, const char *id) {
+/* A stable order (rowid, i.e. storage order) and an offset, so a capped
+ * layer can be read whole page by page: without ORDER BY the LIMIT window was
+ * whatever the plan visited first and the next request could not continue
+ * it. `meta.next_offset` is the offset of the next page, null at the end. */
+static char *cold_points_fc(db_handle *db, const char *id, long long offset) {
   int LIM = sweep_limit();
+  if (offset < 0) offset = 0;
   cJSON *fc = cJSON_CreateObject();
   cJSON_AddStringToObject(fc, "type", "FeatureCollection");
   cJSON *feats = cJSON_AddArrayToObject(fc, "features");
   sqlite3_stmt *st = NULL;
-  int n = 0, capped = 0;
+  int n = 0, capped = 0, read_ok = 0, step_rc = SQLITE_ERROR;
   if (sqlite3_prepare_v2(db->h,
         "SELECT lat,lon,geometry,properties FROM intel_items "
-        "WHERE source_id=?1 AND lat IS NOT NULL LIMIT ?2",
+        "WHERE source_id=?1 AND lat IS NOT NULL ORDER BY rowid LIMIT ?2 OFFSET ?3",
         -1, &st, NULL) == SQLITE_OK) {
     sqlite3_bind_text(st, 1, id, -1, SQLITE_TRANSIENT);
     sqlite3_bind_int64(st, 2, (sqlite3_int64) LIM + 1);   /* one past: is there more? */
-    while (sqlite3_step(st) == SQLITE_ROW) {
+    sqlite3_bind_int64(st, 3, (sqlite3_int64) offset);
+    while ((step_rc = sqlite3_step(st)) == SQLITE_ROW) {
       if (n >= LIM) { capped = 1; break; }   /* `capped` is true only when a row was left out */
       const char *gj = (const char *)sqlite3_column_text(st, 2);
       const char *pj = (const char *)sqlite3_column_text(st, 3);
@@ -175,10 +181,20 @@ static char *cold_points_fc(db_handle *db, const char *id) {
       cJSON_AddItemToArray(feats, f);
       n++;
     }
+    read_ok = capped || step_rc == SQLITE_DONE;
   }
   sqlite3_finalize(st);
   cJSON *meta = cJSON_AddObjectToObject(fc, "_meta");
   cJSON_AddStringToObject(meta, "source", id);
+  cJSON_AddNumberToObject(meta, "offset", (double)offset);
+  cJSON_AddStringToObject(meta, "order", "rowid");
+  if (capped) cJSON_AddNumberToObject(meta, "next_offset", (double)(offset + n));
+  else        cJSON_AddNullToObject(meta, "next_offset");
+  if (!read_ok) {
+    cJSON_AddBoolToObject(meta, "complete", 0);
+    cJSON_AddStringToObject(meta, "error", "intel_items read failed; the "
+                            "features listed are not the whole page");
+  }
   char now[32]; jo_iso_now(now, sizeof now);
   cJSON_AddStringToObject(meta, "fetchedAt", now);
   cJSON_AddNumberToObject(meta, "recordCount", n);
@@ -229,15 +245,21 @@ static char *cold_points_fc(db_handle *db, const char *id) {
  * nationwide intel_items scan), so serving them here is safe; the unified-*
  * modes keep the bounded cold path, which is what their comment describes. */
 char *sweepapi_data(db_handle *db, const char *id) {
+  return sweepapi_data_at(db, id, 0);
+}
+
+char *sweepapi_data_at(db_handle *db, const char *id, long long offset) {
   if (!sweepapi_is_sweep(id)) return NULL;
 
   long long age = 0;
-  char *cached = collcache_get(db, id, &age);
-  if (cached) return cached;
+  if (offset <= 0) {
+    char *cached = collcache_get(db, id, &age);
+    if (cached) return cached;
+  }
 
   if (!strcmp(id, "cameras"))                    return camera_fc_json(db);
   if (!strcmp(id, "unified-station-footprints")) return station_footprints_fc_json(db);
   if (!strcmp(id, "unified-stations"))           return station_clusterer_linedots_fc_json(db);
 
-  return cold_points_fc(db, id);
+  return cold_points_fc(db, id, offset);
 }

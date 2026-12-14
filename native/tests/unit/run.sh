@@ -58,6 +58,46 @@ SCRATCH="${TMPDIR:-/tmp}/jo-unit-$$"
 mkdir -p "$SCRATCH"
 trap 'rm -rf "$SCRATCH"' EXIT
 
+# THE SUITE IS OFFLINE UNLESS ASKED (JO_UNIT_NETWORK=1).
+#
+# At least 14 tests reach third-party hosts (Nominatim among them) through
+# collectors and pods they exercise; each waited out a 20 s timeout and then
+# passed on its failure path, about 700 s of a run (audit 2026-12-12), and it
+# sent requests nobody meant to send from a test. So each test runs in a
+# network namespace of its own: a loopback interface (up, so the tests' own
+# servers on 127.0.0.1 still answer) and no route anywhere else. A third-party
+# name fails to resolve at once and the code under test takes the same
+# failure path it took after the timeout. Nothing in the code under test
+# changes: no proxy variable, no test switch in the product.
+#
+# Where an unprivileged user namespace is refused (some CI kernels), the tests
+# run as they always did, on the host's network, and this says so; that is
+# a slower run, not a hidden difference. JO_UNIT_NETWORK=1 asks for the
+# host's network explicitly, for checking a test against a live upstream.
+OFFLINE=""
+if [ "${JO_UNIT_NETWORK:-0}" = 1 ]; then
+  echo "--- JO_UNIT_NETWORK=1: tests reach the network ---"
+else
+  printf '#!/bin/sh\nip link set lo up || exit 125\nexec "$@"\n' > "$SCRATCH/offline.sh"
+  chmod +x "$SCRATCH/offline.sh"
+  if command -v unshare >/dev/null 2>&1 && command -v ip >/dev/null 2>&1 &&
+     unshare -rn "$SCRATCH/offline.sh" true >/dev/null 2>&1; then
+    OFFLINE="unshare -rn $SCRATCH/offline.sh"
+    echo "--- offline: each test runs in its own network namespace (loopback only; JO_UNIT_NETWORK=1 to reach the network) ---"
+  else
+    # JO_UNIT_REQUIRE_OFFLINE=1 (set by the Linux CI jobs, which lift the
+    # AppArmor restriction on unprivileged user namespaces first) turns this
+    # fallback into a failure, so a runner image that starts refusing the
+    # namespace cannot quietly put the suite back on the network.
+    if [ "${JO_UNIT_REQUIRE_OFFLINE:-0}" = 1 ]; then
+      echo "--- FAIL: JO_UNIT_REQUIRE_OFFLINE=1 but no unprivileged network namespace is available (unshare -rn refused) ---" >&2
+      exit 1
+    fi
+    echo "--- NOT offline: no unprivileged network namespace here; tests that reach third-party hosts will wait out their timeouts ---" >&2
+  fi
+fi
+RUNNER="${OFFLINE:+$OFFLINE }$RUNNER"
+
 # ORPHAN OBJECTS ARE NOT PART OF THIS TREE.
 #
 # This used to link `find $OBJDIR -name '*.o'` — EVERY object, including ones
@@ -197,7 +237,7 @@ for src in tests/unit/test_*.c; do
   selected+=("$src")
 done
 
-# LINK EVERY TEST FIRST, IN PARALLEL; RUN THEM ONE AT A TIME AFTER.
+# LINK TESTS IN PARALLEL; RUN THEM ONE AT A TIME AFTER.
 #
 # Each test is a final link of common.o (the whole registry) plus its own
 # object. Measured on CI 2026-12-07 at 147,141 registered sources: 17 s of
@@ -219,20 +259,25 @@ link_one() {                            # compile + link one test, record rc and
   echo "$? $((SECONDS - t0)) ${under:-<none>}" > "$SCRATCH/$name.link"
 }
 link_jobs="${JO_UNIT_LINK_JOBS:-$(nproc 2>/dev/null || echo 2)}"
-t_links=$SECONDS
-for src in "${selected[@]}"; do
-  while [ "$(jobs -rp | wc -l)" -ge "$link_jobs" ]; do wait -n; done
-  link_one "$src" &
-done
-wait
-echo "--- linked ${#selected[@]} tests in $((SECONDS - t_links)) s, $link_jobs at a time ---"
 
-for src in "${selected[@]}"; do
+# IN BOUNDED BATCHES, NOT ALL AT ONCE.
+#
+# Every test binary carries the whole registry: 444 MB each at 255k sources
+# (audit 2026-12-12), and linking all 210 before running any held 86 GB of
+# scratch at the peak — enough to fill the disk the suite runs on. So the
+# suite links JO_UNIT_LINK_BATCH tests (default: the link parallelism), runs
+# them in order, deletes them, and goes on. The links in a batch still run in
+# parallel and the order and output of the tests are what they were; at most
+# one batch of binaries exists at a time.
+run_one() {                             # run one linked test, then delete it
+  local src="$1" name link_rc link_s under t_run stride rc
   name=$(basename "$src" .c)
   read -r link_rc link_s under < "$SCRATCH/$name.link"
   echo "--- $name ($OBJDIR, excludes $under) ---"
   if [ "$link_rc" != 0 ]; then
-    echo "BUILD FAILED"; sed -n '1,20p' "$SCRATCH/$name.cc"; fail=1; continue
+    echo "BUILD FAILED"; sed -n '1,20p' "$SCRATCH/$name.cc"; fail=1
+    rm -f "$SCRATCH/$name" "$SCRATCH/$name.link"
+    return
   fi
   t_run=$SECONDS
   # A copy of the seeded template, or nothing — in which case the test's own
@@ -266,7 +311,24 @@ for src in "${selected[@]}"; do
   echo "    (link $link_s s, run $((SECONDS - t_run)) s)"
   [ $rc -eq 0 ] || { echo "FAILED (exit $rc)"; fail=1; }
   rm -f "$SCRATCH/$name" "$SCRATCH/$name.db"* "$SCRATCH/$name.link"   # the -wal/-shm sidecars too
+}
+
+link_batch="${JO_UNIT_LINK_BATCH:-$link_jobs}"
+[ "$link_batch" -ge 1 ] 2>/dev/null || link_batch=1
+t_link_total=0
+for ((bi = 0; bi < ${#selected[@]}; bi += link_batch)); do
+  batch=("${selected[@]:bi:link_batch}")
+  t_links=$SECONDS
+  for src in "${batch[@]}"; do
+    while [ "$(jobs -rp | wc -l)" -ge "$link_jobs" ]; do wait -n; done
+    link_one "$src" &
+  done
+  wait
+  t_link_total=$((t_link_total + SECONDS - t_links))
+  for src in "${batch[@]}"; do run_one "$src"; done
 done
+echo "--- linked ${#selected[@]} tests in $t_link_total s of link time, $link_jobs at a time," \
+     "at most $link_batch binaries on disk at once ---"
 
 # tools/cleanup_stale_uids.py deletes rows from a live database. Its self-test
 # builds a scratch DB from core/schema.sql and pins that only rows whose

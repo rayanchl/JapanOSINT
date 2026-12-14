@@ -28,7 +28,11 @@
 #define JO_DATAAPI_H
 #include "db.h"
 
-char *dataapi_layer(db_handle *db, const char *id);
+/* TENANCY: every intel_items read below is scoped to `tenant`'s own rows plus
+ * the shared corpus (tenant_id 'legacy'), the predicate every other intel read
+ * uses (intelapi.c, nearapi.c, exportapi.c). `tenant` NULL or "" means the
+ * shared corpus ONLY, never every tenant's rows. */
+char *dataapi_layer(db_handle *db, const char *id, const char *tenant);
 
 /* dataapi_layer() with an admission check consulted ONLY when the call would
  * run the layer's collector (a registered source on a cache miss). allow_run
@@ -36,7 +40,7 @@ char *dataapi_layer(db_handle *db, const char *id);
  * was fetched. httpd.c charges a per-user RL_COLLECTOR_RUN budget here, so a
  * signed-in user walking /api/data/<id> across thousands of cold ids cannot
  * turn into thousands of live collector runs. allow_run NULL == dataapi_layer. */
-char *dataapi_layer_admit(db_handle *db, const char *id,
+char *dataapi_layer_admit(db_handle *db, const char *id, const char *tenant,
                           int (*allow_run)(void *), void *arg, int *refused);
 
 /* GET /api/layers/:layerId/geojson — the fused FeatureCollection of a LAYER
@@ -50,6 +54,6 @@ char *dataapi_layer_admit(db_handle *db, const char *id,
  * server knows (caller → 404). A known-but-empty layer serves an honest
  * empty FC, never invented points. */
 char *dataapi_layer_fc(db_handle *db, const char *layer_id,
-                       int limit, int offset);
+                       const char *tenant, int limit, int offset);
 
 #endif

@@ -174,8 +174,8 @@ static void nj_probe(void) {
   g_ns_ok = WIFEXITED(st) && WEXITSTATUS(st) == 0;
   if (!g_ns_ok)
     fprintf(stderr, "[netjail] network namespaces unavailable: ffmpeg runs "
-                    "proxy-only (http(s) and RTSP judged and pinned; an RTSP "
-                    "redirect is not confined)\n");
+                    "proxy-only (http(s) judged through the proxy; rtsp inputs "
+                    "are refused, an RTSP redirect could not be confined)\n");
 }
 #else
 static void nj_probe(void) { g_ns_ok = 0; }
@@ -200,8 +200,18 @@ int netjail_plan(const char *input, const char *scheme, char *why, size_t cap) {
   if (!strcmp(scheme, "http") || !strcmp(scheme, "https") ||
       !strcmp(scheme, "hls"))
     return NJ_PROXY;
-  if (!strcmp(scheme, "rtsp") || !strcmp(scheme, "rtsps"))
+  if (!strcmp(scheme, "rtsp") || !strcmp(scheme, "rtsps")) {
+    /* The relay pins the FIRST connection only. Without a namespace an RTSP
+     * server's redirect (or a raw tcp connection it names) leaves this host
+     * unjudged, so in proxy-only mode an rtsp input is refused, and the
+     * refusal names the mode rather than reading as a dead camera. */
+    if (!nj_ns_available()) {
+      nj_set(why, cap, "rtsp refused: network sandbox is proxy-only (no "
+                       "network namespace), an RTSP redirect would be unconfined");
+      return -1;
+    }
     return NJ_RELAY;
+  }
   if (why && cap)
     snprintf(why, cap, "no sandboxed network path for %s:// inputs", scheme);
   return -1;
@@ -281,10 +291,21 @@ static int nj_resolve_judged(const char *host, int port, struct addrinfo **out,
     return -1;
   }
   for (struct addrinfo *ai = res; ai; ai = ai->ai_next) {
-    char ip[INET6_ADDRSTRLEN];
-    if (getnameinfo(ai->ai_addr, ai->ai_addrlen, ip, sizeof ip, NULL, 0,
-                    NI_NUMERICHOST) != 0 ||
-        hostgate_camera_addr_check(ip) != HG_URL_OK) {
+    /* Judged on inet_ntop of the ADDRESS itself. getnameinfo(NI_NUMERICHOST)
+     * appends a zone to a link-local answer ("fe80::1%2"), which inet_pton
+     * refused, and the check failed OPEN on it (review 2026-12-13). A scoped
+     * answer is refused outright, and so is anything that will not print. */
+    char ip[INET6_ADDRSTRLEN] = "";
+    int scoped = 0;
+    if (ai->ai_family == AF_INET)
+      inet_ntop(AF_INET, &((const struct sockaddr_in *)ai->ai_addr)->sin_addr,
+                ip, sizeof ip);
+    else if (ai->ai_family == AF_INET6) {
+      const struct sockaddr_in6 *s6 = (const struct sockaddr_in6 *)ai->ai_addr;
+      scoped = s6->sin6_scope_id != 0;
+      inet_ntop(AF_INET6, &s6->sin6_addr, ip, sizeof ip);
+    }
+    if (!ip[0] || scoped || hostgate_camera_addr_check(ip) != HG_URL_OK) {
       if (why && cap) snprintf(why, cap, "%s resolves to %s, which the camera "
                                "policy refuses", host, ip);
       freeaddrinfo(res);
@@ -650,6 +671,19 @@ static int nj_is_proxy_var(const char *e) {
   return 0;
 }
 
+/* See netjail.h. Exact names, plus the LC_ and FONTCONFIG_ families. */
+int netjail_env_allowed(const char *e) {
+  static const char *const keep[] = { "PATH=", "HOME=", "TMPDIR=", "TZ=",
+                                      "LANG=", "LANGUAGE=", "SSL_CERT_FILE=",
+                                      "SSL_CERT_DIR=", NULL };
+  if (!e) return 0;
+  for (int i = 0; keep[i]; i++)
+    if (!strncmp(e, keep[i], strlen(keep[i]))) return 1;
+  if (!strncmp(e, "LC_", 3) && strchr(e, '=')) return 1;
+  if (!strncmp(e, "FONTCONFIG_", 11) && strchr(e, '=')) return 1;
+  return 0;
+}
+
 static int nj_build_env(netjail *j) {
   size_t n = 0;
   for (char **e = environ; e && *e; e++) n++;
@@ -657,6 +691,8 @@ static int nj_build_env(netjail *j) {
   if (!j->envp) return -1;
   size_t k = 0;
   for (char **e = environ; e && *e; e++) {
+    /* Allow-list first: no server secret reaches the media tool. */
+    if (!netjail_env_allowed(*e)) continue;
     if (nj_is_proxy_var(*e)) continue;
     if (!(j->envp[k] = strdup(*e))) return -1;
     k++;

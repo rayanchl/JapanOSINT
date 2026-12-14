@@ -20,8 +20,12 @@
 
 /* Bump when es_norm_key() or the reading derivation changes. es_norm_migrate
  * recomputes every entity once per bump and merges the rows that collapse.
- *   1: jpnorm_fold keys + MeCab readings (was ws-collapse, canonical copied). */
-#define ENTITY_NORM_VERSION 1
+ *   1: jpnorm_fold keys + MeCab readings (was ws-collapse, canonical copied).
+ *   2: （株）/(株)/(有)/(同)/(社)/(財) expanded before the fold, so they key
+ *      as 株式会社… as ㈱ always did; entities_fts keywords also carry the
+ *      un-collapsed romaji (2026-12-13). The boot pass re-keys every entity
+ *      and rewrites its entities_fts row (JO_ENTITY_REKEY=0 defers it). */
+#define ENTITY_NORM_VERSION 2
 
 /* jpnorm_fold(value) into out (caller-sized; JPNORM_OUT_CAP bytes is safe). */
 
@@ -110,6 +114,37 @@ char *es_upsert_entity(db_handle *db, const char *type, const char *value);
 char *es_upsert_entity_scoped(db_handle *db, const char *type,
                               const char *value, const char *scope);
 
+/* ── identity (2026-12-13, owner's decision: companies keyed on 法人番号;
+ * a person never merged on a name alone) ─────────────────────────────────
+ *
+ * es_upsert_entity_ident is es_upsert_entity_scoped with an exact
+ * IDENTIFIER beside the value (NULL = none):
+ *   - a company (company / organization / corporation) whose identifier —
+ *     or whose value itself — is a valid 法人番号 (entity_corp_number) is
+ *     keyed "jcn:<13 digits>": one legal person whatever it is called, and
+ *     two names with different numbers are never one node. The value stays
+ *     the canonical; properties.corporate_number holds the number.
+ *   - a person WITH an identifier (an email, a phone, an account id) is keyed
+ *     on name AND identifier, so two people sharing a name do not share a
+ *     node; properties.identity = "name+identifier".
+ *   - a person WITHOUT one is keyed on the name as before, and the node says
+ *     what it is: properties.identity = "name_only" — a NAME, shared by every
+ *     namesake mentioned without an identifier. Graph readers must present
+ *     it as such (namesake disambiguation is theirs and the merge review's,
+ *     core/entity_review.h), never as one resolved person. A node written
+ *     before this gets the statement the next time it is named.
+ *   - every other type: the folded value, as before.
+ * es_norm_migrate leaves identity keys as they are. */
+char *es_upsert_entity_ident(db_handle *db, const char *type, const char *value,
+                             const char *ident, const char *scope);
+
+/* The key es_upsert_entity_ident would use: *key_out (malloc'd) and
+ * *props_out (malloc'd JSON, or NULL: nothing to state). Returns 2 for a
+ * 法人番号 key, 1 for a person (either kind), 0 for a plain folded key, -1 out
+ * of memory. */
+int es_identity_key(const char *type, const char *value, const char *ident,
+                    char **key_out, char **props_out);
+
 /* addMention: INSERT ON CONFLICT(entity_id,item_uid,field); bumps
  * mention_count only on a genuinely new (entity,item,field) edge.
  * Shared-graph writer: es_add_mention_scoped(..., NULL). */
@@ -135,9 +170,22 @@ void  es_add_mention_scoped(db_handle *db, const char *entity_id,
                             double confidence, const char *extractor,
                             const char *scope);
 
-/* addRelationship: skip self-edge; INSERT ON CONFLICT(src,dst,rel_type)
- * accumulating weight; evidence_uid COALESCEd. Returns 1 when the edge was
- * written, 0 for a self-edge (skipped), -1 when it was REFUSED or failed.
+/* addRelationship: skip self-edge; one row per (src,dst,rel_type). Returns 1
+ * when the edge was written, 0 for a self-edge (skipped), -1 when it was
+ * REFUSED or failed.
+ *
+ * WEIGHT IS DERIVED, NOT SUMMED (2026-12-12). Each call records its evidence
+ * in entity_edge_evidence — (edge, evidence_uid) with its `origin` and its
+ * own weight clamped to 0..1 — and the edge's weight is the noisy-OR over
+ * DISTINCT ORIGINS: 1 − Π(1 − max weight from that origin). Bounded 0..1;
+ * the same evidence written again changes nothing; every evidence id is
+ * kept. `origin` names what independently produced the evidence (the pivot
+ * that reported a finding, the item a co-mention was read in); NULL or ""
+ * means the evidence is its own origin. The same origin under a new
+ * evidence_uid (the same search re-run) is stored and does NOT raise the
+ * weight. A NaN weight is stored as unknown (NULL) and counts for nothing.
+ * The edge row's evidence_uid stays the first one seen. Edges stored before
+ * this, and tools/migrate_edge_evidence.py: see entitystore.c.
  *
  * An edge with no evidence_uid (NULL or "") is refused (2026-12-07): it is
  * counted (es_edges_refused) and logged, and nothing is written. Rows stored
@@ -145,6 +193,13 @@ void  es_add_mention_scoped(db_handle *db, const char *entity_id,
 int   es_add_relationship(db_handle *db, const char *src_id,
                           const char *dst_id, const char *rel_type,
                           double weight, const char *evidence_uid);
+int   es_add_relationship_from(db_handle *db, const char *src_id,
+                               const char *dst_id, const char *rel_type,
+                               double weight, const char *evidence_uid,
+                               const char *origin);
+
+/* 1 − Π(1 − w[i]), each w clamped to 0..1, NaN skipped. The one formula. */
+double es_noisy_or(const double *w, int n);
 
 /* How many edges es_add_relationship() has refused for want of a source
  * since the process started. */
@@ -154,9 +209,17 @@ long  es_edges_refused(void);
 int   es_merge_pair_exists(db_handle *db, const char *a, const char *b);
 void  es_record_merge(db_handle *db, const char *a, const char *b,
                       int same, double confidence, const char *reason);
-/* Fold loser into survivor (lexically-smaller id wins); repoint mentions +
- * relationships, append loser canonical to survivor aliases, delete loser,
- * recount, fix FTS. Returns 1 on success.
+/* Fold loser into survivor; repoint mentions + relationships, append loser
+ * canonical to survivor aliases, delete loser, recount, fix FTS. Returns 1 on
+ * success.
+ *
+ * The survivor is chosen deterministically (2026-12-13): the node with an
+ * identity key (法人番号 / name+identifier) first, then more mentions, then
+ * the earlier first_seen_at, then the smaller id. The loser's properties are
+ * json_patch'ed into the survivor's, and a loser's identity key moves to a
+ * survivor that has none (its properties then win a conflict), so a merge
+ * never drops a 法人番号. A caller that needs to know which id remains reads
+ * the entities table afterwards.
  *
  * Returns 0 (refuses) when exactly one side is ES_BREACH_TENANT-scoped: the
  * union appends the loser's canonical to the survivor's aliases and rewrites

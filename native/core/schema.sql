@@ -189,6 +189,43 @@ CREATE TABLE IF NOT EXISTS entity_relationships (
       last_seen_at  TEXT NOT NULL DEFAULT (datetime('now')),
       PRIMARY KEY (src_entity_id, dst_entity_id, rel_type)
     );
+-- One row per distinct piece of evidence behind an entity_relationships edge;
+-- the edge's weight is their noisy-OR (core/entitystore.c, EDGE_EV_DDL: the
+-- same CREATE, which that module also runs on first use).
+CREATE TABLE IF NOT EXISTS entity_edge_evidence (
+      src_entity_id TEXT NOT NULL REFERENCES entities(entity_id) ON DELETE CASCADE,
+      dst_entity_id TEXT NOT NULL REFERENCES entities(entity_id) ON DELETE CASCADE,
+      rel_type      TEXT NOT NULL,
+      evidence_uid  TEXT NOT NULL,
+      origin        TEXT NOT NULL,
+      weight        REAL,
+      first_seen_at TEXT NOT NULL DEFAULT (datetime('now')),
+      last_seen_at  TEXT NOT NULL DEFAULT (datetime('now')),
+      PRIMARY KEY (src_entity_id, dst_entity_id, rel_type, evidence_uid));
+CREATE INDEX IF NOT EXISTS idx_eee_dst
+      ON entity_edge_evidence(dst_entity_id);
+-- The merges a person has to decide (core/entity_review.c, REVIEW_DDL: the
+-- same CREATE, which that module also runs on first use).
+CREATE TABLE IF NOT EXISTS entity_merge_review (
+      entity_a      TEXT NOT NULL,
+      entity_b      TEXT NOT NULL,
+      type          TEXT,
+      canonical_a   TEXT,
+      canonical_b   TEXT,
+      tenant_a      TEXT,
+      tenant_b      TEXT,
+      confidence    REAL,
+      reason        TEXT,
+      model         TEXT NOT NULL DEFAULT '',
+      corroboration TEXT,
+      status        TEXT NOT NULL DEFAULT 'pending'
+                    CHECK(status IN ('pending','approved','rejected')),
+      created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+      decided_at    TEXT,
+      decided_by    TEXT,
+      PRIMARY KEY (entity_a, entity_b));
+CREATE INDEX IF NOT EXISTS idx_emr_status
+      ON entity_merge_review(status, created_at DESC);
 -- NOTE: the live table has one more column than this CREATE -- `stored`,
 -- added by db.c's ensure_column() block (house rule 4b). records_fetched
 -- counts emit() CALLS; stored counts the distinct rows they left behind.
@@ -376,7 +413,9 @@ CREATE TABLE IF NOT EXISTS intel_items (
     fetched_at   TEXT NOT NULL,
     tags         TEXT,
     properties   TEXT NOT NULL DEFAULT '{}'
-  , keywords TEXT, keywords_at TEXT, keywords_failed INTEGER DEFAULT 0, lat REAL, lon REAL, geom_source TEXT, geom_at TEXT, record_type TEXT, sub_source_id TEXT, geometry TEXT, geom_failed INTEGER DEFAULT 0, tenant_id TEXT NOT NULL DEFAULT 'legacy');
+  , keywords TEXT, keywords_at TEXT, keywords_failed INTEGER DEFAULT 0, lat REAL, lon REAL, geom_source TEXT, geom_at TEXT, record_type TEXT, sub_source_id TEXT, geometry TEXT, geom_failed INTEGER DEFAULT 0, tenant_id TEXT NOT NULL DEFAULT 'legacy', translated_by TEXT);
+-- translated_by: the engine that produced the row's translation (core/
+-- translate.c, whose ensure_column adds it to a deployed table).
 -- Search index over intel_items. The column set is ALSO encoded in
 -- core/fts_schema.h (FTS_SCHEMA_COLUMNS / FTS_SCHEMA_VERSION); the two must
 -- agree. This CREATE only ever runs on a fresh database — CREATE ... IF NOT
@@ -390,6 +429,19 @@ CREATE TABLE IF NOT EXISTS intel_items_fts_uid_map (
          uid   TEXT    NOT NULL PRIMARY KEY,
          rowid INTEGER NOT NULL
        ) WITHOUT ROWID;
+-- Which workspace's search stored or re-stored a SHARED ('legacy') row
+-- (core/intel_attr.{c,h}; the same CREATE as intel_attr_ensure()). Every
+-- tenant-scoped intel read names it through INTEL_ATTR_VISIBLE(), so it must
+-- exist before the first read, not only after the first search binds it.
+-- The tenant index serves the per-workspace additions to /api/layers counts.
+CREATE TABLE IF NOT EXISTS intel_item_tenant (
+    uid       TEXT NOT NULL,
+    tenant_id TEXT NOT NULL,
+    first_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    PRIMARY KEY (uid, tenant_id)
+  ) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS idx_intel_item_tenant_t
+      ON intel_item_tenant(tenant_id, uid);
 -- Breach corpus materialized as searchable intel. Dedicated lean table + its own
 -- FTS so billions of breach rows never dilute intel_items / operational search.
 -- Populated by core/breach_store.c (eager --materialize ingest). Passwords are

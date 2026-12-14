@@ -312,10 +312,15 @@ static char *route_routes(db_handle *db, const char *query) {
 
 static char *route_hydrate(const char *orgId_raw) {
   (void)orgId_raw;
-  /* hydrateOperator() pulls a remote GTFS-JP zip; there is no network
-   * collector in the C build, so there is nothing to hydrate. Report 501
-   * rather than a fake success envelope. */
-  return err_not_implemented("GTFS hydrate is not supported by the native server");
+  /* hydrateOperator() pulled ONE operator's GTFS-JP zip on demand. Here the
+   * feeds are loaded by the scheduled `gtfs-jp` collector, which walks every
+   * operator in one run (daily) and has no per-operator entry point; running
+   * it for one click would refetch the whole nation. Kept 501, and the
+   * message says where the data does come from. */
+  return err_not_implemented("per-operator GTFS hydrate is not supported: GTFS-JP feeds "
+                             "are loaded for every operator by the scheduled gtfs-jp "
+                             "source (daily; an operator can run it via "
+                             "POST /api/intel/sources/gtfs-jp/run)");
 }
 
 /* ===================================================================== */
@@ -324,9 +329,8 @@ static char *route_hydrate(const char *orgId_raw) {
 
 static const char *DOW_COLS[7] = {"sun","mon","tue","wed","thu","fri","sat"};
 
-static void iso_local_to_z(char *out, size_t n) {
-  /* req.query.t default is `new Date()`; .toISOString() is UTC Z. */
-  time_t t = time(NULL);
+static void iso_utc_z(time_t t, char *out, size_t n) {
+  /* The instant as .toISOString() would print it: UTC Z. */
   struct tm g; gmtime_r(&t, &g);
   /* The %0Nd widths are minimums, not caps: to -Wformat-truncation
    * `tm_year + 1900` is a plain int worth up to 11 characters, so this
@@ -339,24 +343,29 @@ static void iso_local_to_z(char *out, size_t n) {
            (unsigned)g.tm_min % 100u, (unsigned)g.tm_sec % 100u);
 }
 
+static int parse_iso_utc(const char *s, time_t *out);
+
 static char *route_stop_departures(db_handle *db, const char *stopId,
                                     const char *query) {
   if (!stopId || !*stopId) return err_json("missing stopId");
   char tbuf[64];
   int has_t = jo_qs_get(query, "t", tbuf, sizeof tbuf, JO_QS_DECODE | JO_QS_BARE_KEY);
-  /* We accept only the default-now path precisely (JS new Date()); an
-   * explicit ?t= is parsed for validity but service-day math uses local
-   * now exactly as JS would for "now". A malformed explicit t → 400. */
-  if (has_t && tbuf[0]) {
-    /* crude ISO sanity: must contain a digit and 'T' or '-' ; JS isNaN guard */
-    int oky = 0; for (const char *p = tbuf; *p; p++) if (isdigit((unsigned char)*p)) { oky = 1; break; }
-    if (!oky) return err_json("bad t (ISO date)");
-  }
+  /* An explicit ?t= is the instant the board is FOR: it used to be checked
+   * for a digit, then ignored, while the reply echoed it as `now` — a board
+   * for the current instant labelled as the one asked for. Parsed and used;
+   * unparseable → 400. */
+  time_t at_utc = time(NULL);
+  if (has_t && tbuf[0] && parse_iso_utc(tbuf, &at_utc) != 0)
+    return err_json("bad t (ISO date)");
   int limit = qint(query, "limit", 5, 1, 20);
 
   /* lazyHydrateForStop is a no-op here (DEVIATIONS #3). */
 
-  struct tm lt; jst_now(&lt);
+  /* Service day and seconds-since-midnight are JST: GTFS defines both in the
+   * agency's timezone, and every Japanese feed is Asia/Tokyo. Kept on purpose
+   * (UTC everywhere else); the reply says so in `service_day_tz`. */
+  struct tm lt;
+  { time_t j = at_utc + JST_OFFSET_SEC; gmtime_r(&j, &lt); }
   int dow = lt.tm_wday;                       /* 0=Sun, == Date.getDay() */
   char ymd[9];                                /* YYYYMMDD + NUL, exactly */
   snprintf(ymd, sizeof ymd, "%04u%02u%02u",
@@ -467,6 +476,7 @@ static char *route_stop_departures(db_handle *db, const char *stopId,
   /* sort by seconds_until asc, slice(0,limit) */
   int n = cJSON_GetArraySize(deps);
   cJSON **a = malloc((n > 0 ? n : 1) * sizeof *a);
+  if (!a) { cJSON_Delete(deps); return err_json("internal"); }
   for (int i = 0; i < n; i++) a[i] = cJSON_GetArrayItem(deps, i);
   for (int i = 1; i < n; i++) {
     cJSON *key = a[i];
@@ -484,17 +494,17 @@ static char *route_stop_departures(db_handle *db, const char *stopId,
   free(a);
   cJSON_Delete(deps);
 
-  /* Sized to tbuf, not to a formatted stamp: when ?t= is supplied this echoes
-   * the CLIENT's string back as `now`, and tbuf takes 63 bytes. At 40 a longer
-   * ?t= came back silently cut, so the reply reported an instant the caller
-   * never asked for. */
-  char nowz[sizeof tbuf];
-  if (has_t && tbuf[0]) { snprintf(nowz, sizeof nowz, "%s", tbuf); }
-  else iso_local_to_z(nowz, sizeof nowz);
+  /* `now` is the instant the board was computed for, in UTC Z — the parsed
+   * ?t= when one was given (normalised from any offset), else the clock. */
+  char nowz[40];
+  iso_utc_z(at_utc, nowz, sizeof nowz);
 
   cJSON *body = cJSON_CreateObject();
   cJSON_AddStringToObject(body, "stop_id", stopId);
   cJSON_AddStringToObject(body, "now", nowz);
+  cJSON_AddStringToObject(body, "service_day_tz", "Asia/Tokyo");
+  cJSON_AddBoolToObject(body, "departures_truncated", n > limit);
+  cJSON_AddNumberToObject(body, "departures_total", (double)n);
   cJSON_AddItemToObject(body, "departures", sorted);
   return dup_json(body);
 }
@@ -654,17 +664,19 @@ static char *route_active_trips(db_handle *db, const char *query) {
     " SELECT a.org_id,a.feed_id,a.trip_id,a.route_id,a.shape_id,a.headsign,"
     "  tb.min_dep,tb.max_arr FROM active_trips a "
     " JOIN trip_bounds tb USING (org_id,feed_id,trip_id) "
-    " WHERE tb.min_dep<=?2 AND tb.max_arr>=?2 LIMIT ?3", dowc);
+    " WHERE tb.min_dep<=?2 AND tb.max_arr>=?2", dowc);
 
   cJSON *trips = cJSON_CreateArray();
   sqlite3_stmt *st = NULL, *sStops = NULL, *sShape = NULL, *sRoute = NULL;
+  int step_rc = SQLITE_DONE, truncated = 0, prepared = 0;
+  long examined = 0;
   if (sqln < 0 || (size_t)sqln >= sizeof sql) {
     fprintf(stderr, "[transit] active-trips SQL truncated (%d >= %zu) — refusing\n",
             sqln, sizeof sql);
   } else if (sqlite3_prepare_v2(db->h, sql, -1, &st, NULL) == SQLITE_OK) {
+    prepared = 1;
     sqlite3_bind_text(st, 1, today, -1, SQLITE_TRANSIENT);
     sqlite3_bind_int64(st, 2, nowSec);
-    sqlite3_bind_int(st, 3, limit * 4);
     sqlite3_prepare_v2(db->h,
       "SELECT stop_sequence,arrival_sec,departure_sec,shape_dist_traveled "
       "FROM gtfs_stop_times WHERE org_id=?1 AND feed_id=?2 AND trip_id=?3 "
@@ -677,8 +689,13 @@ static char *route_active_trips(db_handle *db, const char *query) {
       "SELECT short_name,long_name,color FROM gtfs_routes "
       "WHERE org_id=?1 AND feed_id=?2 AND route_id=?3", -1, &sRoute, NULL);
 
-    while (sqlite3_step(st) == SQLITE_ROW) {
-      if (cJSON_GetArraySize(trips) >= limit) break;
+    /* Every running trip is a candidate (the old LIMIT limit*4 cut the set
+     * BEFORE the bbox filter, so a busy feed elsewhere starved the box asked
+     * for, silently). The answer stops at `limit` placed vehicles and says
+     * so when a candidate was left. */
+    while ((step_rc = sqlite3_step(st)) == SQLITE_ROW) {
+      if (cJSON_GetArraySize(trips) >= limit) { truncated = 1; break; }
+      examined++;
       const char *org = col_text(st, 0);
       const char *feed = col_text(st, 1);
       const char *trip = col_text(st, 2);
@@ -810,16 +827,25 @@ static char *route_active_trips(db_handle *db, const char *query) {
   sqlite3_finalize(sShape);
   sqlite3_finalize(sRoute);
 
-  /* Sized to tbuf, not to a formatted stamp: when ?t= is supplied this echoes
-   * the CLIENT's string back as `now`, and tbuf takes 63 bytes. At 40 a longer
-   * ?t= came back silently cut, so the reply reported an instant the caller
-   * never asked for. */
-  char nowz[sizeof tbuf];
-  if (has_t && tbuf[0]) snprintf(nowz, sizeof nowz, "%s", tbuf);
-  else iso_local_to_z(nowz, sizeof nowz);
+  /* The instant the positions are for, UTC Z (the parsed ?t=, normalised). */
+  char nowz[40];
+  iso_utc_z(have_at ? at_utc : time(NULL), nowz, sizeof nowz);
   cJSON *body = cJSON_CreateObject();
   cJSON_AddStringToObject(body, "now", nowz);
+  cJSON_AddStringToObject(body, "service_day_tz", "Asia/Tokyo");
   cJSON_AddNumberToObject(body, "count", cJSON_GetArraySize(trips));
+  /* `truncated`: running trips were left unexamined once `limit` vehicles
+   * were placed; their number is not known without placing them, so `total`
+   * is null then. `incomplete`: the read itself stopped early (prepare or a
+   * step failed), so the list is not the whole answer either. */
+  cJSON_AddBoolToObject(body, "truncated", truncated);
+  if (truncated || !prepared || step_rc != SQLITE_DONE)
+    cJSON_AddNullToObject(body, "total");
+  else
+    cJSON_AddNumberToObject(body, "total", cJSON_GetArraySize(trips));
+  cJSON_AddNumberToObject(body, "candidates_examined", (double)examined);
+  cJSON_AddBoolToObject(body, "incomplete",
+                        !prepared || (!truncated && step_rc != SQLITE_DONE));
   cJSON_AddItemToObject(body, "trips", trips);
   return dup_json(body);
 }
@@ -842,40 +868,73 @@ static char *route_active_trips(db_handle *db, const char *query) {
  * a six-hour-old delay as live. A board with no fresh update shows the
  * timetable, which is what it showed before any realtime row existed. `routeIdSet` collects "org_id<US>route_id" pairs, because a route
  * id like "3" exists at many operators and an alert must stay with its own. */
-static void query_stop_times(db_handle *db, const char *stopId, int nowSec,
-                             int departures, cJSON *arr,
-                             const char *member_mode /* NULL = single */,
-                             cJSON *routeIdSet /* string-array accumulator */) {
-  const char *sql = departures ?
-    "SELECT st.trip_id, st.stop_sequence, st.departure_sec, "
+/* The next QST_LIMIT departures (or arrivals) at a stop, for TODAY's service.
+ *
+ * Three things the old read got wrong, all silently: it took every trip that
+ * calls at the stop whatever its service calendar (a Sunday board on Monday,
+ * holiday services every day); it matched stop_id across every feed, and
+ * stop ids are per feed ("1", "A01" recur); and its LIMIT 10 was a cut nobody
+ * was told about. Now: the active_services set (calendar pattern minus the
+ * day's removals, plus its additions — as route_active_trips), the stop's own
+ * feed when the record names one (`feed_id`, NULL = not known: every feed),
+ * and one row past the limit read to say whether the list was cut.
+ * Returns 1 when rows were left beyond QST_LIMIT, 0 when not, -1 when the
+ * read failed (prepare or a step) — the caller states each in-band. Service
+ * day is JST (GTFS: the agency's timezone; every Japanese feed is Tokyo). */
+#define QST_LIMIT 10
+static int query_stop_times(db_handle *db, const char *stopId, int nowSec,
+                            int departures, cJSON *arr,
+                            const char *member_mode /* NULL = single */,
+                            cJSON *routeIdSet /* string-array accumulator */,
+                            const char *feed_id /* NULL = any feed */) {
+  struct tm lt; jst_now(&lt);
+  char today[9];
+  snprintf(today, sizeof today, "%04u%02u%02u",
+           (unsigned)(lt.tm_year+1900) % 10000u, (unsigned)(lt.tm_mon+1) % 100u,
+           (unsigned)lt.tm_mday % 100u);
+  const char *tcol = departures ? "departure_sec" : "arrival_sec";
+  const char *dcoal = departures ? "rt.departure_delay_s, rt.arrival_delay_s"
+                                 : "rt.arrival_delay_s, rt.departure_delay_s";
+  char sql[2560];
+  int sqln = snprintf(sql, sizeof sql,
+    "WITH active_services AS ("
+    " SELECT c.org_id,c.feed_id,c.service_id FROM gtfs_calendar c "
+    " WHERE c.%s=1 AND (c.start_date IS NULL OR c.start_date<=?3) "
+    "   AND (c.end_date IS NULL OR c.end_date>=?3) "
+    "   AND NOT EXISTS (SELECT 1 FROM gtfs_calendar_dates cx "
+    "                    WHERE cx.org_id=c.org_id AND cx.feed_id=c.feed_id "
+    "                      AND cx.service_id=c.service_id AND cx.date=?3 "
+    "                      AND cx.exception_type=2) "
+    " UNION "
+    " SELECT ca.org_id,ca.feed_id,ca.service_id FROM gtfs_calendar_dates ca "
+    " WHERE ca.date=?3 AND ca.exception_type=1) "
+    "SELECT st.trip_id, st.stop_sequence, st.%s, "
     " tr.headsign, tr.route_id, r.short_name AS route_short, "
     " r.long_name AS route_long, r.color AS route_color, "
-    " COALESCE(rt.departure_delay_s, rt.arrival_delay_s) AS delay_s, st.org_id "
+    " COALESCE(%s) AS delay_s, st.org_id "
     "FROM gtfs_stop_times st "
     "JOIN gtfs_trips tr ON tr.org_id=st.org_id AND tr.feed_id=st.feed_id AND tr.trip_id=st.trip_id "
+    "JOIN active_services sv ON sv.org_id=tr.org_id AND sv.feed_id=tr.feed_id AND sv.service_id=tr.service_id "
     "LEFT JOIN gtfs_routes r ON r.org_id=tr.org_id AND r.feed_id=tr.feed_id AND r.route_id=tr.route_id "
     "LEFT JOIN gtfs_rt_trip_updates rt ON rt.org_id=st.org_id AND rt.trip_id=st.trip_id AND rt.stop_sequence=st.stop_sequence "
-    " AND rt.received_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-30 minutes') "
-    "WHERE st.stop_id=?1 AND st.departure_sec>=?2 "
-    "ORDER BY st.departure_sec ASC LIMIT 10"
-   :
-    "SELECT st.trip_id, st.stop_sequence, st.arrival_sec, "
-    " tr.headsign, tr.route_id, r.short_name AS route_short, "
-    " r.long_name AS route_long, r.color AS route_color, "
-    " COALESCE(rt.arrival_delay_s, rt.departure_delay_s) AS delay_s, st.org_id "
-    "FROM gtfs_stop_times st "
-    "JOIN gtfs_trips tr ON tr.org_id=st.org_id AND tr.feed_id=st.feed_id AND tr.trip_id=st.trip_id "
-    "LEFT JOIN gtfs_routes r ON r.org_id=tr.org_id AND r.feed_id=tr.feed_id AND r.route_id=tr.route_id "
-    "LEFT JOIN gtfs_rt_trip_updates rt ON rt.org_id=st.org_id AND rt.trip_id=st.trip_id AND rt.stop_sequence=st.stop_sequence "
-    " AND rt.received_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-30 minutes') "
-    "WHERE st.stop_id=?1 AND st.arrival_sec>=?2 "
-    "ORDER BY st.arrival_sec ASC LIMIT 10";
+    " AND rt.received_at >= strftime('%%Y-%%m-%%dT%%H:%%M:%%SZ','now','-30 minutes') "
+    "WHERE st.stop_id=?1 AND st.%s>=?2 AND (?4 IS NULL OR st.feed_id=?4) "
+    "ORDER BY st.%s ASC LIMIT ?5",
+    DOW_COLS[lt.tm_wday], tcol, dcoal, tcol, tcol);
+  if (sqln < 0 || (size_t)sqln >= sizeof sql) return -1;
 
   sqlite3_stmt *s = NULL;
-  if (sqlite3_prepare_v2(db->h, sql, -1, &s, NULL) != SQLITE_OK) return;
+  if (sqlite3_prepare_v2(db->h, sql, -1, &s, NULL) != SQLITE_OK) return -1;
   sqlite3_bind_text(s, 1, stopId, -1, SQLITE_TRANSIENT);
   sqlite3_bind_int(s, 2, nowSec);
-  while (sqlite3_step(s) == SQLITE_ROW) {
+  sqlite3_bind_text(s, 3, today, -1, SQLITE_TRANSIENT);
+  if (feed_id && *feed_id) sqlite3_bind_text(s, 4, feed_id, -1, SQLITE_TRANSIENT);
+  else                     sqlite3_bind_null(s, 4);
+  sqlite3_bind_int(s, 5, QST_LIMIT + 1);
+  int got = 0, more = 0, rc;
+  while ((rc = sqlite3_step(s)) == SQLITE_ROW) {
+    if (got == QST_LIMIT) { more = 1; break; }
+    got++;
     cJSON *d = cJSON_CreateObject();
     add_col(d, "trip_id", s, 0);
     add_col(d, "stop_sequence", s, 1);
@@ -908,6 +967,19 @@ static void query_stop_times(db_handle *db, const char *stopId, int nowSec,
     cJSON_AddItemToArray(arr, d);
   }
   sqlite3_finalize(s);
+  if (!more && rc != SQLITE_DONE && rc != SQLITE_ROW) return -1;
+  return more;
+}
+
+/* In-band statement of how a stop-times list came out: `<key>_truncated`
+ * (rows left past a per-stop or overall cut) and `<key>_complete` (every read
+ * succeeded). */
+static void add_list_state(cJSON *body, const char *key, int truncated, int failed) {
+  char k[64];
+  snprintf(k, sizeof k, "%s_truncated", key);
+  cJSON_AddBoolToObject(body, k, truncated);
+  snprintf(k, sizeof k, "%s_complete", key);
+  cJSON_AddBoolToObject(body, k, !failed);
 }
 
 /* ODPT timetable rows for station >= afterHHMM, limit. dir mirrors
@@ -1022,10 +1094,13 @@ static void collect_alerts(db_handle *db, cJSON *routeIds, int dedupe,
   sqlite3_finalize(s);
 }
 
-static void sort_by_wall_sec(cJSON *arr) {
+/* 0 sorted, -1 could not sort (out of memory: the caller says the list is
+ * not complete rather than serve it in the wrong order unannounced). */
+static int sort_by_wall_sec(cJSON *arr) {
   int n = cJSON_GetArraySize(arr);
-  if (n < 2) return;
+  if (n < 2) return 0;
   cJSON **a = malloc(n * sizeof *a);
+  if (!a) return -1;
   for (int i = 0; i < n; i++) a[i] = cJSON_DetachItemFromArray(arr, 0);
   for (int i = 1; i < n; i++) {
     cJSON *key = a[i];
@@ -1042,6 +1117,7 @@ static void sort_by_wall_sec(cJSON *arr) {
   }
   for (int i = 0; i < n; i++) cJSON_AddItemToArray(arr, a[i]);
   free(a);
+  return 0;
 }
 
 /* ---- cluster summary (40-hex uid) ----------------------------------- */
@@ -1085,13 +1161,17 @@ static char *cluster_summary(db_handle *db, const char *clusterUid) {
   int mu_n = memberUids ? cJSON_GetArraySize(memberUids) : 0;
   if (mu_n) {
     mem = calloc(mu_n, sizeof *mem);
+    if (!mem) mu_n = 0;            /* stated below: member_count says 0 */
     sqlite3_stmt *q = NULL;
+    /* Suffix compare, as station_summary: a member uid with `%`/`_` in it
+     * was a LIKE pattern and matched some other station. */
     sqlite3_prepare_v2(db->h,
       "SELECT substr(uid, instr(uid,'|')+1) AS station_uid, "
       "COALESCE(sub_source_id,'') AS mode, title AS name, "
       "json_extract(properties,'$.operator') AS operator, lat, lon, properties "
-      "FROM intel_items WHERE record_type='station' AND uid LIKE '%|' || ?1 "
-      "LIMIT 1", -1, &q, NULL);
+      "FROM intel_items WHERE record_type='station' "
+      "AND substr(uid, length(uid) - length(?1)) = '|' || ?1 "
+      "AND length(uid) > length(?1) LIMIT 1", -1, &q, NULL);
     for (int i = 0; i < mu_n; i++) {
       cJSON *mui = cJSON_GetArrayItem(memberUids, i);
       if (!mui || !cJSON_IsString(mui)) continue;
@@ -1119,6 +1199,7 @@ static char *cluster_summary(db_handle *db, const char *clusterUid) {
 
   cJSON *allDep = cJSON_CreateArray();
   cJSON *allArr = cJSON_CreateArray();
+  int dep_trunc = 0, arr_trunc = 0, dep_failed = 0, arr_failed = 0;
   cJSON *odptDep = cJSON_CreateArray();
   cJSON *routeIds = cJSON_CreateArray();
 
@@ -1127,8 +1208,12 @@ static char *cluster_summary(db_handle *db, const char *clusterUid) {
     cJSON *sid = (p && cJSON_IsObject(p)) ? cJSON_GetObjectItem(p, "stop_id") : NULL;
     const char *stopId = (sid && cJSON_IsString(sid)) ? sid->valuestring
                                                       : mem[i].station_uid;
-    query_stop_times(db, stopId, nowSec, 1, allDep, mem[i].mode, routeIds);
-    query_stop_times(db, stopId, nowSec, 0, allArr, mem[i].mode, routeIds);
+    cJSON *fid = (p && cJSON_IsObject(p)) ? cJSON_GetObjectItem(p, "feed_id") : NULL;
+    const char *feed = (fid && cJSON_IsString(fid)) ? fid->valuestring : NULL;
+    int r1 = query_stop_times(db, stopId, nowSec, 1, allDep, mem[i].mode, routeIds, feed);
+    int r2 = query_stop_times(db, stopId, nowSec, 0, allArr, mem[i].mode, routeIds, feed);
+    if (r1 < 0) dep_failed = 1; else if (r1) dep_trunc = 1;
+    if (r2 < 0) arr_failed = 1; else if (r2) arr_trunc = 1;
 
     cJSON *stid = (p && cJSON_IsObject(p)) ? cJSON_GetObjectItem(p, "station_id") : NULL;
     if (stid && cJSON_IsString(stid) &&
@@ -1138,8 +1223,8 @@ static char *cluster_summary(db_handle *db, const char *clusterUid) {
     if (p) cJSON_Delete(p);
   }
 
-  sort_by_wall_sec(allDep);
-  sort_by_wall_sec(allArr);
+  if (sort_by_wall_sec(allDep) != 0) dep_failed = 1;
+  if (sort_by_wall_sec(allArr) != 0) arr_failed = 1;
 
   cJSON *alerts = cJSON_CreateArray();
   collect_alerts(db, routeIds, 1 /*dedupe*/, alerts);
@@ -1192,7 +1277,16 @@ static char *cluster_summary(db_handle *db, const char *clusterUid) {
   cJSON_AddNumberToObject(stn, "member_count", nmem);
   cJSON_AddItemToObject(body, "lines", lines);
 
-  /* slice(0,20) */
+  /* slice(0,20) — stated: `<list>_truncated` when a member's own list or this
+   * merged one was cut, `<list>_total` the merged count before the cut. */
+  if (cJSON_GetArraySize(allDep) > 20) dep_trunc = 1;
+  if (cJSON_GetArraySize(allArr) > 20) arr_trunc = 1;
+  cJSON_AddNumberToObject(body, "departures_total", cJSON_GetArraySize(allDep));
+  cJSON_AddNumberToObject(body, "arrivals_total", cJSON_GetArraySize(allArr));
+  add_list_state(body, "departures", dep_trunc, dep_failed);
+  add_list_state(body, "arrivals", arr_trunc, arr_failed);
+  cJSON_AddBoolToObject(body, "odpt_departures_truncated", cJSON_GetArraySize(odptDep) > 20);
+  cJSON_AddStringToObject(body, "service_day_tz", "Asia/Tokyo");
   cJSON *dep20 = cJSON_CreateArray(), *arr20 = cJSON_CreateArray(),
         *odpt20 = cJSON_CreateArray();
   for (int i = 0; i < cJSON_GetArraySize(allDep) && i < 20; i++)
@@ -1303,8 +1397,10 @@ static char *station_summary(db_handle *db, const char *stationUid) {
   cJSON *departures = cJSON_CreateArray();
   cJSON *arrivals = cJSON_CreateArray();
   cJSON *routeIds = cJSON_CreateArray();
-  query_stop_times(db, stopId, nowSec, 1, departures, NULL, routeIds);
-  query_stop_times(db, stopId, nowSec, 0, arrivals,   NULL, routeIds);
+  cJSON *p_feed = props ? cJSON_GetObjectItem(props, "feed_id") : NULL;
+  const char *feed = (p_feed && cJSON_IsString(p_feed)) ? p_feed->valuestring : NULL;
+  int qd = query_stop_times(db, stopId, nowSec, 1, departures, NULL, routeIds, feed);
+  int qa = query_stop_times(db, stopId, nowSec, 0, arrivals,   NULL, routeIds, feed);
 
   cJSON *alerts = cJSON_CreateArray();
   collect_alerts(db, routeIds, 0 /*no dedupe*/, alerts);
@@ -1329,6 +1425,9 @@ static char *station_summary(db_handle *db, const char *stationUid) {
   cJSON_AddItemToObject(body, "lines", lines);
   cJSON_AddItemToObject(body, "departures", departures);
   cJSON_AddItemToObject(body, "arrivals", arrivals);
+  add_list_state(body, "departures", qd > 0, qd < 0);
+  add_list_state(body, "arrivals", qa > 0, qa < 0);
+  cJSON_AddStringToObject(body, "service_day_tz", "Asia/Tokyo");
   cJSON_AddItemToObject(body, "odpt_departures", odptDep);
   if (odptStationId) cJSON_AddStringToObject(body, "odpt_station_id", odptStationId);
   else cJSON_AddNullToObject(body, "odpt_station_id");
@@ -1438,14 +1537,106 @@ static char *vehicle_info(db_handle *db, const char *tripIdRaw) {
 }
 
 /* ===================================================================== */
-/* GET /station-boundaries — not implemented (Overpass collector absent)  */
+/* GET /station-boundaries?bbox= — stored OSM station footprints          */
 /* ===================================================================== */
 
-static char *route_station_boundaries(const char *query) {
-  (void)query;
-  /* osmTransportStationBoundaries collector (Overpass) is not ported and
-   * there is no cache to read, so report 501 rather than a fake-empty FC. */
-  return err_not_implemented("station boundaries are not supported by the native server");
+/* Station footprints as the osm-transport-station-boundaries collector stored
+ * them (OSM station ways, closed rings, refreshed daily): every Polygon whose
+ * envelope overlaps the box, with its stored properties, uncapped. bbox is
+ * required — the layer is drawn at zoom >= 14 for the viewport, and an
+ * unbounded nationwide answer is not something any caller asks for. When the
+ * collector has stored nothing yet the reply is an empty collection AND says
+ * so (`meta.stored_total` 0), so "no station here" and "never collected" read
+ * differently. */
+#define SB_SOURCE "osm-transport-station-boundaries"
+static int ring_envelope(cJSON *geom, double *x0, double *y0, double *x1, double *y1) {
+  cJSON *rings = geom ? cJSON_GetObjectItem(geom, "coordinates") : NULL;
+  cJSON *outer = (rings && cJSON_IsArray(rings)) ? cJSON_GetArrayItem(rings, 0) : NULL; /* exhaustive-ok: outer ring bounds the polygon */
+  if (!outer || !cJSON_IsArray(outer)) return 0;
+  int any = 0;
+  cJSON *pt;
+  cJSON_ArrayForEach(pt, outer) {
+    cJSON *a = cJSON_GetArrayItem(pt, 0), *b = cJSON_GetArrayItem(pt, 1); /* exhaustive-ok: [lon,lat] */
+    if (!cJSON_IsNumber(a) || !cJSON_IsNumber(b)) continue;
+    double x = a->valuedouble, y = b->valuedouble;
+    if (!any) { *x0 = *x1 = x; *y0 = *y1 = y; any = 1; }
+    if (x < *x0) *x0 = x;
+    if (x > *x1) *x1 = x;
+    if (y < *y0) *y0 = y;
+    if (y > *y1) *y1 = y;
+  }
+  return any;
+}
+
+static char *route_station_boundaries(db_handle *db, const char *query) {
+  bbox_t bb; int bs = parse_bbox(query, &bb);
+  if (bs == -1) return err_json("bbox must be minLng,minLat,maxLng,maxLat");
+  if (bs != 1) return err_json("bbox is required (minLng,minLat,maxLng,maxLat)");
+
+  long stored = -1;
+  sqlite3_stmt *c = NULL;
+  if (sqlite3_prepare_v2(db->h,
+        "SELECT COUNT(*) FROM intel_items WHERE source_id=?1", -1, &c, NULL) == SQLITE_OK) {
+    sqlite3_bind_text(c, 1, SB_SOURCE, -1, SQLITE_STATIC);
+    if (sqlite3_step(c) == SQLITE_ROW) stored = (long)sqlite3_column_int64(c, 0);
+  }
+  sqlite3_finalize(c);
+  if (stored < 0) return err_json("internal");
+
+  cJSON *body = cJSON_CreateObject();
+  cJSON_AddStringToObject(body, "type", "FeatureCollection");
+  cJSON *feats = cJSON_AddArrayToObject(body, "features");
+  sqlite3_stmt *st = NULL;
+  /* The stored point (lat/lon) of a footprint lies on or in it, and stations
+   * are well under 0.05 deg across: a widened box prefilters in SQL, the ring
+   * envelope decides. A row with no stored point is judged by its ring. */
+  if (sqlite3_prepare_v2(db->h,
+        "SELECT geometry, properties FROM intel_items "
+        "WHERE source_id=?1 AND geometry IS NOT NULL "
+        "AND json_extract(geometry,'$.type')='Polygon' "
+        "AND (lat IS NULL OR lon IS NULL OR "
+        "     (lat BETWEEN ?3-0.05 AND ?5+0.05 AND lon BETWEEN ?2-0.05 AND ?4+0.05))",
+        -1, &st, NULL) != SQLITE_OK) {
+    cJSON_Delete(body);
+    return err_json("internal");
+  }
+  sqlite3_bind_text(st, 1, SB_SOURCE, -1, SQLITE_STATIC);
+  sqlite3_bind_double(st, 2, bb.minLng);
+  sqlite3_bind_double(st, 3, bb.minLat);
+  sqlite3_bind_double(st, 4, bb.maxLng);
+  sqlite3_bind_double(st, 5, bb.maxLat);
+  int rc, oom = 0;
+  while ((rc = sqlite3_step(st)) == SQLITE_ROW) {
+    const char *gj = col_text(st, 0), *pj = col_text(st, 1);
+    cJSON *geom = gj ? cJSON_Parse(gj) : NULL;
+    double x0, y0, x1, y1;
+    if (!ring_envelope(geom, &x0, &y0, &x1, &y1) ||
+        x1 < bb.minLng || x0 > bb.maxLng || y1 < bb.minLat || y0 > bb.maxLat) {
+      cJSON_Delete(geom);
+      continue;
+    }
+    cJSON *f = cJSON_CreateObject();
+    cJSON *props = pj ? cJSON_Parse(pj) : NULL;
+    if (!f) { cJSON_Delete(geom); cJSON_Delete(props); oom = 1; break; }
+    cJSON_AddStringToObject(f, "type", "Feature");
+    cJSON_AddItemToObject(f, "geometry", geom);
+    cJSON_AddItemToObject(f, "properties",
+                          (props && cJSON_IsObject(props)) ? props : cJSON_CreateObject());
+    if (props && !cJSON_IsObject(props)) cJSON_Delete(props);
+    cJSON_AddItemToArray(feats, f);
+  }
+  sqlite3_finalize(st);
+  if (oom || (rc != SQLITE_DONE && rc != SQLITE_ROW)) {
+    cJSON_Delete(body);
+    return err_json("internal");    /* a partial read is not served as the box */
+  }
+  cJSON *m = cJSON_AddObjectToObject(body, "meta");
+  cJSON_AddStringToObject(m, "source_id", SB_SOURCE);
+  cJSON_AddNumberToObject(m, "stored_total", (double)stored);
+  cJSON_AddNumberToObject(m, "count", cJSON_GetArraySize(feats));
+  if (stored == 0)
+    cJSON_AddStringToObject(m, "note", "no station footprints collected yet");
+  return dup_json(body);
 }
 
 /* ===================================================================== */
@@ -1472,7 +1663,7 @@ char *transitapi(db_handle *db, const char *path, const char *query) {
 
   /* GET /station-boundaries */
   if (path_eq(path, "/station-boundaries"))
-    return route_station_boundaries(query);
+    return route_station_boundaries(db, query);
 
   /* POST /gtfs/hydrate/:orgId */
   if (strncmp(path, "/gtfs/hydrate/", 14) == 0) {
@@ -1488,9 +1679,9 @@ char *transitapi(db_handle *db, const char *path, const char *query) {
     if (!tail || tail[11] != 0 || tail == rest) return NULL;
     char stopId[512];
     size_t n = (size_t)(tail - rest);
-    if (n >= sizeof stopId) n = sizeof stopId - 1;
     char enc[512];
-    if (n >= sizeof enc) n = sizeof enc - 1;
+    /* A cut id could name a DIFFERENT stop: refuse rather than truncate. */
+    if (n >= sizeof enc) return err_json("stop id longer than the server reads: not found");
     memcpy(enc, rest, n); enc[n] = 0;
     jo_url_decode(enc, n, stopId, sizeof stopId);
     return route_stop_departures(db, stopId, query);
@@ -1503,7 +1694,7 @@ char *transitapi(db_handle *db, const char *path, const char *query) {
     if (!tail || tail[8] != 0 || tail == rest) return NULL;
     char enc[256], uid[256];
     size_t n = (size_t)(tail - rest);
-    if (n >= sizeof enc) n = sizeof enc - 1;
+    if (n >= sizeof enc) return err_json("station uid longer than the server reads: not found");
     memcpy(enc, rest, n); enc[n] = 0;
     jo_url_decode(enc, n, uid, sizeof uid);
     return station_summary(db, uid);
@@ -1516,7 +1707,7 @@ char *transitapi(db_handle *db, const char *path, const char *query) {
     if (!tail || tail[5] != 0 || tail == rest) return NULL;
     char enc[768], tid[768];
     size_t n = (size_t)(tail - rest);
-    if (n >= sizeof enc) n = sizeof enc - 1;
+    if (n >= sizeof enc) return err_json("trip id longer than the server reads: not found");
     memcpy(enc, rest, n); enc[n] = 0;
     jo_url_decode(enc, n, tid, sizeof tid);
     return vehicle_info(db, tid);

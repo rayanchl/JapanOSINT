@@ -98,6 +98,46 @@ int main(void) {
   assert(n1 == 1 && n2 == 1 && nother == 0 && nself == 0);
   printf("  both near rows of the tenant are candidates, the other tenant's and the row itself are not (%d rows): ok\n", n);
 
+  /* 3 (2026-12-13). A degenerate bucket: more candidates than the cap. The
+   * lookup is in uid order (the same rows examined every time), and the
+   * bound that decided the row's cluster is recorded beside it — the
+   * candidate cap, and here the merge cap too — then cleared by a join that
+   * is not bounded. */
+  const uint64_t fp2 = 0x0f0f0f0f0f0f0f0fULL;
+  sqlite3_exec(db.h, "BEGIN", NULL, NULL, NULL);
+  for (int i = 0; i < SIMHASH_MAX_CANDIDATES + 5; i++) {
+    snprintf(uid, sizeof uid, "t-sh-cap|%04d", (i * 37) % (SIMHASH_MAX_CANDIDATES + 5));
+    add(uid, "legacy", (long long)fp2);
+  }
+  add("t-sh-cap|new", "legacy", (long long)fp2);
+  sqlite3_exec(db.h, "COMMIT", NULL, NULL, NULL);
+  assert(sqlite3_prepare_v2(db.h, CAND_SQL, -1, &s, NULL) == SQLITE_OK);
+  bind_cand(s, fp2, "legacy", "t-sh-cap|new");
+  char prev[64] = "";
+  int ordered = 1, got = 0;
+  while (sqlite3_step(s) == SQLITE_ROW) {
+    const char *u = (const char *)sqlite3_column_text(s, 0);
+    if (prev[0] && strcmp(prev, u) >= 0) ordered = 0;
+    snprintf(prev, sizeof prev, "%s", u);
+    got++;
+  }
+  sqlite3_finalize(s);
+  assert(ordered && got == SIMHASH_MAX_CANDIDATES);
+  assert(!strcmp(prev, "t-sh-cap|0255"));            /* the first 256 by uid */
+  sqlite3_exec(db.h, "BEGIN", NULL, NULL, NULL);
+  join_cluster(db.h, "t-sh-cap|new", "legacy", fp2);
+  sqlite3_exec(db.h, "COMMIT", NULL, NULL, NULL);
+  char why[256];
+  int nb = simhash_cluster_truncated(&db, "t-sh-cap|new", why, sizeof why);
+  printf("    bounded: %d — %s\n", nb, why);
+  assert(nb == 2 && strstr(why, "candidates") && strstr(why, "bridged"));
+  /* the same row joined again with an ordinary bucket: the record goes */
+  sqlite3_exec(db.h, "BEGIN", NULL, NULL, NULL);
+  join_cluster(db.h, "t-sh-cap|new", "legacy", fp ^ 0x4ULL);
+  sqlite3_exec(db.h, "COMMIT", NULL, NULL, NULL);
+  assert(simhash_cluster_truncated(&db, "t-sh-cap|new", why, sizeof why) == 0 && !why[0]);
+  printf("  a capped lookup is in uid order and the bound is recorded beside the row, then cleared: ok\n");
+
   db_close(&db);
   printf("\nall passed\n");
   return 0;

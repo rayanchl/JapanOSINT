@@ -114,4 +114,37 @@ void db_set_busy_ms(sqlite3 *h, long ms);
  * (SQLite cannot report it; PRAGMA busy_timeout reads 0 under a handler). */
 long db_busy_ms_get(sqlite3 *h);
 
+/* The file db_open()/db_attach() use when given no path: $JO_DB, else the
+ * compiled-in live database ONLY after db_allow_default_path() (main() calls
+ * it for --serve, --sched and --live-db). Otherwise NULL, with the reason on
+ * stderr, and the open fails: a test or a tool never opens the live database
+ * by leaving JO_DB unset. */
+const char *db_default_path(void);
+void        db_allow_default_path(void);
+
+/* How many lines the JO_DB_SLOW_MS tracer has printed in this process (0 while
+ * it is off). For tests/unit/test_db_trace.c: the tracer shares the
+ * connection's one trace slot with two other diagnostics. */
+long db_slow_trace_lines(void);
+
+/* THE WAL GUARD (core/db.c, where the why is written down). Every connection
+ * db_open()/db_attach() makes wakes a guard thread once the log passes
+ * $JO_DB_WAL_TRUNCATE_MB (default 1024, 0 = off); the thread folds and
+ * truncates it on its own connection, with a backoff while readers hold it,
+ * and interrupts a read-only connection whose oldest statement is older than
+ * $JO_DB_READER_MAX_SEC (default 1800, 0 = never).
+ *
+ * db_wal_guard_once()       one pass on `own` (a connection of the caller's):
+ *                           1 = under `trunc_bytes` or truncated, 0 = still
+ *                           past it (logged with sizes and open statements),
+ *                           -1 = no connection.
+ * db_interrupt_old_readers() the bound alone: interrupts every other connection
+ *                           whose unfinished statements are all read-only and
+ *                           the oldest started `max_sec` or more ago; returns
+ *                           how many.
+ * db_wal_guard_stats()      passes run, truncated, refused, readers interrupted. */
+int  db_wal_guard_once(db_handle *own, long long trunc_bytes);
+int  db_interrupt_old_readers(sqlite3 *self, long max_sec);
+void db_wal_guard_stats(long *runs, long *ok, long *busy, long *interrupts);
+
 #endif

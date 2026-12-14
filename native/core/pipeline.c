@@ -11,6 +11,7 @@
 #include "llmcache.h"
 #include "intel.h"
 #include "entitystore.h"
+#include "thresholds.h"       /* the graph writers' priors */
 #include "../source.h"
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
@@ -23,6 +24,7 @@
 #include <pthread.h>
 #include "lib/joenv.h"
 #include "../lib/joclock.h"
+#include "intel_attr.h"   /* a workspace's search-derived shared rows are its own */
 
 /* first balanced {...} → cJSON (== JS extractJson). */
 static cJSON *extract_json(const char *raw) {
@@ -159,9 +161,11 @@ static int note_llm_stage(osint_request *rp, const char *stage,
 
 /* Wrap a flat few-shot prompt as a one-message chat array for llm_chat. The
  * analysis/phase-2 prompts run through /v1/chat/completions (not raw
- * /completion) so the gpt-oss harmony template + --reasoning-format apply: the
- * model's chain-of-thought lands in its own channel instead of being crammed
- * into the grammar-masked JSON (the degenerate-reasoning bug). cJSON escapes
+ * /completion) so the served model's chat template + --reasoning-format apply
+ * (the main model is a Qwen3 reasoning model: launch.sh defaults to
+ * Qwen3.8-27B, models/.choice-main may select Qwen3.5-9B): its reasoning
+ * lands in its own field instead of being crammed into the grammar-masked
+ * JSON (the degenerate-reasoning failure). cJSON escapes
  * the prompt body. Caller frees; NULL on OOM. */
 static char *prompt_to_messages(const char *prompt) {
   cJSON *arr = cJSON_CreateArray();
@@ -191,9 +195,15 @@ static int strset_has(strset *s, const char *k) {
 }
 static void strset_add(strset *s, const char *k) {
   if (strset_has(s, k)) return;
-  if (s->n == s->cap) { s->cap = s->cap ? s->cap * 2 : 32;
-    s->k = realloc(s->k, sizeof(char *) * s->cap); }
-  s->k[s->n++] = strdup(k);
+  if (s->n == s->cap) {
+    int nc = s->cap ? s->cap * 2 : 32;
+    char **nk = realloc(s->k, sizeof(char *) * (size_t)nc);
+    if (!nk) { fprintf(stderr, "[pipeline] strset: out of memory\n"); return; }
+    s->k = nk; s->cap = nc;
+  }
+  char *d = strdup(k);
+  if (!d) { fprintf(stderr, "[pipeline] strset: out of memory\n"); return; }
+  s->k[s->n++] = d;
 }
 static void strset_free(strset *s) {
   for (int i = 0; i < s->n; i++) free(s->k[i]);
@@ -204,8 +214,16 @@ typedef struct { char *service, *entity, *type; } task_t;
 typedef struct { task_t *t; int n, cap; } tasklist;
 static void task_push(tasklist *tl, const char *svc, const char *ent,
                       const char *ty) {
-  if (tl->n == tl->cap) { tl->cap = tl->cap ? tl->cap * 2 : 16;
-    tl->t = realloc(tl->t, sizeof(task_t) * tl->cap); }
+  if (tl->n == tl->cap) {
+    int nc = tl->cap ? tl->cap * 2 : 16;
+    task_t *nt = realloc(tl->t, sizeof(task_t) * (size_t)nc);
+    if (!nt) {          /* the task is lost: say so rather than crash */
+      fprintf(stderr, "[pipeline] out of memory: task %s(%s) not queued\n",
+              svc ? svc : "", ent ? ent : "");
+      return;
+    }
+    tl->t = nt; tl->cap = nc;
+  }
   tl->t[tl->n].service = strdup(svc);
   tl->t[tl->n].entity  = strdup(ent);
   tl->t[tl->n].type    = strdup(ty ? ty : "unknown");
@@ -312,8 +330,20 @@ typedef struct {
  * dispatcher names. */
 static const char *pipeline_service_status(const osint_result *r) {
   if (r->success) return "completed";
-  if (r->error && !strcmp(r->error, "no_data")) return "empty";
-  if (r->error && !strcmp(r->error, "needs_credential")) return "gated";
+  if (r->run_rc < 0) return "failed";          /* the run itself failed */
+  /* From the judged outcome first (core/result_judge.h), so every spelling
+   * of "answered, nothing matched" (no_data, not_found, says_not_found,
+   * declared_empty) is empty and every spelling of "no key" (needs_credential,
+   * no_api_key, not_configured) is gated — not_found and no_api_key used to
+   * fall through to "failed". */
+  if (r->outcome && !strcmp(r->outcome, "empty")) return "empty";
+  if (!strcmp(r->outcome_why, "not_configured")) return "gated";
+  if (r->error && (!strcmp(r->error, "no_data") || !strcmp(r->error, "not_found")))
+    return "empty";
+  if (r->error && (!strcmp(r->error, "needs_credential") ||
+                   !strcmp(r->error, "no_api_key") ||
+                   !strcmp(r->error, "not_configured")))
+    return "gated";
   return "failed";
 }
 
@@ -352,7 +382,8 @@ static void dispatch_one(disp_pool *p, disp_job *job, db_handle *db,
    * entity a finding is about (record_findings_graph). */
   cJSON_AddStringToObject(sr, "entity_type", t->type ? t->type : "unknown");
   cJSON_AddBoolToObject(sr, "success", r.success);
-  cJSON_AddNumberToObject(sr, "confidence", r.confidence);
+  /* No "confidence" (2026-12-13): it was the constant success ? 70 : 0. The
+   * answer's weight is `outcome` and provenance.is_evidence below. */
   /* data | empty | not_obtained, and why (core/result_judge.h). `success`
    * stays — every client reads it — and now means outcome == data. */
   cJSON_AddStringToObject(sr, "outcome", r.outcome ? r.outcome : "not_obtained");
@@ -396,6 +427,18 @@ static void *dispatch_worker(void *arg) {
   db_handle own = {0};
   if (db_attach(&own, NULL) != 0) return NULL;   /* jobs fall to other workers */
   db_set_busy_ms(own.h, 30000);
+  /* Every shared ('legacy') row this connection stores is attributed to the
+   * run's workspace, so the search routes show it to that workspace and not
+   * to every other one (core/intel_attr.h). Dies with the connection. FAILS
+   * CLOSED: a worker that cannot attribute stores nothing (its jobs fall to
+   * the other workers, or to the run's own bound connection), since an
+   * unattributed search row would be shown to every workspace. */
+  if (intel_attr_bind(&own, p->tenant) < 0) {
+    fprintf(stderr, "[pipeline] dispatch worker: attribution could not be "
+                    "bound; this worker takes no job\n");
+    db_close(&own);
+    return NULL;
+  }
   http_client *http = http_client_new();
   llm_client llm; llm_init(&llm, http);
   intel_sink sink = intel_sink_make(&own, "osint-search", "legacy");
@@ -605,6 +648,23 @@ static void run_tasks(osint_request *rp, db_handle *db, llm_client *llm,
        * touched — a partial failure must not free p.jobs / p.mu out from
        * under a worker that is still draining the queue. */
       for (int i = 0; i < started; i++) pthread_join(th[i], NULL);
+      /* A worker that could not open its DB (or bind attribution) takes no
+       * job and returns; when EVERY worker did, the queue was left untouched
+       * and the run reported nothing at all for its services. Whatever no
+       * worker claimed runs here, inline on the run's own connection — which
+       * osint_pipeline_run() has already bound to the run's workspace
+       * (intel_attr_bind; a run that could not bind stopped there with
+       * attribution_unavailable before any dispatch), so these rows are
+       * attributed exactly as a worker's would be. */
+      if (p.next < p.n) {
+        fprintf(stderr, "[pipeline] %d of %d dispatch job(s) unclaimed by the "
+                        "workers (DB attach or attribution bind failed); "
+                        "running them inline on the run's bound connection\n",
+                p.n - p.next, p.n);
+        for (int i = p.next; i < p.n; i++)
+          dispatch_one(&p, &p.jobs[i], db, llm, sink);
+        p.next = p.n;
+      }
     }
     free(th);
   }
@@ -1242,19 +1302,24 @@ static void reconcile_entities(const char *query, cJSON *ents, const cJSON *rec,
  * its records (route_value_in_text, the grounding rule the follow-up round
  * already applies to the whole view). The weight is that finding's
  * confidence by how it was obtained; the evidence is the run row, which
- * carries every finding's provenance. A discovery no result backs gets no
+ * carries every finding's provenance, and its origin is the pivot — so the
+ * edge's weight (noisy-OR over distinct origins, core/entitystore.h) is the
+ * same however many times the search is re-run, and rises only when a
+ * DIFFERENT pivot reports the value too. A discovery no result backs gets no
  * edge and is counted in *unbacked — the entity and its mention stay, the
  * claim of a relationship does not.
  *
  * `reported_by` claims only what happened: this value was in what that
  * pivot returned about that entity. Not that they are the same person, not
  * that one owns the other. Returns edges written. */
+/* The weights are stated priors (core/thresholds.c "edge_prior_*"), not
+ * measurements; they were literals here. */
 static double edge_confidence(const char *obtained) {
-  if (!obtained || !*obtained)              return 0.40;
-  if (!strcmp(obtained, "live_query"))      return 0.75;
-  if (!strcmp(obtained, "from_cache"))      return 0.70;
-  if (!strcmp(obtained, "model_inferred"))  return 0.50;
-  if (!strcmp(obtained, "unknown"))         return 0.40;
+  if (!obtained || !*obtained)              return threshold_get("edge_prior_unknown");
+  if (!strcmp(obtained, "live_query"))      return threshold_get("edge_prior_live_query");
+  if (!strcmp(obtained, "from_cache"))      return threshold_get("edge_prior_from_cache");
+  if (!strcmp(obtained, "model_inferred"))  return threshold_get("edge_prior_model_inferred");
+  if (!strcmp(obtained, "unknown"))         return threshold_get("edge_prior_unknown");
   return -1;                  /* link_only, refused, not_configured: nothing */
 }
 
@@ -1298,8 +1363,10 @@ static int record_findings_graph(db_handle *db, const cJSON *results,
       char *src = es_upsert_entity(db, cJSON_IsString(et) ? et->valuestring : "unknown",
                                    ent->valuestring);
       char *dst = es_upsert_entity(db, dtype, v->valuestring);
-      if (src && dst && es_add_relationship(db, src, dst, "reported_by", conf,
-                                            run_uid) > 0) {
+      /* origin = the pivot: the same pivot reporting the same value in a
+       * later run is the same witness, not a second one (entitystore.h) */
+      if (src && dst && es_add_relationship_from(db, src, dst, "reported_by", conf,
+                                                 run_uid, nm->valuestring) > 0) {
         written++;
         backed = 1;
       }
@@ -1422,9 +1489,143 @@ static int menu_typed_candidates(const route_query *rq, const char ***out,
   return k;
 }
 
-char *osint_phase1_menu(db_handle *db, const char *query, size_t max_bytes,
+/* One UTF-8 code point at s: its value in *cp, its length returned (1 for a
+ * byte that does not start a valid sequence, passed through as itself). */
+static size_t q_u8(const unsigned char *s, unsigned *cp) {
+  if (s[0] < 0x80) { *cp = s[0]; return 1; }
+  if ((s[0] & 0xE0) == 0xC0 && (s[1] & 0xC0) == 0x80) {
+    *cp = ((s[0] & 0x1Fu) << 6) | (s[1] & 0x3Fu); return 2;
+  }
+  if ((s[0] & 0xF0) == 0xE0 && (s[1] & 0xC0) == 0x80 && (s[2] & 0xC0) == 0x80) {
+    *cp = ((s[0] & 0x0Fu) << 12) | ((s[1] & 0x3Fu) << 6) | (s[2] & 0x3Fu);
+    return 3;
+  }
+  if ((s[0] & 0xF8) == 0xF0 && (s[1] & 0xC0) == 0x80 && (s[2] & 0xC0) == 0x80 &&
+      (s[3] & 0xC0) == 0x80) {
+    *cp = ((s[0] & 0x07u) << 18) | ((s[1] & 0x3Fu) << 12) |
+          ((s[2] & 0x3Fu) << 6) | (s[3] & 0x3Fu);
+    return 4;
+  }
+  *cp = s[0];
+  return 1;
+}
+
+static int q_is_digit_cp(unsigned cp) {
+  return (cp >= '0' && cp <= '9') || (cp >= 0xFF10 && cp <= 0xFF19);
+}
+
+char *pipeline_query_fold(const char *query) {
+  const unsigned char *s = (const unsigned char *)(query ? query : "");
+  size_t n = strlen((const char *)s);
+  char *out = malloc(n + 1);           /* every rewrite shrinks: 3 bytes → 1 */
+  if (!out) return NULL;
+  size_t o = 0;
+  unsigned prev = 0;                   /* the previous code point, as written */
+  while (*s) {
+    unsigned cp;
+    size_t l = q_u8(s, &cp);
+    unsigned w = 0;                    /* the ASCII it folds to, 0 = none */
+    if (cp >= 0xFF01 && cp <= 0xFF5E) w = cp - 0xFEE0;
+    else if (cp == 0x3000) w = ' ';
+    else if ((cp >= 0x2010 && cp <= 0x2015) || cp == 0x2212) w = '-';
+    else if ((cp == 0x30FC || cp == 0xFF70) && q_is_digit_cp(prev)) {
+      unsigned next = 0;
+      if (s[l]) q_u8(s + l, &next);
+      if (q_is_digit_cp(next)) w = '-';
+    }
+    if (w) { out[o++] = (char)w; prev = w; }
+    else { memcpy(out + o, s, l); o += l; prev = cp; }
+    s += l;
+  }
+  out[o] = 0;
+  return out;
+}
+
+static int q_is_kana_kanji(unsigned cp) {
+  return (cp >= 0x30A0 && cp <= 0x30FF) ||      /* katakana */
+         (cp >= 0x31F0 && cp <= 0x31FF) ||
+         (cp >= 0xFF66 && cp <= 0xFF9F) ||      /* half-width katakana */
+         (cp >= 0x3400 && cp <= 0x4DBF) ||      /* CJK ext A */
+         (cp >= 0x4E00 && cp <= 0x9FFF) ||      /* CJK unified */
+         (cp >= 0xF900 && cp <= 0xFAFF) ||
+         cp == 0x3005;                          /* 々 */
+}
+static int q_is_hira(unsigned cp) { return cp >= 0x3041 && cp <= 0x309F; }
+
+/* A hiragana run that is a particle BETWEEN two kanji/katakana words
+ * (トヨタのリコール, 日立の不祥事) or a postpositional phrase ENDING the query
+ * (田中太郎について) reads as a sentence even with one run: a name keeps its
+ * hiragana at the start (ほけんの窓口) or as an honorific (山田さん). */
+static int q_particle(const char *run, size_t len, int at_end) {
+  static const char *const BETWEEN[] = { "の", "を", "は", "が", "に", "で", "と",
+    "へ", "から", "まで", "より", "について", "に関する", "における", NULL };
+  static const char *const ENDING[] = { "について", "とは", "に関して",
+    "に関する", "の件", "を調べて", "を教えて", NULL };
+  const char *const *set = at_end ? ENDING : BETWEEN;
+  for (int i = 0; set[i]; i++)
+    if (strlen(set[i]) == len && !memcmp(set[i], run, len)) return 1;
+  return 0;
+}
+
+int pipeline_ja_sentence(const char *query) {
+  const unsigned char *s = (const unsigned char *)(query ? query : "");
+  int runs = 0, japanese = 0, punct = 0, particle = 0;
+  unsigned prev = 0;
+  const unsigned char *run = NULL;    /* hiragana run after kanji/katakana */
+  while (*s) {
+    unsigned cp;
+    const unsigned char *at = s;
+    s += q_u8(s, &cp);
+    if (q_is_hira(cp) || q_is_kana_kanji(cp)) japanese = 1;
+    if (cp == 0x3002 || cp == 0x3001 || cp == 0xFF1F || cp == 0xFF01) punct = 1;
+    if (q_is_hira(cp) && q_is_kana_kanji(prev)) { runs++; run = at; }
+    if (run && !q_is_hira(cp)) {
+      if (q_is_kana_kanji(cp) && q_particle((const char *)run, (size_t)(at - run), 0))
+        particle = 1;
+      run = NULL;
+    }
+    prev = cp;
+  }
+  if (run && q_particle((const char *)run, (size_t)(s - run), 1)) particle = 1;
+  return japanese && (punct || runs >= 2 || particle);
+}
+
+/* The text route_query_types() reads: the width fold, plus a space where
+ * ASCII meets Japanese, because its tokens are split on ASCII whitespace and
+ * "090-1234-5678の持ち主" was one token with no shape. Only for detecting
+ * types; the model and the similarity ranking see the folded query as it is. */
+static char *q_route_text(const char *folded) {
+  size_t n = strlen(folded);
+  char *out = malloc(n * 2 + 1);
+  if (!out) return NULL;
+  const unsigned char *s = (const unsigned char *)folded;
+  size_t o = 0;
+  int prev_kind = 0;                   /* 0 none/space, 1 ASCII, 2 Japanese */
+  while (*s) {
+    unsigned cp;
+    size_t l = q_u8(s, &cp);
+    int kind = (cp == ' ') ? 0 : (cp < 0x80) ? 1
+             : (q_is_hira(cp) || q_is_kana_kanji(cp) ||
+                (cp >= 0x3000 && cp <= 0x303F) || (cp >= 0xFF00 && cp <= 0xFFEF)) ? 2 : 3;
+    if (kind && prev_kind && kind != prev_kind &&
+        ((kind == 1 && prev_kind == 2) || (kind == 2 && prev_kind == 1)))
+      out[o++] = ' ';
+    memcpy(out + o, s, l); o += l;
+    prev_kind = kind;
+    s += l;
+  }
+  out[o] = 0;
+  return out;
+}
+
+char *osint_phase1_menu(db_handle *db, const char *query_in, size_t max_bytes,
                         osint_catalogue_note *cat, char ***ids, int *n,
                         osint_menu_info *info) {
+  /* What routing reads is the width-folded query (pipeline_query_fold): the
+   * same call --route-eval makes, so the eval measures the fold too. */
+  char *qfold = pipeline_query_fold(query_in);
+  const char *query = qfold ? qfold : (query_in ? query_in : "");
+  char *rtext = q_route_text(query);
   osint_catalogue_note local;
   osint_menu_info linfo;
   if (!cat) cat = &local;
@@ -1440,7 +1641,16 @@ char *osint_phase1_menu(db_handle *db, const char *query, size_t max_bytes,
    * a third of the menu, a shape two thirds. See core/route_types.h for why,
    * and docs/routing-eval-2026-12-04.md for what it measured. */
   route_query rq;
-  route_query_types(route_typed_enabled() ? query : NULL, &rq);
+  route_query_types(route_typed_enabled() ? (rtext ? rtext : query) : NULL, &rq);
+  free(rtext);
+  /* A Japanese sentence is not a name: route_types reads it as one "word"
+   * (it splits on ASCII spaces) and guesses person/company/username. Without
+   * a shape in it, it is routed by similarity alone, like an English
+   * question. A shape found inside it (a phone number) still counts. */
+  if (rq.guessed && pipeline_ja_sentence(query)) {
+    rq.count = 0; rq.guessed = 0; rq.bare = 0;
+    info->ja_sentence = 1;
+  }
   const char **cand = NULL;
   int ncand = 0, nprim = 0;
   if (rq.count > 0) ncand = menu_typed_candidates(&rq, &cand, &nprim);
@@ -1486,8 +1696,10 @@ char *osint_phase1_menu(db_handle *db, const char *query, size_t max_bytes,
       info->derived = pipeline_menu_add_derived(db, query, dshare, &svcs, ids,
                                                 n, info->derived_why,
                                                 sizeof info->derived_why);
+    free(qfold);
     return svcs;
   }
+  free(qfold);
   /* Registry order. NOT typed, and it does not need to be for a pivot to be
    * OFFERED: this path lists hand-written pivots first and falls back to bare
    * ids, and measured 2026-12-04 at a 16,384-token context it listed a mean
@@ -1508,10 +1720,25 @@ static void recon_note_progress(const char *code, const char *detail, void *user
 }
 
 void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
-                        const char *request_id, const char *query,
+                        const char *request_id, const char *query_typed,
                         int max_rounds) {
   osint_request *rp = progress_get(request_id);
   if (!rp) return;
+  /* The run reads the WIDTH-FOLDED query (pipeline_query_fold): the model,
+   * the menu, the shape checks and the grounding all see "090-1234-5678"
+   * where the user typed "０９０－１２３４－５６７８", so an entity the model
+   * copies out of it is found in it again. What the user typed is what the
+   * stored run says they asked; the fold is stated beside it. */
+  char *query_fold = pipeline_query_fold(query_typed);
+  const char *query = query_fold ? query_fold : query_typed;
+  int query_folded = query && query_typed && strcmp(query, query_typed) != 0;
+  if (query_folded) {
+    char d[2400];
+    snprintf(d, sizeof d, "the query was width-folded for routing and analysis "
+             "(full-width letters, digits and dashes to ASCII): \"%.1000s\" was "
+             "read as \"%.1000s\"", query_typed, query);
+    progress_stage_note(rp, "analysis", "query_width_folded", d);
+  }
   /* The workspace this run belongs to, read once: its pivots use that
    * workspace's saved keys (dispatch_one). Empty for an ownerless run. */
   char run_tenant[64];
@@ -1526,6 +1753,31 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
    * the serial path, the run-summary row and the entity-graph writes. */
   db_handle own;
   db_handle *db = db_worker_open(&own, shared_db);
+  /* As in dispatch_worker: attribute this run's shared rows to its workspace
+   * (core/intel_attr.h). Never on the shared fallback handle, which other
+   * threads write through; dies with the connection.
+   *
+   * FAILS CLOSED. A workspace's run whose rows cannot be attributed (no own
+   * connection, so only the shared fallback handle, or the bind failed) would
+   * store its pivot records as unattributed shared rows, readable by every
+   * workspace: the leak intel_attr exists to stop. Such a run stores nothing
+   * and ends in "error" with the reason stated, never as an empty answer. */
+  int attr_rc = db != shared_db ? intel_attr_bind(db, run_tenant)
+                                : (intel_attr_is_workspace(run_tenant) ? -1 : 0);
+  if (attr_rc < 0) {
+    progress_stage_error(rp, "analysis", "attribution_unavailable",
+      db == shared_db
+        ? "this workspace's search could not open its own database connection, "
+          "so the records it would store could not be attributed to the "
+          "workspace; nothing was fetched or stored (retry the search)"
+        : "the workspace attribution of this search's records could not be "
+          "set up on its database connection; nothing was fetched or stored "
+          "(retry the search)");
+    progress_finish(rp, "error");
+    db_worker_close(&own);
+    free(query_fold);
+    return;
+  }
   intel_sink sink = intel_sink_make(db, "osint-search", "legacy");
   if (max_rounds <= 0) max_rounds = 5;
 
@@ -1577,6 +1829,10 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
   osint_menu_info minfo;
   char *svcs = osint_phase1_menu(db, query, (size_t)allow, &cat, &sem_ids,
                                  &sem_n, &minfo);
+  if (minfo.ja_sentence)
+    progress_stage_note(rp, "analysis", "query_japanese_sentence",
+      "the query reads as a Japanese sentence, not a name, and shows no "
+      "identifier by its shape: no entity type was guessed for the menu");
   fprintf(stderr, "[pipeline] %s %s catalogue %zu bytes of a %ld-byte budget "
                   "(server ctx ~%zu bytes, preamble %zu measured)\n",
           request_id, minfo.semantic ? "semantic" : "registry-order",
@@ -1979,7 +2235,8 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
   int degraded = progress_is_degraded(rp);
 
   cJSON *res = cJSON_CreateObject();
-  cJSON_AddStringToObject(res, "query", query);
+  cJSON_AddStringToObject(res, "query", query_typed);
+  if (query_folded) cJSON_AddStringToObject(res, "query_routed", query);
   cJSON_AddItemToObject(res, "services", cJSON_Duplicate(results, 1));
   cJSON_AddStringToObject(res, "synthesis", synth);   /* cJSON copies it */
   cJSON_AddBoolToObject(res, "degraded", degraded);
@@ -1996,11 +2253,12 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
   char uid[128];
   snprintf(uid, sizeof uid, "osint-search|run:%s", request_id);
   char title[320];
-  snprintf(title, sizeof title, "OSINT search: %s", query);
+  snprintf(title, sizeof title, "OSINT search: %s", query_typed);
   char nowiso[32];
   jo_iso_now_s(nowiso, sizeof nowiso);
   cJSON *props = cJSON_CreateObject();
-  cJSON_AddStringToObject(props, "query", query);
+  cJSON_AddStringToObject(props, "query", query_typed);
+  if (query_folded) cJSON_AddStringToObject(props, "query_routed", query);
   cJSON_AddStringToObject(props, "phase", "completed");
   cJSON_AddNumberToObject(props, "rounds", round);
   if (qents) cJSON_AddItemToObject(props, "entities", cJSON_Duplicate(qents, 1));
@@ -2078,9 +2336,13 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
         v->valuestring);
       if (!id) continue;
       es_add_mention(db, id, uid, "osint-search", v->valuestring,
-                     "query", 0.9, "osint-search");
-      if (nseed == cseed) { cseed = cseed ? cseed * 2 : 8;
-        seeds = realloc(seeds, sizeof(char *) * cseed); }
+                     "query", threshold_get("mention_prior_query"), "osint-search");
+      if (nseed == cseed) {
+        int nc = cseed ? cseed * 2 : 8;
+        char **ns = realloc(seeds, sizeof(char *) * (size_t)nc);
+        if (!ns) { free(id); continue; }   /* the mention above is stored */
+        seeds = ns; cseed = nc;
+      }
       seeds[nseed++] = id;
     }
     int nd = cJSON_GetArraySize(discovered);
@@ -2098,7 +2360,7 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
         v->valuestring);
       if (!id) continue;
       es_add_mention(db, id, uid, "osint-search", v->valuestring,
-                     fld, 0.6, "osint-search");
+                     fld, threshold_get("mention_prior_discovered"), "osint-search");
       free(id);
     }
     for (int sx = 0; sx < nseed; sx++) free(seeds[sx]);
@@ -2126,15 +2388,18 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
   fprintf(stderr, "[pipeline] %s done: %d svc, %d ok, %d round(s)%s\n",
           request_id, total, ok, round + 1,
           degraded ? " DEGRADED (see stage_errors)" : "");
+  free(query_fold);
 }
 
 char *osint_suggest_db(db_handle *db, llm_client *llm, const char *query) {
   /* Native /completion path (raw few-shot prompt + GBNF), NOT llm_chat:
      prompt_suggestions() is a completion-style few-shot prompt. Routed
-     through the chat template, gpt-oss's harmony scaffolding primes channel
-     tokens that the suggestions grammar masks away, collapsing generation
-     into dot-spam. Raw /completion has no harmony wrapper, so the grammar
-     agrees with the model's natural continuation. */
+     through a chat template, the template's scaffolding (role markers, and
+     a reasoning model's thinking block) primes tokens that the suggestions
+     grammar masks away, collapsing generation into dot-spam. Raw
+     /completion has no template wrapper, so the grammar agrees with the
+     model's natural continuation (launch.sh's suggest server runs
+     qwen2.5-1.5b-instruct, models/.choice-suggest). */
   char *p = prompt_suggestions(query);
   const char *grammar = grammar_load("suggestions");
   /* The exact-response cache (core/llmcache.h): off unless

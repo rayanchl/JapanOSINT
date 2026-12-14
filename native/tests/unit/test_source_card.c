@@ -196,7 +196,27 @@ static void test_entity_types(void) {
   printf("): ok\n");
 }
 
+/* count_slot: a full table answers NULL instead of probing forever (it ran
+ * inside pthread_once, so a spin there hung every caller), and hash 0 is
+ * one key, found again on lookup. */
+static void test_count_slot(void) {
+  unsigned long long k[4] = {0};
+  int c[4] = {0};
+  sc_counts t = { k, c, 4 };
+  for (unsigned long long h = 10; h < 14; h++) { int *s = count_slot(&t, h); assert(s); (*s)++; }
+  assert(count_slot(&t, 99) == NULL);
+  assert(*count_slot(&t, 12) == 1);
+  unsigned long long k2[4] = {0};
+  int c2[4] = {0};
+  sc_counts t2 = { k2, c2, 4 };
+  (*count_slot(&t2, 0))++;
+  (*count_slot(&t2, 0))++;
+  assert(*count_slot(&t2, 0) == 2);
+  printf("  count_slot: bounded when full, hash 0 is one key: ok\n");
+}
+
 int main(void) {
+  test_count_slot();
   test_noise();
   test_entity_types();
   test_cards();
