@@ -98,6 +98,7 @@
 #include "hls_check.h"       /* ...and for every URL an HLS playlist names     */
 #include "lib/joenv.h"
 #include "netjail.h"         /* ...and everything ffmpeg dials after that      */
+#include "urlredact.h"       /* logs and err strings: scheme://host/path only  */
 #include "../third_party/cJSON.h"
 #include <ctype.h>
 #include <errno.h>
@@ -115,6 +116,8 @@
 #include <time.h>
 #include <unistd.h>
 #include "../lib/jocore.h"
+
+extern char **environ;
 
 /* Resolved tool paths. 512 is media.c's MEDIA_TOOLPATH_MAX and find_on_path()
  * below uses a scratch buffer of exactly this size, so the copy back out cannot
@@ -339,9 +342,15 @@ static const char *whitelist_for(const char *scheme) {
  * forward proxy for http(s), a pinned relay for rtsp), and a network scheme
  * with no boxed path (rtmp, tcp, udp — none of which a camera feed uses) is
  * refused here rather than run unconfined. */
+/* `why_out` (may be NULL) receives "<url as scheme://host/path>[: reason]" on
+ * a refusal, the detail the caller's err carries: never the raw URL, which can
+ * hold the camera's credentials. */
 static int classify(const char *input, char *sc, size_t cap, const char **wl,
-                    int *plan) {
+                    int *plan, char *why_out, size_t wcap) {
   *plan = NJ_NONE;
+  char lu[URL_REDACT_MAX];
+  url_redact(input, lu, sizeof lu);
+  if (why_out && wcap) snprintf(why_out, wcap, "%s", lu);
   int rc = ffmpeg_input_allowed(input);
   if (rc != FFMPEG_OK) return rc;
   sc[0] = '\0';
@@ -349,7 +358,7 @@ static int classify(const char *input, char *sc, size_t cap, const char **wl,
   if (sc[0] && strcmp(sc, "file") != 0) {
     int hg = hostgate_camera_url_check(input, 1);
     if (hg != HG_URL_OK) {
-      fprintf(stderr, "[ffmpeg] refused input %s: %s\n", input,
+      fprintf(stderr, "[ffmpeg] refused input %s: %s\n", lu,
               hostgate_url_reason(hg));
       return FFMPEG_ERR_BLOCKED;
     }
@@ -357,14 +366,17 @@ static int classify(const char *input, char *sc, size_t cap, const char **wl,
       char why[512] = "";
       int hr = hls_check_input(input, why, sizeof why);
       if (hr != HLS_OK) {
-        fprintf(stderr, "[ffmpeg] refused input %s: %s\n", input, why);
+        fprintf(stderr, "[ffmpeg] refused input %s: %s\n", lu, why);
         return FFMPEG_ERR_BLOCKED;
       }
     }
     char why[160] = "";
     int p = netjail_plan(input, sc, why, sizeof why);
     if (p < 0) {
-      fprintf(stderr, "[ffmpeg] refused input %s: %s\n", input, why);
+      fprintf(stderr, "[ffmpeg] refused input %s: %s\n", lu, why);
+      /* In-band: the sandbox mode refusal (proxy-only rtsp) must not read as
+       * a dead camera. */
+      if (why_out && wcap) snprintf(why_out, wcap, "%s: %s", lu, why);
       return FFMPEG_ERR_BLOCKED;
     }
     *plan = p;
@@ -458,6 +470,17 @@ static int ff_spawn_net(const char *const argv_in[], int plan, int in_idx,
     argv = jav;
   }
 
+  /* An unboxed (local input) child gets the same allow-listed environment a
+   * boxed one does (netjail_env_allowed): pointers into `environ`, gathered
+   * BEFORE fork because the child may only do async-signal-safe work. */
+  char *ff_env[32];
+  {
+    size_t k = 0;
+    for (char **e = environ; e && *e && k + 1 < sizeof ff_env / sizeof ff_env[0]; e++)
+      if (netjail_env_allowed(*e)) ff_env[k++] = *e;
+    ff_env[k] = NULL;
+  }
+
   int op[2], ep[2];
   if (ff_pipe_cloexec(op) != 0) { netjail_free(jail); return FFMPEG_ERR_SPAWN; }
   if (ff_pipe_cloexec(ep) != 0) {
@@ -492,7 +515,7 @@ static int ff_spawn_net(const char *const argv_in[], int plan, int in_idx,
      * inherited proxy variable removed). argv[0] is the probed ABSOLUTE tool
      * path on every boxed path, so execve needs no PATH walk. */
     if (jail) execve(argv[0], (char *const *)argv, netjail_envp(jail));
-    else      execvp(argv[0], (char *const *)argv);
+    else { environ = ff_env; execvp(argv[0], (char *const *)argv); }
     _exit(127);
   }
   close(op[1]);
@@ -841,8 +864,9 @@ int ffmpeg_extract_frame_capped(const char *input, double at_sec, int max_width,
   char sc[32];
   const char *wl = NULL;
   int plan = NJ_NONE;
-  int rc = classify(input, sc, sizeof sc, &wl, &plan);
-  if (rc != FFMPEG_OK) { ff_seterr(err, errcap, rc, input); return rc; }
+  char cw[URL_REDACT_MAX + 176];
+  int rc = classify(input, sc, sizeof sc, &wl, &plan, cw, sizeof cw);
+  if (rc != FFMPEG_OK) { ff_seterr(err, errcap, rc, cw); return rc; }
   rc = gate(0, err, errcap);
   if (rc != FFMPEG_OK) return rc;
 
@@ -869,6 +893,10 @@ int ffmpeg_extract_frame_capped(const char *input, double at_sec, int max_width,
   av[n++] = "-hide_banner";
   av[n++] = "-loglevel";  av[n++] = "error";
   av[n++] = "-protocol_whitelist"; av[n++] = wl;
+  /* The agent hls_check read the playlist with: one answer judged and used. */
+  if (!strcmp(sc, "http") || !strcmp(sc, "https") || !strcmp(sc, "hls")) {
+    av[n++] = "-user_agent"; av[n++] = HLS_FETCH_UA;
+  }
   /* -rtsp_transport is a PRIVATE option of the RTSP demuxer; passing it for an
    * HLS or file input makes ffmpeg exit immediately with "Option not found".
    * TCP because UDP interleaving through NAT is how a camera connects and then
@@ -1196,8 +1224,9 @@ static cJSON *probe_root(const char *input, int timeout_ms, char *err,
   char sc[32];
   const char *wl = NULL;
   int plan = NJ_NONE;
-  int rc = classify(input, sc, sizeof sc, &wl, &plan);
-  if (rc != FFMPEG_OK) { ff_seterr(err, errcap, rc, input); *rc_out = rc; return NULL; }
+  char cw[URL_REDACT_MAX + 176];
+  int rc = classify(input, sc, sizeof sc, &wl, &plan, cw, sizeof cw);
+  if (rc != FFMPEG_OK) { ff_seterr(err, errcap, rc, cw); *rc_out = rc; return NULL; }
   rc = gate(1, err, errcap);
   if (rc != FFMPEG_OK) { *rc_out = rc; return NULL; }
 
@@ -1210,6 +1239,10 @@ static cJSON *probe_root(const char *input, int timeout_ms, char *err,
   av[n++] = "-hide_banner";
   av[n++] = "-loglevel"; av[n++] = "error";
   av[n++] = "-protocol_whitelist"; av[n++] = wl;
+  /* The agent hls_check read the playlist with: one answer judged and used. */
+  if (!strcmp(sc, "http") || !strcmp(sc, "https") || !strcmp(sc, "hls")) {
+    av[n++] = "-user_agent"; av[n++] = HLS_FETCH_UA;
+  }
   /* Required, not cosmetic: the rtsp whitelist has no udp/rtp, so the
    * default UDP-first transport would be refused (see whitelist_for). */
   if (strcmp(sc, "rtsp") == 0 || strcmp(sc, "rtsps") == 0) {
@@ -1279,8 +1312,9 @@ int ffmpeg_gray32(const char *input, int timeout_ms, unsigned char out[1024],
   char sc[32];
   const char *wl = NULL;
   int plan = NJ_NONE;
-  int rc = classify(input, sc, sizeof sc, &wl, &plan);
-  if (rc != FFMPEG_OK) { ff_seterr(err, errcap, rc, input); return rc; }
+  char cw[URL_REDACT_MAX + 176];
+  int rc = classify(input, sc, sizeof sc, &wl, &plan, cw, sizeof cw);
+  if (rc != FFMPEG_OK) { ff_seterr(err, errcap, rc, cw); return rc; }
   rc = gate(0, err, errcap);
   if (rc != FFMPEG_OK) return rc;
 
@@ -1291,6 +1325,10 @@ int ffmpeg_gray32(const char *input, int timeout_ms, unsigned char out[1024],
   av[n++] = "-hide_banner";
   av[n++] = "-loglevel"; av[n++] = "error";
   av[n++] = "-protocol_whitelist"; av[n++] = wl;
+  /* The agent hls_check read the playlist with: one answer judged and used. */
+  if (!strcmp(sc, "http") || !strcmp(sc, "https") || !strcmp(sc, "hls")) {
+    av[n++] = "-user_agent"; av[n++] = HLS_FETCH_UA;
+  }
   if (strcmp(sc, "rtsp") == 0 || strcmp(sc, "rtsps") == 0) {   /* as above */
     av[n++] = "-rtsp_transport"; av[n++] = "tcp";
   }
@@ -1356,6 +1394,8 @@ char *ffmpeg_capabilities(void) {
   cJSON_AddBoolToObject(d, "disabled", dis);
   /* Which guarantee network inputs have on this host — see core/netjail.h. */
   cJSON_AddStringToObject(d, "network_sandbox", netjail_mode());
+  /* rtsp needs the namespace (netjail_plan refuses it in proxy-only mode). */
+  cJSON_AddBoolToObject(d, "rtsp_allowed", strcmp(netjail_mode(), "namespace") == 0);
 
   cJSON *pr = cJSON_CreateArray();
   if (pr) {

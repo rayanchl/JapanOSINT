@@ -27,7 +27,11 @@
 HOST_AGENT_KIND(HA_NOCOLLECTOR, "JapanOSINT/1.0 (+https://github.com/RCorp/OSINTsaas; contact via repo issues)")
 HOST_AGENT_KIND(HA_CONTACT,     "JapanOSINT/1.0 (contact via repo issues)")
 HOST_AGENT_KIND(HA_RCORP,       "RCorp-feeds/1.0 (+https://github.com/RCorp; feed collector; contact via repo issues)")
-HOST_AGENT_KIND(HA_COMPAT,      "Mozilla/5.0 (compatible; JapanOSINT/1.0; +https://github.com/rayanchl/JapanOSINT)")
+/* HA_COMPAT names the project's repository, not a person's account
+ * (2026-12-12: it carried a developer's personal handle to every host on
+ * it). Same tokens as before apart from the URL path; the engine agent
+ * already sends this URL to every other host. */
+HOST_AGENT_KIND(HA_COMPAT,      "Mozilla/5.0 (compatible; JapanOSINT/1.0; +https://github.com/RCorp/OSINTsaas)")
 HOST_AGENT_KIND(HA_BROWSER,     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36")
 /* SEC asks every automated client to declare a contact it can reach, and
  * refuses the repo URL and any github.com address. Measured 2026-10-24

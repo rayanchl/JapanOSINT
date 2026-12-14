@@ -245,31 +245,40 @@ static const char *validate(const cadence_policy *p) {
   return NULL;
 }
 
-static int write_key(db_handle *db, const char *key, long v, const char *at, const char *who) {
+/* All four keys in ONE statement, which SQLite applies atomically. The old
+ * BEGIN / four upserts / COMMIT ran on the shared loop handle (g_db), so a
+ * busy writer elsewhere left the handle inside an open transaction that the
+ * next loop-side statement then joined. */
+static int write_policy(db_handle *db, const cadence_policy *p, const char *at,
+                        const char *who) {
   sqlite3_stmt *s = NULL;
   if (sqlite3_prepare_v2(db->h,
-        "INSERT INTO app_settings(key,value,updated_at,updated_by) VALUES(?1,?2,?3,?4) "
+        "INSERT INTO app_settings(key,value,updated_at,updated_by) VALUES"
+        " (?1,?2,?9,?10),(?3,?4,?9,?10),(?5,?6,?9,?10),(?7,?8,?9,?10) "
         "ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at, updated_by=excluded.updated_by",
         -1, &s, NULL) != SQLITE_OK) return -1;
-  char buf[32]; snprintf(buf, sizeof buf, "%ld", v);
-  sqlite3_bind_text(s, 1, key, -1, SQLITE_STATIC);
-  sqlite3_bind_text(s, 2, buf, -1, SQLITE_TRANSIENT);
-  sqlite3_bind_text(s, 3, at, -1, SQLITE_STATIC);
-  if (who && *who) sqlite3_bind_text(s, 4, who, -1, SQLITE_STATIC); else sqlite3_bind_null(s, 4);
+  const char *keys[4] = { K_GLOBAL, K_MIN, K_MAX, K_RT };
+  long vals[4] = { p->global_sec, p->min_sec, p->max_sec, p->realtime_max_sec };
+  for (int i = 0; i < 4; i++) {
+    char buf[32]; snprintf(buf, sizeof buf, "%ld", vals[i]);
+    sqlite3_bind_text(s, 1 + 2 * i, keys[i], -1, SQLITE_STATIC);
+    sqlite3_bind_text(s, 2 + 2 * i, buf, -1, SQLITE_TRANSIENT);
+  }
+  sqlite3_bind_text(s, 9, at, -1, SQLITE_STATIC);
+  if (who && *who) sqlite3_bind_text(s, 10, who, -1, SQLITE_STATIC); else sqlite3_bind_null(s, 10);
   int rc = sqlite3_step(s) == SQLITE_DONE ? 0 : -1;
   sqlite3_finalize(s);
   return rc;
 }
 
+/* `who` is the operator's user ID (never an email: this lands in a settings
+ * row, the reply's updated_by and the log). */
 int cadence_set(db_handle *db, const cadence_policy *p, const char *who, const char **err) {
   const char *e = validate(p);
   if (e) { if (err) *err = e; return -1; }
   if (!db || ensure_table(db) != 0) { if (err) *err = "settings table unavailable"; return -1; }
   char at[32]; jo_iso_now_s(at, sizeof at);
-  if (db_exec(db, "BEGIN", NULL) != 0) { if (err) *err = "database busy"; return -1; }
-  if (write_key(db, K_GLOBAL, p->global_sec, at, who) || write_key(db, K_MIN, p->min_sec, at, who) ||
-      write_key(db, K_MAX, p->max_sec, at, who) || write_key(db, K_RT, p->realtime_max_sec, at, who) || db_exec(db, "COMMIT", NULL) != 0) {
-    db_exec(db, "ROLLBACK", NULL);
+  if (write_policy(db, p, at, who) != 0) {
     if (err) *err = "could not persist the policy";
     return -1;
   }
@@ -308,6 +317,8 @@ int cadence_parse(const char *json, const cadence_policy *base, cadence_policy *
   return 0;
 }
 
+static cJSON *estimate_cached(const cadence_policy *p);
+
 char *cadence_json(db_handle *db) {
   (void)db;
   cadence_policy p = cadence_get();
@@ -325,7 +336,21 @@ char *cadence_json(db_handle *db) {
   if (g_updated_at[0]) cJSON_AddStringToObject(o, "updated_at", g_updated_at); else cJSON_AddNullToObject(o, "updated_at");
   if (g_updated_by[0]) cJSON_AddStringToObject(o, "updated_by", g_updated_by); else cJSON_AddNullToObject(o, "updated_by");
   pthread_mutex_unlock(&g_mu);
-  /* what it costs, measured over the registry */
+  cJSON *est = estimate_cached(&p);
+  if (est) cJSON_AddItemToObject(o, "estimate", est);
+  else     cJSON_AddNullToObject(o, "estimate");
+  char *js = cJSON_PrintUnformatted(o);
+  cJSON_Delete(o);
+  return js ? js : strdup("{\"error\":\"out_of_memory\"}");
+}
+
+/* What the policy costs, measured over the registry. The walk visits every
+ * registered row (255k) and this route answers on the event loop, so the
+ * result is kept per (policy generation, per-source interval generation):
+ * the only inputs that change while the process lives (the registry and the
+ * static cadence table are compiled in). */
+static cJSON *estimate_build(const cadence_policy *pp) {
+  cadence_policy p = *pp;
   const source_def **a = registry_all(); int n = registry_count();
   long rows = 0, rt_rows = 0, exempt_rows = 0, static_rows = 0;
   double decl = 0, eff = 0, exempt_rpd = 0;
@@ -361,8 +386,33 @@ char *cadence_json(db_handle *db) {
   cJSON_AddNumberToObject(est, "exempt_runs_per_day", (double)(long)(exempt_rpd + 0.5));
   cJSON_AddNumberToObject(est, "static_rows", (double)static_rows);
   cJSON_AddStringToObject(est, "basis", "every scheduled row's declared interval with the policy applied, except rows with a per-source interval (that interval), real-time rows (a transport source, or declared at or below realtime_max_sec: outside the policy, as declared), maintenance pods (exempt: as declared) and static rows (core/static_cadence.def: their classified interval, only a ceiling moves it); pivots excluded; adaptive re-measurement, the stability stretch, cycles in progress, backoff and quarantine not counted");
-  cJSON_AddItemToObject(o, "estimate", est);
-  char *js = cJSON_PrintUnformatted(o);
-  cJSON_Delete(o);
-  return js ? js : strdup("{\"error\":\"out_of_memory\"}");
+  return est;
+}
+
+static pthread_mutex_t g_est_mu = PTHREAD_MUTEX_INITIALIZER;
+static char *g_est_json;             /* printed estimate for the keys below */
+static unsigned g_est_cgen, g_est_igen;
+static cadence_policy g_est_pol;
+
+static cJSON *estimate_cached(const cadence_policy *p) {
+  unsigned cg = cadence_generation(), ig = source_interval_generation();
+  pthread_mutex_lock(&g_est_mu);
+  if (g_est_json && g_est_cgen == cg && g_est_igen == ig &&
+      !memcmp(&g_est_pol, p, sizeof *p)) {
+    cJSON *hit = cJSON_Parse(g_est_json);
+    pthread_mutex_unlock(&g_est_mu);
+    if (hit) return hit;
+  } else {
+    pthread_mutex_unlock(&g_est_mu);
+  }
+  cJSON *est = estimate_build(p);
+  char *s = est ? cJSON_PrintUnformatted(est) : NULL;
+  if (s) {
+    pthread_mutex_lock(&g_est_mu);
+    free(g_est_json);
+    g_est_json = s;
+    g_est_cgen = cg; g_est_igen = ig; g_est_pol = *p;
+    pthread_mutex_unlock(&g_est_mu);
+  }
+  return est;
 }

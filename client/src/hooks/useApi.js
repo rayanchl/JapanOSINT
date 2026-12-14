@@ -42,6 +42,10 @@ export function useApi(path, { deps = [], transform, enabled = true, poll = 0 } 
       setLoadedAt(Date.now());
     } catch (e) {
       if (my !== seq.current || e?.name === 'AbortError') return;
+      // A failed foreground load must not leave an earlier answer (possibly
+      // another path's) on show as if it were this one. A silent poll keeps
+      // the last answer beside the error, which says it is not current.
+      if (!silent) setData(null);
       setError(e);
     } finally {
       if (my === seq.current) setLoading(false);

@@ -78,6 +78,39 @@ int main(void) {
   printf("  ok   a long value under a non-credential name is not redacted\n");
   free(link);
 
+  /* Audit 2026-12-12: a name the credential table declares (ESTAT_APP_ID,
+   * core/credtab.c) does not match the suffix rule, and its value used to be
+   * stored as given. Scrubbed now by the declared name, from 6 characters. */
+  setenv("ESTAT_APP_ID", "estat0a1b2c", 1);          /* 11 chars: under the suffix floor */
+  intel_secrets_reset();
+  intel_item d = it;
+  d.remote_key = "r3";
+  d.link = "https://api.e-stat.go.jp/rest/3.0/app/json/getStatsData?appId=estat0a1b2c&statsDataId=1";
+  d.properties_json = "{}";
+  assert(k.emit(&k, &d) >= 0);
+  intel_sink_flush(&k);
+  link = col(&db, "unit-redact|r3", "link");
+  assert(link && !strstr(link, "estat0a1b2c") && strstr(link, "appId=[redacted]&statsDataId=1"));
+  printf("  ok   a declared credential name (ESTAT_APP_ID) is scrubbed though its spelling is not *_KEY\n");
+  free(link);
+  unsetenv("ESTAT_APP_ID");
+  intel_secrets_reset();
+
+  /* A workspace's saved key reaches hp_run through this thread only, never
+   * the environment: it is scrubbed from what this thread emits. */
+  hp_run_key_set("UNIT_WS_SECRET_NAME", "wskey-unit-778899");
+  intel_item w = it;
+  w.remote_key = "r4";
+  w.link = "https://api.example.test/v1?k=wskey-unit-778899";
+  w.properties_json = "{}";
+  assert(k.emit(&k, &w) >= 0);
+  hp_run_key_set(NULL, NULL);
+  intel_sink_flush(&k);
+  link = col(&db, "unit-redact|r4", "link");
+  assert(link && !strstr(link, "wskey-unit-778899") && strstr(link, "k=[redacted]"));
+  printf("  ok   a workspace key set for this thread's hp_run is scrubbed\n");
+  free(link);
+
   intel_sink_free(&k);
   db_close(&db);
   printf("all passed\n");

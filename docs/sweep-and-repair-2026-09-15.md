@@ -547,7 +547,7 @@ it is attributed to one.
 **Fix agent 6's 58 rows — re-measured here, and 7 of its 8 fixes hold.** The
 agent classified 58 rows (27 legit-dedupe, 11 already fixed by this session's
 engine changes, 12 upstream-dead/gated/empty, 8 fixed); its ledger is
-`/home/rayan/jo_fixagent6/ledger.tsv`. Every one of the 8 was re-run here on the
+`/home/<user>/jo_fixagent6/ledger.tsv`. Every one of the 8 was re-run here on the
 final binary against a fresh database, because a fix is believed when it is
 measured twice, not when it is reported:
 

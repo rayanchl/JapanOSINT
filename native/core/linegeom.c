@@ -6,11 +6,32 @@
 #include <stdio.h>
 #include <math.h>
 
-typedef struct { double *xy; int n; cJSON *props; } frag;   /* n = #points */
+typedef struct { double *xy; int n; cJSON *props; const char *line; } frag;   /* n = #points */
 
-/* "%.5f,%.5f" endpoint key (== JS endpointKey). */
+/* The endpoint key. It was "%.5f" (~1 m), which FUSED endpoints a metre
+ * apart and SPLIT two equal-to-the-centimetre ones that straddled a rounding
+ * boundary. Fragments of one line share their endpoint node exactly, so the
+ * key is now 1e-7 degrees (~1 cm): equal within that tolerance, nothing
+ * coarser. */
 static void epkey(double x, double y, char *o, size_t n) {
-  snprintf(o, n, "%.5f,%.5f", x, y);
+  snprintf(o, n, "%.7f,%.7f", x, y);
+}
+
+/* WHICH LINE a fragment belongs to: the first of these properties it
+ * carries, or NULL. Two fragments are stitched only when they say the same
+ * (both NULL counts as the same: nothing tells them apart). A degree-2
+ * endpoint alone joined the end of one line to the start of another. */
+static const char *const LINE_KEYS[] = { "name", "line_name", "N02_003",
+                                         "route_id", "ref", NULL };
+static const char *line_of(const cJSON *props) {
+  for (int k = 0; LINE_KEYS[k]; k++) {
+    const cJSON *v = props ? cJSON_GetObjectItem(props, LINE_KEYS[k]) : NULL;
+    if (cJSON_IsString(v) && v->valuestring[0]) return v->valuestring;
+  }
+  return NULL;
+}
+static int same_line(const char *a, const char *b) {
+  return (!a && !b) || (a && b && !strcmp(a, b));
 }
 
 /* ── chaikinOnce: interior vertex -> 1/4 & 3/4 pts; ends preserved ── */
@@ -153,6 +174,7 @@ cJSON *linegeom_stitch_smooth(cJSON *in, const char *mode) {
       fr[nfrag].xy = xy;
       fr[nfrag].n = n;
       fr[nfrag].props = cJSON_GetObjectItem(f,"properties");
+      fr[nfrag].line = line_of(fr[nfrag].props);
       nfrag++;
     } else {
       cJSON_AddItemToArray(out, cJSON_Duplicate(f,1));   /* passthrough */
@@ -180,12 +202,19 @@ cJSON *linegeom_stitch_smooth(cJSON *in, const char *mode) {
     double *co=malloc(sizeof(double)*2*ccap);
     memcpy(co,fr[start].xy,sizeof(double)*2*cn);
     cJSON *base=fr[start].props;
+    /* every fragment's properties are kept: the first as the line's, the
+     * others listed beside it when more than one was joined */
+    cJSON *joined = cJSON_CreateArray();
+    cJSON_AddItemToArray(joined, base ? cJSON_Duplicate(base,1) : cJSON_CreateObject());
     /* extend forward (tail) */
     char *tailKey=strdup(tailK[start]); int tailFrom=start;
     for(;;){ eslot *e=eget(&m,tailKey,0);
       if(!e||e->deg!=2) break;
       int nx=other_inc(e,tailFrom); if(nx<0||vis[nx]) break;
+      if(!same_line(fr[start].line, fr[nx].line)) break;
       vis[nx]=1;
+      cJSON_AddItemToArray(joined, fr[nx].props ? cJSON_Duplicate(fr[nx].props,1)
+                                                : cJSON_CreateObject());
       int aligned = !strcmp(headK[nx],tailKey);
       const double *nc=fr[nx].xy; int nn=fr[nx].n;
       for(int j=1;j<nn;j++){ int src=aligned?j:(nn-1-j);
@@ -200,7 +229,10 @@ cJSON *linegeom_stitch_smooth(cJSON *in, const char *mode) {
     for(;;){ eslot *e=eget(&m,headKey,0);
       if(!e||e->deg!=2) break;
       int pv=other_inc(e,headFrom); if(pv<0||vis[pv]) break;
+      if(!same_line(fr[start].line, fr[pv].line)) break;
       vis[pv]=1;
+      cJSON_AddItemToArray(joined, fr[pv].props ? cJSON_Duplicate(fr[pv].props,1)
+                                                : cJSON_CreateObject());
       int prevTailIsHead = !strcmp(tailK[pv],headKey);
       const double *pc=fr[pv].xy; int pn=fr[pv].n;
       /* prependCoords = prevTailIsHead? pc : reverse(pc); drop its last */
@@ -214,8 +246,23 @@ cJSON *linegeom_stitch_smooth(cJSON *in, const char *mode) {
       headFrom=pv;
     }
     free(headKey);
-    int sn; double *sm=chaikin_smooth(co,cn,&sn); free(co);
-    cJSON_AddItemToArray(out, mkfeat(sm,sn,base));
+    int sn; double *sm=chaikin_smooth(co,cn,&sn);
+    /* The geometry drawn is NOT the source's when it was smoothed (Chaikin
+     * x4, then RDP 1e-6): the feature says so, and how many fragments it was
+     * made of, with each one's properties. */
+    cJSON *props = base ? cJSON_Duplicate(base,1) : cJSON_CreateObject();
+    if (cn >= 3)
+      cJSON_AddStringToObject(props, "geometry_smoothed", "chaikin4+rdp1e-6");
+    int nj = cJSON_GetArraySize(joined);
+    if (nj > 1) {
+      cJSON_AddNumberToObject(props, "stitched_fragments", nj);
+      cJSON_AddItemToObject(props, "fragment_properties", joined);
+      joined = NULL;
+    }
+    cJSON_Delete(joined);
+    free(co);
+    cJSON_AddItemToArray(out, mkfeat(sm,sn,props));
+    cJSON_Delete(props);
     free(sm);
   }
 

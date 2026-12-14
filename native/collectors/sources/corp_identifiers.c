@@ -161,10 +161,15 @@ static int vat_run(const source_ctx *ctx, intel_sink *sink) {
   snprintf(url, sizeof url,
     "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/%s/vat/%s", cc, num);
   http_response hr = {0};
+  /* VIES answers every lookup it performed with 200 (isValid true or false):
+   * anything else, or a 200 that is not JSON, was not an answer. */
   if (http_request(ctx->http, "GET", url, NULL, NULL, 0, 12000, 2, &hr) != 0 ||
-      hr.status != 200 || !hr.body) { http_response_free(&hr); return 0; }
+      hr.status != 200 || !hr.body) {
+    fprintf(stderr, "[VAT_VALIDATOR] VIES http status=%ld\n", hr.status);
+    http_response_free(&hr); return -1;
+  }
   cJSON *j = cJSON_Parse(hr.body); http_response_free(&hr);
-  if (!j) return 0;
+  if (!j) return -1;
 
   cJSON *out = cJSON_CreateObject();
   cJSON_AddStringToObject(out, "source", "ec.europa.eu/vies");

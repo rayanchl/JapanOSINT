@@ -39,6 +39,20 @@ int intel_sink_rebind(const intel_sink *base, const char *source_id,
  * intel_sink_stored_notices() and intel_sink_free(); public for a caller that
  * is about to wait a long time. No-op for a NULL or foreign sink. */
 void intel_sink_flush(intel_sink *k);
+/* The run's cancel flag (scheduler.c's sched_cancel_slot), read between the
+ * sink's busy retries: once it is set, a transaction still waiting out a
+ * locked database stops retrying and its records are counted failed. The
+ * total retry time is bounded by $JO_SINK_BUSY_DEADLINE_SEC (default 60)
+ * either way. NULL clears; a sink not made by intel_sink_make is ignored. */
+void intel_sink_set_cancel(intel_sink *k, volatile int *cancel);
+/* Mark this sink as a SCHEDULED store into the shared corpus (core/
+ * scheduler.c, entity-less runs): every existing row it stores (written,
+ * touched or unchanged) loses its search attribution (intel_item_tenant,
+ * core/intel_attr.h), so a row a workspace's search produced first and the
+ * scheduler later obtained becomes shared corpus, visible to every
+ * workspace. Refused (-1) for a workspace's own sink and on a connection a
+ * search bound (intel_attr_bind); 0 when set. `on` 0 clears. */
+int intel_sink_set_shared_store(intel_sink *k, int on);
 
 /* Records the database refused since make(): the TRUE failed count. -1 for a
  * foreign sink. */
@@ -48,6 +62,13 @@ long intel_sink_failed(const intel_sink *k);
  * later emit came). A caller that counts emit() failures adds this after
  * reading intel_sink_stored(), which is what flushes. -1 for a foreign sink. */
 long intel_sink_failed_pending(const intel_sink *k);
+
+/* The last_seen_at step, in seconds: an UNCHANGED re-fetch moves a row's
+ * last_seen_at only when the stored stamp is older than this, so a feed
+ * re-read every few minutes does not rewrite a page per record per run.
+ * $JO_LAST_SEEN_STEP_SEC, default 3600, 0 = touch on every re-fetch. A
+ * snapshot supersede subtracts it from its cut-off (core/scheduler.c). */
+long intel_last_seen_step_sec(void);
 /* intel_sink_rebind(), but the rows are written under `tenant_id` instead of
  * the base sink's tenant. For a pivot run with a WORKSPACE's own key
  * (core/osint_dispatch.c): its records are that workspace's, not the shared

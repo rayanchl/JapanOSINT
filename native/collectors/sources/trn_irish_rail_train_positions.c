@@ -25,6 +25,13 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     fprintf(stderr, "[irish-rail-train-positions] fetch failed\n");
     return -1;
   }
+  /* <ArrayOfObjTrainPositions/> with no child is the honest overnight empty;
+   * a 200 without that root (an HTML or error page) is a failed fetch. */
+  if (!trn_xml_root_is(xml, "ArrayOfObjTrainPositions")) {
+    fprintf(stderr, "[irish-rail-train-positions] 200 body is not the train list\n");
+    free(xml);
+    return -1;
+  }
 
   int n = 0;
   const char *cur = xml;

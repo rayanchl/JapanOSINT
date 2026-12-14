@@ -99,12 +99,15 @@ struct RepairWorkerView: View {
         RepairUI.sectionHeader("Last \(d.windowHours ?? window.rawValue)h", theme: theme)
         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())],
                   spacing: Space.sm) {
-            RepairUI.statCard("Auto-fixed", t?.merged ?? 0, color: theme.success, theme: theme)
+            // "Applied", not "Auto-fixed": the pod only proposes; a merged
+            // row was applied by an operator. A total the server did not
+            // send renders "—", not 0.
+            RepairUI.statCard("Applied", t?.merged, color: theme.success, theme: theme)
             RepairUI.statCard("Awaiting", awaitingTotal(d), color: theme.warning, theme: theme)
-            RepairUI.statCard("Needs human", t?.needsHuman ?? 0, color: theme.accentAlt, theme: theme)
-            RepairUI.statCard("Verified", t?.verified ?? 0, color: theme.warning, theme: theme)
-            RepairUI.statCard("Rejected", t?.rejected ?? 0, color: theme.textMuted, theme: theme)
-            RepairUI.statCard("Errors", t?.error ?? 0, color: theme.danger, theme: theme)
+            RepairUI.statCard("Needs human", t?.needsHuman, color: theme.accentAlt, theme: theme)
+            RepairUI.statCard("Verified", t?.verified, color: theme.warning, theme: theme)
+            RepairUI.statCard("Rejected", t?.rejected, color: theme.textMuted, theme: theme)
+            RepairUI.statCard("Errors", t?.error, color: theme.danger, theme: theme)
         }
     }
 
@@ -165,7 +168,10 @@ struct RepairWorkerView: View {
         let rows = repairs("auto_fixed", d.autoFixed)
         let overrides = d.urlOverrides + moreOverrides
         if !rows.isEmpty {
-            RepairUI.sectionHeader("Recently auto-fixed", count: d.pages["auto_fixed"]?.total ?? rows.count, theme: theme)
+            // The repair pod is advisory only (owner's decision 2026-12-12):
+            // nothing is fixed automatically. A 'merged' row is a proposal an
+            // operator applied, so it is labelled as that.
+            RepairUI.sectionHeader("Recently applied by an operator", count: d.pages["auto_fixed"]?.total ?? rows.count, theme: theme)
             ForEach(rows) { r in
                 RepairCard(row: r, theme: theme,
                            busy: busyRepairs.contains(r.id),
@@ -210,7 +216,7 @@ struct RepairWorkerView: View {
                                 .font(Typography.display(12, weight: .semibold))
                                 .foregroundStyle(rate >= 0.5 ? theme.success : theme.warning)
                         }
-                        Text("\(c.success ?? 0)✓ / \(c.fail ?? 0)✗")
+                        Text("\(knownCount(c.success))✓ / \(knownCount(c.fail))✗")
                             .font(.caption).foregroundStyle(theme.textMuted)
                     }
                 }
@@ -235,7 +241,7 @@ struct RepairWorkerView: View {
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(s.sourceId).font(Typography.display(12, weight: .medium))
                                     .foregroundStyle(theme.text)
-                                Text("\(s.success ?? 0) fixed · \(s.fail ?? 0) failed")
+                                Text("\(knownCount(s.success)) verified/applied · \(knownCount(s.fail)) rejected/failed")
                                     .font(.caption2).foregroundStyle(theme.textMuted)
                             }
                             Spacer()
@@ -522,7 +528,8 @@ struct QuarantineCard: View {
                 Text(row.name ?? row.sourceId).font(Typography.display(12, weight: .semibold))
                     .foregroundStyle(theme.text)
                 Spacer()
-                Text((row.active ?? false) ? "ACTIVE" : "EXPIRED")
+                // nil = not stated; it is not reported as EXPIRED.
+                Text(row.active.map { $0 ? "ACTIVE" : "EXPIRED" } ?? "STATE NOT STATED")
                     .font(.caption2.weight(.bold))
                     .foregroundStyle((row.active ?? false) ? theme.danger : theme.textMuted)
             }
@@ -568,9 +575,9 @@ enum RepairUI {
         .padding(.top, Space.sm)
     }
 
-    static func statCard(_ label: String, _ value: Int, color: Color, theme: ThemePalette) -> some View {
+    static func statCard(_ label: String, _ value: Int?, color: Color, theme: ThemePalette) -> some View {
         VStack(spacing: 2) {
-            Text("\(value)").font(Typography.display(20, weight: .bold)).foregroundStyle(color)
+            Text(knownCount(value)).font(Typography.display(20, weight: .bold)).foregroundStyle(color)
             Text(label).font(.caption2).foregroundStyle(theme.textMuted)
                 .lineLimit(1).minimumScaleFactor(0.7)
         }

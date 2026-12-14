@@ -79,6 +79,17 @@ struct WidgetSnapshot: Codable, Hashable {
     /// False when the app has never successfully talked to the backend, so
     /// the widget can say "not connected" instead of showing a confident 0.
     var connected: Bool
+    /// True when the quake / warnings request FAILED for this snapshot, so
+    /// the widget can say "not obtained" instead of "No recent quake" or an
+    /// absent warning list — a failed fetch is not an all-clear. Optional
+    /// with a default so a snapshot written by an older build still decodes
+    /// (nil = not recorded) and existing initialisers are unchanged.
+    var quakeNotObtained: Bool? = nil
+    var warningsNotObtained: Bool? = nil
+    /// Set when a LATER refresh failed and this (older) snapshot was kept:
+    /// the widget then says "refresh failed" beside its data instead of
+    /// presenting the last good numbers as current. Nil on a fresh write.
+    var refreshFailedAt: Date? = nil
 
     static let empty = WidgetSnapshot(
         generatedAt: .distantPast, unreadAlerts: 0, latestAlerts: [],
@@ -90,7 +101,9 @@ struct WidgetAlert: Codable, Hashable, Identifiable {
     var ruleName: String?
     var title: String?
     var sourceId: String?
-    var matchedAt: Date
+    /// Nil when the server's `matched_at` did not parse. It used to be
+    /// stamped with the refresh time, which presented an old alert as new.
+    var matchedAt: Date?
 }
 
 struct WidgetQuake: Codable, Hashable {

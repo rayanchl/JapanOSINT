@@ -68,7 +68,29 @@ int main(void) {
   expect("s={ago:99999999999}", "s=1970-01-01T00:00:00Z");
   expect("s={ago:-5}", "s=2025-11-14T12:00:00Z");
 
-  /* 7. {epoch…} */
+  /* 7. a unit suffix is a unit (it was read as seconds), any other tail is
+   *    not a token and is left verbatim so the typo shows */
+  expect("s={ago:7d}", "s=2025-11-07T12:00:00Z");
+  expect("s={ago:2h}&t={ago:30m}&u={ago:90s}",
+         "s=2025-11-14T10:00:00Z&t=2025-11-14T11:30:00Z&u=2025-11-14T11:58:30Z");
+  expect("s={ago:1w}", "s=2025-11-07T12:00:00Z");
+  expect("s={ago:x}", "s={ago:x}");
+  expect("s={ago:7days}", "s={ago:7days}");
+  expect("s={ago:}", "s={ago:}");
+
+  /* 8. {quarter} is the quarter of the day {date} renders (2025-11-14: Q4) */
+  expect("d={date:%Y}/QTR{quarter}/", "d=2025/QTR4/");
+  {
+    char *g = datetok_expand("{date:%Y}Q{quarter}", NOW, 0, 0, 'd');   /* no shift */
+    assert(g && !strcmp(g, "2025Q4")); free(g);
+    g = datetok_expand("{date:%Y}Q{quarter}", NOW, 0, 2, 'm');          /* 2 months back */
+    assert(g && !strcmp(g, "2025Q3")); free(g);
+    g = datetok_expand("{date:%Y}Q{quarter}", (time_t)1735689599, 0, 0, 'd'); /* 2024-12-31T23:59:59Z */
+    assert(g && !strcmp(g, "2024Q4")); free(g);
+    g = datetok_expand("{date:%Y}Q{quarter}", (time_t)1735689599, 540, 0, 'd'); /* same instant, JST: 2025-01-01 */
+    assert(g && !strcmp(g, "2025Q1")); free(g);
+  }
+  /* 9. {epoch…} (header item 7) */
   expect("from={epoch-1d}&until={epoch}", "from=1763035200&until=1763121600");
   expect("a={epoch-2h}&b={epoch+1w}&c={epoch-7}", "a=1763114400&b=1763726400&c=1762516800");
   expect("ms={epoch:ms}&s={epoch-1d:s}", "ms=1763121600000&s=1763035200");
@@ -78,6 +100,7 @@ int main(void) {
   assert(datetok_epoch_present("x{epoch}") && datetok_epoch_present("x{epoch-1d}"));
   assert(!datetok_epoch_present("x{epochs}") && !datetok_epoch_present("x{epoch"));
   assert(datetok_moving_present("a={ago:5}") && !datetok_moving_present("a={q}"));
+  assert(datetok_moving_present("QTR{quarter}") && !datetok_moving_present("a={quarters}"));
 
   printf("test_datetok: OK\n");
   return 0;

@@ -133,6 +133,31 @@ int main(void) {
   assert(count("SELECT count(*) FROM entities WHERE type='person'") == 2);
   printf("  same=1 at 0.6 recorded, not merged (0.7 rule): ok\n");
 
+  /* 6. (2026-12-13) a confident verdict on a name alone is QUEUED for a
+   * person, not merged (core/entity_review.h) ... */
+  char *h = ent("person", "Suzuki Hanako", 3);
+  char *i = ent("person", "Suzuki Hanakoo", 2);
+  fake_llm_set_content("{\"same\":true,\"confidence\":0.95,\"reason\":\"unit\"}");
+  assert(resolve(10) == 1);
+  assert(count("SELECT count(*) FROM entities WHERE type='person'") == 4);
+  assert(count("SELECT count(*) FROM entity_merge_review WHERE status='pending'") == 1);
+  /* ... and merged when each is read beside the same email */
+  char *j = ent("person", "Kato Jiro", 3);
+  char *k = ent("person", "Kato Jirou", 2);
+  char *em = es_upsert_entity(&g_db, "email", "jiro@example.jp");
+  assert(em);
+  es_add_mention(&g_db, j, "it-j", "src", NULL, "body", 0.9, "test");
+  es_add_mention(&g_db, em, "it-j", "src", NULL, "body", 0.9, "test");
+  es_add_mention(&g_db, k, "it-k", "src", NULL, "body", 0.9, "test");
+  es_add_mention(&g_db, em, "it-k", "src", NULL, "body", 0.9, "test");
+  assert(resolve(10) == 1);
+  assert(count("SELECT count(*) FROM entities WHERE type='person'") == 5);
+  assert(count("SELECT count(*) FROM entity_merge_review WHERE status='approved'"
+               " AND decided_by='auto:corroboration'") == 1);
+  assert(count("SELECT count(*) FROM entity_merge_review WHERE status='pending'") == 1);
+  printf("  same=1 at 0.95: queued on a name, merged on a shared email: ok\n");
+  free(h); free(i); free(j); free(k); free(em);
+
   free(top); free(b); free(c); free(d); free(lone); free(e); free(f); free(g);
   db_close(&g_db);
   printf("test_entity_resolve: ok\n");

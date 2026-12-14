@@ -1241,7 +1241,7 @@ candidate-sources-batch23.jpopendata.txt	JPOD_GSP_MOJ_21FUKUI_2022_2023	DRIFTED	
 candidate-sources-batch23.jpopendata.txt	JPOD_GSP_MOJ_21FUKUI_2024_2025	DRIFTED	lang,url
 candidate-sources-batch23.jpopendata.txt	JPOD_GSP_MOJ_22GIFU_2022_2023	DRIFTED	lang,url
 candidate-sources-batch23.jpregistry.txt	EGOV_LAW_LIST_ACT	DRIFTED	lang,link_keys,page_max
-candidate-sources-batch23.jpregistry.txt	YANOSHIN_TDNET_RECENT	UNRENDERED	/mnt/c/Users/rayan/source/repos/JapanOSINT-unify/native/../docs/candidate-sources-batch23.jpregistry.txt:20: unknown opt
+candidate-sources-batch23.jpregistry.txt	YANOSHIN_TDNET_RECENT	UNRENDERED	/mnt/c/Users/<user>/source/repos/JapanOSINT-unify/native/../docs/candidate-sources-batch23.jpregistry.txt:20: unknown opt
 candidate-sources-batch23.jpregistry.txt	DREAMNEWS_FEED	NOT_IN_C	
 candidate-sources-batch23.jpregistry.txt	P2PQUAKE_JMA_QUAKE	DRIFTED	array_path
 candidate-sources-batch23.jpregistry.txt	CKAN_GEOSPATIAL_SEARCH	DRIFTED	lang,url
@@ -4707,13 +4707,13 @@ candidate-sources-batch49.jpwpagri.txt	JO49_WP_JAKYOTO_POSTS2	NOT_IN_C
 candidate-sources-batch49.jpwpagri.txt	JO49_WP_JAKYOTO_PAGES2	NOT_IN_C	
 candidate-sources-batch49.jpwpagri.txt	JO49_WP_JAKYOTO_USERS2	NOT_IN_C	
 candidate-sources-batch49.jpwpagri.txt	JO49_WP_YUBARIMELON_KOUHOU	DRIFTED	headers,lang
-candidate-sources-batch49.jpwpagri.txt	JO49_WP_JAHS_PAGES	UNRENDERED	/mnt/c/Users/rayan/source/repos/JapanOSINT-unify/native/../docs/candidate-sources-batch49.jpwpagri.txt:855: JO49_WP_JAHS
+candidate-sources-batch49.jpwpagri.txt	JO49_WP_JAHS_PAGES	UNRENDERED	/mnt/c/Users/<user>/source/repos/JapanOSINT-unify/native/../docs/candidate-sources-batch49.jpwpagri.txt:855: JO49_WP_JAHS
 candidate-sources-batch49.jpwpagri.txt	JO49_WP_MIDORINETFUKUSHIMA_PAGES	NOT_IN_C	
 candidate-sources-batch49.jpwpcci.txt	JO49_WP_YANAGAWACCI_USERS	DRIFTED	date_keys,lang
 candidate-sources-batch49.jpwpcci.txt	JO49_WP_KCCIKOMORO_POSTS	NOT_IN_C	
 candidate-sources-batch49.jpwpculture.txt	JO49_WP_ZOOMO_USERS	DRIFTED	date_keys,headers,lang
-candidate-sources-batch49.jpwpculture.txt	JO49_WP_NEWSPROMOTION_PAGES	UNRENDERED	/mnt/c/Users/rayan/source/repos/JapanOSINT-unify/native/../docs/candidate-sources-batch49.jpwpculture.txt:308: JO49_WP_N
-candidate-sources-batch49.jpwpculture.txt	JO49_WP_NEWSPROMOTION_POSTS	UNRENDERED	/mnt/c/Users/rayan/source/repos/JapanOSINT-unify/native/../docs/candidate-sources-batch49.jpwpculture.txt:309: JO49_WP_N
+candidate-sources-batch49.jpwpculture.txt	JO49_WP_NEWSPROMOTION_PAGES	UNRENDERED	/mnt/c/Users/<user>/source/repos/JapanOSINT-unify/native/../docs/candidate-sources-batch49.jpwpculture.txt:308: JO49_WP_N
+candidate-sources-batch49.jpwpculture.txt	JO49_WP_NEWSPROMOTION_POSTS	UNRENDERED	/mnt/c/Users/<user>/source/repos/JapanOSINT-unify/native/../docs/candidate-sources-batch49.jpwpculture.txt:309: JO49_WP_N
 candidate-sources-batch49.jpwpfire.txt	JO49_WP_KHFD119KOGAFUKUOKA_JBSTORECSS	NOT_IN_C	
 candidate-sources-batch49.jpwpfire.txt	JO49_WP_KIKUCHIKR_USERS	NOT_IN_C	
 candidate-sources-batch49.jpwpprof.txt	JO49_WP_YAMANASHITAKKEN_USERS	DRIFTED	date_keys,lang

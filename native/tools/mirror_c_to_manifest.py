@@ -51,7 +51,10 @@ INT_RE = re.compile(r"^-?\d+$")
 
 def c_unescape(lit_body):
     """The inverse of what the generator does to a value: it writes `"` as
-    `\\"` and nothing else, so only that is undone."""
+    `\\"` and a bidirectional control as its universal character name
+    (gen.BIDI_CONTROLS), and nothing else, so only those are undone."""
+    for ch in gen.BIDI_CONTROLS:
+        lit_body = lit_body.replace("\\u%04X" % ord(ch), ch)
     return lit_body.replace('\\"', '"')
 
 

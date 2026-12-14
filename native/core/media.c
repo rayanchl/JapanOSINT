@@ -86,9 +86,7 @@
 #include <unistd.h>
 #include "lib/joenv.h"
 
-#ifndef JO_REPO_ROOT
-#define JO_REPO_ROOT "/Users/rayan/OSINTsaas"
-#endif
+#include "reporoot.h"
 
 /* math.h only guarantees M_PI under _DEFAULT_SOURCE; the hash definition in
  * media.h is normative, so the constant is spelled out rather than inherited

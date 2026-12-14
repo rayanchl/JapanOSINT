@@ -34,7 +34,7 @@ int datetok_epoch(const char *spec, size_t n, time_t now_in, char *out, size_t c
 int datetok_present(const char *s);
 /* Does `s` contain an {epoch…} token? */
 int datetok_epoch_present(const char *s);
-/* Any token that moves with the clock: {date…}, {epoch…} or {ago:N}. */
+/* Any token that moves with the clock: {date…}, {epoch…}, {ago:N} or {quarter}. */
 int datetok_moving_present(const char *s);
 /* `tmpl` with every {date…} token rendered; malloc'd, or NULL when `tmpl`
  * holds none. A malformed token is left verbatim, as is one that was never

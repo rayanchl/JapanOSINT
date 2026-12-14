@@ -58,6 +58,46 @@ SCRATCH="${TMPDIR:-/tmp}/jo-unit-$$"
 mkdir -p "$SCRATCH"
 trap 'rm -rf "$SCRATCH"' EXIT
 
+# THE SUITE IS OFFLINE UNLESS ASKED (JO_UNIT_NETWORK=1).
+#
+# At least 14 tests reach third-party hosts (Nominatim among them) through
+# collectors and pods they exercise; each waited out a 20 s timeout and then
+# passed on its failure path, about 700 s of a run (audit 2026-12-12), and it
+# sent requests nobody meant to send from a test. So each test runs in a
+# network namespace of its own: a loopback interface (up, so the tests' own
+# servers on 127.0.0.1 still answer) and no route anywhere else. A third-party
+# name fails to resolve at once and the code under test takes the same
+# failure path it took after the timeout. Nothing in the code under test
+# changes: no proxy variable, no test switch in the product.
+#
+# Where an unprivileged user namespace is refused (some CI kernels), the tests
+# run as they always did, on the host's network, and this says so; that is
+# a slower run, not a hidden difference. JO_UNIT_NETWORK=1 asks for the
+# host's network explicitly, for checking a test against a live upstream.
+OFFLINE=""
+if [ "${JO_UNIT_NETWORK:-0}" = 1 ]; then
+  echo "--- JO_UNIT_NETWORK=1: tests reach the network ---"
+else
+  printf '#!/bin/sh\nip link set lo up || exit 125\nexec "$@"\n' > "$SCRATCH/offline.sh"
+  chmod +x "$SCRATCH/offline.sh"
+  if command -v unshare >/dev/null 2>&1 && command -v ip >/dev/null 2>&1 &&
+     unshare -rn "$SCRATCH/offline.sh" true >/dev/null 2>&1; then
+    OFFLINE="unshare -rn $SCRATCH/offline.sh"
+    echo "--- offline: each test runs in its own network namespace (loopback only; JO_UNIT_NETWORK=1 to reach the network) ---"
+  else
+    # JO_UNIT_REQUIRE_OFFLINE=1 (set by the Linux CI jobs, which lift the
+    # AppArmor restriction on unprivileged user namespaces first) turns this
+    # fallback into a failure, so a runner image that starts refusing the
+    # namespace cannot quietly put the suite back on the network.
+    if [ "${JO_UNIT_REQUIRE_OFFLINE:-0}" = 1 ]; then
+      echo "--- FAIL: JO_UNIT_REQUIRE_OFFLINE=1 but no unprivileged network namespace is available (unshare -rn refused) ---" >&2
+      exit 1
+    fi
+    echo "--- NOT offline: no unprivileged network namespace here; tests that reach third-party hosts will wait out their timeouts ---" >&2
+  fi
+fi
+RUNNER="${OFFLINE:+$OFFLINE }$RUNNER"
+
 # ORPHAN OBJECTS ARE NOT PART OF THIS TREE.
 #
 # This used to link `find $OBJDIR -name '*.o'` — EVERY object, including ones

@@ -652,12 +652,54 @@ static void test_sockets(int port) {
   close(lor);
   printf("  loopback: half-sent request gets 408 and is closed; the loop kept answering meanwhile: ok\n");
 
+  /* slow body: a byte every 300 ms never trips read_ms (500), but the total
+   * body deadline (1200 ms) does: 408, closed. */
+  {
+    int dr = dial(port);
+    WR(dr, "POST /upload HTTP/1.1\r\nHost: t\r\nContent-Length: 100\r\n\r\n");
+    int got408 = 0;
+    for (int i = 0; i < 20 && !got408; i++) {
+      usleep(300000);
+      if (send(dr, "x", 1, MSG_NOSIGNAL) != 1) break;
+      n = rd_some(dr, buf, sizeof buf, 1, 1, &eof);
+      if (n > 0 && contains(buf, n, "408")) got408 = 1;
+    }
+    if (!got408) {
+      n = rd_some(dr, buf, sizeof buf, 1, 2000, &eof);
+      got408 = n > 0 && contains(buf, n, "HTTP/1.1 408 Request Timeout");
+    }
+    assert(got408 && "a body dribbled under read_ms still hits the total body deadline");
+    close(dr);
+    printf("  loopback: slow body (a byte per 300 ms) gets 408 at the body deadline: ok\n");
+  }
+
   /* a client that connects and says nothing is dropped after the idle time */
+  /* ...and one that never sent a byte gets head_ms (900), not idle_ms (1500) */
+  struct timespec ta, tb;
+  clock_gettime(CLOCK_MONOTONIC, &ta);
   int idle = dial(port);
   n = rd_some(idle, buf, sizeof buf, 1, 4000, &eof);
-  assert(n == 0 && eof && "an idle keep-alive connection is closed after idle_ms");
+  clock_gettime(CLOCK_MONOTONIC, &tb);
+  long el = (tb.tv_sec - ta.tv_sec) * 1000 + (tb.tv_nsec - ta.tv_nsec) / 1000000;
+  assert(n == 0 && eof && "a silent connection is closed");
+  assert(el < 1450 && "a never-spoken connection is closed at head_ms, before idle_ms");
   close(idle);
-  printf("  loopback: silent connection closed after the idle timeout: ok\n");
+  printf("  loopback: never-spoken connection closed at head_ms (%ld ms): ok\n", el);
+
+  /* per-peer cap (loopback capped here only by the test switch): the third
+   * connection from one address is closed at accept, others stay. */
+  hs_mgr_peer_cap(g_mgr, 2, 1);
+  int c1 = dial(port), c2 = dial(port);
+  usleep(100000);
+  int c3 = dial(port);
+  n = rd_some(c3, buf, sizeof buf, 1, 1000, &eof);
+  assert(n == 0 && eof && "over the per-peer cap: closed at accept");
+  WR(c1, "GET /cap?a=1 HTTP/1.1\r\nHost: t\r\nConnection: close\r\n\r\n");
+  n = rd_some(c1, buf, sizeof buf, 1, 1000, &eof);
+  assert(contains(buf, n, "200 OK") && "connections under the cap are served");
+  close(c1); close(c2); close(c3);
+  hs_mgr_peer_cap(g_mgr, 64, 0);
+  printf("  loopback: per-peer cap closes the connection over it: ok\n");
 }
 
 void *wake_thread(void *vp) {
@@ -681,6 +723,7 @@ int main(void) {
   g_mgr = hs_mgr_new(srv_handler);
   assert(g_mgr);
   hs_mgr_limits(g_mgr, 1024 * 1024, 500, 900, 1500, 64);
+  hs_mgr_body_deadline(g_mgr, 1200);
   int port = hs_listen(g_mgr, "http://127.0.0.1:0");
   assert(port > 0);
   pthread_t th;

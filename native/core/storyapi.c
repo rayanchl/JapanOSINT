@@ -12,6 +12,7 @@
 #include "storyapi.h"
 #include "story.h"
 #include "embed_pod.h"
+#include "intel_attr.h"
 #include "../third_party/cJSON.h"
 #include "httpsrv.h"
 #include "../third_party/sqlite3.h"
@@ -37,7 +38,9 @@ char *storyapi_get(db_handle *db, const char *tenant, const char *id,
   if (lim <= 0) lim = 100;
   if (lim > 500) lim = 500;
   if (off < 0) off = 0;
-  const char *ten = (tenant && *tenant) ? tenant : "legacy";
+  /* No tenant: "" matches no row's own tenant, so the shared corpus alone
+   * (binding 'legacy' would admit every workspace's search-derived rows). */
+  const char *ten = (tenant && *tenant) ? tenant : "";
   if (!id || strncmp(id, "st-", 3) != 0 || strlen(id) > 40) {
     *status = 400;
     return strdup("{\"error\":\"bad_story_id\"}");
@@ -45,8 +48,11 @@ char *storyapi_get(db_handle *db, const char *tenant, const char *id,
 
   long total = -1;
   sqlite3_stmt *s;
+  /* The shared corpus narrowed by INTEL_ATTR_VISIBLE (core/intel_attr.h): a
+   * shared member another workspace's search produced is not this one's. */
   if (sqlite3_prepare_v2(db->h, "SELECT count(*) FROM intel_items WHERE story_id=?1"
-        " AND (tenant_id='legacy' OR tenant_id=?2)", -1, &s, NULL) == SQLITE_OK) {
+        " AND " INTEL_ATTR_VISIBLE("intel_items.tenant_id", "intel_items.uid", "?2"),
+        -1, &s, NULL) == SQLITE_OK) {
     sqlite3_bind_text(s, 1, id, -1, SQLITE_TRANSIENT);
     sqlite3_bind_text(s, 2, ten, -1, SQLITE_TRANSIENT);
     if (sqlite3_step(s) == SQLITE_ROW) total = (long)sqlite3_column_int64(s, 0);
@@ -57,7 +63,8 @@ char *storyapi_get(db_handle *db, const char *tenant, const char *id,
   if (sqlite3_prepare_v2(db->h,
         "SELECT uid,source_id,title,link,published_at,fetched_at,novelty,"
         " record_type, " EMBED_ROW_DATE " AS d FROM intel_items"
-        " WHERE story_id=?1 AND (tenant_id='legacy' OR tenant_id=?2)"
+        " WHERE story_id=?1 AND "
+        INTEL_ATTR_VISIBLE("intel_items.tenant_id", "intel_items.uid", "?2")
         " ORDER BY d ASC, uid ASC LIMIT ?3 OFFSET ?4", -1, &s, NULL) != SQLITE_OK) {
     *status = 500;
     return strdup("{\"error\":\"server_error\"}");

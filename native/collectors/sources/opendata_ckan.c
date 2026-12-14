@@ -132,7 +132,17 @@ static int emit_dataset(intel_sink *sink, const cJSON *pkg,
   cJSON_AddStringToObject(props, "country", pt->country);
   if (orgname) cJSON_AddStringToObject(props, "organization", orgname);
   cJSON_AddBoolToObject(props, "success", 1);
-  jo_props_absorb(props, bj); char *pj = cJSON_PrintUnformatted(props);
+  jo_props_absorb(props, bj);
+  /* The whole package, not seven fields of it (rule 2): resources (each
+   * file's URL, format and size), tags, extras, groups, id, dates, author and
+   * maintainer were fetched and thrown away. Every top-level member the
+   * properties do not already carry is copied as the portal sent it. */
+  for (const cJSON *m = pkg->child; m; m = m->next) {
+    if (!m->string || cJSON_GetObjectItem(props, m->string)) continue;
+    cJSON *cp = cJSON_Duplicate(m, 1);
+    if (cp) cJSON_AddItemToObject(props, m->string, cp);
+  }
+  char *pj = cJSON_PrintUnformatted(props);
   cJSON_Delete(props);
 
   intel_item it = {0};
@@ -308,7 +318,10 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   free(enc);
   fprintf(stderr, "[ckan] emitted %d across %d of %d portals\n",
           total, answered, N_PORTALS);
-  return 0;   /* honest empty is not an error */
+  /* Honest empty only when some portal answered: no portal answering at all
+   * is a failure, not "no datasets". */
+  if (answered == 0 && nu > 0) return -1;
+  return 0;
 }
 
 static const source_def opendata_ckan_def = {

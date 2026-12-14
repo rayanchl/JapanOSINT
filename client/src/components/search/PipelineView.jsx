@@ -3,6 +3,7 @@ import Fold from './Fold.jsx';
 import { LuCheck, LuX, LuChevronDown, LuChevronUp, LuSparkles } from 'react-icons/lu';
 import EntityHighlighter from './EntityHighlighter.jsx';
 import { cx, SectionLabel, Pill } from '../ui/kit.jsx';
+import { useT } from '../../i18n/index.js';
 import { ClaudeSpinner } from '../ui/LiveStatus.jsx';
 import { EntitiesPanel, ServicesPanel, SynthesisSkeleton } from './RunPanels.jsx';
 import { runEntities, parseServiceEntities, entityKey } from './links.js';
@@ -91,13 +92,14 @@ export function StageDiagram({ snap, finished, animator }) {
 }
 
 export function DegradedSection({ snap }) {
+  const { t } = useT();
   const failures = stageFailures(snap);
   if (!failures.length) return null;
   return (
     <section className="rounded-[10px] border border-neon-red/40 bg-neon-red/10 p-3 space-y-2">
-      <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-neon-red">Degraded run</div>
+      <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-neon-red">{t('pipeline.degraded')}</div>
       <p className="text-xs text-osint-text">
-        One or more pipeline stages produced nothing and the run continued on a fallback. What follows is what was actually collected, not a complete investigation.
+        {t('pipeline.degradedMsg')}
       </p>
       <ul className="space-y-1">
         {failures.map((f, i) => (
@@ -123,6 +125,7 @@ export function searchedValues(snap) {
 }
 
 export function SynthesisSection({ snap, onPivot, finished }) {
+  const { t } = useT();
   const text = snap?.results?.synthesis;
   // A run that is aggregating has not written its synthesis yet: say so
   // instead of leaving a hole.
@@ -130,8 +133,8 @@ export function SynthesisSection({ snap, onPivot, finished }) {
   const degraded = stageFailures(snap).some((f) => f.stage === 'synthesis');
   return (
     <section className="space-y-1.5">
-      <SectionLabel right={degraded ? <Pill tone="danger">fallback synthesis</Pill> : null}>
-        <span className="inline-flex items-center gap-1 text-accent"><LuSparkles size={11} /> Synthesis</span>
+      <SectionLabel right={degraded ? <Pill tone="danger">{t('pipeline.fallbackSynthesis')}</Pill> : null}>
+        <span className="inline-flex items-center gap-1 text-accent"><LuSparkles size={11} /> {t('pipeline.synthesis')}</span>
       </SectionLabel>
       <div className="rounded-[10px] border border-accent/25 bg-gradient-to-r from-accent/10 to-accent/[0.02] p-3 text-sm text-osint-text leading-relaxed whitespace-pre-wrap">
         <EntityHighlighter text={text} entities={runEntities(snap)} onPivot={onPivot} searched={searchedValues(snap)} />
@@ -141,25 +144,26 @@ export function SynthesisSection({ snap, onPivot, finished }) {
 }
 
 export function ThinkingSection({ snap }) {
+  const { t } = useT();
   const text = snap?.gpt_thinking;
   const [open, setOpen] = useState(false);
   if (!text) return null;
   return (
     <section className="space-y-1.5">
       <button type="button" onClick={() => setOpen((v) => !v)} className="w-full" aria-expanded={open}>
-        <SectionLabel right={open ? <LuChevronUp size={12} className="text-osint-muted" /> : <LuChevronDown size={12} className="text-osint-muted" />}>LLM reasoning</SectionLabel>
+        <SectionLabel right={open ? <LuChevronUp size={12} className="text-osint-muted" /> : <LuChevronDown size={12} className="text-osint-muted" />}>{t('pipeline.reasoning')}</SectionLabel>
       </button>
       <Fold open={open}><div className="text-xs text-osint-muted italic whitespace-pre-wrap leading-relaxed">{text}</div></Fold>
     </section>
   );
 }
 
-/** The full detail view (SearchRunDetailView), used inside an expanded card. */
 /** The full detail view (SearchRunDetailView), used inside an expanded card:
  *  the walked stage diagram, degraded banner, synthesis, the ENTITIES and
  *  SERVICES panels (linked on hover) and the LLM reasoning. Raw results are
  *  the card's own panel, so they exist folded or not. */
 export default function PipelineView({ run, onPivot }) {
+  const { t } = useT();
   const snap = run?.snapshot;
   const finished = Boolean(run?.status === 'completed' || run?.status === 'error' || isTerminal(snap));
   const animator = useStageAnimator(snap, finished);
@@ -169,7 +173,7 @@ export default function PipelineView({ run, onPivot }) {
     <div className="space-y-3">
       <section className="space-y-1.5">
         <button type="button" onClick={() => setCollapsed((v) => !v)} className="w-full" aria-expanded={!collapsed}>
-          <SectionLabel right={collapsed ? <LuChevronDown size={12} className="text-osint-muted" /> : <LuChevronUp size={12} className="text-osint-muted" />}>Pipeline</SectionLabel>
+          <SectionLabel right={collapsed ? <LuChevronDown size={12} className="text-osint-muted" /> : <LuChevronUp size={12} className="text-osint-muted" />}>{t('pipeline.pipeline')}</SectionLabel>
         </button>
         {/* The diagram folds to its current stage with a height tween. */}
         <Fold open={collapsed}>

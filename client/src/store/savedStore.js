@@ -23,6 +23,23 @@ function load() {
   return items;
 }
 
+// Two tabs share localStorage but not this module's cache. Every mutation
+// re-reads the stored list first (so it does not overwrite what the other
+// tab saved), and a 'storage' event from the other tab refreshes the cache
+// and the subscribers.
+function fresh() {
+  items = null;
+  return load();
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (e) => {
+    if (e.key !== null && e.key !== KEY) return;
+    const snap = [...fresh()];
+    listeners.forEach((l) => l(snap));
+  });
+}
+
 function persist() {
   try { window.localStorage.setItem(KEY, JSON.stringify(items)); } catch { /* quota / private mode */ }
   const snap = [...items];
@@ -51,7 +68,7 @@ export const savedStore = {
       properties: item.properties ?? {},
       savedAt: new Date().toISOString(),
     };
-    const xs = load();
+    const xs = fresh();
     const i = xs.findIndex((x) => x.id === id);
     if (i >= 0) xs[i] = { ...xs[i], ...row, savedAt: xs[i].savedAt };
     else xs.unshift(row);
@@ -60,10 +77,11 @@ export const savedStore = {
   },
   remove(kind, id) {
     const key = savedKey(kind, id);
-    items = load().filter((x) => x.id !== key);
+    items = fresh().filter((x) => x.id !== key);
     persist();
   },
   toggle(item) {
+    fresh();
     if (savedStore.has(item.kind, item.refId ?? item.id)) { savedStore.remove(item.kind, item.refId ?? item.id); return false; }
     savedStore.save(item); return true;
   },

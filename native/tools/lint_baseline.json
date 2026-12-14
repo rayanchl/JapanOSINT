@@ -13,6 +13,7 @@
     "Checks sitting at 0 stay scalar; there is nothing to mask."
   ],
   "checks": {
+    "ago-tail": 0,
     "csv-delim-name": 0,
     "detail-self-hop": 0,
     "dup-endpoint": {

@@ -74,17 +74,30 @@ static int lc_in_list(const char *s, const char *const *list) {
 }
 
 /* get_mx_records: DNS-over-HTTPS https://dns.google/resolve?name=&type=MX. */
-static cJSON *get_mx_records(http_client *http, const char *domain) {
+/* *failed = 1 when the lookup got no DNS answer (refused, not JSON, or a
+ * resolver error other than NXDOMAIN): that is "MX unknown", never "no MX
+ * records", which used to read as a dead domain. */
+static cJSON *get_mx_records(http_client *http, const char *domain, int *failed) {
   cJSON *mx = cJSON_CreateArray();
+  *failed = 0;
   char url[512];
   snprintf(url, sizeof url,
     "https://dns.google/resolve?name=%s&type=MX", domain);
   http_response hr = {0};
   int hc = http_request(http, "GET", url, NULL, NULL, 0, 30000, 1, &hr);
-  if (hc != 0 || hr.status != 200 || !hr.body) { http_response_free(&hr); return mx; }
+  if (hc != 0 || hr.status != 200 || !hr.body) {
+    fprintf(stderr, "[EMAIL_VALIDATOR] MX lookup http status=%ld\n", hr.status);
+    http_response_free(&hr); *failed = 1; return mx;
+  }
   cJSON *json = cJSON_Parse(hr.body);
   http_response_free(&hr);
-  if (!json) return mx;
+  if (!json) { *failed = 1; return mx; }
+  /* DoH Status: 0 NOERROR, 3 NXDOMAIN (an answer); anything else (2
+   * SERVFAIL, 5 REFUSED) is no answer. */
+  cJSON *dst = cJSON_GetObjectItem(json, "Status");
+  if (!cJSON_IsNumber(dst) || (dst->valueint != 0 && dst->valueint != 3)) {
+    cJSON_Delete(json); *failed = 1; return mx;
+  }
   cJSON *ans = cJSON_GetObjectItem(json, "Answer");
   if (ans && cJSON_IsArray(ans)) {
     int c = cJSON_GetArraySize(ans);
@@ -254,10 +267,22 @@ static cJSON *query_hunter_io(http_client *http, const char *email) {
     enc, api_key);
   http_response hr = {0};
   int hc = http_request(http, "GET", url, NULL, NULL, 0, 30000, 1, &hr);
-  if (hc != 0 || hr.status != 200 || !hr.body) { http_response_free(&hr); return NULL; }
+  /* Keyed and asked: a refusal is stated in the record, never left out as
+   * though Hunter had nothing to say. */
+  if (hc != 0 || hr.status != 200 || !hr.body) {
+    cJSON *e = cJSON_CreateObject();
+    cJSON_AddStringToObject(e, "error", "Hunter.io request failed");
+    if (hr.status > 0) cJSON_AddNumberToObject(e, "http_status", (double)hr.status);
+    http_response_free(&hr);
+    return e;
+  }
   cJSON *json = cJSON_Parse(hr.body);
   http_response_free(&hr);
-  if (!json) return NULL;
+  if (!json) {
+    cJSON *e = cJSON_CreateObject();
+    cJSON_AddStringToObject(e, "error", "Hunter.io answered a body that is not JSON");
+    return e;
+  }
   cJSON *data = cJSON_GetObjectItem(json, "data");
   cJSON *out = data ? cJSON_Duplicate(data, 1) : NULL;
   cJSON_Delete(json);
@@ -290,7 +315,7 @@ static int get_domain_age_days(http_client *http, const char *domain) {
           if (sscanf(date->valuestring, "%d-%d-%d", &y, &m, &d) == 3) {
             struct tm rt = {0};
             rt.tm_year = y - 1900; rt.tm_mon = m - 1; rt.tm_mday = d;
-            time_t rtime = mktime(&rt);
+            time_t rtime = timegm(&rt);   /* RDAP dates are UTC */
             days = (int)difftime(time(NULL), rtime) / 86400;
           }
         }
@@ -342,14 +367,14 @@ int jo_email_validator_run(const source_ctx *ctx, intel_sink *sink) {
   int format_valid = validate_email_format(email);
   cJSON_AddBoolToObject(root, "format_valid", format_valid);
   if (!format_valid) {
-    cJSON_AddStringToObject(root, "status", "invalid");
+    cJSON_AddStringToObject(root, "status", "invalid_format");
     cJSON_AddStringToObject(root, "reason", "Invalid email format");
   /* emit_one returns >0 on a written row and <0 when the sink refused it.
    * This used to be `> 0 ? 0 : 0` — both arms 0 — so a failed DB write was
    * reported as a clean run and the scheduler recorded it as ok. The only
    * caller that accumulates these (social_search.c's run_email) discards its
    * total with `(void)t`, so surfacing the failure costs nothing there. */
-    return emit_one(sink, email, root, "invalid") > 0 ? 0 : -1;
+    return emit_one(sink, email, root, "invalid_format") > 0 ? 0 : -1;
   }
 
   const char *at = strchr(email, '@');
@@ -385,11 +410,21 @@ int jo_email_validator_run(const source_ctx *ctx, intel_sink *sink) {
     "local-part matched against an 18-entry in-tree list of role prefixes "
     "(collectors/sources/email_validator.c) — editorial, not fetched");
 
-  cJSON *mx = get_mx_records(ctx->http, dom);
+  int mx_failed = 0;
+  cJSON *mx = get_mx_records(ctx->http, dom, &mx_failed);
   int mx_count = cJSON_GetArraySize(mx);
-  cJSON_AddItemToObject(root, "mx_records", mx);
-  cJSON_AddNumberToObject(root, "mx_count", mx_count);
-  cJSON_AddBoolToObject(root, "has_mx", mx_count > 0);
+  if (mx_failed) {                 /* unknown, never "no MX records" */
+    cJSON_Delete(mx); mx = NULL;
+    cJSON_AddNullToObject(root, "mx_records");
+    cJSON_AddNullToObject(root, "mx_count");
+    cJSON_AddNullToObject(root, "has_mx");
+    cJSON_AddStringToObject(root, "mx_lookup_error",
+                            "the DNS-over-HTTPS MX lookup got no answer");
+  } else {
+    cJSON_AddItemToObject(root, "mx_records", mx);
+    cJSON_AddNumberToObject(root, "mx_count", mx_count);
+    cJSON_AddBoolToObject(root, "has_mx", mx_count > 0);
+  }
 
   int domain_age = get_domain_age_days(ctx->http, dom);
   if (domain_age >= 0) cJSON_AddNumberToObject(root, "domain_age_days", domain_age);
@@ -406,49 +441,36 @@ int jo_email_validator_run(const source_ctx *ctx, intel_sink *sink) {
       else smtp_status = "unknown";
     }
   } else {
-    smtp_status = "no_mx_records";
+    smtp_status = mx_failed ? "not_checked" : "no_mx_records";
   }
   cJSON_AddStringToObject(root, "smtp_status", smtp_status);
-  cJSON_AddBoolToObject(root, "deliverable", deliverable);
+  /* Only the SMTP probe's own answer: unknown is null, never false. */
+  if (strcmp(smtp_status, "deliverable") == 0 || strcmp(smtp_status, "undeliverable") == 0)
+    cJSON_AddBoolToObject(root, "deliverable", deliverable);
+  else cJSON_AddNullToObject(root, "deliverable");
 
   cJSON *hunter = query_hunter_io(ctx->http, email);
   if (hunter) cJSON_AddItemToObject(root, "hunter_io", hunter);
 
-  /* Every score below is derived from something we actually established
-   * (format, MX, the SMTP probe's verdict, domain age) — except the last
-   * branch. `status = "unknown"` is precisely the case where the SMTP probe
-   * could not tell us anything (connect refused, greylisted, timed out), and
-   * pairing it with `score = 50` published a mid-range number nothing
-   * measured, in the same field and the same units as the 95 that a real
-   * deliverable probe earns. A consumer sorting or thresholding on `score`
-   * cannot tell the two apart. The status string already says "unknown"; the
-   * score says so too, by being absent. */
+  /* No local verdict or score (owner's decision 2026-12-12): the old
+   * valid/invalid/risky status and its 0..100 score were weights typed into
+   * this file over the facts above. `status` now names only which probe
+   * answered and what it said; the facts themselves are the fields above. */
   const char *status;
-  int score = 100, have_score = 1;
-  if (!format_valid) { status = "invalid"; score = 0; }
-  else if (disposable) { status = "risky"; score = 20; }
-  else if (mx_count == 0) { status = "invalid"; score = 10; }
-  else if (!deliverable && strcmp(smtp_status, "undeliverable") == 0) {
-    status = "invalid"; score = 15;
-  } else if (deliverable) {
-    status = "valid"; score = 95;
-    if (domain_age >= 0 && domain_age < 30) score -= 10;
-    if (role_based) score -= 5;
-  } else { status = "unknown"; have_score = 0; }
+  if (mx_failed) status = "mx_lookup_failed";
+  else if (mx_count == 0) status = "no_mx_records";
+  else if (strcmp(smtp_status, "undeliverable") == 0) status = "smtp_rejected";
+  else if (deliverable) status = "smtp_accepted";
+  else status = "smtp_unknown";
   cJSON_AddStringToObject(root, "status", status);
-  cJSON_AddItemToObject(root, "score",
-    have_score ? cJSON_CreateNumber(score) : cJSON_CreateNull());
-  cJSON_AddStringToObject(root, "score_basis",
-    have_score ? "derived from format + MX + SMTP probe + domain age"
-               : "not scored: the SMTP probe returned no verdict for this "
-                 "address, so there is nothing to score");
 
   cJSON *risks = cJSON_CreateArray();
   if (disposable) cJSON_AddItemToArray(risks, cJSON_CreateString("Disposable email domain"));
   if (role_based) cJSON_AddItemToArray(risks, cJSON_CreateString("Role-based email address"));
   if (domain_age >= 0 && domain_age < 30)
     cJSON_AddItemToArray(risks, cJSON_CreateString("Recently registered domain"));
-  if (mx_count == 0) cJSON_AddItemToArray(risks, cJSON_CreateString("No MX records"));
+  if (!mx_failed && mx_count == 0)
+    cJSON_AddItemToArray(risks, cJSON_CreateString("No MX records"));
   cJSON_AddItemToObject(root, "risk_factors", risks);
 
   return emit_one(sink, email, root, status) > 0 ? 0 : -1;

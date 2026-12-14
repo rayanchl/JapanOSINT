@@ -75,10 +75,17 @@ int threatintel_collect(const source_ctx *ctx, intel_sink *sink,
   }
 
   cJSON *features = run(key, ctx, ud);
+  /* NULL (or not an array) is the fetcher's FAILURE: every one of the ~18
+   * callers returns NULL on a refused/non-2xx/unparseable answer and an
+   * array — empty when nothing matched — on success. This returned 0, so a
+   * 401, a 5xx or an HTML wall read as "ran and found nothing" (rule 1). A
+   * fetcher whose upstream states "no results" must hand back an empty
+   * array, not NULL. */
   if (!features || !cJSON_IsArray(features)) {  /* JS "<id>_error" */
     if (features) cJSON_Delete(features);
-    fprintf(stderr, "[threatintel] %s no features\n", ctx->source_id);
-    return 0;
+    fprintf(stderr, "[threatintel] %s fetch failed: no features document\n",
+            ctx->source_id);
+    return -1;
   }
   int n = geojson_emit_features(sink, ctx->source_id, features);
   cJSON_Delete(features);

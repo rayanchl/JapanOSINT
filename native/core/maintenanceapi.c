@@ -2,6 +2,8 @@
 #include "jo_page.h"
 #include "../lib/jocore.h"
 #include "url_override.h"
+#include "hostgate.h"       /* hostgate_url_reason() for a refused override */
+#include "urlredact.h"      /* log lines: scheme://host/path only           */
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
 #include <stdio.h>
@@ -13,7 +15,6 @@
 #include <math.h>
 #include "lib/joenv.h"
 #include "../lib/jocore.h"
-#define UA "JapanOSINT/1.0 (github.com/rayanchl/JapanOSINT)"
 
 static cJSON *rate_num(long su,long fa){ long t=su+fa;
   if (t==0) return cJSON_CreateNull();
@@ -149,6 +150,10 @@ static void row_source_repair(cJSON *r, sqlite3_stmt *s){
 /* Digest lists. Order is the order they appear in the digest's `pages`. */
 static const mlist ML_DIGEST[] = {
   { "needs_human",    MLB_WINDOW, 50, ML_REPAIRS("status='needs_human'"), row_repair },
+  /* The wire name is kept for the clients, but nothing is fixed automatically
+   * any more: the repair pod is advisory and never records 'merged'. The only
+   * writer of 'merged' is an operator's approve (below), so this list is
+   * "url swaps an operator applied" — the clients label it that way. */
   { "auto_fixed",     MLB_WINDOW, 50, ML_REPAIRS("status='merged'"), row_repair },
   /* A verified url_swap without a PR is applied from this page; with one it
    * waits on the PR. pr_url IS NOT NULL is the old `cJSON_IsString(pr_url)`. */
@@ -499,6 +504,19 @@ char *maintenance_repair_action(db_handle *db, long repair_id, int approve,
       free(patch);
       *status=422; return err_json("patch_missing_urls");
     }
+    /* Judge the pair BEFORE writing it. url_override_reload() skips a pair
+     * url_override_validate() refuses (an inward or unresolvable target), so
+     * writing it and answering "merged" claimed a swap that never went live. */
+    { int vr=url_override_validate(old_url,new_url);
+      if (vr!=0){
+        cJSON *o=cJSON_CreateObject();
+        cJSON_AddStringToObject(o,"error","override_refused");
+        cJSON_AddStringToObject(o,"reason",hostgate_url_reason(vr));
+        char *j=cJSON_PrintUnformatted(o); cJSON_Delete(o);
+        if (pj) cJSON_Delete(pj);
+        free(patch);
+        *status=422; return j?j:err_json("override_refused");
+      } }
     /* The override INSERT is the whole point of the approval: it is what makes
      * the collector fetch a different URL. If it does not land there is no
      * swap, so nothing downstream may run and nothing may be reported as
@@ -539,10 +557,12 @@ char *maintenance_repair_action(db_handle *db, long repair_id, int approve,
       merged_ok=write_ok(h,u,1);
     } else sqlite3_finalize(u);
     int anom_ok = !anomaly_id || resolve_anomaly_op(h,anomaly_id,"approved_by_operator");
+    char lo[URL_REDACT_MAX], ln[URL_REDACT_MAX];
+    url_redact(old_url,lo,sizeof lo); url_redact(new_url,ln,sizeof ln);
     if (!merged_ok || !anom_ok){
       fprintf(stderr,"[repair] PARTIAL APPROVAL %s: %s -> %s is LIVE but "
                      "repair#%ld status=%s anomaly=%s (%s)\n",
-              source_id,old_url,new_url,repair_id,
+              source_id,lo,ln,repair_id,
               merged_ok?"merged":"NOT-merged", anom_ok?"resolved":"NOT-resolved",
               sqlite3_errmsg(h));
       if (pj) { cJSON_Delete(pj); } free(patch);
@@ -550,7 +570,7 @@ char *maintenance_repair_action(db_handle *db, long repair_id, int approve,
       return err_json(merged_ok ? "override_live_anomaly_not_resolved"
                                 : "override_live_repair_not_marked_merged");
     }
-    fprintf(stderr,"[repair] OPERATOR APPROVED %s: %s -> %s\n",source_id,old_url,new_url);
+    fprintf(stderr,"[repair] OPERATOR APPROVED %s: %s -> %s\n",source_id,lo,ln);
     cJSON *o=cJSON_CreateObject();
     cJSON_AddBoolToObject(o,"ok",1);
     cJSON_AddNumberToObject(o,"repair_id",(double)repair_id);
@@ -679,16 +699,19 @@ char *maintenance_repair_revert(db_handle *db, long repair_id, int *status){
     sqlite3_bind_int64(u,1,(sqlite3_int64)repair_id);
     unmerged=write_ok(h,u,1);
   } else sqlite3_finalize(u);
+  char lo[URL_REDACT_MAX], ln[URL_REDACT_MAX];
+  url_redact(old_url,lo,sizeof lo);
+  if (new_url) url_redact(new_url,ln,sizeof ln); else snprintf(ln,sizeof ln,"?");
   if (!unmerged){
     fprintf(stderr,"[repair] PARTIAL REVERT %s: override for %s is REMOVED but "
                    "repair#%ld is still marked merged (%s)\n",
-            source_id,old_url,repair_id,sqlite3_errmsg(h));
+            source_id,lo,repair_id,sqlite3_errmsg(h));
     if (pj) { cJSON_Delete(pj); } free(patch);
     *status=500; return err_json("override_removed_repair_not_unmarked");
   }
 
   fprintf(stderr,"[repair] OPERATOR REVERTED %s: %s -> %s (%d live entr%s removed)\n",
-          source_id,old_url,new_url?new_url:"?",removed,removed==1?"y":"ies");
+          source_id,lo,ln,removed,removed==1?"y":"ies");
   cJSON *o=cJSON_CreateObject();
   cJSON_AddBoolToObject(o,"ok",1);
   cJSON_AddNumberToObject(o,"repair_id",(double)repair_id);

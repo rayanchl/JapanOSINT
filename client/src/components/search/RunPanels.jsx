@@ -16,6 +16,7 @@ import {
 } from './links.js';
 import { serviceStatusView, callStatus, statusCounts, STATUS_VIEW } from './serviceStatus.js';
 import { formatPayload } from '../ui/jsonTokens.js';
+import { OutcomeText, ProvenanceLine } from './Outcome.jsx';
 import { SearchLinks, serviceDisplayName } from './pipeline.js';
 import { entityVisual } from '../../utils/entityVisuals.js';
 import { chipPop, skeletonBar } from './motionPresets.js';
@@ -268,15 +269,18 @@ export function EntitiesPanel({ snap, onPivot, defaultOpen = true }) {
 /* ============================= services ============================== */
 
 function SourceLine({ src }) {
-  const ok = (src.status || 'ok') === 'ok';
+  // No status from the server is "status not reported", in a neutral colour:
+  // never green, which would claim an answer nobody reported.
+  const status = src.status || null;
+  const tone = status === 'ok' ? 'text-neon-green' : status ? 'text-accent' : 'text-osint-text';
   return (
-    <span className="inline-flex items-center gap-1 rounded border border-osint-border bg-osint-bg/70 px-1.5 py-0.5 font-mono text-[10px]" title={src.detail || src.status}>
-      <span className={ok ? 'text-neon-green' : 'text-accent'}>{src.name}</span>
+    <span className="inline-flex items-center gap-1 rounded border border-osint-border bg-osint-bg/70 px-1.5 py-0.5 font-mono text-[10px]" title={src.detail || status || 'status not reported'}>
+      <span className={tone}>{src.name}</span>
       <span className="text-osint-muted">
         {/* `records` is null when the server could only attribute by HTTP
             host; printing 0 there would state a measurement nobody made. */}
         {typeof src.records === 'number' ? `${src.records} rec` : typeof src.requests === 'number' ? `${src.requests} req` : 'rec n/a'}
-        {' · '}{src.status || 'ok'}
+        {' · '}{status || 'status not reported'}
       </span>
     </span>
   );
@@ -437,7 +441,11 @@ function ResultBlock({ call, snap, anchorId, flash }) {
   const meta = (
     <>
       <Pill tone={CALL_TONE[st] || 'neutral'}><StatusMark status={st} size={9} />{st === 'completed' ? 'ok' : (STATUS_VIEW[st]?.label || st)}</Pill>
-      {typeof call.confidence === 'number' && call.confidence > 0 && <Pill tone="success">{Math.round(call.confidence)}% confidence</Pill>}
+      {/* The server's own figure, labelled as such (0 included); the
+        * current server no longer sends one. Not a measurement this page made. */}
+      {typeof call.confidence === 'number' && Number.isFinite(call.confidence) && (
+        <Pill tone="neutral" title="Confidence as reported by the server for this call">server confidence {Math.round(call.confidence)}</Pill>
+      )}
     </>
   );
   return (
@@ -446,11 +454,12 @@ function ResultBlock({ call, snap, anchorId, flash }) {
         <span className="text-osint-text">{name}</span>
         {ev && <span className="text-osint-muted">→ {call.entity}</span>}
         {call.resolved_from && <span className="text-accent" title={call.resolver ? `matched by ${call.resolver}` : undefined}>asked as {call.resolved_from}</span>}
-        <span className={st === 'completed' ? 'text-neon-green' : st === 'failed' ? 'text-neon-red' : 'text-osint-muted'}>· {call.success ? 'ok' : (call.error || 'no data')}</span>
+        <span className="text-osint-muted">·</span><OutcomeText result={call} />
         {typeof call.record_count === 'number' && (
           <span className="text-osint-muted">· {call.record_count.toLocaleString()} record{call.record_count === 1 ? '' : 's'} stored</span>
         )}
       </div>
+      <ProvenanceLine provenance={call.provenance} className="mb-1" />
       {/* Which upstream providers this call actually hit, and how many
           records each returned (results.services[i].sources). */}
       {Array.isArray(call.sources) && call.sources.length > 0 && (

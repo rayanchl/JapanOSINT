@@ -19,25 +19,32 @@
  *                 or every record is only links, the request echoed back,
  *                 engine bookkeeping, or an error the upstream reported
  *
- * THE CONTRACT (a collector or hpengine row DECLARES its outcome; the
- * structural judgement below is only the fallback):
+ * THE CONTRACT (the structural judgement is the rule; two things outrank it):
  *   - a `collector-status-notice` whose status is `no_data` (or `not_found`)
  *     and no records → empty; `needs_credential` / `no_api_key` →
  *     not_obtained (not_configured); a `collector-fetch-failure` → not_obtained
  *     (refused). These notices already existed; they now decide the outcome.
- *   - a record whose JSON payload carries `"jo_outcome"` set to "data",
- *     "empty" or "not_obtained" is taken at its word. The `jo_` prefix is
- *     deliberate: 215 recorded notices carry an upstream-ish `outcome` key, so
- *     a bare `outcome` would let an upstream field decide our verdict.
+ *   - an hpengine ROW may declare `outcome_when = "path=value:outcome"`
+ *     (lib/hpengine.h). The dispatcher hands the row's declaration to the
+ *     judge (rj_tally_add_declared), which reads it against the stored
+ *     record. Nothing is written into the record for it.
+ *
+ * A COLLECTOR DOES NOT JUDGE ITSELF (owner's decision 2026-12-12). Records
+ * used to be able to carry `"jo_outcome"`, taken at its word — and a value
+ * the judge did not know ("failed", "gated") was taken as DATA at confidence
+ * 70. The key is gone: it is not read, and a record that still carries it is
+ * judged on what it says like any other. A collector stays honest by
+ * structure: an honest empty is no record, a refusal is a failure (return
+ * <0, or the fetch-failure disclosure), a missing key is jo_needs_credential.
  *
  * WHAT IT DOES NOT DO. It never drops, edits or reorders a record (rule 2):
  * every record is still stored, captured and served; the outcome is a verdict
  * beside them. It cannot recognise a STATIC TEMPLATE it has not been told
  * about — a page that says the same paragraph for every entity reads as data
- * unless its text is engine bookkeeping. And a row it cannot see into (a
- * replayed recording keeps the first rows whole and only COUNTS the rest; a
- * payload cut mid-JSON) is counted as data: the judge may fail to demote, it
- * must never demote what it did not read.
+ * unless its text is engine bookkeeping. A payload cut mid-JSON is read as
+ * text and counted as data: the judge may fail to demote, it must never
+ * demote what it could not read. A record with NOTHING in it (no title, no
+ * summary, no payload) is not that case: it is not_obtained, "blank_record".
  *
  * Pure: no database, no network. Called by dual_emit() (live) and
  * osint_rejudge() (offline replay) through the same tally, so the replay
@@ -55,9 +62,22 @@ const char *rj_outcome_name(rj_outcome o);
 /* One record (never a notice). Returns its class and sets *why (static string,
  * may be NULL) to the reason when the class is not RJ_DATA:
  *   "declared", "says_not_found", "says_failed", "link_only", "search_link",
- *   "echo_only", "no_content". `entity` may be NULL. */
+ *   "echo_only", "no_content", "blank_record". `entity` may be NULL. */
 rj_outcome rj_judge_record(const intel_item *it, const char *entity,
                            const char **why);
+
+/* The same, for a record emitted by a row that declares `outcome_when`
+ * (NULL or "" = no declaration: exactly rj_judge_record). A matching entry
+ * decides the record ("declared" when it is not data). */
+rj_outcome rj_judge_record_declared(const intel_item *it, const char *entity,
+                                    const char *outcome_when, const char **why);
+
+/* 1 and *out set when an entry of `outcome_when` matches the record whose
+ * JSON payload is `payload` (the flattened record hpengine stores: `path` is
+ * a top-level key, matched exactly, and `value` the field as the engine
+ * renders a scalar). 0 when nothing matches, the payload is not a JSON
+ * object, or the spec is malformed. */
+int rj_declared(const char *outcome_when, const char *payload, rj_outcome *out);
 
 typedef struct {
   int data, empty, not_obtained;
@@ -73,6 +93,8 @@ typedef struct {
 } rj_tally;
 
 void rj_tally_add(rj_tally *t, const intel_item *it, const char *entity);
+void rj_tally_add_declared(rj_tally *t, const intel_item *it, const char *entity,
+                           const char *outcome_when);
 
 /* One record's shape: FNV-1a over its title, summary and every string or
  * number leaf of its JSON payload, skipping the request-echo / engine keys
@@ -93,7 +115,7 @@ void rj_tally_shape_hex(const rj_tally *t, char out[17]);
  *   data: NULL; empty: "no_records" | "declared_empty" | "says_not_found" |
  *   "declared"; not_obtained: "service_error" | "refused" | "not_configured" |
  *   "link_only" | "search_link" | "echo_only" | "says_failed" | "no_content" |
- *   "declared" | the notice's own status. */
+ *   "blank_record" | "declared" | the notice's own status. */
 rj_outcome rj_verdict(const rj_tally *t, int rc, int n_records,
                       const char *notice_status, const char **why);
 

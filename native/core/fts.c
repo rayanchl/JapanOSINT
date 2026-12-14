@@ -234,7 +234,17 @@ static size_t cp_len(const char *s, size_t len) {
   return n;
 }
 
+static char *fts_query_join(const char *raw, const char *sep, size_t seplen);
+
 char *fts_query_expr(const char *raw) {
+  return fts_query_join(raw, " AND ", 5);
+}
+
+char *fts_query_expr_any(const char *raw) {
+  return fts_query_join(raw, " OR ", 4);
+}
+
+static char *fts_query_join(const char *raw, const char *sep, size_t seplen) {
   if (!raw || !*raw) return NULL;
   char *seg = fts_segment(raw);
   if (!seg) return NULL;
@@ -258,7 +268,7 @@ char *fts_query_expr(const char *raw) {
     size_t len = i - start;
     if (!len || !has_indexable(seg + start, len)) continue;
 
-    if (ntok) { memcpy(out + o, " AND ", 5); o += 5; }
+    if (ntok) { memcpy(out + o, sep, seplen); o += seplen; }
     out[o++] = '"';
     for (size_t k = 0; k < len; k++) {
       char c = seg[start + k];

@@ -462,14 +462,12 @@ enum TimelineFormat {
         return f.string(from: d)
     }
 
-    /// `MM-dd HH:mm` in JST — the same shape the map's scrub bubble uses, so a
-    /// timestamp reads identically on both screens.
+    /// `MM-dd HH:mm` in UTC — the same shape and zone the map's scrub bubble
+    /// uses, so a timestamp reads identically on both screens. No zone suffix
+    /// here: the rows are narrow, and the screen's caption row carries the
+    /// "UTC" label for all of them (TimelineView.captionRow).
     static func stamp(_ d: Date) -> String {
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.dateFormat = "MM-dd HH:mm"
-        f.timeZone = TimeZone(identifier: "Asia/Tokyo")
-        return f.string(from: d)
+        utcStamp(d, format: "MM-dd HH:mm", labelled: false)
     }
 
     static func stamp(iso s: String?) -> String {
@@ -480,11 +478,10 @@ enum TimelineFormat {
     /// Axis / focus caption for one histogram bar.
     static func bucketLabel(_ t: String, size: TimelineBucketSize) -> String {
         guard let d = date(from: t) else { return t }
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.timeZone = TimeZone(identifier: "Asia/Tokyo")
-        f.dateFormat = size == .hour ? "MM-dd HH:00" : "MM-dd"
-        return f.string(from: d)
+        // UTC: the bucket keys are UTC hours / UTC days (timelineapi.c), so
+        // this is the bucket's own boundary, not a shifted reading of it.
+        return utcStamp(d, format: size == .hour ? "MM-dd HH:00" : "MM-dd",
+                        labelled: false)
     }
 
     /// "3h ago" style, matching the map's LIVE pill.

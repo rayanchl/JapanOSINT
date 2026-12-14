@@ -71,7 +71,7 @@ static int do_pref(const source_ctx *ctx, intel_sink *sink, const char *xmlname)
   char url[512];
   snprintf(url, sizeof url, "%s%s", XML_BASE, xmlname);
   char *xml = feed_get_text(ctx->http, url, 20000);
-  if (!xml) return 0;
+  if (!xml) return -1;             /* a listed prefecture file, not read */
 
   char pref[64];
   pref_of(xmlname, pref, sizeof pref);
@@ -194,13 +194,20 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     return 0;                       /* honest empty, not an error */
   }
 
-  int total = 0;
+  int total = 0, failed = 0;
   for (int i = 0; i < np; i++) {
-    total += do_pref(ctx, sink, prefs[i]);
+    jo_acc(do_pref(ctx, sink, prefs[i]), &total, &failed);
     free(prefs[i]);
   }
-  fprintf(stderr, "[wifi-hotspots-freespot] %d prefecture files, emitted %d\n",
-          np, total);
+  fprintf(stderr, "[wifi-hotspots-freespot] %d prefecture files, emitted %d, "
+          "%d unread\n", np, total, failed);
+  /* A prefecture file the picker lists but that could not be read is not a
+   * prefecture with no hotspots. */
+  if (failed && total == 0) return -1;
+  if (failed)
+    jo_truncation_notice_ex(sink, "wifi-hotspots-freespot", "prefectures", total, -1,
+                            "some prefecture files listed by the picker could not be read",
+                            "re-run; each file is fetched again", NULL);
   return 0;
 }
 

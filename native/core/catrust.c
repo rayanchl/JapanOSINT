@@ -6,9 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#ifndef JO_REPO_ROOT
-#define JO_REPO_ROOT "/Users/rayan/OSINTsaas"
-#endif
+#include "reporoot.h"
 
 /* Under native/, not the repo's /data/, which .gitignore holds for relocated
  * RUNTIME data (models, the breach corpus). This bundle is SOURCE: it is

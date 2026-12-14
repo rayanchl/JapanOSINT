@@ -42,7 +42,30 @@ typedef struct {
   int derived;         /* derived pivots appended (pipeline_menu_add_derived);
                         * -1: the index could not route scheduled sources   */
   char derived_why[160]; /* why none, when derived <= 0                      */
+  int ja_sentence;     /* a Japanese sentence: not taken as a bare name      */
 } osint_menu_info;
+
+/* THE QUERY AS ROUTING READS IT (2026-12-13). A query typed with a Japanese
+ * IME arrives full-width: ０９０－１２３４－５６７８, ｊｏｈｎ＠ｅｘａｍｐｌｅ．ｃｏｍ,
+ * １９２．１６８．０．１. None of them has a shape until it is folded, so each was
+ * guessed a person, company or username and routed as one.
+ *
+ * pipeline_query_fold() is the WIDTH fold only, nothing else: full-width ASCII
+ * U+FF01–FF5E to ASCII, the ideographic space U+3000 to ' ', the dashes
+ * U+2010–2015 and U+2212 to '-', and the long-vowel mark ー/ｰ to '-' only
+ * between two digits (an IME's phone-number dash). No case fold (a base58
+ * address is case-sensitive), no kana fold (the model reads the query). Never
+ * longer than its input; malloc'd; NULL only when out of memory. */
+char *pipeline_query_fold(const char *query);
+
+/* 1 when `query` reads as a JAPANESE SENTENCE rather than a name: it has
+ * sentence punctuation (。、？！) next to Japanese text, or at least two runs
+ * of hiragana that follow kanji or katakana (particles and okurigana:
+ * トヨタ|の|最近|の|リコール情報|を|調べて). A name has at most one
+ * (山田さん). route_types tokenises on ASCII spaces with English function
+ * words, so without this a whole Japanese sentence was one "word" and guessed
+ * a bare name. */
+int pipeline_ja_sentence(const char *query);
 
 /* The service menu the phase-1 analysis model is shown for `query`, cut to
  * `max_bytes` (0 = no measured budget), with the ids on it in `ids`/`n`

@@ -113,7 +113,12 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   char *body = (hc == 0 && hr.body) ? strdup(hr.body) : NULL;
   http_response_free(&hr);
 
-  if (hc != 0 || status != 200 || !body) { if (body) free(body); return 0; }
+  /* the page was not obtained: not "no technologies detected" */
+  if (hc != 0 || status != 200 || !body) {
+    fprintf(stderr, "[TECH_STACK] fetch failed status=%ld\n", status);
+    if (body) free(body);
+    return -1;
+  }
 
   int n = (int)(sizeof signatures / sizeof signatures[0]);
   for (int i = 0; i < n; i++) {

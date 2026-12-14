@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo } from 'react';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { api } from '../api/client.js';
+import { useAppQueryClient, useQueryScope } from '../api/queryClient.js';
 
 /**
  * Cursor-paged reader for the intel feed envelope
@@ -11,82 +13,49 @@ import { api } from '../api/client.js';
  * lang_view. A failed request lands in `error` and is never an empty page.
  */
 export function useIntelItems(path, params, { enabled = true } = {}) {
-  const [items, setItems] = useState([]);
-  const [page, setPage] = useState(null);
-  const [meta, setMeta] = useState(null);
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(Boolean(enabled));
-  const [loadingMore, setLoadingMore] = useState(false);
-  const seq = useRef(0);
+  // TanStack Query (2026-12-13): one infinite query per (path, params). The
+  // contract is unchanged: `reload` starts again from the first page,
+  // `loadMore` appends the next cursor page, and a failure is `error`.
+  const client = useAppQueryClient();
   const key = JSON.stringify(params || {});
+  // Workspace and account lead the key: one tenant's feed is never another's.
+  const scope = useQueryScope();
+  const queryKey = useMemo(() => [...scope, 'intel-items', path, key], [scope, path, key]);
+  const q = useInfiniteQuery({
+    queryKey,
+    queryFn: ({ pageParam, signal }) => {
+      const query = { ...JSON.parse(key) };
+      if (pageParam) query.cursor = pageParam;
+      return api.get(path, { query, signal });
+    },
+    initialPageParam: null,
+    getNextPageParam: (last) => last?.page?.next_cursor || undefined,
+    enabled: Boolean(enabled),
+  }, client);
 
-  const fetchPage = useCallback(async (cursor) => {
-    const q = { ...(params || {}) };
-    if (cursor) q.cursor = cursor;
-    return api.get(path, { query: q });
-  }, [path, key]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pages = q.data?.pages;
+  const items = useMemo(
+    () => (pages || []).flatMap((pg) => (Array.isArray(pg?.data) ? pg.data : [])),
+    [pages],
+  );
+  const last = pages && pages.length ? pages[pages.length - 1] : null;
+  const page = last?.page || null;
+  const meta = last?.meta || null;
 
-  const load = useCallback(async () => {
-    if (!enabled) { setLoading(false); return; }
-    const my = ++seq.current;
-    setLoading(true);
-    try {
-      const j = await fetchPage(null);
-      if (my !== seq.current) return;
-      setItems(Array.isArray(j?.data) ? j.data : []);
-      setPage(j?.page || null);
-      setMeta(j?.meta || null);
-      setError(null);
-    } catch (e) {
-      if (my !== seq.current) return;
-      setError(e);
-    } finally { if (my === seq.current) setLoading(false); }
-  }, [fetchPage, enabled]);
-
-  // A new request identity starts a load: flag it while rendering, not in the effect.
-  const requestId = `${enabled ? 1 : 0}|${key}|${path}`;
-  const [prevRequestId, setPrevRequestId] = useState(requestId);
-  if (prevRequestId !== requestId) { setPrevRequestId(requestId); if (enabled) setLoading(true); }
-
-  // State is set only from the async continuation; `seq` drops a stale answer.
-  useEffect(() => {
-    if (!enabled) return;
-    const my = ++seq.current;
-    (async () => {
-      try {
-        const j = await fetchPage(null);
-        if (my !== seq.current) return;
-        setItems(Array.isArray(j?.data) ? j.data : []);
-        setPage(j?.page || null);
-        setMeta(j?.meta || null);
-        setError(null);
-      } catch (e) {
-        if (my !== seq.current) return;
-        setError(e);
-      } finally { if (my === seq.current) setLoading(false); }
-    })();
-  }, [fetchPage, enabled]);
-
+  const reload = useCallback(
+    () => client.resetQueries({ queryKey, exact: true }),
+    [client, queryKey],
+  );
+  const { hasNextPage, isFetchingNextPage, fetchNextPage } = q;
   const loadMore = useCallback(async () => {
-    const cur = page?.next_cursor;
-    if (!cur || loadingMore) return;
-    const my = seq.current;
-    setLoadingMore(true);
-    try {
-      const j = await fetchPage(cur);
-      if (my !== seq.current) return;
-      setItems((xs) => [...xs, ...(Array.isArray(j?.data) ? j.data : [])]);
-      setPage(j?.page || null);
-      setMeta(j?.meta || null);
-      setError(null);
-    } catch (e) {
-      if (my === seq.current) setError(e);
-    } finally { setLoadingMore(false); }
-  }, [page, loadingMore, fetchPage]);
+    if (!hasNextPage || isFetchingNextPage) return;
+    await fetchNextPage();
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
+  const loading = Boolean(enabled) && q.isPending;
   const total = page?.total ?? null;
   const totalGte = page?.total_gte ?? null;
-  return { items, page, meta, error, loading: enabled && loading, loadingMore, reload: load, loadMore,
+  return { items, page, meta, error: q.error || null, loading, loadingMore: isFetchingNextPage, reload, loadMore,
     hasMore: Boolean(page?.next_cursor), total, totalGte };
 }
 

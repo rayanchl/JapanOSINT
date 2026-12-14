@@ -16,6 +16,7 @@
 #include "relevance.h"      /* RELEV_SIM_MIN               */
 #include "suggest.h"        /* SUGGEST_MIN_COS             */
 #include "camera_dupes.h"   /* CAM_DUP_COSINE_MIN          */
+#include "entity_review.h"  /* ENTITY_MERGE_VERDICT_MIN_DEFAULT */
 #include "lib/joenv.h"
 
 /* Defined beside their callers (static there); the values are repeated here
@@ -74,6 +75,51 @@ static const threshold_def DEFS[] = {
     "Question routing: a question with no entity reads the stored records of "
     "every scheduled source whose card is at least this similar; lower reads "
     "more sources (collectors/sources/jp_corpus_lookup.c)." },
+  /* Not a similarity: the entity judge's own confidence. It is here so the
+   * value in force is visible and movable like the rest, and is never again a
+   * literal in SQL (audit 2026-12-12). It no longer merges anything by
+   * itself (core/entity_review.h). */
+  { "entity_merge_verdict_min", "JO_ENTITY_MERGE_VERDICT_MIN",
+    ENTITY_MERGE_VERDICT_MIN_DEFAULT, 0.0, 1.0, "llm_confidence",
+    "Entity resolver: a same=true verdict at or above this confidence is "
+    "merged when the pair shares an exact identifier (法人番号, email, phone, "
+    "URL, id) and otherwise queued for review; below it nothing happens "
+    "(core/entity_review.h)." },
+  /* PRIORS, not similarities (2026-12-13). Confidences the graph writers used
+   * to spell as literals (pipeline.c 0.9/0.6 mentions and 0.75/0.70/0.50/0.40
+   * reported_by edges; entity_enrich.c 0.9/0.6/0.3 from the model's own
+   * label and a 1.0 co_mention). None has been measured: each is a stated
+   * prior, visible and movable here, and labelled so (calibration "prior"). */
+  { "mention_prior_exact", "JO_MENTION_PRIOR_EXACT", 0.90, 0.0, 1.0, "prior",
+    "Entity extraction: confidence of a mention whose value the item holds "
+    "byte for byte (core/entity_enrich.c)." },
+  { "mention_prior_folded", "JO_MENTION_PRIOR_FOLDED", 0.60, 0.0, 1.0, "prior",
+    "Entity extraction: confidence of a mention found in the item only after "
+    "width/kana/case folding, or for a phone without separators "
+    "(core/entity_enrich.c)." },
+  { "mention_prior_query", "JO_MENTION_PRIOR_QUERY", 0.90, 0.0, 1.0, "prior",
+    "Search ingest: confidence of a mention of an entity the query itself "
+    "named (core/pipeline.c)." },
+  { "mention_prior_discovered", "JO_MENTION_PRIOR_DISCOVERED", 0.60, 0.0, 1.0,
+    "prior",
+    "Search ingest: confidence of a mention of an entity a follow-up round "
+    "discovered in pivot results (core/pipeline.c)." },
+  { "edge_prior_live_query", "JO_EDGE_PRIOR_LIVE_QUERY", 0.75, 0.0, 1.0, "prior",
+    "reported_by edge weight for a finding obtained by a live query "
+    "(core/pipeline.c record_findings_graph)." },
+  { "edge_prior_from_cache", "JO_EDGE_PRIOR_FROM_CACHE", 0.70, 0.0, 1.0, "prior",
+    "reported_by edge weight for a finding served from a cache "
+    "(core/pipeline.c)." },
+  { "edge_prior_model_inferred", "JO_EDGE_PRIOR_MODEL_INFERRED", 0.50, 0.0, 1.0,
+    "prior",
+    "reported_by edge weight for a finding a collector obtained through the "
+    "LLM (core/pipeline.c)." },
+  { "edge_prior_unknown", "JO_EDGE_PRIOR_UNKNOWN", 0.40, 0.0, 1.0, "prior",
+    "reported_by edge weight for a finding whose way of being obtained is not "
+    "known (core/pipeline.c)." },
+  { "edge_prior_co_mention", "JO_EDGE_PRIOR_CO_MENTION", 0.30, 0.0, 1.0, "prior",
+    "co_mention edge weight contributed by one item naming both entities; "
+    "items combine by noisy-OR (core/entity_enrich.c)." },
 };
 #define NDEFS ((int)(sizeof DEFS / sizeof DEFS[0]))
 
@@ -223,6 +269,28 @@ int threshold_reset(db_handle *db, const char *key) {
   return 0;
 }
 
+/* UNCALIBRATED FOR THE MODEL IN USE (audit 2026-12-12). The only measurement
+ * of these cut-offs (docs/measured-thresholds-2026-10-23.md) was taken on
+ * multilingual-e5-large-q8_0; the live indexes are built with bge-m3-Q8_0,
+ * whose unrelated-pair band has not been measured, so no embedding value here
+ * is known to separate anything on it. Said on every entry and in the list's
+ * meta rather than only in a doc. Measure with
+ *   python3 native/tools/measure_thresholds.py --embed-url <bge-m3 server>
+ *     --db <a COPY of the database> --cap 200
+ * and replace this note when a key has been measured on bge-m3. */
+#define THRESHOLD_CALIBRATION_NOTE \
+  "Embedding thresholds were measured on multilingual-e5-large-q8_0 " \
+  "(docs/measured-thresholds-2026-10-23.md); the live indexes use " \
+  "bge-m3-Q8_0, on which none has been measured. Measure: python3 " \
+  "native/tools/measure_thresholds.py --embed-url <bge-m3 server> " \
+  "--db <copy of the database> --cap 200"
+
+static const char *threshold_calibration(const threshold_def *d) {
+  if (!strcmp(d->metric, "llm_confidence")) return "not-an-embedding-threshold";
+  if (!strcmp(d->metric, "prior")) return "prior-not-measured";
+  return "uncalibrated-for-bge-m3";
+}
+
 cJSON *threshold_json(const char *key) {
   int i = idx_of(key);
   if (i < 0) return NULL;
@@ -246,6 +314,7 @@ cJSON *threshold_json(const char *key) {
   if (env_value(d, &ev)) cJSON_AddNumberToObject(o, "env_value", ev);
   else                   cJSON_AddNullToObject(o, "env_value");
   cJSON_AddStringToObject(o, "metric", d->metric);
+  cJSON_AddStringToObject(o, "calibration", threshold_calibration(d));
   cJSON_AddStringToObject(o, "description", d->description);
   if (has && by[0]) cJSON_AddStringToObject(o, "updated_by", by);
   else              cJSON_AddNullToObject(o, "updated_by");
@@ -262,6 +331,7 @@ char *threshold_list_json(void) {
   cJSON *meta = cJSON_AddObjectToObject(root, "meta");
   cJSON_AddNumberToObject(meta, "count", NDEFS);
   cJSON_AddStringToObject(meta, "order", "db > env > default");
+  cJSON_AddStringToObject(meta, "calibration", THRESHOLD_CALIBRATION_NOTE);
   char *out = cJSON_PrintUnformatted(root);
   cJSON_Delete(root);
   return out;

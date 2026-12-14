@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { LuDownload, LuNetwork, LuSearchX } from 'react-icons/lu';
 import { useEntitySearch } from '../../hooks/useSearch.js';
+import { IdentityBadge } from './identity.jsx';
 import { recordSearch, useRecordSearch } from '../../api/searchHistory.js';
 import { downloadExport } from '../../hooks/useCases.js';
 import { errorMessage } from '../../api/client.js';
@@ -91,6 +92,14 @@ export default function EntitiesPage() {
         <ErrorNotice title="Entity search failed" error={error}>Not a statement that nothing matched.</ErrorNotice>
       )}
 
+      {/* No entity matched every word, so the server answered entities that
+        * match ANY of them (filters.match = "any_token"): a weaker match. */}
+      {!loading && !error && meta?.filters?.match === 'any_token' && results.length > 0 && (
+        <div className="text-caption text-accent">
+          Matched any word: no entity matched every word of the query, so these match at least one.
+        </div>
+      )}
+
       {results.length > 0 && (
         <Card padded={false}>
           <ul className="divide-y divide-osint-border">
@@ -103,6 +112,7 @@ export default function EntitiesPage() {
                 >
                   <EntityTypeChip type={e.type} />
                   <span className="text-sm text-osint-text flex-1 truncate">{e.value}</span>
+                  <IdentityBadge identity={e.identity ?? null} />
                   <span className="text-caption font-mono text-osint-muted tabular-nums">{e.mention_count} mentions</span>
                 </button>
               </li>

@@ -154,6 +154,8 @@ struct hs_conn {
   size_t head_len, content_len, scan_len, cpos, chunk_left;
   hs_buf body;                   /* de-chunked body */
   long long req_start, last_rx, last_io, tx_mark;
+  long long body_start;          /* when the head was framed (PH_BODY began) */
+  int got_bytes;                 /* the peer has sent at least one byte */
 };
 
 hs_mgr *hs_mgr_new(hs_handler handler);           /* NULL on failure */
@@ -161,6 +163,20 @@ void    hs_mgr_free(hs_mgr *m);                   /* closes every connection */
 /* Tunables, valid before and after hs_listen. */
 void hs_mgr_limits(hs_mgr *m, size_t max_body, long read_ms, long head_ms,
                    long idle_ms, int max_conns);
+/* TOTAL deadline for a request body, from the end of its head (default 120 s;
+ * <= 0 leaves it). read_ms bounds the GAP between two reads, so without this a
+ * client dribbling one byte every read_ms - 1 held a connection and up to
+ * max_body of buffer for as long as it liked (slow-body DoS). Exceeded: 408. */
+void hs_mgr_body_deadline(hs_mgr *m, long body_ms);
+/* At most `max_per_peer` open connections per non-loopback peer address
+ * (default 64; 0 = no per-peer cap). A connection over it is closed at
+ * accept. Loopback is exempt: it is the reverse proxy, whose connections all
+ * share one address and which applies its own per-client limits. Separately,
+ * a connection that has never sent a byte is closed after head_ms (not the
+ * keep-alive idle_ms), and EMFILE pauses the listeners ~100 ms instead of
+ * sleeping on the loop. `cap_loopback` 1 caps loopback too (tests; a
+ * deployment without a proxy in front). */
+void hs_mgr_peer_cap(hs_mgr *m, int max_per_peer, int cap_loopback);
 
 /* "http://host:port" or "host:port". Returns the bound port (useful with
  * port 0), or -1. */

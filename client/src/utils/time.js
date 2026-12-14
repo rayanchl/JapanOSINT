@@ -48,16 +48,44 @@ export function relativeTime(iso) {
   return suffix(`${Math.floor(h / 24)}d`);
 }
 
-/** Absolute JST timestamp, falling back to the raw string on bad input. */
+const p2 = (n) => String(n).padStart(2, '0');
+
+/** A Date as `YYYY-MM-DD HH:MM:SS UTC` (or `HH:MM:SS UTC` with `timeOnly`).
+ *  Every absolute time the UI prints is UTC and says so (owner's decision
+ *  2026-12-12: UTC everywhere). */
+export function utcString(d, { timeOnly = false, seconds = true } = {}) {
+  if (!(d instanceof Date) || Number.isNaN(d.getTime())) return '';
+  const t = `${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}${seconds ? `:${p2(d.getUTCSeconds())}` : ''}`;
+  if (timeOnly) return `${t} UTC`;
+  return `${d.getUTCFullYear()}-${p2(d.getUTCMonth() + 1)}-${p2(d.getUTCDate())} ${t} UTC`;
+}
+
+const DATE_ONLY = /^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/;
+const HAS_ZONE = /(Z|[+-]\d{2}:?\d{2})$/i;
+const ISO_LIKE = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/;
+
+/**
+ * A timestamp as it was obtained, never a rewritten one:
+ *   - a date with no time stays a date (no invented 00:00 or 09:00);
+ *   - an instant that states its zone (`Z`, an offset, epoch, or SQLite's own
+ *     UTC spelling) is shown in UTC and labelled;
+ *   - a date-time with NO zone is printed as the upstream wrote it and marked
+ *     `(zone not stated)`: its zone is not ours to guess;
+ *   - anything else is returned unchanged.
+ */
+export function fmtObtainedTime(v) {
+  if (v == null || v === '') return '—';
+  if (v instanceof Date || typeof v === 'number') return utcString(parseServerTime(v)) || String(v);
+  if (typeof v !== 'string') return String(v);
+  const s = v.trim();
+  if (DATE_ONLY.test(s)) return s;
+  if (SQLITE_UTC.test(s)) return utcString(parseServerTime(s)) || s;
+  if (!ISO_LIKE.test(s)) return s;
+  if (!HAS_ZONE.test(s)) return `${s} (zone not stated)`;
+  return utcString(new Date(s)) || s;
+}
+
+/** Absolute timestamp for display: UTC, labelled; see fmtObtainedTime. */
 export function fmtAbs(iso) {
-  if (!iso) return '—';
-  try {
-    const d = parseServerTime(iso);
-    if (Number.isNaN(d.getTime())) return String(iso);
-    return d.toLocaleString('en-GB', {
-      timeZone: 'Asia/Tokyo',
-      dateStyle: 'short',
-      timeStyle: 'medium',
-    });
-  } catch { return iso; }
+  return fmtObtainedTime(iso);
 }

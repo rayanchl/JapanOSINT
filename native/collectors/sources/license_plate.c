@@ -35,7 +35,11 @@ static int plate_run(const source_ctx *ctx, intel_sink *sink) {
 
   http_response hr = {0};
   if (http_request(ctx->http, "GET", url, headers[0] ? headers : NULL, NULL, 0, 12000, 1, &hr) != 0 ||
-      hr.status != 200 || !hr.body) { http_response_free(&hr); return 0; }
+      hr.status != 200 || !hr.body) {
+    /* the configured provider refused or did not answer: not "no record" */
+    fprintf(stderr, "[LICENSE_PLATE_LOOKUP] provider http status=%ld\n", hr.status);
+    http_response_free(&hr); return -1;
+  }
   cJSON *j = cJSON_Parse(hr.body);
   /* pass the provider payload through verbatim (or raw string if not JSON) */
   cJSON *data = cJSON_CreateObject();

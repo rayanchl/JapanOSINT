@@ -67,6 +67,7 @@ int main(void) {
   if (!dbp || !*dbp) { fprintf(stderr, "set JO_DB to a scratch path\n"); return 2; }
   db_handle db = {0};
   assert(db_open(&db, NULL, NULL) == 0);
+  unsetenv(AUDIT_HMAC_KEY_ENV);          /* the unkeyed half runs first */
 
   /* Two legacy rows, as written before the writer chained. */
   exec_ok(&db, "INSERT INTO audit_events(id,tenant_id,action) VALUES"
@@ -88,6 +89,9 @@ int main(void) {
   cJSON *o = verify(&db, "tA");
   assert(cJSON_IsTrue(cJSON_GetObjectItem(o, "ok")));
   assert(num(o, "count") == 20 && "the walk covers the rows, not zero of them");
+  assert(cJSON_IsFalse(cJSON_GetObjectItem(o, "keyed")) &&
+         cJSON_IsString(cJSON_GetObjectItem(o, "integrity_note")) &&
+         "an unkeyed chain says it is unkeyed");
   assert(num(o, "unchained") == 2 && "legacy rows are reported, not skipped");
   cJSON_Delete(o);
   o = verify(&db, "tB");
@@ -219,6 +223,69 @@ int main(void) {
       assert(strcmp(cJSON_GetObjectItem(r, "action")->valuestring, "threshold.set") != 0
              && "a workspace list never carries a platform row");
     cJSON_Delete(l); }
+
+  /* ── the chain key (2026-12-12) ──
+   * tK: 3 rows before the key exists, then the key is set and 3 more follow.
+   * The walk verifies, says it is keyed, and counts each kind. */
+  for (int i = 0; i < 3; i++) audit_write(&db, "tK", "u", "pre.key", NULL, NULL);
+  setenv(AUDIT_HMAC_KEY_ENV, "short", 1);
+  assert(audit_chain_key_state(NULL) == AUDIT_KEY_TOO_SHORT &&
+         "a key too short to be a secret is refused, not used");
+  o = verify(&db, "tK");
+  assert(cJSON_IsFalse(cJSON_GetObjectItem(o, "keyed")) &&
+         strstr(cJSON_GetObjectItem(o, "integrity_note")->valuestring, "too short"));
+  cJSON_Delete(o);
+  setenv(AUDIT_HMAC_KEY_ENV, "0123456789abcdef0123456789abcdef-test-key", 1);
+  assert(audit_chain_key_state(NULL) == AUDIT_KEY_SET);
+  for (int i = 0; i < 3; i++) audit_write(&db, "tK", "u", "post.key", NULL, NULL);
+  o = verify(&db, "tK");
+  assert(cJSON_IsTrue(cJSON_GetObjectItem(o, "ok")) && num(o, "count") == 6);
+  assert(cJSON_IsTrue(cJSON_GetObjectItem(o, "keyed")));
+  assert(num(o, "keyed_rows") == 3 && num(o, "unkeyed_rows") == 3);
+  cJSON_Delete(o);
+
+  /* The attack the key exists for: someone with the database but not the key
+   * edits keyed row 5 and recomputes its hash and row 6's the only way they
+   * can, unkeyed. Internally consistent; the walk still breaks at row 5. */
+  { char id5[40], id6[40], ts5[32], ts6[32], prev5[65], h5[65], h6[65];
+    sqlite3_stmt *q;
+    assert(sqlite3_prepare_v2(db.h, "SELECT id,ts,prev_hash,chain_seq FROM "
+             "audit_events WHERE tenant_id='tK' AND chain_seq IN (5,6) "
+             "ORDER BY chain_seq", -1, &q, NULL) == SQLITE_OK);
+    assert(sqlite3_step(q) == SQLITE_ROW);
+    snprintf(id5, sizeof id5, "%s", (const char *)sqlite3_column_text(q, 0));
+    snprintf(ts5, sizeof ts5, "%s", (const char *)sqlite3_column_text(q, 1));
+    snprintf(prev5, sizeof prev5, "%s", (const char *)sqlite3_column_text(q, 2));
+    assert(sqlite3_step(q) == SQLITE_ROW);
+    snprintf(id6, sizeof id6, "%s", (const char *)sqlite3_column_text(q, 0));
+    snprintf(ts6, sizeof ts6, "%s", (const char *)sqlite3_column_text(q, 1));
+    sqlite3_finalize(q);
+    audit_row_hash_unkeyed(id5, "tK", "u", "post.key", "forged", "{}", ts5,
+                           NULL, NULL, prev5, 5, h5);
+    audit_row_hash_unkeyed(id6, "tK", "u", "post.key", NULL, "{}", ts6,
+                           NULL, NULL, h5, 6, h6);
+    char sql[512];
+    snprintf(sql, sizeof sql, "UPDATE audit_events SET target='forged',"
+             "row_hash='%s' WHERE tenant_id='tK' AND chain_seq=5", h5);
+    exec_ok(&db, sql);
+    snprintf(sql, sizeof sql, "UPDATE audit_events SET prev_hash='%s',"
+             "row_hash='%s' WHERE tenant_id='tK' AND chain_seq=6", h5, h6);
+    exec_ok(&db, sql);
+    o = verify(&db, "tK");
+    assert(cJSON_IsFalse(cJSON_GetObjectItem(o, "ok")) &&
+           "a rewrite without the key is found");
+    assert(num(o, "brokenAt") == 4);
+    assert(strstr(cJSON_GetObjectItem(o, "reason")->valuestring, "unkeyed row after"));
+    cJSON_Delete(o);
+    /* The same rewrite with the key unset again verifies: that is exactly what
+     * "unkeyed" means, and why the reply says so. */
+    unsetenv(AUDIT_HMAC_KEY_ENV);
+    o = verify(&db, "tK");
+    assert(cJSON_IsFalse(cJSON_GetObjectItem(o, "keyed")));
+    assert(cJSON_IsFalse(cJSON_GetObjectItem(o, "ok")) &&
+           "the genuinely keyed row 4 no longer verifies without the key");
+    cJSON_Delete(o);
+    printf("  keyed chain: a consistent unkeyed rewrite is found: ok\n"); }
 
   db_close(&db);
   printf("test_audit_chain: ok\n");

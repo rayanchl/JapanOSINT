@@ -1,6 +1,7 @@
 import React from 'react';
 import { LuPlus, LuTrash2 } from 'react-icons/lu';
 import { Button, Input, Field, Select, Pill, cx } from '../ui/kit.jsx';
+import { utcString, parseServerTime } from '../../utils/time.js';
 
 /**
  * Pieces shared by the alert-rule editor and "turn into alert" flows.
@@ -88,18 +89,27 @@ export function ChannelPills({ channels }) {
 }
 
 /** ISO string in the future → the rule is muted. */
+// muted_until is the server's own column (UTC). A zone-less spelling, with a
+// space or a `T`, is UTC: never this browser's local time.
+const ZONED = /(Z|[+-]\d{2}:?\d{2})$/i;
+function parseMutedUntil(v) {
+  const s = String(v).trim();
+  if (/^\d{4}-\d{2}-\d{2}T[\d:.]+$/.test(s) && !ZONED.test(s)) return new Date(`${s}Z`);
+  return parseServerTime(s);
+}
+
 export function isMuted(mutedUntil) {
   if (!mutedUntil) return false;
-  const t = new Date(mutedUntil.includes('T') ? mutedUntil : mutedUntil.replace(' ', 'T') + 'Z').getTime();
+  const t = parseMutedUntil(mutedUntil).getTime();
   return Number.isFinite(t) && t > Date.now();
 }
 
 export function muteLabel(mutedUntil) {
   if (!isMuted(mutedUntil)) return null;
-  const t = new Date(mutedUntil.includes('T') ? mutedUntil : mutedUntil.replace(' ', 'T') + 'Z');
+  const t = parseMutedUntil(mutedUntil);
   const years = (t.getTime() - Date.now()) / (365 * 864e5);
   if (years > 50) return 'muted forever';
-  return `muted until ${t.toLocaleString('en-GB', { timeZone: 'Asia/Tokyo', dateStyle: 'short', timeStyle: 'short' })}`;
+  return `muted until ${utcString(t, { seconds: false })}`;
 }
 
 export const MUTE_OPTIONS = [
@@ -119,7 +129,7 @@ export function joinList(a) { return Array.isArray(a) ? a.join(', ') : ''; }
 export function predicateSummary(p) {
   if (!p || typeof p !== 'object') return 'matches everything';
   const parts = [];
-  if (p.mode === 'llm' && p.nl_query) parts.push(`described “${p.nl_query}” (similarity ≥ ${p.threshold ?? 0.82})`);
+  if (p.mode === 'llm' && p.nl_query) parts.push(`described “${p.nl_query}” (similarity ≥ ${p.threshold ?? 'the server default threshold'})`);
   if (p.q) parts.push(`q=${p.q}`);
   if (p.source_ids?.length) parts.push(`${p.source_ids.length} source${p.source_ids.length === 1 ? '' : 's'}`);
   if (p.tags_any?.length) parts.push(`tags any [${p.tags_any.join(', ')}]`);

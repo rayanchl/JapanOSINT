@@ -211,6 +211,7 @@ static inline int av_arcgis_run_ex(const source_ctx *ctx, intel_sink *sink,
                                    av_arc_decor decor, const char *tag,
                                    int page, int timeout_ms) {
   int total = 0, offset = 0, page_no = 0, capped = 0;
+  const char *midwalk = NULL;     /* why a walk past page 1 stopped early */
   for (;;) {
     char url[768];
     snprintf(url, sizeof url,
@@ -219,14 +220,23 @@ static inline int av_arcgis_run_ex(const source_ctx *ctx, intel_sink *sink,
              service, offset, page);
     const char *hdrs[] = { "Accept: application/json", NULL };
     char *body = jo_get_t(ctx, url, hdrs, tag, timeout_ms);
-    if (!body) return page_no == 0 ? -1 : total;   /* R3: only a real fetch
-                                                    * failure is an error */
+    if (!body) {                                   /* R3: a real fetch failure */
+      if (page_no == 0) return -1;
+      midwalk = "a later page could not be fetched";
+      break;
+    }
     cJSON *doc = cJSON_Parse(body);
     free(body);
-    if (!doc) return page_no == 0 ? -1 : total;
-
-    cJSON *feats = cJSON_GetObjectItem(doc, "features");
-    int nfeat = cJSON_IsArray(feats) ? cJSON_GetArraySize(feats) : 0;
+    /* ArcGIS answers its errors with HTTP 200 and {"error":{...}}: a body
+     * with no features array is a refused query, never an empty layer. */
+    cJSON *feats = doc ? cJSON_GetObjectItem(doc, "features") : NULL;
+    if (!doc || cJSON_GetObjectItem(doc, "error") || !cJSON_IsArray(feats)) {
+      cJSON_Delete(doc);
+      if (page_no == 0) return -1;
+      midwalk = "a later page was not a feature collection (an ArcGIS error)";
+      break;
+    }
+    int nfeat = cJSON_GetArraySize(feats);
     if (nfeat == 0) { cJSON_Delete(doc); break; }
 
     if (decor) {
@@ -247,9 +257,28 @@ static inline int av_arcgis_run_ex(const source_ctx *ctx, intel_sink *sink,
     if (!more) break;
     if (total >= cap) { capped = 1; break; }
   }
+  /* A cap or a failed later page leaves part of the layer unread: stated in
+   * the data, not only in this log line (rule 2). */
+  if (capped || midwalk) {
+    cJSON *x = cJSON_CreateObject();
+    if (x) {
+      cJSON_AddStringToObject(x, "layer", service);
+      cJSON_AddNumberToObject(x, "pages_read", page_no);
+      cJSON_AddNumberToObject(x, "features_read", offset);
+      if (capped) cJSON_AddNumberToObject(x, "per_run_cap", cap);
+    }
+    jo_truncation_notice_ex(sink, ctx->source_id ? ctx->source_id : tag,
+      service, total, -1,
+      capped ? "the per-run cap was reached and the layer flagged more features"
+             : midwalk,
+      capped ? "raise the layer's per-run cap (documented in its file header)"
+             : "re-run; the layer pages with resultOffset", x);
+  }
   if (capped)
     fprintf(stderr, "[%s] emitted %d — PER-RUN CAP reached, layer has more "
                     "(documented in the file header)\n", tag, total);
+  else if (midwalk)
+    fprintf(stderr, "[%s] emitted %d — walk stopped: %s\n", tag, total, midwalk);
   else
     fprintf(stderr, "[%s] emitted %d (complete sweep)\n", tag, total);
   return total;

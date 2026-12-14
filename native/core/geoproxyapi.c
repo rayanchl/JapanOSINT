@@ -12,7 +12,8 @@
 #include <time.h>
 #include <math.h>
 #include <pthread.h>
-#define UA "JapanOSINT/1.0 (github.com/rayanchl/JapanOSINT)"
+/* The project's identity, not a person's (2026-12-12): the engine agent. */
+#define UA JO_USER_AGENT
 
 typedef struct { char key[256]; char *val; time_t exp; } cent;
 static cent CACHE[256]; static int ncache;
@@ -85,10 +86,11 @@ static double jnum(cJSON *o,const char *k){ cJSON *v=cJSON_GetObjectItem(o,k);
   return NAN; }
 
 /* ── geocode ─────────────────────────────────────────────────────────── */
-static cJSON *fwd_nominatim(const char *q){
+static cJSON *fwd_nominatim(const char *q,int *answered){
   char e[512],u[700]; urlenc(q,e,sizeof e);
   snprintf(u,sizeof u,"https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=jp&q=%s",e);
   cJSON *d=http_json("GET",u,NULL);
+  *answered=cJSON_IsArray(d);
   if (!d||!cJSON_IsArray(d)||cJSON_GetArraySize(d)==0){ cJSON_Delete(d); return NULL; }
   cJSON *out=cJSON_CreateArray(),*r;
   cJSON_ArrayForEach(r,d){
@@ -113,10 +115,11 @@ static cJSON *join3(cJSON *o,const char*a,const char*b,const char*c){
       strncat(buf,v->valuestring,sizeof buf-strlen(buf)-1); first=0; } }
   return cJSON_CreateString(buf);
 }
-static cJSON *fwd_photon(const char *q){
+static cJSON *fwd_photon(const char *q,int *answered){
   char e[512],u[700]; urlenc(q,e,sizeof e);
   snprintf(u,sizeof u,"https://photon.komoot.io/api/?q=%s&limit=5&bbox=122,24,154,46",e);
   cJSON *d=http_json("GET",u,NULL); cJSON *f=d?cJSON_GetObjectItem(d,"features"):NULL;
+  *answered=cJSON_IsArray(f);
   if (!f||!cJSON_IsArray(f)||cJSON_GetArraySize(f)==0){ cJSON_Delete(d); return NULL; }
   cJSON *out=cJSON_CreateArray(),*ft;
   cJSON_ArrayForEach(ft,f){
@@ -138,10 +141,11 @@ static cJSON *fwd_photon(const char *q){
   if (cJSON_GetArraySize(out)==0){ cJSON_Delete(out); return NULL; }
   return out;
 }
-static cJSON *fwd_gsi(const char *q){
+static cJSON *fwd_gsi(const char *q,int *answered){
   char e[512],u[700]; urlenc(q,e,sizeof e);
   snprintf(u,sizeof u,"https://msearch.gsi.go.jp/address-search/AddressSearch?q=%s",e);
   cJSON *d=http_json("GET",u,NULL);
+  *answered=cJSON_IsArray(d);
   if (!d||!cJSON_IsArray(d)||cJSON_GetArraySize(d)==0){ cJSON_Delete(d); return NULL; }
   cJSON *out=cJSON_CreateArray(),*r; int cnt=0;
   cJSON_ArrayForEach(r,d){ if (cnt++>=5) break;
@@ -161,7 +165,11 @@ static cJSON *fwd_gsi(const char *q){
   if (cJSON_GetArraySize(out)==0){ cJSON_Delete(out); return NULL; }
   return out;
 }
-/* returns cJSON array (hits, owned) + sets *prov; uses 24h cache */
+/* returns cJSON array (hits, owned) + sets *prov; uses 24h cache.
+ * NULL when EVERY provider failed (no 2xx JSON answer from any): that is not
+ * "no place by this name", and the caller must be able to tell the two apart
+ * — camera_geocode_pod counted an outage as a miss on every row it touched. An
+ * empty array means at least one provider answered and none knew the name. */
 /* Copies the provider name into `prov` (size `pcap`) rather than handing back a
  * pointer into the returned tree: the qAlt merge path below deletes both trees
  * before it writes the "provider" field, so a borrowed pointer was read after
@@ -175,8 +183,10 @@ static cJSON *fwd_one(const char *q,char *prov,size_t pcap){
     cJSON *f=cJSON_GetArrayItem(h,0); cJSON *sp=f?cJSON_GetObjectItem(f,"source"):NULL;
     if (sp&&cJSON_IsString(sp)&&sp->valuestring) snprintf(prov,pcap,"%s",sp->valuestring);
     return h; }
-  cJSON *(*P[3])(const char*)={fwd_nominatim,fwd_photon,fwd_gsi};
-  for (int i=0;i<3;i++){ cJSON *h=P[i](q);
+  cJSON *(*P[3])(const char*,int*)={fwd_nominatim,fwd_photon,fwd_gsi};
+  int any_answered=0;
+  for (int i=0;i<3;i++){ int ans=0; cJSON *h=P[i](q,&ans);
+    if (ans) any_answered=1;
     if (h&&cJSON_GetArraySize(h)>0){ char *t=cJSON_PrintUnformatted(h);
       if (t){ cache_put(ck,t,86400); free(t); }
       cJSON *f=cJSON_GetArrayItem(h,0);
@@ -184,7 +194,7 @@ static cJSON *fwd_one(const char *q,char *prov,size_t pcap){
       if (sp&&cJSON_IsString(sp)&&sp->valuestring) snprintf(prov,pcap,"%s",sp->valuestring);
       return h; }
     cJSON_Delete(h); }
-  return cJSON_CreateArray();
+  return any_answered ? cJSON_CreateArray() : NULL;
 }
 
 /* "lat,lon" dedup key for one hit; 0 when the hit has no usable coordinates
@@ -195,6 +205,9 @@ static int hit_key(const cJSON *it,char *out,size_t n){
   snprintf(out,n,"%.5f,%.5f",la->valuedouble,lo->valuedouble);
   return 1;
 }
+/* {"results":[...],"provider":...}. When every provider failed for every
+ * query asked, "results" is [] AND "error" says so: an outage is stated, never
+ * shaped exactly like "no place by this name". */
 char *geoproxy_geocode_forward(const char *q,const char *qAlt){
   const char *local_state = NULL;
   if (jo_env_int("JO_GEOCODE_LOCAL", 1, 0, 1)) {
@@ -222,10 +235,20 @@ char *geoproxy_geocode_forward_online(const char *q,const char *qAlt){
   char p1[64]; cJSON *h1=fwd_one(q,p1,sizeof p1);
   cJSON *o=cJSON_CreateObject();
   if (!qAlt||!*qAlt||!strcmp(qAlt,q)){
+    if (!h1){
+      h1=cJSON_CreateArray();
+      cJSON_AddStringToObject(o,"error","every geocoding provider failed (no answer from nominatim, photon or gsi)");
+    }
     cJSON_AddItemToObject(o,"results",h1);
     cJSON_AddItemToObject(o,"provider",p1[0]?cJSON_CreateString(p1):cJSON_CreateNull());
   } else {
     char p2[64]; cJSON *h2=fwd_one(qAlt,p2,sizeof p2);
+    if (!h1 && !h2)
+      cJSON_AddStringToObject(o,"error","every geocoding provider failed (no answer from nominatim, photon or gsi)");
+    else if (!h1 || !h2)
+      cJSON_AddStringToObject(o,"partial_error", !h1
+        ? "every provider failed for the original query; results are from the alternate only"
+        : "every provider failed for the alternate query; results are from the original only");
     cJSON *merged=cJSON_CreateArray(); char seen[64][32]; int ns=0; cJSON *it;
     cJSON_ArrayForEach(it,h1){
       char k[32]; if(!hit_key(it,k,sizeof k)) continue;
@@ -264,6 +287,10 @@ char *geoproxy_geocode_reverse(double lat,double lon){
   cJSON *ja=http_json("GET",u,NULL);
   snprintf(u,sizeof u,"https://nominatim.openstreetmap.org/reverse?format=json&addressdetails=1&zoom=18&lat=%.6f&lon=%.6f&accept-language=en",lat,lon);
   cJSON *en=http_json("GET",u,NULL);
+  /* Did ANY provider answer? With none, "no address here" would be a claim
+   * made out of three refusals: the reply says every provider failed and
+   * the route answers 502 (httpd.c geocode_status). */
+  int answered = (ja || en);
   cJSON *prim=ja?ja:en;
   cJSON *hit=NULL;
   if (prim && !cJSON_GetObjectItem(prim,"error")){
@@ -285,6 +312,7 @@ char *geoproxy_geocode_reverse(double lat,double lon){
   if (!hit){ /* photon */
     snprintf(u,sizeof u,"https://photon.komoot.io/reverse?lat=%.6f&lon=%.6f",lat,lon);
     cJSON *d=http_json("GET",u,NULL); cJSON *fa=d?cJSON_GetObjectItem(d,"features"):NULL;
+    if (d) answered = 1;
     cJSON *f=fa?cJSON_GetArrayItem(fa,0):NULL;
     if (f){ cJSON *g=cJSON_GetObjectItem(f,"geometry"),*co=g?cJSON_GetObjectItem(g,"coordinates"):NULL;
       cJSON *pr=cJSON_GetObjectItem(f,"properties");
@@ -299,6 +327,7 @@ char *geoproxy_geocode_reverse(double lat,double lon){
   if (!hit){ /* gsi */
     snprintf(u,sizeof u,"https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=%.6f&lon=%.6f",lat,lon);
     cJSON *d=http_json("GET",u,NULL); cJSON *rr=d?cJSON_GetObjectItem(d,"results"):NULL;
+    if (d) answered = 1;
     if (rr){ cJSON *lv=cJSON_GetObjectItem(rr,"lv01Nm"),*mc=cJSON_GetObjectItem(rr,"muniCd");
       hit=cJSON_CreateObject();
       cJSON_AddNumberToObject(hit,"lat",lat); cJSON_AddNumberToObject(hit,"lon",lon);
@@ -321,6 +350,8 @@ char *geoproxy_geocode_reverse(double lat,double lon){
   cJSON *o=cJSON_CreateObject();
   cJSON_AddNumberToObject(o,"lat",lat); cJSON_AddNumberToObject(o,"lon",lon);
   cJSON_AddNullToObject(o,"display_name"); cJSON_AddNullToObject(o,"source");
+  if (!answered)
+    cJSON_AddStringToObject(o,"error","every reverse-geocoding provider failed (no answer from nominatim, photon or gsi)");
   char *j=cJSON_PrintUnformatted(o); cJSON_Delete(o); return j;
 }
 

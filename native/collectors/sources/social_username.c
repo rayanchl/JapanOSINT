@@ -8,14 +8,19 @@
  * ("profile:<platform>:<username>"). Honest-empty when nothing is confirmed. */
 #include "source.h"
 #include "social_fuse.h"
+#include "lib/jocore.h"
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
   if (!ctx->entity || !*ctx->entity) return 0;
-  int t = 0;
-  t += jo_social_intel_run(ctx, sink);      /* GitHub/Reddit/Keybase deep + shallow */
-  t += jo_social_platforms_run(ctx, sink);  /* Reddit/Twitter/FB/IG/LinkedIn deep */
-  t += jo_sherlock_run(ctx, sink);          /* 511-site presence (soft-404 aware) */
-  t += jo_maigret_run(ctx, sink);           /* Maigret site DB presence */
+  /* jo_acc: a leg's -1 is counted as a failure, never subtracted from the
+   * others' rows; the run fails only when something failed and nothing was
+   * stored (a refused leg is not "no profiles"). */
+  int t = 0, failed = 0;
+  jo_acc(jo_social_intel_run(ctx, sink), &t, &failed);      /* GitHub/Reddit/Keybase */
+  jo_acc(jo_social_platforms_run(ctx, sink), &t, &failed);  /* Reddit/Twitter/FB/IG/LinkedIn deep */
+  jo_acc(jo_sherlock_run(ctx, sink), &t, &failed);          /* 511-site presence (soft-404 aware) */
+  jo_acc(jo_maigret_run(ctx, sink), &t, &failed);           /* Maigret site DB presence */
+  if (failed && t == 0) return -1;
   /* run() must return 0 for success — core/scheduler.c does
    *   status = rc == 0 ? "ok" : "error"
    * and feeds that to anomaly_detect(). Returning the emitted count made every

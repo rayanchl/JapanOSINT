@@ -31,6 +31,25 @@ static rj_outcome J(const char *title, const char *props, const char *entity,
   return rj_judge_record(&it, entity, why);
 }
 
+/* the same record, emitted by a row that declares `outcome_when` */
+static void expect_decl(const char *label, const char *props, const char *ow,
+                        rj_outcome want, const char *want_why) {
+  intel_item it = {0};
+  it.title = "Anything";
+  it.properties_json = props;
+  it.record_type = "record";
+  const char *why = NULL;
+  rj_outcome got = rj_judge_record_declared(&it, "acme", ow, &why);
+  if (got != want || (want_why ? (!why || strcmp(why, want_why)) : why != NULL)) {
+    fprintf(stderr, "FAIL %s: got %s/%s, want %s/%s\n", label,
+            rj_outcome_name(got), why ? why : "-", rj_outcome_name(want),
+            want_why ? want_why : "-");
+    assert(0);
+  }
+  printf("  %-44s %s%s%s: ok\n", label, rj_outcome_name(got), why ? "/" : "",
+         why ? why : "");
+}
+
 static void expect(const char *label, const char *title, const char *props,
                    const char *entity, rj_outcome want, const char *want_why) {
   const char *why = NULL;
@@ -68,11 +87,75 @@ int main(void) {
          "acme", RJ_NOT_OBTAINED, "echo_only");
   expect("record_type + entity title, echo only", "record acme",
          "{\"query\":\"acme\",\"q\":\"acme\"}", "acme", RJ_NOT_OBTAINED, "echo_only");
-  expect("declared empty (jo_outcome)", "Anything",
-         "{\"jo_outcome\":\"empty\",\"name\":\"x\"}", "acme", RJ_EMPTY, "declared");
-  expect("declared not_obtained (jo_outcome)", "Anything",
-         "{\"jo_outcome\":\"not_obtained\",\"name\":\"x\"}", "acme",
-         RJ_NOT_OBTAINED, "declared");
+
+  /* A COLLECTOR DOES NOT JUDGE ITSELF (owner's decision 2026-12-12). The
+   * in-record `jo_outcome` key is gone: whatever it says — a known word, or
+   * the "failed" / "gated" that used to read as DATA at 70 — it is not a
+   * verdict. The record is judged on what it says. */
+  expect("jo_outcome is not read: a named record is data", "Anything",
+         "{\"jo_outcome\":\"empty\",\"name\":\"x\"}", "acme", RJ_DATA, NULL);
+  expect("jo_outcome is not read: an envelope still fails", "acme",
+         "{\"jo_outcome\":\"data\",\"status\":\"error\",\"query\":\"acme\"}", "acme",
+         RJ_NOT_OBTAINED, "says_failed");
+
+  /* PAGING NUMBERS ARE NOT FINDINGS (audit 2026-12-12): `page:1` made an
+   * empty listing DATA at confidence 70. With the count at zero the upstream
+   * answered "nothing"; without one, nothing was obtained. */
+  expect("total:0 page:1 results:[] is empty", "acme",
+         "{\"total\":0,\"page\":1,\"results\":[]}", "acme", RJ_EMPTY, "says_not_found");
+  expect("page/per_page/offset alone say nothing", "acme",
+         "{\"page\":1,\"per_page\":20,\"offset\":40,\"limit\":20,\"results\":[]}",
+         "acme", RJ_NOT_OBTAINED, "no_content");
+  expect("status_code:200 and an empty list", "acme",
+         "{\"status_code\":200,\"has_more\":false,\"data\":[]}", "acme",
+         RJ_NOT_OBTAINED, "no_content");
+  expect("a paged listing WITH a hit is data", "acme",
+         "{\"total\":1,\"page\":1,\"results\":[{\"name\":\"ACME KK\"}]}", "acme",
+         RJ_DATA, NULL);
+  expect("a string under `start` is the upstream's field", "acme",
+         "{\"start\":\"Tokyo Station\"}", "acme", RJ_DATA, NULL);
+  /* a boolean under a name that is not the envelope's IS the answer */
+  expect("sanctioned:true is an answer", "acme",
+         "{\"query\":\"acme\",\"sanctioned\":true}", "acme", RJ_DATA, NULL);
+  expect("valid:false is an answer", "acme",
+         "{\"query\":\"acme\",\"valid\":false}", "acme", RJ_DATA, NULL);
+  expect("success:true ok:true is the envelope", "acme",
+         "{\"query\":\"acme\",\"success\":true,\"ok\":true,\"data\":[]}", "acme",
+         RJ_NOT_OBTAINED, "echo_only");
+
+  /* status / error / result / message ARE ALSO ORDINARY FIELDS: they decide
+   * only a record that says nothing else. */
+  expect("company with status Unknown is data", "acme",
+         "{\"query\":\"acme\",\"name\":\"ACME KK\",\"status\":\"Unknown\","
+         "\"jurisdiction\":\"jp\"}", "acme", RJ_DATA, NULL);
+  expect("a full record with error:none is data", "acme",
+         "{\"error\":\"none\",\"name\":\"ACME KK\",\"founded\":1987}", "acme",
+         RJ_DATA, NULL);
+  expect("error:none alone is not a miss", "acme",
+         "{\"error\":\"none\",\"query\":\"acme\"}", "acme", RJ_NOT_OBTAINED, "echo_only");
+  expect("an inspection whose result is Failed is data", "acme",
+         "{\"result\":\"Failed\",\"facility\":\"ACME Kiln 2\",\"inspected\":\"2026-03-01\"}",
+         "acme", RJ_DATA, NULL);
+  expect("an error envelope with a code stays failed", "acme",
+         "{\"status\":\"error\",\"code\":429,\"message\":\"Too many requests\","
+         "\"timestamp\":\"2026-12-12T00:00:00Z\",\"path\":\"/v1/search\"}", "acme",
+         RJ_NOT_OBTAINED, "says_failed");
+
+  /* A RECORD WITH NOTHING IN IT is not a finding (owner's decision). */
+  expect("an all-blank record", NULL, NULL, "acme", RJ_NOT_OBTAINED, "blank_record");
+  expect("blank strings only", "  ", " ", "acme", RJ_NOT_OBTAINED, "blank_record");
+  expect("fields present, every value blank", "",
+         "{\"name\":\"\",\"address\":\"  \",\"id\":null}", "acme",
+         RJ_NOT_OBTAINED, "no_content");
+  {
+    /* a summary is read like a title */
+    intel_item s = { .summary = "ACME KK was fined in 2024", .record_type = "record" };
+    const char *w = NULL;
+    assert(rj_judge_record(&s, "acme", &w) == RJ_DATA && w == NULL);
+    intel_item e = { .summary = "acme", .record_type = "record" };
+    assert(rj_judge_record(&e, "acme", &w) == RJ_NOT_OBTAINED);
+    printf("  a summary-only record is read: ok\n");
+  }
 
   /* Read off the live run of 2026-12-07 (docs/pivot-judge-live-2026-12-07.md):
    * a collector's failure envelope, and an HTML row's search-page chrome. */
@@ -108,14 +191,67 @@ int main(void) {
    * show the structural judge reading as data — it is right to be timid about
    * `count` and `error` as field names, so the ROW declares instead. The
    * undeclared form is pinned as data on purpose: if the judge ever learns
-   * these shapes itself, this says the declarations can go. */
+   * these shapes itself, this says the declarations can go.
+   *
+   * The declaration reaches the judge AS the row's declaration (2026-12-12):
+   * the dispatcher passes `outcome_when`, nothing is stamped into the record. */
   expect("IHR count:0, undeclared", "routing-record 0",
          "{\"count\":0}", "320193", RJ_DATA, NULL);
-  expect("IHR count:0, outcome_when count=0:empty", "routing-record 0",
-         "{\"count\":0,\"jo_outcome\":\"empty\"}", "320193", RJ_EMPTY, "declared");
-  expect("GST error:true, outcome_when error=true:not_obtained", "in-gst-registration 1001",
-         "{\"error\":true,\"code\":1001,\"message\":\"paramter missing\","
-         "\"jo_outcome\":\"not_obtained\"}", "Toyota", RJ_NOT_OBTAINED, "declared");
+  expect_decl("IHR count:0, outcome_when count=0:empty",
+              "{\"count\":0}", "count=0:empty", RJ_EMPTY, "declared");
+  expect_decl("GST error:true, error=true:not_obtained",
+              "{\"error\":true,\"code\":1001,\"message\":\"paramter missing\"}",
+              "error=true:not_obtained", RJ_NOT_OBTAINED, "declared");
+  expect_decl("no entry matches: judged structurally",
+              "{\"count\":3,\"name\":\"x\"}", "count=0:empty", RJ_DATA, NULL);
+  expect_decl("second entry, a string value with a space",
+              "{\"col0\":\"error check your search parameter\"}",
+              "valid=false:empty,col0=error check your search parameter:not_obtained",
+              RJ_NOT_OBTAINED, "declared");
+  expect_decl("first matching entry wins",
+              "{\"valid\":false,\"count\":0}", "valid=false:empty,count=0:not_obtained",
+              RJ_EMPTY, "declared");
+  expect_decl("null renders as null", "{\"owner\":null,\"name\":\"x\"}",
+              "owner=null:empty", RJ_EMPTY, "declared");
+  expect_decl("a declared `data` overrides the envelope reading",
+              "{\"status\":\"unknown\"}", "status=unknown:data", RJ_DATA, NULL);
+  expect_decl("a malformed spec declares nothing",
+              "{\"count\":0,\"name\":\"x\"}", "count=0:nothing", RJ_DATA, NULL);
+  expect_decl("an integral number has no fraction", "{\"n\":2.0,\"name\":\"x\"}",
+              "n=2:empty", RJ_EMPTY, "declared");
+  {
+    /* every registered row's declaration, read by the judge's own reader on
+     * a record built from the declaration: the judge and the engine's checker
+     * must accept the same grammar (first entry, top-level key). */
+    const source_def **all = registry_all();
+    int n = registry_count(), read = 0;
+    for (int i = 0; i < n; i++) {
+      const hp_source *h = all[i] ? hp_spec_get(all[i]->id) : NULL;
+      if (!h || !h->outcome_when) continue;
+      const char *eq = strchr(h->outcome_when, '=');
+      size_t en = strcspn(h->outcome_when, ",");
+      const char *co = NULL;
+      for (const char *q = h->outcome_when + en; q > h->outcome_when; q--)
+        if (q[-1] == ':') { co = q - 1; break; }
+      assert(eq && co && co > eq);
+      cJSON *o = cJSON_CreateObject();
+      char key[128], val[256];
+      snprintf(key, sizeof key, "%.*s", (int)(eq - h->outcome_when), h->outcome_when);
+      snprintf(val, sizeof val, "%.*s", (int)(co - eq - 1), eq + 1);
+      cJSON_AddStringToObject(o, key, val);
+      char *txt = cJSON_PrintUnformatted(o);
+      rj_outcome got = RJ_DATA;
+      if (!rj_declared(h->outcome_when, txt, &got)) {
+        fprintf(stderr, "FAIL %s: the judge cannot read outcome_when \"%s\"\n",
+                h->id, h->outcome_when);
+        assert(0);
+      }
+      free(txt);
+      cJSON_Delete(o);
+      read++;
+    }
+    printf("  the judge reads all %d registered declaration(s): ok\n", read);
+  }
   {
     /* every registered hpengine row's outcome_when parses: a malformed one
      * would stamp nothing, silently */
@@ -160,8 +296,6 @@ int main(void) {
          "acme", RJ_DATA, NULL);
   expect("payload cut mid-JSON (a recording)", "acme",
          "{\"query\":\"acme\",\"filings\":[{\"form\":\"10-K\",\"da", "acme",
-         RJ_DATA, NULL);
-  expect("a row with no content (counted, not read)", NULL, NULL, "acme",
          RJ_DATA, NULL);
   expect("'None of the…' is an answer, not a miss", "",
          "{\"status\":\"None of the directors resigned\"}", "acme", RJ_DATA, NULL);

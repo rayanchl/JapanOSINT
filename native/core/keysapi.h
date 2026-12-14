@@ -1,7 +1,8 @@
-/* core/keysapi.h — P7 Wave 3c: /api/keys (platform overlay, operator-admin),
- * /api/tenant-keys (per-tenant BYOK, HKDF+AES-256-GCM tenant_secrets), and
- * /admin/break-glass/login (TOTP → HS256 JWT). Ports apiKeysStore.js +
- * credentials.js crypto + keyAccess.js gates + breakGlass.js. */
+/* core/keysapi.h — P7 Wave 3c: /api/keys (platform overlay, operator-admin)
+ * and /api/tenant-keys (per-tenant BYOK, HKDF+AES-256-GCM tenant_secrets).
+ * Ports apiKeysStore.js + credentials.js crypto + keyAccess.js gates. The
+ * break-glass TOTP login that also lived here was removed on 2026-12-12
+ * (owner's decision). */
 #ifndef JO_KEYSAPI_H
 #define JO_KEYSAPI_H
 #include "db.h"
@@ -53,9 +54,5 @@ typedef struct keysapi_scrub_sink {
 } keysapi_scrub_sink;
 void keysapi_scrub_sink_init(keysapi_scrub_sink *w, intel_sink *inner,
                              const char *secret);
-
-/* POST /admin/break-glass/login (pre-auth, mounted outside /api). */
-char *keysapi_breakglass(db_handle *db, const char *body,
-                         const char *ip, const char *ua, int *status);
 
 #endif

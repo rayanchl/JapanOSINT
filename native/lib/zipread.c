@@ -329,6 +329,7 @@ char *zip_entry_at(const char *buf, size_t len, int index,
 
 char *zip_first_entry(const char *buf, size_t len, size_t *out_len) {
   if (out_len) *out_len = 0;
+next_header:
   if (!buf || len < 30) return NULL;
   const unsigned char *b = (const unsigned char *)buf;
   if (rd32(b) != 0x04034b50UL) return NULL;          /* "PK\3\4" */
@@ -339,6 +340,15 @@ char *zip_first_entry(const char *buf, size_t len, size_t *out_len) {
   unsigned nlen = rd16(b + 26), elen = rd16(b + 28);
   size_t doff = 30 + (size_t)nlen + (size_t)elen;
   if (doff > len) return NULL;
+  /* A DIRECTORY entry ("data/") holds no bytes: the first FILE is the one
+   * after it. It used to fall into the stored branch below, where a 0 size
+   * is "tolerated" as the rest of the buffer, and the caller got the whole
+   * rest of the archive as the first member's text (audit 2026-12-12; the
+   * member reader fixed the same case). Skip it and read the next header. */
+  if (nlen > 0 && b[30 + nlen - 1] == '/' && comp == 0 && uncomp == 0) {
+    buf += doff; len -= doff;                        /* a loop, not recursion */
+    goto next_header;
+  }
   size_t avail = len - doff;
   if (comp == 0 && avail) comp = avail;              /* tolerate 0 (stored) */
   if (comp > avail) comp = avail;

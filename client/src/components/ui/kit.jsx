@@ -79,7 +79,6 @@ export function PageHeader({ title, subtitle, badge, actions, back, meta, tabs, 
 
 /** Page scaffold. `wide` is accepted for older call sites; every page now
  *  shares one measure. */
-// eslint-disable-next-line no-unused-vars
 export function Page({ title, subtitle, actions, children, wide, fill = false, back, badge, meta, tabs, className, bodyClassName }) {
   const hub = React.useContext(SegmentContext);
   const header = <PageHeader title={title} subtitle={subtitle} actions={actions} back={back} badge={badge} meta={meta} tabs={tabs} />;
@@ -725,7 +724,11 @@ export function Drawer({ open, onClose, title, subtitle, actions, footer, childr
   );
 }
 
-/** Modal sheet. Closes on backdrop click / Escape. */
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Modal sheet. Closes on backdrop click / Escape. Focus moves into the
+ *  sheet on open, Tab / Shift+Tab cycle inside it (a modal's focus trap), and
+ *  focus returns to whatever held it before the sheet opened. */
 export function Sheet({ open, onClose, title, children, footer, width = 'max-w-lg' }) {
   const ref = useRef(null);
   useEffect(() => {
@@ -734,6 +737,29 @@ export function Sheet({ open, onClose, title, children, footer, width = 'max-w-l
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const before = typeof document !== 'undefined' ? document.activeElement : null;
+    const box = ref.current;
+    if (box && !box.contains(document.activeElement)) {
+      const first = box.querySelector(FOCUSABLE);
+      (first || box).focus?.();
+    }
+    const onTab = (e) => {
+      if (e.key !== 'Tab' || !ref.current) return;
+      const items = [...ref.current.querySelectorAll(FOCUSABLE)];
+      if (items.length === 0) { e.preventDefault(); ref.current.focus?.(); return; }
+      const first = items[0]; const last = items[items.length - 1];
+      const at = document.activeElement;
+      if (e.shiftKey && (at === first || !ref.current.contains(at))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (at === last || !ref.current.contains(at))) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', onTab);
+    return () => {
+      document.removeEventListener('keydown', onTab);
+      if (before && typeof before.focus === 'function' && document.contains(before)) before.focus();
+    };
+  }, [open]);
   if (!open) return null;
   return (
     <div
@@ -744,6 +770,8 @@ export function Sheet({ open, onClose, title, children, footer, width = 'max-w-l
         ref={ref}
         role="dialog"
         aria-modal="true"
+        aria-label={typeof title === 'string' ? title : undefined}
+        tabIndex={-1}
         className={cx('w-full rounded-t-2xl md:rounded-sheet border border-osint-border bg-osint-surface shadow-2xl max-h-[92vh] flex flex-col', width)}
       >
         {title && (

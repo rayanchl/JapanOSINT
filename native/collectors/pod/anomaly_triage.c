@@ -29,6 +29,9 @@
 #include <time.h>
 #include "lib/joenv.h"
 #include "../../lib/joclock.h"
+#include "lib/hpengine.h"
+#include "lib/datetok.h"
+#include "lib/jocore.h"
 
 #define BODY_CAP 2000
 
@@ -71,6 +74,65 @@ static char *source_url(sqlite3 *h, const char *id) {
   return u;
 }
 
+/* The URL the source ACTUALLY fetches, for the triage re-fetch. For an
+ * hpengine row that is its row URL with the {date…} tokens rendered and {key}
+ * filled from the row's key_env — not source_url(), which for these rows is
+ * the portal's home page: a 200 from a home page read as "the API is up"
+ * while the API itself was dead (audit #23).
+ *
+ * *fetch_url (malloc'd) is what is requested; *show_url (malloc'd) is what
+ * the bundle stores and the model sees — the same URL with the key left as
+ * the literal {key}. When the row cannot be fetched without input it does not
+ * have (an entity pivot's {q}, an unset credential, a token it cannot render)
+ * *fetch_url is NULL and *why says so. Returns 0 always. */
+static int triage_urls(sqlite3 *h, const char *id, char **fetch_url,
+                       char **show_url, const char **why) {
+  *fetch_url = NULL; *show_url = NULL; *why = NULL;
+  const hp_source *hs = hp_spec_get(id);
+  if (!hs || !hs->url || !*hs->url) {
+    char *u = source_url(h, id);
+    *fetch_url = u;
+    *show_url = u ? strdup(u) : NULL;
+    if (!u) *why = "no url";
+    return 0;
+  }
+  char *t = datetok_expand(hs->url, 0, hs->tz_minutes, 0, 0);
+  if (!t) t = strdup(hs->url);
+  if (!t) { *why = "out of memory"; return 0; }
+  *show_url = strdup(t);
+  if (hp_source_uses_entity(id)) {
+    *why = "entity pivot: its URL needs an entity, so it is not re-fetched";
+    free(t);
+    return 0;
+  }
+  const char *kp = strstr(t, "{key}");
+  if (kp) {
+    const char *kv = hs->key_env ? jo_getenv(hs->key_env) : NULL;
+    if (!kv || !*kv) {
+      *why = "credential unset: the row's key_env has no value, so it is not re-fetched";
+      free(t);
+      return 0;
+    }
+    char enc[1024];
+    jo_uri_encode_buf(kv, enc, sizeof enc);
+    size_t cap = strlen(t) + strlen(enc) + 1;
+    char *f = malloc(cap);
+    if (!f) { free(t); *why = "out of memory"; return 0; }
+    size_t pre = (size_t)(kp - t);
+    memcpy(f, t, pre);
+    snprintf(f + pre, cap - pre, "%s%s", enc, kp + 5);
+    free(t);
+    t = f;
+  }
+  if (strchr(t, '{')) {
+    *why = "the row URL holds a token the triage cannot render, so it is not re-fetched";
+    free(t);
+    return 0;
+  }
+  *fetch_url = t;
+  return 0;
+}
+
 /* Add string-or-null + truncated-string helpers (cJSON ownership stays local). */
 static void add_str(cJSON *o, const char *k, const char *v) {
   if (v) cJSON_AddStringToObject(o, k, v);
@@ -110,11 +172,13 @@ static cJSON *recent_runs(sqlite3 *h, const char *id, int limit) {
   return a;
 }
 
-/* current re-fetch of the source URL, as a cJSON bundle node. */
-static cJSON *current_fetch(http_client *http, const char *url, int timeout_ms) {
+/* current re-fetch of the source URL, as a cJSON bundle node. `why` says why
+ * there is nothing to fetch when url is NULL. */
+static cJSON *current_fetch(http_client *http, const char *url, int timeout_ms,
+                            const char *why) {
   cJSON *o = cJSON_CreateObject();
   if (!url || !*url) { cJSON_AddBoolToObject(o, "ok", 0);
-    cJSON_AddStringToObject(o, "error", "no url"); return o; }
+    cJSON_AddStringToObject(o, "error", why ? why : "no url"); return o; }
   http_response r = {0};
   int hard = http_request(http, "GET", url, NULL, NULL, 0, timeout_ms, 0, &r);
   int ok = !hard && r.status >= 200 && r.status < 300;
@@ -358,7 +422,9 @@ static int triage_one(db_handle *db, llm_client *llm, http_client *http,
   if (!name && m && m->name) name = strdup(m->name);
   if (!type && m && m->type) type = strdup(m->type);
   if (!cat && m && m->category) cat = strdup(m->category);
-  char *url = source_url(h, an->source_id);
+  char *fetch_url = NULL, *url = NULL;
+  const char *no_fetch = NULL;
+  triage_urls(h, an->source_id, &fetch_url, &url, &no_fetch);
 
   /* bundle */
   cJSON *b = cJSON_CreateObject();
@@ -380,7 +446,9 @@ static int triage_one(db_handle *db, llm_client *llm, http_client *http,
   add_str(js, "error_message", errmsg);
   cJSON_AddItemToObject(b, "source", js);
   cJSON_AddItemToObject(b, "recent_runs", recent_runs(h, an->source_id, 10));
-  cJSON_AddItemToObject(b, "current_fetch", current_fetch(http, url, refetch_to));
+  cJSON_AddItemToObject(b, "current_fetch",
+                        current_fetch(http, fetch_url, refetch_to, no_fetch));
+  free(fetch_url);
 
   char *bundle = cJSON_PrintUnformatted(b);
   cJSON_Delete(b);

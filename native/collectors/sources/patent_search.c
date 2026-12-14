@@ -44,9 +44,12 @@ static int patent_run(const source_ctx *ctx, intel_sink *sink) {
 
   http_response hr = {0};
   if (http_request(ctx->http, "GET", url, headers, NULL, 0, 15000, 1, &hr) != 0 ||
-      hr.status != 200 || !hr.body) { http_response_free(&hr); return 0; }
+      hr.status != 200 || !hr.body) {
+    fprintf(stderr, "[patent-search] http status=%ld\n", hr.status);
+    http_response_free(&hr); return -1;   /* refused: not "no patents" */
+  }
   cJSON *j = cJSON_Parse(hr.body); http_response_free(&hr);
-  if (!j) return 0;
+  if (!j) return -1;
   cJSON *pats = cJSON_GetObjectItem(j, "patents");
   int emitted = 0, n = (pats && cJSON_IsArray(pats)) ? cJSON_GetArraySize(pats) : 0;
   for (int i = 0; i < n; i++) {

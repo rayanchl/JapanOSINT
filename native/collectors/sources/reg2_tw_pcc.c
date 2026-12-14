@@ -184,7 +184,7 @@ static int tw_company_run(const source_ctx *ctx, intel_sink *sink) {
   free(enc);
 
   cJSON *doc = feed_get_json(ctx->http, url, 30000);
-  if (!doc) return 0;                    /* upstream unavailable → empty */
+  if (!doc) return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */                    /* upstream unavailable → empty */
   const cJSON *arr = cJSON_GetObjectItem(doc, "records");
   int n = 0;
   if (cJSON_IsArray(arr))

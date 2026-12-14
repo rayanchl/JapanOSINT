@@ -262,6 +262,19 @@ static void test_loaded_grammars_exist(void) {
     assert(g && "a grammar that grammar_load() asks for is missing");
     free(g);
   }
+  /* the JSON schemas schema_load() is asked for: present and parseable
+   * (translation.schema.json was asked for and never existed) */
+  static const char *const SCHEMAS[] = { "osint_analysis", "translation", NULL };
+  for (int i = 0; SCHEMAS[i]; i++) {
+    char rel[256];
+    snprintf(rel, sizeof rel, "grammars/%s.schema.json", SCHEMAS[i]);
+    char *g = slurp(rel);
+    assert(g && "a schema that schema_load() asks for is missing");
+    cJSON *j = cJSON_Parse(g);
+    assert(cJSON_IsObject(j) && "a schema file is not a JSON object");
+    cJSON_Delete(j);
+    free(g);
+  }
   /* and the dead one stays dead */
   char *dead = slurp("grammars/osint_analysis.gbnf");
   if (dead) {

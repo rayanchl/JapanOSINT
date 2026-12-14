@@ -210,7 +210,7 @@ export default function SourcesListPage() {
       {!list.loading && !list.error && (
         <div className="flex items-center justify-between">
           <BoundNote shown={list.rows.length} total={list.page?.total} more={list.page?.has_more} noun="sources" />
-          <span className="font-mono text-[10px] text-osint-muted">registry {fmtCount(list.meta?.registry_total)} · snapshot {list.meta?.snapshot_at ? relativeTime(list.meta.snapshot_at) : '—'}</span>
+          <span className="font-mono text-[10px] text-osint-muted">registry {fmtCount(list.meta?.registry_total)} · snapshot {list.meta?.snapshot_at ? relativeTime(list.meta.snapshot_at) : '—'}{list.meta?.health_scope ? ` · health from ${list.meta.health_scope === 'all' ? 'every row (operator view)' : list.meta.health_scope === 'shared_corpus' ? 'the shared corpus' : list.meta.health_scope}` : ''}</span>
         </div>
       )}
       {!list.loading && !list.error && list.loaded && list.rows.length === 0 && (

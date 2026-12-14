@@ -107,6 +107,18 @@ int main(void) {
   printf("  retrieval: fixed core + spine first, then the nearest; second search embeds "
          "only the query: ok\n");
 
+  /* a vector whose example left the file is removed (it took a KNN slot) */
+  assert(sqlite3_exec(db.h, "INSERT INTO fewshot_vec(key, embedding)"
+         " SELECT 'deadbeefdeadbeef', embedding FROM fewshot_vec LIMIT 1;"
+         "INSERT INTO fewshot_vec_done(key,text_hash,embedded_at)"
+         " VALUES('deadbeefdeadbeef',1,'x')", NULL, NULL, NULL) == SQLITE_OK);
+  assert(vecindex_count(&db, "fewshot_vec") == 91);
+  assert(prune_stale(&db) == 1);
+  assert(vecindex_count(&db, "fewshot_vec") == 90);
+  assert(vecindex_count(&db, "fewshot_vec_done") == 90);
+  assert(prune_stale(&db) == 0);
+  printf("  stale example vectors removed after sync: ok\n");
+
   free(a);
   db_close(&db);
   estub_stop();

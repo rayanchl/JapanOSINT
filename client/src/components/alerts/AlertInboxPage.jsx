@@ -65,7 +65,7 @@ export function DeliveriesPanel({ eventId }) {
   return (
     <div className="mt-2 border-t border-osint-border/40 pt-2 text-[11px]">
       <div className="font-mono text-osint-muted">
-        {rows.length} row{rows.length === 1 ? '' : 's'} · {sum.total_attempts ?? 0} attempts · ok {sum.ok ?? 0} · pending {sum.pending ?? 0} · failed {sum.failed ?? 0} · dead {sum.dead ?? 0} · skipped {sum.skipped ?? 0}
+        {rows.length} row{rows.length === 1 ? '' : 's'} · {sum.total_attempts ?? '—'} attempts · ok {sum.ok ?? '—'} · pending {sum.pending ?? '—'} · failed {sum.failed ?? '—'} · dead {sum.dead ?? '—'} · skipped {sum.skipped ?? '—'}
       </div>
       {sum.note && <div className="text-osint-muted mt-0.5">{sum.note}</div>}
       {rows.length > 0 && (

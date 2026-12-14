@@ -15,6 +15,7 @@
 #include "source.h"
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
+#include "_partial_failure.inc"   /* a refused provider is not "no papers" */
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -31,10 +32,17 @@ static void uri_encode(const char *in, char *out, size_t cap) {
   out[w] = 0;
 }
 
+/* This run's fetch outcomes (run() owns it; one run per thread). A provider
+ * that refused or answered a non-JSON body used to read exactly like one that
+ * found no papers. */
+static __thread jo_failset *g_fs;
+
 static cJSON *http_json(http_client *h, const char *url) {
   http_response hr = {0};
   int hc = http_request(h, "GET", url, NULL, NULL, 0, 20000, 1, &hr);
   cJSON *j = (hc == 0 && hr.status == 200 && hr.body) ? cJSON_Parse(hr.body) : NULL;
+  jo_failset_note(g_fs, url, j != NULL, hc != 0 ? -1 : hr.status,
+                  (hc == 0 && hr.status == 200) ? "HTTP 200 whose body is not JSON" : NULL);
   http_response_free(&hr);
   return j;
 }
@@ -132,7 +140,11 @@ static cJSON *search_arxiv(http_client *h, const char *q, int limit) {
       enc, start, page_size);
     http_response hr = {0};
     int hc = http_request(h, "GET", url, NULL, NULL, 0, 20000, 1, &hr);
-    if (hc != 0 || hr.status != 200 || !hr.body) { http_response_free(&hr); break; }
+    if (hc != 0 || hr.status != 200 || !hr.body) {
+      jo_failset_note(g_fs, url, 0, hc != 0 ? -1 : hr.status, NULL);
+      http_response_free(&hr); break;
+    }
+    jo_failset_note(g_fs, url, 1, 200, NULL);
     char *body = hr.body, *entry = body;
     while ((entry = strstr(entry, "<entry>")) != NULL) {
       char *ee = strstr(entry, "</entry>");
@@ -169,10 +181,11 @@ static cJSON *search_arxiv(http_client *h, const char *q, int limit) {
       }
       char *ss = strstr(entry, "<summary>"), *se = strstr(entry, "</summary>");
       if (ss && se && ss < ee) {
-        ss += 9; size_t L = se - ss; if (L > 500) L = 500;
-        char *s = malloc(L + 4); memcpy(s, ss, L); s[L] = 0;
-        if (L == 500) strcat(s, "...");
-        cJSON_AddStringToObject(it, "abstract", s); free(s);
+        /* The whole abstract: it was cut at 500 bytes with "..." and no
+         * notice (audit 2026-12-12, rule 2). */
+        ss += 9; size_t L = se - ss;
+        char *s = malloc(L + 1);
+        if (s) { memcpy(s, ss, L); s[L] = 0; cJSON_AddStringToObject(it, "abstract", s); free(s); }
       }
       cJSON_AddItemToArray(results, it);
       entry = ee + 1;
@@ -429,6 +442,9 @@ static int emit_all(intel_sink *sink, const char *q, cJSON *arr) {
 static int run(const source_ctx *ctx, intel_sink *sink) {
   const char *q = ctx->entity;
   if (!q || !*q) return -1;
+  jo_failset fs;
+  jo_failset_init(&fs);
+  g_fs = &fs;
 
   cJSON *pubmed   = search_pubmed(ctx->http, q, 10);
   cJSON *arxiv    = search_arxiv(ctx->http, q, 10);
@@ -448,8 +464,13 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   cJSON_Delete(pubmed); cJSON_Delete(arxiv); cJSON_Delete(crossref);
   cJSON_Delete(semantic); cJSON_Delete(orcid); cJSON_Delete(cinii);
 
-  (void)emitted;
-  return 0;   /* honest empty is not an error */
+  /* Honest empty only when every provider answered: a refused provider is
+   * named in-band beside the papers the others gave, and with nothing
+   * stored the run is a failure (-1), never "no papers". */
+  g_fs = NULL;
+  int rc = jo_failset_rc(&fs, emitted);
+  jo_failset_flush(&fs, sink, ctx->source_id, "providers", emitted);
+  return rc;
 }
 
 static const source_def academic_search_def = {

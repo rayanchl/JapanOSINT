@@ -254,7 +254,7 @@ struct TimelineScreen: View {
             Text(TimelineFormat.stamp(model.displayedUntil))
                 .font(.caption2.monospacedDigit())
                 .foregroundStyle(theme.textMuted)
-            Text("JST")
+            Text("UTC")
                 .font(.caption2)
                 .foregroundStyle(theme.textMuted)
             Spacer(minLength: 0)
