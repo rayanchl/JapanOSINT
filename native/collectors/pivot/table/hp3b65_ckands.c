@@ -729,6 +729,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=4ad5a148-6214-4a5e-9069-bb85f51f0f04&limit=32000",   /* exhaustive-ok: one request reads the whole table: 72 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "institucion_nombre,publicacion_nombre_csv,provincia_nombre,_id",
@@ -749,6 +750,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=121041ab-2dca-4087-bead-07fa149ad180&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4,593 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "cultivo,_id",
@@ -808,6 +810,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=aa2d75b1-dbc8-42b6-a674-bef41eec26f0&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "GENERO,_id",
@@ -1977,6 +1980,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=b1f8012a-3a23-4c20-8c5c-5ac0871c2cb0&limit=32000",   /* exhaustive-ok: one request reads the whole table: 20 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "institucion_nombre,publicacion_nombre_csv,provincia_nombre,_id",
@@ -1996,6 +2000,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=221859a8-c51e-47c2-95ab-a8525bb2b55d&limit=32000",   /* exhaustive-ok: one request reads the whole table: 6 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
@@ -2074,6 +2079,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=73169f06-5a54-4a8d-a502-45bede02711e&limit=32000",   /* exhaustive-ok: one request reads the whole table: 3 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "CATEGORIA,_id",
@@ -2094,6 +2100,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=bef447de-ebc5-4d72-9693-35df704ce2aa&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,750 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "jurisdiccion,_id",
@@ -3264,6 +3271,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=4ed4c165-4e55-4c27-b34e-2e1e17a7676c&limit=32000",   /* exhaustive-ok: one request reads the whole table: 76 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "institucion_nombre,publicacion_nombre_csv,provincia_nombre,_id",
@@ -3284,6 +3292,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=a0d05450-4dd1-4ce4-bfaf-6d9a72af6eb4&limit=32000",   /* exhaustive-ok: one request reads the whole table: 9,053 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "provincia,_id",
@@ -3363,6 +3372,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=972510fb-1b03-4ecd-80d6-08d670da0100&limit=32000",   /* exhaustive-ok: one request reads the whole table: 27 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
@@ -3383,6 +3393,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=7ff749e4-0143-4c9e-a5da-5f7931832364&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,500 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "Direccion,_id",
@@ -4609,6 +4620,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=ef733552-b355-407f-9471-6c2e0af0ed0b&limit=32000",   /* exhaustive-ok: one request reads the whole table: 11 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "institucion_nombre,publicacion_nombre_csv,provincia_nombre,_id",
@@ -4710,6 +4722,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=cc4444df-9258-410b-aa50-42bf3449b22a&limit=32000",   /* exhaustive-ok: one request reads the whole table: 14 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "FRANJA ETARIA,_id",
@@ -4730,6 +4743,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=2bd02f84-0539-4434-afc2-207ecb351cce&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,250 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "Direccion,_id",
@@ -5918,6 +5932,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=349c889a-4419-44bb-8425-6e3c449b3ced&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "circunscripcion_descripcion,unidad_descripcion,delito_descripcion,_id",
@@ -6017,6 +6032,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=87336940-282e-4a9b-a5ec-eb7b4f67938a&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "GENERO,_id",
@@ -6037,6 +6053,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=a095d8de-60c9-42d4-82e9-9b33b81ee6f0&limit=32000",   /* exhaustive-ok: one request reads the whole table: 5,589 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "jurisdiccion,_id",
@@ -7261,6 +7278,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=2a928aef-7f9e-4335-bf3d-a1c5eab49037&limit=32000",   /* exhaustive-ok: one request reads the whole table: 6 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
@@ -7319,6 +7337,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=3c2137d5-46d3-40cf-9e01-ee406746b27a&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1000 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "comunidad_nombre,provincia _nombre,departamento_nombre,_id",
@@ -7340,6 +7359,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=82753dc7-c4e5-4743-a7b9-39fe7dd1cc7a&limit=32000",   /* exhaustive-ok: one request reads the whole table: 6,240 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "jurisdiccion,_id",
@@ -8566,6 +8586,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=c45e4fc8-56b4-4315-9634-11553a18c50c&limit=32000",   /* exhaustive-ok: one request reads the whole table: 11,259 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "juzgado_nombre,causa_objeto_litigio_descripcion,proceso_resultado_descripcion,_id",
@@ -8585,6 +8606,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=ab0321ba-5a82-4b1e-8b96-9d6169b4e980&limit=32000",   /* exhaustive-ok: one request reads the whole table: 7,582 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "provincia,_id",
@@ -8662,6 +8684,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=e3159a9b-9f2c-4598-a80e-7336455c484f&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1117 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "nombre_sujeto_obligado,nombre_solicitante,nombre_representado,_id",
@@ -8681,6 +8704,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=a1a66baf-c84c-4026-abb0-0858b3330b58&limit=32000",   /* exhaustive-ok: one request reads the whole table: 6,798 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "jurisdiccion,_id",
@@ -9889,6 +9913,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=f23a6693-125d-495a-9b83-b3bd595f62aa&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,250 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "causa_objeto_litigio_descripcion,proceso_resultado_descripcion,provincia_nombre,_id",
@@ -9984,6 +10009,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=b0d919dc-59b1-40e8-a89f-6e191b130954&limit=32000",   /* exhaustive-ok: one request reads the whole table: 9564 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "nombre_sujeto_obligado,nombre_solicitante,apellido_descripcion_representado,_id",
@@ -10003,6 +10029,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=18b684cb-ba53-44db-8d1d-e14411af7495&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,683 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "LINEA,_id",
@@ -11210,6 +11237,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=3b92f297-c0b9-4341-b9c2-3d143f765cd7&limit=32000",   /* exhaustive-ok: one request reads the whole table: 2,809 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "causa_objeto_litigio_descripcion,provincia_nombre,localidad_nombre,_id",
@@ -11228,6 +11256,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=02d02872-b37e-47a2-a7eb-ef593ad07db1&limit=32000",   /* exhaustive-ok: one request reads the whole table: 2,165 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "color,_id",
@@ -11304,6 +11333,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=16cf6dcb-6b87-4536-ba9e-3dbacaaf4b6c&limit=32000",   /* exhaustive-ok: one request reads the whole table: 7615 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "nombre_sujeto_obligado,nombre_solicitante,derivada_a_nombre,_id",
@@ -11323,6 +11353,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=39e9f3c1-6060-4110-8945-2581f53d8a9f&limit=32000",   /* exhaustive-ok: one request reads the whole table: 434 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "TipoPasaje,_id",
@@ -12531,6 +12562,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=57cac4b1-d00c-4218-bd8c-4be76b290e9d&limit=32000",   /* exhaustive-ok: one request reads the whole table: 699 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "causa_objeto_litigio_descripcion,provincia_nombre,localidad_nombre,_id",
@@ -12549,6 +12581,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=68c49b26-6953-4656-8a32-dae497315e11&limit=32000",   /* exhaustive-ok: one request reads the whole table: 486 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "provincia,_id",
@@ -12625,6 +12658,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=028837df-b2a0-433c-96c4-e8b2373a6c3c&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4250 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "nombre_sujeto_obligado,nombre_solicitante,apellido_descripcion_representado,_id",
@@ -12644,6 +12678,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=8258c930-f011-4535-a4f9-651d1e2cae13&limit=32000",   /* exhaustive-ok: one request reads the whole table: 12 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "MODO,_id",
@@ -13895,6 +13930,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=6f1a61d4-5813-4b0e-821f-34f07f3c2cf4&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,786 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "causa_objeto_litigio_descripcion,provincia_nombre,_id",
@@ -13914,6 +13950,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=fcf61106-a82c-4ce7-9997-a7f0f40345b5&limit=32000",   /* exhaustive-ok: one request reads the whole table: 23 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "provincia,_id",
@@ -13990,6 +14027,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=3658856b-40ad-4c8e-a6f9-64b0483f16a7&limit=32000",   /* exhaustive-ok: one request reads the whole table: 7448 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "nombre_sujeto_obligado,nombre_solicitante,apellido_descripcion_representado,_id",
@@ -15255,6 +15293,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=8bc0421a-7935-4558-bb73-cacfb1f280dc&limit=32000",   /* exhaustive-ok: one request reads the whole table: 588 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "causa_objeto_litigio_descripcion,proceso_resultado_descripcion,provincia_nombre,_id",
@@ -15273,6 +15312,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=9c53f8c5-886a-43b7-a929-8939161138b4&limit=32000",   /* exhaustive-ok: one request reads the whole table: 101 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
@@ -15351,6 +15391,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=d7ac6971-0ebf-481c-9492-a3e70057f60a&limit=32000",   /* exhaustive-ok: one request reads the whole table: 6264 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "nombre_sujeto_obligado,nombre_solicitante,nombre_representado,_id",
@@ -15370,6 +15411,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=e49d68c3-654f-4f1d-9d89-1c9460e57243&limit=32000",   /* exhaustive-ok: one request reads the whole table: 5 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "MODO,_id",
@@ -16592,6 +16634,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=396af0ac-fd1b-4d87-bd90-91d579754051&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,953 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "causa_objeto_litigio_descripcion,provincia_nombre,localidad_nombre,_id",
@@ -16611,6 +16654,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=b113402b-35fe-4dcd-9ee4-9cbfd356d03c&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4,186 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "cultivo,_id",
@@ -16689,6 +16733,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=3b3871b9-48a4-4953-b4a5-e660f133b466&limit=32000",   /* exhaustive-ok: one request reads the whole table: 6126 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "nombre_sujeto_obligado,nombre_solicitante,nombre_representado,_id",
@@ -17878,6 +17923,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=19a9f2af-9151-4766-a557-6f6622be53b3&limit=32000",   /* exhaustive-ok: one request reads the whole table: 176 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "causa_objeto_litigio_descripcion,provincia_nombre,localidad_nombre,_id",
@@ -17973,6 +18019,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=389840b0-4c97-4177-a4b0-77302699a00a&limit=32000",   /* exhaustive-ok: one request reads the whole table: 6421 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "nombre_sujeto_obligado,nombre_solicitante,nombre_representado,_id",
@@ -19249,6 +19296,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=c63b3bfc-0819-425c-b135-1a22d5df687d&limit=32000",   /* exhaustive-ok: one request reads the whole table: 96 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "causa_objeto_litigio_descripcion,proceso_resultado_descripcion,provincia_nombre,_id",
@@ -19267,6 +19315,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=ca5e31b5-a51f-4738-bae0-773838b5dd1e&limit=32000",   /* exhaustive-ok: one request reads the whole table: 50 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
@@ -19345,6 +19394,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=f368ac69-9289-4258-9646-f139300642e2&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4747 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "nombre_sujeto_obligado,nombre_solicitante,nombre_representado,_id",
@@ -19364,6 +19414,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=3ca165b6-79c2-41e0-9c1c-357d587c5d86&limit=32000",   /* exhaustive-ok: one request reads the whole table: 17,750 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "MODO,_id",
@@ -20625,6 +20676,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=4fdf5af1-7caa-488e-a41a-b2c6417d71a0&limit=32000",   /* exhaustive-ok: one request reads the whole table: 15,065 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "jurisdiccion_nombre,provincia_nombre,_id",
@@ -20722,6 +20774,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=b3a3eb60-72a1-449e-aefb-1a44678d61a7&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4194 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "nombre_sujeto_obligado,nombre_solicitante,nombre_representado,_id",
@@ -20741,6 +20794,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=6b80c666-fcb3-4f42-a8a3-fd01588f4391&limit=32000",   /* exhaustive-ok: one request reads the whole table: 14,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "MODO,_id",
@@ -21954,6 +22008,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=e8907c86-e189-419f-af8c-42125d4a121f&limit=32000",   /* exhaustive-ok: one request reads the whole table: 93 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "causa_objeto_litigio_descripcion,proceso_resultado_descripcion,provincia_nombre,_id",
@@ -22051,6 +22106,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=89836108-d804-45d7-b7fb-db7c902f2ca4&limit=32000",   /* exhaustive-ok: one request reads the whole table: 3735 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "nombre_sujeto_obligado,nombre_solicitante,apellido_descripcion_representado,_id",
@@ -22069,6 +22125,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=43a79b1d-4ab7-4cef-bc72-45de44e23b08&limit=32000",   /* exhaustive-ok: one request reads the whole table: 7 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
@@ -23343,6 +23400,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=1bb19ad9-1429-41ce-8ddf-e745a4aa2395&limit=32000",   /* exhaustive-ok: one request reads the whole table: 864 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "titulo_completo,delito_descripcion,_id",
@@ -23441,6 +23499,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=8bd791b0-6f8b-4b07-880a-2c8b4aeb74e0&limit=32000",   /* exhaustive-ok: one request reads the whole table: 2384 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "nombre_sujeto_obligado,nombre_solicitante,nombre_representado,_id",
@@ -23460,6 +23519,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=29ec1015-0c53-48e4-ae0b-99ff514741bf&limit=32000",   /* exhaustive-ok: one request reads the whole table: 246 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "MODO,_id",
@@ -24696,6 +24756,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=c6b674bc-e178-41f3-81f5-0f10038e1688&limit=32000",   /* exhaustive-ok: one request reads the whole table: 8,632 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "apellido_paterno_nombres,_id",
@@ -24792,6 +24853,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=4716fd48-4bae-4f31-8f9b-bdaa95d56809&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4932 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "nombre_sujeto_obligado,nombre_solicitante,nombre_representado,_id",
@@ -26064,6 +26126,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=583cec9a-3022-4234-8b32-17692a267aac&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,325 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "victima_identidad_genero,_id",
@@ -26084,6 +26147,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=e2ab186a-465d-481d-9159-e145f1435074&limit=32000",   /* exhaustive-ok: one request reads the whole table: 5,738 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "provinicia,_id",
@@ -26140,6 +26204,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=c35149f8-bf17-4c64-bdbb-0a7a29dfb882&limit=32000",   /* exhaustive-ok: one request reads the whole table: 6578 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "sujeto_obligado_nombre,solicitante_nombre,_id",
@@ -26159,6 +26224,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=9a6e5c2c-417a-4f5d-8cf1-b82fd08d2de9&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,000 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "buque,_id",
@@ -27410,6 +27476,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=6439c7c0-c0b1-4358-abb4-ee172b504b13&limit=32000",   /* exhaustive-ok: one request reads the whole table: 123 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "circunscripcion_descripcion,unidad_descripcion,provincia_nombre,_id",
@@ -27428,6 +27495,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=e3449277-41e5-41f8-a759-78802cd9ccf4&limit=32000",   /* exhaustive-ok: one request reads the whole table: 12 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
@@ -27484,6 +27552,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=0102cb82-45cf-4799-b33d-aed967bf5c8c&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4999 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "sujeto_obligado_nombre,solicitante_nombre,organismo_estatal_representado_nombre,_id",
@@ -28734,6 +28803,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=c9625d7a-6e88-4f50-9dcd-0a549f302313&limit=32000",   /* exhaustive-ok: one request reads the whole table: 144 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "circunscripcion_descripcion,unidad_descripcion,provincia_nombre,_id",
@@ -28752,6 +28822,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=adf416f1-9f5a-4b24-94c2-4aa183bee19b&limit=32000",   /* exhaustive-ok: one request reads the whole table: 130 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
@@ -28829,6 +28900,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=6ec58857-8795-4ccc-946d-6230b48a08fe&limit=32000",   /* exhaustive-ok: one request reads the whole table: 3250 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "sujeto_obligado_nombre,solicitante_nombre,_id",
@@ -28848,6 +28920,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=cbcdf30d-5c74-45d5-85ac-f50697a1e723&limit=32000",   /* exhaustive-ok: one request reads the whole table: 750 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "buque,_id",
@@ -30102,6 +30175,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=c35cfc59-56f0-4289-ad2a-de7d342d51e3&limit=32000",   /* exhaustive-ok: one request reads the whole table: 409 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "circunscripcion_descripcion,provincia_nombre,_id",
@@ -30120,6 +30194,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=758ed945-1a0d-4157-80a0-d26c6bf17cee&limit=32000",   /* exhaustive-ok: one request reads the whole table: 55 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
@@ -30196,6 +30271,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=38f346b2-18cf-4158-b990-a859a16d7c7c&limit=32000",   /* exhaustive-ok: one request reads the whole table: 3750 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "sujeto_obligado_nombre,solicitante_nombre,_id",
@@ -31433,6 +31509,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=5dd239bf-a3a6-4873-8333-152f715c9174&limit=32000",   /* exhaustive-ok: one request reads the whole table: 409 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "circunscripcion_descripcion,provincia_nombre,_id",
@@ -31452,6 +31529,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=9ebafa60-476d-4190-92cc-86acf39406a8&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,044 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "cultivo,_id",
@@ -31529,6 +31607,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=e2b50dc6-3917-4a5f-9dfe-7d3945b5ab95&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4997 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "sujeto_obligado_nombre,solicitante_nombre,_id",
@@ -31547,6 +31626,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=cb5b7c0a-3161-4dc5-a329-248f72bae440&limit=32000",   /* exhaustive-ok: one request reads the whole table: 463 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "gna,_id",
@@ -32784,6 +32864,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=872ceb4a-3e6d-4e85-87ee-5fcf62b4674f&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,320 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "circunscripcion_descripcion,provincia_nombre,_id",
@@ -32802,6 +32883,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=73280451-9c74-4b56-bf22-1f1e1505633e&limit=32000",   /* exhaustive-ok: one request reads the whole table: 55 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
@@ -32879,6 +32961,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=61468e04-82f3-4638-ac12-033291c0d9ac&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4685 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "sujeto_obligado_nombre,solicitante_nombre,_id",
@@ -34110,6 +34193,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=533aeb9b-5345-47b6-8d70-2801ba668ce3&limit=32000",   /* exhaustive-ok: one request reads the whole table: 144 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "circunscripcion_descripcion,unidad_descripcion,provincia_nombre,_id",
@@ -34129,6 +34213,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=d2768e1a-cb60-4977-aa03-bab86f564ae6&limit=32000",   /* exhaustive-ok: one request reads the whole table: 989 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "cultivo,_id",
@@ -34206,6 +34291,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=0291f06f-a0a2-41bf-bd83-dc9af2772cc9&limit=32000",   /* exhaustive-ok: one request reads the whole table: 2750 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "sujeto_obligado_nombre,solicitante_nombre,_id",
@@ -35440,6 +35526,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=11fad59e-a236-4e95-acfe-fd4affab8d44&limit=32000",   /* exhaustive-ok: one request reads the whole table: 24 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "circunscripcion_descripcion,unidad_descripcion,provincia_nombre,_id",
@@ -35458,6 +35545,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=d2e7e4eb-4a5e-4010-85b0-abf3e484d67b&limit=32000",   /* exhaustive-ok: one request reads the whole table: 56 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
@@ -35535,6 +35623,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=8fa4823d-0f38-419d-9518-499792d826dd&limit=32000",   /* exhaustive-ok: one request reads the whole table: 5646 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "sujeto_obligado_nombre,solicitante_nombre,_id",
@@ -36709,6 +36798,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=db97010c-7f1c-45cf-b185-4ab9e1bfc6d0&limit=32000",   /* exhaustive-ok: one request reads the whole table: 371 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "circunscripcion_descripcion,provincia_nombre,_id",
@@ -36728,6 +36818,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=16aae8ef-c543-4f31-a8a6-a2bfadfd58ee&limit=32000",   /* exhaustive-ok: one request reads the whole table: 2,785 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "cultivo,_id",
@@ -36805,6 +36896,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.mininterior.gob.ar/api/3/action/datastore_search?resource_id=e0503b72-d68a-42ae-ba8c-492d82f2d970&limit=32000",   /* exhaustive-ok: one request reads the whole table: 2178 rows on 2026-12-05, under limit=32000 (the most CKAN serves a request); the host did not answer on 2026-12-13 (connection timed out), so that reading stands */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "sujeto_obligado_nombre,solicitante_nombre,_id",
@@ -38019,6 +38111,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=063cd2b9-9c04-43e8-a594-5f35ebbf50c5&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,917 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "circunscripcion_descripcion,unidad_descripcion,variable_descripcion,_id",
@@ -38038,6 +38131,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=16e20ac2-e396-4a30-ba71-45e1cb10c284&limit=32000",   /* exhaustive-ok: one request reads the whole table: 526 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "partido_nom,_id",
@@ -39129,6 +39223,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=d984e9dc-486c-48e7-a03c-79cc4d3aff45&limit=32000",   /* exhaustive-ok: one request reads the whole table: 1,500 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
@@ -39190,6 +39285,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=86fd247e-f90a-4628-8679-8ae98cfaa839&limit=32000",   /* exhaustive-ok: one request reads the whole table: 13,950 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
@@ -39799,6 +39895,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=4e08de32-e8e1-43ca-9ea2-351026df3afb&limit=32000",   /* exhaustive-ok: one request reads the whole table: 9,090 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
@@ -39889,6 +39986,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=cb4ef948-7a47-47b7-8469-bdfd667b7d56&limit=32000",   /* exhaustive-ok: one request reads the whole table: 4,112 rows on 2026-12-13, under limit=32000 (the most CKAN serves a request; a request returned every row) */
     .array_path = "result.records",
     .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
+    .occurrence_rows = 1,   /* a datastore table's rows are rows: two identical in every field are two (numbered), not one */
     .interval = 604800,
     .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",

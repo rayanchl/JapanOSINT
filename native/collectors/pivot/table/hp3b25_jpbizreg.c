@@ -33,7 +33,13 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"pivot\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?Query={q}&Count=1000",   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset parameter of any name; a busy query is answered with the NEWEST 1,000 and the run states how many of how many (slicing by CFT_Issue_Date measured and declined 2026-10-22, OPEN_ITEMS C1) */
+    .url = "https://www.kkj.go.jp/api/?Query={q}&Count=1000&CFT_Issue_Date={wstart}/{wend}",
+    /* Read in date slices (lib/hpengine.c hp_run_sliced, 2026-12-13): Count
+     * stops at 1,000 and no offset is honoured, but CFT_Issue_Date partitions
+     * the corpus exactly (the prefecture rows below measured it: the count
+     * under 1900-01-01/2099-12-31 equals the unfiltered count). */
+    .slice_from = "1900-01-01",
+    .page_delay_ms = 3000,   /* KKJ timed out every connection after ~30 unpaced slice requests (2026-12-14) */
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
     .date_keys = "CftIssueDate,Date",
@@ -51,21 +57,21 @@ static const hp_source HP3B25_JPBIZREG[] = {
       "that name the firm as an incumbent or an awardee; zzqxv9 "
       "returned 0 hits, so the filter is real. The portal caps Count at "
       "1,000 and honours no offset parameter of any name, so a busy "
-      "keyword is answered with the NEWEST 1,000 — 清掃 now reports 62,255 "
-      "hits — which is a window over the newest records rather than an "
-      "arbitrary slice (the default order is newest first, checked), and "
-      "the run states how many of how many it used. The prefecture rows "
+      "keyword is read in issue-date slices that each fit one read: the "
+      "run counts the range, halves it while it holds more than 1,000 and "
+      "reads every slice, so 清掃 (62,308 hits) is answered whole, at about "
+      "three requests per thousand results. The prefecture rows "
       "below read the same corpus exhaustively by date instead — 97.7% of "
       "it, measured 2026-10-22: 清掃 answers 62,308 hits and the same query "
       "summed over LG_Code 01..47 answers 60,902, so about one notice in "
       "forty-four carries no prefecture code at all. Those are national "
       "bodies (日本中央競馬会, 林野庁, the national research institutes, JST), and "
       "no value of LG_Code selects them — 00, 0, 000000, 48 and 99 each "
-      "answer 0 hits. CFT_Issue_Date does compose with this pivot's own "
-      "Query (清掃 in 2026: 13,406 of the 62,308), so slicing an entity's "
-      "answer by date is possible; it is not done because a busy keyword "
-      "needs windows near a week to fit under the 1,000 cap, which is "
-      "several hundred requests for one question a person is waiting on." },
+      "answer 0 hits. Those national bodies are reached here, by the "
+      "query itself. CFT_Issue_Date composes with this pivot's own Query "
+      "(清掃 in 2026: 13,406 of the 62,308), which is what the slicing "
+      "stands on; declined on cost 2026-10-22, adopted 2026-12-13 under the "
+      "owner's rule that a source reaching its limit pages." },
 
   { .id = "JP25_JPBIZ_KKJ_ORG", .name = "KKJ public procurement portal - by issuing organisation",
     .name_ja = "官公需情報ポータルサイト 発注機関名検索",
@@ -74,7 +80,13 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"organisation\",\"pivot\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?Organization_Name={q}&Count=1000",   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset parameter of any name; a busy query is answered with the NEWEST 1,000 and the run states how many of how many (slicing by CFT_Issue_Date measured and declined 2026-10-22, OPEN_ITEMS C1) */
+    .url = "https://www.kkj.go.jp/api/?Organization_Name={q}&Count=1000&CFT_Issue_Date={wstart}/{wend}",
+    /* Read in date slices (lib/hpengine.c hp_run_sliced, 2026-12-13): Count
+     * stops at 1,000 and no offset is honoured, but CFT_Issue_Date partitions
+     * the corpus exactly (the prefecture rows below measured it: the count
+     * under 1900-01-01/2099-12-31 equals the unfiltered count). */
+    .slice_from = "1900-01-01",
+    .page_delay_ms = 3000,   /* KKJ timed out every connection after ~30 unpaced slice requests (2026-12-14) */
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
     .date_keys = "CftIssueDate,Date",
@@ -86,9 +98,10 @@ static const hp_source HP3B25_JPBIZREG[] = {
       "returned 3,170 notices, zzqxv9 returned 0. This is the pivot for "
       "a public body rather than a supplier - it lists everything that "
       "body has put out to tender, with category and date, which is the "
-      "primary record of what a ministry or a city is buying. Bounded the "
-      "same way as the full-text pivot above: the newest 1,000 for the "
-      "body asked about, with the remainder disclosed." },
+      "primary record of what a ministry or a city is buying. Read the "
+      "same way as the full-text pivot above: in issue-date slices that "
+      "each fit one read, so a body with more than 1,000 notices is "
+      "answered whole." },
 
   /* ── KKJ per prefecture: one date-window cycle each ─────────────────────
    *

@@ -1406,6 +1406,9 @@ typedef struct {
    * page it could not tell "page 2 is new content" from "the site ignored our
    * page param and re-served page 1", so the walk had no honest stop signal. */
   html_seen hseen;
+  /* `$record` + occurrence_rows: "content-hash#n" for every record emitted this
+   * run, so the n-th identical row is numbered n across pages (hp_emit_record). */
+  seen_set occ_seen;
   /* uid collision guard — see hp_collision_map(). `dup_map` is one byte per
    * element of the array currently being emitted, non-zero where that record's
    * fallback key is shared with a sibling; `rec_idx` is the element being
@@ -2600,10 +2603,38 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
    * record, platform row id included, and would re-key those rows on every
    * dataset replace, which is the defect the token exists to end. Measured
    * 2026-12-01 before this line: Hawaii's non-candidate expenditures stored
-   * 28,329 for 24,889 distinct records. (`occurrence_rows` does not combine
-   * with `$record`: its occurrence numbers hash the row id too.) */
+   * 28,329 for 24,889 distinct records.
+   *
+   * WITH `occurrence_rows` (2026-12-13): the row says identical rows are
+   * separate rows, so the 2nd, 3rd … copy of one content gets its occurrence
+   * number and the first keeps its uid. The numbers come from the WHOLE
+   * flattened record, platform row id included, so a Socrata replace (same
+   * content, new `:id`) still numbers nothing and keys as before; only rows
+   * identical in every field are told apart. A CKAN datastore that hides
+   * `_id` is the measured case: ANAC's 2022 flights table holds rows identical
+   * in every field (29 in its first 32,000), and $record alone stored 477,136
+   * of its 477,903.
+   *
+   * Counted over the WHOLE RUN (st->occ_seen), not the page as dup_ord is:
+   * that table is read in 15 pages of 32,000, and a per-page count would give
+   * a repeat on page 2 the same "#2" as one on page 1, merging them again. The
+   * count is "the first n whose content#n is not yet taken", in the order the
+   * upstream publishes, so a stream-parsed page and a tree page number alike. */
   int record_keyed = s->id_keys && !strcmp(s->id_keys, "$record") && !strncmp(kpart, "r:", 2);
-  if (!record_keyed && st->dup_map && st->dup_map[st->rec_idx]) {
+  int rk_occ = 0;
+  if (record_keyed && s->occurrence_rows) {
+    char ch[17], ok[40];
+    hp_content_hash(flat, NULL, ch);
+    /* seen_add returns 1 also when it cannot record (out of memory), so the
+     * loop always ends; the cost there is a repeat keyed as an earlier one. */
+    for (rk_occ = 1;; rk_occ++) {
+      snprintf(ok, sizeof ok, "%s#%d", ch, rk_occ);
+      if (seen_add(&st->occ_seen, ok)) break;
+    }
+  }
+  if (rk_occ > 1) {
+    snprintf(keybuf, sizeof keybuf, "%.180s|%.120s|#%d", s->id, kpart, rk_occ);
+  } else if (!record_keyed && st->dup_map && st->dup_map[st->rec_idx]) {
     char chash[17];
     hp_content_hash(flat, title, chash);
     /* A content hash separates records that merely SHARE a key. It cannot
@@ -5808,10 +5839,195 @@ void hp_run_derived_set(const char *url, const char *array_path,
   g_drv_tk = g_drv_url ? title_keys : NULL;
 }
 
+/* ── DATE SLICING (hpengine.h, `slice_from`) ───────────────────────────────
+ * KKJ's procurement search is the measured case (2026-12-13): `Count` stops
+ * at 1,000, no offset parameter of any name is honoured, and 清掃 holds 62,308
+ * notices. What the upstream does honour is a date filter, CFT_Issue_Date, and
+ * it declares its total (<SearchHits>) on every answer. So an entity run asks
+ * that total over a date range, halves a range that holds more than one read
+ * can take, and reads each range that fits — every record, no offset needed.
+ *
+ * The slice is handed to the run below through THIS thread, as a derived URL
+ * is: hp_run renders {wstart}/{wend} from it exactly as a window row does. */
+static __thread int  g_slice_on;
+static __thread long g_slice_a, g_slice_b;   /* datetok day numbers, inclusive */
+
+static int hp_run(const source_ctx *ctx, intel_sink *sink);
+
+/* The row's cap, and the URL parameter that carries it (a PWP_HP spelling, the
+ * same table hp_url_declared_size reads). NULL when the URL declares none. */
+static const char *hp_slice_size_param(const char *url, long *size) {
+  for (int i = 0; PW_PAGERS[i].size; i++) {
+    if (!(PW_PAGERS[i].uses & PWP_HP)) continue;
+    long v = pw_url_int(url, PW_PAGERS[i].size);
+    if (v > 0) { *size = v; return PW_PAGERS[i].size; }
+  }
+  return NULL;
+}
+
+/* The upstream's declared total for the days [a, b], asked with the size
+ * parameter set to 1 so the answer is the count and one record. -1 when an
+ * answer declares no total: the caller then reads the range itself, and the
+ * run's own truncation notice speaks for it. -2 when the request itself
+ * failed (transport, or not a 200): the host is not answering, and the caller
+ * stops rather than spend a timeout on every range left. Read the way the record loops read it — pw_declared_total(_xml) —
+ * so a count can never be taken from inside a record. */
+static long hp_slice_count(const hp_source *s, const source_ctx *ctx,
+                           const char *size_name, long a, long b) {
+  hp_vars v;
+  hp_vars_build(&v, ctx->entity, NULL);
+  v.now = time(NULL);
+  v.tz_min = s->tz_minutes;
+  v.win_set = 1;
+  v.win_start = datetok_day_start(a, s->tz_minutes);
+  v.win_end = datetok_day_start(b, s->tz_minutes);
+  char *u = hp_expand(s->url, &v, NULL, NULL);
+  hp_vars_free(&v);
+  if (!u) return -1;
+  char *cu = pw_url_set(u, size_name, 1);
+  free(u);
+  if (!cu) return -1;
+  const char *hdrs[2] = { s->mode == HP_JSON ? "Accept: application/json" : NULL, NULL };
+  http_response hr = {0};
+  long total = -2;
+  int rc = http_request(ctx->http, "GET", cu, hdrs, NULL, 0,
+                        s->timeout_ms > 0 ? s->timeout_ms : HP_HTTP_TIMEOUT, 2, &hr);
+  if (rc == 0 && hr.status == 200 && hr.body) {
+    total = -1;
+    if (s->mode == HP_XML) {
+      const char *tag = s->array_path ? s->array_path : "";
+      for (const char *p = tag; *p; p++) if (*p == '.' || *p == '/') tag = p + 1;
+      char open[100];
+      snprintf(open, sizeof open, "<%s", tag);
+      total = pw_declared_total_xml(hr.body, open);
+    } else if (s->mode == HP_JSON) {
+      cJSON *doc = cJSON_Parse(hr.body);
+      if (doc) { total = pw_declared_total(doc, 0); cJSON_Delete(doc); }
+    }
+  }
+  http_response_free(&hr);
+  free(cu);
+  return total;
+}
+
+/* page_delay_ms (hpengine.h) between the requests of a sliced walk, as between
+ * a page walk's pages: KKJ answered a burst of ~30 slice requests by timing
+ * out every connection (2026-12-14). */
+static void hp_slice_pause(const hp_source *s, const source_ctx *ctx) {
+  for (long left = s->page_delay_ms; left > 0 && !(ctx->cancel && *ctx->cancel); left -= 200)
+    usleep((useconds_t)((left < 200 ? left : 200) * 1000));
+}
+
+static int hp_run_slice(const source_ctx *ctx, intel_sink *sink, long a, long b) {
+  g_slice_on = 1;
+  g_slice_a = a;
+  g_slice_b = b;
+  int rc = hp_run(ctx, sink);
+  g_slice_on = 0;
+  return rc;
+}
+
+static int hp_run_sliced(const hp_source *s, const source_ctx *ctx, intel_sink *sink) {
+  long today = datetok_day_of(time(NULL), s->tz_minutes);
+  /* A year past today: a notice dated ahead (a scheduled issue) is still in
+   * the upstream's answer, and the range must hold everything it holds. One
+   * empty range costs one count request. */
+  long last = today + 366;
+  long floor = datetok_day_from_iso(s->slice_from);
+  if (floor == DATETOK_BAD_DAY || floor > today) {
+    fprintf(stderr, "[hp:%s] slice_from \"%s\" is not a past YYYY-MM-DD — read "
+                    "as today's range only\n", s->id, s->slice_from);
+    floor = today;
+  }
+  long cap = 0;
+  const char *size_name = hp_slice_size_param(s->url, &cap);
+  if (!size_name || s->key_env || s->post_body || s->headers[0]) {
+    fprintf(stderr, "[hp:%s] slice_from needs a keyless GET row with a size "
+                    "parameter in its URL — read unsliced\n", s->id);
+    return hp_run_slice(ctx, sink, floor, last);
+  }
+  /* Depth-first, NEWEST half first, on an explicit stack: halving the
+   * ~46,000 days since 1900 reaches single days in 16 levels, so 64 slots never fill; if they
+   * did, the range is read as it is and its notice states the cut. */
+  long sa[64], sb[64];
+  int top = 0, counts = 0, reads = 0, skipped = 0, over = 0, rc_out = 0;
+  sa[top] = floor; sb[top] = last; top++;
+  int whole = 1;                      /* the first range is the whole span */
+  long declared = -1, got = 0;        /* the whole span's total; records read */
+  const char *why = NULL;             /* set when the walk stopped early        */
+  while (top > 0) {
+    if (ctx->cancel && *ctx->cancel) { why = "the run was cancelled"; break; }
+    top--;
+    long a = sa[top], b = sb[top];
+    if (!whole) hp_slice_pause(s, ctx);
+    long t = hp_slice_count(s, ctx, size_name, a, b);
+    counts++;
+    if (whole) declared = t;
+    /* The host stopped answering mid-walk (measured 2026-12-14: KKJ timed out
+     * every connection after twelve slices of 測量, and the walk spent 20 s a
+     * try on each of the 17 ranges left, past a 30-minute run limit). Stop and
+     * say which ranges were not read. The WHOLE span still gets its one read,
+     * so a host that is simply down gives the run's ordinary fetch failure. */
+    if (t == -2 && !whole) {
+      top++;                          /* this range is unread too */
+      why = "the upstream stopped answering (a count request failed)";
+      rc_out = -1;                    /* a refusal, never an honest empty */
+      break;
+    }
+    /* Nothing in a sub-range: nothing to read. The WHOLE span is always read,
+     * so an entity that matches nothing still gets the run's honest empty. */
+    if (t == 0 && !whole) { skipped++; whole = 0; continue; }
+    whole = 0;
+    if (t > cap && a < b && top + 2 <= 64) {
+      long mid = a + (b - a) / 2;
+      sa[top] = a;       sb[top] = mid; top++;   /* older, popped second */
+      sa[top] = mid + 1; sb[top] = b;   top++;   /* newer, popped first  */
+      continue;
+    }
+    if (t > cap) over++;
+    hp_slice_pause(s, ctx);
+    int rc = hp_run_slice(ctx, sink, a, b);
+    reads++;
+    if (rc < 0) {
+      /* That read stored its own fetch failure; the ranges after it are not
+       * asked of a host that has just failed. */
+      if (rc_out == 0) rc_out = rc;
+      why = "the upstream stopped answering (a slice read failed)";
+      break;
+    }
+    if (t > 0) got += t > cap ? cap : t;
+  }
+  if (why && top > 0) {
+    /* Rule 2: what was not read is stated in-band, range by range. */
+    cJSON *x = cJSON_CreateObject();
+    cJSON *ra = x ? cJSON_AddArrayToObject(x, "date_ranges_not_read") : NULL;
+    for (int i = top - 1; ra && i >= 0; i--) {
+      char d1[16], d2[16], r[40];
+      datetok_iso_from_day(sa[i], d1, sizeof d1);
+      datetok_iso_from_day(sb[i], d2, sizeof d2);
+      snprintf(r, sizeof r, "%s/%s", d1, d2);
+      cJSON_AddItemToArray(ra, cJSON_CreateString(r));
+    }
+    if (x) cJSON_AddStringToObject(x, "entity", ctx->entity);
+    char q[300];
+    snprintf(q, sizeof q, "%.250s [date slices]", ctx->entity);
+    jo_truncation_notice_ex(sink, s->id, q, got, declared >= 0 ? declared : -1, why,
+      "run the pivot again later: every range is re-counted and read from the start", x);
+    fprintf(stderr, "[hp:%s] sliced walk stopped: %s; %d date range(s) not read, "
+                    "disclosed\n", s->id, why, top);
+  }
+  fprintf(stderr, "[hp:%s] sliced by date: %d count request(s), %d read(s), "
+                  "%d empty range(s) skipped, %d single day(s) over the cap of %ld\n",
+          s->id, counts, reads, skipped, over, cap);
+  return rc_out;
+}
+
 static int hp_run(const source_ctx *ctx, intel_sink *sink) {
   const hp_source *s = hp_lookup(ctx->source_id);
   if (!s) return -1;
   const char *e = ctx->entity;
+  if (s->slice_from && s->slice_from[0] && e && *e && !g_slice_on && !g_drv_url)
+    return hp_run_sliced(s, ctx, sink);
   /* A derived pivot: a temporary copy of the row, its URL replaced by the
    * search template and every scheduled-only mechanism off, so the run below
    * is an ordinary entity pivot of the same source. */
@@ -5965,6 +6181,12 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
     vars.win_set = 1;
     vars.win_start = datetok_day_start(win_at, s->tz_minutes);
     vars.win_end = datetok_day_start(wend, s->tz_minutes);
+  }
+  /* One date slice of an entity run (hp_run_sliced): the same two tokens. */
+  if (g_slice_on) {
+    vars.win_set = 1;
+    vars.win_start = datetok_day_start(g_slice_a, s->tz_minutes);
+    vars.win_end = datetok_day_start(g_slice_b, s->tz_minutes);
   }
 
   char *url  = hp_expand(s->url, &vars, NULL, NULL);
@@ -7052,6 +7274,7 @@ dated_restart:;
   free(st.pw_next);
   free(st.probe_fps);
   html_seen_free(&st.hseen);
+  seen_free(&st.occ_seen);
   if (st.dcache_hits)
     fprintf(stderr, "[hp:%s] detail cache: %d record(s) merged from %d hop(s) "
             "already made this run, no request spent\n", s->id, st.dcache_hits,
@@ -7068,6 +7291,7 @@ date_step_back:
     free(page_body); page_body = NULL;
     free(st.next_url); free(st.pw_next); free(st.probe_fps);
     html_seen_free(&st.hseen);
+    seen_free(&st.occ_seen);
     vars.pg_set = 0;
     free(url); free(body);
     url  = hp_expand(s->url, &vars, NULL, NULL);
@@ -8056,6 +8280,7 @@ char *hp_describe_json(const char *id) {
    * the truth, and the two are mutually exclusive on one row by design. */
   hp_desc_int(pg, "window_days", s->window_days);
   hp_desc_str(pg, "window_from", s->window_from);
+  hp_desc_str(pg, "slice_from", s->slice_from);
   if (s->window_days > 0)
     cJSON_AddStringToObject(pg, "window_resume_note",
       "reads the collection one date window at a time, walking forward from "
