@@ -502,7 +502,7 @@ static const hp_source HP3B19_APAC[] = {
     /* The trailing slash is the endpoint: without it the API answers 301 to
      * the same path WITH one, which cost a redirect on every request and made
      * the path read as dead to any tool that does not follow redirects. */
-    .url = "https://api.data.gov.my/weather/forecast/?limit=20000",
+    .url = "https://api.data.gov.my/weather/forecast/?limit=20000",   /* exhaustive-ok: one request is the whole collection: meta=true reported total 3,080 = 3,080 returned, under limit 20,000 (2026-12-13) */
     .date_keys = "date",
     .id_keys = "location.location_id+date",
     .interval = 10800,
@@ -524,7 +524,7 @@ static const hp_source HP3B19_APAC[] = {
     .record_type = "weather-warning",
     .tags = "\"malaysia\",\"weather\",\"warning\",\"disaster\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.data.gov.my/weather/warning/?limit=20000",
+    .url = "https://api.data.gov.my/weather/warning/?limit=20000",   /* exhaustive-ok: one request is the whole collection: 5 active warnings returned under limit 20,000 (2026-12-13) */
     /* Two records can share an issuance AND a title and differ in their
      * validity window — measured, not byte-identical — so the window is part
      * of the identity rather than a field beside it. */
@@ -540,7 +540,7 @@ static const hp_source HP3B19_APAC[] = {
     .record_type = "earthquake-event",
     .tags = "\"malaysia\",\"earthquake\",\"met\",\"disaster\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.data.gov.my/weather/warning/earthquake/?limit=20000",
+    .url = "https://api.data.gov.my/weather/warning/earthquake/?limit=20000",   /* exhaustive-ok: one request is the whole collection: meta=true reported total 956 = 956 returned, under limit 20,000 (2026-12-13) */
     .date_keys = "utcdatetime",
     .id_keys = "utcdatetime",
     .interval = 900,
