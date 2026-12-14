@@ -1,19 +1,19 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import apiUrl from '../../utils/apiUrl.js';
 import {
-  MdInfoOutline,
-  MdMyLocation,
-  MdStar,
-  MdStarBorder,
-  MdOpenInNew,
-  MdSearch,
-  MdMap,
-  MdFilterList,
-  MdClose,
-} from 'react-icons/md';
+  LuInfo,
+  LuLocateFixed,
+  LuStar,
+  LuExternalLink,
+  LuSearch,
+  LuMap,
+  LuListFilter,
+  LuX,
+} from 'react-icons/lu';
 import useCameraDiscoveryStream from '../../hooks/useCameraDiscoveryStream';
 import CameraVisualSearch from './CameraVisualSearch.jsx';
 import { isSafeUrl } from '../../utils/safeUrl.js';
+import { Button, Pill, cx } from '../ui/kit.jsx';
 import { CAMERA_FAVORITES_KEY } from '../../auth/localData.js';
 
 // Cleared on sign-out (auth/localData.js owns the key).
@@ -158,7 +158,7 @@ function useAddress(lat, lon) {
 function CardAddress({ lat, lon }) {
   const { state, data } = useAddress(lat, lon);
   if (state === 'loading') {
-    return <div className="text-[9px] text-gray-600 italic mt-0.5">resolving address…</div>;
+    return <div className="text-caption text-osint-muted italic mt-0.5">resolving address…</div>;
   }
   if (state !== 'ok' || !data) return null;
   const ja = data.ja;
@@ -167,12 +167,12 @@ function CardAddress({ lat, lon }) {
   return (
     <div className="mt-0.5 flex flex-col gap-0.5">
       {ja && (
-        <span className="text-[10px] text-gray-300 leading-tight" title={ja}>
+        <span className="text-caption text-osint-text leading-tight" title={ja}>
           {ja}
         </span>
       )}
       {en && (
-        <span className="text-[10px] text-gray-400 leading-tight" title={en}>
+        <span className="text-caption text-osint-muted leading-tight" title={en}>
           {en}
         </span>
       )}
@@ -256,50 +256,25 @@ function eventCity(ev) {
 
 // ── Small UI atoms ─────────────────────────────────────────────────────────
 function KindBadge({ kind, isLive }) {
-  if (isLive) {
-    return (
-      <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-status-online/15 text-status-online border border-status-online/30">
-        NEW
-      </span>
-    );
-  }
-  if (kind === 'historical') {
-    return (
-      <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-osint-bg/60 text-gray-500 border border-osint-border/40">
-        HIST
-      </span>
-    );
-  }
-  if (kind === 'new') {
-    return (
-      <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-status-online/15 text-status-online border border-status-online/30">
-        NEW
-      </span>
-    );
-  }
-  return (
-    <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/30">
-      UPDATED
-    </span>
-  );
+  if (isLive || kind === 'new') return <Pill tone="online">new</Pill>;
+  if (kind === 'historical') return <Pill>historical</Pill>;
+  return <Pill tone="cyan">updated</Pill>;
 }
 
 function ChannelChip({ channel }) {
-  return (
-    <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-osint-bg/80 text-gray-300 border border-osint-border/60">
-      {channel}
-    </span>
-  );
+  return <Pill className="text-osint-text">{channel}</Pill>;
 }
 
 function IconButton({ title, onClick, active, children, href, disabled }) {
+  // The kit's dense square control (h-control-sm), so these line up with the
+  // panel's other sm controls.
   const baseClasses =
-    'inline-flex items-center justify-center w-7 h-7 rounded border transition-colors flex-shrink-0';
+    'inline-flex items-center justify-center h-control-sm w-control-sm rounded-control border transition-colors flex-shrink-0';
   const stateClasses = disabled
-    ? 'bg-osint-bg/30 border-osint-border/30 text-gray-600 cursor-not-allowed'
+    ? 'border-osint-border/50 text-osint-muted opacity-40 cursor-not-allowed'
     : active
-      ? 'bg-osint-border/60 border-osint-border text-neon-cyan'
-      : 'bg-osint-bg/60 border-osint-border/60 text-gray-300 hover:bg-osint-border/50 hover:text-gray-100';
+      ? 'bg-accent/15 border-accent/40 text-accent'
+      : 'border-osint-border text-osint-text hover:border-accent/40 hover:text-accent';
   if (href) {
     return (
       <a
@@ -335,17 +310,10 @@ function IconButton({ title, onClick, active, children, href, disabled }) {
 
 function FilterChip({ label, active, onClick, count }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`px-1.5 py-0.5 rounded text-[10px] font-mono border transition-colors ${
-        active
-          ? 'bg-neon-cyan/15 text-neon-cyan border-neon-cyan/40'
-          : 'bg-osint-bg/60 text-gray-400 border-osint-border/60 hover:text-gray-200'
-      }`}
-    >
+    <Button size="sm" aria-pressed={Boolean(active)} onClick={onClick}
+      className={cx('font-mono', active && 'border-accent/40 text-accent bg-accent/10')}>
       {label}{Number.isFinite(count) ? <span className="opacity-70 ml-1">{count}</span> : null}
-    </button>
+    </Button>
   );
 }
 
@@ -389,14 +357,14 @@ function EventRow({ ev, isFavorite, onToggleFavorite, onCardClick }) {
           <div className="flex items-center gap-1 flex-wrap">
             <KindBadge kind={ev.kind} isLive={ev.isLive} />
             <ChannelChip channel={ev.channel} />
-            <span className="text-[9px] text-gray-500 font-mono ml-auto">
+            <span className="text-caption text-osint-muted font-mono ml-auto">
               {new Date(ev.ts).toLocaleTimeString('en-GB')}
             </span>
           </div>
-          <div className="text-[11px] text-gray-200 truncate mt-1" title={p.name}>
+          <div className="text-[11px] text-osint-text truncate mt-1" title={p.name}>
             {p.name || 'Unknown camera'}
           </div>
-          <div className="text-[9px] text-gray-500 font-mono mt-0.5">
+          <div className="text-caption text-osint-muted font-mono mt-0.5">
             {hasCoords ? `${lat.toFixed(4)}, ${lon.toFixed(4)}` : '— no coordinates —'}
           </div>
           {hasCoords && <CardAddress lat={lat} lon={lon} />}
@@ -408,14 +376,14 @@ function EventRow({ ev, isFavorite, onToggleFavorite, onCardClick }) {
           active={isFavorite}
           onClick={() => onToggleFavorite(uid)}
         >
-          {isFavorite ? <MdStar size={14} /> : <MdStarBorder size={14} />}
+          {isFavorite ? <LuStar size={14} fill="currentColor" /> : <LuStar size={14} />}
         </IconButton>
         <IconButton
           title={hasCoords ? 'Pin on map' : 'No coordinates available'}
           disabled={!hasCoords}
           onClick={() => pinCameraOnMap(camera)}
         >
-          <MdMyLocation size={14} />
+          <LuLocateFixed size={14} />
         </IconButton>
         {/* sourceUrl is p.url / p.stream_url off a scraped camera record —
           * externally-sourced, not something this client generated. Gate to
@@ -423,7 +391,7 @@ function EventRow({ ev, isFavorite, onToggleFavorite, onCardClick }) {
           * execute when this is clicked. */}
         {sourceUrl && isSafeUrl(sourceUrl) ? (
           <IconButton title="Open source" href={sourceUrl}>
-            <MdOpenInNew size={14} />
+            <LuExternalLink size={14} />
           </IconButton>
         ) : null}
       </div>
@@ -436,15 +404,15 @@ function RunBanner({ activeRun, lastRun }) {
     const channelsDone = activeRun.channels_done_n ?? activeRun.channels_done?.length ?? 0;
     return (
       <div className="px-3 py-2 border-b border-osint-border/40 bg-neon-cyan/5">
-        <div className="flex items-center justify-between text-[10px]">
+        <div className="flex items-center justify-between text-caption">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-status-online pulse-live" />
             <span className="text-neon-cyan font-mono">RUN ACTIVE</span>
-            <span className="text-gray-400 font-mono">{activeRun.run_id.slice(11, 19)}</span>
+            <span className="text-osint-muted font-mono">{activeRun.run_id.slice(11, 19)}</span>
           </div>
-          <span className="font-mono text-gray-300">{fmtElapsed(activeRun.elapsed_ms)}</span>
+          <span className="font-mono text-osint-text">{fmtElapsed(activeRun.elapsed_ms)}</span>
         </div>
-        <div className="mt-1 text-[10px] text-gray-400 font-mono flex flex-wrap gap-x-3 gap-y-0.5">
+        <div className="mt-1 text-caption text-osint-muted font-mono flex flex-wrap gap-x-3 gap-y-0.5">
           {activeRun.new_count == null ? (
             /* Polled run-status: one ingested count, no new/updated split. */
             <span>
@@ -468,8 +436,8 @@ function RunBanner({ activeRun, lastRun }) {
   if (lastRun) {
     return (
       <div className="px-3 py-2 border-b border-osint-border/40">
-        <div className="text-[10px] text-gray-400 font-mono flex flex-wrap gap-x-3">
-          <span className="text-gray-500">Last run</span>
+        <div className="text-caption text-osint-muted font-mono flex flex-wrap gap-x-3">
+          <span className="text-osint-muted">Last run</span>
           {lastRun.new_count == null ? (
             <span>
               <span className="text-status-online">{lastRun.ingested ?? '?'}</span> ingested
@@ -482,14 +450,14 @@ function RunBanner({ activeRun, lastRun }) {
           )}
           <span>in {fmtElapsed(lastRun.elapsed_ms)}</span>
           {lastRun.db_total != null && (
-            <span className="text-gray-500">DB total {lastRun.db_total}</span>
+            <span className="text-osint-muted">DB total {lastRun.db_total}</span>
           )}
         </div>
       </div>
     );
   }
   return (
-    <div className="px-3 py-2 border-b border-osint-border/40 text-[10px] text-gray-500 italic">
+    <div className="px-3 py-2 border-b border-osint-border/40 text-caption text-osint-muted italic">
       Waiting for first camera run…
     </div>
   );
@@ -553,49 +521,39 @@ function DiscoveryFilterBar({
       {/* Always-visible: search + filter toggle */}
       <div className="flex items-center gap-1.5 px-3 py-1.5">
         <div className="relative flex-1">
-          <MdSearch
+          <LuSearch
             size={14}
-            className="absolute left-1.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+            className="absolute left-2 top-1/2 -translate-y-1/2 text-osint-muted pointer-events-none"
           />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search name, channel, operator…"
-            className="w-full pl-6 pr-6 py-1 bg-osint-bg/70 border border-osint-border/60 rounded text-[11px] text-gray-200 placeholder-gray-600 font-mono focus:outline-none focus:border-neon-cyan/40"
+            aria-label="Search cameras"
+            className="w-full h-control-sm pl-7 pr-7 bg-osint-bg border border-osint-border rounded-control text-xs text-osint-text placeholder:text-osint-muted/70 font-mono outline-none focus:border-accent/60"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-200"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 text-osint-muted hover:text-osint-text"
               aria-label="Clear search"
             >
-              <MdClose size={12} />
+              <LuX size={12} />
             </button>
           )}
         </div>
-        <button
-          type="button"
-          onClick={() => setShowFilters((v) => !v)}
-          title="Filters"
-          aria-label="Toggle filters"
-          aria-pressed={showFilters ? 'true' : 'false'}
-          className={`inline-flex items-center justify-center w-7 h-7 rounded border ${
-            showFilters
-              ? 'bg-osint-border/60 border-osint-border text-neon-cyan'
-              : 'bg-osint-bg/60 border-osint-border/60 text-gray-300 hover:bg-osint-border/50'
-          }`}
-        >
-          <MdFilterList size={14} />
-        </button>
+        <IconButton title="Filters" active={showFilters} onClick={() => setShowFilters((v) => !v)}>
+          <LuListFilter size={14} />
+        </IconButton>
       </div>
 
       {showFilters && (
-        <div className="px-3 pb-2 space-y-1.5 text-[10px]">
+        <div className="px-3 pb-2 space-y-1.5 text-caption">
           {/* Status segmented */}
           <div className="flex items-center gap-1.5">
-            <span className="text-gray-500 uppercase tracking-wider w-16 flex-shrink-0">Status</span>
+            <span className="text-osint-muted uppercase tracking-wider w-16 flex-shrink-0">Status</span>
             <div className="flex gap-1">
               {['all', 'new', 'updated'].map((s) => (
                 <FilterChip
@@ -615,7 +573,7 @@ function DiscoveryFilterBar({
 
           {channelOpts.length >= 2 && (
             <div className="flex items-start gap-1.5">
-              <span className="text-gray-500 uppercase tracking-wider w-16 flex-shrink-0 mt-0.5">Channel</span>
+              <span className="text-osint-muted uppercase tracking-wider w-16 flex-shrink-0 mt-0.5">Channel</span>
               <div className="flex flex-wrap gap-1">
                 {channelOpts.map(([ch, n]) => (
                   <FilterChip
@@ -632,7 +590,7 @@ function DiscoveryFilterBar({
 
           {typeOpts.length >= 2 && (
             <div className="flex items-start gap-1.5">
-              <span className="text-gray-500 uppercase tracking-wider w-16 flex-shrink-0 mt-0.5">Type</span>
+              <span className="text-osint-muted uppercase tracking-wider w-16 flex-shrink-0 mt-0.5">Type</span>
               <div className="flex flex-wrap gap-1">
                 {typeOpts.map(([t, n]) => (
                   <FilterChip
@@ -649,7 +607,7 @@ function DiscoveryFilterBar({
 
           {operatorOpts.length >= 2 && (
             <div className="flex items-start gap-1.5">
-              <span className="text-gray-500 uppercase tracking-wider w-16 flex-shrink-0 mt-0.5">Operator</span>
+              <span className="text-osint-muted uppercase tracking-wider w-16 flex-shrink-0 mt-0.5">Operator</span>
               <div className="flex flex-wrap gap-1">
                 {operatorOpts.slice(0, 12).map(([op, n]) => (
                   <FilterChip
@@ -666,7 +624,7 @@ function DiscoveryFilterBar({
 
           {cityOpts.length >= 2 && (
             <div className="flex items-start gap-1.5">
-              <span className="text-gray-500 uppercase tracking-wider w-16 flex-shrink-0 mt-0.5">City</span>
+              <span className="text-osint-muted uppercase tracking-wider w-16 flex-shrink-0 mt-0.5">City</span>
               <div className="flex flex-wrap gap-1">
                 {cityOpts.slice(0, 12).map(([c, n]) => (
                   <FilterChip
@@ -683,7 +641,7 @@ function DiscoveryFilterBar({
 
           {/* Distance filter */}
           <div className="flex items-center flex-wrap gap-1.5 pt-1 border-t border-osint-border/30">
-            <span className="text-gray-500 uppercase tracking-wider w-16 flex-shrink-0">Distance</span>
+            <span className="text-osint-muted uppercase tracking-wider w-16 flex-shrink-0">Distance</span>
             <FilterChip
               label={distance.enabled ? 'ON' : 'OFF'}
               active={distance.enabled}
@@ -693,16 +651,12 @@ function DiscoveryFilterBar({
             />
             {distance.enabled && (
               <>
-                <button
-                  type="button"
-                  onClick={onPickDistanceCenter}
-                  className="px-1.5 py-0.5 rounded text-[10px] font-mono border bg-osint-bg/60 text-gray-300 border-osint-border/60 hover:bg-osint-border/50"
-                >
+                <Button size="sm" className="font-mono" onClick={onPickDistanceCenter}>
                   {distance.center
                     ? `${distance.center.lat.toFixed(3)}, ${distance.center.lon.toFixed(3)}`
                     : 'Pick point on map'}
-                </button>
-                <label className="flex items-center gap-1 text-gray-400 font-mono">
+                </Button>
+                <label className="flex items-center gap-1 text-osint-muted font-mono">
                   <span>{distance.radiusKm} km</span>
                   <input
                     type="range"
@@ -726,7 +680,9 @@ function DiscoveryFilterBar({
 }
 
 // ── Main ───────────────────────────────────────────────────────────────────
-export default function CameraDiscoveryThread() {
+export const CAMERA_DISCOVERY_INTRO = 'Live stream of cameras found by the discovery collector. Each row is one camera, either newly added (NEW) or re-confirmed (UPDATED). The scheduler runs it hourly; turning on the Cameras layer on the map forces a run.';
+
+export default function CameraDiscoveryThread({ hideIntro = false }) {
   const {
     events, activeRun, lastRun, connected, wsAvailable, clearEvents, loadMore, hasMore, loadingMore,
     seedError, loadMoreError,
@@ -837,25 +793,22 @@ export default function CameraDiscoveryThread() {
 
   return (
     <div className="flex flex-col h-full">
-      <div className="px-3 py-2 border-b border-osint-border/40 flex items-start gap-2 text-xs text-gray-500">
-        <MdInfoOutline className="flex-shrink-0 mt-0.5 w-4 h-4" />
-        <div>
-          Camera Discovery — live stream of cameras being found by the discovery collector. Each row is a single camera either newly added to the DB (NEW) or re-confirmed (UPDATED). Runs are triggered hourly by the scheduler; toggle the Cameras layer on the map to force a run on demand.
+      {/* On its own page the page header carries this sentence. */}
+      {!hideIntro && (
+        <div className="px-3 py-2 border-b border-osint-border/40 flex items-start gap-2 text-xs text-osint-muted">
+          <LuInfo className="flex-shrink-0 mt-0.5 w-4 h-4" />
+          <div>{CAMERA_DISCOVERY_INTRO}</div>
         </div>
-      </div>
+      )}
       <CameraVisualSearch />
       <RunBanner activeRun={activeRun} lastRun={lastRun} />
 
       {header && header.length > 0 && (
         <div className="px-3 py-1.5 border-b border-osint-border/40 flex flex-wrap gap-1">
           {header.map(([ch, n]) => (
-            <span
-              key={ch}
-              className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-osint-bg/60 text-gray-300 border border-osint-border/50"
-              title={ch}
-            >
+            <Pill key={ch} title={ch} className="text-osint-text">
               {ch}: <span className="text-neon-green">{n}</span>
-            </span>
+            </Pill>
           ))}
         </div>
       )}
@@ -874,47 +827,35 @@ export default function CameraDiscoveryThread() {
         onPickDistanceCenter={onPickDistanceCenter}
       />
 
-      <div className="flex items-center justify-between px-3 py-1.5 border-b border-osint-border/40 text-[10px] gap-2">
-        <span className="text-gray-500 truncate">
+      <div className="flex items-center justify-between px-3 py-1.5 border-b border-osint-border/40 text-caption gap-2">
+        <span className="text-osint-muted truncate">
           {anyFilterActive
-            ? <>Showing <span className="text-gray-200">{filteredEvents.length}</span> of {events.length}</>
+            ? <>Showing <span className="text-osint-text">{filteredEvents.length}</span> of {events.length}</>
             : <>{events.length} camera{events.length === 1 ? '' : 's'}</>}
           {wsAvailable
             ? (!connected && <span className="ml-2 text-status-offline">· WS offline</span>)
-            : <span className="ml-2 text-gray-500">· polling</span>}
+            : <span className="ml-2 text-osint-muted">· polling</span>}
         </span>
         <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={onViewAllOnMap}
+          <Button size="sm" className="font-mono" onClick={onViewAllOnMap}
             disabled={anyFilterActive ? filteredEvents.length === 0 : false}
-            title={anyFilterActive ? 'Pin filtered cameras on the map' : 'Show Cameras layer on the map'}
-            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono border bg-osint-bg/60 text-gray-300 border-osint-border/60 hover:bg-osint-border/50 hover:text-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            <MdMap size={12} />
+            title={anyFilterActive ? 'Pin filtered cameras on the map' : 'Show Cameras layer on the map'}>
+            <LuMap size={12} aria-hidden="true" />
             <span>{anyFilterActive ? `Pin ${filteredEvents.length} on map` : 'Show on map'}</span>
-          </button>
-          {events.length > 0 && (
-            <button
-              type="button"
-              onClick={clearEvents}
-              className="text-gray-500 hover:text-neon-cyan font-mono"
-            >
-              clear
-            </button>
-          )}
+          </Button>
+          {events.length > 0 && <Button size="sm" variant="ghost" onClick={clearEvents}>Clear</Button>}
         </div>
       </div>
 
       <div className="flex-1 overflow-y-auto px-3 py-2 space-y-1.5 min-h-0">
         {seedError && events.length > 0 && (
-          <div className="text-status-offline text-[10px] px-2 py-1.5 leading-snug">
+          <div className="text-status-offline text-caption px-2 py-1.5 leading-snug">
             Backfill failed ({seedError}) — the rows below are live events only,
             not the stored corpus.
           </div>
         )}
         {filteredEvents.length === 0 && (
-          <div className="text-gray-500 text-xs px-2 py-6 text-center italic">
+          <div className="text-osint-muted text-xs px-2 py-6 text-center">
             {events.length === 0
               ? (activeRun
                   ? 'Scanning channels… features will stream in as they arrive.'
@@ -940,18 +881,13 @@ export default function CameraDiscoveryThread() {
         })}
         {hasMore && (
           <div className="flex justify-center pt-2 pb-1">
-            <button
-              type="button"
-              onClick={loadMore}
-              disabled={loadingMore}
-              className="px-3 py-1 rounded text-[10px] border bg-osint-bg/60 text-gray-400 border-osint-border hover:text-neon-cyan hover:border-neon-cyan/40 disabled:opacity-40 disabled:cursor-not-allowed"
-            >
+            <Button size="sm" busy={loadingMore} onClick={loadMore}>
               {loadingMore ? 'Loading…' : 'Load older'}
-            </button>
+            </Button>
           </div>
         )}
         {loadMoreError && (
-          <div className="text-status-offline text-[10px] px-2 pb-2 text-center">
+          <div className="text-status-offline text-caption px-2 pb-2 text-center">
             Could not load older discoveries ({loadMoreError}). Nothing was added.
           </div>
         )}

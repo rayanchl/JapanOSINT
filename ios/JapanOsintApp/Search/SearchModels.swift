@@ -55,7 +55,25 @@ struct ServiceProgress: Codable, Hashable, Sendable, Identifiable {
     let entities: String?
     /// True when this service ran in a follow-up round (current_round > 0).
     let is_followup: Bool?
+    /// The engine's own clock readings for the row's latest dispatch
+    /// (core/progress.c): wall ms when it went running / left running, and the
+    /// monotonic elapsed ms. nil = not measured (never estimated here).
+    let started_at_ms: Double?
+    let finished_at_ms: Double?
+    let elapsed_ms: Double?
+    /// The sources this service is asking at the snapshot instant.
+    let querying: [ServiceQuerying]?
+    let sources_finished: Int?
     var id: String { name }
+
+    var isTimedRunning: Bool { status == "running" && started_at_ms != nil && finished_at_ms == nil }
+    /// The source to name in "querying <source>": a platform family lists its
+    /// members, so the row's own id is dropped when a member is in flight.
+    var queryingSourceIDs: [String] {
+        let ids = (querying ?? []).map(\.source_id)
+        let inner = ids.filter { $0 != name }
+        return inner.isEmpty ? ids : inner
+    }
 
     /// User-facing label for the service queue. The internal `name`
     /// (e.g. `JP_CORPUS_LOOKUP`) is the dispatch/dedup key and never changes;
@@ -64,6 +82,37 @@ struct ServiceProgress: Codable, Hashable, Sendable, Identifiable {
     var displayName: String {
         name == "JP_CORPUS_LOOKUP" ? "DB SEARCH" : name
     }
+}
+
+/// One source a running service is querying (services[].querying[]).
+struct ServiceQuerying: Codable, Hashable, Sendable {
+    let source_id: String
+    let started_at_ms: Double?
+    let elapsed_ms: Double?
+}
+
+/// One entity a paused run proposes for its next round (snapshot.review).
+struct ReviewEntity: Codable, Hashable, Sendable, Identifiable {
+    let value: String
+    let type: String
+    let discovered_by: String?
+    let services: [String]?
+    var id: String { "\(type)|\(value.lowercased())" }
+}
+
+/// Present only while a run that opted into entity review is paused.
+struct ReviewRequest: Codable, Hashable, Sendable {
+    let round: Int?
+    let entities: [ReviewEntity]?
+    let deadline_at_ms: Double?
+    let actions: [String]?
+}
+
+/// POST /api/search/:id/review's answer.
+struct ReviewResponse: Codable, Sendable {
+    let success: Bool?
+    let action: String?
+    let entities_kept: Int?
 }
 
 /// One underlying source/provider a service hit (results.services[].sources[]).
@@ -243,6 +292,11 @@ struct SearchSnapshot: Codable, Hashable, Sendable {
     /// investigation — see `StageError`.
     let degraded: Bool?
     let stage_errors: [StageError]?
+    /// Wall ms the snapshot was taken; elapsed figures tick from here.
+    let snapshot_at_ms: Double?
+    let awaiting_user_action: Bool?
+    let review_enabled: Bool?
+    let review: ReviewRequest?
 
     /// Errors only — the notices are context, not a verdict.
     var stageFailures: [StageError] { (stage_errors ?? []).filter(\.isError) }

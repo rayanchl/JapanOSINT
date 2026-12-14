@@ -74,10 +74,10 @@ struct BreachCorpusView: View {
     }
 
     private var denied: some View {
-        ContentUnavailableView(
-            "Operator access only",
-            systemImage: "lock.shield",
-            description: Text("The breach corpus is restricted to the platform operator account.")
+        EmptyStateView(
+            title: "Operator access only",
+            message: "The breach corpus is restricted to the platform operator account.",
+            systemImage: "lock.shield"
         )
     }
 
@@ -195,7 +195,7 @@ struct BreachCorpusView: View {
             .font(Typography.display(9, weight: .semibold))
             .tracking(0.8)
             .foregroundStyle(theme.textMuted)
-            .padding(.vertical, 4)
+            .padding(.vertical, Space.xs)
 
             ForEach(rows) { r in
                 HStack(spacing: Space.sm) {
@@ -615,10 +615,7 @@ struct BreachCorpusView: View {
                     .foregroundStyle(theme.accent)
                     .frame(width: 20, height: 20)
                     .background(theme.accent.opacity(0.12), in: Circle())
-                Text(title.uppercased())
-                    .font(Typography.display(10, weight: .semibold))
-                    .tracking(1.2)
-                    .foregroundStyle(theme.textMuted)
+                SectionHeader(title)
             }
             Text(hint).font(.caption2).foregroundStyle(theme.textMuted)
             content()

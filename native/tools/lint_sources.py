@@ -1223,7 +1223,11 @@ def check_dup_endpoint():
     # page-relative fetches are joined to, not itself a fetched endpoint. Two
     # tables naming the same host in `.base` while fetching different pages
     # were being reported as one duplicated request (batch 25, jc3.or.jp).
-    portal_re = re.compile(r'\.(?:portal|base)\s*=\s*"[^"]*"')
+    # `.href_must` is the same shape again: a prefix a stored link must start
+    # with (a filter on what a fetched page links to), never itself requested.
+    # The t.me/s/{qn} row's `.href_must = "https://t.me/"` read as the bare
+    # endpoint "t.me", shared with world_telegram.c's handle-stripping prefix.
+    portal_re = re.compile(r'\.(?:portal|base|href_must)\s*=\s*"[^"]*"')
     # A `Referer:` / `Origin:` header VALUE names the site the request claims
     # to come from; it is never fetched. Batch 39 sends `Referer:
     # https://www.sse.com.cn/` from two tables (SSE's query API demands it),

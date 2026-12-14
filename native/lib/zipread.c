@@ -363,3 +363,92 @@ char *zip_first_entry(const char *buf, size_t len, size_t *out_len) {
    * sibling path. */
   return inflate_raw(data, comp, (size_t)uncomp, out_len);
 }
+
+/* Streaming read of one member, line by line (see header). The member is
+ * inflated through a fixed 1 MiB window; only the line being assembled is held,
+ * so a 1.6 GB text member costs a few MiB, not 1.6 GB. */
+long long zip_stream_lines(const char *buf, size_t len, const char *name,
+                           int (*cb)(char *line, size_t n, void *ud), void *ud) {
+  if (!buf || !name || !cb || len < 22) return -1;
+  const unsigned char *b = (const unsigned char *)buf;
+  zip_cd cd;
+  if (!zip_open_cd(b, len, &cd)) return -1;
+  size_t p = cd.cd_off;
+  zip_ent e;
+  int found = 0;
+  for (;;) {
+    size_t adv = zip_read_ent(b, len, p, cd.cd_end, &e);
+    if (!adv) break;
+    if (!strcmp(e.name, name) || !strcmp(zbase(e.name), name)) { found = 1; break; }
+    p += adv;
+  }
+  if (!found || !e.usable) return -1;
+  unsigned long long lho = e.lho;
+  if (lho > len || len - lho < 30 || rd32(b + lho) != 0x04034b50UL) return -1;
+  size_t doff = (size_t)lho + 30 + rd16(b + lho + 26) + rd16(b + lho + 28);
+  if (doff > len) return -1;
+  size_t avail = len - doff;
+  unsigned long long comp = e.comp > avail ? avail : e.comp;
+  if (e.method != 8 && e.method != 0) return -1;
+
+  size_t lcap = 1 << 16, ll = 0;
+  char *line = malloc(lcap);
+  unsigned char *win = malloc(1 << 20);
+  if (!line || !win) { free(line); free(win); return -1; }
+  long long nlines = 0;
+  int stop = 0, bad = 0;
+  z_stream s; memset(&s, 0, sizeof s);
+  if (e.method == 8 && inflateInit2(&s, -15) != Z_OK) { free(line); free(win); return -1; }
+  const unsigned char *src = b + doff;
+  size_t stored_off = 0;
+  if (e.method == 8) { s.next_in = (Bytef *)src; s.avail_in = 0; }
+  size_t fed = 0;
+  for (;;) {
+    size_t got = 0;
+    int zr = Z_OK;
+    if (e.method == 0) {
+      size_t want = (size_t)comp - stored_off;
+      if (want > (1 << 20)) want = 1 << 20;
+      memcpy(win, src + stored_off, want);
+      stored_off += want; got = want;
+      if (!want) zr = Z_STREAM_END;
+    } else {
+      if (s.avail_in == 0 && fed < comp) {
+        size_t chunk = (size_t)comp - fed;
+        if (chunk > (1u << 30)) chunk = 1u << 30;
+        s.next_in = (Bytef *)(src + fed); s.avail_in = (uInt)chunk; fed += chunk;
+      }
+      s.next_out = win; s.avail_out = 1 << 20;
+      zr = inflate(&s, Z_NO_FLUSH);
+      if (zr != Z_OK && zr != Z_STREAM_END && zr != Z_BUF_ERROR) { bad = 1; break; }
+      got = (1 << 20) - s.avail_out;
+      if (zr == Z_BUF_ERROR && got == 0) { bad = 1; break; }   /* truncated */
+    }
+    for (size_t i = 0; i < got && !stop; i++) {
+      char c = (char)win[i];
+      if (c == '\n') {
+        if (ll && line[ll - 1] == '\r') ll--;
+        line[ll] = 0;
+        nlines++;
+        if (cb(line, ll, ud)) stop = 1;
+        ll = 0;
+      } else {
+        if (ll + 2 > lcap) {
+          char *nl = realloc(line, lcap * 2);
+          if (!nl) { bad = 1; stop = 1; break; }
+          line = nl; lcap *= 2;
+        }
+        line[ll++] = c;
+      }
+    }
+    if (stop || zr == Z_STREAM_END) break;
+  }
+  if (!stop && !bad && ll) {
+    if (line[ll - 1] == '\r') ll--;
+    line[ll] = 0; nlines++;
+    cb(line, ll, ud);
+  }
+  if (e.method == 8) inflateEnd(&s);
+  free(line); free(win);
+  return bad ? -1 : nlines;
+}

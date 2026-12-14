@@ -169,7 +169,7 @@ struct SavedSearchesView: View {
     var body: some View {
         Group {
             if loading && items.isEmpty {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                LoadingStateView()
             } else if items.isEmpty, let error {
                 OfflineStateView(kind: .error,
                                  title: "Couldn't load saved searches",
@@ -429,10 +429,7 @@ struct SavedSearchesView: View {
     }
 
     private func sectionLabel(_ t: String) -> some View {
-        Text(t.uppercased())
-            .font(Typography.display(10, weight: .semibold))
-            .tracking(1.2)
-            .foregroundStyle(theme.textMuted)
+        SectionHeader(t)
     }
 
     // MARK: - Derived

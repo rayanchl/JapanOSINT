@@ -305,7 +305,7 @@ struct IsochroneOverlay: View {
     private func legend(_ r: Isochrone) -> some View {
         HStack(spacing: Space.sm) {
             ForEach(r.bands) { band in
-                HStack(spacing: 4) {
+                HStack(spacing: Space.xs) {
                     RoundedRectangle(cornerRadius: 2)
                         .fill(theme.accent.opacity(0.25 + 0.45 * grade(band)))
                         .frame(width: 12, height: 12)

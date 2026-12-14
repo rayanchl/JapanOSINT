@@ -20,7 +20,7 @@ struct ProbeActionsView: View {
         let configured = row.configured == true
         let consented = row.probeConsent == true
         VStack(spacing: 6) {
-            HStack(spacing: 8) {
+            HStack(spacing: Space.sm) {
                 Spacer(minLength: 0)
                 Button(action: pingNow) {
                     HStack(spacing: 6) {

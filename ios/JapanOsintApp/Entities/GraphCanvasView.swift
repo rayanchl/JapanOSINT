@@ -505,10 +505,7 @@ struct GraphCanvasView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: Space.sm) {
                     ForEach(model.typesPresent, id: \.self) { type in
-                        HStack(spacing: 4) {
-                            Circle().fill(typeColor(type)).frame(width: 8, height: 8)
-                            Text(type).font(.caption2).foregroundStyle(theme.textMuted)
-                        }
+                        EntityTypeChip(type: type)
                     }
                 }
             }
@@ -525,7 +522,7 @@ struct GraphCanvasView: View {
     }
 
     private func edgeKey(_ label: String, dashed: Bool, arrow: Bool) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Space.xs) {
             Canvas { context, size in
                 var path = Path()
                 path.move(to: CGPoint(x: 0, y: size.height / 2))
@@ -772,16 +769,10 @@ struct GraphCanvasView: View {
 
     // ── Palette ────────────────────────────────────────────────────────────
 
-    /// Stable colour per entity type (see `GraphCanvasModel.colorBucket`).
+    /// Colour per entity type — the shared `EntityStyle` table, so a node is
+    /// the same colour here, in the Entities list, and on the web graph.
     private func typeColor(_ type: String) -> Color {
-        switch GraphCanvasModel.colorBucket(forType: type) {
-        case 0: return theme.accent
-        case 1: return theme.accentAlt
-        case 2: return theme.success
-        case 3: return theme.warning
-        case 4: return theme.danger
-        default: return theme.textMuted
-        }
+        EntityStyle(type).color
     }
 
     /// Edges read as structure, not as data — muted unless the edge touches the

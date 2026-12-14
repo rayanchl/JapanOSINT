@@ -6,7 +6,7 @@ import { useApi } from '../../hooks/useApi.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import RunControl from './RunControl.jsx';
 import { useAuthOptional } from '../../auth/AuthContext.jsx';
-import { Page, Card, Section, Pill, Button, KV, ErrorNotice, LoadingState, BoundNote, PagedFooter, Mono, Toggle, Input, Field, Segmented, cx, toast } from '../ui/kit.jsx';
+import { Page, Card, Section, Pill, Button, KV, ErrorNotice, LoadingState, BoundNote, PagedFooter, Mono, Toggle, Input, Field, Segmented, LinkButton, Table, cx, toast } from '../ui/kit.jsx';
 import { isSafeUrl } from '../../utils/safeUrl.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 import {
@@ -297,27 +297,20 @@ export function describePaging(pg) {
 }
 
 /* The run table, shared by the latest-runs block and the paged full history. */
+/* Paged newest-first from the server, so no column sorts in the browser. */
+const RUN_COLUMNS = [
+  { key: 'timestamp', header: 'When', className: 'font-mono', nowrap: true, render: (r) => <span title={r.timestamp}>{relativeTime(r.timestamp)}</span> },
+  { key: 'status', header: 'Status', render: (r) => <Pill tone={r.status === 'ok' ? 'success' : 'danger'}>{r.status}</Pill> },
+  { key: 'records_fetched', header: 'Fetched', align: 'right', className: 'font-mono', render: (r) => fmtCount(r.records_fetched) },
+  { key: 'stored', header: 'Stored', align: 'right', className: 'font-mono', render: (r) => (r.stored == null ? NOT_MEASURED : fmtCount(r.stored)) },
+  { key: 'duration_ms', header: 'ms', align: 'right', className: 'font-mono', render: (r) => (r.duration_ms == null ? '—' : r.duration_ms) },
+  { key: 'bytes_fetched', header: 'Bytes', align: 'right', className: 'font-mono',
+    render: (r) => <span title={r.bytes_fetched == null ? 'run predates byte accounting' : `${r.bytes_fetched} bytes`}>{r.bytes_fetched == null ? NOT_MEASURED : fmtBytes(r.bytes_fetched)}</span> },
+  { key: 'error', header: 'Error', className: 'text-osint-muted break-all', render: (r) => r.error || '' },
+];
+
 function RunsTable({ runs }) {
-  if (!runs.length) return <span className="text-xs text-osint-muted">this source has never run</span>;
-  return (
-    <table className="w-full text-[11px]">
-      <caption className="sr-only">Fetch runs, newest first</caption>
-      <thead><tr className="text-osint-muted text-left"><th scope="col" className="py-1 pr-2">when</th><th scope="col" className="pr-2">status</th><th scope="col" className="pr-2 text-right">fetched</th><th scope="col" className="pr-2 text-right">stored</th><th scope="col" className="pr-2 text-right">ms</th><th scope="col" className="pr-2 text-right">bytes</th><th scope="col">error</th></tr></thead>
-      <tbody>
-        {runs.map((r) => (
-          <tr key={r.id} className="border-t border-osint-border/40">
-            <td className="py-1 pr-2 font-mono whitespace-nowrap" title={r.timestamp}>{relativeTime(r.timestamp)}</td>
-            <td className="pr-2"><Pill tone={r.status === 'ok' ? 'success' : 'danger'}>{r.status}</Pill></td>
-            <td className="pr-2 text-right font-mono">{fmtCount(r.records_fetched)}</td>
-            <td className="pr-2 text-right font-mono">{r.stored == null ? NOT_MEASURED : fmtCount(r.stored)}</td>
-            <td className="pr-2 text-right font-mono">{r.duration_ms == null ? '—' : r.duration_ms}</td>
-            <td className="pr-2 text-right font-mono" title={r.bytes_fetched == null ? 'run predates byte accounting' : `${r.bytes_fetched} bytes`}>{r.bytes_fetched == null ? NOT_MEASURED : fmtBytes(r.bytes_fetched)}</td>
-            <td className="text-osint-muted break-all">{r.error || ''}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
+  return <Table dense caption="Fetch runs, newest first" rows={runs} columns={RUN_COLUMNS} empty="This source has never run." />;
 }
 
 /* Every run of the source, paged in place through the API client (the route
@@ -378,10 +371,10 @@ export default function SourceDetailPage() {
   const isHp = eng?.engine === 'hpengine';
   const sampleItems = useMemo(() => (Array.isArray(samples.data?.data) ? samples.data.data : Array.isArray(samples.data?.items) ? samples.data.items : []), [samples.data]);
 
-  if (detail.loading && !d) return <Page wide title={id}><LoadingState label="Loading source…" /></Page>;
+  if (detail.loading && !d) return <Page back={{ to: '/console/sources', label: 'All sources' }} title={id}><LoadingState label="Loading source…" /></Page>;
   if (detail.error) {
     return (
-      <Page wide title={id} subtitle={<Link to="/console/sources" className="hover:text-accent">← all sources</Link>}>
+      <Page back={{ to: '/console/sources', label: 'All sources' }} title={id}>
         <ErrorNotice error={detail.error} title={detail.error.status === 404 ? 'No registered source has this id' : 'Could not load the source'} onRetry={detail.reload} />
       </Page>
     );
@@ -391,33 +384,33 @@ export default function SourceDetailPage() {
   // instead of rendering fields of a row nobody sent.
   if (!reg) {
     return (
-      <Page wide title={id} subtitle={<Link to="/console/sources" className="hover:text-accent">← all sources</Link>}>
+      <Page back={{ to: '/console/sources', label: 'All sources' }} title={id}>
         <ErrorNotice error={new Error('The server answered without the source\u2019s registry row.')} title="Could not read the source" onRetry={detail.reload} />
       </Page>
     );
   }
 
   return (
-    <Page wide
+    <Page
       title={<span className="flex items-center gap-2 flex-wrap">{reg.name || reg.id}{reg.name_ja && reg.name_ja !== reg.name && <span className="text-sm text-osint-muted font-normal">{reg.name_ja}</span>}
         <Pill tone={statusTone(st.status)}>{st.status || 'never run'}</Pill>
         {st.trust?.rated && <Pill tone={gradeTone(st.trust.grade)} title={`reliability ${fmtPct(st.trust.reliability)}`}>grade {st.trust.grade}</Pill>}
       </span>}
-      subtitle={<span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <Link to="/console/sources" className="hover:text-accent">← all sources</Link>
-        <span>·</span><Mono>{reg.id}</Mono>
+      back={{ to: '/console/sources', label: 'All sources' }}
+      subtitle={reg.description || null}
+      meta={<span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <Mono>{reg.id}</Mono>
         <span>·</span>{reg.collector_meta?.parent && <><Link to={`/console/collectors/${encodeURIComponent(reg.collector_meta.parent)}`} className="hover:text-accent" title="group">{reg.collector_meta.parent}</Link><span>›</span></>}<Link to={`/console/collectors/${encodeURIComponent(reg.collector)}`} className="hover:text-accent" title="collector">{reg.collector_meta?.label || reg.collector}</Link>
         {reg.category && <Pill>{reg.category}</Pill>}
         {reg.type && <Pill>{reg.type}</Pill>}
         <Pill tone="cyan" mono={false}>{engineLabel(reg.engine)}</Pill>
       </span>}
-      actions={<div className="flex gap-2">
-        {reg.url && isSafeUrl(reg.url) && <a href={reg.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-accent hover:underline"><LuExternalLink size={12} /> upstream</a>}
-        <Link to={`/intel/sources/${encodeURIComponent(reg.id)}`} className="inline-flex items-center text-xs text-osint-muted hover:text-accent">stored items →</Link>
+      actions={<div className="flex flex-wrap items-center gap-2">
+        {reg.url && isSafeUrl(reg.url) && <LinkButton href={reg.url}><LuExternalLink size={12} aria-hidden="true" /> Upstream</LinkButton>}
+        <LinkButton to={`/intel/sources/${encodeURIComponent(reg.id)}`}>Stored items</LinkButton>
         <RunControl source={{ id: reg.id, kind: reg.kind, is_entity_pivot: reg.is_entity_pivot }} onDone={() => { detail.reload({ silent: true }); samples.reload({ silent: true }); }} />
       </div>}
     >
-      {reg.description && <p className="text-xs text-osint-muted -mt-2">{reg.description}</p>}
       {Array.isArray(d.also_listed_under) && d.also_listed_under.length > 0 && (
         <p className="text-xs text-osint-muted -mt-1" data-testid="also-listed-under">
           Also listed under:{' '}

@@ -47,22 +47,10 @@ static const hp_source HP3_THREAT[] = {
       "network. Honeypot-derived lists carry no false positives from "
       "legitimate scanning of production hosts" },
 
-  { .id = "URLHAUS_RECENT", .name = "URLhaus — malware distribution URLs",
-    .name_ja = "URLhaus マルウェア配布URL",
-    .category = "threat", .portal = "https://urlhaus.abuse.ch",
-    .record_type = "malware-url",
-    .tags = "\"threat\",\"malware\",\"url\",\"abuse\"",
-    .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
-    .url = "https://urlhaus.abuse.ch/downloads/csv_recent/",
-    .csv_comment = "#",
-    .csv_no_header = 1,
-    .id_keys = "col0",
-    .interval = 3600,
-    .title_keys = "col2",
-    .description = "URLs actively serving malware, each with the submission date, "
-      "threat type, the payload tags, the reporter and the hosting "
-      "status. The full URL path identifies the distribution kit, which "
-      "is what links campaigns that share infrastructure" },
+  /* URLHAUS_RECENT moved to collectors/sources/threatfeeds_world.c
+   * (2026-12-11): the keyless csv_recent it read answers 410 since abuse.ch
+   * keyed its exports, and it now runs URLHAUS_GLOBAL's keyed reader of the
+   * same 30-day export (key in the path, never logged). */
 
   { .id = "THREATVIEW_C2", .name = "ThreatView — command and control blocklist",
     .name_ja = "ThreatView C2一覧",

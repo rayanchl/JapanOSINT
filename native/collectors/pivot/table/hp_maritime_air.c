@@ -118,7 +118,8 @@ static const hp_source HP_MARAIR[] = {
     .description = "Every airport, airstrip and heliport on earth filtered to the "
       "query — ICAO/IATA/local codes, type, elevation, coordinates, region and "
       "scheduled-service flag, including the small private strips no commercial "
-      "database bothers with" },
+      "database bothers with",
+    .layer = "unified-airports" },
 
   { .id = "AVIATIONSTACK_FLIGHT", .name = "aviationstack — flight schedule & status",
     .name_ja = "aviationstack — 便情報", .category = "transport",

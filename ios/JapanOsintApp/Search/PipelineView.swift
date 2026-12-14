@@ -372,27 +372,8 @@ private extension AnyTransition {
 
 // MARK: - Entity ↔ service cross-linking
 
-/// SF Symbol for an entity type (mirrors the web `getEntityIcon`).
-func entityIcon(for type: String) -> String {
-    switch type.lowercased() {
-    case "ip":                                   return "server.rack"
-    case "email":                                return "envelope"
-    case "domain", "url":                        return "globe"
-    case "phone":                                return "phone"
-    case "person", "name":                       return "person"
-    case "company", "organization":              return "building.2"
-    case "address", "location", "coordinates", "coords":
-                                                 return "mappin.and.ellipse"
-    case "username":                             return "at"
-    case "asn":                                  return "network"
-    case "timezone":                             return "clock"
-    case "hash":                                 return "number"
-    case "crypto", "cryptocurrency":             return "bitcoinsign.circle"
-    case "cik":                                  return "number.square"
-    case "keyword":                              return "magnifyingglass"
-    default:                                     return "tag"
-    }
-}
+// entityIcon(for:) / entityTint(for:) / entityTypeLabel(_:) live in
+// EntityTypeIcons.swift, shared with the web icon table.
 
 /// Read-only cross-link queries over a single snapshot. All matching is
 /// case-insensitive; service `data` is the JSON string the backend sent.
@@ -532,11 +513,22 @@ private struct ServiceQueueSection: View {
     let services: [ServiceProgress]
     let snapshot: SearchSnapshot?
     @Binding var expanded: Set<String>
+    /// Entity <-> service focus shared with the ENTITIES section.
+    @Binding var focus: LinkFocus?
+    let graph: SearchLinkGraph
     @Environment(\.theme) private var theme
+
+    private var runningCount: Int { services.filter { serviceStatusInfo($0.status).live }.count }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
-            Text("SERVICE QUEUE").font(Typography.h3).foregroundStyle(theme.textMuted)
+            HStack(spacing: Space.sm) {
+                Text("SERVICE QUEUE (\(services.count))").font(Typography.h3).foregroundStyle(theme.textMuted)
+                if runningCount > 0 {
+                    ClaudeSpinner()
+                    Text("\(runningCount) running").font(Typography.monoSmall).foregroundStyle(theme.textMuted)
+                }
+            }
             VStack(alignment: .leading, spacing: Space.xs) {
                 ForEach(services) { s in serviceEntry(s) }
             }
@@ -549,6 +541,12 @@ private struct ServiceQueueSection: View {
     /// status | message | meta — the message flexes to fill, and the trailing
     /// meta cluster reserves fixed slots (follow-up tag, count, chevron) so
     /// streaming rows never reflow (no flicker).
+    /// The row's message, then the engine's timing ("querying X · 3.2 s").
+    private func serviceLine(_ s: ServiceProgress) -> String {
+        let parts = [serviceMessageText(s.status_message), serviceTimingText(s)].filter { !$0.isEmpty }
+        return parts.isEmpty ? " " : parts.joined(separator: " · ")
+    }
+
     @ViewBuilder
     private func serviceEntry(_ s: ServiceProgress) -> some View {
         let sources = SearchLinks.sourcesOf(s.displayName, in: snapshot)
@@ -560,9 +558,10 @@ private struct ServiceQueueSection: View {
             HStack(spacing: Space.sm) {
                 Pill(text: s.displayName, tone: .neutral)
                     .fixedSize(horizontal: true, vertical: false)
-                statusPill(s.status)
-                Text((s.status_message?.isEmpty == false) ? s.status_message! : " ")
-                    .font(Typography.body(11)).foregroundStyle(theme.textMuted)
+                ServiceStatusBadge(status: s.status)
+                Text(serviceLine(s))
+                    .font(Typography.body(11))
+                    .foregroundStyle(serviceStatusInfo(s.status).live ? theme.accentAlt : theme.textMuted)
                     .lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 metaCell(for: s, canExpand: canExpand)
@@ -570,10 +569,19 @@ private struct ServiceQueueSection: View {
             // The whole header row is the tap target (not just the chevron), so
             // tapping anywhere on a service expands/collapses it.
             .contentShape(Rectangle())
-            .onTapGesture { if canExpand { toggle(s.id) } }
+            .onTapGesture {
+                if canExpand { toggle(s.id) }
+                // Tapping a service also points at it: the entities it was
+                // called for / discovered light up in ENTITIES.
+                focus = (focus == .service(s.displayName)) ? nil : .service(s.displayName)
+            }
             ExpandReveal(isExpanded: isExpanded) {
                 detail(sources: sources, calls: calls, found: found)
             }
+        }
+        .onHover { inside in
+            if inside { focus = .service(s.displayName) }
+            else if focus == .service(s.displayName) { focus = nil }
         }
         // Pad in both states so the header row (name | status | message | meta)
         // keeps its expanded-mode position when collapsed — toggling never
@@ -590,6 +598,7 @@ private struct ServiceQueueSection: View {
                 .animation(.easeInOut(duration: 0.22).delay(isExpanded ? 0 : 0.44),
                            value: isExpanded)
         )
+        .linkFocusStyle(graph.state(of: .service(s.displayName), under: focus), theme: theme)
     }
 
     /// Trailing meta column: follow-up tag + result count + expand chevron.
@@ -660,13 +669,13 @@ private struct ServiceQueueSection: View {
                 ForEach(calls) { c in
                     VStack(alignment: .leading, spacing: Space.xs) {
                         HStack(spacing: Space.sm) {
-                            Image(systemName: (c.success ?? false) ? "checkmark.circle.fill" : "xmark.circle.fill")
-                                .font(.caption2)
-                                .foregroundStyle((c.success ?? false) ? theme.success : theme.danger)
-                                .accessibilityLabel((c.success ?? false) ? "Succeeded" : "Failed")
+                            // empty / needs key / failed stay distinct (rule 1)
+                            ServiceStatusMark(status: callStatusKey(c))
                             Text(c.entity ?? "—").font(Typography.body(11)).foregroundStyle(theme.text)
                             if let e = c.error, !e.isEmpty {
-                                Text(e).font(Typography.body(10)).foregroundStyle(theme.danger).lineLimit(1)
+                                Text(serviceMessageText(e)).font(Typography.body(10))
+                                    .foregroundStyle(callStatusKey(c) == "failed" ? theme.danger : theme.textMuted)
+                                    .lineLimit(1)
                             }
                             Spacer(minLength: 0)
                             if let conf = c.confidence, conf > 0 {
@@ -677,14 +686,8 @@ private struct ServiceQueueSection: View {
                         // The client already receives it; show it so a call's
                         // result is visible, not just its success/confidence.
                         if let payload = prettyPayload(c.data) {
-                            Text(payload)
-                                .font(Typography.monoSmall)
-                                .foregroundStyle(theme.textMuted)
-                                .textSelection(.enabled)
-                                .lineLimit(12)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(Space.sm)
-                                .background(RoundedRectangle(cornerRadius: Radius.sm).fill(theme.surface))
+                            JSONCodeBlock(title: callTitle(c),
+                                          code: payload.text, isJSON: payload.isJSON)
                         }
                     }
                 }
@@ -693,14 +696,7 @@ private struct ServiceQueueSection: View {
                 linkLabel(icon: "sparkles", "Discovered (fed follow-up)")
                 FlowLayout(spacing: 6) {
                     ForEach(found) { e in
-                        HStack(spacing: 3) {
-                            Image(systemName: entityIcon(for: e.type)).font(.caption2)
-                                .accessibilityHidden(true)   // the value follows
-                            Text(e.value).font(.caption2).lineLimit(1)
-                        }
-                        .padding(.horizontal, Space.sm - 2).padding(.vertical, 2)
-                        .foregroundStyle(theme.accentAlt)
-                        .background(theme.accentAlt.opacity(0.15), in: Capsule())
+                        EntityTypePill(entity: e, discovered: true)
                     }
                 }
             }
@@ -719,51 +715,25 @@ private struct ServiceQueueSection: View {
 
     /// Pretty-print a service call's `data` payload for display. Returns nil for
     /// empty / null / unusable payloads so callers can skip the block entirely.
-    private func prettyPayload(_ raw: String?) -> String? {
+    /// Code-block title for one call: service · entity.
+    private func callTitle(_ c: ServiceResult) -> String {
+        let n = SearchLinks.displayName(c.name).lowercased()
+        guard let e = c.entity, !e.isEmpty else { return n }
+        return n + " · " + e
+    }
+
+    private func prettyPayload(_ raw: String?) -> (text: String, isJSON: Bool)? {
         guard let raw, !raw.isEmpty, raw != "null" else { return nil }
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
         if let d = trimmed.data(using: .utf8),
-           let obj = try? JSONSerialization.jsonObject(with: d),
+           let obj = try? JSONSerialization.jsonObject(with: d, options: [.fragmentsAllowed]),
            let pretty = try? JSONSerialization.data(
-               withJSONObject: obj, options: [.prettyPrinted, .sortedKeys]),
+               withJSONObject: obj, options: [.prettyPrinted, .sortedKeys, .fragmentsAllowed]),
            let out = String(data: pretty, encoding: .utf8) {
-            return out
+            return (out, true)
         }
-        return trimmed   // not JSON — show as-is
-    }
-
-    /// Status chip. Terminal states (completed / failed / error) collapse to an
-    /// icon-only pill — their meaning reads from the glyph + color alone, and
-    /// dropping the word frees row width so the service name and follow-up tag
-    /// aren't truncated. In-progress states keep their label.
-    @ViewBuilder
-    private func statusPill(_ status: String) -> some View {
-        let iconOnly = status == "completed" || status == "failed" || status == "error" || status == "empty"
-        Pill(text: iconOnly ? "" : status,
-             tone: tone(status),
-             icon: statusIcon(status))
-            .fixedSize(horizontal: true, vertical: false)
-    }
-
-    private func statusIcon(_ status: String) -> String {
-        switch status {
-        case "running":         return "bolt.fill"
-        case "completed":       return "checkmark"
-        case "failed", "error": return "xmark"
-        case "skipped":         return "arrow.right.to.line"
-        case "empty":           return "minus"          // answered, nothing for this entity
-        case "gated":           return "lock"           // needs a credential, no request made
-        default:                return "ellipsis"
-        }
-    }
-    private func tone(_ status: String) -> Pill.Tone {
-        switch status {
-        case "running":         return .info
-        case "completed":       return .success
-        case "failed", "error": return .danger
-        default:                return .neutral
-        }
+        return (trimmed, false)   // not JSON — show as text, uncoloured
     }
 }
 
@@ -773,14 +743,17 @@ private struct EntitySection: View {
     let entities: [EntityRef]
     let snapshot: SearchSnapshot?
     @Binding var expanded: Set<String>
+    @Binding var focus: LinkFocus?
+    let graph: SearchLinkGraph
     let onPivot: (String) -> Void
     @Environment(\.theme) private var theme
 
     var body: some View {
+        let rows = dedup(entities)
         VStack(alignment: .leading, spacing: Space.sm) {
-            Text("ENTITIES").font(Typography.h3).foregroundStyle(theme.textMuted)
+            Text("ENTITIES (\(rows.count))").font(Typography.h3).foregroundStyle(theme.textMuted)
             VStack(alignment: .leading, spacing: Space.sm) {
-                ForEach(dedup(entities)) { e in
+                ForEach(rows) { e in
                     EntityCrossLinkRow(
                         entity: e,
                         snapshot: snapshot,
@@ -789,7 +762,9 @@ private struct EntitySection: View {
                             if expanded.contains(e.id) { expanded.remove(e.id) }
                             else { expanded.insert(e.id) }
                         },
-                        onPivot: onPivot
+                        onPivot: onPivot,
+                        focus: $focus,
+                        graph: graph
                     )
                 }
             }
@@ -807,31 +782,36 @@ private struct EntityCrossLinkRow: View {
     let isExpanded: Bool
     let toggle: () -> Void
     let onPivot: (String) -> Void
+    @Binding var focus: LinkFocus?
+    let graph: SearchLinkGraph
     @Environment(\.theme) private var theme
 
+    private var focusKey: LinkFocus { .entity(entity.value.lowercased()) }
+
     private var discoveredBy: String? { SearchLinks.discoveredBy(entity, in: snapshot) }
-    private var calledFor: [String] { SearchLinks.servicesCalledFor(entity.value, in: snapshot) }
+    // Exact-value links from the shared graph, so this list and the
+    // focus highlighting can never disagree.
+    private var calledFor: [String] { graph.services(for: entity.value, relation: "called") }
     private var againBy: [String] { SearchLinks.encounteredAgainBy(entity.value, in: snapshot) }
     private var canExpand: Bool { discoveredBy != nil || !calledFor.isEmpty || !againBy.isEmpty }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
-            Button { if canExpand { toggle() } } label: {
+            Button {
+                if canExpand { toggle() }
+                // Tapping an entity also points at it: the services called
+                // for / discovering it light up in SERVICE QUEUE.
+                focus = (focus == focusKey) ? nil : focusKey
+            } label: {
                 HStack(spacing: Space.sm) {
-                    // Discovered entities use the alt tone; query entities the accent.
-                    HStack(spacing: 3) {
-                        Image(systemName: entityIcon(for: entity.type)).font(.caption2)
-                            .accessibilityHidden(true)   // the type follows
-                        Text(entity.type.uppercased()).font(.caption2.bold())
-                    }
-                    .padding(.horizontal, Space.sm - 2).padding(.vertical, 2)
-                    .foregroundStyle(discoveredBy != nil ? theme.accentAlt : theme.accent)
-                    .background((discoveredBy != nil ? theme.accentAlt : theme.accent).opacity(0.18),
-                                in: Capsule())
-
-                    Text(entity.value).font(Typography.body(13)).foregroundStyle(theme.text)
-                        .lineLimit(1)
+                    // Type icon + "Type: value", tinted per type; discovered
+                    // entities carry a sparkle.
+                    EntityTypePill(entity: entity, discovered: discoveredBy != nil)
+                    if runningCount > 0 { ClaudeSpinner() }
                     Spacer(minLength: 0)
+                    if !calledFor.isEmpty {
+                        Text("\(calledFor.count) svc").font(Typography.monoSmall).foregroundStyle(theme.textMuted)
+                    }
                     // Chevron is always in the layout (fixed 14pt slot); only
                     // its opacity flips when the row becomes expandable, so the
                     // value never shifts when it appears mid-stream.
@@ -850,6 +830,9 @@ private struct EntityCrossLinkRow: View {
                 expansion
             }
         }
+        .onHover { inside in
+            if inside { focus = focusKey } else if focus == focusKey { focus = nil }
+        }
         // Pad in both states so the entity header (type pill | value | chevron)
         // keeps its expanded-mode position when collapsed — toggling never
         // shifts the entity name or chevron. Only the background appears on
@@ -864,6 +847,14 @@ private struct EntityCrossLinkRow: View {
                 .animation(.easeInOut(duration: 0.22).delay(isExpanded ? 0 : 0.44),
                            value: isExpanded)
         )
+        .linkFocusStyle(graph.state(of: focusKey, under: focus), theme: theme)
+    }
+
+    /// Services called for this entity that are still running.
+    private var runningCount: Int {
+        calledFor.filter { name in
+            serviceStatusInfo(snapshot?.services?.first { $0.displayName == name }?.status).live
+        }.count
     }
 
     private var expansion: some View {
@@ -872,7 +863,18 @@ private struct EntityCrossLinkRow: View {
                 chipLine(icon: "sparkles", "Discovered by", chips: [d], tone: .neutral)
             }
             if !calledFor.isEmpty {
-                chipLine(icon: "gearshape", "Services called for", chips: calledFor, tone: .neutral)
+                VStack(alignment: .leading, spacing: 4) {
+                    Label("Services called for", systemImage: "gearshape")
+                        .font(Typography.body(10, weight: .semibold)).foregroundStyle(theme.textMuted)
+                    FlowLayout(spacing: 6) {
+                        ForEach(calledFor, id: \.self) { name in
+                            HStack(spacing: 3) {
+                                ServiceStatusMark(status: snapshot?.services?.first { $0.displayName == name }?.status)
+                                Pill(text: name, tone: .neutral)
+                            }
+                        }
+                    }
+                }
             }
             if !againBy.isEmpty {
                 chipLine(icon: "magnifyingglass", "Encountered again by", chips: againBy, tone: .info)
@@ -897,7 +899,7 @@ private struct EntityCrossLinkRow: View {
     }
 
     private func chipLine(icon: String, _ label: String, chips: [String], tone: Pill.Tone) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Space.xs) {
             Label(label, systemImage: icon)
                 .font(Typography.body(10, weight: .semibold)).foregroundStyle(theme.textMuted)
             FlowLayout(spacing: 6) {
@@ -1014,16 +1016,23 @@ private struct SynthesisSection: View {
     @Environment(\.theme) private var theme
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
-            Text(degraded ? "GENERATED SUMMARY (NO ANALYSIS)" : "FINAL ANALYSIS")
+            Label(degraded ? "GENERATED SUMMARY (NO ANALYSIS)" : "FINAL ANALYSIS", systemImage: "sparkles")
                 .font(Typography.h3)
-                .foregroundStyle(degraded ? theme.danger : theme.textMuted)
+                .foregroundStyle(degraded ? theme.danger : theme.accent)
+            // OSINTsaas AI Summary band: an amber wash fading left to right.
             Text(text)
                 .font(Typography.body(16))
                 .foregroundStyle(theme.text)
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(Space.md)
-                .background(RoundedRectangle(cornerRadius: Radius.md).fill(theme.surfaceElevated))
+                .background(
+                    RoundedRectangle(cornerRadius: Radius.md)
+                        .fill(LinearGradient(colors: [theme.accent.opacity(0.12), theme.accent.opacity(0.03)],
+                                             startPoint: .leading, endPoint: .trailing))
+                )
+                .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(theme.accent.opacity(0.25), lineWidth: 0.5))
+                .transition(.opacity)
         }
     }
 }
@@ -1040,6 +1049,8 @@ struct SearchRunDetailView: View {
     @State private var didSeed = false
     @State private var expandedServices: Set<String> = []
     @State private var expandedEntities: Set<String> = []
+    /// Entity <-> service focus (tap or pointer hover), shared by both lists.
+    @State private var linkFocus: LinkFocus?
     /// Collapses the pipeline stage list (queued / analyzing / services
     /// assigned / …) to just a one-line current-stage summary.
     @State private var stagesCollapsed = false
@@ -1056,6 +1067,7 @@ struct SearchRunDetailView: View {
 
     var body: some View {
         let snap = run?.snapshot
+        let graph = SearchLinkGraph(snap)
         ScrollView {
             // Extra breathing room between category sections (pipeline, service
             // queue, entities, synthesis) so they read as distinct blocks.
@@ -1079,13 +1091,15 @@ struct SearchRunDetailView: View {
 
                 if let svcs = snap?.services, !svcs.isEmpty {
                     ServiceQueueSection(services: svcs, snapshot: snap,
-                                        expanded: $expandedServices)
+                                        expanded: $expandedServices,
+                                        focus: $linkFocus, graph: graph)
                 }
 
                 let ents = (snap?.entities ?? []) + (snap?.discovered_entities ?? [])
                 if !ents.isEmpty {
                     EntitySection(entities: ents, snapshot: snap,
-                                  expanded: $expandedEntities, onPivot: onPivot)
+                                  expanded: $expandedEntities,
+                                  focus: $linkFocus, graph: graph, onPivot: onPivot)
                 }
 
                 if let t = snap?.gpt_thinking, !t.isEmpty {

@@ -22,9 +22,9 @@ struct EntitiesView: View {
                     NavigationLink {
                         EntityDetailView(type: h.type.lowercased(), entityId: h.entity_id)
                     } label: {
-                        HStack {
-                            Text(h.type).font(.caption2).foregroundColor(theme.accentAlt)
-                            Text(h.value).font(.subheadline).lineLimit(1)
+                        HStack(spacing: Space.sm) {
+                            EntityTypeChip(type: h.type)
+                            Text(h.value).font(.subheadline).foregroundStyle(theme.text).lineLimit(1)
                             Spacer()
                             Text("\(h.mention_count ?? 0)").font(.caption2).foregroundColor(theme.textMuted)
                         }
@@ -91,12 +91,13 @@ struct EntityDetailView: View {
     var body: some View {
         Group {
             if notFound {
-                Text("Entity not found — it may not have been extracted yet.")
-                    .foregroundColor(theme.textMuted).padding()
+                EmptyStateView(title: "Entity not found",
+                               message: "It may not have been extracted yet.",
+                               systemImage: EntityStyle(type).symbol)
             } else if let p = profile {
                 content(p)
             } else {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                LoadingStateView()
             }
         }
         .themedScreenBackground(theme)
@@ -108,7 +109,7 @@ struct EntityDetailView: View {
         VStack(spacing: 0) {
             Picker("", selection: $tab) {
                 Text("Relationships").tag(0); Text("Timeline").tag(1); Text("Info").tag(2)
-            }.pickerStyle(.segmented).padding(8)
+            }.pickerStyle(.segmented).padding(Space.sm)
 
             if tab == 0 {
                 // `GraphCanvasView` owns its own depth / relationship-type /
@@ -132,7 +133,7 @@ struct EntityDetailView: View {
                 }
             } else {
                 List {
-                    LabeledContent("Type", value: p.type)
+                    LabeledContent("Type") { EntityTypeChip(type: p.type) }
                     LabeledContent("Value", value: p.value)
                     if let a = p.aliases, !a.isEmpty { LabeledContent("Aliases", value: a.joined(separator: ", ")) }
                     LabeledContent("Mentions", value: "\(p.mention_count ?? 0)")
