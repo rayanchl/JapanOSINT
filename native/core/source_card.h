@@ -59,19 +59,18 @@ const char *source_kind_name(source_kind k);
 /* "pivot"/"scheduled"/"pod"/"manual" → kind; -1 for anything else. */
 int source_kind_parse(const char *s);
 
-/* ENTITY TYPES a PIVOT accepts, as a bitmask — what kind of thing it can be
- * asked about. DERIVED, deterministically, from the row's own declaration,
- * never from its prose:
- *   - hpengine's `want` shape gate (HP_DOMAIN, HP_IP, HP_ASN → domain_ip;
- *     HP_EMAIL → email; HP_ICAO24 → aircraft);
- *   - the entity TOKEN in its url/post_body ({qh} is a host → domain_ip,
- *     {qu} is an email's local part → email);
- *   - the NAME the token is bound to: `?imo={qd}`, `/domain/{q}`,
- *     `"email":"{Q}"` — a parameter called imo takes a vessel's number.
- * Each contributing fact is recorded in `entity_provenance`
- * ("want:domain,param:ip"). A pivot none of these speak for — `?q={q}`, a
- * hand-written collector with no hp row — has mask 0: UNLABELLED, which is
- * reported as such and never filled with a guess. Non-pivots are always 0. */
+/* ENTITY TYPES a PIVOT accepts, as a coarse bitmask — what kind of thing it
+ * can be asked about. Since 2026-12-13 there is ONE source of truth: the
+ * router's label (core/route_types.h route_pivot_types — hpengine's `want`
+ * gate, the parameter name its token is bound to, the hand table, declared
+ * accepts). This mask is route_card_bits() of that label and nothing else
+ * (ip/domain/url/asn/subnet → domain_ip, tax_id → company, address/
+ * coordinates → place, flight → aircraft, `*` → text), so the two can never
+ * disagree. `entity_provenance` carries the facts the label came from
+ * ("want:domain,param:ip", "table:ip|domain", "declared:person,text"). A
+ * pivot the router cannot type, or types only as something with no coarse
+ * bit (hash, cve, username, …), has mask 0: UNLABELLED here, never filled
+ * with a guess. Non-pivots are always 0. docs/rules/entity-types.md. */
 enum {
   SC_ET_PERSON    = 1u << 0,
   SC_ET_COMPANY   = 1u << 1,
@@ -106,12 +105,6 @@ typedef struct {
   unsigned long long hash;         /* vecindex_hash(text)                  */
   unsigned entity_types;           /* SC_ET_* mask; 0 = unlabelled          */
   char *entity_provenance;         /* NULL when entity_types is 0          */
-  /* Every name an hpengine row binds an entity token to, normalised as
-   * ET_PARAMS compares them ("cveid,package"), whether or not ET_PARAMS
-   * knows it; NULL when none. The router reads it against its own finer
-   * table (core/route_types.c RT_PARAMS): a name with no type among the
-   * card's ten (package, tax_id, cve, username…) still labels a pivot there. */
-  char *bound_params;
 } source_card;
 
 /* Every registered source's card, in registry order. Built once per process

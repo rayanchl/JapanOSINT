@@ -60,16 +60,16 @@ def warm_template(binpath, path, timeout=900):
     table seeded -- the state a real deployment is in before a collector runs.
     Built once by booting the binary against an empty file, so every run starts
     from an IDENTICAL database and a difference between two sources is a
-    difference between the sources."""
+    difference between the sources.
+
+    Booted with --schedule, not --list-sources: since d7cb3249 (#132)
+    --list-sources answers from the compiled-in registry WITHOUT opening the
+    database, so it left no file and every audit tool refused to start
+    ("could not build a warm template DB ... rc=0"). --schedule opens the
+    database (schema, migrations, sources seeded) and exits; measured
+    2026-12-13: 7 s, 255,618 sources seeded."""
     unlink_db(path)
     env = dict(os.environ, JO_DB=path, JO_FTS_REBUILD="0")
-    # --schedule, not --list-sources: since d7cb3249 (bounded write-ahead log)
-    # --list-sources answers from the compiled-in registry WITHOUT opening a
-    # database, so it exited 0 and created no file, and every tool built on this
-    # template (audit_batch_emit among them) stopped at "could not build a warm
-    # template DB ... (rc=0)". --schedule runs after db_open(), so the schema,
-    # the migrations and the sources seed all happen. Measured 2026-12-14: 6.7 s,
-    # 256,160 sources rows.
     p = subprocess.run([binpath, "--schedule"], capture_output=True,
                        text=True, env=env, timeout=timeout,
                        stdin=subprocess.DEVNULL)

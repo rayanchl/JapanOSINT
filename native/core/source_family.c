@@ -34,7 +34,7 @@ static const source_family FAMILIES[] = {
     .name = "Japanese institutional repositories (WEKO3 / JAIRO Cloud)",
     .name_ja = "機関リポジトリ横断検索（WEKO3 / JAIRO Cloud）",
     .category = "culture",
-    .pattern = "*/api/records/[?]q={q}*",                       /* 158 */
+    .pattern = "*/api/records/[?]q={q}*",                       /* 230 */
     .accepts = "person,company,text",
     .index = SF_INDEX_CINII_IRDB, .workers = 8,
     .description = "Searches the institutional repositories of Japanese "

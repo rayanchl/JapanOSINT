@@ -144,7 +144,7 @@ def read_unmeasured(path, today=None):
 
 
 C_ID = re.compile(r'\.id\s*=\s*"([A-Za-z0-9_]+)"')
-C_PAGING = re.compile(r'\.(page_param|next_path|page_walk)\s*=\s*[^0,\s]')
+C_PAGING = re.compile(r'\.(page_param|next_path|page_walk|window_days)\s*=\s*[^0,\s]')
 C_OK = re.compile(r'exhaustive-ok|pagination-ok|pagination_ok')
 
 
