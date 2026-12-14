@@ -666,7 +666,7 @@ hp3b88_wfslatam	128	geospatial:54;government:25;transport:13
 hp3b88_wfsnamerica	46	education:13;geospatial:11;infrastructure:11
 hp3b89_camasia	18	infrastructure:16;webcam:2
 hp3b89_camfr	14	infrastructure:14
-hp3b89_camjpimg	29	infrastructure:29
+hp3b89_camjpimg	30	infrastructure:30
 hp3b89_camjpops	117	infrastructure:116;maritime:1
 hp3b89_camjpvendor	12	infrastructure:12
 hp3b89_camus	24	infrastructure:24
@@ -972,7 +972,7 @@ us_gov_agencies	2	government:2
 us_government	195	government:195
 us_health	30	health:24;regulator:6
 us_infrastructure	12	infrastructure:12
-us_legal	191	legal:191
+us_legal	190	legal:190
 us_local	598	government:501;opendata:29;transport:25
 us_opendata	131	opendata:131
 us_procurement	4	procurement:4

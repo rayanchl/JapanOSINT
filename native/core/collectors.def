@@ -251,10 +251,10 @@ COLLECTOR("pk_politics", "Pakistan — politics", NULL, NULL, "grp_government") 
 COLLECTOR("usgov_other", "United States — other .gov (untyped)", "米国 — その他 .gov", NULL, "grp_government")  /* 1 src; government 1 */
 COLLECTOR("world_gis_elections_admin", "World / publisher not attributable GIS — elections, precincts & wards", "世界・提供者不明 GIS — 選挙・投票区", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_government")  /* 1 src; government 1 */
 
-/* Law, courts, legislation & IP: 36 collector(s), 2126 sources */
+/* Law, courts, legislation & IP: 36 collector(s), 2125 sources */
 COLLECTOR("itgov_ordini", "Italy — professional orders & colleges", "イタリア — 職業団体", "Ordini and collegi of physicians, engineers, architects, accountants, nurses; notarial councils.", "grp_legal")  /* 746 src; legal 746 */
 COLLECTOR("hp3b49_jpwpprof", "Japan — professional bodies: tax, legal, labour, architects, realtors (batch 49)", "日本 士業団体", NULL, "grp_legal")  /* 431 src; legal 431 */
-COLLECTOR("us_legal", "United States — legal", NULL, NULL, "grp_legal")  /* 191 src; legal 191 */
+COLLECTOR("us_legal", "United States — legal", NULL, NULL, "grp_legal")  /* 190 src; legal 190 */
 COLLECTOR("legal", "Legal", "法務", NULL, "grp_legal")  /* 137 src; parliament 72, courts 45, gazette 7 */
 COLLECTOR("frgov_ordres", "France — professional orders & chambers", "フランス — 職業団体・会議所", "Orders of physicians, lawyers, notaries and architects; chambers of trades and of commerce.", "grp_legal")  /* 128 src; legal 128 */
 COLLECTOR("hp3b22_breachcat", "Data-protection decisions (GDPRhub) & breach databases (batch 22)", NULL, NULL, "grp_legal")  /* 91 src; legal 90, cyber 1 */
@@ -1102,14 +1102,14 @@ COLLECTOR("hp3b67_ods_education", "OpenDataSoft (b67): education datasets", "Ope
 COLLECTOR("hp3b49_jpwpedu", "Japan — junior-college & private-university associations (batch 49)", "日本 短大協会・私大協", NULL, "grp_education")  /* 3 src; education 3 */
 COLLECTOR("world_gis_education", "World / publisher not attributable GIS — schools & education", "世界・提供者不明 GIS — 学校・教育", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_education")  /* 2 src; geospatial 2 */
 
-/* Cameras, sensors & exposure: 16 collector(s), 665 sources */
+/* Cameras, sensors & exposure: 16 collector(s), 666 sources */
 COLLECTOR("hp3b29a_webcams", "Public webcams (batch 29)", "公開ウェブカメラ", NULL, "grp_surveillance")  /* 147 src; infrastructure 96, transport 25, environment 9 */
 COLLECTOR("hp3b89_camjpops", "Japan — operator cameras and official live-camera channels (batch 89)", NULL, NULL, "grp_surveillance")  /* 117 src; infrastructure 116, maritime 1 */
 COLLECTOR("hp3b68_webcams", "Webcams — river, road and municipal public cameras (batch 68)", NULL, NULL, "grp_surveillance")  /* 85 src; infrastructure 80, webcam 5 */
 COLLECTOR("hp3b30_jpcam", "Japan — webcams (batch 30)", "日本 ウェブカメラ", NULL, "grp_surveillance")  /* 63 src; webcam 63 */
 COLLECTOR("camera-discovery", "Camera discovery", "カメラ探索", "The per-channel camera discovery fan-out (one source per channel).", "grp_surveillance")  /* 62 src; infrastructure 62 */
 COLLECTOR("us_cameras", "United States — cameras", NULL, NULL, "grp_surveillance")  /* 35 src; transport 23, cameras 12 */
-COLLECTOR("hp3b89_camjpimg", "Japan — MLIT office and expressway camera pages (batch 89)", NULL, NULL, "grp_surveillance")  /* 29 src; infrastructure 29 */
+COLLECTOR("hp3b89_camjpimg", "Japan — MLIT office and expressway camera pages (batch 89)", NULL, NULL, "grp_surveillance")  /* 30 src; infrastructure 30 */
 COLLECTOR("hp3b89_camus", "United States — DOT and operator camera lists (batch 89)", NULL, NULL, "grp_surveillance")  /* 24 src; infrastructure 24 */
 COLLECTOR("hp3b89_camasia", "Asia — operator-published traffic and river cameras (batch 89)", NULL, NULL, "grp_surveillance")  /* 18 src; infrastructure 16, webcam 2 */
 COLLECTOR("hp3b31_survnet", "Internet telemetry — Cloudflare Radar, crt.sh, RIPE Atlas (batch 31)", NULL, NULL, "grp_surveillance")  /* 15 src; surveillance 15 */
