@@ -1,5 +1,6 @@
 /* core/route_types.c — see route_types.h for why. */
 #include "route_types.h"
+#include "source_accepts.h"
 #include "source_card.h"
 #include "source_family.h"
 #include "../source.h"
@@ -624,105 +625,485 @@ const char *route_table_row(int i, const char **types) {
   return RT_TABLE[i].id;
 }
 
-/* The parameter name an hpengine row binds its entity token to, at the grain
- * the analysis schema speaks (core/source_card.c reads the same names into
- * its coarser nine). Names it knows that have no schema type (doi, isbn, …)
- * are simply absent: such a row stays unlabelled HERE. */
-static const struct { const char *name; unsigned bits; } RT_PARAMS[] = {
-  { "domain", RT_DOMAIN }, { "domainname", RT_DOMAIN }, { "hostname", RT_DOMAIN },
-  { "host", RT_DOMAIN }, { "fqdn", RT_DOMAIN }, { "website", RT_DOMAIN },
-  { "site", RT_DOMAIN }, { "url", RT_URL },
-  { "ip", RT_IP }, { "ipaddress", RT_IP }, { "ipaddr", RT_IP },
-  { "asn", RT_ASN }, { "autnum", RT_ASN }, { "prefix", RT_SUBNET },
-  { "resource", RT_IP | RT_ASN | RT_SUBNET },   /* RIPEstat */
-  { "email", RT_EMAIL }, { "mail", RT_EMAIL }, { "emailaddress", RT_EMAIL },
-  { "phone", RT_PHONE }, { "phonenumber", RT_PHONE }, { "msisdn", RT_PHONE },
-  { "tel", RT_PHONE }, { "telephone", RT_PHONE }, { "mobile", RT_PHONE },
-  { "imo", RT_VESSEL }, { "mmsi", RT_VESSEL }, { "vessel", RT_VESSEL },
-  { "vesselname", RT_VESSEL }, { "ship", RT_VESSEL }, { "shipname", RT_VESSEL },
-  { "icao24", RT_FLIGHT }, { "icao", RT_FLIGHT }, { "tail", RT_FLIGHT },
-  { "tailnumber", RT_FLIGHT }, { "aircraft", RT_FLIGHT },
-  { "lei", RT_COMPANY }, { "cik", RT_COMPANY }, { "siren", RT_COMPANY },
-  { "siret", RT_COMPANY }, { "company", RT_COMPANY }, { "companyname", RT_COMPANY },
-  { "companynumber", RT_COMPANY }, { "corporate", RT_COMPANY },
-  { "corporatenumber", RT_COMPANY }, { "firm", RT_COMPANY }, { "ticker", RT_COMPANY },
-  { "orgnr", RT_COMPANY }, { "organisation", RT_COMPANY },
-  { "organization", RT_COMPANY }, { "cnpj", RT_COMPANY }, { "krs", RT_COMPANY },
-  { "regon", RT_COMPANY }, { "vat", RT_COMPANY }, { "vatnumber", RT_COMPANY },
-  { "ogrn", RT_COMPANY }, { "houjinbangou", RT_COMPANY },
-  { "businessname", RT_COMPANY },
-  { "person", RT_PERSON }, { "personname", RT_PERSON }, { "surname", RT_PERSON },
-  { "lastname", RT_PERSON }, { "familyname", RT_PERSON }, { "firstname", RT_PERSON },
-  { "givenname", RT_PERSON }, { "fullname", RT_PERSON }, { "author", RT_PERSON },
-  { "officer", RT_PERSON }, { "officername", RT_PERSON }, { "director", RT_PERSON },
-  { "politician", RT_PERSON }, { "candidate", RT_PERSON },
-  { "lat", RT_COORDINATES }, { "latitude", RT_COORDINATES },
-  { "lon", RT_COORDINATES }, { "lng", RT_COORDINATES },
-  { "longitude", RT_COORDINATES },
-  { "place", RT_ADDRESS }, { "placename", RT_ADDRESS }, { "city", RT_ADDRESS },
-  { "address", RT_ADDRESS }, { "location", RT_ADDRESS }, { "geocode", RT_ADDRESS },
-  { "postcode", RT_ADDRESS }, { "postalcode", RT_ADDRESS }, { "zip", RT_ADDRESS },
-  { "zipcode", RT_ADDRESS }, { "municipality", RT_ADDRESS },
-  { "prefecture", RT_ADDRESS },
-  /* 2026-12-06: the new vocabulary (route_types.h) */
-  { "doi", RT_DOCUMENT }, { "isbn", RT_DOCUMENT }, { "issn", RT_DOCUMENT },
-  { "arxiv", RT_DOCUMENT }, { "arxivid", RT_DOCUMENT }, { "pmid", RT_DOCUMENT },
-  { "isin", RT_SECURITY }, { "cusip", RT_SECURITY },
-  { "package", RT_PACKAGE }, { "packagename", RT_PACKAGE }, { "pkg", RT_PACKAGE },
-  { "crate", RT_PACKAGE }, { "module", RT_PACKAGE }, { "gem", RT_PACKAGE },
-  { "vin", RT_VEHICLE }, { "make", RT_VEHICLE },
-  { "countrycode", RT_COUNTRY }, { "country_code", RT_COUNTRY },
-  { "probe_cc", RT_COUNTRY }, { "iso2", RT_COUNTRY }, { "iso3", RT_COUNTRY },
-  { "cuit", RT_TAX_ID }, { "cui", RT_TAX_ID }, { "nip", RT_TAX_ID },
-  { "oib", RT_TAX_ID }, { "ico", RT_TAX_ID }, { "ruc", RT_TAX_ID },
-  { "rut", RT_TAX_ID }, { "inn", RT_TAX_ID }, { "abn", RT_TAX_ID },
-  { "taxid", RT_TAX_ID }, { "tin", RT_TAX_ID }, { "ein", RT_TAX_ID },
+/* ---- THE parameter-name table (2026-12-13: one vocabulary) ----------------
+ * The NAME an hpengine row binds its entity token to, and the router types
+ * that name says the value is. Names are compared lower-cased with
+ * everything but [a-z0-9] removed ("e-mail" → "email", "company_number" →
+ * "companynumber", "probe_cc" → "probecc"). Only names that say WHAT the
+ * value is: `id`, `number`, `registration`, `callsign` and `entity` are
+ * deliberately absent, because each is used for more than one type in this
+ * registry. A FREE-TEXT name (TXT) says what the row DOES with the value —
+ * searches for it — not what it is: a row bound only to such names is `*`.
+ *
+ * Until 2026-12-13 there were two tables, this one and the card's
+ * (core/source_card.c ET_PARAMS, ten coarse types); a name added to one
+ * labelled a row in that system only. The card's names are folded in here,
+ * each under the router type the old bridge gave it (place → address,
+ * aircraft → flight, domain_ip → the precise type the name says), and the
+ * card's mask is now DERIVED from the label (route_card_bits). Never add a
+ * name from a source's id or description: only from what a row binds. */
+#define TXT 0, 1
+static const struct { const char *name; unsigned bits; int text; } RT_PARAMS[] = {
+  { "domain", RT_DOMAIN, 0 }, { "domainname", RT_DOMAIN, 0 },
+  { "hostname", RT_DOMAIN, 0 }, { "host", RT_DOMAIN, 0 }, { "fqdn", RT_DOMAIN, 0 },
+  { "website", RT_DOMAIN, 0 }, { "site", RT_DOMAIN, 0 }, { "url", RT_URL, 0 },
+  { "ip", RT_IP, 0 }, { "ipaddress", RT_IP, 0 }, { "ipaddr", RT_IP, 0 },
+  { "asn", RT_ASN, 0 }, { "autnum", RT_ASN, 0 }, { "prefix", RT_SUBNET, 0 },
+  { "resource", RT_IP | RT_ASN | RT_SUBNET, 0 },   /* RIPEstat */
+  { "email", RT_EMAIL, 0 }, { "mail", RT_EMAIL, 0 }, { "emailaddress", RT_EMAIL, 0 },
+  { "phone", RT_PHONE, 0 }, { "phonenumber", RT_PHONE, 0 }, { "msisdn", RT_PHONE, 0 },
+  { "tel", RT_PHONE, 0 }, { "telephone", RT_PHONE, 0 }, { "mobile", RT_PHONE, 0 },
+  { "imo", RT_VESSEL, 0 }, { "mmsi", RT_VESSEL, 0 }, { "vessel", RT_VESSEL, 0 },
+  { "vesselname", RT_VESSEL, 0 }, { "ship", RT_VESSEL, 0 }, { "shipname", RT_VESSEL, 0 },
+  { "icao24", RT_FLIGHT, 0 }, { "icao", RT_FLIGHT, 0 }, { "tail", RT_FLIGHT, 0 },
+  { "tailnumber", RT_FLIGHT, 0 }, { "aircraft", RT_FLIGHT, 0 },
+  { "lei", RT_COMPANY, 0 }, { "cik", RT_COMPANY, 0 }, { "siren", RT_COMPANY, 0 },
+  { "siret", RT_COMPANY, 0 }, { "company", RT_COMPANY, 0 },
+  { "companyname", RT_COMPANY, 0 }, { "companynumber", RT_COMPANY, 0 },
+  { "corporate", RT_COMPANY, 0 }, { "corporatenumber", RT_COMPANY, 0 },
+  { "firm", RT_COMPANY, 0 }, { "ticker", RT_COMPANY, 0 }, { "orgnr", RT_COMPANY, 0 },
+  { "organisation", RT_COMPANY, 0 }, { "organization", RT_COMPANY, 0 },
+  { "cnpj", RT_COMPANY, 0 }, { "krs", RT_COMPANY, 0 }, { "regon", RT_COMPANY, 0 },
+  { "vat", RT_COMPANY, 0 }, { "vatnumber", RT_COMPANY, 0 }, { "ogrn", RT_COMPANY, 0 },
+  { "houjinbangou", RT_COMPANY, 0 }, { "businessname", RT_COMPANY, 0 },
+  { "person", RT_PERSON, 0 }, { "personname", RT_PERSON, 0 },
+  { "surname", RT_PERSON, 0 }, { "lastname", RT_PERSON, 0 },
+  { "familyname", RT_PERSON, 0 }, { "firstname", RT_PERSON, 0 },
+  { "givenname", RT_PERSON, 0 }, { "fullname", RT_PERSON, 0 },
+  { "author", RT_PERSON, 0 }, { "officer", RT_PERSON, 0 },
+  { "officername", RT_PERSON, 0 }, { "director", RT_PERSON, 0 },
+  { "politician", RT_PERSON, 0 }, { "candidate", RT_PERSON, 0 },
+  { "lat", RT_COORDINATES, 0 }, { "latitude", RT_COORDINATES, 0 },
+  { "lon", RT_COORDINATES, 0 }, { "lng", RT_COORDINATES, 0 },
+  { "longitude", RT_COORDINATES, 0 },
+  { "place", RT_ADDRESS, 0 }, { "placename", RT_ADDRESS, 0 }, { "city", RT_ADDRESS, 0 },
+  { "address", RT_ADDRESS, 0 }, { "location", RT_ADDRESS, 0 },
+  { "geocode", RT_ADDRESS, 0 }, { "postcode", RT_ADDRESS, 0 },
+  { "postalcode", RT_ADDRESS, 0 }, { "zip", RT_ADDRESS, 0 },
+  { "zipcode", RT_ADDRESS, 0 }, { "municipality", RT_ADDRESS, 0 },
+  { "prefecture", RT_ADDRESS, 0 },
+  /* 2026-12-06: the finer vocabulary (route_types.h) */
+  { "doi", RT_DOCUMENT, 0 }, { "isbn", RT_DOCUMENT, 0 }, { "issn", RT_DOCUMENT, 0 },
+  { "arxiv", RT_DOCUMENT, 0 }, { "arxivid", RT_DOCUMENT, 0 }, { "pmid", RT_DOCUMENT, 0 },
+  { "isin", RT_SECURITY, 0 }, { "cusip", RT_SECURITY, 0 },
+  { "package", RT_PACKAGE, 0 }, { "packagename", RT_PACKAGE, 0 }, { "pkg", RT_PACKAGE, 0 },
+  { "crate", RT_PACKAGE, 0 }, { "module", RT_PACKAGE, 0 }, { "gem", RT_PACKAGE, 0 },
+  { "vin", RT_VEHICLE, 0 }, { "make", RT_VEHICLE, 0 },
+  /* country_code and probe_cc were spelled with their underscore until
+   * 2026-12-13, which the normalised name never has: they matched nothing. */
+  { "countrycode", RT_COUNTRY, 0 }, { "probecc", RT_COUNTRY, 0 },
+  { "iso2", RT_COUNTRY, 0 }, { "iso3", RT_COUNTRY, 0 },
+  { "cuit", RT_TAX_ID, 0 }, { "cui", RT_TAX_ID, 0 }, { "nip", RT_TAX_ID, 0 },
+  { "oib", RT_TAX_ID, 0 }, { "ico", RT_TAX_ID, 0 }, { "ruc", RT_TAX_ID, 0 },
+  { "rut", RT_TAX_ID, 0 }, { "inn", RT_TAX_ID, 0 }, { "abn", RT_TAX_ID, 0 },
+  { "taxid", RT_TAX_ID, 0 }, { "tin", RT_TAX_ID, 0 }, { "ein", RT_TAX_ID, 0 },
   /* 2026-12-12: read off the names the router-unlabelled rows bind, each
    * kept only where the name alone says what the value is (as above). A
    * party, payee, beneficiary or sanctioned/excluded name is a person OR a
    * company: both, never a guess between them. */
-  { "contributorname", RT_PERSON }, { "candidatename", RT_PERSON },
-  { "lobbyistname", RT_PERSON }, { "namelast", RT_PERSON },
-  { "namelasticontains", RT_PERSON }, { "personnamelasticontains", RT_PERSON },
-  { "politicianlabelcn", RT_PERSON },
-  { "companynameincludes", RT_COMPANY }, { "legalbusinessname", RT_COMPANY },
-  { "contributoremployer", RT_COMPANY }, { "denominationunitelegale", RT_COMPANY },
-  { "clientname", RT_COMPANY },
-  { "registrantname", RT_PERSON | RT_COMPANY }, { "payeename", RT_PERSON | RT_COMPANY },
-  { "exclusionname", RT_PERSON | RT_COMPANY }, { "nomesancionado", RT_PERSON | RT_COMPANY },
-  { "beneficiario", RT_PERSON | RT_COMPANY }, { "partyname", RT_PERSON | RT_COMPANY },
-  { "party", RT_PERSON | RT_COMPANY }, { "parties", RT_PERSON | RT_COMPANY },
-  { "pdefendant", RT_PERSON | RT_COMPANY },
-  { "gstin", RT_TAX_ID }, { "nroruc", RT_TAX_ID }, { "prif", RT_TAX_ID },
-  { "cnpjcontratada", RT_TAX_ID }, { "payeredrpou", RT_TAX_ID }, { "edrpou", RT_TAX_ID },
-  { "slegalpersonidnumber", RT_TAX_ID }, { "supplierbiin", RT_TAX_ID },
-  { "cveid", RT_CVE }, { "cve", RT_CVE },
-  { "flightiata", RT_FLIGHT }, { "username", RT_USERNAME },
-  { "originasn", RT_ASN }, { "idlist", RT_DOCUMENT },
+  { "contributorname", RT_PERSON, 0 }, { "candidatename", RT_PERSON, 0 },
+  { "lobbyistname", RT_PERSON, 0 }, { "namelast", RT_PERSON, 0 },
+  { "namelasticontains", RT_PERSON, 0 }, { "personnamelasticontains", RT_PERSON, 0 },
+  { "politicianlabelcn", RT_PERSON, 0 },
+  { "companynameincludes", RT_COMPANY, 0 }, { "legalbusinessname", RT_COMPANY, 0 },
+  { "contributoremployer", RT_COMPANY, 0 }, { "denominationunitelegale", RT_COMPANY, 0 },
+  { "clientname", RT_COMPANY, 0 },
+  { "registrantname", RT_PERSON | RT_COMPANY, 0 }, { "payeename", RT_PERSON | RT_COMPANY, 0 },
+  { "exclusionname", RT_PERSON | RT_COMPANY, 0 },
+  { "nomesancionado", RT_PERSON | RT_COMPANY, 0 },
+  { "beneficiario", RT_PERSON | RT_COMPANY, 0 }, { "partyname", RT_PERSON | RT_COMPANY, 0 },
+  { "party", RT_PERSON | RT_COMPANY, 0 }, { "parties", RT_PERSON | RT_COMPANY, 0 },
+  { "pdefendant", RT_PERSON | RT_COMPANY, 0 },
+  { "gstin", RT_TAX_ID, 0 }, { "nroruc", RT_TAX_ID, 0 }, { "prif", RT_TAX_ID, 0 },
+  { "cnpjcontratada", RT_TAX_ID, 0 }, { "payeredrpou", RT_TAX_ID, 0 },
+  { "edrpou", RT_TAX_ID, 0 }, { "slegalpersonidnumber", RT_TAX_ID, 0 },
+  { "supplierbiin", RT_TAX_ID, 0 },
+  { "cveid", RT_CVE, 0 }, { "cve", RT_CVE, 0 },
+  { "flightiata", RT_FLIGHT, 0 }, { "username", RT_USERNAME, 0 },
+  { "originasn", RT_ASN, 0 }, { "idlist", RT_DOCUMENT, 0 },
   /* not the bare `date`: a row binding it is asked the day, not a date to
    * look up (PL_VAT_BY_REGON bound its REGON to it until 2026-12-12) */
-  { "datestart", RT_DATE }, { "dateend", RT_DATE },
-  { "registrationdatestart", RT_DATE }, { "registrationdateend", RT_DATE },
-  { "startperiod", RT_DATE },
-  { "postnr", RT_ADDRESS }, { "postcodenumeriek", RT_ADDRESS },
-  { "propertyaddresspostcode", RT_ADDRESS },
+  { "datestart", RT_DATE, 0 }, { "dateend", RT_DATE, 0 },
+  { "registrationdatestart", RT_DATE, 0 }, { "registrationdateend", RT_DATE, 0 },
+  { "startperiod", RT_DATE, 0 },
+  { "postnr", RT_ADDRESS, 0 }, { "postcodenumeriek", RT_ADDRESS, 0 },
+  { "propertyaddresspostcode", RT_ADDRESS, 0 },
   /* the source's OWN record id: never offered by type, refused for a shape */
-  { "station", RT_IDENTIFIER }, { "sta", RT_IDENTIFIER }, { "corpcode", RT_IDENTIFIER },
-  { "companyid", RT_IDENTIFIER }, { "licenceid", RT_IDENTIFIER },
-  { "geonameid", RT_IDENTIFIER }, { "logindex", RT_IDENTIFIER },
-  { "disposerid", RT_IDENTIFIER }, { "canonicalid", RT_IDENTIFIER },
-  { "referentiecoderdw", RT_IDENTIFIER }, { "volgnummer", RT_IDENTIFIER },
+  { "station", RT_IDENTIFIER, 0 }, { "sta", RT_IDENTIFIER, 0 },
+  { "corpcode", RT_IDENTIFIER, 0 }, { "companyid", RT_IDENTIFIER, 0 },
+  { "licenceid", RT_IDENTIFIER, 0 }, { "geonameid", RT_IDENTIFIER, 0 },
+  { "logindex", RT_IDENTIFIER, 0 }, { "disposerid", RT_IDENTIFIER, 0 },
+  { "canonicalid", RT_IDENTIFIER, 0 }, { "referentiecoderdw", RT_IDENTIFIER, 0 },
+  { "volgnummer", RT_IDENTIFIER, 0 },
+  /* ---- folded in from the card's table (core/source_card.c ET_PARAMS,
+   * 2026-12-06 .. 2026-12-10), each under the type the router's bridge gave
+   * it. razón social: the registered legal name of a company. An
+   * organisation's name: nazevOrg (cs "název organizace"), OBMENO (sk
+   * "obchodné meno"), estName (establishment), nomeEntidade (pt), and the
+   * firm / organisation fields of openFDA, PatentsView, Open Payments and
+   * the Global Fund; an affiliation or ROR id is an institution. */
+  { "razonsocial", RT_COMPANY, 0 }, { "organizationname", RT_COMPANY, 0 },
+  { "organisationname", RT_COMPANY, 0 }, { "nazevorg", RT_COMPANY, 0 },
+  { "obmeno", RT_COMPANY, 0 }, { "estname", RT_COMPANY, 0 },
+  { "nomeentidade", RT_COMPANY, 0 }, { "businessaccountingno", RT_COMPANY, 0 },
+  { "recallingfirm", RT_COMPANY, 0 }, { "manufacturername", RT_COMPANY, 0 },
+  { "assigneeorganization", RT_COMPANY, 0 },
+  { "teachinghospitalname", RT_COMPANY, 0 },
+  { "amgpomakingpaymentname", RT_COMPANY, 0 },
+  { "principalrecipientname", RT_COMPANY, 0 },
+  { "affiliation", RT_COMPANY, 0 }, { "affil", RT_COMPANY, 0 },
+  { "ror", RT_COMPANY, 0 }, { "rorid", RT_COMPANY, 0 },
+  /* A person: ORCID iD; Open Payments' physician_last_name. */
+  { "orcid", RT_PERSON, 0 }, { "physicianlastname", RT_PERSON, 0 },
+  /* A place: a port's name; an Indian PIN code / post office. (Not
+   * `rawaddr`: blockchain.info's raw wallet address.) */
+  { "portname", RT_ADDRESS, 0 }, { "pincode", RT_ADDRESS, 0 },
+  { "postoffice", RT_ADDRESS, 0 },
+  /* A publication, patent or case document number. */
+  { "pmcid", RT_DOCUMENT, 0 }, { "patent", RT_DOCUMENT, 0 },
+  { "patentnumber", RT_DOCUMENT, 0 }, { "docket", RT_DOCUMENT, 0 },
+  { "casenumber", RT_DOCUMENT, 0 }, { "document", RT_DOCUMENT, 0 },
+  { "documentnumber", RT_DOCUMENT, 0 },
+  /* FREE TEXT. `q`, `query`, `search`, `term` and `name` name no TYPE; they
+   * do name what the row does with the value — search for it. `id`,
+   * `number`, `registration`, `callsign` and `entity` stay absent: they look
+   * a value UP rather than search for it. */
+  { "q", TXT }, { "query", TXT }, { "search", TXT }, { "searchterm", TXT },
+  { "searchtext", TXT }, { "searchword", TXT }, { "searchwords", TXT },
+  { "keyword", TXT }, { "keywords", TXT }, { "kw", TXT }, { "kywd", TXT },
+  { "term", TXT }, { "terms", TXT }, { "text", TXT }, { "fulltext", TXT },
+  { "freetext", TXT }, { "srsearch", TXT }, { "suchworte", TXT },
+  { "querystring", TXT }, { "word", TXT }, { "words", TXT }, { "title", TXT },
+  { "name", TXT }, { "titel", TXT }, { "searchquery", TXT }, { "qs", TXT },
+  { "s", TXT },
+  /* The same two words in the registry's other languages (2026-12-06):
+   * name — nome (pt/it), nom (fr), nombre (es), navn (no/da), naam (nl),
+   * namn (sv), nimi (fi), nm; search — buscar/busqueda (es), texto (pt/es),
+   * suche (de), recherche (fr), zoeken (nl), sok (sv); compound spellings. */
+  { "nome", TXT }, { "nom", TXT }, { "nombre", TXT }, { "navn", TXT },
+  { "naam", TXT }, { "namn", TXT }, { "nimi", TXT }, { "nm", TXT },
+  { "buscar", TXT }, { "busqueda", TXT }, { "texto", TXT }, { "suche", TXT },
+  { "recherche", TXT }, { "zoeken", TXT }, { "sok", TXT }, { "any", TXT },
+  { "qterm", TXT }, { "searchvalue", TXT }, { "searchphrase", TXT },
+  { "searchapifulltext", TXT }, { "namecontains", TXT }, { "entityname", TXT },
+  { "querytext", TXT }, { "searchstring", TXT },
+  { "queryparameterssearchterm", TXT }, { "filtertitle", TXT }, { "k", TXT },
+  /* 2026-12-10: nazev cs, nazwa pl, nev hu, suchtext/suchbegriff de,
+   * zoekwoorden nl, txtpesquisa pt, descripcion and denominacion es; NDL's
+   * `anywhere=` index. */
+  { "nazev", TXT }, { "nazwa", TXT }, { "nev", TXT }, { "suchtext", TXT },
+  { "suchbegriff", TXT }, { "zoekwoorden", TXT }, { "txtpesquisa", TXT },
+  { "descripcion", TXT }, { "denominacion", TXT }, { "keywordsearch", TXT },
+  { "searchname", TXT }, { "searchentity", TXT }, { "filtersearchterm", TXT },
+  { "queryterm", TXT }, { "searchqueries", TXT }, { "filterfulltext", TXT },
+  { "patenttitle", TXT }, { "anywhere", TXT },
 };
+#undef TXT
+#define RT_NPARAMS (sizeof RT_PARAMS / sizeof *RT_PARAMS)
+
+int route_param_row(int i, const char **name, unsigned *bits, int *text) {
+  if (i < 0 || (size_t)i >= RT_NPARAMS) return 0;
+  if (name) *name = RT_PARAMS[i].name;
+  if (bits) *bits = RT_PARAMS[i].bits;
+  if (text) *text = RT_PARAMS[i].text;
+  return 1;
+}
+
+/* ---- reading the name a token is bound to --------------------------------
+ * Moved here from core/source_card.c (2026-12-13) with the table. */
+
+static int is_entity_token(const char *t, size_t n) {
+  static const char *const TOK[] = { "q", "Q", "qd", "qc", "qh", "qu", "ql",
+                                     "qU", "qn", NULL };
+  for (int i = 0; TOK[i]; i++)
+    if (strlen(TOK[i]) == n && !strncmp(TOK[i], t, n)) return 1;
+  return 0;
+}
+
+/* Append "what:v" to the comma list prov once. */
+static void prov_add(char *prov, size_t cap, const char *what, const char *v) {
+  if (!prov || !cap) return;
+  char item[160];
+  snprintf(item, sizeof item, "%s:%s", what, v);
+  const char *p = prov;
+  size_t il = strlen(item);
+  while ((p = strstr(p, item))) {
+    if ((p == prov || p[-1] == ',') && (p[il] == 0 || p[il] == ',')) return;
+    p += il;
+  }
+  size_t len = strlen(prov);
+  if (len + il + 2 > cap) return;
+  snprintf(prov + len, cap - len, "%s%s", len ? "," : "", item);
+}
+
+/* The normalised name `{…}` at s[p] is bound to, into key (may be ""):
+ * `?name={q}`, `/name/{q}`, `"name":"{Q}"`. */
+static void bound_name(const char *s, size_t p, char *key, size_t cap) {
+  key[0] = 0;
+  if (p == 0) return;
+  size_t e = p, b;
+  char c = s[p - 1];
+  if (c == '=') {                                   /* ?name={q} */
+    e = p - 1; b = e;
+    while (b > 0 && s[b - 1] != '?' && s[b - 1] != '&' && s[b - 1] != ';' &&
+           s[b - 1] != '/') b--;
+  } else if (c == '/') {                            /* /name/{q} */
+    e = p - 1; b = e;
+    while (b > 0 && s[b - 1] != '/') b--;
+  } else if (c == '"' || c == ':' || c == ' ') {    /* "name":"{Q}" */
+    size_t i = p;
+    if (s[i - 1] == '"') i--;
+    while (i > 0 && s[i - 1] == ' ') i--;
+    if (i == 0 || s[i - 1] != ':') return;
+    i--;
+    while (i > 0 && s[i - 1] == ' ') i--;
+    if (i == 0 || s[i - 1] != '"') return;
+    e = i - 1; b = e;
+    while (b > 0 && s[b - 1] != '"') b--;
+  } else {
+    return;
+  }
+  size_t k = 0;
+  for (size_t i = b; i < e && k + 1 < cap; i++) {
+    unsigned char ch = (unsigned char)s[i];
+    if (isalnum(ch)) key[k++] = (char)tolower(ch);
+  }
+  key[k] = 0;
+}
+
+/* Names behind quotes, operators and functions (2026-12-10). bound_name()
+ * reads `name={q}`, `/name/{q}` and `"name":"{Q}"`. Many query languages put
+ * the token behind quotes or an operator instead; for those the name is
+ * still in the template, only further back:
+ *   field:%22{q}%22             Lucene / openFDA / Solr (last dotted part)
+ *   name=%22{q}%22, '%{q}%'     quoted or wildcarded values
+ *   %7B%22field%22%3A%22{q}     URL-encoded JSON
+ *   field LIKE '%{q}%', UPPER(field) LIKE UPPER('%{q}%'), field eq {q}
+ *   contains(field,'{q}'), suggest(field,"{q}"), substringof('{q}',field)
+ *   search("{q}")               the function's own name
+ *   conditions[0][property]=field&conditions[0][value]={q}   (DKAN)
+ * The result is a NAME looked up in RT_PARAMS like any other; nothing is
+ * read from the row's id or description. */
+static size_t decode_ascii(const char *s, size_t n, char *out, size_t cap) {
+  size_t k = 0;
+  for (size_t i = 0; i < n && k + 1 < cap; i++) {
+    if (s[i] == '%' && i + 2 < n && isxdigit((unsigned char)s[i + 1]) &&
+        isxdigit((unsigned char)s[i + 2])) {
+      char hx[3] = { s[i + 1], s[i + 2], 0 };
+      long v = strtol(hx, NULL, 16);
+      if (v >= 0x20 && v < 0x7f) { out[k++] = (char)v; i += 2; continue; }
+    }
+    out[k++] = s[i] == '+' ? ' ' : s[i];
+  }
+  out[k] = 0;
+  return k;
+}
+
+static int ident_ch(int c) {
+  return isalnum(c) || c == '_' || c == '.' || c == '-' || c == '[' || c == ']';
+}
+
+static size_t ident_start(const char *b, size_t e) {
+  while (e > 0 && ident_ch((unsigned char)b[e - 1])) e--;
+  return e;
+}
+
+static void norm_key(const char *s, size_t n, char *key, size_t cap) {
+  size_t k = 0;
+  for (size_t i = 0; i < n && k + 1 < cap; i++)
+    if (isalnum((unsigned char)s[i])) key[k++] = (char)tolower((unsigned char)s[i]);
+  key[k] = 0;
+}
+
+/* `p` is the token's '{', `q` one past its '}'. */
+static void bound_name_wrapped(const char *s, size_t p, size_t q, char *key,
+                               size_t cap) {
+  key[0] = 0;
+  enum { WIN = 3000 };
+  size_t from = p > WIN ? p - WIN : 0;
+  char b[WIN + 8];
+  size_t e = decode_ascii(s + from, p - from, b, sizeof b);
+  int paren = 0;
+  for (;;) {
+    while (e > 0 && strchr("\"'%*( ", b[e - 1])) { if (b[e - 1] == '(') paren = 1; e--; }
+    size_t st = ident_start(b, e);
+    if (paren && e - st == 5 && (!strncasecmp(b + st, "upper", 5) ||
+                                 !strncasecmp(b + st, "lower", 5))) {
+      e = st; paren = 0; continue;
+    }
+    break;
+  }
+  if (e == 0) return;
+  size_t st = ident_start(b, e);
+  if (paren && st < e) {                           /* fn('{q}' …) */
+    if (e - st == 11 && !strncasecmp(b + st, "substringof", 11)) {
+      char a[128];
+      size_t n = decode_ascii(s + q, strnlen(s + q, 120), a, sizeof a), i = 0;
+      while (i < n && (a[i] == '\'' || a[i] == '"' || a[i] == ' ')) i++;
+      if (i >= n || a[i] != ',') return;
+      i++;
+      while (i < n && a[i] == ' ') i++;
+      size_t j = i;
+      while (j < n && ident_ch((unsigned char)a[j])) j++;
+      norm_key(a + i, j - i, key, cap);
+    } else {
+      norm_key(b + st, e - st, key, cap);
+    }
+    return;
+  }
+  if (st < e && ((e - st == 4 && !strncasecmp(b + st, "like", 4)) ||
+                 (e - st == 2 && !strncasecmp(b + st, "eq", 2))) &&
+      st > 0 && b[st - 1] == ' ') {                /* field LIKE … */
+    e = st;
+    while (e > 0 && (b[e - 1] == ' ' || b[e - 1] == ')')) e--;
+    st = ident_start(b, e);
+    norm_key(b + st, e - st, key, cap);
+    return;
+  }
+  if (st != e) return;                             /* no operator before */
+  char op = b[e - 1];
+  e--;
+  if (op == ',') {                                 /* fn(field,'{q}') */
+    while (e > 0 && b[e - 1] == ' ') e--;
+    st = ident_start(b, e);
+    if (st == 0 || b[st - 1] != '(') return;
+    norm_key(b + st, e - st, key, cap);
+  } else if (op == ':' && e > 0 && b[e - 1] == '"') {   /* "field":"{q}" */
+    e--;
+    st = e;
+    while (st > 0 && b[st - 1] != '"') st--;
+    norm_key(b + st, e - st, key, cap);
+  } else if (op == ':') {                          /* a.b.field:{q} */
+    st = ident_start(b, e);
+    const char *dot = NULL;
+    for (size_t i = st; i < e; i++) if (b[i] == '.') dot = b + i;
+    if (dot) st = (size_t)(dot - b) + 1;
+    norm_key(b + st, e - st, key, cap);
+  } else if (op == '=') {                          /* name='{q}' */
+    st = ident_start(b, e);
+    char raw[64];
+    snprintf(raw, sizeof raw, "%.*s", (int)(e - st), b + st);
+    const char *br = strstr(raw, "[value]");
+    if (br && br[7] == 0) {                        /* DKAN conditions */
+      char want[80];
+      snprintf(want, sizeof want, "%.*s[property]=", (int)(br - raw), raw);
+      const char *hit = strstr(b, want);
+      if (!hit) return;
+      hit += strlen(want);
+      size_t n = 0;
+      while (hit[n] && hit[n] != '&') n++;
+      norm_key(hit, n, key, cap);
+    } else {
+      norm_key(b + st, e - st, key, cap);
+    }
+  }
+}
+
+static int param_find(const char *key) {
+  for (size_t t = 0; key[0] && t < RT_NPARAMS; t++)
+    if (!strcmp(RT_PARAMS[t].name, key)) return (int)t;
+  return -1;
+}
+
+unsigned route_scan_template(const char *s, int wallet, int *text,
+                             char *prov, size_t cap) {
+  unsigned m = 0;
+  if (!s) return 0;
+  for (size_t i = 0; s[i]; i++) {
+    if (s[i] != '{') continue;
+    size_t j = i + 1;
+    while (s[j] && s[j] != '}' && j - i < 16) j++;
+    if (s[j] != '}' || !is_entity_token(s + i + 1, j - i - 1)) continue;
+    char tok[8];
+    snprintf(tok, sizeof tok, "%.*s", (int)(j - i - 1), s + i + 1);
+    /* the token's own shape: {qh} is a host, {qu} an email's local part */
+    if (!strcmp(tok, "qh")) { m |= RT_DOMAIN; prov_add(prov, cap, "token", "qh"); }
+    if (!strcmp(tok, "qu")) { m |= RT_EMAIL; prov_add(prov, cap, "token", "qu"); }
+    char key[48];
+    for (int pass = 0; pass < 2; pass++) {
+      if (pass == 0) bound_name(s, i, key, sizeof key);
+      else bound_name_wrapped(s, i, j + 1, key, sizeof key);
+      /* `address=` on a row gated to a wallet shape is the wallet, not a
+       * street (2026-12-06, pivot sweep finding B) */
+      if (wallet && !strcmp(key, "address")) key[0] = 0;
+      int t = param_find(key);
+      if (t < 0) continue;
+      m |= RT_PARAMS[t].bits;
+      if (RT_PARAMS[t].text && text) *text = 1;
+      prov_add(prov, cap, "param", key);
+      break;
+    }
+    i = j;
+  }
+  return m;
+}
+
+/* THE ONE MAPPING from the router's label to the card's ten coarse bits
+ * (core/source_card.h SC_ET_*). The card mask is nothing but this applied to
+ * route_pivot_types(), so the two can never disagree. Types with no coarse
+ * bit (hash, cve, mac, crypto, username, vehicle, package, security, date,
+ * country, identifier) map to none. */
+unsigned route_card_bits(unsigned rt, int any) {
+  unsigned m = 0;
+  if (rt & RT_PERSON) m |= SC_ET_PERSON;
+  if (rt & (RT_COMPANY | RT_TAX_ID)) m |= SC_ET_COMPANY;
+  if (rt & (RT_IP | RT_DOMAIN | RT_URL | RT_ASN | RT_SUBNET)) m |= SC_ET_DOMAIN_IP;
+  if (rt & RT_EMAIL) m |= SC_ET_EMAIL;
+  if (rt & RT_PHONE) m |= SC_ET_PHONE;
+  if (rt & RT_VESSEL) m |= SC_ET_VESSEL;
+  if (rt & RT_FLIGHT) m |= SC_ET_AIRCRAFT;
+  if (rt & (RT_ADDRESS | RT_COORDINATES)) m |= SC_ET_PLACE;
+  if (rt & RT_DOCUMENT) m |= SC_ET_DOCUMENT;
+  if (any) m |= SC_ET_TEXT;
+  return m;
+}
+
+/* A declared `accepts` list (source_def.accepts, core/source_accepts.c,
+ * core/source_family.c). The router's own names, plus the card's old words
+ * as aliases so no declaration written before 2026-12-13 loses its label:
+ * domain_ip → domain,ip (it never said which), place → address, aircraft →
+ * flight, text → `*`. Returns 0, or -1 on a word neither vocabulary has. */
+int route_accepts_parse(const char *list, unsigned *types, int *any) {
+  unsigned m = 0;
+  int a = 0;
+  if (types) *types = 0;
+  if (any) *any = 0;
+  if (!list) return 0;
+  const char *p = list;
+  while (*p) {
+    while (*p == ',' || *p == ' ') p++;
+    const char *s = p;
+    while (*p && *p != ',') p++;
+    size_t n = (size_t)(p - s);
+    while (n && s[n - 1] == ' ') n--;
+    if (!n) continue;
+    char w[32];
+    if (n >= sizeof w) return -1;
+    memcpy(w, s, n); w[n] = 0;
+    unsigned b = route_type_bit(w);
+    if (b) m |= b;
+    else if (!strcmp(w, "*") || !strcmp(w, "text")) a = 1;
+    else if (!strcmp(w, "domain_ip")) m |= RT_DOMAIN | RT_IP;
+    else if (!strcmp(w, "place")) m |= RT_ADDRESS;
+    else if (!strcmp(w, "aircraft")) m |= RT_FLIGHT;
+    else return -1;
+  }
+  if (types) *types = m;
+  if (any) *any = a;
+  return 0;
+}
 
 typedef struct {
   unsigned types, primary;
   int any;                 /* free-text: accepts whatever it is given */
   int table_rank;          /* row in RT_TABLE, -1 = not in it */
   int want;                /* hp_want of its hpengine row, -1 = none */
+  int pivot;               /* an entity pivot (source_kind_of) */
+  char *prov;              /* the facts the label came from; NULL = none */
 } rt_label;
 
-static rt_label *g_lab;             /* parallel to source_cards_all() */
-static const source_card *g_cards;
+static rt_label *g_lab;             /* parallel to registry_all() */
+static const source_def **g_all;
 static int g_n, g_labelled, g_pivots, g_intable;
 static pthread_once_t g_once = PTHREAD_ONCE_INIT;
 
@@ -763,86 +1144,91 @@ static unsigned want_bits(int w) {
   }
 }
 
+static const char *want_word(int w) {
+  switch (w) {
+    case HP_DOMAIN: return "domain";
+    case HP_IP:     return "ip";
+    case HP_ASN:    return "asn";
+    case HP_EMAIL:  return "email";
+    case HP_HASH:   return "hash";
+    case HP_ICAO24: return "icao24";
+    case HP_ETH:    return "eth";
+    case HP_BTC:    return "btc";
+    default:        return NULL;
+  }
+}
+
+/* One pivot's label, from — in this order of authority — the hand table
+ * (RT_TABLE + route_labels.def, which then decides alone), else hpengine's
+ * own `want` gate (primary), the names its entity tokens are bound to
+ * (RT_PARAMS, accepted), and what the source DECLARES (source_def.accepts,
+ * else core/source_accepts.c, accepted). A free-text name or a declared
+ * `text`/`*` makes the row `*` only when nothing else types it: a DNS lookup
+ * gated on a domain that also binds `name=` is a domain pivot. */
+static void label_one(const source_def *d, rt_label *l) {
+  char prov[640] = "";
+  const hp_source *h = hp_spec_get(d->id);
+  if (h) l->want = (int)h->want;
+  if (l->table_rank >= 0) {
+    l->types = parse_types(RT_TABLE[l->table_rank].types, &l->primary, &l->any);
+    prov_add(prov, sizeof prov, "table", RT_TABLE[l->table_rank].types);
+  } else {
+    int text = 0;
+    if (h) {
+      unsigned wb = want_bits((int)h->want);
+      const char *ww = want_word((int)h->want);
+      l->types |= wb;
+      l->primary |= wb;
+      if (ww) prov_add(prov, sizeof prov, "want", ww);
+      int wallet = h->want == HP_ETH || h->want == HP_BTC;
+      l->types |= route_scan_template(h->url, wallet, &text, prov, sizeof prov);
+      l->types |= route_scan_template(h->post_body, wallet, &text, prov, sizeof prov);
+    }
+    /* the definition's own `accepts`, else the evidence table */
+    const char *acc = (d->accepts && *d->accepts) ? d->accepts
+                                                  : source_accepts_for(d->id);
+    if (acc && *acc) {
+      unsigned dt = 0;
+      int da = 0;
+      if (route_accepts_parse(acc, &dt, &da) < 0) {
+        fprintf(stderr, "[route] %s: accepts \"%s\" names an unknown entity "
+                        "type — ignored\n", d->id, acc);
+      } else if (dt || da) {
+        l->types |= dt;
+        text |= da;
+        prov_add(prov, sizeof prov, "declared", acc);
+      }
+    }
+    if (text && !l->types) l->any = 1;
+  }
+  if (prov[0] && (l->types || l->any)) l->prov = strdup(prov);
+}
+
 static void build_labels(void) {
-  const source_card *c = NULL;
-  int n = source_cards_all(&c);
-  if (n <= 0 || !c) return;
+  const source_def **all = registry_all();
+  int n = registry_count();
+  if (n <= 0 || !all) return;
   rt_label *lab = calloc((size_t)n, sizeof *lab);
   if (!lab) return;
-  for (int i = 0; i < n; i++) { lab[i].table_rank = -1; lab[i].want = -1; }
+  for (int i = 0; i < n; i++) {
+    lab[i].table_rank = -1;
+    lab[i].want = -1;
+    lab[i].pivot = all[i] && all[i]->id && source_kind_of(all[i]) == SC_KIND_PIVOT;
+  }
   for (int t = 0; t < RT_NTABLE; t++) {
-    const source_card *sc = source_card_get(RT_TABLE[t].id);
-    if (!sc || sc->kind != SC_KIND_PIVOT) continue;     /* the test names it */
-    rt_label *l = &lab[sc - c];
-    if (l->table_rank >= 0) continue;                   /* first row wins */
-    l->types = parse_types(RT_TABLE[t].types, &l->primary, &l->any);
-    l->table_rank = t;
+    int i = registry_index(RT_TABLE[t].id);
+    if (i < 0 || i >= n || !lab[i].pivot) continue;     /* the test names it */
+    if (lab[i].table_rank >= 0) continue;               /* first row wins */
+    lab[i].table_rank = t;
     g_intable++;
   }
   for (int i = 0; i < n; i++) {
-    if (c[i].kind != SC_KIND_PIVOT) continue;
+    if (!lab[i].pivot) continue;
     g_pivots++;
-    const hp_source *h = c[i].def ? hp_spec_get(c[i].def->id) : NULL;
-    /* hpengine's gate is what would run, whoever labelled the row: a table
-     * row on an hpengine pivot is still asked through it (accepts) */
-    if (h && lab[i].table_rank >= 0) lab[i].want = (int)h->want;
-    if (h && lab[i].table_rank < 0) {
-      lab[i].want = (int)h->want;
-      unsigned wb = want_bits((int)h->want);
-      lab[i].types |= wb;
-      lab[i].primary |= wb;
-      /* Every name the row binds an entity token to (core/source_card.c
-       * bound_params). Read from there and not from the card's provenance,
-       * which records only the names the card's own coarser table knows:
-       * until 2026-12-12 that left RT_PARAMS' package, vin, cuit, isin, …
-       * entries unreachable. */
-      const char *p = c[i].bound_params;
-      while (p && *p) {
-        const char *e = strchr(p, ',');
-        size_t il = e ? (size_t)(e - p) : strlen(p);
-        char key[48];
-        snprintf(key, sizeof key, "%.*s", (int)il, p);
-        /* `address=` on an ETH/BTC row is a wallet, not a street */
-        if (!strcmp(key, "address") && (wb & RT_CRYPTO)) key[0] = 0;
-        for (size_t k = 0; key[0] && k < sizeof RT_PARAMS / sizeof *RT_PARAMS; k++)
-          if (!strcmp(RT_PARAMS[k].name, key)) { lab[i].types |= RT_PARAMS[k].bits; break; }
-        p = e ? e + 1 : NULL;
-      }
-      /* "token:qh" / "token:qu" — the card's record of the token's shape. */
-      const char *pv = c[i].entity_provenance;
-      if (pv && strstr(pv, "token:qh")) lab[i].types |= RT_DOMAIN;
-      if (pv && strstr(pv, "token:qu")) lab[i].types |= RT_EMAIL;
-      /* The card's TEXT: the row binds its token to a search word (`q`,
-       * `query`, `keyword`, …; core/source_card.c ET_PARAMS) — it searches
-       * for whatever it is given. That is this table's `*`, written by hand
-       * on the same kind of row in route_labels.def: never refused by type,
-       * offered for no type. Only for a row with no type otherwise: a DNS
-       * lookup gated on a domain that also binds `name=` is a domain pivot,
-       * not a free-text one. */
-      if ((c[i].entity_types & SC_ET_TEXT) && !lab[i].types) lab[i].any = 1;
-    }
-    /* A pivot this table still cannot type, read through its card: what the
-     * source declares (source_def.accepts, core/source_accepts.c with its
-     * evidence) and the parameter names the card's own table knows. Accepted
-     * types only, like a parameter name above: they refuse a wrong type, they
-     * offer the row for none. SC_ET_DOMAIN_IP does not say which of the two,
-     * so it accepts both. Until 2026-12-12 the 211 hand-written pivots that
-     * declare a type were unlabelled here. */
-    if (lab[i].table_rank < 0 && !lab[i].types && !lab[i].any) {
-      static const struct { unsigned et, rt; } CARD_RT[] = {
-        { SC_ET_PERSON, RT_PERSON }, { SC_ET_COMPANY, RT_COMPANY },
-        { SC_ET_DOMAIN_IP, RT_DOMAIN | RT_IP }, { SC_ET_EMAIL, RT_EMAIL },
-        { SC_ET_PHONE, RT_PHONE }, { SC_ET_VESSEL, RT_VESSEL },
-        { SC_ET_AIRCRAFT, RT_FLIGHT }, { SC_ET_PLACE, RT_ADDRESS },
-        { SC_ET_DOCUMENT, RT_DOCUMENT },
-      };
-      for (size_t k = 0; k < sizeof CARD_RT / sizeof *CARD_RT; k++)
-        if (c[i].entity_types & CARD_RT[k].et) lab[i].types |= CARD_RT[k].rt;
-      if ((c[i].entity_types & SC_ET_TEXT) && !lab[i].types) lab[i].any = 1;
-    }
+    label_one(all[i], &lab[i]);
     if (lab[i].types || lab[i].any) g_labelled++;
   }
-  g_cards = c;
+  g_all = all;
   g_n = n;
   g_lab = lab;
 }
@@ -850,9 +1236,16 @@ static void build_labels(void) {
 static const rt_label *label_of(const char *id) {
   pthread_once(&g_once, build_labels);
   if (!g_lab || !id) return NULL;
-  const source_card *sc = source_card_get(id);
-  if (!sc || sc->kind != SC_KIND_PIVOT) return NULL;
-  return &g_lab[sc - g_cards];
+  int i = registry_index(id);
+  if (i < 0 || i >= g_n || !g_lab[i].pivot) return NULL;
+  return &g_lab[i];
+}
+
+unsigned route_pivot_card(const char *id, const char **prov) {
+  const rt_label *l = label_of(id);
+  unsigned m = l ? route_card_bits(l->types, l->any) : 0;
+  if (prov) *prov = m ? l->prov : NULL;
+  return m;
 }
 
 unsigned route_pivot_types(const char *id, unsigned *primary, int *any) {
@@ -920,20 +1313,20 @@ int route_pivots_for(const char *type, const char ***out, int *n_primary) {
    * (house rule 5): its family is the one service the menu offers for it. */
   for (int pass = 0; pass < 2; pass++) {
     for (int t = 0; t < RT_NTABLE; t++) {
-      const source_card *sc = source_card_get(RT_TABLE[t].id);
-      if (!sc || sc->kind != SC_KIND_PIVOT) continue;
-      if (source_family_of(sc->def->id)) continue;
-      const rt_label *l = &g_lab[sc - g_cards];
+      int ix = registry_index(RT_TABLE[t].id);
+      if (ix < 0 || ix >= g_n || !g_lab[ix].pivot) continue;
+      if (source_family_of(g_all[ix]->id)) continue;
+      const rt_label *l = &g_lab[ix];
       if (l->table_rank != t || !(l->types & tb)) continue;
       if ((pass == 0) != ((l->primary & tb) != 0)) continue;
-      ids[k++] = sc->def->id;
+      ids[k++] = g_all[ix]->id;
     }
     for (int i = 0; i < g_n; i++) {
       const rt_label *l = &g_lab[i];
       if (l->table_rank >= 0 || !(l->types & tb)) continue;
       if ((pass == 0) != ((l->primary & tb) != 0)) continue;
-      if (source_family_of(g_cards[i].def->id)) continue;
-      ids[k++] = g_cards[i].def->id;
+      if (!l->pivot || source_family_of(g_all[i]->id)) continue;
+      ids[k++] = g_all[i]->id;
     }
     if (pass == 0 && n_primary) *n_primary = k;
   }

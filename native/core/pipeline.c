@@ -776,22 +776,14 @@ static char *round_drive_text(const char *query, cJSON *qents,
 }
 
 /* The SC_ET_* types a round's menu must stay compatible with: one bit per
- * known entity, from the analysis schema's type words. Returns 0 — no
- * constraint — as soon as ANY entity's type maps to no bit (username, hash,
- * crypto, iban, …): a pivot for that entity may carry a label this function
- * cannot predict, and dropping it would be a guess. Only a fully mapped set
- * narrows the menu, and then only by svec_compatible's rule (labelled, no
- * free text, none of these types). */
+ * known entity, from the analysis schema's type words through the ONE
+ * router-to-card mapping (route_card_bits, core/route_types.h). Returns 0 —
+ * no constraint — as soon as ANY entity's type maps to no bit (username,
+ * hash, crypto, iban, …): a pivot for that entity may carry a label this
+ * function cannot predict, and dropping it would be a guess. Only a fully
+ * mapped set narrows the menu, and then only by svec_compatible's rule
+ * (labelled, no free text, none of these types). */
 static unsigned round_compat_mask(cJSON *qents, cJSON *discovered) {
-  static const struct { const char *w; unsigned bit; } MAP[] = {
-    { "person", SC_ET_PERSON }, { "company", SC_ET_COMPANY },
-    { "email", SC_ET_EMAIL }, { "phone", SC_ET_PHONE },
-    { "ip", SC_ET_DOMAIN_IP }, { "domain", SC_ET_DOMAIN_IP },
-    { "url", SC_ET_DOMAIN_IP }, { "dns", SC_ET_DOMAIN_IP },
-    { "asn", SC_ET_DOMAIN_IP }, { "subnet", SC_ET_DOMAIN_IP },
-    { "address", SC_ET_PLACE }, { "coordinates", SC_ET_PLACE },
-    { "vessel", SC_ET_VESSEL }, { "flight", SC_ET_AIRCRAFT },
-  };
   unsigned m = 0;
   int any = 0;
   cJSON *lists[2] = { qents, discovered };
@@ -801,9 +793,9 @@ static unsigned round_compat_mask(cJSON *qents, cJSON *discovered) {
     cJSON_ArrayForEach(e, lists[l]) {
       cJSON *t = cJSON_GetObjectItem(e, "type");
       if (!cJSON_IsString(t)) return 0;
-      unsigned bit = 0;
-      for (size_t i = 0; i < sizeof MAP / sizeof *MAP && !bit; i++)
-        if (!strcmp(MAP[i].w, t->valuestring)) bit = MAP[i].bit;
+      /* `dns`: the schema's word for a DNS name, a domain to the router */
+      const char *w = strcmp(t->valuestring, "dns") ? t->valuestring : "domain";
+      unsigned bit = route_card_bits(route_type_bit(w), 0);
       if (!bit) return 0;
       m |= bit;
       any = 1;
