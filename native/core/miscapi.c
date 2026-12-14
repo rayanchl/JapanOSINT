@@ -2,6 +2,7 @@
 #include "../lib/jocore.h"
 #include "source_registry.h"
 #include "layertab.h"           /* curated taxonomy + source→layer resolver */
+#include "dataapi.h"            /* dataapi_fusion_cached: entity counts for fused layers */
 #include "layer_country.h"      /* per-layer countries / global (3b)        */
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
@@ -508,6 +509,31 @@ char *miscapi_list_layers(db_handle *db) {
   cJSON_ArrayForEach(layer, layers) {
     cJSON *iid = cJSON_GetObjectItem(layer, "id");
     apply_temporal(layer, iid->valuestring);
+  }
+
+  /* 5. Entity counts for fused layers (core/fusion_keys.def). records_geocoded
+   * counts STORED rows; an entity layer serves one feature per entity, so the
+   * map's "N of M" and this listing disagreed. `features` is the entity count
+   * of the layer's cached grouping — read from the fusion cache, never built
+   * here (a build is up to seconds; this listing must stay cheap) — with the
+   * rows it covered and its age. Not cached yet: null, basis "not_built".
+   * `fused` says whether the layer is served fused at all. */
+  cJSON_ArrayForEach(layer, layers) {
+    cJSON *iid = cJSON_GetObjectItem(layer, "id");
+    int fused = iid && cJSON_IsString(iid) && dataapi_layer_is_fused(iid->valuestring);
+    cJSON_AddBoolToObject(layer, "fused", fused);
+    if (!fused) continue;
+    long long nf = 0, nr = 0, ng = 0, age = 0;
+    if (dataapi_fusion_cached(iid->valuestring, &nf, &nr, &ng, &age)) {
+      cJSON_AddNumberToObject(layer, "features", (double)nf);
+      cJSON_AddNumberToObject(layer, "features_rows", (double)nr);
+      cJSON_AddNumberToObject(layer, "features_merged_groups", (double)ng);
+      cJSON_AddNumberToObject(layer, "features_age_s", (double)age);
+      cJSON_AddStringToObject(layer, "features_basis", "fusion-cache");
+    } else {
+      cJSON_AddNullToObject(layer, "features");
+      cJSON_AddStringToObject(layer, "features_basis", "not_built");
+    }
   }
 
   char *js = cJSON_PrintUnformatted(layers);

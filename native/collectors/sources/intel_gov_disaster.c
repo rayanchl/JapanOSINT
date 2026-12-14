@@ -16,6 +16,7 @@
 #include <string.h>
 #include <time.h>
 #include "_timefmt.inc"
+#include "_nws_zones.inc"   /* zone-referenced alerts get their zones' polygons */
 
 #define COLL "government"
 
@@ -339,11 +340,21 @@ RSS_I(gd_volcano, "gvp-volcano-activity", "Smithsonian Weekly Volcanic Activity"
  * polygons get an on-geometry representative point. */
 #define NWS_URL "https://api.weather.gov/alerts/active"
 
-static int nws_run(const source_ctx *ctx, intel_sink *sink) {
+/* One reading of an alerts/active view: nws-alerts-us (every active alert)
+ * and the two filtered views geo-nws-alerts-actual / -severe, which were VGEO
+ * rows (generic GeoJSON, zone-only alerts stored with no shape) until
+ * 2026-12-11 and keep their ids, URLs, record_type and tags. */
+static int nws_emit(const source_ctx *ctx, intel_sink *sink, const char *url,
+                    const char *tag, const char *rtype, const char *const *tagv) {
   const char *hdrs[] = { "Accept: application/geo+json", NULL };
-  cJSON *doc = feed_get_json_h(ctx->http, NWS_URL, hdrs, 30000);
-  if (!doc) { fprintf(stderr, "[nws-alerts-us] fetch failed\n"); return -1; }
+  cJSON *doc = feed_get_json_h(ctx->http, url, hdrs, 30000);
+  if (!doc) { fprintf(stderr, "[%s] fetch failed\n", tag); return -1; }
   cJSON *feats = cJSON_GetObjectItem(doc, "features");
+  if (!cJSON_IsArray(feats)) {
+    fprintf(stderr, "[%s] 200 without a features array: not the feed\n", tag);
+    cJSON_Delete(doc);
+    return -1;
+  }
   cJSON *f;
   cJSON_ArrayForEach(f, feats) {
     cJSON *p = cJSON_GetObjectItem(f, "properties");
@@ -363,21 +374,36 @@ static int nws_run(const source_ctx *ctx, intel_sink *sink) {
     else snprintf(title, sizeof title, "%s%s%s", ev ? ev : "NWS alert",
                   area ? " — " : "", area ? area : "");
     cJSON_AddStringToObject(p, "title", title);
-    cJSON_AddStringToObject(p, "record_type", "weather-alert");
+    cJSON_AddStringToObject(p, "record_type", rtype);
     const char *sent = jo_sv(p, "sent");
     if (sent) cJSON_AddStringToObject(p, "published_at", sent);
     const char *web = jo_sv(p, "@id");
     if (web) cJSON_AddStringToObject(p, "link", web);
     cJSON *tags = cJSON_CreateArray();
-    cJSON_AddItemToArray(tags, cJSON_CreateString("weather"));
-    cJSON_AddItemToArray(tags, cJSON_CreateString("alert"));
-    cJSON_AddItemToArray(tags, cJSON_CreateString("usa"));
+    for (int t = 0; tagv[t]; t++) cJSON_AddItemToArray(tags, cJSON_CreateString(tagv[t]));
     cJSON_AddItemToObject(p, "tags", tags);
   }
+  nws_fill_zone_geometry(ctx, feats, tag);
   int n = geojson_emit_doc(sink, ctx->source_id, doc);
   cJSON_Delete(doc);
-  fprintf(stderr, "[nws-alerts-us] emitted %d\n", n);
-  return 0;
+  fprintf(stderr, "[%s] emitted %d\n", tag, n);
+  return n < 0 ? -1 : 0;
+}
+
+static int nws_run(const source_ctx *ctx, intel_sink *sink) {
+  static const char *const tags[] = { "weather", "alert", "usa", NULL };
+  return nws_emit(ctx, sink, NWS_URL, "nws-alerts-us", "weather-alert", tags);
+}
+
+#define NWS_ACTUAL_URL "https://api.weather.gov/alerts/active?status=actual&message_type=alert"
+#define NWS_SEVERE_URL "https://api.weather.gov/alerts/active?severity=Severe"
+static int nws_actual_run(const source_ctx *ctx, intel_sink *sink) {
+  static const char *const tags[] = { "usa", "nws", "cap", "warning", NULL };
+  return nws_emit(ctx, sink, NWS_ACTUAL_URL, "geo-nws-alerts-actual", "weather", tags);
+}
+static int nws_severe_run(const source_ctx *ctx, intel_sink *sink) {
+  static const char *const tags[] = { "usa", "nws", "cap", "severe", NULL };
+  return nws_emit(ctx, sink, NWS_SEVERE_URL, "geo-nws-alerts-severe", "weather", tags);
 }
 
 static const source_def gd_nws = {
@@ -388,6 +414,24 @@ static const source_def gd_nws = {
                  "nationwide) with alert-area geometry",
   .layer = NULL, .free_tier = 1 };
 REGISTER_SOURCE(gd_nws)
+
+static const source_def gd_nws_actual = {
+  .id = "geo-nws-alerts-actual", .collector = "disaster",
+  .name = "NWS US — active actual alerts", .name_ja = "米国NWS — 実発表中の警報",
+  .update_interval_sec = 900, .run = nws_actual_run,
+  .category = "weather", .type = "api", .url = NWS_ACTUAL_URL,
+  .description = "Live US National Weather Service CAP alerts filtered to actual alerts.",
+  .layer = NULL, .free_tier = 1 };
+REGISTER_SOURCE(gd_nws_actual)
+
+static const source_def gd_nws_severe = {
+  .id = "geo-nws-alerts-severe", .collector = "disaster",
+  .name = "NWS US — active severe alerts", .name_ja = "米国NWS — 重大警報",
+  .update_interval_sec = 900, .run = nws_severe_run,
+  .category = "weather", .type = "api", .url = NWS_SEVERE_URL,
+  .description = "US alerts at severity Severe and above.",
+  .layer = NULL, .free_tier = 1 };
+REGISTER_SOURCE(gd_nws_severe)
 
 RSS_I(gd_reliefweb, "reliefweb", "ReliefWeb Updates (UN OCHA)",
   "ReliefWeb 更新", "environment",

@@ -1,29 +1,28 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { api, errorMessage, rejectBodyError } from '../../api/client.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
+import { Table, Toolbar, SearchInput, Segmented, Pill, SectionLabel, ErrorNotice, LoadingState, EmptyState, statusTone } from '../ui/kit.jsx';
 
 const STATUS_FILTERS = [
-  { id: 'all',      label: 'All' },
-  { id: 'online',   label: 'Online' },
-  { id: 'degraded', label: 'Degraded' },
-  { id: 'offline',  label: 'Offline' },
-  { id: 'pending',  label: 'Pending' },
+  { value: 'all', label: 'All' },
+  { value: 'online', label: 'Online' },
+  { value: 'degraded', label: 'Degraded' },
+  { value: 'offline', label: 'Offline' },
+  { value: 'pending', label: 'Pending' },
 ];
 
-function StatusPill({ status }) {
-  const color = status === 'online'
-    ? 'text-status-online border-status-online/40 bg-status-online/10'
-    : status === 'degraded'
-      ? 'text-yellow-400 border-yellow-600/40 bg-yellow-700/10'
-      : status === 'offline'
-        ? 'text-status-offline border-status-offline/40 bg-status-offline/10'
-        : 'text-osint-muted border-osint-border/40 bg-osint-border/10';
-  return (
-    <span className={`inline-block px-1.5 py-0.5 rounded text-[9px] border font-mono uppercase ${color}`}>
-      {status}
-    </span>
-  );
-}
+/* /api/db/scheduler sends every source's row at once, so the table sorts in
+ * the browser over the whole list. */
+const COLUMNS = [
+  { key: 'id', header: 'Source', sortable: true,
+    render: (s) => <><div className="font-mono text-osint-text">{s.id}</div><div className="text-osint-muted truncate max-w-[220px]">{s.name}</div></> },
+  { key: 'category', header: 'Category', sortable: true, className: 'font-mono text-osint-muted', render: (s) => s.category || '—' },
+  { key: 'status', header: 'Status', sortable: true, render: (s) => <Pill tone={statusTone(s.status)}>{s.status}</Pill> },
+  { key: 'last_check', header: 'Last check', sortable: true, defaultDir: 'desc', nowrap: true, className: 'font-mono', render: (s) => <span title={fmtAbs(s.last_check)}>{relativeTime(s.last_check)}</span> },
+  { key: 'last_success', header: 'Last success', sortable: true, defaultDir: 'desc', nowrap: true, className: 'font-mono', render: (s) => <span title={fmtAbs(s.last_success)}>{relativeTime(s.last_success)}</span> },
+  { key: 'records_count', header: 'Records', align: 'right', sortable: true, className: 'font-mono', render: (s) => (s.records_count != null ? s.records_count.toLocaleString() : '—') },
+  { key: 'response_time_ms', header: 'Response ms', align: 'right', sortable: true, className: 'font-mono', render: (s) => (s.response_time_ms != null ? s.response_time_ms : '—') },
+];
 
 export default function DatabaseSchedulerTab() {
   const [state, setState] = useState(null);
@@ -34,8 +33,6 @@ export default function DatabaseSchedulerTab() {
   const [error, setError] = useState(null);
   const [filter, setFilter] = useState('all');
   const [q, setQ] = useState('');
-  const [sortBy, setSortBy] = useState('last_check');
-  const [sortDir, setSortDir] = useState('DESC');
 
   useEffect(() => {
     let alive = true;   // `loading` starts true: this runs once, on mount
@@ -59,152 +56,53 @@ export default function DatabaseSchedulerTab() {
         (s.category || '').toLowerCase().includes(qq),
       );
     }
-    rows = [...rows].sort((a, b) => {
-      const av = a[sortBy];
-      const bv = b[sortBy];
-      if (av == null && bv == null) return 0;
-      if (av == null) return 1;
-      if (bv == null) return -1;
-      const cmp = av < bv ? -1 : av > bv ? 1 : 0;
-      return sortDir === 'DESC' ? -cmp : cmp;
-    });
     return rows;
-  }, [state, filter, q, sortBy, sortDir]);
-
-  const toggleSort = (col) => {
-    if (sortBy === col) setSortDir(sortDir === 'DESC' ? 'ASC' : 'DESC');
-    else { setSortBy(col); setSortDir('DESC'); }
-  };
+  }, [state, filter, q]);
 
   return (
     <div className="flex flex-col h-full overflow-hidden">
       {/* Jobs */}
-      <div className="p-3 border-b border-osint-border/50">
-        <div className="text-[9px] uppercase tracking-wider text-osint-muted mb-2">
-          Scheduled jobs
-        </div>
-        {loading && !state && (
-          <div className="text-[10px] text-osint-muted">Loading…</div>
-        )}
+      <section className="p-3 border-b border-osint-border space-y-2 flex-shrink-0 max-h-[40%] overflow-y-auto" aria-label="Scheduled jobs">
+        <SectionLabel>Scheduled jobs</SectionLabel>
+        {loading && !state && <LoadingState label="Loading the scheduler…" className="py-2" />}
         {!loading && error && (
-          <div className="text-[10px] text-status-offline">
-            Could not load the scheduler ({error}). Nothing below was obtained.
-          </div>
+          <ErrorNotice error={error} title="Could not load the scheduler">Nothing below was obtained.</ErrorNotice>
         )}
-        {state && (
+        {state && (state.jobs || []).length === 0 && <EmptyState className="py-3" title="The scheduler reported no jobs." />}
+        {state && (state.jobs || []).length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
             {(state.jobs || []).map((j) => (
-              <div
-                key={j.id}
-                className="rounded border border-osint-border/40 bg-osint-bg/40 p-2"
-              >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-mono text-[11px] text-neon-cyan">{j.id}</span>
-                  <code className="text-[9px] text-osint-muted">{j.cron}</code>
+              <div key={j.id} className="rounded-control border border-osint-border bg-osint-bg p-2 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs text-osint-text truncate">{j.id}</span>
+                  <code className="text-caption text-osint-muted">{j.cron}</code>
                 </div>
-                <div className="text-[9.5px] text-osint-muted leading-snug mb-1.5">
-                  {j.description}
-                </div>
-                <div className="text-[10px] font-mono space-y-0.5">
-                  <div>
-                    <span className="text-osint-muted">Last:</span>{' '}
-                    <span className="text-osint-text">{relativeTime(j.last_run)}</span>
-                    <span className="text-osint-muted"> · {fmtAbs(j.last_run)}</span>
-                  </div>
-                  <div>
-                    <span className="text-osint-muted">Next:</span>{' '}
-                    <span className="text-osint-text">{relativeTime(j.next_run)}</span>
-                    <span className="text-osint-muted"> · {fmtAbs(j.next_run)}</span>
-                  </div>
+                <div className="text-caption text-osint-muted">{j.description}</div>
+                <div className="text-caption font-mono space-y-0.5">
+                  <div><span className="text-osint-muted">Last:</span> <span className="text-osint-text">{relativeTime(j.last_run)}</span><span className="text-osint-muted"> · {fmtAbs(j.last_run)}</span></div>
+                  <div><span className="text-osint-muted">Next:</span> <span className="text-osint-text">{relativeTime(j.next_run)}</span><span className="text-osint-muted"> · {fmtAbs(j.next_run)}</span></div>
                 </div>
               </div>
             ))}
           </div>
         )}
-      </div>
+      </section>
 
       {/* Source grid */}
-      <div className="flex items-center gap-2 px-3 py-2 border-b border-osint-border/50">
-        <div className="flex items-center gap-1">
-          {STATUS_FILTERS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => setFilter(f.id)}
-              className={`px-2 py-0.5 rounded text-[10px] border transition-colors ${
-                filter === f.id
-                  ? 'bg-accent/15 text-accent border-accent/40'
-                  : 'bg-transparent text-osint-muted border-osint-border hover:text-accent'
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-        <input
-          type="text"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Filter by id, name, category..."
-          className="flex-1 px-2 py-1 bg-osint-bg/60 border border-osint-border rounded text-[11px] text-osint-text placeholder:text-osint-muted/70 focus:outline-none focus:border-accent/60 font-mono"
-        />
-        <span className="text-[10px] text-osint-muted">
+      <Toolbar className="px-3 py-2 border-b border-osint-border flex-shrink-0">
+        <Segmented size="sm" label="Filter by status" value={filter} onChange={setFilter} options={STATUS_FILTERS} />
+        <SearchInput size="sm" mono aria-label="Filter sources" placeholder="Filter by id, name, category" value={q} onChange={(e) => setQ(e.target.value)} />
+        <span className="text-xs font-mono text-osint-muted">
           {state ? `${filteredSources.length}/${state.sources?.length ?? 0}` : '—'}
         </span>
-      </div>
+      </Toolbar>
 
-      <div className="flex-1 overflow-auto">
-        <table className="w-full text-[10px] font-mono border-collapse">
-          <thead className="sticky top-0 bg-osint-surface z-10">
-            <tr>
-              {[
-                ['id', 'Source'],
-                ['category', 'Category'],
-                ['status', 'Status'],
-                ['last_check', 'Last check'],
-                ['last_success', 'Last success'],
-                ['records_count', 'Records'],
-                ['response_time_ms', 'Resp ms'],
-              ].map(([key, label]) => (
-                <th
-                  key={key}
-                  onClick={() => toggleSort(key)}
-                  className="text-left px-2 py-1 border-b border-osint-border/50 text-osint-muted uppercase tracking-wider font-normal cursor-pointer hover:text-accent"
-                >
-                  {label}
-                  {sortBy === key && (
-                    <span className="ml-1 text-accent">
-                      {sortDir === 'DESC' ? '▾' : '▴'}
-                    </span>
-                  )}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {filteredSources.map((s) => (
-              <tr
-                key={s.id}
-                className="border-b border-osint-border/20 hover:bg-osint-panel"
-              >
-                <td className="px-2 py-1 text-osint-text">
-                  <div className="text-osint-text">{s.id}</div>
-                  <div className="text-[9px] text-osint-muted truncate max-w-[180px]">{s.name}</div>
-                </td>
-                <td className="px-2 py-1 text-osint-muted">{s.category || '—'}</td>
-                <td className="px-2 py-1"><StatusPill status={s.status} /></td>
-                <td className="px-2 py-1 text-osint-text">{relativeTime(s.last_check)}</td>
-                <td className="px-2 py-1 text-osint-text">{relativeTime(s.last_success)}</td>
-                <td className="px-2 py-1 text-right text-osint-text">
-                  {s.records_count != null ? s.records_count.toLocaleString() : '—'}
-                </td>
-                <td className="px-2 py-1 text-right text-osint-text">
-                  {s.response_time_ms != null ? s.response_time_ms : '—'}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="flex-1 min-h-0">
+        {state && (
+          <Table dense framed={false} scroll="fill" className="h-full" caption="Scheduled sources"
+            columns={COLUMNS} rows={filteredSources} defaultSort={{ key: 'last_check', dir: 'desc' }}
+            empty={(state.sources || []).length ? 'No source matches this filter.' : 'The scheduler reported no sources.'} />
+        )}
       </div>
     </div>
   );

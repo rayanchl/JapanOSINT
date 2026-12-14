@@ -165,13 +165,77 @@ value that was never stored): `image_url`, `snapshot_url`, `still_url`, `stream_
 carries one, the stored one otherwise (test_camera_store). In the fusion view, the moving rule's
 freshest-fix choice covers the top level; static entities keep every member's value in `members`.
 
+## Follow-ups, 2026-12-11
+
+### The other bridged 511 / map-icon deployments, verified live
+
+`cam-world-ibi511` and every bridged `*_MAPICONS` row were run (`--run`) into one scratch DB under
+WSL on 2026-12-11 (deleted afterwards), and each map-icon row's `endpoint` host + `itemId` was looked
+up among the ibi511 cameras' `platform_host` + `upstream_id`, with the distance between the points:
+
+| Map-icon source | Rows | host+id = an ibi511 camera | of those within 30 m |
+|---|---:|---:|---:|
+| JO29A_CAM_511AB_MAPICONS | 352 | 352 | 352 |
+| JO29A_CAM_511ALASKA_MAPICONS | 169 | 169 | 169 |
+| JO29A_CAM_511GA_MAPICONS | 4,331 | 4,331 | 4,331 |
+| JO29A_CAM_511IDAHO_MAPICONS | 457 | 457 | 457 |
+| JO29A_CAM_511LA_MAPICONS | 336 | 336 | 336 |
+| JO29A_CAM_511ON_MAPICONS | 977 | 977 | 977 |
+| JO29A_CAM_511PA_MAPICONS | 1,591 | 1,591 | 1,591 |
+| JO29A_CAM_CTROADS_MAPICONS | 347 | 347 | 347 |
+| JO29A_CAM_FL511_MAPICONS | 5,047 | 5,047 | 5,047 |
+| JO29A_CAM_NEWENGLAND511_MAPICONS | 365 | 365 | 365 |
+| JO73_CAM_US_NC_DRIVENC_MAPICONS | 1,032 | 1,032 | 1,032 |
+| JO29A_CAM_AZ511_MAPICONS | 644 | 0 as stored (icons on `az511.com`, list on `az511.gov`); 644 on the same id under `az511.gov` | 644 |
+| JO29A_CAM_NVROADS_MAPICONS | 643 | 0 as stored (`nvroads.com` vs `www.nvroads.com`); 643 under `www.nvroads.com` | 643 |
+| JO68_CAM_US_UT_UDOT_MAPICONS | 0 | upstream answered 403 to this client (`collector-fetch-failure`) | not verified |
+| JO68_CAM_US_WI_511_MAPICONS | 0 | 403; the ibi511 Wisconsin tenant also failed this run | not verified |
+
+So the existing `ibi511` composite key already covers eleven deployments, measured. For AZ and NV
+the same deployment answers under two host names; `fusion_keys.def` now declares
+`FUSE_HOST_ALIAS("az511.com", "az511.gov", …)` and `FUSE_HOST_ALIAS("nvroads.com", "www.nvroads.com", …)`,
+each with its measurement, and `entity_fusion.c` reads an `@host:` value through that table
+(`test_entity_fusion`: an aliased AZ camera merges; NVRoads camera 501 stays apart from AZ 501).
+The 511 NB/NS/YT/NL `_LIST` rows have no counterpart in any other registered source (grep of every
+collector for their hosts), so there is nothing for them to fuse with. `511-alberta-cameras` and
+`511-ontario-cameras` need `ALBERTA_511_API_KEY` / `ONTARIO_511_API_KEY` and stored only their
+`needs_credential` notice: not verified.
+
+### ibi511 WSDOT-agency cameras vs `cam-world-wsdot`: no shared key
+
+The run above held two ibi511 Idaho-tenant cameras with `agency: WSDOT`: "I-90 Liberty Lake, WA"
+(ibi id 388, upstream `sourceId` "249.C1") and "US-12 Alpowa Summit, WA" (351, "215.C1").
+`cam-world-wsdot` (1,710 cameras, same day) has "US 12 at MP 413.3: Alpowa Summit" 14 m from the
+second (WSDOT `CameraID` 1135, still `images.wsdot.wa.gov/rweather/alpowa_medium.jpg`); the
+nearest to Liberty Lake is 645 m away (9232, Idaho Rd). Checked for a real shared key:
+- the ibi511 still is `511.idaho.gov/map/Cctv/<image id>` (459, 538): no WSDOT id or path in it,
+  and fetching it answers 200 `image/jpeg` itself, no redirect to the WSDOT URL (20,955 bytes vs
+  23,994 for the WSDOT still);
+- ibi511's `sourceId` ("215.C1") is not WSDOT's `CameraID` (1135) and appears nowhere in the WSDOT
+  record; the names differ.
+No key is declared; the two stay two features. Proximity alone is not an identity here (one camera
+is 14 m from its WSDOT twin, the other has none within 600 m), and names do not match.
+
+### `/api/layers` counts, fusion-aware
+
+Every layer now carries `fused` (bool). A fused layer adds `features` (entity count of the layer's
+cached grouping), `features_rows` (stored rows that grouping covered), `features_merged_groups`,
+`features_age_s` and `features_basis: "fusion-cache"` — read from the dataapi fusion cache
+(`dataapi_fusion_cached`), never built by `/api/layers`. A layer not served since start-up has
+`features: null`, `features_basis: "not_built"`. `records_geocoded` is unchanged.
+
+### Camera proxy and bridged rows
+
+`/api/data/cameras/proxy` served only `record_type` camera / camera-discovery rows, so a bridged
+hpengine camera on the `cameras` layer drew on the map and its proxy answered 404. It now also
+serves a row whose source the engine's own resolver places on the `cameras` layer
+(`layertab_layer_for_source`), taking the image `core/camera_feed.c` resolves from the upstream's
+key names. The SSRF path is unchanged (hostgate URL + camera checks, pinned protocols, per-hop
+address check); `test_cameraproxy` pins that a bridged loopback or metadata still is refused with
+the generic 502 and that a non-member row with the same properties stays 404.
+
 ## Left open
 
-- Composite keys for the other bridged list/map-icon rows (511 NB/NS/YT/NL lists, the other
-  `*_MAPICONS` deployments): Idaho was verified (457/457); the class covers any row with
-  `endpoint` + `itemId`, but the others were not run live here.
-- The ibi511 Idaho tenant's WSDOT cameras vs cam-world-wsdot: no shared key (different still host,
-  different names); not merged.
-- `/api/layers` record counts are per member source and do not include keyspace rows written by
-  non-member sources, nor fusion; the map's "N of M" is from the fused `records_available`.
+- Utah (udottraffic) and Wisconsin (511wi) map icons: 403 to this client on 2026-12-11; re-verify
+  from another vantage point before relying on their fusion.
 - Measuring the grouping build on the 232 GB database itself.

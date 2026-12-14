@@ -1421,7 +1421,7 @@ static const hp_source HP3B19_SIGINT[] = {
      * eight rows). Verified the same day: offsets 0,1 -> [1, 2] — two single-record
      * pages at offsets 0 and 1 answer different records, so the sort is
      * honoured and the pages are disjoint. */
-    .url = "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/Australian_Communication_and_Media_Authority_Data/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=2000&orderByFields=objectid%20ASC",
+    .url = "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/Australian_Communication_and_Media_Authority_Data/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=2000&orderByFields=objectid%20ASC&outSR=4326",
     .array_path = "features",
     .date_keys = "attributes.authorisation_date",
     .id_keys = "attributes.licence_no",

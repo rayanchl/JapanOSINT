@@ -40,6 +40,9 @@ struct SearchTab: View {
     /// True from the instant a query is submitted until the run is registered
     /// in `store.active` — see `auraIntensity`.
     @State private var launching = false
+    /// Opt-in: pause after each follow-up round to review the discovered
+    /// entities (core/progress.h). Off = the run is exactly what it was.
+    @State private var reviewRounds = false
     /// Cards keep their identity between Active and Completed, so the move
     /// animates as one card gliding (OSINTsaas LayoutGroup).
     @Namespace private var runSpace
@@ -55,6 +58,9 @@ struct SearchTab: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
+                    Toggle("Review entities between rounds", isOn: $reviewRounds)
+                        .font(.caption)
+                        .tint(theme.accent)
                     if !suggestions.isEmpty {
                         FlowChips(items: suggestions, marked: aiSuggestions) { s in Task { await run(s) } }
                             .transition(.opacity.combined(with: .offset(y: -10)))
@@ -278,6 +284,15 @@ struct SearchTab: View {
     }
 
     private func runLink(_ item: SearchStore.Run) -> some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            runNavLink(item)
+            if item.snapshot?.awaiting_user_action == true, let review = item.snapshot?.review {
+                EntityReviewSection(requestId: item.id, review: review, api: apiClient.api)
+            }
+        }
+    }
+
+    private func runNavLink(_ item: SearchStore.Run) -> some View {
         NavigationLink {
             SearchRunDetailView(id: item.id, store: store,
                                 onPivot: { q in Task { await run(q) } })
@@ -378,7 +393,7 @@ struct SearchTab: View {
         clearSuggestions()
         launching = true
         defer { launching = false }
-        await store.start(q, api: apiClient.api)
+        await store.start(q, api: apiClient.api, review: reviewRounds)
         query = ""
     }
 }
@@ -514,6 +529,7 @@ private struct SearchRunCard: View {
     /// unlike the old 6-case switch).
     private func stageLabel(_ s: SearchSnapshot?) -> String {
         if s?.phase == "error" { return "Error" }
+        if s?.phase == "cancelled" { return "Cancelled" }
         if let cur = pipelineStages(for: s).first(where: { $0.state == .current })?.stage {
             return cur.title
         }

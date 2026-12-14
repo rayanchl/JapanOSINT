@@ -194,4 +194,73 @@ int progress_brief_for(const char *request_id, const char *tenant_id,
                        char *phase, size_t phase_n, int *percent, int *done,
                        int *degraded);
 
+/* ── WHAT A SERVICE IS DOING, MEASURED (2026-12-11) ─────────────────────
+ *
+ * Every services[] row carries the engine's own clock readings for its latest
+ * dispatch — `started_at_ms` (wall, when it went "running"), `finished_at_ms`
+ * (when it left "running"; null while running) and `elapsed_ms` (monotonic:
+ * finished - started, or snapshot time - started while running; null before
+ * it ran) — plus `querying`: the sources it is asking at this instant, each
+ * with its own `started_at_ms` / `elapsed_ms`, and `sources_finished`. The
+ * snapshot's top level carries `snapshot_at_ms`, the wall time it was taken,
+ * so a client can tick the elapsed figures forward from the engine's reading
+ * instead of from its own clock. Nothing here is estimated: a row that never
+ * ran has nulls, and `querying` lists only sources between a begin and an end.
+ *
+ * WHO IS QUERYING. The dispatch thread binds itself to (run, service) with
+ * progress_scope_bind(); osint_dispatch's run of the resolved source and a
+ * platform family's member runs report progress_source_begin/_end. A family
+ * runs its members on threads of its own, so it carries the binding across
+ * with progress_scope_capture()/_adopt() (a heap copy, released by the
+ * capturer). With nothing bound, begin/end do nothing: a scheduled or direct
+ * run is not a search and has no row to report on. */
+void  progress_scope_bind(osint_request *r, const char *service);
+void *progress_scope_capture(void);            /* NULL when unbound          */
+void  progress_scope_adopt(const void *cap);   /* NULL unbinds this thread   */
+void  progress_scope_release(void *cap);
+void  progress_source_begin(const char *source_id);
+void  progress_source_end(const char *source_id);
+
+/* ── ENTITY REVIEW BETWEEN ROUNDS (2026-12-11; OSINTsaas EntityReviewPanel) ─
+ *
+ * Opt-in per search (`"review": true` on POST /api/search/analyze). When on,
+ * the pipeline stops after a follow-up round has proposed its entities and
+ * BEFORE it dispatches them: phase "awaiting_review", awaiting_user_action
+ * true, and the snapshot's `review` object lists the proposed entities (each
+ * with the services it would be dispatched to), the round, and the deadline.
+ * POST /api/search/:id/review answers with one of
+ *   continue  — dispatch the round; `entities` (keep only these) and/or
+ *               `skip` (drop these) narrow it to a subset of what was proposed;
+ *   finish    — dispatch nothing more and aggregate what was gathered;
+ *   cancel    — stop the run: no further dispatch and no synthesis call; the
+ *               run ends in phase "cancelled" with what it had gathered.
+ * Nothing can be ADDED at review: an entity has to come with a service, and
+ * only the round's own proposals have one. With no answer by the deadline
+ * (JO_SEARCH_REVIEW_TIMEOUT_SEC, default 900) the round runs as it would have
+ * without the opt-in, and a stage note says so.
+ *
+ * review off (the default) never reaches any of this: the run is exactly what
+ * it was before the feature existed. */
+enum {
+  PROGRESS_REVIEW_CONTINUE = 1,
+  PROGRESS_REVIEW_FINISH   = 2,
+  PROGRESS_REVIEW_CANCEL   = 3,
+  PROGRESS_REVIEW_TIMEOUT  = 4,
+};
+void progress_set_review(osint_request *r, int enabled);
+int  progress_review_enabled(osint_request *r);
+/* Blocks the calling (pipeline) thread until a decision or the timeout.
+ * `pending_json` is the array described above. Returns a PROGRESS_REVIEW_*;
+ * for CONTINUE *keep_json gets the kept entities' array (caller frees), for
+ * TIMEOUT it is NULL (= all). */
+int  progress_review_wait(osint_request *r, int round, const char *pending_json,
+                          int timeout_sec, char **keep_json);
+/* The HTTP side. `body` is the request's JSON object ({action, entities?,
+ * skip?}). Returns the HTTP status (200; 400 bad action/body; 404 unknown run
+ * or not the caller's workspace — same answer, so a refusal does not confirm
+ * a run exists; 409 the run is not waiting for a review) and, on 200, a JSON
+ * body in *out (caller frees). */
+int  progress_review_submit(const char *request_id, const char *tenant_id,
+                            const char *body, char **out);
+
 #endif

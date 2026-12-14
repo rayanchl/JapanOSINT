@@ -90,8 +90,8 @@ struct CameraPreviewThumb: View {
             }
             .frame(width: 112, height: 63)
             .background(theme.surface)
-            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous)
+            .clipShape(RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Radius.sm, style: .continuous)
                 .stroke(theme.accentAlt.opacity(0.9), lineWidth: 1))
             // Little stem pointing at the marker below.
             Rectangle()
@@ -203,7 +203,7 @@ struct CameraWallButton: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Space.xs) {
             if wall.contains(feature.id) {
                 Button(role: .destructive) { wall.remove(feature.id) } label: {
                     Label("Remove from camera wall", systemImage: "rectangle.grid.3x2")
@@ -240,7 +240,7 @@ struct CameraWallSheet: View {
         NavigationStack {
             ScrollView {
                 if wall.cameras.isEmpty {
-                    VStack(spacing: 8) {
+                    VStack(spacing: Space.sm) {
                         Image(systemName: "rectangle.grid.3x2")
                             .font(.largeTitle)
                             .foregroundStyle(theme.textMuted)
@@ -281,7 +281,7 @@ struct CameraWallSheet: View {
     }
 
     private func cell(_ cam: WallCamera) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Space.xs) {
             CameraFeedView(
                 directSnapshotURLString: cam.directSnapshotURL,
                 pageURLString: cam.pageURL,
@@ -293,7 +293,7 @@ struct CameraWallSheet: View {
                 style: .compact,
                 showsHeader: false
             )
-            HStack(spacing: 4) {
+            HStack(spacing: Space.xs) {
                 Text(cam.name)
                     .font(.caption)
                     .foregroundStyle(theme.text)
@@ -317,6 +317,6 @@ struct CameraWallSheet: View {
             }
         }
         .padding(6)
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
     }
 }

@@ -14,7 +14,7 @@ import SearchHistoryDropdown from './SearchHistoryDropdown.jsx';
 import WorkspaceRuns from './WorkspaceRuns.jsx';
 import { isJapanese } from './pipeline.js';
 import { RunLoader } from '../ui/LiveStatus.jsx';
-import { Page, Button, Input, Pill, SectionLabel, ErrorNotice, cx } from '../ui/kit.jsx';
+import { Page, Button, Input, Pill, SectionLabel, ErrorNotice, Toggle, cx } from '../ui/kit.jsx';
 import {
   searchBarIn, templatesIn, dropdown, rowIn, cardIn, layoutGlide, heroIn,
 } from './motionPresets.js';
@@ -68,6 +68,9 @@ export default function SearchPage() {
   const [err, setErr] = useState(null);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [linkNotice, setLinkNotice] = useState(null);
+  // Opt-in: pause between rounds to review the discovered entities
+  // (core/progress.h). Off = the run is exactly what it always was.
+  const [review, setReview] = useState(false);
   // Keyboard selection in the suggestion list (OSINTsaas ↑↓ / Enter). Tied to
   // the list it was made on, so a new answer starts unselected.
   const itemsKey = items.map((s) => s.text).join('\u0001');
@@ -84,10 +87,10 @@ export default function SearchPage() {
     const qq = (q ?? query).trim();
     if (!qq || busy) return;
     setBusy(true); setErr(null); clearSuggestions(); setHistoryOpen(false);
-    try { await startSearch(qq); setQuery(''); }
+    try { await startSearch(qq, { review }); setQuery(''); }
     catch (e) { setErr(e); }
     finally { setBusy(false); }
-  }, [query, busy, startSearch, clearSuggestions]);
+  }, [query, busy, startSearch, clearSuggestions, review]);
 
   // Tab in the box asks for more ideas while suggestions are on show for this
   // query; otherwise it moves focus as usual. ↑/↓ walk the suggestions,
@@ -213,6 +216,9 @@ export default function SearchPage() {
             >
               <LuHistory size={15} />
             </Button>
+            <span title="Pause after each follow-up round so you can choose which discovered entities are queried next">
+              <Toggle on={review} onChange={setReview} label="Review rounds" />
+            </span>
             {canAlert && (
               <Button size="lg" disabled={!query.trim()} onClick={() => navigate(saveAsAlertPath({ mode: 'llm', nl_query: query }))}
                 className="border-transparent"
