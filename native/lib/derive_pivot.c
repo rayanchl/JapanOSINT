@@ -232,6 +232,8 @@ size_t derive_pivot_url(const char *url, int is_post, char *out, size_t cap,
     di->array_path = "result.results";
     di->id_keys = "id";
     di->title_keys = "title";
+    di->page_param = "start";           /* package_search: start=offset */
+    di->page_size = 100;
   } else if (has(url, "/api/explore/v2") && (has(url, "/records") || has(url, "/exports/"))) {
     FAM("ods-records", 1);              /* 8 honoured */
     static const char *const d[] = { "offset", NULL };
@@ -297,6 +299,8 @@ size_t derive_pivot_url(const char *url, int is_post, char *out, size_t cap,
     di->array_path = "query.search";
     di->id_keys = "pageid";
     di->title_keys = "title";
+    di->page_param = "sroffset";        /* list=search: sroffset=offset */
+    di->page_size = 500;
   } else if (arcgis_query(url)) {
     FAM("arcgis-query", 0);             /* needs the layer's displayField */
   } else if (ihas(url, "service=wfs") || ihas_word(url, "/wfs") || ihas_word(url, "/ows")) {

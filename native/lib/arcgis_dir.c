@@ -11,6 +11,15 @@
 #include <stdio.h>
 #include <string.h>
 
+/* A 200 whose root is ArcGIS's error envelope: {"error":{...}} with no
+ * services or folders beside it. */
+static int dir_is_error(const cJSON *doc) {
+  const cJSON *e = cJSON_GetObjectItemCaseSensitive(doc, "error");
+  return cJSON_IsObject(e) &&
+         !cJSON_GetObjectItemCaseSensitive(doc, "services") &&
+         !cJSON_GetObjectItemCaseSensitive(doc, "folders");
+}
+
 static int dir_emit(intel_sink *s, const char *source_id, const char *base,
                     cJSON *doc, const char *record_type, const char *lang,
                     const char *tags_json) {
@@ -46,6 +55,14 @@ int arcgis_dir_walk(const source_ctx *c, intel_sink *s, const char *source_id,
   snprintf(url, sizeof url, "%s?f=json", base);
   cJSON *root = feed_get_json(c->http, url, 25000);
   if (!root) { fprintf(stderr, "[%s] fetch failed\n", source_id); return -1; }
+  /* ArcGIS refuses at HTTP 200 with {"error":{"code":…,"message":…}} (token
+   * required, folder gone, over quota). That read as a directory with no
+   * services and no folders: rc 0, nothing stored, a refusal looking empty. */
+  if (dir_is_error(root)) {
+    fprintf(stderr, "[%s] the directory answered an ArcGIS error document\n", source_id);
+    cJSON_Delete(root);
+    return -1;
+  }
   int n = dir_emit(s, source_id, base, root, record_type, lang, tags_json);
   int folders = 0, failed = 0;
   cJSON *list = cJSON_GetObjectItemCaseSensitive(root, "folders");
@@ -55,9 +72,11 @@ int arcgis_dir_walk(const source_ctx *c, intel_sink *s, const char *source_id,
     folders++;
     snprintf(url, sizeof url, "%s/%s?f=json", base, f->valuestring);
     cJSON *sub = feed_get_json(c->http, url, 25000);
-    if (!sub) {
+    if (!sub || dir_is_error(sub)) {
       failed++;
-      fprintf(stderr, "[%s] folder listing failed: %s\n", source_id, url);
+      fprintf(stderr, "[%s] folder listing failed%s: %.*s%s\n", source_id,
+              sub ? " (ArcGIS error document)" : "", HP_LOGURL(url));
+      cJSON_Delete(sub);
       continue;
     }
     n += dir_emit(s, source_id, base, sub, record_type, lang, tags_json);
