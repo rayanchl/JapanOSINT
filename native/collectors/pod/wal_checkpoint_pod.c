@@ -55,6 +55,16 @@
  * Never PRAGMA busy_timeout / sqlite3_busy_timeout here: they replace the
  * gate-aware handler and read 0 under it.
  *
+ * THE LIMITS HAVE MOVED SINCE (checked 2026-12-14 against core/db.c). The
+ * default busy limit is now JO_DB_BUSY_MS (20 s; the scheduler workers set
+ * JO_SCHED_DB_BUSY_MS, 120 s), not the 5 s the paragraphs above and the
+ * constants below were sized against; the attempt lengths here are still far
+ * under it. And db.c now runs a WAL GUARD thread (db_wal_guard_once, past
+ * JO_DB_WAL_TRUNCATE_MB, default 1 GB) that truncates on its own connection
+ * and interrupts read-only statements older than JO_DB_READER_MAX_SEC. This
+ * pod is the scheduled pass under that threshold; the guard is the backstop
+ * above it.
+ *
  * `_maint`: emits no intel_items, so it is exempt from records_drop. */
 #include <stdio.h>
 #include <sys/stat.h>
@@ -81,7 +91,8 @@
  * that was in flight when it took the writer lock, and on a 117 GB database
  * an ordinary per-run read takes longer than a second. So past WAL_LOUD_MB
  * each attempt may hold the lock for WAL_TRUNC_WAIT_LOUD_MS — still under the
- * 5 s every other connection will wait, which is the bound that matters. */
+ * busy limit every other connection will wait (5 s when this was written,
+ * JO_DB_BUSY_MS = 20 s now), which is the bound that matters. */
 #define WAL_TRUNC_WAIT_LOUD_MS 4000
 #define WAL_TRUNC_GAP_MS  500   /* writers queued behind an attempt run here */
 #define WAL_LOUD_MB 1024LL   /* a WAL past this after a failed checkpoint is an incident */

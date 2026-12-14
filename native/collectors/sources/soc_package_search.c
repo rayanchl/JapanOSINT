@@ -96,7 +96,7 @@ static int run_maven(const source_ctx *ctx, intel_sink *sink) {
   if (!doc) doc = feed_get_json_h(ctx->http, mirror, SOC_UA, 20000);
   if (!doc) {
     fprintf(stderr, "[MAVEN_CENTRAL_SEARCH] no response for %s\n", q);
-    return 0;
+    return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */
   }
   const cJSON *resp = cJSON_GetObjectItem(doc, "response");
   const cJSON *docs = cJSON_IsObject(resp) ? cJSON_GetObjectItem(resp, "docs") : NULL;
@@ -172,7 +172,7 @@ static int run_nuget(const source_ctx *ctx, intel_sink *sink) {
            "https://azuresearch-usnc.nuget.org/query?q=%s&take=20", enc);
   free(enc);
   cJSON *doc = feed_get_json_h(ctx->http, url, SOC_UA, 20000);
-  if (!doc) { fprintf(stderr, "[NUGET_PACKAGE_SEARCH] no response for %s\n", q); return 0; }
+  if (!doc) { fprintf(stderr, "[NUGET_PACKAGE_SEARCH] no response for %s\n", q); return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */ }
   const cJSON *arr = cJSON_GetObjectItem(doc, "data");
   const cJSON *hits = cJSON_GetObjectItem(doc, "totalHits");
   int n = 0;
@@ -383,7 +383,7 @@ static int run_aur(const source_ctx *ctx, intel_sink *sink) {
   snprintf(url, sizeof url, "https://aur.archlinux.org/rpc/v5/search/%s", enc);
   free(enc);
   cJSON *doc = feed_get_json_h(ctx->http, url, SOC_UA, 20000);
-  if (!doc) { fprintf(stderr, "[AUR_PACKAGE_SEARCH] no response for %s\n", q); return 0; }
+  if (!doc) { fprintf(stderr, "[AUR_PACKAGE_SEARCH] no response for %s\n", q); return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */ }
   const cJSON *res = cJSON_GetObjectItem(doc, "results");
   const cJSON *cnt = cJSON_GetObjectItem(doc, "resultcount");
   int n = 0;
@@ -561,7 +561,7 @@ static int run_npm_downloads(const source_ctx *ctx, intel_sink *sink) {
            "https://api.npmjs.org/downloads/point/last-week/%s", enc);
   free(enc);
   cJSON *doc = feed_get_json_h(ctx->http, url, SOC_UA, 20000);
-  if (!doc) { fprintf(stderr, "[NPM_DOWNLOADS] no data for %s\n", q); return 0; }
+  if (!doc) { fprintf(stderr, "[NPM_DOWNLOADS] no data for %s\n", q); return (feed_last_json_status() == 404 || feed_status_declared_empty(feed_last_json_status())) ? 0 : -1;  /* 404 = not found; else a failure */ }
   if (jo_sv(doc, "error")) {          /* "package not found" → clean empty */
     fprintf(stderr, "[NPM_DOWNLOADS] %s: %s\n", q, jo_sv(doc, "error"));
     cJSON_Delete(doc); return 0;

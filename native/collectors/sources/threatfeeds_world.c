@@ -199,11 +199,11 @@ static int tf_malwarebazaar(const source_ctx *ctx, intel_sink *sink,
   if (rc != 0 || hr.status != 200 || !hr.body) {
     fprintf(stderr, "[MALWAREBAZAAR] http status=%ld\n", hr.status);
     http_response_free(&hr);
-    return 0;
+    return -1;                       /* refused: not "no samples" */
   }
   cJSON *root = cJSON_Parse(hr.body);
   http_response_free(&hr);
-  if (!root) { fprintf(stderr, "[MALWAREBAZAAR] parse fail\n"); return 0; }
+  if (!root) { fprintf(stderr, "[MALWAREBAZAAR] parse fail\n"); return -1; }
   cJSON *arr = cJSON_GetObjectItem(root, "data");
   int emitted = 0;
   if (cJSON_IsArray(arr)) {
@@ -420,8 +420,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     int max = q ? 100 : 200;
 
     if (r->mode == M_MALWAREBAZAAR) {
-      tf_malwarebazaar(ctx, sink, q, max);
-      return 0;
+      /* its gate (jo_needs_credential) and its refusals reach the caller */
+      return tf_malwarebazaar(ctx, sink, q, max) < 0 ? -1 : 0;
     }
 
     const char *hdrs[] = {

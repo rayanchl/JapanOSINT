@@ -17,6 +17,7 @@
 #include "lib/zipread.h"
 #include "lib/geojson.h"
 #include "_timefmt.inc"
+#include "_partial_failure.inc"   /* a slice not obtained is said, not skipped */
 #include "third_party/cJSON.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -127,10 +128,10 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   http_response ir = {0};
   if (http_request(ctx->http, "GET", BUCKET "/lastupdate.txt", NULL, NULL, 0,
                    20000, 1, &ir) != 0 || ir.status != 200 || !ir.body) {
+    /* No index, no slice to read: a failed fetch, never "no events". */
+    fprintf(stderr, "[gdelt-events] lastupdate.txt http status=%ld\n", ir.status);
     http_response_free(&ir);
-    cJSON *e = cJSON_CreateArray();
-    int z = geojson_emit_features(sink, "gdelt-events", e);
-    cJSON_Delete(e); return z >= 0 ? 0 : -1;
+    return -1;
   }
   char latest[512] = {0};
   char *lsave = NULL;             /* strtok_r: concurrent workers, see jsonlist.c */
@@ -150,13 +151,14 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   http_response_free(&ir);
   size_t L = strlen(latest);
   if (L < 15 || strcmp(latest + L - 15, ".export.CSV.zip") != 0) {
-    cJSON *e = cJSON_CreateArray();
-    int z = geojson_emit_features(sink, "gdelt-events", e);
-    cJSON_Delete(e); return z >= 0 ? 0 : -1;
+    fprintf(stderr, "[gdelt-events] lastupdate.txt names no export slice\n");
+    return -1;                       /* an index we cannot read is no answer */
   }
 
   /* priorSliceUrls: latest + walk back i*15min on the 14-digit stamp. */
   cJSON *features = cJSON_CreateArray();
+  jo_failset fs;
+  jo_failset_init(&fs);
   char *stamp = latest + L - 15 - 14;          /* 14 digits before .export */
   struct tm tm0; memset(&tm0, 0, sizeof tm0);
   int have_t0 = (strptime(stamp, "%Y%m%d%H%M%S", &tm0) != NULL);
@@ -175,11 +177,12 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     } else break;
     size_t zl = 0;
     char *zip = http_bytes(ctx->http, url, &zl);
-    if (!zip) continue;
+    if (!zip) { jo_failset_note(&fs, url, 0, -1, "the slice was not fetched"); continue; }
     size_t cl = 0;
     char *csv = zip_first_entry(zip, zl, &cl);
     free(zip);
-    if (!csv) continue;
+    if (!csv) { jo_failset_note(&fs, url, 0, 200, "the slice is not a readable ZIP"); continue; }
+    jo_failset_note(&fs, url, 1, 200, NULL);
     rows_to_features(csv, features);
     free(csv);
   }
@@ -187,7 +190,11 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   int n = geojson_emit_features(sink, "gdelt-events", features);
   cJSON_Delete(features);
   fprintf(stderr, "[gdelt-events] emitted %d\n", n);
-  return n >= 0 ? 0 : -1;
+  if (n < 0) { jo_failset_flush(&fs, NULL, NULL, NULL, 0); return -1; }
+  /* every slice failed and nothing came: -1; some failed: named in-band */
+  int rc = jo_failset_rc(&fs, n);
+  jo_failset_flush(&fs, sink, "gdelt-events", "slices", n);
+  return rc;
 }
 
 static const source_def gdelt_events_def = {

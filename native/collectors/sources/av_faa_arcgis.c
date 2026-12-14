@@ -83,12 +83,6 @@ static const char *arc_s(const cJSON *p, const char *k, char *buf, size_t n) {
   return av_trim(v->valuestring, buf, n);
 }
 
-/* Numeric attribute → double; 0 when absent. */
-static double arc_n(const cJSON *p, const char *k) {
-  double d = 0;
-  return av_dbl(p, k, &d) ? d : 0;
-}
-
 /* Epoch MILLISECONDS attribute → an extra ISO property. Several FAA layers use
  * ms (FRIA startDate/endDate, ADHP LASTMOD_DATE, RunwayLine EFFECTIVE_DATE). */
 static void arc_ms_iso(cJSON *p, const char *k, const char *outk) {
@@ -131,8 +125,10 @@ static void arc_limits(char *out, size_t n, const cJSON *p) {
   const char *uU = arc_s(p, "UPPER_UOM", uu, sizeof uu);
   const char *uC = arc_s(p, "UPPER_CODE", uc, sizeof uc);
   char lnum[32] = {0}, unum[32] = {0};
-  if (!lv) { double d = arc_n(p, "LOWER_VAL"); if (d) { snprintf(lnum, sizeof lnum, "%.0f", d); lv = lnum; } }
-  if (!uv) { double d = arc_n(p, "UPPER_VAL"); if (d) { snprintf(unum, sizeof unum, "%.0f", d); uv = unum; } }
+  /* A numeric 0 is a real limit (the surface), not an absent one. */
+  double d;
+  if (!lv && av_dbl(p, "LOWER_VAL", &d)) { snprintf(lnum, sizeof lnum, "%.0f", d); lv = lnum; }
+  if (!uv && av_dbl(p, "UPPER_VAL", &d)) { snprintf(unum, sizeof unum, "%.0f", d); uv = unum; }
   if (!lv && !uv) { out[0] = 0; return; }
   snprintf(out, n, "%s%s%s%s%s%s%s%s%s%s",
            lv ? lv : "", (lv && lU) ? " " : "", lU ? lU : "",
@@ -149,10 +145,18 @@ static void dec_uasfm(cJSON *p) {
   const char *name = arc_s(p, "APT1_NAME", an, sizeof an);
   const char *icao = arc_s(p, "APT1_ICAO", ai, sizeof ai);
   const char *unit = arc_s(p, "UNIT", un, sizeof un);
-  double ceil_ft = arc_n(p, "CEILING");
+  /* A missing CEILING is not a ceiling of 0 (which reads as "no flight
+   * permitted"), and a missing UNIT is not "ft": the title states only what
+   * the cell carries. */
+  double ceil_v = 0;
+  int have_ceil = av_dbl(p, "CEILING", &ceil_v);
+  char cv[48] = "";
+  if (have_ceil)
+    snprintf(cv, sizeof cv, "%.0f%s%s", ceil_v, unit ? " " : "", unit ? unit : "");
   char t[256];
-  snprintf(t, sizeof t, "UAS ceiling %.0f %s%s%s%s%s", ceil_ft,
-           unit ? unit : "ft", (icao || name) ? " — " : "",
+  snprintf(t, sizeof t, "UAS %s%s%s%s%s%s",
+           have_ceil ? "ceiling " : "facility map cell (ceiling not stated)",
+           cv, (icao || name) ? " — " : "",
            icao ? icao : "", (icao && name) ? " " : "", name ? name : "");
   arc_set(p, "title", t);
   arc_common(p, "GLOBALID", "uas-facility-map-cell", "drone");
@@ -228,10 +232,13 @@ static void dec_dof(cJSON *p) {
   const char *city = arc_s(p, "City", cb, sizeof cb);
   const char *st   = arc_s(p, "State", sb, sizeof sb);
   const char *ver  = arc_s(p, "Verified", vb, sizeof vb);
-  double agl = arc_n(p, "AGL");
+  /* A missing AGL is not 0 ft: the title omits the height then. */
+  double agl = 0;
+  char hb[48] = "";
+  if (av_dbl(p, "AGL", &agl)) snprintf(hb, sizeof hb, " · %.0f ft AGL", agl);
   char t[288];
-  snprintf(t, sizeof t, "%s%s%.0f ft AGL%s%s%s%s", type ? type : "Obstruction",
-           " · ", agl, city ? " · " : "", city ? city : "",
+  snprintf(t, sizeof t, "%s%s%s%s%s%s", type ? type : "Obstruction",
+           hb, city ? " · " : "", city ? city : "",
            st ? ", " : "", st ? st : "");
   arc_set(p, "title", t);
   /* `Verified` O/U is the survey-confidence flag — kept, not interpreted. */
@@ -248,12 +255,17 @@ static void dec_recsite(cJSON *p) {
   const char *city = arc_s(p, "CITY", cb, sizeof cb);
   const char *st   = arc_s(p, "STATE", sb, sizeof sb);
   const char *unit = arc_s(p, "UNIT", ub, sizeof ub);
-  double ceil_ft = arc_n(p, "CEILING");
+  /* A missing CEILING is not 0, and a missing UNIT is not "ft". */
+  double ceil_v = 0;
+  char cv[64] = "";
+  if (av_dbl(p, "CEILING", &ceil_v))
+    snprintf(cv, sizeof cv, " · ceiling %.0f%s%s", ceil_v, unit ? " " : "",
+             unit ? unit : "");
   char t[288];
-  snprintf(t, sizeof t, "%s%s%s%s%s · ceiling %.0f %s",
+  snprintf(t, sizeof t, "%s%s%s%s%s%s",
            name ? name : "Recreational flyer fixed site",
            city ? " — " : "", city ? city : "", st ? ", " : "", st ? st : "",
-           ceil_ft, unit ? unit : "ft");
+           cv);
   arc_set(p, "title", t);
   /* The published site EXTENT is the geometry, not a point. */
   arc_set(p, "geo_precision", "site-boundary");

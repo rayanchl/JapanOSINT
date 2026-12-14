@@ -42,6 +42,7 @@
 #include "core/db.h"
 #include "core/evidence.h"
 #include "core/content_change.h"
+#include "core/scheduler.h"
 #include "lib/hpengine.h"
 #include "lib/jocore.h"
 #include "third_party/cJSON.h"
@@ -56,6 +57,19 @@
 #define CINII_TIMEOUT_MS    30000
 
 /* ── the national index ─────────────────────────────────────────────────── */
+
+/* opensearch:totalResults as a count, or -1 when it is absent or not a whole
+ * non-negative number. atol() read "" or "n/a" as 0 — a clean zero that gated
+ * every repository off — and "12abc" as 12. */
+static long cinii_total(const cJSON *tr) {
+  if (cJSON_IsNumber(tr))
+    return tr->valuedouble >= 0 ? (long)tr->valuedouble : -1;
+  if (!cJSON_IsString(tr) || !tr->valuestring[0]) return -1;
+  char *end = NULL;
+  long v = strtol(tr->valuestring, &end, 10);
+  if (!end || *end || v < 0) return -1;
+  return v;
+}
 
 /* How many IRDB records CiNii Research holds for `entity`, or -1 when that
  * could not be read (`why` says what happened, in one clause). One request:
@@ -82,12 +96,10 @@ static long index_total_cinii_irdb(http_client *h, const char *entity,
   cJSON *doc = cJSON_Parse(r.body);
   http_response_free(&r);
   cJSON *tr = doc ? cJSON_GetObjectItem(doc, "opensearch:totalResults") : NULL;
-  long total = -1;
-  if (cJSON_IsNumber(tr)) total = (long)tr->valuedouble;
-  else if (cJSON_IsString(tr) && tr->valuestring[0]) total = atol(tr->valuestring);
+  long total = cinii_total(tr);
   cJSON_Delete(doc);
   if (total < 0)
-    snprintf(why, why_cap, "CiNii Research's answer had no totalResults");
+    snprintf(why, why_cap, "CiNii Research's answer had no readable totalResults");
   else
     snprintf(why, why_cap, "CiNii Research holds %ld IRDB record%s for this "
                            "entity", total, total == 1 ? "" : "s");
@@ -125,15 +137,19 @@ static void url_host(const char *url, char *out, size_t cap) {
   out[k] = 0;
 }
 
-/* The member whose row's host is `host`, or -1. */
-static int member_of_host(const char *const *ids, int n, const char *host) {
+/* Mark in sel[] EVERY member whose row's host is `host` (a tenant can have
+ * several rows on one host — records and items endpoints — and picking the
+ * first left the others unasked); returns how many matched. */
+static int members_of_host(const char *const *ids, int n, const char *host,
+                           char *sel) {
+  int k = 0;
   for (int i = 0; host[0] && i < n; i++) {
     const hp_source *hs = hp_spec_get(ids[i]);
     char mh[256];
     url_host(hs ? hs->url : NULL, mh, sizeof mh);
-    if (mh[0] && !strcmp(mh, host)) return i;
+    if (mh[0] && !strcmp(mh, host)) { sel[i] = 1; k++; }
   }
-  return -1;
+  return k;
 }
 
 /* The URL a handle ("11094/23611") resolves to, into out; 0 on success. */
@@ -193,8 +209,13 @@ static int index_route_cinii_irdb(http_client *h, const char *entity,
                "read", page + 1);
       cJSON_Delete(doc); ok = 0; break;
     }
-    if (cJSON_IsNumber(tr)) total = (long)tr->valuedouble;
-    else if (cJSON_IsString(tr)) total = atol(tr->valuestring);
+    total = cinii_total(tr);
+    if (total < 0) {
+      /* Without a total nothing proves the pages read are all there is. */
+      snprintf(why, why_cap, "page %d of CiNii's IRDB records stated no "
+               "readable totalResults", page + 1);
+      cJSON_Delete(doc); ok = 0; break;
+    }
     if (total > (long)ROUTE_PAGES * ROUTE_PAGE_SIZE) {
       snprintf(why, why_cap, "%ld IRDB records is more than one run routes",
                total);
@@ -218,8 +239,7 @@ static int index_route_cinii_irdb(http_client *h, const char *entity,
               handle_url(h, hd, resolved, sizeof resolved) != 0) continue;
           url_host(resolved, host, sizeof host);
         }
-        int m = member_of_host(ids, n, host);
-        if (m >= 0) { sel[m] = 1; mapped = 1; }
+        if (members_of_host(ids, n, host, sel) > 0) mapped = 1;
       }
       if (!mapped) {
         cJSON *t = cJSON_GetObjectItem(it, "title");
@@ -231,7 +251,18 @@ static int index_route_cinii_irdb(http_client *h, const char *entity,
     }
     read += cnt;
     cJSON_Delete(doc);
-    if (cnt == 0 || read >= total) break;
+    if (read >= total) break;                     /* every record was read */
+    if (cnt == 0) {
+      /* An empty page before the stated total is not "all records": the
+       * proof is incomplete, so the run is not routed. */
+      snprintf(why, why_cap, "page %d of CiNii's IRDB records was empty after "
+               "%ld of %ld records", page + 1, read, total);
+      ok = 0; break;
+    }
+  }
+  if (ok && read < total) {
+    snprintf(why, why_cap, "only %ld of %ld IRDB records were read", read, total);
+    ok = 0;
   }
   free(q);
   if (!ok) return -1;
@@ -248,36 +279,62 @@ static int index_route_cinii_irdb(http_client *h, const char *entity,
 /* One collector-status-notice per run, saying how the fan-out was decided —
  * the record rule 1 requires of every "asked fewer than all". `status` is
  * what the dispatcher reports when no member stored a record. */
+/* Per-run member outcome counts. `asked` is the members selected to run;
+ * of those, `answered` ran and were read (data or an honest empty), `failed`
+ * ran and could not be read, `quarantined` were benched by the circuit
+ * breaker and not run, and `not_run` never ran at all (cancel, no HTTP client,
+ * no registered run()). answered + failed + quarantined + not_run == asked. */
+typedef struct {
+  int asked, answered, failed, quarantined, not_run;
+  cJSON *failed_ids, *quarantined_ids, *not_run_ids;   /* borrowed */
+} fam_counts;
+
 static void family_notice(intel_sink *sink, const source_family *f,
                           const char *status, const char *index_name,
-                          const char *index_why, int members, int asked,
-                          int failed) {
+                          const char *index_why, int members,
+                          const fam_counts *c) {
   if (!sink || !sink->emit) return;
   cJSON *p = cJSON_CreateObject();
   if (!p) return;
+  fam_counts z = {0};
+  if (!c) c = &z;
   cJSON_AddStringToObject(p, "status", status);
   cJSON_AddStringToObject(p, "source_id", f->id);
   cJSON_AddStringToObject(p, "platform", f->platform);
   cJSON_AddNumberToObject(p, "members", members);
-  cJSON_AddNumberToObject(p, "members_asked", asked);
-  cJSON_AddNumberToObject(p, "members_failed", failed);
+  cJSON_AddNumberToObject(p, "members_asked", c->asked);
+  cJSON_AddNumberToObject(p, "members_answered", c->answered);
+  cJSON_AddNumberToObject(p, "members_failed", c->failed);
+  cJSON_AddNumberToObject(p, "members_quarantined", c->quarantined);
+  cJSON_AddNumberToObject(p, "members_not_run", c->not_run);
+  cJSON_AddNumberToObject(p, "members_not_asked", members - c->asked);
+  if (cJSON_GetArraySize(c->failed_ids) > 0)
+    cJSON_AddItemToObject(p, "failed_members", cJSON_Duplicate(c->failed_ids, 1));
+  if (cJSON_GetArraySize(c->quarantined_ids) > 0)
+    cJSON_AddItemToObject(p, "quarantined_members",
+                          cJSON_Duplicate(c->quarantined_ids, 1));
+  if (cJSON_GetArraySize(c->not_run_ids) > 0)
+    cJSON_AddItemToObject(p, "not_run_members", cJSON_Duplicate(c->not_run_ids, 1));
   if (index_name) cJSON_AddStringToObject(p, "index", index_name);
   if (index_why)  cJSON_AddStringToObject(p, "index_outcome", index_why);
   char *pj = cJSON_PrintUnformatted(p);
   cJSON_Delete(p);
-  char title[256], summary[768], idx[400] = "";
+  char title[256], summary[1024], idx[400] = "";
   snprintf(title, sizeof title, "%s — asked %d of %d member services",
-           f->name, asked, members);
+           f->name, c->asked, members);
   if (index_name || index_why)
     snprintf(idx, sizeof idx, "%s%s%s. ", index_name ? index_name : "",
              index_name && index_why ? ": " : "", index_why ? index_why : "");
   snprintf(summary, sizeof summary,
            "%s fans out to %d member services on the %s platform. %s"
-           "%d %s asked%s.",
-           f->name, members, f->platform, idx, asked,
-           asked == 1 ? "was" : "were",
-           failed ? "; some could not be read (their own fetch-failure "
-                    "notices follow)" : "");
+           "%d %s asked: %d answered, %d failed, %d quarantined (not run), "
+           "%d not run; %d %s not asked%s.",
+           f->name, members, f->platform, idx, c->asked,
+           c->asked == 1 ? "was" : "were", c->answered, c->failed,
+           c->quarantined, c->not_run, members - c->asked,
+           members - c->asked == 1 ? "was" : "were",
+           c->failed ? " (the failed members' own fetch-failure notices "
+                       "follow)" : "");
   intel_item note = {0};
   note.remote_key      = "family-fanout";
   note.title           = title;
@@ -301,6 +358,8 @@ typedef struct {
   int n;
   int next;                     /* guarded by mu                            */
   int ok, failed, records;      /* guarded by mu                            */
+  int quarantined, not_run;     /* guarded by mu                            */
+  cJSON *failed_ids, *quarantined_ids, *not_run_ids;   /* guarded by mu     */
   pthread_mutex_t mu;           /* guards the counters and every emit       */
   jo_env_resolver_fn rfn; void *rctx;     /* the caller's credential view   */
   const char *key_name, *key_val;
@@ -371,7 +430,24 @@ static void *fan_worker(void *arg) {
     if (i < 0) break;
 
     const source_def *d = registry_get(w->ids[i]);
-    if (!d || !d->run) continue;
+    if (!d || !d->run) {
+      pthread_mutex_lock(&w->mu);
+      w->not_run++;
+      if (w->not_run_ids) cJSON_AddItemToArray(w->not_run_ids, cJSON_CreateString(w->ids[i]));
+      pthread_mutex_unlock(&w->mu);
+      continue;
+    }
+    /* A member the circuit breaker has benched is not run, as a direct
+     * dispatch of it would not be (core/osint_dispatch.c honours the same
+     * answer); the family notice names it. */
+    if (db && sched_is_quarantined(db, d->id)) {
+      pthread_mutex_lock(&w->mu);
+      w->quarantined++;
+      if (w->quarantined_ids)
+        cJSON_AddItemToArray(w->quarantined_ids, cJSON_CreateString(d->id));
+      pthread_mutex_unlock(&w->mu);
+      continue;
+    }
     source_ctx sub = *w->ctx;
     sub.source_id = d->id;
     sub.http = h;
@@ -392,7 +468,12 @@ static void *fan_worker(void *arg) {
     /* A member that returned 0 but disclosed a fetch failure (a 403, a bot
      * wall) was not read: it counts as failed, not as an honest empty. */
     pthread_mutex_lock(&w->mu);
-    if (rc < 0 || ms.fetch_failed) w->failed++; else w->ok++;
+    if (rc < 0 || ms.fetch_failed) {
+      w->failed++;
+      if (w->failed_ids) cJSON_AddItemToArray(w->failed_ids, cJSON_CreateString(d->id));
+    } else {
+      w->ok++;
+    }
     pthread_mutex_unlock(&w->mu);
   }
 
@@ -407,7 +488,7 @@ static void *fan_worker(void *arg) {
 }
 
 static int env_off(const char *name) {
-  const char *v = getenv(name);
+  const char *v = jo_env(name);
   return v && v[0] == '0' && v[1] == 0;
 }
 
@@ -423,7 +504,7 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
   int n = source_family_members(f, &ids);
   if (n <= 0) {
     family_notice(sink, f, "no_data", NULL, "this platform has no registered "
-                  "member services", 0, 0, 0);
+                  "member services", 0, NULL);
     return 0;
   }
 
@@ -443,7 +524,7 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
                "(JO_FAMILY_INDEX_FIRST=0 asks them all)");
       fprintf(stderr, "[family:%s] %s: index holds nothing, 0 of %d members "
                       "asked\n", f->id, ctx->entity, n);
-      family_notice(sink, f, "no_data", index_name, why, n, 0, 0);
+      family_notice(sink, f, "no_data", index_name, why, n, NULL);
       return 0;
     }
     /* Records exist: route to the repositories that hold them, when the
@@ -472,6 +553,9 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
 
   /* 2. the fan-out */
   fan_t w = { .f = f, .ctx = ctx, .sink = sink, .ids = run_ids, .n = nrun };
+  w.failed_ids = cJSON_CreateArray();
+  w.quarantined_ids = cJSON_CreateArray();
+  w.not_run_ids = cJSON_CreateArray();
   pthread_mutex_init(&w.mu, NULL);
   jo_env_resolver_get(&w.rfn, &w.rctx);
   hp_run_key_get(&w.key_name, &w.key_val);
@@ -503,15 +587,41 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
     hp_run_key_set(w.key_name, w.key_val);
   }
 
+  /* Members no worker ever claimed (cancelled, or no worker could build an
+   * HTTP client) were not run: they are counted, never folded into "ok". */
+  for (int i = w.next; i < w.n; i++) {
+    w.not_run++;
+    if (w.not_run_ids) cJSON_AddItemToArray(w.not_run_ids, cJSON_CreateString(w.ids[i]));
+  }
+
   fprintf(stderr, "[family:%s] %s: asked %d of %d members, %d ok, %d failed, "
-                  "%d record(s), %d answer(s) reused\n", f->id, ctx->entity,
-          nrun, n, w.ok, w.failed, w.records, memo_hits);
-  family_notice(sink, f, w.records ? "ok" : (w.ok ? "no_data" : "fetch_failed"),
-                index_name, why[0] ? why : NULL, n, nrun, w.failed);
+                  "%d quarantined, %d not run, %d record(s), %d answer(s) "
+                  "reused\n", f->id, ctx->entity, nrun, n, w.ok, w.failed,
+          w.quarantined, w.not_run, w.records, memo_hits);
+  /* Status with no record: "no_data" only when every asked member answered;
+   * a member that failed, was benched or never ran means the platform was not
+   * fully read ("members_failed"), and nothing answered at all is
+   * "fetch_failed". With records, "ok" (any data means data) and the counts
+   * still say who failed. */
+  int unread = w.failed + w.quarantined + w.not_run;
+  const char *status = w.records ? "ok"
+                     : unread == 0 ? "no_data"
+                     : w.ok ? "members_failed" : "fetch_failed";
+  fam_counts c = { .asked = nrun, .answered = w.ok, .failed = w.failed,
+                   .quarantined = w.quarantined, .not_run = w.not_run,
+                   .failed_ids = w.failed_ids,
+                   .quarantined_ids = w.quarantined_ids,
+                   .not_run_ids = w.not_run_ids };
+  family_notice(sink, f, status, index_name, why[0] ? why : NULL, n, &c);
+  cJSON_Delete(w.failed_ids);
+  cJSON_Delete(w.quarantined_ids);
+  cJSON_Delete(w.not_run_ids);
   if (run_ids != (const char **)ids) free(run_ids);
-  /* Non-zero only when nothing could be read at all — the convention
-   * PERSON_SEARCH's jo_acc() follows. */
-  return (w.ok == 0 && w.failed > 0) ? -1 : 0;
+  /* Any data means data (owner, 2026-12-12): a run that stored records
+   * returns 0 even when some members failed — the notice carries the counts.
+   * Non-zero only when nothing was stored and nothing answered. */
+  if (w.records > 0) return 0;
+  return (w.ok == 0 && unread > 0) ? -1 : 0;
 }
 
 /* ── registration ───────────────────────────────────────────────────────── */

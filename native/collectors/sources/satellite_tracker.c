@@ -116,10 +116,13 @@ static int run_satellite(const source_ctx *ctx, intel_sink *sink) {
     lat, lon, key);
   http_response hr = {0};
   int hc = http_request(ctx->http, "GET", url, NULL, NULL, 0, 30000, 1, &hr);
-  if (hc != 0 || hr.status != 200 || !hr.body) { http_response_free(&hr); return 0; }
+  if (hc != 0 || hr.status != 200 || !hr.body) {
+    fprintf(stderr, "[SATELLITE_TRACKER] N2YO http status=%ld\n", hr.status);
+    http_response_free(&hr); return -1;   /* refused: not "nothing overhead" */
+  }
   cJSON *json = cJSON_Parse(hr.body);
   http_response_free(&hr);
-  if (!json) return 0;
+  if (!json) return -1;
 
   cJSON *ab = cJSON_GetObjectItem(json, "above");
   if (ab && cJSON_IsArray(ab)) {

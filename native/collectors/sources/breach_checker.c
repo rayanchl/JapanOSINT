@@ -6,9 +6,14 @@
  *   - With HIBP_API_KEY and a 200 + non-empty array: emit ONE item per breach
  *     (remote_key="breach:<name>:<account>", body=real name/domain/date/
  *     PwnCount).
- *   - 404 (no breaches), 401/429 (key absent or rate-limited), or any other
- *     status: emit NOTHING (no note row). Without the key set, do not even
- *     issue the request — emit nothing. Never fabricate. */
+ *   - 404 is HIBP's documented "account not in any breach": no record, rc 0
+ *     (the honest empty).
+ *   - A transport failure, 401/403/429/5xx, or a 200 that is not a JSON
+ *     array is a REFUSED or FAILED lookup: no record and rc -1, so the
+ *     dispatcher stores the fetch-failure disclosure. It used to return 0,
+ *     which read exactly like "not breached" (audit 2026-12-12).
+ *   - Without HIBP_API_KEY the request is not issued: needs-credential notice.
+ *   Never fabricate. */
 #include "lib/jocore.h"
 #include "source.h"
 #include "social_fuse.h"
@@ -68,6 +73,66 @@ static int emit_breach(intel_sink *sink, const char *account, cJSON *b) {
   return rc >= 0 ? 1 : 0;
 }
 
+/* What one HIBP reply means. Split from the fetch so it is tested without a
+ * network (tests/unit/test_breach_checker.c).
+ *   returns  >=0  records emitted (0 with a 404 = HIBP said "not found")
+ *            -1   the lookup was refused or failed; nothing is known */
+static int breach_answer(intel_sink *sink, const char *email, int hc, long status,
+                         const char *body) {
+  if (hc != 0) return -1;                       /* transport failure */
+  if (status == 404) return 0;                  /* documented: no breach for this account */
+  if (status != 200 || !body) return -1;        /* 401/403/429/5xx: refused, not "clean" */
+  cJSON *j = cJSON_Parse(body);
+  if (!j || !cJSON_IsArray(j)) { if (j) cJSON_Delete(j); return -1; }   /* a 200 that is not the feed */
+  int n = cJSON_GetArraySize(j), emitted = 0;
+  for (int i = 0; i < n; i++) emitted += emit_breach(sink, email, cJSON_GetArrayItem(j, i));
+  cJSON_Delete(j);
+  return emitted;
+}
+
+/* This lookup is one leg of the SOCIAL_EMAIL fusion, which stores records
+ * from its other legs and returns 0, so the dispatcher's own "stored nothing"
+ * disclosure never fires for a refused HIBP call. The leg therefore files its
+ * own `collector-fetch-failure`, upsert-keyed on (source, entity) as the
+ * scheduler's is. It states only what the request exposed: the host, whether
+ * it answered, and the status it gave (omitted when there was none). */
+static void breach_disclose_failure(intel_sink *sink, const source_ctx *ctx,
+                                    const char *email, int hc, long status) {
+  if (!sink || !sink->emit) return;
+  const char *sid = ctx->source_id ? ctx->source_id : "BREACH_CHECKER";
+  cJSON *p = cJSON_CreateObject();
+  cJSON_AddStringToObject(p, "status", "fetch_failed");
+  cJSON_AddStringToObject(p, "source_id", sid);
+  cJSON_AddStringToObject(p, "upstream", "haveibeenpwned.com breachedaccount");
+  cJSON_AddStringToObject(p, "entity", email);
+  if (hc == 0 && status > 0) cJSON_AddNumberToObject(p, "http_status", (double)status);
+  cJSON_AddStringToObject(p, "outcome",
+    hc != 0 ? "transport failure: no HTTP answer"
+            : status == 200 ? "HTTP 200 whose body is not the breach list"
+                            : "refused: not a 200 and not HIBP's 404 \"not found\"");
+  cJSON_AddStringToObject(p, "meaning",
+    "the breach status of this account was NOT obtained; this is not a "
+    "\"no breaches\" result");
+  char *pj = cJSON_PrintUnformatted(p);
+  cJSON_Delete(p);
+  char key[400], title[256];
+  snprintf(key, sizeof key, "%.150s|fetch-failure:hibp:%.200s", sid, email);
+  if (hc != 0)
+    snprintf(title, sizeof title, "HIBP breach lookup failed: no HTTP answer");
+  else
+    snprintf(title, sizeof title, "HIBP breach lookup not obtained: HTTP %ld", status);
+  intel_item note = {0};
+  note.remote_key      = key;
+  note.title           = title;
+  note.lang            = "en";
+  note.record_type     = "collector-fetch-failure";
+  note.sub_source_id   = "BREACH_CHECKER";
+  note.properties_json = pj ? pj : "{}";
+  note.tags_json       = "[\"osint-search\",\"fetch-failure\"]";
+  sink->emit(sink, &note);
+  free(pj);
+}
+
 int jo_breach_checker_run(const source_ctx *ctx, intel_sink *sink) {
   const char *email = ctx->entity;
   if (!email || !*email) return 0;
@@ -94,20 +159,11 @@ int jo_breach_checker_run(const source_ctx *ctx, intel_sink *sink) {
 
   http_response hr = {0};
   int hc = http_request(ctx->http, "GET", url, headers, NULL, 0, 15000, 1, &hr);
-  long code = hr.status;
-
-  /* Only a 200 + non-empty array carries real breach data. 404 = no breaches,
-   * 401/429/other = no usable data → emit nothing. */
-  if (hc != 0 || code != 200 || !hr.body) { http_response_free(&hr); return 0; }
-
-  cJSON *j = cJSON_Parse(hr.body);
+  int rc = breach_answer(sink, email, hc, hr.status, hr.body);
+  if (rc < 0) breach_disclose_failure(sink, ctx, email, hc, hr.status);
   http_response_free(&hr);
-  if (!j || !cJSON_IsArray(j)) { if (j) cJSON_Delete(j); return 0; }
-
-  int n = cJSON_GetArraySize(j);
-  for (int i = 0; i < n; i++) emit_breach(sink, email, cJSON_GetArrayItem(j, i));
-  cJSON_Delete(j);
-  return 0;
+  /* A status, not a count (core/scheduler.c reads rc != 0 as an error). */
+  return rc < 0 ? -1 : 0;
 }
 
 /* Fused into SOCIAL_EMAIL — exposed via social_fuse.h as jo_breach_checker_run. */

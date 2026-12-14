@@ -353,7 +353,7 @@ static int run_dnstwister(const source_ctx *ctx, intel_sink *sink) {
   cJSON *doc = feed_get_json_h(ctx->http, url, SOC_UA, 30000);
   if (!doc) {
     fprintf(stderr, "[DNSTWISTER_TYPOSQUAT] no response for %s\n", dom);
-    return 0;
+    return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */
   }
   const cJSON *fz = cJSON_GetObjectItem(doc, "fuzzy_domains");
   int n = 0, checked = 0;

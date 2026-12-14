@@ -176,7 +176,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   free(idlist);
   cJSON *videos = feed_get_json_h(ctx->http, vurl, NULL, 20000);
   free(vurl);
-  if (!videos) return 0;               /* JS: videos?.items || [] → []  */
+  if (!videos) return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */               /* JS: videos?.items || [] → []  */
 
   cJSON *vitems = cJSON_GetObjectItem(videos, "items");
   int count = 0;

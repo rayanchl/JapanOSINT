@@ -48,31 +48,82 @@ static const char *product_of(cJSON *m) {
   return NULL;
 }
 
+/* One match without coordinates: kept as a plain record (the camera layer
+ * needs a position, the data does not) instead of being dropped. */
+static int emit_nogeo(intel_sink *sink, cJSON *m, const char *idb) {
+  char *bj = cJSON_PrintUnformatted(m);
+  char rk[160], title[200];
+  snprintf(rk, sizeof rk, "shodan-host:%s", idb);
+  const char *vendor = product_of(m);
+  snprintf(title, sizeof title, "%s (%s) — no location in the Shodan record",
+           vendor ? vendor : "Network camera", idb);
+  intel_item it = {0};
+  it.remote_key      = rk;
+  it.title           = title;
+  it.body            = bj;
+  it.lang            = "en";
+  it.record_type     = "shodan-host";
+  it.properties_json = bj ? bj : "{}";
+  it.tags_json       = "[\"shodan\",\"camera\",\"no-geo\"]";
+  int rc = sink->emit(sink, &it);
+  free(bj);
+  return rc >= 0;
+}
+
+/* Shodan answers 100 matches per page and states `total`; every page is read
+ * (`page` is 1-based). A refused page 1 is a failure (-1); a 401 means the key
+ * was refused, which is the credential gate, not "no cameras"; a refused later
+ * page ends the walk with a truncation notice. */
+#define SHODAN_PAGE_SIZE 100
+
 static int run(const source_ctx *ctx, intel_sink *sink) {
+  const char *sid = ctx->source_id ? ctx->source_id : "shodan-cameras-jp";
   const char *k = jo_getenv("SHODAN_API_KEY");
   if (!k || !*k) {
     fprintf(stderr, "[shodan-cameras-jp] gated (no SHODAN_API_KEY)\n");
-    return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "shodan-cameras-jp", "shodan-cameras-jp", (const char *const[]){"SHODAN_API_KEY", NULL}, NULL, NULL);
+    return jo_needs_credential(sink, sid, "shodan-cameras-jp", (const char *const[]){"SHODAN_API_KEY", NULL}, NULL, NULL);
   }
   char qenc[1024];
   jo_uri_encode_buf(QUERY, qenc, sizeof qenc);
-  char url[1280];
-  snprintf(url, sizeof url,
-    "https://api.shodan.io/shodan/host/search?key=%s&query=%s", k, qenc);
-  cJSON *data = feed_get_json(ctx->http, url, 20000);
-  cJSON *matches = data ? cJSON_GetObjectItem(data, "matches") : NULL;
 
-  int count = 0;
-  if (cJSON_IsArray(matches)) {
+  int count = 0, nogeo = 0, seen = 0;
+  long total = -1;
+  const char *stop = NULL;
+  for (int page = 1;; page++) {
+    if (ctx->cancel && *ctx->cancel) { stop = "the run was cancelled"; break; }
+    char url[1400];
+    snprintf(url, sizeof url,
+      "https://api.shodan.io/shodan/host/search?key=%s&query=%s&page=%d",
+      k, qenc, page);
+    feed_last_json_status_reset();
+    cJSON *data = feed_get_json(ctx->http, url, 20000);
+    long st = feed_last_json_status();
+    cJSON *matches = data ? cJSON_GetObjectItem(data, "matches") : NULL;
+    if (!cJSON_IsArray(matches)) {
+      /* No list: a refusal ({"error": …} at 200, 401, 403, 429, 5xx) — never
+       * "no cameras". */
+      cJSON_Delete(data);
+      if (page == 1) {
+        if (st == 401)
+          return jo_needs_credential(sink, sid, "shodan-cameras-jp",
+                                     (const char *const[]){"SHODAN_API_KEY", NULL},
+                                     "https://api.shodan.io/shodan/host/search",
+                                     "Shodan refused the configured key (HTTP 401)");
+        fprintf(stderr, "[shodan-cameras-jp] search failed (status %ld)\n", st);
+        return -1;
+      }
+      stop = "a later Shodan page was refused or was not a match list";
+      break;
+    }
+    if (page == 1) {
+      double t;
+      if (jo_num_of(cJSON_GetObjectItem(data, "total"), &t) && t >= 0) total = (long)t;
+    }
+    int got = cJSON_GetArraySize(matches);
+    seen += got;
     cJSON *m;
     cJSON_ArrayForEach(m, matches) {
       cJSON *loc = cJSON_GetObjectItem(m, "location");
-      double lon, lat;
-      if (!(loc &&
-            jo_num_of(cJSON_GetObjectItem(loc, "longitude"), &lon) &&
-            jo_num_of(cJSON_GetObjectItem(loc, "latitude"), &lat)))
-        continue;
-
       cJSON *ipv  = cJSON_GetObjectItem(m, "ip_str");
       cJSON *prtv = cJSON_GetObjectItem(m, "port");
       const char *ipstr = (ipv && cJSON_IsString(ipv)) ? ipv->valuestring : "";
@@ -86,15 +137,27 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       else
         snprintf(idb, sizeof idb, "%s:", ipstr);
 
+      double lon, lat;
+      if (!(loc &&
+            jo_num_of(cJSON_GetObjectItem(loc, "longitude"), &lon) &&
+            jo_num_of(cJSON_GetObjectItem(loc, "latitude"), &lat))) {
+        nogeo += emit_nogeo(sink, m, idb);
+        continue;
+      }
+
+      /* No port, no stream URL: "http://ip:undefined/" was a placeholder
+       * address that no camera answers at. */
       char streamurl[128];
-      if (prtv && cJSON_IsNumber(prtv))
+      const char *stream = NULL;
+      if (prtv && cJSON_IsNumber(prtv)) {
         snprintf(streamurl, sizeof streamurl, "http://%s:%g/", ipstr,
                  prtv->valuedouble);
-      else if (prtv && cJSON_IsString(prtv))
+        stream = streamurl;
+      } else if (prtv && cJSON_IsString(prtv) && prtv->valuestring[0]) {
         snprintf(streamurl, sizeof streamurl, "http://%s:%s/", ipstr,
                  prtv->valuestring);
-      else
-        snprintf(streamurl, sizeof streamurl, "http://%s:undefined/", ipstr);
+        stream = streamurl;
+      }
 
       const char *vendor = product_of(m);
       char namebuf[160];
@@ -102,8 +165,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
                vendor ? vendor : "Network camera", ipstr);
 
       cam_kv ex[7] = {
-        { .k = "url",             .sv = streamurl                     },
-        { .k = "stream_url",      .sv = streamurl                     },
+        { .k = "url",             .sv = stream                        },
+        { .k = "stream_url",      .sv = stream                        },
         { .k = "shodan_endpoint", .sv = idb                           },
         { .k = "ip",              .sv = ipstr[0] ? ipstr : NULL       },
         { .k = "vendor",          .sv = vendor                        },
@@ -129,10 +192,21 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       if (camera_upsert(ctx->db, sink, f, "shodan_api") >= 0) count++;
       cJSON_Delete(f);
     }
+    cJSON_Delete(data);
+    if (got == 0) {
+      if (total >= 0 && seen < total) stop = "Shodan returned an empty page before its stated total";
+      break;
+    }
+    if (total < 0) { stop = "Shodan stated no total, so only page 1 was read"; break; }
+    if (seen >= total) break;
   }
-  if (data) cJSON_Delete(data);
+  if (stop)
+    jo_truncation_notice_ex(sink, sid, "shodan-host-search", seen, total, stop,
+      "re-run; Shodan charges one query credit per page past the first", NULL);
 
-  fprintf(stderr, "[shodan-cameras-jp] upserted %d cameras\n", count);
+  fprintf(stderr, "[shodan-cameras-jp] upserted %d cameras, %d matches without "
+                  "a location kept as records, %d of %ld matches read\n",
+          count, nogeo, seen, total);
   return 0;
 }
 

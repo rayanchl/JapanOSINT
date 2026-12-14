@@ -15,11 +15,19 @@
  * ("otx:<pulse_id>", "urlhaus:<url_id>", "threatfox:<ioc_id>",
  * "circl:<sha256>"). title = a short descriptor; body = that item's real
  * fetched JSON. No synthetic threat_score summary row. Nothing found → emit
- * nothing, return 0 (honest empty). */
+ * nothing, return 0 (honest empty).
+ *
+ * Each leg returns its count, 0 for the upstream's own "not found" (404,
+ * query_status no_result), and -1 when it was refused, broke or answered
+ * something that is not its result: a refused threat lookup is not "not
+ * listed" (rule 1). run() is -1 when a leg failed and nothing was stored.
+ * Every hit is emitted (the port's 5/10/5 caps dropped the rest, rule 2). */
 #include "source.h"
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
 #include "lib/threatintel.h"
+#include "lib/jocore.h"
+#include "_credential_notice.inc"
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -96,25 +104,32 @@ static int emit_item(intel_sink *sink, const char *ind, const char *feed_source,
 
 /* OTX: one row per pulse associated with the indicator. */
 static int query_otx(http_client *http, const char *ind, ioc_t t, intel_sink *sink) {
-  char url[512];
+  /* The indicator is a PATH segment: percent-encoded so '/', '?' or '#'
+   * cannot move the request. */
+  char enc[1536];
+  jo_uri_encode_buf(ind, enc, sizeof enc);
+  char url[1800];
   snprintf(url, sizeof url, "https://otx.alienvault.com/api/v1/indicators/%s/%s",
-           ioc_str(t), ind);
+           ioc_str(t), enc);
+  /* ONE header line "X-OTX-API-KEY: <key>": the port passed the name and the
+   * key as two separate lines, so the key that was read was never sent. */
   const char *key = jo_getenv("OTX_API_KEY");
-  const char *hdrs[3]; int h = 0;
-  if (key && *key) { hdrs[h++] = "X-OTX-API-KEY"; hdrs[h++] = key; }
-  hdrs[h] = NULL;
+  char kh[300];
+  const char *hdrs[2] = { NULL, NULL };
+  if (key && *key) { snprintf(kh, sizeof kh, "X-OTX-API-KEY: %s", key); hdrs[0] = kh; }
   http_response hr = {0};
-  int hc = http_request(http, "GET", url, h ? hdrs : NULL, NULL, 0, 15000, 1, &hr);
-  cJSON *j = (hc == 0 && hr.body) ? cJSON_Parse(hr.body) : NULL;
+  int hc = http_request(http, "GET", url, hdrs[0] ? hdrs : NULL, NULL, 0, 15000, 1, &hr);
+  long st = hc == 0 ? hr.status : 0;
+  cJSON *j = (hc == 0 && hr.status == 200 && hr.body) ? cJSON_Parse(hr.body) : NULL;
   http_response_free(&hr);
-  if (!j) return 0;
+  if (!j) return st == 404 ? 0 : -1;       /* 404: OTX does not know it */
 
   int emitted = 0;
   const cJSON *pi = cJSON_GetObjectItem(j, "pulse_info");
   const cJSON *pulses = pi ? cJSON_GetObjectItem(pi, "pulses") : NULL;
   if (pulses && cJSON_IsArray(pulses)) {
-    int pn = cJSON_GetArraySize(pulses), mx = pn > 5 ? 5 : pn;
-    for (int i = 0; i < mx; i++) {
+    int pn = cJSON_GetArraySize(pulses);
+    for (int i = 0; i < pn; i++) {
       const cJSON *p = cJSON_GetArrayItem(pulses, i);
       if (!p) continue;
       const cJSON *id = cJSON_GetObjectItem(p, "id");
@@ -168,21 +183,30 @@ static int query_urlhaus(http_client *http, const char *ind, ioc_t t, intel_sink
   else if (t == IOC_DOMAIN) { snprintf(url, sizeof url, "https://urlhaus-api.abuse.ch/v1/host/");
                               snprintf(payload, sizeof payload, "host=%s", ind); }
   else return 0;
-  static const char *hdrs[] = { "Content-Type", "application/x-www-form-urlencoded", NULL };
+  /* Whole "Key: value" header lines (the port passed name and value as two
+   * lines), and abuse.ch's Auth-Key, without which *-api.abuse.ch answers
+   * 401 — gated honestly, like ThreatFox below. */
+  const char *auth = abusech_auth_header();
+  if (!auth)
+    return jo_needs_credential(sink, "THREAT_FEED_LOOKUP", "URLhaus (abuse.ch)",
+                               (const char *[]){ "ABUSE_CH_AUTH_KEY", NULL },
+                               "https://urlhaus-api.abuse.ch/v1/", NULL);
+  const char *hdrs[] = { "Content-Type: application/x-www-form-urlencoded", auth, NULL };
   http_response hr = {0};
   int hc = http_request(http, "POST", url, hdrs, payload, strlen(payload), 15000, 1, &hr);
-  cJSON *j = (hc == 0 && hr.body) ? cJSON_Parse(hr.body) : NULL;
+  cJSON *j = (hc == 0 && hr.status == 200 && hr.body) ? cJSON_Parse(hr.body) : NULL;
   http_response_free(&hr);
-  if (!j) return 0;
+  if (!j) return -1;
   const cJSON *qs = cJSON_GetObjectItem(j, "query_status");
-  if (!qs || !cJSON_IsString(qs) || strcmp(qs->valuestring, "ok") != 0) { cJSON_Delete(j); return 0; }
+  if (cJSON_IsString(qs) && strcmp(qs->valuestring, "no_results") == 0) { cJSON_Delete(j); return 0; }
+  if (!qs || !cJSON_IsString(qs) || strcmp(qs->valuestring, "ok") != 0) { cJSON_Delete(j); return -1; }
 
   int emitted = 0;
   if (t == IOC_DOMAIN) {
     const cJSON *urls = cJSON_GetObjectItem(j, "urls");
     if (urls && cJSON_IsArray(urls)) {
-      int uc = cJSON_GetArraySize(urls), mx = uc > 10 ? 10 : uc;
-      for (int i = 0; i < mx; i++) {
+      int uc = cJSON_GetArraySize(urls);
+      for (int i = 0; i < uc; i++) {
         const cJSON *u = cJSON_GetArrayItem(urls, i);
         if (!u) continue;
         const cJSON *uid = cJSON_GetObjectItem(u, "id");
@@ -251,7 +275,7 @@ static int query_threatfox(http_client *http, const char *ind, intel_sink *sink)
   cJSON_AddStringToObject(req, "search_term", ind);
   char *payload = cJSON_PrintUnformatted(req);
   cJSON_Delete(req);
-  if (!payload) return 0;
+  if (!payload) return -1;
   /* Two bugs were here.
    * (1) http_request takes whole "Key: value" header LINES; this passed the
    *     name and the value as two separate entries, so curl was handed the
@@ -263,28 +287,28 @@ static int query_threatfox(http_client *http, const char *ind, intel_sink *sink)
    *     so this failed in the direction that hides risk. Gate honestly. */
   const char *auth = abusech_auth_header();
   if (!auth) {
-    fprintf(stderr, "[threat-feed] threatfox skipped: no ABUSE_CH_AUTH_KEY "
-                    "(unauthenticated queries 401 and would look like a clean "
-                    "verdict)\n");
     free(payload);
-    return 0;
+    return jo_needs_credential(sink, "THREAT_FEED_LOOKUP", "ThreatFox (abuse.ch)",
+                               (const char *[]){ "ABUSE_CH_AUTH_KEY", NULL },
+                               "https://threatfox-api.abuse.ch/api/v1/", NULL);
   }
   const char *hdrs[] = { "Content-Type: application/json", auth, NULL };
   http_response hr = {0};
   int hc = http_request(http, "POST", "https://threatfox-api.abuse.ch/api/v1/",
                          hdrs, payload, strlen(payload), 15000, 1, &hr);
-  cJSON *j = (hc == 0 && hr.body) ? cJSON_Parse(hr.body) : NULL;
+  cJSON *j = (hc == 0 && hr.status == 200 && hr.body) ? cJSON_Parse(hr.body) : NULL;
   http_response_free(&hr);
   free(payload);
-  if (!j) return 0;
+  if (!j) return -1;
   const cJSON *qs = cJSON_GetObjectItem(j, "query_status");
-  if (!qs || !cJSON_IsString(qs) || strcmp(qs->valuestring, "ok") != 0) { cJSON_Delete(j); return 0; }
+  if (cJSON_IsString(qs) && strcmp(qs->valuestring, "no_result") == 0) { cJSON_Delete(j); return 0; }
+  if (!qs || !cJSON_IsString(qs) || strcmp(qs->valuestring, "ok") != 0) { cJSON_Delete(j); return -1; }
   const cJSON *data = cJSON_GetObjectItem(j, "data");
-  if (!data || !cJSON_IsArray(data) || cJSON_GetArraySize(data) == 0) { cJSON_Delete(j); return 0; }
+  if (!data || !cJSON_IsArray(data)) { cJSON_Delete(j); return -1; }
 
   int emitted = 0;
-  int dc = cJSON_GetArraySize(data), mx = dc > 5 ? 5 : dc;
-  for (int i = 0; i < mx; i++) {
+  int dc = cJSON_GetArraySize(data);
+  for (int i = 0; i < dc; i++) {
     const cJSON *o = cJSON_GetArrayItem(data, i);
     if (!o) continue;
     const cJSON *id = cJSON_GetObjectItem(o, "id");
@@ -332,9 +356,10 @@ static int query_circl(http_client *http, const char *hash, intel_sink *sink) {
   snprintf(url, sizeof url, "https://hashlookup.circl.lu/lookup/sha256/%s", hash);
   http_response hr = {0};
   int hc = http_request(http, "GET", url, NULL, NULL, 0, 15000, 1, &hr);
-  cJSON *j = (hc == 0 && hr.body) ? cJSON_Parse(hr.body) : NULL;
+  long st = hc == 0 ? hr.status : 0;
+  cJSON *j = (hc == 0 && hr.status == 200 && hr.body) ? cJSON_Parse(hr.body) : NULL;
   http_response_free(&hr);
-  if (!j) return 0;
+  if (!j) return st == 404 ? 0 : -1;   /* 404: an unknown hash; else a failure */
   /* Unknown hash → CIRCL returns a message/404 body with no file metadata. */
   const cJSON *fn = cJSON_GetObjectItem(j, "FileName");
   const cJSON *fz = cJSON_GetObjectItem(j, "FileSize");
@@ -364,17 +389,18 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (!ind || !*ind) return -1;
 
   ioc_t t = detect_ioc(ind);
-  int emitted = 0;
+  int emitted = 0, failed = 0;
 
-  emitted += query_otx(ctx->http, ind, t, sink);
+  jo_acc(query_otx(ctx->http, ind, t, sink), &emitted, &failed);
   if (t == IOC_URL || t == IOC_DOMAIN)
-    emitted += query_urlhaus(ctx->http, ind, t, sink);
-  emitted += query_threatfox(ctx->http, ind, sink);
+    jo_acc(query_urlhaus(ctx->http, ind, t, sink), &emitted, &failed);
+  jo_acc(query_threatfox(ctx->http, ind, sink), &emitted, &failed);
   if (t == IOC_SHA256)
-    emitted += query_circl(ctx->http, ind, sink);
+    jo_acc(query_circl(ctx->http, ind, sink), &emitted, &failed);
 
-  (void)emitted;            /* nothing found → emit nothing, honest empty */
-  return 0;
+  /* Nothing found everywhere asked is the honest empty; a refused leg with
+   * nothing stored is a failure, not "not listed". */
+  return (failed && emitted == 0) ? -1 : 0;
 }
 
 static const source_def threat_feed_def = {

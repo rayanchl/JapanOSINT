@@ -15,7 +15,17 @@
  * probe with a known-nonexistent CONTROL username; the hit is kept ONLY if the
  * control does NOT also return 200 (i.e. the site actually distinguishes real
  * users). message_check/response_text/regex checks additionally require a
- * non-error (2xx/3xx) page so 404/5xx error bodies can't register as hits.
+ * 2xx page so 3xx/404/5xx bodies can't register as hits.
+ *
+ * THE TEXT CHECKS GET THE SAME CONTROL (audit 2026-12-12). For a
+ * response_text/message_check row "found" is the ABSENCE of the site's
+ * not-found phrase, so any 200 page that is not the site's own not-found page
+ * (a consent page, a login page, an interstitial no marker list names, a
+ * redesigned site) read as a profile. A candidate hit is now kept only when
+ * the control handle's page, fetched the same way, DOES show the not-found
+ * phrase (or, for found_text/regex rows, does NOT show the profile marker):
+ * the site has just demonstrated to us that it tells the two apart. Anything
+ * else is inconclusive and stores nothing. See control_confirms().
  *
  * CONCURRENCY: a fixed worker pool fans the table across threads (each worker
  * owns its own http_client), turning a ~5-minute sequential scan into seconds.
@@ -29,6 +39,7 @@
 #include "social_fuse.h"
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
+#include "lib/jocore.h"   /* jo_uri_encode_buf */
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -75,7 +86,11 @@ static void make_control(char *dst, size_t cap, const char *user) {
   if (strcmp(dst, user) == 0 && i + 1 < cap) { dst[i] = 'q'; dst[i + 1] = 0; }
 }
 
-static void fill_url(char *dst, size_t cap, const char *tmpl, const char *user) {
+static void fill_url(char *dst, size_t cap, const char *tmpl, const char *raw_user) {
+  /* The handle goes into a URL path or host label: percent-encode it, so a
+   * '/', '?', '#' or space in the entity cannot re-point the request. */
+  char user[768];
+  jo_uri_encode_buf(raw_user, user, sizeof user);
   const char *ph = strstr(tmpl, "{}");
   if (ph) {
     size_t pre = (size_t)(ph - tmpl);
@@ -157,7 +172,9 @@ static int page_is_wall(const char *body) {
  * listed as response_text with `tgme_page_title` — the element only a real
  * profile has — so every handle that does not exist was a hit. */
 static int judge_page(const platform_t *p, long status, const char *body) {
-  int ok_page = (status >= 200 && status < 400 && body && body[0]);
+  /* 2xx only: an unfollowed 3xx's body is a redirect stub, and "the not-found
+   * phrase is absent from it" says nothing about the handle. */
+  int ok_page = (status >= 200 && status < 300 && body && body[0]);
   if (!ok_page || page_is_wall(body)) return 0;
   if (strcmp(p->check_type, "found_text") == 0)
     return (p->needle && *p->needle) ? strstr(body, p->needle) != NULL : 0;
@@ -174,6 +191,28 @@ static int judge_page(const platform_t *p, long status, const char *body) {
     return found;
   }
   return 0;
+}
+
+/* Does the CONTROL handle's page show that this site, answering us now, tells
+ * a missing user from a real one? Asked only after judge_page() called the
+ * target a hit. 1 = yes, keep the hit; 0 = inconclusive, store nothing.
+ *   response_text / message_check: the control page must carry the site's
+ *     not-found phrase (whatever its status: many sites say it on a 404).
+ *     A control page without it means the phrase's absence on the target
+ *     proves nothing: a wall, a consent page, or a site that changed.
+ *   found_text / regex_check: the control page must have been answered
+ *     (2xx or 404/410) and must NOT show the profile marker.
+ * A transport failure, a wall, a 403/429/5xx control is inconclusive. */
+static int control_confirms(const platform_t *p, int chc, long cstatus, const char *cbody) {
+  if (chc != 0 || !cbody || !cbody[0]) return 0;
+  if (page_is_wall(cbody)) return 0;
+  if (cstatus == 403 || cstatus == 429 || cstatus >= 500 || cstatus < 200) return 0;
+  if (strcmp(p->check_type, "response_text") == 0 ||
+      strcmp(p->check_type, "message_check") == 0)
+    return (p->needle && *p->needle) ? strstr(cbody, p->needle) != NULL : 0;
+  if (!((cstatus >= 200 && cstatus < 300) || cstatus == 404 || cstatus == 410)) return 0;
+  /* the marker checks: the same verdict function must say "no profile" */
+  return !judge_page(p, 200, cbody);
 }
 
 /* Probe one platform for `user` using worker-private http_client `h`.
@@ -219,6 +258,15 @@ static int detect_platform(http_client *h, const platform_t *p, const char *user
     }
   } else {
     found = judge_page(p, status, hr.body);
+    if (found) {
+      char control[256]; make_control(control, sizeof control, user);
+      char curl[1024];
+      fill_url(curl, sizeof curl, p->url_template, control);
+      http_response cr = {0};
+      int chc = http_request(h, "GET", curl, NULL, NULL, 0, PROBE_TIMEOUT_MS, 0, &cr);
+      found = control_confirms(p, chc, cr.status, cr.body);
+      http_response_free(&cr);
+    }
   }
 
   http_response_free(&hr);

@@ -74,7 +74,7 @@ static int run_guardian(const source_ctx *ctx, intel_sink *sink) {
   free(enc); free(kenc);
 
   cJSON *doc = feed_get_json_h(ctx->http, url, SOC_UA, 20000);
-  if (!doc) { fprintf(stderr, "[GUARDIAN_CONTENT_SEARCH] no response for %s\n", q); return 0; }
+  if (!doc) { fprintf(stderr, "[GUARDIAN_CONTENT_SEARCH] no response for %s\n", q); return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */ }
   const cJSON *resp = cJSON_GetObjectItem(doc, "response");
   const cJSON *res = cJSON_IsObject(resp) ? cJSON_GetObjectItem(resp, "results") : NULL;
   int n = 0;
@@ -231,7 +231,7 @@ static int run_feedly(const source_ctx *ctx, intel_sink *sink) {
            "https://cloud.feedly.com/v3/search/feeds?query=%s&count=20", enc);
   free(enc);
   cJSON *doc = feed_get_json_h(ctx->http, url, SOC_UA, 20000);
-  if (!doc) { fprintf(stderr, "[FEEDLY_FEED_SEARCH] no response for %s\n", q); return 0; }
+  if (!doc) { fprintf(stderr, "[FEEDLY_FEED_SEARCH] no response for %s\n", q); return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */ }
   const cJSON *res = cJSON_GetObjectItem(doc, "results");
   int n = 0;
   const cJSON *r;
@@ -303,7 +303,7 @@ static int run_itunes(const source_ctx *ctx, intel_sink *sink) {
   free(enc);
   /* Served as text/javascript with leading blank lines — fetch as text. */
   char *txt = feed_get_text(ctx->http, url, 20000);
-  if (!txt) { fprintf(stderr, "[ITUNES_PODCAST_SEARCH] no response for %s\n", q); return 0; }
+  if (!txt) { fprintf(stderr, "[ITUNES_PODCAST_SEARCH] no response for %s\n", q); return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */ }
   cJSON *doc = cJSON_Parse(txt);
   free(txt);
   if (!doc) { fprintf(stderr, "[ITUNES_PODCAST_SEARCH] parse failed for %s\n", q); return 0; }

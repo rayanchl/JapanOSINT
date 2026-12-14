@@ -1,8 +1,10 @@
 /* collectors/osint/sources/document_analyzer.c
  * OSINT service — DOCUMENT_ANALYZER (osint_dispatcher.c service_registry[]).
  * Entity = URL (image→OCR/QR), local file path, or file hash. OCR_SPACE_API_KEY
- * optional — falls back to the public demo key "helloworld", so the demo path
- * still works without a key. OCR via api.ocr.space, QR via api.qrserver.com
+ * gates the OCR leg: without it a needs-credential note is filed and OCR is
+ * not asked (the port sent OCR.space's public demo key instead, 2026-12-13).
+ * A refused or unreadable OCR/QR answer is a failure (fetch_failed in the
+ * leg's object; -1 when nothing was extracted), never "no text". OCR via api.ocr.space, QR via api.qrserver.com
  * (HTTP only, pure-C).
  *
  * PER-RECORD EMIT: emits ONE intel row per analyzed input, keyed
@@ -18,6 +20,7 @@
 #include "source.h"
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
+#include "_credential_notice.inc"
 #include <string.h>
 #include <strings.h>
 #include <ctype.h>
@@ -145,12 +148,10 @@ static cJSON *perform_ocr(http_client *h, const char *image_url) {
   cJSON *r = cJSON_CreateObject();
   cJSON_AddStringToObject(r, "service", "OCR.space");
   if (!key || !*key) {
-    fprintf(stderr, "[DOCUMENT_ANALYZER] OCR using demo key (no OCR_SPACE_API_KEY)\n");
-    key = "helloworld";
-    cJSON_AddStringToObject(r, "api_tier", "demo");
-  } else {
-    cJSON_AddStringToObject(r, "api_tier", "authenticated");
+    cJSON_AddBoolToObject(r, "not_asked", 1);       /* gated: see run() */
+    return r;
   }
+  cJSON_AddStringToObject(r, "api_tier", "authenticated");
   char enc[1024]; jo_uri_encode_buf(image_url, enc, sizeof enc);
   char post[2048];
   snprintf(post, sizeof post,
@@ -162,11 +163,13 @@ static cJSON *perform_ocr(http_client *h, const char *image_url) {
   if (hc != 0 || hr.status != 200 || !hr.body) {
     http_response_free(&hr);
     cJSON_AddStringToObject(r, "error", "OCR API request failed");
+    cJSON_AddBoolToObject(r, "fetch_failed", 1);
     return r;
   }
   cJSON *j = cJSON_Parse(hr.body);
   http_response_free(&hr);
-  if (!j) { cJSON_AddStringToObject(r, "error", "Failed to parse OCR response"); return r; }
+  if (!j) { cJSON_AddStringToObject(r, "error", "Failed to parse OCR response");
+            cJSON_AddBoolToObject(r, "fetch_failed", 1); return r; }
   cJSON *pr = cJSON_GetObjectItem(j, "ParsedResults");
   if (pr && cJSON_IsArray(pr)) {
     cJSON *f = cJSON_GetArrayItem(pr, 0);  /* exhaustive-ok: one image submitted = one ParsedResult */
@@ -206,11 +209,13 @@ static cJSON *read_qr(http_client *h, const char *image_url) {
   if (hc != 0 || hr.status != 200 || !hr.body) {
     http_response_free(&hr);
     cJSON_AddStringToObject(r, "error", "QR API request failed");
+    cJSON_AddBoolToObject(r, "fetch_failed", 1);
     return r;
   }
   cJSON *j = cJSON_Parse(hr.body);
   http_response_free(&hr);
-  if (!j) { cJSON_AddStringToObject(r, "error", "Failed to parse QR response"); return r; }
+  if (!j) { cJSON_AddStringToObject(r, "error", "Failed to parse QR response");
+            cJSON_AddBoolToObject(r, "fetch_failed", 1); return r; }
   if (cJSON_IsArray(j)) {
     cJSON *f = cJSON_GetArrayItem(j, 0);  /* exhaustive-ok: one image submitted */
     if (f) {
@@ -267,7 +272,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   cJSON_AddStringToObject(root, "query", q);
 
   const char *query_type = NULL;
-  int have_data = 0;
+  int have_data = 0, legs_failed = 0;
 
   if (!strncmp(q, "http://", 7) || !strncmp(q, "https://", 8)) {
     query_type = "url";
@@ -281,6 +286,12 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     if (!ext || is_img) {
       cJSON *ocr = perform_ocr(ctx->http, q);
       cJSON *qr  = read_qr(ctx->http, q);
+      if (cJSON_IsTrue(cJSON_GetObjectItem(ocr, "not_asked")))
+        jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "DOCUMENT_ANALYZER",
+                            "OCR.space", (const char *[]){ "OCR_SPACE_API_KEY", NULL },
+                            "https://api.ocr.space/parse/image", NULL);
+      legs_failed += cJSON_IsTrue(cJSON_GetObjectItem(ocr, "fetch_failed"));
+      legs_failed += cJSON_IsTrue(cJSON_GetObjectItem(qr, "fetch_failed"));
       int ho = ocr_has_text(ocr), hq = qr_has_content(qr);
       if (ho) cJSON_AddItemToObject(root, "ocr_result", ocr); else cJSON_Delete(ocr);
       if (hq) cJSON_AddItemToObject(root, "qr_result", qr);   else cJSON_Delete(qr);
@@ -298,7 +309,9 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   /* file hash / unknown text: no fetch, no real data → emit nothing
    * (the fabricated VirusTotal lookup-URL note has been removed). */
 
-  if (!have_data) { cJSON_Delete(root); return 0; }
+  /* Nothing extracted because a leg was refused or unreadable: a failure,
+   * not "no text in this image". */
+  if (!have_data) { cJSON_Delete(root); return legs_failed ? -1 : 0; }
   if (query_type) cJSON_AddStringToObject(root, "query_type", query_type);
 
   char *bj = cJSON_PrintUnformatted(root);

@@ -69,10 +69,16 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     http_response_free(&hr);
     return -1;
   }
-  if (hr.status != 200 || !hr.body) {          /* unknown reference: empty */
-    fprintf(stderr, "[SOTA_SUMMIT] %s http status=%ld\n", ref, hr.status);
+  /* An unknown reference answers 404 (or 204 with no body): the honest
+   * empty. Any other status is a refusal, never "no such summit". */
+  if (hr.status == 404 || hr.status == 204) {
     http_response_free(&hr);
     return 0;
+  }
+  if (hr.status != 200 || !hr.body) {
+    fprintf(stderr, "[SOTA_SUMMIT] %s http status=%ld\n", ref, hr.status);
+    http_response_free(&hr);
+    return -1;
   }
   char *body = hr.body;
   hr.body = NULL;

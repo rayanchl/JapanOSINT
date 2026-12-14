@@ -124,6 +124,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     size_t jl = 1;
     for (int c = 0; c < ncol; c++) { const char *v = rcell(row,c); jl += (v?strlen(v):0)+1; }
     char *joined = malloc(jl);
+    if (!joined) continue;                        /* out of memory: skip the row */
     joined[0] = 0;
     for (int c = 0; c < ncol; c++) {
       const char *v = rcell(row, c);

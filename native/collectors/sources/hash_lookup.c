@@ -188,12 +188,12 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     else answered = 1;
   }
 
-  int is_malicious = 0, is_found = 0;
+  int is_found = 0;
   const char *threat_label = NULL;
   if (mb) {
     cJSON *st = cJSON_GetObjectItem(mb, "status");
     if (st && cJSON_IsString(st) && strcmp(st->valuestring, "found") == 0) {
-      is_found = 1; is_malicious = 1;
+      is_found = 1;
       if (!threat_label) {
         cJSON *fam = cJSON_GetObjectItem(mb, "malware_family");
         if (fam && cJSON_IsString(fam)) threat_label = fam->valuestring;
@@ -213,11 +213,11 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (mb) cJSON_AddItemToObject(root, "malwarebazaar", mb);
 
   cJSON *assess = cJSON_CreateObject();
-  cJSON_AddBoolToObject(assess, "found", is_found);
-  cJSON_AddBoolToObject(assess, "malicious", is_malicious);
-  if (threat_label) cJSON_AddStringToObject(assess, "classification", threat_label);
-  const char *verdict = "MALICIOUS";   /* MalwareBazaar holds malware samples */
-  cJSON_AddStringToObject(assess, "verdict", verdict);
+  /* What MalwareBazaar stated: the sample is in its corpus, with its family.
+   * The local "malicious"/"MALICIOUS" verdict was removed 2026-12-12
+   * (owner's decision: no locally computed verdicts). */
+  cJSON_AddBoolToObject(assess, "in_malwarebazaar", is_found);
+  if (threat_label) cJSON_AddStringToObject(assess, "malware_family", threat_label);
   cJSON_AddItemToObject(root, "assessment", assess);
 
   char *bj = cJSON_PrintUnformatted(root);
@@ -225,7 +225,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   cJSON *props = cJSON_CreateObject();
   cJSON_AddStringToObject(props, "service", svc);
   cJSON_AddStringToObject(props, "entity", hash);
-  cJSON_AddStringToObject(props, "verdict", verdict);
+  cJSON_AddBoolToObject(props, "in_malwarebazaar", 1);
   if (threat_label) cJSON_AddStringToObject(props, "classification", threat_label);
   char *pj = cJSON_PrintUnformatted(props);
 
@@ -233,15 +233,15 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   snprintf(rk, sizeof rk, "hash:%s", hash);
   char title[400];
   if (threat_label)
-    snprintf(title, sizeof title, "%s — %s (%s)", hash, verdict, threat_label);
+    snprintf(title, sizeof title, "%s — in MalwareBazaar (%s)", hash, threat_label);
   else
-    snprintf(title, sizeof title, "%s — %s", hash, verdict);
+    snprintf(title, sizeof title, "%s — in MalwareBazaar", hash);
 
   intel_item it = {0};
   it.remote_key = rk;
   it.title = title;
   it.body = bj;
-  it.summary = is_malicious ? "malicious file hash" : "known file hash";
+  it.summary = "sample in MalwareBazaar";
   it.record_type = "osint_service_result";
   it.properties_json = pj;
   it.tags_json = "[\"osint-search\",\"HASH_LOOKUP\"]";

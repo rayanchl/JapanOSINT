@@ -6,7 +6,8 @@
  * (interval 0); the pipeline runs it with ctx->entity = a domain. Source:
  * RDAP via rdap.org (no key). Reproduces extract_domain → query_rdap (events:
  * registration/expiration/last-changed, status[], registrar via vcard fn,
- * nameservers ldhName) → age/trust_score/trust_category/red_flags exactly.
+ * nameservers ldhName) → age/red_flags (the local trust_score/trust_category
+ * were removed 2026-12-12).
  * result->success = (root has "dates"); confidence 85/30. Emits ONE
  * osint_service_result row; body = {success,confidence,data,error?} envelope
  * (data == the OSINTsaas service_result_t.data JSON), like ip_geolocation.c. */
@@ -21,7 +22,10 @@
 #include <ctype.h>
 #include <time.h>
 
-/* domain_age.c parse_date: ISO-8601 (YYYY-MM-DDThh:mm:ss) or YYYY-MM-DD. */
+/* domain_age.c parse_date: ISO-8601 (YYYY-MM-DDThh:mm:ss) or YYYY-MM-DD.
+ * RDAP/WHOIS dates are UTC: read with timegm(), never mktime(), which took
+ * them as the host's local time and shifted every age by the zone offset
+ * (owner's decision: UTC everywhere). */
 static time_t parse_date(const char *date_str) {
   if (!date_str) return 0;
   struct tm tm = {0};
@@ -29,11 +33,11 @@ static time_t parse_date(const char *date_str) {
              &tm.tm_year, &tm.tm_mon, &tm.tm_mday,
              &tm.tm_hour, &tm.tm_min, &tm.tm_sec) >= 3) {
     tm.tm_year -= 1900; tm.tm_mon -= 1;
-    return mktime(&tm);
+    return timegm(&tm);
   }
   if (sscanf(date_str, "%d-%d-%d", &tm.tm_year, &tm.tm_mon, &tm.tm_mday) == 3) {
     tm.tm_year -= 1900; tm.tm_mon -= 1;
-    return mktime(&tm);
+    return timegm(&tm);
   }
   return 0;
 }
@@ -44,41 +48,11 @@ static int calculate_age_days(time_t created) {
   return (int)(diff / 86400);
 }
 
-#define TRUST_SCORE_BASIS \
-  "locally computed by calculate_trust_score() in this collector, NOT an " \
-  "upstream reputation feed: base 50, then age +40 >10y / +30 >5y / +20 >2y / " \
-  "+10 >1y / -20 <30d, then RDAP status clientTransferProhibited +5, " \
-  "serverDeleteProhibited +5, pendingDelete -30, redemptionPeriod -20, " \
-  "clamped to 0..100. Inputs are RDAP facts; the weights are an in-tree " \
-  "heuristic."
-
-/* domain_age.c calculate_trust_score (verbatim).
- *
- * Every INPUT here is fetched (the RDAP registration event, the RDAP status
- * array), so the output is a deterministic function of real data, not an
- * invention — but the base 50 and the +40/+30/+20/+10/-20/±5/-30/-20 weights
- * are a judgement made in this file and nothing in the emitted row said so.
- * `trust_score: 90` sat in properties next to `registrar` and `created`, which
- * come from the registry, in the same shape a bought reputation feed would
- * emit. TRUST_SCORE_BASIS below travels with every emission of it. */
-static int calculate_trust_score(int age_days, const char *status) {
-  int score = 50;
-  if (age_days > 3650) score += 40;
-  else if (age_days > 1825) score += 30;
-  else if (age_days > 730) score += 20;
-  else if (age_days > 365) score += 10;
-  else if (age_days > 30) score += 0;
-  else score -= 20;
-  if (status) {
-    if (strstr(status, "clientTransferProhibited")) score += 5;
-    if (strstr(status, "serverDeleteProhibited")) score += 5;
-    if (strstr(status, "pendingDelete")) score -= 30;
-    if (strstr(status, "redemptionPeriod")) score -= 20;
-  }
-  if (score < 0) score = 0;
-  if (score > 100) score = 100;
-  return score;
-}
+/* calculate_trust_score() and its trust_category buckets were removed
+ * 2026-12-12 (owner's decision: no locally computed verdicts). The weights
+ * (base 50, +40 for >10 years, ...) were a judgement typed into this file,
+ * emitted beside registry facts in the shape of a reputation feed. The
+ * record now carries the RDAP facts (dates, age, status) only. */
 
 /* domain_age.c extract_domain: strip scheme, www., path, port; lowercase. */
 static char *extract_domain(const char *input) {
@@ -249,29 +223,7 @@ static cJSON *domain_age_build(http_client *http, const char *domain,
       cJSON_AddStringToObject(root, "registrar", registrar->valuestring);
 
     cJSON *status = cJSON_GetObjectItem(rdap, "status");
-    if (status) {
-      cJSON_AddItemToObject(root, "status", cJSON_Duplicate(status, 1));
-      char status_str[512] = "";
-      int sc = cJSON_GetArraySize(status);
-      for (int i = 0; i < sc; i++) {
-        cJSON *s = cJSON_GetArrayItem(status, i);
-        if (cJSON_IsString(s)) {
-          if (strlen(status_str) > 0) strncat(status_str, " ",
-              sizeof status_str - strlen(status_str) - 1);
-          strncat(status_str, s->valuestring,
-                  sizeof status_str - strlen(status_str) - 1);
-        }
-      }
-      int age_days = created_time > 0 ? calculate_age_days(created_time) : -1;
-      int trust = calculate_trust_score(age_days, status_str);
-      cJSON_AddNumberToObject(root, "trust_score", trust);
-      cJSON_AddStringToObject(root, "trust_score_basis", TRUST_SCORE_BASIS);
-      if (trust >= 80) cJSON_AddStringToObject(root, "trust_category", "highly_trusted");
-      else if (trust >= 60) cJSON_AddStringToObject(root, "trust_category", "trusted");
-      else if (trust >= 40) cJSON_AddStringToObject(root, "trust_category", "neutral");
-      else if (trust >= 20) cJSON_AddStringToObject(root, "trust_category", "suspicious");
-      else cJSON_AddStringToObject(root, "trust_category", "untrusted");
-    }
+    if (status) cJSON_AddItemToObject(root, "status", cJSON_Duplicate(status, 1));
 
     cJSON *nameservers = cJSON_GetObjectItem(rdap, "nameservers");
     if (nameservers)
@@ -291,10 +243,6 @@ static cJSON *domain_age_build(http_client *http, const char *domain,
       cJSON_AddItemToArray(red_flags,
         cJSON_CreateString("Domain is less than 30 days old - newly registered"));
   }
-  cJSON *trust = cJSON_GetObjectItem(root, "trust_score");
-  if (trust && cJSON_IsNumber(trust) && trust->valueint < 40)
-    cJSON_AddItemToArray(red_flags,
-      cJSON_CreateString("Low trust score - exercise caution"));
   if (cJSON_GetArraySize(red_flags) > 0)
     cJSON_AddItemToObject(analysis, "red_flags", red_flags);
   else cJSON_Delete(red_flags);
@@ -327,13 +275,6 @@ static int emit_one(intel_sink *sink, const char *svc, const char *prefix,
   cJSON *props = cJSON_CreateObject();
   cJSON_AddStringToObject(props, "service", svc);
   cJSON_AddStringToObject(props, "domain", domain);
-  cJSON *tc = cJSON_GetObjectItem(data, "trust_category");
-  if (tc && cJSON_IsString(tc)) cJSON_AddStringToObject(props, "trust_category", tc->valuestring);
-  cJSON *ts = cJSON_GetObjectItem(data, "trust_score");
-  if (ts && cJSON_IsNumber(ts)) {
-    cJSON_AddNumberToObject(props, "trust_score", ts->valueint);
-    cJSON_AddStringToObject(props, "trust_score_basis", TRUST_SCORE_BASIS);
-  }
   char *pj = cJSON_PrintUnformatted(props);
 
   char rk[320];
@@ -394,7 +335,7 @@ static const source_def domain_age_def = {
   .update_interval_sec = 0, .run = run_age,
   .category = "cyber", .type = "api",
   .url = "internal://osint/domain-age",
-  .description = "Compute domain age and trust score from RDAP dates.",
+  .description = "Domain age and registry status from RDAP.",
   .layer = NULL, .free_tier = 1,
 };
 REGISTER_SOURCE(domain_age_def)

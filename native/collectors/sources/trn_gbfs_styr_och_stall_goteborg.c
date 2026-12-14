@@ -37,7 +37,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (n < 0) return -1;
   if (have_bikes) {
     int v = trn_gbfs_vehicles(ctx, sink, "gbfs-styr-och-stall-goteborg",
-                              "Styr och Stall", bikes, NULL, 4000);
+                              "Styr och Stall", bikes, NULL, 0);
     if (v > 0) n += v;
   }
   fprintf(stderr, "[gbfs-styr-och-stall-goteborg] emitted %d\n", n);

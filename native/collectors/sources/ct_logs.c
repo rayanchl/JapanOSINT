@@ -15,11 +15,15 @@
 #include "lib/seenset.h"
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
+#include "_partial_failure.inc"   /* a refused log is not "no certificates" */
 #include <string.h>
 #include <strings.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>
+
+/* This run's fetch outcomes (run() owns it; one run per thread). */
+static __thread jo_failset *g_fs;
 
 /* crt.sh JSON → array of cert objects (dedup by clean_name, ≤500). */
 static cJSON *query_crt_sh(http_client *http, const char *domain) {
@@ -31,9 +35,14 @@ static cJSON *query_crt_sh(http_client *http, const char *domain) {
 
   http_response hr = {0};
   int hc = http_request(http, "GET", url, NULL, NULL, 0, 20000, 1, &hr);
-  if (hc != 0 || hr.status != 200 || !hr.body) { http_response_free(&hr); return results; }
+  if (hc != 0 || hr.status != 200 || !hr.body) {
+    jo_failset_note(g_fs, url, 0, hc != 0 ? -1 : hr.status, NULL);
+    http_response_free(&hr); return results;
+  }
   cJSON *j = cJSON_Parse(hr.body);
   http_response_free(&hr);
+  jo_failset_note(g_fs, url, cJSON_IsArray(j), 200,
+                  cJSON_IsArray(j) ? NULL : "HTTP 200 whose body is not a JSON array");
   if (!j || !cJSON_IsArray(j)) { if (j) cJSON_Delete(j); return results; }
 
   /* Growable set: the old fixed 500-slot ring stopped collecting once full, so
@@ -84,9 +93,14 @@ static cJSON *query_certspotter(http_client *http, const char *domain) {
     domain);
   http_response hr = {0};
   int hc = http_request(http, "GET", url, NULL, NULL, 0, 20000, 1, &hr);
-  if (hc != 0 || hr.status != 200 || !hr.body) { http_response_free(&hr); return results; }
+  if (hc != 0 || hr.status != 200 || !hr.body) {
+    jo_failset_note(g_fs, url, 0, hc != 0 ? -1 : hr.status, NULL);
+    http_response_free(&hr); return results;
+  }
   cJSON *j = cJSON_Parse(hr.body);
   http_response_free(&hr);
+  jo_failset_note(g_fs, url, cJSON_IsArray(j), 200,
+                  cJSON_IsArray(j) ? NULL : "HTTP 200 whose body is not a JSON array");
   if (j && cJSON_IsArray(j)) {
     int n = cJSON_GetArraySize(j);
     for (int i = 0; i < n; i++) {
@@ -118,6 +132,9 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (!domain || !*domain) return -1;
   if (strchr(domain, '@')) return -1;   /* upstream skips emails */
 
+  jo_failset fs;
+  jo_failset_init(&fs);
+  g_fs = &fs;
   /* Merge the two real feeds into one record array (same fetch logic). */
   cJSON *crt = query_crt_sh(ctx->http, domain);
   cJSON *cs = query_certspotter(ctx->http, domain);
@@ -196,8 +213,13 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
   seen_free(&seen);
   cJSON_Delete(crt);
-  (void)total; (void)emitted;
-  return 0;
+  (void)total;
+  /* A log that refused is named beside the other's certificates; with
+   * nothing stored the run failed (-1), never "no certificates". */
+  g_fs = NULL;
+  int rc = jo_failset_rc(&fs, emitted);
+  jo_failset_flush(&fs, sink, ctx->source_id, "ct-logs", emitted);
+  return rc;
 }
 
 static const source_def ct_logs_def = {

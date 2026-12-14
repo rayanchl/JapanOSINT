@@ -119,95 +119,154 @@ static int href_path_ok(const char *href) {
 
 static const char *WC24_BASE = "https://webcamera24.com/fr/countries/japan/";
 
-static int run(const source_ctx *ctx, intel_sink *sink) {
-  /* pageUrls = [base, ...[2,3,4,5,6].map(p => base?page=p)] */
-  const char *urls[6];
-  char ub[5][256];
-  urls[0] = WC24_BASE;
-  for (int p = 2; p <= 6; p++) {
-    snprintf(ub[p - 2], sizeof ub[p - 2], "%s?page=%d", WC24_BASE, p);
-    urls[p - 1] = ub[p - 2];
-  }
+/* The listing is paged (?page=N). The JS port read pages 1-6 and stopped,
+ * dropping every camera listed past page 6 without a word; this walks pages
+ * until one adds no camera it has not seen (the site repeats its last page
+ * or answers an empty one past the end). WC24_MAX_PAGES is a runaway guard,
+ * not a budget: reaching it files a truncation notice. */
+#define WC24_MAX_PAGES 200   /* exhaustive-ok: runaway guard; reaching it files a truncation notice */
 
-  char *htmls[6] = {0};
-  size_t total = 1;
-  int any = 0;
-  for (int i = 0; i < 6; i++) {
-    htmls[i] = feed_get_text(ctx->http, urls[i], 8000);
-    if (htmls[i] && htmls[i][0]) { total += strlen(htmls[i]) + 1; any = 1; }
-  }
-  if (!any) {
-    for (int i = 0; i < 6; i++) free(htmls[i]);
-    fprintf(stderr, "[cam-webcamera24] 0 (no html — likely WAF/empty)\n");
-    return 0;
-  }
-  char *html = malloc(total);
-  if (!html) { for (int i = 0; i < 6; i++) free(htmls[i]); return -1; }
-  html[0] = 0;
-  for (int i = 0; i < 6; i++) {
-    if (htmls[i] && htmls[i][0]) {
-      if (html[0]) strcat(html, "\n");
-      strcat(html, htmls[i]);
-    }
-    free(htmls[i]);
-  }
+typedef struct {
+  char **seen; int nseen, seencap;
+  int count, nogeo, oom;
+} wc24_state;
 
-  char **seen = NULL;
-  int nseen = 0, seencap = 0;
-  int count = 0;
+/* 1 when `href` is new (and remembered), 0 when seen, -1 out of memory. */
+static int wc24_remember(wc24_state *s, const char *href) {
+  for (int i = 0; i < s->nseen; i++)
+    if (strcmp(s->seen[i], href) == 0) return 0;
+  if (s->nseen == s->seencap) {
+    int nc = s->seencap ? s->seencap * 2 : 32;
+    char **ns = realloc(s->seen, (size_t)nc * sizeof *ns);
+    if (!ns) return -1;
+    s->seen = ns; s->seencap = nc;
+  }
+  char *d = strdup(href);
+  if (!d) return -1;
+  s->seen[s->nseen++] = d;
+  return 1;
+}
+
+/* A listed camera whose name gives no location: kept as a plain record (no
+ * point is invented), so the listing is not silently cut to the cameras a
+ * centroid table recognises. */
+static void wc24_emit_nogeo(intel_sink *sink, const char *name, const char *url) {
+  char rk[700];
+  snprintf(rk, sizeof rk, "webcamera24:%s", url);
+  cJSON *p = cJSON_CreateObject();
+  if (p) {
+    cJSON_AddStringToObject(p, "name", name);
+    cJSON_AddStringToObject(p, "url", url);
+    cJSON_AddStringToObject(p, "discovery_channel", "webcamera24");
+    cJSON_AddStringToObject(p, "camera_type", "aggregator_webcamera24");
+    cJSON_AddStringToObject(p, "geo_status",
+      "no location: the listing names no place the centroid table knows");
+  }
+  char *pj = p ? cJSON_PrintUnformatted(p) : NULL;
+  cJSON_Delete(p);
+  intel_item it = {0};
+  it.remote_key      = rk;
+  it.title           = name;
+  it.link            = url;
+  it.record_type     = "camera-listing";
+  it.properties_json = pj ? pj : "{}";
+  it.tags_json       = "[\"camera\",\"webcamera24\",\"no-geo\"]";
+  sink->emit(sink, &it);
+  free(pj);
+}
+
+/* Scan one listing page; returns how many NEW camera hrefs it held. */
+static int wc24_scan(const source_ctx *ctx, intel_sink *sink, const char *html,
+                     wc24_state *s) {
+  int fresh = 0;
   const char *cur = html;
   char href[512];
   char *inner;
-  while (         (cur = next_anchor(cur, href, sizeof href, &inner)) != NULL) {
+  while ((cur = next_anchor(cur, href, sizeof href, &inner)) != NULL) {
     if (!inner) continue;
     if (!href_path_ok(href)) { free(inner); continue; }
 
-    int dup = 0;
-    for (int s = 0; s < nseen; s++)
-      if (strcmp(seen[s], href) == 0) { dup = 1; break; }
-    if (dup) { free(inner); continue; }
-    if (nseen == seencap) {
-      seencap = seencap ? seencap * 2 : 32;
-      seen = realloc(seen, (size_t)seencap * sizeof *seen);
-    }
-    seen[nseen++] = strdup(href);
+    int r = wc24_remember(s, href);
+    if (r <= 0) { if (r < 0) s->oom = 1; free(inner); continue; }
+    fresh++;
 
     char *label = html_strip(inner);
     free(inner);
 
-    /* NO-FABRICATION: webcamera24 list pages carry no coordinates. Only emit
-     * when a location can be derived from the camera's own real name text; the
-     * blind TOKYO fallback (zero locational signal) would invent a point, so
-     * skip those rather than seed a fake marker. The matched centroid is an
-     * area anchor (prefecture/city), emitted exactly — no jitter — and flagged
-     * approximate so consumers know it is not the camera's GPS. */
+    char fullurl[640];
+    jo_abs_url(href, WC24_BASE, fullurl, sizeof fullurl);
+    const char *nm = (label && label[0]) ? label : "Webcamera24 feed";
+
+    /* NO-FABRICATION: webcamera24 list pages carry no coordinates. A point is
+     * placed only when a location can be derived from the camera's own real
+     * name text; the matched centroid is an area anchor (prefecture/city),
+     * emitted exactly — no jitter — and flagged approximate. Without one the
+     * camera is still kept, as a record with no point. */
     double lat, lon;
     const char *precision = NULL;
     if (!cam_centroid_find(label ? label : "", CAM_CENTROID_SCAN_1K, &lat, &lon,
                            &precision)) {
+      wc24_emit_nogeo(sink, nm, fullurl);
+      s->nogeo++;
       free(label);
       continue;
     }
 
-    char fullurl[640];
-    jo_abs_url(href, WC24_BASE, fullurl, sizeof fullurl);
-
-    const char *nm = (label && label[0]) ? label : "Webcamera24 feed";
     kv ex[3] = {0};
     ex[0].k = "url"; ex[0].sv = fullurl;
     ex[1].k = "geo_precision"; ex[1].sv = precision;
     ex[2].k = "geo_uncertain"; ex[2].is_bool = 1; ex[2].bv = 1;
     cJSON *f = make_feature(lat, lon, nm, "aggregator_webcamera24",
                             "webcamera24", ex, 3);
-    if (camera_upsert(ctx->db, sink, f, "webcamera24") >= 0) count++;
+    if (f && camera_upsert(ctx->db, sink, f, "webcamera24") >= 0) s->count++;
     cJSON_Delete(f);
     free(label);
   }
+  return fresh;
+}
 
-  for (int s = 0; s < nseen; s++) free(seen[s]);
-  free(seen);
-  free(html);
-  fprintf(stderr, "[cam-webcamera24] emitted %d\n", count);
+static int run(const source_ctx *ctx, intel_sink *sink) {
+  const char *sid = ctx->source_id ? ctx->source_id : "cam-webcamera24";
+  wc24_state s = {0};
+  int pages_ok = 0, page = 1;
+  const char *stop = NULL;
+  for (; page <= WC24_MAX_PAGES; page++) {
+    if (ctx->cancel && *ctx->cancel) { stop = "the run was cancelled"; break; }
+    char url[256];
+    if (page == 1) snprintf(url, sizeof url, "%s", WC24_BASE);
+    else           snprintf(url, sizeof url, "%s?page=%d", WC24_BASE, page);
+    feed_last_json_status_reset();
+    char *html = feed_get_text(ctx->http, url, 8000);
+    if (!html || !html[0]) {
+      long st = feed_last_json_status();
+      free(html);
+      /* A 404 past page 1 is the end of the listing; anything else is a
+       * page that was not read. */
+      if (page > 1 && st != 404) stop = "a listing page could not be read";
+      break;
+    }
+    pages_ok++;
+    int fresh = wc24_scan(ctx, sink, html, &s);
+    free(html);
+    if (s.oom) { stop = "out of memory while reading the listing"; break; }
+    if (fresh == 0) break;                        /* past the last page */
+  }
+  if (page > WC24_MAX_PAGES && !stop) stop = "the page guard was reached";
+
+  for (int i = 0; i < s.nseen; i++) free(s.seen[i]);
+  free(s.seen);
+
+  if (pages_ok == 0) {
+    fprintf(stderr, "[cam-webcamera24] page 1 could not be read (WAF or "
+                    "failure) — not an empty listing\n");
+    return -1;
+  }
+  if (stop)
+    jo_truncation_notice_ex(sink, sid, WC24_BASE, s.count + s.nogeo, -1, stop,
+                            "re-run; the listing is read until a page adds no "
+                            "new camera", NULL);
+  fprintf(stderr, "[cam-webcamera24] %d page(s): %d cameras placed, %d kept "
+                  "without a location\n", pages_ok, s.count, s.nogeo);
   return 0;
 }
 
