@@ -7,7 +7,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, cleanup, screen } from '@testing-library/react';
 import SearchHistoryDropdown from '../search/SearchHistoryDropdown.jsx';
 import AnnotationsSection from '../intel/AnnotationsSection.jsx';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 
 const mockAuth = vi.hoisted(() => ({ value: { me: { user: { id: 'u-me' } }, canManageWorkspace: false } }));
 vi.mock('../../auth/AuthContext.jsx', () => ({ useAuth: () => mockAuth.value }));

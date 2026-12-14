@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { LuExternalLink, LuDownload, LuShieldCheck, LuEye } from 'react-icons/lu';
 import { api } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';

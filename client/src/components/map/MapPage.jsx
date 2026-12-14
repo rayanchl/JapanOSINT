@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useEffect, useRef, useMemo, useLayoutEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router';
 import { LuX } from 'react-icons/lu';
 import MapView from './MapView';
 import LayerPanel from './LayerPanel';

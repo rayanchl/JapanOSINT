@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { LuEye, LuTrash2, LuPencil, LuX } from 'react-icons/lu';
 import { usePaged } from '../../hooks/useCases.js';
 import { api, errorMessage } from '../../api/client.js';

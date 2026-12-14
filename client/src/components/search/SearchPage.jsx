@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router';
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { LuBellPlus, LuClock, LuHistory, LuSearch, LuSparkles } from 'react-icons/lu';
 import { useAuthOptional } from '../../auth/AuthContext.jsx';
