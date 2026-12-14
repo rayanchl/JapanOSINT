@@ -80,6 +80,10 @@ def declares_paging(o, r=None):
     html row it is accepted by the generator and does nothing."""
     if o.get("page_param") or o.get("next_path"):
         return True
+    # slice_from: an entity run read in date slices that each fit one read
+    # (lib/hpengine.c hp_run_sliced) -- the paging of an upstream with no offset.
+    if o.get("slice_from"):
+        return True
     if r is not None and "{page}" in (r.get("url") or ""):
         return True
     return bool(r is not None and r.get("mode") == "json"
@@ -144,7 +148,7 @@ def read_unmeasured(path, today=None):
 
 
 C_ID = re.compile(r'\.id\s*=\s*"([A-Za-z0-9_]+)"')
-C_PAGING = re.compile(r'\.(page_param|next_path|page_walk)\s*=\s*[^0,\s]')
+C_PAGING = re.compile(r'\.(page_param|next_path|page_walk|slice_from)\s*=\s*[^0,\s]')
 C_OK = re.compile(r'exhaustive-ok|pagination-ok|pagination_ok')
 
 

@@ -159,6 +159,9 @@ static const hp_source HP3_GOV[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.data.gouv.fr/api/1/datasets/?q={q}&page_size=100",
     .array_path = "data",
+    /* measured 2026-12-13 from a host that reaches it: q=population reports total
+     * 468 and answers 100 with next_page naming page 2; the walk follows it. */
+    .next_path = "next_page",
     .description = "The French national open data platform: dataset title, "
       "organisation, licence, temporal coverage, spatial granularity "
       "and every resource with its format, URL and checksum. Includes "

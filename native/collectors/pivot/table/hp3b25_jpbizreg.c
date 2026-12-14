@@ -33,7 +33,13 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"pivot\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?Query={q}&Count=1000",
+    .url = "https://www.kkj.go.jp/api/?Query={q}&Count=1000&CFT_Issue_Date={wstart}/{wend}",
+    /* Read in date slices (lib/hpengine.c hp_run_sliced, 2026-12-13): Count
+     * stops at 1,000 and no offset is honoured, but CFT_Issue_Date partitions
+     * the corpus exactly (the prefecture rows below measured it: the count
+     * under 1900-01-01/2099-12-31 equals the unfiltered count). */
+    .slice_from = "1900-01-01",
+    .page_delay_ms = 3000,   /* KKJ timed out every connection after ~30 unpaced slice requests (2026-12-14) */
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
     .date_keys = "CftIssueDate,Date",
@@ -51,21 +57,21 @@ static const hp_source HP3B25_JPBIZREG[] = {
       "that name the firm as an incumbent or an awardee; zzqxv9 "
       "returned 0 hits, so the filter is real. The portal caps Count at "
       "1,000 and honours no offset parameter of any name, so a busy "
-      "keyword is answered with the NEWEST 1,000 — 清掃 now reports 62,255 "
-      "hits — which is a window over the newest records rather than an "
-      "arbitrary slice (the default order is newest first, checked), and "
-      "the run states how many of how many it used. The prefecture rows "
+      "keyword is read in issue-date slices that each fit one read: the "
+      "run counts the range, halves it while it holds more than 1,000 and "
+      "reads every slice, so 清掃 (62,308 hits) is answered whole, at about "
+      "three requests per thousand results. The prefecture rows "
       "below read the same corpus exhaustively by date instead — 97.7% of "
       "it, measured 2026-10-22: 清掃 answers 62,308 hits and the same query "
       "summed over LG_Code 01..47 answers 60,902, so about one notice in "
       "forty-four carries no prefecture code at all. Those are national "
       "bodies (日本中央競馬会, 林野庁, the national research institutes, JST), and "
       "no value of LG_Code selects them — 00, 0, 000000, 48 and 99 each "
-      "answer 0 hits. CFT_Issue_Date does compose with this pivot's own "
-      "Query (清掃 in 2026: 13,406 of the 62,308), so slicing an entity's "
-      "answer by date is possible; it is not done because a busy keyword "
-      "needs windows near a week to fit under the 1,000 cap, which is "
-      "several hundred requests for one question a person is waiting on." },
+      "answer 0 hits. Those national bodies are reached here, by the "
+      "query itself. CFT_Issue_Date composes with this pivot's own Query "
+      "(清掃 in 2026: 13,406 of the 62,308), which is what the slicing "
+      "stands on; declined on cost 2026-10-22, adopted 2026-12-13 under the "
+      "owner's rule that a source reaching its limit pages." },
 
   { .id = "JP25_JPBIZ_KKJ_ORG", .name = "KKJ public procurement portal - by issuing organisation",
     .name_ja = "官公需情報ポータルサイト 発注機関名検索",
@@ -74,7 +80,13 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"organisation\",\"pivot\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?Organization_Name={q}&Count=1000",
+    .url = "https://www.kkj.go.jp/api/?Organization_Name={q}&Count=1000&CFT_Issue_Date={wstart}/{wend}",
+    /* Read in date slices (lib/hpengine.c hp_run_sliced, 2026-12-13): Count
+     * stops at 1,000 and no offset is honoured, but CFT_Issue_Date partitions
+     * the corpus exactly (the prefecture rows below measured it: the count
+     * under 1900-01-01/2099-12-31 equals the unfiltered count). */
+    .slice_from = "1900-01-01",
+    .page_delay_ms = 3000,   /* KKJ timed out every connection after ~30 unpaced slice requests (2026-12-14) */
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
     .date_keys = "CftIssueDate,Date",
@@ -86,9 +98,10 @@ static const hp_source HP3B25_JPBIZREG[] = {
       "returned 3,170 notices, zzqxv9 returned 0. This is the pivot for "
       "a public body rather than a supplier - it lists everything that "
       "body has put out to tender, with category and date, which is the "
-      "primary record of what a ministry or a city is buying. Bounded the "
-      "same way as the full-text pivot above: the newest 1,000 for the "
-      "body asked about, with the remainder disclosed." },
+      "primary record of what a ministry or a city is buying. Read the "
+      "same way as the full-text pivot above: in issue-date slices that "
+      "each fit one read, so a body with more than 1,000 notices is "
+      "answered whole." },
 
   /* ── KKJ per prefecture: one date-window cycle each ─────────────────────
    *
@@ -184,7 +197,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"hokkaido\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=01&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=01&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 363 windows measured 2026-12-13, the fullest 627 (2024-01-28/2024-02-02) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -210,7 +223,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"aomori\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=02&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=02&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 49 windows measured 2026-12-13, the fullest 386 (2024-06-14/2024-07-28) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -236,7 +249,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"iwate\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=03&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=03&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 50 windows measured 2026-12-13, the fullest 492 (2025-07-31/2025-09-12) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -262,7 +275,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"miyagi\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=04&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=04&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 115 windows measured 2026-12-13, the fullest 612 (2025-01-22/2025-02-09) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -288,7 +301,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"akita\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=05&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=05&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 51 windows measured 2026-12-13, the fullest 508 (2026-01-24/2026-03-07) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -314,7 +327,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"yamagata\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=06&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=06&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 47 windows measured 2026-12-13, the fullest 531 (2025-02-13/2025-03-31) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -340,7 +353,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"fukushima\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=07&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=07&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 91 windows measured 2026-12-13, the fullest 484 (2023-05-15/2023-06-07) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -366,7 +379,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"ibaraki\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=08&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=08&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 168 windows measured 2026-12-13, the fullest 696 (2026-01-21/2026-02-02) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -392,7 +405,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"tochigi\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=09&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=09&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 26 windows measured 2026-12-13, the fullest 338 (2026-01-23/2026-04-16) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -418,7 +431,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"gunma\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=10&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=10&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 32 windows measured 2026-12-13, the fullest 372 (2025-12-26/2026-03-05) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -444,7 +457,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"saitama\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=11&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=11&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 156 windows measured 2026-12-13, the fullest 604 (2026-01-23/2026-02-05) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -470,7 +483,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"chiba\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=12&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=12&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 145 windows measured 2026-12-13, the fullest 775 (2022-05-26/2022-06-09) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -496,7 +509,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"tokyo\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=13&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=13&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 544 windows measured 2026-12-13, the fullest 806 (2024-01-30/2024-02-02) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -522,7 +535,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"kanagawa\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=14&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=14&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 136 windows measured 2026-12-13, the fullest 536 (2024-06-18/2024-07-03) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -548,7 +561,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"niigata\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=15&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=15&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 87 windows measured 2026-12-13, the fullest 507 (2024-01-31/2024-02-24) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -574,7 +587,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"toyama\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=16&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=16&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; every window is under it (measured 2026-12-13, 363 windows) except two single days, 2021-06-07 (1,449) and 2022-06-06 (1,161), that no window width can split and Category does not partition (most notices carry none); the run's notice states the cut (OPEN_ITEMS C2) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -605,7 +618,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"ishikawa\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=17&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=17&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 50 windows measured 2026-12-13, the fullest 470 (2026-01-23/2026-03-07) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -631,7 +644,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"fukui\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=18&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=18&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 25 windows measured 2026-12-13, the fullest 254 (2023-12-17/2024-03-15) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -657,7 +670,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"yamanashi\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=19&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=19&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 46 windows measured 2026-12-13, the fullest 361 (2026-05-23/2026-07-09) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -683,7 +696,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"nagano\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=20&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=20&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 99 windows measured 2026-12-13, the fullest 516 (2024-02-19/2024-03-11) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -709,7 +722,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"gifu\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=21&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=21&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 91 windows measured 2026-12-13, the fullest 492 (2024-11-17/2024-12-10) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -735,7 +748,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"shizuoka\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=22&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=22&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 55 windows measured 2026-12-13, the fullest 362 (2023-05-31/2023-07-09) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -761,7 +774,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"aichi\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=23&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=23&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 66 windows measured 2026-12-13, the fullest 524 (2026-01-23/2026-02-24) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -789,7 +802,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"mie\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=24&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=24&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 25 windows measured 2026-12-13, the fullest 396 (2021-03-29/2021-06-23) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -815,7 +828,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"shiga\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=25&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=25&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 25 windows measured 2026-12-13, the fullest 269 (2025-12-06/2026-03-05) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -841,7 +854,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"kyoto\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=26&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=26&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 73 windows measured 2026-12-13, the fullest 695 (2026-01-05/2026-02-03) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -867,7 +880,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"osaka\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=27&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=27&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 128 windows measured 2026-12-13, the fullest 517 (2026-01-28/2026-02-13) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -893,7 +906,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"hyogo\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=28&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=28&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; every window is under it (measured 2026-12-13, 168 windows) except two single days, 2025-05-15 (1,669) and 2026-04-26 (3,253), that no window width can split and Category does not partition (most notices carry none); the run's notice states the cut (OPEN_ITEMS C2) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -919,7 +932,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"nara\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=29&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=29&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 40 windows measured 2026-12-13, the fullest 367 (2025-03-21/2025-05-14) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -945,7 +958,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"wakayama\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=30&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=30&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 55 windows measured 2026-12-13, the fullest 542 (2023-01-31/2023-03-11) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -971,7 +984,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"tottori\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=31&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=31&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 25 windows measured 2026-12-13, the fullest 238 (2025-12-06/2026-03-05) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -997,7 +1010,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"shimane\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=32&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=32&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 25 windows measured 2026-12-13, the fullest 204 (2025-12-06/2026-03-05) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -1023,7 +1036,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"okayama\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=33&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=33&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 75 windows measured 2026-12-13, the fullest 597 (2023-07-18/2023-08-15) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -1049,7 +1062,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"hiroshima\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=34&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=34&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 198 windows measured 2026-12-13, the fullest 707 (2025-02-16/2025-02-26) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -1075,7 +1088,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"yamaguchi\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=35&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=35&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 34 windows measured 2026-12-13, the fullest 452 (2025-01-12/2025-03-16) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -1101,7 +1114,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"tokushima\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=36&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=36&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 25 windows measured 2026-12-13, the fullest 356 (2025-04-16/2025-07-11) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -1127,7 +1140,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"kagawa\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=37&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=37&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 52 windows measured 2026-12-13, the fullest 779 (2026-01-23/2026-03-05) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -1153,7 +1166,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"ehime\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=38&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=38&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 35 windows measured 2026-12-13, the fullest 359 (2026-01-02/2026-03-05) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -1179,7 +1192,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"kochi\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=39&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=39&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 59 windows measured 2026-12-13, the fullest 430 (2026-01-25/2026-03-02) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -1205,7 +1218,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"fukuoka\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=40&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=40&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 95 windows measured 2026-12-13, the fullest 906 (2024-01-10/2024-02-01) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -1231,7 +1244,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"saga\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=41&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=41&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 29 windows measured 2026-12-13, the fullest 385 (2025-12-30/2026-03-15) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -1257,7 +1270,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"nagasaki\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=42&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=42&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 29 windows measured 2026-12-13, the fullest 414 (2025-01-03/2025-03-20) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -1283,7 +1296,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"kumamoto\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=43&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=43&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 41 windows measured 2026-12-13, the fullest 397 (2025-12-08/2026-01-29) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -1309,7 +1322,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"oita\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=44&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=44&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 25 windows measured 2026-12-13, the fullest 347 (2024-03-16/2024-06-13) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -1335,7 +1348,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"miyazaki\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=45&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=45&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 29 windows measured 2026-12-13, the fullest 358 (2023-07-02/2023-09-15) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -1361,7 +1374,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"kagoshima\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=46&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=46&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 55 windows measured 2026-12-13, the fullest 378 (2026-01-15/2026-02-23) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
@@ -1387,7 +1400,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"prefecture\",\"okinawa\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?LG_Code=47&Count=1000"
+    .url = "https://www.kkj.go.jp/api/?LG_Code=47&Count=1000"   /* exhaustive-ok: the portal caps a read at Count=1000 and honours no offset; window_days keeps every window under it: 48 windows measured 2026-12-13, the fullest 547 (2025-02-27/2025-04-13) */
            "&CFT_Issue_Date={wstart}/{wend}",
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
