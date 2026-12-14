@@ -16,7 +16,9 @@
  * Not wired, with the reason in docs/detail-hops-unwired.tsv: bn-mofe-tender-
  * notices, id-jakarta-slf-buildings and sg-acra-entities-master (the detail
  * returns the list record again), de-opensensemap-box-detail (the list is one
- * hard-coded box; the registry that would feed it caps at 20 with no paging)
+ * hard-coded box; the registry that would feed it caps at 20 with no paging,
+ * so the new row de-opensensemap-boxes below reads the one scope that fits
+ * under the cap, Japan's bounding rectangle, and walks each box's sensors)
  * and us-scotus-slip-opinions-rss (the list itself is wrong data).
  *
  * This file is the maintained copy. */
@@ -179,6 +181,40 @@ static const hp_source HP3B89_DETAILHOPS[] = {
       "empty wards arrays; each province is followed to v2/p/<code>?depth=2, which fills them. "
       "Complements vn-admin-provinces, which reads the pre-2025 63-province structure. Verified "
       "2026-12-13: Ha Noi gave 126 wards, Ca Mau 64." },
+
+  /* The box list de-opensensemap-box-detail could not have. /boxes has no
+   * cursor at all (offset= and page= are ignored: the same first records come
+   * back, measured 2026-12-13) and refuses limit > 20 with HTTP 422, so the
+   * only COMPLETE read is a scope that holds fewer than 20 boxes. Japan's
+   * extreme-point rectangle holds 17. page_walk = 1 is the guard for the day
+   * it holds 20: a full page makes the walk ask offset=20, the upstream
+   * re-serves the same records, and the engine files its repeated-page notice
+   * instead of passing the cap off as the whole scope. */
+  { .id = "de-opensensemap-boxes",
+    .name = "openSenseMap boxes in the Japan bounding rectangle, with their sensors",
+    .collector = "de_environment", .category = "environment",
+    .record_type = "environment-record",
+    .tags = "\"de\",\"jp\",\"environment\",\"batch89\",\"detail-hop\"", .lang = "en",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .portal = "https://opensensemap.org/",
+    .url = "https://api.opensensemap.org/boxes?bbox=122.9,20.4,154.0,45.6&limit=20",
+    .title_keys = "name", .id_keys = "id",
+    .detail_url = "https://api.opensensemap.org/boxes/{v}/sensors", .detail_key = "id",
+    .detail_path = "sensors",
+    .page_walk = 1,
+    .interval = 86400,
+    .description = "Every openSenseMap citizen-sensor box inside Japan's extreme-point rectangle "
+      "(longitude 122.9-154.0, latitude 20.4-45.6: Yonaguni to Minamitorishima, Okinotorishima "
+      "to Soya). The rectangle is the scope, so it also takes in South Korea and part of "
+      "north-east China. Measured 2026-12-13: 17 boxes, 3 of them in Japan (Tsukuba, Inzai, "
+      "Higashi-Matsuyama), 14 in Korea and China; the platform holds 17,251 (api /stats). "
+      "Fields: id, name, model, exposure, description, link, image, createdAt, updatedAt, "
+      "latitude, longitude, height. /boxes has no paging (offset and page are ignored) and "
+      "refuses limit above 20, so this read is complete only while the rectangle holds fewer "
+      "than 20 boxes; at 20 the engine discloses a repeated page. Each box is followed to "
+      "boxes/<id>/sensors: every sensor's title, unit, sensor type, status and last "
+      "measurement (value and time). Verified 2026-12-13: Tsukuba gave 7 sensors "
+      "(temperature, humidity, pressure, light, UV, PM10, PM2.5), Inzai 3." },
 
 };
 HP_REGISTER_TABLE(HP3B89_DETAILHOPS)
