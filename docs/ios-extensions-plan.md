@@ -67,9 +67,9 @@ network calls on your behalf with the user's bearer token, so the app writes a
 small snapshot file and the widget reads it.
 
 1. Apple Developer portal → Identifiers → App Groups → register
-   **`group.com.rayanchl.japanosint`**
+   **`group.RCorp.JapanOsintApp`**
    (If you prefer a different id, change `AppGroup.identifier` in
-   `ios/JapanOsintApp/Widgets/SharedSnapshot.swift` — it is defined in exactly
+   `ios/Shared/SharedSnapshot.swift` — it is defined in exactly
    one place.)
 2. In Xcode, for **each** of the three targets (app, widget, share):
    Signing & Capabilities → **+ Capability** → **App Groups** → tick the group.
@@ -94,7 +94,7 @@ mode looks exactly like "the widget doesn't work", so verify this first.
    `ios/JapanOsintWidgets/` (Create groups, target = JapanOsintWidgets only).
 3. Tick **both** app and widget membership (File Inspector → Target
    Membership) on exactly these two files — they are the only shared ones:
-   - `ios/JapanOsintApp/Widgets/SharedSnapshot.swift`
+   - `ios/Shared/SharedSnapshot.swift`
    - `ios/JapanOsintApp/Widgets/SearchActivityAttributes.swift`
 
    Everything else is one side or the other. The Live Activity's *view*
@@ -178,8 +178,8 @@ These compile into the app target automatically. Two things to wire once:
 1. Signing & Capabilities → **+ Capability → Background Modes** → tick
    **Background fetch** and **Background processing**.
 2. Info.plist → `BGTaskSchedulerPermittedIdentifiers` (array):
-   - `com.rayanchl.japanosint.refresh`
-   - `com.rayanchl.japanosint.sync`
+   - `RCorp.JapanOsintApp.refresh`
+   - `RCorp.JapanOsintApp.sync`
 3. Register both in `JapanOsintApp.init()` — see
    `ios/JapanOsintApp/Background/BackgroundRefresh.swift`.
 
