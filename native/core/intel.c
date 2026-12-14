@@ -18,6 +18,7 @@
 #include <ctype.h>
 #include "../lib/joclock.h"
 #include "../lib/seenset.h"  /* seen_hset: the distinct-uid set of rule 4b */
+#include "../third_party/cJSON.h"  /* DETAIL CARRIED OVER merges two property sets */
 
 /* ── `stored`: how many DISTINCT rows a run actually left behind ──────────
  *
@@ -106,6 +107,7 @@ typedef struct {
   long   truncation_n;
   sqlite3      *stmt_db;      /* the connection the statements below belong to */
   sqlite3_stmt *q_probe, *q_upsert, *q_touch;
+  sqlite3_stmt *q_prev;       /* DETAIL CARRIED OVER: the stored row of a pending record */
   fts_stmts     fts;
   EVP_MD_CTX   *md;           /* content-hash context, reused across emits */
   /* BATCHED WRITES (see the block above emit()). */
@@ -129,8 +131,8 @@ static void fts_stmts_free(fts_stmts *f) {
 
 static void sink_stmts_free(sink_state *st) {
   sqlite3_finalize(st->q_probe); sqlite3_finalize(st->q_upsert);
-  sqlite3_finalize(st->q_touch);
-  st->q_probe = st->q_upsert = st->q_touch = NULL;
+  sqlite3_finalize(st->q_touch); sqlite3_finalize(st->q_prev);
+  st->q_probe = st->q_upsert = st->q_touch = st->q_prev = NULL;
   fts_stmts_free(&st->fts);
   st->stmt_db = NULL;
 }
@@ -624,8 +626,187 @@ static void pend_free(pend *p) {
   free(p);
 }
 
-/* Everything about a record that needs no database. NULL when the item has no
- * uid/remote_key (the caller reports -1, as before) or on OOM. */
+/* ── DETAIL CARRIED OVER (2026-12-13) ─────────────────────────────────────
+ *
+ * An hpengine row with a second hop (lib/hpengine.h, detail_url) deepens as
+ * many records a run as its budget allows and emits the rest from the list
+ * response with `"_detail_pending":true`. Its budget now ROTATES: each run's
+ * hops start where the previous run's stopped, so over successive runs every
+ * record is deepened — and every run also re-emits, pending, the records an
+ * earlier run deepened. The upsert replaces `properties` whole, so without
+ * this each of those re-emits would erase the `detail.*` fields stored a run
+ * earlier, and the rotation would only ever move the hole around.
+ *
+ * So a pending record whose stored row holds a successful hop — `detail_url`
+ * present, no `_detail_error`, not itself pending — keeps that hop's fields:
+ *   - every stored `detail.*` key and `detail_url` the new record does not
+ *     carry itself (the list's own fields are this run's and always win);
+ *   - `_detail_pending` is dropped; when the merged record differs from the
+ *     stored one (so it is written), `_detail_carried_from` names when the
+ *     carried detail was stored (that row's fetched_at, or the time an earlier
+ *     carry already recorded), so a written record never claims this run
+ *     fetched its detail. When it does not differ, nothing is written at all
+ *     (below) and the stored row is still the deepening run's own;
+ *   - body / summary / published_at the new record leaves NULL are kept from
+ *     the stored row (a row may pick them out of `detail.*`), and so is a
+ *     coordinate the stored row had from its own fields (geom_source native)
+ *     when the new record has none.
+ * Nothing is carried onto a record that was deepened this run, onto a record
+ * whose earlier hop failed, or from a row that was never deepened.
+ *
+ * WHERE THE CARRIED KEYS GO, AND THE CONTENT HASH. The carried keys take the
+ * place `_detail_pending` held, in the stored row's order — which is where
+ * hpengine put them when it deepened the record (hp_deepen appends `detail.*`
+ * and `detail_url` at exactly that point). So when this run's list record is
+ * the one the deepening run saw, the merge reproduces the deepened record byte
+ * for byte, its content hash (recomputed here over what will be stored) is
+ * the stored one, and the write is an UNCHANGED RE-FETCH costing only
+ * last_seen_at — a rotation does not rewrite every record it passes over.
+ * Only when something differs is `_detail_carried_from` added and the row
+ * written; the next identical pending re-emit then reproduces THAT row and is
+ * unchanged too. Records deepened again by a later run are written in full,
+ * as any changed record is.
+ *
+ * It is the one READ pend_make() makes: on the collector's thread, outside
+ * any write transaction (a batched record is written later, so the lock is
+ * never held for it), and only for a record that says it is pending. The
+ * statement is reset at once so no read snapshot outlives it. A pending record
+ * whose uid repeats inside one unflushed batch sees the row as it was before
+ * the batch, which is what that uid collision already costs. */
+static char *col_dup(sqlite3_stmt *q, int i) {
+  if (sqlite3_column_type(q, i) == SQLITE_NULL) return NULL;
+  const char *v = (const char *)sqlite3_column_text(q, i);
+  return v ? strdup(v) : NULL;
+}
+
+/* The content hash of a pend as it will be stored — content_hash() over the
+ * same fields pend_make() copied out of the intel_item. */
+static int pend_hash(sink_state *st, const pend *p, unsigned char out[CONTENT_HASH_LEN]) {
+  intel_item it = {0};
+  it.title = p->title; it.body = p->body; it.summary = p->summary;
+  it.link = p->link; it.author = p->author; it.lang = p->lang;
+  it.published_at = p->published_at;
+  it.has_geo = p->has_geo; it.lat = p->lat; it.lon = p->lon;
+  it.geometry_geojson = p->geojson;
+  it.record_type = p->rtype; it.sub_source_id = p->subsrc;
+  it.properties_json = p->props; it.tags_json = p->tags;
+  return content_hash(st, &it, out);
+}
+
+static int carried_key(const char *k) {
+  return k && (!strncmp(k, "detail.", 7) || !strcmp(k, "detail_url") ||
+               !strcmp(k, "_detail_carried_from"));
+}
+
+static void detail_carry(sink_state *st, pend *p, size_t *bytes) {
+  if (p->is_notice || !p->props || !strstr(p->props, "\"_detail_pending\":true")) return;
+  sqlite3 *h = st->db ? st->db->h : NULL;
+  if (!h) return;
+  sqlite3_stmt *q = stmt_get(h, &st->q_prev,
+    "SELECT properties, fetched_at, body, summary, published_at,"
+    "       lat, lon, geom_source, geometry, content_hash"
+    "  FROM intel_items WHERE uid=?1");
+  if (!q) return;
+  sqlite3_bind_text(q, 1, p->uid, -1, SQLITE_TRANSIENT);
+  if (sqlite3_step(q) != SQLITE_ROW) { sqlite3_reset(q); return; }
+  char *sprops = col_dup(q, 0), *sfetched = col_dup(q, 1), *sbody = col_dup(q, 2),
+       *ssum = col_dup(q, 3), *spub = col_dup(q, 4), *sgeom_src = col_dup(q, 7),
+       *sgeom = col_dup(q, 8);
+  int s_has_geo = sqlite3_column_type(q, 5) != SQLITE_NULL &&
+                  sqlite3_column_type(q, 6) != SQLITE_NULL;
+  double slat = sqlite3_column_double(q, 5), slon = sqlite3_column_double(q, 6);
+  unsigned char shash[CONTENT_HASH_LEN];
+  int s_has_hash = sqlite3_column_bytes(q, 9) == CONTENT_HASH_LEN &&
+                   sqlite3_column_blob(q, 9) != NULL;
+  if (s_has_hash) memcpy(shash, sqlite3_column_blob(q, 9), CONTENT_HASH_LEN);
+  sqlite3_reset(q);
+
+  cJSON *so = (sprops && strstr(sprops, "\"detail_url\"")) ? cJSON_Parse(sprops) : NULL;
+  cJSON *io = so ? cJSON_Parse(p->props) : NULL;
+  cJSON *mo = NULL;
+  if (cJSON_IsObject(so) && cJSON_IsObject(io) &&
+      cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(io, "_detail_pending")) &&
+      !cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(so, "_detail_pending")) &&
+      cJSON_IsString(cJSON_GetObjectItemCaseSensitive(so, "detail_url")) &&
+      !cJSON_GetObjectItemCaseSensitive(so, "_detail_error") &&
+      (mo = cJSON_CreateObject()) != NULL) {
+    /* This run's record, in its own order, with the stored hop's keys in the
+     * slot `_detail_pending` held. */
+    int n_mo = 0;                     /* members of `mo` so far */
+    int after_slot = -1;              /* where the marker goes: after the carried keys */
+    int has_marker = 0;
+    const cJSON *f, *g;
+    cJSON_ArrayForEach(f, io) {
+      if (!f->string) continue;
+      if (strcmp(f->string, "_detail_pending") != 0) {
+        cJSON *dup = cJSON_Duplicate(f, 1);
+        if (dup) { cJSON_AddItemToObject(mo, f->string, dup); n_mo++; }
+        continue;
+      }
+      cJSON_ArrayForEach(g, so) {
+        if (!carried_key(g->string) || cJSON_GetObjectItemCaseSensitive(io, g->string))
+          continue;
+        cJSON *dup = cJSON_Duplicate(g, 1);
+        if (!dup) continue;
+        cJSON_AddItemToObject(mo, g->string, dup);
+        n_mo++;
+        if (!strcmp(g->string, "_detail_carried_from")) has_marker = 1;
+      }
+      after_slot = n_mo;
+    }
+    if (!p->body && sbody)            { p->body = sbody; sbody = NULL; }
+    if (!p->summary && ssum)          { p->summary = ssum; ssum = NULL; }
+    if (!p->published_at && spub)     { p->published_at = spub; spub = NULL; }
+    if (!p->has_geo && !p->geojson && s_has_geo &&
+        sgeom_src && !strcmp(sgeom_src, "native")) {
+      p->has_geo = 1; p->lat = slat; p->lon = slon;
+      p->geom_src = NULL;                     /* "native" */
+      p->geojson = sgeom; sgeom = NULL;
+    }
+    char *merged = cJSON_PrintUnformatted(mo);
+    if (merged) {
+      free(p->props);
+      p->props = merged;
+      *bytes += strlen(merged);
+      unsigned char mh[CONTENT_HASH_LEN];
+      int have = pend_hash(st, p, mh);
+      int same = have && s_has_hash && memcmp(mh, shash, CONTENT_HASH_LEN) == 0;
+      if (!same && !has_marker) {
+        /* It differs from what is stored, so it is written: say when the
+         * carried detail was fetched, right after the carried keys. */
+        cJSON *mk = cJSON_CreateString(sfetched ? sfetched : "unknown");
+        if (mk) {
+          /* Inserted by position on the object's member list (what
+           * cJSON_InsertItemInArray walks), so the key is set by hand; it is
+           * freed with the item, as any member's is. An index past the end
+           * appends. */
+          mk->string = strdup("_detail_carried_from");
+          if (!mk->string || !cJSON_InsertItemInArray(mo, after_slot, mk)) {
+            cJSON_Delete(mk);
+            mk = NULL;
+          }
+        }
+        if (mk) {
+          char *m2 = cJSON_PrintUnformatted(mo);
+          if (m2) {
+            free(p->props);
+            p->props = m2;
+            *bytes += strlen(m2);
+            have = pend_hash(st, p, mh);
+          }
+        }
+      }
+      if (have) { memcpy(p->ch, mh, CONTENT_HASH_LEN); p->have_hash = 1; }
+    }
+  }
+  cJSON_Delete(mo); cJSON_Delete(so); cJSON_Delete(io);
+  free(sprops); free(sfetched); free(sbody); free(ssum); free(spub);
+  free(sgeom_src); free(sgeom);
+}
+
+/* Everything about a record that needs no database write (its one read is
+ * detail_carry(), above). NULL when the item has no uid/remote_key (the
+ * caller reports -1, as before) or on OOM. */
 static pend *pend_make(sink_state *st, const intel_item *it, int *no_uid) {
   *no_uid = 0;
   pend *p = calloc(1, sizeof *p);
@@ -648,6 +829,9 @@ static pend *pend_make(sink_state *st, const intel_item *it, int *no_uid) {
   p->rtype = dup0(it->record_type, &b); p->subsrc = dup0(it->sub_source_id, &b);
   p->tags  = dup0(it->tags_json ? it->tags_json : "[]", &b);
   p->props = dup0(it->properties_json ? it->properties_json : "{}", &b);
+  /* A pending record keeps the detail an earlier run stored (DETAIL CARRIED
+   * OVER, above). Before local placement, which then sees the merged fields. */
+  detail_carry(st, p, &b);
   /* LOCAL PLACEMENT ON INGEST (core/localgeo.h). A record that arrives with no
    * coordinate and no geometry of its own is placed here, off the write lock:
    * first by the point its own fields carry in a CRS the request declared
@@ -671,10 +855,12 @@ static pend *pend_make(sink_state *st, const intel_item *it, int *no_uid) {
     }
   }
   /* Segmented once, used twice: the FTS mirror inside the transaction and the
-   * simhash fingerprint after it. */
-  p->seg_title = fts_segment(it->title ? it->title : "");
-  p->seg_body  = fts_segment_body(it->body);
-  fts_prep_make(&p->fp, it->summary, it->link, it->author,
+   * simhash fingerprint after it. From the pend's own copies, which are the
+   * item's except where detail_carry() kept a stored body/summary: the search
+   * row must index what the row will hold. */
+  p->seg_title = fts_segment(p->title ? p->title : "");
+  p->seg_body  = fts_segment_body(p->body);
+  fts_prep_make(&p->fp, p->summary, p->link, p->author,
                 p->tags ? p->tags : "[]", p->props ? p->props : "{}");
   p->bytes = b * 2 + sizeof *p;     /* the segmented copies are about as big again */
   return p;

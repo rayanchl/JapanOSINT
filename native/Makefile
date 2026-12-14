@@ -231,7 +231,7 @@ hptest:
 rsstest:
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o bin/rss_atom_test tests/rss_atom_test.c lib/rss_atom.c \
-	  lib/feedlib.c lib/csv.c lib/hpengine.c lib/datetok.c lib/htmlparse.c \
+	  lib/feedlib.c lib/csv.c lib/hpengine.c lib/datetok.c lib/htmlparse.c lib/json5.c \
 	  lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c lib/geompoint.c lib/joenv.c \
 	  collectors/pivot/table/hp_uk_deep.c \
 	  third_party/cJSON.c $(LDLIBS) $(ICONV_LIB) -lz

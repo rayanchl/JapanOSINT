@@ -1393,6 +1393,14 @@ typedef struct {
   int   deep_done, deep_failed, deep_pending;
   int   deep_by_time;       /* the clock, not the count, stopped the hops    */
   double deep_deadline;
+  /* THE ROTATION (hpengine.h, detail_url). `deep_seq` numbers every record
+   * that reaches the second-hop decision, in walk order; `deep_from` is where
+   * this run's hops START (the previous run's stopping point, read back from
+   * the stored position); `deep_before` counts the records ahead of it, which
+   * an earlier run of the rotation deepened and this one emits pending; and
+   * `deep_cut` is 1 + the index of the first record the BUDGET refused (0 =
+   * the budget never ran out), which is where the next run starts. */
+  int   deep_seq, deep_from, deep_before, deep_cut;
   /* Detail URLs already fetched successfully this run → the fields that hop
    * merged. Many list records can point at ONE detail record (every DHS data
    * point names its indicator; 17,451 Ethiopian values share a few hundred
@@ -1613,6 +1621,24 @@ static int hp_detail_admit(hp_run_state *st) {
   st->deep_left--;
   st->deep_done++;
   return 1;
+}
+
+/* The window a run's detail hops read, as people read it: 1-based, inclusive.
+ * `from` is where the hops were to start (the stored rotation position, 0 when
+ * none), `end` the 0-based exclusive end of what they reached, `seen` the
+ * records that came to the hop decision. A start past the end of a list that
+ * shrank reads nothing, and says so rather than naming a window of one. */
+static void hp_deep_window_text(char *buf, size_t n, int from, int end, int seen) {
+  int ws = from < seen ? from : seen;
+  if (end == ws + 1)
+    snprintf(buf, n, "record %d of %d", end, seen);
+  else if (end > ws)
+    snprintf(buf, n, "records %d-%d of %d", ws + 1, end, seen);
+  else if (from > 0 && from >= seen)
+    snprintf(buf, n, "no record (the stored start, record %d, is past the end "
+                     "of %d)", from + 1, seen);
+  else
+    snprintf(buf, n, "no record of %d", seen);
 }
 
 static double hp_num(const cJSON *flat, const char *key) {
@@ -2499,13 +2525,27 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
     snprintf(idkey, sizeof idkey, "%s", ir_ ? ir_ : it_ ? it_ : "");
   }
 
+  /* The record's place in this run's walk, for the rotation (hpengine.h). */
+  int deep_idx = s->detail_url ? st->deep_seq++ : -1;
   if (hp_detail_from_cache(st, flat)) { /* merged from this run's earlier hop */ }
+  else if (s->detail_url && deep_idx < st->deep_from) {
+    /* Ahead of where this run's hops start: an earlier run of the rotation
+     * deepened it, and the sink keeps that run's detail fields when this
+     * pending copy is stored (core/intel.c, DETAIL CARRIED OVER). Pending
+     * here all the same — this run did not fetch it — and counted. */
+    st->deep_before++;
+    st->deep_pending++;
+    cJSON_AddBoolToObject(flat, "_detail_pending", 1);
+  }
   else if (hp_detail_admit(st)) hp_deepen(st, flat);
-  else if (s->detail_url)
+  else if (s->detail_url) {
     /* The row has a second hop but this record was past the per-run detail
      * budget. Say so — an un-fetched detail is not an absent detail — and
-     * hp_detail_admit() has counted it for the run's truncation notice. */
+     * hp_detail_admit() has counted it for the run's truncation notice. The
+     * first such record is where the next run's hops start. */
+    if (!st->deep_cut) st->deep_cut = deep_idx + 1;
     cJSON_AddBoolToObject(flat, "_detail_pending", 1);
+  }
 
   /* Flatten bounds are memory guards, not filters: if one bit, the record is
    * labelled incomplete rather than shipped as if it were whole. */
@@ -5309,7 +5349,10 @@ static int hp_html_emit_imgs(hp_run_state *st, const char *html, const char *bas
 
     const char *base = strrchr(link, '/');
     char fname[512];
-    snprintf(fname, sizeof fname, "%s", base ? base + 1 : link);
+    /* A file name longer than the slot is cut on purpose; the precision says
+     * so to -Wformat-truncation. It is the label of last resort and, with
+     * img_id_basename, the key: real camera file names are a few dozen bytes. */
+    snprintf(fname, sizeof fname, "%.*s", (int)sizeof fname - 1, base ? base + 1 : link);
     fname[strcspn(fname, "?#")] = 0;
 
     const char *title = strlen(alt) >= 3 ? alt : strlen(tattr) >= 3 ? tattr
@@ -6407,6 +6450,30 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
     else
       resume_on = 1;
   }
+  /* WHERE THIS RUN'S DETAIL HOPS START (hpengine.h, detail_url). A row whose
+   * budget runs out part-way used to start every run at record 0, so the same
+   * head was deepened for ever and the tail never was (measured 2026-12-13:
+   * vn-admin-districts 290 of 696 every run, ph-psgc-cities-municipalities
+   * ~240 of 1,656). The position is `d=<record index>`, kept in the same
+   * source_ctx resume_in / resume_out slot page_resume and window_days use —
+   * and only when neither of them owns it: their runs each read a DIFFERENT
+   * slice, so a record index carried from one slice to the next would name a
+   * different record. Not on an entity run either, which answers from the
+   * start of that entity's results (and the scheduler hands it no position).
+   * A token of any other shape is not ours and reads as "start at 0". */
+  int deep_rotate = s->detail_url && !(ctx->entity && ctx->entity[0]) &&
+                    !resume_on && !window_on;
+  int deep_from = 0;
+  if (deep_rotate && ctx->resume_in && !strncmp(ctx->resume_in, "d=", 2)) {
+    char *de = NULL;
+    long dv = strtol(ctx->resume_in + 2, &de, 10);
+    if (de && de != ctx->resume_in + 2 && !*de && dv > 0 && dv < INT_MAX)
+      deep_from = (int)dv;
+    if (deep_from)
+      fprintf(stderr, "[hp:%s] detail hops start at record %d this run (the "
+                      "previous run's budget stopped there)\n", s->id, deep_from);
+  }
+  st.deep_from = deep_from;
 dated_restart:;
   char *page_url = strdup(page_walk ? url_override_apply(url) : url);
   if (path_paged) {
@@ -7191,6 +7258,40 @@ dated_restart:;
                       "of the previous edition removed\n", s->id, cycle_start, del);
     }
   }
+  /* ── WHERE THE NEXT RUN'S DETAIL HOPS START.
+   *
+   * At the first record the budget refused, when it ran out; otherwise the
+   * hops reached the end of what this run read and the next run starts again
+   * at 0 — which is also how the records ahead of this run's start get their
+   * turn, since this run emitted them before it knew whether budget would be
+   * left over (a walk is streamed; they cannot be held back for a second pass).
+   * So a collection the budget covers in K runs is deepened whole every K or
+   * K+1 runs, and one it covers in one run stores no position at all, exactly
+   * as before.
+   *
+   * A walk that ended early (a failed page, a cancel) also starts over: as with
+   * page_resume, re-deepening records we already have is cheap and
+   * self-healing, and a page that fails every run cannot pin the rotation past
+   * the only records it can reach. A run in which NO record reached the second
+   * hop (page 1 refused) says nothing about where the rotation is, and leaves
+   * the stored position untouched. `deep_next` is -1 then, for the notice. */
+  int deep_next = -1;
+  if (deep_rotate && st.deep_seq > 0) {
+    deep_next = st.deep_cut ? st.deep_cut - 1 : 0;
+    if (ctx->resume_out && (deep_next > 0 || ctx->resume_in)) {
+      char dtok[32];
+      snprintf(dtok, sizeof dtok, "d=%d", deep_next);
+      ctx->resume_out(ctx, deep_next > 0 ? dtok : NULL);
+    }
+    if (st.deep_cut || deep_from) {
+      char wtxt[128];
+      hp_deep_window_text(wtxt, sizeof wtxt, deep_from,
+                          st.deep_cut ? st.deep_cut - 1 : st.deep_seq, st.deep_seq);
+      fprintf(stderr, "[hp:%s] detail hops this run read %s; the next run starts "
+                      "at record %d%s\n", s->id, wtxt, deep_next + 1,
+              deep_next ? "" : " (the rotation starts over)");
+    }
+  }
   free(page_url);
   free(page_body);
   free(st.next_url);
@@ -7233,6 +7334,7 @@ date_step_back:
                          .detail_hdrs = detail_hdrs, .home_url = url,
                          .url = url, .emitted = 0,
                          .deep_left = hp_detail_budget(s),
+                         .deep_from = deep_from,
                          .pw = page_walk, .declared_total = -1,
                          .rec_guard = (paged || page_walk) && s->mode == HP_JSON };
     out = 0; hard_error = 0; failed_midwalk = 0; failed_status = 0;
@@ -7825,27 +7927,73 @@ date_step_back:
     cJSON_AddNumberToObject(p, "detail_pending", st.deep_pending);
     cJSON_AddNumberToObject(p, "detail_budget_records", hp_detail_budget(s));
     cJSON_AddNumberToObject(p, "detail_budget_seconds", dsecs);
-    cJSON_AddStringToObject(p, "detail_budget_hit", st.deep_by_time ? "time" : "count");
-    cJSON_AddStringToObject(p, "reason", st.deep_by_time
-      ? "the per-run detail time budget ran out; the remaining records were "
-        "emitted from the list response with `_detail_pending: true`"
-      : "the per-run detail request budget ran out; the remaining records were "
-        "emitted from the list response with `_detail_pending: true`");
+    /* "none" when the budget did not run out at all: every pending record is
+     * ahead of this run's rotation start (the run that wraps round). */
+    cJSON_AddStringToObject(p, "detail_budget_hit",
+                            st.deep_by_time ? "time" : st.deep_cut ? "count" : "none");
+    /* WHICH WINDOW WAS READ (the rotation, hpengine.h). Record indexes are
+     * 0-based positions in this run's walk; the hops ran from `window_start`
+     * up to, not including, `window_end`; the records outside it were emitted
+     * pending. A stored start past the end of a list that shrank is reported
+     * as `stored_start` beside an empty window at the end. `next_run_starts_at`
+     * is -1 on a row that does not rotate (an entity run, a page_resume or
+     * window_days row) or when no record reached the hop. The title and
+     * `reason` say the same window 1-based, as people count. */
+    int win_start = deep_from < st.deep_seq ? deep_from : st.deep_seq;
+    int win_end = st.deep_cut ? st.deep_cut - 1 : st.deep_seq;
+    if (win_end < win_start) win_end = win_start;
+    char wtxt[128];
+    hp_deep_window_text(wtxt, sizeof wtxt, deep_from, win_end, st.deep_seq);
+    cJSON *dw = cJSON_AddObjectToObject(p, "detail_window");
+    if (dw) {
+      cJSON_AddNumberToObject(dw, "window_start", win_start);
+      cJSON_AddNumberToObject(dw, "window_end", win_end);
+      if (deep_from != win_start)
+        cJSON_AddNumberToObject(dw, "stored_start", deep_from);
+      cJSON_AddNumberToObject(dw, "records_seen", st.deep_seq);
+      cJSON_AddNumberToObject(dw, "pending_before_window", st.deep_before);
+      cJSON_AddNumberToObject(dw, "pending_after_window", st.deep_pending - st.deep_before);
+      cJSON_AddNumberToObject(dw, "next_run_starts_at", deep_next);
+      cJSON_AddBoolToObject(dw, "rotates", deep_rotate);
+    }
+    char reason[640];
+    snprintf(reason, sizeof reason,
+             "this run's detail hops read %s%s; %s; the records outside that "
+             "window were emitted from the list response with "
+             "`_detail_pending: true`%s",
+             wtxt,
+             deep_from > 0 ? ", starting where the previous run's budget stopped" : "",
+             st.deep_by_time ? "the per-run detail time budget ran out"
+             : st.deep_cut ? "the per-run detail request budget ran out"
+             : "the hops reached the end of the list",
+             !deep_rotate ? ""
+             : deep_next > 0 ? "; the next run's hops start where this one's stopped"
+             : "; the next run's hops start again at the first record, so the "
+               "rotation reaches every record over successive runs");
+    cJSON_AddStringToObject(p, "reason", reason);
     cJSON_AddStringToObject(p, "remedy", st.deep_by_time
       ? "raise JO_HP_DETAIL_SEC (0 = no clock) or re-run; the host's own pace "
         "(core/hostgate.c) is what the clock measures"
-      : "raise this row's detail_max, or JO_HP_DETAIL_MAX for rows that "
-        "declare none — see docs/SOURCE_EXHAUSTIVENESS.md");
+      : st.deep_cut
+      ? "raise this row's detail_max, or JO_HP_DETAIL_MAX for rows that "
+        "declare none — see docs/SOURCE_EXHAUSTIVENESS.md"
+      : "none needed: the records before this run's start were deepened by an "
+        "earlier run of the rotation, and the stored record keeps that run's "
+        "detail fields (core/intel.c)");
     char *pj = cJSON_PrintUnformatted(p);
     cJSON_Delete(p);
-    char key[320], title[256];
+    char key[320], title[384];
     snprintf(key, sizeof key, "%.150s|detail-truncation:%.120s", s->id,
              vars.raw ? vars.raw : "");
-    snprintf(title, sizeof title, "%s deepened %d of %d records (%d pending)",
-             s->id, st.deep_done, st.deep_done + st.deep_pending, st.deep_pending);
-    fprintf(stderr, "[hp:%s] detail hops: %d made, %d failed, %d pending (%s budget)\n",
+    /* The original wording first (docs and audits quote it), then the window. */
+    snprintf(title, sizeof title,
+             "%.100s deepened %d of %d records (%d pending): hops read %s",
+             s->id, st.deep_done, st.deep_done + st.deep_pending, st.deep_pending,
+             wtxt);
+    fprintf(stderr, "[hp:%s] detail hops: %d made, %d failed, %d pending (%s budget), "
+                    "read %s\n",
             s->id, st.deep_done, st.deep_failed, st.deep_pending,
-            st.deep_by_time ? "time" : "count");
+            st.deep_by_time ? "time" : st.deep_cut ? "count" : "no", wtxt);
     intel_item note = {0};
     note.remote_key      = key;
     note.title           = title;

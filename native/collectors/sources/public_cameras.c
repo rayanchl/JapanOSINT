@@ -13,7 +13,8 @@
  * camera_type, discovery_channel, country, then extras), so the merge
  * semantics — discovery_channels[] union, existing-non-null-wins, seen_count++,
  * first_seen_at preservation — apply here identically.
- * discovery_channel = 'osm_surveillance'. */
+ * discovery_channel = 'osm_webcam' for a node whose mapper published its image,
+ * else 'osm_surveillance' (see map() below). */
 #include "source.h"
 #include "core/camera_store.h"
 #include "lib/camfeature.h"
@@ -90,7 +91,14 @@ static cJSON *map(cJSON *el, int i, double lon, double lat, void *ud) {
     { .k = "image",             .sv = ov_tag(el, "image")                },
     { .k = "osm_id",            .sv = oidbuf                             },
   };
-  return cam_make_feature(lat, lon, nm, typebuf, "osm_surveillance", ex,
+  /* The discovery channel decides whether a camera's imagery may be indexed
+   * (core/camera_privacy.h). A node whose mapper published the camera's own
+   * image or stream (contact:webcam / url) is a published webcam: channel
+   * osm_webcam, indexable. Every other node is a mapped position with no feed:
+   * osm_surveillance, which the deny list keeps out of indexing (there is no
+   * image to index for it anyway). Measured 2026-12-13: 81 of 2,116 Japanese
+   * nodes carry such a URL. */
+  return cam_make_feature(lat, lon, nm, typebuf, url ? "osm_webcam" : "osm_surveillance", ex,
                           (int)(sizeof ex / sizeof ex[0]));
 }
 
@@ -98,7 +106,11 @@ typedef struct { db_handle *db; intel_sink *sink; } emit_ctx;
 
 static int emit_camera(cJSON *f, void *ud) {
   emit_ctx *e = ud;
-  return camera_upsert(e->db, e->sink, f, "osm_surveillance");
+  /* the channel cam_make_feature stamped, so the store records the same one */
+  const cJSON *pr = cJSON_GetObjectItemCaseSensitive(f, "properties");
+  const cJSON *ch = pr ? cJSON_GetObjectItemCaseSensitive(pr, "discovery_channel") : NULL;
+  return camera_upsert(e->db, e->sink, f,
+                       cJSON_IsString(ch) ? ch->valuestring : "osm_surveillance");
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {

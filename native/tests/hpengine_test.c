@@ -1232,6 +1232,19 @@ static const hp_source T[] = {
     .array_path = "items", .title_keys = "name", .id_keys = "num",
     .detail_url = "https://x.test/td/{v}", .detail_key = "num",
     .interval = 3600, .record_type = "t-deeptime", .free_tier = 1, .description = "d" },
+  /* The detail budget ROTATES across runs (test 70): two hops a run over a
+   * list of five, a scheduled row with no entity token. */
+  { .id = "T_DEEP_ROT", .name = "rotating detail budget", .url = "https://x.test/rlist",
+    .array_path = "items", .title_keys = "name", .id_keys = "num",
+    .detail_url = "https://x.test/rdet/{v}", .detail_key = "num", .detail_max = 2,
+    .interval = 3600, .record_type = "t-rot", .free_tier = 1, .description = "d" },
+  /* The same over a page_param walk that cycles (page_resume): the position
+   * belongs to the page cycle, and the hops do not rotate. */
+  { .id = "T_DEEP_ROT_PR", .name = "detail budget on a page cycle",
+    .url = "https://x.test/rpr?x=1", .array_path = "items", .title_keys = "name",
+    .id_keys = "num", .page_param = "page", .page_max = 1, .page_resume = 1,
+    .detail_url = "https://x.test/rdet/{v}", .detail_key = "num", .detail_max = 1,
+    .interval = 3600, .record_type = "t-rotpr", .free_tier = 1, .description = "d" },
 };
 HP_REGISTER_TABLE(T)
 
@@ -7319,6 +7332,181 @@ int main(void) {
   ok(g_ncap >= 2 && strstr(g_cap[1].props, "\"image_url\":\"https://cdn-pic.x.test/l/HN001.jpg\"") != NULL &&
      strstr(g_cap[1].title, "Shinkawa") != NULL,
      "68d: a lazy-loaded image is read from data-src, not from its placeholder");
+
+  /* 70. THE DETAIL BUDGET ROTATES ACROSS RUNS (2026-12-13). Every run used to
+   * start its hops at record 0, so a row whose budget ran out part-way
+   * deepened the same head for ever: vn-admin-districts 290 of 696 every run.
+   * Two hops a run over five records: run 1 reads 1-2, run 2 reads 3-4, run 3
+   * reads 5 and wraps, and every record has been deepened once. */
+  {
+    static const char *rlist =
+      "{\"items\":[{\"name\":\"a\",\"num\":\"1\"},{\"name\":\"b\",\"num\":\"2\"},"
+      "{\"name\":\"c\",\"num\":\"3\"},{\"name\":\"d\",\"num\":\"4\"},"
+      "{\"name\":\"e\",\"num\":\"5\"}]}";
+    #define ROT_FX() do { fx_reset(); \
+      fx_add("/rdet/1", 200, "{\"who\":\"one\"}");   fx_add("/rdet/2", 200, "{\"who\":\"two\"}"); \
+      fx_add("/rdet/3", 200, "{\"who\":\"three\"}"); fx_add("/rdet/4", 200, "{\"who\":\"four\"}"); \
+      fx_add("/rdet/5", 200, "{\"who\":\"five\"}");  fx_add("/rlist", 200, rlist); } while (0)
+    /* Which of the five records this run deepened, as a 5-char map ("DDPPP"). */
+    char map[8];
+    #define ROT_MAP() do { memset(map, 0, sizeof map); int mi_ = 0; \
+      for (int i = 0; i < g_ncap && mi_ < 5; i++) { \
+        if (strcmp(g_cap[i].rtype, "t-rot")) continue; \
+        map[mi_++] = strstr(g_cap[i].props, "\"_detail_pending\":true") ? 'P' \
+                   : strstr(g_cap[i].props, "\"detail.who\"") ? 'D' : '?'; } } while (0)
+    const cap *tn = NULL;
+
+    /* 70a. No stored position: hops 1-2, the rest pending, and the stop is
+     * stored as the next run's start. */
+    ROT_FX();
+    rc = run_source_resume("T_DEEP_ROT", NULL, NULL);
+    ROT_MAP();
+    tn = NULL;
+    cap_count("collector-truncation-notice", &tn);
+    ok(rc == 0 && cap_count("t-rot", NULL) == 5 && g_ncalls == 3 && !strcmp(map, "DDPPP"),
+       "70a: run 1 deepens records 1-2 and emits 3-5 pending");
+    ok(g_res_set && !strcmp(g_res_out, "d=2"),
+       "70a: the budget's stopping point is stored as the next run's start (d=2)");
+    ok(tn && strstr(tn->props, "\"window_start\":0") && strstr(tn->props, "\"window_end\":2") &&
+       strstr(tn->props, "\"next_run_starts_at\":2") &&
+       strstr(tn->props, "\"pending_after_window\":3") &&
+       strstr(tn->props, "\"detail_budget_hit\":\"count\"") &&
+       strstr(tn->title, "deepened 2 of 5 records (3 pending): hops read records 1-2 of 5") &&
+       strstr(tn->props, "this run's detail hops read records 1-2 of 5; the per-run "
+                         "detail request budget ran out"),
+       "70a: the notice names the window it read (records 1-2 of 5) and where the next run starts");
+
+    /* 70b. Resumed at d=2: records 1-2 are emitted pending WITHOUT a request,
+     * the hops read 3-4, and 4 is stored. */
+    ROT_FX();
+    rc = run_source_resume("T_DEEP_ROT", NULL, "d=2");
+    ROT_MAP();
+    tn = NULL;
+    cap_count("collector-truncation-notice", &tn);
+    ok(rc == 0 && g_ncalls == 3 && !strcmp(map, "PPDDP") &&
+       g_ncap >= 4 && strstr(g_cap[2].props, "\"detail.who\":\"three\"") &&
+       strstr(g_cap[3].props, "\"detail.who\":\"four\"") && strstr(g_last_url, "/rdet/4"),
+       "70b: run 2 starts its hops at record 3 (no request for 1 or 2) and deepens 3-4");
+    ok(g_res_set && !strcmp(g_res_out, "d=4"), "70b: and stores d=4");
+    ok(tn && strstr(tn->props, "\"window_start\":2") && strstr(tn->props, "\"window_end\":4") &&
+       strstr(tn->props, "\"pending_before_window\":2") &&
+       strstr(tn->props, "\"pending_after_window\":1") &&
+       strstr(tn->props, "\"detail_pending\":3") &&
+       strstr(tn->title, "hops read records 3-4 of 5") &&
+       strstr(tn->props, "records 3-4 of 5, starting where the previous run's budget stopped"),
+       "70b: the notice counts the 2 records before the window and the 1 after it");
+
+    /* 70c. Resumed at d=4: record 5 is deepened, the list ends with budget
+     * left, and the position is CLEARED so run 4 starts again at record 1.
+     * The budget did not run out, and the notice says so. */
+    ROT_FX();
+    rc = run_source_resume("T_DEEP_ROT", NULL, "d=4");
+    ROT_MAP();
+    tn = NULL;
+    cap_count("collector-truncation-notice", &tn);
+    ok(rc == 0 && g_ncalls == 2 && !strcmp(map, "PPPPD"),
+       "70c: run 3 deepens record 5 only");
+    ok(g_res_set && g_res_out[0] == 0,
+       "70c: the hops reached the end, so the position is cleared (the rotation starts over)");
+    ok(tn && strstr(tn->props, "\"detail_budget_hit\":\"none\"") &&
+       strstr(tn->props, "\"next_run_starts_at\":0") &&
+       strstr(tn->props, "\"pending_before_window\":4") &&
+       strstr(tn->props, "\"pending_after_window\":0") &&
+       strstr(tn->props, "the next run's hops start again at the first record"),
+       "70c: the notice says the window reached the end and the next run starts at 0");
+
+    /* 70d. A position that is not ours (a page URL, a date window, garbage, a
+     * negative) is treated as absent: the hops start at record 1. */
+    static const char *foreign[] = { "https://x.test/rlist?page=3", "w=2026-01-01",
+                                     "d=abc", "d=-3", "d=2x" };
+    int all_from_zero = 1;
+    for (size_t f = 0; f < sizeof foreign / sizeof *foreign; f++) {
+      ROT_FX();
+      rc = run_source_resume("T_DEEP_ROT", NULL, foreign[f]);
+      ROT_MAP();
+      if (rc != 0 || strcmp(map, "DDPPP") || strcmp(g_res_out, "d=2")) {
+        all_from_zero = 0;
+        printf("        (token \"%s\": map %s, stored \"%s\")\n", foreign[f], map, g_res_out);
+      }
+    }
+    ok(all_from_zero, "70d: a token of another shape reads as no position (hops start at record 1)");
+
+    /* 70e. A position past the end of a list that SHRANK: no hop this run, and
+     * the rotation starts over rather than staying past the end for ever. */
+    ROT_FX();
+    rc = run_source_resume("T_DEEP_ROT", NULL, "d=40");
+    ROT_MAP();
+    ok(rc == 0 && g_ncalls == 1 && !strcmp(map, "PPPPP") && g_res_set && g_res_out[0] == 0,
+       "70e: a stored start past the end deepens nothing and clears the position");
+    tn = NULL;
+    cap_count("collector-truncation-notice", &tn);
+    ok(tn && strstr(tn->title, "hops read no record (the stored start, record 41, is past "
+                               "the end of 5)") &&
+       strstr(tn->props, "\"window_start\":5") && strstr(tn->props, "\"window_end\":5") &&
+       strstr(tn->props, "\"stored_start\":40") &&
+       strstr(tn->props, "\"pending_before_window\":5"),
+       "70e: the notice says no record was read and names the stored start past the end");
+
+    /* 70f. Page 1 refused: no record reached the hop, so the run says nothing
+     * about the rotation and the stored position is left as it was. */
+    fx_reset();
+    fx_add("/rlist", 500, "{\"error\":\"down\"}");
+    rc = run_source_resume("T_DEEP_ROT", NULL, "d=2");
+    ok(!g_res_set, "70f: a run that read no record leaves the stored position untouched");
+
+    /* 70g. A budget that covers the whole list stores nothing, as before. */
+    fx_reset();
+    fx_add("/rdet/", 200, "{\"who\":\"x\"}");
+    fx_add("/rlist", 200, "{\"items\":[{\"name\":\"a\",\"num\":\"1\"},{\"name\":\"b\",\"num\":\"2\"}]}");
+    rc = run_source_resume("T_DEEP_ROT", NULL, NULL);
+    ok(rc == 0 && g_ncalls == 3 && !g_res_set &&
+       cap_count("collector-truncation-notice", NULL) == 0,
+       "70g: every record deepened in one run -> no position written, no notice");
+
+    /* 70h. An entity run does not rotate, whatever it is handed. */
+    fx_reset();
+    fx_add("/detail/1", 200, "{\"role\":\"first\"}");
+    fx_add("/detail/", 200, "{\"role\":\"x\"}");
+    fx_add("/list?q=", 200, "{\"items\":[{\"name\":\"A\",\"num\":\"1\"},"
+                            "{\"name\":\"B\",\"num\":\"2\"},{\"name\":\"C\",\"num\":\"3\"}]}");
+    rc = run_source_resume("T_DEEP", "acme", "d=1");
+    ok(rc == 0 && g_ncap >= 1 && strstr(g_cap[0].props, "\"detail.role\":\"first\"") &&
+       !(g_res_set && !strncmp(g_res_out, "d=", 2)),
+       "70h: an entity run starts its hops at record 1 and stores no rotation");
+
+    /* 70i. A page_resume row owns its position: a d= token is not read as a
+     * rotation, and none is written. */
+    fx_reset();
+    fx_add("/rdet/", 200, "{\"who\":\"x\"}");
+    fx_add("/rpr", 200, "{\"items\":[{\"name\":\"a\",\"num\":\"1\"},{\"name\":\"b\",\"num\":\"2\"}]}");
+    rc = run_source_resume("T_DEEP_ROT_PR", NULL, "d=1");
+    {
+      int first_deep = g_ncap >= 1 && !strcmp(g_cap[0].rtype, "t-rotpr") &&
+                       strstr(g_cap[0].props, "\"detail.who\"") != NULL;
+      ok(rc == 0 && first_deep && !(g_res_set && !strncmp(g_res_out, "d=", 2)),
+         "70i: on a page_resume row the hops start at record 1 and no d= position is stored");
+    }
+
+    /* 70j. The CLOCK, not the count, stops the hops (test 38's fixture): the
+     * first record the clock refused is where the next run starts. */
+    setenv("JO_HP_DETAIL_SEC", "1", 1);
+    fx_reset();
+    fx_add("/td/", 200, "{\"ok\":1}");
+    fx_add("/tl", 200, "{\"items\":[{\"name\":\"a\",\"num\":\"1\"},"
+           "{\"name\":\"b\",\"num\":\"2\"},{\"name\":\"c\",\"num\":\"3\"}]}");
+    g_fx_delay_ms = 600;
+    rc = run_source_resume("T_DEEP_TIME", NULL, NULL);
+    g_fx_delay_ms = 0;
+    unsetenv("JO_HP_DETAIL_SEC");
+    tn = NULL;
+    cap_count("collector-truncation-notice", &tn);
+    ok(rc == 0 && g_ncalls == 3 && g_res_set && !strcmp(g_res_out, "d=2") &&
+       tn && strstr(tn->props, "\"detail_budget_hit\":\"time\"") &&
+       strstr(tn->title, "hops read records 1-2 of 3"),
+       "70j: a run the clock stopped stores the first record it refused (d=2) as the next start");
+    #undef ROT_FX
+    #undef ROT_MAP
+  }
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

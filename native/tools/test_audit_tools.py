@@ -29,8 +29,12 @@ ROW = "|".join(["%(id)s", "json", "x", "cat", "rt", "tag", "portal", "Name", "",
 FAKE = r"""#!/bin/sh
 # stand-in for bin/japanosint
 case "$1" in
-  --list-sources)
+  --schedule)
+    # like the real binary: --schedule runs after db_open(), so it creates the
+    # database (jo_registry.warm_template); --list-sources below does not
     python3 -c "import os,sqlite3; c=sqlite3.connect(os.environ['JO_DB']); c.execute('create table if not exists t(x)'); c.commit()"
+    ;;
+  --list-sources)
     echo 'GOOD_ROW collector=HP_JSON interval=3600'
     echo 'DROP_ROW collector=HP_JSON interval=3600'
     ;;

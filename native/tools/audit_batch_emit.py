@@ -76,6 +76,7 @@ import io
 import signal
 import os
 import re
+import urllib.parse
 import shutil
 import sqlite3
 import subprocess
@@ -190,6 +191,14 @@ def entity_of(r):
         i = rest.find(suf)
         if i >= 0:
             rest = rest[:i]
+    # The probe holds the entity as it appears ON THE WIRE. Every token but the
+    # raw {Q} is URL-encoded by the engine (lib/hpengine.h), so handing the
+    # wire form to `--run` encoded it a second time: batch 89 measured 13
+    # pivots EMPTY_UPSTREAM or UNPARSEABLE with entities like %E3%82%BD... that
+    # emitted 13 to 5,206 records each when run with the decoded entity
+    # (ソニー, 黃國昌, "secours populaire"), 2026-12-14.
+    if rest and m.group(0) != "{Q}":
+        rest = urllib.parse.unquote(rest)
     return rest or None
 
 

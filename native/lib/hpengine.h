@@ -249,7 +249,25 @@ typedef struct hp_source {
    * files ONE collector-truncation-notice counting fetched vs pending — an
    * un-fetched detail is reported, not quietly treated as absent. Every mode
    * deepens (JSON, XML, CSV/XLSX columns, HTML anchors' title/url/id), the hop
-   * carries the row's own headers ({key} expanded) and is parsed as JSON. */
+   * carries the row's own headers ({key} expanded) and is parsed as JSON.
+   *
+   * THE BUDGET ROTATES (2026-12-13). A scheduled run's hops start where the
+   * previous run's budget stopped, not at record 0: the position is stored as
+   * `d=<record index>` through source_ctx resume_in / resume_out, and when the
+   * hops reach the end of the list the next run starts again at 0. Every run
+   * used to start at 0, so a row whose budget ran out part-way deepened the
+   * same head for ever and never the tail (vn-admin-districts: 290 of 696
+   * every run). Records ahead of a run's start are still emitted, pending, and
+   * the sink keeps the detail fields an earlier run stored for them
+   * (core/intel.c, DETAIL CARRIED OVER: `_detail_carried_from` names when).
+   * The truncation notice's `detail_window` says which records this run's
+   * hops read and where the next run starts. It does not rotate on an entity
+   * run, nor on a page_resume or window_days row, which own the position and
+   * read a different slice every run. A collection whose ORDER changes between
+   * runs is still covered, only less evenly. While a `d=` position is stored
+   * the scheduler sees a cycle in progress (core/scheduler.c, sched_row_base),
+   * as for page_resume: a static-cadence row runs daily until its hops reach
+   * the end of the list, then returns to its own cadence. */
   const char *detail_url;     /* template, {v} from detail_key              */
   const char *detail_key;     /* field in the list record holding the id    */
   const char *detail_path;    /* array_path for the detail doc (or NULL)    */
