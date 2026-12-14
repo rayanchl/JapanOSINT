@@ -376,7 +376,7 @@ static int pod_run(const source_ctx *ctx, intel_sink *sink) {
     }
     char prov[64] = {0}, gtype[64] = {0};
     double lat = 0, lon = 0;
-    char *json = geoproxy_geocode_forward(q, NULL);
+    char *json = geoproxy_geocode_forward_online(q, NULL);
     if (geocode_outage(json)) {
       /* Every provider failed (or no answer was built): nothing was learnt
        * about this name, so it is not a miss. The row stays a candidate. */

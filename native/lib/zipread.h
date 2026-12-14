@@ -82,4 +82,14 @@ int zip_iter_open(zip_iter *it, const char *buf, size_t len);
 int zip_iter_next(zip_iter *it, char *name_out, size_t name_n,
                   char **data, size_t *out_len);
 
+/* Stream the member called `name` (path or basename) LINE BY LINE without
+ * inflating it whole: `cb` gets each line with its "\n" / "\r\n" removed,
+ * NUL-terminated and writable (valid only during the call); a non-zero return
+ * stops the walk. For dumps too large to hold inflated (GeoNames allCountries:
+ * a 423 MB archive holding a 1.6 GB text file), which zip_find_entry's output
+ * ceiling would refuse. Returns the number of lines delivered, -1 when the
+ * member is absent, unsupported, or fails to inflate (truncated archive). */
+long long zip_stream_lines(const char *buf, size_t len, const char *name,
+                           int (*cb)(char *line, size_t n, void *ud), void *ud);
+
 #endif

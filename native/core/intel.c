@@ -3,6 +3,7 @@
 #include "fts_schema.h"
 #include "alert_eval.h"
 #include "simhash.h"
+#include "localgeo.h"
 #include "../third_party/sqlite3.h"
 #include <openssl/evp.h>
 #include <openssl/sha.h>
@@ -177,7 +178,10 @@ static int seen_note(sink_state *st, const char *uid) {
  * next scheduled refresh would fall through to `ELSE excluded.lat` and erase
  * the coordinate, and the item would silently drop off the map again. A
  * collector that DOES supply geometry still wins: excluded.lat is checked
- * first, because a real upstream coordinate outranks an inferred one. */
+ * first, because a real upstream coordinate outranks an inferred one.
+ * 'ipgeo' (2026-12-09) is the third: collectors/pod/c2_ipgeo_pod.c places a
+ * malware C2 row at ip-api.com's geolocation of its IP address; the C2 feeds
+ * themselves carry no coordinate, so the same erase-on-refresh applied. */
 /* A re-fetched record whose TRANSLATED text changed must not keep the English
  * rendering of the old text, nor stay marked translated (translate.c selects
  * only rows with translated_at IS NULL, so the stale translation would be
@@ -214,19 +218,26 @@ static const char *SQL_UPSERT =
  "  published_at=excluded.published_at, fetched_at=excluded.fetched_at,"
  "  tags=excluded.tags, properties=excluded.properties,"
  TR_STALE_SET
- "  lat=CASE WHEN excluded.lat IS NOT NULL THEN excluded.lat"
- "          WHEN intel_items.geom_source IN ('llm','exif') THEN intel_items.lat"
+ /* A local GEOCODE (geom_source 'localgeo', core/localgeo.h) never displaces
+  * a photo's own EXIF position: that one is a measurement of the record. */
+ "  lat=CASE WHEN excluded.lat IS NOT NULL AND NOT (excluded.geom_source='localgeo'"
+ "               AND intel_items.geom_source='exif') THEN excluded.lat"
+ "          WHEN intel_items.geom_source IN ('llm','exif','ipgeo') THEN intel_items.lat"
  "          ELSE excluded.lat END,"
- "  lon=CASE WHEN excluded.lon IS NOT NULL THEN excluded.lon"
- "          WHEN intel_items.geom_source IN ('llm','exif') THEN intel_items.lon"
+ "  lon=CASE WHEN excluded.lon IS NOT NULL AND NOT (excluded.geom_source='localgeo'"
+ "               AND intel_items.geom_source='exif') THEN excluded.lon"
+ "          WHEN intel_items.geom_source IN ('llm','exif','ipgeo') THEN intel_items.lon"
  "          ELSE excluded.lon END,"
- "  geom_source=CASE WHEN excluded.geom_source IS NOT NULL THEN excluded.geom_source"
- "          WHEN intel_items.geom_source IN ('llm','exif') THEN intel_items.geom_source"
+ "  geom_source=CASE WHEN excluded.geom_source IS NOT NULL AND NOT (excluded.geom_source='localgeo'"
+ "               AND intel_items.geom_source='exif') THEN excluded.geom_source"
+ "          WHEN intel_items.geom_source IN ('llm','exif','ipgeo') THEN intel_items.geom_source"
  "          ELSE excluded.geom_source END,"
- "  geom_at=CASE WHEN excluded.geom_source IS NOT NULL THEN excluded.geom_at"
- "          WHEN intel_items.geom_source IN ('llm','exif') THEN intel_items.geom_at"
+ "  geom_at=CASE WHEN excluded.geom_source IS NOT NULL AND NOT (excluded.geom_source='localgeo'"
+ "               AND intel_items.geom_source='exif') THEN excluded.geom_at"
+ "          WHEN intel_items.geom_source IN ('llm','exif','ipgeo') THEN intel_items.geom_at"
  "          ELSE excluded.geom_at END,"
- "  geometry=COALESCE(excluded.geometry,intel_items.geometry),"
+ "  geometry=CASE WHEN excluded.geom_source='localgeo' AND intel_items.geom_source='exif'"
+ "          THEN intel_items.geometry ELSE COALESCE(excluded.geometry,intel_items.geometry) END,"
  "  record_type=COALESCE(excluded.record_type,intel_items.record_type),"
  "  sub_source_id=COALESCE(excluded.sub_source_id,intel_items.sub_source_id);";
 
@@ -591,6 +602,7 @@ typedef struct pend {
   unsigned char ch[CONTENT_HASH_LEN];
   int  have_hash, is_notice, has_geo;
   double lat, lon;
+  const char *geom_src;   /* NULL = "native"; static strings from localgeo */
   char *title, *body, *summary, *link, *author, *lang, *published_at,
        *geojson, *rtype, *subsrc, *tags, *props;
   char *seg_title, *seg_body;
@@ -641,6 +653,28 @@ static pend *pend_make(sink_state *st, const intel_item *it, int *no_uid) {
   p->rtype = dup0(it->record_type, &b); p->subsrc = dup0(it->sub_source_id, &b);
   p->tags  = dup0(it->tags_json ? it->tags_json : "[]", &b);
   p->props = dup0(it->properties_json ? it->properties_json : "{}", &b);
+  /* LOCAL PLACEMENT ON INGEST (core/localgeo.h). A record that arrives with no
+   * coordinate and no geometry of its own is placed here, off the write lock:
+   * first by the point its own fields carry in a CRS the request declared
+   * (ArcGIS outSR, WFS srsName), then by the offline geocoder over its address
+   * fields. The coordinate a source GIVES is never touched (this only runs when
+   * has_geo is 0), the fields used, the precision and the dataset go into the
+   * stored properties, and geom_source says which step placed it. The content
+   * hash above is the source's own, so an unchanged re-fetch still costs only
+   * last_seen_at. JO_LOCALGEO_INGEST=0 turns this off; no index file = no-op. */
+  if (!p->has_geo && !p->geojson && !p->is_notice && p->props &&
+      localgeo_ingest_enabled() && localgeo_available()) {
+    lg_place pl;
+    if (localgeo_place_record(p->props, p->tags, p->rtype, st->source_id, NULL, &pl)) {
+      free(p->props);
+      p->props = pl.props;
+      p->has_geo = 1; p->lat = pl.lat; p->lon = pl.lon;
+      p->geom_src = pl.geom_source;
+      char g[128];
+      snprintf(g, sizeof g, "{\"type\":\"Point\",\"coordinates\":[%.7f,%.7f]}", pl.lon, pl.lat);
+      p->geojson = dup0(g, &b);
+    }
+  }
   /* Segmented once, used twice: the FTS mirror inside the transaction and the
    * simhash fingerprint after it. */
   p->seg_title = fts_segment(it->title ? it->title : "");
@@ -789,7 +823,7 @@ static int rec_write(sink_state *st, sqlite3 *h, const pend *p, int *is_new_out)
   bind_txt(s, 12, p->props);
   if (p->has_geo) { sqlite3_bind_double(s, 13, p->lat); sqlite3_bind_double(s, 14, p->lon); }
   else { sqlite3_bind_null(s, 13); sqlite3_bind_null(s, 14); }
-  bind_txt(s, 15, p->has_geo ? "native" : NULL);
+  bind_txt(s, 15, p->has_geo ? (p->geom_src ? p->geom_src : "native") : NULL);
   bind_txt(s, 16, p->has_geo ? p->fetched : NULL);
   bind_txt(s, 17, p->rtype);
   bind_txt(s, 18, p->subsrc);

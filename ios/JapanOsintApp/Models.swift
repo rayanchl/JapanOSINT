@@ -64,10 +64,33 @@ nonisolated struct LayerDef: Codable, Identifiable, Hashable, Sendable {
     let temporal: LayerTemporal?
     let liveOnly: Bool?
 
+    /// Country scope (server core/layer_country.h): ISO 3166-1 alpha-2 codes
+    /// the layer's geocoded records fall in (or that its member ids declare),
+    /// largest share first. nil = the server made no claim (older server).
+    let countries: [String]?
+    /// Records span many countries / the high seas: listed in every scope.
+    let isGlobal: Bool?
+    /// "records" | "id-prefix" | "none" — where `countries` came from.
+    let countriesBasis: String?
+
     enum CodingKeys: String, CodingKey {
         case id, name, category, sources, temporal, liveOnly, modality, kind
+        case countries
         case dataType = "data_type"
         case recordsGeocoded = "records_geocoded"
+        case isGlobal = "global"
+        case countriesBasis = "countries_basis"
+    }
+
+    /// Same rule as the site (client/src/hooks/layerCountryScope.js):
+    /// an unknown scope hides nothing; a layer the server made no claim
+    /// about is never filtered; global always passes; otherwise its
+    /// countries must meet the scope.
+    func isInScope(_ scope: Set<String>?) -> Bool {
+        guard let scope else { return true }
+        if countries == nil && isGlobal == nil { return true }
+        if isGlobal == true { return true }
+        return (countries ?? []).contains { scope.contains($0.uppercased()) }
     }
 
     /// Backend convention: layer id maps to /api/data/<id> for live collector output.
@@ -131,7 +154,36 @@ extension LayerDef {
          temporal: LayerTemporal?, liveOnly: Bool?) {
         self.init(id: id, name: name, category: category, sources: sources,
                   dataType: nil, modality: nil, kind: nil, recordsGeocoded: nil,
-                  temporal: temporal, liveOnly: liveOnly)
+                  temporal: temporal, liveOnly: liveOnly,
+                  countries: nil, isGlobal: nil, countriesBasis: nil)
+    }
+}
+
+/// GET /api/countries/at — the country under a point (the map centre) by the
+/// server's rule: inside a country; else the nearest coast within 200 nmi;
+/// else none (high seas). `scope` = country ∪ neighbours ∪ its sovereign.
+nonisolated struct ActiveCountry: Codable, Hashable, Sendable {
+    let country: String?
+    let name: String?
+    let method: String
+    let distanceKm: Double?
+    let neighbours: [String]
+    let scope: [String]
+
+    enum CodingKeys: String, CodingKey {
+        case country, name, method, neighbours, scope
+        case distanceKm = "distance_km"
+    }
+
+    var scopeSet: Set<String> { Set(scope.map { $0.uppercased() }) }
+
+    /// Header text, same wording as the site's panel.
+    var label: String {
+        guard let country else { return "High seas — no country within 200 nmi" }
+        let n = neighbours.count
+        let title = name.map { "\($0) (\(country))" } ?? country
+        let how = method == "nearest" ? " · offshore" : ""
+        return "\(title)\(how) · \(n) neighbour\(n == 1 ? "" : "s")"
     }
 }
 
@@ -604,6 +656,12 @@ struct GeocodeHit: Codable, Identifiable, Hashable {
     /// (qAlt), not by the user's original q. Set by the server when running
     /// in bilingual mode; nil/false for ordinary single-query results.
     let via_translation: Bool?
+    /// What the point stands for, set on hits from the engine's local
+    /// geocoder ("block", "town", "city", "postcode", "admin", "country");
+    /// nil for the online providers.
+    let precision: String?
+    /// The local dataset that answered ("geonames", "mlit-isj-a", ...).
+    let dataset: String?
 
     var id: String { "\(lat),\(lon),\(display_name ?? "")" }
     var coordinate: CLLocationCoordinate2D {

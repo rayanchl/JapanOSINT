@@ -225,7 +225,10 @@ int main(void) {
     stamp_ago("SUP_SNAP|e1", 7200);
     long long r1 = rowid_of("SUP_SNAP|e1");
     scheduler_run_source(&g_db, &D_SNAP, NULL);
-    CHECK(g_snap_deleted == 1 && rowid_of("SUP_SNAP|gone") < 0,
+    /* The scheduler defers the delete until after the run's flush
+     * (test_snapshot_flush), so supersede() answers 0 (request recorded) and
+     * the deletion is read from the table. */
+    CHECK(g_snap_deleted == 0 && rowid_of("SUP_SNAP|gone") < 0,
           "7: a row dropped from the edition goes once it is a step older than the cycle");
     long long ae1 = seen_age("SUP_SNAP|e1");
     CHECK(r1 > 0 && rowid_of("SUP_SNAP|e1") == r1 && ae1 >= 0 && ae1 <= 5,

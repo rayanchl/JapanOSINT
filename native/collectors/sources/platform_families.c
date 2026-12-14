@@ -43,6 +43,7 @@
 #include "core/evidence.h"
 #include "core/content_change.h"
 #include "core/scheduler.h"
+#include "core/progress.h"      /* the search run view names each member as it runs */
 #include "lib/hpengine.h"
 #include "lib/jocore.h"
 #include "third_party/cJSON.h"
@@ -364,6 +365,7 @@ typedef struct {
   jo_env_resolver_fn rfn; void *rctx;     /* the caller's credential view   */
   const char *key_name, *key_val;
   http_memo *memo;              /* answers already fetched in this run      */
+  void *scope;                  /* the search row this family reports to    */
 } fan_t;
 
 typedef struct {
@@ -420,6 +422,7 @@ static void *fan_worker(void *arg) {
   db_handle own;
   db_handle *db = w->ctx->db ? db_worker_open(&own, w->ctx->db) : NULL;
   if (w->rfn) jo_env_resolver_set(locked_resolve, w);
+  progress_scope_adopt(w->scope);     /* the dispatch thread's (run, service) */
   hp_run_key_set(w->key_name, w->key_val);
 
   for (;;) {
@@ -460,7 +463,9 @@ static void *fan_worker(void *arg) {
       evidence_scope_begin(db, d->id, w->ctx->entity);
       content_change_scope_begin(db, d->id);
     }
+    progress_source_begin(d->id);
     int rc = d->run(&sub, &ms.base);
+    progress_source_end(d->id);
     if (db) {
       content_change_scope_end();
       evidence_scope_end();
@@ -564,6 +569,9 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
    * Twins run one after another so the second always finds the first's
    * answer; platform tenants run in parallel (different hosts, no overlap). */
   w.memo = http_memo_new();
+  /* Members run on threads of their own: carry the dispatch thread's
+   * search binding across (identical when a worker runs inline). */
+  w.scope = progress_scope_capture();
   int nt = f->member_ids ? 1
          : (f->workers > 0 ? f->workers : FAM_DEFAULT_WORKERS);
   if (nt > FAM_MAX_WORKERS) nt = FAM_MAX_WORKERS;
@@ -575,6 +583,8 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
   if (started == 0) fan_worker(&w);                /* degrade, never drop */
   for (int i = 0; i < started; i++) pthread_join(th[i], NULL);
   pthread_mutex_destroy(&w.mu);
+  progress_scope_release(w.scope);
+  w.scope = NULL;
   int memo_hits = http_memo_hits(w.memo);
   http_memo_free(w.memo);
   w.memo = NULL;

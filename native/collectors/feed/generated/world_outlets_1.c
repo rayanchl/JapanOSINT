@@ -4,8 +4,9 @@
 
 /* SYM, id, name, name_ja, collector, category, url, lang, tags_json, interval, description */
 #include "_source_macros.inc"
+#include "world_geotag.inc"  /* OSIRIS wire rows (tass, times-israel-2) are geotagged */
 
-RSSX(out_tass, "tass", "TASS (Russia)", "TASS (Russia)", "world_outlets", "news",
+RSS_GEO(out_tass, "tass", "TASS (Russia)", "TASS (Russia)", "world_outlets", "news",
   "https://tass.com/rss/v2.xml", "en", "[\"news\",\"russia\",\"national-outlet\"]", 3600,
   "TASS (Russia) — national/regional press feed (russia)");
 
@@ -217,7 +218,7 @@ RSSX(out_al_jazeera_ar, "al-jazeera-ar", "Al Jazeera Arabic", "Al Jazeera Arabic
   "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9", "ar", "[\"news\",\"qatar\",\"national-outlet\"]", 3600,
   "Al Jazeera Arabic — national/regional press feed (qatar)");
 
-RSSX(out_times_israel_2, "times-israel-2", "Times of Israel Ops", "Times of Israel Ops", "world_outlets", "news",
+RSS_GEO(out_times_israel_2, "times-israel-2", "Times of Israel Ops", "Times of Israel Ops", "world_outlets", "news",
   "https://www.timesofisrael.com/feed/", "en", "[\"news\",\"israel\",\"national-outlet\"]", 3600,
   "Times of Israel Ops — national/regional press feed (israel)");
 

@@ -136,14 +136,7 @@ struct SourcePipelineView: View {
 
     private func statusPill(_ status: String?) -> some View {
         let s = status ?? "unknown"
-        let color: Color = {
-            switch s {
-            case "online": return theme.success
-            case "degraded": return theme.warning
-            case "offline": return theme.danger
-            default: return theme.textMuted
-            }
-        }()
+        let color = StatusTone.from(s).color(theme)
         return Text(s.uppercased())
             .font(.caption2.weight(.bold))
             .padding(.horizontal, Space.sm).padding(.vertical, 2)

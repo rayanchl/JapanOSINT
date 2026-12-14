@@ -91,10 +91,10 @@ describe('Cases · Saved · Searches', () => {
   it('choosing a segment writes it to the URL, and the default one clears it', async () => {
     mount('/cases');
     await screen.findByText('body:cases');
-    fireEvent.click(screen.getByRole('button', { name: 'Searches' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Searches' }));
     expect(await screen.findByText('body:searches')).toBeTruthy();
     expect(where()).toBe('/cases?tab=searches');
-    fireEvent.click(screen.getByRole('button', { name: 'Cases' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Cases' }));
     expect(await screen.findByText('body:cases')).toBeTruthy();
     expect(where()).toBe('/cases');
   });
@@ -146,7 +146,7 @@ describe('Inbox · Rules · Timeline', () => {
   it('leaving a segment drops that segment\'s parameters', async () => {
     mount('/console/alerts?tab=rules&new=1&q=kobe');
     await screen.findByText('body:rules');
-    fireEvent.click(screen.getByRole('button', { name: 'Timeline' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Timeline' }));
     expect(await screen.findByText('body:timeline')).toBeTruthy();
     expect(where()).toBe('/console/alerts?tab=timeline');
   });
@@ -186,8 +186,8 @@ describe('Save as alert (moved out of Workspace › Queries)', () => {
     globalThis.fetch = vi.fn(async () => new Response(JSON.stringify({ members: [], invites: [] }), { status: 200, headers: { 'content-type': 'application/json' } }));
     globalThis.__testAuth = { role: 'owner', canManageWorkspace: true, memberships: [] };
     render(<MemoryRouter><WorkspacePage /></MemoryRouter>);
-    expect(screen.getByRole('button', { name: 'Members' })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Queries' })).toBeNull();
+    expect(screen.getByRole('tab', { name: 'Members' })).toBeTruthy();
+    expect(screen.queryByRole('tab', { name: 'Queries' })).toBeNull();
     expect(screen.queryByText(/Save as alert/)).toBeNull();
   });
 });

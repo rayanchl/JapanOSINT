@@ -28,7 +28,11 @@ struct CameraFeedFields {
         directSnapshotURL = Self.firstString(properties, Self.directKeys)
         pageURL           = Self.firstString(properties, Self.pageKeys)
         youtubeID         = Self.string(properties, "youtube_id")
+        // A live-tv channel (iptv-org, core/layers.def 'live-tv') names its
+        // stream as stream_url with stream_type "hls" — the site's camera
+        // shape (client/src/world/cameras/normalize.js).
         hlsURL            = Self.string(properties, "hls_url")
+            ?? (Self.string(properties, "stream_type") == "hls" ? Self.string(properties, "stream_url") : nil)
         cameraUID         = Self.string(properties, "camera_uid")
         originalPageURL   = Self.string(properties, "original_page_url")
 

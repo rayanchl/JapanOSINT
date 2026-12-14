@@ -131,20 +131,16 @@ long db_slow_trace_lines(void);
  * db_open()/db_attach() makes wakes a guard thread once the log passes
  * $JO_DB_WAL_TRUNCATE_MB (default 1024, 0 = off); the thread folds and
  * truncates it on its own connection, with a backoff while readers hold it,
- * and interrupts a read-only connection whose oldest statement is older than
- * $JO_DB_READER_MAX_SEC (default 1800, 0 = never).
+ * and logs the statements open 5 s or more that hold it. No reader is
+ * interrupted (owner's decision 2026-12-14: a stray reader is fixed where the
+ * behaviour appears).
  *
  * db_wal_guard_once()       one pass on `own` (a connection of the caller's):
  *                           1 = under `trunc_bytes` or truncated, 0 = still
  *                           past it (logged with sizes and open statements),
  *                           -1 = no connection.
- * db_interrupt_old_readers() the bound alone: interrupts every other connection
- *                           whose unfinished statements are all read-only and
- *                           the oldest started `max_sec` or more ago; returns
- *                           how many.
- * db_wal_guard_stats()      passes run, truncated, refused, readers interrupted. */
+ * db_wal_guard_stats()      passes run, truncated, refused. */
 int  db_wal_guard_once(db_handle *own, long long trunc_bytes);
-int  db_interrupt_old_readers(sqlite3 *self, long max_sec);
-void db_wal_guard_stats(long *runs, long *ok, long *busy, long *interrupts);
+void db_wal_guard_stats(long *runs, long *ok, long *busy);
 
 #endif

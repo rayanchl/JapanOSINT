@@ -138,7 +138,7 @@ struct IntelSourceItemsView: View {
     }
 
     private var searchFooter: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Space.sm) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(theme.textMuted)
             TextField("Search this source", text: $searchText)
@@ -160,7 +160,7 @@ struct IntelSourceItemsView: View {
                 .accessibilityLabel("Clear search")
             }
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Space.md)
         .padding(.vertical, 10)
         .background(.bar)
         .overlay(alignment: .top) {
@@ -173,8 +173,8 @@ struct IntelSourceItemsView: View {
             if let error {
                 Label(error, systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)
-                    .foregroundStyle(.orange)
-                    .listRowBackground(Color.orange.opacity(0.12))
+                    .foregroundStyle(theme.warning)
+                    .listRowBackground(theme.warning.opacity(0.12))
                     .accessibilityLabel("Error: \(error)")
             }
             // The on-device cache failing is not the same as it being empty.

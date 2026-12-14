@@ -61,7 +61,7 @@
  * constants below were sized against; the attempt lengths here are still far
  * under it. And db.c now runs a WAL GUARD thread (db_wal_guard_once, past
  * JO_DB_WAL_TRUNCATE_MB, default 1 GB) that truncates on its own connection
- * and interrupts read-only statements older than JO_DB_READER_MAX_SEC. This
+ * and logs the statements that hold the log (it interrupts no reader). This
  * pod is the scheduled pass under that threshold; the guard is the backstop
  * above it.
  *

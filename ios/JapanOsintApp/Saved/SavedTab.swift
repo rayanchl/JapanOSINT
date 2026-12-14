@@ -106,8 +106,8 @@ struct SavedTab: View {
         }
         .pickerStyle(.segmented)
         .padding(.horizontal)
-        .padding(.top, 8)
-        .padding(.bottom, 8)
+        .padding(.top, Space.sm)
+        .padding(.bottom, Space.sm)
     }
 
     private var columnsPicker: some View {
@@ -125,7 +125,7 @@ struct SavedTab: View {
             .frame(maxWidth: 180)
         }
         .padding(.horizontal)
-        .padding(.bottom, 8)
+        .padding(.bottom, Space.sm)
     }
 
     // MARK: - List (picker scrolls with content so the large title can collapse)
@@ -300,16 +300,16 @@ struct SavedTab: View {
                     .foregroundStyle(theme.text)
                     .multilineTextAlignment(.center)
                     .padding(10)
-                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
-                    .padding(.horizontal, 32)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: Radius.md))
+                    .padding(.horizontal, Space.xxl)
             } else if filteredItems.isEmpty {
                 Text("No saved items match the current filters.")
                     .font(.caption)
                     .foregroundStyle(theme.text)
                     .multilineTextAlignment(.center)
                     .padding(10)
-                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
-                    .padding(.horizontal, 32)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: Radius.md))
+                    .padding(.horizontal, Space.xxl)
             }
         }
     }

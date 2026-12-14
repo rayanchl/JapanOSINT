@@ -319,6 +319,9 @@ static const hp_source T[] = {
   { .id = "T_GEO_PAIR", .name = "paired coords", .url = "https://x.test/geo?q={q}",
     .array_path = "libs", .title_keys = "formal", .id_keys = "libid",
     .lonlat_key = "geocode", .record_type = "t-lib", .free_tier = 1, .description = "d" },
+  { .id = "T_GEO_AUTO", .name = "undeclared coords", .url = "https://x.test/geoauto?q={q}",
+    .array_path = "r", .title_keys = "name", .id_keys = "id",
+    .record_type = "t-auto", .free_tier = 1, .description = "d" },
   { .id = "T_GEO_PAIR2", .name = "paired coords lat first", .url = "https://x.test/geo2?q={q}",
     .array_path = "libs", .title_keys = "formal", .id_keys = "libid",
     .latlon_key = "pos", .record_type = "t-lib", .free_tier = 1, .description = "d" },
@@ -736,6 +739,13 @@ static const hp_source T[] = {
     .url = "https://x.test/ago?since={ago:3600}", .mode = HP_NDJSON,
     .array_path = ".", .title_keys = "Path", .id_keys = "Path",
     .interval = 3600, .record_type = "t-ago", .free_tier = 1, .description = "d" },
+
+  /* {epoch-1d}/{epoch}: an epoch-seconds window rolled at run time (IODA's
+   * from=/until=, frozen at authoring until 2026-12-11). */
+  { .id = "T_EPOCH", .name = "epoch window",
+    .url = "https://x.test/epoch?from={epoch-1d}&until={epoch}&ms={epoch-6h:ms}",
+    .array_path = ".", .title_keys = "name", .id_keys = "name",
+    .interval = 3600, .record_type = "t-epoch", .free_tier = 1, .description = "d" },
 
   { .id = "T_IDKEYS_WIDE", .name = "wide composite with absent parts",
     .url = "https://x.test/wide", .array_path = "rows", .title_keys = "title",
@@ -3281,6 +3291,24 @@ int main(void) {
   rc = run_source("T_GEO_PAIR2", "x");
   ok(rc == 0 && g_ncap == 1 && g_cap[0].has_geo && fabs(g_cap[0].lat - 35.0) < 1e-6 &&
      fabs(g_cap[0].lon - 139.0) < 1e-6, "26d: latlon_key reads lat then lon");
+  /* 26e. A row that names NO coordinate key still places a record by the
+   *      sibling lat/lon pair it carries (hp_auto_geo, layer-coverage audit
+   *      2026-12-09); a projected easting/northing, (0,0) or text is refused. */
+  fx_reset();
+  fx_add("/geoauto?q=", 200,
+    "{\"r\":[{\"id\":\"1\",\"name\":\"ODS\",\"geo_point_2d\":{\"lat\":48.85,\"lon\":2.35}},"
+    "{\"id\":\"2\",\"name\":\"AGS\",\"attributes\":{\"Latitude\":\"45.09\",\"Longitude\":\"-93.2\"}},"
+    "{\"id\":\"3\",\"name\":\"Projected\",\"lat\":584527.5,\"lon\":938567.5},"
+    "{\"id\":\"4\",\"name\":\"Null island\",\"lat\":0,\"lon\":0},"
+    "{\"id\":\"5\",\"name\":\"Text\",\"lat\":\"35 N\",\"lon\":\"139 E\"}]}");
+  rc = run_source("T_GEO_AUTO", "x");
+  ok(rc == 0 && g_ncap == 5, "26e: every record emits");
+  ok(g_ncap >= 2 && g_cap[0].has_geo && fabs(g_cap[0].lat - 48.85) < 1e-6 &&
+     fabs(g_cap[0].lon - 2.35) < 1e-6 && g_cap[1].has_geo && fabs(g_cap[1].lon + 93.2) < 1e-6,
+     "26e: an undeclared sibling lat/lon pair places the record");
+  ok(g_ncap >= 5 && !g_cap[2].has_geo && !g_cap[3].has_geo && !g_cap[4].has_geo,
+     "26f: out-of-range, (0,0) and non-numeric pairs are refused");
+
 
   /* composite id_keys: two records sharing `code` must NOT collapse — the
    * tuple (code, date) is the identity, which is what most registers are. */
@@ -4222,6 +4250,29 @@ int main(void) {
      "{ago:N} is expanded, not passed through as a literal token");
   ok(strstr(g_last_url, "since=20") != NULL && strstr(g_last_url, "Z") != NULL,
      "and expands to an RFC 3339 UTC instant");
+
+  /* {epoch…}: the URL carries two real epoch instants exactly one day apart,
+   * from the run's one `now`, and a milliseconds instant six hours back. */
+  fx_reset();
+  fx_add("/epoch?from=", 200, "[{\"name\":\"e1\"}]");
+  rc = run_source("T_EPOCH", "");
+  {
+    long long from = -1, until = -1, ms = -1;
+    const char *f = strstr(g_last_url, "from="), *u = strstr(g_last_url, "until="),
+               *m = strstr(g_last_url, "ms=");
+    if (f) from = atoll(f + 5);
+    if (u) until = atoll(u + 6);
+    if (m) ms = atoll(m + 3);
+    long long now = (long long)time(NULL);
+    ok(rc == 0 && strstr(g_last_url, "{epoch") == NULL,
+       "{epoch…} is expanded, not passed through as a literal token");
+    ok(until > 1700000000LL && until <= now && now - until < 600 && until - from == 86400,
+       "{epoch-1d}&{epoch}: epoch seconds, now and exactly one day before");
+    ok(ms == (until - 21600) * 1000LL, "{epoch-6h:ms}: milliseconds, six hours back, same now");
+    int ne = 0;
+    for (int i = 0; i < g_ncap; i++) if (!strcmp(g_cap[i].rtype, "t-epoch")) ne++;
+    ok(ne == 1, "and the row fetches and emits");
+  }
 
   /* A refused fetch and an unparseable body both stored NOTHING before this —
    * identical in the database to a source that ran and found nothing. Measured

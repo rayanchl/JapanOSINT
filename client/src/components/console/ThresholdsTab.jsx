@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { LuRefreshCw, LuRotateCcw, LuSave } from 'react-icons/lu';
+import { LuRotateCcw, LuSave } from 'react-icons/lu';
 import { api, ApiError } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
-import { Section, Pill, Button, Input, ErrorNotice, EmptyState, LoadingState, toast } from '../ui/kit.jsx';
+import { Section, Pill, Button, Input, ErrorNotice, EmptyState, LoadingState, toast, RefreshButton } from '../ui/kit.jsx';
 
 /**
  * Embedding-similarity thresholds — GET /api/admin/thresholds and
@@ -106,7 +106,7 @@ export default function ThresholdsTab() {
 
   return (
     <div className="space-y-4">
-      <Section label={`Similarity thresholds · ${rows.length}`} right={<Button size="sm" variant="ghost" onClick={() => reload()}><LuRefreshCw size={12} /></Button>} padded={false}>
+      <Section label={`Similarity thresholds · ${rows.length}`} right={<RefreshButton size="sm" onClick={() => reload()} />} padded={false}>
         <div className="px-3 pt-2 text-[11px] text-osint-muted">
           Every embedding cut-off the server judges a vector comparison against. Resolution is {data?.meta?.order || 'db > env > default'}; a saved value applies on the next comparison, with no restart, and is recorded in the audit log.
           {data?.meta?.calibration && <span className="block mt-1 text-status-degraded" data-testid="thresholds-calibration-note">{data.meta.calibration}</span>}

@@ -188,7 +188,7 @@ struct RepairWorkerView: View {
                             .foregroundStyle(theme.text)
                         RepairUI.urlDiff(old: o.oldURL, new: o.newURL, theme: theme)
                     }
-                    .padding(.vertical, 4)
+                    .padding(.vertical, Space.xs)
                 }
                 moreFooter("url_overrides", label: "", shown: overrides.count, d)
             } label: {
@@ -569,10 +569,7 @@ struct QuarantineCard: View {
 enum RepairUI {
     static func sectionHeader(_ title: String, count: Int? = nil, theme: ThemePalette) -> some View {
         HStack {
-            Text(title.uppercased())
-                .font(Typography.display(11, weight: .semibold)).tracking(1.1)
-                .foregroundStyle(theme.textMuted)
-            if let count { Text("\(count)").font(.caption2.monospacedDigit()).foregroundStyle(theme.textMuted) }
+            SectionHeader(title, count: count)
             Spacer()
         }
         .padding(.top, Space.sm)

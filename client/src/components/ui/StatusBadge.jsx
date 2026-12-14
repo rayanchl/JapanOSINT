@@ -1,45 +1,31 @@
 import React from 'react';
 import { typeLabel } from '../../utils/normalizeSource.js';
-
-const STATUS_STYLES = {
-  online: 'bg-status-online/20 text-status-online border-status-online/30',
-  degraded: 'bg-status-degraded/20 text-status-degraded border-status-degraded/30',
-  offline: 'bg-status-offline/20 text-status-offline border-status-offline/30',
-  pending: 'bg-gray-600/20 text-osint-muted border-gray-500/30',
-  gated: 'bg-osint-border/30 text-osint-muted border-osint-border/30',
-};
+import { Pill, StatusDot, statusTone } from './kit.jsx';
 
 // Keyed on the wire values — schema.sql constrains `type` to lowercase
 // 'api' | 'dataset' | 'scraped' | 'web_request'. The display label is
 // derived separately via typeLabel().
-const TYPE_STYLES = {
-  api: 'bg-neon-cyan/15 text-neon-cyan border-neon-cyan/30',
-  dataset: 'bg-neon-blue/15 text-neon-blue border-neon-blue/30',
-  scraped: 'bg-neon-orange/15 text-neon-orange border-neon-orange/30',
-  web_request: 'bg-neon-purple/15 text-neon-purple border-neon-purple/30',
+const TYPE_TONES = {
+  api: 'cyan',
+  dataset: 'accent',
+  scraped: 'warning',
+  web_request: 'purple',
 };
 
+/** Source status / type badge, drawn with the shared Pill + StatusDot so a
+ *  status reads the same here, on the Sources page and on iOS. */
 export default function StatusBadge({ type, value }) {
-  let className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium border ';
-  let label = value;
-
   if (type === 'status') {
-    const key = (value || '').toLowerCase();
-    className += STATUS_STYLES[key] || 'bg-osint-border/50 text-osint-muted border-osint-border/30';
-  } else if (type === 'type') {
-    const key = (value || '').toLowerCase();
-    className += TYPE_STYLES[key] || 'bg-osint-border/50 text-osint-muted border-osint-border/30';
-    label = typeLabel(value);
-  } else {
-    className += 'bg-osint-border/50 text-osint-muted border-osint-border/30';
+    const tone = statusTone(value);
+    return (
+      <Pill tone={tone} mono={false} className="text-xs gap-1.5">
+        <StatusDot status={value} />
+        {value}
+      </Pill>
+    );
   }
-
-  return (
-    <span className={className}>
-      {type === 'status' && (
-        <span className={`status-dot status-${(value || '').toLowerCase()}`} />
-      )}
-      {label}
-    </span>
-  );
+  if (type === 'type') {
+    return <Pill tone={TYPE_TONES[String(value || '').toLowerCase()] || 'neutral'} mono={false} className="text-xs">{typeLabel(value)}</Pill>;
+  }
+  return <Pill mono={false} className="text-xs">{value}</Pill>;
 }

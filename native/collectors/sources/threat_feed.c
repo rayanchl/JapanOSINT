@@ -287,6 +287,9 @@ static int query_threatfox(http_client *http, const char *ind, intel_sink *sink)
    *     so this failed in the direction that hides risk. Gate honestly. */
   const char *auth = abusech_auth_header();
   if (!auth) {
+    fprintf(stderr, "[threat-feed] threatfox skipped: no ABUSECH_AUTH_KEY "
+                    "(unauthenticated queries 401 and would look like a clean "
+                    "verdict)\n");
     free(payload);
     return jo_needs_credential(sink, "THREAT_FEED_LOOKUP", "ThreatFox (abuse.ch)",
                                (const char *[]){ "ABUSE_CH_AUTH_KEY", NULL },

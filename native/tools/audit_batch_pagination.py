@@ -54,7 +54,7 @@ TIMESTAMPY = re.compile(
     # The engine's own date tokens ({date-5d}, {date-7d:%Y%m01}, {ago:N},
     # {wstart}/{wend}) expand to an instant: a start= that carries one is a
     # time window by construction (EIDA WFCatalog, NASA POWER).
-    r"|\{(date|ago|wstart|wend)[^}]*\})$", re.I)
+    r"|\{(date|ago|epoch|wstart|wend)[^}]*\})$", re.I)
 SIZE_PARAM = re.compile(
     r"[?&](limit|per_page|per-page|pageSize|page_size|rows|size|count|"
     r"maxrecords|maxCountItem|resultsPerPage|retmax|\$limit|"
@@ -154,7 +154,7 @@ def read_unmeasured(path, today=None):
 
 
 C_ID = re.compile(r'\.id\s*=\s*"([A-Za-z0-9_]+)"')
-C_PAGING = re.compile(r'\.(page_param|next_path|page_walk)\s*=\s*[^0,\s]')
+C_PAGING = re.compile(r'\.(page_param|next_path|page_walk|window_days)\s*=\s*[^0,\s]')
 C_OK = re.compile(r'exhaustive-ok|pagination-ok|pagination_ok')
 C_TOTAL = re.compile(r'\.total_path\s*=\s*"[^"]+"')
 

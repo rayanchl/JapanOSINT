@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { LuKey, LuKeyRound, LuLock, LuRefreshCw } from 'react-icons/lu';
+import { LuKey, LuKeyRound, LuLock } from 'react-icons/lu';
 import { api, ApiError, isForbidden, errorMessage } from '../../api/client.js';
 import { probeSource, setProbeConsent, mergeStatusRow, probeSummary } from '../../api/probe.js';
 import { useApi } from '../../hooks/useApi.js';
@@ -8,8 +8,7 @@ import { usePagedList } from '../../hooks/usePagedList.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import {
   Page, Section, Row, Card, Pill, Button, Input, Field, Select, Segmented, Sheet,
-  ConfirmDialog, ErrorNotice, EmptyState, LoadingState, CopyButton, PagedFooter, cx, toast,
-} from '../ui/kit.jsx';
+  ConfirmDialog, ErrorNotice, EmptyState, LoadingState, CopyButton, PagedFooter, cx, toast, RefreshButton, Tabs } from '../ui/kit.jsx';
 
 /**
  * API keys — port of the iOS `ApiKeysView` / `ApiKeyDetailView` /
@@ -115,15 +114,10 @@ export default function ApiKeysPage() {
          * what this line used to say. */
         ? 'The credentials collectors actually use (the server process environment, plus any overlay set here). Platform operators only.'
         : "Workspace keys are stored encrypted and used for this workspace's on-demand pivots (entity lookups run from its searches), before the platform key. Scheduled collection still uses the platform keys (Platform keys / PUT /api/keys)."}
-      actions={(
-        <>
-          {auth.isPlatformAdmin && (
-            <Segmented value={scope} onChange={setScope} options={[{ value: 'workspace', label: 'Workspace' }, { value: 'platform', label: 'Platform' }]} />
-          )}
-          <Button size="sm" onClick={() => { reload(); gated.reload(); }} title="Reload"><LuRefreshCw size={13} /></Button>
-        </>
-      )}
-      wide
+      actions={<RefreshButton onClick={() => { reload(); gated.reload(); }} label="Reload keys" />}
+      tabs={auth.isPlatformAdmin ? (
+        <Tabs label="Key scope" value={scope} onChange={setScope} options={[{ value: 'workspace', label: 'Workspace' }, { value: 'platform', label: 'Platform' }]} />
+      ) : null}
     >
       {scope === 'workspace' && data && (
         <Card className="flex flex-wrap items-center justify-between gap-2">
@@ -173,7 +167,7 @@ export default function ApiKeysPage() {
                 const usedBy = statusRows.filter((s) => (s.envVars || []).some((v) => v.name === r.name)).length;
                 return (
                   <li key={r.name}>
-                    <button type="button" onClick={() => setSelected(r.name)} className="w-full flex items-center gap-3 px-3 py-2.5 text-left hover:bg-white/5">
+                    <button type="button" onClick={() => setSelected(r.name)} className="w-full flex items-center gap-3 px-3 py-2.5 text-left hover:bg-osint-panel">
                       <LuKey size={15} className={r.set ? 'text-neon-green' : 'text-osint-muted'} />
                       <span className="min-w-0 flex-1">
                         <span className="block font-mono text-sm text-osint-text truncate">{r.name}</span>

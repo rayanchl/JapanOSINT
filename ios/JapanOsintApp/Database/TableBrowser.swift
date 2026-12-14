@@ -41,7 +41,7 @@ struct TableBrowser: View {
     // MARK: - Table selector
 
     private var tableSelector: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Space.sm) {
             Image(systemName: "tablecells")
                 .foregroundStyle(theme.accent)
                 .accessibilityHidden(true)   // decorative section mark
@@ -63,7 +63,7 @@ struct TableBrowser: View {
                     }
                 }
             } label: {
-                HStack(spacing: 4) {
+                HStack(spacing: Space.xs) {
                     Text(selected ?? "Pick a table")
                         .font(.subheadline.bold())
                         .foregroundStyle(theme.text)
@@ -84,7 +84,7 @@ struct TableBrowser: View {
             if loading { ProgressView().scaleEffect(0.7) }
         }
         .padding(.horizontal)
-        .padding(.vertical, 8)
+        .padding(.vertical, Space.sm)
     }
 
     // MARK: - Content
@@ -111,11 +111,11 @@ struct TableBrowser: View {
                         rowCard(idx: idx, columns: p.columns, row: row)
                     }
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+                .padding(.horizontal, Space.md)
+                .padding(.vertical, Space.sm)
                 footer(p: p)
                     .padding(.horizontal)
-                    .padding(.bottom, 12)
+                    .padding(.bottom, Space.md)
             }
         } else if tables.isEmpty && !loading {
             OfflineStateView(retry: { Task { await loadTables() } })
@@ -150,7 +150,7 @@ struct TableBrowser: View {
             }
             Spacer()
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Space.xs)
     }
 
     private func rowCard(idx: Int, columns: [DBColumn], row: [String: AnyCodable]) -> some View {
@@ -158,7 +158,7 @@ struct TableBrowser: View {
         let primary = primaryValue(columns: columns, row: row)
         let secondaries = secondaryValues(columns: columns, row: row)
 
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: Space.sm) {
             Button {
                 withAnimation(.easeInOut(duration: 0.18)) {
                     expandedRow = isOpen ? nil : idx
@@ -169,13 +169,13 @@ struct TableBrowser: View {
                         .font(.caption2.monospacedDigit().bold())
                         .foregroundStyle(theme.textMuted)
                         .frame(width: 28, alignment: .leading)
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: Space.xs) {
                         Text(primary)
                             .font(.subheadline.weight(.medium))
                             .foregroundStyle(theme.text)
                             .lineLimit(1)
                         if !secondaries.isEmpty {
-                            VStack(alignment: .leading, spacing: 4) {
+                            VStack(alignment: .leading, spacing: Space.xs) {
                                 ForEach(secondaries.prefix(3), id: \.0) { (k, v) in
                                     chip(label: k, value: v)
                                 }
@@ -196,8 +196,8 @@ struct TableBrowser: View {
                 detailGrid(row: row)
             }
         }
-        .padding(12)
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12))
+        .padding(Space.md)
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
     }
 
     private func chip(label: String, value: String) -> some View {
@@ -214,7 +214,7 @@ struct TableBrowser: View {
         LazyVGrid(columns: [GridItem(.flexible(), alignment: .topLeading)],
                   alignment: .leading, spacing: 0) {
             ForEach(row.keys.sorted(), id: \.self) { k in
-                HStack(alignment: .top, spacing: 8) {
+                HStack(alignment: .top, spacing: Space.sm) {
                     Text(k)
                         .font(.caption.bold())
                         .foregroundStyle(theme.textMuted)
@@ -225,7 +225,7 @@ struct TableBrowser: View {
                         .textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(.vertical, 4)
+                .padding(.vertical, Space.xs)
             }
         }
     }
@@ -252,7 +252,7 @@ struct TableBrowser: View {
     }
 
     private func errorBanner(_ msg: String) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Space.sm) {
             Image(systemName: "exclamationmark.triangle.fill")
                 .foregroundStyle(theme.danger)
                 .accessibilityHidden(true)   // the message text follows
@@ -260,9 +260,9 @@ struct TableBrowser: View {
             Spacer()
         }
         .padding(10)
-        .background(theme.danger.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+        .background(theme.danger.opacity(0.12), in: RoundedRectangle(cornerRadius: Radius.md))
         .padding(.horizontal)
-        .padding(.top, 8)
+        .padding(.top, Space.sm)
     }
 
     private func rangeLabel(_ p: DBPage) -> String {
@@ -282,7 +282,7 @@ struct TableBrowser: View {
     }
 
     private func footer(p: DBPage) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Space.md) {
             Button {
                 offset = max(0, offset - pageSize)
                 expandedRow = nil

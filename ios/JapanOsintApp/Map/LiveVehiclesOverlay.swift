@@ -49,7 +49,7 @@ struct LiveVehiclesContent: MapContent {
                     if let d = v.delay_s, d > 0 {
                         Text("+\(d / 60)m")
                             .font(Typography.display(11, weight: .bold))
-                            .padding(.horizontal, 4).padding(.vertical, 1)
+                            .padding(.horizontal, Space.xs).padding(.vertical, 1)
                             .background(d > 300 ? theme.danger : theme.warning, in: Capsule())
                             .foregroundStyle(.white)
                             .offset(x: 6, y: -6)

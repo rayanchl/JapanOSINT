@@ -839,14 +839,10 @@ int db_readers_summary(char *buf, size_t cap, sqlite3 *self, int min_age_sec) {
  *   3. on failure says so, with the log and file sizes and the statements
  *      open for 5 s or more (db_readers_summary: the snapshot the log cannot
  *      be folded past), and retries with a backoff of 10 s doubling to 600 s
- *      for as long as the log stays past the threshold;
- *   4. BOUNDS THE READERS: on such a failure, a connection whose unfinished
- *      statements are all read-only and the oldest of them has run longer
- *      than $JO_DB_READER_MAX_SEC (default 1800, 0 = never) is interrupted
- *      (sqlite3_interrupt: its statement returns SQLITE_INTERRUPT), named in
- *      the log. A read that long is what grows the log without bound; a
- *      writer is never interrupted.
- * Every line states the log's length and the -wal file's size. It does not
+ *      for as long as the log stays past the threshold.
+ * No reader is interrupted (owner's decision 2026-12-14): the logged list of
+ * statements open 5 s or more names a stray reader, and it is fixed where the
+ * behaviour appears. Every line states the log's length and the -wal file's size. It does not
  * replace the wal-checkpoint thread and pod; whichever runs second gets BUSY
  * from the first and retries on its own schedule. */
 static pthread_mutex_t g_wg_mu = PTHREAD_MUTEX_INITIALIZER;
@@ -855,13 +851,12 @@ static char            g_wg_path[4096];   /* the file a kick asked for (under g_
 static int             g_wg_kicked;       /* under g_wg_mu */
 static int             g_wg_started;      /* under g_wg_mu */
 static atomic_llong    g_wg_quiet_until;  /* jo_mono_ms: kicks before this are ignored */
-static atomic_long     g_wg_runs, g_wg_ok, g_wg_busy, g_wg_interrupts;
+static atomic_long     g_wg_runs, g_wg_ok, g_wg_busy;
 
-void db_wal_guard_stats(long *runs, long *ok, long *busy, long *interrupts) {
+void db_wal_guard_stats(long *runs, long *ok, long *busy) {
   if (runs) *runs = atomic_load(&g_wg_runs);
   if (ok) *ok = atomic_load(&g_wg_ok);
   if (busy) *busy = atomic_load(&g_wg_busy);
-  if (interrupts) *interrupts = atomic_load(&g_wg_interrupts);
 }
 
 static long long wal_file_bytes(const char *dbfile) {
@@ -869,40 +864,6 @@ static long long wal_file_bytes(const char *dbfile) {
   snprintf(p, sizeof p, "%s-wal", dbfile);
   struct stat st;
   return stat(p, &st) == 0 ? (long long)st.st_size : 0;
-}
-
-int db_interrupt_old_readers(sqlite3 *self, long max_sec) {
-  if (max_sec <= 0) return 0;
-  int n = 0;
-  time_t now = time(NULL);
-  pthread_mutex_lock(&g_reg_mu);
-  for (int i = 0; i < g_reg_n; i++) {
-    db_reg_entry *e = g_reg[i];
-    if (e->h == self) continue;
-    long oldest = -1;
-    int all_ro = 1;
-    char sql[112] = "";
-    /* e->mu also holds off a finalize of these statements: its PROFILE event
-     * clears the slot under this mutex before SQLite frees the statement. */
-    pthread_mutex_lock(&e->mu);
-    for (int k = 0; k < DB_REG_STMTS; k++) {
-      if (!e->run[k].st) continue;
-      if (!sqlite3_stmt_readonly(e->run[k].st)) all_ro = 0;
-      long age = (long)(now - e->run[k].t0);
-      if (age > oldest) { oldest = age; snprintf(sql, sizeof sql, "%s", e->run[k].sql); }
-    }
-    pthread_mutex_unlock(&e->mu);
-    if (oldest >= max_sec && all_ro) {
-      for (char *c = sql; *c; c++) if (*c == '\n' || *c == '\r' || *c == '\t') *c = ' ';
-      fprintf(stderr, "[wal] guard: interrupting a read open %ld s (over "
-                      "JO_DB_READER_MAX_SEC=%ld) that holds the log: %s\n",
-              oldest, max_sec, sql);
-      sqlite3_interrupt(e->h);           /* thread-safe; the handle is live under g_reg_mu */
-      n++;
-    }
-  }
-  pthread_mutex_unlock(&g_reg_mu);
-  return n;
 }
 
 /* One pass. 1 = the log is under the threshold (or was truncated), 0 = it is
@@ -943,8 +904,6 @@ int db_wal_guard_once(db_handle *own, long long trunc_bytes) {
           ((long long)plog * ps) >> 20, trunc_bytes >> 20, fa >> 20, pckpt, plog,
           rc == SQLITE_BUSY ? "waited out by a reader" : sqlite3_errstr(rc), ms,
           nr > 0 ? readers : "none listed (a connection outside db.c, or another process)");
-  long rmax = jo_env_long("JO_DB_READER_MAX_SEC", 1800, 0, 86400 * 30);
-  atomic_fetch_add(&g_wg_interrupts, db_interrupt_old_readers(h, rmax));
   return 0;
 }
 

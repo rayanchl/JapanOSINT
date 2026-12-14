@@ -2,9 +2,9 @@ import React, { useCallback, useMemo, useRef, useState } from 'react';
 import useLoadOnChange from '../../hooks/useLoadOnChange.js';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { LuRefreshCw, LuMapPin, LuFileText, LuAtSign, LuBell, LuX } from 'react-icons/lu';
+import { LuMapPin, LuFileText, LuAtSign, LuBell, LuX } from 'react-icons/lu';
 import { api } from '../../api/client.js';
-import { Page, Card, Button, Input, Field, Segmented, ErrorNotice, EmptyState, LoadingState, CopyButton, cx } from '../ui/kit.jsx';
+import { Page, Card, Button, Input, Field, Segmented, ErrorNotice, EmptyState, LoadingState, CopyButton, cx, RefreshButton } from '../ui/kit.jsx';
 import Typeahead from '../ui/Typeahead.jsx';
 import { fmtAbs } from '../../utils/time.js';
 import { useT } from '../../i18n/index.js';
@@ -159,10 +159,9 @@ export default function TimelinePage() {
 
   return (
     <Page
-      wide
       title={tr('timeline.title')}
       subtitle={tr('timeline.subtitle')}
-      actions={<Button onClick={load} title={tr('timeline.reload')}><LuRefreshCw size={13} /></Button>}
+      actions={<RefreshButton onClick={load} label={tr('timeline.reload')} />}
     >
       <Card className="space-y-3">
         <div className="flex flex-wrap items-end gap-3">

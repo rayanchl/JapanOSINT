@@ -251,7 +251,7 @@ struct IntelDetail: View {
     }
 
     private func metaRow(_ it: IntelItem) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Space.sm) {
             Text(relativeTime(it.published_at ?? it.fetched_at))
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(theme.textMuted)
@@ -291,7 +291,7 @@ struct IntelDetail: View {
             ForEach(rows.indices, id: \.self) { i in
                 let (label, value) = rows[i]
                 if let value, !value.isEmpty, value != "—" {
-                    HStack(alignment: .top, spacing: 8) {
+                    HStack(alignment: .top, spacing: Space.sm) {
                         Text(label)
                             .font(.caption.bold())
                             .foregroundStyle(theme.textMuted)
@@ -310,12 +310,12 @@ struct IntelDetail: View {
                         }
                         Spacer(minLength: 0)
                     }
-                    .padding(8)
+                    .padding(Space.sm)
                     .background(theme.surfaceElevated)
                 }
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.md))
     }
 
     private func provCollector(_ p: Provenance) -> String {
@@ -348,7 +348,7 @@ struct IntelDetail: View {
     private func propertiesGrid(_ properties: [String: AnyCodable]) -> some View {
         VStack(spacing: 1) {
             ForEach(properties.keys.sorted(), id: \.self) { key in
-                HStack(alignment: .top, spacing: 8) {
+                HStack(alignment: .top, spacing: Space.sm) {
                     Text(key)
                         .font(.caption.bold())
                         .foregroundStyle(theme.textMuted)
@@ -359,11 +359,11 @@ struct IntelDetail: View {
                         foregroundStyle: AnyShapeStyle(theme.text)
                     )
                 }
-                .padding(8)
+                .padding(Space.sm)
                 .background(theme.surfaceElevated)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.md))
     }
 
     /// Pull a map-able coordinate for this datum. The geocoded point is served
@@ -466,7 +466,7 @@ struct IntelDetail: View {
                     NavigationLink {
                         EntityDetailView(type: e.type.lowercased(), entityId: e.entity_id)
                     } label: {
-                        HStack(spacing: 4) {
+                        HStack(spacing: Space.xs) {
                             Text(e.type)
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(theme.textMuted)
@@ -475,7 +475,7 @@ struct IntelDetail: View {
                                 .foregroundStyle(theme.text)
                                 .lineLimit(1)
                         }
-                        .padding(.horizontal, 8).padding(.vertical, 4)
+                        .padding(.horizontal, Space.sm).padding(.vertical, Space.xs)
                         .background(Capsule().fill(theme.accentAlt.opacity(0.15)))
                         .overlay(Capsule().strokeBorder(theme.accentAlt.opacity(0.3), lineWidth: 0.5))
                     }
@@ -508,8 +508,8 @@ struct IntelDetail: View {
                                 .foregroundStyle(theme.text)
                         }
                     }
-                    .padding(8)
-                    .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 8))
+                    .padding(Space.sm)
+                    .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.sm))
                 }
             } else {
                 // The server refuses a reveal without a reason and writes it

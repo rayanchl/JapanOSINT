@@ -15,6 +15,7 @@
  */
 #include "lib/jocore.h"
 #include "trn_common.inc"
+#include "cam_world.inc"
 
 static const char *const DT_HDRS[] = {
   "Digitraffic-User: japanosint-native", NULL };
@@ -87,10 +88,45 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     it.properties_json = pj ? pj : "{}";
     it.tags_json       = "[\"transport\",\"camera\",\"finland\",\"road\"]";
     double la, lo;
-    if (trn_geom_first_pos(cJSON_GetObjectItem(f, "geometry"), &la, &lo)) {
+    int geo = trn_geom_first_pos(cJSON_GetObjectItem(f, "geometry"), &la, &lo);
+    if (geo) {
       it.has_geo = 1; it.lat = la; it.lon = lo;
     }
     if (sink->emit(sink, &it) >= 0) n++;
+
+    /* The cameras layer (OSIRIS region 'finland'): camera_fc_json serves only
+     * the camera keyspace, so each PRESET — one fixed view, one image — is
+     * also upserted as a camera at the station's own position. Every preset
+     * is published, with in_collection saying whether Fintraffic is
+     * currently imaging it (OSIRIS kept only the first preset). */
+    if (geo) {
+      cJSON_ArrayForEach(p, presets) {
+        const char *pid = jo_sv(p, "id");
+        if (!pid) continue;
+        char url[160], cname[320];
+        snprintf(url, sizeof url, "https://weathercam.digitraffic.fi/%s.jpg", pid);
+        const char *pn = jo_sv(p, "presentationName");
+        if (pn && *pn) snprintf(cname, sizeof cname, "%s — %s", title, pn);
+        else snprintf(cname, sizeof cname, "%s — %s", title, pid);
+        int inc = trn_bool(p, "inCollection");
+        cam_kv more[5] = {
+          { .k = "station_id", .sv = sid[0] ? sid : NULL },
+          { .k = "direction", .sv = jo_sv(p, "direction") },
+          { .k = "municipality", .sv = jo_sv(props, "municipality") },
+          { .k = "collection_status", .sv = jo_sv(props, "collectionStatus") },
+          { .k = "in_collection", .is_bool = (inc >= 0), .bv = (inc == 1),
+            .is_null = (inc < 0) },
+        };
+        camw_cam c = {
+          .lat = la, .lon = lo, .name = cname, .camera_type = "road_weather",
+          .country = "FI", .image_url = url, .operator_ = "Fintraffic",
+          .region = "finland", .camera_id = pid,
+          .geo_provenance = "operator-published", .geo_precision = "station",
+          .more = more, .nmore = 5,
+        };
+        camw_upsert(ctx, sink, "digitraffic_weathercam", &c);
+      }
+    }
     free(pj);
     cJSON_Delete(pr);
   }

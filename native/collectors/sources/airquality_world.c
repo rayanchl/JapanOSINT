@@ -2,10 +2,10 @@
  * OSINT services — global air-quality observations. On-demand / scheduled pull
  * of REAL measurements from the major open air-quality networks:
  *
- *   OPENAQ_GLOBAL   OpenAQ aggregator (api.openaq.org). v3 now requires an
- *                   X-API-Key (OPENAQ_KEY) — gated. When no key is present we
- *                   fall back to the keyless v2 measurements endpoint IF it is
- *                   still reachable; otherwise honest-empty.
+ *   OPENAQ_GLOBAL   OpenAQ aggregator (api.openaq.org). v3 requires an
+ *                   X-API-Key (OPENAQ_API_KEY, or the older OPENAQ_KEY) —
+ *                   gated. The keyless v2 fallback was removed 2026-12-09:
+ *                   v2 answers 410 Gone.
  *   WAQI_GLOBAL     World Air Quality Index (api.waqi.info) — gated on the
  *                   AQICN_TOKEN feed token.
  *   OPENMETEO_AQ    Open-Meteo air-quality API (air-quality-api.open-meteo.com)
@@ -47,12 +47,10 @@ static int aq_parse_latlon(const char *s, double *lat, double *lon) {
   return 1;
 }
 
-/* ---- OpenAQ (v3 gated, v2 keyless fallback) ---------------------------- *
+/* ---- OpenAQ (v3, gated) ----------------------------------------------- *
  * v3 /locations returns { results: [ { id, name, coordinates:{latitude,
  * longitude}, country:{code}, sensors:[{parameter:{name,units}}], ... } ] }.
- * v2 /measurements returns { results: [ { parameter, value, unit, date:{utc},
- * coordinates:{latitude,longitude}, location, city, country } ] }. We only emit
- * parsed rows. */
+ * We only emit parsed rows. */
 static int aq_emit_openaq_v3(intel_sink *sink, const cJSON *loc) {
   const char *name = jo_sv(loc, "name");
   const cJSON *idn = cJSON_GetObjectItem(loc, "id");
@@ -113,69 +111,12 @@ static int aq_emit_openaq_v3(intel_sink *sink, const cJSON *loc) {
   return rc >= 0 ? 1 : 0;
 }
 
-static int aq_emit_openaq_v2(intel_sink *sink, const cJSON *m, int idx) {
-  const char *param = jo_sv(m, "parameter");
-  double val = 0; int hasval = jo_num(m, "value", &val);
-  if (!param || !hasval) return 0;
-  const char *unit = jo_sv(m, "unit");
-  const char *locn = jo_sv(m, "location");
-  const char *city = jo_sv(m, "city");
-  const char *ctry = jo_sv(m, "country");
-  const cJSON *date = cJSON_GetObjectItem(m, "date");
-  const char *utc = date ? jo_sv(date, "utc") : NULL;
-  const cJSON *coord = cJSON_GetObjectItem(m, "coordinates");
-  double lat = 0, lon = 0; int hasgeo = 0;
-  if (coord) hasgeo = jo_num(coord, "latitude", &lat) & jo_num(coord, "longitude", &lon);
-
-  cJSON *data = cJSON_CreateObject();
-  if (locn) cJSON_AddStringToObject(data, "location", locn);
-  if (city) cJSON_AddStringToObject(data, "city", city);
-  if (ctry) cJSON_AddStringToObject(data, "country", ctry);
-  cJSON_AddStringToObject(data, "parameter", param);
-  cJSON_AddNumberToObject(data, "value", val);
-  if (unit) cJSON_AddStringToObject(data, "unit", unit);
-  if (utc) cJSON_AddStringToObject(data, "measured_at", utc);
-  cJSON_AddStringToObject(data, "source", "OpenAQ");
-  char *bj = cJSON_PrintUnformatted(data);
-  cJSON_Delete(data);
-
-  cJSON *props = cJSON_CreateObject();
-  cJSON_AddStringToObject(props, "service", "OPENAQ_GLOBAL");
-  cJSON_AddStringToObject(props, "source", "OpenAQ");
-  cJSON_AddStringToObject(props, "parameter", param);
-  if (ctry) cJSON_AddStringToObject(props, "country", ctry);
-  cJSON_AddBoolToObject(props, "success", 1);
-  jo_props_absorb(props, bj); char *pj = cJSON_PrintUnformatted(props);
-  cJSON_Delete(props);
-
-  char title[256];
-  snprintf(title, sizeof title, "%s %g%s%s @ %s",
-           param, val, unit ? " " : "", unit ? unit : "",
-           locn ? locn : (city ? city : "?"));
-  char key[320];
-  snprintf(key, sizeof key, "openaq|m|%s|%.150s|%s", param, locn ? locn : city ? city : "", utc ? utc : "");
-  (void)idx;
-
-  intel_item it = {0};
-  it.remote_key      = key;
-  it.title           = title;
-  it.summary         = city ? city : ctry;
-  it.body = bj;
-  it.lang            = "en";
-  it.published_at    = utc;
-  it.has_geo         = hasgeo;
-  it.lat = lat; it.lon = lon;
-  it.record_type     = "air-quality-measurement";
-  it.properties_json = pj;
-  it.tags_json       = "[\"osint-search\",\"air-quality\",\"OpenAQ\"]";
-  int rc = sink->emit(sink, &it);
-  free(bj); free(pj);
-  return rc >= 0 ? 1 : 0;
-}
-
 static int run_openaq(const source_ctx *ctx, intel_sink *sink) {
   const char *q = (ctx->entity && *ctx->entity) ? ctx->entity : NULL;
-  const char *key = jo_env("OPENAQ_KEY");
+  /* OPENAQ_API_KEY is the name OPENAQ_LOCATIONS (hp3b31_survsensor.c) and
+   * the docs use; OPENAQ_KEY is this collector's older spelling, still read. */
+  const char *key = jo_env("OPENAQ_API_KEY");
+  if (!key) key = jo_env("OPENAQ_KEY");
 
   if (key) {
     /* v3 locations, key required */
@@ -207,53 +148,14 @@ static int run_openaq(const source_ctx *ctx, intel_sink *sink) {
     return 0;
   }
 
-  /* No key → try keyless v2 fallback if still reachable. */
-  fprintf(stderr, "[OPENAQ_GLOBAL] no OPENAQ_KEY — trying keyless v2 fallback\n");
-  char url[1024];
-  if (q) {
-    char *enc = jo_urlencode(q);
-    snprintf(url, sizeof url,
-      "https://api.openaq.org/v2/measurements?limit=50&city=%s&order_by=datetime&sort=desc",
-      enc ? enc : "");
-    free(enc);
-  } else {
-    snprintf(url, sizeof url,
-      "https://api.openaq.org/v2/measurements?limit=50&order_by=datetime&sort=desc");
-  }
-  const char *hdrs[] = { "Accept: application/json",
-                         NULL };
-  char *body = jo_get(ctx, url, hdrs, "OPENAQ_GLOBAL");
-  /* THIS IS A FAILED FETCH, NOT A CREDENTIAL GATE, and the old log line said
-   * the opposite ("gated (no OPENAQ_KEY, v2 unreachable)") while returning 0.
-   * The condition is `!body` — jo_get() returns NULL for any transport error
-   * or non-200 — so the key is not what blocked: we are ON the keyless route,
-   * which is reached precisely BECAUSE there is no key, and it answered
-   * nothing. Naming the missing key as the cause is the mistake rule 1 records
-   * three times over (Archive-It's rate limit read as a move, the Imperva wall
-   * read as a move, FDSN's nodata=404 read as a refusal): a disclosure that
-   * invents the cause sends the reader somewhere there is nothing to find.
-   *
-   * So the credential notice does NOT belong here. -1 does: with no record and
-   * no notice, sched_disclose_fetch_failure names the host, the status class,
-   * the bytes and a remedy that points at the BODY. An operator who sets
-   * OPENAQ_KEY takes the v3 route above and never reaches this line. */
-  if (!body) {
-    fprintf(stderr, "[OPENAQ_GLOBAL] keyless v2 fallback fetch failed (%s) — "
-                    "reporting a failed fetch, not a credential gate and not "
-                    "an empty measurement\n", url);
-    return -1;
-  }
-  cJSON *root = cJSON_Parse(body);
-  free(body);
-  if (!root) return -1;
-  cJSON *results = cJSON_GetObjectItem(root, "results");
-  int emitted = 0, idx = 0;
-  if (cJSON_IsArray(results)) {
-    cJSON *r; cJSON_ArrayForEach(r, results) emitted += aq_emit_openaq_v2(sink, r, idx++);
-  }
-  cJSON_Delete(root);
-  fprintf(stderr, "[OPENAQ_GLOBAL] emitted %d (v2)\n", emitted);
-  return 0;
+  /* No key: GATED. The keyless v2 fallback that used to sit here is gone
+   * upstream — every api.openaq.org/v2 path answers 410 Gone (measured 2026-12-09),
+   * and v3 answers 401 without X-API-Key — so the only honest answer without
+   * a key is the credential notice, not a failed fetch every run. */
+  return jo_needs_credential(sink, "OPENAQ_GLOBAL", "OpenAQ v3",
+                             (const char *const[]){"OPENAQ_API_KEY", "OPENAQ_KEY", NULL},
+                             "https://api.openaq.org/v3/locations",
+                             "free key at explore.openaq.org");
 }
 
 /* ---- WAQI (api.waqi.info, gated AQICN_TOKEN) --------------------------- *
@@ -474,7 +376,7 @@ static const source_def openaq_def = {
   .update_interval_sec = 0, .run = run,
   .category = "environment", .type = "api",
   .url = "https://api.openaq.org",
-  .description = "OpenAQ global air-quality network — locations/measurements (v3 needs OPENAQ_KEY; keyless v2 fallback)",
+  .description = "OpenAQ global air-quality network — locations by city (v3; needs OPENAQ_API_KEY)",
   .layer = NULL, .free_tier = 1,
 };
 REGISTER_SOURCE(openaq_def)

@@ -743,6 +743,11 @@ typedef struct hp_source {
    * value that is not a non-negative integer is ignored. NULL = off.
    * Appended last. */
   const char *total_path;
+  /* What an entity pivot accepts (source_def.accepts, core/source_card.h names),
+   * for a row whose {q} is bound to no named parameter the card can read:
+   * a PATH segment (t.me/s/{qn}). Adds to the derived label, never replaces
+   * it. Appended last so no existing initializer moves. */
+  const char *accepts;
 } hp_source;
 
 /* Register `n` rows. `defs` must be static storage of at least n entries owned

@@ -564,42 +564,58 @@ static void sched_resume_out(const source_ctx *ctx, const char *token) {
   if (ctx) sched_resume_store(ctx->db, ctx->source_id, token);
 }
 
-/* The store sink of the scheduled run on THIS thread (set around d->run in
- * run_source_ex), for sched_supersede. */
-static _Thread_local intel_sink *g_run_sink;
-
 /* A snapshot row read a whole edition: replace the previous one (source.h).
  *
- * The collector calls this from INSIDE its run, while the sink may still hold
- * a batch of this edition's records that are not yet written, so their rows
- * still carry the previous cycle's last_seen_at. Superseding then deleted
- * them as stale, and the flush after the run re-inserted them as NEW rows
- * (alerts, FTS rewrite, embedding re-queue). So the batch is written first,
- * and a cycle any of whose records this run failed to store is not
- * superseded: a record that was not stored was not touched either.
- *
- * The cut-off is the cycle start less the last_seen_at step
- * (intel_last_seen_step_sec): an unchanged row seen within one step of now is
- * not touched again, so its stamp can be up to one step older than the cycle
- * start. A row dropped from the edition near a cycle boundary is then removed
- * one cycle later, never a row that is in the edition. */
+ * DEFERRED until this run's writes are flushed (2026-12-11). The collector
+ * asks from inside run(), but the sink batches and is flushed only after run()
+ * returns (intel_sink_flush below), so at the moment of the call this run's
+ * records still carried the PREVIOUS run's last_seen_at: superseding then
+ * deleted every record of an unchanged edition, and the flush re-inserted
+ * them -- a new rowid and fetched_at, and the uid-keyed derived rows
+ * (embeddings, FTS) gone with the delete (measured: test_snapshot_flush, and
+ * 125 areas on a re-run of DeepState's unchanged snapshot). The request is
+ * recorded here, per thread (a run is one thread), and carried out by
+ * sched_supersede_after_flush(); the earliest cut asked wins. Returns 0: the
+ * count is known only after the flush, and is logged there. */
+static __thread long long g_sup_cut;
 static long long sched_supersede(const source_ctx *ctx, long long cycle_start) {
   if (!ctx || !ctx->db || !ctx->source_id || cycle_start <= 0) return -1;
-  if (g_run_sink) {
-    intel_sink_flush(g_run_sink);
-    long failed = intel_sink_failed(g_run_sink);
-    long owed = intel_sink_failed_pending(g_run_sink);
-    if (failed > 0 || owed > 0) {
-      fprintf(stderr, "[sched] %s: previous edition NOT superseded: %ld record(s) "
-                      "of this run were not stored\n", ctx->source_id,
-              (failed > 0 ? failed : 0) + (owed > 0 ? owed : 0));
-      return -1;
-    }
+  if (!g_sup_cut || cycle_start < g_sup_cut) g_sup_cut = cycle_start;
+  return 0;
+}
+
+/* After intel_sink_flush(): every record this run emitted is now written
+ * (stamped, or left unstamped within the last_seen_at step: see the cut-off
+ * below), so "not seen since the cut" is what the edition no longer holds. Not when the store was partial: a record the sink refused
+ * was seen upstream and is simply not in the table, and the edition it belongs
+ * to is not whole here -- deleting on it would delete the stored copy of a
+ * record that still exists. */
+static void sched_supersede_after_flush(db_handle *db, const char *id,
+                                        long failed_emits, intel_sink *inner) {
+  long long cut = g_sup_cut;
+  g_sup_cut = 0;
+  if (cut <= 0) return;
+  long refused = intel_sink_failed(inner);
+  long owed = intel_sink_failed_pending(inner);
+  if (owed > refused) refused = owed;
+  if (failed_emits > 0 || refused > 0) {
+    fprintf(stderr, "[sched] %s snapshot NOT superseded: %ld record(s) were not "
+                    "stored this run, so the edition is not whole in the table\n",
+            id, failed_emits > refused ? failed_emits : refused);
+    return;
   }
+  /* The cut-off is the cycle start less the last_seen_at step
+   * (intel_last_seen_step_sec): an unchanged row seen within one step of now
+   * is not stamped again, so its last_seen_at can be up to one step older
+   * than the cycle start although this run read it. A row dropped from the
+   * edition near a cycle boundary is then removed one cycle later, never a
+   * row that is in the edition (test_supersede 7). */
+  cut -= intel_last_seen_step_sec();
   char iso[40];
-  long long cut = cycle_start - intel_last_seen_step_sec();
   jo_iso_fmt((time_t)cut, 0, iso, sizeof iso);   /* the stored shape */
-  return intel_supersede(ctx->db, ctx->source_id, iso);
+  long long del = intel_supersede(db, id, iso);
+  fprintf(stderr, "[sched] %s snapshot superseded after the flush: %lld record(s) "
+                  "not seen since %s removed\n", id, del, iso);
 }
 
 int sched_state_save(db_handle *db, const char *id, const sched_state *st,
@@ -1083,15 +1099,15 @@ int scheduler_run_source(db_handle *db, const source_def *d,
    * sched_disclose_fetch_failure; clear it so a status from the PREVIOUS run
    * on this worker thread cannot be attributed to this one. */
   feed_last_json_status_reset();
-  g_run_sink = entity ? NULL : &inner;  /* sched_supersede writes it first */
+  g_sup_cut = 0;                       /* a request is this run's only */
   int rc = d->run(&ctx, &sink);
-  g_run_sink = NULL;
   /* Everything still waiting in the batch is written NOW, before anything
    * below reads a count. A refusal learned at flush is reported through the
    * sink's own ledger (a later emit() answers -1 once per refused record, and
    * what is still owed at the end is added below as intel_sink_failed_pending)
    * - ONE mechanism, so a refused record is counted failed exactly once. */
   intel_sink_flush(&inner);
+  sched_supersede_after_flush(db, d->id, cs.failed, &inner);
   hostgate_set_cancel(NULL);
   content_change_scope_end();
   evidence_scope_end();

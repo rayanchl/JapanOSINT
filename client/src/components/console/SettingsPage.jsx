@@ -41,7 +41,7 @@ function applyTheme(t) {
 export default function SettingsPage() {
   const auth = useAuth();
   return (
-    <Page title="Settings" subtitle="Backend, appearance and limits for this browser and this workspace." wide>
+    <Page title="Settings" subtitle="Backend, appearance and limits for this browser and this workspace.">
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-4">
           <BackendSection />

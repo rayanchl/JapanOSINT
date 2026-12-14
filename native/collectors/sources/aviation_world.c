@@ -439,7 +439,7 @@ static const source_def ourairports_def = {
   .category = "transport", .type = "dataset",
   .url = "https://davidmegginson.github.io/ourairports-data/airports.csv",
   .description = "OurAirports global airport dataset (keyless) — match by ICAO/IATA code or name; lat/lon.",
-  .layer = NULL, .free_tier = 1,
+  .layer = "unified-airports", .free_tier = 1,
 };
 REGISTER_SOURCE(ourairports_def)
 

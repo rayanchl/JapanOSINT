@@ -151,6 +151,23 @@ def render_quarter(tz_min=0, shift=0, now=None, step="d"):
     return str((int(mo) - 1) // 3 + 1) if mo else None
 
 
+EPOCH_RE = re.compile(r"\{(epoch(?:[+-]\d{1,7}[hdw]?)?(?::ms|:s)?)\}")
+
+
+def render_epoch(spec, now=None):
+    """{epoch[±N(h|d|w)][:ms]}: Unix epoch seconds of now shifted (lib/datetok.c
+    datetok_epoch); always UTC, never stepped by date_back."""
+    import time as _t
+    m = re.fullmatch(r"epoch(?:([+-])(\d{1,7})([hdw]?))?(:ms|:s)?", spec)
+    if not m:
+        return None
+    sign, num, unit, suf = m.groups()
+    mult = {"h": 3600, "w": 604800}.get(unit or "d", 86400)
+    amount = (int(num) * (-1 if sign == "-" else 1)) if num else 0
+    t = max(0, int(now if now is not None else _t.time()) + amount * mult)
+    return str(t * 1000 if suf == ":ms" else t)
+
+
 def render_date(spec, tz_min=0, shift=0, now=None, step="d"):
     import calendar
     import datetime as _dt
@@ -197,6 +214,7 @@ def expand_runtime(s, r, shift=0):
     s = DATE_RE.sub(lambda m: render_date(m.group(1), tz, shift, step=step) or m.group(0), s)
     s = AGO_RE.sub(lambda m: render_ago(m.group(1)) or m.group(0), s)
     s = s.replace("{quarter}", render_quarter(tz, shift, step=step) or "{quarter}")
+    s = EPOCH_RE.sub(lambda m: render_epoch(m.group(1)) or m.group(0), s)
     size = int(o.get("page_size") or 0)
     page = int(o.get("page_start") or 0) or (0 if o.get("page_zero_based") == "1" else 1)
     for tok, val in (("{page}", page), ("{offset}", 0), ("{offset1}", 1),

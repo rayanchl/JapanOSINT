@@ -2,15 +2,13 @@
  *
  * The live -wal reached 152 GB: the automatic checkpoint is PASSIVE and never
  * waits for a reader, the TRUNCATE that does wait ran on a timer in short
- * attempts, nothing reacted to the log's size and nothing bounded a reader.
+ * attempts and nothing reacted to the log's size.
  * Holds:
  *   1. db_wal_guard_once() on a log past the threshold while a reader holds a
  *      snapshot in it: refused (0), counted, the log untouched;
- *   2. THE READER BOUND: db_interrupt_old_readers() interrupts a connection
- *      whose unfinished statements are all read-only and old enough, and
- *      never one with an unfinished write; the interrupted statement returns
- *      SQLITE_INTERRUPT, and once it is reset the guard truncates the -wal to
- *      0 bytes;
+ *   2. once the reader is gone (finalized by its owner: the guard interrupts
+ *      no reader, owner's decision 2026-12-14) the guard truncates the -wal
+ *      to 0 bytes;
  *   3. THE KICK: a connection opened with $JO_DB_WAL_TRUNCATE_MB set wakes the
  *      guard thread by committing past it, and the thread truncates the log
  *      with no caller asking;
@@ -75,27 +73,17 @@ int main(void) {
   sqlite3_prepare_v2(r.h, "SELECT rowid FROM t_wg", -1, &rs, NULL);
   int stepped = sqlite3_step(rs) == SQLITE_ROW;
   write_mb(w.h, 3);
-  long runs0, ok0, busy0, int0;
-  db_wal_guard_stats(&runs0, &ok0, &busy0, &int0);
+  long runs0, ok0, busy0;
+  db_wal_guard_stats(&runs0, &ok0, &busy0);
   long long before = wal_size();
   int rc = db_wal_guard_once(&g, 1LL << 20);
-  long runs1, ok1, busy1, int1;
-  db_wal_guard_stats(&runs1, &ok1, &busy1, &int1);
+  long runs1, ok1, busy1;
+  db_wal_guard_stats(&runs1, &ok1, &busy1);
   printf("    -wal %lld KB, guard pass rc=%d\n", before >> 10, rc);
   CHECK(stepped && before > (2LL << 20) && rc == 0 && busy1 == busy0 + 1 && wal_size() >= before,
         "1: a reader holds the log: the guard's TRUNCATE is refused, counted, and says so");
-  CHECK(int1 == int0, "1: with the default reader bound (1800 s) a young read is left alone");
 
-  /* 2. the reader bound */
-  sqlite3_stmt *ws = NULL;
-  int wok = sqlite3_prepare_v2(w.h, "UPDATE t_wg SET b=b WHERE rowid=1 RETURNING rowid",
-                               -1, &ws, NULL) == SQLITE_OK && sqlite3_step(ws) == SQLITE_ROW;
-  sleep(2);
-  int n = db_interrupt_old_readers(g.h, 1);
-  CHECK(wok && n == 1, "2: one connection interrupted: the old read-only one, not the unfinished write");
-  sqlite3_reset(ws); sqlite3_finalize(ws);
-  int irc = sqlite3_step(rs);
-  CHECK(irc == SQLITE_INTERRUPT, "2: the interrupted read's next step returns SQLITE_INTERRUPT");
+  /* 2. the reader finishes; the guard truncates */
   sqlite3_finalize(rs);
   rc = db_wal_guard_once(&g, 1LL << 20);
   CHECK(rc == 1 && wal_size() == 0, "2: once the read is gone the guard truncates the -wal to 0 bytes");
@@ -107,12 +95,12 @@ int main(void) {
   setenv("JO_DB_WAL_TRUNCATE_MB", "1", 1);
   db_handle k;
   if (db_attach(&k, g_path) != 0) { printf("attach failed\n"); return 2; }
-  db_wal_guard_stats(NULL, &ok0, NULL, NULL);
+  db_wal_guard_stats(NULL, &ok0, NULL);
   write_mb(k.h, 3);
   int truncated = 0;
   for (int i = 0; i < 100 && !truncated; i++) {
     usleep(100 * 1000);
-    db_wal_guard_stats(NULL, &ok1, NULL, NULL);
+    db_wal_guard_stats(NULL, &ok1, NULL);
     truncated = ok1 > ok0;
   }
   CHECK(truncated, "3: committing past JO_DB_WAL_TRUNCATE_MB wakes the guard thread, which truncates");

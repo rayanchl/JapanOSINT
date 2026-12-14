@@ -107,8 +107,12 @@ typedef struct source_ctx {
   /* A SNAPSHOT row (hpengine's `snapshot`) finished reading a whole edition:
    * delete this source's records not seen since `cycle_start` (epoch seconds),
    * so the previous edition is replaced rather than kept beside the new one.
-   * Returns rows deleted, or -1. NULL on an entity pivot and outside the
-   * scheduler, exactly like resume_out; core/supersede.c implements it.
+   * The scheduler carries the deletion out AFTER run() returns and the run's
+   * batched writes are flushed (since 2026-12-11; before, it ran inside run()
+   * and deleted-then-reinserted this run's own records), and skips it when
+   * any record failed to store. Returns 0 when accepted, -1 when refused.
+   * NULL on an entity pivot and outside the scheduler, exactly like
+   * resume_out; core/supersede.c implements the deletion.
    * Appended last so every existing initializer keeps compiling. */
   long long (*supersede)(const struct source_ctx *ctx, long long cycle_start);
 } source_ctx;

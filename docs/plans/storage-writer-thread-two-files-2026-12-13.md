@@ -45,8 +45,10 @@ the log from its first frame only when it is fully folded and no reader is in
 it. With 40 workers always reading, the PASSIVE autocheckpoint never got
 there, and TRUNCATE ran on a 60-300 s timer in attempts of 1-4 s. Since
 2026-12-13 a WAL guard (`core/db.c`, `JO_DB_WAL_TRUNCATE_MB`) truncates the
-log when it passes a size, and interrupts read-only statements older than
-`JO_DB_READER_MAX_SEC`. That bounds the log. It does not fix the structure
+log when it passes a size, with backoff, and logs the statements open 5 s or
+more that hold it (no reader is interrupted: owner's decision 2026-12-14, a
+stray reader is fixed where it appears). That bounds the log while readers let
+it go. It does not fix the structure
 that produced it.
 
 **What sharing the file costs operations data:**
@@ -226,8 +228,8 @@ phase starts.
 ## 6. Done now (2026-12-13), outside this plan
 
 - **The WAL guard** (`core/db.c`): size-triggered PASSIVE + TRUNCATE with
-  backoff, and read-only statements older than `JO_DB_READER_MAX_SEC`
-  interrupted. Every line states the log and file size.
+  backoff; the statements open 5 s or more are logged, none interrupted.
+  Every line states the log and file size.
 - **The automatic checkpoint is preserved** through the connection's wal hook
   (`JO_DB_WAL_AUTOCHECKPOINT`).
 - **`last_seen_at` moves in steps** (`JO_LAST_SEEN_STEP_SEC`), so an unchanged

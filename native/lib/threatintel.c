@@ -1,6 +1,7 @@
 /* lib/threatintel.c — port of threatIntelCollectorFactory.js. See header. */
 #include "threatintel.h"
 #include "geojson.h"
+#include "jocore.h"                /* jo_env — the one credential reader */
 #include "_credential_notice.inc"   /* jo_needs_credential — see the gate below */
 #include <stdlib.h>
 #include <stdio.h>
@@ -18,9 +19,10 @@ const char *abusech_auth_header(void) {
   /* Same variable the existing key-gated abuse.ch collectors already use
    * (urlhaus-jp, threatfox-jp via threatintel_collect; threatfeeds-world and
    * HASH_LOOKUP inline). One credential, one spelling (plus the legacy alias). */
-  const char *k = jo_getenv("ABUSE_CH_AUTH_KEY");
-  if (!k || !*k) k = jo_getenv("THREATFOX_AUTH_KEY");
-  if (!k || !*k) return NULL;
+  /* The canonical name; jo_getenv() resolves the legacy spellings
+   * (ABUSE_CH_AUTH_KEY, THREATFOX_AUTH_KEY, ...) as aliases (lib/joenv.c). */
+  const char *k = jo_env("ABUSECH_AUTH_KEY");
+  if (!k) return NULL;
   /* Truncation would send a corrupt key and get a confusing 401, so refuse
    * rather than half-send it. */
   int n = snprintf(g_abusech_hdr, sizeof g_abusech_hdr, "Auth-Key: %s", k);

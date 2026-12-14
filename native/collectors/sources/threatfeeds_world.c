@@ -22,11 +22,14 @@
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
 #include <ctype.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "_jp_osint.inc"
-#include "_credential_notice.inc"  /* key gates file a needs-credential notice */
+#include "_credential_notice.inc"
+#include "lib/csv.h"
+#include "lib/zipread.h"  /* key gates file a needs-credential notice */
 
 /* trim CR/LF/space/quotes at both ends, in place. */
 static void tf_trim(char *s) {
@@ -47,6 +50,9 @@ static int tf_emit(intel_sink *sink, const char *service, const char *rectype,
   cJSON_AddStringToObject(props, "service", service);
   cJSON_AddStringToObject(props, "feed", service);
   cJSON_AddBoolToObject(props, "success", 1);
+  /* every field of the record, not only the service name (rule 2; the C2
+   * map pod reads $.ip from here: collectors/pod/c2_ipgeo_pod.c) */
+  jo_props_absorb(props, body_json);
   char *pj = cJSON_PrintUnformatted(props);
   cJSON_Delete(props);
 
@@ -66,15 +72,16 @@ static int tf_emit(intel_sink *sink, const char *service, const char *rectype,
   return rc >= 0 ? 1 : 0;
 }
 
-/* ---- URLhaus recent (JSON) --------------------------------------------- *
- * https://urlhaus.abuse.ch/downloads/json_recent/ → object keyed by numeric id,
- * each value an array with one object { id, url, url_status, host, date_added,
- * threat, tags[], urlhaus_reference }. When entity is set we filter on url/host.*/
-static int tf_urlhaus(const source_ctx *ctx, intel_sink *sink, const char *body,
+/* ---- URLhaus recent (CSV, keyed) --------------------------------------- *
+ * Since 2026-10-21 abuse.ch serves exports only with an Auth-Key:
+ * https://urlhaus-api.abuse.ch/v2/files/exports/<key>/recent.csv (the old
+ * keyless json_recent/ answers 410 Gone, measured 2026-12-09). Rows arrive as
+ * objects named by the export's own "# id,dateadded,url,..." header
+ * (tf_abusech_rows); the old JSON names are read as fallbacks. Every column
+ * is kept in the record. When entity is set we filter on url/host. */
+static int tf_urlhaus(const source_ctx *ctx, intel_sink *sink, cJSON *root,
                       const char *q, int max) {
   (void)ctx;
-  cJSON *root = cJSON_Parse(body);
-  if (!root) { fprintf(stderr, "[URLHAUS_GLOBAL] parse fail\n"); return 0; }
   int emitted = 0;
   cJSON *entry;
   cJSON_ArrayForEach(entry, root) {
@@ -89,14 +96,11 @@ static int tf_urlhaus(const source_ctx *ctx, intel_sink *sink, const char *body,
     const char *stat = jo_sv(rec, "url_status");
     const char *thr  = jo_sv(rec, "threat");
     const char *da   = jo_sv(rec, "date_added");
+    if (!da) da = jo_sv(rec, "dateadded");
     const char *ref  = jo_sv(rec, "urlhaus_reference");
+    if (!ref) ref = jo_sv(rec, "urlhaus_link");
 
-    cJSON *data = cJSON_CreateObject();
-    if (url)  cJSON_AddStringToObject(data, "url", url);
-    if (host) cJSON_AddStringToObject(data, "host", host);
-    if (stat) cJSON_AddStringToObject(data, "url_status", stat);
-    if (thr)  cJSON_AddStringToObject(data, "threat", thr);
-    if (da)   cJSON_AddStringToObject(data, "date_added", da);
+    cJSON *data = cJSON_Duplicate(rec, 1);   /* every column of the row */
     cJSON_AddStringToObject(data, "feed", "URLhaus");
     char *bj = cJSON_PrintUnformatted(data);
     cJSON_Delete(data);
@@ -109,20 +113,19 @@ static int tf_urlhaus(const source_ctx *ctx, intel_sink *sink, const char *body,
                        "[\"threat-intel\",\"malware-url\",\"urlhaus\"]");
     free(bj);
   }
-  cJSON_Delete(root);
   fprintf(stderr, "[URLHAUS_GLOBAL] emitted %d\n", emitted);
   return emitted;
 }
 
-/* ---- ThreatFox recent (JSON) ------------------------------------------- *
- * https://threatfox.abuse.ch/export/json/recent/ → object keyed by ioc id,
- * value = array with one object { ioc_value, ioc_type, threat_type, malware,
- * first_seen_utc, confidence_level, reference, tags }. Filter on ioc_value. */
-static int tf_threatfox(const source_ctx *ctx, intel_sink *sink, const char *body,
+/* ---- ThreatFox (CSV in a ZIP, keyed) ----------------------------------- *
+ * Since 2026-10-21: https://threatfox-api.abuse.ch/v2/files/exports/<key>/full.csv.zip
+ * (every IOC of the last 6 months; abuse.ch expires older ones upstream). The
+ * keyless export/json/recent/ answers 410 Gone, measured 2026-12-09. Rows are
+ * objects named by the export's "# first_seen_utc,ioc_id,ioc_value,..."
+ * header; every column is kept. Filter on ioc_value. */
+static int tf_threatfox(const source_ctx *ctx, intel_sink *sink, cJSON *root,
                         const char *q, int max) {
   (void)ctx;
-  cJSON *root = cJSON_Parse(body);
-  if (!root) { fprintf(stderr, "[THREATFOX_GLOBAL] parse fail\n"); return 0; }
   int emitted = 0;
   cJSON *entry;
   cJSON_ArrayForEach(entry, root) {
@@ -141,13 +144,18 @@ static int tf_threatfox(const source_ctx *ctx, intel_sink *sink, const char *bod
     if (!seen) seen = jo_sv(rec, "first_seen");
     const char *ref  = jo_sv(rec, "reference");
 
-    cJSON *data = cJSON_CreateObject();
+    cJSON *data = cJSON_Duplicate(rec, 1);   /* every column of the row */
     cJSON_AddStringToObject(data, "ioc", ioc);
-    if (ioctype) cJSON_AddStringToObject(data, "ioc_type", ioctype);
-    if (thr)  cJSON_AddStringToObject(data, "threat_type", thr);
-    if (malp) cJSON_AddStringToObject(data, "malware", malp);
-    else if (mal) cJSON_AddStringToObject(data, "malware", mal);
-    if (seen) cJSON_AddStringToObject(data, "first_seen_utc", seen);
+    /* an ip:port IOC is a C2 address: name the IP so c2_ipgeo_pod can place it */
+    if (ioctype && !strcmp(ioctype, "ip:port")) {
+      char ipb[64];
+      snprintf(ipb, sizeof ipb, "%s", ioc);
+      char *colon = strrchr(ipb, ':');
+      if (colon) *colon = 0;
+      cJSON_AddStringToObject(data, "ip", ipb);
+    }
+    if (!cJSON_GetObjectItem(data, "malware") && (malp || mal))
+      cJSON_AddStringToObject(data, "malware", malp ? malp : mal);
     cJSON_AddStringToObject(data, "feed", "ThreatFox");
     char *bj = cJSON_PrintUnformatted(data);
     cJSON_Delete(data);
@@ -160,7 +168,6 @@ static int tf_threatfox(const source_ctx *ctx, intel_sink *sink, const char *bod
                        "[\"threat-intel\",\"ioc\",\"threatfox\"]");
     free(bj);
   }
-  cJSON_Delete(root);
   fprintf(stderr, "[THREATFOX_GLOBAL] emitted %d\n", emitted);
   return emitted;
 }
@@ -179,12 +186,11 @@ static int tf_malwarebazaar(const source_ctx *ctx, intel_sink *sink,
    * this one moved behind an Auth-Key you obtain from an abuse.ch account.
    * Declare the gate honestly instead of emitting nothing and logging an
    * opaque 401: no key → no fetch, no rows, clear log. */
-  const char *authkey = jo_getenv("ABUSECH_AUTH_KEY");
-  if (!authkey || !*authkey) authkey = jo_getenv("MALWAREBAZAAR_AUTH_KEY");
-  if (!authkey || !*authkey) {
+  const char *authkey = jo_env("ABUSECH_AUTH_KEY");   /* legacy names: aliases (lib/joenv.c) */
+  if (!authkey) {
     fprintf(stderr, "[MALWAREBAZAAR] gated (no ABUSECH_AUTH_KEY) — abuse.ch "
                     "retired anonymous API access, unauthenticated = HTTP 401\n");
-    return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "MALWAREBAZAAR", "MALWAREBAZAAR", (const char *const[]){"ABUSECH_AUTH_KEY", "MALWAREBAZAAR_AUTH_KEY", NULL}, NULL, NULL);
+    return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "MALWAREBAZAAR", "MALWAREBAZAAR", (const char *const[]){"ABUSECH_AUTH_KEY", NULL}, NULL, NULL);
   }
   char authhdr[256];
   snprintf(authhdr, sizeof authhdr, "Auth-Key: %s", authkey);
@@ -274,6 +280,7 @@ static int tf_feodo(const source_ctx *ctx, intel_sink *sink, const char *body,
 
     cJSON *data = cJSON_CreateObject();
     cJSON_AddStringToObject(data, "ip_address", ip);
+    cJSON_AddStringToObject(data, "ip", ip);   /* c2_ipgeo_pod reads $.ip */
     if (portj && cJSON_IsNumber(portj)) cJSON_AddNumberToObject(data, "port", portj->valuedouble);
     if (hn)   cJSON_AddStringToObject(data, "hostname", hn);
     if (mal)  cJSON_AddStringToObject(data, "malware", mal);
@@ -378,6 +385,86 @@ static int tf_lines(intel_sink *sink, const char *body, const char *q,
   return emitted;
 }
 
+/* ---- abuse.ch keyed exports (URLhaus, ThreatFox) ------------------------ *
+ * The export's header is a COMMENT line ("# id,dateadded,url,..." /
+ * "# \"first_seen_utc\",\"ioc_id\",..."), so a plain CSV read with "#" comments
+ * would name every column col0..colN. Take the last comment line that names
+ * `must` as the header and parse header + data lines as one CSV. */
+static cJSON *tf_abusech_rows(const char *text, const char *must) {
+  const char *hdr = NULL; size_t hlen = 0;
+  size_t cap = strlen(text) + 2, o = 0;
+  char *buf = malloc(cap + 1024);
+  if (!buf) return NULL;
+  const char *line = text;
+  /* pass 1: the header */
+  while (line && *line) {
+    const char *nl = strchr(line, '\n');
+    size_t L = nl ? (size_t)(nl - line) : strlen(line);
+    if (L && line[0] == '#') {
+      const char *h = line + 1;
+      while (h < line + L && (*h == ' ' || *h == '\t')) h++;
+      size_t hl = (size_t)(line + L - h);
+      while (hl && (h[hl - 1] == '\r' || h[hl - 1] == ' ')) hl--;
+      if (hl < 1000 && jo_memmem(h, hl, must, strlen(must)) && memchr(h, ',', hl)) { hdr = h; hlen = hl; }
+    }
+    line = nl ? nl + 1 : NULL;
+  }
+  if (!hdr) { free(buf); return NULL; }
+  memcpy(buf, hdr, hlen); o = hlen; buf[o++] = '\n';
+  /* pass 2: every data line */
+  for (line = text; line && *line; ) {
+    const char *nl = strchr(line, '\n');
+    size_t L = nl ? (size_t)(nl - line) + 1 : strlen(line);
+    if (line[0] != '#' && o + L < cap + 1024) { memcpy(buf + o, line, L); o += L; }
+    line = nl ? nl + 1 : NULL;
+  }
+  buf[o] = 0;
+  cJSON *rows = csv_parse(buf, 1);
+  free(buf);
+  return rows;
+}
+
+static int tf_abusech_keyed(const source_ctx *ctx, intel_sink *sink,
+                            const char *id, const char *url_fmt, int zipped,
+                            const char *q, int max) {
+  const char *key = jo_env("ABUSECH_AUTH_KEY");   /* legacy names: aliases (lib/joenv.c) */
+  if (!key) {
+    fprintf(stderr, "[%s] gated (no ABUSECH_AUTH_KEY): abuse.ch exports need an "
+                    "Auth-Key since 2026-10-21; the keyless URL answers 410\n", id);
+    return jo_needs_credential(sink, id, id,
+        (const char *const[]){"ABUSECH_AUTH_KEY", NULL}, NULL, NULL);
+  }
+  char url[512];
+  snprintf(url, sizeof url, url_fmt, key);
+  http_response hr = {0};
+  /* retries 0: a 429/4xx is not retried (a retried rate limit becomes a ban) */
+  int rc = http_request(ctx->http, "GET", url, NULL, NULL, 0, 120000, 0, &hr);
+  if (rc != 0 || hr.status != 200 || !hr.body) {
+    /* the URL carries the key: log the status only */
+    fprintf(stderr, "[%s] export fetch failed (status %ld)\n", id, hr.status);
+    long st = hr.status;
+    http_response_free(&hr);
+    return jo_fail_rc(st, 0);
+  }
+  char *text = NULL;
+  if (zipped) {
+    size_t n = 0;
+    text = zip_first_entry(hr.body, hr.body_len, &n);
+    if (!text) fprintf(stderr, "[%s] 200 body is not the expected ZIP\n", id);
+  } else {
+    text = strdup(hr.body);
+  }
+  http_response_free(&hr);
+  if (!text) return -1;
+  cJSON *rows = tf_abusech_rows(text, zipped ? "ioc_value" : "dateadded");
+  free(text);
+  if (!rows) { fprintf(stderr, "[%s] export has no header line: not the feed\n", id); return -1; }
+  if (zipped) tf_threatfox(ctx, sink, rows, q, max);
+  else        tf_urlhaus(ctx, sink, rows, q, max);
+  cJSON_Delete(rows);
+  return 0;
+}
+
 /* ---- dispatch ----------------------------------------------------------- */
 typedef enum { M_URLHAUS, M_THREATFOX, M_MALWAREBAZAAR, M_FEODO, M_TEXT } tf_mode;
 typedef struct {
@@ -388,9 +475,19 @@ typedef struct {
 } tf_row;
 
 static const tf_row ROWS[] = {
-  { "URLHAUS_GLOBAL",   "https://urlhaus.abuse.ch/downloads/json_recent/",
+  /* %s = the Auth-Key (ABUSECH_AUTH_KEY); never logged. */
+  { "URLHAUS_GLOBAL",   "https://urlhaus-api.abuse.ch/v2/files/exports/%s/recent.csv",
     "malware-url", "[\"threat-intel\",\"malware-url\",\"urlhaus\"]", M_URLHAUS, -1, -1 },
-  { "THREATFOX_GLOBAL", "https://threatfox.abuse.ch/export/json/recent/",
+  /* URLHAUS_RECENT read the keyless csv_recent (the same 30-day file) as an
+   * hp row until abuse.ch answered it 410 (keyed since 2026-10-21, measured
+   * 2026-12-11). A duplicate stays registered and runs the one better
+   * implementation: this keyed reader. The keyed export carries the key in
+   * its PATH, which an hp row would print and store in a fetch-failure
+   * record; this reader logs the status only. (The keyed API alternative,
+   * /v1/urls/recent/, is the endpoint urlhaus-jp already reads.) */
+  { "URLHAUS_RECENT",   "https://urlhaus-api.abuse.ch/v2/files/exports/%s/recent.csv",
+    "malware-url", "[\"threat\",\"malware\",\"url\",\"abuse\"]", M_URLHAUS, -1, -1 },
+  { "THREATFOX_GLOBAL", "https://threatfox-api.abuse.ch/v2/files/exports/%s/full.csv.zip",
     "threat-ioc", "[\"threat-intel\",\"ioc\",\"threatfox\"]", M_THREATFOX, -1, -1 },
   { "MALWAREBAZAAR",    "https://mb-api.abuse.ch/api/v1/",
     "malware-sample", "[\"threat-intel\",\"malware-sample\"]", M_MALWAREBAZAAR, -1, -1 },
@@ -415,14 +512,18 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   for (size_t i = 0; i < sizeof ROWS / sizeof ROWS[0]; i++) {
     if (strcmp(ctx->source_id, ROWS[i].id) != 0) continue;
     const tf_row *r = &ROWS[i];
-    /* scheduled ingest keeps a bounded recent slice; entity pivots may match
-     * more, but all feeds here are recent/bounded exports. */
-    int max = q ? 100 : 200;
+    /* Every record the export holds (rule 2). These were capped at 200
+     * (100 on a pivot) with no notice: Feodo's list and ThreatFox's recent
+     * export both run past 200, so the rest was dropped at a seam. The
+     * exports are already bounded upstream ("recent"). */
+    int max = INT_MAX;
 
     if (r->mode == M_MALWAREBAZAAR) {
       /* its gate (jo_needs_credential) and its refusals reach the caller */
       return tf_malwarebazaar(ctx, sink, q, max) < 0 ? -1 : 0;
     }
+    if (r->mode == M_URLHAUS || r->mode == M_THREATFOX)
+      return tf_abusech_keyed(ctx, sink, r->id, r->url, r->mode == M_THREATFOX, q, max);
 
     const char *hdrs[] = {
       "Accept: application/json, text/csv, text/plain, */*",
@@ -431,8 +532,6 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     if (!body) return jo_fail_rc(jo_last_status(), 0);                     /* 2026-11-07: a failed fetch is -1, not an honest empty */
 
     switch (r->mode) {
-      case M_URLHAUS:   tf_urlhaus(ctx, sink, body, q, max); break;
-      case M_THREATFOX: tf_threatfox(ctx, sink, body, q, max); break;
       case M_FEODO:     tf_feodo(ctx, sink, body, q, max); break;
       case M_TEXT:
       default:          tf_lines(sink, body, q, r->id, r->rectype, r->url, r->tags, max,
@@ -453,10 +552,20 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
 TF_DEF(tf_urlhaus_def, "URLHAUS_GLOBAL", "URLhaus Malicious URLs", "URLhaus 悪性URL",
   3600, "https://urlhaus.abuse.ch/",
-  "abuse.ch URLhaus — recent malicious URLs (keyless JSON); pivot on URL/host");
+  "abuse.ch URLhaus — 30-day malicious URL export (keyed CSV, ABUSECH_AUTH_KEY); pivot on URL/host");
+/* Category "threat" as it had as an hp row, so it keeps its map layer. */
+static const source_def tf_urlhaus_recent_def = { .id = "URLHAUS_RECENT", .collector = "cyber",
+  .name = "URLhaus — malware distribution URLs", .name_ja = "URLhaus マルウェア配布URL",
+  .update_interval_sec = 3600, .run = run, .category = "threat", .type = "dataset",
+  .url = "https://urlhaus.abuse.ch",
+  .description = "URLs actively serving malware, each with the submission date, threat "
+    "type, the payload tags, the reporter and the hosting status (the 30-day URLhaus "
+    "export; needs a free abuse.ch Auth-Key, ABUSECH_AUTH_KEY)",
+  .layer = NULL, .free_tier = 1 };
+REGISTER_SOURCE(tf_urlhaus_recent_def)
 TF_DEF(tf_threatfox_def, "THREATFOX_GLOBAL", "ThreatFox IOCs", "ThreatFox 脅威指標",
   3600, "https://threatfox.abuse.ch/",
-  "abuse.ch ThreatFox — recent IOCs (keyless JSON); pivot on ioc value");
+  "abuse.ch ThreatFox — full IOC export (keyed CSV zip, ABUSECH_AUTH_KEY); pivot on ioc value");
 TF_DEF(tf_mb_def, "MALWAREBAZAAR", "MalwareBazaar Samples", "MalwareBazaar 検体",
   3600, "https://bazaar.abuse.ch/",
   "abuse.ch MalwareBazaar — recent malware samples (POST JSON); pivot on hash/name/signature");

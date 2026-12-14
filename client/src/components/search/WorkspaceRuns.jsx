@@ -1,10 +1,10 @@
 import React, { useCallback, useRef, useState } from 'react';
 import useLoadOnChange from '../../hooks/useLoadOnChange.js';
-import { LuRefreshCw, LuUsers } from 'react-icons/lu';
+import { LuUsers } from 'react-icons/lu';
 import { api } from '../../api/client.js';
 import { useMemberNames, authorLabel } from '../../hooks/useMembers.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
-import { Pill, Button, Segmented, SectionLabel, ErrorNotice, LoadingState, BoundNote } from '../ui/kit.jsx';
+import { Pill, Button, Segmented, SectionLabel, ErrorNotice, LoadingState, BoundNote, RefreshButton } from '../ui/kit.jsx';
 import { useT } from '../../i18n/index.js';
 
 /**
@@ -95,7 +95,7 @@ export default function WorkspaceRuns({ onOpen }) {
       <SectionLabel right={(
         <div className="flex items-center gap-1">
           <Segmented value={who} onChange={setWho} options={[{ value: 'all', label: t('runs.everyone') }, { value: 'mine', label: t('runs.mine') }]} />
-          <Button size="sm" variant="ghost" onClick={() => load()} title={t('common.reload')}><LuRefreshCw size={11} /></Button>
+          <RefreshButton size="sm" onClick={() => load()} label={t('common.reload')} />
         </div>
       )}>{t('runs.title')}</SectionLabel>
       <div className="text-[11px] text-osint-muted flex items-center gap-1">

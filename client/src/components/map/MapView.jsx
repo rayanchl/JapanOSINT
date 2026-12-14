@@ -9,7 +9,7 @@ import { MapboxOverlay } from '@deck.gl/mapbox';
 import { TextLayer } from '@deck.gl/layers';
 import { Matrix4 } from '@math.gl/core';
 import { LAYER_DEFINITIONS } from '../../hooks/useMapLayers';
-import { renderByModality, GEO_SUFFIXES, geometryFamilies, rendererForModality } from './renderers/modalityRenderers.js';
+import { renderByModality, GEO_SUFFIXES, geometryFamilies, rendererForModality, ARC_DATA_TYPES, arcifyLines } from './renderers/modalityRenderers.js';
 import useLiveVehicles from '../../hooks/useLiveVehicles';
 import { getLayerIcon } from '../../utils/layerIcons';
 import apiUrl from '../../utils/apiUrl.js';
@@ -17,6 +17,7 @@ import { api, ApiError, errorMessage } from '../../api/client.js';
 import { rasterizeIcon } from '../../utils/iconRaster';
 import { useSatelliteTracks } from '../../hooks/useSatelliteTracks.js';
 import { satelliteColor } from '../../utils/satelliteColor.js';
+import FeatureHost from '../../world/features/FeatureHost.jsx';
 
 /* Set once /api/transit/station-boundaries refuses with 501/404 (see the
  * station-footprint effect); module scope = this page session. */
@@ -737,6 +738,9 @@ function addLayerToMap(map, layerId, geojson, layerDef, opacity, onNotice) {
   // zoom 10–13 strips out 40 cm–1.6 m of our server-side Chaikin arc points
   // and makes rail polylines render as raw OSM angles. Our server has
   // already run RDP at ~10 cm so the client has nothing useful left to prune.
+  // Observed-link layers (server data_type) draw each two-point link as a
+  // great-circle arc; the record's end points are unchanged.
+  if (ARC_DATA_TYPES.has(layerDef?.data_type)) geojson = arcifyLines(geojson);
   map.addSource(sourceId, { type: 'geojson', data: geojson, tolerance: 0 });
 
   // Intercept `map.addLayer` so that every `type: 'circle'` layer produced
@@ -862,6 +866,146 @@ function addLayerToMapInner(map, layerId, layerDef, opacity, sourceId, mainLayer
           'circle-stroke-width': 1,
           'circle-stroke-color': '#ff4444',
           'circle-stroke-opacity': opacity * 0.5,
+        },
+      });
+      break;
+
+    // GDACS alerts: coloured by the alert level GDACS itself assigned
+    // (Green / Orange / Red; RSS rows carry `alert_level`, the MAP API and CAP
+    // rows `alertlevel`). No level → the layer colour, never a guessed level.
+    // The layer is mixed (CAP rows carry the affected-area polygon), so the
+    // override draws both families itself.
+    case 'disasterAlerts': {
+      const level = ['downcase', ['to-string', ['coalesce', ['get', 'alert_level'], ['get', 'alertlevel'], '']]];
+      const color = ['match', level, 'red', '#d32f2f', 'orange', '#fb8c00', 'green', '#43a047', layerDef.color];
+      map.addLayer({
+        id: `${mainLayerId}-area`, type: 'fill', source: sourceId,
+        filter: ['in', ['geometry-type'], ['literal', ['Polygon', 'MultiPolygon']]],
+        paint: { 'fill-color': color, 'fill-opacity': opacity * 0.2, 'fill-outline-color': color },
+      });
+      map.addLayer({
+        id: mainLayerId, type: 'circle', source: sourceId,
+        filter: ['in', ['geometry-type'], ['literal', ['Point', 'MultiPoint']]],
+        paint: {
+          'circle-radius': ['match', level, 'red', 12, 'orange', 9, 7],
+          'circle-color': color,
+          'circle-opacity': opacity * 0.85,
+          'circle-stroke-width': 1,
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-opacity': opacity * 0.5,
+        },
+      });
+      break;
+    }
+
+    // DeepStateMap: each area keeps the fill/stroke colour the map itself
+    // publishes (occupied red, liberated blue, unknown grey …); markers are
+    // points. Missing style → the layer colour.
+    case 'conflictFrontlines':
+      map.addLayer({
+        id: `${mainLayerId}-area`, type: 'fill', source: sourceId,
+        filter: ['in', ['geometry-type'], ['literal', ['Polygon', 'MultiPolygon']]],
+        paint: {
+          'fill-color': ['coalesce', ['get', 'fill'], layerDef.color],
+          'fill-opacity': ['*', opacity, ['coalesce', ['get', 'fill-opacity'], 0.3]],
+        },
+      });
+      map.addLayer({
+        id: `${mainLayerId}-outline`, type: 'line', source: sourceId,
+        filter: ['in', ['geometry-type'], ['literal', ['Polygon', 'MultiPolygon']]],
+        paint: {
+          'line-color': ['coalesce', ['get', 'stroke'], layerDef.color],
+          'line-width': 1,
+          'line-opacity': opacity * 0.8,
+        },
+      });
+      map.addLayer({
+        id: mainLayerId, type: 'circle', source: sourceId,
+        filter: ['in', ['geometry-type'], ['literal', ['Point', 'MultiPoint']]],
+        paint: {
+          'circle-radius': 5,
+          'circle-color': layerDef.color,
+          'circle-opacity': opacity * 0.85,
+          'circle-stroke-width': 1,
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-opacity': opacity * 0.5,
+        },
+      });
+      break;
+
+    // Conflict zones: each zone is the grid cells its stored events fell in
+    // (core/conflict_zones.h). Colour by the zone's own event_count.
+    case 'conflictZones': {
+      const n = ['to-number', ['coalesce', ['get', 'event_count'], UNMEASURED]];
+      const color = unmeasuredAwareColor(n, [5, '#ffcc80', 20, '#ff7043', 100, '#e53935', 500, '#8e0000']);
+      map.addLayer({
+        id: mainLayerId, type: 'fill', source: sourceId,
+        paint: { 'fill-color': color, 'fill-opacity': opacity * 0.45 },
+      });
+      map.addLayer({
+        id: `${mainLayerId}-outline`, type: 'line', source: sourceId,
+        paint: { 'line-color': color, 'line-width': 1, 'line-opacity': opacity * 0.9 },
+      });
+      break;
+    }
+
+    // Coded conflict events (UCDP GED, ACLED): colour by the coder's own
+    // violence type, size by its fatality estimate (UCDP `best`, ACLED
+    // `fatalities`); no estimate → the small unmeasured dot.
+    case 'conflictEvents': {
+      const deaths = ['to-number', ['coalesce', ['get', 'best'], ['get', 'fatalities'], UNMEASURED]];
+      map.addLayer({
+        id: mainLayerId, type: 'circle', source: sourceId,
+        paint: {
+          'circle-radius': unmeasuredAwareRadius(deaths, [0, 3, 1, 4, 10, 7, 100, 12, 1000, 18]),
+          'circle-color': [
+            'match', ['to-number', ['coalesce', ['get', 'type_of_violence'], 0]],
+            1, '#e53935', 2, '#fb8c00', 3, '#8e24aa',
+            layerDef.color,
+          ],
+          'circle-opacity': opacity * 0.8,
+          'circle-stroke-width': 0.5,
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-opacity': opacity * 0.4,
+        },
+      });
+      break;
+    }
+
+    // Country risk choropleth: INFORM Risk (0-10) as INFORM published it.
+    // A country without an INFORM score is drawn grey, not shaded.
+    case 'countryRisk': {
+      const v = ['to-number', ['coalesce', ['get', 'inform_risk'], UNMEASURED]];
+      map.addLayer({
+        id: mainLayerId, type: 'fill', source: sourceId,
+        paint: {
+          'fill-color': unmeasuredAwareColor(v, [0, '#e8f5e9', 2, '#a5d6a7', 4, '#fff176', 6, '#ff8a65', 8, '#c62828']),
+          'fill-opacity': opacity * 0.55,
+        },
+      });
+      map.addLayer({
+        id: `${mainLayerId}-outline`, type: 'line', source: sourceId,
+        paint: { 'line-color': '#ffffff', 'line-width': 0.5, 'line-opacity': opacity * 0.6 },
+      });
+      break;
+    }
+
+    // GDELT 2.0 QuadClass: 1 verbal cooperation, 2 material cooperation,
+    // 3 verbal conflict, 4 material conflict (GDELT's own classification).
+    case 'gdeltEvents':
+      map.addLayer({
+        id: mainLayerId, type: 'circle', source: sourceId,
+        paint: {
+          'circle-radius': 4,
+          'circle-color': [
+            'match', ['to-number', ['coalesce', ['get', 'quad_class'], 0]],
+            1, '#66bb6a', 2, '#26a69a', 3, '#ffa726', 4, '#e53935',
+            layerDef.color,
+          ],
+          'circle-opacity': opacity * 0.8,
+          'circle-stroke-width': 0.5,
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-opacity': opacity * 0.3,
         },
       });
       break;
@@ -4143,6 +4287,9 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
   const mapContainerRef = useRef(null);
   const mapRef = useRef(null);
   const [mapReady, setMapReady] = useState(false);
+  // The live map for the world/features overlays (rendered children may not
+  // read mapRef during render).
+  const [mapInstance, setMapInstance] = useState(null);
   const [cursorCoords, setCursorCoords] = useState(null);
   const [zoom, setZoom] = useState(5);
   const [currentStyle, setCurrentStyle] = useState('carto_dark_matter');
@@ -4262,6 +4409,7 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
 
     map.on('load', () => {
       registerLayerIcons(map, catalogRef.current).then(() => setIconEpoch((n) => n + 1));
+      setMapInstance(map);
       setMapReady(true);
       publishViewport();
     });
@@ -4311,6 +4459,14 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
       const stack = clickStack(features);
       if (stack.length > 0) {
         const { feature, layerType } = stack[0];
+        // Map features (world/features: quake FX, aircraft card, satellite
+        // card) may claim a click by calling preventDefault() on this event;
+        // MapPopup then stays shut.
+        const claim = new CustomEvent('japanosint:featureclick', {
+          cancelable: true,
+          detail: { feature, layerType, lngLat: [e.lngLat.lng, e.lngLat.lat] },
+        });
+        if (!window.dispatchEvent(claim)) return;
         if (onFeatureClick) {
           const coords = feature.geometry?.coordinates;
           const lngLat = Array.isArray(coords) && Number.isFinite(coords[0]) && Number.isFinite(coords[1])
@@ -4981,6 +5137,10 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
           </button>
         ))}
       </div>
+
+      {/* Rain / wind / clouds boxes, camera previews and wall, quake FX,
+        * region dossier, aircraft and satellite cards (world/features). */}
+      <FeatureHost map={mapInstance} mapReady={mapReady} layers={layers} layerData={layerData} />
 
       {/* Cursor coordinates */}
       {cursorCoords && (

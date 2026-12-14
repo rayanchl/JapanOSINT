@@ -1,5 +1,7 @@
 #include "geoproxyapi.h"
 #include "httpclient.h"
+#include "localgeo.h"
+#include "../lib/joenv.h"
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
 #include <stdio.h>
@@ -207,6 +209,29 @@ static int hit_key(const cJSON *it,char *out,size_t n){
  * query asked, "results" is [] AND "error" says so: an outage is stated, never
  * shaped exactly like "no place by this name". */
 char *geoproxy_geocode_forward(const char *q,const char *qAlt){
+  const char *local_state = NULL;
+  if (jo_env_int("JO_GEOCODE_LOCAL", 1, 0, 1)) {
+    if (!localgeo_available()) local_state = "no_index";
+    else {
+      char *j = localgeo_search_json(q);
+      if (!j && qAlt && *qAlt && strcmp(qAlt, q)) j = localgeo_search_json(qAlt);
+      if (j) return j;
+      local_state = "no_match";
+    }
+  }
+  char *on = geoproxy_geocode_forward_online(q, qAlt);
+  if (!local_state || !on) return on;
+  cJSON *o = cJSON_Parse(on);
+  if (!o) return on;
+  cJSON_AddStringToObject(o, "local", local_state);
+  char *j = cJSON_PrintUnformatted(o);
+  cJSON_Delete(o);
+  if (!j) return on;
+  free(on);
+  return j;
+}
+
+char *geoproxy_geocode_forward_online(const char *q,const char *qAlt){
   char p1[64]; cJSON *h1=fwd_one(q,p1,sizeof p1);
   cJSON *o=cJSON_CreateObject();
   if (!qAlt||!*qAlt||!strcmp(qAlt,q)){

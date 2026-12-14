@@ -513,7 +513,7 @@ struct CaseDetailView: View {
 
     @ViewBuilder
     private func noteRow(_ note: Annotation) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Space.xs) {
             HStack(spacing: 6) {
                 Image(systemName: note.isDeleted ? "trash.slash" : "note.text")
                     .font(.caption2)
@@ -768,10 +768,7 @@ struct CaseDetailView: View {
     }
 
     private func sectionHeader(_ text: String) -> some View {
-        Text(text.uppercased())
-            .font(Typography.display(10, weight: .semibold))
-            .tracking(1.2)
-            .foregroundStyle(theme.textMuted)
+        SectionHeader(text)
     }
 
     private func emptyRow(icon: String, title: String, message: String) -> some View {

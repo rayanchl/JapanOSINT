@@ -196,7 +196,7 @@ struct SourceDashboardTab: View {
     private var breachStrip: some View {
         let pending = max(0, breachTotal - breachMaterialized)
         let frac = breachTotal > 0 ? Double(breachMaterialized) / Double(breachTotal) : 0
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: Space.sm) {
             HStack(spacing: 6) {
                 Image(systemName: "lock.trianglebadge.exclamationmark")
                     .font(.caption).foregroundStyle(theme.danger)
@@ -224,12 +224,12 @@ struct SourceDashboardTab: View {
             Text("Catalog entries come from the local seed. Records arrive only after an operator ingest.")
                 .font(.caption2).foregroundStyle(theme.textMuted)
         }
-        .padding(12)
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12))
+        .padding(Space.md)
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
     }
 
     private var emptyState: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Space.sm) {
             Image(systemName: "chart.pie")
                 .font(.largeTitle)
                 .foregroundStyle(theme.textMuted)
@@ -245,7 +245,7 @@ struct SourceDashboardTab: View {
         }
         .frame(maxWidth: .infinity)
         .padding(20)
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12))
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
     }
 
     /// nil = the server did not say (summary not loaded or field absent):
@@ -290,7 +290,7 @@ struct SourceDashboardTab: View {
         // Bound ONCE: the parts array is rebuilt on every access.
         let parts = statusParts
         let total = max(1, parts.reduce(0) { $0 + ($1.count ?? 0) })
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: Space.sm) {
             Text("Status").font(.headline).foregroundStyle(theme.text)
             GeometryReader { geo in
                 HStack(spacing: 2) {
@@ -306,7 +306,7 @@ struct SourceDashboardTab: View {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 6, alignment: .leading)],
                       alignment: .leading, spacing: 6) {
                 ForEach(Array(parts.enumerated()), id: \.offset) { _, p in
-                    HStack(spacing: 4) {
+                    HStack(spacing: Space.xs) {
                         Circle().fill(p.color).frame(width: 8, height: 8)
                             .accessibilityHidden(true)
                         Text("\(p.label) \(p.count?.formatted() ?? "—")")
@@ -318,8 +318,8 @@ struct SourceDashboardTab: View {
             Text("Counts for the whole registry, from the server. Search or filter to see the sources themselves.")
                 .font(.caption2).foregroundStyle(theme.textMuted)
         }
-        .padding(12)
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12))
+        .padding(Space.md)
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
     }
 
     // MARK: - Category chart (the registry's own facet, top 12)
@@ -366,8 +366,8 @@ struct SourceDashboardTab: View {
                 }
                 .frame(height: CGFloat(max(140, buckets.count * 18)))
             }
-            .padding(12)
-            .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12))
+            .padding(Space.md)
+            .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
         }
     }
 
@@ -467,14 +467,14 @@ struct SourceDashboardTab: View {
                 Text("No source matches. The server searched the whole registry.")
                     .font(.caption)
                     .foregroundStyle(theme.textMuted)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, Space.sm)
             }
             LazyVStack(spacing: 1) {
                 ForEach(flatRows) { src in
                     SourceRow(row: src) { selected = SourceRef(id: src.id) }
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .clipShape(RoundedRectangle(cornerRadius: Radius.md))
             PagedFooter(shown: flatRows.count,
                         total: flatPage?.total,
                         hasMore: flatPage?.has_more == true,
@@ -647,7 +647,7 @@ struct SourceDashboardTab: View {
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(theme.textMuted)
             }
-            VStack(spacing: 8) {
+            VStack(spacing: Space.sm) {
                 ForEach(secs) { section in
                   HStack {
                     Text(section.label)
@@ -681,7 +681,7 @@ struct SourceDashboardTab: View {
                             Spacer()
                         }
                         .foregroundStyle(theme.textMuted)
-                        .padding(.vertical, 4)
+                        .padding(.vertical, Space.xs)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("\(singles.count) single-source collectors in \(section.label)")
@@ -881,7 +881,7 @@ struct SemanticSourceResults: View {
     private var key: String { query + "|" + (kind ?? "") }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Space.sm) {
             Picker("Kind", selection: $kind) {
                 Text("Any").tag(String?.none)
                 Text("Entity pivots").tag(String?.some("pivot"))
@@ -890,7 +890,7 @@ struct SemanticSourceResults: View {
             .pickerStyle(.segmented)
 
             if loading && envelope == nil {
-                HStack(spacing: 8) {
+                HStack(spacing: Space.sm) {
                     ProgressView().controlSize(.small)
                     Text("Searching the source index by meaning…")
                         .font(.caption).foregroundStyle(theme.textMuted)
@@ -924,13 +924,13 @@ struct SemanticSourceResults: View {
                                     .lineLimit(2)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(8)
+                            .padding(Space.sm)
                             .background(theme.surfaceElevated)
                         }
                         .buttonStyle(.plain)
                     }
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .clipShape(RoundedRectangle(cornerRadius: Radius.md))
             }
         }
         // A new query or kind cancels the one in flight; the pause keeps a
@@ -1076,7 +1076,7 @@ struct CollectorRow: View {
                 expandedBody
             }
         }
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 10))
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
     }
 
     private var header: some View {
@@ -1181,14 +1181,14 @@ struct CollectorRow: View {
                         Text(basis)
                             .font(.caption2)
                             .foregroundStyle(theme.textMuted)
-                            .padding(.horizontal, 8)
-                            .padding(.bottom, 4)
+                            .padding(.horizontal, Space.sm)
+                            .padding(.bottom, Space.xs)
                     }
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(8)
+        .padding(Space.sm)
         .background(theme.surfaceElevated)
     }
 
@@ -1205,7 +1205,7 @@ struct CollectorRow: View {
                 .foregroundStyle(theme.textMuted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(8)
+        .padding(Space.sm)
         .background(theme.surfaceElevated)
     }
 
@@ -1220,13 +1220,13 @@ struct CollectorRow: View {
     }
 
     private var refreshFooter: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Space.xs) {
             if let err = refreshError {
                 Text(err)
                     .font(.caption2)
                     .foregroundStyle(theme.danger)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 8)
+                    .padding(.horizontal, Space.sm)
             }
             HStack {
                 Spacer()
@@ -1246,8 +1246,8 @@ struct CollectorRow: View {
                 .disabled(isRefreshing || collector.sourceCount > SourceDashboardTab.runAllMax)
                 Spacer()
             }
-            .padding(.horizontal, 8)
-            .padding(.top, 4)
+            .padding(.horizontal, Space.sm)
+            .padding(.top, Space.xs)
             if collector.pivotCount > 0 && collector.sourceCount <= SourceDashboardTab.runAllMax {
                 Text("Entity pivots are skipped: open one to run it with an entity.")
                     .font(.caption2)
@@ -1286,7 +1286,7 @@ struct SourceRow: View {
 
     var body: some View {
         Button(action: onTap) {
-            HStack(spacing: 8) {
+            HStack(spacing: Space.sm) {
                 Circle().fill(statusColor)
                     .frame(width: 10, height: 10)
                 VStack(alignment: .leading, spacing: 2) {
@@ -1307,7 +1307,7 @@ struct SourceRow: View {
                     if let note = reasonLine {
                         Text(note)
                             .font(.caption2)
-                            .foregroundStyle(row.healthState == "gated" ? theme.warning : theme.textMuted)
+                            .foregroundStyle(row.healthState == "gated" ? StatusTone.gated.color(theme) : theme.textMuted)
                             .lineLimit(2)
                     }
                 }
@@ -1318,7 +1318,7 @@ struct SourceRow: View {
                         .foregroundStyle(theme.textMuted)
                 }
             }
-            .padding(8)
+            .padding(Space.sm)
             .background(theme.surfaceElevated)
         }
         .buttonStyle(.plain)

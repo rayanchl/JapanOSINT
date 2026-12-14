@@ -81,7 +81,7 @@ struct FilterMultiSelectSection<Item: Hashable>: View {
             } else {
                 ForEach(items, id: \.self) { item in
                     Button { toggle(item) } label: {
-                        HStack(spacing: 8) {
+                        HStack(spacing: Space.sm) {
                             if let s = symbol?(item) {
                                 Image(systemName: s.name)
                                     .foregroundStyle(s.color)

@@ -4,7 +4,7 @@
  *   - file hash (md5/sha1/sha256) → CIRCL hashlookup
  *   - ip / domain / url          → abuse.ch ThreatFox
  * CIRCL is free and keyless. ThreatFox is NO LONGER keyless — abuse.ch moved
- * every *-api.abuse.ch endpoint behind an Auth-Key (ABUSE_CH_AUTH_KEY), so
+ * every *-api.abuse.ch endpoint behind an Auth-Key (ABUSECH_AUTH_KEY), so
  * that leg is gated rather than silently returning "no match".
  * Honest-empty when the indicator is genuinely unknown. */
 #include "lib/jocore.h"
@@ -80,7 +80,9 @@ static int threatfox_answer(intel_sink *sink, const char *entity, int hc, long s
   const char *qs = jo_str(j, "query_status");
   cJSON *data = cJSON_GetObjectItem(j, "data");
   int rc;
-  if (qs && strcmp(qs, "no_result") == 0) rc = 0;
+  /* ThreatFox's own "nothing matched" is `no_result` (URLhaus spells it
+   * `no_results`; both accepted); any other non-ok status is a refusal. */
+  if (qs && (strcmp(qs, "no_result") == 0 || strcmp(qs, "no_results") == 0)) rc = 0;
   else if (qs && strcmp(qs, "ok") == 0 && data && cJSON_IsArray(data)) {
     rc = 0;
     int n = cJSON_GetArraySize(data);
@@ -150,7 +152,7 @@ static int ioc_run(const source_ctx *ctx, intel_sink *sink) {
     free(body);
     return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "IOC_LOOKUP",
                                "ThreatFox (abuse.ch)",
-                               (const char *const[]){"ABUSE_CH_AUTH_KEY", "THREATFOX_AUTH_KEY", NULL},
+                               (const char *const[]){"ABUSECH_AUTH_KEY", NULL},
                                "https://threatfox-api.abuse.ch/api/v1/", "free abuse.ch account");
   }
   const char *headers[] = { "Content-Type: application/json", auth, NULL };

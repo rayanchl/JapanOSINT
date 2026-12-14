@@ -51,9 +51,9 @@ export function RoleCard({ role, models, sw, onPick }) {
   const switchingThis = sw?.state === 'switching' && sw.role === role.role;
   const anySwitching = sw?.state === 'switching';
   const [draft, setDraft] = useState(role.selected || '');
-  // The server's choice re-seeds the draft when it changes (derived while rendering).
-  const [seeded, setSeeded] = useState(role.selected || '');
-  if (seeded !== (role.selected || '')) { setSeeded(role.selected || ''); setDraft(role.selected || ''); }
+  // The server's selection drives the picker: re-seed the draft when it changes (derived while rendering).
+  const [seenSelected, setSeenSelected] = useState(role.selected || '');
+  if (seenSelected !== (role.selected || '')) { setSeenSelected(role.selected || ''); setDraft(role.selected || ''); }
   const size = (file) => fileSize(models.find((m) => m.file === file)?.size_bytes);
   const dirty = draft && draft !== role.active;
 

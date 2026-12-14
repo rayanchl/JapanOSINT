@@ -32,7 +32,7 @@ struct CameraStillsSection: View {
     @State private var selected: CameraStill?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Space.sm) {
             Button {
                 expanded.toggle()
             } label: {
@@ -80,7 +80,7 @@ struct CameraStillsSection: View {
                     .buttonStyle(.plain)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.md))
         if loading {
             ProgressView().frame(maxWidth: .infinity)
         } else if let cursor {
@@ -145,7 +145,7 @@ struct CameraStillsSection: View {
                     .accessibilityLabel("Bytes not preserved")
             }
         }
-        .padding(8)
+        .padding(Space.sm)
         .background(selected?.id == s.id ? theme.surface : theme.surfaceElevated)
     }
 
@@ -188,7 +188,7 @@ struct CameraStillFrameView: View {
     @State private var showSimilar = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Space.xs) {
             Rectangle()
                 .fill(theme.surfaceElevated)
                 .aspectRatio(16.0 / 9.0, contentMode: .fit)
@@ -201,12 +201,12 @@ struct CameraStillFrameView: View {
                             .font(.caption2)
                             .foregroundStyle(theme.textMuted)
                             .multilineTextAlignment(.center)
-                            .padding(8)
+                            .padding(Space.sm)
                     } else {
                         ProgressView()
                     }
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .clipShape(RoundedRectangle(cornerRadius: Radius.md))
             HStack {
                 Text("\(still.captured_at) UTC" + (still.view.map { " · \($0)" } ?? ""))
                     .font(.caption2.monospaced())

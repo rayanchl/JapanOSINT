@@ -25,7 +25,7 @@ export default function ConsoleHubPage() {
           <ul className="divide-y divide-osint-border">
             {g.rows.map((r) => (
               <li key={r.to}>
-                <Link to={r.to} className="flex items-center gap-3 px-3 py-2.5 hover:bg-white/5">
+                <Link to={r.to} className="flex items-center gap-3 px-3 py-2.5 hover:bg-osint-panel">
                   <span className="flex items-center justify-center w-7 h-7 rounded-md bg-accent/10 text-accent flex-shrink-0">
                     <r.icon size={15} />
                   </span>

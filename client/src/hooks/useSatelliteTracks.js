@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { computeGroundTrack } from '../utils/groundTrack.js';
 import { satelliteColor } from '../utils/satelliteColor.js';
+import { satState } from '../world/interactions/satelliteMath.js';
 
 const REFRESH_MS = 60 * 1000;
 
@@ -39,4 +40,31 @@ export function useSatelliteTracks(satelliteFc) {
 
   // eslint-disable-next-line react-hooks/exhaustive-deps -- `tick` is the refresh trigger, not a value read inside
   return useMemo(() => ({ type: 'FeatureCollection', features: buildTracks(satelliteFc) }), [satelliteFc, tick]);
+}
+
+/**
+ * Live positions of the given satellites ({ rec, ... } with a satellite.js
+ * satrec), propagated with SGP4 every `tickMs` while `active`:
+ * [{ sat, lng, lat, altKm }]. The real altitude, in km, is what the TLE
+ * propagates to now; nothing is drawn for a satellite SGP4 cannot place.
+ * Used by the satellite-altitude overlay (world/features/satelliteAltitude).
+ */
+export function useSatellitePositions(sats, { active = true, tickMs = 1000 } = {}) {
+  const [now, setNow] = useState(() => Date.now());
+  const has = active && Array.isArray(sats) && sats.length > 0;
+  useEffect(() => {
+    if (!has) return undefined;
+    const id = setInterval(() => setNow(Date.now()), tickMs);
+    return () => clearInterval(id);
+  }, [has, tickMs]);
+  return useMemo(() => {
+    if (!has) return [];
+    const at = new Date(now);
+    const out = [];
+    for (const sat of sats) {
+      const st = satState(sat.rec, at);
+      if (st) out.push({ sat, lng: st.lng, lat: st.lat, altKm: st.altKm });
+    }
+    return out;
+  }, [has, sats, now]);
 }

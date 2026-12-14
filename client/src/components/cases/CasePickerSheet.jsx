@@ -109,7 +109,7 @@ function CaseChoices({ cases, busy, onPick }) {
             type="button"
             disabled={busy != null}
             onClick={() => onPick(c)}
-            className={cx('w-full flex items-center justify-between gap-3 px-3 py-2 text-left hover:bg-white/5 disabled:opacity-50')}
+            className={cx('w-full flex items-center justify-between gap-3 px-3 py-2 text-left hover:bg-osint-panel disabled:opacity-50')}
           >
             <span className="min-w-0">
               <span className="block text-sm text-osint-text truncate">{c.name || c.id}</span>

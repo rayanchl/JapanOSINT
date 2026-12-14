@@ -163,7 +163,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
    * as 0, so the EICAR test file read as an unknown hash (measured that day:
    * hosts_ok=0, error=no_data). Now the VirusTotal half is
    * VIRUSTOTAL_LOOKUP's implementation (its own record), MalwareBazaar is
-   * asked with ABUSECH_AUTH_KEY / MALWAREBAZAAR_AUTH_KEY as MALWAREBAZAAR
+   * asked with ABUSECH_AUTH_KEY as MALWAREBAZAAR
    * (threatfeeds_world.c) asks it, a missing key is a needs-credential
    * notice, and a lookup that reached neither is -1. */
   const char *svc = ctx->source_id && *ctx->source_id ? ctx->source_id : "HASH_LOOKUP";
@@ -171,16 +171,15 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   int vr = jo_virustotal_lookup(ctx, sink, svc);
   jo_acc(vr, &n, &failed);
   if (vr >= 0 && jo_env("VIRUSTOTAL_API_KEY")) answered = 1;
-  /* abuse.ch's one credential, under the three names this tree reads it by
-   * (lib/threatintel.c: ABUSE_CH_AUTH_KEY; threatfeeds_world.c: the other two). */
-  const char *mbkey = jo_env("ABUSE_CH_AUTH_KEY");
-  if (!mbkey) mbkey = jo_env("ABUSECH_AUTH_KEY");
-  if (!mbkey) mbkey = jo_env("MALWAREBAZAAR_AUTH_KEY");
+  /* abuse.ch's one credential under its one name; the legacy spellings
+   * (ABUSE_CH_AUTH_KEY, MALWAREBAZAAR_AUTH_KEY, ...) resolve as aliases in
+   * jo_getenv (lib/joenv.c). */
+  const char *mbkey = jo_env("ABUSECH_AUTH_KEY");
   cJSON *vt = NULL;
   cJSON *mb = NULL;
   if (!mbkey)
     jo_needs_credential(sink, svc, "MalwareBazaar",
-                        (const char *const[]){"ABUSE_CH_AUTH_KEY", "ABUSECH_AUTH_KEY", "MALWAREBAZAAR_AUTH_KEY", NULL},
+                        (const char *const[]){"ABUSECH_AUTH_KEY", NULL},
                         "https://mb-api.abuse.ch/api/v1/", "free abuse.ch account");
   else {
     mb = query_malwarebazaar(ctx->http, hash, mbkey);

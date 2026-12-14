@@ -46,6 +46,8 @@ static const route_row ROUTES[] = {
   R(RM_ANY,  "/api/search/suggest",      RG_AUTH,   RR_WORKER, 0, "search-suggest"),
   R(RM_ANY,  "/api/search/runs",         RG_TENANT, RR_LOOP,   0, "search-runs"),
   R(RM_ANY,  "/api/search/results/:id",  RG_TENANT, RR_LOOP,   0, "search-result"),
+  /* The owner's answer to a run paused for entity review (core/progress.h). */
+  R(RM_POST, "/api/search/:id/review",   RG_TENANT, RR_LOOP,   0, "search-review"),
   R(RM_ANY,  "/api/reports/template",    RG_TENANT, RR_LOOP,   0, "reports-template"),   /* main, merged 2026-11-30: members read; owner/admin is checked inside the PUT */
 
   /* ---- sources / collectors (registry pages) -------------------------- */
@@ -68,6 +70,10 @@ static const route_row ROUTES[] = {
      "source-settings-get"),
   R(RM_ANY,  "/api/sources",             RG_AUTH,   RR_WORKER, 0, "sources-list"),
   R(RM_ANY,  "/api/layers",              RG_AUTH,   RR_WORKER, 0, "layers"),
+  /* point -> active country + neighbours (core/countrygeo.h); compiled-in
+   * table, sub-millisecond, so it runs on the loop. */
+  R(RM_GET,  "/api/countries/at",        RG_AUTH,   RR_LOOP,   0, "countries-at"),
+  R(RM_GET,  "/api/countries",           RG_AUTH,   RR_LOOP,   0, "countries"),
   R(RM_ANY,  "/api/status",              RG_AUTH,   RR_WORKER, 0, "status"),
   R(RM_GET,  "/api/metrics",             RG_OPERATOR, RR_LOOP, RF_STRICT, "metrics"),
   R(RM_ANY,  "/api/intel/sources",       RG_AUTH,   RR_WORKER, 0, "intel-sources"),
@@ -147,6 +153,7 @@ static const route_row ROUTES[] = {
   R(RM_ANY,  "/api/geocode",             RG_AUTH,   RR_WORKER, 0, "geocode"),
   R(RM_ANY,  "/api/geocode/reverse",     RG_AUTH,   RR_WORKER, 0, "geocode-reverse"),
   R(RM_ANY,  "/api/plateau/tilesets",    RG_AUTH,   RR_WORKER, 0, "plateau-tilesets"),
+  R(RM_GET,  "/api/world/weather/wind",  RG_AUTH,   RR_WORKER, 0, "world-weather-wind"),
   R(RM_GET,  "/api/isochrone",           RG_AUTH,   RR_WORKER, RF_STRICT, "isochrone"),
   R(RM_GET,  "/api/vocab",               RG_TENANT, RR_LOOP,   RF_STRICT, "vocab"),
   R(RM_ANY,  "/api/breach/search",       RG_OPERATOR, RR_WORKER, 0, "breach-search"),
@@ -238,6 +245,23 @@ static const route_row ROUTES[] = {
   /* May run a collector on a cold cache; the run gate is applied there. */
   R(RM_ANY,  "/api/data/:id",            RG_AUTH,   RR_WORKER, 0, "layer-data"),
   R(RM_ANY,  "/api/transit*",            RG_AUTH,   RR_WORKER, 0, "transit"),
+
+  /* ---- /api/world mobility lookups (core/worldmobapi.c) --------------- */
+  /* aircraft card + camera viewer: upstream lookups run off the loop; the
+   * details read is one indexed SELECT per id (<=200). */
+  R(RM_GET,  "/api/world/aviation/live",     RG_AUTH, RR_WORKER, 0, "world-aviation-live"),
+  R(RM_GET,  "/api/world/aviation/aircraft", RG_AUTH, RR_WORKER, 0, "world-aviation-aircraft"),
+  R(RM_GET,  "/api/world/aviation/route",    RG_AUTH, RR_WORKER, 0, "world-aviation-route"),
+  R(RM_GET,  "/api/world/cameras/details",   RG_AUTH, RR_LOOP,   0, "world-cameras-details"),
+  R(RM_GET,  "/api/world/cameras/resolve",   RG_AUTH, RR_WORKER, 0, "world-cameras-resolve"),
+  /* ---- world: places / sanctions / dossier (core/worldapi.h) ---------- */
+  /* Places and the SDN screen read no workspace rows; the dossier reads
+   * intel_items scoped to the caller's workspace, like ?near=. */
+  R(RM_GET,  "/api/world/places/*",      RG_AUTH,   RR_WORKER, 0, "world-places"),
+  R(RM_GET,  "/api/world/sanctions*",    RG_AUTH,   RR_WORKER, 0, "world-sanctions"),
+  R(RM_GET,  "/api/world/dossier*",      RG_TENANT, RR_WORKER, 0, "world-dossier"),
+  /* The digest counts the caller's workspace rows (core/world_digest.h). */
+  R(RM_GET,  "/api/world/digest*",       RG_TENANT, RR_WORKER, 0, "world-digest"),
 };
 
 #define NROUTES (sizeof ROUTES / sizeof ROUTES[0])

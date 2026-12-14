@@ -7,7 +7,7 @@ import { useAuthOptional } from '../../auth/AuthContext.jsx';
 import { canWriteWorkspace } from '../../auth/roles.js';
 import { saveAsAlertPath } from '../../utils/saveAsAlert.js';
 import { useIntelItems, SINCE_PRESETS, useSinceIso } from '../../hooks/useIntel.js';
-import { Page, Pill, Button, Input, Select, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, SectionLabel } from '../ui/kit.jsx';
+import { Page, Tabs, Pill, Button, Input, Select, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, SectionLabel, LinkButton } from '../ui/kit.jsx';
 import IntelItemRow from './IntelItemRow.jsx';
 import { useT } from '../../i18n/index.js';
 
@@ -25,13 +25,13 @@ export default function IntelPage() {
   const setView = (v) => { const p = new URLSearchParams(params); p.set('view', v); setParams(p, { replace: true }); };
   const { t } = useT();
   return (
-    <Page title={t('intel.title')} subtitle={t('intel.subtitle')} wide
+    <Page title={t('intel.title')} subtitle={t('intel.subtitle')}
       actions={(
         <>
-          <Link to="/console/sources" className="inline-flex items-center gap-1 text-xs text-accent hover:underline whitespace-nowrap"><LuChartPie size={13} /> {t('intel.browseSources')}</Link>
-          <Segmented value={view} onChange={setView} size="md" options={[{ value: 'search', label: t('intel.search') }, { value: 'recent', label: t('intel.recent') }]} />
+          <LinkButton to="/console/sources"><LuChartPie size={13} aria-hidden="true" /> {t('intel.browseSources')}</LinkButton>
         </>
-      )}>
+      )}
+      tabs={<Tabs label="Intel views" value={view} onChange={setView} options={[{ value: 'search', label: t('intel.search') }, { value: 'recent', label: t('intel.recent') }]} />}>
       {view === 'search' && <SearchView />}
       {view === 'recent' && <RecentView />}
     </Page>

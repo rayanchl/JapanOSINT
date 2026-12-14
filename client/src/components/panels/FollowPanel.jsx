@@ -1,7 +1,9 @@
 import React, { useMemo, useState, useEffect, useRef, useCallback, memo } from 'react';
+import { LuExternalLink, LuX } from 'react-icons/lu';
 import useCollectorFollowStream from '../../hooks/useCollectorFollowStream';
 import { parseServerTime, utcString } from '../../utils/time.js';
 import { isSafeUrl } from '../../utils/safeUrl.js';
+import { Button, LinkButton, Segmented, SearchInput, Select, cx } from '../ui/kit.jsx';
 
 /* ── Helpers ───────────────────────────────────────────────────────────── */
 
@@ -72,7 +74,7 @@ const DATA_TYPES = ['json', 'geojson', 'xml', 'html', 'csv', 'text', 'binary'];
 /* ── Sub-components ────────────────────────────────────────────────────── */
 
 function MethodChip({ method }) {
-  if (!method) return <span className="text-[9px] font-mono text-osint-muted">—</span>;
+  if (!method) return <span className="text-caption font-mono text-osint-muted">—</span>;
   const colors = {
     GET: 'bg-status-online/15 text-status-online',
     POST: 'bg-neon-cyan/15 text-neon-cyan',
@@ -81,7 +83,7 @@ function MethodChip({ method }) {
   };
   const c = colors[method] || 'bg-osint-border/40 text-osint-text';
   return (
-    <span className={`px-1 py-px rounded text-[9px] font-mono ${c}`}>
+    <span className={`px-1 py-px rounded text-caption font-mono ${c}`}>
       {method}
     </span>
   );
@@ -93,18 +95,18 @@ function StatusCell({ hit }) {
     return (
       <span className={`flex items-center gap-1 ${STATUS_TEXT[klass]}`}>
         <span className="w-1.5 h-1.5 rounded-full bg-neon-cyan pulse-live" />
-        <span className="font-mono text-[10px]">…</span>
+        <span className="font-mono text-caption">…</span>
       </span>
     );
   }
   if (klass === 'err') {
-    return <span className={`font-mono text-[10px] ${STATUS_TEXT.err}`} title={hit.run_status || undefined}>×</span>;
+    return <span className={`font-mono text-caption ${STATUS_TEXT.err}`} title={hit.run_status || undefined}>×</span>;
   }
   if (klass === 'run') {
-    return <span className={`font-mono text-[10px] ${STATUS_TEXT.run}`} title="run ok (no HTTP status recorded)">run</span>;
+    return <span className={`font-mono text-caption ${STATUS_TEXT.run}`} title="run ok (no HTTP status recorded)">run</span>;
   }
   return (
-    <span className={`font-mono text-[10px] ${STATUS_TEXT[klass]}`}>
+    <span className={`font-mono text-caption ${STATUS_TEXT[klass]}`}>
       {hit.status}
     </span>
   );
@@ -132,45 +134,45 @@ const HitRow = memo(function HitRow({ hit, hitKey, expanded, setExpanded }) {
       <button
         type="button"
         onClick={onToggle}
-        className="w-full grid items-center gap-2 px-2 py-1 text-left hover:bg-white/5 transition-colors"
+        className="w-full grid items-center gap-2 px-2 py-1 text-left hover:bg-osint-panel transition-colors"
         style={{ gridTemplateColumns: '44px 44px 132px 1fr 1.4fr 56px 60px 48px 56px' }}
       >
         <MethodChip method={hit.method} />
         <StatusCell hit={hit} />
         <span
-          className="text-[10px] text-osint-text truncate font-mono"
+          className="text-caption text-osint-text truncate font-mono"
           title={hit.collector_key}
         >
           {hit.collector_key}
         </span>
         <span
-          className="text-[10px] text-osint-muted truncate font-mono"
+          className="text-caption text-osint-muted truncate font-mono"
           title={hit.host}
         >
           {hit.host}
         </span>
         <span
-          className="text-[10px] text-osint-muted truncate font-mono"
+          className="text-caption text-osint-muted truncate font-mono"
           title={hit.path}
         >
           {hit.path || (hit.url ? '/' : '—')}
         </span>
-        <span className="text-[10px] text-osint-text font-mono text-right">
+        <span className="text-caption text-osint-text font-mono text-right">
           {fmtLatency(hit.latency_ms)}
         </span>
-        <span className="text-[10px] text-osint-text font-mono text-right">
+        <span className="text-caption text-osint-text font-mono text-right">
           {fmtBytes(hit.response_bytes)}
         </span>
-        <span className="text-[10px] text-neon-green font-mono text-right">
+        <span className="text-caption text-neon-green font-mono text-right">
           {hit.record_count ?? '—'}
         </span>
-        <span className="text-[10px] text-osint-muted font-mono text-right">
+        <span className="text-caption text-osint-muted font-mono text-right">
           {fmtTime(hit.start_ts)}
         </span>
       </button>
 
       {expanded && (
-        <div className="px-3 py-2 bg-black/30 border-t border-osint-border/30 space-y-1.5 text-[10px]">
+        <div className="px-3 py-2 bg-black/30 border-t border-osint-border/30 space-y-1.5 text-caption">
           {hit.granularity === 'run' ? (
             <div className="font-mono text-osint-muted" data-testid="follow-run-note">
               One collector run (fetch_log): method, URL and HTTP status were not recorded.
@@ -216,25 +218,17 @@ const HitRow = memo(function HitRow({ hit, hitKey, expanded, setExpanded }) {
             </div>
           )}
           {hit.url && <div className="flex gap-2 pt-1">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                navigator.clipboard?.writeText(hit.url).catch(() => {});
-              }}
-              className="px-1.5 py-0.5 rounded text-[9px] border border-osint-border/60 text-osint-muted hover:text-neon-cyan hover:border-neon-cyan/40 font-mono"
-            >
-              copy URL
-            </button>
-            {isSafeUrl(hit.url) && <a
-              href={hit.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="px-1.5 py-0.5 rounded text-[9px] border border-osint-border/60 text-osint-muted hover:text-neon-cyan hover:border-neon-cyan/40 font-mono"
-            >
-              open ↗
-            </a>}
+            <Button size="sm" className="font-mono" onClick={(e) => {
+              e.stopPropagation();
+              navigator.clipboard?.writeText(hit.url).catch(() => {});
+            }}>
+              Copy URL
+            </Button>
+            {isSafeUrl(hit.url) && (
+              <LinkButton size="sm" className="font-mono" href={hit.url} onClick={(e) => e.stopPropagation()}>
+                Open <LuExternalLink size={11} aria-hidden="true" />
+              </LinkButton>
+            )}
           </div>}
         </div>
       )}
@@ -254,7 +248,7 @@ function RunBanner({ activeRuns, runs }) {
   if (activeRuns.length > 0) {
     return (
       <div className="px-3 py-1.5 border-b border-osint-border/40 bg-neon-cyan/5 space-y-0.5">
-        <div className="flex items-center gap-2 text-[10px]">
+        <div className="flex items-center gap-2 text-caption">
           <span className="w-2 h-2 rounded-full bg-status-online pulse-live" />
           <span className="text-neon-cyan font-mono uppercase tracking-wider">
             {activeRuns.length} run{activeRuns.length === 1 ? '' : 's'} active
@@ -264,7 +258,7 @@ function RunBanner({ activeRuns, runs }) {
           {activeRuns.slice(0, 6).map((r) => (
             <div
               key={r.run_id}
-              className="flex items-center justify-between text-[10px] font-mono text-osint-muted"
+              className="flex items-center justify-between text-caption font-mono text-osint-muted"
             >
               <span className="truncate text-osint-text" title={r.collector_key}>
                 {r.collector_key}
@@ -275,7 +269,7 @@ function RunBanner({ activeRuns, runs }) {
             </div>
           ))}
           {activeRuns.length > 6 && (
-            <div className="text-[9px] text-osint-muted italic">
+            <div className="text-caption text-osint-muted italic">
               +{activeRuns.length - 6} more…
             </div>
           )}
@@ -286,7 +280,7 @@ function RunBanner({ activeRuns, runs }) {
   const lastRun = runs[0];
   if (lastRun?.ended_ms) {
     return (
-      <div className="px-3 py-1.5 border-b border-osint-border/40 text-[10px] font-mono text-osint-muted">
+      <div className="px-3 py-1.5 border-b border-osint-border/40 text-caption font-mono text-osint-muted">
         <span className="text-osint-muted">Last run</span>{' '}
         <span className="text-osint-text">{lastRun.collector_key}</span>{' '}
         <span className={lastRun.status === 'ok' ? 'text-status-online' : 'text-neon-red'}>
@@ -297,7 +291,7 @@ function RunBanner({ activeRuns, runs }) {
     );
   }
   return (
-    <div className="px-3 py-1.5 border-b border-osint-border/40 text-[10px] text-osint-muted italic">
+    <div className="px-3 py-1.5 border-b border-osint-border/40 text-caption text-osint-muted italic">
       Waiting for first collector run…
     </div>
   );
@@ -310,14 +304,14 @@ function HistoryStrip({ history, onOlder }) {
   if (history.error) {
     const st = history.error?.status;
     return (
-      <div className="px-3 py-1 border-b border-osint-border/40 text-[10px] font-mono text-neon-red" data-testid="follow-history-error">
+      <div className="px-3 py-1 border-b border-osint-border/40 text-caption font-mono text-neon-red" data-testid="follow-history-error">
         Run history not loaded{st > 0 ? ` (HTTP ${st}${st === 403 ? ': platform operators only' : ''})` : ''}.
       </div>
     );
   }
   if (history.loading && history.count === 0) return null;
   return (
-    <div className="px-3 py-1 border-b border-osint-border/40 text-[10px] font-mono text-osint-muted flex items-center gap-2" data-testid="follow-history">
+    <div className="px-3 py-1 border-b border-osint-border/40 text-caption font-mono text-osint-muted flex items-center gap-2" data-testid="follow-history">
       <span title={history.note || undefined}>
         {history.count} run{history.count === 1 ? '' : 's'} from history{history.granularity ? ` (${history.granularity} granularity: no per-request detail)` : ''}
       </span>
@@ -337,63 +331,33 @@ function FilterStrip({
   collectorChoices, collectorFilter, setCollectorFilter,
 }) {
   return (
-    <div className="px-3 py-2 border-b border-osint-border/40 space-y-1.5 flex-shrink-0">
-      <div className="flex flex-wrap gap-1">
-        {FILTER_PILLS.map((p) => (
-          <button
-            key={p.key}
-            type="button"
-            onClick={() => setStatusFilter(p.key)}
-            className={`px-2 py-0.5 rounded text-[10px] border transition-colors font-mono ${
-              statusFilter === p.key
-                ? 'bg-neon-cyan/15 text-neon-cyan border-neon-cyan/40'
-                : 'bg-osint-bg/40 text-osint-muted border-osint-border hover:text-osint-text'
-            }`}
-          >
-            {p.label}
-          </button>
-        ))}
-      </div>
-      <div className="flex flex-wrap gap-1">
+    <div className="px-3 py-2 border-b border-osint-border space-y-2 flex-shrink-0">
+      <Segmented size="sm" label="Filter by status" value={statusFilter} onChange={setStatusFilter}
+        options={FILTER_PILLS.map((p) => ({ value: p.key, label: p.label }))} />
+      <div className="flex flex-wrap gap-1" role="group" aria-label="Filter by data type">
         {DATA_TYPES.map((t) => (
-          <button
-            key={t}
-            type="button"
+          <Button key={t} size="sm" aria-pressed={typeFilter.has(t)}
+            className={cx('font-mono', typeFilter.has(t) && 'border-accent/40 text-accent bg-accent/10')}
             onClick={() =>
               setTypeFilter((cur) => {
                 const next = new Set(cur);
                 if (next.has(t)) next.delete(t); else next.add(t);
                 return next;
               })
-            }
-            className={`px-1.5 py-0.5 rounded text-[9px] border font-mono transition-colors ${
-              typeFilter.has(t)
-                ? 'bg-neon-green/15 text-neon-green border-neon-green/40'
-                : 'bg-osint-bg/40 text-osint-muted border-osint-border hover:text-osint-text'
-            }`}
-          >
+            }>
             {t}
-          </button>
+          </Button>
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-2">
-        <input
-          type="text"
-          placeholder="filter host or path…"
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          className="bg-osint-bg/60 border border-osint-border rounded px-2 py-1 text-[10px] text-osint-text placeholder:text-osint-muted/70 focus:outline-none focus:border-neon-cyan/50 font-mono"
-        />
-        <select
-          value={collectorFilter}
-          onChange={(e) => setCollectorFilter(e.target.value)}
-          className="bg-osint-bg/60 border border-osint-border rounded px-2 py-1 text-[10px] text-osint-text focus:outline-none focus:border-neon-cyan/50 font-mono"
-        >
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <SearchInput size="sm" mono aria-label="Filter host or path" placeholder="Filter host or path"
+          value={text} onChange={(e) => setText(e.target.value)} />
+        <Select size="sm" aria-label="Collector" className="font-mono w-full" value={collectorFilter} onChange={(e) => setCollectorFilter(e.target.value)}>
           <option value="">All collectors</option>
           {collectorChoices.map((c) => (
             <option key={c} value={c}>{c}</option>
           ))}
-        </select>
+        </Select>
       </div>
     </div>
   );
@@ -466,72 +430,40 @@ export default function FollowPanel({ onClose, embedded = false }) {
             }`}
           />
           <span className="text-sm font-bold text-neon-cyan">Collector Follow</span>
-          <span className="text-[10px] text-osint-muted font-mono">
+          <span className="text-caption text-osint-muted font-mono">
             {filtered.length}/{hits.length} hit{hits.length === 1 ? '' : 's'}
             {inFlightCount > 0 && (
               <span className="ml-2 text-neon-cyan">· {inFlightCount} live</span>
             )}
           </span>
         </div>
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => setPaused((p) => !p)}
-            className={`px-2 py-0.5 rounded text-[10px] border font-mono transition-colors ${
-              paused
-                ? 'bg-neon-orange/15 text-neon-orange border-neon-orange/40'
-                : 'bg-osint-bg/40 text-osint-muted border-osint-border hover:text-osint-text'
-            }`}
-            title={paused ? 'Resume stream' : 'Pause stream'}
-          >
-            {paused ? 'paused' : 'pause'}
-          </button>
-          <button
-            type="button"
-            onClick={clear}
-            className="px-2 py-0.5 rounded text-[10px] border border-osint-border bg-osint-bg/40 text-osint-muted hover:text-osint-text font-mono"
-          >
-            clear
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="ml-1 text-osint-muted hover:text-neon-cyan text-sm leading-none px-1"
-            aria-label="Close"
-          >
-            ✕
-          </button>
-        </div>
+<div className="flex items-center gap-1">
+            <Button size="sm" aria-pressed={paused} onClick={() => setPaused((p) => !p)}
+              className={cx(paused && 'border-accent/40 text-accent bg-accent/10')}
+              title={paused ? 'Resume stream' : 'Pause stream'}>
+              {paused ? 'Paused' : 'Pause'}
+            </Button>
+            <Button size="sm" onClick={clear}>Clear</Button>
+            <Button size="sm" icon variant="ghost" onClick={onClose} aria-label="Close"><LuX size={14} aria-hidden="true" /></Button>
+          </div>
       </div>
       )}
       {/* Compact embedded toolbar */}
       {embedded && (
         <div className="flex items-center justify-between px-3 py-1 border-b border-osint-border/40 flex-shrink-0">
-          <span className="text-[10px] text-osint-muted font-mono">
+          <span className="text-caption text-osint-muted font-mono">
             {filtered.length}/{hits.length} hit{hits.length === 1 ? '' : 's'}
             {inFlightCount > 0 && (
               <span className="ml-2 text-neon-cyan">· {inFlightCount} live</span>
             )}
           </span>
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              className={`px-2 py-0.5 rounded text-[10px] border font-mono transition-colors ${
-                paused
-                  ? 'bg-neon-orange/15 text-neon-orange border-neon-orange/40'
-                  : 'bg-osint-bg/40 text-osint-muted border-osint-border hover:text-osint-text'
-              }`}
-            >
-              {paused ? 'paused' : 'pause'}
-            </button>
-            <button
-              type="button"
-              onClick={clear}
-              className="px-2 py-0.5 rounded text-[10px] border border-osint-border bg-osint-bg/40 text-osint-muted hover:text-osint-text font-mono"
-            >
-              clear
-            </button>
+<div className="flex items-center gap-1">
+            <Button size="sm" aria-pressed={paused} onClick={() => setPaused((p) => !p)}
+              className={cx(paused && 'border-accent/40 text-accent bg-accent/10')}
+              title={paused ? 'Resume stream' : 'Pause stream'}>
+              {paused ? 'Paused' : 'Pause'}
+            </Button>
+            <Button size="sm" onClick={clear}>Clear</Button>
           </div>
         </div>
       )}
@@ -554,7 +486,7 @@ export default function FollowPanel({ onClose, embedded = false }) {
 
       {/* Column header */}
       <div
-        className="grid items-center gap-2 px-2 py-1 text-[9px] uppercase tracking-wider text-osint-muted font-mono border-b border-osint-border/40 bg-osint-bg/40 flex-shrink-0"
+        className="grid items-center gap-2 px-2 py-1 text-caption uppercase tracking-wider text-osint-muted font-mono border-b border-osint-border/40 bg-osint-bg/40 flex-shrink-0"
         style={{ gridTemplateColumns: '44px 44px 132px 1fr 1.4fr 56px 60px 48px 56px' }}
       >
         <span>method</span>
@@ -575,7 +507,7 @@ export default function FollowPanel({ onClose, embedded = false }) {
         className="flex-1 overflow-y-auto min-h-0"
       >
         {filtered.length === 0 ? (
-          <div className="text-osint-muted text-xs px-3 py-6 text-center italic">
+          <div className="text-osint-muted text-xs px-3 py-6 text-center">
             {hits.length > 0
               ? 'No hits match the current filter.'
               : history?.loading
@@ -598,7 +530,7 @@ export default function FollowPanel({ onClose, embedded = false }) {
       </div>
 
       {/* Footer */}
-      <div className="px-3 py-1 border-t border-osint-border/40 text-[10px] font-mono text-osint-muted flex items-center justify-between flex-shrink-0">
+      <div className="px-3 py-1 border-t border-osint-border/40 text-caption font-mono text-osint-muted flex items-center justify-between flex-shrink-0">
         <span>
           {!liveAvailable ? 'live stream not available' : connected ? 'streaming' : 'reconnecting…'}
           {hitsDropped > 0 && (

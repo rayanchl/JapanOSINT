@@ -32,10 +32,11 @@ export const PHASE_LABEL = {
   agents_working: 'Running services', preliminary_results: 'Preliminary results',
   awaiting_review: 'Awaiting review', followup_analyzing: 'Follow-up analysis',
   aggregating: 'Aggregating', completed: 'Completed', error: 'Error',
+  cancelled: 'Cancelled',
 };
 
 export function isTerminal(snap) {
-  return Boolean(snap && (snap.done || snap.phase === 'completed' || snap.phase === 'error'));
+  return Boolean(snap && (snap.done || snap.phase === 'completed' || snap.phase === 'error' || snap.phase === 'cancelled'));
 }
 
 export function stageFailures(snap) {
@@ -64,6 +65,12 @@ export function stageOrdinalForPercent(p) {
 /** [{stage, state}] with state ∈ done | current | pending | error. */
 export function pipelineStages(snap) {
   if (!snap) return STAGES.map((s, i) => ({ stage: s, state: i === 0 ? 'current' : 'pending' }));
+  // Stopped by its owner at an entity review (progress.c "cancelled"): the
+  // stages it reached are done, the rest never ran — nothing failed.
+  if (snap.phase === 'cancelled') {
+    const k = stageOrdinalForPercent(snap.progress_percent);
+    return STAGES.map((s, i) => ({ stage: s, state: i <= k ? 'done' : 'pending' }));
+  }
   if (snap.done || snap.phase === 'completed') {
     // A completed run is not a successful one: a stage that produced
     // nothing is painted as an error even though the run walked past it.
@@ -92,6 +99,7 @@ export function targetStageIndex(snap) {
 
 export function currentStageTitle(snap) {
   if (snap?.phase === 'error') return 'Error';
+  if (snap?.phase === 'cancelled') return 'Cancelled';
   const cur = pipelineStages(snap).find((r) => r.state === 'current');
   return cur ? cur.stage.title : STAGES[LAST_STAGE].title;
 }
@@ -115,6 +123,10 @@ export function stageErrorHeadline(code) {
     case 'llm_empty': return 'The analysis model returned nothing usable';
     case 'no_entities_extracted': return 'No entities could be extracted';
     case 'service_catalogue_bounded': return 'Service catalogue was trimmed to fit';
+    case 'review_continue': return 'Entities reviewed before the round';
+    case 'review_finish': return 'Investigation ended at review';
+    case 'review_cancel': return 'Run cancelled at review';
+    case 'review_timed_out': return 'Review not answered in time; the round ran';
     default: return String(code || '').replace(/_/g, ' ');
   }
 }

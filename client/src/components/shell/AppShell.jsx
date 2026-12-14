@@ -49,7 +49,7 @@ function NavItemView({ to, end, label, icon: Icon, badge, collapsed, subtitle })
       className={({ isActive }) => cx(
         'flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors relative',
         collapsed && 'justify-center px-0',
-        isActive ? 'bg-accent/10 text-accent' : 'text-osint-muted hover:text-osint-text hover:bg-white/5',
+        isActive ? 'bg-accent/10 text-accent' : 'text-osint-muted hover:text-osint-text hover:bg-osint-panel',
       )}
     >
       {({ isActive }) => (

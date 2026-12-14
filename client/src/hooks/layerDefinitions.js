@@ -187,11 +187,15 @@ const LAYER_DEFINITIONS = {
     category: 'Transport',
     hidden: true,
   },
+  // The server's unified-flights layer (core/layers.def): Japan's flight-adsb,
+  // the worldwide world-aircraft feed (OpenSky / adsb.fi) and the adsb.fi /
+  // adsb.lol military feeds, drawn with the aircraft renderer. Before
+  // 2026-12-09 this read the Japan-only /api/data/flight-adsb.
   flightAdsb: {
     name: 'Planes',
     icon: '\u{2708}',
     color: '#7c4dff',
-    endpoint: '/api/data/flight-adsb',
+    endpoint: '/api/data/unified-flights',
     category: 'Transport',
   },
 
@@ -203,6 +207,36 @@ const LAYER_DEFINITIONS = {
     endpoint: null,
     clientRendered: true,
     category: 'Infrastructure',
+  },
+
+  // ── Weather overlays (client-rendered, world/features) ──────────
+  // Toggles only: the map feature owns its sources and its dock box. Rain and
+  // clouds read the providers' public, CORS-open frame lists and tiles in the
+  // browser (world/weather/frames.js); wind reads the engine's GFS grid at
+  // /api/world/weather/wind and says "unavailable" when that route is absent.
+  worldRainRadar: {
+    name: 'Rain Radar (RainViewer / JMA Nowcast)',
+    icon: '\u{1F327}',
+    color: '#00a3e0',
+    endpoint: null,
+    clientRendered: true,
+    category: 'Weather',
+  },
+  worldWind: {
+    name: 'Wind (NOAA GFS)',
+    icon: '\u{1F4A8}',
+    color: '#7fd3e6',
+    endpoint: null,
+    clientRendered: true,
+    category: 'Weather',
+  },
+  worldClouds: {
+    name: 'Live Clouds (GMGSI / Himawari)',
+    icon: '\u{2601}',
+    color: '#cfd8dc',
+    endpoint: null,
+    clientRendered: true,
+    category: 'Weather',
   },
   electricalGrid: {
     name: 'Electrical Grid',
@@ -1032,6 +1066,92 @@ const LAYER_DEFINITIONS = {
     color: '#ff8a65',
     endpoint: '/api/data/gdelt',
     category: 'Intelligence',
+  },
+
+  // ── World hazards / conflict (server layers, core/layers.def) ───
+  // Presentation only: the server declares membership and modality. The
+  // paint overrides in MapView colour by the upstream's own fields (GDACS
+  // alert level, GDELT QuadClass, DeepState fill) and never invent a value.
+  disasterAlerts: {
+    name: 'Disaster Alerts (GDACS)',
+    icon: '\u{26A0}',
+    color: '#ff7043',
+    endpoint: '/api/data/disaster-alerts',
+    category: 'Safety',
+  },
+  naturalEvents: {
+    name: 'Natural Events (EONET)',
+    icon: '\u{1F32A}',
+    color: '#ffb300',
+    endpoint: '/api/data/natural-events',
+    category: 'Environment',
+  },
+  weatherAlerts: {
+    name: 'Weather Alerts',
+    icon: '\u{26C8}',
+    color: '#ab47bc',
+    endpoint: '/api/data/weather-alerts',
+    category: 'Environment',
+  },
+  conflictFrontlines: {
+    name: 'Conflict Frontlines',
+    icon: '\u{2694}',
+    color: '#e53935',
+    endpoint: '/api/data/conflict-frontlines',
+    category: 'Intelligence',
+  },
+  // Derived/measured world products (core/conflict_zones.h,
+  // core/country_risk.h): zones are grid cells of stored conflict events,
+  // coloured by their own event count; country risk colours each outline by
+  // INFORM Risk as published (no value → grey, never a guess).
+  conflictZones: {
+    name: 'Conflict Zones (event density)',
+    icon: '\u{1F525}',
+    color: '#c62828',
+    endpoint: '/api/data/conflict-zones',
+    category: 'Intelligence',
+  },
+  conflictEvents: {
+    name: 'Conflict Events (UCDP, ACLED)',
+    icon: '\u{1F4A5}',
+    color: '#ad1457',
+    endpoint: '/api/data/conflict-events',
+    category: 'Intelligence',
+  },
+  countryRisk: {
+    name: 'Country Risk Indicators',
+    icon: '\u{1F6E1}',
+    color: '#8e24aa',
+    endpoint: '/api/data/country-risk',
+    category: 'Safety',
+  },
+
+  // ── Supply chain, observed malware links, live TV (core/layers.def) ──
+  // Presentation only. supply-chain-facilities: registry sites (Wikidata,
+  // Open Supply Hub), never a scored list. malware-links: payload host -> C2
+  // links two abuse.ch records state, drawn as great-circle arcs (data_type
+  // malware-observed-link, renderers/modalityRenderers.js). live-tv: iptv-org
+  // channels at their broadcaster's HQ; playable on the camera wall.
+  supplyChainFacilities: {
+    name: 'Supply-Chain Facilities',
+    icon: '\u{1F3ED}',
+    color: '#8d6e63',
+    endpoint: '/api/data/supply-chain-facilities',
+    category: 'Infrastructure',
+  },
+  malwareLinks: {
+    name: 'Malware Links (observed)',
+    icon: '\u{1F517}',
+    color: '#ff1744',
+    endpoint: '/api/data/malware-links',
+    category: 'Cyber',
+  },
+  liveTv: {
+    name: 'Live TV (broadcaster HQ)',
+    icon: '\u{1F4FA}',
+    color: '#7e57c2',
+    endpoint: '/api/data/live-tv',
+    category: 'Social',
   },
 
   // ── Wave 15: vuln-intel ───────────────────────────────────────────
