@@ -17,9 +17,11 @@ import useCameraDiscoveryStream from '../../hooks/useCameraDiscoveryStream';
 import useTimeWindow, { applyTimeWindow } from '../../hooks/useTimeWindow.js';
 import useAoi from '../../hooks/useAoi.js';
 import usePermalink from '../../hooks/usePermalink.js';
+import useActiveCountry from '../../hooks/useActiveCountry.js';
 import apiUrl from '../../utils/apiUrl.js';
 import { api } from '../../api/client.js';
-import { CopyButton } from '../ui/kit.jsx';
+import { CopyButton, cx } from '../ui/kit.jsx';
+import useDockClearance from './overlays/useDockClearance.js';
 
 export default function MapPage() {
   const {
@@ -92,6 +94,8 @@ export default function MapPage() {
 
   const [popup, setPopup] = useState(null);
   const mapRef = useRef(null);
+  const dockRef = useRef(null);
+  useDockClearance(dockRef);
   // A state counter so overlays that subscribe to the map instance re-run
   // their effects once the map exists (a ref alone would not re-render).
   const [mapReadyTick, setMapReadyTick] = useState(0);
@@ -117,6 +121,8 @@ export default function MapPage() {
     mapRef.current = map;
     setMapReadyTick((t) => t + 1);
   }, []);
+  // The country under the map centre scopes the layer panel.
+  const activeCountry = useActiveCountry(mapRef, mapReadyTick);
 
   const handleFeatureClick = useCallback((feature, layerType, lngLat) => {
     // While drawing an AOI, map clicks place vertices — not popups.
@@ -279,25 +285,7 @@ export default function MapPage() {
         onSetTemporalWindow={setLayerTemporalWindow}
         onSetAll={setAllLayers}
         cameraRunActive={!!cameraActiveRun}
-      />
-
-      {/* Floating top bar: layers pill · geocode · reverse-geocode · more menu */}
-      <MapTopBar
-        mapRef={mapRef}
-        layers={layers}
-        layerDataView={timed.view}
-        catalog={catalog}
-        activeCount={activeCount}
-        onOpenIsochrone={() => { setIsoOpen(true); setStatsOpen(false); }}
-        onOpenShare={() => setShareOpen(true)}
-        onToggleStats={() => { setStatsOpen((v) => !v); setIsoOpen(false); }}
-        statsOpen={statsOpen}
-        onStartAoi={() => { setAoiDrawing(true); setPopup(null); }}
-        aoiLayerOn={aoiLayerOn}
-        onToggleAoiLayer={() => setAoiLayerOn((v) => !v)}
-        timeOpen={timeOpen}
-        onToggleTime={() => { setTimeOpen((v) => !v); setTimeCollapsed(false); }}
-        onReverseGeocode={reverseGeocodeCentre}
+        activeCountry={activeCountry}
       />
 
       {/* Saved areas of interest (optional layer) + drawing */}
@@ -321,10 +309,39 @@ export default function MapPage() {
       {/* Share permalink */}
       <ShareSheet open={shareOpen} onClose={() => setShareOpen(false)} mapRef={mapRef} layers={layers} timeWindow={tw} />
 
-      {/* Time window + playback */}
-      {timeOpen && (
-        <TimeSlider tw={tw} report={timed.report} view={timed.view} layers={layers} catalog={catalog} collapsed={timeCollapsed} onToggleCollapsed={() => setTimeCollapsed((v) => !v)} />
-      )}
+      {/* Bottom-centre dock: time controls (when open) stacked above the
+        * location search. Centred in the map area right of the layer panel,
+        * above the info bar, clear of the basemap switcher and zoom stack
+        * (top-right) and the scale/attribution (bottom-right, under the bar).
+        * Hidden while an AOI is being drawn: that panel takes the same spot.
+        * Its measured height is published as --map-dock-clear (useDockClearance)
+        * so the top-right panels stop above it at any viewport height. */}
+      <div ref={dockRef} className={cx('absolute bottom-9 left-12 right-3 md:left-[17rem] z-30 flex flex-col items-center gap-2 pointer-events-none', aoiDrawing && 'invisible')}>
+        {timeOpen && (
+          <div className="pointer-events-auto w-full max-w-[620px]">
+            <TimeSlider tw={tw} report={timed.report} view={timed.view} layers={layers} catalog={catalog} collapsed={timeCollapsed} onToggleCollapsed={() => setTimeCollapsed((v) => !v)} />
+          </div>
+        )}
+        <div className="pointer-events-auto w-full max-w-[560px]">
+          <MapTopBar
+            mapRef={mapRef}
+            layers={layers}
+            layerDataView={timed.view}
+            catalog={catalog}
+            activeCount={activeCount}
+            onOpenIsochrone={() => { setIsoOpen(true); setStatsOpen(false); }}
+            onOpenShare={() => setShareOpen(true)}
+            onToggleStats={() => { setStatsOpen((v) => !v); setIsoOpen(false); }}
+            statsOpen={statsOpen}
+            onStartAoi={() => { setAoiDrawing(true); setPopup(null); }}
+            aoiLayerOn={aoiLayerOn}
+            onToggleAoiLayer={() => setAoiLayerOn((v) => !v)}
+            timeOpen={timeOpen}
+            onToggleTime={() => { setTimeOpen((v) => !v); setTimeCollapsed(false); }}
+            onReverseGeocode={reverseGeocodeCentre}
+          />
+        </div>
+      </div>
 
       {permalinkError && (
         <div className="absolute top-16 left-1/2 -translate-x-1/2 z-40 glass-panel px-3 py-2 text-xs text-neon-red max-w-md flex items-start gap-2">

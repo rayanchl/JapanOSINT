@@ -9,12 +9,18 @@
 #include <strings.h>   /* strcasecmp */
 #include <time.h>
 #include <pthread.h>
+#include <errno.h>
+#include "../lib/joclock.h"
 
-/* ---- PHASES (order/spelling identical to progressTracker.js) ---- */
+/* ---- PHASES (order/spelling identical to progressTracker.js) ----
+ * plus "cancelled" (2026-12-11): the end of a run its owner stopped at an
+ * entity review (progress_review_submit). Not "error" — nothing failed — and
+ * not "completed", which would claim the investigation ran its course. */
 static const char *const PHASES[] = {
   "queued", "image_analyzing", "gpt_analyzing", "services_assigned",
   "services_launching", "agents_working", "preliminary_results",
   "awaiting_review", "followup_analyzing", "aggregating", "completed", "error",
+  "cancelled",
 };
 static int phase_known(const char *p) {
   for (size_t i = 0; i < sizeof PHASES / sizeof *PHASES; i++)
@@ -38,9 +44,19 @@ static void replace_s(char **dst, const char *s) {
 /* ---- entity / service / phase-history rows ---- */
 typedef struct { char *value; char *type; } entity_t;            /* entities[], all_entities[] */
 typedef struct { char *value; char *type; char *discovered_by; } disc_t; /* discovered_entities[] */
+/* A source the service is querying right now (progress_source_begin). */
+typedef struct { char *id; long long wall_ms, mono_ms; } active_src_t;
 typedef struct {
   char *name; char *status; char *status_message; char *entities;
   long results_count; int is_followup;
+  /* The engine's own clock readings for the row's latest dispatch: when it
+   * went "running" and when it left it. Wall time is for display; the elapsed
+   * figure is taken on the monotonic clock so a wall-clock step cannot show a
+   * negative or inflated duration. 0 = not (yet) measured. */
+  long long started_wall_ms, finished_wall_ms;
+  long long started_mono_ms, finished_mono_ms;
+  active_src_t *active; int nactive, active_cap; /* sources in flight now   */
+  long sources_finished;              /* sources that returned, this dispatch */
 } service_t;
 typedef struct { char *phase; long timestamp; long progress; } phist_t;
 /* a stage between the service calls that failed or ran degraded — see
@@ -88,6 +104,16 @@ struct osint_request {
   long current_round;
   long max_rounds;
   int  awaiting_user_action;
+
+  /* Entity review between rounds (progress_review_wait). Opt-in per run:
+   * review_enabled 0 is today's behaviour exactly — nothing below is read. */
+  int  review_enabled;
+  long review_round;                  /* the round whose entities are shown  */
+  long long review_deadline_ms;       /* wall ms; 0 when not waiting         */
+  cJSON *review_pending;              /* [{value,type,discovered_by,services}] */
+  int  review_action;                 /* PROGRESS_REVIEW_*, 0 = undecided    */
+  cJSON *review_keep;                 /* what the decision kept (continue)    */
+  pthread_cond_t review_cv;
 
   VEC(disc_t)    discovered_entities;
   VEC(entity_t)  confirmed_entities;   /* always [] — JS never populates it */
@@ -163,6 +189,7 @@ osint_request *progress_create_owned(const char *request_id, const char *query,
   r->awaiting_user_action = 0;
   r->results_json        = NULL;
   r->done                = 0;
+  pthread_cond_init(&r->review_cv, NULL);
 
   r->next = g_head;
   g_head  = r;
@@ -195,6 +222,9 @@ osint_request *progress_create_owned(const char *request_id, const char *query,
         free(oldest->services.p[i].name); free(oldest->services.p[i].status);
         free(oldest->services.p[i].status_message);
         free(oldest->services.p[i].entities);
+        for (int k = 0; k < oldest->services.p[i].nactive; k++)
+          free(oldest->services.p[i].active[k].id);
+        free(oldest->services.p[i].active);
       }
       free(oldest->services.p);
       for (int i = 0; i < oldest->phase_history.n; i++)
@@ -224,6 +254,9 @@ osint_request *progress_create_owned(const char *request_id, const char *query,
       }
       free(oldest->all_entities.p);
       free(oldest->results_json);
+      cJSON_Delete(oldest->review_pending);
+      cJSON_Delete(oldest->review_keep);
+      pthread_cond_destroy(&oldest->review_cv);
       free(oldest->tenant_id); free(oldest->stream_key);
       free(oldest);
     }
@@ -299,6 +332,7 @@ static service_t *svc_push_locked(osint_request *r, const char *name) {
                    r->services.n + 1, sizeof(service_t)))
     return NULL;
   service_t *s = &r->services.p[r->services.n++];
+  memset(s, 0, sizeof *s);
   s->name           = dup_s(name);
   s->status         = dup_s("pending");
   s->status_message = dup_s("");
@@ -356,6 +390,23 @@ void progress_service_status(osint_request *r, const char *name,
   service_t *s = svc_find_locked(r, name);
   if (!s) s = svc_push_locked(r, name);
   if (s) {
+    /* The row's clock: a dispatch starts when it goes "running" and ends when
+     * it leaves it for anything else. "pending" is not an end — nothing ran. */
+    if (status) {
+      int was_running = s->status && !strcmp(s->status, "running");
+      int is_running = !strcmp(status, "running");
+      if (is_running && !was_running) {
+        s->started_wall_ms = jo_wall_ms();
+        s->started_mono_ms = jo_mono_ms();
+        s->finished_wall_ms = s->finished_mono_ms = 0;
+        s->sources_finished = 0;
+      } else if (!is_running && was_running && strcmp(status, "pending") != 0) {
+        s->finished_wall_ms = jo_wall_ms();
+        s->finished_mono_ms = jo_mono_ms();
+        for (int k = 0; k < s->nactive; k++) free(s->active[k].id);
+        s->nactive = 0;
+      }
+    }
     if (status) replace_s(&s->status, status);
     if (message != NULL) replace_s(&s->status_message, message);
     if (results_count >= 0) s->results_count = results_count;
@@ -581,6 +632,7 @@ static cJSON *ent_array(entity_t *p, int n) {
 static char *to_json_locked(osint_request *r) {
   cJSON *o = cJSON_CreateObject();
   if (!o) return NULL;
+  long long now_mono = jo_mono_ms(), now_wall = jo_wall_ms();
 
   cJSON_AddStringToObject(o, "request_id", r->request_id ? r->request_id : "");
   cJSON_AddStringToObject(o, "query", r->query ? r->query : "");
@@ -614,9 +666,36 @@ static char *to_json_locked(osint_request *r) {
                             s->status_message ? s->status_message : "");
     cJSON_AddBoolToObject(so, "is_followup", s->is_followup ? 1 : 0);
     cJSON_AddStringToObject(so, "entities", s->entities ? s->entities : "");
+    /* Measured, or null: never a figure the engine did not take. */
+    if (s->started_mono_ms) {
+      cJSON_AddNumberToObject(so, "started_at_ms", (double)s->started_wall_ms);
+      if (s->finished_mono_ms) {
+        cJSON_AddNumberToObject(so, "finished_at_ms", (double)s->finished_wall_ms);
+        cJSON_AddNumberToObject(so, "elapsed_ms",
+                                (double)(s->finished_mono_ms - s->started_mono_ms));
+      } else {
+        cJSON_AddNullToObject(so, "finished_at_ms");
+        cJSON_AddNumberToObject(so, "elapsed_ms", (double)(now_mono - s->started_mono_ms));
+      }
+    } else {
+      cJSON_AddNullToObject(so, "started_at_ms");
+      cJSON_AddNullToObject(so, "finished_at_ms");
+      cJSON_AddNullToObject(so, "elapsed_ms");
+    }
+    cJSON *qa = cJSON_AddArrayToObject(so, "querying");
+    for (int k = 0; qa && k < s->nactive; k++) {
+      cJSON *qo = cJSON_CreateObject();
+      if (!qo) continue;
+      cJSON_AddStringToObject(qo, "source_id", s->active[k].id ? s->active[k].id : "");
+      cJSON_AddNumberToObject(qo, "started_at_ms", (double)s->active[k].wall_ms);
+      cJSON_AddNumberToObject(qo, "elapsed_ms", (double)(now_mono - s->active[k].mono_ms));
+      cJSON_AddItemToArray(qa, qo);
+    }
+    cJSON_AddNumberToObject(so, "sources_finished", (double)s->sources_finished);
     cJSON_AddItemToArray(sv, so);
   }
   cJSON_AddItemToObject(o, "services", sv);
+  cJSON_AddNumberToObject(o, "snapshot_at_ms", (double)now_wall);
 
   cJSON *st = cJSON_CreateObject();
   cJSON_AddNumberToObject(st, "total_services",     (double)r->stat_total);
@@ -649,6 +728,21 @@ static char *to_json_locked(osint_request *r) {
   cJSON_AddNumberToObject(o, "max_rounds", (double)r->max_rounds);
   cJSON_AddBoolToObject(o, "awaiting_user_action",
                         r->awaiting_user_action ? 1 : 0);
+  /* Additive: whether this run pauses for an entity review, and — only while
+   * it is paused — what it is waiting on (progress.h). */
+  cJSON_AddBoolToObject(o, "review_enabled", r->review_enabled ? 1 : 0);
+  if (r->awaiting_user_action && r->review_pending) {
+    cJSON *rv = cJSON_AddObjectToObject(o, "review");
+    if (rv) {
+      cJSON_AddNumberToObject(rv, "round", (double)r->review_round);
+      cJSON_AddItemToObject(rv, "entities", cJSON_Duplicate(r->review_pending, 1));
+      cJSON_AddNumberToObject(rv, "deadline_at_ms", (double)r->review_deadline_ms);
+      cJSON *acts = cJSON_AddArrayToObject(rv, "actions");
+      static const char *const A[] = { "continue", "finish", "cancel" };
+      for (int i = 0; acts && i < 3; i++)
+        cJSON_AddItemToArray(acts, cJSON_CreateString(A[i]));
+    }
+  }
 
   cJSON *de = cJSON_CreateArray();
   for (int i = 0; i < r->discovered_entities.n; i++) {
@@ -742,4 +836,254 @@ char *progress_snapshot_by_id(const char *request_id, int *out_done) {
   if (r && out_done) *out_done = r->done;
   pthread_mutex_unlock(&g_lock);
   return out;
+}
+
+/* ---- who is querying what (progress.h) ---- */
+
+typedef struct { osint_request *rp; char svc[160]; } scope_t;
+static __thread scope_t t_scope;
+
+/* The record behind a binding, if it is still tracked (caller holds g_lock).
+ * A binding outlives nothing in practice — a run is not evicted before it is
+ * done — but a pointer is only trusted after it is found in the registry. */
+static osint_request *alive_locked(osint_request *r) {
+  for (osint_request *c = g_head; c; c = c->next) if (c == r) return c;
+  return NULL;
+}
+
+void progress_scope_bind(osint_request *r, const char *service) {
+  if (!r || !service) { memset(&t_scope, 0, sizeof t_scope); return; }
+  t_scope.rp = r;
+  snprintf(t_scope.svc, sizeof t_scope.svc, "%s", service);
+}
+
+void *progress_scope_capture(void) {
+  if (!t_scope.rp) return NULL;
+  scope_t *c = malloc(sizeof *c);
+  if (c) *c = t_scope;
+  return c;
+}
+
+void progress_scope_adopt(const void *cap) {
+  if (cap) t_scope = *(const scope_t *)cap;
+  else memset(&t_scope, 0, sizeof t_scope);
+}
+
+void progress_scope_release(void *cap) { free(cap); }
+
+void progress_source_begin(const char *source_id) {
+  if (!t_scope.rp || !source_id || !*source_id) return;
+  pthread_mutex_lock(&g_lock);
+  osint_request *r = alive_locked(t_scope.rp);
+  service_t *s = r ? svc_find_locked(r, t_scope.svc) : NULL;
+  if (s && vec_reserve((void **)&s->active, &s->active_cap, s->nactive + 1,
+                       sizeof(active_src_t))) {
+    active_src_t *a = &s->active[s->nactive];
+    a->id = dup_s(source_id);
+    if (a->id) {
+      a->wall_ms = jo_wall_ms();
+      a->mono_ms = jo_mono_ms();
+      s->nactive++;
+      touch_locked(r);
+    }
+  }
+  pthread_mutex_unlock(&g_lock);
+}
+
+void progress_source_end(const char *source_id) {
+  if (!t_scope.rp || !source_id || !*source_id) return;
+  pthread_mutex_lock(&g_lock);
+  osint_request *r = alive_locked(t_scope.rp);
+  service_t *s = r ? svc_find_locked(r, t_scope.svc) : NULL;
+  if (s) {
+    /* the most recent begin of this id: a source run twice is two entries */
+    for (int k = s->nactive - 1; k >= 0; k--) {
+      if (strcmp(s->active[k].id, source_id) != 0) continue;
+      free(s->active[k].id);
+      memmove(&s->active[k], &s->active[k + 1],
+              (size_t)(s->nactive - k - 1) * sizeof *s->active);
+      s->nactive--;
+      s->sources_finished++;
+      touch_locked(r);
+      break;
+    }
+  }
+  pthread_mutex_unlock(&g_lock);
+}
+
+/* ---- entity review between rounds (progress.h) ---- */
+
+void progress_set_review(osint_request *r, int enabled) {
+  if (!r) return;
+  pthread_mutex_lock(&g_lock);
+  r->review_enabled = enabled ? 1 : 0;
+  pthread_mutex_unlock(&g_lock);
+}
+
+int progress_review_enabled(osint_request *r) {
+  if (!r) return 0;
+  pthread_mutex_lock(&g_lock);
+  int on = r->review_enabled;
+  pthread_mutex_unlock(&g_lock);
+  return on;
+}
+
+/* confirmed_entities = the kept list (caller holds g_lock). The field was
+ * always [] — the JS never filled it; this is what OSINTsaas meant it for. */
+static void set_confirmed_locked(osint_request *r, const cJSON *keep) {
+  for (int i = 0; i < r->confirmed_entities.n; i++) {
+    free(r->confirmed_entities.p[i].value); free(r->confirmed_entities.p[i].type);
+  }
+  r->confirmed_entities.n = 0;
+  const cJSON *e;
+  cJSON_ArrayForEach(e, keep) {
+    const cJSON *v = cJSON_GetObjectItemCaseSensitive(e, "value");
+    const cJSON *t = cJSON_GetObjectItemCaseSensitive(e, "type");
+    if (!cJSON_IsString(v)) continue;
+    if (!vec_reserve((void **)&r->confirmed_entities.p, &r->confirmed_entities.cap,
+                     r->confirmed_entities.n + 1, sizeof(entity_t))) break;
+    entity_t *c = &r->confirmed_entities.p[r->confirmed_entities.n++];
+    c->value = dup_s(v->valuestring);
+    c->type = dup_s(cJSON_IsString(t) ? t->valuestring : "");
+  }
+}
+
+int progress_review_wait(osint_request *r, int round, const char *pending_json,
+                         int timeout_sec, char **keep_json) {
+  if (keep_json) *keep_json = NULL;
+  if (!r) return PROGRESS_REVIEW_TIMEOUT;
+  cJSON *pending = pending_json ? cJSON_Parse(pending_json) : NULL;
+  if (!cJSON_IsArray(pending)) { cJSON_Delete(pending); return PROGRESS_REVIEW_TIMEOUT; }
+  if (timeout_sec < 1) timeout_sec = 1;
+
+  progress_set_phase(r, "awaiting_review", -1);
+  pthread_mutex_lock(&g_lock);
+  cJSON_Delete(r->review_pending);
+  r->review_pending = pending;
+  cJSON_Delete(r->review_keep);
+  r->review_keep = NULL;
+  r->review_round = round;
+  r->review_action = 0;
+  r->review_deadline_ms = jo_wall_ms() + (long long)timeout_sec * 1000;
+  r->awaiting_user_action = 1;
+  touch_locked(r);
+
+  /* The wait is on CLOCK_REALTIME (pthread_cond_timedwait's default), the
+   * same clock as the deadline the snapshot shows. */
+  struct timespec ts;
+  clock_gettime(CLOCK_REALTIME, &ts);
+  ts.tv_sec += timeout_sec;
+  int rc = 0;
+  while (!r->review_action && rc != ETIMEDOUT)
+    rc = pthread_cond_timedwait(&r->review_cv, &g_lock, &ts);
+  int action = r->review_action ? r->review_action : PROGRESS_REVIEW_TIMEOUT;
+  if (action == PROGRESS_REVIEW_CONTINUE && keep_json && r->review_keep)
+    *keep_json = cJSON_PrintUnformatted(r->review_keep);
+  r->awaiting_user_action = 0;
+  r->review_deadline_ms = 0;
+  cJSON_Delete(r->review_pending);
+  r->review_pending = NULL;
+  touch_locked(r);
+  pthread_mutex_unlock(&g_lock);
+  return action;
+}
+
+/* Is (value,type) in arr? Case-insensitive on the value, exact on the type
+ * when the caller gave one — the same identity all_entities dedups on. */
+static int ent_in(const cJSON *arr, const char *value, const char *type) {
+  const cJSON *e;
+  cJSON_ArrayForEach(e, arr) {
+    const cJSON *v = cJSON_GetObjectItemCaseSensitive(e, "value");
+    const cJSON *t = cJSON_GetObjectItemCaseSensitive(e, "type");
+    if (!cJSON_IsString(v) || strcasecmp(v->valuestring, value) != 0) continue;
+    if (cJSON_IsString(t) && t->valuestring[0] && type && strcmp(t->valuestring, type) != 0)
+      continue;
+    return 1;
+  }
+  return 0;
+}
+
+int progress_review_submit(const char *request_id, const char *tenant_id,
+                           const char *body, char **out) {
+  if (out) *out = NULL;
+  if (!request_id || !tenant_id || !*tenant_id) return 404;
+  cJSON *b = body ? cJSON_Parse(body) : NULL;
+  const cJSON *a = b ? cJSON_GetObjectItemCaseSensitive(b, "action") : NULL;
+  int action = 0;
+  if (cJSON_IsString(a)) {
+    if (!strcmp(a->valuestring, "continue")) action = PROGRESS_REVIEW_CONTINUE;
+    else if (!strcmp(a->valuestring, "finish")) action = PROGRESS_REVIEW_FINISH;
+    else if (!strcmp(a->valuestring, "cancel")) action = PROGRESS_REVIEW_CANCEL;
+  }
+  const cJSON *only = b ? cJSON_GetObjectItemCaseSensitive(b, "entities") : NULL;
+  const cJSON *skip = b ? cJSON_GetObjectItemCaseSensitive(b, "skip") : NULL;
+  if (!action || (only && !cJSON_IsArray(only)) || (skip && !cJSON_IsArray(skip))) {
+    cJSON_Delete(b);
+    return 400;
+  }
+
+  pthread_mutex_lock(&g_lock);
+  osint_request *r = find_locked(request_id);
+  if (!r || !r->tenant_id || strcmp(r->tenant_id, tenant_id) != 0) {
+    pthread_mutex_unlock(&g_lock);
+    cJSON_Delete(b);
+    return 404;
+  }
+  if (!r->awaiting_user_action || !r->review_pending || r->review_action) {
+    char ph[64];
+    snprintf(ph, sizeof ph, "%s", r->phase ? r->phase : "");
+    pthread_mutex_unlock(&g_lock);
+    cJSON_Delete(b);
+    if (out) {
+      cJSON *o = cJSON_CreateObject();
+      cJSON_AddStringToObject(o, "error", "not_awaiting_review");
+      cJSON_AddStringToObject(o, "phase", ph);
+      *out = cJSON_PrintUnformatted(o);
+      cJSON_Delete(o);
+    }
+    return 409;
+  }
+  cJSON *keep = cJSON_CreateArray();
+  int proposed = 0, kept = 0;
+  const cJSON *e;
+  cJSON_ArrayForEach(e, r->review_pending) {
+    proposed++;
+    const cJSON *v = cJSON_GetObjectItemCaseSensitive(e, "value");
+    const cJSON *t = cJSON_GetObjectItemCaseSensitive(e, "type");
+    const char *vs = cJSON_IsString(v) ? v->valuestring : "";
+    const char *ts = cJSON_IsString(t) ? t->valuestring : "";
+    if (action != PROGRESS_REVIEW_CONTINUE) continue;
+    if (only && !ent_in(only, vs, ts)) continue;
+    if (skip && ent_in(skip, vs, ts)) continue;
+    cJSON *k = cJSON_CreateObject();
+    cJSON_AddStringToObject(k, "value", vs);
+    cJSON_AddStringToObject(k, "type", ts);
+    cJSON_AddItemToArray(keep, k);
+    kept++;
+  }
+  r->review_action = action;
+  if (action == PROGRESS_REVIEW_CONTINUE) {
+    set_confirmed_locked(r, keep);
+    r->review_keep = keep;
+    keep = NULL;
+  }
+  long round = r->review_round;
+  touch_locked(r);
+  pthread_cond_broadcast(&r->review_cv);
+  pthread_mutex_unlock(&g_lock);
+  cJSON_Delete(keep);
+  cJSON_Delete(b);
+  if (out) {
+    cJSON *o = cJSON_CreateObject();
+    cJSON_AddBoolToObject(o, "success", 1);
+    cJSON_AddStringToObject(o, "request_id", request_id);
+    cJSON_AddStringToObject(o, "action", action == PROGRESS_REVIEW_CONTINUE ? "continue"
+                            : action == PROGRESS_REVIEW_FINISH ? "finish" : "cancel");
+    cJSON_AddNumberToObject(o, "round", (double)round);
+    cJSON_AddNumberToObject(o, "entities_proposed", proposed);
+    cJSON_AddNumberToObject(o, "entities_kept", kept);
+    *out = cJSON_PrintUnformatted(o);
+    cJSON_Delete(o);
+  }
+  return 200;
 }

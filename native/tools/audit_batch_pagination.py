@@ -54,7 +54,7 @@ TIMESTAMPY = re.compile(
     # The engine's own date tokens ({date-5d}, {date-7d:%Y%m01}, {ago:N},
     # {wstart}/{wend}) expand to an instant: a start= that carries one is a
     # time window by construction (EIDA WFCatalog, NASA POWER).
-    r"|\{(date|ago|wstart|wend)[^}]*\})$", re.I)
+    r"|\{(date|ago|epoch|wstart|wend)[^}]*\})$", re.I)
 SIZE_PARAM = re.compile(
     r"[?&](limit|per_page|per-page|pageSize|page_size|rows|size|count|"
     r"maxrecords|maxCountItem|resultsPerPage|retmax|\$limit|"

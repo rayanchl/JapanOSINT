@@ -1088,3 +1088,57 @@ CREATE TABLE IF NOT EXISTS source_summary (
     generated_at TEXT NOT NULL DEFAULT (datetime('now')),
     PRIMARY KEY (source_id, fingerprint, model)
   );
+-- Where the geocoded rows of each (source, record_type) fall, by country:
+-- refreshed by the `layer-country-tally` _maint pod (core/layer_country.c)
+-- with the point rule of core/countrygeo.h. cc '' = no country within 200 nmi
+-- (high seas). GET /api/layers reads this small table to give every layer its
+-- `countries` / `global` — derived from the data, never per request.
+CREATE TABLE IF NOT EXISTS geo_country_tally (
+    source_id    TEXT NOT NULL,
+    record_type  TEXT NOT NULL DEFAULT '',
+    cc           TEXT NOT NULL DEFAULT '',
+    n            INTEGER NOT NULL,
+    computed_at  TEXT NOT NULL,
+    PRIMARY KEY (source_id, record_type, cc)
+  );
+
+-- Local geocoder backfill state (collectors/pod/localgeo_pod.c). One row per
+-- source that had rows without a coordinate when the current index
+-- (core/localgeo.h; built_at in its own file) was built: where the walk is
+-- (last_rowid), what it read and placed, and in `detail` WHY the rest was not
+-- placed (no_match / ambiguous / conflict / no_country / no_fields) and at
+-- what precision the placed rows landed. A new index restarts every row.
+CREATE TABLE IF NOT EXISTS localgeo_backfill (
+    source_id        TEXT PRIMARY KEY,
+    last_rowid       INTEGER NOT NULL DEFAULT 0,
+    scanned          INTEGER NOT NULL DEFAULT 0,
+    placed_crs       INTEGER NOT NULL DEFAULT 0,
+    placed_geocoded  INTEGER NOT NULL DEFAULT 0,
+    detail           TEXT NOT NULL DEFAULT '{}',
+    index_built_at   TEXT,
+    done_at          TEXT,
+    updated_at       TEXT
+  );
+
+-- IP geolocation cache for the C2 map points (collectors/pod/c2_ipgeo_pod.c).
+-- One row per address ip-api.com was asked about, success or not: a failed
+-- lookup (private/reserved range, "invalid query") is kept with its message so
+-- it is not asked again every cycle. The point is ip-api.com's estimate of
+-- where the ADDRESS is registered/hosted, never where an operator sits; rows
+-- that take it say so (geom_source='ipgeo', properties.ip_geo.basis).
+CREATE TABLE IF NOT EXISTS ipgeo_cache (
+    ip           TEXT PRIMARY KEY,
+    status       TEXT NOT NULL,          -- 'success' | 'fail' (ip-api's own word)
+    message      TEXT,
+    lat          REAL,
+    lon          REAL,
+    country_code TEXT,
+    country      TEXT,
+    region       TEXT,
+    city         TEXT,
+    isp          TEXT,
+    org          TEXT,
+    asn          TEXT,
+    provider     TEXT NOT NULL,
+    fetched_at   TEXT NOT NULL
+  );

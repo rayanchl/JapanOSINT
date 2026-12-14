@@ -50,7 +50,7 @@
 static const src_meta M[]={
 {"osint-search","Interactive OSINT Search","対話型OSINT検索","investigation","api","internal://osint-search","Entity-pivot OSINT search results (ported OSINTsaas pipeline)",NULL,NULL,1,0},
 {"jma-earthquake","JMA Earthquake API","気象庁 地震情報","environment","api","https://www.jma.go.jp/bosai/quake/data/list.json","Real-time earthquake data from the Japan Meteorological Agency",NULL,"earthquake",1,60},
-{"gdelt-events","GDELT Global Events","GDELT グローバル・イベント","intelligence","api","https://api.gdeltproject.org/api/v2/geo/geo","Global geopolitical events (articles, protests, diplomacy) from GDELT 2.0, filtered to Japan",NULL,"gdelt",1,900},
+{"gdelt-events","GDELT Global Events","GDELT グローバル・イベント","intelligence","api","https://api.gdeltproject.org/api/v2/geo/geo","Global geopolitical events (articles, protests, diplomacy, conflict) from the GDELT 2.0 15-minute event export, worldwide, with CAMEO code, QuadClass, Goldstein, actors and action geo",NULL,"gdelt",1,900},
 {"jma-weather","JMA Weather Forecast","気象庁 天気予報","environment","api","https://www.jma.go.jp/bosai/forecast/","Weather forecast data for all prefectures",NULL,"weather",1,3600},
 {"jma-tsunami","JMA Tsunami Warnings","気象庁 津波情報","environment","api","https://www.jma.go.jp/bosai/tsunami/","Tsunami warning and advisory data",NULL,"tsunami",1,60},
 {"jma-volcano","JMA Volcanic Alerts","気象庁 火山情報","environment","api","https://www.jma.go.jp/bosai/volcano/","Volcanic activity alerts and warnings",NULL,"volcano",1,3600},

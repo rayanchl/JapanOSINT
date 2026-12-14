@@ -26,7 +26,7 @@ struct DeparturesBoard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Space.sm) {
             PopupSectionHeader("Departures", icon: "tram.fill") {
                 if loading { ProgressView().scaleEffect(0.7) }
                 Button {
@@ -39,9 +39,9 @@ struct DeparturesBoard: View {
                 Text(note ?? "No live departures.")
                     .font(.caption)
                     .foregroundStyle(theme.textMuted)
-                    .padding(8)
+                    .padding(Space.sm)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 8))
+                    .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.sm))
             } else {
                 ForEach(rows) { r in
                     HStack(alignment: .firstTextBaseline) {
@@ -67,8 +67,8 @@ struct DeparturesBoard: View {
                         }
                     }
                     .padding(.vertical, 6)
-                    .padding(.horizontal, 8)
-                    .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 8))
+                    .padding(.horizontal, Space.sm)
+                    .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.sm))
                 }
             }
         }

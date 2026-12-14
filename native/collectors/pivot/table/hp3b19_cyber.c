@@ -1221,37 +1221,43 @@ static const hp_source HP3B19_CYBER[] = {
       "infrastructure inventory of the ransomware ecosystem and it is "
       "what survives a rebrand" },
 
-  { .id = "THREATFOX_CSV_RECENT", .name = "ThreatFox — recent IOCs as CSV",
+  { .id = "THREATFOX_CSV_RECENT", .name = "ThreatFox — recent IOCs",
     .name_ja = "ThreatFox 最新IOC",
     .category = "threat", .portal = "https://threatfox.abuse.ch",
     .record_type = "ioc-record",
     .tags = "\"threat\",\"ioc\",\"c2\",\"malware\",\"abusech\"",
-    .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
-    .url = "https://threatfox.abuse.ch/export/csv/recent/",
-    /* The export opens with a `#` banner (title, update time, column names,
-     * rule lines). Without csv_comment each banner line became a record, and
-     * the repeated `####…` rules collapsed onto each other — the run's
-     * COLLISION (9,624 emitted, 9,623 stored against 9,614 data lines,
-     * 2026-09-15). The banner is stripped before the parse; no data line
-     * starts with `#`. */
-    .csv_comment = "#",
-    .csv_no_header = 1,
-    /* Headerless, so the columns are col0..col14 in the banner's order:
-     * first_seen_utc, ioc_id, ioc_value, ioc_type, … The row declared no keys,
-     * so every record keyed on its first scalar — col0, the first_seen
-     * TIMESTAMP — and was titled "ioc-record <timestamp>". Several IOCs share
-     * a second, so the in-page guard content-hashed them apart; but a content
-     * hash moves whenever last_seen or confidence changes, so the same IOC
-     * re-entered as a new row on a later 15-minute run. col1 is ThreatFox's
-     * own ioc_id, unique per indicator (8,742 of 8,742 distinct, 2026-10-06). */
-    .id_keys = "col1", .title_keys = "col2", .date_keys = "col0",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    /* KEYED since 2026-10-21. The keyless export this row read
+     * (threatfox.abuse.ch/export/csv/recent/) answers 410 Gone, body "legacy
+     * ThreatFox file exports are no longer available at this URL. Since 21
+     * October 2026, abuse.ch file exports need an Auth-Key" (measured
+     * 2026-12-11). The documented keyed recent view is the API's get_iocs
+     * (threatfox.abuse.ch/api/: POST, header Auth-Key, `days` 1..7 by
+     * first_seen, default 3). The keyed CSV the docs show publicly is the
+     * FULL export, which THREATFOX_GLOBAL already reads; this row stays the
+     * recent window. The key travels in a header, never in the URL, so it is
+     * not in a log line or a fetch-failure record. Without the key the engine's
+     * key_env gate files one jo_needs_credential notice and sends nothing.
+     *
+     * days=1 at a 15-minute cadence: each run re-reads the whole last day,
+     * the window is far wider than the interval, nothing between runs is
+     * missed. id = ThreatFox's own IOC id (the CSV's ioc_id column, unique
+     * per indicator: 8,742 of 8,742 distinct, 2026-10-06), so the stored rows
+     * keep their identity across the CSV -> JSON move. The JSON record carries
+     * reporter, confidence_level and reference too. */
+    .url = "https://threatfox-api.abuse.ch/api/v1/",
+    .post_body = "{\"query\":\"get_iocs\",\"days\":1}",
+    .key_env = "ABUSECH_AUTH_KEY",
+    .headers = { "Auth-Key: {key}", NULL },
+    .array_path = "data",
+    .id_keys = "id", .title_keys = "ioc", .date_keys = "first_seen",
     .interval = 900,
-    .description = "Recently reported indicators of compromise with the IOC value "
-      "and type, the threat type, the malware family, the confidence "
-      "level, the reporter and the tags. The CSV export carries the "
-      "reporter and confidence columns that the JSON recent feed omits, "
-      "which is what lets you weight an indicator instead of trusting "
-      "it flat" },
+    .description = "Indicators of compromise first seen on ThreatFox in the last "
+      "day, with the IOC value and type, the threat type, the malware "
+      "family, the confidence level, the reporter, the reference and the "
+      "tags. The reporter and confidence are what let you weight an "
+      "indicator instead of trusting it flat. Needs a free abuse.ch "
+      "Auth-Key (ABUSECH_AUTH_KEY)" },
 
   { .id = "MALWAREBAZAAR_CSV_RECENT", .name = "MalwareBazaar — recent samples as CSV",
     .name_ja = "MalwareBazaar 最新検体",
@@ -1592,7 +1598,10 @@ static const hp_source HP3B19_CYBER[] = {
     .record_type = "measurement-record",
     .tags = "\"outage\",\"ioda\",\"timeseries\",\"shutdown\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.ioda.inetintel.cc.gatech.edu/v2/signals/raw/country/{qU}?from=1754697600&until=1754784000",
+    /* The window was frozen at authoring (from=1754697600, 2025-08-09), so
+     * every pivot read one August 2025 day. {epoch-1d}/{epoch} roll it to the
+     * last 24 hours at run time (measured 2026-12-12: JP, 72,996 bytes). */
+    .url = "https://api.ioda.inetintel.cc.gatech.edu/v2/signals/raw/country/{qU}?from={epoch-1d}&until={epoch}",
     .description = "The three independent measurement sources IODA fuses for one "
       "country over a time window, namely BGP visibility, active "
       "probing response rates and darknet background traffic, as raw "
@@ -1609,7 +1618,14 @@ static const hp_source HP3B19_CYBER[] = {
     .record_type = "outage-record",
     .tags = "\"outage\",\"ioda\",\"shutdown\",\"connectivity\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?from=1754697600&until=1754784000&entityType=country&limit=500",
+    /* Frozen at authoring until 2026-12-12 (from=1754697600&until=1754784000,
+     * 2025-08-09): every 15-minute run re-read the same 28 events of August
+     * 2025. Now the last 24 hours, rolled at run time. Measured 2026-12-12:
+     * 1 day = 127 events, 7 days = 380, page=1 of either empty (page is
+     * 0-based; limit=500 is honoured), so one page holds the whole window and
+     * the page walk stops on the short page. IODA extends the window back
+     * (extendWindow=1209600) so an outage still in progress is included. */
+    .url = "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?from={epoch-1d}&until={epoch}&entityType=country&limit=500",
     .array_path = "data",
     .interval = 900,
     .page_param = "page",

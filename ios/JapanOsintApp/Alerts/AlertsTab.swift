@@ -21,7 +21,7 @@ struct AlertsTab: View {
     var body: some View {
         Group {
             if loading && rules.isEmpty {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                LoadingStateView()
             } else if rules.isEmpty {
                 emptyState
             } else {
@@ -99,28 +99,20 @@ struct AlertsTab: View {
     }
 
     private var emptyState: some View {
-        VStack(spacing: Space.md) {
-            Image(systemName: "bell.badge")
-                .font(.largeTitle)
-                .foregroundStyle(theme.textMuted)
-                .accessibilityHidden(true)   // decorative empty-state mark
-            Text("No alert rules yet")
-                .font(.headline)
-                .foregroundStyle(theme.text)
-            Text("Get pinged when a new intel item matches your filter — phishing IOC, CVE near a CIDR, anything FTS-searchable.")
-                .font(.caption)
-                .foregroundStyle(theme.textMuted)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, Space.xl)
-            Button { showCreate = true } label: {
-                Label("Create your first rule", systemImage: "plus")
-            }
-            .buttonStyle(.borderedProminent)
+        VStack(spacing: Space.sm) {
+            EmptyStateView(
+                title: "No alert rules yet",
+                message: "Get pinged when a new intel item matches your filter — phishing IOC, CVE near a CIDR, anything FTS-searchable.",
+                systemImage: "bell.badge",
+                actionTitle: "Create your first rule",
+                action: { showCreate = true }
+            )
             if let error {
-                Text(error).font(.caption2).foregroundStyle(theme.danger)
+                InlineNoticeRow(text: error, tone: .offline)
+                    .padding(.horizontal, Space.lg)
+                    .padding(.bottom, Space.lg)
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     // MARK: - Actions

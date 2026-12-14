@@ -11,6 +11,8 @@ struct LayersTab: View {
     @State private var showFilters = false
     @State private var selectedCategories: Set<String> = []
     @State private var activity: ActivityChoice = .all
+    /// Country scope off: list every country's layers.
+    @State private var showAllCountries = false
 
     enum ActivityChoice: String, FilterChoice {
         case all, active, inactive
@@ -25,7 +27,7 @@ struct LayersTab: View {
                     HStack {
                         Button("All on") {
                             Haptics.tap(.medium)
-                            settings.enableAll(filteredLayers.map(\.id))
+                            settings.enableAll(scopedLayers.map(\.id))
                         }
                         .buttonStyle(.bordered)
                         Button("All off", role: .destructive) {
@@ -40,12 +42,50 @@ struct LayersTab: View {
                     }
                 }
 
+                // Country scope: the country under the Map tab's centre and
+                // its land + maritime neighbours; global layers always show.
+                Section {
+                    Toggle("Show all countries", isOn: $showAllCountries)
+                } header: {
+                    HStack {
+                        Image(systemName: "globe")
+                            .accessibilityHidden(true)
+                        Text(countryHeader)
+                        Spacer()
+                        if !showAllCountries, outOfScopeCount > 0 {
+                            Text("\(outOfScopeCount) hidden")
+                                .font(.caption2.monospacedDigit())
+                                .foregroundStyle(theme.textMuted)
+                        }
+                    }
+                }
+
                 if !activeLayers.isEmpty {
                     Section("Active (\(activeLayers.count))") {
                         ForEach(activeLayers) { layer in
                             LayerRow(layer: layer)
                         }
                     }
+                }
+
+                // Enabled layers outside the country scope: still drawn on
+                // the map, so still listed — never silently dropped.
+                if !activeElsewhere.isEmpty {
+                    Section("Active elsewhere (\(activeElsewhere.count))") {
+                        ForEach(activeElsewhere) { layer in
+                            LayerRow(layer: layer)
+                        }
+                    }
+                }
+
+                // Client-side map overlays (not server layers): rain radar,
+                // GFS wind, Himawari clouds, camera previews.
+                Section {
+                    WorldOverlayToggles()
+                } header: {
+                    Text("Map overlays")
+                } footer: {
+                    Text("Drawn by the app from public weather tiles and the engine's wind grid. Long-press the map for a region dossier.")
                 }
 
                 if registry.isLoading && registry.layers.isEmpty {
@@ -182,9 +222,43 @@ struct LayersTab: View {
     /// Active layers shown above the category breakdown for quick access.
     /// Honors the search filter so it stays in sync with the rest of the list.
     private var activeLayers: [LayerDef] {
-        filteredLayers
+        scopedLayers
             .filter { settings.activeLayerIds.contains($0.id) }
             .sorted { $0.name < $1.name }
+    }
+
+    // MARK: - Country scope
+
+    /// nil = list everything (toggle on, or the active country unknown).
+    private var scope: Set<String>? {
+        showAllCountries ? nil : registry.activeScope
+    }
+
+    /// `filteredLayers` limited to the active country, its neighbours and
+    /// global layers (`LayerDef.isInScope`, same rule as the site).
+    private var scopedLayers: [LayerDef] {
+        let s = scope
+        return filteredLayers.filter { $0.isInScope(s) }
+    }
+
+    private var outOfScopeCount: Int {
+        let s = scope
+        return filteredLayers.filter { !$0.isInScope(s) }.count
+    }
+
+    /// Enabled layers outside the scope — listed in their own section.
+    private var activeElsewhere: [LayerDef] {
+        let s = scope
+        return filteredLayers
+            .filter { settings.activeLayerIds.contains($0.id) && !$0.isInScope(s) }
+            .sorted { $0.name < $1.name }
+    }
+
+    private var countryHeader: String {
+        if registry.activeCountryError != nil {
+            return "Country not obtained — showing every layer"
+        }
+        return registry.activeCountry?.label ?? "Open the Map to set the country"
     }
 
     /// Sections in the server's order: a category sits where `/api/layers`
@@ -199,7 +273,7 @@ struct LayersTab: View {
         for (i, c) in registry.categoryOrder.enumerated() where rank[c] == nil {
             rank[c] = i
         }
-        return Dictionary(grouping: filteredLayers, by: \.categoryLabel)
+        return Dictionary(grouping: scopedLayers, by: \.categoryLabel)
             .map { (category: $0.key, layers: $0.value.sorted { $0.name < $1.name }) }
             .sorted { lhs, rhs in
                 let lr = rank[lhs.category] ?? Int.max

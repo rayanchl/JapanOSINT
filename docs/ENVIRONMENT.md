@@ -4,23 +4,28 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-556 variables. A first-boot subset, with example values, is in `.env.example`.
+580 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
 | `ABR_GUID` |  |  | `collectors/pivot/table/hp_apac_deep.c`, `collectors/sources/reg_au_abr.c` |
-| `ABUSECH_AUTH_KEY` |  |  | `collectors/sources/hash_lookup.c`, `collectors/sources/threatfeeds_world.c` |
+| `ABUSECH_AUTH_KEY` |  |  | `collectors/pivot/table/hp3b19_cyber.c`, `collectors/sources/hash_lookup.c`, `collectors/sources/threatfeeds_world.c` and 2 more |
 | `ABUSEIPDB_API_KEY` |  |  | `collectors/sources/abuseipdb_jp.c`, `collectors/sources/ipthreat_world2.c` |
 | `ABUSEIPDB_LIMIT` | `10000` | `1..LONG_MAX` | `collectors/sources/abuseipdb_jp.c` |
-| `ABUSE_CH_AUTH_KEY` |  |  | `collectors/sources/hash_lookup.c`, `lib/threatintel.c` |
+| `ACLED_EMAIL` |  |  | `collectors/sources/conflict_acled.c` |
+| `ACLED_PASSWORD` |  |  | `collectors/sources/conflict_acled.c` |
+| `ACLED_WINDOW_DAYS` | `30` | `1..3650` | `collectors/sources/conflict_acled.c` |
 | `ADMIN_TOTP_SECRET` |  |  | `core/keysapi.c` |
 | `AERODATABOX_KEY` |  |  | `collectors/sources/flight_adsb.c` |
 | `AGOOP_API_KEY` |  |  | `collectors/sources/agoop_flow.c` |
-| `AISSTREAM_KEY` |  |  | `collectors/sources/maritime_world.c` |
+| `AISSTREAM_KEY` |  |  | `collectors/sources/maritime_aisstream.c` |
+| `AIS_API_KEY` |  |  | `collectors/sources/maritime_aisstream.c` |
 | `ALEPH_API_KEY` |  |  | `collectors/sources/global_aleph.c` |
 | `ALPHAVANTAGE_KEY` |  |  | `collectors/sources/finance_world2.c` |
 | `APRS_FI_KEY` |  |  | `collectors/sources/wireless_world2.c` |
 | `AQICN_TOKEN` |  |  | `collectors/sources/airquality_world.c` |
+| `ASFINAG_ODO_PASSWORD` |  |  | `collectors/sources/cam_world_asfinag.c` |
+| `ASFINAG_ODO_USER` |  |  | `collectors/sources/cam_world_asfinag.c` |
 | `AVIATIONSTACK_KEY` |  |  | `collectors/pivot/table/hp_maritime_air.c` |
 | `BARENTSWATCH_TOKEN` |  |  | `collectors/pivot/table/hp3b31_survtransport.c` |
 | `BEAR_ENCOUNTERS_GEOJSON_URL` |  |  | `collectors/sources/bear_encounters.c` |
@@ -58,11 +63,13 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `CHILECOMPRA_TICKET` |  |  | `collectors/sources/reg2_cl_mercadopublico.c` |
 | `CINII_APPID` |  |  | `collectors/sources/platform_families.c` |
 | `CIRCL_AUTH` |  |  | `collectors/sources/domains_world.c` |
-| `CLOUDFLARE_API_TOKEN` |  |  | `collectors/pivot/table/hp3b31_survnet.c` |
+| `CLOUDFLARE_API_TOKEN` |  |  | `collectors/pivot/table/hp3b31_survnet.c`, `collectors/sources/hz_cloudflare_radar_world.c` |
 | `CL_MERCADOPUBLICO_TICKET` |  |  | `collectors/pivot/table/hp_americas_deep.c` |
 | `COMPANIES_HOUSE_API_KEY` |  |  | `collectors/sources/people_finder.c`, `collectors/sources/reg_uk_companies.c` |
 | `COMTRADE_API_KEY` |  |  | `collectors/pivot/table/hp3b31_intlbody.c` |
 | `COMTRADE_KEY` |  |  | `collectors/sources/econ_world.c` |
+| `CONFLICT_ZONE_MIN_EVENTS` | `5` | `1..10000` | `collectors/sources/derived_conflict_zones.c` |
+| `CONFLICT_ZONE_WINDOW_DAYS` | `7` | `1..90` | `collectors/sources/derived_conflict_zones.c` |
 | `CONGRESS_GOV_API_KEY` |  |  | `collectors/pivot/table/hp3b38_usa.c` |
 | `CORE_API_KEY` |  |  | `collectors/sources/research_world2.c` |
 | `COTRIP_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survcam.c` |
@@ -161,6 +168,8 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `IPQS_API_KEY` |  |  | `collectors/sources/ipthreat_world2.c` |
 | `IPQUALITYSCORE_KEY` |  |  | `collectors/sources/ipthreat_world2.c` |
 | `JAXA_GPORTAL_TOKEN` |  |  | `collectors/sources/alos_palsar.c`, `collectors/sources/gcom_w.c` |
+| `JO_AISSTREAM_PIVOT_WINDOW_MS` | `60000` | `1000..INT_MAX` | `collectors/sources/maritime_aisstream.c` |
+| `JO_AISSTREAM_WINDOW_MS` | `30000` | `1000..INT_MAX` | `collectors/sources/maritime_aisstream.c` |
 | `JO_ALERT_DELIVER_INTERVAL_SEC` | `5` | `1..300` | `core/alert_deliver.c` |
 | `JO_ALERT_DELIVER_LOOKBACK_SEC` | `3600` | `60..LONG_MAX` | `core/alert_deliver.c` |
 | `JO_ALERT_SWEEP_SEC` |  | `1..INT_MAX` | `core/alert_eval.c` |
@@ -172,6 +181,8 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_BREACH_MONITOR_MAX_HITS` |  | `1..100000` | `core/breach_monitor.c` |
 | `JO_BREACH_SEED` |  |  | `core/breach_meta.c` |
 | `JO_BREAKGLASS_GLOBAL_PER_MIN` | `60` | `0..1000000` | `core/ratelimit.c` |
+| `JO_C2_IPGEO_BATCHES` | `12` | `1..15` | `collectors/pod/c2_ipgeo_pod.c` |
+| `JO_C2_LINKS_IOCS` | `100` | `1..5000` | `collectors/sources/world_c2_links.c` |
 | `JO_CAMERA_INDEX_CHANNELS` |  |  | `core/camera_privacy.c` |
 | `JO_CAM_GEOCODE_BUDGET` | `25` | `1..INT_MAX` | `collectors/pod/camera_geocode_pod.c` |
 | `JO_CAM_GEOCODE_MAX_KM` | `150` | `1..INT_MAX` | `collectors/pod/camera_geocode_pod.c` |
@@ -186,7 +197,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_COOPS_MAX_STATIONS` |  | `1..INT_MAX` | `collectors/sources/geoeo_coops_water.c` |
 | `JO_CORS_ORIGINS` |  |  | `core/cors.c` |
 | `JO_CUZK_API_KEY` |  |  | `collectors/pivot/table/hp3b31_assetreg.c` |
-| `JO_DB` |  |  | `core/db.c` |
+| `JO_DB` |  |  | `core/db.c`, `core/localgeo.c` |
 | `JO_DB_BUSY_MS` | `20000` | `1000..600000` | `core/db.c` |
 | `JO_DB_LOCK_TRACE_MS` |  |  | `core/dblocktrace.c` |
 | `JO_DB_RESEED` |  |  | `core/db.c` |
@@ -223,6 +234,10 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_FFPROBE` |  |  | `core/ffmpeg.c` |
 | `JO_FLEET_CACHE_SEC` | `10` | `0..INT_MAX` | `core/httpd.c` |
 | `JO_FTS_REBUILD` |  |  | `core/fts_schema.c` |
+| `JO_FUSION` | `1` |  | `core/dataapi.c` |
+| `JO_FUSION_GRACE_SEC` | `60` | `0..86400` | `core/dataapi.c` |
+| `JO_FUSION_TTL_SEC` | `300` | `0..86400` | `core/dataapi.c` |
+| `JO_GEOCODE_LOCAL` | `1` | `0..1` | `core/geoproxyapi.c` |
 | `JO_GEOJSON_PAGE_MAX` |  | `1..INT_MAX` | `lib/geojson.c` |
 | `JO_GIOS_STATIONS` |  | `1..INT_MAX` | `collectors/sources/eni_gios_poland_air.c` |
 | `JO_HOST_MAX_CONC` | `2` | `0..INT_MAX` | `core/hostgate.c` |
@@ -254,6 +269,10 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_LLM_SUGGEST_PARALLEL` | `1` | `1..LONG_MAX` | `core/llm_worker.c` |
 | `JO_LLM_THINKING` |  |  | `core/llm.c` |
 | `JO_LLM_TIMEOUT_MS` | `600000` | `1..INT_MAX` | `core/pipeline.c` |
+| `JO_LOCALGEO_BACKFILL_BATCH` | `50000` | `1..100000000` | `collectors/pod/localgeo_pod.c` |
+| `JO_LOCALGEO_BACKFILL_SOURCES` |  |  | `collectors/pod/localgeo_pod.c` |
+| `JO_LOCALGEO_DB` |  |  | `core/localgeo.c` |
+| `JO_LOCALGEO_INGEST` | `1` | `0..1` | `core/localgeo.c` |
 | `JO_LOOP_QUERY_MS` |  | `0..3600000` | `core/loopdl.c` |
 | `JO_LUCHTMEETNET_STATIONS` |  | `1..MAXST` | `collectors/sources/eni_luchtmeetnet_nl.c` |
 | `JO_LUCHTMEETNET_WINDOW_SEC` |  | `1..LONG_MAX` | `collectors/sources/eni_luchtmeetnet_nl.c` |
@@ -327,6 +346,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_SCHED_STAGGER_SEC` | `3` | `0..86400` | `core/scheduler.c` |
 | `JO_SCHED_WORKERS` | `40` | `1..256` | `core/scheduler.c` |
 | `JO_SCHEMA` |  |  | `core/db.c` |
+| `JO_SEARCH_REVIEW_TIMEOUT_SEC` | `900` | `5..86400` | `core/pipeline.c` |
 | `JO_SENSORCOMMUNITY_MAX` |  | `1..INT_MAX` | `collectors/sources/eni_sensor_community_air.c` |
 | `JO_SHAPE_NOTICES` |  |  | `lib/osintemit.h` |
 | `JO_SINK_BATCH` | `200` | `1..100000` | `core/intel.c` |
@@ -396,7 +416,6 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `LLM_TRIAGE_MODEL` |  |  | `collectors/pod/anomaly_triage.c` |
 | `LLM_TRIAGE_TIMEOUT_MS` | `30000` | `1..INT_MAX` | `collectors/pod/anomaly_triage.c` |
 | `LUUP_MOBILE_TOKEN` |  |  | `collectors/sources/luup_private.c` |
-| `MALWAREBAZAAR_AUTH_KEY` |  |  | `collectors/sources/hash_lookup.c`, `collectors/sources/threatfeeds_world.c` |
 | `MAPFAN_API_KEY` |  |  | `collectors/sources/mapfan_api.c` |
 | `MARINETRAFFIC_API_KEY` |  |  | `collectors/sources/marinetraffic_jp.c` |
 | `MECAB_IPADIC` |  |  | `core/fts.c` |
@@ -448,7 +467,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `OPENALEX_API_KEY` |  |  | `collectors/feed/generated/hp16_jp_research_1.c`, `collectors/feed/generated/hp16_us_research_1.c`, `collectors/pivot/table/hp3b22_deeparchive.c` and 6 more |
 | `OPENAPIRO_KEY` |  |  | `collectors/sources/reg_ro.c` |
 | `OPENAPI_RO_KEY` |  |  | `collectors/sources/reg_ro.c` |
-| `OPENAQ_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survsensor.c` |
+| `OPENAQ_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survsensor.c`, `collectors/sources/airquality_world.c` |
 | `OPENAQ_KEY` |  |  | `collectors/sources/airquality_world.c` |
 | `OPENCAGE_KEY` |  |  | `collectors/sources/geopremium_world.c` |
 | `OPENCELLID_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survnet.c` |
@@ -456,8 +475,8 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `OPENCORPORATES_API_KEY` |  |  | `collectors/pivot/table/hp_people_ident.c`, `collectors/sources/corporate_world2.c`, `collectors/sources/people_finder.c` |
 | `OPENSANCTIONS_API_KEY` |  |  | `collectors/pivot/table/hp_maritime_air.c`, `collectors/sources/pep_watchlist.c` |
 | `OPENSECRETS_KEY` |  |  | `collectors/sources/transparency_world.c` |
-| `OPENSKY_CLIENT_ID` |  |  | `collectors/sources/flight_adsb.c` |
-| `OPENSKY_CLIENT_SECRET` |  |  | `collectors/sources/flight_adsb.c` |
+| `OPENSKY_CLIENT_ID` |  |  | `collectors/sources/_opensky_auth.inc`, `collectors/sources/world_aircraft.c` |
+| `OPENSKY_CLIENT_SECRET` |  |  | `collectors/sources/_opensky_auth.inc`, `collectors/sources/world_aircraft.c` |
 | `OPENSKY_CREDENTIALS` |  |  | `collectors/pivot/table/hp3b31_survtransport.c` |
 | `OPENWEATHERMAP_API_KEY` |  |  | `collectors/pivot/table/hp3b70_coords.c`, `collectors/sources/weather_service.c` |
 | `OPEN_SUPPLY_HUB_TOKEN` |  |  | `collectors/pivot/table/hp2_world_critical.c` |
@@ -518,7 +537,6 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `TELEGRAM_API_ID` |  |  | `collectors/sources/telegram_jp_channels.c` |
 | `TELLUS_TOKEN` |  |  | `collectors/sources/tellus_satellite.c` |
 | `TGSTAT_API_KEY` |  |  | `collectors/sources/telegram_jp_channels.c` |
-| `THREATFOX_AUTH_KEY` |  |  | `lib/threatintel.c` |
 | `THREATFOX_DAYS` | `3` | `1..LONG_MAX` | `collectors/sources/threatfox_jp.c` |
 | `THREATFOX_MIN_CONFIDENCE` | `75` | `0..100` | `collectors/sources/threatfox_jp.c` |
 | `TIKTOK_MS_TOKEN` |  |  | `collectors/sources/tiktok_geo.c` |
@@ -538,6 +556,8 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `TRIAGE_REFETCH_TIMEOUT_MS` | `10000` | `1..INT_MAX` | `collectors/pod/anomaly_triage.c` |
 | `TRICKEST_CVE_LIMIT` |  | `1..LONG_MAX` | `collectors/sources/trickest_cve.c` |
 | `TWITTER_BEARER_TOKEN` |  |  | `collectors/sources/social_platforms.c` |
+| `UCDP_ACCESS_TOKEN` |  |  | `collectors/sources/conflict_ucdp_ged.c` |
+| `UCDP_GED_VERSION` |  |  | `collectors/sources/conflict_ucdp_ged.c` |
 | `UK_BODS_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survtransport.c` |
 | `UK_CHARITY_KEY` |  |  | `collectors/pivot/table/hp_uk_deep.c`, `collectors/sources/nonprofit_world.c` |
 | `UMISHIRU_API_KEY` |  |  | `collectors/sources/msil_umishiru.c` |
@@ -558,6 +578,10 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `WIKIMAPIA_KEY` |  |  | `collectors/sources/geodata_world.c` |
 | `WINDY_API_KEY` |  |  | `collectors/sources/cam_windy_api.c`, `collectors/sources/windy_japan.c` |
 | `WORLDBANK_SANCTIONS_APIKEY` |  |  | `collectors/pivot/table/hp3_worldbank_sanctions.c` |
+| `WORLD_OSRM_URL` |  |  | `core/worldapi.c` |
+| `WORLD_TELEGRAM_CHANNELS` |  |  | `collectors/sources/world_telegram.c` |
+| `WORLD_TELEGRAM_WINDOW_H` | `72` | `1..24L * 365` | `collectors/sources/world_telegram.c` |
+| `WORLD_VALHALLA_URL` |  |  | `core/worldapi.c` |
 | `WSDOT_ACCESS_CODE` |  |  | `collectors/pivot/table/hp3b31_survcam.c` |
 | `XBOX_API_KEY` |  |  | `collectors/sources/psn_xbox_jp.c` |
 | `YAHOO_APP_ID` |  |  | `collectors/sources/yahoo_map_api.c` |

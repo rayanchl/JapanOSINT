@@ -70,14 +70,14 @@ struct GeocodeSearchResultsDropdown: View {
     }
 
     private var rowDivider: some View {
-        Divider().padding(.leading, 12)
+        Divider().padding(.leading, Space.md)
     }
 
     private func sectionHeader(_ text: String) -> some View {
         Text(text.uppercased())
             .font(.caption2.bold())
             .foregroundStyle(theme.textMuted)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Space.md)
             .padding(.vertical, 6)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(theme.surfaceElevated.opacity(0.6))
@@ -89,7 +89,7 @@ struct GeocodeSearchResultsDropdown: View {
             model.query = hit.display_name ?? model.query
             model.showResults = false
         } label: {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Space.xs) {
                 Text(hit.display_name ?? "—")
                     .font(.subheadline)
                     .foregroundStyle(theme.text)
@@ -105,13 +105,18 @@ struct GeocodeSearchResultsDropdown: View {
                     if hit.via_translation == true {
                         BilingualBadge(style: .compact)
                     }
+                    if let p = hit.precision {
+                        Text(p)
+                            .font(.caption2)
+                            .foregroundStyle(theme.textMuted)
+                    }
                     Text(String(format: "%.4f, %.4f", hit.lat, hit.lon))
                         .font(.system(.caption2, design: .monospaced))
                         .foregroundStyle(theme.textMuted)
                         .lineLimit(1)
                 }
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Space.md)
             .padding(.vertical, 10)
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
@@ -127,7 +132,7 @@ struct GeocodeSearchResultsDropdown: View {
             model.query = feat.displayName
             model.showResults = false
         } label: {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Space.xs) {
                 Text(feat.displayName)
                     .font(.subheadline)
                     .foregroundStyle(theme.text)
@@ -149,7 +154,7 @@ struct GeocodeSearchResultsDropdown: View {
                     }
                 }
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Space.md)
             .padding(.vertical, 10)
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())

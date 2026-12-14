@@ -1,6 +1,6 @@
 import React, { Suspense, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { LuPencil, LuTrash2, LuFileText, LuRefreshCw, LuPinOff, LuArrowLeft, LuMessageSquare, LuExternalLink } from 'react-icons/lu';
+import { LuPencil, LuTrash2, LuFileText, LuPinOff, LuMessageSquare, LuExternalLink } from 'react-icons/lu';
 import { api, errorMessage } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
@@ -10,9 +10,8 @@ import {
 } from '../../hooks/useCases.js';
 import { useMemberNames, authorLabel } from '../../hooks/useMembers.js';
 import {
-  Page, Section, Card, Pill, Button, Input, TextArea, Field, Select, Segmented, Sheet,
-  ErrorNotice, EmptyState, LoadingState, BoundNote, CopyButton, cx, toast,
-} from '../ui/kit.jsx';
+  Page, Section, Card, Pill, Button, Input, TextArea, Field, Select, Segmented, Tabs, Sheet,
+  ErrorNotice, EmptyState, LoadingState, BoundNote, CopyButton, cx, toast, RefreshButton } from '../ui/kit.jsx';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 
 /* Written concurrently by the Intel agent. Absence degrades to "no section"
@@ -65,15 +64,10 @@ export default function CaseDetailPage() {
 
   return (
     <Page
-      wide
-      title={(
-        <span className="flex items-center gap-2">
-          <Link to="/cases" className="text-osint-muted hover:text-accent" title="All cases"><LuArrowLeft size={16} /></Link>
-          {c?.name || (loading ? 'Loading…' : 'Case')}
-        </span>
-      )}
-      subtitle={c ? (
-        <span className="font-mono">
+      back={{ to: '/cases', label: 'All cases' }}
+      title={c?.name || (loading ? 'Loading…' : 'Case')}
+      meta={c ? (
+        <span>
           created {relativeTime(c.created_at)} · updated {relativeTime(c.updated_at)}
           {c.closed_at && <> · closed {fmtAbs(c.closed_at)}</>}
           <> · by <span title={c.created_by || undefined}>{authorLabel(c, names, { userId: myId })}</span></>
@@ -81,7 +75,7 @@ export default function CaseDetailPage() {
       ) : null}
       actions={c && (
         <>
-          <Button onClick={reload} title="Reload case"><LuRefreshCw size={13} /></Button>
+          <RefreshButton onClick={reload} label="Reload case" />
           <Button onClick={() => setShowReport(true)}><LuFileText size={13} /> Report</Button>
           <Button disabled={!canWrite} onClick={() => setShowEdit(true)}
             title={canWrite ? 'Edit case' : 'Editing needs the analyst role or above, or the lead or contributor role on this case (a case viewer reads only)'}><LuPencil size={13} /> Edit</Button>
@@ -109,7 +103,7 @@ export default function CaseDetailPage() {
           </Card>
 
           <div className="overflow-x-auto">
-            <Segmented size="md" value={pane} onChange={setPane} options={PANES.map((p) => ({
+            <Tabs label="Case sections" value={pane} onChange={setPane} options={PANES.map((p) => ({
               ...p,
               count: p.value === 'findings' ? c.item_count : p.value === 'members' ? (c.members || []).length : undefined,
             }))} />

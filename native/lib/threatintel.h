@@ -45,7 +45,8 @@ int threatintel_collect(const source_ctx *ctx, intel_sink *sink,
  * This exists so they stop hand-rolling a fourth copy of the header.
  *
  * Returns an "Auth-Key: …" header string (owned by the callee, valid for the
- * process lifetime) when ABUSE_CH_AUTH_KEY (or THREATFOX_AUTH_KEY) is set,
+ * process lifetime) when ABUSECH_AUTH_KEY (legacy aliases ABUSE_CH_AUTH_KEY,
+ * THREATFOX_AUTH_KEY, resolved by jo_getenv) is set,
  * else NULL. A NULL return is NOT an error: fall back to the keyless bulk
  * export where one exists, otherwise gate honestly (log once, return 0) per
  * contract R6 — never report "needs a key" as a data row or a failed fetch. */

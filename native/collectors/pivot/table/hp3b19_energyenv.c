@@ -1200,7 +1200,7 @@ static const hp_source HP3B19_ENERGYENV[] = {
     .record_type = "wildfire-incident",
     .tags = "\"fire\",\"wildfire\",\"us\",\"incident\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Incident_Locations_Current/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=50",
+    .url = "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Incident_Locations_Current/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=50&outSR=4326",
     .array_path = "features",
     .interval = 3600,
     .page_param = "resultOffset",

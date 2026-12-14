@@ -237,6 +237,104 @@ static void add_task(tasklist *tl, strset *exec, const char *svc,
   free(key);
 }
 
+/* ── entity review between rounds (opt-in; progress.h) ──────────────────
+ *
+ * The round's proposed tasks are shown as ENTITIES — each with the services
+ * it would go to and who discovered it — and the run waits for its owner.
+ * Returns the PROGRESS_REVIEW_* action; on CONTINUE `tl` is narrowed in place
+ * to the tasks whose entity was kept (a timeout keeps them all). A run whose
+ * owner did not opt in never calls this. */
+static int review_timeout_sec(void) {
+  return jo_env_int("JO_SEARCH_REVIEW_TIMEOUT_SEC", 900, 5, 86400);
+}
+
+static int review_round(osint_request *rp, int round, tasklist *tl,
+                        const cJSON *discovered, int *kept_out) {
+  cJSON *pending = cJSON_CreateArray();
+  for (int i = 0; i < tl->n; i++) {
+    task_t *t = &tl->t[i];
+    cJSON *row = NULL, *e;
+    cJSON_ArrayForEach(e, pending) {
+      cJSON *v = cJSON_GetObjectItem(e, "value"), *ty = cJSON_GetObjectItem(e, "type");
+      if (!strcasecmp(v->valuestring, t->entity) && !strcmp(ty->valuestring, t->type)) {
+        row = e; break;
+      }
+    }
+    if (!row) {
+      row = cJSON_CreateObject();
+      cJSON_AddStringToObject(row, "value", t->entity);
+      cJSON_AddStringToObject(row, "type", t->type);
+      const char *by = "";
+      const cJSON *d;
+      cJSON_ArrayForEach(d, discovered) {
+        cJSON *dv = cJSON_GetObjectItem(d, "value");
+        if (cJSON_IsString(dv) && !strcasecmp(dv->valuestring, t->entity)) {
+          cJSON *db = cJSON_GetObjectItem(d, "discovered_by");
+          if (cJSON_IsString(db)) by = db->valuestring;
+          break;
+        }
+      }
+      cJSON_AddStringToObject(row, "discovered_by", by);
+      cJSON_AddArrayToObject(row, "services");
+      cJSON_AddItemToArray(pending, row);
+    }
+    cJSON_AddItemToArray(cJSON_GetObjectItem(row, "services"),
+                         cJSON_CreateString(t->service));
+  }
+  int proposed = cJSON_GetArraySize(pending);
+  char *pj = cJSON_PrintUnformatted(pending);
+  cJSON_Delete(pending);
+  char *keep_json = NULL;
+  int action = progress_review_wait(rp, round, pj, review_timeout_sec(), &keep_json);
+  free(pj);
+
+  char stage[32], d[300];
+  snprintf(stage, sizeof stage, "review_round_%d", round);
+  *kept_out = proposed;
+  if (action == PROGRESS_REVIEW_CONTINUE) {
+    cJSON *keep = keep_json ? cJSON_Parse(keep_json) : NULL;
+    tasklist nt = {0};
+    for (int i = 0; i < tl->n; i++) {
+      task_t *t = &tl->t[i];
+      int in = 0;
+      const cJSON *k;
+      cJSON_ArrayForEach(k, keep) {
+        cJSON *v = cJSON_GetObjectItem(k, "value"), *ty = cJSON_GetObjectItem(k, "type");
+        if (cJSON_IsString(v) && cJSON_IsString(ty) &&
+            !strcasecmp(v->valuestring, t->entity) && !strcmp(ty->valuestring, t->type)) {
+          in = 1; break;
+        }
+      }
+      if (in) task_push(&nt, t->service, t->entity, t->type);
+    }
+    *kept_out = cJSON_GetArraySize(keep);
+    cJSON_Delete(keep);
+    tasklist_free(tl);
+    *tl = nt;
+    snprintf(d, sizeof d, "the owner reviewed this round's %d proposed entit%s "
+             "and kept %d; %d task(s) dispatched", proposed,
+             proposed == 1 ? "y" : "ies", *kept_out, tl->n);
+    progress_stage_note(rp, stage, "review_continue", d);
+  } else if (action == PROGRESS_REVIEW_FINISH) {
+    snprintf(d, sizeof d, "the owner ended the investigation at the review of "
+             "round %d: its %d proposed entit%s were not dispatched", round,
+             proposed, proposed == 1 ? "y" : "ies");
+    progress_stage_note(rp, stage, "review_finish", d);
+  } else if (action == PROGRESS_REVIEW_CANCEL) {
+    snprintf(d, sizeof d, "the owner cancelled the run at the review of round "
+             "%d: nothing further was dispatched and no synthesis was asked "
+             "for", round);
+    progress_stage_note(rp, stage, "review_cancel", d);
+  } else {
+    snprintf(d, sizeof d, "no review answer within %d s: the round's %d "
+             "proposed entit%s were dispatched as without a review",
+             review_timeout_sec(), proposed, proposed == 1 ? "y" : "ies");
+    progress_stage_note(rp, stage, "review_timed_out", d);
+  }
+  free(keep_json);
+  return action;
+}
+
 /* assignServices = unique task service names → progress. */
 static void assign_services(osint_request *rp, tasklist *tl) {
   const char **names = malloc(sizeof(char *) * (tl->n ? tl->n : 1));
@@ -328,9 +426,12 @@ static void dispatch_one(disp_pool *p, disp_job *job, db_handle *db,
   /* On behalf of the run's owner workspace, so a pivot resolves its key_env
    * from that workspace's saved key before the environment (the owner's
    * decision of 2026-11-12; core/osint_dispatch.h). An ownerless run is
-   * exactly osint_dispatch(). */
+   * exactly osint_dispatch(). The scope lets the dispatcher and a platform
+   * family's fan-out name the source being queried on this row (progress.h). */
+  progress_scope_bind(p->rp, t->service);
   osint_dispatch_tenant(db, llm, t->service, t->entity, t->type, sink, &r,
                         p->tenant);
+  progress_scope_bind(NULL, NULL);
 
   cJSON *sr = cJSON_CreateObject();
   /* `name` is what actually RAN. When the dispatcher resolved a name the
@@ -1784,6 +1885,8 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
 
   /* ── Phases 4+: recursive follow-up rounds ─────────────────────────── */
   int need_more = chain_reason, round = 0;
+  /* Opt-in entity review (progress.h): read once; off = today's run. */
+  int review_on = progress_review_enabled(rp), cancelled = 0;
   while (need_more && round < max_rounds) {
     round++;
     progress_set_round(rp, round);
@@ -1892,6 +1995,16 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
     strset_free(&rexec);
     free(rj);
     if (rtasks.n == 0) { tasklist_free(&rtasks); cJSON_Delete(ph2); break; }
+    if (review_on) {
+      int kept = 0;
+      int act = review_round(rp, round, &rtasks, discovered, &kept);
+      if (act == PROGRESS_REVIEW_FINISH || act == PROGRESS_REVIEW_CANCEL ||
+          rtasks.n == 0) {
+        cancelled = act == PROGRESS_REVIEW_CANCEL;
+        tasklist_free(&rtasks); cJSON_Delete(ph2); break;
+      }
+      progress_set_phase(rp, "followup_analyzing", pct);
+    }
     assign_services(rp, &rtasks);
     run_tasks(rp, db, llm, &sink, &rtasks, results, run_tenant);
     tasklist_free(&rtasks);
@@ -1928,7 +2041,14 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
    * collected (replaces the old static counts string). Plain prose, so no
    * schema. Any failure falls back to the counts template. */
   char *synth_llm = NULL;
-  {
+  if (cancelled) {
+    /* Stopped by its owner at a review: no synthesis was asked for, and the
+     * summary says so instead of reading as an analysis. */
+    size_t used = strlen(synth_fallback);
+    snprintf(synth_fallback + used, sizeof synth_fallback - used,
+      " [CANCELLED: the owner stopped this run at the entity review of round "
+      "%d; no narrative analysis was asked for.]", round);
+  } else {
     /* The synthesis had no budget at all: the same view as the rounds, sent
      * whatever its size. Fitted to the context now, 1024 tokens kept for the
      * answer (the max_tokens below). */
@@ -1989,7 +2109,7 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
   cJSON_Delete(res);
   progress_set_results(rp, rjson);
   free(rjson);
-  progress_finish(rp, "completed");
+  progress_finish(rp, cancelled ? "cancelled" : "completed");
 
   /* Run-summary row → intel_sink (port of searchIngest item[0]; per-service
    * rows already persisted live by osint_dispatch's dual sink). */
@@ -2001,7 +2121,7 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
   jo_iso_now_s(nowiso, sizeof nowiso);
   cJSON *props = cJSON_CreateObject();
   cJSON_AddStringToObject(props, "query", query);
-  cJSON_AddStringToObject(props, "phase", "completed");
+  cJSON_AddStringToObject(props, "phase", cancelled ? "cancelled" : "completed");
   cJSON_AddNumberToObject(props, "rounds", round);
   if (qents) cJSON_AddItemToObject(props, "entities", cJSON_Duplicate(qents, 1));
   /* Persisted alongside the run so the from-store reconstruction in
