@@ -1199,7 +1199,7 @@ static const hp_source HP3B89_OSINTJP[] = {
     .record_type = "jp-political-funds-report",
     .tags = "\"political-finance\",\"political-funds\",\"election\",\"mic\",\"japan\"",
     .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/",
+    .url = "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20261127.html",   /* the publication read on 2026-12-13; index_url re-resolves it every run */
     .charset = "sjis",
     .collector = "jp_government",
     .href_must = "/contents/SD",
