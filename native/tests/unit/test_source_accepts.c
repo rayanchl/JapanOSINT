@@ -21,6 +21,13 @@
 #include <assert.h>
 #include <stdio.h>
 
+static int in_hand_table(const char *id) {
+  const char *rid;
+  for (int i = 0; (rid = route_table_row(i, NULL)) != NULL; i++)
+    if (!strcmp(rid, id)) return 1;
+  return 0;
+}
+
 int main(void) {
   int n = source_accepts_count();
   assert(n > 0);
@@ -47,7 +54,10 @@ int main(void) {
      * (core/route_types.c) labels the pivot, which then decides alone */
     const source_card *c = source_card_get(id);
     assert(c);
-    if (c->entity_provenance && strstr(c->entity_provenance, "table:")) continue;
+    /* Asked of the table itself, not read off the card's provenance: a
+     * table type with no card bit (ADSBDB_AIRLINE is `identifier`) leaves
+     * the card unlabelled and its provenance NULL. */
+    if (in_hand_table(id)) continue;
     unsigned have = route_pivot_types(id, NULL, NULL);
     if ((have & rt) != rt) {
       fprintf(stderr, "%s: declared %#x not on the label %#x\n", id, rt, have); assert(0);
