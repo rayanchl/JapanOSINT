@@ -104,7 +104,17 @@ def declares_exception(o):
     otherwise, and a warning that can never be cleared is a warning nobody
     reads — which is how the real ones get missed. The reason is mandatory."""
     return o.get("pagination_ok") or None
-    return None
+
+
+def declares_total(o):
+    """`total_path=<dotted path>` (lib/hpengine.h, 2026-12-12): the row names
+    where its upstream states how many records exist (CKAN datastore_search:
+    `result.total`). The engine reads it on the first page and, when it
+    exceeds the records fetched, files a collector-truncation-notice. An
+    unpaged read with a declared total is therefore a DISCLOSED bound (house
+    rule 2: bounded is allowed when it is stated in-band), not a silent cut.
+    It is counted and named in the summary, not passed silently."""
+    return (o.get("total_path") or "").strip() or None
 
 
 UNMEASURED_MAX_DAYS = 60
@@ -146,6 +156,7 @@ def read_unmeasured(path, today=None):
 C_ID = re.compile(r'\.id\s*=\s*"([A-Za-z0-9_]+)"')
 C_PAGING = re.compile(r'\.(page_param|next_path|page_walk)\s*=\s*[^0,\s]')
 C_OK = re.compile(r'exhaustive-ok|pagination-ok|pagination_ok')
+C_TOTAL = re.compile(r'\.total_path\s*=\s*"[^"]+"')
 
 
 def shipped_paging(root):
@@ -179,6 +190,8 @@ def shipped_paging(root):
                     found[m.group(1)] = g.group(1)
                 elif C_OK.search(blk):
                     found[m.group(1)] = "exhaustive-ok marker"
+                elif C_TOTAL.search(blk):
+                    found[m.group(1)] = "total_path (disclosed bound)"
     return found
 
 
@@ -206,7 +219,7 @@ def main():
             if rec.get("items", "").isdigit():
                 items[rec["id"]] = int(rec["items"])
 
-    n = flagged = excepted = ambiguous = shipped_ok = 0
+    n = flagged = excepted = ambiguous = shipped_ok = disclosed = 0
     rs, malformed = rows(a.manifests)
     for at, nf in malformed:
         print("%-38s %-26s %d fields, want %d — NOT CHECKED"
@@ -223,6 +236,9 @@ def main():
             continue
         if declares_exception(o):
             excepted += 1
+            continue
+        if declares_total(o):
+            disclosed += 1
             continue
         if r["id"] in shipped:
             shipped_ok += 1
@@ -253,8 +269,9 @@ def main():
                 print("%-38s %-26s %s" % (r["_at"], r["id"], why))
 
     print("\n%d of %d rows declare no pagination but look paged"
-          "  (%d declared pagination_ok, %d paged in the shipped C)"
-          % (flagged, n, excepted, shipped_ok))
+          "  (%d declared pagination_ok, %d declare total_path: bounded, disclosed"
+          " in-band when cut, %d paged in the shipped C)"
+          % (flagged, n, excepted, disclosed, shipped_ok))
     # An unmeasured row is NOT a clean row: it is named on every run with the
     # date of the reading that failed. A ledger line that no longer matches a
     # flagged row (the row was fixed, renamed or measured) or is older than

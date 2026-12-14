@@ -47,8 +47,14 @@ T=$(cat "$W/token")
 
 # A huge stagger keeps every collector's first run in the future, so nothing
 # reaches the network during the gate.
+# The worker pool runs at fleet scale (40, as the live server does; override
+# with JO_GATE_WORKERS), not 1: every worker opens its own DB connection and
+# thread at boot, and a pool of one hid any contention that only shows at the
+# real size. The stagger still keeps the workers from fetching, so this gate
+# measures the loop against a fleet-sized idle pool, not against live writers
+# (that needs network and is not something a CI gate can do offline).
 JO_DB="$W/gate.db" SUPABASE_JWT_SECRET="$SECRET" JO_JWT_ISS=https://ci.local/auth/v1 \
-JO_BIND=127.0.0.1 PORT=$PORT JO_SCHED_WORKERS=1 JO_SCHED_STAGGER_SEC=100000 \
+JO_BIND=127.0.0.1 PORT=$PORT JO_SCHED_WORKERS="${JO_GATE_WORKERS:-40}" JO_SCHED_STAGGER_SEC=100000 \
 JO_FLEET_CACHE_SEC=0 \
 "$BIN" --serve > "$W/server.log" 2>&1 &
 

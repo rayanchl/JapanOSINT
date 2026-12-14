@@ -176,7 +176,7 @@ eu-transitous-map-stops	hp16_de_transport_1.c	api.transitous.org	OTHER_ENDPOINT	
 UKHSA_DASHBOARD_ID_SUBTHEMES	hp3b19_health.c	api.ukhsa-dashboard.data.gov.uk	OTHER_ENDPOINT	NO_ID_KEYS	name	https://api.ukhsa-dashboard.data.gov.uk/themes/infectious_disease/sub_themes/{v}/topics
 UKHSA_DASHBOARD_RESP_TOPICS	hp3b19_health.c	api.ukhsa-dashboard.data.gov.uk	OTHER_ENDPOINT	NO_ID_KEYS	name	https://api.ukhsa-dashboard.data.gov.uk/themes/infectious_disease/sub_themes/respiratory/topics/{v}/geography_types
 UKHSA_DASHBOARD_THEMES	hp3b19_health.c	api.ukhsa-dashboard.data.gov.uk	OTHER_ENDPOINT	NO_ID_KEYS	name	https://api.ukhsa-dashboard.data.gov.uk/themes/{v}/sub_themes
-unpaywall-doi	hp16_us_research_1.c	api.unpaywall.org	OTHER_ENDPOINT	NO_ID_KEYS	doi	https://api.unpaywall.org/v2/{v}?email=rayanchouialkessal@gmail.com
+unpaywall-doi	hp16_us_research_1.c	api.unpaywall.org	OTHER_ENDPOINT	NO_ID_KEYS	doi	https://api.unpaywall.org/v2/{v}?email={key}
 us-usaspending-agency-federal-account	hp16_us_government_1.c	api.usaspending.gov	OTHER_ENDPOINT	NO_ID_KEYS	code	https://api.usaspending.gov/api/v2/federal_accounts/{v}/
 us-usaspending-agency-overview	hp16_us_government_1.c	api.usaspending.gov	OTHER_ENDPOINT	NO_ID_KEYS	toptier_code	https://api.usaspending.gov/api/v2/agency/{v}/sub_agency/?fiscal_year=2024
 us-usaspending-reporting-agencies-overview	hp16_us_government_1.c	api.usaspending.gov	OTHER_ENDPOINT	NO_ID_KEYS	toptier_code	https://api.usaspending.gov/api/v2/reporting/agencies/{v}/differences/?fiscal_year=2024&fiscal_period=9

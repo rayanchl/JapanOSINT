@@ -1,6 +1,7 @@
 # OSINTsaas / JapanOSINT
 
-An open-source-intelligence engine: a few thousand public data sources, fetched
+An open-source-intelligence engine: a quarter of a million registered public
+data sources (the current figure is generated into CLAUDE.md), fetched
 on their own schedules into one searchable, geo-aware intel store, plus an
 LLM-driven OSINT search that dispatches those same sources against an entity
 you care about.
@@ -9,8 +10,10 @@ It is **one C binary**, with two clients: a web site and a SwiftUI app.
 
 ```
 native/     the engine — a single C binary, bin/japanosint
-              collectors/sources/*.c   one collector family per file (1,188 files;
-                                       a file may register many sources)
+              collectors/sources/*.c   hand-written collectors, one family per file
+                                       (a file may register many sources)
+              collectors/pivot/table/  hpengine row tables (hp*, hp2*, hp3*)
+              collectors/feed/, pod/   generated feed collectors; enrichment pods
               core/                    scheduler, intel store, FTS, entity graph,
                                        alerts, LLM pipeline, HTTP API
               lib/                     shared parsers/clients (RSS, CSV, geo, ws…)
@@ -24,8 +27,9 @@ scripts/    llama-server launcher, breach-corpus generator
 launch.sh   the orchestrator: build → server → web → llama → status
 ```
 
-Measured 2026-08-10: ~276,000 lines of C outside `third_party/` (~208,000 of it
-collectors) and ~40,000 lines of Swift. Re-derive rather than trust these:
+Measured 2026-12-13: ~4.94 million lines of C outside `third_party/` (~4.75
+million of it under `native/collectors/`, mostly generated row tables; 1,871
+collector `.c` files) and ~49,000 lines of Swift. Re-derive rather than trust these:
 `git ls-files '*.c' '*.h' | grep -v third_party | xargs wc -l | tail -1`.
 
 ## Quick start
@@ -58,9 +62,11 @@ make -C native source-count           # macro-aware count of registered source_d
 native/bin/japanosint --list-sources  # what the built binary registered
 ```
 
-Run them. The two agree id-for-id, in both directions — that equality is the
-property worth checking, and it is the reason the number itself is not typed
-here. (It was typed here, seven times, and every one went stale; the last one
+Run them. They agree except for rows registered from tables at load time,
+which only the binary sees (18 platform-family rows, `collectors/sources/
+platform_families.c`); `make -C native registry-floor` asks the binary and is
+authoritative, and the generated line in CLAUDE.md states both figures. That
+is the reason the number itself is not typed here. (It was typed here, seven times, and every one went stale; the last one
 was low by a factor of 3.5 because the counter could not see the hpengine row
 tables and nobody re-ran it.)
 
@@ -72,8 +78,9 @@ own `REGISTER_SOURCE`; a single `RSSX(...)` line in
 source counts (150+, 286, 313, 318, 476, ~551) were committed to this repo
 before anyone counted properly. `native/tools/lint_sources.py` expands the
 macros — and, since 2026-08-10, also reads the `HP_REGISTER_TABLE` row tables in
-`collectors/sources/hp*_*.c`, which had been contributing 601 invisible sources.
-It is the only counter that agrees with the running binary.
+`collectors/pivot/table/hp*_*.c` (then under `collectors/sources/`), which had
+been contributing 601 invisible sources. It is the only static counter; the
+binary's registry is the reference.
 
 ## Architecture
 
