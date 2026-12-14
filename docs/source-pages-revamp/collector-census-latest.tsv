@@ -82,7 +82,7 @@ commercial	3	commercial:3
 conflict_press	20	news:20
 crime	29	safety:19;:9;crime:1
 culture	20	heritage:12;:8
-cyber	214	cyber:165;:48;infrastructure:1
+cyber	215	cyber:165;:48;infrastructure:1
 cyber_advisory	27	cyber:27
 de_civilian	3	civilian:3
 de_environment	4	environment:4
@@ -219,7 +219,7 @@ hp3_portals	30	government:27;transport:2;energy:1
 hp3_research	16	research:10;reference:3;health:2
 hp3_sigint	14	space:5;telecom:5;aviation:2
 hp3_society	18	government:7;health:7;infrastructure:2
-hp3_threat	17	threat:17
+hp3_threat	16	threat:16
 hp3_worldbank_sanctions	1	sanctions:1
 hp3b19_africa	52	research:23;government:10;reference:7
 hp3b19_apac	79	environment:22;corporate:18;government:12

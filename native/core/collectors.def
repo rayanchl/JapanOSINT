@@ -740,7 +740,7 @@ COLLECTOR("satellite", "Satellites", "衛星", NULL, "grp_space")  /* 34 src; sa
 COLLECTOR("osint_satellite", "OSINT pivots — satellite", "OSINTピボット — satellite", "Hand-written entity pivots whose category is satellite (collectors/sources/, DEFR/DEF rows).", "grp_space")  /* 4 src; satellite 4 */
 
 /* Cyber threat intelligence & hacking: 27 collector(s), 1323 sources */
-COLLECTOR("cyber", "Cyber threat intelligence", "サイバー脅威情報", NULL, "grp_cyber")  /* 214 src; cyber 165,  48, infrastructure 1 */
+COLLECTOR("cyber", "Cyber threat intelligence", "サイバー脅威情報", NULL, "grp_cyber")  /* 215 src; cyber 165,  48, infrastructure 1 */
 COLLECTOR("security", "Security advisories", "セキュリティ勧告", NULL, "grp_cyber")  /* 127 src; advisory 81, vulnerability 26, policy 13 */
 COLLECTOR("hp3b19_cyber", "Cyber — national CERT advisories & routing data (batch 19)", NULL, NULL, "grp_cyber")  /* 122 src; infrastructure 51, threat 51, research 14 */
 COLLECTOR("osint_cyber", "OSINT pivots — cyber", "OSINTピボット — cyber", "Hand-written entity pivots whose category is cyber (collectors/sources/, DEFR/DEF rows).", "grp_cyber")  /* 120 src; cyber 120 */
@@ -754,7 +754,7 @@ COLLECTOR("hp3b33_supplychain", "Software supply chain and package registries (b
 COLLECTOR("cyber_advisory", "Cyber advisories (CERTs)", NULL, NULL, "grp_cyber")  /* 27 src; cyber 27 */
 COLLECTOR("hp_netintel_deep", "Network intelligence — PeeringDB, BGPView (hp)", NULL, NULL, "grp_cyber")  /* 27 src; cyber 24, investigation 2, infrastructure 1 */
 COLLECTOR("hp3b28_jpdeepweb", "Japan — vulnerability & security-research feeds (batch 28)", NULL, NULL, "grp_cyber")  /* 18 src; threat 13, advisory 5 */
-COLLECTOR("hp3_threat", "Threat intelligence — MITRE ATT&CK, banlists (hp3)", NULL, NULL, "grp_cyber")  /* 17 src; threat 17 */
+COLLECTOR("hp3_threat", "Threat intelligence — MITRE ATT&CK, banlists (hp3)", NULL, NULL, "grp_cyber")  /* 16 src; threat 16 */
 COLLECTOR("hp3b70_catalogue", "World — identifier lookups carried over from the OSINTsaas catalogue (batch 70)", NULL, NULL, "grp_cyber")  /* 16 src; cyber 5, research 5, finance 2 */
 COLLECTOR("hp3b70_keyed", "World — keyed lookup APIs carried over from OSINTsaas, unproven until a key is set (batch 70)", NULL, NULL, "grp_cyber")  /* 14 src; cyber 6, threat 4, environment 1 */
 COLLECTOR("hp3b70_refsearch", "World — search endpoints of sites in the OSINTsaas reference catalogue (batch 70)", NULL, NULL, "grp_cyber")  /* 13 src; cyber 6, corporate 2, research 2 */

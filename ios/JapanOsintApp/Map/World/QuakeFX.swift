@@ -240,7 +240,7 @@ struct QuakeInfoSection: View {
                             stationRow(s)
                         }
                     }
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .clipShape(RoundedRectangle(cornerRadius: Radius.md))
                     if stations.count > 40 {
                         Text("+\(stations.count - 40) more stations")
                             .font(.caption2).foregroundStyle(theme.textMuted)
@@ -255,7 +255,7 @@ struct QuakeInfoSection: View {
 
     private func stationRow(_ s: JmaStation) -> some View {
         let cls = ShindoScale.find(s.intensityKey)
-        return HStack(spacing: 8) {
+        return HStack(spacing: Space.sm) {
             Text(cls?.label ?? s.intensityKey)
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.white)
@@ -267,8 +267,8 @@ struct QuakeInfoSection: View {
                 .lineLimit(1)
             Spacer()
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
+        .padding(.horizontal, Space.sm)
+        .padding(.vertical, Space.xs)
         .background(theme.surfaceElevated)
     }
 

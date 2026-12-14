@@ -334,14 +334,14 @@ struct WorldWeatherPanel: View {
             if let wind { windRow(wind) }
         }
         .padding(.horizontal, 10)
-        .padding(.vertical, 8)
-        .mapBarSurface(in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .padding(.vertical, Space.sm)
+        .mapBarSurface(in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
     }
 
     @ViewBuilder
     private func rainRow(_ m: RainRadarModel) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            HStack(spacing: Space.sm) {
                 Image(systemName: "cloud.rain").foregroundStyle(theme.accentAlt)
                     .accessibilityHidden(true)
                 Picker("Radar source", selection: Binding(
@@ -361,7 +361,7 @@ struct WorldWeatherPanel: View {
                 .accessibilityLabel(m.playing ? "Pause radar loop" : "Play radar loop")
             }
             if m.frames.count > 1 {
-                HStack(spacing: 8) {
+                HStack(spacing: Space.sm) {
                     Slider(value: Binding(
                         get: { Double(m.index) },
                         set: { m.stop(); m.index = Int($0.rounded()) }

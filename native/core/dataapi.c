@@ -472,6 +472,26 @@ int dataapi_layer_is_fused(const char *id) {
   return fusion_enabled() && id && fusion_rule_for_layer(id) != NULL;
 }
 
+int dataapi_fusion_cached(const char *layer_id, long long *features,
+                          long long *rows, long long *fused_groups,
+                          long long *age_s) {
+  if (!layer_id || !*layer_id) return 0;
+  int found = 0;
+  pthread_mutex_lock(&g_fz_mu);
+  for (int i = 0; i < FUSION_CACHE_SLOTS; i++) {
+    const fz_entry *e = &g_fz[i];
+    if (!e->layer[0] || strcmp(e->layer, layer_id) != 0) continue;
+    if (features) *features = e->ngroups;
+    if (rows) *rows = e->nrows;
+    if (fused_groups) *fused_groups = e->fused_groups;
+    if (age_s) *age_s = (long long)(time(NULL) - e->built);
+    found = 1;
+    break;
+  }
+  pthread_mutex_unlock(&g_fz_mu);
+  return found;
+}
+
 /* COUNT(*) and MAX(rowid) of `where` in one pass; 0 on success. */
 static int count_max_where(db_handle *db, const char *where,
                            long long *count, long long *maxrow) {
@@ -843,18 +863,49 @@ char *dataapi_layer_fc(db_handle *db, const char *layer_id,
 
 char *dataapi_layer_fc_ex(db_handle *db, const char *layer_id,
                           int limit, int offset, int fuse) {
+  return dataapi_layer_fc_win(db, layer_id, limit, offset, fuse, -1);
+}
+
+char *dataapi_layer_fc_win(db_handle *db, const char *layer_id,
+                           int limit, int offset, int fuse, long window_sec) {
   if (!db || !layer_id || !*layer_id) return NULL;
 
   int member_count = 0, is_generated = 0;
   char *where = layer_where(db, layer_id, &member_count, &is_generated);
   if (!where) return NULL;                                /* unknown → 404 */
 
+  /* THE TIME WINDOW (layers.def LAYER_WINDOW, or ?window=<seconds>). The
+   * window narrows the predicate before anything is counted or paged, so
+   * records_available / truncated / next_offset describe the WINDOWED set,
+   * and the records the window leaves out are counted separately and stated
+   * in _meta.window (rule 2: bounded in-band). The basis is the record's own
+   * published_at (GDELT's DATEADDED), else when it carries none the time it
+   * was fetched. ISO-8601 UTC strings compare in time order. */
+  int declared_window = window_sec < 0;
+  long win = declared_window ? layertab_window_sec(layer_id) : window_sec;
+  char win_from[40] = "";
+  long long win_outside = -1, win_total = -1;
+  if (win > 0) {
+    jo_iso_epoch_s((long long)time(NULL) - win, win_from, sizeof win_from);
+    win_total = count_where(db, where);
+    char *w2 = sqlite3_mprintf("(%s) AND COALESCE(NULLIF(published_at,''), fetched_at) >= %Q",
+                               where, win_from);
+    if (!w2) { free(where); return NULL; }
+    char *w3 = strdup(w2);
+    sqlite3_free(w2);
+    if (!w3) { free(where); return NULL; }
+    free(where);
+    where = w3;
+  }
+
   int lim = limit > 0 ? limit : LAYER_FC_DEFAULT_LIMIT;
   if (lim > LAYER_FC_MAX_LIMIT) lim = LAYER_FC_MAX_LIMIT;
   int off = offset > 0 ? offset : 0;
 
+  /* The fusion grouping is cached per layer over its WHOLE predicate; a
+   * windowed request is served unfused (stated in _meta.fusion below). */
   const fusion_rule *rule =
-    (fuse && fusion_enabled() && !is_generated) ? fusion_rule_for_layer(layer_id) : NULL;
+    (fuse && fusion_enabled() && !is_generated && win <= 0) ? fusion_rule_for_layer(layer_id) : NULL;
   long long available = -1, raw_count = -1, maxrow = 0;
   cJSON *feats = NULL;
   fz_page pg; memset(&pg, 0, sizeof pg);
@@ -913,6 +964,19 @@ char *dataapi_layer_fc_ex(db_handle *db, const char *layer_id,
   cJSON_AddBoolToObject(m, "truncated", truncated);
   if (truncated)
     cJSON_AddNumberToObject(m, "next_offset", (double)(off + consumed));
+  if (win > 0) {
+    if (available >= 0 && win_total >= 0 && !fused) win_outside = win_total - available;
+    cJSON *w = cJSON_AddObjectToObject(m, "window");
+    cJSON_AddNumberToObject(w, "seconds", (double)win);
+    cJSON_AddStringToObject(w, "from", win_from);
+    cJSON_AddStringToObject(w, "basis", "published_at, else fetched_at");
+    cJSON_AddBoolToObject(w, "declared", declared_window);
+    if (win_total < 0) cJSON_AddNullToObject(w, "records_total");
+    else cJSON_AddNumberToObject(w, "records_total", (double)win_total);
+    if (win_outside < 0) cJSON_AddNullToObject(w, "records_outside");
+    else cJSON_AddNumberToObject(w, "records_outside", (double)win_outside);
+    cJSON_AddStringToObject(w, "all", "?window=0 serves every stored record");
+  }
   cJSON_AddStringToObject(m, "served_from", "intel_items");
   if (rule) {
     /* Fusion is stated, never silent: what was folded, on which keys. The
@@ -951,6 +1015,10 @@ char *dataapi_layer_fc_ex(db_handle *db, const char *layer_id,
         "fusion could not be computed for this request; stored rows are "
         "served one by one");
     }
+  } else if (win > 0 && fuse && fusion_rule_for_layer(layer_id)) {
+    cJSON *fz = cJSON_AddObjectToObject(m, "fusion");
+    cJSON_AddBoolToObject(fz, "applied", 0);
+    cJSON_AddStringToObject(fz, "note", "a time-windowed view is served unfused");
   } else if (!fuse && fusion_rule_for_layer(layer_id)) {
     cJSON *fz = cJSON_AddObjectToObject(m, "fusion");
     cJSON_AddBoolToObject(fz, "applied", 0);

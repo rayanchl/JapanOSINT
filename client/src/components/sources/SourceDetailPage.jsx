@@ -6,7 +6,7 @@ import { useApi } from '../../hooks/useApi.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import RunControl from './RunControl.jsx';
 import { useAuthOptional } from '../../auth/AuthContext.jsx';
-import { Page, Card, Section, Pill, Button, KV, ErrorNotice, LoadingState, BoundNote, PagedFooter, Mono, Toggle, Input, Field, Segmented, LinkButton, cx, toast } from '../ui/kit.jsx';
+import { Page, Card, Section, Pill, Button, KV, ErrorNotice, LoadingState, BoundNote, PagedFooter, Mono, Toggle, Input, Field, Segmented, LinkButton, Table, cx, toast } from '../ui/kit.jsx';
 import { isSafeUrl } from '../../utils/safeUrl.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 import {
@@ -297,27 +297,20 @@ export function describePaging(pg) {
 }
 
 /* The run table, shared by the latest-runs block and the paged full history. */
+/* Paged newest-first from the server, so no column sorts in the browser. */
+const RUN_COLUMNS = [
+  { key: 'timestamp', header: 'When', className: 'font-mono', nowrap: true, render: (r) => <span title={r.timestamp}>{relativeTime(r.timestamp)}</span> },
+  { key: 'status', header: 'Status', render: (r) => <Pill tone={r.status === 'ok' ? 'success' : 'danger'}>{r.status}</Pill> },
+  { key: 'records_fetched', header: 'Fetched', align: 'right', className: 'font-mono', render: (r) => fmtCount(r.records_fetched) },
+  { key: 'stored', header: 'Stored', align: 'right', className: 'font-mono', render: (r) => (r.stored == null ? NOT_MEASURED : fmtCount(r.stored)) },
+  { key: 'duration_ms', header: 'ms', align: 'right', className: 'font-mono', render: (r) => (r.duration_ms == null ? '—' : r.duration_ms) },
+  { key: 'bytes_fetched', header: 'Bytes', align: 'right', className: 'font-mono',
+    render: (r) => <span title={r.bytes_fetched == null ? 'run predates byte accounting' : `${r.bytes_fetched} bytes`}>{r.bytes_fetched == null ? NOT_MEASURED : fmtBytes(r.bytes_fetched)}</span> },
+  { key: 'error', header: 'Error', className: 'text-osint-muted break-all', render: (r) => r.error || '' },
+];
+
 function RunsTable({ runs }) {
-  if (!runs.length) return <span className="text-xs text-osint-muted">this source has never run</span>;
-  return (
-    <table className="w-full text-[11px]">
-      <caption className="sr-only">Fetch runs, newest first</caption>
-      <thead><tr className="text-osint-muted text-left"><th scope="col" className="py-1 pr-2">when</th><th scope="col" className="pr-2">status</th><th scope="col" className="pr-2 text-right">fetched</th><th scope="col" className="pr-2 text-right">stored</th><th scope="col" className="pr-2 text-right">ms</th><th scope="col" className="pr-2 text-right">bytes</th><th scope="col">error</th></tr></thead>
-      <tbody>
-        {runs.map((r) => (
-          <tr key={r.id} className="border-t border-osint-border/40">
-            <td className="py-1 pr-2 font-mono whitespace-nowrap" title={r.timestamp}>{relativeTime(r.timestamp)}</td>
-            <td className="pr-2"><Pill tone={r.status === 'ok' ? 'success' : 'danger'}>{r.status}</Pill></td>
-            <td className="pr-2 text-right font-mono">{fmtCount(r.records_fetched)}</td>
-            <td className="pr-2 text-right font-mono">{r.stored == null ? NOT_MEASURED : fmtCount(r.stored)}</td>
-            <td className="pr-2 text-right font-mono">{r.duration_ms == null ? '—' : r.duration_ms}</td>
-            <td className="pr-2 text-right font-mono" title={r.bytes_fetched == null ? 'run predates byte accounting' : `${r.bytes_fetched} bytes`}>{r.bytes_fetched == null ? NOT_MEASURED : fmtBytes(r.bytes_fetched)}</td>
-            <td className="text-osint-muted break-all">{r.error || ''}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
+  return <Table dense caption="Fetch runs, newest first" rows={runs} columns={RUN_COLUMNS} empty="This source has never run." />;
 }
 
 /* Every run of the source, paged in place through the API client (the route

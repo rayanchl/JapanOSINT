@@ -25,7 +25,7 @@ import { layoutTile, tileHeight, pickTiles } from '../cameras/mapTileLayout.js';
 import { CAMERA_LAYERS, normalizeCamera } from '../cameras/normalize.js';
 import { openCamera } from '../cameras/wallStore.js';
 import { ensureDetails } from '../cameras/details.js';
-import { canPlayHlsNatively } from '../cameras/hls.js';
+import { attachHls } from '../cameras/hls.js';
 import AuthedImg from '../cameras/AuthedImg.jsx';
 import { Button } from '../../components/ui/kit.jsx';
 
@@ -125,12 +125,10 @@ function VideoMedia({ camera, onReady, onFail }) {
       return undefined;
     }
 
-    /* HLS: native playback only (no hls.js bundled); elsewhere the tile
-       withdraws and the camera stays a dot that opens on click. */
-    if (!canPlayHlsNatively(el)) { onFail(); return undefined; }
-    el.src = url;
-    el.play().catch(() => {});
-    return undefined;
+    /* HLS: native, else hls.js (fetched on first use); where neither plays,
+       or the stream fails, the tile withdraws and the camera stays a dot
+       that opens on click. */
+    return attachHls(el, url, { onError: onFail, onUnsupported: onFail });
   }, [kind, url, cacheBust, onFail]);
 
   return (

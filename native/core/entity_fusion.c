@@ -18,10 +18,24 @@
 
 #define FUSE(DT, MOT, IDC, URLK, PROX, NAMEK, TIMEK) \
   { DT, MOT, IDC, URLK, PROX, NAMEK, TIMEK },
+#define FUSE_HOST_ALIAS(ALIAS, CANON, WHY)
 static const fusion_rule RULES[] = {
 #include "fusion_keys.def"
 };
 #undef FUSE
+#undef FUSE_HOST_ALIAS
+
+/* Host aliases for `@host:` key parts (fusion_keys.def FUSE_HOST_ALIAS):
+ * one deployment served under two names, measured, never guessed. */
+typedef struct { const char *alias, *canon; } host_alias;
+#define FUSE(DT, MOT, IDC, URLK, PROX, NAMEK, TIMEK)
+#define FUSE_HOST_ALIAS(ALIAS, CANON, WHY) { ALIAS, CANON },
+static const host_alias HOST_ALIASES[] = {
+#include "fusion_keys.def"
+  { NULL, NULL }
+};
+#undef FUSE
+#undef FUSE_HOST_ALIAS
 enum { NRULES = (int)(sizeof RULES / sizeof *RULES) };
 
 int fusion_rule_count(void) { return NRULES; }
@@ -384,6 +398,12 @@ static int part_text(const cJSON *props, const char *part, char *out, size_t cap
     if (!n || n >= cap) return 0;
     for (size_t i = 0; i < n; i++) out[i] = (char)tolower((unsigned char)p[i]);
     out[n] = 0;
+    for (const host_alias *h = HOST_ALIASES; h->alias; h++)
+      if (!strcmp(out, h->alias)) {
+        if (strlen(h->canon) >= cap) return 0;
+        snprintf(out, cap, "%s", h->canon);
+        break;
+      }
     return 1;
   }
   return scalar_text(cJSON_GetObjectItemCaseSensitive(props, part), out, cap);

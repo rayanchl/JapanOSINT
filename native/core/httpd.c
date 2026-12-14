@@ -2203,7 +2203,16 @@ static char *layer_geojson_route(db_handle *db, const char *tenant, const char *
   int fuse = 1;
   v[0] = 0;
   if (hs_get_var(&q, "fuse", v, sizeof v) > 0 && (v[0] == '0' || v[0] == 'f')) fuse = 0;
-  char *body = dataapi_layer_fc_ex(db, id, lim, off, fuse);
+  /* ?window=<seconds>: the time window (0 = every stored record); absent =
+   * the layer's declared default (core/layers.def LAYER_WINDOW). */
+  long win = -1;
+  v[0] = 0;
+  if (hs_get_var(&q, "window", v, sizeof v) > 0) {
+    char *end = NULL;
+    long w = strtol(v, &end, 10);
+    if (end && end != v && *end == 0 && w >= 0) win = w;
+  }
+  char *body = dataapi_layer_fc_win(db, id, lim, off, fuse, win);
   if (!body) {
     *status = 404;
     return strdup("{\"error\":\"Layer not found\"}");
@@ -3240,6 +3249,9 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       cJSON *jb = bdy ? cJSON_Parse(bdy) : NULL; free(bdy);
       cJSON *qj = jb ? cJSON_GetObjectItem(jb, "query") : NULL;
       cJSON *mr = jb ? cJSON_GetObjectItem(jb, "max_rounds") : NULL;
+      /* Opt-in entity review between rounds; anything but `true` is off. */
+      cJSON *rvw = jb ? cJSON_GetObjectItem(jb, "review") : NULL;
+      int review = cJSON_IsTrue(rvw);
       /* Clamp as a DOUBLE before the narrowing cast. searchapi_analyze()
        * enforces SEARCH_MAX_ROUNDS_CEILING, but it takes an int, and
        * converting a double that is outside int range — {"max_rounds":1e300},
@@ -3262,9 +3274,9 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         return;
       }
       int ast = 200;
-      char *body = searchapi_analyze(g_db, stc.tenant_id, stc.user_id,
+      char *body = searchapi_analyze_ex(g_db, stc.tenant_id, stc.user_id,
         (qj && cJSON_IsString(qj)) ? qj->valuestring : NULL,
-        rounds, &ast);
+        rounds, review, &ast);
       if (jb) cJSON_Delete(jb);
       if (!body && ast == 429) {
         reply_json(c, 429,
@@ -3328,6 +3340,26 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
       reply_json(c, rst, body); free(body); return;
     }
+    /* POST /api/search/:id/review — {action: continue|finish|cancel,
+     * entities?: [{value,type}], skip?: [{value,type}]}: the owner's answer to
+     * a run paused for entity review. Only the run's own workspace; a run that
+     * is not waiting answers 409 (core/progress.h progress_review_submit). */
+    { char rid[64];
+      if (seg(u, "/api/search/", "/review", rid, sizeof rid) && !strchr(rid, '/')) {
+        tenant_ctx vtc;
+        if (tenant_or_reply(c, hm, &usr, &vtc) != 0) return;
+        char *bdy = NULL;
+        if (hm->body.len) { bdy = malloc(hm->body.len + 1);
+          if (bdy) { memcpy(bdy, hm->body.buf, hm->body.len); bdy[hm->body.len] = 0; } }
+        char *out = NULL;
+        int st = progress_review_submit(rid, vtc.tenant_id, bdy, &out);
+        free(bdy);
+        if (st == 200 || st == 409) {
+          reply_json(c, st, out ? out : "{}"); free(out); return; }
+        free(out);
+        if (st == 400) { reply_json(c, 400, "{\"error\":\"bad_review\",\"detail\":\"action must be continue, finish or cancel; entities and skip, when given, are arrays of {value,type}\"}"); return; }
+        reply_json(c, 404, "{\"error\":\"not_found\"}"); return;
+      } }
     { char rid[64];
       if (seg(u, "/api/search/results/", "", rid, sizeof rid)) {
         tenant_ctx rtc;

@@ -4,15 +4,14 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-582 variables. A first-boot subset, with example values, is in `.env.example`.
+580 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
 | `ABR_GUID` |  |  | `collectors/pivot/table/hp_apac_deep.c`, `collectors/sources/reg_au_abr.c` |
-| `ABUSECH_AUTH_KEY` |  |  | `collectors/sources/hash_lookup.c`, `collectors/sources/threatfeeds_world.c`, `collectors/sources/world_c2_links.c` |
+| `ABUSECH_AUTH_KEY` |  |  | `collectors/pivot/table/hp3b19_cyber.c`, `collectors/sources/hash_lookup.c`, `collectors/sources/threatfeeds_world.c` and 2 more |
 | `ABUSEIPDB_API_KEY` |  |  | `collectors/sources/abuseipdb_jp.c`, `collectors/sources/ipthreat_world2.c` |
 | `ABUSEIPDB_LIMIT` | `10000` | `1..LONG_MAX` | `collectors/sources/abuseipdb_jp.c` |
-| `ABUSE_CH_AUTH_KEY` |  |  | `collectors/sources/hash_lookup.c`, `collectors/sources/threatfeeds_world.c`, `collectors/sources/world_c2_links.c`, `lib/threatintel.c` |
 | `ACLED_EMAIL` |  |  | `collectors/sources/conflict_acled.c` |
 | `ACLED_PASSWORD` |  |  | `collectors/sources/conflict_acled.c` |
 | `ACLED_WINDOW_DAYS` | `30` | `1..3650` | `collectors/sources/conflict_acled.c` |
@@ -347,6 +346,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_SCHED_STAGGER_SEC` | `3` | `0..86400` | `core/scheduler.c` |
 | `JO_SCHED_WORKERS` | `40` | `1..256` | `core/scheduler.c` |
 | `JO_SCHEMA` |  |  | `core/db.c` |
+| `JO_SEARCH_REVIEW_TIMEOUT_SEC` | `900` | `5..86400` | `core/pipeline.c` |
 | `JO_SENSORCOMMUNITY_MAX` |  | `1..INT_MAX` | `collectors/sources/eni_sensor_community_air.c` |
 | `JO_SHAPE_NOTICES` |  |  | `lib/osintemit.h` |
 | `JO_SINK_BATCH` | `200` | `1..100000` | `core/intel.c` |
@@ -416,7 +416,6 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `LLM_TRIAGE_MODEL` |  |  | `collectors/pod/anomaly_triage.c` |
 | `LLM_TRIAGE_TIMEOUT_MS` | `30000` | `1..INT_MAX` | `collectors/pod/anomaly_triage.c` |
 | `LUUP_MOBILE_TOKEN` |  |  | `collectors/sources/luup_private.c` |
-| `MALWAREBAZAAR_AUTH_KEY` |  |  | `collectors/sources/hash_lookup.c`, `collectors/sources/threatfeeds_world.c` |
 | `MAPFAN_API_KEY` |  |  | `collectors/sources/mapfan_api.c` |
 | `MARINETRAFFIC_API_KEY` |  |  | `collectors/sources/marinetraffic_jp.c` |
 | `MECAB_IPADIC` |  |  | `core/fts.c` |
@@ -538,7 +537,6 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `TELEGRAM_API_ID` |  |  | `collectors/sources/telegram_jp_channels.c` |
 | `TELLUS_TOKEN` |  |  | `collectors/sources/tellus_satellite.c` |
 | `TGSTAT_API_KEY` |  |  | `collectors/sources/telegram_jp_channels.c` |
-| `THREATFOX_AUTH_KEY` |  |  | `lib/threatintel.c` |
 | `THREATFOX_DAYS` | `3` | `1..LONG_MAX` | `collectors/sources/threatfox_jp.c` |
 | `THREATFOX_MIN_CONFIDENCE` | `75` | `0..100` | `collectors/sources/threatfox_jp.c` |
 | `TIKTOK_MS_TOKEN` |  |  | `collectors/sources/tiktok_geo.c` |

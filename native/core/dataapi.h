@@ -62,9 +62,29 @@ char *dataapi_layer_fc(db_handle *db, const char *layer_id,
 char *dataapi_layer_fc_ex(db_handle *db, const char *layer_id,
                           int limit, int offset, int fuse);
 
+/* The same, with the time window chosen: window_sec < 0 = the layer's
+ * declared default (layers.def LAYER_WINDOW; none = whole layer), 0 = the
+ * whole layer, > 0 = records whose published_at (else fetched_at) is within
+ * the last window_sec seconds. A windowed response carries _meta.window
+ * {seconds, from, basis, declared, records_total, records_outside}. */
+char *dataapi_layer_fc_win(db_handle *db, const char *layer_id,
+                           int limit, int offset, int fuse, long window_sec);
+
 /* 1 when GET /api/data/<id> must be served by the fused layer builder rather
  * than a per-source or sweep path: `id` is a curated layer with a fusion
  * rule (and fusion is on), so both clients read the same entities. */
 int dataapi_layer_is_fused(const char *id);
+
+/* What the fusion cache knows about a fused layer, WITHOUT building it: the
+ * entity count of its last grouping (`features`), the stored rows that
+ * grouping covered (`rows`), the groups with more than one member, and the
+ * grouping's age in seconds. Returns 1 when a grouping is cached, 0 when none
+ * is (the layer has not been served since start-up or its entry was evicted)
+ * — then nothing is written. GET /api/layers reads this so its counts are
+ * entity-aware at no cost; a count it cannot read cheaply is null there,
+ * never estimated. */
+int dataapi_fusion_cached(const char *layer_id, long long *features,
+                          long long *rows, long long *fused_groups,
+                          long long *age_s);
 
 #endif

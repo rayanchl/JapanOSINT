@@ -11,7 +11,7 @@ import RunControl from '../sources/RunControl.jsx';
 import CollectorTtlsTab from './CollectorTtlsTab.jsx';
 import StationMergesTab from './StationMergesTab.jsx';
 import {
-  Page, Section, Row, Card, Pill, Button, Input, Field, Segmented, Sheet, Toggle,
+  Page, Section, SectionLabel, Row, Card, Pill, Button, Input, Field, Segmented, Sheet, Toggle, StatTile, Table,
   ConfirmDialog, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, KV, Spinner, cx, toast, RefreshButton, Tabs } from '../ui/kit.jsx';
 
 /**
@@ -132,6 +132,18 @@ export default function AdminPage() {
  * and a refusal is still rendered as the server's.
  */
 const AUDIT_PAGE = 100;
+/* Paged by chain order on the server: no column sorts in the browser. */
+const AUDIT_COLUMNS = [
+  { key: 'chain_seq', header: 'Seq', className: 'font-mono', render: (r) => r.chain_seq ?? '—' },
+  { key: 'ts', header: 'When', className: 'font-mono', nowrap: true, render: (r) => <span title={r.ts}>{shortTime(r.ts)}</span> },
+  { key: 'action', header: 'Action', className: 'font-mono' },
+  { key: 'target', header: 'Target', className: 'font-mono break-all', render: (r) => r.target || '' },
+  { key: 'user_id', header: 'User', className: 'font-mono break-all', render: (r) => r.user_id || '' },
+  { key: 'ip', header: 'IP', className: 'font-mono', render: (r) => r.ip || '' },
+  { key: 'row_hash', header: 'Hash', className: 'font-mono text-osint-muted',
+    render: (r) => <span title={r.row_hash || 'unchained'}>{r.row_hash ? `${String(r.row_hash).slice(0, 10)}…` : 'unchained'}</span> },
+];
+
 export function AuditTab() {
   const auth = useAuth();
   const [chain, setChain] = useState('workspace');
@@ -190,26 +202,7 @@ export function AuditTab() {
         {state.loading && rows.length === 0 && <LoadingState label="Loading audit events…" />}
         {state.error && <div className="p-2"><ErrorNotice error={state.error} title={opError(state.error) || 'Could not load the audit log'} onRetry={() => load(0)} /></div>}
         {!state.loading && !state.error && rows.length === 0 && <EmptyState title={chain === 'platform' ? 'No audit events recorded in the platform chain.' : 'No audit events recorded for this workspace.'} />}
-        {rows.length > 0 && (
-          <div className="overflow-x-auto">
-            <table className="w-full text-[11px]">
-              <thead><tr className="text-osint-muted text-left border-b border-osint-border"><th className="px-3 py-1">seq</th><th className="pr-2">when</th><th className="pr-2">action</th><th className="pr-2">target</th><th className="pr-2">user</th><th className="pr-2">ip</th><th>hash</th></tr></thead>
-              <tbody>
-                {rows.map((r) => (
-                  <tr key={r.id} className="border-b border-osint-border/30 align-top">
-                    <td className="px-3 py-1 font-mono">{r.chain_seq ?? '—'}</td>
-                    <td className="pr-2 font-mono whitespace-nowrap" title={r.ts}>{shortTime(r.ts)}</td>
-                    <td className="pr-2 font-mono">{r.action}</td>
-                    <td className="pr-2 font-mono break-all">{r.target || ''}</td>
-                    <td className="pr-2 font-mono break-all">{r.user_id || ''}</td>
-                    <td className="pr-2 font-mono">{r.ip || ''}</td>
-                    <td className="font-mono text-osint-muted" title={r.row_hash || 'unchained'}>{r.row_hash ? `${String(r.row_hash).slice(0, 10)}…` : 'unchained'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+        {rows.length > 0 && <Table dense framed={false} caption="Audit events" rows={rows} columns={AUDIT_COLUMNS} />}
         {rows.length > 0 && (
           <div className="flex items-center gap-2 px-3 py-2 text-[11px] font-mono text-osint-muted">
             <span>{rows.length} events shown{mayHaveMore ? ' · the last page was full, so more may exist (the server reports no total)' : ' · end of the log'}</span>
@@ -254,16 +247,6 @@ function parsePatch(patch) {
   if (!patch) return null;
   if (typeof patch === 'object') return patch;
   try { return JSON.parse(patch); } catch { return null; }
-}
-
-function StatCard({ label, value, tone }) {
-  const color = { success: 'text-neon-green', warning: 'text-accent', cyan: 'text-neon-cyan', danger: 'text-neon-red', neutral: 'text-osint-muted' }[tone] || 'text-osint-text';
-  return (
-    <Card className="text-center py-3">
-      <div className={cx('font-mono text-xl font-bold', color)}>{value ?? 0}</div>
-      <div className="text-[10px] text-osint-muted">{label}</div>
-    </Card>
-  );
 }
 
 function UrlDiff({ oldUrl, newUrl }) {
@@ -388,16 +371,19 @@ export function MaintenanceTab({ onOpenSource }) {
 
       {d && (
         <>
-          <Section label={`Last ${d.window_hours ?? hours}h`}>
-            <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
-              <StatCard label="Auto-fixed" value={t.merged} tone="success" />
-              <StatCard label="Awaiting" value={awaitingList.total ?? (awaitingList.hasMore ? `${awaiting.length}+` : awaiting.length)} tone="warning" />
-              <StatCard label="Needs human" value={t.needs_human} tone="cyan" />
-              <StatCard label="Verified" value={t.verified} tone="warning" />
-              <StatCard label="Rejected" value={t.rejected} tone="neutral" />
-              <StatCard label="Errors" value={t.error} tone="danger" />
+          {/* A count the digest did not carry is not measured: StatTile shows
+              it as such instead of the 0 the old tiles printed. */}
+          <section className="space-y-1.5" aria-label={`Last ${d.window_hours ?? hours}h`}>
+            <SectionLabel>{`Last ${d.window_hours ?? hours}h`}</SectionLabel>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
+              <StatTile label="Auto-fixed" value={t.merged} tone="success" />
+              <StatTile label="Awaiting" value={awaitingList.total ?? (awaitingList.hasMore ? `${awaiting.length}+` : awaiting.length)} tone="warning" />
+              <StatTile label="Needs human" value={t.needs_human} tone="cyan" />
+              <StatTile label="Verified" value={t.verified} tone="warning" />
+              <StatTile label="Rejected" value={t.rejected} />
+              <StatTile label="Errors" value={t.error} tone="danger" />
             </div>
-          </Section>
+          </section>
 
           <Section label={`Awaiting your review · ${boundLabel(awaiting.length, awaitingList.total, awaitingList.hasMore)}`} padded={false}>
             {awaiting.length === 0 ? <EmptyState title="No staged fixes waiting." /> : (
@@ -687,6 +673,13 @@ function elapsed(j) {
   return secs < 60 ? `${secs}s` : `${Math.floor(secs / 60)}m ${secs % 60}s`;
 }
 
+/* A sample of the parse, not the whole of it (BoundNote says so): not sortable. */
+const PREVIEW_COLUMNS = [
+  { key: 'breach_id', header: 'ID', render: (r) => <><div className="font-mono text-osint-text truncate max-w-[220px]">{r.breach_id}</div><div className="text-osint-muted truncate max-w-[220px]">{r.name}</div></> },
+  { key: 'pwn_count', header: 'Accounts', align: 'right', className: 'font-mono text-osint-muted', render: (r) => (r.pwn_count != null ? r.pwn_count.toLocaleString() : '—') },
+  { key: 'breach_date', header: 'Breached', align: 'right', className: 'font-mono text-osint-muted', render: (r) => r.breach_date || '—' },
+];
+
 function StepCard({ n, title, hint, children }) {
   return (
     <Card className="space-y-2">
@@ -783,9 +776,9 @@ function BreachTab() {
 
       <div className="grid gap-4 md:grid-cols-2">
         <StepCard n={1} title="Catalog" hint="Breaches known to the server, from the local seed file.">
-          <div className="flex gap-6">
-            <div><div className="font-mono text-xl font-bold text-osint-text">{summary ? (summary.breachTotal ?? 0).toLocaleString() : '—'}</div><div className="text-[10px] text-osint-muted">catalogued</div></div>
-            <div><div className="font-mono text-xl font-bold text-neon-red">{summary ? (summary.breachMaterialized ?? 0).toLocaleString() : '—'}</div><div className="text-[10px] text-osint-muted">with records</div></div>
+          <div className="grid grid-cols-2 gap-2">
+            <StatTile label="Catalogued" value={summary?.breachTotal != null ? summary.breachTotal.toLocaleString() : null} />
+            <StatTile label="With records" value={summary?.breachMaterialized != null ? summary.breachMaterialized.toLocaleString() : null} tone="danger" />
           </div>
           <Button busy={runningCollector} onClick={runCollector}><LuPlay size={12} /> Run collector</Button>
           <div className="text-[11px] text-osint-muted">Runs the breach-corpus collector, which loads the seed straight into the catalog — the same thing step 3 does, on the server&apos;s daily schedule.</div>
@@ -801,20 +794,7 @@ function BreachTab() {
                 <Pill tone="success">{preview.rows_new} new</Pill><Pill>{preview.rows_existing} existing</Pill><Pill>{preview.format}</Pill>
               </div>
               <div className="font-mono text-[10px] text-osint-muted break-all">{preview.path}</div>
-              <div className="overflow-x-auto rounded-md border border-osint-border bg-osint-bg">
-                <table className="w-full text-[11px]">
-                  <thead><tr className="text-left font-mono text-[9px] uppercase tracking-wider text-osint-muted"><th className="px-2 py-1">ID</th><th className="px-2 py-1 text-right">Accounts</th><th className="px-2 py-1 text-right">Breached</th></tr></thead>
-                  <tbody>
-                    {(preview.sample || []).map((r) => (
-                      <tr key={r.breach_id} className="border-t border-osint-border">
-                        <td className="px-2 py-1"><div className="font-mono text-osint-text truncate max-w-[220px]">{r.breach_id}</div><div className="text-[10px] text-osint-muted truncate max-w-[220px]">{r.name}</div></td>
-                        <td className="px-2 py-1 text-right font-mono text-osint-muted">{r.pwn_count != null ? r.pwn_count.toLocaleString() : '—'}</td>
-                        <td className="px-2 py-1 text-right font-mono text-osint-muted">{r.breach_date || '—'}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <Table dense scroll="none" caption="Parsed rows (sample)" rowKey="breach_id" rows={preview.sample || []} columns={PREVIEW_COLUMNS} empty="The parse returned no sample rows." />
               <BoundNote shown={(preview.sample || []).length} total={preview.rows_parsed} noun="parsed rows (sample)" />
               {preview.rows_skipped > 0 && <div className="text-[11px] text-osint-muted">Skipped rows are the header plus names that normalize to an empty id (non-Latin catalog names have no usable slug).</div>}
             </div>

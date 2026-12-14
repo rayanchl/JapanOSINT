@@ -95,6 +95,37 @@ stored with `geom_source = 'record-crs'` and `geo_from_fields`, `geo_crs`,
 `geo_basis` in their properties; no `geo_precision` (it is the record's own
 point).
 
+**Lines and polygons (2026-12-11).** A record whose own geometry is a line
+or polygon with no server centroid (ArcGIS `geometry.rings` / `geometry.paths`,
+GeoJSON Polygon / MultiPolygon / LineString / MultiLineString), under the same
+declared-CRS rules, is reduced by `recgeo_shape_point()` to one point computed
+from that geometry, and `geo_precision` says which: `polygon-centroid` (the
+area-weighted centroid of the largest ring, only when it lies inside the
+shape), `polygon-label-point` (the midpoint of the widest interior span on the
+horizontal through that centroid, holes respected; for a concave shape whose
+centroid falls outside) or `line-midpoint` (half-way along the longest part by
+length). Refused when hpengine stamped the record `_array_truncated` /
+`_fields_dropped` (a partial ring gives a wrong point), when a vertex does not
+convert, or when the shape spans more than 180° of longitude. Pinned in
+`test_localgeo`.
+
+**ArcGIS rows without `outSR` (2026-12-11).** The 146 literal ArcGIS `/query`
+URLs in the tree that asked for geometry without `outSR`: 86 are `f=geojson`
+(WGS84 by the format, read by the GeoJSON path), 60 `f=json`. Each `f=json`
+URL was fetched with and without `&outSR=4326`; 30 answered with
+`spatialReference.wkid = 4326` and coordinates in range (native SRs 2277 Texas
+State Plane, 2157, 2932, 3057, 3857, 4203, 4269) and were converted. Not
+converted: 13 failed to fetch (Tel Aviv `IView2` answers 571, SEGEMAR 500),
+10 serve no geometry (tables), 6 carry an entity token (pivots, not probed
+generically), 1 requires a token.
+
+**US State Plane `point_x`/`point_y`.** Still refused: no source in the tree
+declares the State Plane zone of those attributes. Of the rows whose layer
+publishes `POINT_X`/`POINT_Y`, every one but one already asks `outSR=4326`, so
+it is placed from its geometry; the one exception (`JO53_AGS_SERVICES_EU1_
+BOLLARD`) asks `returnGeometry=false`. The Austin crime layer (native SR 2277,
+Texas State Plane) is now asked for `outSR=4326`: the server converts it.
+
 **Projection self-check on real data.** Every 街区 row of MLIT 24.0a carries
 both its plane rectangular X/Y and its latitude/longitude, so the builder
 inverts every row's X/Y and compares: of 17,895,301 rows, 15,575,569 agree

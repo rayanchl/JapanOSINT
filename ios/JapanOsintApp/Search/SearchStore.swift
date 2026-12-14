@@ -31,11 +31,11 @@ final class SearchStore: ObservableObject {
     private var phaseShownAt: [String: Date] = [:]      // id → when displayed phase began
     private var displayedPhase: [String: String] = [:]  // id → phase currently on screen
 
-    func start(_ query: String, api: API) async {
+    func start(_ query: String, api: API, review: Bool = false) async {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !q.isEmpty else { return }
         do {
-            let resp = try await api.searchAnalyze(q)
+            let resp = try await api.searchAnalyze(q, review: review)
             let id = resp.request_id
             if let k = resp.stream_key, !k.isEmpty { streamKeys[id] = k }
             active.insert(Run(id: id, query: q, snapshot: nil, finished: false), at: 0)
@@ -168,6 +168,7 @@ final class SearchStore: ObservableObject {
         guard event == "progress", let d = data.data(using: .utf8) else { return }
         guard let snap = try? JSONDecoder().decode(SearchSnapshot.self, from: d) else { return }
         let terminal = snap.done == true || snap.phase == "completed" || snap.phase == "error"
+            || snap.phase == "cancelled"
         // The phase whose spinner we're about to surface. A nil-phase frame is
         // a mid-stage progress tick, so it keeps the current phase (no dwell).
         let target = terminal ? "completed" : (snap.phase ?? displayedPhase[id] ?? "queued")

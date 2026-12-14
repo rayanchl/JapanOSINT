@@ -106,7 +106,14 @@ FUSE("port-facility", "static",
  * platform_host + upstream_id; the hpengine map-icon rows of the same
  * deployments (JO29A_CAM_511*_MAPICONS, bridged onto this layer) say it as
  * their endpoint's host + itemId. Measured 2026-12-09: Idaho, 457 of 457
- * hpengine rows carry the id of an ibi511 camera at the same point. */
+ * hpengine rows carry the id of an ibi511 camera at the same point.
+ * Measured live 2026-12-11 on every other bridged deployment (both sides run
+ * into one scratch DB; docs/entity-fusion-audit-2026-12-09.md): AB 352/352,
+ * AK 169/169, GA 4,331/4,331, LA 336/336, ON 977/977, PA 1,591/1,591,
+ * CT 347/347, FL 5,047/5,047, New England 365/365, NC 1,032/1,032 — every
+ * map-icon row has the host+id of an ibi511 camera within 30 m. AZ (644) and
+ * NV (643) matched 100 % on id and point too, but under another host name:
+ * the aliases below. UT and WI answered 403 to this client: not verified. */
 FUSE("camera-feed", "static",
      "camera:any:s=camera_uid,camera_id|"
      "ibi511:any:g=platform_host+upstream_id,@host:endpoint+itemId",
@@ -182,3 +189,22 @@ FUSE("geomagnetic-observatory", "static",
 FUSE("chokepoint", "static",
      "portwatch:any:s=portid,attributes.portid",
      "", 0, "", "")
+
+/* ── host aliases for `@host:` key parts ─────────────────────────────────
+ *
+ * FUSE_HOST_ALIAS(alias, canonical, evidence): one deployment published under
+ * two host names. An `@host:<prop>` value equal to `alias` is read as
+ * `canonical`. Declared only on a measurement that every row of one name has
+ * a row of the other name with the same id at the same point — the evidence
+ * string says which. */
+
+/* AZ511: the map-icon file is on az511.com, cam-world-ibi511 reads the list
+ * on az511.gov. 2026-12-11, live: 644 of 644 az511.com itemIds are an
+ * az511.gov camera id within 30 m. */
+FUSE_HOST_ALIAS("az511.com", "az511.gov",
+                "2026-12-11 live: 644/644 itemIds = az511.gov ids within 30 m")
+
+/* NVRoads: map icons on nvroads.com, the list on www.nvroads.com.
+ * 2026-12-11, live: 643 of 643 match within 30 m. */
+FUSE_HOST_ALIAS("nvroads.com", "www.nvroads.com",
+                "2026-12-11 live: 643/643 itemIds = www.nvroads.com ids within 30 m")

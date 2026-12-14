@@ -54,6 +54,13 @@
  *   modality ∈ "point" | "heatmap" | "line" | "polygon" | "raster" | NULL
  *   (NULL = mixed/undecided, serialized as JSON null).
  *
+ * LAYER_WINDOW(id, seconds) (2026-12-11): a DEFAULT time window for an event
+ * layer that grows without bound. /api/layers/<id>/geojson and /api/data/<id>
+ * then serve the records whose published_at (else fetched_at) falls within
+ * the last `seconds`; _meta.window states the window, its basis and how many
+ * stored records lie outside it, and ?window=0 (or ?window=<seconds>) asks
+ * for the whole layer or another window. It changes no membership.
+ *
  * COUNTRIES (owner decision 2026-12-09). No row here names a country — the
  * grouping rule forbids it. Every layer's countries are DERIVED, for rows
  * written before or after this note alike, and served on /api/layers as
@@ -239,6 +246,12 @@ LAYER("country-risk", "Country Risk Indicators", "safety",
 LAYER("gdelt", "GDELT Events", "intelligence",
       "geopolitical-event", "point",
       "id:gdelt-events|layer:gdelt")
+/* Worldwide since 2026-12-09: ~1-2k events per 15-minute slice, so the layer
+ * gains ~100-200k rows a day and the client's paged load (5,000 a page, up to
+ * 400 pages) would pull them all. The default view is the last 24 hours by
+ * the event's DATEADDED (published_at); the rest stays reachable with
+ * ?window=0 and is counted in _meta.window.records_outside. */
+LAYER_WINDOW("gdelt", 86400)
 
 /* Nuclear facility locations worldwide: the JP OSM list plus the Wikidata
  * and EMODnet worldwide registers. Facilities, not radiation readings. */
@@ -422,9 +435,15 @@ LAYER("unified-highway", "Road Traffic", "transport",
       "layer:unified-highway|id:highway-traffic|layer:highway-traffic|"
       "id:jartic-traffic|layer:jartic-traffic")
 
+/* WD_PORTS (Wikidata instances of Q44782 "port", ~6.7k worldwide, each a
+ * port with its coordinate) has registry category "maritime", so until
+ * 2026-12-11 it fell to unified-ais-ships' cat:maritime below and was drawn
+ * as vessel positions. It is a port register: matched by id here, above that
+ * row (first match wins). Pinned by test_layer_ports. */
 LAYER("unified-port-infra", "Ports", "transport",
       "port-facility", "point",
-      "layer:unified-port-infra|id:mlit-c02-ports|id:osm-transport-ports")
+      "layer:unified-port-infra|id:mlit-c02-ports|id:osm-transport-ports|"
+      "id:WD_PORTS")
 
 LAYER("unified-ais-ships", "Ships (AIS)", "ocean",
       "vessel-position", "point",

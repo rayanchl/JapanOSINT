@@ -1916,6 +1916,21 @@ static int place_impl(const char *props_json, const char *tags_json,
     set_str(p, "geo_crs", crs);
     set_str(p, "geo_basis", rh.basis);
     placed = 1;
+  } else if (!no_record_point && recgeo_shape_point(flat, endpoint, &rh)) {
+    /* The record's own line or polygon, in its declared CRS, reduced to one
+     * point computed from that geometry (core/recgeo.h). geo_precision says
+     * which point it is: a choice made here, not a reading. */
+    out->lat = rh.lat; out->lon = rh.lon;
+    out->geom_source = "record-crs";
+    out->status = LG_OK;
+    out->precision = LG_P_NONE;
+    set_str(p, "geo_from_fields", rh.fields);
+    char crs[24];
+    SNPF(crs, sizeof crs, "EPSG:%d", rh.epsg);
+    set_str(p, "geo_crs", crs);
+    set_str(p, "geo_basis", rh.basis);
+    set_str(p, "geo_precision", rh.precision);
+    placed = 1;
   } else if (localgeo_source_refused(source_id)) {
     out->status = LG_SOURCE_REFUSED;
   } else {

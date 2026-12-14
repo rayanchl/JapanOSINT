@@ -22,10 +22,10 @@ struct AdminPanel: View {
             if auth.isPlatformAdmin {
                 panel
             } else {
-                ContentUnavailableView(
-                    "Operator access only",
-                    systemImage: "lock.shield",
-                    description: Text("This panel is restricted to the platform operator account.")
+                EmptyStateView(
+                    title: "Operator access only",
+                    message: "This panel is restricted to the platform operator account.",
+                    systemImage: "lock.shield"
                 )
             }
         }
