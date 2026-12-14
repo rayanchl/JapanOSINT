@@ -67,7 +67,8 @@ struct FilterMultiSelectSection<Item: Hashable>: View {
     var emptyText: String = "Nothing to filter yet"
     let label: (Item) -> String
     var symbol: ((Item) -> (name: String, color: Color))? = nil
-    var count: ((Item) -> Int)? = nil
+    /// nil from the closure = count not stated: no number is shown.
+    var count: ((Item) -> Int?)? = nil
     let isSelected: (Item) -> Bool
     let toggle: (Item) -> Void
 

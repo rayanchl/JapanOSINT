@@ -31,7 +31,12 @@ struct SourceDashboardTab: View {
     @State private var summary: StatusSummary?
     @State private var collectorList: [CollectorSummary] = []
     @State private var registryTotal: Int?
+    /// meta.health_scope of the facets answer: which rows health was read from.
+    @State private var healthScope: String?
     @State private var overviewFacets: SourceFacets?
+    /// Why the last facet read failed (nil = it succeeded). Shown beside the
+    /// chart and in the filter sheet, so a failed read is not "no facets".
+    @State private var facetsError: String?
     @State private var loading = false
     @State private var errorMessage: String?
 
@@ -160,12 +165,12 @@ struct SourceDashboardTab: View {
         let s = summary
         let cols = [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)]
         return LazyVGrid(columns: cols, spacing: 8) {
-            statCard("Total",    s?.total ?? registryTotal ?? 0, color: theme.accent,  icon: "square.stack.3d.up.fill")
-            statCard("Online",   s?.online ?? 0,         color: theme.success, icon: "checkmark.circle.fill")
-            statCard("Degraded", s?.degraded ?? 0,       color: theme.warning, icon: "exclamationmark.triangle.fill")
-            statCard("Offline",  s?.offline ?? 0,        color: theme.danger,  icon: "xmark.octagon.fill")
-            statCard("Gated",    s?.gated ?? 0,          color: theme.textMuted, icon: "lock.fill")
-            statCard("Pending",  s?.pending ?? 0,        color: theme.textMuted, icon: "clock")
+            statCard("Total",    s?.total ?? registryTotal, color: theme.accent,  icon: "square.stack.3d.up.fill")
+            statCard("Online",   s?.online,         color: theme.success, icon: "checkmark.circle.fill")
+            statCard("Degraded", s?.degraded,       color: theme.warning, icon: "exclamationmark.triangle.fill")
+            statCard("Offline",  s?.offline,        color: theme.danger,  icon: "xmark.octagon.fill")
+            statCard("Gated",    s?.gated,          color: theme.textMuted, icon: "lock.fill")
+            statCard("Pending",  s?.pending,        color: theme.textMuted, icon: "clock")
             if hasBreaches {
                 statCard("Breaches", breachTotal, color: theme.danger,
                          icon: "lock.trianglebadge.exclamationmark")
@@ -243,8 +248,11 @@ struct SourceDashboardTab: View {
         .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12))
     }
 
-    private func statCard(_ label: String, _ value: Int, color: Color, icon: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+    /// nil = the server did not say (summary not loaded or field absent):
+    /// shown as "—", never as a confident 0.
+    private func statCard(_ label: String, _ value: Int?, color: Color, icon: String) -> some View {
+        let shown = value.map { "\($0)" } ?? "—"
+        return VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: Space.xs) {
                 Image(systemName: icon)
                     .font(.caption2)
@@ -252,12 +260,12 @@ struct SourceDashboardTab: View {
                     .accessibilityHidden(true)   // the label beside it says it
                 Text(label).font(.caption2).foregroundStyle(theme.textMuted)
             }
-            Text("\(value)")
+            Text(shown)
                 .font(.title3.bold().monospacedDigit())
                 .foregroundStyle(color)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(label): \(value)")
+        .accessibilityLabel("\(label): \(value.map(String.init) ?? "not known")")
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Space.md - 2)
         .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
@@ -265,29 +273,31 @@ struct SourceDashboardTab: View {
 
     // MARK: - Status breakdown (counts, not one dot per source)
 
-    private var statusParts: [(label: String, count: Int, color: Color)] {
+    /// `count` nil = the server did not state it: the bar leaves it out and
+    /// the legend says "—" rather than plotting an invented 0.
+    private var statusParts: [(label: String, count: Int?, color: Color)] {
         let s = summary
         return [
-            (label: "Online",   count: s?.online ?? 0,   color: theme.success),
-            (label: "Degraded", count: s?.degraded ?? 0, color: theme.warning),
-            (label: "Offline",  count: s?.offline ?? 0,  color: theme.danger),
-            (label: "Gated",    count: s?.gated ?? 0,    color: theme.textMuted),
-            (label: "Pending",  count: s?.pending ?? 0,  color: theme.textMuted.opacity(0.5)),
+            (label: "Online",   count: s?.online,   color: theme.success),
+            (label: "Degraded", count: s?.degraded, color: theme.warning),
+            (label: "Offline",  count: s?.offline,  color: theme.danger),
+            (label: "Gated",    count: s?.gated,    color: theme.textMuted),
+            (label: "Pending",  count: s?.pending,  color: theme.textMuted.opacity(0.5)),
         ]
     }
 
     private var statusBreakdown: some View {
         // Bound ONCE: the parts array is rebuilt on every access.
         let parts = statusParts
-        let total = max(1, parts.reduce(0) { $0 + $1.count })
+        let total = max(1, parts.reduce(0) { $0 + ($1.count ?? 0) })
         return VStack(alignment: .leading, spacing: 8) {
             Text("Status").font(.headline).foregroundStyle(theme.text)
             GeometryReader { geo in
                 HStack(spacing: 2) {
                     ForEach(Array(parts.enumerated()), id: \.offset) { _, p in
-                        if p.count > 0 {
+                        if let n = p.count, n > 0 {
                             RoundedRectangle(cornerRadius: 2).fill(p.color)
-                                .frame(width: max(2, geo.size.width * CGFloat(p.count) / CGFloat(total)))
+                                .frame(width: max(2, geo.size.width * CGFloat(n) / CGFloat(total)))
                         }
                     }
                 }
@@ -299,7 +309,7 @@ struct SourceDashboardTab: View {
                     HStack(spacing: 4) {
                         Circle().fill(p.color).frame(width: 8, height: 8)
                             .accessibilityHidden(true)
-                        Text("\(p.label) \(p.count.formatted())")
+                        Text("\(p.label) \(p.count?.formatted() ?? "—")")
                             .font(.caption2.monospacedDigit())
                             .foregroundStyle(theme.textMuted)
                     }
@@ -327,7 +337,9 @@ struct SourceDashboardTab: View {
             let name = v.keyText
             // Breaches are excluded deliberately — see `breachStrip`.
             if name.isEmpty || name == "breach" { continue }
-            out.append(CategoryBucket(name: name, count: v.count ?? 0))
+            // A bucket the server gave no count for is not plotted as 0.
+            guard let n = v.count else { continue }
+            out.append(CategoryBucket(name: name, count: n))
             if out.count == 12 { break }
         }
         return out
@@ -337,6 +349,11 @@ struct SourceDashboardTab: View {
     private var categoryChart: some View {
         // Bound once — read twice per body pass otherwise.
         let buckets = categoryBuckets
+        if let facetsError {
+            Text("Category breakdown not obtained: \(facetsError)")
+                .font(.caption)
+                .foregroundStyle(theme.danger)
+        }
         if !buckets.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Sources by category (top 12)").font(.headline).foregroundStyle(theme.text)
@@ -471,6 +488,11 @@ struct SourceDashboardTab: View {
     // Facet helpers for the filter sheet. They read the registry-wide facets
     // from the unfiltered overview, so every option stays selectable.
 
+    /// A failed facet read says so; only a read still pending is "not loaded".
+    private var facetsEmptyText: String {
+        facetsError.map { "Filter options not obtained: \($0)" } ?? "No facets loaded yet"
+    }
+
     private func facetItems(_ set: SourceFacetSet?) -> [String] {
         (set?.values ?? []).compactMap { v in
             let k = v.keyText
@@ -478,8 +500,9 @@ struct SourceDashboardTab: View {
         }
     }
 
-    private func facetCount(_ set: SourceFacetSet?, _ key: String) -> Int {
-        (set?.values ?? []).first(where: { $0.keyText == key })?.count ?? 0
+    /// nil when the facet gave no count: the row shows none, not "0".
+    private func facetCount(_ set: SourceFacetSet?, _ key: String) -> Int? {
+        (set?.values ?? []).first(where: { $0.keyText == key })?.count
     }
 
     private func facetLabel(_ set: SourceFacetSet?, _ key: String) -> String {
@@ -508,7 +531,7 @@ struct SourceDashboardTab: View {
             FilterMultiSelectSection(
                 title: "Group",
                 items: facetItems(f?.groups),
-                emptyText: "No facets loaded yet",
+                emptyText: facetsEmptyText,
                 label: { facetLabel(f?.groups, $0) },
                 count: { facetCount(f?.groups, $0) },
                 isSelected: { groupFilter == $0 },
@@ -517,7 +540,7 @@ struct SourceDashboardTab: View {
             FilterMultiSelectSection(
                 title: "Engine",
                 items: facetItems(f?.engines),
-                emptyText: "No facets loaded yet",
+                emptyText: facetsEmptyText,
                 label: { $0 },
                 count: { facetCount(f?.engines, $0) },
                 isSelected: { engineFilter == $0 },
@@ -526,7 +549,7 @@ struct SourceDashboardTab: View {
             FilterMultiSelectSection(
                 title: "Kind",
                 items: facetItems(f?.kinds),
-                emptyText: "No facets loaded yet",
+                emptyText: facetsEmptyText,
                 label: { $0 },
                 count: { facetCount(f?.kinds, $0) },
                 isSelected: { kindFilter == $0 },
@@ -535,7 +558,7 @@ struct SourceDashboardTab: View {
             FilterMultiSelectSection(
                 title: "Health",
                 items: facetItems(f?.healths),
-                emptyText: "No facets loaded yet",
+                emptyText: facetsEmptyText,
                 label: { $0 },
                 count: { facetCount(f?.healths, $0) },
                 isSelected: { healthFilter == $0 },
@@ -544,7 +567,7 @@ struct SourceDashboardTab: View {
             FilterMultiSelectSection(
                 title: "Last run status",
                 items: facetItems(f?.statuses),
-                emptyText: "No facets loaded yet",
+                emptyText: facetsEmptyText,
                 label: { $0 },
                 count: { facetCount(f?.statuses, $0) },
                 isSelected: { statusFilter == $0 },
@@ -553,7 +576,7 @@ struct SourceDashboardTab: View {
             FilterMultiSelectSection(
                 title: "Category",
                 items: facetItems(f?.categories),
-                emptyText: "No facets loaded yet",
+                emptyText: facetsEmptyText,
                 label: { $0.capitalized },
                 count: { facetCount(f?.categories, $0) },
                 isSelected: { categoryFilter == $0 },
@@ -619,7 +642,8 @@ struct SourceDashboardTab: View {
                     .font(.headline.monospacedDigit())
                     .foregroundStyle(theme.text)
                 Spacer()
-                Text("\((registryTotal ?? 0).formatted()) sources")
+                Text("\(registryTotal.map { $0.formatted() } ?? "—") sources"
+                     + (healthScope.map { $0 == "all" ? " · health: every row" : " · health: shared corpus" } ?? ""))
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(theme.textMuted)
             }
@@ -773,7 +797,16 @@ struct SourceDashboardTab: View {
             for row in env.data ?? [] {
                 if row.category == "breach" || row.isInternal { continue }
                 if row.needsEntity { skipped += 1; continue }
-                do { _ = try await apiClient.api.intelRunSource(row.id) }
+                do {
+                    // A gated or failed run is not a clean one: say so per
+                    // source rather than let it pass as a run that found nothing.
+                    let r = try await apiClient.api.intelRunSource(row.id)
+                    if let e = r.error {
+                        failures.append("\(row.id): failed: \(e)")
+                    } else if let gate = r.needsCredentialNote {
+                        failures.append("\(row.id): \(gate)")
+                    }
+                }
                 catch { failures.append("\(row.id): \(API.runFailureMessage(error))") }
             }
             if skipped > 0 {
@@ -806,10 +839,17 @@ struct SourceDashboardTab: View {
             errorMessage = error.localizedDescription
         }
         // The facets only decorate (category chart, filter options); a
-        // failure there must not hide the tree.
-        if let f = try? await facetTask {
+        // failure there must not hide the tree — but it is said, and the old
+        // facets are dropped rather than shown as current.
+        do {
+            let f = try await facetTask
             overviewFacets = f.meta?.facets
+            facetsError = nil
             if registryTotal == nil { registryTotal = f.meta?.registry_total }
+            healthScope = f.meta?.health_scope
+        } catch {
+            overviewFacets = nil
+            facetsError = error.localizedDescription
         }
         // Open collectors re-read their first page so counts and health are
         // current after a reload or a run.

@@ -58,6 +58,11 @@ struct ConsoleHub: View {
                     row(.breachMonitors, icon: "shield.lefthalf.filled",
                         title: "Breach monitors",
                         subtitle: "Watch an address or domain")
+                    row(.entityMerges, icon: "person.2.badge.gearshape",
+                        title: "Entity merges",
+                        subtitle: auth.isPlatformAdmin
+                            ? "Approve or reject queued entity pairs"
+                            : "Pairs the judge queued for review")
                 } header: {
                     sectionLabel("Discovery")
                 }
@@ -115,6 +120,7 @@ struct ConsoleHub: View {
         case .aoi:        AOIListView()
         case .watchlists: WatchlistsView()
         case .breachMonitors: BreachMonitorsView()
+        case .entityMerges: EntityMergeReviewView()
         }
     }
 

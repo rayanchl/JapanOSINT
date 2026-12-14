@@ -413,10 +413,11 @@ struct MapTab: View {
             // coordinate rather than swinging on its base.
             // SF Symbol `airplane` natively points east, so subtract 90° to
             // map the aviation 0°=N convention onto the glyph.
-            if feat.layerId == "unified-flights" {
-                let heading = (feat.properties["heading"]?.value as? Double)
-                    ?? (feat.properties["heading"]?.value as? Int).map(Double.init)
-                    ?? 0
+            // A plane with no stated heading gets the ordinary upright pin:
+            // the old `?? 0` drew it flying due north, an invented direction.
+            if feat.layerId == "unified-flights",
+               let heading = (feat.properties["heading"]?.value as? Double)
+                    ?? (feat.properties["heading"]?.value as? Int).map(Double.init) {
                 MapKit.Annotation(feat.displayName, coordinate: c, anchor: .center) {
                     pin(symbol: symbol, color: color, opacity: opacity)
                         .rotationEffect(.degrees(heading - 90))
@@ -508,7 +509,8 @@ struct MapTab: View {
     @ViewBuilder
     private var searchResultsPanel: some View {
         if searchModel.showResults
-            && (!searchModel.hits.isEmpty || !searchModel.featureHits.isEmpty) {
+            && (!searchModel.hits.isEmpty || !searchModel.featureHits.isEmpty
+                || searchModel.geocodeError != nil || searchModel.partialError != nil) {
             GeocodeSearchResultsDropdown(
                 model: searchModel,
                 maxHeight: searchDropdownMaxHeight,
@@ -740,7 +742,7 @@ struct MapTab: View {
         .accessibilityLabel("More map options")
     }
 
-    /// Compact status footer: WS dot + label, JST time, feature count.
+    /// Compact status footer: WS dot + label, UTC time, feature count.
     /// Uses Apple's secondary text styling so it reads as supporting info.
     private var statusRow: some View {
         HStack(spacing: 10) {
@@ -765,7 +767,7 @@ struct MapTab: View {
             Text("·").font(.caption2).foregroundStyle(.tertiary)
 
             TimelineView(.periodic(from: .now, by: 1)) { ctx in
-                Text(jstFormatted(ctx.date))
+                Text(utcFormatted(ctx.date))
                     .font(.caption2.monospacedDigit())
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -827,11 +829,9 @@ struct MapTab: View {
         .mapBarSurface(in: RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 
-    private func jstFormatted(_ date: Date) -> String {
-        let f = DateFormatter()
-        f.dateFormat = "HH:mm:ss"
-        f.timeZone = TimeZone(identifier: "Asia/Tokyo")
-        return "\(f.string(from: date)) JST"
+    /// The footer clock: UTC, labelled (Shared/DateFormatting.swift).
+    private func utcFormatted(_ date: Date) -> String {
+        utcStamp(date, format: "HH:mm:ss")
     }
 
     // MARK: - Popup dispatch

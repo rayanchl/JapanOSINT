@@ -56,6 +56,20 @@ struct SavedTab: View {
             }
         }
         .themedScreenBackground(theme)
+        // A failed read or write of the bookmark store, said on every mode so
+        // a list that did not load is never read as "no bookmarks".
+        .safeAreaInset(edge: .top) {
+            if let err = saved.lastError {
+                Label(err, systemImage: "exclamationmark.triangle.fill")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal)
+                    .padding(.vertical, 8)
+                    .background(Color.orange.opacity(0.12))
+                    .accessibilityLabel("Error: \(err)")
+            }
+        }
         // Blank the large title in map mode and switch to inline so the
         // map gets the full viewport. The previous approach (.toolbar(.hidden)
         // + a floating chevron overlay) pulled SwiftUI into a toolbar-
@@ -411,13 +425,23 @@ struct SavedTab: View {
 
     // MARK: - Empty state
 
+    @ViewBuilder
     private var emptyState: some View {
-        OfflineStateView(
-            kind: .empty,
-            title: "No saved items yet",
-            message: "Tap the star icon on any feature popup or camera card to save it here.",
-            systemImage: "star.slash"
-        )
+        if let err = saved.lastError {
+            OfflineStateView(
+                kind: .error,
+                title: "Couldn’t load saved items.",
+                message: err,
+                systemImage: "exclamationmark.triangle"
+            )
+        } else {
+            OfflineStateView(
+                kind: .empty,
+                title: "No saved items yet",
+                message: "Tap the star icon on any feature popup or camera card to save it here.",
+                systemImage: "star.slash"
+            )
+        }
     }
 
     private var noMatchView: some View {

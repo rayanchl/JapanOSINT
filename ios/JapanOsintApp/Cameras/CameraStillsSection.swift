@@ -95,7 +95,8 @@ struct CameraStillsSection: View {
         let targets = m.targets ?? []
         let failing = targets.filter { ($0.last_error ?? "").isEmpty == false }
         return VStack(alignment: .leading, spacing: 2) {
-            Text("\(m.total ?? 0) frames · \(m.changed ?? 0) scene changes · \(m.unknown ?? 0) undetermined")
+            // A count the server did not send is "—", not 0.
+            Text("\(knownCount(m.total)) frames · \(knownCount(m.changed)) scene changes · \(knownCount(m.unknown)) undetermined")
                 .font(.caption)
                 .foregroundStyle(theme.text)
             Text(captureLine(m, targets: targets))
@@ -112,7 +113,13 @@ struct CameraStillsSection: View {
     }
 
     private func captureLine(_ m: CameraStillsMeta, targets: [CameraStillTarget]) -> String {
-        var s = (m.capture_stills ?? false) ? "Capture ON" : "Capture OFF — an operator enables it per camera"
+        // nil = the server did not say: not reported as OFF.
+        var s: String
+        switch m.capture_stills {
+        case true?:  s = "Capture ON"
+        case false?: s = "Capture OFF — an operator enables it per camera"
+        case nil:    s = "Capture state not stated"
+        }
         if targets.count > 1 { s += " · \(targets.count) views" }
         if let total = m.targets_total, total > targets.count {
             s += " (of \(total); \(total - targets.count) beyond the per-record limit are not captured)"

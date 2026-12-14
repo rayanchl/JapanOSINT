@@ -99,7 +99,15 @@ final class SearchStore: ObservableObject {
         // placeholder. (This used to force-unwrap inside `API` and crash.)
         guard let req = api.searchStreamRequest(id, streamKey: streamKeys[id]) else {
             lastError = "Backend URL is not a valid URL — check Settings."
-            if let snap = try? await api.searchResults(id) { finish(id: id, snap: snap) }
+            do {
+                let snap = try await api.searchResults(id)
+                finish(id: id, snap: snap)
+            } catch {
+                // Keep the URL message first (it is the cause); add that the
+                // run's final state is unknown rather than leave it silent.
+                lastError = "Backend URL is not a valid URL — check Settings. "
+                    + "The search's final state could not be read: \(error.localizedDescription)"
+            }
             tasks[id] = nil
             return
         }
@@ -159,7 +167,15 @@ final class SearchStore: ObservableObject {
         // once via the results poll so it can't wedge on the "Queued"
         // placeholder when the live channel didn't deliver a final state.
         if !sawTerminal, active.contains(where: { $0.id == id }) {
-            if let snap = try? await api.searchResults(id) { finish(id: id, snap: snap) }
+            do {
+                let snap = try await api.searchResults(id)
+                finish(id: id, snap: snap)
+            } catch {
+                // The run stays listed as active because its end state is not
+                // known — and this says why, instead of a run that silently
+                // never finishes.
+                lastError = "Could not read the search's final state: \(error.localizedDescription)"
+            }
         }
         tasks[id] = nil
     }

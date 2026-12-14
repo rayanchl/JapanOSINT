@@ -146,7 +146,8 @@ struct WorkspaceMembersView: View {
         case "added":          return "Added to workspace."
         case "already_member": return "Already a member."
         case "invited":        return "Invite sent — applied on first sign-in."
-        default:               return "Done."
+        // An unknown or missing status is shown verbatim, not as "Done.".
+        default:               return "Server answered: \(s)"
         }
     }
 

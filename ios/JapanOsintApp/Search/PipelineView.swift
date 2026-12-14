@@ -450,13 +450,23 @@ enum SearchLinks {
     /// status wins).
     static func sourcesOf(_ service: String, in snap: SearchSnapshot?) -> [ServiceSource] {
         var order: [String] = []
-        var acc: [String: (status: String, records: Int, detail: String?)] = [:]
+        // A missing status is NOT "ok" (it used to default to it). Worst
+        // status wins: error > not reported (nil / unknown) > empty > ok.
+        func rank(_ st: String?) -> Int {
+            switch st {
+            case "error": return 3
+            case "empty": return 1
+            case "ok":    return 0
+            default:      return 2
+            }
+        }
+        var acc: [String: (status: String?, records: Int, detail: String?)] = [:]
         for r in snap?.results?.services ?? [] where displayName(r.name) == service {
             for s in r.sources ?? [] {
-                let st = s.status ?? "ok"
+                let st = s.status
                 if var cur = acc[s.name] {
                     cur.records += s.records ?? 0
-                    if st != "ok" { cur.status = st }
+                    if rank(st) > rank(cur.status) { cur.status = st }
                     if cur.detail == nil { cur.detail = s.detail }
                     acc[s.name] = cur
                 } else {
@@ -641,12 +651,24 @@ private struct ServiceQueueSection: View {
             } else {
                 ForEach(sources) { src in
                     HStack(spacing: Space.sm) {
-                        Image(systemName: src.ok ? "checkmark.circle.fill" : "xmark.circle.fill")
-                            .font(.caption2).foregroundStyle(src.ok ? theme.success : theme.danger)
-                            .accessibilityLabel(src.ok ? "OK" : "Failed")
+                        // `status` is "ok" | "error" | "empty" (SearchModels). An
+                        // empty source answered and had nothing: neutral, not
+                        // the red cross of one that failed.
+                        // A missing or unknown status is "not reported"
+                        // (question mark), never a green check or a red cross.
+                        Image(systemName: src.ok ? "checkmark.circle.fill"
+                                        : src.isEmpty ? "minus.circle"
+                                        : src.isFailed ? "xmark.circle.fill" : "questionmark.circle")
+                            .font(.caption2)
+                            .foregroundStyle(src.ok ? theme.success
+                                           : src.isFailed ? theme.danger : theme.textMuted)
+                            .accessibilityLabel(src.ok ? "OK" : src.isEmpty ? "Empty"
+                                                : src.isFailed ? "Failed" : "Status not reported")
                         Text(src.name).font(Typography.body(11)).foregroundStyle(theme.text).lineLimit(1)
                         if let d = src.detail, !d.isEmpty {
-                            Text(d).font(Typography.body(10)).foregroundStyle(theme.danger).lineLimit(1)
+                            Text(d).font(Typography.body(10))
+                                .foregroundStyle(src.isEmpty ? theme.textMuted : theme.danger)
+                                .lineLimit(1)
                         }
                         Spacer(minLength: 0)
                         if let n = src.records, n > 0 {
@@ -659,19 +681,46 @@ private struct ServiceQueueSection: View {
                 linkLabel(icon: "arrow.triangle.branch", "Calls")
                 ForEach(calls) { c in
                     VStack(alignment: .leading, spacing: Space.xs) {
+                        // The server's verdict (data / empty / not_obtained),
+                        // not `success`: an honest empty answer and a refused
+                        // request used to share one red "Failed" cross.
+                        let judged = c.judged
                         HStack(spacing: Space.sm) {
-                            Image(systemName: (c.success ?? false) ? "checkmark.circle.fill" : "xmark.circle.fill")
+                            Image(systemName: outcomeIcon(judged))
                                 .font(.caption2)
-                                .foregroundStyle((c.success ?? false) ? theme.success : theme.danger)
-                                .accessibilityLabel((c.success ?? false) ? "Succeeded" : "Failed")
+                                .foregroundStyle(outcomeColor(judged))
+                                .accessibilityHidden(true)   // the pill beside it says it
                             Text(c.entity ?? "—").font(Typography.body(11)).foregroundStyle(theme.text)
-                            if let e = c.error, !e.isEmpty {
-                                Text(e).font(Typography.body(10)).foregroundStyle(theme.danger).lineLimit(1)
+                            Pill(text: outcomeLabel(judged), tone: outcomeTone(judged))
+                                .fixedSize(horizontal: true, vertical: false)
+                            if let why = c.outcome_why, !why.isEmpty {
+                                Text(why.replacingOccurrences(of: "_", with: " "))
+                                    .font(Typography.body(10))
+                                    .foregroundStyle(outcomeColor(judged))
+                                    .lineLimit(1)
                             }
                             Spacer(minLength: 0)
+                            if let n = c.record_count, n > 0 {
+                                Text("\(n) rec").font(Typography.monoSmall).foregroundStyle(theme.textMuted)
+                            }
                             if let conf = c.confidence, conf > 0 {
                                 Text("\(Int(conf))%").font(Typography.monoSmall).foregroundStyle(theme.textMuted)
                             }
+                        }
+                        // The upstream's or collector's own error text. Coloured
+                        // by the verdict: on an `empty` call this is context,
+                        // not an alarm.
+                        if let e = c.error, !e.isEmpty {
+                            Text(e).font(Typography.body(10))
+                                .foregroundStyle(outcomeColor(judged))
+                                .lineLimit(2)
+                        }
+                        if let p = c.provenance {
+                            Text(provenanceLine(p))
+                                .font(Typography.monoSmall)
+                                .foregroundStyle(theme.textMuted)
+                                .lineLimit(2)
+                                .textSelection(.enabled)
                         }
                         // The actual fetched payload from this service call.
                         // The client already receives it; show it so a call's
@@ -709,6 +758,59 @@ private struct ServiceQueueSection: View {
         // from the header row, so it reads as one smooth group (no divider).
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.top, Space.xs)
+    }
+
+    // MARK: Outcome + provenance of one call
+    //
+    // Four visibly different states. `empty` is neutral (the source answered:
+    // nothing there); `not obtained` is a warning (we do not know what is
+    // there); `unreported` is its own muted state so an older server's missing
+    // field is never dressed up as either.
+
+    private func outcomeLabel(_ j: ServiceResult.Judged) -> String {
+        switch j {
+        case .data:        return "data"
+        case .empty:       return "empty"
+        case .notObtained: return "not obtained"
+        case .unreported:  return "outcome not reported"
+        }
+    }
+    private func outcomeIcon(_ j: ServiceResult.Judged) -> String {
+        switch j {
+        case .data:        return "checkmark.circle.fill"
+        case .empty:       return "minus.circle"
+        case .notObtained: return "exclamationmark.triangle.fill"
+        case .unreported:  return "questionmark.circle"
+        }
+    }
+    private func outcomeColor(_ j: ServiceResult.Judged) -> Color {
+        switch j {
+        case .data:        return theme.success
+        case .empty:       return theme.textMuted
+        case .notObtained: return theme.warning
+        case .unreported:  return theme.textMuted
+        }
+    }
+    private func outcomeTone(_ j: ServiceResult.Judged) -> Pill.Tone {
+        switch j {
+        case .data:        return .success
+        case .empty:       return .neutral
+        case .notObtained: return .warning
+        case .unreported:  return .neutral
+        }
+    }
+
+    /// One line from the server's `provenance` block: how it was obtained,
+    /// the host that answered, its HTTP status, when (UTC, labelled), and
+    /// whether the server counts it as evidence. A field the server sent as
+    /// null is left out, except `obtained`, which reads "unknown".
+    private func provenanceLine(_ p: ResultProvenance) -> String {
+        var parts = [p.obtainedLabel]
+        if let h = p.host, !h.isEmpty { parts.append(h) }
+        if let s = p.http_status { parts.append("HTTP \(s)") }
+        if let at = p.observed_at, !at.isEmpty { parts.append(utcStamp(iso: at)) }
+        if let ev = p.is_evidence { parts.append(ev ? "evidence" : "not evidence") }
+        return parts.joined(separator: " · ")
     }
 
     private func linkLabel(icon: String, _ text: String) -> some View {
