@@ -72,15 +72,29 @@ static int run_scrape(const source_ctx *ctx, intel_sink *sink) {
 
 #include "_source_macros.inc"
 
-DEF(pmda_def, "PMDA_APPROVALS", "PMDA Approvals", "PMDA 承認情報", "health",
+/* The four listing pages whose links answer no entity (measured 2026-12-13):
+ * fixed listing pages are scheduled feeds, not entity pivots (rule 3). Their
+ * run_scrape() is called with no entity and emits every anchor matching its
+ * href_must. CAA and JFTC stay pivots: both returned 403 in the measurement,
+ * and a row is not reclassified on a reading taken while its publisher fails
+ * (rule 1b). */
+#define FEDEF(SYM, ID, NAME, NAMEJA, CAT, URL, DESC) \
+  static const source_def SYM = { .id = ID, .collector = "osint_" CAT, .name = NAME, \
+    .name_ja = NAMEJA, .update_interval_sec = 86400, .run = run_scrape, \
+    .kind = SOURCE_KIND_FEED, \
+    .category = CAT, .type = "scraped", .url = URL, .description = DESC, \
+    .layer = NULL, .free_tier = 1 }; \
+  REGISTER_SOURCE(SYM)
+
+FEDEF(pmda_def, "PMDA_APPROVALS", "PMDA Approvals", "PMDA 承認情報", "health",
     "https://www.pmda.go.jp/", "Approved drugs/devices, applicants & recalls/safety alerts");
-DEF(mhlw_def, "MHLW_LABOR_VIOLATIONS", "MHLW Labor Violations", "労働基準法令違反公表",
+FEDEF(mhlw_def, "MHLW_LABOR_VIOLATIONS", "MHLW Labor Violations", "労働基準法令違反公表",
     "government", "https://www.mhlw.go.jp/", "Companies cited for labor-law breaches (\"black company\" list)");
-DEF(mlit_neg_def, "MLIT_NEGATIVE_INFO", "MLIT Negative Info", "国交省 ネガティブ情報",
+FEDEF(mlit_neg_def, "MLIT_NEGATIVE_INFO", "MLIT Negative Info", "国交省 ネガティブ情報",
     "government", "https://www.mlit.go.jp/", "Sanctioned operators: transport/construction/realty/travel");
 DEF(caa_def, "CAA_ENFORCEMENT", "Consumer Affairs Enforcement", "消費者庁 行政処分",
     "government", "https://www.caa.go.jp/", "Enforcement actions against businesses (特商法 etc.)");
-DEF(fsa_enf_def, "FSA_ENFORCEMENT", "FSA Enforcement", "金融庁 行政処分事例",
+FEDEF(fsa_enf_def, "FSA_ENFORCEMENT", "FSA Enforcement", "金融庁 行政処分事例",
     "government", "https://www.fsa.go.jp/", "FSA penalties & registration revocations naming firms");
 DEF(jftc_enf_def, "JFTC_ENFORCEMENT", "JFTC Enforcement", "公取委 排除措置・課徴金",
     "government", "https://www.jftc.go.jp/", "Cartel/antitrust decisions & surcharge orders naming companies");

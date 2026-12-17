@@ -545,7 +545,6 @@ static const struct { const char *id, *types, *sample; } RT_TABLE[] = {
   { "BIGDATACLOUD_REVERSE", "coordinates", NULL },
   { "MARINE_REGIONS_BY_COORD", "coordinates", NULL },
   { "WEATHER_SERVICE", "address|coordinates", NULL },
-  { "EARTHQUAKE_MONITOR", "|coordinates,address", NULL },
   { "GEOCODING", "address|coordinates", NULL },
   { "ADDRESS_RESOLVER", "address|coordinates", NULL },
   { "NOMINATIM_GLOBAL", "address", NULL },
