@@ -4,8 +4,9 @@
  * SOCIAL_ANALYZER (Maigret), SOCIAL_INTEL and the per-platform deep lookups
  * (REDDIT/TWITTER/FACEBOOK/INSTAGRAM/LINKEDIN_LOOKUP). On-demand; ctx->entity =
  * a username/handle. Each constituent keeps its own probing/detection and is
- * invoked via social_fuse.h; rows dedupe naturally on remote_key
- * ("profile:<platform>:<username>"). Honest-empty when nothing is confirmed. */
+ * invoked via social_fuse.h; each profile row's remote_key is its profile URL
+ * ("profile:<profile_url>"), unique across the fused probes. Honest-empty
+ * when nothing is confirmed. */
 #include "source.h"
 #include "social_fuse.h"
 #include "lib/jocore.h"
@@ -18,7 +19,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   int t = 0, failed = 0;
   jo_acc(jo_social_intel_run(ctx, sink), &t, &failed);      /* GitHub/Reddit/Keybase */
   jo_acc(jo_social_platforms_run(ctx, sink), &t, &failed);  /* Reddit/Twitter/FB/IG/LinkedIn deep */
-  jo_acc(jo_sherlock_run(ctx, sink), &t, &failed);          /* 511-site presence (soft-404 aware) */
+  jo_acc(jo_sherlock_run(ctx, sink), &t, &failed);          /* 495-site presence (soft-404 aware) */
   jo_acc(jo_maigret_run(ctx, sink), &t, &failed);           /* Maigret site DB presence */
   if (failed && t == 0) return -1;
   /* run() must return 0 for success — core/scheduler.c does
@@ -35,7 +36,7 @@ static const source_def social_username_def = {
   .update_interval_sec = 0, .run = run,
   .category = "social", .type = "api",
   .url = "internal://osint/social-username",
-  .description = "Username pivot: cross-platform profiles (GitHub/Reddit/Keybase/Twitter/…) + presence enumeration across the Sherlock (511) and Maigret site databases.",
+  .description = "Username pivot: cross-platform profiles (GitHub/Reddit/Keybase/Twitter/…) + presence enumeration across the Sherlock (495) and Maigret site databases.",
   .layer = NULL, .free_tier = 1,
 };
 REGISTER_SOURCE(social_username_def)
