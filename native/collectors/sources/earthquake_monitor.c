@@ -1,6 +1,6 @@
 /* collectors/osint/sources/earthquake_monitor.c
- * OSINT service — recent earthquakes from USGS GeoJSON (no key). On-demand
- * (interval 0); entity ignored (global feed).
+ * OSINT service — recent earthquakes from USGS GeoJSON (no key). Scheduled
+ * feed (interval 1800 s); entity ignored (global feed).
  *
  * PER-RECORD EMIT: emits ONE osint_service_result row per earthquake (keyed by
  * the USGS event id), not a single summary blob. Each row carries real geo
@@ -144,10 +144,11 @@ static int run_earthquake(const source_ctx *ctx, intel_sink *sink) {
 static const source_def earthquake_monitor_def = {
   .id = "EARTHQUAKE_MONITOR", .collector = "osint_" "environment",
   .name = "Earthquake Monitor", .name_ja = "地震モニター",
-  .update_interval_sec = 0, .run = run_earthquake,
+  .update_interval_sec = 1800, .run = run_earthquake,
+  .kind = SOURCE_KIND_FEED,
   .category = "environment", .type = "api",
   .url = "internal://osint/earthquake-monitor",
-  .description = "Recent earthquakes near a location (USGS/JMA feeds).",
+  .description = "Latest global earthquakes from USGS (magnitude, place, depth, alert level; 20 most recent).",
   .layer = NULL, .free_tier = 1,
 };
 REGISTER_SOURCE(earthquake_monitor_def)
