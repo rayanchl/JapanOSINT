@@ -185,6 +185,21 @@ synthesis, the graph) — only phase 1 was run with a model; the judge cannot
 see a static template it has not been told about (`TELEGRAM_CHANNEL_PREVIEW`
 answers "Download" for any word).
 
+**2026-12-10/11: the embedding server and the 27B, measured**
+(`docs/measured-embed-and-27b-2026-12-10.md`, CPU only, served by llama-cpp-python 0.3.38 rather than llama-server).
+
+- **Routing.** With bge-m3, typed routing reads 35/36, 25/27 and 99/103, the same as 12-04. Similarity alone reads 8/36, 24/27 and 47/103; registry order 29/36, 23/27 and 92/103.
+- **Index build.** The 2,285-card pivot index takes 1,385 s.
+- **Prompt length.** A semantic menu shrinks the phase-1 prompt to about 5.2–8k tokens. A different second query still re-evaluates 64–85% of it.
+- **The 27B at IQ3_XXS:**
+  - It typed every entity right in 5 phase-1 queries and chose 14 of the 15 expected pivots.
+  - It **reused no prefix at all**. The server reported "partial kv removal not supported" on this hybrid (SSM) architecture, even for an identical prompt.
+  - So the cache-friendly prompt layout is unproven on the production model until llama-server's behaviour on it is read.
+- **Relevance check.** It caught 2 of 4 off-topic answers. It missed MEMPOOL_MINING_POOLS because bge-m3's unrelated pairs reach 0.44, above `relevance_sim_min` 0.40. The threshold labelling is meant to settle that value.
+
+These prompt figures predate the fixed core of examples below (main, the same day). That change does not touch the 27B reading: on a hybrid model this server reuses no prefix of any length.
+
+Still NOT covered after this: production Q8_0 on production hardware under llama-server; prefix reuse there; phase 2 and synthesis with a model.
 
 ### Third pass (2026-12-11): a fixed core of examples ahead of the retrieved ones
 
