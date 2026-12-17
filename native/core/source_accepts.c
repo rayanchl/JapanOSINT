@@ -1,9 +1,18 @@
 /* core/source_accepts.c — see source_accepts.h. Generated 2026-12-06 from
  * a read of each hand-written pivot's run() (where ctx->entity is bound, and
- * how it is checked); the comment above each row is that evidence. 89
- * pivots the code does not speak for are ABSENT: crypto addresses, hashes,
- * usernames, package names, CVE ids, satellite and callsign codes, runs that
- * ignore the entity, and fixed pages that only filter their own links by it.
+ * how it is checked); the comment above each row is that evidence.
+ *
+ * 2026-12-13: the 102 native pivots whose card mask was empty were measured
+ * with --run (the impossible value first, then public values of each type).
+ * The 7 that no hand-table row labelled are added here (CISA_KEV_GLOBAL,
+ * ECOSYSTEMS_PACKAGE, ETHPLORER_ADDR, ETH_BLOCKSCOUT, EUROSTAT, IMF_DATA,
+ * OFAC_CRYPTO). The 36 others already carried a hand-table label (some types
+ * have no card bit, so the card column was empty); the hand table was
+ * corrected where the measurement differed (core/route_labels.def).
+ *
+ * Pivots with no label in the hand table or here stay ABSENT: the gated,
+ * refused, unanswered and entity-ignoring rows, PASSWORD_CHECKER (a password
+ * is not a vocabulary type) and fixed pages that only filter their own links.
  * Sorted by id; the lookup is a binary search. */
 #include "source_accepts.h"
 
@@ -123,6 +132,8 @@ static const acc_row ROWS[] = {
   { "CINII", "person,text" },
   /* collectors/sources/domains_world.c:383-385,265 "CIRCL takes the raw domain in the path"; `www.circl.lu/pdns/query/%s` */
   { "CIRCL_PDNS", "domain_ip" },
+  /* collectors/sources/vuln_world.c:184-186 filters the fixed KEV catalog on cveID/vendor/product/...; measured 2026-12-13 (--run): CVE-2021-44228 -> stored=2; zqxjv8kw3plm -> 0 */
+  { "CISA_KEV_GLOBAL", "cve" },
   /* feed/generated/world_reg_cis.c:5 "ctx->entity (a company name / person / EDRPOU / INN)"; :43 `rusprofile.ru/search?query=%s`, :51 `fssp.gov.ru/iss/ip/?is[fio]=%s` */
   { "CIS_REGISTRY", "person,company,text" },
   /* collectors/sources/misc_world.c:105 `codeberg.org/api/v1/repos/search?q=%s&limit=20` */
@@ -213,6 +224,8 @@ static const acc_row ROWS[] = {
   { "DOMAIN_HISTORY", "domain_ip" },
   /* collectors/sources/whois_lookup.c:5,24-28 "ctx->entity = a domain"; `"https://rdap.org/domain/%s", domain` */
   { "DOMAIN_WHOIS", "domain_ip" },
+  /* collectors/sources/soc_supplychain.c:191-203 `packages/{ecosystem}/lookup?ecosystem=%s&name=%s` with the entity as the package name (whitespace refused); measured 2026-12-13 (--run): lodash -> stored=3; zqxjv8kw3plm -> 0 */
+  { "ECOSYSTEMS_PACKAGE", "package" },
   /* collectors/sources/reg2_latam_tax.c:145-154 `if (lt_digits(q, ruc, ...) != 13) return 0; / * RUC is 13 digits * /` -> `...obtenerPorNumerosRuc?&ruc=%s` */
   { "EC_SRI_RUC", "company" },
   /* collectors/sources/reg_ee_ariregister.c:4-6,114-121 `"https://ariregister.rik.ee/est/api/autocomplete?q=%s"` "candidates for a company name or 8-digit registry code" */
@@ -231,8 +244,14 @@ static const acc_row ROWS[] = {
   { "EPO_OPS", "text" },
   /* collectors/sources/reg_es_borme.c:2,41 "entity = company / person / administrator name" → `boe.es/buscar/borme.php?...&dato[0]=%s` */
   { "ES_BORME", "person,company" },
+  /* collectors/sources/crypto_world3.c:19-21 `api.ethplorer.io/getAddressInfo/%s?apiKey=freekey` (ETH address); measured 2026-12-13 (--run): 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 -> stored=1; zqxjv8kw3plm -> 0 */
+  { "ETHPLORER_ADDR", "crypto" },
+  /* collectors/sources/crypto_world.c:411-416 `eth.blockscout.com/api/v2/addresses/%s` (ETH address); measured 2026-12-13 (--run): 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 -> stored=1; zqxjv8kw3plm -> 0 */
+  { "ETH_BLOCKSCOUT", "crypto" },
   /* collectors/feed/generated/world_reg_europe.c:2-3,169,194 "entity = company / person / court-party name"; per-registry templates e.g. `zefix.ch/en/search/entity/list?name=%s`, `kvk.nl/zoeken/?handelsnaam=%s`, anchors filtered on entity */
   { "EUROPE_REGISTRY", "person,company" },
+  /* collectors/sources/econ_world.c:204-210 `.../statistics/1.0/data/%s?format=JSON`, entity = dataset code; measured 2026-12-13 (--run): tps00001 -> stored=581; zqxjv8kw3plm -> 0 */
+  { "EUROSTAT", "identifier" },
   /* collectors/sources/sanctions_world.c:2-3,16,546,671 "ctx->entity = a person or company name"; bulk list scanned "for records whose name text contains ctx->entity (case-insensitive substring)" */
   { "EU_SANCTIONS", "person,company" },
   /* transparency_world.c:120 `search.do?action=search&searchType=simpleSearch&name=%s` (registered organisation name) */
@@ -351,6 +370,8 @@ static const acc_row ROWS[] = {
   { "IE_OPENDATA", "text" },
   /* collectors/sources/reg_il_data.c:7-8,137 "free-text q=<entity> against the companies resource"; `datastore_search?resource_id=%s&q=%s` */
   { "IL_COMPANIES", "company,text" },
+  /* collectors/sources/econ_world.c:133-138 `www.imf.org/external/datamapper/api/v1/%s`, entity = indicator code; measured 2026-12-13 (--run): NGDP_RPCH -> stored=229; zqxjv8kw3plm -> 0 */
+  { "IMF_DATA", "identifier" },
   /* maritime_world.c:86 `gisis.imo.org/Public/SHIPS/Search.aspx?keywords=%s` (ship search) */
   { "IMO_GISIS", "vessel" },
   /* collectors/sources/biodiversity_world.c:139-144 `"https://api.inaturalist.org/v1/observations?q=%s&per_page=%d"` */
@@ -477,6 +498,8 @@ static const acc_row ROWS[] = {
   { "OCHA_FTS", "place,text" },
   /* collectors/sources/soc_video_search.c:294-299 `jo_looks_like_keyword(q)` → `lighthouse.odysee.tv/search?s=%s&size=20` */
   { "ODYSEE_SEARCH", "text" },
+  /* collectors/sources/crypto_world.c:248-256 scans OFAC SDN.CSV for the entity as a whole crypto-address token; measured 2026-12-13 (--run): 0x098B716B8Aaf21512996dC57EB0615e2383E2f96 (Lazarus) -> stored=1; non-sanctioned address -> 0; zqxjv8kw3plm -> 0 */
+  { "OFAC_CRYPTO", "crypto" },
   /* collectors/sources/sanctions_world.c:2-3,16,531,671 "ctx->entity = a person or company name"; bulk list scanned "for records whose name text contains ctx->entity (case-insensitive substring)" */
   { "OFAC_SDN", "person,company" },
   /* collectors/sources/attacksurface_world.c:78-80 `"https://www.onyphe.io/api/v2/summary/ip/%s"` */
