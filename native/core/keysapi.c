@@ -345,6 +345,26 @@ static int can_manage(db_handle *db, const tenant_ctx *t) {
 extern char **environ;
 static pthread_mutex_t g_env_pub_mu = PTHREAD_MUTEX_INITIALIZER;
 
+/* env_publish() never frees what it publishes or replaces (see its last
+ * comment), so under AddressSanitizer every block it allocates is a "leak"
+ * the moment libc's own setenv() later replaces `environ` (test_host_agents
+ * does, CI 2026-12-14: 1,054 bytes in 2 blocks). The leak is the design, so
+ * it is declared to LeakSanitizer rather than freed: freeing is exactly the
+ * race the design avoids. */
+#if defined(__SANITIZE_ADDRESS__)
+#  define JO_ENV_LEAK_OK 1
+#elif defined(__has_feature)
+#  if __has_feature(address_sanitizer)
+#    define JO_ENV_LEAK_OK 1
+#  endif
+#endif
+#ifdef JO_ENV_LEAK_OK
+#  include <sanitizer/lsan_interface.h>
+#  define ENV_LEAK_OK(p) do { if (p) __lsan_ignore_object(p); } while (0)
+#else
+#  define ENV_LEAK_OK(p) ((void)(p))
+#endif
+
 static int env_publish(const char *name, const char *value) {
   if (!name || !*name || strchr(name, '=')) return -1;
   size_t nl = strlen(name);
@@ -362,6 +382,8 @@ static int env_publish(const char *name, const char *value) {
   while (old && old[n]) n++;
   char **nw = malloc((n + 2) * sizeof *nw);
   if (!nw) { pthread_mutex_unlock(&g_env_pub_mu); free(kv); return -1; }
+  ENV_LEAK_OK(kv);
+  ENV_LEAK_OK(nw);
   size_t o = 0; int placed = 0;
   for (size_t i = 0; i < n; i++) {
     if (strncmp(old[i], name, nl) == 0 && old[i][nl] == '=') {

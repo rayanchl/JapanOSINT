@@ -617,9 +617,54 @@ static int v6_class(const unsigned char *a) {
  * name we started from. A host NAME (no ':') is allowed here — it is judged on
  * what it resolves to — but text with a ':' that does not parse as IPv6, and
  * any zone-scoped address, is refused (fail closed, 2026-12-13). */
+/* One IPv4 literal read the way inet_aton(3) reads it on glibc: one to four
+ * dot-separated numbers, each decimal, 0-prefixed octal or 0x-prefixed hex,
+ * the last one filling every byte left ("127.1", "2130706433"). Read by hand
+ * because the libc does not read them all alike: the macOS CI job failed on
+ * "0177.0.0.1" (2026-12-14), and an SSRF floor must not depend on which libc
+ * it was built against. 1 and the address in host order, or 0 (not this form;
+ * the caller falls back to inet_aton, so nothing is read LESS than before). */
+static int v4_classic(const char *s, unsigned *out) {
+  unsigned long long part[4];
+  int n = 0;
+  const char *p = s;
+  for (;;) {
+    unsigned base = 10;
+    if (p[0] == '0' && (p[1] == 'x' || p[1] == 'X')) { base = 16; p += 2; }
+    else if (p[0] == '0' && p[1] >= '0' && p[1] <= '9') base = 8;
+    unsigned long long v = 0;
+    int nd = 0;
+    for (;; p++) {
+      int c = (unsigned char)*p, dv;
+      if (c >= '0' && c <= '9') dv = c - '0';
+      else if (base == 16 && (c | 32) >= 'a' && (c | 32) <= 'f') dv = (c | 32) - 'a' + 10;
+      else break;
+      if ((unsigned)dv >= base) return 0;
+      v = v * base + (unsigned)dv;
+      if (v > 0xFFFFFFFFull) return 0;
+      nd++;
+    }
+    if (!nd) return 0;
+    part[n++] = v;
+    if (*p == '.') { if (n == 4) return 0; p++; continue; }
+    if (*p) return 0;                                   /* trailing text */
+    break;
+  }
+  unsigned long long a = 0;
+  for (int i = 0; i < n - 1; i++) {
+    if (part[i] > 255) return 0;
+    a |= part[i] << (24 - 8 * i);
+  }
+  if (part[n - 1] >= (1ull << (8 * (5 - n)))) return 0;
+  a |= part[n - 1];
+  *out = (unsigned)a;
+  return 1;
+}
+
 int hostgate_addr_check(const char *ip_text, int strict) {
   if (!ip_text || !*ip_text) return HG_URL_OK;
   struct in_addr  v4;
+  unsigned        v4h;
   struct in6_addr v6;
   int cls;
   /* A SCOPED IPv6 address ("fe80::1%2", "[fe80::1%25eth0]" in a URL) names an
@@ -635,7 +680,11 @@ int hostgate_addr_check(const char *ip_text, int strict) {
    * "2130706433", octal "0177.0.0.1", hex "0x7f.1", short "127.1" — each
    * reach 127.0.0.1, and inet_pton (dotted-quad only) passed every one of
    * them as "not an address" (review 2026-12-13). inet_aton reads all of
-   * them the way getaddrinfo will. */
+   * them the way getaddrinfo will. v4_classic reads the documented forms
+   * itself (same answer on every libc); inet_aton stays behind it for
+   * anything stranger it would have caught before. */
+  else if (v4_classic(ip_text, &v4h))
+    cls = v4_class(v4h);
   else if (inet_aton(ip_text, &v4) != 0)
     cls = v4_class(ntohl(v4.s_addr));
   /* Text with a ':' is an IPv6 literal or nothing: one that does not parse
