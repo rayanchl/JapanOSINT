@@ -234,7 +234,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_FFMPEG_TIMEOUT_MS` |  | `500..600000` | `core/ffmpeg.c` |
 | `JO_FFPROBE` |  |  | `core/ffmpeg.c` |
 | `JO_FLEET_CACHE_SEC` | `10` | `0..INT_MAX` | `core/httpd.c` |
-| `JO_FTS_REBUILD` |  |  | `core/fts_schema.c` |
+| `JO_FTS_REBUILD` | `1` |  | `core/fts_schema.c` |
 | `JO_FUSION` | `1` |  | `core/dataapi.c` |
 | `JO_FUSION_GRACE_SEC` | `60` | `0..86400` | `core/dataapi.c` |
 | `JO_FUSION_TTL_SEC` | `300` | `0..86400` | `core/dataapi.c` |
@@ -338,7 +338,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_SANC_SDN_TAIL_MB` | `0` | `0..INT_MAX` | `collectors/sources/sanc_ofac_sdn_advanced.c` |
 | `JO_SCHED_BACKOFF_CAP_SEC` | `86400` | `1..LONG_MAX / 4` | `core/scheduler.c` |
 | `JO_SCHED_CANCEL_MAX_SEC` | `900` | `1..INT_MAX` | `core/scheduler.c` |
-| `JO_SCHED_DB_BUSY_MS` | `120000` | `1000..3600000` | `core/db.c`, `core/scheduler.c` |
+| `JO_SCHED_DB_BUSY_MS` | `120000` | `1000..3600000` | `core/db.c`, `core/fts_schema.c`, `core/scheduler.c` |
 | `JO_SCHED_DEADLINE_SEC` | `300` | `0..INT_MAX` | `core/scheduler.c` |
 | `JO_SCHED_HOST_INFLIGHT` | `2` | `1..64` | `core/scheduler.c` |
 | `JO_SCHED_HOST_SKIP_MAX` | `1000` | `1..1000000` | `core/scheduler.c` |
