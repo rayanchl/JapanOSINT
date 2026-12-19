@@ -767,7 +767,7 @@ static void conn_trace_install(sqlite3 *h) {
 }
 
 /* Unhook and release; call before closing the connection. */
-static void conn_trace_remove(sqlite3 *h) {
+void db_trace_release(sqlite3 *h) {
   db_trace_mux *m = sqlite3_get_clientdata(h, "jo.trace");
   sqlite3_trace_v2(h, 0, NULL, NULL);     /* no callback can start after this */
   if (m) sqlite3_wal_hook(h, NULL, NULL);
@@ -1458,7 +1458,7 @@ void db_close(db_handle *db) {
    * never freed) turns the connection into a zombie that closes with its last
    * statement, instead of sqlite3_close()'s SQLITE_BUSY and a leaked handle. */
   if (db && db->h) {
-    conn_trace_remove(db->h);
+    db_trace_release(db->h);
     sqlite3_close_v2(db->h);
     db->h = NULL;
   }

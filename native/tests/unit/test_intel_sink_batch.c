@@ -222,7 +222,7 @@ static void test_identical(void) {
   assert(int1(&b, "SELECT count(*) FROM intel_items_fts WHERE title='second title'") == 1);
   printf("  identical rows, FTS, simhash bands and clusters, counts "
          "(batch=1 vs 200; stored=%ld notices=%ld): ok\n", sb, nb);
-  sqlite3_close(a.h); sqlite3_close(b.h);
+  db_trace_release(a.h); sqlite3_close(a.h); db_trace_release(b.h); sqlite3_close(b.h);
 }
 
 static void test_failing_record(void) {
@@ -285,7 +285,7 @@ static void test_failing_record(void) {
   unsetenv("JO_SINK_BATCH");
   printf("  a refused record costs only itself; failed counts and the -1 "
          "are truthful: ok\n");
-  sqlite3_close(d.h);
+  db_trace_release(d.h); sqlite3_close(d.h);
 }
 
 static long long events(db_handle *d, const char *rule) {
@@ -327,7 +327,7 @@ static void test_alerts(void) {
   unsetenv("JO_SINK_BATCH");
   printf("  alert events: once per new row, batched == unbatched, none on "
          "re-fetch: ok\n");
-  sqlite3_close(d.h);
+  db_trace_release(d.h); sqlite3_close(d.h);
 }
 
 static void test_flush_points(void) {
@@ -382,7 +382,7 @@ static void test_flush_points(void) {
   unsetenv("JO_SINK_BATCH"); unsetenv("JO_SINK_BATCH_MS");
   printf("  flush on record limit, age, flush(), counters and free; no-uid "
          "still -1: ok\n");
-  sqlite3_close(d.h);
+  db_trace_release(d.h); sqlite3_close(d.h);
 }
 
 static void test_no_lock_held(void) {
@@ -409,7 +409,7 @@ static void test_no_lock_held(void) {
   unsetenv("JO_SINK_BATCH"); unsetenv("JO_SINK_BATCH_MS");
   printf("  a parked batch holds no write lock; visible to others after the "
          "flush: ok\n");
-  sqlite3_close(other.h); sqlite3_close(d.h);
+  db_trace_release(other.h); sqlite3_close(other.h); db_trace_release(d.h); sqlite3_close(d.h);
 }
 
 static void test_rebind_exact(void) {
@@ -432,7 +432,7 @@ static void test_rebind_exact(void) {
   intel_sink_free(&base);
   unsetenv("JO_SINK_BATCH");
   printf("  rebound (dispatcher) sink: per record, exact 1/0/-1: ok\n");
-  sqlite3_close(d.h);
+  db_trace_release(d.h); sqlite3_close(d.h);
 }
 
 int main(void) {
