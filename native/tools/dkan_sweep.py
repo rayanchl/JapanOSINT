@@ -34,8 +34,11 @@ And what the first engine sweep measured (2026-11-29, openpaymentsdata.cms.gov):
 """
 import argparse, json, math, os, re, ssl, sys, threading, time
 import urllib.error, urllib.parse, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import jo_tls                                                  # noqa: E402
 
-UA = "JapanOSINT/1.0 (+https://github.com/rayanchl/JapanOSINT)"
+# The project identity, as core/host_agents.def's HA_NOCOLLECTOR states it.
+UA = "JapanOSINT/1.0 (+https://github.com/RCorp/OSINTsaas; contact via repo issues)"
 SITES = {
     "cmspd":    dict(base="https://data.cms.gov/provider-data", label="CMS Provider Data Catalog", tag="cms,provider-data"),
     "openpay":  dict(base="https://openpaymentsdata.cms.gov", label="CMS Open Payments", tag="cms,open-payments"),
@@ -72,8 +75,14 @@ PAGE_BYTES_MAX = 2_500_000      # measured safe at 2.3 MB; cuts seen from 4.2 MB
 
 
 def _ctx():
-    ca = os.environ.get("SSL_CERT_FILE") or os.environ.get("CURL_CA_BUNDLE")
-    c = ssl.create_default_context(cafile=ca) if ca and os.path.exists(ca) else ssl.create_default_context()
+    # THE TLS context for tools (native/tools/jo_tls.py; CLAUDE.md rule 4):
+    # the system roots plus the intermediates the engine loads, verification
+    # on. CURL_CA_BUNDLE, which the old private context honoured, is added on
+    # top so a run that relied on it reaches the same hosts.
+    c = jo_tls.context()
+    ca = os.environ.get("CURL_CA_BUNDLE")
+    if ca and os.path.exists(ca):
+        c.load_verify_locations(ca)
     assert c.verify_mode == ssl.CERT_REQUIRED and c.check_hostname
     return c
 

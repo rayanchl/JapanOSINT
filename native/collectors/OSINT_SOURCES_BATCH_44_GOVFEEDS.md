@@ -91,7 +91,7 @@ matters; the probe is the cheaper first reading.
 **And 86 of those 403s were a wall against the User-Agent, not against the
 reader** (2026-10-20). The 91 UK rows the probe had refused with 403 were
 re-probed with `header1=User-Agent: Mozilla/5.0 (compatible\; JapanOSINT/1.0\;
-+https://github.com/rayanchl/JapanOSINT)` — the same identified client, with
++https://github.com/RCorp/OSINTsaas)` — the same identified client, with
 the browser-compatible prefix the walls key on — and 86 answered with their
 feed and **store it in the engine** under that header. They are back in
 `hp3b44_ukgov.c` (1,727 rows now) with the header on the row, so the condition

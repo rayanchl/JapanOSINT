@@ -10,6 +10,7 @@ import {
 } from '../ui/kit.jsx';
 import { relativeTime } from '../../utils/time.js';
 import { fmtCount } from '../../utils/sourceFormat.js';
+import { isSafeUrl } from '../../utils/safeUrl.js';
 
 /* Probe detail: the last live probe of each registered source (request,
  * response, credentials, scheduled-probing consent), opened from the Sources
@@ -190,7 +191,10 @@ function ApiRowBody({ api, expanded, onToggle, onApiUpdate }) {
           )}
           {api.url && (
             <div className="truncate">
-              <a href={api.url} target="_blank" rel="noreferrer" className="text-neon-cyan hover:underline font-mono">{api.url}</a>
+              {/* Only http(s) becomes a link; anything else is shown as text. */}
+              {isSafeUrl(api.url)
+                ? <a href={api.url} target="_blank" rel="noopener noreferrer" className="text-neon-cyan hover:underline font-mono">{api.url}</a>
+                : <span className="text-osint-muted font-mono">{api.url}</span>}
             </div>
           )}
           <ProbeDetail api={api} />

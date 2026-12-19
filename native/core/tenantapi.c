@@ -524,7 +524,11 @@ int tenantapi_audit_chain(const char *scope, int is_operator,
  * the writer chained, or kept unchained because the tail could not be locked —
  * cannot be verified, and are COUNTED in the reply ("unchained") rather than
  * passed over: a verifier that skips what it cannot check and says ok:true is
- * how this answered "ok" over zero rows for every tenant. */
+ * how this answered "ok" over zero rows for every tenant.
+ *
+ * "ok" covers alteration, insertion and removal INSIDE the chain. It cannot
+ * see the newest rows being deleted: the reply's "tip" (last row_hash) and
+ * "count" are what an operator records elsewhere to notice that. */
 static long count_unchained(sqlite3 *h, const char *tenant_id) {
   sqlite3_stmt *s; long n = 0;
   if (sqlite3_prepare_v2(h,
@@ -555,6 +559,13 @@ char *tenantapi_audit_verify(db_handle *db, const char *tenant_id) {
   sqlite3_bind_text(s, 1, tenant_id, -1, SQLITE_TRANSIENT);
 
   #define COL(idx) ((const char *)sqlite3_column_text(s, idx))
+  /* Keyed or not (core/audit.h). With a key in force a row verifies under the
+   * HMAC; a row that only verifies under the plain hash is one written before
+   * the key existed, which is legitimate ONLY ahead of the first keyed row.
+   * After it, an unkeyed row is what a rewrite without the key looks like. */
+  const int key_state = audit_chain_key_state(NULL);
+  const int keyed = key_state == AUDIT_KEY_SET;
+  long keyed_rows = 0, unkeyed_rows = 0;
   char expected_prev[80] = "GENESIS";
   long expected_seq = 1, n = 0, broken = -1;
   const char *reason = NULL; char rbuf[96];
@@ -572,9 +583,23 @@ char *tenantapi_audit_verify(db_handle *db, const char *tenant_id) {
       reason = "prev_hash linkage mismatch (row inserted/removed)";
     } else {
       char rh[65];
-      audit_row_hash(COL(0), COL(1), COL(2), COL(3), COL(4), COL(5), COL(6),
-                     COL(7), COL(8), ph, seq, rh);
-      if (strcmp(rh, rhs ? rhs : "") != 0) reason = "row_hash mismatch (row altered)";
+      int match = 0;
+      if (keyed && audit_row_hash_keyed(COL(0), COL(1), COL(2), COL(3), COL(4),
+                     COL(5), COL(6), COL(7), COL(8), ph, seq, rh) &&
+          strcmp(rh, rhs ? rhs : "") == 0) { match = 1; keyed_rows++; }
+      if (!match) {
+        audit_row_hash_unkeyed(COL(0), COL(1), COL(2), COL(3), COL(4), COL(5),
+                               COL(6), COL(7), COL(8), ph, seq, rh);
+        /* Without the key in force a keyed row cannot be told from an
+         * altered one; the reply says both are possible rather than guess. */
+        if (strcmp(rh, rhs ? rhs : "") != 0)
+          reason = keyed ? "row_hash mismatch (row altered)"
+                         : "row_hash mismatch (row altered, or written under "
+                           "a chain key this server does not have)";
+        else if (keyed_rows > 0)
+          reason = "unkeyed row after a keyed row (rewritten without the chain key)";
+        else unkeyed_rows++;
+      }
     }
     if (reason) {
       broken = n;
@@ -593,6 +618,23 @@ char *tenantapi_audit_verify(db_handle *db, const char *tenant_id) {
   if (read_error) { free(broken_id); return NULL; }
 
   cJSON *o = cJSON_CreateObject();
+  /* What kind of proof this answer is. An unkeyed chain is disclosed as one in
+   * every reply, never passed off as the stronger thing. */
+  cJSON_AddBoolToObject(o, "keyed", keyed);
+  cJSON_AddNumberToObject(o, "keyed_rows", (double)keyed_rows);
+  cJSON_AddNumberToObject(o, "unkeyed_rows", (double)unkeyed_rows);
+  if (!keyed)
+    cJSON_AddStringToObject(o, "integrity_note",
+      key_state == AUDIT_KEY_TOO_SHORT
+        ? AUDIT_HMAC_KEY_ENV " is set but too short and is not used: this is "
+          "an unkeyed hash chain, which anyone able to write the database can "
+          "recompute after an edit"
+        : AUDIT_HMAC_KEY_ENV " is not set: this is an unkeyed hash chain, "
+          "which anyone able to write the database can recompute after an edit");
+  else if (unkeyed_rows > 0)
+    cJSON_AddStringToObject(o, "integrity_note",
+      "the oldest rows predate the chain key and are protected only by the "
+      "unkeyed hash");
   long unchained = count_unchained(db->h, tenant_id);
   if (unchained < 0) cJSON_AddNullToObject(o, "unchained");    /* unmeasured */
   else cJSON_AddNumberToObject(o, "unchained", (double)unchained);

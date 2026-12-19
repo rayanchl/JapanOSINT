@@ -6,6 +6,7 @@
 #include "feedlib.h"   /* feed_url_host_is_jp: the one .jp host gate */
 #include "csv.h"       /* csv_decode_sjis */
 #include "hpengine.h"  /* hp_xml_decode: the one XML text decoder */
+#include "pagewalk.h"  /* pw_url_redact: no key in a stored URL */
 #include "../third_party/cJSON.h"
 #include <openssl/evp.h>
 #include <ctype.h>
@@ -220,6 +221,9 @@ static long days_from_civil(int y, int m, int d) {
   return era * 146097 + (long)doe - 719468;
 }
 
+static char *civil_to_utc_iso(int year, int m, int day, int hh, int mi, int ss,
+                              int off_min);
+
 static char *rfc822_to_iso(const char *in) {
   if (!in || !*in) return NULL;
   while (*in == ' ' || *in == '\t') in++;
@@ -233,6 +237,30 @@ static char *rfc822_to_iso(const char *in) {
     if (got != 3 || mo < 1 || mo > 12 || dd < 1 || dd > 31) return NULL;
     if (in[10] == 'T' || in[10] == 't' || in[10] == ' ') {
       if (sscanf(in + 11, "%2d:%2d", &h2, &m2) != 2 || h2 > 23 || m2 > 59) return NULL;
+      /* An explicit offset ("+09:00", "-0500") is converted to UTC "Z", as
+       * the RFC 822 path below always did (owner: UTC everywhere). It used
+       * to be stored as written, so 2026-01-01T08:00:00+09:00 sorted after
+       * 2026-01-01T00:00:00Z in the TEXT-ordered published_at column. A time
+       * already in Z, or one with no zone at all (its zone is not known),
+       * is kept as written. */
+      if (strlen(in) < 16 || in[13] != ':') return strdup(in);
+      const char *t = in + 16;              /* past HH:MM */
+      int s2 = 0;
+      if (*t == ':' && isdigit((unsigned char)t[1]) && isdigit((unsigned char)t[2])) {
+        s2 = (t[1] - '0') * 10 + (t[2] - '0');
+        t += 3;
+      }
+      if (*t == '.' || *t == ',') { t++; while (isdigit((unsigned char)*t)) t++; }
+      if ((*t == '+' || *t == '-') && isdigit((unsigned char)t[1]) &&
+          isdigit((unsigned char)t[2])) {
+        int sign = *t == '-' ? -1 : 1, oh = (t[1] - '0') * 10 + (t[2] - '0'), om = 0;
+        const char *u = t + 3;
+        if (*u == ':') u++;
+        if (isdigit((unsigned char)u[0]) && isdigit((unsigned char)u[1]))
+          om = (u[0] - '0') * 10 + (u[1] - '0');
+        if (oh > 14 || om > 59 || s2 > 60) return NULL;
+        return civil_to_utc_iso(yy, mo, dd, h2, m2, s2, sign * (oh * 60 + om));
+      }
     } else if (in[10] != 0) return NULL;
     return strdup(in);
   }
@@ -264,9 +292,15 @@ static char *rfc822_to_iso(const char *in) {
     if (m == 2 && day == 29 && !((year % 4 == 0 && year % 100 != 0) || year % 400 == 0)) return NULL;
   }
   if (year < 100) year += (year < 70) ? 2000 : 1900;   /* 2-digit years */
+  return civil_to_utc_iso(year, m, day, hh, mi, ss, tz_offset_minutes(tz));
+}
 
+/* A civil time at `off_min` minutes east of UTC, as "YYYY-MM-DDTHH:MM:SSZ".
+ * NULL when it does not fit. */
+static char *civil_to_utc_iso(int year, int m, int day, int hh, int mi, int ss,
+                              int off_min) {
   /* shift to UTC */
-  long total = (long)hh * 60 + mi - tz_offset_minutes(tz);
+  long total = (long)hh * 60 + mi - off_min;
   long dayadj = 0;
   while (total < 0)     { total += 1440; dayadj -= 1; }
   while (total >= 1440) { total -= 1440; dayadj += 1; }
@@ -469,7 +503,12 @@ int rss_collect(const source_ctx *ctx, intel_sink *sink,
    * 4,995 items (3,539 rows, 10 s) on every poll, which is a duration_outlier
    * every hour for data that changed by a handful of entries. Cap the per-run
    * item count; feeds are newest-first, so this keeps the fresh end. */
-  int max_items = jo_env_int_strict("JO_RSS_MAX_ITEMS", 500, 1, INT_MAX);
+  /* Owner's decision (no caps on a source): the default is 0 = every item the
+   * feed holds. It was 500, so a feed serving its archive was cut every run
+   * (disclosed, but cut). An operator may still set a cap, and the notice
+   * below still says when one bites. */
+  int max_items = jo_env_int_strict("JO_RSS_MAX_ITEMS", 0, 0, INT_MAX);
+  int unclosed = 0;          /* the body ended inside an <item>/<entry> */
   /* When the cap bites we keep WALKING the feed — only the per-item field
    * extraction is skipped — so `scanned` is the real count of items the feed
    * offered and the disclosure below can say "N of M" instead of "N of ?".
@@ -521,7 +560,7 @@ int rss_collect(const source_ctx *ctx, intel_sink *sink,
       const char *cl = jo_strcasestr(open, closeTag);
       if (!cl) break;
       size_t itlen = (size_t)(cl - open);
-      if (idx < max_items) {
+      if (max_items == 0 || idx < max_items) {
         /* The SAME precedence the emit loop uses below. If that changes, this
          * must change with it: a guard that derives its key differently from
          * the code it guards is not a guard. */
@@ -588,11 +627,14 @@ int rss_collect(const source_ctx *ctx, intel_sink *sink,
     const char *it = NULL; size_t itlen = 0; const char *blkend = NULL;
     const char *closeTag = atom ? "</entry>" : "</item>";
     const char *cl = jo_strcasestr(open, closeTag);
-    if (!cl) break;
+    /* An item that opens and never closes: the body was cut (or is not well
+     * formed) and this item and everything after it are unread. It used to
+     * end the walk in silence. */
+    if (!cl) { unclosed = 1; break; }
     it = open; blkend = cl; itlen = (size_t)(blkend - it);
     scanned++;
     item_idx++;
-    if (n >= max_items) {          /* cap bit: keep counting, stop extracting */
+    if (max_items > 0 && n >= max_items) {   /* cap bit: keep counting, stop extracting */
       capped = 1;
       cur = blkend + strlen(closeTag);
       continue;
@@ -684,7 +726,9 @@ int rss_collect(const source_ctx *ctx, intel_sink *sink,
     if (pp) {
       cJSON_AddNumberToObject(pp, "items_skipped", skipped_noid);
       cJSON_AddNumberToObject(pp, "items_scanned", scanned);
-      cJSON_AddStringToObject(pp, "endpoint", url);
+      { char *ur = pw_url_redact(url, NULL);
+        cJSON_AddStringToObject(pp, "endpoint", ur ? ur : "");
+        free(ur); }
       cJSON_AddStringToObject(pp, "reason",
         "items with no guid, no link and no title have no key to store a record under");
       char t[256];
@@ -704,7 +748,9 @@ int rss_collect(const source_ctx *ctx, intel_sink *sink,
   if (capped) {
     cJSON *p = cJSON_CreateObject();
     cJSON_AddStringToObject(p, "source_id", ctx->source_id);
-    cJSON_AddStringToObject(p, "endpoint", url);
+    { char *ur = pw_url_redact(url, NULL);
+      cJSON_AddStringToObject(p, "endpoint", ur ? ur : "");
+      free(ur); }
     cJSON_AddNumberToObject(p, "records_used", n);
     cJSON_AddNumberToObject(p, "records_available", scanned);
     cJSON_AddNumberToObject(p, "declared_max_items", max_items);
@@ -729,6 +775,25 @@ int rss_collect(const source_ctx *ctx, intel_sink *sink,
     free(pj);
     fprintf(stderr, "[rss] %s capped at %d of %d items (disclosed)\n",
             ctx->source_id, max_items, scanned);
+  }
+  /* The body ended inside an item: what followed was not read. */
+  if (unclosed) {
+    cJSON *p = cJSON_CreateObject();
+    if (p) {
+      cJSON_AddStringToObject(p, "source_id", ctx->source_id);
+      cJSON_AddNumberToObject(p, "items_read", scanned);
+      char *url_red = pw_url_redact(url, NULL);
+      cJSON_AddStringToObject(p, "endpoint", url_red ? url_red : "");
+      free(url_red);
+      cJSON_AddNumberToObject(p, "bytes_received", (double)body_len);
+      jo_truncation_notice_ex(sink, ctx->source_id, NULL, n, -1,
+        "the feed body ended inside an <item>/<entry> that never closed: that "
+        "item and anything after it were not read",
+        "re-run; if the body is cut at the same place every time the upstream "
+        "serves a truncated or malformed feed", p);
+    }
+    fprintf(stderr, "[rss] %s body ended inside an unclosed item after %d "
+                    "item(s) (disclosed)\n", ctx->source_id, scanned);
   }
   /* A 2xx BODY THAT IS NOT A FEED AT ALL is not an empty feed either, and this
    * is the same argument as the zero-byte case above taken one step further.

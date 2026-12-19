@@ -43,9 +43,7 @@ static void add_num_or_null(cJSON *o, const char *k, sqlite3_stmt *s, int i) {
  * API-keys tab store) is written into process.env, overriding .env/ambient.
  * getCredentialStatus then reads process.env. To match byte-for-byte we
  * resolve the same way: overlay non-empty string wins, else getenv. */
-#ifndef JO_REPO_ROOT
-#define JO_REPO_ROOT "/Users/rayan/OSINTsaas"
-#endif
+#include "reporoot.h"
 /* Loaded exactly once, through pthread_once. The fleet build runs on worker
  * threads now (httpd.c fleet_thread), and the old `if (done) return; done = 1;
  * ...parse...; g_overlay = j;` let a second worker see done==1 while the first
@@ -57,7 +55,13 @@ static cJSON *g_overlay;     /* loaded once; NULL if absent/unparseable */
 static pthread_once_t g_overlay_once = PTHREAD_ONCE_INIT;
 static void overlay_load_once(void) {
   char path[1024];
-  snprintf(path, sizeof path, "%s/data/api-keys.json", JO_REPO_ROOT);
+  /* The same file keysapi.c reads and writes: $JO_API_KEYS_FILE when set
+   * (tests, containers with a read-only tree), else data/api-keys.json under
+   * the repo root. Ignoring the variable made this report credentials from a
+   * different file than the one the keys page edits. */
+  const char *kf = getenv("JO_API_KEYS_FILE");
+  if (kf && *kf) snprintf(path, sizeof path, "%s", kf);
+  else snprintf(path, sizeof path, "%s/data/api-keys.json", JO_REPO_ROOT);
   FILE *f = fopen(path, "rb");
   if (!f) return;
   fseek(f, 0, SEEK_END); long n = ftell(f); fseek(f, 0, SEEK_SET);
@@ -881,10 +885,16 @@ static char *probe_err(int *st, int code, const char *msg) {
 
 /* A bounded, printable snippet. Truncation is disclosed by the caller via
  * `body_truncated`, never silently. */
+/* The STORED row says so too: probe_response_body is read later on its own
+ * (the source page), where the reply's body_truncated is long gone, so a cut
+ * snippet ends with "[truncated: first N of M bytes]". The cut steps back to
+ * a UTF-8 lead byte rather than split a character. */
 static char *probe_snip(const char *body, size_t len, int *truncated) {
   size_t n = len < PROBE_BODY_MAX ? len : PROBE_BODY_MAX;
   *truncated = (len > n);
-  char *out = malloc(n + 1);
+  if (*truncated)
+    while (n > 0 && ((unsigned char)body[n] & 0xC0) == 0x80) n--;
+  char *out = malloc(n + 80);
   if (!out) return NULL;
   size_t o = 0;
   for (size_t i = 0; i < n; i++) {
@@ -894,6 +904,8 @@ static char *probe_snip(const char *body, size_t len, int *truncated) {
     else out[o++] = (char)ch;
   }
   out[o] = 0;
+  if (*truncated)
+    snprintf(out + o, 80, " [truncated: first %zu of %zu bytes]", n, len);
   return out;
 }
 

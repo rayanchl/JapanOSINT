@@ -40,8 +40,14 @@ int main(void) {
   assert(frame("rtmp://93.184.216.34/live/x") == FFMPEG_ERR_BLOCKED);
   assert(frame("tcp://93.184.216.34:9000") == FFMPEG_ERR_BLOCKED);
 
-  /* Public literal addresses and local files reach the (disabled) gate. */
-  assert(frame("rtsp://93.184.216.34/live") == FFMPEG_ERR_DISABLED);
+  /* Public literal addresses and local files reach the (disabled) gate —
+   * an rtsp one only where ffmpeg runs in a network namespace; in proxy-only
+   * mode rtsp is refused before any process exists (netjail_plan). */
+  if (!strcmp(netjail_mode(), "namespace"))
+    assert(frame("rtsp://93.184.216.34/live") == FFMPEG_ERR_DISABLED);
+  netjail_test_force_no_ns(1);
+  assert(frame("rtsp://93.184.216.34/live") == FFMPEG_ERR_BLOCKED);
+  netjail_test_force_no_ns(0);
   assert(frame("/tmp/some-upload.mp4") == FFMPEG_ERR_DISABLED);
 
   /* The removed operator opt-in admits nothing any more. */

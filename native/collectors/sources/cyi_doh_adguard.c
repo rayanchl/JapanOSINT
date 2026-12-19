@@ -85,7 +85,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     nanswers++;
   }
 
-  /* verdict derived only from what came back */
+  /* A description of what came back (null route, NXDOMAIN, answers), not a
+   * verdict: stored as `answer_kind` (renamed from `verdict` 2026-12-12). */
   const char *verdict = sinkholed ? "filtered (null-routed answer)"
                       : (rcode == 3) ? "filtered or nonexistent (NXDOMAIN)"
                       : (nanswers > 0) ? "resolved"
@@ -98,7 +99,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (rcode >= 0) cJSON_AddNumberToObject(p, "dns_status", rcode);
   cJSON_AddNumberToObject(p, "answer_count", nanswers);
   cJSON_AddBoolToObject(p, "null_routed", sinkholed);
-  cJSON_AddStringToObject(p, "verdict", verdict);
+  cJSON_AddStringToObject(p, "answer_kind", verdict);
   cJSON_AddItemToObject(p, "answers", answers);          /* ownership moves */
   const cJSON *ad = cJSON_GetObjectItem(root, "AD");
   if (cJSON_IsBool(ad)) cJSON_AddBoolToObject(p, "ad", cJSON_IsTrue(ad));

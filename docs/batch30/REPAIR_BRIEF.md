@@ -6,7 +6,7 @@ that fetches-but-does-not-store, keys records onto each other, or is dead —
 then re-measure, record, and continue until the shard is clean or you run out
 of budget. Measured numbers only; never trust a transcript, only a re-sweep.
 
-Read first: `C:\Users\rayan\sources\repos\OSINTsaas\CLAUDE.md` (rules 1, 2, 3, 4,
+Read first: `C:\Users\<user>\sources\repos\OSINTsaas\CLAUDE.md` (rules 1, 2, 3, 4,
 4b, 4d — especially `id_keys`: `,` chooses, `+` composes) and
 `docs/source-repair-round7-2026-09-11.md` (the previous round: its verdict
 conventions, how dead sources were recorded, what fixes looked like).
@@ -24,11 +24,11 @@ Build tree — make your own, once, then keep it in sync:
 mkdir -p ~/jorepair<X>
 rsync -a --exclude=.git --exclude=obj --exclude=bin --exclude=data --exclude=models \
   --exclude=native/llama --exclude=client/node_modules --exclude='*.gguf' --exclude='*.db' \
-  /mnt/c/Users/rayan/sources/repos/OSINTsaas/ ~/jorepair<X>/
+  /mnt/c/Users/<user>/sources/repos/OSINTsaas/ ~/jorepair<X>/
 cd ~/jorepair<X>/native && make -j8 2>&1 | grep -E "warning:|error:" ; ls -la bin/japanosint
 ```
 Never write `--delete` with a variable destination. Literal paths only.
-Edits go to the REAL repo under `/mnt/c/Users/rayan/sources/repos/OSINTsaas/native/collectors/...`
+Edits go to the REAL repo under `/mnt/c/Users/<user>/sources/repos/OSINTsaas/native/collectors/...`
 (that is the shared working tree the maintainer commits from), then re-rsync
 (same command, no --delete) and rebuild before measuring.
 
@@ -75,7 +75,7 @@ A fix counts only when the recheck says OK.
 
 ## Recording (this is the deliverable)
 
-Append to `C:\Users\rayan\sources\repos\OSINTsaas\docs\source-repair-round8-<X>.tsv`
+Append to `C:\Users\<user>\sources\repos\OSINTsaas\docs\source-repair-round8-<X>.tsv`
 one line per source you acted on: `id<TAB>file<TAB>verdict_before<TAB>emitted_before<TAB>stored_before<TAB>action<TAB>verdict_after<TAB>emitted_after<TAB>stored_after<TAB>evidence`.
 Keep `docs/source-repair-round8-<X>.md` updated every chunk: counts swept / OK /
 fixed / dead / engine-bug / remaining, and a short list of the fix patterns seen.

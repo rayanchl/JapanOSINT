@@ -47,7 +47,9 @@ int main(void) {
   assert(!strcmp(D("https://p.example/api/3/action/current_package_list_with_resources?limit=100", 0),
                  "https://p.example/api/3/action/package_search?q={q}&rows=100"));
   assert(!strcmp(di.array_path, "result.results") && !strcmp(di.id_keys, "id"));
-  printf("  ckan package list re-pointed with its envelope: ok\n");
+  /* its own paging: start advanced by the rows it asks for */
+  assert(di.page_param && !strcmp(di.page_param, "start") && di.page_size == 100);
+  printf("  ckan package list re-pointed with its envelope and paging: ok\n");
 
   assert(!strcmp(D("https://o.example/api/explore/v2.1/catalog/datasets/x/records?limit=100&offset=0", 0),
                  "https://o.example/api/explore/v2.1/catalog/datasets/x/records?limit=100&where=%22{q}%22"));
@@ -65,7 +67,10 @@ int main(void) {
   assert(!strcmp(D("https://www.wikidata.org/w/api.php?action=query&list=backlinks&bltitle=Q1&format=json", 0),
                  "https://www.wikidata.org/w/api.php?action=query&list=search&srsearch={q}&format=json&srlimit=500"));
   assert(!strcmp(di.array_path, "query.search"));
-  printf("  mediawiki re-pointed to list=search: ok\n");
+  assert(di.page_param && !strcmp(di.page_param, "sroffset") && di.page_size == 500);
+  printf("  mediawiki re-pointed to list=search, sroffset paging: ok\n");
+  D("https://w.example/wp-json/wp/v2/posts?per_page=50", 0);
+  assert(!di.page_param && !di.page_size);   /* same endpoint: the row's paging */
 
   D("https://b.example/feeds/posts/default?alt=rss", 0);
   assert(!strcmp(di.family, "blogger") && !di.enabled && out[0]);

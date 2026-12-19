@@ -397,7 +397,7 @@ with a dead path, and a `--selftest` flag.
   truncates before curl fails and `|| true` hides it.** One invocation zeroes ~8.7 MB of
   tracked baselines. Re-capture is impossible on any host — `server/` no longer exists in
   git either.
-- **`tests/bench/run.sh:12` still hardcodes `ROOT=/Users/rayan/JapanOSINT`.** The prior
+- **`tests/bench/run.sh:12` still hardcodes `ROOT=/Users/<user>/JapanOSINT`.** The prior
   report attributed this to `contract/run.sh` — that one *was* fixed; `bench/run.sh` was
   missed.
 - **`native/obj- ` (trailing space) explained.** Not a Makefile bug: `git log -p --all --
@@ -411,7 +411,7 @@ with a dead path, and a `--selftest` flag.
 - **`CFLAGS` is destroyed by any command-line override** (`:38-47`) — `make CFLAGS=-O0`
   silently drops `-DJO_REPO_ROOT`, `-MMD -MP` and `-Ithird_party`, disabling the very `.d`
   mechanism the comment at `:40-45` exists to guarantee. Needs `override CFLAGS +=`.
-- **12 files hardcode `/Users/rayan/JapanOSINT`** as the `JO_REPO_ROOT` fallback (`db.c:16`,
+- **12 files hardcode `/Users/<user>/JapanOSINT`** as the `JO_REPO_ROOT` fallback (`db.c:16`,
   `prompts.c:16`, `breach_meta.c`, `main.c`, +8), and `grammar_load` **caches the empty
   string on failure** (`prompts.c:637-644`), so a wrong root is permanent and silent for the
   process lifetime — the LLM just runs ungrammared. *(The grammars themselves are fine: all

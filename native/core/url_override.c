@@ -5,6 +5,7 @@
  * same reason: a caller may still be holding the string we handed it. */
 #include "url_override.h"
 #include "hostgate.h"
+#include "urlredact.h"
 #include "../third_party/sqlite3.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -40,7 +41,7 @@ static int already_present(const char *old_url, const char *new_url) {
  *
  * The credential half of that risk is handled in httpclient.c: a rewrite that
  * crosses hosts drops the request's auth headers. */
-static int url_override_validate(const char *old_url, const char *new_url) {
+int url_override_validate(const char *old_url, const char *new_url) {
   if (!old_url || !*old_url || !new_url || !*new_url) return HG_URL_BAD_HOST;
   /* The old side is checked too: a rewrite keyed on a URL we would never
    * fetch is at best dead weight, and at worst a way to smuggle an internal
@@ -78,8 +79,10 @@ void url_override_reload(db_handle *db) {
      * but holding a mutex across DNS is still a stall waiting to happen. */
     int vr = url_override_validate(o, n);
     if (vr != HG_URL_OK) {
+      char lo[URL_REDACT_MAX], ln[URL_REDACT_MAX];
       fprintf(stderr, "[url-override] refused %s -> %s: %s\n",
-              o, n, hostgate_url_reason(vr));
+              url_redact(o, lo, sizeof lo), url_redact(n, ln, sizeof ln),
+              hostgate_url_reason(vr));
       refused++;
       continue;
     }
@@ -133,17 +136,22 @@ int url_override_remove(db_handle *db, const char *old_url) {
           "DELETE FROM collector_url_overrides WHERE old_url=?1",
           -1, &s, NULL) == SQLITE_OK) {
       sqlite3_bind_text(s, 1, old_url, -1, SQLITE_TRANSIENT);
-      if (sqlite3_step(s) != SQLITE_DONE)
+      if (sqlite3_step(s) != SQLITE_DONE) {
+        char lo[URL_REDACT_MAX];
         fprintf(stderr, "[url-override] delete failed for %s: %s\n",
-                old_url, sqlite3_errmsg(db->h));
+                url_redact(old_url, lo, sizeof lo), sqlite3_errmsg(db->h));
+      }
       sqlite3_finalize(s);
     } else {
       fprintf(stderr, "[url-override] delete prepare failed: %s\n",
               sqlite3_errmsg(db->h));
     }
   }
-  if (n) fprintf(stderr, "[url-override] removed %d override(s) for %s\n",
-                 n, old_url);
+  if (n) {
+    char lo[URL_REDACT_MAX];
+    fprintf(stderr, "[url-override] removed %d override(s) for %s\n",
+            n, url_redact(old_url, lo, sizeof lo));
+  }
   return n;
 }
 

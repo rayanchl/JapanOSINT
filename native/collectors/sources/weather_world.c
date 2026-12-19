@@ -43,11 +43,13 @@ static int ww_geocode(const source_ctx *ctx, const char *entity, const char *tag
   free(enc);
   const char *hdrs[] = { "Accept: application/json",
                          NULL };
+  /* -1 when the geocoder was not read: a refusal is not "no such place".
+   * Open-Meteo omits `results` when nothing matched (an honest 0). */
   char *body = jo_get(ctx, url, hdrs, tag);
-  if (!body) return 0;
+  if (!body) return jo_fail_rc(jo_last_status(), 0);
   cJSON *root = cJSON_Parse(body);
   free(body);
-  if (!root) return 0;
+  if (!root || cJSON_GetObjectItem(root, "error")) { cJSON_Delete(root); return -1; }
   cJSON *results = cJSON_GetObjectItem(root, "results");
   int found = 0;
   if (cJSON_IsArray(results)) {
@@ -79,7 +81,9 @@ static int ww_geocode(const source_ctx *ctx, const char *entity, const char *tag
 static int ww_openmeteo(const source_ctx *ctx, intel_sink *sink, const char *q) {
   double lat = 0, lon = 0;
   char place[256] = {0};
-  if (!ww_geocode(ctx, q, "openmeteo", NULL, &lat, &lon, place, sizeof place)) {
+  int g = ww_geocode(ctx, q, "openmeteo", NULL, &lat, &lon, place, sizeof place);
+  if (g < 0) return -1;                      /* geocoder not read */
+  if (!g) {
     fprintf(stderr, "[OPENMETEO_GLOBAL] no geocode for '%s'\n", q);
     return 0;
   }
@@ -172,7 +176,9 @@ static int ww_openmeteo(const source_ctx *ctx, intel_sink *sink, const char *q) 
 static int ww_nws(const source_ctx *ctx, intel_sink *sink, const char *q) {
   double lat = 0, lon = 0;
   char place[256] = {0};
-  if (!ww_geocode(ctx, q, "nws", "US", &lat, &lon, place, sizeof place)) {
+  int g = ww_geocode(ctx, q, "nws", "US", &lat, &lon, place, sizeof place);
+  if (g < 0) return -1;                      /* geocoder not read */
+  if (!g) {
     fprintf(stderr, "[NWS_US] no US geocode for '%s'\n", q);
     return 0;
   }

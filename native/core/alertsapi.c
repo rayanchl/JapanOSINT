@@ -280,6 +280,30 @@ static char *one_rule(db_handle *db, const char *tid, const char *id,
  * formatted error: both are the CALLER's, because the function-local statics
  * they replaced were shared by every thread that validated a rule at once and
  * returned a pointer another call could overwrite. */
+/* See alertsapi.h. A key the matcher does not know is refused, never stored:
+ * a misspelt term ("tag_any", "sources") used to save a rule whose predicate
+ * matched everything the remaining terms allowed, with nothing to say the
+ * term was ignored. `record_types` is accepted only because both clients
+ * round-trip it on edit (and both say it is not enforced). */
+const char *alertsapi_predicate_keys_check(const cJSON *pred, char *ebuf,
+                                           size_t ecap) {
+  static const char *const known[] = {
+    "q", "source_ids", "tags_any", "tags_all", "bbox", "polygon", "circle",
+    "aoi_id", "entity_ids", "entity_types", "mode", "nl_query", "threshold",
+    "novelty_min", "record_types", NULL };
+  if (!pred || !cJSON_IsObject(pred)) return NULL;
+  for (const cJSON *k = pred->child; k; k = k->next) {
+    int ok = 0;
+    for (int i = 0; known[i] && !ok; i++) ok = k->string && !strcmp(k->string, known[i]);
+    if (!ok) {
+      snprintf(ebuf, ecap, "predicate.%.64s is not a known predicate term",
+               k->string ? k->string : "?");
+      return ebuf;
+    }
+  }
+  return NULL;
+}
+
 static const char *validate_rule(cJSON *b, const char **name, int *enabled,
     cJSON **predicate, cJSON **channels, long *dedup, long *storm,
     char *nbuf, size_t ncap, char *ebuf, size_t ecap) {
@@ -299,6 +323,8 @@ static const char *validate_rule(cJSON *b, const char **name, int *enabled,
   if (!pred || cJSON_IsNull(pred)) pred = NULL;
   if (pred && (!cJSON_IsObject(pred))) return "predicate must be an object";
   if (pred) {
+    const char *uk = alertsapi_predicate_keys_check(pred, ebuf, ecap);
+    if (uk) return uk;
     cJSON *x;
     if ((x=cJSON_GetObjectItem(pred,"q")) && !cJSON_IsNull(x) && !cJSON_IsString(x))
       return "predicate.q must be string";

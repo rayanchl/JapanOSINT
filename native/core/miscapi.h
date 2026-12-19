@@ -40,15 +40,30 @@ char *miscapi_source_logs(db_handle *db, const char *id, int limit, int offset);
  * the v1 temporal disposition. Every geocoded intel_items row is credited to
  * exactly one listed layer — the catch-all rows are what make that total.
  * `db` may be NULL (counts and generated layers are then null/absent).
- * Contract fixture: tests/contract/_api_layers_v2.json. */
+ * Contract fixture: tests/contract/_api_layers_v2.json.
+ *
+ * TENANCY. The counts and the generated rt-* layers are the SHARED corpus
+ * only: 'legacy' rows no workspace's search produced (core/intel_attr.h).
+ * The listing is cached for every caller (core/httpd.c), so no workspace's
+ * own rows may be in it; miscapi_layers_overlay() adds the caller's. */
 char *miscapi_list_layers(db_handle *db);
+
+/* The caller's own part over a cached shared listing `base`: rows stored
+ * under `tenant`, plus shared rows a search of its own produced, credited to
+ * the same layers (a generated layer they alone make is added, stamped
+ * counts_as_of now). Every layer credited carries
+ * `records_geocoded_workspace` (the workspace's part of records_geocoded)
+ * and `workspace_counts_as_of`. Returns 0 when the workspace has no geocoded
+ * row of its own (*out NULL: serve `base` as is), 1 with *out the caller's
+ * listing (malloc'd; every count null if its part could not be measured),
+ * -1 when `base` could not be re-serialised. `as_of` is unused, reserved. */
+int miscapi_layers_overlay(db_handle *db, const char *tenant, const char *base,
+                           const char *as_of, char **out);
 
 /* GET /api/layers/:layerId/geojson is served by dataapi_layer_fc (dataapi.h):
  * the real fused FeatureCollection, bounded with in-band truncation meta. */
 
-/* GET /api/follow/recent — collector-tap history. The C scheduler keeps no
- * cross-process ring buffer, so there is no backing store: returns a
- * {"error":"not_implemented",...} body the caller sends with HTTP 501. */
-char *miscapi_follow_recent(int limit);
+/* GET /api/follow/recent is served from fetch_log by core/httpd.c
+ * (follow_recent_route); the old not_implemented stub here is gone. */
 
 #endif

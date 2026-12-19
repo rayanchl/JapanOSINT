@@ -94,7 +94,7 @@ The lessons from batches 43–48 that a new batch must not relearn:
   us** (2026-10-20): of the 523 dropped rows that had answered 403 to the
   engine's client, 495 answered the probe and **491 store their feed in the
   engine** — 11,159 emitted, 11,159 stored — under a declared
-  `header1=User-Agent: Mozilla/5.0 (compatible\; JapanOSINT/1.0\; +https://github.com/rayanchl/JapanOSINT)`:
+  `header1=User-Agent: Mozilla/5.0 (compatible\; JapanOSINT/1.0\; +https://github.com/RCorp/OSINTsaas)`:
   the same identified client with the browser-compatible prefix the walls
   key on, nothing hidden. They are back in their beats (86 UK, 328 FR, 58 IT,
   8 Wikidata, 4 IGO, 7 press) with the agent their hosts were proven under —

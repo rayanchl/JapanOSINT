@@ -70,8 +70,8 @@ cm_statistics	1	statistics:1
 cn_environment	1	environment:1
 cn_finance	8	finance:8
 cn_gov_hongkong	39	government:39
-cn_gov_macao	5	government:5
-cn_gov_other	12	government:12
+cn_gov_macao	5	government:4;education:1
+cn_gov_other	12	government:10;education:2
 cn_government	2	government:2
 co_company-registry	1	company-registry:1
 co_health-regulator	1	health-regulator:1

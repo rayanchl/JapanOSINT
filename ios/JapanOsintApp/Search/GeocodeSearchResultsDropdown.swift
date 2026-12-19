@@ -39,6 +39,17 @@ struct GeocodeSearchResultsDropdown: View {
     private var resultsList: some View {
         ScrollView {
             VStack(spacing: 0) {
+                if let err = model.geocodeError {
+                    Text("Place search failed (\(err)) — no places were obtained.")
+                        .font(.caption).foregroundStyle(.red)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 12).padding(.vertical, 8)
+                } else if let partial = model.partialError {
+                    Text(partial)
+                        .font(.caption).foregroundStyle(.orange)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 12).padding(.vertical, 6)
+                }
                 if !model.featureHits.isEmpty {
                     sectionHeader("On map")
                     ForEach(Array(model.featureHits.enumerated()), id: \.element.id) { idx, tagged in

@@ -55,4 +55,20 @@ static inline unsigned utf8_decode(const unsigned char *s, int *adv) {
   return cp;
 }
 
+/* The length of the first `n` bytes of `s` with a trailing INCOMPLETE UTF-8
+ * sequence removed: what a byte-bounded copy may keep without cutting a
+ * character in half. A complete last character (or ASCII) keeps n. */
+static inline unsigned long utf8_complete_len(const char *s, unsigned long n) {
+  if (!s || n == 0) return n;
+  unsigned long i = n;
+  int back = 0;
+  while (i > 0 && back < 4 && (((unsigned char)s[i - 1]) & 0xC0) == 0x80) { i--; back++; }
+  if (i == 0) return n;                       /* only continuation bytes: leave it */
+  unsigned char lead = (unsigned char)s[i - 1];
+  unsigned need = lead < 0x80 ? 0 : (lead & 0xE0) == 0xC0 ? 1
+                : (lead & 0xF0) == 0xE0 ? 2 : (lead & 0xF8) == 0xF0 ? 3 : 0;
+  if (lead < 0x80) return n;                  /* ASCII last: stray tail kept as is */
+  return (unsigned)back < need ? i - 1 : n;
+}
+
 #endif

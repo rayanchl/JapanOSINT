@@ -35,8 +35,10 @@ export default function StationPopup({ properties }) {
   if (shownError) return <div className="text-xs text-red-400">{shownError}</div>;
   if (!data) return <div className="text-xs text-osint-muted">Loading…</div>;
 
-  const now = new Date();
-  const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+  // The timetable is Japan service time (UTC+9, no DST): read the JST wall
+  // clock from UTC, never the viewer's own zone.
+  const now = new Date(new Date().getTime() + 9 * 3600_000);
+  const nowSec = now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds();
 
   const lines = Array.isArray(data.lines) ? data.lines : [];
   const alerts = Array.isArray(data.alerts) ? data.alerts : [];

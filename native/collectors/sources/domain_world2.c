@@ -131,7 +131,9 @@ static int run_ipinfo(const source_ctx *ctx, intel_sink *sink, const char *enc) 
   cJSON_AddBoolToObject(p, "success", 1);
   jo_props_absorb(p, bj); char *pj = cJSON_PrintUnformatted(p); cJSON_Delete(p);
   int has_geo = 0; double lat = 0, lon = 0;
-  if (loc && strchr(loc, ',')) { lat = atof(loc); lon = atof(strchr(loc, ',') + 1); has_geo = 1; }
+  /* "lat,lon" parsed whole (jo_parse_coord): atof() turned "" or a
+   * malformed loc into a (0,0) pin. */
+  if (loc && jo_parse_coord(loc, &lat, &lon)) has_geo = 1;
   char title[256];
   snprintf(title, sizeof title, "%s%s%s", ip, org ? " · " : "", org ? org : "");
   intel_item it = {0};

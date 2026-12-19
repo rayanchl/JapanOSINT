@@ -106,13 +106,16 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
   http_response hr = {0};
   int hc = http_request(ctx->http, "GET", url, hdrs, NULL, 0, 20000, 1, &hr);
+  if (hc == 0 && hr.status == 404) {      /* a lookup by number that matched none */
+    http_response_free(&hr); return 0;
+  }
   if (hc != 0 || hr.status != 200 || !hr.body) {
     fprintf(stderr, "[gbizinfo] http status=%ld\n", hr.status);
-    http_response_free(&hr); return 0;
+    http_response_free(&hr); return -1;   /* refused: not "no such company" */
   }
   cJSON *root = cJSON_Parse(hr.body);
   http_response_free(&hr);
-  if (!root) return 0;
+  if (!root) return -1;
 
   cJSON *infos = cJSON_GetObjectItem(root, "hojin-infos");
   int emitted = 0;

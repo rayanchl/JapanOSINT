@@ -96,7 +96,7 @@ static void ins(const char *uid, const char *src, const char *rt, double lat,
   sqlite3_finalize(s);
 }
 static cJSON *served(const char *layer, int lim, int off, int fuse) {
-  char *js = dataapi_layer_fc_ex(&db, layer, lim, off, fuse);
+  char *js = dataapi_layer_fc_ex(&db, layer, NULL, lim, off, fuse);
   assert(js);
   cJSON *j = cJSON_Parse(js);
   free(js);

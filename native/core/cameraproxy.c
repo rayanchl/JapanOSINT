@@ -2,6 +2,7 @@
 #include "cameraproxy.h"
 #include "hostgate.h"          /* the SSRF floor every outbound fetch must clear */
 #include "httpclient.h"        /* http_client_global_init() — the one curl init */
+#include "urlredact.h"         /* log lines carry scheme://host/path only */
 #include "layertab.h"          /* is the row a member of the `cameras` layer?   */
 #include "camera_feed.h"       /* where a bridged row keeps its image           */
 #include "../third_party/cJSON.h"
@@ -269,8 +270,9 @@ char *camera_proxy_fetch(db_handle *db, const char *camera_uid,
   { int gk = hostgate_url_check(url);
     if (gk == HG_URL_OK) gk = hostgate_camera_url_check(url, 0);
     if (gk != HG_URL_OK) {
-      fprintf(stderr, "[camera-proxy] refused %s: %s\n", url,
-              hostgate_url_reason(gk));
+      char lu[URL_REDACT_MAX];
+      fprintf(stderr, "[camera-proxy] refused %s: %s\n",
+              url_redact(url, lu, sizeof lu), hostgate_url_reason(gk));
       free(url);
       /* 502, not 400: the caller's request was well-formed — it is the
        * upstream this row points at that we refuse to dial. */
@@ -352,14 +354,17 @@ char *camera_proxy_fetch(db_handle *db, const char *camera_uid,
    * Refused with its own status — the refusal says nothing about the
    * upstream the caller did not already choose (API-17). */
   if (!why && strncasecmp(upstream_ct, "image/svg", 9) == 0) {
-    fprintf(stderr, "[camera-proxy] %s: refused image/svg+xml\n", url);
+    char lu[URL_REDACT_MAX];
+    fprintf(stderr, "[camera-proxy] %s: refused image/svg+xml\n",
+            url_redact(url, lu, sizeof lu));
     free(url);
     free(sk.buf);
     if (status) *status = 415;
     return errj("unsupported media type");
   }
   if (why) {
-    fprintf(stderr, "[camera-proxy] %s: %s\n", url, why);
+    char lu[URL_REDACT_MAX];
+    fprintf(stderr, "[camera-proxy] %s: %s\n", url_redact(url, lu, sizeof lu), why);
     free(url);
     free(sk.buf);
     if (status) *status = 502;

@@ -36,6 +36,10 @@
 #define HLS_BLOCKED   (-1)   /* a URI it names is refused by the camera policy */
 #define HLS_UNREADABLE (-2)  /* could not be read whole, so it was not judged  */
 
+/* The User-Agent of the check's read AND of ffmpeg's own http requests
+ * (core/ffmpeg.c passes it as -user_agent), so both see the same answer. */
+#define HLS_FETCH_UA "JapanOSINT/1.0 (+native)"
+
 /* Fetch `url` (http, https or hls+http[s]) and judge it as above. `why` (may
  * be NULL) receives a one-line reason when the answer is not HLS_OK. */
 int hls_check_input(const char *url, char *why, size_t why_cap);

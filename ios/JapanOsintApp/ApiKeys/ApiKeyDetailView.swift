@@ -408,6 +408,7 @@ private struct UsedByRow: View {
     @EnvironmentObject var apiClient: APIClient
     @Environment(\.theme) private var theme
     @State private var statusRow: StatusRow?
+    @State private var statusError: String?
 
     var body: some View {
         VStack(spacing: 6) {
@@ -442,9 +443,21 @@ private struct UsedByRow: View {
                     statusRow = updated
                 }
             }
+            // The probe actions above come from this source's status row; a
+            // failed request used to leave them silently absent.
+            if let statusError {
+                Text("Probe state could not be loaded — \(statusError)")
+                    .font(.caption2)
+                    .foregroundStyle(theme.danger)
+            }
         }
         .task(id: source.id) {
-            statusRow = try? await apiClient.api.statusRow(source.id)
+            do {
+                statusRow = try await apiClient.api.statusRow(source.id)
+                statusError = nil
+            } catch {
+                statusError = error.localizedDescription
+            }
         }
     }
 

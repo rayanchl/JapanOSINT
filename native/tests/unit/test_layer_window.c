@@ -58,7 +58,7 @@ int main(void) {
   intel_sink_flush(&k);
   intel_sink_free(&k);
 
-  char *body = dataapi_layer_fc(&db, "gdelt", 0, 0);
+  char *body = dataapi_layer_fc(&db, "gdelt", NULL, 0, 0);
   cJSON *fc = body ? cJSON_Parse(body) : NULL;
   cJSON *m = fc ? cJSON_GetObjectItem(fc, "_meta") : NULL;
   cJSON *w = m ? cJSON_GetObjectItem(m, "window") : NULL;
@@ -79,7 +79,7 @@ int main(void) {
         "3: records_available / truncated describe the windowed set");
   cJSON_Delete(fc); free(body);
 
-  body = dataapi_layer_fc_win(&db, "gdelt", 0, 0, 1, 0);
+  body = dataapi_layer_fc_win(&db, "gdelt", NULL, 0, 0, 1, 0);
   fc = body ? cJSON_Parse(body) : NULL;
   m = fc ? cJSON_GetObjectItem(fc, "_meta") : NULL;
   nf = fc ? cJSON_GetArraySize(cJSON_GetObjectItem(fc, "features")) : -1;

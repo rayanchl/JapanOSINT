@@ -547,6 +547,12 @@ int camera_stills_prune_camera(db_handle *db, const char *camera_id);
  * clamped 1..200. NULL → caller replies 500. Caller frees. */
 char *camera_stills_list(db_handle *db, const char *camera_id, int limit,
                          const char *cursor);
+/* As camera_stills_list, which is this with is_operator=0. meta.targets[].url
+ * is a feed URL that can carry the camera's credentials: only a platform
+ * operator (opgate_check == 0) gets it raw; anyone else gets
+ * scheme://host/path (url_redact) and "url_redacted": true when it differed. */
+char *camera_stills_list_as(db_handle *db, const char *camera_id, int limit,
+                            const char *cursor, int is_operator);
 
 /* Operator-gated raw frame bytes. DELIBERATE DEVIATION from the house rule
  * that public functions return JSON, for the reasons in the wiring section.

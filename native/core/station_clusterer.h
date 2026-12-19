@@ -40,7 +40,8 @@ int station_clusterer_run(db_handle *db);
 /* getAllLineDotFeatures(): a GeoJSON FeatureCollection of one Point per
  * (cluster, way) pair from station_line_dots, LEFT JOINed to
  * station_clusters for name/name_ja. Returns a heap string the caller must
- * free(); NULL only on allocation failure. Empty input → an empty FC. */
+ * free(); NULL only on allocation failure. Empty input → an empty FC. A
+ * failed read adds `_meta: {complete:false, error}` to what was read. */
 char *station_clusterer_linedots_fc_json(db_handle *db);
 
 /* snapStationsToNearestLine(mode): build a segment index from `mode`'s

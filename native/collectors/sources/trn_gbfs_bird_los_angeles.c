@@ -10,7 +10,7 @@
  * dockless), so only the vehicle feed is read. Positions come back with
  * repeating digits at ~1e-6 precision, i.e. vehicle-grade GPS rather than
  * survey-grade — every row is tagged geo_precision="vehicle-gps". The list runs
- * to 8,000+ scooters and refreshes every few minutes, so it is capped per run.
+ * to 8,000+ scooters and refreshes every few minutes; every vehicle is stored.
  */
 #include "lib/jocore.h"
 #include "trn_common.inc"
@@ -18,7 +18,7 @@
 static int run(const source_ctx *ctx, intel_sink *sink) {
   int n = trn_gbfs_vehicles(ctx, sink, "gbfs-bird-los-angeles", "Bird LA",
       "https://mds.bird.co/gbfs/v2/public/los-angeles/free_bike_status.json",
-      NULL, 4000);
+      NULL, 0);
   if (n < 0) return -1;                      /* the fetch itself failed */
   fprintf(stderr, "[gbfs-bird-los-angeles] emitted %d\n", n);
   return 0;                                  /* parsed fine → 0 (R3) */

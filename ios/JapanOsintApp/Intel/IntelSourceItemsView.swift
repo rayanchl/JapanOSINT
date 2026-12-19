@@ -177,6 +177,13 @@ struct IntelSourceItemsView: View {
                     .listRowBackground(theme.warning.opacity(0.12))
                     .accessibilityLabel("Error: \(error)")
             }
+            // The on-device cache failing is not the same as it being empty.
+            if let cacheError = intelCache.lastError {
+                Label(cacheError, systemImage: "internaldrive")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .accessibilityLabel("Cache error: \(cacheError)")
+            }
             // Rule 2: say how much of what exists this list shows.
             if let totalLabel {
                 Text(shownOfTotalText(total: totalLabel))
@@ -235,7 +242,7 @@ struct IntelSourceItemsView: View {
             OfflineStateView(
                 kind: .error,
                 title: "Couldn’t load items.",
-                message: error,
+                message: intelCache.lastError.map { "\(error)\n\($0)" } ?? error,
                 systemImage: "exclamationmark.triangle",
                 retry: { Task { await reload() } }
             )

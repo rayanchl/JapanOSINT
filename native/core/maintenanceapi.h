@@ -1,6 +1,9 @@
 /* core/maintenanceapi.h — GET /api/admin/maintenance?hours= digest
  * (self-healing/repair report; split from w4api).
  *
+ * auto_fixed is a legacy wire name: it lists url swaps an OPERATOR applied
+ * (status 'merged'); the repair pod is advisory and fixes nothing itself.
+ *
  * Every list the digest carries (needs_human, auto_fixed,
  * awaiting_review.awaiting_apply / .awaiting_pr, auto_dismissed, quarantined,
  * url_overrides, worst_sources) is its first page, and `pages.<name>` says how

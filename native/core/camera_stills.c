@@ -79,6 +79,7 @@
 #include "image_vec.h"      /* a pruned frame's image-index ref goes with it   */
 #include "media.h"
 #include "operatorgate.h"
+#include "urlredact.h"      /* logs and non-operator replies: no userinfo/query */
 #include "../source.h"
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
@@ -98,9 +99,7 @@
 #include "lib/joenv.h"
 #include "../lib/jocore.h"
 
-#ifndef JO_REPO_ROOT
-#define JO_REPO_ROOT "/Users/rayan/OSINTsaas"
-#endif
+#include "reporoot.h"
 
 #define CAM_SOURCE_ID  "camera-discovery"   /* where camera rows live         */
 #define CAM_STILLS_SID "camera-stills"      /* this pod's source id           */
@@ -563,7 +562,9 @@ static int stream_grab(const char *url, int timeout_ms, size_t maxb,
   { int gk = hostgate_url_check(url);
     if (gk == HG_URL_OK) gk = hostgate_camera_url_check(url, 0);
     if (gk != HG_URL_OK) {
-      fprintf(stderr, "[stills] refused %s: %s\n", url, hostgate_url_reason(gk));
+      char lu[URL_REDACT_MAX];
+      fprintf(stderr, "[stills] refused %s: %s\n", url_redact(url, lu, sizeof lu),
+              hostgate_url_reason(gk));
       return 0;
     } }
   http_client_global_init();
@@ -1010,8 +1011,9 @@ static int fetch_frame(http_client *http, const char *url, int kind,
    * and backoff logic would then treat as a healthy no-op. */
   { int gk = cam_gate_url(url);
     if (gk != HG_URL_OK) {
-      fprintf(stderr, "[camera-stills] refused %s: %s\n", url,
-              hostgate_url_reason(gk));
+      char lu[URL_REDACT_MAX];
+      fprintf(stderr, "[camera-stills] refused %s: %s\n",
+              url_redact(url, lu, sizeof lu), hostgate_url_reason(gk));
       *reason = "blocked_destination";
       return 0;
     } }
@@ -1555,6 +1557,11 @@ static void put_hex64(cJSON *o, const char *k, sqlite3_int64 v) {
 
 char *camera_stills_list(db_handle *db, const char *camera_id, int limit,
                          const char *cursor) {
+  return camera_stills_list_as(db, camera_id, limit, cursor, 0);
+}
+
+char *camera_stills_list_as(db_handle *db, const char *camera_id, int limit,
+                            const char *cursor, int is_operator) {
   if (!db || !db->h || !camera_id || !*camera_id) return NULL;
   camera_stills_migrate(db);
   char *cam = normalize_camera_id(camera_id);
@@ -1754,7 +1761,17 @@ char *camera_stills_list(db_handle *db, const char *camera_id, int limit,
       else    cJSON_AddNullToObject(to, "view");
       free(cu);
       if (T.v[i].url) {
-        cJSON_AddStringToObject(to, "url", T.v[i].url);
+        /* A feed URL can carry the camera's credentials (user:pass@, a
+         * ?pwd= query). Only a platform operator sees it raw; everyone else
+         * gets scheme://host/path and is told it was redacted. */
+        if (is_operator) {
+          cJSON_AddStringToObject(to, "url", T.v[i].url);
+        } else {
+          char ru[URL_REDACT_MAX];
+          url_redact(T.v[i].url, ru, sizeof ru);
+          cJSON_AddStringToObject(to, "url", ru);
+          cJSON_AddBoolToObject(to, "url_redacted", strcmp(ru, T.v[i].url) != 0);
+        }
         cJSON_AddStringToObject(to, "kind",
                                 kind_name(camera_stills_classify(T.v[i].url)));
       } else {

@@ -6,8 +6,8 @@
  * TRAPS (parse_notes): "Append the bare '&json' flag or you get XML back" — the
  * flag is appended with no value. "appears=0 is a genuine 'not listed' answer,
  * not an error — emit the negative result or nothing, but return 0 (R3)." The
- * negative result IS emitted here (a clean IP is a real finding) and the run
- * still returns 0. The &email=/&username= parameters are deliberately not used.
+ * upstream's negative answer IS emitted (appears:0, stated by StopForumSpam)
+ * and the run returns 0; an answer without `appears` is not obtained (-1). The &email=/&username= parameters are deliberately not used.
  * Emits ONE row: ip, appears, frequency, lastseen, torexit, asn, country,
  * confidence. StopForumSpam returns no coordinates -> has_geo 0 (R2).
  * Licence: StopForumSpam free API; CC BY-SA data, courtesy rate limits apply.
@@ -45,33 +45,43 @@ static int looks_like_ip(const char *s) {
   return parts == 4;
 }
 
-static int run(const source_ctx *ctx, intel_sink *sink) {
-  const char *q = ctx->entity;
-  if (!looks_like_ip(q)) return 0;                 /* wrong shape -> no-op */
-
-  char url[160];
-  snprintf(url, sizeof url, "https://api.stopforumspam.org/api?ip=%s&json", q);
-
-  long status = 0;
-  char *body = cyi_get_plain(ctx, url, &status);
-  if (!body) {
-    fprintf(stderr, "[STOPFORUMSPAM_IP] http status=%ld\n", status);
-    if (status >= 400 && status < 500) return 0;
+/* What one StopForumSpam reply means. Split from the fetch so it is tested
+ * offline (tests/unit/test_stopforumspam_ip.c).
+ *   returns 0   one record: the upstream's own answer for this IP, listed or
+ *               not (appears=0 is StopForumSpam stating "not listed")
+ *          -1   not obtained: no body, unparseable, success:0, no ip object,
+ *               or no `appears` field. That used to print "not listed
+ *               (clean lookup)" when `appears` was absent, a clean bill the
+ *               upstream never gave (audit 2026-12-12). */
+static int sfs_answer(intel_sink *sink, const char *q, const char *url, const char *body) {
+  if (!body) return -1;
+  cJSON *root = cJSON_Parse(body);
+  if (!root || !cJSON_IsObject(root)) {
+    cJSON_Delete(root);
+    fprintf(stderr, "[STOPFORUMSPAM_IP] unparseable body\n");
     return -1;
   }
-  cJSON *root = cJSON_Parse(body);
-  free(body);
-  if (!root) { fprintf(stderr, "[STOPFORUMSPAM_IP] unparseable body\n"); return -1; }
+  const cJSON *ok = cJSON_GetObjectItem(root, "success");
+  if (cJSON_IsNumber(ok) && ok->valuedouble == 0) {
+    cJSON_Delete(root);
+    fprintf(stderr, "[STOPFORUMSPAM_IP] upstream success:0 for %s\n", q);
+    return -1;
+  }
 
   const cJSON *ipo = cJSON_GetObjectItem(root, "ip");
   if (!cJSON_IsObject(ipo)) {
     cJSON_Delete(root);
     fprintf(stderr, "[STOPFORUMSPAM_IP] no ip object for %s\n", q);
-    return 0;
+    return -1;
   }
 
   double appears = 0, frequency = 0, confidence = 0, asn = 0, torexit = 0;
   int ha = jo_numf(ipo, "appears", &appears);
+  if (!ha) {
+    cJSON_Delete(root);
+    fprintf(stderr, "[STOPFORUMSPAM_IP] no appears field for %s: not obtained\n", q);
+    return -1;
+  }
   int hf = jo_numf(ipo, "frequency", &frequency);
   int hc = jo_numf(ipo, "confidence", &confidence);
   int hn = jo_numf(ipo, "asn", &asn);
@@ -83,21 +93,20 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   cJSON *p = cJSON_CreateObject();
   cJSON_AddStringToObject(p, "service", "STOPFORUMSPAM_IP");
   cJSON_AddStringToObject(p, "ip", value ? value : q);
-  if (ha) cJSON_AddBoolToObject(p, "listed", appears > 0);
+  cJSON_AddNumberToObject(p, "appears", appears);
+  cJSON_AddBoolToObject(p, "listed", appears > 0);
   if (hf) cJSON_AddNumberToObject(p, "frequency", frequency);
   if (hc) cJSON_AddNumberToObject(p, "confidence", confidence);
   if (hn) cJSON_AddNumberToObject(p, "asn", asn);
   if (ht) cJSON_AddBoolToObject(p, "tor_exit", torexit > 0);
   if (lastseen) cJSON_AddStringToObject(p, "last_seen", lastseen);
   if (country)  cJSON_AddStringToObject(p, "country", country);
-  const cJSON *ok = cJSON_GetObjectItem(root, "success");
   if (cJSON_IsNumber(ok)) cJSON_AddNumberToObject(p, "api_success", ok->valuedouble);
-  cJSON_AddBoolToObject(p, "success", 1);
   char *pj = cJSON_PrintUnformatted(p);
   cJSON_Delete(p);
 
   char summary[320];
-  if (ha && appears > 0)
+  if (appears > 0)
     snprintf(summary, sizeof summary,
              "listed · %.0f reports · confidence %.2f%s%s%s",
              frequency, confidence,
@@ -105,7 +114,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
              (ht && torexit > 0) ? " · Tor exit" : "");
   else
     snprintf(summary, sizeof summary,
-             "not listed on StopForumSpam (clean lookup)%s%s",
+             "StopForumSpam: appears 0 (not in its database)%s%s",
              country ? " · " : "", country ? country : "");
 
   /* ISO-8601 for the intel envelope; upstream gives "YYYY-MM-DD HH:MM:SS" */
@@ -123,12 +132,28 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   it.record_type     = "ip-reputation";
   it.properties_json = pj;
   it.tags_json       = "[\"osint-search\",\"cyber\",\"ip\",\"reputation\"]";
-  sink->emit(sink, &it);
+  int rc = sink->emit(sink, &it);
 
   free(pj);
-  cJSON_Delete(root);
   fprintf(stderr, "[STOPFORUMSPAM_IP] emitted 1 (%s, appears=%.0f)\n", q, appears);
-  return 0;                        /* appears=0 is a clean result, not an error */
+  cJSON_Delete(root);
+  return rc >= 0 ? 0 : -1;
+}
+
+static int run(const source_ctx *ctx, intel_sink *sink) {
+  const char *q = ctx->entity;
+  if (!looks_like_ip(q)) return 0;                 /* wrong shape -> no-op */
+
+  char url[160];
+  snprintf(url, sizeof url, "https://api.stopforumspam.org/api?ip=%s&json", q);
+
+  long status = 0;
+  char *body = cyi_get_plain(ctx, url, &status);
+  /* A 4xx used to return 0 (no data); it is a refusal: -1. */
+  if (!body) fprintf(stderr, "[STOPFORUMSPAM_IP] http status=%ld\n", status);
+  int rc = sfs_answer(sink, q, url, body);
+  free(body);
+  return rc;
 }
 
 static const source_def cyi_stopforumspam_ip_def = {

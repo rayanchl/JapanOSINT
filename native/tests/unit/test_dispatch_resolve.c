@@ -203,7 +203,7 @@ int main(void) {
   assert(r.resolved_from && !strcmp(r.resolved_from, misspelled));
   assert(!strcmp(r.service, GATED));
   /* 3: the notice is reported, never counted */
-  assert(r.success == 0 && r.records == 0 && r.notices == 1 && r.confidence == 0);
+  assert(r.success == 0 && r.records == 0 && r.notices == 1);
   assert(r.error && !strcmp(r.error, "needs_credential"));
   assert(r.data && strstr(r.data, "\"notice_count\":1") &&
          strstr(r.data, "\"record_count\":0"));

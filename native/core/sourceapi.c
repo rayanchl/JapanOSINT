@@ -23,6 +23,7 @@
 #include "../lib/hpengine.h"
 #include "layertab.h"
 #include "credtab.h"
+#include "intel_attr.h"   /* which rows a detail reader may see */
 #include "../lib/jocore.h"
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
@@ -204,6 +205,11 @@ typedef struct {
   srow_t *srow; int nsrow;
   sched_t *sched; int nsched;
   health_t *health; int nhealth;
+  /* The same, from the SHARED corpus only: 'legacy' disclosure rows no
+   * workspace's search produced (core/intel_attr.h). A failure note a search
+   * run stored can name what that workspace searched, so a non-operator's
+   * view reads this one (snap_view). */
+  health_t *health_sh; int nhealth_sh;
   source_trust *trust; int ntrust;
   long long built_ms;
   char built_at[40];
@@ -224,7 +230,7 @@ static int key_sched(const void *k, const void *e) { return strcmp((const char *
 static int key_trust(const void *k, const void *e) { return strcmp((const char *)k, ((const source_trust *)e)->source_id); }
 
 static void snap_free(snapshot *s) {
-  free(s->srow);   /* agg is borrowed from source_aggs, not owned */ free(s->sched); free(s->health); free(s->trust);
+  free(s->srow);   /* agg is borrowed from source_aggs, not owned */ free(s->sched); free(s->health); free(s->health_sh); free(s->trust);
   memset(s, 0, sizeof *s);
 }
 
@@ -299,21 +305,18 @@ static void snap_load(db_handle *db, snapshot *s) {
    * truncation or shape notice is a working source telling us something, and
    * folding those in here would report healthy rows as failing. */
   if (sqlite3_prepare_v2(db->h,
-        "SELECT source_id,record_type,properties,fetched_at FROM intel_items "
+        "SELECT source_id,record_type,properties,fetched_at,"
+        /* 1 = not in the shared corpus: a workspace's own row, or a shared
+         * row a workspace's search produced (core/intel_attr.h) */
+        " (tenant_id <> 'legacy' OR EXISTS (SELECT 1 FROM intel_item_tenant iat"
+        "   WHERE iat.uid = intel_items.uid)) FROM intel_items "
         "WHERE record_type IN ('collector-fetch-failure','collector-status-notice') "
         "ORDER BY source_id ASC, fetched_at ASC", -1, &st, NULL) == SQLITE_OK) {
-    int cap = 0;
+    int cap = 0, cap_sh = 0;
     while (sqlite3_step(st) == SQLITE_ROW) {
       const char *sid = (const char *)sqlite3_column_text(st, 0);
       if (!sid || !*sid) continue;
-      health_t *r = NULL;
-      if (s->nhealth && !strcmp(s->health[s->nhealth - 1].id, sid))
-        r = &s->health[s->nhealth - 1];          /* a newer record, same id */
-      if (!r) {
-        GROW(s->health, s->nhealth, cap, health_t);
-        if (s->nhealth == cap) break;
-        r = &s->health[s->nhealth++];
-      }
+      health_t row, *r = &row;
       memset(r, 0, sizeof *r);
       snprintf(r->id, sizeof r->id, "%s", sid);
       const char *rt = ctext(st, 1);
@@ -356,9 +359,26 @@ static void snap_load(db_handle *db, snapshot *s) {
         cJSON_Delete(p);
       }
       if (!r->state[0]) snprintf(r->state, sizeof r->state, "failing");
+      /* Same-id rows are adjacent, so a newer record replaces the last slot. */
+      if (s->nhealth && !strcmp(s->health[s->nhealth - 1].id, row.id))
+        s->health[s->nhealth - 1] = row;
+      else {
+        GROW(s->health, s->nhealth, cap, health_t);
+        if (s->nhealth == cap) break;
+        s->health[s->nhealth++] = row;
+      }
+      if (sqlite3_column_int(st, 4)) continue;     /* not the shared corpus */
+      if (s->nhealth_sh && !strcmp(s->health_sh[s->nhealth_sh - 1].id, row.id))
+        s->health_sh[s->nhealth_sh - 1] = row;
+      else {
+        GROW(s->health_sh, s->nhealth_sh, cap_sh, health_t);
+        if (s->nhealth_sh == cap_sh) break;
+        s->health_sh[s->nhealth_sh++] = row;
+      }
     }
     sqlite3_finalize(st);
     qsort(s->health, (size_t)s->nhealth, sizeof *s->health, id_cmp_health);
+    if (s->health_sh) qsort(s->health_sh, (size_t)s->nhealth_sh, sizeof *s->health_sh, id_cmp_health);
   }
   s->trust = source_trust_load(db, &s->ntrust);
   if (s->trust) qsort(s->trust, (size_t)s->ntrust, sizeof *s->trust, id_cmp_trust);
@@ -422,6 +442,14 @@ static const sched_t *snap_sched(const snapshot *s, const char *id) {
 }
 static const source_trust *snap_trust(const snapshot *s, const char *id) {
   return s->trust ? bsearch(id, s->trust, (size_t)s->ntrust, sizeof *s->trust, key_trust) : NULL;
+}
+/* What one reader may see of a locked snapshot: a shallow copy whose health
+ * array is the shared-corpus one unless `op` (a platform operator sees every
+ * disclosure row). Valid only while the snapshot is locked. */
+static snapshot snap_view(const snapshot *s, int op) {
+  snapshot v = *s;
+  if (!op) { v.health = s->health_sh; v.nhealth = s->nhealth_sh; }
+  return v;
 }
 static const health_t *snap_health(const snapshot *s, const char *id) {
   return s->health ? bsearch(id, s->health, (size_t)s->nhealth, sizeof *s->health, key_health) : NULL;
@@ -813,7 +841,8 @@ static int hit_matches(const reg_ent *e, const snapshot *s, const sourceapi_quer
 
 static cJSON *search_obj(db_handle *db, const sourceapi_query *q, const char *force_collector) {
   reg_build();
-  snapshot *s = snap_lock(db);
+  snapshot sv = snap_view(snap_lock(db), q->op);   /* health: shared corpus unless operator */
+  snapshot *s = &sv;
   long long now = (long long)time(NULL);
   sourceapi_query qq = *q;
   if (force_collector) qq.collector = force_collector;
@@ -875,6 +904,8 @@ static cJSON *search_obj(db_handle *db, const sourceapi_query *q, const char *fo
   char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddStringToObject(meta, "snapshot_at", s->built_at);
+  /* Which disclosure rows `health` was read from (snap_view). */
+  cJSON_AddStringToObject(meta, "health_scope", q->op ? "all" : "shared_corpus");
   add_agg_as_of(meta, s);
   cJSON_AddNumberToObject(meta, "registry_total", g_nreg);
   if (qq.include_also && (nonempty(qq.collector) || nonempty(qq.group))) {
@@ -1453,20 +1484,58 @@ static cJSON *prov_json(const char *id) {
 
 /* ── one source in full ─────────────────────────────────────────────────── */
 
-static cJSON *record_type_hist(db_handle *db, const char *id) {
+/* WHICH intel_items rows one detail reader may see (core/intel_attr.h). A
+ * platform operator: every row. A workspace member: its own rows plus the
+ * shared rows no other workspace's search produced (INTEL_ATTR_VISIBLE, the
+ * tenant bound as ?9). No workspace at all: the shared corpus only. The
+ * per-source detail used to read every tenant's rows, notices verbatim. */
+typedef struct { int op; const char *tenant; } detail_vis;
+
+/* " AND <predicate>" over `alias` (a table name or alias), or "" for an
+ * operator. Literals only; the tenant is always the bound ?9. */
+static void vis_where(const detail_vis *v, const char *alias, char *buf, size_t cap) {
+  buf[0] = 0;
+  if (v->op) return;
+  char ct[64], cu[64];
+  snprintf(ct, sizeof ct, "%s.tenant_id", alias);
+  snprintf(cu, sizeof cu, "%s.uid", alias);
+  if (v->tenant && *v->tenant) {
+    size_t n = (size_t)snprintf(buf, cap, " AND ");
+    if (n >= cap || intel_attr_visible_sql(buf + n, cap - n, ct, cu, "?9") < 0)
+      snprintf(buf, cap, " AND 0");             /* never wider than asked */
+  } else {
+    int n = snprintf(buf, cap, " AND %s = 'legacy' AND NOT EXISTS (SELECT 1 FROM"
+                     " intel_item_tenant iat WHERE iat.uid = %s)", ct, cu);
+    if (n < 0 || (size_t)n >= cap) snprintf(buf, cap, " AND 0");
+  }
+}
+/* Prepare `fmt` (one %s per `wh`, in order) and bind ?9. */
+static int vis_prepare(db_handle *db, const detail_vis *v, sqlite3_stmt **st,
+                       const char *fmt, const char *w1, const char *w2) {
+  char sql[4096];
+  int n = snprintf(sql, sizeof sql, fmt, w1 ? w1 : "", w2 ? w2 : "");
+  if (n < 0 || (size_t)n >= sizeof sql) { *st = NULL; return SQLITE_TOOBIG; }
+  int rc = sqlite3_prepare_v2(db->h, sql, -1, st, NULL);
+  if (rc == SQLITE_OK && !v->op && v->tenant && *v->tenant)
+    sqlite3_bind_text(*st, 9, v->tenant, -1, SQLITE_TRANSIENT);
+  return rc;
+}
+
+static cJSON *record_type_hist(db_handle *db, const char *id, const detail_vis *v) {
   cJSON *o = cJSON_CreateObject();
   cJSON *arr = cJSON_CreateArray();
   sqlite3_stmt *st;
   long distinct = -1;
-  if (sqlite3_prepare_v2(db->h, "SELECT COUNT(DISTINCT COALESCE(record_type,'')) FROM intel_items WHERE source_id=?1",
-                         -1, &st, NULL) == SQLITE_OK) {
+  char wh[1200]; vis_where(v, "intel_items", wh, sizeof wh);
+  if (vis_prepare(db, v, &st, "SELECT COUNT(DISTINCT COALESCE(record_type,'')) FROM intel_items WHERE source_id=?1%s",
+                  wh, NULL) == SQLITE_OK) {
     sqlite3_bind_text(st, 1, id, -1, SQLITE_TRANSIENT);
     if (sqlite3_step(st) == SQLITE_ROW) distinct = (long)sqlite3_column_int64(st, 0);
     sqlite3_finalize(st);
   }
-  if (sqlite3_prepare_v2(db->h,
-        "SELECT COALESCE(record_type,''),COUNT(*) FROM intel_items WHERE source_id=?1 "
-        "GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 20", -1, &st, NULL) == SQLITE_OK) {
+  if (vis_prepare(db, v, &st,
+        "SELECT COALESCE(record_type,''),COUNT(*) FROM intel_items WHERE source_id=?1%s "
+        "GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 20", wh, NULL) == SQLITE_OK) {
     sqlite3_bind_text(st, 1, id, -1, SQLITE_TRANSIENT);
     while (sqlite3_step(st) == SQLITE_ROW) {
       cJSON *e = cJSON_CreateObject();
@@ -1482,12 +1551,13 @@ static cJSON *record_type_hist(db_handle *db, const char *id) {
   if (distinct < 0) cJSON_AddNullToObject(o, "total"); else cJSON_AddNumberToObject(o, "total", (double)distinct);
   return o;
 }
-static cJSON *language_hist(db_handle *db, const char *id) {
+static cJSON *language_hist(db_handle *db, const char *id, const detail_vis *v) {
   cJSON *arr = cJSON_CreateArray();
   sqlite3_stmt *st;
-  if (sqlite3_prepare_v2(db->h,
-        "SELECT COALESCE(language,''),COUNT(*) FROM intel_items WHERE source_id=?1 "
-        "GROUP BY 1 ORDER BY 2 DESC LIMIT 10", -1, &st, NULL) == SQLITE_OK) {
+  char wh[1200]; vis_where(v, "intel_items", wh, sizeof wh);
+  if (vis_prepare(db, v, &st,
+        "SELECT COALESCE(language,''),COUNT(*) FROM intel_items WHERE source_id=?1%s "
+        "GROUP BY 1 ORDER BY 2 DESC LIMIT 10", wh, NULL) == SQLITE_OK) {
     sqlite3_bind_text(st, 1, id, -1, SQLITE_TRANSIENT);
     while (sqlite3_step(st) == SQLITE_ROW) {
       cJSON *e = cJSON_CreateObject();
@@ -1504,15 +1574,16 @@ static cJSON *language_hist(db_handle *db, const char *id) {
  * (N stated). properties is already flattened by every engine, so the top
  * level is the field inventory. */
 #define FIELD_SAMPLE 50
-static cJSON *field_inventory(db_handle *db, const char *id) {
+static cJSON *field_inventory(db_handle *db, const char *id, const detail_vis *v) {
   cJSON *o = cJSON_CreateObject();
   facets f = {0};
   char **owned = NULL; int nowned = 0, cowned = 0;
   int sampled = 0;
   sqlite3_stmt *st;
-  if (sqlite3_prepare_v2(db->h,
-        "SELECT properties FROM intel_items WHERE source_id=?1 ORDER BY fetched_at DESC LIMIT ?2",
-        -1, &st, NULL) == SQLITE_OK) {
+  char wh[1200]; vis_where(v, "intel_items", wh, sizeof wh);
+  if (vis_prepare(db, v, &st,
+        "SELECT properties FROM intel_items WHERE source_id=?1%s ORDER BY fetched_at DESC LIMIT ?2",
+        wh, NULL) == SQLITE_OK) {
     sqlite3_bind_text(st, 1, id, -1, SQLITE_TRANSIENT);
     sqlite3_bind_int(st, 2, FIELD_SAMPLE);
     while (sqlite3_step(st) == SQLITE_ROW) {
@@ -1550,15 +1621,19 @@ static cJSON *field_inventory(db_handle *db, const char *id) {
   free(owned);
   return o;
 }
-static cJSON *notices_json(db_handle *db, const char *id) {
+static cJSON *notices_json(db_handle *db, const char *id, const detail_vis *v) {
   cJSON *o = cJSON_CreateObject();
   cJSON *latest = cJSON_CreateArray();
   cJSON *counts = cJSON_CreateArray();
   sqlite3_stmt *st;
-  if (sqlite3_prepare_v2(db->h,
+  char wh[1200], whi[1200], whj[1200];
+  vis_where(v, "intel_items", wh, sizeof wh);
+  vis_where(v, "i", whi, sizeof whi);
+  vis_where(v, "j", whj, sizeof whj);
+  if (vis_prepare(db, v, &st,
         "SELECT record_type,COUNT(*),MAX(fetched_at) FROM intel_items "
-        "WHERE source_id=?1 AND record_type LIKE 'collector-%' GROUP BY 1 ORDER BY 3 DESC",
-        -1, &st, NULL) == SQLITE_OK) {
+        "WHERE source_id=?1 AND record_type LIKE 'collector-%%'%s GROUP BY 1 ORDER BY 3 DESC",
+        wh, NULL) == SQLITE_OK) {
     sqlite3_bind_text(st, 1, id, -1, SQLITE_TRANSIENT);
     while (sqlite3_step(st) == SQLITE_ROW) {
       cJSON *e = cJSON_CreateObject();
@@ -1570,11 +1645,13 @@ static cJSON *notices_json(db_handle *db, const char *id) {
     sqlite3_finalize(st);
   }
   /* the newest notice of each kind, verbatim */
-  if (sqlite3_prepare_v2(db->h,
+  /* the newest VISIBLE notice of each kind: the MAX is taken over the rows
+   * this reader may see, or a hidden newer one would hide the visible one */
+  if (vis_prepare(db, v, &st,
         "SELECT record_type,title,fetched_at,properties,uid FROM intel_items i "
-        "WHERE source_id=?1 AND record_type LIKE 'collector-%' AND fetched_at = "
-        "(SELECT MAX(fetched_at) FROM intel_items j WHERE j.source_id=i.source_id AND j.record_type=i.record_type) "
-        "ORDER BY fetched_at DESC LIMIT 12", -1, &st, NULL) == SQLITE_OK) {
+        "WHERE source_id=?1 AND record_type LIKE 'collector-%%'%s AND fetched_at = "
+        "(SELECT MAX(fetched_at) FROM intel_items j WHERE j.source_id=i.source_id AND j.record_type=i.record_type%s) "
+        "ORDER BY fetched_at DESC LIMIT 12", whi, whj) == SQLITE_OK) {
     sqlite3_bind_text(st, 1, id, -1, SQLITE_TRANSIENT);
     while (sqlite3_step(st) == SQLITE_ROW) {
       cJSON *e = cJSON_CreateObject();
@@ -1654,8 +1731,15 @@ static cJSON *runs_json(db_handle *db, const char *id, cJSON **out_stats) {
 }
 
 char *sourceapi_detail(db_handle *db, const char *id) {
+  return sourceapi_detail_scoped(db, id, NULL, 0);
+}
+
+char *sourceapi_detail_scoped(db_handle *db, const char *id, const char *tenant,
+                              int op) {
   const source_def *d = registry_get(id);
   if (!d) return NULL;
+  const detail_vis vis = { op, tenant };
+  char vwh[1200]; vis_where(&vis, "intel_items", vwh, sizeof vwh);
   reg_build();
   const reg_ent *e = reg_find(id);
   const src_meta *m = src_meta_get(id);
@@ -1705,8 +1789,8 @@ char *sourceapi_detail(db_handle *db, const char *id) {
     const char *lid = layertab_layer_for_source(d->id);
     long long geo = 0;
     sqlite3_stmt *gs = NULL;
-    if (sqlite3_prepare_v2(db->h, "SELECT COUNT(*) FROM intel_items "
-          "WHERE source_id=?1 AND lat IS NOT NULL", -1, &gs, NULL) == SQLITE_OK) {
+    if (vis_prepare(db, &vis, &gs, "SELECT COUNT(*) FROM intel_items "
+          "WHERE source_id=?1 AND lat IS NOT NULL%s", vwh, NULL) == SQLITE_OK) {
       sqlite3_bind_text(gs, 1, d->id, -1, SQLITE_TRANSIENT);
       if (sqlite3_step(gs) == SQLITE_ROW) geo = sqlite3_column_int64(gs, 0);
     }
@@ -1754,7 +1838,8 @@ char *sourceapi_detail(db_handle *db, const char *id) {
   const agg_t *a = source_aggs_one(db->h, id, &one) == 0 && one.items > 0 ? &one : NULL;
 
   /* dynamic facts from the shared snapshot */
-  snapshot *s = snap_lock(db);
+  snapshot sv = snap_view(snap_lock(db), op);
+  snapshot *s = &sv;
   const srow_t *r = snap_srow(s, id);
   const sched_t *sc = snap_sched(s, id);
   const source_trust *t = snap_trust(s, id);
@@ -1804,12 +1889,12 @@ char *sourceapi_detail(db_handle *db, const char *id) {
   /* per-source measurements that need their own queries */
   {
     sqlite3_stmt *st;
-    if (sqlite3_prepare_v2(db->h,
+    if (vis_prepare(db, &vis, &st,
           "SELECT SUM(lat IS NULL AND geom_source IS NULL),MIN(fetched_at),"
           "MIN(published_at),MAX(published_at),"
           "SUM(length(COALESCE(title,''))+length(COALESCE(body,''))+length(COALESCE(properties,''))),"
-          "MIN(lat),MAX(lat),MIN(lon),MAX(lon),COUNT(*) FROM intel_items WHERE source_id=?1",
-          -1, &st, NULL) == SQLITE_OK) {
+          "MIN(lat),MAX(lat),MIN(lon),MAX(lon),COUNT(*) FROM intel_items WHERE source_id=?1%s",
+          vwh, NULL) == SQLITE_OK) {
       sqlite3_bind_text(st, 1, id, -1, SQLITE_TRANSIENT);
       if (sqlite3_step(st) == SQLITE_ROW && sqlite3_column_int64(st, 9) > 0) {
         col_num_or_null(data, "awaiting_geo", st, 0);
@@ -1837,13 +1922,18 @@ char *sourceapi_detail(db_handle *db, const char *id) {
     }
   }
   cJSON_AddStringToObject(data, "db_text_bytes_note", "bytes of title+body+properties stored in the DB, not transfer size");
-  cJSON_AddItemToObject(data, "record_types", record_type_hist(db, id));
-  cJSON_AddItemToObject(data, "languages", language_hist(db, id));
-  cJSON_AddItemToObject(data, "field_inventory", field_inventory(db, id));
+  cJSON_AddItemToObject(data, "record_types", record_type_hist(db, id, &vis));
+  cJSON_AddItemToObject(data, "languages", language_hist(db, id, &vis));
+  cJSON_AddItemToObject(data, "field_inventory", field_inventory(db, id, &vis));
+  /* Which rows the measurements below `data` were read from (vis_where).
+   * item_count / geocoded / notices / last_fetched are the source's fleet
+   * totals (core/source_aggs.c), counts with no row content. */
+  cJSON_AddStringToObject(data, "rows_scope",
+    op ? "all" : (tenant && *tenant) ? "workspace_and_shared" : "shared_corpus");
   cJSON_AddStringToObject(data, "sample", "/api/intel/items?source={id}&limit=3");
   cJSON_AddItemToObject(o, "data", data);
 
-  cJSON_AddItemToObject(o, "notices", notices_json(db, id));
+  cJSON_AddItemToObject(o, "notices", notices_json(db, id, &vis));
   {
     cJSON *stats = NULL;
     cJSON *runs = runs_json(db, id, &stats);

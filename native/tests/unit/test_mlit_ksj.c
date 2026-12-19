@@ -4,13 +4,14 @@
  * GeoJSON:
  *   - field aliases: the first alias that is neither null nor "" wins, and a
  *     field with no alias present is an explicit null, not an invented value;
- *   - geometry: N02 reduces a line to its middle vertex (LineString and
- *     MultiLineString), P02/C02 a polygon to the mean of its vertices with a
- *     malformed vertex skipped rather than dereferenced, N07/P11 keep the
- *     geometry whole; features with no/empty/unsupported geometry are dropped
- *     but still consume their index, so ids stay stable;
- *   - computed keys: name_ja mirrors name, N05 status is abolished iff
- *     closed_year is non-empty, N07 route_type defaults to "bus";
+ *   - geometry: the upstream geometry is kept whole; N02 adds its line's
+ *     middle vertex and P02/C02 the mean of the polygon's vertices (a
+ *     malformed vertex skipped, not dereferenced) as labelled derived
+ *     properties; a feature with no/empty/unsupported geometry is kept;
+ *     every upstream property is kept; ids come from content, not position;
+ *   - computed keys: name_ja mirrors name, N05 status is abolished iff a
+ *     closing year was given (null when none), N07 route_type is null when
+ *     the upstream gave none (review 2026-12-13);
  *   - abolished_only keeps only abolished rows;
  *   - bare-array roots work;
  *   - mirrors: env URL first, a failed or empty URL falls through to the
@@ -132,9 +133,6 @@ static int is_null(int i, const char *k) {
   cJSON *v = cJSON_GetObjectItem(g_props[i], k);
   return v && cJSON_IsNull(v);
 }
-static double coord(int i, int axis) {
-  return cJSON_GetArrayItem(cJSON_GetObjectItem(g_geom[i], "coordinates"), axis)->valuedouble;
-}
 
 static int g_port;
 static const char *U(const char *path) {
@@ -145,6 +143,10 @@ static const char *U(const char *path) {
 }
 
 int main(void) {
+  /* The stub is on 127.0.0.1, which the client refuses by default (SSRF
+   * guard): without this every request failed and the test SKIPPED, silently
+   * green. Same as every other loopback-stub test. */
+  setenv("JO_HTTP_BLOCK_PRIVATE", "0", 1);
   http_client_global_init();
   g_port = 18747;
   if (stub_start(g_port) != 0) {
@@ -159,64 +161,78 @@ int main(void) {
   intel_sink sink = { .ctx = NULL, .emit = rec_emit };
   unsetenv("MLIT_TEST_URL");
 
-  /* ── N02: aliases, midpoint, dropped geometry keeps its index ────────── */
+  /* ── N02: aliases beside the upstream's own properties and geometry ─────
+   * (review 2026-12-13: every feature kept, the upstream geometry kept, the
+   * representative point stored as labelled derived properties, ids from
+   * content, never from the array index, nothing defaulted) */
   const char *m[] = { U("/n02") };
   int n = mlit_ksj_collect(&ctx, &sink, "N02", NULL, m, 1, 0);
-  assert(n == 4 && g_n == 4 && "Tokyo, Fallback, Multi, and the null-properties point");
-  assert(!strcmp(sv(0, "station_id"), "MLIT_N02_0") && !strcmp(sv(0, "name"), "Tokyo"));
+  assert(n == 7 && g_n == 7 && "every feature is a record: no geometry, an empty or an odd one included");
+  assert(!strcmp(sv(0, "name"), "Tokyo") && !strcmp(sv(0, "N02_005"), "Tokyo") &&
+         "the upstream's own property is kept beside the alias");
+  assert(sv(0, "station_id") && !strncmp(sv(0, "station_id"), "MLIT_N02_h", 10) &&
+         "id from the feature's content, not its array index");
   assert(!strcmp(sv(0, "line"), "Chuo") && !strcmp(sv(0, "classification"), "JR") &&
          "railwayType is \"\" so the next alias N02_001 answers");
   assert(is_null(0, "operator") && is_null(0, "institution_type") &&
          "no alias present: an explicit null, nothing invented");
   assert(!strcmp(sv(0, "name_ja"), "Tokyo") && !strcmp(sv(0, "source"), "mlit_n02"));
-  assert(coord(0, 0) == 1 && coord(0, 1) == 1 && "middle vertex of the line");
-  assert(!strcmp(sv(1, "name"), "Fallback") && !strcmp(sv(1, "station_id"), "MLIT_N02_1"));
-  assert(!strcmp(sv(2, "station_id"), "MLIT_N02_3") && !strcmp(sv(2, "name"), "Multi") &&
-         "the null-geometry feature at index 2 still consumed its index");
-  assert(coord(2, 0) == 9 && coord(2, 1) == 10 && "MultiLineString: first line, floor(len/2)");
-  assert(!strcmp(sv(3, "station_id"), "MLIT_N02_6") && is_null(3, "name") &&
-         is_null(3, "name_ja") && "a feature with NULL properties is still a station");
+  assert(!strcmp(cJSON_GetObjectItem(g_geom[0], "type")->valuestring, "LineString") &&
+         "the upstream geometry is kept, not replaced by a point");
+  assert(cJSON_GetObjectItem(g_props[0], "point_lon")->valuedouble == 1 &&
+         cJSON_GetObjectItem(g_props[0], "point_lat")->valuedouble == 1 &&
+         sv(0, "point_basis") && "the midpoint is a labelled derived property");
+  assert(!strcmp(sv(1, "name"), "Fallback") && "a blank upstream `name` yields to the alias that answered");
+  assert(!strcmp(sv(2, "name"), "NoGeom") && g_geom[2] == NULL && "a feature with no geometry is kept");
+  assert(!strcmp(sv(3, "name"), "Multi") &&
+         cJSON_GetObjectItem(g_props[3], "point_lon")->valuedouble == 9 &&
+         cJSON_GetObjectItem(g_props[3], "point_lat")->valuedouble == 10);
+  assert(is_null(6, "name") && is_null(6, "name_ja") && "a feature with NULL properties is still a station");
+  assert(strcmp(sv(0, "station_id"), sv(1, "station_id")) && "distinct features, distinct ids");
   rec_reset();
-  printf("  N02: aliases, null for absent, midpoint, stable indexes: ok\n");
+  printf("  N02: upstream kept, aliases added, null for absent, derived point labelled: ok\n");
 
-  /* ── P02: polygon centroid, malformed vertices skipped ───────────────── */
+  /* ── P02: polygon centroid as derived properties ─────────────────────── */
   m[0] = U("/p02");
   n = mlit_ksj_collect(&ctx, &sink, "P02", NULL, m, 1, 0);
-  assert(n == 2 && "the all-malformed polygon is dropped, not crashed on");
-  assert(!strcmp(sv(0, "airport_id"), "MLIT_P02_0") && !strcmp(sv(0, "icao"), "RJTT") &&
-         !strcmp(sv(0, "iata"), "HND") && !strcmp(sv(0, "name"), "Haneda"));
-  assert(coord(0, 0) == 0.8 && coord(0, 1) == 0.8 && "mean of the five ring vertices");
-  assert(!strcmp(sv(1, "name"), "Messy") && coord(1, 0) == 11 && coord(1, 1) == 11 &&
+  assert(n == 3 && "the all-malformed polygon is kept (no derived point), not crashed on");
+  assert(!strcmp(sv(0, "icao"), "RJTT") && !strcmp(sv(0, "iata"), "HND") && !strcmp(sv(0, "name"), "Haneda"));
+  assert(cJSON_GetObjectItem(g_props[0], "point_lon")->valuedouble == 0.8 &&
+         cJSON_GetObjectItem(g_props[0], "point_lat")->valuedouble == 0.8 && "mean of the five ring vertices");
+  assert(!strcmp(sv(1, "name"), "Messy") &&
+         cJSON_GetObjectItem(g_props[1], "point_lon")->valuedouble == 11 &&
          "bad vertices are left out of the mean");
+  assert(!cJSON_GetObjectItem(g_props[2], "point_lon") && "no point is derived from no valid vertex");
   rec_reset();
-  printf("  P02: centroid, malformed vertices skipped, all-bad dropped: ok\n");
+  printf("  P02: centroid derived, malformed vertices skipped, all-bad kept without a point: ok\n");
 
-  /* ── N05: status; abolished_only ─────────────────────────────────────── */
+  /* ── N05: status only from a closing year the upstream gave ──────────── */
   m[0] = U("/n05");
   n = mlit_ksj_collect(&ctx, &sink, "N05", NULL, m, 1, 0);
   assert(n == 3 && !strcmp(sv(0, "status"), "abolished") &&
-         !strcmp(sv(1, "status"), "active") && !strcmp(sv(2, "status"), "active"));
-  assert(!strcmp(sv(0, "segment_id"), "MLIT_N05_0"));
+         is_null(1, "status") && is_null(2, "status") &&
+         "no closing year given: the status is not known, never \"active\"");
   rec_reset();
   n = mlit_ksj_collect(&ctx, &sink, "N05", NULL, m, 1, 1);
   assert(n == 1 && !strcmp(sv(0, "line"), "Old") && "abolished_only keeps only abolished");
   rec_reset();
   printf("  N05: status from closed_year; abolished_only: ok\n");
 
-  /* ── N07: geometry preserved, route_type default ─────────────────────── */
+  /* ── N07: geometry preserved, route_type only as given ───────────────── */
   m[0] = U("/n07");
   n = mlit_ksj_collect(&ctx, &sink, "N07", NULL, m, 1, 0);
-  assert(n == 2 && !strcmp(sv(0, "route_type"), "rail") && !strcmp(sv(1, "route_type"), "bus"));
+  assert(n == 2 && !strcmp(sv(0, "route_type"), "rail") && is_null(1, "route_type") &&
+         "an absent route type is null, never \"bus\"");
   assert(!strcmp(cJSON_GetObjectItem(g_geom[0], "type")->valuestring, "LineString") &&
          cJSON_GetArraySize(cJSON_GetObjectItem(g_geom[0], "coordinates")) == 3 &&
          "N07 keeps the whole line");
   rec_reset();
   m[0] = U("/bare");
   n = mlit_ksj_collect(&ctx, &sink, "P11", NULL, m, 1, 0);
-  assert(n == 1 && !strcmp(sv(0, "stop_id"), "MLIT_P11_0") && !strcmp(sv(0, "name_ja"), "Bare") &&
+  assert(n == 1 && sv(0, "stop_id") && !strcmp(sv(0, "name_ja"), "Bare") &&
          "a bare-array root is read");
   rec_reset();
-  printf("  N07/P11: geometry preserved, route_type default, bare array: ok\n");
+  printf("  N07/P11: geometry preserved, route_type not defaulted, bare array: ok\n");
 
   /* ── mirrors, env, and failure disclosure ────────────────────────────── */
   const char *mirrors[] = { U("/dead"), U("/n07") };

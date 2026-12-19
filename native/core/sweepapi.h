@@ -16,6 +16,12 @@
  * dataapi_layer). */
 char *sweepapi_data(db_handle *db, const char *id);
 
+/* As sweepapi_data (which is this at offset 0), for the next pages of a
+ * capped cold layer: rows in rowid order from `offset`; the reply's
+ * `_meta.next_offset` is the next page's offset (null at the end). The three
+ * store-backed layers ignore the offset (they are served whole). */
+char *sweepapi_data_at(db_handle *db, const char *id, long long offset);
+
 /* WRITE-TIME heavy build (stitch + Chaikin/RDP smooth, full scan). NOT
  * called by anything today, deliberately: for unified-trains the result is
  * ~300 MB, which no map response can carry, so the read path serves bounded

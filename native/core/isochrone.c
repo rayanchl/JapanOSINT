@@ -259,13 +259,15 @@ static int parse_depart(const char *s, char date_out[32], const char **wd_out,
 /* ── marching squares ──────────────────────────────────────────────────── */
 typedef struct { int a, b; } iso_seg;      /* two edge ids                   */
 
-typedef struct { double *xy; int n, cap; } iso_ring;
+typedef struct { double *xy; int n, cap, oom; } iso_ring;
 
+/* A failed grow used to drop the point silently and ship a ring with a
+ * vertex missing (a short polygon). `oom` records it; contour() reports it. */
 static void ring_push(iso_ring *r, double x, double y) {
   if (r->n + 1 > r->cap) {
     int nc = r->cap ? r->cap * 2 : 64;
     double *nv = realloc(r->xy, (size_t) nc * 2 * sizeof(double));
-    if (!nv) return;
+    if (!nv) { r->oom = 1; return; }
     r->xy = nv; r->cap = nc;
   }
   r->xy[r->n * 2] = x; r->xy[r->n * 2 + 1] = y; r->n++;
@@ -309,7 +311,10 @@ static double cross_t(float v0, float v1, double thr) {
 
 /* Builds closed rings of the `field <= thr` region. Returns ring count and
  * fills *out (caller frees each ring's xy and the array). */
-static int contour(const iso_field *F, double thr, iso_ring **out) {
+/* *oom is set when any allocation failed: the rings returned (possibly none)
+ * are then short of the contour, and the caller must say so, not ship them
+ * as the reach. */
+static int contour(const iso_field *F, double thr, iso_ring **out, int *oom) {
   int nx = F->nx, ny = F->ny;
   if (nx < 2 || ny < 2) { *out = NULL; return 0; }
   long nh = (long) (nx - 1) * ny;          /* horizontal edges               */
@@ -317,7 +322,7 @@ static int contour(const iso_field *F, double thr, iso_ring **out) {
   double *ex = malloc((size_t) (nh + nv) * sizeof(double));
   double *ey = malloc((size_t) (nh + nv) * sizeof(double));
   char   *eu = calloc((size_t) (nh + nv), 1);          /* edge has a crossing */
-  if (!ex || !ey || !eu) { free(ex); free(ey); free(eu); *out = NULL; return 0; }
+  if (!ex || !ey || !eu) { free(ex); free(ey); free(eu); *out = NULL; *oom = 1; return 0; }
 
   #define IN(i,j)  (F->f[(long)(j) * nx + (i)] <= (float) thr)
   #define HID(i,j) ((long)(j) * (nx - 1) + (i))
@@ -344,7 +349,7 @@ static int contour(const iso_field *F, double thr, iso_ring **out) {
 
   int scap = 4096, sn = 0;
   iso_seg *segs = malloc((size_t) scap * sizeof(iso_seg));
-  if (!segs) { free(ex); free(ey); free(eu); *out = NULL; return 0; }
+  if (!segs) { free(ex); free(ey); free(eu); *out = NULL; *oom = 1; return 0; }
   for (int j = 0; j < ny - 1; j++)
     for (int i = 0; i < nx - 1; i++) {
       int bl = IN(i, j), br = IN(i + 1, j), tr = IN(i + 1, j + 1), tl = IN(i, j + 1);
@@ -371,7 +376,7 @@ static int contour(const iso_field *F, double thr, iso_ring **out) {
         if (sn >= scap) {
           int nc = scap * 2;
           iso_seg *nv2 = realloc(segs, (size_t) nc * sizeof(iso_seg));
-          if (!nv2) goto chain;
+          if (!nv2) { *oom = 1; goto chain; }
           segs = nv2; scap = nc;
         }
         segs[sn].a = (int) p[k]; segs[sn].b = (int) p[k + 1]; sn++;
@@ -382,7 +387,7 @@ chain:;
   /* edge id → up to two incident segments */
   long ne = nh + nv;
   int *inc = malloc((size_t) ne * 2 * sizeof(int));
-  if (!inc) { free(segs); free(ex); free(ey); free(eu); *out = NULL; return 0; }
+  if (!inc) { free(segs); free(ex); free(ey); free(eu); *out = NULL; *oom = 1; return 0; }
   for (long i = 0; i < ne * 2; i++) inc[i] = -1;
   for (int s = 0; s < sn; s++) {
     if (inc[(long) segs[s].a * 2] < 0)      inc[(long) segs[s].a * 2] = s;
@@ -391,12 +396,12 @@ chain:;
     else if (inc[(long) segs[s].b * 2 + 1] < 0) inc[(long) segs[s].b * 2 + 1] = s;
   }
   char *used = calloc((size_t) (sn ? sn : 1), 1);
-  if (!used) { free(inc); free(segs); free(ex); free(ey); free(eu); *out = NULL; return 0; }
+  if (!used) { free(inc); free(segs); free(ex); free(ey); free(eu); *out = NULL; *oom = 1; return 0; }
 
   int rcap = 32, rn = 0;
   iso_ring *rings = calloc((size_t) rcap, sizeof(iso_ring));
   if (!rings) { free(used); free(inc); free(segs); free(ex); free(ey); free(eu);
-                *out = NULL; return 0; }
+                *out = NULL; *oom = 1; return 0; }
 
   for (int s0 = 0; s0 < sn; s0++) {
     if (used[s0]) continue;
@@ -411,11 +416,12 @@ chain:;
       if (nxt < 0) { ring_push(&r, ex[exit_e], ey[exit_e]); break; }
       cur = nxt; entry = exit_e;
     }
+    if (r.oom) *oom = 1;
     if (r.n >= 4) {
       if (rn >= rcap) {
         int nc = rcap * 2;
         iso_ring *nv2 = realloc(rings, (size_t) nc * sizeof(iso_ring));
-        if (!nv2) { free(r.xy); break; }
+        if (!nv2) { free(r.xy); *oom = 1; break; }
         memset(nv2 + rcap, 0, (size_t) (nc - rcap) * sizeof(iso_ring));
         rings = nv2; rcap = nc;
       }
@@ -709,7 +715,7 @@ char *isochrone_run(db_handle *db, const char *qs, int *status) {
    * but if no service runs the polygon is walking reach and nothing more. One
    * number cannot say both, and conflating them is how "we have transit data"
    * gets claimed for a 3 a.m. Sunday. */
-  int queries = 0, rounds = 0, truncated = 0, transit_gain = 0;
+  int queries = 0, rounds = 0, truncated = 0, transit_gain = 0, read_failed = 0;
   int *frontier = malloc((size_t) S.n * sizeof(int));
   int *next_fr  = malloc((size_t) S.n * sizeof(int));
   if (!frontier || !next_fr) {
@@ -739,7 +745,8 @@ char *isochrone_run(db_handle *db, const char *qs, int *status) {
       sqlite3_bind_int (ride, 4, (int) S.v[si].best);
       sqlite3_bind_int (ride, 5, horizon);
       sqlite3_bind_text(ride, 6, sdate, -1, SQLITE_STATIC);
-      while (sqlite3_step(ride) == SQLITE_ROW) {
+      int rrc;
+      while ((rrc = sqlite3_step(ride)) == SQLITE_ROW) {
         const char *sid = (const char *) sqlite3_column_text(ride, 0);
         if (!sid) continue;
         double arr = sqlite3_column_double(ride, 1);
@@ -755,6 +762,10 @@ char *isochrone_run(db_handle *db, const char *qs, int *status) {
           if (!S.v[ti].improved) { S.v[ti].improved = 1; next_fr[nnext++] = ti; }
         }
       }
+      /* BUSY / IOERR / INTERRUPT end the loop the way DONE does: the rides
+       * from this stop were not all read, so the reach is a lower bound.
+       * Marked, and (below) never cached as the answer. */
+      if (rrc != SQLITE_DONE) { read_failed = 1; truncated = 1; }
     }
     /* Walking transfers from everything this round improved. */
     int walk_start = 0, walk_end = nnext;
@@ -868,7 +879,8 @@ char *isochrone_run(db_handle *db, const char *qs, int *status) {
 
   /* ── bands → GeoJSON ─────────────────────────────────────────────────── */
   cJSON *feats = cJSON_CreateArray();
-  double simp_tol = (F.dlat < F.dlon ? F.dlat : F.dlon) * 0.30;
+  int ring_oom = 0;
+  double simp_tol =(F.dlat < F.dlon ? F.dlat : F.dlon) * 0.30;
   for (int bi = nband - 1; bi >= 0; bi--) {        /* largest band first     */
     double thr = bands[bi];
     int within = 0;
@@ -876,7 +888,7 @@ char *isochrone_run(db_handle *db, const char *qs, int *status) {
       if (isfinite(S.v[i].best) && (S.v[i].best - dep_sec) / 60.0 <= thr) within++;
 
     iso_ring *rings = NULL;
-    int nr = contour(&F, thr, &rings);
+    int nr = contour(&F, thr, &rings, &ring_oom);
     if (nr <= 0) { free(rings); continue; }
     for (int i = 0; i < nr; i++) ring_simplify(&rings[i], simp_tol);
 
@@ -884,7 +896,7 @@ char *isochrone_run(db_handle *db, const char *qs, int *status) {
      * counts here are in the tens, so the O(n^2) containment test is cheaper
      * than any index would be. */
     int *parent = malloc((size_t) nr * sizeof(int));
-    if (!parent) { for (int i = 0; i < nr; i++) free(rings[i].xy); free(rings); continue; }
+    if (!parent) { ring_oom = 1; for (int i = 0; i < nr; i++) free(rings[i].xy); free(rings); continue; }
     for (int i = 0; i < nr; i++) {
       parent[i] = -1;
       double px = rings[i].xy[0], py = rings[i].xy[1];
@@ -958,6 +970,9 @@ char *isochrone_run(db_handle *db, const char *qs, int *status) {
   cJSON_AddItemToObject(meta, "origin", org);
   cJSON_AddStringToObject(meta, "depart_at", dep_iso);
   cJSON_AddStringToObject(meta, "service_date", sdate);
+  /* The one deliberate non-UTC clock: GTFS defines the service day in the
+   * agency's timezone, and every feed here is Asia/Tokyo (parse_depart). */
+  cJSON_AddStringToObject(meta, "service_day_tz", "Asia/Tokyo");
   cJSON_AddStringToObject(meta, "weekday", wd);
   cJSON *par = cJSON_CreateObject();
   cJSON_AddNumberToObject(par, "max_min", max_min);
@@ -978,11 +993,15 @@ char *isochrone_run(db_handle *db, const char *qs, int *status) {
   /* One flag, every reason the answer is short of what was asked for. A
    * consumer that only reads `truncated` must never see false on a run that
    * dropped part of the bbox. */
-  cJSON_AddBoolToObject(meta, "truncated", truncated || stops_partial);
+  cJSON_AddBoolToObject(meta, "truncated", truncated || stops_partial || ring_oom);
   {
     cJSON *why = cJSON_CreateArray();
-    if (truncated)
+    if (truncated && queries >= ISO_MAX_QUERIES)
       cJSON_AddItemToArray(why, cJSON_CreateString("timetable_query_cap"));
+    if (read_failed)
+      cJSON_AddItemToArray(why, cJSON_CreateString("timetable_read_error"));
+    if (ring_oom)
+      cJSON_AddItemToArray(why, cJSON_CreateString("polygon_oom"));
     if (stops_capped)
       cJSON_AddItemToArray(why, cJSON_CreateString("stop_cap"));
     if (stops_oom)
@@ -1019,7 +1038,7 @@ char *isochrone_run(db_handle *db, const char *qs, int *status) {
    * short answer, so caching it costs nothing. A read error or an OOM is
    * transient: pinning that result for the whole TTL would keep serving an
    * undersized polygon long after the cause cleared. */
-  if (out && !stops_load_failed && !stops_oom)
+  if (out && !stops_load_failed && !stops_oom && !read_failed && !ring_oom)
     collcache_set(db, ck, out, ISO_CACHE_TTL_MS);
   return out;
 }

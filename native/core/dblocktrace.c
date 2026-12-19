@@ -58,12 +58,10 @@ static void summary(long long now) {
   pthread_mutex_unlock(&lt_mu);
 }
 
-static int on_profile(unsigned t, void *c, void *p, void *x) {
+void dblocktrace_profile(void *c, sqlite3_stmt *st, sqlite3_int64 ns) {
   locktr *L = c;
-  if (t == SQLITE_TRACE_CLOSE) { free(L); return 0; }   /* the connection is closing: its context goes with it */
-  if (t != SQLITE_TRACE_PROFILE) return 0;
-  sqlite3_stmt *st = p;
-  long long dur = (long long)(*(sqlite3_int64 *)x / 1000000);
+  if (!L || !st) return;
+  long long dur = (long long)(ns / 1000000);
   int writing = sqlite3_txn_state(sqlite3_db_handle(st), NULL) == SQLITE_TXN_WRITE;
   const char *sql = sqlite3_sql(st);
   if (!sql) sql = "?";
@@ -85,7 +83,7 @@ static int on_profile(unsigned t, void *c, void *p, void *x) {
     } else L->sqlms += dur;
     if (!L->key[0] && strncmp(sql, "BEGIN", 5)) snprintf(L->key, sizeof L->key, "%s", sql);
     L->nst++;
-    return 0;
+    return;
   }
   long long held = -1, sqlms = dur;
   const char *first = sql;
@@ -114,29 +112,21 @@ static int on_profile(unsigned t, void *c, void *p, void *x) {
             "stmts=%d first=\"%s\" last=\"%s\"\n",
             held, sqlms, ac, (long)syscall(SYS_gettid), nst, a, b);
   }
-  return 0;
 }
 
-int dblocktrace_make(dblocktrace_fn *fn, void **ctx) {
+void *dblocktrace_new(void) {
   const char *e = jo_env_str("JO_DB_LOCK_TRACE_MS", NULL);
-  if (!fn || !ctx || !e || !*e) return 0;
-  /* One small block per connection, freed by the SQLITE_TRACE_CLOSE event
-   * sqlite3_close sends (SQLite gives a trace callback no other destructor). */
+  if (!e || !*e) return NULL;
+  /* One small block per connection. core/db.c owns it and frees it with
+   * dblocktrace_free() once the connection's trace callback is unhooked. */
   locktr *L = calloc(1, sizeof *L);
-  if (!L) return 0;
+  if (!L) return NULL;
   int ms = atoi(e);
   L->ms = ms < 0 ? 0 : ms;
-  *fn = on_profile;
-  *ctx = L;
-  return 1;
+  return L;
 }
 
-void dblocktrace_install(sqlite3 *h) {
-  dblocktrace_fn fn;
-  void *ctx;
-  if (h && dblocktrace_make(&fn, &ctx))
-    sqlite3_trace_v2(h, SQLITE_TRACE_PROFILE | SQLITE_TRACE_CLOSE, fn, ctx);
-}
+void dblocktrace_free(void *ctx) { free(ctx); }
 
 void dblocktrace_totals(long long *txn, long long *hold_ms) {
   if (txn) *txn = __atomic_load_n(&lt_n, __ATOMIC_RELAXED);

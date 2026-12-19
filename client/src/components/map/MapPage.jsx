@@ -20,10 +20,13 @@ import usePermalink from '../../hooks/usePermalink.js';
 import useActiveCountry from '../../hooks/useActiveCountry.js';
 import apiUrl from '../../utils/apiUrl.js';
 import { api } from '../../api/client.js';
+import { utcString } from '../../utils/time.js';
+import { useT } from '../../i18n/index.js';
 import { CopyButton, cx } from '../ui/kit.jsx';
 import useDockClearance from './overlays/useDockClearance.js';
 
 export default function MapPage() {
+  const { t: tr } = useT();
   const {
     layers,
     toggleLayer,
@@ -52,6 +55,28 @@ export default function MapPage() {
       return next;
     });
   }, []);
+
+  // Client-side overlay failures (live vehicles, PLATEAU 3D) per layer; kept apart from the
+  // renderer's own notices for the same layer and merged for the panel.
+  const [overlayNotices, setOverlayNotices] = useState({});
+  const handleOverlayNotice = useCallback((layerId, notices) => {
+    setOverlayNotices((prev) => {
+      const had = prev[layerId];
+      if ((!notices || notices.length === 0) && !had) return prev;
+      if (had && notices && JSON.stringify(had) === JSON.stringify(notices)) return prev;
+      const next = { ...prev };
+      if (!notices || notices.length === 0) delete next[layerId];
+      else next[layerId] = notices;
+      return next;
+    });
+  }, []);
+  const panelNotices = useMemo(() => {
+    const ids = Object.keys(overlayNotices);
+    if (ids.length === 0) return renderNotices;
+    const merged = { ...renderNotices };
+    for (const id of ids) merged[id] = [...(renderNotices[id] || []), ...overlayNotices[id]];
+    return merged;
+  }, [renderNotices, overlayNotices]);
 
   const { activeRun: cameraActiveRun } = useCameraDiscoveryStream();
 
@@ -124,10 +149,20 @@ export default function MapPage() {
   // The country under the map centre scopes the layer panel.
   const activeCountry = useActiveCountry(mapRef, mapReadyTick);
 
-  const handleFeatureClick = useCallback((feature, layerType, lngLat) => {
+  const handleFeatureClick = useCallback((feature, layerType, lngLat, stack) => {
     // While drawing an AOI, map clicks place vertices — not popups.
     if (aoiDrawingRef.current) return;
-    setPopup({ feature, layerType, lngLat });
+    // `stack`: every distinct feature under the click (MapView clickStack);
+    // the popup steps through them instead of showing only the top one.
+    const all = Array.isArray(stack) && stack.length > 0 ? stack : [{ feature, layerType }];
+    setPopup({ feature, layerType, lngLat, stack: all, index: 0 });
+  }, []);
+  const stepPopup = useCallback((d) => {
+    setPopup((p) => {
+      if (!p || !p.stack || p.stack.length < 2) return p;
+      const index = (p.index + d + p.stack.length) % p.stack.length;
+      return { ...p, index, feature: p.stack[index].feature, layerType: p.stack[index].layerType };
+    });
   }, []);
 
   const popupPosition = useMapProjection(mapRef, popup?.lngLat);
@@ -270,6 +305,7 @@ export default function MapPage() {
         onFeatureClick={handleFeatureClick}
         onMapReady={handleMapReady}
         onRenderNotice={handleRenderNotice}
+        onOverlayNotice={handleOverlayNotice}
       />
 
       {/* Layer Panel */}
@@ -279,7 +315,7 @@ export default function MapPage() {
         catalog={catalog}
         catalogStatus={catalogStatus}
         catalogError={catalogError}
-        renderNotices={renderNotices}
+        renderNotices={panelNotices}
         onToggleLayer={toggleLayer}
         onSetOpacity={setLayerOpacity}
         onSetTemporalWindow={setLayerTemporalWindow}
@@ -345,8 +381,8 @@ export default function MapPage() {
 
       {permalinkError && (
         <div className="absolute top-16 left-1/2 -translate-x-1/2 z-40 glass-panel px-3 py-2 text-xs text-neon-red max-w-md flex items-start gap-2">
-          <span>Shared view could not be restored ({permalinkError.message}). The map is showing its default view, not the shared one.</span>
-          <button type="button" onClick={() => setPermalinkError(null)} className="text-osint-muted hover:text-osint-text" aria-label="Dismiss"><LuX size={13} /></button>
+          <span>{tr('map.permalinkFailed', { error: permalinkError.message })}</span>
+          <button type="button" onClick={() => setPermalinkError(null)} className="text-osint-muted hover:text-osint-text" aria-label={tr('common.dismiss')}><LuX size={13} /></button>
         </div>
       )}
 
@@ -354,14 +390,14 @@ export default function MapPage() {
       {reverse && reversePosition && (
         <div className="absolute z-40 glass-panel map-popup-ridge p-3 min-w-[220px] max-w-[320px] shadow-lg" style={{ left: reversePosition.x, top: reversePosition.y, transform: 'translate(-50%, -110%)' }}>
           <div className="flex items-center justify-between mb-1">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-accent">Reverse geocode</span>
-            <button type="button" onClick={closeReverse} className="text-osint-muted hover:text-osint-text" aria-label="Close"><LuX size={13} /></button>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-accent">{tr('map.reverseGeocode')}</span>
+            <button type="button" onClick={closeReverse} className="text-osint-muted hover:text-osint-text" aria-label={tr('common.close')}><LuX size={13} /></button>
           </div>
-          {reverse.busy && <div className="text-xs text-osint-muted">Looking up…</div>}
-          {reverse.error && <div className="text-xs text-neon-red">Lookup failed ({reverse.error.message}) — no address was obtained.</div>}
+          {reverse.busy && <div className="text-xs text-osint-muted">{tr('map.lookingUp')}</div>}
+          {reverse.error && <div className="text-xs text-neon-red">{tr('map.lookupFailed', { error: reverse.error.message })}</div>}
           {!reverse.busy && !reverse.error && (reverse.label
             ? <div className="text-sm text-osint-text">{reverse.label}{reverse.source && <span className="ml-1 text-[10px] font-mono text-osint-muted">via {reverse.source}</span>}</div>
-            : <div className="text-xs text-osint-muted">The geocoder returned no address for this point.</div>)}
+            : <div className="text-xs text-osint-muted">{tr('map.noAddress')}</div>)}
           <div className="mt-1 flex items-center gap-2 font-mono text-[10px] text-osint-muted">
             {reverse.lat.toFixed(5)}, {reverse.lon.toFixed(5)}
             <CopyButton text={`${reverse.lat.toFixed(6)}, ${reverse.lon.toFixed(6)}`} />
@@ -398,6 +434,7 @@ export default function MapPage() {
             layerDef={catalog[popup.layerType]}
             position={popupPosition}
             onClose={handleClosePopup}
+            stack={popup.stack?.length > 1 ? { index: popup.index, count: popup.stack.length, step: stepPopup } : null}
           />
         </ErrorBoundary>
       )}
@@ -419,7 +456,7 @@ export default function MapPage() {
           Last update:{' '}
           <span className="text-osint-muted">
             {lastUpdate
-              ? `${new Date(lastUpdate).toLocaleTimeString('en-GB', { timeZone: 'Asia/Tokyo' })} JST`
+              ? utcString(new Date(lastUpdate), { timeOnly: true })
               : 'no layer loaded'}
           </span>
         </div>

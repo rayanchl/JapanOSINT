@@ -5,7 +5,8 @@
  *      matcher added to the chain without a row fails here by name — the same
  *      way it would be refused 404 at runtime.
  *  (b) The gates: every /api/admin/ and /api/db/ row is OPERATOR; the pre-auth
- *      set is exactly health, the search stream and break-glass login; writes
+ *      set is exactly health, the search stream and the auth-cookie exchange
+ *      (the break-glass login is gone, 2026-12-12); writes
  *      on sources (cadence, settings, interval, schedule) are OPERATOR while
  *      their reads are not.
  *  (c) Matching semantics: params, prefixes, method sets, RF_STRICT.
@@ -83,11 +84,9 @@ static void test_chain_has_rows(void) {
     } else {
       snprintf(probe, sizeof probe, "%s", a);
     }
-    /* Generic guards, not routes: "anything under /api/", the admin block's
-     * own condition (every admin route has its own row), the break-glass
-     * mount whose only route is /login. */
-    if (!strcmp(a, "/api/") || !strcmp(a, "/api/admin/") ||
-        !strcmp(a, "/admin/break-glass")) continue;
+    /* Generic guards, not routes: "anything under /api/" and the admin
+     * block's own condition (every admin route has its own row). */
+    if (!strcmp(a, "/api/") || !strcmp(a, "/api/admin/")) continue;
     checked++;
     if (!served(probe)) {
       fprintf(stderr, "NO ROUTE ROW for httpd.c matcher %s -> probe %s\n", a, probe);
@@ -125,14 +124,17 @@ static void test_gates(void) {
   /* pre-auth set is exactly the intended one */
   const char *pub[16]; int np = 0;
   for (size_t i = 0; i < n; i++) if (t[i].gate == RG_PUBLIC) pub[np++] = t[i].pattern;
-  assert(np == 8);
+  assert(np == 7);
   assert(!strcmp(pub[0], "/api/health"));
   assert(!strcmp(pub[1], "/api/search/stream/:id"));
-  assert(!strcmp(pub[2], "/admin/break-glass/login"));
   /* WEB-13: the httpOnly refresh-cookie exchange, guarded by ac_guard */
-  assert(!strcmp(pub[3], "/api/auth/login") && !strcmp(pub[4], "/api/auth/signup") &&
-         !strcmp(pub[5], "/api/auth/oauth") && !strcmp(pub[6], "/api/auth/refresh") &&
-         !strcmp(pub[7], "/api/auth/logout"));
+  assert(!strcmp(pub[2], "/api/auth/login") && !strcmp(pub[3], "/api/auth/signup") &&
+         !strcmp(pub[4], "/api/auth/oauth") && !strcmp(pub[5], "/api/auth/refresh") &&
+         !strcmp(pub[6], "/api/auth/logout"));
+  /* No route outside /api/ exists: the break-glass mount is not served by any
+   * method (owner's decision 2026-12-12). */
+  for (size_t i = 0; i < n; i++) assert(!strncmp(t[i].pattern, "/api/", 5));
+  assert(!served("/admin/break-glass/login"));
   assert(look("GET", "/api/search/stream/abc", NULL)->gate == RG_PUBLIC);
 
   /* source writes are operator, source reads are not */

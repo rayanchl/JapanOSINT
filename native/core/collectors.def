@@ -194,7 +194,7 @@ COLLECTOR("hp2_world_critical", "Critical global data — WRI, supply-hub facili
 COLLECTOR("hp_mena_africa_cis", "MENA, Africa & CIS — company registers & beneficial ownership (hp)", NULL, NULL, "grp_government")  /* 14 src; government 12, legal 2 */
 COLLECTOR("world_gov_eu_bodies", "EU institutions", "EU機関", NULL, "grp_government")  /* 14 src; regulator 7, parliament 6, statistics 1 */
 COLLECTOR("hp2_eu_south", "Southern Europe — subsidies, gazettes, public contracts (hp2)", NULL, NULL, "grp_government")  /* 13 src; government 13 */
-COLLECTOR("cn_gov_other", "China — other government feeds", "中国 — その他政府フィード", NULL, "grp_government")  /* 12 src; government 12 */
+COLLECTOR("cn_gov_other", "China — other government feeds", "中国 — その他政府フィード", NULL, "grp_government")  /* 12 src; government 10, education 2 */
 COLLECTOR("hp3b31_afrgov", "Africa — legal information, debarment lists, municipal finance (batch 31)", NULL, NULL, "grp_government")  /* 12 src; government 11, legal 1 */
 COLLECTOR("hp3b31_assetreg", "Asset registers — forest concessions, land deals, vehicle register (batch 31)", NULL, NULL, "grp_government")  /* 12 src; government 4, transport 4, environment 2 */
 COLLECTOR("world_gov_intergovernmental", "World — banks, UN & multilateral bodies", "世界 — 国際機関・開発銀行", NULL, "grp_government")  /* 12 src; road 5, transparency 4, statistics 2 */
@@ -212,7 +212,7 @@ COLLECTOR("hp3b36_china", "Hong Kong — data.gov.hk & MTR open data (batch 36)"
 COLLECTOR("hp3b55_atparl", "Austria — Parliament materials (batch 55)", "オーストリア議会 資料", "The Austrian Parliament's whole materials index, read as seven complete legislative-period slices.", "grp_government")  /* 7 src; government 7 */
 COLLECTOR("hp3b67_ckands_government", "CKAN datastore (b67): government, elections & councils datasets", "CKAN datastore (b67): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 6 src; open-data 6 */
 COLLECTOR("id_permits", "Indonesia — permits", NULL, NULL, "grp_government")  /* 6 src; permits 6 */
-COLLECTOR("cn_gov_macao", "Macao — government feeds", "マカオ — 政府フィード", NULL, "grp_government")  /* 5 src; government 5 */
+COLLECTOR("cn_gov_macao", "Macao — government feeds", "マカオ — 政府フィード", NULL, "grp_government")  /* 5 src; government 4, education 1 */
 COLLECTOR("eg_government", "Egypt — government", NULL, NULL, "grp_government")  /* 5 src; government 5 */
 COLLECTOR("hp3b38_china", "Hong Kong — GLEIF, OpenAlex & GBIF country slices (batch 38)", NULL, NULL, "grp_government")  /* 5 src; economy 2, environment 2, research 1 */
 COLLECTOR("hp3b38_uk", "United Kingdom — GLEIF, OpenAlex & GBIF country slices (batch 38)", NULL, NULL, "grp_government")  /* 4 src; economy 1, environment 1, health 1 */

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { LayerIcon } from '../../utils/layerIcons';
 import LoadingSpinner from '../ui/LoadingSpinner';
+import { useT } from '../../i18n/index.js';
+import { parseServerTime, utcString } from '../../utils/time.js';
 import {
   groupByCategory,
   categoryLabel,
@@ -41,6 +43,13 @@ export function ModalityBadge({ modality }) {
  * holds zero records") are three different facts and get three different
  * cells.
  */
+/** The server's counts_as_of as a UTC-labelled string; the raw value when
+ * it does not parse, '' when absent. */
+export function countsAsOf(v) {
+  if (!v) return '';
+  return utcString(parseServerTime(v)) || String(v);
+}
+
 export function LayerStatusCell({ featureData, isActive, showSpinner }) {
   if (showSpinner) return <LoadingSpinner size="sm" />;
   const c = classifyLayerData(featureData);
@@ -78,6 +87,7 @@ export function LayerStatusCell({ featureData, isActive, showSpinner }) {
 
 function LayerToggleItem({ id, def, state, onToggle, onOpacityChange, onTemporalChange, featureData, forceLoading = false, renderNotices }) {
   const [showOpacity, setShowOpacity] = useState(false);
+  const { t } = useT();
   const isActive = state.visible;
   const showSpinner = state.loading || (forceLoading && isActive);
 
@@ -174,6 +184,13 @@ function LayerToggleItem({ id, def, state, onToggle, onOpacityChange, onTemporal
         </div>
       )}
 
+      {/* A background refresh failed: what is drawn is the older copy. */}
+      {isActive && featureData?._refreshError && (
+        <div className="ml-10 mt-1 text-[10px] text-amber-400/80" data-testid="refresh-error">
+          {t('map.refreshFailed', { error: featureData._refreshError })}
+        </div>
+      )}
+
       {/* Renderer notices (e.g. a raster layer whose records carry no image URL) */}
       {isActive && Array.isArray(renderNotices) && renderNotices.map((n) => (
         <div key={n.code} className="ml-10 mt-1 text-[10px] text-amber-400/80" data-testid={`render-notice-${n.code}`}>
@@ -184,7 +201,7 @@ function LayerToggleItem({ id, def, state, onToggle, onOpacityChange, onTemporal
       {/* Opacity slider */}
       {showOpacity && isActive && (
         <div className="mt-2 ml-10 flex items-center gap-2">
-          <span className="text-[10px] text-osint-muted w-8">Opacity</span>
+          <span className="text-[10px] text-osint-muted w-8">{t('map.opacity')}</span>
           <input
             type="range"
             min="0"
@@ -206,6 +223,9 @@ function LayerToggleItem({ id, def, state, onToggle, onOpacityChange, onTemporal
           {def.sources.length} source{def.sources.length === 1 ? '' : 's'}
           {def.kind ? ` · ${def.kind}` : ''}
           {Number.isFinite(def.records_geocoded) ? ` · ${def.records_geocoded.toLocaleString()} geocoded` : ''}
+          {Number.isFinite(def.records_geocoded) && countsAsOf(def.counts_as_of) && (
+            <span data-testid="counts-as-of" title="When the server measured this count (its layer listing is cached)">{` · as of ${countsAsOf(def.counts_as_of)}`}</span>
+          )}
         </div>
       )}
 
@@ -213,7 +233,7 @@ function LayerToggleItem({ id, def, state, onToggle, onOpacityChange, onTemporal
       {showOpacity && isActive && temporalKey && months && months.length > 0 && (
         <div className="mt-2 ml-10">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] text-osint-muted w-8">Window</span>
+            <span className="text-[10px] text-osint-muted w-8">{t('map.window')}</span>
             <select
               value={window ? `${window[0]}|${window[1]}` : 'all'}
               onChange={(e) => {
@@ -276,6 +296,7 @@ export default function LayerPanel({
   // bar); wide screens keep it open as before.
   const [collapsed, setCollapsed] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
   const [collapsedCategories, setCollapsedCategories] = useState(() => new Set());
+  const { t } = useT();
 
   const toggleCategory = (category) => {
     setCollapsedCategories((prev) => {
@@ -327,21 +348,21 @@ export default function LayerPanel({
             <div className="px-3 py-3 border-b border-osint-border">
               <div className="flex items-center justify-between">
                 <h2 className="text-xs font-semibold uppercase tracking-wider text-neon-cyan">
-                  Layers
+                  {t('map.layers')}
                 </h2>
-                <span className="text-[10px] font-mono text-osint-muted">{activeCount} active</span>
+                <span className="text-[10px] font-mono text-osint-muted">{t('map.activeCount', { n: activeCount })}</span>
               </div>
 
               {/* Where the taxonomy came from. The static table is not the
                 * server's catalogue and must not be presented as it. */}
               {catalogStatus === 'loading' && (
                 <div className="mt-1 text-[10px] text-osint-muted" data-testid="catalog-status">
-                  Loading layer catalogue from server…
+                  {t('map.catalogLoading')}
                 </div>
               )}
               {catalogStatus === 'error' && (
                 <div className="mt-1 text-[10px] text-status-offline" data-testid="catalog-status">
-                  Server layer catalogue not obtained ({catalogError || 'request failed'}); showing the client table only.
+                  {t('map.catalogError', { error: catalogError || 'request failed' })}
                 </div>
               )}
 
@@ -381,13 +402,13 @@ export default function LayerPanel({
                   onClick={() => onSetAll(true)}
                   className="text-[10px] px-2 py-0.5 rounded border border-osint-border-bright text-osint-muted hover:text-accent hover:border-neon-cyan/30 transition-colors"
                 >
-                  All On
+                  {t('map.allOn')}
                 </button>
                 <button
                   onClick={() => onSetAll(false)}
                   className="text-[10px] px-2 py-0.5 rounded border border-osint-border-bright text-osint-muted hover:text-neon-red hover:border-neon-red/30 transition-colors"
                 >
-                  All Off
+                  {t('map.allOff')}
                 </button>
               </div>
             </div>
@@ -442,7 +463,7 @@ export default function LayerPanel({
         onClick={() => setCollapsed(!collapsed)}
         className="absolute top-3 bg-osint-surface border border-osint-border rounded-r px-1 py-2 text-osint-muted hover:text-accent transition-colors z-40"
         style={{ left: collapsed ? 0 : '256px' }}
-        aria-label={collapsed ? 'Expand layer panel' : 'Collapse layer panel'}
+        aria-label={collapsed ? t('map.expandPanel') : t('map.collapsePanel')}
       >
         <span className="text-xs">{collapsed ? '>>' : '<<'}</span>
       </button>

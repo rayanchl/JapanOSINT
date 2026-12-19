@@ -23,7 +23,13 @@ Labels: a hand label where one is known (LABELS), else the key humanised
 ("hp3b25_jpmedia" -> "jpmedia (batch 25)", "il_company-registry" ->
 "Israel — company registry"). A label describes the beat; the per-collector
 tallies beside it are the measurement.
+
+A key listed twice in the census (or named like a group) is refused: the
+lookup returns the first entry for a key, so a second line is unreachable.
+`--check-def core/collectors.def` makes the same check on the file the build
+compiles in (a merge can keep both sides of it); `--self-test` pins both.
 """
+import re
 import sys
 
 GROUPS = [
@@ -1099,7 +1105,68 @@ def cstr(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+DEF_KEY_RE = re.compile(r'^COLLECTOR\(\s*"((?:[^"\\]|\\.)*)"', re.M)
+
+
+def duplicate_def_keys(text):
+    """Keys a collectors.def text defines more than once, in file order.
+
+    collector_meta_get() returns the FIRST entry for a key, so a second one is
+    unreachable: `hp3b71_nhsbsa` sat in the file twice after a merge kept both
+    sides (2026-12-11), tests/unit/test_small_modules.c failed on it, and
+    collectors-def-check passed because it only ever looked at what the
+    generator WOULD write, never at the file the build compiles in."""
+    seen, dups = set(), []
+    for m in DEF_KEY_RE.finditer(text):
+        k = m.group(1)
+        if k in seen and k not in dups:
+            dups.append(k)
+        seen.add(k)
+    return dups
+
+
+def duplicate_census_keys(rows):
+    """Census keys listed twice, or colliding with a group key: either would
+    make the generator itself write a duplicate COLLECTOR line."""
+    groups = {g[0] for g in GROUPS} | {"grp_unassigned"}
+    seen, dups = set(), []
+    for key, _n, _cats in rows:
+        if (key in seen or key in groups) and key not in dups:
+            dups.append(key)
+        seen.add(key)
+    return dups
+
+
+def check_def(path):
+    dups = duplicate_def_keys(open(path, encoding="utf-8").read())
+    if dups:
+        print(f"DUPLICATE KEY in {path}: " + " ".join(dups), file=sys.stderr)
+        print("  the lookup returns the first entry, so the second is unreachable; "
+              "regenerate with `make collectors-def`", file=sys.stderr)
+        return 1
+    print(f"{path}: no key is defined twice", file=sys.stderr)
+    return 0
+
+
+def self_test():
+    one = 'COLLECTOR("grp_a", "A", NULL,\n          "d", NULL)\nCOLLECTOR("k1", "x", NULL, NULL, "grp_a")\n'
+    assert duplicate_def_keys(one) == []
+    assert duplicate_def_keys(one + 'COLLECTOR("k1", "y", NULL, NULL, "grp_a")  /* 3 src */\n') == ["k1"]
+    # a key named only inside a label or a CATEGORY_TOPIC line is not a definition
+    assert duplicate_def_keys(one + 'COLLECTOR("k2", "see k1", NULL, "COLLECTOR(\\"k1\\"", "grp_a")\n'
+                              'CATEGORY_TOPIC("k1", "grp_a")\n') == []
+    assert duplicate_census_keys([("a", 1, []), ("b", 1, [])]) == []
+    assert duplicate_census_keys([("a", 1, []), ("b", 1, []), ("a", 2, [])]) == ["a"]
+    assert duplicate_census_keys([("grp_health", 1, [])]) == ["grp_health"]
+    print("gen_collectors_def self-test: ok")
+    return 0
+
+
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "--self-test":
+        sys.exit(self_test())
+    if len(sys.argv) >= 3 and sys.argv[1] == "--check-def":
+        sys.exit(check_def(sys.argv[2]))
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     rows = []
@@ -1114,6 +1181,11 @@ def main():
                 c, cnt = part.rsplit(":", 1)
                 parsed.append((c, int(cnt)))
         rows.append((key, int(n or 0), parsed))
+    dup_keys = duplicate_census_keys(rows)
+    if dup_keys:
+        print("DUPLICATE KEY in the census (or a collector named like a group): "
+              + " ".join(dup_keys), file=sys.stderr)
+        sys.exit(1)
 
     out = []
     out.append("/* core/collectors.def — display metadata and GROUPING for collector keys.")

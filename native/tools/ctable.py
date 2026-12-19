@@ -67,6 +67,12 @@ def unescape(s):
                     out.append(chr(int(m.group(0), 16)))
                     i += 2 + len(m.group(0))
                     continue
+            if nx in "uU":      # universal character name: \uXXXX, \UXXXXXXXX
+                m = re.match(r"[0-9A-Fa-f]{%d}" % (4 if nx == "u" else 8), s[i + 2:])
+                if m:
+                    out.append(chr(int(m.group(0), 16)))
+                    i += 2 + len(m.group(0))
+                    continue
             out.append(_ESC.get(nx, nx))
             i += 2
             continue
@@ -380,6 +386,8 @@ def self_test():
         ("arithmetic int", by["a1"].i("interval"), 604800),
         ("commented field absent", by["a1"].get("page_size"), None),
         ("escaped quote unescaped", by["a1"].s("title_keys"), 't "q"'),
+        ("universal character name read as C reads it",
+         unescape("Ale - \\u200E\\u200EX \\U0001F600 \\uZZ"), "Ale - \u200e\u200eX \U0001F600 uZZ"),
         ("braces inside a literal are not a row", by["a2"].s("url"),
          'https://ex.org/{ .id = "not-a-row" }'),
         ("zero int", by["a2"].i("interval", -1), 0),

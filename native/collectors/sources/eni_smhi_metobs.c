@@ -33,6 +33,12 @@ static const struct { const char *id, *slug; } PARAMS[] = {
   { NULL, NULL }
 };
 
+/* Fetches that failed this run while others answered (one worker thread per
+ * run). A refused leg is not a leg with no data: when the run still stored
+ * something it files one truncation notice saying how many legs were not
+ * read (rule 1; the run is -1 only when nothing was read at all). */
+static __thread int eni_legs_failed;
+
 static int collect_param(const source_ctx *ctx, intel_sink *sink,
                          const char *pid, const char *slug, int *fetched) {
   char url[256];
@@ -40,7 +46,7 @@ static int collect_param(const source_ctx *ctx, intel_sink *sink,
     "https://opendata-download-metobs.smhi.se/api/version/latest/parameter/%s"
     "/station-set/all/period/latest-hour/data.json", pid);
   cJSON *doc = feed_get_json(ctx->http, url, 40000);
-  if (!doc) return 0;
+  if (!doc) { eni_legs_failed++; return 0; }  /* counted: stated in-band */
   *fetched = 1;
 
   /* unit is stated ONCE, at the top */
@@ -115,10 +121,18 @@ static int collect_param(const source_ctx *ctx, intel_sink *sink,
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
+  eni_legs_failed = 0;
   int total = 0, fetched = 0;
   for (int i = 0; PARAMS[i].id; i++)
     total += collect_param(ctx, sink, PARAMS[i].id, PARAMS[i].slug, &fetched);
   if (!fetched) { fprintf(stderr, "[" SRC "] fetch failed\n"); return -1; }
+  if (eni_legs_failed > 0) {
+    char why[160];
+    snprintf(why, sizeof why, "%d fetch(es) of this run failed; their records "
+             "are missing, not absent", eni_legs_failed);
+    jo_truncation_notice_ex(sink, SRC, "failed-legs", total, -1, why,
+                            "re-run; every leg is fetched again", NULL);
+  }
   fprintf(stderr, "[" SRC "] emitted %d\n", total);
   return 0;
 }

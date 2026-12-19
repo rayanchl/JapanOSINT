@@ -188,7 +188,14 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       char *bmS   = get_tag(body, end, "hatena:bookmarkcount");
       char *subj  = get_tag(body, end, "dc:subject");
       char *desc  = get_tag(body, end, "description");
-      int bookmarks = bmS ? atoi(bmS) : 0;
+      /* A missing or unreadable <hatena:bookmarkcount> is not 0 bookmarks:
+       * the count is then null and the summary does not state one. */
+      int bookmarks = 0, have_bm = 0;
+      if (bmS && bmS[0]) {
+        char *bend = NULL;
+        long bv = strtol(bmS, &bend, 10);
+        if (bend && bend != bmS && *bend == 0 && bv >= 0) { bookmarks = (int)bv; have_bm = 1; }
+      }
 
       if (link && link[0] && !seen_has(seen, sn, link)) {
         if (sn == scap) { scap = scap ? scap * 2 : 64;
@@ -199,7 +206,9 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
         snprintf(uidb, sizeof uidb, "%s|%s", SOURCE_ID, link);
 
         char summary[256];
-        if (subj && subj[0])
+        if (!have_bm)
+          snprintf(summary, sizeof summary, "%s", (subj && subj[0]) ? subj : "");
+        else if (subj && subj[0])
           snprintf(summary, sizeof summary, "%d bookmarks · %s",
                    bookmarks, subj);
         else
@@ -220,7 +229,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
         char *tj = cJSON_PrintUnformatted(tags);
 
         cJSON *props = cJSON_CreateObject();
-        cJSON_AddNumberToObject(props, "bookmarks", bookmarks);
+        if (have_bm) cJSON_AddNumberToObject(props, "bookmarks", bookmarks);
+        else         cJSON_AddNullToObject(props, "bookmarks");
         if (subj && subj[0]) cJSON_AddStringToObject(props, "subject", subj);
         else cJSON_AddNullToObject(props, "subject");
         cJSON_AddStringToObject(props, "feed_category", category);

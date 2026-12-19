@@ -65,6 +65,10 @@ static void fake_llm_serve(int c) {
   char body[1200], esc[1100];
   if (strncmp(req, "GET /health", 11) == 0) {
     snprintf(body, sizeof body, "{\"status\":\"ok\"}");
+  } else if (strncmp(req, "GET /v1/models", 14) == 0) {
+    /* the model identity the entity resolver records with its verdicts;
+     * not a completion */
+    snprintf(body, sizeof body, "{\"data\":[{\"id\":\"fake-llm\"}]}");
   } else {
     pthread_mutex_lock(&fake_llm_mu);
     fake_llm_esc(fake_llm_content, esc, sizeof esc);

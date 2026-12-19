@@ -210,10 +210,10 @@ static int rpvs_partners_run(const source_ctx *ctx, intel_sink *sink) {
   for (; page && pages < page_max; pages++) {
     char *body = jo_get(ctx, page, hdrs, "sk_rpvs_partners");
     if (!body) {
-      /* A dead FIRST page is the upstream saying nothing, exactly as before.
-       * A failure part-way through a walk is different: we already hold real
+      /* A dead FIRST page is a refusal (jo_fail_rc: only 204 is empty here),
+       * never "no records". A failure part-way through a walk is different: we already hold real
        * records, so we keep them and disclose the short walk below. */
-      if (pages == 0) { free(page); return 0; }
+      if (pages == 0) { free(page); return jo_fail_rc(jo_last_status(), 0); }  /* a refused page 1 is a failure, not an empty register */
       truncated = 1;
       break;
     }
@@ -349,7 +349,7 @@ static int rpvs_ubo_run(const source_ctx *ctx, intel_sink *sink) {
   for (; page && pages < page_max; pages++) {
     char *body = jo_get(ctx, page, hdrs, "sk_rpvs_ubo");
     if (!body) {
-      if (pages == 0) { free(page); return 0; }
+      if (pages == 0) { free(page); return jo_fail_rc(jo_last_status(), 0); }  /* a refused page 1 is a failure, not an empty register */
       truncated = 1;
       break;
     }

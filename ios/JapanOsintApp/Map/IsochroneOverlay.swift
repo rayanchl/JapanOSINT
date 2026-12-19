@@ -60,7 +60,7 @@ struct IsochroneOverlay: View {
     @State private var walkKmh: Double = 4.8
     /// Ride legs beyond the first. Server clamps 0…4.
     @State private var maxTransfers: Int = 2
-    /// nil = depart now (server-side JST now). Set = an explicit wall-clock.
+    /// nil = depart now (server-side now). Set = an explicit wall-clock.
     @State private var departAt: Date?
     @State private var showDeparturePicker = false
     @State private var pickerDate = Date()
@@ -227,7 +227,7 @@ struct IsochroneOverlay: View {
             return "Set a budget, then compute reachability from the pin."
         }
         if r.bands.isEmpty { return "Nothing is reachable from here on this service day." }
-        return "\(r.bands.count) band\(r.bands.count == 1 ? "" : "s") · \(r.meta.stops_reached ?? 0) stops reached."
+        return "\(r.bands.count) band\(r.bands.count == 1 ? "" : "s") · \(knownCount(r.meta.stops_reached)) stops reached."
     }
 
     // MARK: - Meta bar (the honesty surface)
@@ -266,7 +266,13 @@ struct IsochroneOverlay: View {
                              icon: "calendar")
                     }
                     if let dep = r.meta.depart_at {
-                        Pill(text: dep, tone: .neutral, icon: "clock", maxWidth: 190)
+                        // The server echoes the instant with a +09:00 offset;
+                        // shown in UTC like every other time in the app. The
+                        // service-day pill beside it stays the JST service day
+                        // the timetable was queried for — it is a GTFS key,
+                        // not a clock reading.
+                        Pill(text: utcStamp(iso: dep, format: "yyyy-MM-dd HH:mm"),
+                             tone: .neutral, icon: "clock", maxWidth: 190)
                     }
                     if let q = r.meta.timetable_queries {
                         Pill(text: "\(q) TIMETABLE QUERIES", tone: .neutral)
@@ -365,29 +371,23 @@ struct IsochroneOverlay: View {
         return result == nil ? "Compute reachability" : "Recompute"
     }
 
-    /// JST, and labelled as such. The server reads a bare timestamp as JST
-    /// (isochrone.h), so rendering the picked instant in the DEVICE's timezone
-    /// would show "09:00" next to a request for 09:00 JST — the same moment
-    /// only when the analyst happens to be in Japan.
+    /// UTC, and labelled as such (owner's decision 2026-12-12: UTC everywhere).
+    /// Rendering the picked instant in the DEVICE's timezone would show a
+    /// wall-clock that names a different moment for every analyst.
     private var departureLabel: String {
         guard let d = departAt else { return "Depart now" }
-        return Self.jstLabel.string(from: d) + " JST"
+        return utcStamp(d, format: "d MMM HH:mm")
     }
 
-    private static let jstZone = TimeZone(identifier: "Asia/Tokyo") ?? .current
-
-    private static let jstLabel: DateFormatter = {
+    /// What actually goes on the wire: `YYYY-MM-DDTHH:MMZ`, UTC with the
+    /// explicit `Z`. isochrone.h reads a BARE timestamp as JST and converts a
+    /// `Z`-suffixed one to JST first, so the suffix is what keeps the request
+    /// the same instant the picker showed.
+    private static let utcWire: DateFormatter = {
         let f = DateFormatter()
-        f.dateFormat = "d MMM HH:mm"
-        f.timeZone = jstZone
-        return f
-    }()
-
-    /// What actually goes on the wire: `YYYY-MM-DDTHH:MM` in JST.
-    private static let jstWire: DateFormatter = {
-        let f = DateFormatter()
-        f.dateFormat = "yyyy-MM-dd'T'HH:mm"
-        f.timeZone = jstZone
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd'T'HH:mm'Z'"
+        f.timeZone = displayTimeZone
         return f
     }()
 
@@ -418,11 +418,11 @@ struct IsochroneOverlay: View {
                            displayedComponents: [.date, .hourAndMinute])
                     .datePickerStyle(.graphical)
                     .labelsHidden()
-                    // Edit in JST so the wheel shows the same wall-clock the
-                    // server will read. Without this the picker is device-local
-                    // and silently means a different moment abroad.
-                    .environment(\.timeZone, Self.jstZone)
-                Text("Set in JST — the timezone every GTFS feed in this corpus publishes in. A departure in the small hours under-reports late-night service, because one service day is queried.")
+                    // Edit in UTC so the wheel shows the same wall-clock as the
+                    // label and the request. Without this the picker is
+                    // device-local and silently means a different moment.
+                    .environment(\.timeZone, displayTimeZone)
+                Text("Set in UTC. The server converts it to JST (UTC+9), the timezone every GTFS feed in this corpus publishes in. A departure in the small hours JST under-reports late-night service, because one service day is queried.")
                     .font(.caption2)
                     .foregroundStyle(theme.textMuted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -472,10 +472,10 @@ struct IsochroneOverlay: View {
         let step = max(1, Int(maxMin) / Self.bandCount)
         let bands = (1...Self.bandCount).map { min(Int(maxMin), step * $0) }
 
-        // Bare `YYYY-MM-DDTHH:MM` in JST — the same wall-clock the picker
-        // showed, which is the same wall-clock isochrone.h says the server
-        // reads. Nil means "now", server-side.
-        let iso8601 = departAt.map { Self.jstWire.string(from: $0) }
+        // `YYYY-MM-DDTHH:MMZ` — the UTC wall-clock the picker showed, with
+        // the `Z` isochrone.h needs to convert it. Nil means "now",
+        // server-side.
+        let iso8601 = departAt.map { Self.utcWire.string(from: $0) }
 
         do {
             let iso = try await apiClient.api.isochrone(

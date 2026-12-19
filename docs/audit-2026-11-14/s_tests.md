@@ -61,14 +61,14 @@ Dispatcher (no behaviour moved; rationale in its docstring — the scratch-DB/pi
 
 ## 6. The 56 Python files under docs/ (not moved)
 - docs/batch32/: gen_jps_manifest.py, gen_oai_manifest.py, jps_probe.py — batch-32 manifest generators / Japan Search probe.
-- docs/batch39/cn39_scratch/scripts/ (15): amac_walk, bse_ann_walk, bse_walk, cnemcw_walk, cninfo_walk, flk_walk, neeq_walk, sse_ann_probe, walk_sse_susp, dpm_sample — one-off paging walkers/probes of Chinese market/legal APIs; probe_digitseg_scratch, probe_nullfix_scratch — copies of probe_hp_batch.py; write_manifest, write_rejects — emit the cn39 manifest/reject TSV (hardcode /Users/rayan/... paths).
+- docs/batch39/cn39_scratch/scripts/ (15): amac_walk, bse_ann_walk, bse_walk, cnemcw_walk, cninfo_walk, flk_walk, neeq_walk, sse_ann_probe, walk_sse_susp, dpm_sample — one-off paging walkers/probes of Chinese market/legal APIs; probe_digitseg_scratch, probe_nullfix_scratch — copies of probe_hp_batch.py; write_manifest, write_rejects — emit the cn39 manifest/reject TSV (hardcode /Users/<user>/... paths).
 - docs/batch39/jp39_scratch/: measure_ids.py (distinct id_keys over a file), xlsxcsv.py (xlsx->CSV as the engine does); docs/batch39/tbl39_scratch/tbl.py (HTML table reader as probe does).
 - docs/batch40/scripts/cngov/: jsurls, rss, xh, xhe — Chinese government site feed/URL scrapers.
 - docs/batch40/scripts/cnmkt/ (11): em, emcheck, emtry, dupdiff, meas, j, sse, sseall, szse, xl, build_manifest — East Money/SSE/SZSE API probes and manifest builder.
 - docs/batch40/scripts/cnsar/hkcount.py — HK count probe.
 - docs/batch40/scripts/jpgeo3/ (14): arc, arccheck, arcfull, ckan, count, count2, discover, ds, dsfull, gen_manifest, gsp, orgdir, orglist, pkg, uniq — Japanese geo-portal (ArcGIS/CKAN) discovery/counting scratch.
 - docs/batch40/scripts/jpnat3/: engsim, rows, rows_data, xl, xlpos — xlsx-engine replicas and the jpnat3 row builder.
-All are historical batch scratch (several import `/Users/rayan/OSINTsaas/native/tools`); full list with docstring/first-line summaries is reproducible with `find docs -name '*.py'`.
+All are historical batch scratch (several import `/Users/<user>/OSINTsaas/native/tools`); full list with docstring/first-line summaries is reproducible with `find docs -name '*.py'`.
 
 ## Verification commands
 - per test: `JO_UNIT_ONLY='^test_<name>$' tests/unit/run.sh` (mine all pass; standalone ASan/UBSan builds also pass for zipread/bloom/sgp4/utf8/respcache/ws)

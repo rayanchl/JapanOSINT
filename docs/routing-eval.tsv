@@ -3,7 +3,7 @@
 # population<TAB>query<TAB>pivot ids that must ALL be on the phase-1 menu the
 # analysis model is shown, '|'-separated. Scored by
 #
-#   native/bin/japanosint --route-eval docs/routing-eval.tsv [ctx_tokens]
+#   JO_DB=<scratch> native/bin/japanosint --route-eval docs/routing-eval.tsv [ctx_tokens]
 #
 # which calls osint_phase1_menu() (core/pipeline.c) — the function the search
 # pipeline itself calls — and needs no LLM: a pivot that is not on the menu
@@ -60,6 +60,14 @@ bare	田中太郎	PERSON_SEARCH
 bare	Acme Corporation	COMPANY_SEARCH|COMPANY_LOOKUP
 bare	Toyota Motor Corporation	COMPANY_SEARCH|LEI_SEARCH
 bare	トヨタ自動車	GBIZINFO
+# Japanese input (2026-12-13): full-width identifiers as an IME types them,
+# folded before routing (pipeline_query_fold), and Japanese sentences, which
+# are not names (pipeline_ja_sentence). Added with the fold; not yet scored.
+bare	０３－１２３４－５６７８	PHONE_LOOKUP|PHONE_REPUTATION
+bare	０９０ー１２３４ー５６７８	PHONE_LOOKUP
+bare	ｊｏｈｎ．ｄｏｅ＠ｅｘａｍｐｌｅ．ｃｏｍ	SOCIAL_EMAIL|BREACH_INDEX_EMAIL
+bare	８．８．８．８	IP_GEOLOCATION|IP_REPUTATION
+bare	株式会社日立製作所	GBIZINFO
 bare	torvalds	SOCIAL_USERNAME|GITHUB_USER
 bare	john_doe99	SOCIAL_USERNAME|WHATSMYNAME
 bare	IMO 9074729	VESSEL_TRACKER
@@ -91,3 +99,6 @@ sentence	recent earthquakes near Sendai	EARTHQUAKE_MONITOR
 sentence	court cases mentioning Elon Musk	COURT_RECORDS
 sentence	news about SoftBank	NEWS_AGGREGATOR
 sentence	papers by Shinya Yamanaka	ACADEMIC_SEARCH
+sentence	０９０－１２３４－５６７８の持ち主は誰ですか	PHONE_LOOKUP
+sentence	example.orgのドメインの所有者は？	DOMAIN_WHOIS
+sentence	トヨタ自動車の法人番号を調べて	GBIZINFO

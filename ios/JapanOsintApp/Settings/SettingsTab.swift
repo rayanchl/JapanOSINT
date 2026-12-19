@@ -274,7 +274,7 @@ struct SettingsTab: View {
             if let ts = info.timestamp {
                 LabeledContent("Timestamp") {
                     VStack(alignment: .trailing, spacing: 1) {
-                        Text(ts.formatted(date: .abbreviated, time: .standard))
+                        Text(utcStamp(ts))
                             .font(.caption.monospacedDigit())
                         Text(relativeFormatter.localizedString(for: ts, relativeTo: Date()))
                             .font(.caption2.monospacedDigit())

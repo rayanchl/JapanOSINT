@@ -8,6 +8,12 @@ struct EntitiesView: View {
     @Environment(\.theme) private var theme
     @State private var q = ""
     @State private var hits: [EntityHit] = []
+    /// The server matched ANY word (no entity matched every word): weaker.
+    @State private var matchedAnyWord = false
+    /// Why the last search produced no list. A failed request used to be
+    /// folded into `[]`, so a 500 or an offline device looked exactly like
+    /// "no entity matches".
+    @State private var searchError: String?
     /// The in-flight debounce+fetch. Held so the NEXT keystroke can cancel it —
     /// an unstructured `Task {}` whose handle is discarded is never cancelled,
     /// which turns `Task.isCancelled` into a constant `false` and the sleep into
@@ -18,6 +24,14 @@ struct EntitiesView: View {
     var body: some View {
         NavigationStack {
             List {
+                if let searchError {
+                    Text("Entity search failed — \(searchError)")
+                        .font(.caption).foregroundColor(theme.danger)
+                }
+                if matchedAnyWord && !hits.isEmpty {
+                    Text("Matched any word: no entity matched every word of the query, so these match at least one.")
+                        .font(.caption).foregroundColor(theme.textMuted)
+                }
                 ForEach(hits) { h in
                     NavigationLink {
                         EntityDetailView(type: h.type.lowercased(), entityId: h.entity_id)
@@ -25,8 +39,12 @@ struct EntitiesView: View {
                         HStack(spacing: Space.sm) {
                             EntityTypeChip(type: h.type)
                             Text(h.value).font(.subheadline).foregroundStyle(theme.text).lineLimit(1)
+                            if h.identity != "corporate_number" && h.identity != "name+identifier" {
+                                Text(EntityIdentity.label(h.identity))
+                                    .font(.caption2).foregroundColor(theme.textMuted)
+                            }
                             Spacer()
-                            Text("\(h.mention_count ?? 0)").font(.caption2).foregroundColor(theme.textMuted)
+                            Text(knownCount(h.mention_count)).font(.caption2).foregroundColor(theme.textMuted)
                         }
                     }
                     .simultaneousGesture(TapGesture().onEnded { commitSearch() })
@@ -40,15 +58,26 @@ struct EntitiesView: View {
         .onChange(of: q) { _, v in
             searchTask?.cancel()
             let query = v.trimmingCharacters(in: .whitespaces)
-            guard query.count >= 2 else { hits = []; return }
+            guard query.count >= 2 else { hits = []; searchError = nil; matchedAnyWord = false; return }
             searchTask = Task {
                 try? await Task.sleep(nanoseconds: 250_000_000)
                 if Task.isCancelled { return }
-                let found = (try? await apiClient.api.entitySearch(query)) ?? []
-                // Re-check after the await: a keystroke during the request must
-                // not have its newer results overwritten by this older one.
-                if Task.isCancelled { return }
-                hits = found
+                do {
+                    let env = try await apiClient.api.entitySearchEnvelope(query)
+                    // Re-check after the await: a keystroke during the request
+                    // must not have its newer results overwritten by this
+                    // older one.
+                    if Task.isCancelled { return }
+                    hits = env.results
+                    matchedAnyWord = env.matchedAnyWord
+                    searchError = nil
+                } catch {
+                    // A keystroke cancels the request; that is not a failure.
+                    if Task.isCancelled { return }
+                    hits = []
+                    matchedAnyWord = false
+                    searchError = error.localizedDescription
+                }
             }
         }
         .onDisappear { searchTask?.cancel() }
@@ -86,11 +115,23 @@ struct EntityDetailView: View {
     @State private var mentions: [EntityMention] = []
     @State private var tab = 0
     @State private var notFound = false
+    /// The lookup or profile request FAILED (anything but the server's own
+    /// 404). Distinct from `notFound`: "we could not ask" is not "it does not
+    /// exist".
+    @State private var loadError: String?
+    /// The mentions request failed; the Timeline tab says so instead of
+    /// showing an empty list.
+    @State private var mentionsError: String?
     @State private var pushedNode: GraphNode?
 
     var body: some View {
         Group {
-            if notFound {
+            if let loadError {
+                OfflineStateView(kind: .error,
+                                 title: "Couldn't load this entity",
+                                 message: loadError,
+                                 retry: { Task { await load() } })
+            } else if notFound {
                 EmptyStateView(title: "Entity not found",
                                message: "It may not have been extracted yet.",
                                systemImage: EntityStyle(type).symbol)
@@ -124,20 +165,30 @@ struct EntityDetailView: View {
                                 entityId: p.entity_id,
                                 onOpenEntity: { node in pushedNode = node })
             } else if tab == 1 {
-                List(mentions) { m in
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(m.title ?? m.surface ?? "(untitled)").font(.subheadline)
-                        Text("\(m.source_id ?? "") · \(m.field ?? "") · \(m.published_at ?? m.created_at ?? "")")
-                            .font(.caption2).foregroundColor(theme.textMuted)
+                List {
+                    if let mentionsError {
+                        Text("Mentions could not be loaded — \(mentionsError)")
+                            .font(.caption).foregroundColor(theme.danger)
+                    }
+                    ForEach(mentions) { m in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(m.title ?? m.surface ?? "(untitled)").font(.subheadline)
+                            Text("\(m.source_id ?? "") · \(m.field ?? "") · \(mentionTime(m))")
+                                .font(.caption2).foregroundColor(theme.textMuted)
+                        }
                     }
                 }
             } else {
                 List {
                     LabeledContent("Type") { EntityTypeChip(type: p.type) }
                     LabeledContent("Value", value: p.value)
+                    LabeledContent("Identity", value: EntityIdentity.label(p.identity))
+                    if let note = p.identity_note, !note.isEmpty {
+                        Text(note).font(.caption).foregroundColor(theme.textMuted)
+                    }
                     if let a = p.aliases, !a.isEmpty { LabeledContent("Aliases", value: a.joined(separator: ", ")) }
-                    LabeledContent("Mentions", value: "\(p.mention_count ?? 0)")
-                    if let f = p.first_seen_at { LabeledContent("First seen", value: f) }
+                    LabeledContent("Mentions", value: knownCount(p.mention_count))
+                    if let f = p.first_seen_at { LabeledContent("First seen", value: utcStamp(iso: f)) }
 
                     // Roadmap 23 — breach exposure for this entity; self-fetches
                     // and stays hidden when the entity has none.
@@ -156,18 +207,48 @@ struct EntityDetailView: View {
         }
     }
 
+    /// A mention's time in labelled UTC; the raw server string when it does
+    /// not parse, and nothing when the server sent none.
+    private func mentionTime(_ m: EntityMention) -> String {
+        guard let raw = m.published_at ?? m.created_at, !raw.isEmpty else { return "" }
+        return utcStamp(iso: raw)
+    }
+
+    /// "Not found" is said only when the server said it: an empty lookup
+    /// result, or a 404 on the profile. Every other failure (offline, 5xx,
+    /// 401, a body that does not decode) is an error with a retry — it used
+    /// to be reported as "Entity not found".
     private func load() async {
+        loadError = nil
+        notFound = false
         var id = entityId
         if id == nil, let q = lookup {
-            let hits = (try? await apiClient.api.entitySearch(q, type: type, limit: 1)) ?? []
-            id = hits.first?.entity_id
+            do {
+                let hits = try await apiClient.api.entitySearch(q, type: type, limit: 1)
+                id = hits.first?.entity_id
+            } catch {
+                loadError = error.localizedDescription
+                return
+            }
         }
         guard let eid = id else { notFound = true; return }
         resolvedId = eid
-        profile = try? await apiClient.api.entity(type, eid)
-        if profile == nil { notFound = true; return }
+        do {
+            profile = try await apiClient.api.entity(type, eid)
+        } catch APIError.http(404, _) {
+            notFound = true
+            return
+        } catch {
+            loadError = error.localizedDescription
+            return
+        }
         // The relationship graph fetches itself — `GraphCanvasView` owns its
         // own depth/filters and its own request lifecycle.
-        mentions = (try? await apiClient.api.entityMentions(type, eid)) ?? []
+        do {
+            mentions = try await apiClient.api.entityMentions(type, eid)
+            mentionsError = nil
+        } catch {
+            mentionsError = error.localizedDescription
+        }
     }
 }

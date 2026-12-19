@@ -15,6 +15,7 @@ import WorkspaceRuns from './WorkspaceRuns.jsx';
 import { isJapanese } from './pipeline.js';
 import { RunLoader } from '../ui/LiveStatus.jsx';
 import { Page, Button, Input, Pill, SectionLabel, ErrorNotice, Toggle, cx } from '../ui/kit.jsx';
+import { useT } from '../../i18n/index.js';
 import {
   searchBarIn, templatesIn, dropdown, rowIn, cardIn, layoutGlide, heroIn,
 } from './motionPresets.js';
@@ -56,6 +57,7 @@ const EXAMPLES = [
  * was the one thing only Console › Workspace › Queries could do.
  */
 export default function SearchPage() {
+  const { t } = useT();
   const { active, completed, lastError, startSearch } = useSearchStore();
   const [query, setQuery] = useState('');
   // Debounced suggestions (SUGGEST_DEBOUNCE_MS), plus the LLM's extra ideas
@@ -173,7 +175,7 @@ export default function SearchPage() {
     <MotionConfig reducedMotion="user">
       <Page
         className="relative isolate"
-        title="OSINT Search"
+        title={t('search.title')}
         subtitle="Pivot on any entity — person, org, domain, IP, vessel, location — across external sources and the JapanOSINT corpus."
       >
         {/* The aura is run feedback, not decoration: it lights only while an
@@ -196,7 +198,7 @@ export default function SearchPage() {
                 onChange={(e) => { setQuery(e.target.value); if (e.target.value) setHistoryOpen(false); }}
                 onFocus={() => { if (!query.trim()) setHistoryOpen(true); }}
                 onKeyDown={onKeyDown}
-                placeholder="email, IP, domain, name, company, vessel IMO…"
+                placeholder={t('search.placeholder')}
                 size="lg"
                 className="pl-8 !border-transparent !bg-transparent !shadow-none"
                 autoComplete="off"
@@ -209,8 +211,8 @@ export default function SearchPage() {
               size="lg"
               icon
               onClick={() => setHistoryOpen((v) => !v)}
-              title="Recent searches"
-              aria-label="Recent searches"
+              title={t('search.recent')}
+              aria-label={t('search.recent')}
               aria-expanded={historyOpen}
               className={cx(historyOpen ? 'text-accent border-accent/40 bg-accent/10' : 'border-transparent text-osint-muted')}
             >
@@ -222,13 +224,13 @@ export default function SearchPage() {
             {canAlert && (
               <Button size="lg" disabled={!query.trim()} onClick={() => navigate(saveAsAlertPath({ mode: 'llm', nl_query: query }))}
                 className="border-transparent"
-                title="Open the alert editor on a new rule that fires when new intel means the same thing as this query" aria-label="Save as alert">
-                <LuBellPlus size={14} /> <span className="hidden sm:inline">Save as alert</span>
+                title={t('search.saveAsAlertTitle')} aria-label={t('search.saveAsAlert')}>
+                <LuBellPlus size={14} /> <span className="hidden sm:inline">{t('search.saveAsAlert')}</span>
               </Button>
             )}
             <motion.span className="inline-flex" whileHover={query.trim() ? { y: -1 } : undefined} whileTap={query.trim() ? { scale: 0.97 } : undefined}>
               <Button type="submit" variant="primary" size="lg" busy={busy} disabled={!query.trim()} className="min-w-[7.5rem] font-semibold">
-                Investigate
+                {t('search.investigate')}
               </Button>
             </motion.span>
           </form>
@@ -248,8 +250,11 @@ export default function SearchPage() {
           </div>
         )}
 
-        {(err || lastError) && <ErrorNotice error={err || new Error(lastError)} title="Search could not start" />}
+        {(err || lastError) && <ErrorNotice error={err || new Error(lastError)} title={t('search.couldNotStart')} />}
         {linkNotice && <div className="text-xs text-accent border border-accent/40 bg-accent/10 rounded-md px-3 py-2">{linkNotice}</div>}
+        {sugg.set && !sugg.set.expanded && sugg.set.failed && (
+          <div className="text-[10px] text-osint-muted" data-testid="suggest-failed">Suggestions could not be fetched (request failed).</div>
+        )}
 
         {showSuggestions && (
           <motion.div key="suggestions" className="space-y-1.5" data-testid="search-suggestions" id="search-suggestions" {...dropdown}>
@@ -331,7 +336,7 @@ export default function SearchPage() {
           {active.length > 0 && (
             <section className="space-y-2">
               <SectionLabel right={<span className="font-mono text-[10px] text-osint-muted">{active.length}</span>}>
-                <span className="inline-flex items-center gap-1.5 animate-pulse"><LuClock size={11} /> Active</span>
+                <span className="inline-flex items-center gap-1.5 animate-pulse"><LuClock size={11} /> {t('search.active')}</span>
               </SectionLabel>
               <AnimatePresence initial={false} mode="popLayout">
                 {active.map((a) => (
@@ -345,8 +350,8 @@ export default function SearchPage() {
 
           {completed.length > 0 && (
             <section className="space-y-2">
-              <SectionLabel right={<span className="font-mono text-[10px] text-osint-muted">{completed.length} of the last 30 kept in this tab</span>}>
-                <span className="inline-flex items-center gap-1.5"><LuSearch size={11} /> Completed</span>
+              <SectionLabel right={<span className="font-mono text-[10px] text-osint-muted">{t('search.completedKept', { n: completed.length })}</span>}>
+                <span className="inline-flex items-center gap-1.5"><LuSearch size={11} /> {t('search.completed')}</span>
               </SectionLabel>
               <AnimatePresence initial={false} mode="popLayout">
                 {completed.map((c) => (
@@ -365,8 +370,8 @@ export default function SearchPage() {
             <div className="w-14 h-14 mx-auto mb-4 rounded-card bg-accent/10 flex items-center justify-center text-accent" aria-hidden="true">
               <LuSearch size={26} />
             </div>
-            <div className="text-sm font-semibold text-osint-text">No investigations open in this tab.</div>
-            <div className="text-xs text-osint-muted mt-1">Enter an entity above to begin, or open any run from the workspace list below.</div>
+            <div className="text-sm font-semibold text-osint-text">{t('search.noneOpen')}</div>
+            <div className="text-xs text-osint-muted mt-1">{t('search.noneOpenHint')}</div>
             <Button className="mt-4" variant="primary" onClick={() => document.getElementById(INPUT_ID)?.focus()}>
               <LuSearch size={12} /> Start searching
             </Button>

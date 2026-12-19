@@ -61,4 +61,13 @@ char *fts_reading(const char *text);
 #define FTS_QUERY_MAX_TOKENS 24
 char *fts_query_expr(const char *raw);
 
+/* The same tokens joined with OR: the RECALL FALLBACK for a search whose AND
+ * expression matched nothing. MeCab segments a katakana loanword or an
+ * unknown name by its neighbours, so the indexed text and the typed query can
+ * split it differently and every AND query then misses (audit 2026-12-12).
+ * A caller that gets 0 rows from fts_query_expr() may ask again with this and
+ * MUST say so in its answer (e.g. "match": "any_token"), since an OR hit is a
+ * weaker match than an AND hit. NULL exactly when fts_query_expr() is NULL. */
+char *fts_query_expr_any(const char *raw);
+
 #endif

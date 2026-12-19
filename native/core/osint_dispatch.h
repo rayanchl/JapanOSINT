@@ -19,7 +19,10 @@
 typedef struct {
   char  service[64];     /* canonical (upper-cased) id */
   int   success;         /* 1 if the service emitted a usable result */
-  int   confidence;      /* 0..100 (JS: success?70:0 unless service set it) */
+  /* (No `confidence`, 2026-12-13. It was success ? 70 : 0, a constant that
+   *  measured nothing and that the clients printed as "70%". What a reader
+   *  weighs an answer by is `outcome` / `outcome_why` and the provenance
+   *  block's `obtained` and `is_evidence` — osint_provenance_json().) */
   /* malloc'd JSON string of EVERY record the service emitted, or NULL:
    *   {"record_count":N,"records":[<payload>, …]
    *    [,"notice_count":K,"notices":[<payload>, …]]}
@@ -114,7 +117,8 @@ typedef struct {
  * sibling project's cache needs it; no cache sits between a pivot and its
  * upstream in this tree (core/respcache.c caches OUR responses, not theirs),
  * so a pivot answer is never labelled from it today. `is_evidence` is true
- * only for an outcome of data obtained by a live query. */
+ * only for a successful run (rc >= 0) whose outcome is data obtained by a
+ * live query — a host that answered 2xx/3xx. */
 cJSON *osint_provenance_json(const osint_result *r);
 
 /* "live_query" | "model_inferred" | "link_only" | "refused" |

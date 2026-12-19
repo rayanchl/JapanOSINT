@@ -6,9 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#ifndef JO_REPO_ROOT
-#define JO_REPO_ROOT "/Users/rayan/OSINTsaas"
-#endif
+#include "reporoot.h"
 
 /* Exported (as breach_meta_corpus_path) as well as used locally: the path
  * confinement in breach_jobs.c allows the two committed catalogue files by

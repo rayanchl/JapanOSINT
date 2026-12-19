@@ -16,9 +16,9 @@ enum BuildConfig {
     ///
     /// Dev default differs by platform: the Mac app runs the `japanosint`
     /// backend on the *same* machine, so it points at loopback; iOS devices
-    /// reach the dev Mac across the LAN. Use the Mac's Bonjour `.local`
-    /// hostname instead of a raw IP so it survives DHCP lease changes
-    /// (resolves on-LAN via mDNS; covered by Info.plist NSAllowsLocalNetworking).
+    /// reach the dev Mac across the LAN: enter the Mac's Bonjour `.local`
+    /// hostname (not a raw IP, so it survives DHCP lease changes; resolves
+    /// on-LAN via mDNS; covered by Info.plist NSAllowsLocalNetworking).
     /// Both stay editable on the onboarding "Connect" page / in Settings for
     /// self-host + real backends.
     ///
@@ -32,7 +32,11 @@ enum BuildConfig {
         #if os(macOS)
         return "http://127.0.0.1:4000"
         #else
-        return "http://Rayans-MacBook-Pro.local:4000"
+        // Neutral placeholder: no developer's machine name belongs in the
+        // tree. On a device, enter your dev Mac's Bonjour name
+        // (`<name>.local:4000`) on the onboarding "Connect" page or in
+        // Settings; the simulator reaches the host's loopback directly.
+        return "http://localhost:4000"
         #endif
         #else
         return ""

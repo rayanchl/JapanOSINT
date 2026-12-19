@@ -735,8 +735,10 @@ typedef struct hp_source {
    * flattened record's own dotted name, matched exactly) renders exactly as
    * `value` — a JSON number, bool or null as written: `0`, `false`, `null`.
    * `outcome` is `data`, `empty` or `not_obtained`. The record is still
-   * stored, whole (rule 2); it carries `"jo_outcome"`, which the judge takes
-   * at its word. First matching entry wins; a value cannot contain `,`.
+   * stored, whole and unmarked (rule 2; nothing is stamped into it since
+   * 2026-12-12); the dispatcher hands this spec to the judge
+   * (core/result_judge.c rj_declared), which reads it against the stored
+   * record. First matching entry wins; a value cannot contain `,`.
    *
    * For an upstream that answers "nothing" or "error" AS a record, which the
    * judge's structural fallback reads as data: IIJ IHR answers an origin AS
@@ -748,6 +750,17 @@ typedef struct hp_source {
    * walk over every registered row (hp_outcome_when_check). Off when NULL.
    * Appended last. */
   const char *outcome_when;
+  /* total_path (2026-12-12): the dotted path, in a JSON page's envelope, of
+   * the upstream's own count of what exists, for an envelope the shared
+   * reader (jo_declared_total, lib/pagewalk.c) does not know. CKAN's
+   * datastore_search states it at `result.total`; 228 CKAN rows read a table
+   * in one `limit=32000` request with no paging, and a table larger than
+   * that was cut there in silence. When the value read here exceeds the
+   * records fetched, the run files a collector-truncation-notice (the same
+   * trigger the shared reader's total drives). Read on the first page; a
+   * value that is not a non-negative integer is ignored. NULL = off.
+   * Appended last. */
+  const char *total_path;
   /* What an entity pivot accepts (source_def.accepts, core/source_card.h names),
    * for a row whose {q} is bound to no named parameter the card can read:
    * a PATH segment (t.me/s/{qn}). Adds to the derived label, never replaces
@@ -833,17 +846,26 @@ void hp_run_key_set(const char *name, const char *value);
  * hp_run() with an entity reads `url` (a template carrying {q}) instead of the
  * row's own URL, under the row's own id, keys and title rules — except where
  * the derived endpoint answers in another envelope (array_path, id_keys,
- * title_keys; NULL keeps the row's). The run is an entity run: no page_resume
- * position, no date window, no index_url hop. Set by core/osint_dispatch.c
- * around one call; NULL url clears. Strings are not copied. */
+ * title_keys; NULL keeps the row's) and pages by its own parameter
+ * (page_param, an OFFSET advanced by page_size; NULL keeps the row's paging).
+ * The run is an entity run: no page_resume position, no date window, no
+ * index_url hop. Set by core/osint_dispatch.c around one call; NULL url
+ * clears. Strings are not copied. */
 void hp_run_derived_set(const char *url, const char *array_path,
-                        const char *id_keys, const char *title_keys);
+                        const char *id_keys, const char *title_keys,
+                        const char *page_param, int page_size);
 /* What hp_run_key_set() last set on THIS thread (both NULL when nothing is).
  * For a collector that fans a pivot out to other rows on worker threads
  * (collectors/sources/platform_families.c): the worker re-sets the same pair,
  * so a workspace's key reaches the member row exactly as it would have
  * reached a direct dispatch. */
 void hp_run_key_get(const char **name, const char **value);
+/* Why THIS THREAD's last hp_run() asked nothing at all, or NULL when it did
+ * ask (or was not an hpengine run). A row given an entity of the wrong shape,
+ * an entity that yields no value for a required token, or one that cannot be
+ * placed in the URL path returns 0 with no request spent: that is "not
+ * asked", never an empty answer, and the dispatcher reads this to say so. */
+const char *hp_last_not_asked(void);
 /* 1 when `id` is an hpengine row whose URL or POST body carries an entity
  * token, or that declares filter_query (a bulk fetch filtered by the entity
  * locally), i.e. it is dispatchable as an entity pivot. 0 for a fixed-endpoint
@@ -867,6 +889,11 @@ const char *hp_want_label(hp_want w);
 /* 1 when `spec` is a well-formed `outcome_when` (see hp_source), else 0 with
  * the first problem in `why` (may be NULL). NULL and "" are well-formed (off). */
 int hp_outcome_when_check(const char *spec, char *why, size_t cap);
+/* The outcome ("data", "empty", "not_obtained") `spec` declares for one
+ * flattened record, or NULL. What the judge's rj_declared reads; the engine
+ * itself stamps nothing. */
+struct cJSON;
+const char *hp_outcome_when_match(const char *spec, const struct cJSON *flat);
 
 /* XML text → the characters it denotes, in place: unwraps every CDATA section
  * (payload verbatim), decodes the five predefined entities and numeric

@@ -204,7 +204,17 @@ struct SearchTab: View {
                 let debounce: UInt64 = suggestCheap ? 300_000_000 : 3_000_000_000
                 try? await Task.sleep(nanoseconds: debounce)
                 if Task.isCancelled { return }
-                guard let result = try? await apiClient.api.searchSuggest(q) else { return }
+                let result: (suggestions: [String], cheap: Bool)
+                do {
+                    result = try await apiClient.api.searchSuggest(q)
+                } catch {
+                    // A failed request is not "no suggestions": say so. (A
+                    // keystroke cancels this task; that is not a failure.)
+                    if Task.isCancelled { return }
+                    clearSuggestions()
+                    suggestNote = "Suggestions could not be loaded: \(error.localizedDescription)"
+                    return
+                }
                 if Task.isCancelled { return }
                 suggestCheap = result.cheap
                 suggestions = result.suggestions
@@ -369,12 +379,21 @@ struct SearchTab: View {
         expandTask?.cancel()
         expanding = true
         expandTask = Task {
-            let env = try? await apiClient.api.searchSuggestExpanded(q)
+            let result: Result<SuggestEnvelope, Error>
+            do {
+                let env = try await apiClient.api.searchSuggestExpanded(q)
+                result = .success(env)
+            } catch {
+                result = .failure(error)
+            }
             if Task.isCancelled || q != trimmedQuery { return }
             expanding = false
             expandTask = nil
-            guard let env else {
-                suggestNote = "The model could not be asked for more ideas (request failed)."
+            let env: SuggestEnvelope
+            switch result {
+            case .success(let v): env = v
+            case .failure(let e):
+                suggestNote = "The model could not be asked for more ideas: \(ServerError.message(e))"
                 return
             }
             suggestions = env.suggestions

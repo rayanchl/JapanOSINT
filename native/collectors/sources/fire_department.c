@@ -81,13 +81,16 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     /* joined = cells.join(' / ') */
     size_t jl = 1;
     for (int i = 0; i < cn; i++) {
-      jl += strlen(cJSON_GetArrayItem(cells, i)->valuestring);
+      const cJSON *ci = cJSON_GetArrayItem(cells, i);
+      if (cJSON_IsString(ci) && ci->valuestring) jl += strlen(ci->valuestring);
       if (i + 1 < cn) jl += 3;
     }
     char *joined = malloc(jl);
+    if (!joined) { cJSON_Delete(cells); free(row); continue; }
     joined[0] = 0;
     for (int i = 0; i < cn; i++) {
-      strcat(joined, cJSON_GetArrayItem(cells, i)->valuestring);
+      const cJSON *ci = cJSON_GetArrayItem(cells, i);
+      if (cJSON_IsString(ci) && ci->valuestring) strcat(joined, ci->valuestring);
       if (i + 1 < cn) strcat(joined, " / ");
     }
 
