@@ -672,9 +672,17 @@ int hostgate_addr_check(const char *ip_text, int strict) {
    * the fail-open branch below and was allowed — the link-local floor walked
    * past by a '%' (review 2026-12-13). Any zone is refused. */
   if (strchr(ip_text, ':') && strchr(ip_text, '%')) return HG_URL_PRIVATE;
-  if (inet_pton(AF_INET, ip_text, &v4) == 1)
+  if (inet_pton(AF_INET, ip_text, &v4) == 1) {
     cls = v4_class(ntohl(v4.s_addr));
-  else if (inet_pton(AF_INET6, ip_text, &v6) == 1)
+    /* macOS's inet_pton reads "0177.0.0.1" as DECIMAL 177.0.0.1 while
+     * getaddrinfo and curl read it as octal 127.0.0.1: judge the spelling both
+     * ways and keep the stricter class (1 = always refused, 2 = strict only,
+     * 0 = allowed). */
+    if (v4_classic(ip_text, &v4h)) {
+      int c2 = v4_class(v4h);
+      if (c2 == 1 || (c2 == 2 && cls == 0)) cls = c2;
+    }
+  } else if (inet_pton(AF_INET6, ip_text, &v6) == 1)
     cls = v6_class((const unsigned char *)&v6);
   /* The other IPv4 spellings the resolver and curl accept — decimal
    * "2130706433", octal "0177.0.0.1", hex "0x7f.1", short "127.1" — each
