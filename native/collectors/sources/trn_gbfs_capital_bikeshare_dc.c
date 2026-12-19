@@ -22,10 +22,10 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   };
   int n = trn_gbfs_stations(ctx, sink, &cfg);
   if (n < 0) return -1;                    /* the fetch itself failed */
-  /* Free-floating vehicles are capped per run: these feeds run to
+  /* Free-floating vehicles, every one: these feeds run to
    * thousands of vehicles and refresh every few minutes. */
   int v = trn_gbfs_vehicles(ctx, sink, "gbfs-capital-bikeshare-dc", "Capital Bikeshare",
-                            "https://gbfs.lyft.com/gbfs/2.3/dca-cabi/en/free_bike_status.json", NULL, 4000);
+                            "https://gbfs.lyft.com/gbfs/2.3/dca-cabi/en/free_bike_status.json", NULL, 0);
   if (v > 0) n += v;
   fprintf(stderr, "[gbfs-capital-bikeshare-dc] emitted %d\n", n);
   return 0;                               /* parsed fine → 0 (R3) */

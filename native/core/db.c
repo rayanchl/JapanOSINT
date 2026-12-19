@@ -21,6 +21,7 @@ int sqlite3_vec_init(sqlite3 *db, char **pzErrMsg, const sqlite3_api_routines *p
 #include "thresholds.h"        /* threshold_migrate (settings_thresholds)   */
 #include "fts_schema.h"        /* fts_schema_migrate (widens intel_items_fts) */
 #include "entitystore.h"       /* es_norm_migrate */
+#include "intel_attr.h"        /* intel_attr_ensure */
 #include "source_registry.h"   /* src_meta_get (merged metadata)        */
 #include "../source.h"         /* registry_all / registry_count (sources) */
 #include "../third_party/cJSON.h" /* live-id array for the stale-source prune */
@@ -33,9 +34,7 @@ int sqlite3_vec_init(sqlite3 *db, char **pzErrMsg, const sqlite3_api_routines *p
 
 /* JO_REPO_ROOT is -D'd by the Makefile to the JapanOSINT repo root so the
  * binary finds the DB + schema without args; JO_DB / JO_SCHEMA env override. */
-#ifndef JO_REPO_ROOT
-#define JO_REPO_ROOT "/Users/rayan/OSINTsaas"
-#endif
+#include "reporoot.h"
 
 static char *slurp(const char *path) {
   FILE *f = fopen(path, "rb");
@@ -423,6 +422,33 @@ static pthread_mutex_t g_wwait = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t g_wleft = PTHREAD_COND_INITIALIZER;
 static int g_wheld;                 /* a gated writer is inside (under g_wwait) */
 static unsigned long g_wgen;        /* bumped on every leave (under g_wwait) */
+/* The timed wait on g_wleft is measured on the MONOTONIC clock. It was an
+ * absolute CLOCK_REALTIME deadline, so a wall clock set back by N seconds
+ * while a writer waited lengthened that wait by N. The condition is given the
+ * monotonic clock the first time anything waits on it (under g_wwait, where
+ * every broadcast also runs, and before any waiter exists); macOS has no
+ * pthread_condattr_setclock and waits a relative time instead. */
+static int g_wleft_mono;            /* under g_wwait */
+static int db_gate_wait_ms(long ms) {              /* caller holds g_wwait */
+#if defined(__APPLE__)
+  struct timespec rel = { ms / 1000, (ms % 1000) * 1000000L };
+  return pthread_cond_timedwait_relative_np(&g_wleft, &g_wwait, &rel);
+#else
+  if (!g_wleft_mono) {
+    pthread_condattr_t a;
+    pthread_condattr_init(&a);
+    pthread_condattr_setclock(&a, CLOCK_MONOTONIC);
+    pthread_cond_init(&g_wleft, &a);
+    pthread_condattr_destroy(&a);
+    g_wleft_mono = 1;
+  }
+  struct timespec ts;
+  clock_gettime(CLOCK_MONOTONIC, &ts);
+  ts.tv_sec += ms / 1000; ts.tv_nsec += (ms % 1000) * 1000000L;
+  if (ts.tv_nsec >= 1000000000L) { ts.tv_sec++; ts.tv_nsec -= 1000000000L; }
+  return pthread_cond_timedwait(&g_wleft, &g_wwait, &ts);
+#endif
+}
 void db_writer_enter(void) {
   atomic_fetch_add(&g_wgate_waiters, 1);
   pthread_mutex_lock(&g_wgate);
@@ -454,11 +480,11 @@ static int db_gate_busy(void *ctx, int count) {
   }
   /* Sleep until the gated writer commits, or our own limit runs out. */
   unsigned long gen = g_wgen;
-  struct timespec ts; clock_gettime(CLOCK_REALTIME, &ts);
-  ts.tv_sec += left / 1000; ts.tv_nsec += (left % 1000) * 1000000L;
-  if (ts.tv_nsec >= 1000000000L) { ts.tv_sec++; ts.tv_nsec -= 1000000000L; }
-  while (g_wheld && g_wgen == gen)
-    if (pthread_cond_timedwait(&g_wleft, &g_wwait, &ts) != 0) break;
+  long long until = now + left;
+  while (g_wheld && g_wgen == gen) {
+    long long rest = until - db_gate_now();
+    if (rest <= 0 || db_gate_wait_ms((long)rest) != 0) break;
+  }
   pthread_mutex_unlock(&g_wwait);
   return 1;
 }
@@ -477,13 +503,13 @@ long db_busy_ms_get(sqlite3 *h) {
 
 typedef struct { long limit_ms; long long tw; char first[140]; int in_txn; long nstmt; } db_trace_ctx;
 static long long db_trace_now(void) { return jo_mono_ms(); }
-static int db_slow_trace(unsigned mask, void *ctx, void *p, void *x) {
-  db_trace_ctx *c = (db_trace_ctx *)ctx;
-  if (mask == SQLITE_TRACE_CLOSE) { free(c); return 0; }   /* the connection is closing */
-  if (mask != SQLITE_TRACE_PROFILE) return 0;
-  long long ms = *(sqlite3_int64 *)x / 1000000;
-  const char *sql = sqlite3_sql((sqlite3_stmt *)p);
-  if (!sql) return 0;
+static atomic_long g_slow_lines;    /* lines the slow tracer has printed */
+long db_slow_trace_lines(void) { return atomic_load(&g_slow_lines); }
+/* One finished statement (SQLITE_TRACE_PROFILE), from db_trace_cb. */
+static void db_slow_trace(db_trace_ctx *c, sqlite3_stmt *p, sqlite3_int64 ns) {
+  long long ms = ns / 1000000;
+  const char *sql = sqlite3_sql(p);
+  if (!sql) return;
   while (*sql == ' ' || *sql == '\n') sql++;
   int is_begin = !strncmp(sql, "BEGIN", 5);
   int is_end = !strncmp(sql, "COMMIT", 6) || !strncmp(sql, "ROLLBACK", 8) || !strncmp(sql, "END", 3);
@@ -491,15 +517,17 @@ static int db_slow_trace(unsigned mask, void *ctx, void *p, void *x) {
   if (is_begin) {
     c->in_txn = 1; c->first[0] = 0; c->tw = 0; c->nstmt = 0;
     if (strstr(sql, "IMMEDIATE") || strstr(sql, "EXCLUSIVE")) c->tw = now;   /* the lock is held from here */
-    return 0;
+    return;
   }
   if (is_end) {
     /* A transaction that held the writer lock a long time while each of its
      * statements was fast: the time went on work done BETWEEN statements. */
-    if (c->in_txn && c->tw && now - c->tw >= c->limit_ms)
+    if (c->in_txn && c->tw && now - c->tw >= c->limit_ms) {
+      atomic_fetch_add(&g_slow_lines, 1);
       fprintf(stderr, "[db] long write transaction %lld ms, %ld statement(s), first write: %.110s\n", now - c->tw, c->nstmt, c->first);
+    }
     c->in_txn = 0; c->tw = 0;
-    return 0;
+    return;
   }
   int is_write = strncmp(sql, "SELECT", 6) && strncmp(sql, "PRAGMA", 6) && strncmp(sql, "WITH", 4);
   if (c->in_txn && is_write && !c->first[0]) {
@@ -507,32 +535,16 @@ static int db_slow_trace(unsigned mask, void *ctx, void *p, void *x) {
     snprintf(c->first, sizeof c->first, "%s", sql);
   }
   if (c->in_txn) c->nstmt++;
-  if (ms >= c->limit_ms)
+  if (ms >= c->limit_ms) {
+    atomic_fetch_add(&g_slow_lines, 1);
     fprintf(stderr, "[db] slow statement %lld ms (lock wait included): %.160s\n", ms, sql);
-  return 0;
-}
-
-/* The opt-in diagnostic trace for a connection, built but not installed.
- * A connection has ONE trace slot (a second sqlite3_trace_v2 silently replaces
- * the first), and the connection registry below owns it: reg_add() installs
- * its own hook and forwards PROFILE and CLOSE to this one. The lock tracer,
- * when asked for, wins; JO_DB_SLOW_MS applies otherwise. Returns 1 with
- * fn and ctx set, 0 when neither is asked for; *ctx is freed by CLOSE. */
-static int db_diag_trace(dblocktrace_fn *fn, void **ctx) {
-  if (dblocktrace_make(fn, ctx)) return 1;
-  long slow = jo_env_long("JO_DB_SLOW_MS", 0, 0, 3600000);
-  if (slow <= 0) return 0;
-  db_trace_ctx *c = (db_trace_ctx *)calloc(1, sizeof *c);
-  if (!c) return 0;
-  c->limit_ms = slow;
-  *fn = db_slow_trace;
-  *ctx = c;
-  return 1;
+  }
 }
 
 static void db_apply_pragmas(sqlite3 *h) {
-  /* The diagnostic trace is not set here: reg_add(), which every caller runs
-   * right after, owns the connection's trace slot and chains it. */
+  /* The trace hooks (JO_DB_SLOW_MS, JO_DB_LOCK_TRACE_MS, the open-statement
+   * registry) are installed by conn_trace_install(), below, as ONE callback:
+   * a connection has one trace slot. */
   sqlite3_exec(h, "PRAGMA journal_mode=WAL;",  NULL, NULL, NULL);
   sqlite3_exec(h, "PRAGMA foreign_keys=ON;",   NULL, NULL, NULL);
   /* How long a writer waits for the single WAL writer lock. 5 s was measured
@@ -570,6 +582,20 @@ static void db_apply_pragmas(sqlite3 *h) {
    * promised per-batch commits that did not exist, and a WAL that is still
    * being appended to cannot be truncated at all. */
   sqlite3_exec(h, "PRAGMA journal_size_limit=268435456;", NULL, NULL, NULL);
+  /* THE AUTOMATIC CHECKPOINT, STATED. It was never set, so every connection
+   * ran SQLite's default: a PASSIVE checkpoint by the committing thread once
+   * the log holds 1000 pages. The sink commits inside the writer gate
+   * (core/intel.c txn_write_once), so that checkpoint and its two fsyncs run
+   * while every other bulk writer queues; it is also what lets the log restart
+   * from its first frame, because no gated writer appends meanwhile. The
+   * default is unchanged; $JO_DB_WAL_AUTOCHECKPOINT (pages, 0 = none) makes it
+   * a number that can be measured: JO_DB_LOCK_TRACE_MS reports the commit time
+   * per transaction kind (`commit_ms`), which is where a checkpoint shows.
+   * With 0 only the wal-checkpoint thread and pod fold the log. */
+  { char sql[64];
+    snprintf(sql, sizeof sql, "PRAGMA wal_autocheckpoint=%d;",
+             jo_env_int("JO_DB_WAL_AUTOCHECKPOINT", 1000, 0, 1048576));
+    sqlite3_exec(h, sql, NULL, NULL, NULL); }
 }
 
 /* ---- every open connection, so a skipped checkpoint can name its reader ----
@@ -596,22 +622,13 @@ typedef struct {
   sqlite3 *h;
   pthread_mutex_t mu;
   struct { sqlite3_stmt *st; time_t t0; char sql[112]; } run[DB_REG_STMTS];
-  dblocktrace_fn diag;   /* db_diag_trace()'s hook, or NULL: gets PROFILE and CLOSE */
-  void *diag_ctx;
 } db_reg_entry;
 
 static pthread_mutex_t g_reg_mu = PTHREAD_MUTEX_INITIALIZER;
 static db_reg_entry *g_reg[DB_REG_MAX];
 static int g_reg_n;
 
-static int reg_trace(unsigned what, void *ctx, void *p, void *x) {
-  db_reg_entry *e = ctx;
-  sqlite3_stmt *st = p;
-  if (e->diag && what == SQLITE_TRACE_PROFILE) e->diag(what, e->diag_ctx, p, x);
-  if (what == SQLITE_TRACE_CLOSE) {                      /* only when reg_del never ran */
-    if (e->diag) { e->diag(what, e->diag_ctx, p, x); e->diag = NULL; }
-    return 0;
-  }
+static void reg_trace(unsigned what, db_reg_entry *e, sqlite3_stmt *st) {
   pthread_mutex_lock(&e->mu);
   if (what == SQLITE_TRACE_STMT) {
     int slot = -1;
@@ -630,41 +647,23 @@ static int reg_trace(unsigned what, void *ctx, void *p, void *x) {
       if (e->run[i].st == st) e->run[i].st = NULL;
   }
   pthread_mutex_unlock(&e->mu);
-  return 0;
 }
 
-/* Registers h and takes its one trace slot, chaining the opt-in diagnostic
- * trace (JO_DB_LOCK_TRACE_MS / JO_DB_SLOW_MS) behind the registry's own hook.
- * Installing the registry hook alone used to replace the diagnostic one that
- * db_apply_pragmas had set, so neither diagnostic saw a single statement on
- * any connection (test_dblocktrace: 0 write transactions counted). */
-static void reg_add(sqlite3 *h) {
-  if (!h) return;
-  dblocktrace_fn diag = NULL;
-  void *diag_ctx = NULL;
-  if (!db_diag_trace(&diag, &diag_ctx)) diag = NULL;
+static db_reg_entry *reg_add(sqlite3 *h) {
   db_reg_entry *e = calloc(1, sizeof *e);
-  int ok = 0;
-  if (e) {
-    e->h = h;
-    pthread_mutex_init(&e->mu, NULL);
-    pthread_mutex_lock(&g_reg_mu);
-    ok = g_reg_n < DB_REG_MAX;
-    if (ok) g_reg[g_reg_n++] = e;
-    pthread_mutex_unlock(&g_reg_mu);
-    if (!ok) { pthread_mutex_destroy(&e->mu); free(e); }
-  }
-  if (!ok) {                       /* unregistered: the diagnostic gets the slot alone */
-    if (diag) sqlite3_trace_v2(h, SQLITE_TRACE_PROFILE | SQLITE_TRACE_CLOSE, diag, diag_ctx);
-    return;
-  }
-  e->diag = diag;
-  e->diag_ctx = diag_ctx;
-  sqlite3_trace_v2(h, SQLITE_TRACE_STMT | SQLITE_TRACE_PROFILE | SQLITE_TRACE_CLOSE,
-                   reg_trace, e);
+  if (!e) return NULL;
+  e->h = h;
+  pthread_mutex_init(&e->mu, NULL);
+  pthread_mutex_lock(&g_reg_mu);
+  int ok = g_reg_n < DB_REG_MAX;
+  if (ok) g_reg[g_reg_n++] = e;
+  pthread_mutex_unlock(&g_reg_mu);
+  if (!ok) { pthread_mutex_destroy(&e->mu); free(e); return NULL; }
+  return e;
 }
 
-/* Unhook and forget the connection; call before closing it. */
+/* Forget the connection. The caller has already unhooked the trace callback,
+ * so nothing can be inside reg_trace() for this entry. */
 static void reg_del(sqlite3 *h) {
   db_reg_entry *e = NULL;
   pthread_mutex_lock(&g_reg_mu);
@@ -672,12 +671,112 @@ static void reg_del(sqlite3 *h) {
     if (g_reg[i]->h == h) { e = g_reg[i]; g_reg[i] = g_reg[--g_reg_n]; break; }
   pthread_mutex_unlock(&g_reg_mu);
   if (!e) return;
-  sqlite3_trace_v2(h, 0, NULL, NULL);     /* no callback can start after this */
-  /* Unhooked, so sqlite3_close will not send CLOSE: deliver it here, the one
-   * event that frees the diagnostic's context. */
-  if (e->diag) e->diag(SQLITE_TRACE_CLOSE, e->diag_ctx, h, NULL);
   pthread_mutex_destroy(&e->mu);
   free(e);
+}
+
+/* ---- ONE trace callback per connection -------------------------------------
+ *
+ * SQLite gives a connection a single trace slot: a second sqlite3_trace_v2()
+ * replaces the first. Three diagnostics want it (the open-statement registry
+ * above, JO_DB_SLOW_MS, JO_DB_LOCK_TRACE_MS). They used to be installed one
+ * after another, so the registry, installed last, silently replaced whichever
+ * of the other two was asked for: JO_DB_SLOW_MS and JO_DB_LOCK_TRACE_MS did
+ * nothing, and their per-connection context was never freed (it was released
+ * on SQLITE_TRACE_CLOSE, an event the replaced callback never received).
+ *
+ * Now there is one callback, db_trace_cb, and it hands each event to whichever
+ * of the three this connection has. The context is owned here and released by
+ * conn_trace_remove() in db_close(), AFTER the callback is unhooked: not on
+ * SQLITE_TRACE_CLOSE, which sqlite3_close_v2() sends before a zombie
+ * connection's last statements have finished. */
+typedef struct {
+  db_reg_entry *reg;       /* NULL when the registry was full */
+  db_trace_ctx *slow;      /* JO_DB_SLOW_MS > 0 */
+  void         *lock;      /* JO_DB_LOCK_TRACE_MS set (core/dblocktrace.c) */
+  /* The WAL hook (db_wal_hook, below) shares this context. */
+  int           autockpt;  /* $JO_DB_WAL_AUTOCHECKPOINT, pages (0 = none) */
+  long long     trunc_frames; /* log length, in frames, that wakes the WAL guard (0 = off) */
+} db_trace_mux;
+
+static void wal_guard_kick(sqlite3 *h, long long frames);
+
+static int db_trace_cb(unsigned what, void *ctx, void *p, void *x) {
+  db_trace_mux *m = ctx;
+  if (what == SQLITE_TRACE_PROFILE) {
+    if (m->lock) dblocktrace_profile(m->lock, (sqlite3_stmt *)p, *(sqlite3_int64 *)x);
+    if (m->slow) db_slow_trace(m->slow, (sqlite3_stmt *)p, *(sqlite3_int64 *)x);
+  }
+  if (m->reg && (what == SQLITE_TRACE_STMT || what == SQLITE_TRACE_PROFILE))
+    reg_trace(what, m->reg, (sqlite3_stmt *)p);
+  return 0;
+}
+
+/* SQLite's wal hook, after every commit, with the log's length in frames.
+ *
+ * It does what the automatic checkpoint did (a connection has one wal hook,
+ * and PRAGMA wal_autocheckpoint IS that hook: SQLite's own runs a PASSIVE
+ * checkpoint once the log holds N frames), plus one comparison: a log past
+ * $JO_DB_WAL_TRUNCATE_MB wakes the WAL guard thread (below). The commit is
+ * already done; the hook's return value only reports a checkpoint error. */
+static int db_wal_hook(void *ctx, sqlite3 *h, const char *zdb, int nframe) {
+  db_trace_mux *m = ctx;
+  if (m->autockpt > 0 && nframe >= m->autockpt)
+    sqlite3_wal_checkpoint(h, zdb);
+  if (m->trunc_frames > 0 && nframe >= m->trunc_frames)
+    wal_guard_kick(h, nframe);
+  return SQLITE_OK;
+}
+
+static long db_page_size(sqlite3 *h) {
+  sqlite3_stmt *s = NULL;
+  long ps = 4096;
+  if (sqlite3_prepare_v2(h, "PRAGMA page_size", -1, &s, NULL) == SQLITE_OK &&
+      sqlite3_step(s) == SQLITE_ROW && sqlite3_column_int(s, 0) > 0)
+    ps = sqlite3_column_int(s, 0);
+  sqlite3_finalize(s);
+  return ps;
+}
+
+static void conn_trace_install(sqlite3 *h) {
+  if (!h) return;
+  db_trace_mux *m = calloc(1, sizeof *m);
+  if (!m) return;
+  m->lock = dblocktrace_new();
+  long slow = jo_env_long("JO_DB_SLOW_MS", 0, 0, 3600000);
+  if (slow > 0) {
+    m->slow = calloc(1, sizeof *m->slow);
+    if (m->slow) m->slow->limit_ms = slow;
+  }
+  m->reg = reg_add(h);
+  /* Found again by conn_trace_remove(); no destructor, because SQLite would
+   * run it inside sqlite3_close_v2() while statements can still finish. */
+  if (sqlite3_set_clientdata(h, "jo.trace", m, NULL) != SQLITE_OK) {
+    reg_del(h);
+    dblocktrace_free(m->lock); free(m->slow); free(m);
+    return;
+  }
+  sqlite3_trace_v2(h, SQLITE_TRACE_STMT | SQLITE_TRACE_PROFILE, db_trace_cb, m);
+  /* Replaces the hook PRAGMA wal_autocheckpoint installed in
+   * db_apply_pragmas, and does its work (db_wal_hook). */
+  m->autockpt = jo_env_int("JO_DB_WAL_AUTOCHECKPOINT", 1000, 0, 1048576);
+  long long mb = jo_env_long("JO_DB_WAL_TRUNCATE_MB", 1024, 0, 1048576);
+  m->trunc_frames = mb > 0 ? (mb << 20) / db_page_size(h) : 0;
+  if (m->trunc_frames < 1 && mb > 0) m->trunc_frames = 1;
+  sqlite3_wal_hook(h, db_wal_hook, m);
+}
+
+/* Unhook and release; call before closing the connection. */
+static void conn_trace_remove(sqlite3 *h) {
+  db_trace_mux *m = sqlite3_get_clientdata(h, "jo.trace");
+  sqlite3_trace_v2(h, 0, NULL, NULL);     /* no callback can start after this */
+  if (m) sqlite3_wal_hook(h, NULL, NULL);
+  reg_del(h);
+  if (!m) return;
+  sqlite3_set_clientdata(h, "jo.trace", NULL, NULL);
+  dblocktrace_free(m->lock);
+  free(m->slow);
+  free(m);
 }
 
 int db_readers_summary(char *buf, size_t cap, sqlite3 *self, int min_age_sec) {
@@ -710,6 +809,186 @@ int db_readers_summary(char *buf, size_t cap, sqlite3 *self, int min_age_sec) {
   return found;
 }
 
+/* ---- the WAL guard: a log past a size is folded and truncated -------------
+ *
+ * WHY THE LOG GREW TO 152 GB (read from the code, 2026-12-13). SQLite folds
+ * the log into the database (checkpoint) only up to the oldest frame a reader
+ * still needs, and starts writing it from the top again only when a writer
+ * finds it fully folded AND no reader holds a snapshot in it. Three things
+ * stood in the way:
+ *   - the automatic checkpoint is PASSIVE and runs on whichever thread
+ *     commits; it never waits for a reader, so under 40 workers that always
+ *     have some read in flight it folds part of the log and the log is never
+ *     restarted;
+ *   - the TRUNCATE that does wait for readers ran only from the wal-checkpoint
+ *     thread/pod (collectors/pod/wal_checkpoint_pod.c) every 60-300 s, as 3
+ *     attempts of 1-4 s: a reader older than the attempt (a long per-run read,
+ *     an export walk, a statement stepped and left un-reset) outlives every
+ *     attempt, and while it lives the log only grows;
+ *   - nothing reacted to the log's SIZE: a log at 150 GB was retried on the
+ *     same timer as one at 50 MB, and nobody bounded the reader.
+ *
+ * THE GUARD. Every connection's wal hook (db_wal_hook) compares the log's
+ * length after each commit with $JO_DB_WAL_TRUNCATE_MB (default 1024, 0 =
+ * off) and, past it, wakes this thread. The thread, on a connection of its
+ * own:
+ *   1. runs a PASSIVE checkpoint (no lock, no wait) and re-reads the length;
+ *      under the threshold it goes back to sleep;
+ *   2. runs a TRUNCATE that may wait $JO_DB_WAL_TRUNCATE_WAIT_MS (default
+ *      3000) for the readers that hold the log; on success the -wal is 0 bytes;
+ *   3. on failure says so, with the log and file sizes and the statements
+ *      open for 5 s or more (db_readers_summary: the snapshot the log cannot
+ *      be folded past), and retries with a backoff of 10 s doubling to 600 s
+ *      for as long as the log stays past the threshold.
+ * No reader is interrupted (owner's decision 2026-12-14): the logged list of
+ * statements open 5 s or more names a stray reader, and it is fixed where the
+ * behaviour appears. Every line states the log's length and the -wal file's size. It does not
+ * replace the wal-checkpoint thread and pod; whichever runs second gets BUSY
+ * from the first and retries on its own schedule. */
+static pthread_mutex_t g_wg_mu = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t  g_wg_cv = PTHREAD_COND_INITIALIZER;
+static char            g_wg_path[4096];   /* the file a kick asked for (under g_wg_mu) */
+static int             g_wg_kicked;       /* under g_wg_mu */
+static int             g_wg_started;      /* under g_wg_mu */
+static atomic_llong    g_wg_quiet_until;  /* jo_mono_ms: kicks before this are ignored */
+static atomic_long     g_wg_runs, g_wg_ok, g_wg_busy;
+
+void db_wal_guard_stats(long *runs, long *ok, long *busy) {
+  if (runs) *runs = atomic_load(&g_wg_runs);
+  if (ok) *ok = atomic_load(&g_wg_ok);
+  if (busy) *busy = atomic_load(&g_wg_busy);
+}
+
+static long long wal_file_bytes(const char *dbfile) {
+  char p[4200];
+  snprintf(p, sizeof p, "%s-wal", dbfile);
+  struct stat st;
+  return stat(p, &st) == 0 ? (long long)st.st_size : 0;
+}
+
+/* One pass. 1 = the log is under the threshold (or was truncated), 0 = it is
+ * still past it, -1 = no connection. */
+int db_wal_guard_once(db_handle *own, long long trunc_bytes) {
+  if (!own || !own->h) return -1;
+  sqlite3 *h = own->h;
+  const char *f = sqlite3_db_filename(h, "main");
+  long ps = db_page_size(h);
+  atomic_fetch_add(&g_wg_runs, 1);
+  sqlite3_exec(h, "PRAGMA schema_version", NULL, NULL, NULL);   /* opens the WAL */
+  int plog = -1, pckpt = -1;
+  sqlite3_wal_checkpoint_v2(h, "main", SQLITE_CHECKPOINT_PASSIVE, &plog, &pckpt);
+  if (plog >= 0 && (long long)plog * ps < trunc_bytes) return 1;
+  long long fb = f ? wal_file_bytes(f) : -1;
+  long wait = jo_env_long("JO_DB_WAL_TRUNCATE_WAIT_MS", 3000, 100, 600000);
+  long saved = db_busy_ms_get(h);
+  db_set_busy_ms(h, wait);
+  int nlog = -1, nckpt = -1;
+  long long t0 = jo_mono_ms();
+  int rc = sqlite3_wal_checkpoint_v2(h, "main", SQLITE_CHECKPOINT_TRUNCATE, &nlog, &nckpt);
+  long long ms = jo_mono_ms() - t0;
+  db_set_busy_ms(h, saved > 0 ? saved : 5000);
+  long long fa = f ? wal_file_bytes(f) : -1;
+  if (rc == SQLITE_OK) {
+    atomic_fetch_add(&g_wg_ok, 1);
+    fprintf(stderr, "[wal] guard: log %lld MB past JO_DB_WAL_TRUNCATE_MB=%lld; TRUNCATE "
+                    "folded %d frame(s) in %lld ms; -wal file %lld MB -> %lld MB\n",
+            ((long long)plog * ps) >> 20, trunc_bytes >> 20, nckpt, ms, fb >> 20, fa >> 20);
+    return 1;
+  }
+  atomic_fetch_add(&g_wg_busy, 1);
+  char readers[3072];
+  int nr = db_readers_summary(readers, sizeof readers, h, 5);
+  fprintf(stderr, "[wal] guard: log %lld MB past JO_DB_WAL_TRUNCATE_MB=%lld (-wal file "
+                  "%lld MB); PASSIVE folded %d of %d frames; TRUNCATE %s after %lld ms; "
+                  "statements open 5 s or more: %s\n",
+          ((long long)plog * ps) >> 20, trunc_bytes >> 20, fa >> 20, pckpt, plog,
+          rc == SQLITE_BUSY ? "waited out by a reader" : sqlite3_errstr(rc), ms,
+          nr > 0 ? readers : "none listed (a connection outside db.c, or another process)");
+  return 0;
+}
+
+static void wg_sleep_ms(long ms) {                  /* caller holds g_wg_mu */
+#if defined(__APPLE__)
+  struct timespec rel = { ms / 1000, (ms % 1000) * 1000000L };
+  pthread_cond_timedwait_relative_np(&g_wg_cv, &g_wg_mu, &rel);
+#else
+  struct timespec ts;
+  clock_gettime(CLOCK_MONOTONIC, &ts);
+  ts.tv_sec += ms / 1000; ts.tv_nsec += (ms % 1000) * 1000000L;
+  if (ts.tv_nsec >= 1000000000L) { ts.tv_sec++; ts.tv_nsec -= 1000000000L; }
+  pthread_cond_timedwait(&g_wg_cv, &g_wg_mu, &ts);
+#endif
+}
+
+static void *wal_guard_thread(void *arg) {
+  (void)arg;
+  db_handle own = {0};
+  char open_path[4096] = "";
+  long backoff = 10;
+  pthread_mutex_lock(&g_wg_mu);
+  for (;;) {
+    while (!g_wg_kicked) pthread_cond_wait(&g_wg_cv, &g_wg_mu);
+    g_wg_kicked = 0;
+    char path[4096];
+    snprintf(path, sizeof path, "%s", g_wg_path);
+    pthread_mutex_unlock(&g_wg_mu);
+    if (own.h && strcmp(open_path, path)) db_close(&own);
+    if (!own.h && db_attach(&own, path) == 0) snprintf(open_path, sizeof open_path, "%s", path);
+    long long mb = jo_env_long("JO_DB_WAL_TRUNCATE_MB", 1024, 0, 1048576);
+    int r = own.h && mb > 0 ? db_wal_guard_once(&own, mb << 20) : 1;
+    if (!own.h)
+      fprintf(stderr, "[wal] guard: cannot open %s; the log is left to the "
+                      "wal-checkpoint thread\n", path);
+    /* Past the threshold still: kicks are ignored until the backoff runs out,
+     * then the thread tries again by itself (a quiet database commits
+     * nothing that would kick it). Under it: the next kick runs at once. */
+    long wait = r == 0 || !own.h ? backoff : 0;
+    backoff = r == 0 ? (backoff * 2 > 600 ? 600 : backoff * 2) : 10;
+    atomic_store(&g_wg_quiet_until, jo_mono_ms() + wait * 1000);
+    pthread_mutex_lock(&g_wg_mu);
+    if (wait > 0) {
+      long long until = jo_mono_ms() + wait * 1000;
+      for (long long rest; (rest = until - jo_mono_ms()) > 0;) wg_sleep_ms((long)rest);
+      if (r == 0) g_wg_kicked = 1;                  /* retry on our own */
+    }
+  }
+  return NULL;
+}
+
+static void wal_guard_kick(sqlite3 *h, long long frames) {
+  (void)frames;
+  if (jo_mono_ms() < atomic_load(&g_wg_quiet_until)) return;   /* no lock per commit */
+  const char *f = sqlite3_db_filename(h, "main");
+  if (!f || !*f) return;                                       /* :memory: / temp */
+  pthread_mutex_lock(&g_wg_mu);
+  if (!g_wg_started) {
+    pthread_t th;
+#if !defined(__APPLE__)
+    pthread_condattr_t a;
+    pthread_condattr_init(&a);
+    pthread_condattr_setclock(&a, CLOCK_MONOTONIC);
+    pthread_cond_init(&g_wg_cv, &a);
+    pthread_condattr_destroy(&a);
+#endif
+    if (pthread_create(&th, NULL, wal_guard_thread, NULL) == 0) {
+      pthread_detach(th);
+      g_wg_started = 1;
+    } else {
+      g_wg_started = -1;
+      fprintf(stderr, "[wal] guard thread not started; the log is left to the "
+                      "wal-checkpoint thread\n");
+    }
+  }
+  if (g_wg_started == 1 && !g_wg_kicked) {
+    snprintf(g_wg_path, sizeof g_wg_path, "%s", f);
+    g_wg_kicked = 1;
+    pthread_cond_signal(&g_wg_cv);
+  }
+  /* until the thread has run this pass, further commits need not lock */
+  atomic_store(&g_wg_quiet_until, jo_mono_ms() + 1000);
+  pthread_mutex_unlock(&g_wg_mu);
+}
+
 int db_boot_checkpoint(db_handle *db) {
   if (!db || !db->h) return -1;
   const char *off = getenv("JO_NO_BOOT_CHECKPOINT");
@@ -734,14 +1013,39 @@ int db_boot_checkpoint(db_handle *db) {
   return 0;
 }
 
+/* ---- which file is "the database" when the caller names none ----------------
+ *
+ * $JO_DB, when set. Otherwise the compiled-in $JO_REPO_ROOT/data/japanmap.db,
+ * which on the machine that built the binary is the LIVE database, and that
+ * default used to apply to everything: `make selftest` ran a full
+ * integrity_check over it, a `--run` from a tool wrote into it, and a unit
+ * test started by hand without JO_DB opened it and applied schema and
+ * migrations to it. So the default now has to be asked for:
+ * db_allow_default_path() is called by main() for --serve, --sched and
+ * --live-db, and by nothing else. Every other process names its database with
+ * JO_DB or is refused here, with the reason on stderr. */
+static atomic_int g_default_path_ok;
+void db_allow_default_path(void) { atomic_store(&g_default_path_ok, 1); }
+
+const char *db_default_path(void) {
+  const char *e = getenv("JO_DB");
+  if (e && *e) return e;
+  if (atomic_load(&g_default_path_ok)) return JO_REPO_ROOT "/data/japanmap.db";
+  fprintf(stderr, "[db] no database named: JO_DB is not set, and the built-in "
+                  "default (%s/data/japanmap.db) is the live database, which "
+                  "only --serve, --sched or --live-db may open. Set JO_DB to a "
+                  "scratch file.\n", JO_REPO_ROOT);
+  return NULL;
+}
+
 /* Secondary connection — see db_attach() in db.h. Deliberately does NOT apply
  * schema.sql or the boot migrations: those ran on the primary handle at boot,
  * and re-running them from a worker thread while the event loop is serving
  * requests means concurrent DDL on a live WAL database for no gain. */
 int db_attach(db_handle *db, const char *db_path) {
   if (!db) return 1;
-  const char *dbp = db_path ? db_path
-    : (getenv("JO_DB") ? getenv("JO_DB") : JO_REPO_ROOT "/data/japanmap.db");
+  const char *dbp = db_path ? db_path : db_default_path();
+  if (!dbp) { db->h = NULL; return 1; }             /* refused, and said why */
   pthread_once(&vec_once, vec_register);
   int rc = sqlite3_open_v2(dbp, &db->h, SQLITE_OPEN_READWRITE, NULL);
   if (rc != SQLITE_OK) {
@@ -753,7 +1057,7 @@ int db_attach(db_handle *db, const char *db_path) {
   /* The same set as the primary handle — these are per-connection, and this
    * is the connection kind that does the bulk of the reading. */
   db_apply_pragmas(db->h);
-  reg_add(db->h);
+  conn_trace_install(db->h);
   return 0;
 }
 
@@ -1022,8 +1326,8 @@ static int db_user_version(db_handle *db) {
 }
 
 int db_open(db_handle *db, const char *db_path, const char *schema_path) {
-  const char *dbp = db_path ? db_path
-    : (getenv("JO_DB") ? getenv("JO_DB") : JO_REPO_ROOT "/data/japanmap.db");
+  const char *dbp = db_path ? db_path : db_default_path();
+  if (!dbp) { db->h = NULL; return 1; }             /* refused, and said why */
   const char *scp = schema_path ? schema_path
     : (getenv("JO_SCHEMA") ? getenv("JO_SCHEMA") : JO_REPO_ROOT "/native/core/schema.sql");
 
@@ -1038,7 +1342,7 @@ int db_open(db_handle *db, const char *db_path, const char *schema_path) {
   }
   /* Mirror database.js: WAL + sane pragmas. */
   db_apply_pragmas(db->h);
-  reg_add(db->h);
+  conn_trace_install(db->h);
 
   int file_ver = db_user_version(db);
   if (file_ver > JO_SCHEMA_VERSION) {
@@ -1075,8 +1379,7 @@ int db_open(db_handle *db, const char *db_path, const char *schema_path) {
    * CREATE TABLE IF NOT EXISTS silently skips an existing table and the
    * column would never appear on any deployed database. */
   if (db_run_migrations(db, file_ver < 0 ? 0 : file_ver) != 0) {
-    sqlite3_close_v2(db->h);
-    db->h = NULL;
+    db_close(db);                     /* also unhooks the trace and the registry entry */
     return 1;
   }
   alert_events_unique_migrate(db);
@@ -1108,6 +1411,10 @@ int db_open(db_handle *db, const char *db_path, const char *schema_path) {
   content_change_ensure_schema(db);
   media_migrate(db);
   camera_stills_migrate(db);
+
+  /* Which workspace's search produced a shared row (core/intel_attr.h): the
+   * search routes read it, so it exists from boot, not from the first run. */
+  intel_attr_ensure(db);
 
   /* Stories and novelty from the embedding pod's post-batch hook (core/
    * story.h): intel_items.story_id (separate from simhash's cluster_id) and
@@ -1151,7 +1458,7 @@ void db_close(db_handle *db) {
    * never freed) turns the connection into a zombie that closes with its last
    * statement, instead of sqlite3_close()'s SQLITE_BUSY and a leaked handle. */
   if (db && db->h) {
-    reg_del(db->h);
+    conn_trace_remove(db->h);
     sqlite3_close_v2(db->h);
     db->h = NULL;
   }

@@ -3,8 +3,12 @@
 
 root ::= "{" ws "\"entities\"" ws ":" ws "[" ws entities-list? ws "]" ws "}"
 
-# Allow up to 20 entities
-entities-list ::= entity-obj (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)? (ws "," ws entity-obj)?
+# Allow up to 40 entities (ENTITY_EXTRACT_MAX in core/entity_enrich.h: keep
+# the two in step). It was 20, and the 1024-token answer budget cut a long
+# list mid-object, so the caller saw no JSON and held it against the item.
+# The caller now gives the answer JO_ENTITY_EXTRACT_MAX_TOKENS (default 4096)
+# and counts every answer that reaches this ceiling.
+entities-list ::= entity-obj (ws "," ws entity-obj){0,39}
 
 # Entity object: value, type, confidence, source
 entity-obj ::= "{" ws "\"value\"" ws ":" ws value-str ws "," ws "\"type\"" ws ":" ws etype ws "," ws "\"confidence\"" ws ":" ws conf ws "," ws "\"source\"" ws ":" ws source-str ws "}"
@@ -15,12 +19,23 @@ etype ::= "\"" ("email" | "ip" | "domain" | "phone" | "username" | "person" | "c
 # Confidence levels
 conf ::= "\"high\"" | "\"medium\"" | "\"low\""
 
-# Value string - for entity values (alphanumeric + safe URL chars)
-# NOTE: hyphen must be at END of character class to be literal, not a range
-value-str ::= "\"" [a-zA-Z0-9@._:/+ '-]{1,200} "\""
+# Value string - the entity value, copied from the item as it is written.
+#
+# This was [a-zA-Z0-9@._:/+ '-]{1,200}: ASCII only, while the prompt tells the
+# model to prefer the form as written (kanji/kana). An item naming 田中太郎
+# could only yield a romanised or invented value, and a URL with ?, = or % in
+# it could not be copied at all. The class is now every character a JSON
+# string can hold without an escape: anything but the quote, the backslash and
+# the control characters, in any script. The length bound is unchanged.
+#
+# A wider class admits more junk; that is contained by the caller, not here:
+# core/entity_enrich.c stores a value only when it is present in the item text
+# (after width/kana/case folding) and counts the ones it drops.
+value-str ::= "\"" value-char{1,200} "\""
+value-char ::= [^"\\\x00-\x1F\x7F]
 
-# Source string - simple description
-source-str ::= "\"" [a-zA-Z0-9 _-]{1,50} "\""
+# Source string - short description, any script
+source-str ::= "\"" value-char{1,50} "\""
 
 # Whitespace - single space only
 ws ::= " "?

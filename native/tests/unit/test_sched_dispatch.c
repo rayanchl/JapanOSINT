@@ -343,6 +343,79 @@ static void test_host_aware_pop(void) {
   drain_lanes();
 }
 
+/* 2b. THE LANE HEAP. Pop used to scan every queued entry and ask hostgate
+ * about each; it now walks the lane heap best-first. Pinned: entries come
+ * out in (key, push order) whatever the push order; with SCHED_QCAP-scale
+ * queues on one busy host, the one eligible entry is found, every better
+ * blocked entry is counted as skipped once, worse ones are not, and hostgate
+ * is asked once for the host, not once per entry. */
+static void test_lane_heap(void) {
+  park_all(time(NULL) + 1000000);
+  drain_lanes();
+  enum { N = 1500 };
+  static int r[N + 2];
+  assert(pick_rows(r, N + 2, 0) == N + 2);
+  pthread_mutex_lock(&g_q.mu);
+  for (int k = 0; k < N + 2; k++) g_hid[r[k]] = 0;
+  pthread_mutex_unlock(&g_q.mu);
+
+  /* order: pseudo-random keys with ties, all on no host */
+  unsigned seed = 777;
+  for (int k = 0; k < N; k++) {
+    seed = seed * 1103515245u + 12345u;
+    assert(q_push(r[k], (double)((seed >> 8) % 97)) == 1);
+  }
+  double pk = -1; unsigned long ps = 0;
+  for (int k = 0; k < N; k++) {
+    pthread_mutex_lock(&g_q.mu);
+    double key = g_q.lane[LANE_COLLECT].key[0];
+    unsigned long seq = g_q.lane[LANE_COLLECT].seq[0];
+    pthread_mutex_unlock(&g_q.mu);
+    int i = q_pop(LANE_COLLECT);
+    assert(i >= 0);
+    assert(key > pk || (key == pk && seq > ps));
+    pk = key; ps = seq;
+    q_done(i);
+  }
+  assert(lane_count(LANE_COLLECT) == 0);
+  printf("  lane heap: %d entries pop in (key, push order)\n", N);
+
+  /* one busy host: N-1 queued entries with keys 1..N-1 behind one in flight */
+  int ha;
+  pthread_mutex_lock(&g_q.mu);
+  ha = host_intern("host-heap.unit.example");
+  g_hcap[ha] = 1;
+  for (int k = 0; k < N; k++) g_hid[r[k]] = ha;
+  pthread_mutex_unlock(&g_q.mu);
+  assert(q_push(r[0], 0.0) == 1 && q_pop(LANE_COLLECT) == r[0]);     /* host A now full */
+  for (int k = 1; k < N; k++) assert(q_push(r[k], (double)k) == 1);
+  assert(q_push(r[N], 10.5) == 1);                                    /* no host: eligible */
+  assert(q_push(r[N + 1], 1e9) == 1);                                 /* no host, worst */
+  long skip0 = atomic_load(&g_skip_pops);
+  unsigned long s0 = g_pop_serial;
+  assert(q_pop(LANE_COLLECT) == r[N] && "the eligible entry behind a busy host was not found");
+  assert(g_pop_serial == s0 + 1 && atomic_load(&g_skip_pops) == skip0 + 1);
+  pthread_mutex_lock(&g_q.mu);
+  int better = 0, worse = 0;
+  for (int k = 0; k < g_q.lane[LANE_COLLECT].count; k++) {
+    unsigned sk = g_q.lane[LANE_COLLECT].skips[k];
+    double key = g_q.lane[LANE_COLLECT].key[k];
+    if (key < 10.5) { assert(sk == 1); better++; }
+    else { assert(sk == 0); worse++; }
+  }
+  pthread_mutex_unlock(&g_q.mu);
+  assert(better == 10 && worse == N - 10);   /* keys 1..10 better; 11..N-1 and 1e9 not */
+  /* the next pop takes the no-host entry at 1e9, past N-1 blocked entries */
+  assert(q_pop(LANE_COLLECT) == r[N + 1]);
+  printf("  lane heap: past %d entries on a busy host, the eligible one is taken; "
+         "only the %d better ones count a skip\n", N - 1, better);
+  q_done(r[N]); q_done(r[N + 1]); q_done(r[0]);
+  drain_lanes();
+  pthread_mutex_lock(&g_q.mu);
+  for (int k = 0; k < N + 2; k++) g_hid[r[k]] = 0;
+  pthread_mutex_unlock(&g_q.mu);
+}
+
 static void test_cancel_window(void) {
   int r[1];
   assert(pick_rows(r, 1, 0) == 1);
@@ -482,6 +555,7 @@ int main(void) {
   test_heap_ordering();
   test_tick(&db);
   test_host_aware_pop();
+  test_lane_heap();
   test_cancel_window();
   test_tick_cost(&db);
 

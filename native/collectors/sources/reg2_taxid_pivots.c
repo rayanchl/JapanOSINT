@@ -200,10 +200,12 @@ static int ro_run(const source_ctx *ctx, intel_sink *sink) {
   cJSON *doc = feed_post_json(ctx->http,
                               "https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva",
                               body, hdrs, 30000);
-  if (!doc) return 0;                          /* upstream said nothing */
+  if (!doc) return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */                          /* upstream said nothing */
 
   const cJSON *found = cJSON_GetObjectItem(doc, "found");
-  if (!cJSON_IsArray(found)) { cJSON_Delete(doc); return 0; }
+  /* ANAF always answers found[] (and notFound[]); no found[] is an error
+   * object, not "no such taxpayer". */
+  if (!cJSON_IsArray(found)) { cJSON_Delete(doc); return -1; }
 
   int n = 0;
   const cJSON *r;

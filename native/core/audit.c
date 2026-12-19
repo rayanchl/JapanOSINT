@@ -3,6 +3,8 @@
 #include "../third_party/cJSON.h"
 #include <openssl/rand.h>
 #include <openssl/sha.h>
+#include <openssl/hmac.h>
+#include <openssl/evp.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -15,9 +17,8 @@
  * PRIMARY KEY, and two calls made down the same call path see the same stack
  * bytes and produce the SAME "uuid" — so the second write is the one that gets
  * dropped, and it is an audit record. It is also a disclosure: whatever the
- * previous frame left on the stack (this is called from key, tenant and
- * break-glass handlers) would be rendered as hex into a column the audit API
- * serves back.
+ * previous frame left on the stack (this is called from key and tenant
+ * handlers) would be rendered as hex into a column the audit API serves back.
  *
  * An audit id is a uniqueness key and not a capability — nothing is authorised
  * by holding one — so failing the write and losing the record is the wrong
@@ -52,11 +53,43 @@ static void uuid4(char out[37]) {
 static void put(cJSON *o, const char *k, const char *v) {
   cJSON_AddItemToObject(o, k, v ? cJSON_CreateString(v) : cJSON_CreateNull());
 }
-void audit_row_hash(const char *id, const char *tenant_id,
-                    const char *user_id, const char *action, const char *target,
-                    const char *payload_json, const char *ts, const char *ip,
-                    const char *ua, const char *prev_hash, long chain_seq,
-                    char out[65]) {
+/* ── the chain key ──────────────────────────────────────────────────────────
+ * A plain SHA-256 chain proves only that the rows are consistent with each
+ * other: whoever can write the database can edit a row and recompute every
+ * hash after it (audit 2026-12-12). With $JO_AUDIT_HMAC_KEY set, row_hash is
+ * HMAC-SHA256 under that key, which the database does not hold, so a rewrite
+ * needs the server's secret as well as its disk.
+ *
+ * Unset is NOT silently weaker: audit_chain_key_state() says which mode is in
+ * force, the verifier puts it in every answer ("keyed": false), and a key that
+ * is set but too short to be a secret is refused out loud rather than used.
+ * Read through jo_getenv() on every call, so nothing is cached and a test can
+ * switch modes. Neither mode detects a truncated TAIL (the newest rows
+ * deleted): that needs the verifier's "tip" kept somewhere the database's
+ * writer cannot reach, and docs/deploy/reverse-proxy.md says so. */
+const char *jo_getenv(const char *name);
+
+int audit_chain_key_state(const char **key_out) {
+  const char *k = jo_getenv(AUDIT_HMAC_KEY_ENV);
+  if (key_out) *key_out = NULL;
+  if (!k || !*k) return AUDIT_KEY_UNSET;
+  if (strlen(k) < AUDIT_HMAC_KEY_MIN) {
+    static int warned;
+    if (!__atomic_exchange_n(&warned, 1, __ATOMIC_RELAXED))
+      fprintf(stderr, "[audit] %s is set but shorter than %d characters: it is "
+                      "NOT used, the audit chain stays unkeyed\n",
+              AUDIT_HMAC_KEY_ENV, AUDIT_HMAC_KEY_MIN);
+    return AUDIT_KEY_TOO_SHORT;
+  }
+  if (key_out) *key_out = k;
+  return AUDIT_KEY_SET;
+}
+
+static char *row_canonical(const char *id, const char *tenant_id,
+                           const char *user_id, const char *action,
+                           const char *target, const char *payload_json,
+                           const char *ts, const char *ip, const char *ua,
+                           const char *prev_hash, long chain_seq) {
   cJSON *o = cJSON_CreateObject();
   put(o, "action", action);
   cJSON_AddNumberToObject(o, "chain_seq", (double)chain_seq);
@@ -71,11 +104,64 @@ void audit_row_hash(const char *id, const char *tenant_id,
   put(o, "user_id", user_id);
   char *cj = cJSON_PrintUnformatted(o);
   cJSON_Delete(o);
+  return cj;
+}
+
+static void hex32(const unsigned char d[32], char out[65]) {
+  for (int i = 0; i < 32; i++) snprintf(out + i * 2, 3, "%02x", d[i]);
+}
+
+void audit_row_hash_unkeyed(const char *id, const char *tenant_id,
+                    const char *user_id, const char *action, const char *target,
+                    const char *payload_json, const char *ts, const char *ip,
+                    const char *ua, const char *prev_hash, long chain_seq,
+                    char out[65]) {
+  char *cj = row_canonical(id, tenant_id, user_id, action, target, payload_json,
+                           ts, ip, ua, prev_hash, chain_seq);
   unsigned char d[SHA256_DIGEST_LENGTH];
   SHA256((const unsigned char *)(cj ? cj : ""), cj ? strlen(cj) : 0, d);
-  for (int i = 0; i < SHA256_DIGEST_LENGTH; i++)
-    snprintf(out + i * 2, 3, "%02x", d[i]);
+  hex32(d, out);
   free(cj);
+}
+
+int audit_row_hash_keyed(const char *id, const char *tenant_id,
+                    const char *user_id, const char *action, const char *target,
+                    const char *payload_json, const char *ts, const char *ip,
+                    const char *ua, const char *prev_hash, long chain_seq,
+                    char out[65]) {
+  const char *key = NULL;
+  out[0] = 0;
+  if (audit_chain_key_state(&key) != AUDIT_KEY_SET) return 0;
+  char *cj = row_canonical(id, tenant_id, user_id, action, target, payload_json,
+                           ts, ip, ua, prev_hash, chain_seq);
+  /* The tag is domain-separated from every other use of the key by a fixed
+   * prefix, so the same secret reused elsewhere cannot mint a row hash. One
+   * buffer, one HMAC() call (the streaming HMAC_* API is deprecated). */
+  static const char dom[] = "JapanOSINT.audit_chain.v1\n";
+  size_t cl = cj ? strlen(cj) : 0;
+  unsigned char *msg = cj ? malloc(sizeof dom - 1 + cl) : NULL;
+  if (!msg) { free(cj); return 0; }
+  memcpy(msg, dom, sizeof dom - 1);
+  memcpy(msg + sizeof dom - 1, cj, cl);
+  free(cj);
+  unsigned char d[EVP_MAX_MD_SIZE]; unsigned int dl = 0;
+  int ok = HMAC(EVP_sha256(), key, (int)strlen(key), msg, sizeof dom - 1 + cl,
+                d, &dl) != NULL && dl == 32;
+  free(msg);
+  if (!ok) return 0;
+  hex32(d, out);
+  return 1;
+}
+
+void audit_row_hash(const char *id, const char *tenant_id,
+                    const char *user_id, const char *action, const char *target,
+                    const char *payload_json, const char *ts, const char *ip,
+                    const char *ua, const char *prev_hash, long chain_seq,
+                    char out[65]) {
+  if (audit_row_hash_keyed(id, tenant_id, user_id, action, target, payload_json,
+                           ts, ip, ua, prev_hash, chain_seq, out)) return;
+  audit_row_hash_unkeyed(id, tenant_id, user_id, action, target, payload_json,
+                         ts, ip, ua, prev_hash, chain_seq, out);
 }
 
 static int exec0(sqlite3 *h, const char *sql) {

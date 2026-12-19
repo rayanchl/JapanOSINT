@@ -6,7 +6,7 @@ import { api, errorMessage } from '../../api/client.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 import { isSafeUrl } from '../../utils/safeUrl.js';
 import {
-  Page, Card, Pill, Button, Segmented, Select, ErrorNotice, EmptyState, LoadingState, BoundNote, CopyButton, toast, cx, RefreshButton } from '../ui/kit.jsx';
+  Page, Card, Pill, Button, Segmented, Select, ErrorNotice, EmptyState, LoadingState, BoundNote, CopyButton, toast, cx, RefreshButton, Table } from '../ui/kit.jsx';
 import { MUTE_OPTIONS } from './alertShared.jsx';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import { canWriteWorkspace } from '../../auth/roles.js';
@@ -33,6 +33,20 @@ const PAGE = 100;
  * attempt and had no UI until 2026-11-07, so "why did this alert never
  * arrive" could only be answered from `delivered_channels`.
  */
+/* Every delivery row the server holds for the event, so sorting in the
+ * browser reorders the whole ledger. */
+const DELIVERY_COLUMNS = [
+  { key: 'channel', header: 'Channel', sortable: true, className: 'font-mono', sortValue: (r) => (r.no_channel_attempted ? '' : `${r.channel_type} ${r.channel_idx}`),
+    render: (r) => (r.no_channel_attempted ? 'none attempted' : `${r.channel_type} #${r.channel_idx}`) },
+  { key: 'target', header: 'Target', className: 'font-mono break-all', render: (r) => r.target || '—' },
+  { key: 'attempt', header: 'Attempt', align: 'right', sortable: true, className: 'font-mono' },
+  { key: 'status', header: 'Status', sortable: true, render: (r) => <Pill tone={r.status === 'ok' ? 'success' : r.status === 'pending' ? 'accent' : 'danger'}>{r.status}</Pill> },
+  { key: 'http_code', header: 'HTTP', align: 'right', sortable: true, className: 'font-mono', render: (r) => r.http_code ?? '—' },
+  { key: 'attempted_at', header: 'When', sortable: true, defaultDir: 'desc', className: 'font-mono', nowrap: true, sortValue: (r) => r.attempted_at || r.next_attempt_at,
+    render: (r) => <span title={r.attempted_at || r.next_attempt_at || ''}>{r.attempted_at ? relativeTime(r.attempted_at) : r.next_attempt_at ? `next ${relativeTime(r.next_attempt_at)}` : '—'}</span> },
+  { key: 'error', header: 'Error', className: 'text-osint-muted break-all', render: (r) => r.error || '' },
+];
+
 export function DeliveriesPanel({ eventId }) {
   // The answer is stored with the event id it answers; "loading" is derived.
   const [answer, setAnswer] = useState({ id: null, data: null, error: null });
@@ -51,26 +65,11 @@ export function DeliveriesPanel({ eventId }) {
   return (
     <div className="mt-2 border-t border-osint-border/40 pt-2 text-[11px]">
       <div className="font-mono text-osint-muted">
-        {rows.length} row{rows.length === 1 ? '' : 's'} · {sum.total_attempts ?? 0} attempts · ok {sum.ok ?? 0} · pending {sum.pending ?? 0} · failed {sum.failed ?? 0} · dead {sum.dead ?? 0} · skipped {sum.skipped ?? 0}
+        {rows.length} row{rows.length === 1 ? '' : 's'} · {sum.total_attempts ?? '—'} attempts · ok {sum.ok ?? '—'} · pending {sum.pending ?? '—'} · failed {sum.failed ?? '—'} · dead {sum.dead ?? '—'} · skipped {sum.skipped ?? '—'}
       </div>
       {sum.note && <div className="text-osint-muted mt-0.5">{sum.note}</div>}
       {rows.length > 0 && (
-        <table className="w-full mt-1">
-          <thead><tr className="text-osint-muted text-left"><th className="pr-2">channel</th><th className="pr-2">target</th><th className="pr-2">attempt</th><th className="pr-2">status</th><th className="pr-2">HTTP</th><th className="pr-2">when</th><th>error</th></tr></thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.id} className="border-t border-osint-border/30 align-top">
-                <td className="pr-2 font-mono">{r.no_channel_attempted ? 'none attempted' : `${r.channel_type} #${r.channel_idx}`}</td>
-                <td className="pr-2 font-mono break-all">{r.target || '—'}</td>
-                <td className="pr-2 font-mono">{r.attempt}</td>
-                <td className="pr-2"><Pill tone={r.status === 'ok' ? 'success' : r.status === 'pending' ? 'accent' : 'danger'}>{r.status}</Pill></td>
-                <td className="pr-2 font-mono">{r.http_code ?? '—'}</td>
-                <td className="pr-2 font-mono" title={r.attempted_at || r.next_attempt_at || ''}>{r.attempted_at ? relativeTime(r.attempted_at) : r.next_attempt_at ? `next ${relativeTime(r.next_attempt_at)}` : '—'}</td>
-                <td className="text-osint-muted break-all">{r.error || ''}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <Table dense framed={false} scroll="none" className="mt-1" caption="Delivery attempts" rows={rows} columns={DELIVERY_COLUMNS} />
       )}
     </div>
   );

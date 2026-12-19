@@ -21,7 +21,6 @@ import { Button, Pill, SectionLabel } from '../../components/ui/kit.jsx';
 import ViewBelow from '../interactions/ViewBelow.jsx';
 import { ensureInteractionStyles } from '../interactions/styles.js';
 
-const API = '/api/world/aviation';
 const POLL_MS = 10_000;
 const BUSY_MS = 15_000;
 const NONE_MS = 30_000;
@@ -93,7 +92,7 @@ function AircraftCardView({ map, sel, onClose }) {
       let wait = POLL_MS;
       if (!document.hidden) {
         try {
-          const r = await fetch(apiUrl(`${API}/live?hex=${encodeURIComponent(hex)}`), { signal: ctrl.signal });
+          const r = await fetch(apiUrl(`/api/world/aviation/live?hex=${encodeURIComponent(hex)}`), { signal: ctrl.signal });
           if (r.status === 503) { wait = BUSY_MS; if (!gone) note('live', 'busy (503)'); }
           else if (!r.ok) { wait = NONE_MS; if (!gone) { setMissing(true); note('live', r.status === 404 ? 'no position (404)' : `unavailable (HTTP ${r.status})`); } }
           else {
@@ -115,7 +114,7 @@ function AircraftCardView({ map, sel, onClose }) {
   useEffect(() => {
     if (!isHex(hex)) return undefined;
     const ctrl = new AbortController();
-    getJson(`${API}/aircraft?hex=${encodeURIComponent(hex)}`, ctrl.signal)
+    getJson(`/api/world/aviation/aircraft?hex=${encodeURIComponent(hex)}`, ctrl.signal)
       .then((d) => { setIdentity(d && !d.error ? d : 'none'); note('aircraft', d && !d.error ? 'ok' : 'empty answer'); })
       .catch((e) => {
         if (e.name === 'AbortError') return;
@@ -130,7 +129,7 @@ function AircraftCardView({ map, sel, onClose }) {
   useEffect(() => {
     if (!callsign) return undefined;
     const ctrl = new AbortController();
-    getJson(`${API}/route?callsign=${encodeURIComponent(callsign)}`, ctrl.signal)
+    getJson(`/api/world/aviation/route?callsign=${encodeURIComponent(callsign)}`, ctrl.signal)
       .then((d) => {
         const found = d && (d.origin || d.destination);
         setRoute(found ? d : 'none');
@@ -252,7 +251,7 @@ function AircraftCardView({ map, sel, onClose }) {
         </Button>
         <div className="ml-auto flex flex-wrap justify-end gap-1">
           {Object.entries(status).map(([k, v]) => (
-            <Pill key={k} tone={v === 'ok' ? 'success' : v === 'pending' ? 'neutral' : /unavailable|network|busy/.test(v) ? 'danger' : 'warning'} title={`${API}/${k}: ${v}`}>
+            <Pill key={k} tone={v === 'ok' ? 'success' : v === 'pending' ? 'neutral' : /unavailable|network|busy/.test(v) ? 'danger' : 'warning'} title={'/api/world/aviation/' + `${k}: ${v}`}>
               {k} · {v}
             </Pill>
           ))}

@@ -142,6 +142,19 @@ int main(void) {
   assert(cJSON_GetArraySize(tg) == 2);
   assert(strcmp(cJSON_GetObjectItem(cJSON_GetArrayItem(tg, 0), "kind")->valuestring,
                 "snapshot") == 0);
+  /* not an operator: the feed url is scheme://host/path and says whether it
+   * was cut; no query string survives */
+  { cJSON *t0 = cJSON_GetArrayItem(tg, 0);
+    cJSON *tu = cJSON_GetObjectItem(t0, "url");
+    assert(cJSON_IsBool(cJSON_GetObjectItem(t0, "url_redacted")));
+    assert(cJSON_IsString(tu) && !strchr(tu->valuestring, '@') &&
+           (!strchr(tu->valuestring, '?') || strstr(tu->valuestring, "?..."))); }
+  cJSON_Delete(r); free(j);
+  /* an operator gets the raw url, with no redaction flag */
+  j = camera_stills_list_as(&db, DT, 50, NULL, 1);
+  r = cJSON_Parse(j);
+  tg = cJSON_GetObjectItem(cJSON_GetObjectItem(r, "meta"), "targets");
+  assert(!cJSON_GetObjectItem(cJSON_GetArrayItem(tg, 0), "url_redacted"));
   cJSON_Delete(r); free(j);
 
   /* paging across views keeps the keyset order */

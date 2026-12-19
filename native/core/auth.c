@@ -16,6 +16,7 @@
 #include <ctype.h>
 #include <stdio.h>
 #include "ratelimit.h"
+#include "../lib/joenv.h"   /* jo_env_long */
 
 static void jwks_start(void);
 
@@ -432,20 +433,26 @@ static int verify_jwks(const char *tok, const char *d1, const char *si,
  * failed verification can never leave a stale `true` behind. */
 static __thread int g_email_verified = 0;
 
-/* Supabase puts email_verified at the top level on newer projects and under
- * user_metadata on older ones; GoTrue also emits `email_confirmed_at`. Accept
- * any of them, treat anything else as unverified. */
+/* Only claims the identity provider itself controls are read. Supabase also
+ * mirrors the flag under `user_metadata`, but that object is writable by the
+ * signed-in user (auth.updateUser({data:{email_verified:true}})), so a value
+ * found there proves nothing and is NOT read (audit 2026-12-12): reading it let
+ * a user confirm their own address and claim another workspace's invite.
+ * Accepted: a top-level `email_verified` (OIDC; on Supabase a custom access
+ * token hook adds it), GoTrue's top-level `email_confirmed_at`, and
+ * `app_metadata.email_verified`, which only the service role can write.
+ * Anything else is unverified. */
 static int email_verified_claim(cJSON *j) {
   cJSON *v = cJSON_GetObjectItem(j, "email_verified");
   if (v && cJSON_IsBool(v))   return cJSON_IsTrue(v) ? 1 : 0;
   if (v && cJSON_IsString(v)) return strcmp(v->valuestring, "true") == 0;
   cJSON *ca = cJSON_GetObjectItem(j, "email_confirmed_at");
   if (ca && cJSON_IsString(ca) && ca->valuestring[0]) return 1;
-  cJSON *um = cJSON_GetObjectItem(j, "user_metadata");
-  if (um && cJSON_IsObject(um)) {
-    cJSON *uv = cJSON_GetObjectItem(um, "email_verified");
-    if (uv && cJSON_IsBool(uv))   return cJSON_IsTrue(uv) ? 1 : 0;
-    if (uv && cJSON_IsString(uv)) return strcmp(uv->valuestring, "true") == 0;
+  cJSON *am = cJSON_GetObjectItem(j, "app_metadata");
+  if (am && cJSON_IsObject(am)) {
+    cJSON *av = cJSON_GetObjectItem(am, "email_verified");
+    if (av && cJSON_IsBool(av))   return cJSON_IsTrue(av) ? 1 : 0;
+    if (av && cJSON_IsString(av)) return strcmp(av->valuestring, "true") == 0;
   }
   return 0;
 }
@@ -453,57 +460,38 @@ static int email_verified_claim(cJSON *j) {
 int auth_email_verified(void) { return g_email_verified; }
 
 /* The flag above belongs to the thread auth_check() ran on. A handler that
- * hands its request to a worker and lets the WORKER evaluate opgate_check()
- * must carry it across, or an operator admitted by PLATFORM_OPERATOR_EMAILS
- * is refused on the worker: the raw evidence and camera-still downloads
- * answered 403 to every such operator once they moved off the event loop
- * (found 2026-12-06 by calling them). Capture auth_email_verified() on the
- * request thread, call this first thing on the worker. */
+ * hands its request to a worker which then reads auth_email_verified() (the
+ * invite claim in tenant_resolve) must carry it across: capture
+ * auth_email_verified() on the request thread, call this first thing on the
+ * worker. opgate_check() no longer reads it: operators are recognised by id
+ * only since 2026-12-12. */
 void auth_email_verified_set(int verified) { g_email_verified = verified ? 1 : 0; }
 
-/* ── break-glass tokens ─────────────────────────────────────────────────────
- * keysapi_breakglass() mints an HS256 token with BREAK_GLASS_JWT_SECRET after
- * a TOTP login, for when Supabase auth is down — and nothing here ever
- * verified that secret, so every break-glass token was a 401: the emergency
- * path had never worked. It is verified now, under the issuer's own rules and
- * nothing looser: the same three env gates the issuer applies (enabled, set,
- * not reused as SUPABASE_JWT_SECRET), alg HS256, the claims the issuer writes
- * (break_glass:true, sub "break-glass-admin"), and a lifetime no longer than
- * the issuer grants. Read per call, like the issuer, so the two agree on
- * whether break-glass is on. The ALLOW carries out->break_glass, which
- * opgate_check() maps to operator and httpd.c audits per request. */
-static const char *bg_secret(void) {
-  const char *en = getenv("BREAK_GLASS_ENABLED");
-  if (!en || strcmp(en, "1") != 0) return NULL;
-  const char *s = getenv("BREAK_GLASS_JWT_SECRET");
-  if (!s || !*s) return NULL;
-  const char *sup = getenv("SUPABASE_JWT_SECRET");
-  if (sup && *sup && strcmp(s, sup) == 0) return NULL;   /* reuse guard */
-  return s;
+/* JO_JWT_LEEWAY_SEC: seconds of clock skew tolerated on exp and nbf. */
+static long jwt_leeway_sec(void) {
+  return jo_env_long("JO_JWT_LEEWAY_SEC", 30, 0, 300);
 }
 
-/* Claims check for a token whose signature verified under bg_secret(). */
-static int bg_claims_ok(cJSON *j, time_t now) {
-  cJSON *bg  = cJSON_GetObjectItem(j, "break_glass");
-  cJSON *sub = cJSON_GetObjectItem(j, "sub");
-  cJSON *iat = cJSON_GetObjectItem(j, "iat");
-  cJSON *exp = cJSON_GetObjectItem(j, "exp");
-  if (!cJSON_IsTrue(bg)) return 0;
-  if (!cJSON_IsString(sub) || strcmp(sub->valuestring, "break-glass-admin") != 0)
-    return 0;
-  if (!cJSON_IsNumber(iat) || !cJSON_IsNumber(exp)) return 0;
-  double t = (double)now;
-  if (t >= exp->valuedouble) return 0;                    /* expired      */
-  if (iat->valuedouble > t + 60) return 0;                /* minted ahead */
-  if (exp->valuedouble - iat->valuedouble > BREAK_GLASS_TTL_SEC) return 0;
-  if (exp->valuedouble - t > BREAK_GLASS_TTL_SEC + 60) return 0;
-  return 1;
+/* The shared-secret (HS256) path beside the JWKS one. Once the project's
+ * JWKS holds a signing key, tokens are asymmetric and the HS256 secret is a
+ * second way in that a leaked legacy secret keeps open: refused then, unless
+ * JO_JWT_ALLOW_HS256=1 (a migration window). With no JWKS configured, or a
+ * document with no keys, HS256 is the project's scheme and stays. */
+static int hs256_admitted(void) {
+  if (!g_url) return 1;
+  const char *allow = getenv("JO_JWT_ALLOW_HS256");
+  if (allow && !strcmp(allow, "1")) return 1;
+  cJSON *doc = jwks_doc();
+  if (!doc) return 1;                    /* not fetched yet: nothing to prefer */
+  cJSON *keys = cJSON_GetObjectItem(doc, "keys");
+  int has = cJSON_IsArray(keys) && cJSON_GetArraySize(keys) > 0;
+  cJSON_Delete(doc);
+  return !has;
 }
 
 auth_result auth_check(const char *hdr, auth_user *out) {
   g_email_verified = 0;
-  const char *bgs = bg_secret();
-  if (!g_secret && !g_url && !bgs) return AUTH_503_UNCONFIG;
+  if (!g_secret && !g_url) return AUTH_503_UNCONFIG;
 
   if (!hdr) return AUTH_401_MISSING;
   while (*hdr == ' ') hdr++;
@@ -525,16 +513,8 @@ auth_result auth_check(const char *hdr, auth_user *out) {
   /* (1) Asymmetric ES256/RS256 via the project JWKS (auth.js step 1), then
    * (2) legacy symmetric HS256 (step 2). Either verifying is sufficient. */
   int verified = verify_jwks(tok, d1, tok, si_len, sig, sig_len);
-  if (!verified && g_secret)
+  if (!verified && g_secret && hs256_admitted())
     verified = verify_hs256(g_secret, tok, si_len, sig, sig_len);
-  /* (3) break-glass, last, and only for a header that says HS256. */
-  int bg = 0;
-  if (!verified && bgs) {
-    char alg[16], kid[256];
-    if (jwt_header(tok, d1, alg, sizeof alg, kid, sizeof kid) &&
-        strcmp(alg, "HS256") == 0)
-      bg = verified = verify_hs256(bgs, tok, si_len, sig, sig_len);
-  }
   if (!verified) return AUTH_401_INVALID;
 
   size_t plen = 0;
@@ -551,34 +531,22 @@ auth_result auth_check(const char *hdr, auth_user *out) {
   cJSON *j = cJSON_Parse(pjson); free(pjson);
   if (!j) return AUTH_401_INVALID;
 
-  if (bg) {
-    /* The issuer sets neither aud nor iss, so the Supabase checks below do
-     * not apply; bg_claims_ok() is the whole of what a break-glass token must
-     * satisfy, and it is stricter than they are. */
-    int okc = bg_claims_ok(j, time(NULL));
-    cJSON_Delete(j);
-    if (!okc) return AUTH_401_INVALID;
-    if (out) {
-      snprintf(out->id, sizeof out->id, "%s", "break-glass-admin");
-      snprintf(out->email, sizeof out->email, "%s", "break-glass@local");
-      snprintf(out->role, sizeof out->role, "%s", "service_role");
-      out->break_glass = 1;
-    }
-    return AUTH_ALLOW;
-  }
-
   /* `exp` is MANDATORY and must be a number. The old form ("check it if it is
    * present and numeric") meant a token with no exp — or with exp as the
    * string "9999999999" — never expired: forever-valid credentials, issued by
    * anyone who can mint one token. jose treats a malformed exp as a failure,
    * and so must we. */
+  /* A small clock-skew leeway (JO_JWT_LEEWAY_SEC, default 30 s, at most
+   * 300): a token minted by an IdP whose clock runs a few seconds ahead was
+   * refused by nbf, and one just at exp flapped between requests. */
+  double now_d = (double)time(NULL), lw = (double)jwt_leeway_sec();
   cJSON *exp = cJSON_GetObjectItem(j, "exp");
   if (!exp || !cJSON_IsNumber(exp)) { cJSON_Delete(j); return AUTH_401_INVALID; }
-  if ((double)time(NULL) >= exp->valuedouble) {
+  if (now_d >= exp->valuedouble + lw) {
     cJSON_Delete(j); return AUTH_401_INVALID;
   }
   cJSON *nbf = cJSON_GetObjectItem(j, "nbf");   /* jose enforces nbf too */
-  if (nbf && cJSON_IsNumber(nbf) && (double)time(NULL) < nbf->valuedouble) {
+  if (nbf && cJSON_IsNumber(nbf) && now_d + lw < nbf->valuedouble) {
     cJSON_Delete(j); return AUTH_401_INVALID;
   }
   /* RFC 7519 §4.1.3: `aud` is a string OR an array of strings. Skipping the
@@ -619,7 +587,6 @@ auth_result auth_check(const char *hdr, auth_user *out) {
     cJSON *ro = cJSON_GetObjectItem(j, "role");
     snprintf(out->role, sizeof out->role, "%s",
              (ro && cJSON_IsString(ro)) ? ro->valuestring : "authenticated");
-    out->break_glass = 0;    /* a break_glass CLAIM under the IdP's key is inert */
   }
   g_email_verified = email_verified_claim(j);
   cJSON_Delete(j);

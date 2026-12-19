@@ -17,10 +17,12 @@
 import { savedStore } from '../store/savedStore.js';
 import { resetSearchStore } from '../store/searchStore.js';
 import { clearLayerCatalogCache } from '../hooks/useLayerCatalog.js';
+import { clearMapLayerCache } from '../hooks/useMapLayers.js';
+import { clearQueryCache, setQueryScope, LOCAL_DATA_OWNER_KEY } from '../api/queryClient.js';
 
 export const MAP_RECENT_SEARCHES_KEY = 'osint:map:recent-searches';
 export const CAMERA_FAVORITES_KEY = 'japanosint.cameraFavorites';
-const OWNER_KEY = 'osint:local-data-owner';
+const OWNER_KEY = LOCAL_DATA_OWNER_KEY;
 
 function lsGet(k) { try { return window.localStorage.getItem(k); } catch { return null; } }
 function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch { /* private mode */ } }
@@ -32,6 +34,8 @@ export function clearLocalUserData() {
   lsDel(CAMERA_FAVORITES_KEY);
   resetSearchStore();
   clearLayerCatalogCache();
+  clearMapLayerCache();
+  clearQueryCache();
 }
 
 export function claimLocalData(userId) {
@@ -44,4 +48,5 @@ export function claimLocalData(userId) {
 export function releaseLocalData() {
   clearLocalUserData();
   lsDel(OWNER_KEY);
+  setQueryScope(null, null);
 }

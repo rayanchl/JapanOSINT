@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { LuRefreshCw } from 'react-icons/lu';
 import { api, ApiError } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
+import { isDocumentHidden } from '../../utils/visibility.js';
 import { Section, Pill, Button, ConfirmDialog, ErrorNotice, EmptyState, LoadingState, Spinner, toast } from '../ui/kit.jsx';
 
 /**
@@ -93,15 +94,11 @@ export function RoleCard({ role, models, sw, onPick }) {
 }
 
 export default function ModelsTab() {
-  const { data: loaded, error, loading, reload } = useApi('/api/admin/models');
-  const [data, setData] = useState(null);
+  const { data, error, loading, reload, setData } = useApi('/api/admin/models');
   const [pending, setPending] = useState(null);      // { role, file }
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const wasSwitching = useRef(false);
-  // Each fresh load replaces the local copy (derived while rendering, not in an effect).
-  const [seenLoaded, setSeenLoaded] = useState(null);
-  if (loaded && loaded !== seenLoaded) { setSeenLoaded(loaded); setData(loaded); }
 
   const sw = data?.switch;
   const switching = sw?.state === 'switching';
@@ -114,10 +111,12 @@ export default function ModelsTab() {
     wasSwitching.current = switching;
     if (!switching) return undefined;
     const t = setInterval(() => {
-      api.get('/api/admin/models').then((d) => { if (d) setData(d); }).catch(() => {});
+      if (isDocumentHidden()) return;
+      // A failed poll is stated, not swallowed: the switch may have ended.
+      api.get('/api/admin/models').then((d) => { if (d) setData(d); setErr(null); }).catch((e) => setErr(e));
     }, POLL_MS);
     return () => clearInterval(t);
-  }, [switching, sw]);
+  }, [switching, sw, setData]);
 
   const confirm = async () => {
     if (!pending) return;

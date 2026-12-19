@@ -36,9 +36,11 @@
  *
  * WHERE NAMESPACES ARE NOT AVAILABLE (macOS, a container whose seccomp profile
  * refuses unshare, a kernel with unprivileged user namespaces off) the proxy
- * and the relay still run, on this process's own loopback, so every http(s)
- * request and every RTSP connection is still judged and pinned — but an RTSP
- * redirect or a non-http segment a live playlist adds later is NOT confined.
+ * still runs, on this process's own loopback, so every http(s) request is
+ * still judged — but a non-http segment a live playlist adds later is NOT
+ * confined. An RTSP input is REFUSED in that mode (netjail_plan returns -1 and
+ * says why): the relay pins only the first connection, and an RTSP redirect
+ * would leave the host unjudged.
  * In that mode the proxy also listens on THIS host's loopback for the length
  * of the run, so another local process could use it — it would get exactly
  * what ffmpeg gets, the camera policy on every destination, nothing more.
@@ -66,7 +68,7 @@ typedef struct netjail netjail;
 /* Decide the plan for a network input whose scheme (lowercased) is `scheme`.
  * Returns NJ_PROXY / NJ_RELAY, or -1 with a one-line reason in `why` when the
  * input cannot be run in a box (a scheme with no sandboxed path, an
- * unparseable or refused RTSP host). */
+ * unparseable or refused RTSP host, an rtsp input in proxy-only mode). */
 int netjail_plan(const char *input, const char *scheme, char *why, size_t cap);
 
 /* Parent, before fork. Resolves and pins a RELAY target, builds the child's
@@ -77,6 +79,15 @@ netjail *netjail_new(const char *input, int plan, int timeout_ms,
                      int *blocked, char *why, size_t cap);
 const char *netjail_input(const netjail *j);       /* what to pass to -i      */
 char *const *netjail_envp(const netjail *j);       /* the child's environment */
+
+/* The child's environment is an ALLOW-LIST, never the server's environment:
+ * the server holds JWT_SECRET, every API key and the breach-corpus key in its
+ * environment, and a decoder bug on hostile camera media must not be able to
+ * read them out of /proc/self/environ. 1 when `entry` ("NAME=value") is one a
+ * media tool may see: PATH, HOME, TMPDIR, TZ, LANG, LC_* and the FONTCONFIG_*
+ * pair (drawtext), SSL_CERT_FILE/SSL_CERT_DIR. Proxy variables are NOT here:
+ * the box sets its own. */
+int netjail_env_allowed(const char *entry);
 
 /* Child, between fork and exec. Async-signal-safe: system calls only, on data
  * netjail_new prepared. 0 on success; the caller _exit()s on anything else. */

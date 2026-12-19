@@ -56,11 +56,12 @@ static int looks_like_station(const char *s) {
 static int nearest_station(const source_ctx *ctx, double lat, double lon,
                            char *out, size_t outn) {
   char *body = jo_get(ctx, COOPS_REG, NULL, "NOAA_COOPS_WATER_LEVEL");
-  if (!body) return 0;
+  if (!body) return -1;                /* registry not read: a failure */
   cJSON *doc = cJSON_Parse(body);
   free(body);
-  if (!doc) return 0;
+  if (!doc) return -1;
   cJSON *arr = cJSON_GetObjectItem(doc, "stations");
+  if (!cJSON_IsArray(arr)) { cJSON_Delete(doc); return -1; }
   double best = 1e18;
   int found = 0;
   cJSON *s;
@@ -91,7 +92,9 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (looks_like_station(q)) {
     snprintf(station, sizeof station, "%s", q);
   } else if (jo_parse_coord(q, &qlat, &qlon)) {
-    if (!nearest_station(ctx, qlat, qlon, station, sizeof station)) return 0;
+    int ns = nearest_station(ctx, qlat, qlon, station, sizeof station);
+    if (ns < 0) return -1;             /* the station registry was not read */
+    if (!ns) return 0;
   } else {
     return 0;                          /* wrong shape -> honest empty (R3) */
   }

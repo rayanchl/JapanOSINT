@@ -38,6 +38,7 @@
 #include <time.h>
 #include "_timefmt.inc"
 #include "lib/joenv.h"
+#include "lib/joclock.h"  /* jo_iso_epoch_s */
 
 /* Node's JP_BBOX from cameraGeocode.js — a hit outside it is a wrong match on a
  * same-named place abroad, which is the common failure for short venue names. */
@@ -128,8 +129,9 @@ static double km_between(double la1, double lo1, double la2, double lo2) {
  * an honest centroid instead of a confident wrong point, which for an OSINT map
  * is the difference between "approximate" and "false". */
 static int first_jp_hit(const char *json, double *lat, double *lon,
-                        char *prov, size_t pcap,
+                        char *prov, size_t pcap, char *type, size_t tcap,
                         double anchor_lat, double anchor_lon, double max_km) {
+  if (type && tcap) type[0] = 0;
   if (!json) return 0;
   cJSON *doc = cJSON_Parse(json);
   if (!doc) return 0;
@@ -148,68 +150,136 @@ static int first_jp_hit(const char *json, double *lat, double *lon,
         km_between(anchor_lat, anchor_lon, a, b) > max_km)
       continue;                    /* right name, wrong place */
     *lat = a; *lon = b; ok = 1;
+    cJSON *ty = cJSON_GetObjectItem(it, "type");
+    if (type && tcap && cJSON_IsString(ty) && ty->valuestring)
+      snprintf(type, tcap, "%s", ty->valuestring);
     break;
   }
   cJSON_Delete(doc);
   return ok;
 }
 
-/* applyGeocodeOk / applyGeocodeFail — write the outcome back onto the row. */
+/* Is a geocoder hit's own type an AREA (its point is a centroid), not a
+ * place? Nominatim's `type`/`class` for wards, towns and the like. A camera
+ * title that resolves to a ward is a ward centroid, which is no finer than
+ * the city centroid the row already had. */
+static int type_is_area(const char *t) {
+  static const char *const AREA[] = { "administrative", "city", "town", "village",
+    "hamlet", "suburb", "quarter", "neighbourhood", "borough", "county", "state",
+    "province", "municipality", "region", "district", "city_district", "boundary",
+    "place", "island", "postcode", NULL };
+  if (!t || !*t) return 0;
+  for (int i = 0; AREA[i]; i++) if (!strcmp(t, AREA[i])) return 1;
+  return 0;
+}
+
+/* How many misses before a row is given up on, and the wait after the n-th.
+ * A miss is NOT final at once: core/geoproxyapi.c answers an empty result
+ * both when no provider knows the name and when every provider is down, so a
+ * provider outage used to stamp a permanent miss on every row it touched
+ * (audit 2026-12-12). Three misses on separate days are a real miss. */
+#define CAM_GEOCODE_MAX_MISSES 3
+#define CAM_GEOCODE_RETRY_SEC  86400
+
+/* 1 when the forward-geocode answer says every provider failed (or there is
+ * no answer at all): core/geoproxyapi.c states that as "error" beside an empty
+ * "results", so it is told apart from "no provider knows this name". */
+static int geocode_outage(const char *json) {
+  if (!json) return 1;
+  cJSON *d = cJSON_Parse(json);
+  if (!d) return 1;
+  int out = cJSON_IsString(cJSON_GetObjectItem(d, "error"));
+  cJSON_Delete(d);
+  return out;
+}
+
+/* applyGeocodeOk / applyGeocodeFail — write the outcome back onto the row.
+ * `type` is the geocoder hit's own type (may be empty).
+ *
+ * Only the geo_* keys (and lat/lon/geometry on a hit) are written, with
+ * json_set on the row's CURRENT properties. Rewriting the whole blob from the
+ * copy read at candidate time raced camera_upsert: a collector that merged a
+ * new discovery channel or seen_count into the row between the read and this
+ * write had its change overwritten. The miss counter is incremented in SQL
+ * for the same reason. `props_json` is no longer read (kept for callers). */
 static int apply_result(db_handle *db, const char *uid, const char *props_json,
                         int found, double lat, double lon, const char *prov,
-                        const char *now_iso) {
-  cJSON *p = cJSON_Parse(props_json ? props_json : "{}");
-  if (!p) p = cJSON_CreateObject();
-
-  cJSON_DeleteItemFromObject(p, "geo_geocode_attempted_at");
-  cJSON_AddStringToObject(p, "geo_geocode_attempted_at", now_iso);
-
-  if (found) {
-    cJSON_DeleteItemFromObject(p, "geo_precision");
-    cJSON_AddStringToObject(p, "geo_precision", "exact");
-    cJSON_DeleteItemFromObject(p, "geo_provenance");
-    char pv[96];
-    snprintf(pv, sizeof pv, "geocoded:%s", (prov && *prov) ? prov : "unknown");
-    cJSON_AddStringToObject(p, "geo_provenance", pv);
-    cJSON_DeleteItemFromObject(p, "geo_uncertain");
-    cJSON_AddNumberToObject(p, "geo_uncertain", 0);
-  } else {
-    cJSON_DeleteItemFromObject(p, "geo_uncertain");
-    cJSON_AddNumberToObject(p, "geo_uncertain", 1);
-  }
-  char *pj = cJSON_PrintUnformatted(p);
-  cJSON_Delete(p);
-  if (!pj) return -1;
-
+                        const char *type, const char *now_iso) {
+  (void)props_json;
   sqlite3_stmt *s;
   int rc;
   if (found) {
+    /* Never "exact": this is the camera's NAME geocoded, and what it is
+     * worth depends on what the name resolved to. A ward or town is a
+     * centroid (geo_uncertain stays 1); a place is the geocoder's point for
+     * that name. The geocoder's own type travels with it. */
+    int area = type_is_area(type);
+    char pv[96];
+    snprintf(pv, sizeof pv, "geocoded:%s", (prov && *prov) ? prov : "unknown");
     char geom[128];
     snprintf(geom, sizeof geom,
              "{\"type\":\"Point\",\"coordinates\":[%.6f,%.6f]}", lon, lat);
     rc = sqlite3_prepare_v2(db->h,
         "UPDATE intel_items SET lat=?1, lon=?2, geometry=?3, geom_source='geocoded',"
-        " properties=?4 WHERE uid=?5", -1, &s, NULL);
+        " properties=json_set(coalesce(properties,'{}'),"
+        "   '$.geo_geocode_attempted_at', ?4,"
+        "   '$.geo_precision', ?5,"
+        "   '$.geo_provenance', ?6,"
+        "   '$.geo_uncertain', ?7)"
+        " WHERE uid=?8", -1, &s, NULL);
     if (rc == SQLITE_OK) {
       sqlite3_bind_double(s, 1, lat);
       sqlite3_bind_double(s, 2, lon);
       sqlite3_bind_text(s, 3, geom, -1, SQLITE_TRANSIENT);
-      sqlite3_bind_text(s, 4, pj, -1, SQLITE_TRANSIENT);
-      sqlite3_bind_text(s, 5, uid, -1, SQLITE_TRANSIENT);
+      sqlite3_bind_text(s, 4, now_iso, -1, SQLITE_TRANSIENT);
+      sqlite3_bind_text(s, 5, area ? "geocoded-area-centroid" : "geocoded-place-name",
+                        -1, SQLITE_STATIC);
+      sqlite3_bind_text(s, 6, pv, -1, SQLITE_TRANSIENT);
+      sqlite3_bind_int(s, 7, area ? 1 : 0);
+      sqlite3_bind_text(s, 8, uid, -1, SQLITE_TRANSIENT);
     }
   } else {
     rc = sqlite3_prepare_v2(db->h,
-        "UPDATE intel_items SET properties=?1 WHERE uid=?2", -1, &s, NULL);
+        "UPDATE intel_items SET properties=json_set(coalesce(properties,'{}'),"
+        "   '$.geo_geocode_misses',"
+        "     coalesce(json_extract(properties,'$.geo_geocode_misses'),0)+1,"
+        "   '$.geo_geocode_last_miss_at', ?1,"
+        "   '$.geo_uncertain', 1)"
+        " WHERE uid=?2", -1, &s, NULL);
     if (rc == SQLITE_OK) {
-      sqlite3_bind_text(s, 1, pj, -1, SQLITE_TRANSIENT);
+      sqlite3_bind_text(s, 1, now_iso, -1, SQLITE_TRANSIENT);
       sqlite3_bind_text(s, 2, uid, -1, SQLITE_TRANSIENT);
     }
   }
-  if (rc != SQLITE_OK) { free(pj); return -1; }
+  if (rc != SQLITE_OK) return -1;
   rc = sqlite3_step(s);
   sqlite3_finalize(s);
-  free(pj);
   if (rc != SQLITE_DONE) return -1;
+
+  if (found && type && *type) {
+    if (sqlite3_prepare_v2(db->h,
+          "UPDATE intel_items SET properties=json_set(properties,"
+          "'$.geo_geocode_type',?1) WHERE uid=?2", -1, &s, NULL) == SQLITE_OK) {
+      sqlite3_bind_text(s, 1, type, -1, SQLITE_TRANSIENT);
+      sqlite3_bind_text(s, 2, uid, -1, SQLITE_TRANSIENT);
+      sqlite3_step(s);
+      sqlite3_finalize(s);
+    }
+  }
+  if (!found) {
+    /* The third miss (on separate days) is final. */
+    if (sqlite3_prepare_v2(db->h,
+          "UPDATE intel_items SET properties=json_set(properties,"
+          "'$.geo_geocode_attempted_at',?1) WHERE uid=?2"
+          " AND json_extract(properties,'$.geo_geocode_misses') >= ?3",
+          -1, &s, NULL) == SQLITE_OK) {
+      sqlite3_bind_text(s, 1, now_iso, -1, SQLITE_TRANSIENT);
+      sqlite3_bind_text(s, 2, uid, -1, SQLITE_TRANSIENT);
+      sqlite3_bind_int(s, 3, CAM_GEOCODE_MAX_MISSES);
+      sqlite3_step(s);
+      sqlite3_finalize(s);
+    }
+  }
   /* properties is mirrored into intel_items_fts.props, and this UPDATE goes
    * around intel.c's emit(). Without the re-mirror the address this pod just
    * resolved shows in the camera's detail pane and is permanently unfindable
@@ -236,6 +306,8 @@ static int pod_run(const source_ctx *ctx, intel_sink *sink) {
     " WHERE record_type='camera' AND uid LIKE 'camera-discovery|%'"
     "   AND json_extract(properties,'$.geo_precision') IN ('prefecture','city')"
     "   AND json_extract(properties,'$.geo_geocode_attempted_at') IS NULL"
+    "   AND (json_extract(properties,'$.geo_geocode_last_miss_at') IS NULL"
+    "        OR json_extract(properties,'$.geo_geocode_last_miss_at') <= ?2)"
     " ORDER BY fetched_at ASC LIMIT ?1";
 
   sqlite3_stmt *s;
@@ -245,6 +317,10 @@ static int pod_run(const source_ctx *ctx, intel_sink *sink) {
     return 0;
   }
   sqlite3_bind_int(s, 1, budget);
+  /* A row that missed is looked at again a day later (see apply_result). */
+  char retry_cut[40] = "";
+  jo_iso_epoch_s(time(NULL) - CAM_GEOCODE_RETRY_SEC, retry_cut, sizeof retry_cut);
+  sqlite3_bind_text(s, 2, retry_cut, -1, SQLITE_TRANSIENT);
 
   char (*uids)[512] = calloc((size_t)budget, sizeof *uids);
   char (*names)[512] = calloc((size_t)budget, sizeof *names);
@@ -279,25 +355,43 @@ static int pod_run(const source_ctx *ctx, intel_sink *sink) {
   if (!stamped)
     fprintf(stderr, "[cam-geocode] cannot render the run timestamp — pass skipped\n");
 
-  int hit = 0, miss = 0;
+  int hit = 0, miss = 0, outage = 0;
   for (int i = 0; stamped && i < n; i++) {
     char q[512];
     clean_name(names[i], q, sizeof q);
     if (strlen(q) < 3) {                 /* nothing to look up */
-      apply_result(ctx->db, uids[i], props[i], 0, 0, 0, NULL, now);
+      /* Nothing to look up is final at once: no retry can change it. */
+      apply_result(ctx->db, uids[i], props[i], 0, 0, 0, NULL, NULL, now);
+      sqlite3_stmt *f;
+      if (sqlite3_prepare_v2(ctx->db->h,
+            "UPDATE intel_items SET properties=json_set(properties,"
+            "'$.geo_geocode_attempted_at',?1) WHERE uid=?2", -1, &f, NULL) == SQLITE_OK) {
+        sqlite3_bind_text(f, 1, now, -1, SQLITE_TRANSIENT);
+        sqlite3_bind_text(f, 2, uids[i], -1, SQLITE_TRANSIENT);
+        sqlite3_step(f);
+        sqlite3_finalize(f);
+      }
       miss++;
       continue;
     }
-    char prov[64] = {0};
+    char prov[64] = {0}, gtype[64] = {0};
     double lat = 0, lon = 0;
     char *json = geoproxy_geocode_forward_online(q, NULL);
-    int ok = first_jp_hit(json, &lat, &lon, prov, sizeof prov,
+    if (geocode_outage(json)) {
+      /* Every provider failed (or no answer was built): nothing was learnt
+       * about this name, so it is not a miss. The row stays a candidate. */
+      free(json);
+      outage++;
+      if (ctx->cancel && *ctx->cancel) break;
+      continue;
+    }
+    int ok = first_jp_hit(json, &lat, &lon, prov, sizeof prov, gtype, sizeof gtype,
                           alat[i], alon[i], (double)max_km);
     free(json);
     if (ok) {
-      if (apply_result(ctx->db, uids[i], props[i], 1, lat, lon, prov, now) == 0) hit++;
+      if (apply_result(ctx->db, uids[i], props[i], 1, lat, lon, prov, gtype, now) == 0) hit++;
     } else {
-      apply_result(ctx->db, uids[i], props[i], 0, 0, 0, NULL, now);
+      apply_result(ctx->db, uids[i], props[i], 0, 0, 0, NULL, NULL, now);
       miss++;
     }
     if (ctx->cancel && *ctx->cancel) break;
@@ -307,8 +401,11 @@ static int pod_run(const source_ctx *ctx, intel_sink *sink) {
   free(uids); free(names); free(props); free(alat); free(alon);
 
   fprintf(stderr, "[cam-geocode] candidates=%d resolved=%d unresolved=%d "
-                  "(budget %d, max %d km from anchor)\n",
-          n, hit, miss, budget, max_km);
+                  "geocoder-failed=%d (budget %d, max %d km from anchor)\n",
+          n, hit, miss, outage, budget, max_km);
+  /* Every lookup of the pass met a geocoder outage: the pass did nothing, and
+   * that is a failure, not a quiet tick. */
+  if (outage > 0 && hit == 0 && miss == 0) return -1;
   return 0;                       /* a pod with nothing to do is not an error */
 }
 

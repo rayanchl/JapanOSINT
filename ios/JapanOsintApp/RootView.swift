@@ -252,6 +252,7 @@ struct RootView: View {
                 case .aoi:            AOIListView()
                 case .watchlists:     WatchlistsView()
                 case .breachMonitors: BreachMonitorsView()
+                case .entityMerges:   EntityMergeReviewView()
                 }
             }
         }

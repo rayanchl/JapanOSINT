@@ -22,26 +22,61 @@ import SwiftUI
 /// `client/src/utils/entityVisuals.js`. The colour is the web chip's exact
 /// Tailwind-400 dot colour (palette `dot` in entityVisuals.js), so a type is
 /// the same hue on both platforms; types without one use `entityTint(for:)`.
+/// `textColor` is what a chip's glyph and label are drawn in: the 400 dot in
+/// dark mode, the family's Tailwind-700 in light mode (web `light:text-*-700`),
+/// because 400-weight text on a light surface is low contrast. Fills, strokes
+/// and graph nodes keep `color`.
 struct EntityStyle: Equatable {
     let label: String
     let symbol: String
     let color: Color
+    let textColor: Color
 
-    init(label: String, symbol: String, color: Color) {
+    init(label: String, symbol: String, color: Color, textColor: Color? = nil) {
         self.label = label
         self.symbol = symbol
         self.color = color
+        self.textColor = textColor ?? color
     }
 
     /// Style for a raw entity type string, e.g. `"email"`, `"IP"`, `"org"`.
     init(_ type: String) {
         let key = canonicalEntityType(type)
+        let dotHex = EntityStyle.dot[key]
+        let color = dotHex.map { Color(hex: $0) } ?? entityTint(for: type)
+        let text = dotHex.flatMap { EntityStyle.lightText[$0] }
+            .map { Color.compatDynamic(light: Color(hex: $0), dark: color) }
         self.init(label: entityTypeLabel(type),
                   symbol: entityIcon(for: type),
-                  color: EntityStyle.dot[key].map { Color(hex: $0) } ?? entityTint(for: type))
+                  color: color,
+                  textColor: text)
     }
 
-    static let fallback = EntityStyle(label: "Entity", symbol: "tag", color: Color(hex: "9ca3af"))
+    static let fallback = EntityStyle(label: "Entity", symbol: "tag", color: Color(hex: "9ca3af"),
+                                      textColor: Color.compatDynamic(light: Color(hex: "374151"),
+                                                                     dark: Color(hex: "9ca3af")))
+
+    /// Light-mode chip text: each palette family's Tailwind-700, keyed by that
+    /// family's 400 dot (entityVisuals.js `light:text-*-700`).
+    private static let lightText: [String: String] = [
+        "60a5fa": "1d4ed8",  // blue
+        "4ade80": "15803d",  // green
+        "c084fc": "7e22ce",  // purple
+        "facc15": "a16207",  // yellow
+        "f472b6": "be185d",  // pink
+        "818cf8": "4338ca",  // indigo
+        "fb923c": "c2410c",  // orange
+        "fb7185": "be123c",  // rose
+        "fbbf24": "b45309",  // amber
+        "38bdf8": "0369a1",  // sky
+        "22d3ee": "0e7490",  // cyan
+        "34d399": "047857",  // emerald
+        "2dd4bf": "0f766e",  // teal
+        "94a3b8": "334155",  // slate
+        "f87171": "b91c1c",  // red
+        "a78bfa": "6d28d9",  // violet
+        "9ca3af": "374151",  // gray
+    ]
 
     /// Web palette `dot` colours (entityVisuals.js `C.*.dot`) per canonical type.
     private static let dot: [String: String] = [
@@ -87,7 +122,7 @@ struct EntityTypeChip: View {
         }
         .padding(.horizontal, Space.sm - 2)
         .padding(.vertical, 2)
-        .foregroundStyle(style.color)
+        .foregroundStyle(style.textColor)
         .background(style.color.opacity(0.15), in: Capsule())
         .overlay {
             Capsule().strokeBorder(style.color.opacity(0.3), lineWidth: Stroke.hairline)

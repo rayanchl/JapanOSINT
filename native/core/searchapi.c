@@ -128,6 +128,13 @@ static int owner_matches(db_handle *db, const char *id, const char *tenant_id) {
 char *searchapi_analyze(db_handle *db, const char *tenant_id,
                         const char *user_id, const char *query, int max_rounds,
                         int *out_status) {
+  return searchapi_analyze_ex(db, tenant_id, user_id, query, max_rounds, 0,
+                              out_status);
+}
+
+char *searchapi_analyze_ex(db_handle *db, const char *tenant_id,
+                           const char *user_id, const char *query,
+                           int max_rounds, int review, int *out_status) {
   if (out_status) *out_status = 400;
   if (!query) return NULL;
   /* No owner, no run: an ownerless run would be readable by every tenant. */
@@ -172,11 +179,15 @@ char *searchapi_analyze(db_handle *db, const char *tenant_id,
     if (out_status) *out_status = 500;
     return NULL;
   }
-  if (!progress_create_owned(id, query, max_rounds > 0 ? max_rounds : 5,
-                             tenant_id, skey)) {
+  osint_request *prq = progress_create_owned(id, query,
+                                             max_rounds > 0 ? max_rounds : 5,
+                                             tenant_id, skey);
+  if (!prq) {
     run_slot_release();
     return NULL;
   }
+  /* Before the run thread exists, so the pipeline never reads it unset. */
+  if (review) progress_set_review(prq, 1);
   /* Starting a run is always a committed search, so it goes into the
    * workspace's search history here, for every client (decided 2026-10-09).
    * The result count is not known yet: the run's own row carries it. */
@@ -221,6 +232,7 @@ char *searchapi_analyze(db_handle *db, const char *tenant_id,
   cJSON_AddStringToObject(o, "stream_key", skey);
   cJSON_AddStringToObject(o, "status", "processing");
   cJSON_AddStringToObject(o, "query", query);
+  cJSON_AddBoolToObject(o, "review", review ? 1 : 0);
   char *s = cJSON_PrintUnformatted(o);
   cJSON_Delete(o);
   return s;

@@ -22,6 +22,7 @@
 #include "../core/httpclient.h"
 #include "../third_party/cJSON.h"
 #include "jsonbig.h"      /* exact integers beyond 2^53: ids must not collide */
+#include "utf8.h"         /* utf8_complete_len: a cut label never splits a character */
 #include <ctype.h>
 #include <math.h>
 #include <limits.h>
@@ -65,6 +66,42 @@
 #define HP_MAT_FLAT_LEAVES 1024
 #define HP_FLAT_DEPTH        32   /* exhaustive-ok: recursion bound; deeper subtrees are stored whole, not dropped */
 #define HP_HTTP_TIMEOUT 20000
+
+/* HP_LOGURL (a URL as it may appear in a log line, query cut) lives in
+ * lib/jocore.h, shared with pagewalk, jsonstream and arcgis_dir. */
+
+/* The page size a URL asks for in its query (Count=1000, limit=32000,
+ * rows=500, ...), or -1. Used only to recognise a one-request row whose answer
+ * came back exactly that full: KKJ caps Count at 1,000 and honours no offset,
+ * so a reply of exactly 1,000 with no stated total is a cut, not a whole. */
+static long hp_url_size_param(const char *u) {
+  return pw_url_size_any(u);   /* the spelling list lives in lib/pagewalk.c */
+}
+
+/* The size a ONE-REQUEST answer is full at: the URL's size parameter, lowered
+ * to the server's own documented ceiling where the host caps below what was
+ * asked. Nominatim's /search documents `limit` as "cannot be more than 40", so
+ * OPENSTREETMAP_NOMINATIM's limit=50 came back with 40 and never read as full
+ * — the exact-equality test saw 40 != 50 and disclosed nothing. Only caps an
+ * upstream DOCUMENTS belong here; a guessed cap would flag honest short
+ * answers as cuts. -1 when the URL states no size. */
+static long hp_url_full_size(const char *u) {
+  static const struct { const char *host, *path; long cap; } CAPS[] = {
+    { "nominatim.openstreetmap.org", "/search", 40 },  /* nominatim.org/release-docs/latest/api/Search/ */
+    { NULL, NULL, 0 } };
+  long n = hp_url_size_param(u);
+  if (n <= 0 || !u) return n;
+  char *h = pw_host_of(u);
+  if (!h) return n;
+  const char *path = strstr(u, "://");
+  path = path ? strchr(path + 3, '/') : NULL;
+  for (int i = 0; CAPS[i].host; i++)
+    if (!strcasecmp(h, CAPS[i].host) && path &&
+        !strncmp(path, CAPS[i].path, strlen(CAPS[i].path)) && n > CAPS[i].cap)
+      n = CAPS[i].cap;
+  free(h);
+  return n;
+}
 /* The page ceiling for a row that declares its own paging is jo_page_max()
  * (lib/pagewalk.c) — the SAME bound and the same $JO_PAGE_MAX knob as the
  * generated fleet and as this engine's own page_walk rows. It was a private
@@ -408,6 +445,23 @@ static void hp_vars_build(hp_vars *v, const char *entity, const char *key) {
   if (key) { v->key = hp_urlenc(key); v->keyb64 = hp_b64_userpass(key); }
 }
 
+/* A URL as it may be STORED in a record (endpoint, detail_url, a notice's
+ * failed_page_url): the row's expanded {key} (and {keyb64}) put back as the
+ * literal tokens, credential-named query values and userinfo replaced
+ * (pw_url_redact). Every hpengine record stored the expanded key in
+ * properties_json under "endpoint" — 143 keyed rows' API keys readable by
+ * anyone who could read the record (review 2026-12-13). malloc'd. */
+static char *hp_str_replace_tok(const char *s, const char *tok, const char *val);
+static char *hp_url_redact(const char *url, const hp_vars *v) {
+  if (!url) return NULL;
+  char *a = pw_url_redact(url, v && v->key && *v->key ? v->key : NULL);
+  if (a && v && v->keyb64 && *v->keyb64 && strstr(a, v->keyb64)) {
+    char *b = hp_str_replace_tok(a, v->keyb64, "{keyb64}");
+    if (b) { free(a); a = b; }
+  }
+  return a;
+}
+
 /* Set `key=value` in a URL's query string: REPLACE an existing occurrence,
  * append only when there is none. This is lib/pagewalk.c's pw_url_set (the one
  * URL-parameter setter; a second copy here appended after a `#fragment`).
@@ -491,13 +545,80 @@ static char *hp_str_replace_tok(const char *s, const char *tok, const char *val)
   return out;
 }
 
+/* {Q}, the RAW entity, made safe for the place it lands (review 2026-12-13).
+ * It was substituted byte for byte everywhere, so an entity carrying a quote
+ * broke out of a JSON POST body ({"q":"{Q}"} with `a"}`), a CR/LF reached a
+ * header, and "../x" or "a?b#c" rewrote a URL path. Raw is still what a URL
+ * path needs (owner/repo, a DOI keeps its slash), so the URL form keeps
+ * `/ : @` and every unreserved character and percent-encodes the rest; a JSON
+ * body gets JSON string escaping, an XML body XML escaping, and anything else
+ * loses its control characters. */
+#define HP_CTX_URL  0
+#define HP_CTX_BODY 1
+#define HP_CTX_HDR  2
+static char *hp_q_for(const char *raw, const char *tmpl, int ctx) {
+  if (!raw) return NULL;
+  size_t n = strlen(raw);
+  char *o = malloc(n * 6 + 1), *w = o;
+  if (!o) return NULL;
+  static const char hex[] = "0123456789ABCDEF";
+  const char *t = tmpl;
+  while (t && isspace((unsigned char)*t)) t++;
+  int json = ctx == HP_CTX_BODY && t && (*t == '{' || *t == '[');
+  int xml  = ctx == HP_CTX_BODY && t && *t == '<';
+  for (const unsigned char *p = (const unsigned char *)raw; *p; p++) {
+    unsigned char c = *p;
+    if (ctx == HP_CTX_URL) {
+      if (isalnum(c) || c == '-' || c == '_' || c == '.' || c == '~' ||
+          c == '/' || c == ':' || c == '@') *w++ = (char)c;
+      else { *w++ = '%'; *w++ = hex[c >> 4]; *w++ = hex[c & 15]; }
+    } else if (json) {
+      if (c == '"' || c == '\\') { *w++ = '\\'; *w++ = (char)c; }
+      else if (c < 0x20) { w += sprintf(w, "\\u%04x", c); }
+      else *w++ = (char)c;
+    } else if (xml) {
+      const char *ent = c == '<' ? "&lt;" : c == '>' ? "&gt;" : c == '&' ? "&amp;"
+                      : c == '"' ? "&quot;" : c == '\'' ? "&apos;" : NULL;
+      if (ent) { size_t el = strlen(ent); memcpy(w, ent, el); w += el; }
+      else if (c >= 0x20 || c == '\t') *w++ = (char)c;
+    } else {
+      if (c >= 0x20 && c != 0x7f) *w++ = (char)c;   /* no CR/LF into a header or form */
+    }
+  }
+  *w = 0;
+  return o;
+}
+
+/* Does `url` place {Q} in its PATH (before any '?') while the entity holds
+ * "..", '?', '#' or whitespace? Such an entity would climb the path or start
+ * a query of its own; the row is not asked rather than fired at a URL the
+ * entity rewrote. */
+static int hp_q_path_refused(const char *url, const hp_vars *v) {
+  const char *q = url ? strstr(url, "{Q}") : NULL;
+  if (!q || !v->raw) return 0;
+  const char *qm = strchr(url, '?');
+  if (qm && qm < q) return 0;                      /* in the query: encoded, fine */
+  const char *r = v->raw;
+  if (strstr(r, "..") || strpbrk(r, "?#")) return 1;
+  for (; *r; r++) if (isspace((unsigned char)*r)) return 1;
+  return 0;
+}
+
+static char *hp_expand_ctx(const char *tmpl, const hp_vars *v,
+                           const char *extra_name, const char *extra_val, int ctx);
 static char *hp_expand(const char *tmpl, const hp_vars *v,
                        const char *extra_name, const char *extra_val) {
+  return hp_expand_ctx(tmpl, v, extra_name, extra_val, HP_CTX_URL);
+}
+
+static char *hp_expand_ctx(const char *tmpl, const hp_vars *v,
+                           const char *extra_name, const char *extra_val, int ctx) {
   if (!tmpl) return NULL;
   size_t cap = strlen(tmpl) + 512, len = 0;
   char *out = malloc(cap);
   if (!out) return NULL;
   char dbuf[128], nbuf[32];
+  char *qsub = NULL;                    /* {Q} for this context, built once */
   for (const char *p = tmpl; *p; ) {
     const char *sub = NULL;
     size_t skip = 0;
@@ -506,6 +627,25 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
       if (close && close - p < 12 &&    /* main's token-length bound */
           !memchr(p + 1, '{', (size_t)(close - p - 1)) &&   /* unterminated */
           datetok_render_any(p + 1, (size_t)(close - p - 1), v->now, 0, 0, 'd', dbuf, sizeof dbuf)) {
+        sub = dbuf;
+        skip = (size_t)(close - p) + 1;
+      }
+    } else if (*p == '{' && !strncmp(p + 1, "quarter}", 8)) {
+      /* {quarter}: the calendar quarter of the day {date} renders (datetok). */
+      if (datetok_render_any("quarter", 7, v->now, v->tz_min, v->day_shift,
+                             v->shift_unit, dbuf, sizeof dbuf)) {
+        sub = dbuf;
+        skip = 9;
+      }
+    } else if (*p == '{' && !strncmp(p + 1, "epoch", 5) && p[6] && strchr("}+-:", p[6])) {
+      /* {epoch}, {epoch-7d}, {epoch-6h:ms}: epoch instants relative to the
+       * run's one `now` (lib/datetok.c datetok_epoch). For a windowed upstream
+       * that takes from=/until= as Unix seconds (IODA), whose window was
+       * otherwise frozen at authoring. UTC and not stepped by date_back. */
+      const char *close = strchr(p, '}');
+      if (close && close - p < 24 &&
+          !memchr(p + 1, '{', (size_t)(close - p - 1)) &&
+          datetok_epoch(p + 1, (size_t)(close - p - 1), v->now, dbuf, sizeof dbuf)) {
         sub = dbuf;
         skip = (size_t)(close - p) + 1;
       }
@@ -551,7 +691,7 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
         char tok[12] = {0};
         memcpy(tok, p + 1, tn);
         if      (!strcmp(tok, "q"))      sub = v->enc;
-        else if (!strcmp(tok, "Q"))      sub = v->raw;
+        else if (!strcmp(tok, "Q"))      sub = qsub ? qsub : (qsub = hp_q_for(v->raw, tmpl, ctx));
         else if (!strcmp(tok, "qd"))     sub = v->digits;
         else if (!strcmp(tok, "qc"))     sub = v->cik10;
         else if (!strcmp(tok, "qh"))     sub = v->host;
@@ -575,13 +715,14 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
     if (len + add + 1 > cap) {
       cap = (len + add + 1) * 2;
       char *n = realloc(out, cap);
-      if (!n) { free(out); return NULL; }
+      if (!n) { free(out); free(qsub); return NULL; }
       out = n;
     }
     if (sub) { memcpy(out + len, sub, add); len += add; p += skip; }
     else     { out[len++] = *p++; }
   }
   out[len] = 0;
+  free(qsub);
   return out;
 }
 
@@ -604,7 +745,10 @@ static int hp_needs_missing(const char *tmpl, const hp_vars *v) {
  * so is meaningful on a scheduled run where there is no entity — see hp_run. */
 static int hp_uses_entity(const char *tmpl) {
   if (!tmpl) return 0;
-  return strstr(tmpl, "{q") != NULL || strstr(tmpl, "{Q}") != NULL;
+  /* {quarter} starts "{q" too and is a DATE token, not the entity. */
+  for (const char *p = strstr(tmpl, "{q"); p; p = strstr(p + 2, "{q"))
+    if (strncmp(p, "{quarter}", 9) != 0) return 1;
+  return strstr(tmpl, "{Q}") != NULL;
 }
 
 /* ── entity shape gate ───────────────────────────────────────────────────── */
@@ -1095,6 +1239,10 @@ static void hp_put_whole(cJSON *out, const char *key, const cJSON *node, int *dr
   else if (drops) (*drops)++;
 }
 
+/* Set only around a CSV row's flatten (hp_csv_flat): there "" may be a cell
+ * the parser padded, not one the upstream sent. */
+static _Thread_local int g_flat_drop_blank = 0;
+
 static void hp_flatten_c(const cJSON *node, const char *prefix, cJSON *out,
                          int depth, int *drops, int *trunc) {
   (void)trunc;
@@ -1109,8 +1257,18 @@ static void hp_flatten_c(const cJSON *node, const char *prefix, cJSON *out,
     else if (ch->string) key = hp_key_make(kbuf, sizeof kbuf, prefix, ch->string, 0);
     else continue;
     if (!key) { if (drops) (*drops)++; continue; }
-    if (cJSON_IsString(ch) && ch->valuestring && ch->valuestring[0])
-      cJSON_AddStringToObject(out, key, ch->valuestring);
+    /* null and "" are values the upstream SENT ("no end date", "no middle
+     * name") and are stored as such; they were dropped, so a record could not
+     * say a field was present-and-empty rather than absent (review
+     * 2026-12-13). They take no part in the content hash (hp_content_hash)
+     * or in the empty-slot test (hp_flat_has_value), so no uid moves. */
+    if (cJSON_IsString(ch) && ch->valuestring) {
+      if (ch->valuestring[0] || !g_flat_drop_blank)
+        cJSON_AddStringToObject(out, key, ch->valuestring);
+    }
+    else if (cJSON_IsNull(ch)) {
+      if (!g_flat_drop_blank) cJSON_AddNullToObject(out, key);
+    }
     else if (cJSON_IsNumber(ch))
       cJSON_AddNumberToObject(out, key, ch->valuedouble);
     else if (cJSON_IsBool(ch))
@@ -1175,11 +1333,16 @@ static void hp_flat_reset(void) { g_flat_drops = 0; g_flat_trunc = 0; hp_geom_cl
  * `id` to the element and `@id` to the attribute, never one for the other. */
 static const cJSON *hp_flat_get(const cJSON *flat, const char *name) {
   if (!flat || !name || !*name) return NULL;
+  /* A stored null / "" is not a value to key, title or hop on: skipped, so
+   * every lookup resolves exactly as it did when the flatten dropped them. */
   const cJSON *ex = cJSON_GetObjectItem(flat, name);
-  if (ex) return ex;
+  if (ex && !(cJSON_IsNull(ex) || (cJSON_IsString(ex) && (!ex->valuestring || !ex->valuestring[0]))))
+    return ex;
   const cJSON *it;
   cJSON_ArrayForEach(it, flat) {
     if (!it->string) continue;
+    if (cJSON_IsNull(it) || (cJSON_IsString(it) && (!it->valuestring || !it->valuestring[0])))
+      continue;
     const char *dot = strrchr(it->string, '.');
     const char *last = dot ? dot + 1 : it->string;
     if (*last == '@' && name[0] != '@') last++;
@@ -1247,12 +1410,11 @@ static void hp_fnv_hex(const char *s, char out[17]);   /* defined below; the
 #define HP_PICK_DISPLAY 0
 #define HP_PICK_IDENT   1
 #define HP_PICK_TEXT_CAP 512    /* scratch for a display pick (title/body/date/link) */
-static const char *hp_pick_s(const cJSON *flat, const char *csv_keys,
-                             const char *const *fallback,
-                             char *scratch, size_t cap, int ident) {
-  char buf[512];
-  if (csv_keys && *csv_keys) {
-    snprintf(buf, sizeof buf, "%s", csv_keys);
+/* `buf` is the caller's mutable copy of the key list (or NULL). */
+static const char *hp_pick_s_in(const cJSON *flat, char *buf,
+                                const char *const *fallback,
+                                char *scratch, size_t cap, int ident) {
+  if (buf && *buf) {
     /* strtok_r: hp_pick runs for every record on every concurrent dispatch
      * worker, and strtok's cursor is a process-global (see jsonlist.c:246). */
     char *save = NULL;
@@ -1327,6 +1489,29 @@ static const char *hp_pick_s(const cJSON *flat, const char *csv_keys,
     if (r) return r;
   }
   return NULL;
+}
+
+/* A key list is split in a mutable copy. It used to be a 512-byte stack copy,
+ * so a longer list (a 553-byte FPDS composite, 2026-11-23) was CUT mid-token
+ * and the row keyed on whatever the cut left, said only on stderr at
+ * registration (audit 2026-12-12). A longer list is now copied to the heap
+ * whole. Nothing returned points into the copy (only into `scratch` or the
+ * record), so it is freed here. */
+static const char *hp_pick_s(const cJSON *flat, const char *csv_keys,
+                             const char *const *fallback,
+                             char *scratch, size_t cap, int ident) {
+  char sbuf[512], *heap = NULL, *b = NULL;
+  if (csv_keys && *csv_keys) {
+    size_t n = strlen(csv_keys);
+    if (n < sizeof sbuf) { memcpy(sbuf, csv_keys, n + 1); b = sbuf; }
+    else if ((heap = strdup(csv_keys)) != NULL) b = heap;
+    else {                                                            /* OOM only */
+      memcpy(sbuf, csv_keys, sizeof sbuf - 1); sbuf[sizeof sbuf - 1] = 0; b = sbuf;
+    }
+  }
+  const char *r = hp_pick_s_in(flat, b, fallback, scratch, cap, ident);
+  free(heap);
+  return r;
 }
 
 static const char *TITLE_FALLBACK[] = {
@@ -1429,6 +1614,7 @@ typedef struct {
    * one, so the transport rule (>=500 is a hard error, everything else is an
    * honest empty) can be applied to it unchanged. */
   int   upstream_error;
+  int   xml_unclosed;       /* an XML record element never closed: the body was cut */
   long  err_code;
   char  err_msg[256];       /* the document's own message, quoted in the notice */
   /* The response was HTTP 200 but its body could not be read in the row's
@@ -1715,6 +1901,21 @@ static int hp_html_kv(const char *html, cJSON *flat) {
  * is stamped on the record (`_detail_error`, `_detail_pending`) so an absent
  * detail block is distinguishable from a detail block that came back empty. */
 #define HP_DETAIL_CACHE_MAX 4096
+static int hp_json_error_doc(cJSON *doc, char *msg, size_t cap, long *code);
+static int hp_json_refusal_doc(const cJSON *doc, char *msg, size_t cap);
+
+/* The detail key's value as text, whole (heap). It was copied into a
+ * 256-byte buffer, so a longer id — a URL, a composite key — was cut and the
+ * hop fetched a different, usually missing, record (review 2026-12-13). NULL
+ * for a non-scalar or an empty value. */
+static char *hp_detail_id(const cJSON *idv) {
+  char nb[64];
+  const char *v = NULL;
+  if (cJSON_IsString(idv)) v = idv->valuestring;
+  else if (cJSON_IsNumber(idv)) { snprintf(nb, sizeof nb, "%.0f", idv->valuedouble); v = nb; }
+  if (!v || !v[0]) return NULL;
+  return strdup(v);
+}
 
 /* The detail URL this record's hop would fetch, or NULL (no key on the record,
  * or a key that is not a scalar). Shared by the cache lookup and the hop. */
@@ -1723,16 +1924,14 @@ static char *hp_detail_url_for(hp_run_state *st, const cJSON *flat) {
   if (!s->detail_url || !s->detail_key) return NULL;
   const cJSON *idv = hp_flat_get(flat, s->detail_key);
   if (!idv) return NULL;
-  char idbuf[256];
-  if (cJSON_IsString(idv)) snprintf(idbuf, sizeof idbuf, "%s", idv->valuestring);
-  else if (cJSON_IsNumber(idv)) snprintf(idbuf, sizeof idbuf, "%.0f", idv->valuedouble);
-  else return NULL;
-  if (!idbuf[0]) return NULL;
+  char *idbuf = hp_detail_id(idv);
+  if (!idbuf) return NULL;
   int whole = !strncmp(s->detail_url, "{v}", 3) &&
               (!strncmp(idbuf, "https://", 8) || !strncmp(idbuf, "http://", 7));
   char *enc = whole ? NULL : hp_urlenc(idbuf);
   char *url = hp_expand(s->detail_url, st->vars, "v", enc ? enc : idbuf);
   free(enc);
+  free(idbuf);
   return url;
 }
 
@@ -1761,11 +1960,8 @@ static void hp_deepen(hp_run_state *st, cJSON *flat) {
     cJSON_AddStringToObject(flat, "_detail_error", "list record carries no detail key");
     return;
   }
-  char idbuf[256];
-  if (cJSON_IsString(idv)) snprintf(idbuf, sizeof idbuf, "%s", idv->valuestring);
-  else if (cJSON_IsNumber(idv)) snprintf(idbuf, sizeof idbuf, "%.0f", idv->valuedouble);
-  else return;
-  if (!idbuf[0]) return;
+  char *idbuf = hp_detail_id(idv);   /* whole, heap: see hp_detail_id() */
+  if (!idbuf) return;
   /* The keys `flat` held before the hop, so a success can cache exactly what
    * the hop merged and nothing of the list record. */
   int before = cJSON_GetArraySize(flat);
@@ -1792,10 +1988,10 @@ static void hp_deepen(hp_run_state *st, cJSON *flat) {
       while (*seg) {
         const char *sl = strchr(seg, '/');
         size_t sn = sl ? (size_t)(sl - seg) : strlen(seg);
-        char one[256];
-        if (sn >= sizeof one) sn = sizeof one - 1;
-        memcpy(one, seg, sn); one[sn] = 0;
-        char *e1 = hp_urlenc(one);
+        char *one = malloc(sn + 1);          /* whole segment: never cut */
+        if (one) { memcpy(one, seg, sn); one[sn] = 0; }
+        char *e1 = one ? hp_urlenc(one) : NULL;
+        free(one);
         if (e1) { size_t el = strlen(e1); memcpy(penc + j, e1, el); j += el; free(e1); }
         if (!sl) break;
         penc[j++] = '/';
@@ -1808,6 +2004,7 @@ static void hp_deepen(hp_run_state *st, cJSON *flat) {
   }
   char *url = hp_expand(s->detail_url, st->vars, "v", enc ? enc : idbuf);
   free(enc);
+  free(idbuf);
   if (!url) return;
 
   /* With the row's headers. This used to send none, so every detail hop on a
@@ -1831,7 +2028,7 @@ static void hp_deepen(hp_run_state *st, cJSON *flat) {
       if (enc) { pw_strip_secret(url, enc); free(enc); }
     }
     fprintf(stderr, "[hp:%s] detail URL is on another host than the row's — "
-                    "fetched without the row's headers or key: %s\n", s->id, url);
+                    "fetched without the row's headers or key: %.*s%s\n", s->id, HP_LOGURL(url));
   }
   http_response hr = {0};
   int rc = http_request(st->ctx->http, "GET", url, dhdrs, NULL, 0,
@@ -1845,15 +2042,42 @@ static void hp_deepen(hp_run_state *st, cJSON *flat) {
     cJSON *doc = s->detail_html_kv ? NULL
                                    : jo_json_parse(djp ? djp : dutf8 ? dutf8 : hr.body);
     int kv = s->detail_html_kv ? hp_html_kv(dutf8 ? dutf8 : hr.body, flat) : 0;
-    const int parsed = (doc != NULL);
+    int parsed = (doc != NULL);
     free(djp);
     free(dutf8);
+    /* A detail hop answering 200 with an ERROR document, or whose detail_path
+     * resolves to nothing, merged nothing — and was CACHED as a successful
+     * hop and stamped with no error, so "the detail came back empty" was what
+     * every record behind that id read (review 2026-12-13). Now it is a failed
+     * hop: _detail_error, deep_failed, and no cache entry. */
+    const char *derr = NULL;
+    int derr_doc = 0;
+    char demsg[256] = ""; long decode = -1;
     if (doc) {
-      cJSON *node = s->detail_path ? hp_path(doc, s->detail_path) : doc;
-      if (node) hp_flatten(node, "detail", flat, 1);
+      int rd = 0;
+      if (hp_json_error_doc(doc, demsg, sizeof demsg, &decode) ||
+          (rd = hp_json_refusal_doc(doc, demsg, sizeof demsg)) == 1) {
+        derr = "detail answered an error document; nothing merged";
+        derr_doc = 1;
+      } else if (rd == 2) {
+        derr = "detail answered an empty success envelope; nothing merged";
+      } else {
+        cJSON *node = s->detail_path ? hp_path(doc, s->detail_path) : doc;
+        if (node) hp_flatten(node, "detail", flat, 1);
+        else      derr = "detail_path did not resolve in the detail answer; nothing merged";
+      }
       cJSON_Delete(doc);
+      if (derr) {
+        parsed = 0;
+        st->deep_failed++;
+        cJSON_AddStringToObject(flat, "_detail_error", derr);
+        if (derr_doc && demsg[0])
+          cJSON_AddStringToObject(flat, "_detail_error_message", demsg);
+      }
     }
-    if (parsed || (s->detail_html_kv && kv > 0)) {
+    if (derr) {
+      /* stamped above; not cached, not merged */
+    } else if (parsed || (s->detail_html_kv && kv > 0)) {
       /* Cache what this hop merged (the members appended after `before`). */
       if (st->dcache_n < HP_DETAIL_CACHE_MAX) {
         if (!st->dcache) st->dcache = cJSON_CreateObject();
@@ -1864,14 +2088,16 @@ static void hp_deepen(hp_run_state *st, cJSON *flat) {
             if (i++ >= before && f->string)
               cJSON_AddItemToObject(entry, f->string, cJSON_Duplicate(f, 1));
           }
-          cJSON_AddStringToObject(entry, "detail_url", url);
+          { char *ru = hp_url_redact(url, st->vars);
+            cJSON_AddStringToObject(entry, "detail_url", ru ? ru : "");
+            free(ru); }
           cJSON_AddItemToObject(st->dcache, url, entry);
           st->dcache_n++;
         }
       }
     }
-    if (parsed) {
-      /* merged above */
+    if (parsed || derr) {
+      /* merged above, or the failure already stamped */
     } else if (s->detail_html_kv) {
       if (kv == 0) {
         st->deep_failed++;
@@ -1886,9 +2112,11 @@ static void hp_deepen(hp_run_state *st, cJSON *flat) {
       cJSON_AddStringToObject(flat, "_detail_error",
                               "detail body is not JSON; nothing merged");
     }
-    cJSON_AddStringToObject(flat, "detail_url", url);
+    { char *ru = hp_url_redact(url, st->vars);
+      cJSON_AddStringToObject(flat, "detail_url", ru ? ru : "");
+      free(ru); }
   } else {
-    fprintf(stderr, "[hp:%s] detail status=%ld %s\n", s->id, hr.status, url);
+    fprintf(stderr, "[hp:%s] detail status=%ld %.*s%s\n", s->id, hr.status, HP_LOGURL(url));
     st->deep_failed++;
     cJSON_AddStringToObject(flat, "_detail_error",
                             rc != 0 ? "detail fetch transport failure"
@@ -1922,8 +2150,35 @@ static void hp_fnv_hex(const char *s, char out[17]) {
  * large shape would hash alike and collapse as "byte-identical". A record
  * whose coordinates ARE in the flat hashes exactly as it always did. Used by
  * the collision guard and by the emitter, which must agree. */
+/* Is the member a stored "nothing" — null or ""? */
+static int hp_flat_blank(const cJSON *m) {
+  return cJSON_IsNull(m) || (cJSON_IsString(m) && (!m->valuestring || !m->valuestring[0]));
+}
+/* Does the flattened record hold any value at all (beyond null / "")? */
+static int hp_flat_has_value(const cJSON *flat) {
+  for (const cJSON *m = flat ? flat->child : NULL; m; m = m->next)
+    if (!hp_flat_blank(m)) return 1;
+  return 0;
+}
+
 static void hp_content_hash(const cJSON *flat, const char *fallback, char out[17]) {
+  /* Hashed WITHOUT the null and "" members the flatten now keeps, so a
+   * record's content hash (and the collided uid built on it) is what it was
+   * when those were dropped. */
+  cJSON *slim = NULL;
+  for (const cJSON *m = flat ? flat->child : NULL; m; m = m->next)
+    if (hp_flat_blank(m)) { slim = cJSON_Duplicate(flat, 1); break; }
+  if (slim) {
+    cJSON *m = slim->child;
+    while (m) {
+      cJSON *nx = m->next;
+      if (hp_flat_blank(m)) cJSON_Delete(cJSON_DetachItemViaPointer(slim, m));
+      m = nx;
+    }
+    flat = slim;
+  }
   char *js = cJSON_PrintUnformatted(flat);
+  cJSON_Delete(slim);
   if (js && g_geom_omitted && g_kept_geom) {
     char *gs = cJSON_PrintUnformatted(g_kept_geom);
     if (gs) {
@@ -2028,8 +2283,8 @@ static void hp_seed_declared_keys(const hp_source *s, cJSON *rec, cJSON *flat) {
                           s->link_keys, s->detail_key };
   for (size_t li = 0; li < sizeof lists / sizeof lists[0]; li++) {
     if (!lists[li] || !*lists[li]) continue;
-    char buf[512];
-    snprintf(buf, sizeof buf, "%s", lists[li]);
+    char *buf = strdup(lists[li]);      /* whole: a 512-byte copy cut long lists */
+    if (!buf) continue;
     for (char *tok = buf; tok && *tok; ) {
       char *end = tok + strcspn(tok, ",+");
       char saved = *end;
@@ -2046,6 +2301,7 @@ static void hp_seed_declared_keys(const hp_source *s, cJSON *rec, cJSON *flat) {
       }
       tok = saved ? end + 1 : NULL;
     }
+    free(buf);
   }
 }
 
@@ -2088,6 +2344,10 @@ static const char *hp_header_name(int i) {
     const cJSON *v = cJSON_GetObjectItem((cJSON *)h, "label");
     if (!cJSON_IsString(v) || !v->valuestring[0]) v = cJSON_GetObjectItem((cJSON *)h, "feld_name");
     if (!cJSON_IsString(v) || !v->valuestring[0]) v = cJSON_GetObjectItem((cJSON *)h, "name");
+    /* CKAN's /datastore/dump/<id>?format=json: {"fields":[{"type":"int",
+     * "id":"_id"},…],"records":[[1,…],…]} — the one read of a datastore
+     * table that carries `_id`, which datastore_search hides on some hosts. */
+    if (!cJSON_IsString(v) || !v->valuestring[0]) v = cJSON_GetObjectItem((cJSON *)h, "id");
     if (cJSON_IsString(v) && v->valuestring[0]) return v->valuestring;
   }
   return NULL;
@@ -2105,15 +2365,18 @@ static int hp_flat_table_row(cJSON *rec, cJSON *flat) {
     if (nm) snprintf(key, sizeof key, "%s", nm);
     else    snprintf(key, sizeof key, "col%d", i);   /* past the header's end */
     i++;
-    if (cJSON_IsString(cell) && cell->valuestring && cell->valuestring[0])
+    if (cJSON_IsString(cell) && cell->valuestring)
       cJSON_AddStringToObject(flat, key, cell->valuestring);
     else if (cJSON_IsNumber(cell))
       cJSON_AddNumberToObject(flat, key, cell->valuedouble);
     else if (cJSON_IsBool(cell))
       cJSON_AddBoolToObject(flat, key, cJSON_IsTrue(cell));
+    else if (cJSON_IsNull(cell))
+      cJSON_AddNullToObject(flat, key);
     else if (cJSON_IsObject(cell) || cJSON_IsArray(cell))
       hp_flatten(cell, key, flat, 1);
-    /* a null or an empty string is absent, as everywhere else in this file */
+    /* null and "" are values a JSON table row SENT: kept, as hp_flatten_c
+     * keeps them (they take no part in keys or the content hash) */
   }
   return 1;
 }
@@ -2147,7 +2410,12 @@ static cJSON *hp_csv_flat(const hp_source *s, cJSON *row) {
         cJSON_AddStringToObject(flat, key, cell->valuestring);
     }
   } else {
+    /* A CSV row from csv_parse pads a SHORT row's missing cells with "", so
+     * here an empty cell and a cell the upstream never sent look the same:
+     * blanks stay out of a CSV record, as they always did (hptest 20a). */
+    g_flat_drop_blank = 1;
     hp_flatten(row, "", flat, 0);
+    g_flat_drop_blank = 0;
   }
   return flat;
 }
@@ -2353,8 +2621,11 @@ static int hp_ow_try(const char *path, size_t pn, const char *val, size_t vn,
 }
 
 /* The declared outcome for this record, or NULL (no spec, no match, or a
- * malformed spec — which hptest's registry walk refuses to let ship). */
-static const char *hp_outcome_when_match(const char *spec, const cJSON *flat) {
+ * malformed spec — which hptest's registry walk refuses to let ship). The
+ * engine does not call it: the record is stored as the upstream gave it and
+ * the dispatcher hands the row's spec to the judge (rj_declared). Kept public
+ * so hptest pins what a spec matches. */
+const char *hp_outcome_when_match(const char *spec, const cJSON *flat) {
   if (!spec || !*spec || !flat) return NULL;
   hp_ow_ctx c = { flat, NULL };
   hp_ow_walk(spec, hp_ow_try, &c, NULL, 0);
@@ -2445,7 +2716,7 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
    * hp_flatten keeps none of them. Counted, not silently returned, because the
    * caller has already added this slot to `available` and the difference read
    * as a one-record shortfall that never happened. */
-  if (cJSON_GetArraySize(flat) == 0) { st->empty++; return; }
+  if (!hp_flat_has_value(flat)) { st->empty++; return; }
   /* require_keys: a placeholder row the upstream serves while a period is
    * unpublished carries none of a record's identifying fields. */
   if (s->require_keys && *s->require_keys) {
@@ -2467,12 +2738,10 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
     }
   }
   hp_stamp_date(s, st->vars, flat);
-  /* outcome_when: the row says what this record IS — kept, and marked. */
-  {
-    const char *oc = hp_outcome_when_match(s->outcome_when, flat);
-    if (oc && !cJSON_GetObjectItemCaseSensitive(flat, "jo_outcome"))
-      cJSON_AddStringToObject(flat, "jo_outcome", oc);
-  }
+  /* outcome_when is NOT stamped into the record (2026-12-12: a collector
+   * does not judge itself). The dispatcher passes the row's spec to the
+   * judge, which reads it against the stored record (core/result_judge.c
+   * rj_declared). */
 
   if (s->filter_query && st->vars->raw) {
     char *txt = cJSON_PrintUnformatted(flat);
@@ -2654,7 +2923,9 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
   cJSON_AddStringToObject(flat, "service", s->name ? s->name : s->id);
   cJSON_AddStringToObject(flat, "source_id", s->id);
   if (st->vars->raw) cJSON_AddStringToObject(flat, "query", st->vars->raw);
-  cJSON_AddStringToObject(flat, "endpoint", st->url ? st->url : "");
+  { char *ep = hp_url_redact(st->url ? st->url : "", st->vars);
+    cJSON_AddStringToObject(flat, "endpoint", ep ? ep : "");
+    free(ep); }
   cJSON_AddBoolToObject(flat, "real_fetch", 1);
   if (st->page > 1) cJSON_AddNumberToObject(flat, "_page", st->page);
 
@@ -2812,6 +3083,85 @@ static int hp_json_error_doc(cJSON *doc, char *msg, size_t cap, long *code) {
   }
   if (!msg[0]) snprintf(msg, cap, "(no message)");
   return 1;
+}
+
+/* Is this 200-OK OBJECT a refusal in one of the shapes hp_json_error_doc()
+ * does not cover — no `error` member, but the whole document says "no"?
+ *
+ *   {"message":"API rate limit exceeded"}         (GitHub)
+ *   {"detail":"Not found."}                       (DRF)
+ *   {"status":"error","message":"…"}             (many)
+ *   {"success":false,"error_description":"…"}
+ *   {"ok":false,"msg":"…"}
+ *
+ * The root-is-the-record fallback stored each of these as a record — a
+ * refusal filed as data (review 2026-12-13). Deliberately narrow, because a
+ * false positive deletes a real single-object record. EVERY root member must
+ * be an envelope word (message, msg, detail, code, status, statusCode,
+ * error_description, success, ok, error, errors, data/result/results when
+ * null or empty, request_id, timestamp, path) — a record has fields of its
+ * own (a launch record with "success": false also has an id, a name, a date),
+ * a refusal has only these — and then one of:
+ *   - `success` or `ok` is boolean false (or the string "false");
+ *   - `status` is a STRING reading error / fail / failed / false;
+ *   - a message string (message, msg, detail, error_description) is present.
+ * Returns 1 and fills `msg` with the message when it is a refusal; 2 when the
+ * envelope affirms success and carries nothing (the upstream's own empty);
+ * 0 when it is not an envelope at all (a record). */
+static int hp_json_refusal_doc(const cJSON *doc, char *msg, size_t cap) {
+  if (!cJSON_IsObject(doc) || !doc->child) return 0;
+  static const char *const ENVELOPE[] = { "message", "msg", "detail", "code",
+    "status", "statusCode", "error_description", "success", "ok", "error",
+    "errors", "data", "result", "results", "request_id", "requestId",
+    "timestamp", "path", NULL };
+  for (const cJSON *m = doc->child; m; m = m->next) {
+    int in = 0;
+    for (int i = 0; ENVELOPE[i]; i++)
+      if (m->string && !strcmp(m->string, ENVELOPE[i])) { in = 1; break; }
+    if (!in) return 0;
+    if (m->string && (!strcmp(m->string, "data") || !strcmp(m->string, "result") ||
+                      !strcmp(m->string, "results")) &&
+        !cJSON_IsNull(m) && cJSON_GetArraySize(m) > 0)
+      return 0;                                  /* it carries a payload */
+  }
+  msg[0] = 0;
+  static const char *const MSG_KEYS[] = { "message", "msg", "detail",
+                                          "error_description", NULL };
+  for (int i = 0; MSG_KEYS[i] && !msg[0]; i++) {
+    const cJSON *m = cJSON_GetObjectItemCaseSensitive(doc, MSG_KEYS[i]);
+    if (cJSON_IsString(m) && m->valuestring && m->valuestring[0])
+      snprintf(msg, cap, "%.200s", m->valuestring);
+  }
+  int refused = 0;
+  static const char *const FLAG_KEYS[] = { "success", "ok", NULL };
+  for (int i = 0; FLAG_KEYS[i] && !refused; i++) {
+    const cJSON *f = cJSON_GetObjectItemCaseSensitive(doc, FLAG_KEYS[i]);
+    if (cJSON_IsFalse(f) ||
+        (cJSON_IsString(f) && f->valuestring && !strcasecmp(f->valuestring, "false")))
+      refused = 1;
+  }
+  if (!refused) {
+    const cJSON *st = cJSON_GetObjectItemCaseSensitive(doc, "status");
+    if (cJSON_IsString(st) && st->valuestring &&
+        (!strcasecmp(st->valuestring, "error") || !strcasecmp(st->valuestring, "fail") ||
+         !strcasecmp(st->valuestring, "failed") || !strcasecmp(st->valuestring, "false")))
+      refused = 1;
+  }
+  /* An envelope that AFFIRMS success and carries nothing ({"status":"ok",
+   * "message":"no results"}) is the upstream's own empty: 2 — emit nothing,
+   * and it is not a failure either. */
+  if (!refused) {
+    const cJSON *st = cJSON_GetObjectItemCaseSensitive(doc, "status");
+    const cJSON *sc = cJSON_GetObjectItemCaseSensitive(doc, "success");
+    const cJSON *okk = cJSON_GetObjectItemCaseSensitive(doc, "ok");
+    if (cJSON_IsTrue(sc) || cJSON_IsTrue(okk) ||
+        (cJSON_IsString(st) && st->valuestring &&
+         (!strcasecmp(st->valuestring, "ok") || !strcasecmp(st->valuestring, "success"))))
+      return 2;
+  }
+  if (!refused && msg[0]) refused = 1;
+  if (refused && !msg[0]) snprintf(msg, cap, "(no message)");
+  return refused;
 }
 
 /* ── JSONP ───────────────────────────────────────────────────────────────
@@ -3120,6 +3470,14 @@ static void hp_json_page_tail(hp_run_state *st, cJSON *doc, int arr_n) {
   /* The one declared-total reader (lib/pagewalk.c). Bare root `count` is a
    * total only when it exceeds this page's records — a page-size `count` read
    * as the total makes a cut-short walk look complete (audit 2026-11-07). */
+  /* A row's own total_path (CKAN `result.total`) wins over the shared
+   * reader: the row says where its upstream states the count. */
+  if (st->declared_total < 0 && s->total_path && *s->total_path) {
+    const cJSON *tv = hp_path(doc, s->total_path);
+    if (cJSON_IsNumber(tv) && tv->valuedouble >= 0 && tv->valuedouble < 9.0e15 &&
+        tv->valuedouble == (double)(long long)tv->valuedouble)
+      st->declared_total = (long)tv->valuedouble;
+  }
   if (st->declared_total < 0)
     st->declared_total = jo_declared_total(doc, (long)arr_n,
                                            NULL, 0);
@@ -3667,6 +4025,26 @@ static int hp_run_json(hp_run_state *st, const char *body) {
   }
 
   if (!arr) {                                          /* root IS the record */
+    /* ...unless the root is a refusal envelope ({"message":"API rate limit
+     * exceeded"}, {"status":"error",…}, {"success":false,…}) — a failed
+     * fetch, never a record — or a success envelope that carries nothing
+     * (the upstream's own empty). hp_json_refusal_doc() is the narrow test. */
+    char rmsg[256];
+    int rd = hp_json_refusal_doc(doc, rmsg, sizeof rmsg);
+    if (rd == 1) {
+      st->upstream_error = 1;
+      st->err_code = -1;
+      snprintf(st->err_msg, sizeof st->err_msg, "%s", rmsg);
+      fprintf(stderr, "[hp:%s] HTTP 200 carrying a refusal envelope: %s\n", s->id, rmsg);
+      cJSON_Delete(doc);
+      return st->emitted;
+    }
+    if (rd == 2) {
+      fprintf(stderr, "[hp:%s] HTTP 200 success envelope with no records: the "
+              "upstream's own empty\n", s->id);
+      cJSON_Delete(doc);
+      return st->emitted;
+    }
     /* Count it. The availability tally is the in-band "N of M" disclosure the
      * exhaustive-use rule requires, and this path used to skip it — a
      * single-object endpoint reported "emitted 1 of 0 available", which reads
@@ -4406,6 +4784,59 @@ static int hp_xml_record_tag(const char *body, char *out, size_t cap) {
 }
 
 
+/* Is this 200-OK XML body that yielded no record a protocol ERROR rather
+ * than an empty page? Three shapes are read as such (review 2026-12-13):
+ *   - OAI-PMH <error code="…">: an error, EXCEPT code="noRecordsMatch", which
+ *     is the protocol's own honest empty;
+ *   - a SOAP <Fault> (any prefix: <soap:Fault>, <S:Fault>, <env:Fault>);
+ *   - SRU <diagnostics> holding a <diagnostic> (any prefix).
+ * Returns 1 (error, `msg` filled), 2 (the upstream's own "nothing matched"),
+ * or 0. Asked only when the page held no record, so a body carrying records
+ * beside a warning is never reclassified. */
+static int hp_xml_error_doc(const char *body, char *msg, size_t cap) {
+  msg[0] = 0;
+  if (!body) return 0;
+  const char *e = strstr(body, "<error");
+  while (e && !(e[6] == ' ' || e[6] == '>' || e[6] == '\t' || e[6] == '\n' || e[6] == '\r'))
+    e = strstr(e + 6, "<error");
+  if (e) {
+    const char *gt = strchr(e, '>');
+    const char *code = strstr(e, "code=");
+    char cbuf[64] = "";
+    if (code && gt && code < gt) {
+      char q = code[5];
+      const char *v = code + 6, *ve = (q == '"' || q == '\'') ? strchr(v, q) : NULL;
+      if (ve && ve - v < (long)sizeof cbuf) { memcpy(cbuf, v, (size_t)(ve - v)); cbuf[ve - v] = 0; }
+    }
+    if (!strcmp(cbuf, "noRecordsMatch")) return 2;
+    const char *txt = gt ? gt + 1 : e;
+    const char *te = strchr(txt, '<');
+    snprintf(msg, cap, "OAI-PMH error %s: %.*s", cbuf[0] ? cbuf : "(no code)",
+             te ? (int)(te - txt > 180 ? 180 : te - txt) : 0, txt);
+    return 1;
+  }
+  const char *f = strstr(body, "Fault>");
+  if (f && f > body && (f[-1] == ':' || f[-1] == '<')) {
+    const char *fs = strstr(body, "faultstring>");
+    if (!fs) fs = strstr(body, "Text");            /* SOAP 1.2 <env:Text> */
+    const char *t = fs ? strchr(fs, '>') : NULL;
+    const char *te = t ? strchr(t + 1, '<') : NULL;
+    snprintf(msg, cap, "SOAP Fault: %.*s", (t && te) ? (int)(te - t - 1 > 180 ? 180 : te - t - 1) : 0,
+             t ? t + 1 : "");
+    return 1;
+  }
+  const char *d = strstr(body, "diagnostics");
+  if (d && strstr(d, "diagnostic>") ) {
+    const char *m = strstr(d, "message>");
+    const char *t = m ? m + 8 : NULL;
+    const char *te = t ? strchr(t, '<') : NULL;
+    snprintf(msg, cap, "SRU diagnostic: %.*s", te ? (int)(te - t > 180 ? 180 : te - t) : 0,
+             t ? t : "");
+    return 1;
+  }
+  return 0;
+}
+
 static int hp_run_xml(hp_run_state *st, const char *body) {
   const hp_source *s = st->s;
   char tag[96];
@@ -4428,6 +4859,16 @@ static int hp_run_xml(hp_run_state *st, const char *body) {
       hp_body_refusal(st, body);
       hp_unreadable_log(st, "an HTML page, not XML");
       st->unreadable = 1;
+      return st->emitted;
+    }
+    /* An OAI-PMH <error>, a SOAP Fault or SRU diagnostics is a refused
+     * request, not an empty page (noRecordsMatch is the honest empty). */
+    char xm[256];
+    if (hp_xml_error_doc(body, xm, sizeof xm) == 1) {
+      st->upstream_error = 1;
+      st->err_code = -1;
+      snprintf(st->err_msg, sizeof st->err_msg, "%s", xm);
+      fprintf(stderr, "[hp:%s] HTTP 200 carrying an XML error: %s\n", s->id, xm);
       return st->emitted;
     }
     fprintf(stderr, "[hp:%s] XML with no repeated element\n", s->id);
@@ -4483,7 +4924,16 @@ static int hp_run_xml(hp_run_state *st, const char *body) {
      * empty slot, counted as one by hp_emit_record. */
     int selfclose = gt[-1] == '/';
     const char *endrec = selfclose ? gt : strstr(gt, close);
-    if (!endrec) break;
+    if (!endrec) {
+      /* A record element that opens and never closes: the body was cut, and
+       * this record and everything after it are unread. It used to end the
+       * page in silence, looking complete. */
+      st->truncated = 1;
+      st->xml_unclosed = 1;
+      fprintf(stderr, "[hp:%s] <%s> record opened and never closed after %d "
+              "record(s): the body was cut\n", s->id, tag, found);
+      break;
+    }
     found++;
     st->available++;
     cJSON *flat = cJSON_CreateObject();
@@ -4562,6 +5012,17 @@ static int hp_run_xml(hp_run_state *st, const char *body) {
     st->unreadable = 1;
     st->page_records = 0;
     return st->emitted;
+  }
+  if (!found) {
+    char xm[256];
+    if (hp_xml_error_doc(body, xm, sizeof xm) == 1) {
+      st->upstream_error = 1;
+      st->err_code = -1;
+      snprintf(st->err_msg, sizeof st->err_msg, "%s", xm);
+      fprintf(stderr, "[hp:%s] HTTP 200 carrying an XML error: %s\n", s->id, xm);
+      st->page_records = 0;
+      return st->emitted;
+    }
   }
   /* Shape notice (a), XML form: the declared record element is nowhere in a
    * body that DOES repeat some other element. A body with no repeated element
@@ -4949,6 +5410,7 @@ static size_t hp_anchor_label(const char *inner, const char *end, char *out, siz
     if (pend) { out[n++] = ' '; pend = 0; if (n + 1 >= cap) break; }
     out[n++] = *q;
   }
+  n = utf8_complete_len(out, n);   /* a cut at `cap` never splits a character */
   out[n] = 0;
   if (n >= 3) return n;
   /* No usable text: the first image's alternative text is the label the
@@ -4958,13 +5420,21 @@ static size_t hp_anchor_label(const char *inner, const char *end, char *out, siz
     const char *gt = strchr(im, '>');
     if (!gt || gt > end) break;
     size_t taglen = (size_t)(gt - im) + 1;
-    char tag[1024];
-    if (taglen >= sizeof tag) break;
+    /* Heap, any length: an <img> tag over 1 KB (a long srcset, inline data
+     * URI) used to lose its alt text and with it the record's only label. */
+    char *tag = malloc(taglen + 1);
+    if (!tag) break;
     memcpy(tag, im, taglen);
     tag[taglen] = 0;
     *strength = HTML_LABEL_IMG;
-    if (html_attr(tag, "alt", out, cap) && strlen(out) >= 3) return strlen(out);
-    if (html_attr(tag, "title", out, cap) && strlen(out) >= 3) return strlen(out);
+    if ((html_attr(tag, "alt", out, cap) && strlen(out) >= 3) ||
+        (html_attr(tag, "title", out, cap) && strlen(out) >= 3)) {
+      free(tag);
+      size_t ol = utf8_complete_len(out, strlen(out));
+      out[ol] = 0;
+      return ol;
+    }
+    free(tag);
     break;
   }
   out[0] = 0;
@@ -4984,6 +5454,7 @@ static size_t hp_text_collapse(const char *from, const char *to, char *out, size
     if (pend) { out[n++] = ' '; pend = 0; if (n + 1 >= cap) break; }
     out[n++] = *q;
   }
+  n = utf8_complete_len(out, n);   /* a cut at `cap` never splits a character */
   out[n] = 0;
   if (n < 3) { out[0] = 0; return 0; }
   return n;
@@ -5270,9 +5741,30 @@ static int hp_run_html(hp_run_state *st, const char *html) {
    * html_label_offer() in lib/htmlparse.h. It used to emit at the first
    * anchor, and an icon's borrowed caption beat the headline after it. */
   html_label_set labels = {0};
+  /* Heap, sized per anchor: html_anchor_next() no longer skips an href over
+   * 800 bytes (it did, in silence), so a fixed href[820] would now cut one. */
+  char *href = NULL, *link = NULL, *full = NULL;
   while ((p = html_anchor_next(p, &a)) != NULL) {
-    char href[820];
-    snprintf(href, sizeof href, "%.*s", (int)a.href_len, a.href);
+    free(href); free(link); free(full);
+    full = NULL;
+    href = malloc(a.href_len + 1);
+    size_t link_cap = a.href_len + strlen(base_url) + 16;
+    if (link_cap < 2048) link_cap = 2048;
+    link = malloc(link_cap);
+    if (!href || !link) { st->sh_unlabelled++; continue; }
+    memcpy(href, a.href, a.href_len);
+    href[a.href_len] = 0;
+    /* A label longer than html_anchor's buffer: the engine reads the whole
+     * anchor text instead of storing a cut one (text_truncated). */
+    if (a.text_truncated) {
+      const char *in0 = strchr(a.href + a.href_len, '>');
+      if (in0 && in0 < p - 4) {
+        size_t fc = (size_t)(p - 4 - in0) + 1;
+        full = malloc(fc);
+        if (full && hp_text_collapse(in0 + 1, p - 4, full, fc) == 0) { free(full); full = NULL; }
+      }
+    }
+    const char *label = full ? full : a.text;
     /* `href_must` is tested against the raw href AND the resolved link. It used
      * to see the raw href only, so a pattern written as the absolute URL a
      * reader sees ("https://www.caa.go.jp/notice/…") never matched a page that
@@ -5280,9 +5772,8 @@ static int hp_run_html(hp_run_state *st, const char *html) {
      * nothing, run green. Seven batch-28 rows were in that state (fixed per row
      * 2026-09-15; this stops the next one). Resolving first is cheap and the
      * same resolution the record's uid uses below. */
-    char link[2048];
-    if (!strncmp(href, "http", 4)) snprintf(link, sizeof link, "%s", href);
-    else hp_url_resolve(base_url, href, link, sizeof link);
+    if (!strncmp(href, "http", 4)) snprintf(link, link_cap, "%s", href);
+    else hp_url_resolve(base_url, href, link, link_cap);
     if (s->href_must && !strstr(href, s->href_must) && !strstr(link, s->href_must))
       continue;
     int strength = HTML_LABEL_TEXT;
@@ -5321,11 +5812,13 @@ static int hp_run_html(hp_run_state *st, const char *html) {
         if (html_attr(ta, "title", t, sizeof t) && strlen(t) >= 3) {
           snprintf(a.text, sizeof a.text, "%s", t);
           a.text_len = strlen(a.text);
+          free(full); full = NULL;
         }
       }
     }
+    label = full ? full : a.text;
     if (s->filter_query && st->vars->raw &&
-        !hp_icontains(a.text, st->vars->raw) && !hp_icontains(href, st->vars->raw))
+        !hp_icontains(label, st->vars->raw) && !hp_icontains(href, st->vars->raw))
       continue;
     st->available++;
 
@@ -5345,7 +5838,7 @@ static int hp_run_html(hp_run_state *st, const char *html) {
      * One seen earlier on THIS page is the same record, and its label is
      * upgraded if this anchor's is stronger. */
     if (html_seen_has(&st->hseen, link)) { st->duplicate++; continue; }
-    int r = html_label_offer(&labels, link, a.text, strength);
+    int r = html_label_offer(&labels, link, label, strength);
     if (r == 0) { st->duplicate++; continue; }
     if (r < 0) {
       /* Out of memory for the label set: the anchor is still a record, so it
@@ -5355,7 +5848,7 @@ static int hp_run_html(hp_run_state *st, const char *html) {
       if (max && st->emitted >= max) { st->truncated = 1; continue; }
       page_hits++;
       cJSON *flat = cJSON_CreateObject();
-      cJSON_AddStringToObject(flat, "title", a.text);
+      cJSON_AddStringToObject(flat, "title", label);
       cJSON_AddStringToObject(flat, "url", link);
       cJSON_AddStringToObject(flat, "id", link);
       hp_flat_reset();
@@ -5363,6 +5856,7 @@ static int hp_run_html(hp_run_state *st, const char *html) {
       cJSON_Delete(flat);
     }
   }
+  free(href); free(link); free(full);
   for (int i = 0; i < labels.n; i++) {
     if (max && st->emitted >= max) { st->truncated = 1; break; }
     if (!html_seen_add(&st->hseen, labels.v[i].key)) { st->duplicate++; continue; }
@@ -5830,13 +6324,17 @@ static const char *hp_run_key_for(const char *name) {
 }
 
 /* See hp_run_derived_set() in hpengine.h. */
-static __thread const char *g_drv_url, *g_drv_ap, *g_drv_ik, *g_drv_tk;
+static __thread const char *g_drv_url, *g_drv_ap, *g_drv_ik, *g_drv_tk, *g_drv_pp;
+static __thread int g_drv_ps;
 void hp_run_derived_set(const char *url, const char *array_path,
-                        const char *id_keys, const char *title_keys) {
+                        const char *id_keys, const char *title_keys,
+                        const char *page_param, int page_size) {
   g_drv_url = (url && *url) ? url : NULL;
   g_drv_ap = g_drv_url ? array_path : NULL;
   g_drv_ik = g_drv_url ? id_keys : NULL;
   g_drv_tk = g_drv_url ? title_keys : NULL;
+  g_drv_pp = (g_drv_url && page_param && *page_param) ? page_param : NULL;
+  g_drv_ps = g_drv_pp ? page_size : 0;
 }
 
 /* ── DATE SLICING (hpengine.h, `slice_from`) ───────────────────────────────
@@ -5916,6 +6414,14 @@ static long hp_slice_count(const hp_source *s, const source_ctx *ctx,
 static void hp_slice_pause(const hp_source *s, const source_ctx *ctx) {
   for (long left = s->page_delay_ms; left > 0 && !(ctx->cancel && *ctx->cancel); left -= 200)
     usleep((useconds_t)((left < 200 ? left : 200) * 1000));
+}
+
+/* "YYYY-MM-DD/YYYY-MM-DD" of the slice this thread is reading. */
+static void hp_slice_label(char *out, size_t cap) {
+  char d1[16], d2[16];
+  datetok_iso_from_day(g_slice_a, d1, sizeof d1);
+  datetok_iso_from_day(g_slice_b, d2, sizeof d2);
+  snprintf(out, cap, "%s/%s", d1, d2);
 }
 
 static int hp_run_slice(const source_ctx *ctx, intel_sink *sink, long a, long b) {
@@ -6022,7 +6528,12 @@ static int hp_run_sliced(const hp_source *s, const source_ctx *ctx, intel_sink *
   return rc_out;
 }
 
+/* See hp_last_not_asked() in hpengine.h. */
+static __thread const char *g_not_asked;
+const char *hp_last_not_asked(void) { return g_not_asked; }
+
 static int hp_run(const source_ctx *ctx, intel_sink *sink) {
+  g_not_asked = NULL;
   const hp_source *s = hp_lookup(ctx->source_id);
   if (!s) return -1;
   const char *e = ctx->entity;
@@ -6044,6 +6555,20 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
     if (g_drv_ap) drv.array_path = g_drv_ap;
     if (g_drv_ik) drv.id_keys = g_drv_ik;
     if (g_drv_tk) drv.title_keys = g_drv_tk;
+    if (g_drv_pp) {
+      /* The derived endpoint's own paging (package_search start/100,
+       * list=search sroffset/500): an OFFSET advanced by page_size from 0.
+       * The row's continuation (next link, cursor, page walk) belongs to the
+       * row's endpoint and means nothing here. */
+      drv.page_param = g_drv_pp;
+      drv.page_size = g_drv_ps;
+      drv.page_start = 0;
+      drv.page_zero_based = 1;
+      drv.next_path = NULL;
+      drv.next_tmpl = NULL;
+      drv.next_body = NULL;
+      drv.page_walk = 0;
+    }
     s = &drv;
   }
   http_credential_refusal_reset();   /* this run's refusals only (httpclient.h) */
@@ -6073,16 +6598,19 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
        * and could not fire, because the engine gave it nothing to match. */
       fprintf(stderr, "[hp:%s] on-demand pivot and no entity was given — "
                       "nothing was fetched\n", s->id);
+      g_not_asked = "no entity was given";
       return 0;
     }
     if (hp_uses_entity(s->url) || hp_uses_entity(s->post_body)) {
       fprintf(stderr, "[hp:%s] scheduled run but the row needs an entity — skipped\n",
               s->id);
+      g_not_asked = "scheduled run, and the row needs an entity";
       return 0;
     }
     e = "";
   } else if (!hp_matches(s->want, e)) {
     fprintf(stderr, "[hp:%s] entity shape mismatch — skipped\n", s->id);
+    g_not_asked = "the entity is not of the shape this row accepts";
     return 0;
   }
   const char *key = NULL;
@@ -6123,6 +6651,14 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
               (hp_has_date_token(s->url) || hp_has_date_token(s->post_body));
   if (hp_needs_missing(s->url, &vars) || hp_needs_missing(s->post_body, &vars)) {
     fprintf(stderr, "[hp:%s] entity yields no value for a required token — skipped\n", s->id);
+    g_not_asked = "the entity yields no value for a token the row's URL needs";
+    hp_vars_free(&vars);
+    return 0;
+  }
+  if (hp_q_path_refused(s->url, &vars)) {
+    fprintf(stderr, "[hp:%s] the entity cannot be placed raw in a URL path "
+                    "({Q}: it holds '..', '?', '#' or whitespace) — skipped\n", s->id);
+    g_not_asked = "the entity cannot be placed in this row's URL path";
     hp_vars_free(&vars);
     return 0;
   }
@@ -6190,7 +6726,7 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
   }
 
   char *url  = hp_expand(s->url, &vars, NULL, NULL);
-  char *body = s->post_body ? hp_expand(s->post_body, &vars, NULL, NULL) : NULL;
+  char *body = s->post_body ? hp_expand_ctx(s->post_body, &vars, NULL, NULL, HP_CTX_BODY) : NULL;
   if (!url) { free(body); hp_vars_free(&vars); return 0; }
   hp_first_date(hp_has_date_token(s->url) ? s->url : s->post_body, &vars,
                 vars.date_stamp, sizeof vars.date_stamp);
@@ -6213,7 +6749,7 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
   const char *hdrs[9];
   int nh = 0;
   for (int i = 0; i < 5 && s->headers[i] && nh < 7; i++) {
-    hdr_store[nh] = hp_expand(s->headers[i], &vars, NULL, NULL);
+    hdr_store[nh] = hp_expand_ctx(s->headers[i], &vars, NULL, NULL, HP_CTX_HDR);
     if (hdr_store[nh]) { hdrs[nh] = hdr_store[nh]; nh++; }
   }
   /* The forced Accept / Content-Type are DEFAULTS, not overrides: only add
@@ -6278,8 +6814,8 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
         break;
       }
     } else {
-      fprintf(stderr, "[hp:%s] index %s: rc=%d status=%ld\n",
-              s->id, s->index_url, irc, ir.status);
+      fprintf(stderr, "[hp:%s] index %.*s%s: rc=%d status=%ld\n",
+              s->id, HP_LOGURL(s->index_url), irc, ir.status);
     }
     http_response_free(&ir);
     if (!found) {
@@ -6287,15 +6823,16 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
        * to the declared `url` would re-fetch a stamp that is already stale —
        * exactly the silent staleness this opt exists to end. Unwound the same
        * way the normal exit below does. */
-      fprintf(stderr, "[hp:%s] index %s: no href containing \"%s\" — no data "
-                      "URL to fetch\n", s->id, s->index_url, s->index_href_must);
+      fprintf(stderr, "[hp:%s] index %.*s%s: no href containing \"%s\" — no data "
+                      "URL to fetch\n", s->id, HP_LOGURL(s->index_url), s->index_href_must);
       for (int i = 0; i < nh; i++) free(hdr_store[i]);
       free(url);
       free(body);
       hp_vars_free(&vars);
       return -1;
     }
-    fprintf(stderr, "[hp:%s] index %s -> %s\n", s->id, s->index_url, found);
+    fprintf(stderr, "[hp:%s] index %.*s%s -> %.*s%s\n", s->id, HP_LOGURL(s->index_url),
+            HP_LOGURL(found));
     if (s->index_capture && s->index_capture[0]) {
       /* `url` and `body` were expanded before the edition was known, so their
        * {idx} is still literal; expand just that token now. */
@@ -6326,6 +6863,14 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
    * 304, a 403, an unreadable body or a deep-paging 400 ended the walk with
    * rc=0 and no notice, indistinguishable from a complete collection. */
   int failed_midwalk = 0;
+  /* The walk ended on a stop that is NOT the upstream's own end of data for
+   * certain: a later page refused with no short page before it and no stated
+   * total that the walk reached (ruled end of data, but with no evidence), or
+   * a repeated page after a FULL page (the
+   * page parameter ignored). Disclosed as before; and a snapshot row does
+   * not supersede on it, because deleting the previous edition needs a
+   * whole read (audit 2026-12-12: these stops set none of the guards). */
+  int snap_unsure = 0;
   long failed_status = 0;           /* -1 = transport failure */
   int failed_unreadable = 0;        /* the failing page was a 200 we could not read */
   int failed_page = 0;              /* 1-based page that failed */
@@ -6469,8 +7014,8 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
       fprintf(stderr, "[hp:%s] page_resume ignored for the entity run \"%s\": a "
                       "pivot answers from the start of that entity's results\n",
               s->id, ctx->entity);
-    else if (hp_has_date_token(s->url) || hp_has_date_token(s->post_body))
-      fprintf(stderr, "[hp:%s] page_resume with a {date…}/{ago…} token — a "
+    else if (datetok_moving_present(s->url) || datetok_moving_present(s->post_body))
+      fprintf(stderr, "[hp:%s] page_resume with a {date…}/{ago…}/{epoch…} token — a "
                       "stored URL would pin one day forever; ignored\n", s->id);
     else if (path_paged)
       /* A {page}/{offset} token lives in the PATH or the body, so the position
@@ -6493,7 +7038,7 @@ dated_restart:;
     vars.pg_size = tmpl_step;
     free(page_url);
     page_url = hp_expand(url, &vars, NULL, NULL);
-    if (hp_has_page_token(body)) page_body = hp_expand(body, &vars, NULL, NULL);
+    if (hp_has_page_token(body)) page_body = hp_expand_ctx(body, &vars, NULL, NULL, HP_CTX_BODY);
   }
   /* Start where the previous run stopped. The token is a URL — the same URL
    * this engine would have requested next — so one stored string serves
@@ -6543,7 +7088,7 @@ dated_restart:;
       if (s->page_param && hp_url_num_param(page_url, s->page_param, &at) &&
           at >= 0 && at < 1000000000L)
         page_start = (int)at;
-      fprintf(stderr, "[hp:%s] resuming the walk at %s\n", s->id, page_url);
+      fprintf(stderr, "[hp:%s] resuming the walk at %.*s%s\n", s->id, HP_LOGURL(page_url));
     } else {
       fprintf(stderr, "[hp:%s] stored resume position is on host %s, not %s — "
                       "dropped; this run starts from the row's own URL\n",
@@ -6637,8 +7182,8 @@ dated_restart:;
     }
     if (rc != 0 || hr.status != 200 || !hr.body) {
       long fst = rc != 0 ? -1 : hr.status;
-      if (rc != 0) fprintf(stderr, "[hp:%s] transport failure %s\n", s->id, page_url);
-      else         fprintf(stderr, "[hp:%s] status=%ld %s\n", s->id, hr.status, page_url);
+      if (rc != 0) fprintf(stderr, "[hp:%s] transport failure %.*s%s\n", s->id, HP_LOGURL(page_url));
+      else         fprintf(stderr, "[hp:%s] status=%ld %.*s%s\n", s->id, hr.status, HP_LOGURL(page_url));
       /* A dated row whose first page is a 4xx (today's file not published
        * yet, a holiday) steps its date back — see date_back in hpengine.h. */
       if (page == 0 && dated && vars.day_shift < s->date_back &&
@@ -6709,6 +7254,7 @@ dated_restart:;
           fprintf(stderr, "[hp:%s] page %d answered %ld after %s — end of data, "
                   "not a failed walk\n", s->id, page + 1, fst,
                   prev_short ? "a short page" : "no evidence of more");
+          if (!prev_short && st.declared_total < 0) snap_unsure = 1;
         }
       }
       http_response_free(&hr);
@@ -6746,6 +7292,7 @@ dated_restart:;
       int prev_was_full = first_page_records > 0 &&
                           prev_page_records >= first_page_records;
       if (client_paged || prev_was_full) {
+        if (!prev_short) snap_unsure = 1;
         st.sh_repeat_page    = page + 1;
         st.sh_repeat_skipped = page_max - (page + 1);
         st.sh_repeat_after_short = prev_short;
@@ -7010,6 +7557,7 @@ dated_restart:;
       st.sh_repeat_skipped = page_max - (page + 1);
       st.sh_repeat_records = 1;
       st.sh_repeat_after_short = prev_short;
+      if (!prev_short) snap_unsure = 1;
       fprintf(stderr, "[hp:%s] page %d repeats the records of page %d — the "
               "cursor is being ignored, stopping the walk\n", s->id, page + 1, page);
     }
@@ -7068,6 +7616,7 @@ dated_restart:;
           fprintf(stderr, "[hp:%s] page %d's body was an error report (%ld) "
                   "after %s — end of data, not a failed walk\n", s->id,
                   page + 1, fst, prev_short ? "a short page" : "no evidence of more");
+          if (!prev_short && st.declared_total < 0) snap_unsure = 1;
         }
       }
       break;
@@ -7090,7 +7639,7 @@ dated_restart:;
         free(ev);
         if (s->next_body && *s->next_body && body) {
           free(page_body);
-          page_body = hp_expand(s->next_body, &vars, "v", st.next_url);
+          page_body = hp_expand_ctx(s->next_body, &vars, "v", st.next_url, HP_CTX_BODY);
         }
         free(st.next_url);
       } else if (s->next_body && *s->next_body && body) {
@@ -7098,7 +7647,7 @@ dated_restart:;
          * not change (OSV: {"page_token":"…"}). {v} is the token as the
          * upstream sent it, not URL-encoded: it is going into a body. */
         free(page_body);
-        page_body = hp_expand(s->next_body, &vars, "v", st.next_url);
+        page_body = hp_expand_ctx(s->next_body, &vars, "v", st.next_url, HP_CTX_BODY);
         nextp = strdup(page_url);
         free(st.next_url);
       } else {
@@ -7113,7 +7662,7 @@ dated_restart:;
       nextp = hp_expand(url, &vars, NULL, NULL);
       if (page_body) {
         free(page_body);
-        page_body = hp_expand(body, &vars, NULL, NULL);
+        page_body = hp_expand_ctx(body, &vars, NULL, NULL, HP_CTX_BODY);
       }
     } else if (s->page_param) {              /* offset/page arithmetic */
       /* Offset-style when the row declares page_size (or the param is named
@@ -7148,8 +7697,8 @@ dated_restart:;
           if (kenc) { pw_strip_secret(nextp, kenc); free(kenc); }
         }
         fprintf(stderr, "[hp:%s] next page is on another host than the row's — "
-                        "followed without the row's headers, body or key: %s\n",
-                s->id, nextp);
+                        "followed without the row's headers, body or key: %.*s%s\n",
+                s->id, HP_LOGURL(nextp));
       }
     }
     free(prev_url);
@@ -7252,8 +7801,8 @@ dated_restart:;
     }
     if (keep) {
       resume_next = strdup(keep);
-      fprintf(stderr, "[hp:%s] the next run %s at %s\n", s->id,
-              snap_retry ? "retries the page that failed" : "resumes", keep);
+      fprintf(stderr, "[hp:%s] the next run %s at %.*s%s\n", s->id,
+              snap_retry ? "retries the page that failed" : "resumes", HP_LOGURL(keep));
     } else if (resumed_from_token) {
       fprintf(stderr, "[hp:%s] the cycle completed; the next run starts over\n",
               s->id);
@@ -7262,10 +7811,20 @@ dated_restart:;
      * own end of data — a ceiling, a cut page or a hard error is not a
      * complete read, and deleting on one would be deleting real records. */
     if (s->snapshot && !keep && !failed_midwalk && !hard_error && !st.truncated &&
-        out > 0 && ctx->supersede) {
-      long long del = ctx->supersede(ctx, cycle_start);
-      fprintf(stderr, "[hp:%s] snapshot complete (cycle began %lld): %lld record(s) "
-                      "of the previous edition removed\n", s->id, cycle_start, del);
+        !snap_unsure && out > 0 && ctx->supersede) {
+      /* The caller carries it out AFTER this run's batched writes are flushed
+       * (core/scheduler.c sched_supersede_after_flush): deleting now would
+       * catch this run's own records, still stamped with the previous run's
+       * last_seen_at, and the flush would re-insert them. */
+      long long r = ctx->supersede(ctx, cycle_start);
+      fprintf(stderr, "[hp:%s] snapshot complete (cycle began %lld): the previous "
+                      "edition's records are removed after this run's writes are "
+                      "stored%s\n", s->id, cycle_start, r < 0 ? " (request refused)" : "");
+    } else if (s->snapshot && !keep && snap_unsure && ctx->supersede) {
+      fprintf(stderr, "[hp:%s] snapshot NOT superseded: the walk stopped on a refused "
+                      "or repeated page with no short page before it, which is not "
+                      "certainly the end of the edition; the previous edition is kept\n",
+              s->id);
     }
   }
   free(page_url);
@@ -7295,7 +7854,7 @@ date_step_back:
     vars.pg_set = 0;
     free(url); free(body);
     url  = hp_expand(s->url, &vars, NULL, NULL);
-    body = s->post_body ? hp_expand(s->post_body, &vars, NULL, NULL) : NULL;
+    body = s->post_body ? hp_expand_ctx(s->post_body, &vars, NULL, NULL, HP_CTX_BODY) : NULL;
     hp_first_date(hp_has_date_token(s->url) ? s->url : s->post_body, &vars,
                   vars.date_stamp, sizeof vars.date_stamp);
     if (!url) {
@@ -7305,7 +7864,7 @@ date_step_back:
       return -1;
     }
     fprintf(stderr, "[hp:%s] date_back %d/%d: no data on the first page, "
-            "retrying %s\n", s->id, vars.day_shift, s->date_back, url);
+            "retrying %.*s%s\n", s->id, vars.day_shift, s->date_back, HP_LOGURL(url));
     /* Exactly the initialiser at the top of hp_run: a field left out here
      * would run the stepped-back date with that guarantee switched off. */
     st = (hp_run_state){ .s = s, .ctx = ctx, .sink = sink, .vars = &vars,
@@ -7314,7 +7873,7 @@ date_step_back:
                          .deep_left = hp_detail_budget(s),
                          .pw = page_walk, .declared_total = -1,
                          .rec_guard = (paged || page_walk) && s->mode == HP_JSON };
-    out = 0; hard_error = 0; failed_midwalk = 0; failed_status = 0;
+    out = 0; hard_error = 0; failed_midwalk = 0; failed_status = 0; snap_unsure = 0;
     failed_unreadable = 0; failed_page = 0; free(failed_url); failed_url = NULL;
     pw_stuck = 0; pw_repeat = 0;
     tmpl_step = s->page_size > 0 ? s->page_size : 0;
@@ -7401,8 +7960,16 @@ date_step_back:
    * invisible nothing rule 1 names wearing a different hat: a row reading
    * 0.08% of its collection, reporting rc=0 and looking finished. */
   int win_behind = window_on && win_at < win_tail;
+  /* A ONE-REQUEST ROW THAT CAME BACK EXACTLY FULL. No stated total, no way to
+   * page, and the answer holds exactly the records the URL's size parameter
+   * asks for (KKJ's Count=1000, a CKAN limit=32000): whether more exist is
+   * not known, and a full page is the signature of a cut. Disclosed rather
+   * than read as the whole collection (audit 2026-12-12). */
+  long url_size = hp_url_full_size(url);
+  int page_full = !can_page && st.declared_total < 0 && url_size > 0 &&
+                  (long)st.available == url_size && !st.truncated && !failed_midwalk;
   if (st.truncated || failed_midwalk || pw_stuck || pw_repeat || pw_more ||
-      st.malformed || win_behind) {
+      st.malformed || win_behind || page_full) {
     /* The facts every paging engine states (source, query, used, available and
      * its basis, pages, pending, the failed page, reason, remedy) go through
      * pw_notice_emit(), the one builder; `p` carries only what is this
@@ -7506,6 +8073,9 @@ date_step_back:
           "around them were used and these were not"
       : failed_midwalk
         ? cutwhy
+      : st.xml_unclosed
+        ? "an XML record element opened and never closed: the body was cut, "
+          "and that record and everything after it were not read"
       : (s->max_items > 0 && out >= s->max_items)
         ? "the row declares max_items and the upstream offered more"
       : st.truncated
@@ -7516,6 +8086,11 @@ date_step_back:
         ? "the last page came back full and the upstream offered no next "
           "link, nor does this row's URL carry a parameter that could be "
           "advanced"
+      : page_full && !pw_more
+        ? "this row makes ONE request and the answer holds exactly as many "
+          "records as its URL's size parameter asks for (or the server's "
+          "documented cap on it, where that is lower); the upstream states "
+          "no total, so whether more exist is not known"
       : !can_page
         ? "this row makes ONE request and the upstream's own count says it "
           "holds more than that request returned"
@@ -7528,6 +8103,10 @@ date_step_back:
         ? (cutfix[0] ? cutfix
            : "re-run; a rate-limited host needs a per-host minimum gap "
              "(core/hostgate.c) — see docs/SOURCE_EXHAUSTIVENESS.md")
+      : st.xml_unclosed
+        ? "re-run; if the body is cut at the same place every time, the "
+          "upstream serves a truncated document and the row should page in "
+          "smaller requests"
       : window_on && pw_more
         ? "narrow window_days on this row: the upstream counted more inside "
           "this one window than a single read could take, and those records "
@@ -7590,12 +8169,27 @@ date_step_back:
        * ceiling nobody will ever pass, which is the opposite of the truth. */
       snprintf(title, sizeof title, "%s read %d of %ld records this run; the "
                "next run continues the cycle", s->id, out, avail);
+    else if (page_full && !pw_more)
+      snprintf(title, sizeof title, "%s used %d records: exactly the %ld a full "
+               "answer holds (its URL's size, or the server's documented cap), "
+               "so more may exist", s->id, out, url_size);
     else
       snprintf(title, sizeof title, "%s used %d of %ld available records",
                s->id, out, avail);
+    /* A date slice of an entity run (hp_run_sliced) files ITS OWN notice: the
+     * slice is part of the query, so two single days over the cap are two
+     * notices under two keys, not one overwriting the other. */
+    char slice_q[300], slice_r[40];
+    const char *nq = vars.raw ? vars.raw : "";
+    if (g_slice_on) {
+      hp_slice_label(slice_r, sizeof slice_r);
+      snprintf(slice_q, sizeof slice_q, "%.250s [%s]", nq, slice_r);
+      nq = slice_q;
+      if (cJSON_IsObject(p)) cJSON_AddStringToObject(p, "date_slice", slice_r);
+    }
     pw_notice pn = PW_NOTICE_INIT;
     pn.source_id = s->id;
-    pn.query = vars.raw ? vars.raw : "";
+    pn.query = nq;
     pn.used = out;
     pn.available = avail;
     pn.basis = basis_v;
@@ -7610,6 +8204,7 @@ date_step_back:
     pn.remedy = remedy_v;
     pn.title = title;
     pn.key_style = PW_KEY_SCOPED;
+    pn.secret = vars.key;               /* failed_page_url / next_run_resumes_at */
     pn.tags_json = "[\"osint-search\",\"truncation-notice\"]";
     pw_notice_emit(sink, &pn);
   }
@@ -7663,7 +8258,9 @@ date_step_back:
     cJSON *p = cJSON_CreateObject();
     cJSON_AddStringToObject(p, "source_id", s->id);
     cJSON_AddStringToObject(p, "query", vars.raw ? vars.raw : "");
-    cJSON_AddStringToObject(p, "url", url ? url : "");
+    { char *ru = hp_url_redact(url ? url : "", &vars);   /* no key in a stored URL */
+      cJSON_AddStringToObject(p, "url", ru ? ru : "");
+      free(ru); }
     cJSON_AddNumberToObject(p, "http_status", (double)first_status);
     /* OMITTED WHEN NO PARSE WAS ATTEMPTED, which `!st.unreadable` reported as
      * TRUE. A mode driver only ever sees a 2xx body, so on a 503 the parser
@@ -7897,7 +8494,10 @@ date_step_back:
     int dsecs = hp_detail_secs();
     cJSON *p = cJSON_CreateObject();
     cJSON_AddStringToObject(p, "source_id", s->id);
+    char dslice[40] = "";
+    if (g_slice_on) hp_slice_label(dslice, sizeof dslice);
     cJSON_AddStringToObject(p, "query", vars.raw ? vars.raw : "");
+    if (*dslice) cJSON_AddStringToObject(p, "date_slice", dslice);
     cJSON_AddNumberToObject(p, "records_used", out);
     cJSON_AddNumberToObject(p, "detail_fetched", st.deep_done);
     cJSON_AddNumberToObject(p, "detail_failed", st.deep_failed);
@@ -7918,8 +8518,8 @@ date_step_back:
     char *pj = cJSON_PrintUnformatted(p);
     cJSON_Delete(p);
     char key[320], title[256];
-    snprintf(key, sizeof key, "%.150s|detail-truncation:%.120s", s->id,
-             vars.raw ? vars.raw : "");
+    snprintf(key, sizeof key, "%.150s|detail-truncation:%.120s%s%.25s", s->id,
+             vars.raw ? vars.raw : "", *dslice ? " " : "", dslice);
     snprintf(title, sizeof title, "%s deepened %d of %d records (%d pending)",
              s->id, st.deep_done, st.deep_done + st.deep_pending, st.deep_pending);
     fprintf(stderr, "[hp:%s] detail hops: %d made, %d failed, %d pending (%s budget)\n",
@@ -7999,23 +8599,9 @@ void hp_register(const hp_source *specs, int n, source_def *defs,
               !s->id ? "id" : "url");
       continue;
     }
-    /* A key list is copied into hp_pick_s's 512-byte scratch before it is
-     * split, so a longer one is CUT mid-token and the row keys on whatever
-     * the cut left — no error, no notice. Found 2026-11-23 with a 553-byte
-     * FPDS composite. Said once per row at registration; the row still
-     * registers, because refusing it would be a bigger change than the
-     * finding licenses. */
-    {
-      const char *const kl[] = { s->id_keys, s->title_keys, s->date_keys,
-                                 s->link_keys, s->body_keys, s->detail_key };
-      static const char *const kn[] = { "id_keys", "title_keys", "date_keys",
-                                        "link_keys", "body_keys", "detail_key" };
-      for (int k = 0; k < 6; k++)
-        if (kl[k] && strlen(kl[k]) >= 512)
-          fprintf(stderr, "[hp] KEY LIST TOO LONG %s '%s': %s is %zu bytes and "
-                  "is cut at 511 — shorten it\n",
-                  table ? table : "(table)", s->id, kn[k], strlen(kl[k]));
-    }
+    /* A key list of any length is split whole (hp_pick_s copies a long one
+     * to the heap since 2026-12-12); it used to be cut at 511 bytes and only
+     * said here. */
     if (g_nspecs >= g_cspecs) {
       int nc = g_cspecs ? g_cspecs * 2 : 2048;
       const hp_source **ns = realloc((void *)g_specs, (size_t)nc * sizeof *ns);
@@ -8144,8 +8730,9 @@ char *hp_describe_json(const char *id) {
   hp_desc_tokens(toks, s->post_body);
   cJSON_AddItemToObject(o, "entity_tokens", toks);
   {
-    int dt = (s->url && (strstr(s->url, "{date") || strstr(s->url, "{ago:")))
-          || (s->post_body && (strstr(s->post_body, "{date") || strstr(s->post_body, "{ago:")));
+    int dt = (s->url && (strstr(s->url, "{date") || strstr(s->url, "{ago:") || strstr(s->url, "{epoch")))
+          || (s->post_body && (strstr(s->post_body, "{date") || strstr(s->post_body, "{ago:") ||
+                               strstr(s->post_body, "{epoch")));
     cJSON_AddBoolToObject(o, "uses_date_tokens", dt);
   }
 
@@ -8256,8 +8843,8 @@ char *hp_describe_json(const char *id) {
     const char *why_not =
         s->window_days > 0
           ? "window_days owns this row's reading position"
-      : (hp_has_date_token(s->url) || hp_has_date_token(s->post_body))
-          ? "a {date…}/{ago…} token: a stored URL would pin one day forever"
+      : (datetok_moving_present(s->url) || datetok_moving_present(s->post_body))
+          ? "a {date…}/{ago…}/{epoch…} token: a stored URL would pin one day forever"
       : (hp_has_page_token(s->url) || hp_has_page_token(s->post_body))
           ? "a {page}/{offset} token: the position is not readable from the URL"
       : (!s->page_param && !s->next_path && !s->page_walk)

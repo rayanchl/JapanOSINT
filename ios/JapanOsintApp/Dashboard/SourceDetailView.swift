@@ -39,6 +39,9 @@ struct SourceDetailView: View {
     @State private var cadence: CadenceEnvelope?
     @State private var loading = true
     @State private var loadError: String?
+    /// Status / settings / cadence requests that failed while the detail
+    /// itself loaded (see `loadAll`).
+    @State private var partialError: String?
 
     @State private var summary: SourceSummaryResponse?
     @State private var summaryLoading = false
@@ -93,6 +96,12 @@ struct SourceDetailView: View {
     @ViewBuilder
     private func content(_ d: SourceDetailEnvelope) -> some View {
         header(d)
+
+        if let partialError {
+            Text(partialError)
+                .font(.caption)
+                .foregroundStyle(theme.danger)
+        }
 
         if let desc = d.registry?.description, !desc.isEmpty {
             Text(desc)
@@ -378,6 +387,7 @@ struct SourceDetailView: View {
         n.hasPrefix("failed") || n.hasPrefix("this source is an entity pivot")
             || n.hasPrefix("not allowed") || n.hasPrefix("rate limited")
             || n.hasPrefix("this source takes no entity")
+            || n.hasPrefix("needs credential")
     }
 
     private func runNow(pivot: Bool) {
@@ -390,6 +400,9 @@ struct SourceDetailView: View {
                 let r = try await apiClient.api.intelRunSource(sourceId, entity: pivot ? entity : nil)
                 if let e = r.error {
                     runNote = "failed: \(e)"
+                } else if let gate = r.needsCredentialNote {
+                    // Gated: nothing was fetched. Not "0 new rows".
+                    runNote = gate
                 } else {
                     let rows = r.ingested.map(String.init) ?? "?"
                     let ms = r.duration_ms.map(String.init) ?? "?"
@@ -442,10 +455,19 @@ struct SourceDetailView: View {
         let x = d.data
         if (x?.item_count ?? 0) > 0 {
             section("Data shape") {
+                kv("Measured over", {
+                    switch x?.rows_scope {
+                    case "all"?: return "every row (operator view)"
+                    case "workspace_and_shared"?: return "shared corpus + this workspace's search rows"
+                    case "shared_corpus"?: return "shared corpus only"
+                    case let o?: return o
+                    case nil: return "not stated"
+                    }
+                }())
                 kv("Record types", histText(x?.record_types?.values, shown: x?.record_types?.shown, total: x?.record_types?.total))
                 kv("Languages", histText(x?.languages, shown: nil, total: nil))
                 let fields = x?.field_inventory
-                kv("Fields (sample of \(fields?.sample_size ?? 0))",
+                kv("Fields (sample of \(knownCount(fields?.sample_size)))",
                    histText(fields?.fields?.values, shown: fields?.fields?.shown, total: fields?.fields?.total))
                 if let b = x?.bbox, let a = b.min_lat, let o = b.min_lon, let c = b.max_lat, let e = b.max_lon {
                     kv("Bounding box", String(format: "%.3f, %.3f → %.3f, %.3f", a, o, c, e))
@@ -593,7 +615,7 @@ struct SourceDetailView: View {
                 kv("Quarantined", "yes", valueColor: theme.danger)
             }
             if let st = s?.stats_30d {
-                kv("Runs, 30 days", "\(st.ok_30d ?? 0) ok of \(st.runs_30d ?? 0)")
+                kv("Runs, 30 days", "\(knownCount(st.ok_30d)) ok of \(knownCount(st.runs_30d))")
                 kv("Avg duration", st.avg_duration_ms_30d.map { "\(Int($0)) ms" } ?? "—")
                 kv("Records, 30 days", st.records_30d.map { Int($0).formatted() } ?? "—")
             }
@@ -616,7 +638,7 @@ struct SourceDetailView: View {
             }
             ForEach(Array(counts.enumerated()), id: \.offset) { _, c in
                 kv(NoticeText.label(forKind: c.kind),
-                   "\(c.count ?? 0) · latest \(relativeTime(c.latest_at))")
+                   "\(knownCount(c.count)) · latest \(relativeTime(c.latest_at))")
             }
             ForEach(Array(latest.enumerated()), id: \.offset) { _, n in
                 VStack(alignment: .leading, spacing: 3) {
@@ -876,9 +898,15 @@ struct SourceDetailView: View {
         } catch {
             loadError = error.localizedDescription
         }
-        statusRow = try? await statusTask
-        settings = try? await settingsTask
-        cadence = try? await cadenceTask
+        // Each of these feeds its own sections; a failure used to become nil
+        // and the sections simply went missing. The previous value is kept on
+        // a failed refresh, and what failed is named on screen.
+        var failed: [String] = []
+        do { statusRow = try await statusTask } catch { failed.append("status: \(error.localizedDescription)") }
+        do { settings = try await settingsTask } catch { failed.append("settings: \(error.localizedDescription)") }
+        do { cadence = try await cadenceTask } catch { failed.append("cadence policy: \(error.localizedDescription)") }
+        partialError = failed.isEmpty ? nil
+            : "Some of this page could not be loaded — " + failed.joined(separator: "; ")
     }
 
     private func loadSummary(refresh: Bool) async {
@@ -901,7 +929,7 @@ struct SourceDetailView: View {
                     category: d.registry?.category,
                     description: d.registry?.description,
                     url: d.registry?.url,
-                    item_count: d.data?.item_count ?? 0,
+                    item_count: d.data?.item_count,
                     last_fetched: d.data?.last_fetched,
                     last_published: d.data?.last_published,
                     ttl_ms: nil,

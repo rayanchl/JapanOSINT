@@ -254,8 +254,13 @@ struct SearchHistoryView: View {
         }
         // Author names are a nicety: without the roster a row still says
         // "you" or "a teammate", so a failure here is not an error banner.
-        if let roster = try? await apiClient.api.membersList() {
+        // A failed read clears the map, so a row reads "a teammate" (author
+        // unresolved) rather than a stale roster's email or "a former member".
+        do {
+            let roster = try await apiClient.api.membersList()
             names = AuthorLabel.names(roster)
+        } catch {
+            names = [:]
         }
     }
 

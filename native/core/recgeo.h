@@ -24,8 +24,11 @@
  *   Then    crs_to_wgs84(); refused if the CRS is unsupported, the result is
  *           out of range, or the point is (0,0).
  *
- * Lines and polygons without a server centroid are NOT reduced to a point
- * here: a representative point of a line is a choice, not a reading. */
+ * Lines and polygons without a server centroid: recgeo_shape_point() below
+ * (2026-12-11) reduces the record's OWN shape, under the same declared-CRS
+ * rules, to a point computed from that geometry and says which kind of point
+ * it is (`precision`), because a representative point is a choice made here,
+ * not a reading. */
 #ifndef JO_RECGEO_H
 #define JO_RECGEO_H
 #include "../third_party/cJSON.h"
@@ -36,6 +39,13 @@ typedef struct {
   int epsg;                 /* the declared CRS the values were in */
   char fields[160];         /* "geometry.x,geometry.y"                */
   char basis[96];           /* "outSR=4326 in the request URL"        */
+  /* Empty for a point the record carries. For recgeo_shape_point():
+   * "polygon-centroid" (the area-weighted centroid of the largest ring, used
+   * only when it lies inside the shape), "polygon-label-point" (the midpoint
+   * of the widest interior span on the horizontal through that centroid,
+   * inside by construction, holes respected) or "line-midpoint" (the point
+   * half-way along the longest part, by length). */
+  char precision[24];
 } recgeo_hit;
 
 /* `flat` is a record's FLATTENED properties (hpengine shape: dotted keys).
@@ -43,5 +53,16 @@ typedef struct {
  * properties.endpoint). Returns 1 and fills `out` when the record carries a
  * point in a declared, supported CRS. */
 int recgeo_point(const cJSON *flat, const char *endpoint, recgeo_hit *out);
+
+/* A line or polygon the record carries (ArcGIS `geometry.rings` /
+ * `geometry.paths`; GeoJSON Polygon / MultiPolygon / LineString /
+ * MultiLineString), in a CRS the request declares exactly as recgeo_point()
+ * requires, reduced to ONE representative point of that geometry (see
+ * `precision`). Refused (0) when the CRS is undeclared or unsupported, when
+ * hpengine stamped the record as cut while flattening (`_array_truncated`,
+ * `_fields_dropped`: a partial ring gives a wrong point), when a vertex does
+ * not convert, when the shape spans more than 180 degrees of longitude, or
+ * when it is degenerate. */
+int recgeo_shape_point(const cJSON *flat, const char *endpoint, recgeo_hit *out);
 
 #endif

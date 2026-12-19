@@ -185,7 +185,7 @@ static const hp_source HP3B19_AFRICA[] = {
      * the same first two codigos — so the declared page parameter was dead and
      * this row read 50 of 2,425. `pageSize` IS honoured, and pageSize=5000
      * returns all 2,425 in one request. */
-    .url = "https://bdmi.ine.cv/site_deploy_api/api/Publication?pageSize=5000",   /* exhaustive-ok: one request returned all 2,448 publications, its totalItems on 2026-12-13, under pageSize=5000 */
+    .url = "https://bdmi.ine.cv/site_deploy_api/api/Publication?pageSize=5000",   /* exhaustive-ok: one request is the whole collection: totalItems 2,448, totalPages 1 under pageSize 5,000 (2026-12-13) */
     .array_path = "items",
     .filter_query = 1,
     .id_keys = "codigo",

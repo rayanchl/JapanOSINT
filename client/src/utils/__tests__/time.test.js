@@ -2,7 +2,7 @@
 // designator; new Date() read it as local time, shifting every server
 // timestamp by the viewer's UTC offset.
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { parseServerTime, relativeTime, fmtAbs } from '../time.js';
+import { parseServerTime, relativeTime, fmtAbs, fmtObtainedTime, utcString } from '../time.js';
 
 afterEach(() => { vi.useRealTimers(); });
 
@@ -30,8 +30,30 @@ describe('relativeTime / fmtAbs on server timestamps', () => {
     expect(relativeTime('2026-10-02 03:04:05')).toBe('30s ago');
   });
 
-  it('formats in JST and falls back to the raw string when unparseable', () => {
-    expect(fmtAbs('2026-10-02 03:04:05')).toContain('12:04:05');
+  it('formats in UTC, labelled, and falls back to the raw string when unparseable', () => {
+    expect(fmtAbs('2026-10-02 03:04:05')).toBe('2026-10-02 03:04:05 UTC');
     expect(fmtAbs('not a date')).toBe('not a date');
+  });
+});
+
+describe('fmtObtainedTime shows what was obtained', () => {
+  it('leaves a date-only value a date: no invented time', () => {
+    expect(fmtObtainedTime('2026-12-10')).toBe('2026-12-10');
+    expect(fmtObtainedTime('2026/12/10')).toBe('2026/12/10');
+  });
+  it('converts a zoned instant to UTC and labels it', () => {
+    expect(fmtObtainedTime('2026-12-10T09:00:00+09:00')).toBe('2026-12-10 00:00:00 UTC');
+    expect(fmtObtainedTime('2026-12-10T01:02:03Z')).toBe('2026-12-10 01:02:03 UTC');
+    expect(fmtObtainedTime(Date.UTC(2026, 11, 10, 1, 2, 3))).toBe('2026-12-10 01:02:03 UTC');
+  });
+  it('does not guess the zone of a zone-less upstream time', () => {
+    expect(fmtObtainedTime('2026-12-10T09:00:00')).toBe('2026-12-10T09:00:00 (zone not stated)');
+  });
+  it('returns anything else unchanged', () => {
+    expect(fmtObtainedTime('yesterday')).toBe('yesterday');
+    expect(fmtObtainedTime('')).toBe('—');
+  });
+  it('utcString time-only', () => {
+    expect(utcString(new Date('2026-12-10T01:02:03Z'), { timeOnly: true })).toBe('01:02:03 UTC');
   });
 });

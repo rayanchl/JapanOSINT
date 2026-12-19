@@ -74,6 +74,7 @@ static void load_tor_exit_list(http_client *http) {
   count++;
   tor_exit_nodes = calloc((size_t)count, sizeof(char *));
   tor_exit_count = 0;
+  if (!tor_exit_nodes) { http_response_free(&hr); return; }   /* no list: the caller says -1 */
   char *save = NULL;
   char *line = strtok_r(hr.body, "\n", &save);
   while (line && tor_exit_count < count) {
@@ -122,7 +123,8 @@ static int run_tor(const source_ctx *ctx, intel_sink *sink) {
   cJSON_AddStringToObject(data, "ip", ip);
   cJSON_AddBoolToObject(data, "is_tor_exit", is_tor);
   cJSON_AddNumberToObject(data, "exit_nodes_in_database", list_size);
-  cJSON_AddStringToObject(data, "risk_level", is_tor ? "high" : "normal");
+  /* No local risk_level ("high"/"normal"): owner's decision 2026-12-12, the
+   * record states the list's answer only. */
   char *bj = cJSON_PrintUnformatted(data);
   cJSON_Delete(data);
 

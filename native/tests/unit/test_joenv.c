@@ -125,6 +125,30 @@ int main(void) {
   setenv("JOT_S", "val", 1);
   ok(!strcmp(jo_env_str("JOT_S", "dflt"), "val"), "str set -> value");
 
+  /* abuse.ch's one Auth-Key under its one name (2026-12-11): the canonical
+   * ABUSECH_AUTH_KEY first, legacy spellings as aliases, an alias never
+   * shadowing a set canonical value, and an alias name read directly being
+   * only itself (the alias map is one-way). */
+  printf("-- credential aliases\n");
+  const char *ab[] = {"ABUSECH_AUTH_KEY", "ABUSE_CH_AUTH_KEY", "THREATFOX_AUTH_KEY",
+                      "URLHAUS_AUTH_KEY", "MALWAREBAZAAR_AUTH_KEY", NULL};
+  for (int i = 0; ab[i]; i++) unsetenv(ab[i]);
+  ok(jo_getenv("ABUSECH_AUTH_KEY") == NULL, "alias: nothing set -> NULL");
+  setenv("ABUSE_CH_AUTH_KEY", "legacy", 1);
+  ok(jo_getenv("ABUSECH_AUTH_KEY") && !strcmp(jo_getenv("ABUSECH_AUTH_KEY"), "legacy"),
+     "alias: ABUSE_CH_AUTH_KEY resolves under ABUSECH_AUTH_KEY");
+  setenv("ABUSECH_AUTH_KEY", "", 1);
+  ok(jo_getenv("ABUSECH_AUTH_KEY") && !strcmp(jo_getenv("ABUSECH_AUTH_KEY"), "legacy"),
+     "alias: an EMPTY canonical value still falls to the alias");
+  setenv("ABUSECH_AUTH_KEY", "canon", 1);
+  ok(!strcmp(jo_getenv("ABUSECH_AUTH_KEY"), "canon"), "alias: canonical wins when set");
+  unsetenv("ABUSECH_AUTH_KEY"); unsetenv("ABUSE_CH_AUTH_KEY");
+  setenv("MALWAREBAZAAR_AUTH_KEY", "mb", 1);
+  ok(jo_getenv("ABUSECH_AUTH_KEY") && !strcmp(jo_getenv("ABUSECH_AUTH_KEY"), "mb"),
+     "alias: MALWAREBAZAAR_AUTH_KEY resolves too");
+  ok(jo_getenv("ABUSE_CH_AUTH_KEY") == NULL, "alias: one-way (old name is only itself)");
+  for (int i = 0; ab[i]; i++) unsetenv(ab[i]);
+
   printf("%s\n", g_fail ? "FAILED" : "all passed");
   unlink(g_errpath);
   return g_fail ? 1 : 0;

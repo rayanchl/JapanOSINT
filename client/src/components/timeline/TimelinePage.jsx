@@ -7,6 +7,7 @@ import { api } from '../../api/client.js';
 import { Page, Card, Button, Input, Field, Segmented, ErrorNotice, EmptyState, LoadingState, CopyButton, cx, RefreshButton } from '../ui/kit.jsx';
 import Typeahead from '../ui/Typeahead.jsx';
 import { fmtAbs } from '../../utils/time.js';
+import { useT } from '../../i18n/index.js';
 
 /**
  * Timeline — the iOS `TimelineScreen`. One temporal stream merged from intel
@@ -38,24 +39,24 @@ function cssRgb(varName, alpha) {
 }
 
 function iso(d) { return new Date(d).toISOString().replace(/\.\d{3}Z$/, 'Z'); }
-function toLocalInput(d) {
-  const x = new Date(d); const p = (n) => String(n).padStart(2, '0');
-  return `${x.getFullYear()}-${p(x.getMonth() + 1)}-${p(x.getDate())}T${p(x.getHours())}:${p(x.getMinutes())}`;
-}
+/* The custom window is typed and read in UTC, like every time on the page:
+ * a datetime-local value is a wall clock with no zone, and this one is UTC. */
+function toUtcInput(d) { return new Date(d).toISOString().slice(0, 16); }
+function fromUtcInput(v) { return new Date(v ? `${v}${v.length === 16 ? ':00' : ''}Z` : NaN); }
 function bucketLabel(t, size) {
   const d = new Date(t);
   if (Number.isNaN(d.getTime())) return t;
-  return size === 'hour'
-    ? d.toLocaleString('en-GB', { timeZone: 'Asia/Tokyo', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })
-    : d.toLocaleDateString('en-GB', { timeZone: 'Asia/Tokyo', month: '2-digit', day: '2-digit' });
+  const s = d.toISOString();   // UTC
+  return size === 'hour' ? `${s.slice(5, 10)} ${s.slice(11, 16)}` : s.slice(5, 10);
 }
 
 export default function TimelinePage() {
+  const { t: tr } = useT();
   const [params, setParams] = useSearchParams();
   const caseId = params.get('case_id') || '';
   const [windowSel, setWindowSel] = useState(604_800);
-  const [customSince, setCustomSince] = useState(() => toLocalInput(Date.now() - 7 * 86_400_000));
-  const [customUntil, setCustomUntil] = useState(() => toLocalInput(Date.now()));
+  const [customSince, setCustomSince] = useState(() => toUtcInput(Date.now() - 7 * 86_400_000));
+  const [customUntil, setCustomUntil] = useState(() => toUtcInput(Date.now()));
   const [bucket, setBucket] = useState('day');
   const [source, setSource] = useState('');
   // ?q= on /api/timeline: a SEMANTIC timeline — the events of the k nearest
@@ -67,7 +68,7 @@ export default function TimelinePage() {
   // Resolved request window.
   const win = useMemo(() => {
     if (windowSel === 'custom') {
-      const s = new Date(customSince), u = new Date(customUntil);
+      const s = fromUtcInput(customSince), u = fromUtcInput(customUntil);
       if (Number.isNaN(s.getTime()) || Number.isNaN(u.getTime()) || s >= u) return null;
       return { since: iso(s), until: iso(u), seconds: (u - s) / 1000 };
     }
@@ -119,7 +120,12 @@ export default function TimelinePage() {
       setCursor(listRes?.page?.next_cursor || null);
       setError(null);
     } catch (e) {
-      if (my === seq.current) setError(e);
+      if (my === seq.current) {
+        // The buckets and events on show answered an earlier query; a failed
+        // reload must not leave them standing as this query's answer.
+        setBuckets([]); setEvents([]); setMeta(null); setCursor(null);
+        setError(e);
+      }
     } finally { if (my === seq.current) setLoading(false); }
   }, [win, tooWide, buildQuery, focused]);
 
@@ -153,29 +159,29 @@ export default function TimelinePage() {
 
   return (
     <Page
-      title="Timeline"
-      subtitle="Intel items, entity mentions and alert events merged into one temporal stream. Times shown in JST."
-      actions={<RefreshButton onClick={load} label="Reload timeline" />}
+      title={tr('timeline.title')}
+      subtitle={tr('timeline.subtitle')}
+      actions={<RefreshButton onClick={load} label={tr('timeline.reload')} />}
     >
       <Card className="space-y-3">
         <div className="flex flex-wrap items-end gap-3">
-          <Field label="Window"><Segmented value={windowSel} onChange={(v) => { setWindowSel(v); setFocused(null); }} options={WINDOWS} /></Field>
-          <Field label="Histogram"><Segmented value={bucket} onChange={(v) => { setBucket(v); setFocused(null); }} options={[{ value: 'hour', label: 'Hourly' }, { value: 'day', label: 'Daily' }]} /></Field>
-          <Field label="Source">
+          <Field label={tr('timeline.window')}><Segmented value={windowSel} onChange={(v) => { setWindowSel(v); setFocused(null); }} options={WINDOWS} /></Field>
+          <Field label={tr('timeline.histogram')}><Segmented value={bucket} onChange={(v) => { setBucket(v); setFocused(null); }} options={[{ value: 'hour', label: tr('timeline.hourly') }, { value: 'day', label: tr('timeline.daily') }]} /></Field>
+          <Field label={tr('timeline.source')}>
             <Typeahead label="Source" value={source} valueLabel={sourceLabel} clearLabel="All sources" placeholder="All sources — type to search"
               onChange={(v, o) => { setSource(v); setSourceLabel(o?.label || ''); }}
               pathFor={(t) => `/api/sources/search?limit=20&has_items=1${t ? `&q=${encodeURIComponent(t)}` : '&sort=items&desc=1'}`}
               pick={(j) => (Array.isArray(j?.data) ? j.data : []).map((r) => ({ value: r.id, label: r.name || r.id, sub: r.id }))} />
           </Field>
-          <Field label="By meaning (semantic)">
+          <Field label={tr('timeline.semantic')}>
             <form className="inline-flex gap-1" onSubmit={(e) => { e.preventDefault(); setSemQ(semDraft.trim()); setFocused(null); }}>
-              <Input className="w-[220px]" placeholder="optional: describe a topic…" value={semDraft} onChange={(e) => setSemDraft(e.target.value)} />
-              <Button type="submit" size="sm">Apply</Button>
-              {semQ && <Button size="sm" variant="ghost" onClick={() => { setSemDraft(''); setSemQ(''); }}>clear</Button>}
+              <Input className="w-[220px]" placeholder={tr('timeline.semanticPh')} value={semDraft} onChange={(e) => setSemDraft(e.target.value)} />
+              <Button type="submit" size="sm">{tr('common.apply')}</Button>
+              {semQ && <Button size="sm" variant="ghost" onClick={() => { setSemDraft(''); setSemQ(''); }}>{tr('common.clear')}</Button>}
             </form>
           </Field>
           {caseId && (
-            <Field label="Case scope">
+            <Field label={tr('timeline.caseScope')}>
               <span className="inline-flex items-center gap-1">
                 <Link to={`/cases/${encodeURIComponent(caseId)}`} className="font-mono text-xs text-accent hover:underline">{caseId}</Link>
                 <button type="button" className="text-osint-muted hover:text-osint-text" title="Clear case scope" onClick={() => { params.delete('case_id'); setParams(params); }}><LuX size={12} /></button>
@@ -185,10 +191,10 @@ export default function TimelinePage() {
         </div>
         {windowSel === 'custom' && (
           <div className="flex flex-wrap items-end gap-3">
-            <Field label="Since (local time)"><Input type="datetime-local" value={customSince} onChange={(e) => { setCustomSince(e.target.value); setFocused(null); }} mono /></Field>
+            <Field label={tr('timeline.since')}><Input type="datetime-local" value={customSince} onChange={(e) => { setCustomSince(e.target.value); setFocused(null); }} mono /></Field>
             <span className="text-osint-muted pb-2">→</span>
-            <Field label="Until (local time)"><Input type="datetime-local" value={customUntil} onChange={(e) => { setCustomUntil(e.target.value); setFocused(null); }} mono /></Field>
-            {!win && <span className="text-xs text-neon-red pb-2">Since must be before until.</span>}
+            <Field label={tr('timeline.until')}><Input type="datetime-local" value={customUntil} onChange={(e) => { setCustomUntil(e.target.value); setFocused(null); }} mono /></Field>
+            {!win && <span className="text-xs text-neon-red pb-2">{tr('timeline.sinceBeforeUntil')}</span>}
           </div>
         )}
         {semQ && meta?.semantic && (
@@ -198,7 +204,7 @@ export default function TimelinePage() {
         )}
         {win && (
           <div className="text-[11px] text-osint-muted font-mono">
-            {fmtAbs(win.since)} → {fmtAbs(win.until)} JST
+            {fmtAbs(win.since)} → {fmtAbs(win.until)}
             {meta?.since && meta?.until && !focused && <> · server resolved {meta.since} → {meta.until}</>}
           </div>
         )}
@@ -210,7 +216,7 @@ export default function TimelinePage() {
           <div className="mt-1"><Button size="sm" variant="danger" onClick={() => { setWindowSel(2_592_000); setFocused(null); }}>Narrow to 30 days</Button></div>
         </ErrorNotice>
       )}
-      {error && <ErrorNotice error={error} title="Timeline request failed" onRetry={load} />}
+      {error && <ErrorNotice error={error} title={tr('timeline.failed')} onRetry={load} />}
       {caseFilterDropped && (
         <ErrorNotice title="Case scope not applied">
           The server could not apply the case filter on this deployment ({notes.join(', ')}), so it answered with the unscoped window. This is not the same as “the case is empty”.
@@ -223,13 +229,13 @@ export default function TimelinePage() {
         <div className="flex flex-wrap items-center gap-3 mb-2">
           {[['intel', totals.intel], ['mention', totals.mentions], ['alert', totals.alerts]].map(([k, n]) => (
             <span key={k} className="inline-flex items-center gap-1.5 text-[11px] font-mono" style={{ color: colors[k] }}>
-              <span className="w-2 h-2 rounded-sm" style={{ background: colors[k] }} />{KIND[k].label} <span className="text-osint-text">{n}</span>
+              <span className="w-2 h-2 rounded-sm" style={{ background: colors[k] }} />{KIND[k].label} <span className="text-osint-text">{error ? '—' : n}</span>
             </span>
           ))}
           <span className="ml-auto text-[11px] text-osint-muted font-mono">{buckets.length} buckets · {meta?.bucket || bucket}</span>
         </div>
-        {loading && buckets.length === 0 && <LoadingState label="Loading histogram…" />}
-        {!loading && !error && buckets.length === 0 && <div className="text-xs text-osint-muted text-center py-6">No histogram for this window.</div>}
+        {loading && buckets.length === 0 && <LoadingState label={tr('timeline.loadingHistogram')} />}
+        {!loading && !error && buckets.length === 0 && <div className="text-xs text-osint-muted text-center py-6">{tr('timeline.noHistogram')}</div>}
         {chartData.length > 0 && (
           <div className="h-40">
             <ResponsiveContainer width="100%" height="100%">
@@ -250,7 +256,7 @@ export default function TimelinePage() {
             </ResponsiveContainer>
           </div>
         )}
-        <div className="text-[11px] text-osint-muted mt-1">Click a bar to narrow the event list to that bucket; click it again to widen.</div>
+        <div className="text-[11px] text-osint-muted mt-1">{tr('timeline.clickHint')}</div>
         {focusedBucket && (
           <div className="mt-2 flex items-center gap-2 text-xs text-accent">
             Showing {bucketLabel(focusedBucket.t, meta?.bucket || bucket)} only · {focusedBucket.total} events in that bucket
@@ -260,10 +266,10 @@ export default function TimelinePage() {
       </Card>
 
       {/* Events */}
-      {loading && events.length === 0 && buckets.length > 0 && <LoadingState label="Loading events…" />}
+      {loading && events.length === 0 && buckets.length > 0 && <LoadingState label={tr('timeline.loadingEvents')} />}
       {!loading && !error && events.length === 0 && (
-        <EmptyState title={focused ? 'That histogram bucket has no events at the current filters.' : 'No events in this window.'}
-          action={!focused && windowSel !== 2_592_000 && <Button size="sm" onClick={() => setWindowSel(2_592_000)}>Widen to 30 days</Button>} />
+        <EmptyState title={focused ? tr('timeline.bucketEmpty') : tr('timeline.noEvents')}
+          action={!focused && windowSel !== 2_592_000 && <Button size="sm" onClick={() => setWindowSel(2_592_000)}>{tr('timeline.widen30')}</Button>} />
       )}
       {events.length > 0 && (
         <Card padded={false}>
@@ -277,7 +283,7 @@ export default function TimelinePage() {
           <span className={cx('text-[11px] font-mono', cursor ? 'text-accent' : 'text-osint-muted')}>
             {cursor ? `showing ${events.length} loaded · older events on the server (keyset paging, no total)` : `${events.length} events · end of window`}
           </span>
-          {cursor && <Button busy={loadingMore} onClick={loadMore}>Load older events</Button>}
+          {cursor && <Button busy={loadingMore} onClick={loadMore}>{tr('timeline.loadOlder')}</Button>}
         </div>
       )}
     </Page>

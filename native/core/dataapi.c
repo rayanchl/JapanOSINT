@@ -63,6 +63,7 @@
 #include "../lib/jocore.h"
 #include "collcache.h"
 #include "layertab.h"           /* curated taxonomy + source→layer resolver */
+#include "intel_attr.h"         /* a workspace's search-derived shared rows */
 #include "entity_fusion.h"       /* serve-time entity fusion */
 #include "../lib/joenv.h"
 #include <pthread.h>
@@ -243,17 +244,32 @@ static cJSON *row_to_feature(sqlite3_stmt *s) {
  * for source_id=?1 AND lat IS NOT NULL (the includeUngeocoded=false default).
  * Returns the cJSON features array (caller owns it); never NULL (may be
  * empty — caller decides, mirroring `fc.features.length === 0 ⇒ null`). */
-static cJSON *intel_fc_features(db_handle *db, const char *source_id) {
+/* The tenant a read is scoped to: the caller's own rows plus the shared
+ * corpus, through INTEL_ATTR_VISIBLE (core/intel_attr.h), so a shared row
+ * another workspace's search produced is not served, counted, nor makes a
+ * generated layer exist. intel_items.tenant_id is NOT NULL DEFAULT 'legacy',
+ * so the shared corpus is the literal 'legacy'. A NULL/empty tenant binds ""
+ * — no row's own tenant and no workspace's attribution — so the predicate is
+ * the unattributed shared corpus alone (binding 'legacy' would admit every
+ * workspace's search-derived rows through the first disjunct). */
+static const char *tenant_or_shared(const char *tenant) {
+  return (tenant && *tenant) ? tenant : "";
+}
+
+static cJSON *intel_fc_features(db_handle *db, const char *source_id,
+                                const char *tenant) {
   static const char *Q =
     "SELECT uid, source_id, sub_source_id, record_type, lat, lon, geometry,"
     "       title, summary, link, language, published_at, fetched_at,"
     "       properties, tags"
     "  FROM intel_items"
-    " WHERE source_id = ?1 AND lat IS NOT NULL";
+    " WHERE source_id = ?1 AND lat IS NOT NULL AND "
+    INTEL_ATTR_VISIBLE("intel_items.tenant_id", "intel_items.uid", "?2");
   cJSON *feats = cJSON_CreateArray();
   sqlite3_stmt *s = NULL;
   if (sqlite3_prepare_v2(db->h, Q, -1, &s, NULL) == SQLITE_OK) {
     sqlite3_bind_text(s, 1, source_id, -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(s, 2, tenant_or_shared(tenant), -1, SQLITE_TRANSIENT);
     while (sqlite3_step(s) == SQLITE_ROW)
       cJSON_AddItemToArray(feats, row_to_feature(s));
   }
@@ -322,8 +338,9 @@ static cJSON *fc_features_where(db_handle *db, const char *where,
  *   rt-<slug>:         unassigned sources AND record_type slugs to <slug>
  *   unassigned-geocoded: unassigned sources AND record_type NULL/empty
  * `member_count`/`is_generated` report shape for _meta. */
-static char *layer_where(db_handle *db, const char *layer_id,
-                         int *member_count, int *is_generated) {
+static char *layer_where_body(db_handle *db, const char *layer_id,
+                              const char *tpred,
+                              int *member_count, int *is_generated) {
   *member_count = 0;
   *is_generated = 0;
 
@@ -380,8 +397,9 @@ static char *layer_where(db_handle *db, const char *layer_id,
     char *rts = NULL; size_t rtlen = 0, rtcap = 0; int nrt = 0;
     char *dq = sqlite3_mprintf(
       "SELECT DISTINCT record_type FROM intel_items"
-      " WHERE lat IS NOT NULL AND record_type IS NOT NULL AND record_type<>''"
-      "%s%s%s", not_in_pre, assigned ? assigned : "", not_in_post);
+      " WHERE %s AND lat IS NOT NULL AND record_type IS NOT NULL"
+      " AND record_type<>''%s%s%s",
+      tpred, not_in_pre, assigned ? assigned : "", not_in_post);
     if (dq) {
       sqlite3_stmt *s = NULL;
       if (sqlite3_prepare_v2(db->h, dq, -1, &s, NULL) == SQLITE_OK) {
@@ -429,6 +447,34 @@ static char *layer_where(db_handle *db, const char *layer_id,
   return out;
 }
 
+/* layer_where_body() scoped to `tenant` (own rows + the shared corpus). The
+ * predicate wraps EVERY arm, including the record_type discovery that names
+ * an rt-<slug> layer, so another tenant's rows can neither be served, counted
+ * nor make a generated layer exist. The tenant is quoted by %Q, never spliced
+ * raw. */
+static char *layer_where(db_handle *db, const char *layer_id,
+                         const char *tenant,
+                         int *member_count, int *is_generated) {
+  char *lit = sqlite3_mprintf("%Q", tenant_or_shared(tenant));
+  if (!lit) return NULL;
+  char vis[1024];
+  int vn = intel_attr_visible_sql(vis, sizeof vis, "intel_items.tenant_id",
+                                  "intel_items.uid", lit);
+  sqlite3_free(lit);
+  if (vn < 0) return NULL;
+  char *tp = sqlite3_mprintf("%s", vis);
+  if (!tp) return NULL;
+  char *body = layer_where_body(db, layer_id, tp, member_count, is_generated);
+  char *out = NULL;
+  if (body) {
+    char *w = sqlite3_mprintf("%s AND (%s)", tp, body);
+    free(body);
+    if (w) { out = strdup(w); sqlite3_free(w); }
+  }
+  sqlite3_free(tp);
+  return out;
+}
+
 /* ── ENTITY FUSION (core/entity_fusion.h, core/fusion_keys.def) ────────────
  *
  * A layer whose data_type declares identity keys is served one feature per
@@ -446,7 +492,7 @@ static char *layer_where(db_handle *db, const char *layer_id,
 #define FUSION_CACHE_SLOTS 24
 
 typedef struct {
-  char layer[128];
+  char layer[384];          /* the cache key, fz_key(): layer + tenant            */
   long long count, maxrow;
   time_t built;
   long long build_ms;
@@ -470,6 +516,38 @@ static int fusion_enabled(void) { return jo_env_bool("JO_FUSION", 1); }
 
 int dataapi_layer_is_fused(const char *id) {
   return fusion_enabled() && id && fusion_rule_for_layer(id) != NULL;
+}
+
+/* The fusion cache key: a grouping is built over the TENANT-scoped predicate
+ * (layer_where), so it belongs to (layer, tenant) and is never served or
+ * counted for another workspace. 0 when the key does not fit (not cached). */
+static int fz_key(const char *layer_id, const char *tenant, char *out, size_t n) {
+  int k = snprintf(out, n, "%s\x1f%s", layer_id, tenant_or_shared(tenant));
+  return k > 0 && (size_t)k < n;
+}
+
+int dataapi_fusion_cached(const char *layer_id, const char *tenant,
+                          long long *features,
+                          long long *rows, long long *fused_groups,
+                          long long *age_s) {
+  if (!layer_id || !*layer_id) return 0;
+  char key[sizeof ((fz_entry *)0)->layer];
+  if (!fz_key(layer_id, tenant, key, sizeof key)) return 0;
+  layer_id = key;
+  int found = 0;
+  pthread_mutex_lock(&g_fz_mu);
+  for (int i = 0; i < FUSION_CACHE_SLOTS; i++) {
+    const fz_entry *e = &g_fz[i];
+    if (!e->layer[0] || strcmp(e->layer, layer_id) != 0) continue;
+    if (features) *features = e->ngroups;
+    if (rows) *rows = e->nrows;
+    if (fused_groups) *fused_groups = e->fused_groups;
+    if (age_s) *age_s = (long long)(time(NULL) - e->built);
+    found = 1;
+    break;
+  }
+  pthread_mutex_unlock(&g_fz_mu);
+  return found;
 }
 
 /* COUNT(*) and MAX(rowid) of `where` in one pass; 0 on success. */
@@ -837,24 +915,59 @@ static cJSON *fz_page_features(db_handle *db, const fusion_rule *rule,
 }
 
 char *dataapi_layer_fc(db_handle *db, const char *layer_id,
-                       int limit, int offset) {
-  return dataapi_layer_fc_ex(db, layer_id, limit, offset, 1);
+                       const char *tenant, int limit, int offset) {
+  return dataapi_layer_fc_ex(db, layer_id, tenant, limit, offset, 1);
 }
 
 char *dataapi_layer_fc_ex(db_handle *db, const char *layer_id,
-                          int limit, int offset, int fuse) {
+                          const char *tenant, int limit, int offset, int fuse) {
+  return dataapi_layer_fc_win(db, layer_id, tenant, limit, offset, fuse, -1);
+}
+
+char *dataapi_layer_fc_win(db_handle *db, const char *layer_id,
+                           const char *tenant, int limit, int offset, int fuse,
+                           long window_sec) {
   if (!db || !layer_id || !*layer_id) return NULL;
 
   int member_count = 0, is_generated = 0;
-  char *where = layer_where(db, layer_id, &member_count, &is_generated);
+  char *where = layer_where(db, layer_id, tenant, &member_count, &is_generated);
   if (!where) return NULL;                                /* unknown → 404 */
+
+  /* THE TIME WINDOW (layers.def LAYER_WINDOW, or ?window=<seconds>). The
+   * window narrows the predicate before anything is counted or paged, so
+   * records_available / truncated / next_offset describe the WINDOWED set,
+   * and the records the window leaves out are counted separately and stated
+   * in _meta.window (rule 2: bounded in-band). The basis is the record's own
+   * published_at (GDELT's DATEADDED), else when it carries none the time it
+   * was fetched. ISO-8601 UTC strings compare in time order. */
+  int declared_window = window_sec < 0;
+  long win = declared_window ? layertab_window_sec(layer_id) : window_sec;
+  char win_from[40] = "";
+  long long win_outside = -1, win_total = -1;
+  if (win > 0) {
+    jo_iso_epoch_s((long long)time(NULL) - win, win_from, sizeof win_from);
+    win_total = count_where(db, where);
+    char *w2 = sqlite3_mprintf("(%s) AND COALESCE(NULLIF(published_at,''), fetched_at) >= %Q",
+                               where, win_from);
+    if (!w2) { free(where); return NULL; }
+    char *w3 = strdup(w2);
+    sqlite3_free(w2);
+    if (!w3) { free(where); return NULL; }
+    free(where);
+    where = w3;
+  }
 
   int lim = limit > 0 ? limit : LAYER_FC_DEFAULT_LIMIT;
   if (lim > LAYER_FC_MAX_LIMIT) lim = LAYER_FC_MAX_LIMIT;
   int off = offset > 0 ? offset : 0;
 
+  /* The fusion grouping is cached per (layer, tenant) over its WHOLE
+   * predicate; a windowed request is served unfused (stated in _meta.fusion
+   * below). A key that does not fit is served unfused rather than shared. */
+  char fzk[sizeof ((fz_entry *)0)->layer];
   const fusion_rule *rule =
-    (fuse && fusion_enabled() && !is_generated) ? fusion_rule_for_layer(layer_id) : NULL;
+    (fuse && fusion_enabled() && !is_generated && win <= 0 &&
+     fz_key(layer_id, tenant, fzk, sizeof fzk)) ? fusion_rule_for_layer(layer_id) : NULL;
   long long available = -1, raw_count = -1, maxrow = 0;
   cJSON *feats = NULL;
   fz_page pg; memset(&pg, 0, sizeof pg);
@@ -862,7 +975,7 @@ char *dataapi_layer_fc_ex(db_handle *db, const char *layer_id,
   long long page_ms = 0;
   if (rule && count_max_where(db, where, &raw_count, &maxrow) == 0) {
     long long t0 = now_ms();
-    if (fz_get_page(db, rule, layer_id, where, raw_count, maxrow, off, lim,
+    if (fz_get_page(db, rule, fzk, where, raw_count, maxrow, off, lim,
                     &pg) == 0) {
       feats = fz_page_features(db, rule, &pg, &rows_served);
       if (feats) { fused = 1; available = pg.ngroups_total; }
@@ -913,6 +1026,19 @@ char *dataapi_layer_fc_ex(db_handle *db, const char *layer_id,
   cJSON_AddBoolToObject(m, "truncated", truncated);
   if (truncated)
     cJSON_AddNumberToObject(m, "next_offset", (double)(off + consumed));
+  if (win > 0) {
+    if (available >= 0 && win_total >= 0 && !fused) win_outside = win_total - available;
+    cJSON *w = cJSON_AddObjectToObject(m, "window");
+    cJSON_AddNumberToObject(w, "seconds", (double)win);
+    cJSON_AddStringToObject(w, "from", win_from);
+    cJSON_AddStringToObject(w, "basis", "published_at, else fetched_at");
+    cJSON_AddBoolToObject(w, "declared", declared_window);
+    if (win_total < 0) cJSON_AddNullToObject(w, "records_total");
+    else cJSON_AddNumberToObject(w, "records_total", (double)win_total);
+    if (win_outside < 0) cJSON_AddNullToObject(w, "records_outside");
+    else cJSON_AddNumberToObject(w, "records_outside", (double)win_outside);
+    cJSON_AddStringToObject(w, "all", "?window=0 serves every stored record");
+  }
   cJSON_AddStringToObject(m, "served_from", "intel_items");
   if (rule) {
     /* Fusion is stated, never silent: what was folded, on which keys. The
@@ -951,6 +1077,10 @@ char *dataapi_layer_fc_ex(db_handle *db, const char *layer_id,
         "fusion could not be computed for this request; stored rows are "
         "served one by one");
     }
+  } else if (win > 0 && fuse && fusion_rule_for_layer(layer_id)) {
+    cJSON *fz = cJSON_AddObjectToObject(m, "fusion");
+    cJSON_AddBoolToObject(fz, "applied", 0);
+    cJSON_AddStringToObject(fz, "note", "a time-windowed view is served unfused");
   } else if (!fuse && fusion_rule_for_layer(layer_id)) {
     cJSON *fz = cJSON_AddObjectToObject(m, "fusion");
     cJSON_AddBoolToObject(fz, "applied", 0);
@@ -966,13 +1096,17 @@ char *dataapi_layer_fc_ex(db_handle *db, const char *layer_id,
 /* Does intel_items have ANY row for this source_id? (Used to decide the
  * graceful-empty-FC vs genuine-NULL fall-through for an unregistered id —
  * mirrors data.js serving intel rows that arrived via another path.) */
-static int intel_has_source(db_handle *db, const char *source_id) {
+static int intel_has_source(db_handle *db, const char *source_id,
+                            const char *tenant) {
   sqlite3_stmt *s = NULL;
   int has = 0;
   if (sqlite3_prepare_v2(db->h,
-        "SELECT 1 FROM intel_items WHERE source_id=?1 LIMIT 1",
+        "SELECT 1 FROM intel_items WHERE source_id=?1 AND "
+        INTEL_ATTR_VISIBLE("intel_items.tenant_id", "intel_items.uid", "?2")
+        " LIMIT 1",
         -1, &s, NULL) == SQLITE_OK) {
     sqlite3_bind_text(s, 1, source_id, -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(s, 2, tenant_or_shared(tenant), -1, SQLITE_TRANSIENT);
     has = (sqlite3_step(s) == SQLITE_ROW);
   }
   sqlite3_finalize(s);
@@ -1043,9 +1177,10 @@ static const char *run_failed_note(int rc) {
  * served (they are real), but the envelope says the refresh did not happen, so
  * they must not be read as current. */
 static char *fc_from_intel(db_handle *db, const char *source_id,
+                           const char *tenant,
                            const char *cache_status, long long age_ms,
                            long long ttl_ms, int *count_out, int collector_rc) {
-  cJSON *feats = intel_fc_features(db, source_id);
+  cJSON *feats = intel_fc_features(db, source_id, tenant);
   int n = cJSON_GetArraySize(feats);
   if (n == 0) { cJSON_Delete(feats); return NULL; }
   cJSON *fc = cJSON_CreateObject();
@@ -1062,11 +1197,11 @@ static char *fc_from_intel(db_handle *db, const char *source_id,
   return js;
 }
 
-char *dataapi_layer(db_handle *db, const char *id) {
-  return dataapi_layer_admit(db, id, NULL, NULL, NULL);
+char *dataapi_layer(db_handle *db, const char *id, const char *tenant) {
+  return dataapi_layer_admit(db, id, tenant, NULL, NULL, NULL);
 }
 
-char *dataapi_layer_admit(db_handle *db, const char *id,
+char *dataapi_layer_admit(db_handle *db, const char *id, const char *tenant,
                           int (*allow_run)(void *), void *arg, int *refused) {
   if (refused) *refused = 0;
   if (!db || !id || !*id) return NULL;
@@ -1089,14 +1224,14 @@ char *dataapi_layer_admit(db_handle *db, const char *id,
      * fell through to the empty-FC path. A NULL here means the id names no
      * layer either, and the source-shaped fallbacks below still apply. */
     {
-      char *lfc = dataapi_layer_fc(db, id, 0, 0);
+      char *lfc = dataapi_layer_fc(db, id, tenant, 0, 0);
       if (lfc) return lfc;
     }
     long long ttl = get_ttl_ms(db, id);
     int n = 0;
-    char *fc = fc_from_intel(db, id, "miss", 0, ttl, &n, 0);
+    char *fc = fc_from_intel(db, id, tenant, "miss", 0, ttl, &n, 0);
     if (fc) return fc;
-    if (!intel_has_source(db, id)) return NULL;   /* genuinely unknown */
+    if (!intel_has_source(db, id, tenant)) return NULL;   /* genuinely unknown */
     /* Known source id but zero geocoded rows → explicit empty FC. */
     cJSON *o = cJSON_CreateObject();
     cJSON_AddStringToObject(o, "type", "FeatureCollection");
@@ -1130,7 +1265,7 @@ char *dataapi_layer_admit(db_handle *db, const char *id,
     char *cached_raw = collcache_get(db, id, &age);
     if (cached_raw) {
       int n = 0;
-      char *ifc = fc_from_intel(db, id, "hit", age, ttl, &n, 0);
+      char *ifc = fc_from_intel(db, id, tenant, "hit", age, ttl, &n, 0);
       if (ifc) {
         free(cached_raw);
         lw_finished(id, n, "hit");
@@ -1222,12 +1357,12 @@ char *dataapi_layer_admit(db_handle *db, const char *id,
    * detect "ran OK, produced rows, but none geocoded" via intel_items having
    * rows for this source while the capture yielded nothing geocodable. */
   if (rc >= 0 && emitted == 0) {
-    int has_rows = intel_has_source(db, id);
+    int has_rows = intel_has_source(db, id, tenant);
     if (has_rows) {
       /* Prefer the intel_items reconstruction (some rows may be geocoded by
        * a prior/concurrent real run); else the migrated-to-intel empty FC. */
       int n = 0;
-      char *ifc = fc_from_intel(db, id, "miss", 0, ttl, &n, 0);  /* rc>=0 here */
+      char *ifc = fc_from_intel(db, id, tenant, "miss", 0, ttl, &n, 0);  /* rc>=0 here */
       if (ifc) { cJSON_Delete(feats); lw_finished(id, n, "miss"); return ifc; }
 
       cJSON *fc = cJSON_CreateObject();
@@ -1277,7 +1412,7 @@ char *dataapi_layer_admit(db_handle *db, const char *id,
     /* Prefer intel_items reconstruction (carries record_type/sub_source_id/
      * geom_source the cached FC lacks); fall back to the normalised FC. */
     int n = 0;
-    char *ifc = fc_from_intel(db, id, "miss", 0, ttl, &n, rc);
+    char *ifc = fc_from_intel(db, id, tenant, "miss", 0, ttl, &n, rc);
     if (ifc) { cJSON_Delete(fc); lw_finished(id, n, "miss"); return ifc; }
 
     /* Fallback path: re-stamp _meta with cache fields + served_from. */

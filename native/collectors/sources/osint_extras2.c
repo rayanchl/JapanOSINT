@@ -18,6 +18,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "_jp_osint.inc"
+#include "_sec_efts.inc"
 
 /* SEC EDGAR requires a declared UA with contact. */
 
@@ -88,12 +89,14 @@ static int run_sec_fulltext(const source_ctx *ctx, intel_sink *sink, const char 
   char url[512];
   snprintf(url, sizeof url, "https://efts.sec.gov/LATEST/search-index?q=%s", enc);
   const char *hdrs[] = { "Accept: application/json", NULL };
-  char *body = jo_get(ctx, url, hdrs, "SEC_FULLTEXT");
-  if (!body) return jo_fail_rc(jo_last_status(), 0);
-  cJSON *root = cJSON_Parse(body); free(body);
-  if (!root) return -1;
-  const cJSON *hits = cJSON_GetObjectItem(root, "hits");
-  const cJSON *hitarr = hits ? cJSON_GetObjectItem(hits, "hits") : NULL;
+  /* Every EFTS page (`from` offset up to hits.total.value), not page 1 only;
+   * a short walk files a truncation notice, a refused page 1 is -1. */
+  jo_failset fs;
+  jo_failset_init(&fs);
+  sec_efts_info inf;
+  cJSON *hitarr = sec_efts_walk(ctx->http, url, hdrs, &fs, &inf);
+  if (!hitarr) { jo_failset_flush(&fs, sink, "SEC_FULLTEXT", NULL, 0); return -1; }
+  jo_failset_flush(&fs, sink, "SEC_FULLTEXT", NULL, 0);
   int n = 0;
   if (cJSON_IsArray(hitarr)) {
     const cJSON *h;
@@ -144,7 +147,8 @@ static int run_sec_fulltext(const source_ctx *ctx, intel_sink *sink, const char 
        * docs/SOURCE_EXHAUSTIVENESS.md) */
     }
   }
-  cJSON_Delete(root);
+  cJSON_Delete(hitarr);
+  sec_efts_disclose(sink, "SEC_FULLTEXT", NULL, n, &inf);
   return n;
 }
 

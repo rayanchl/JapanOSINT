@@ -3,10 +3,14 @@
  *
  * Every per-IP limit and every audit row's `ip` used the socket's peer. Behind
  * nginx, a load balancer or a tunnel that peer is the PROXY for every request,
- * so the break-glass TOTP limit (5 a minute) and the isochrone limit (12 a
- * minute) were one bucket shared by every user, and the audit chain recorded
- * the proxy as the source of every break-glass use (audit round two's last
- * open item, closed 2026-11-24).
+ * so the login limit (20 a minute) and the isochrone limit (12 a minute) were
+ * one bucket shared by every user, and the audit chain recorded the proxy as
+ * the source of every request (audit round two's last open item, closed
+ * 2026-11-24).
+ *
+ * This is the ONLY reader of JO_TRUSTED_PROXIES. core/ratelimit.c's bucket key
+ * and core/authcookie.c's Secure-flag decision both ask here (2026-12-12);
+ * they used to ask a second parser that took single addresses only.
  *
  * The fix must not let a client CHOOSE its own address: X-Forwarded-For is a
  * header anyone can send, so a server that believes it from any peer hands each
@@ -35,9 +39,15 @@
  * address came from the header, 0 when it is the peer. */
 int clientip_resolve(const char *peer, const char *xff, char *out, size_t n);
 
-/* Re-read JO_TRUSTED_PROXIES (tests; the server reads it once). Returns the
- * number of entries accepted; an entry that does not parse is reported on
- * stderr and skipped, never widened into "trust everything". */
+/* 1 when `peer` (text address) is inside a JO_TRUSTED_PROXIES entry: the
+ * question "may this peer's X-Forwarded-* headers be believed". */
+int clientip_peer_trusted(const char *peer);
+
+/* Force a re-read of JO_TRUSTED_PROXIES. The list is also re-read by itself
+ * whenever the variable's text changes, so this is only for a caller that
+ * wants the count. Returns the number of entries accepted; an entry that does
+ * not parse is reported on stderr and skipped, never widened into "trust
+ * everything". */
 int clientip_reload(void);
 
 #endif

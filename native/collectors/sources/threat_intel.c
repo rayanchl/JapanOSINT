@@ -116,9 +116,13 @@ static int otx_emit_pulses(intel_sink *sink, const char *target, const char *ity
 
 static int otx_query(http_client *http, const char *target, const char *itype,
                      intel_sink *sink) {
-  char url[512];
+  /* The target is a PATH segment: percent-encode it so a '/', '?' or '#' in
+   * an entity cannot move the request to another endpoint. */
+  char enc[1024];
+  jo_uri_encode_buf(target, enc, sizeof enc);
+  char url[1280];
   snprintf(url, sizeof url,
-    "https://otx.alienvault.com/api/v1/indicators/%s/%s/general", itype, target);
+    "https://otx.alienvault.com/api/v1/indicators/%s/%s/general", itype, enc);
   http_response hr = {0};
   int hc = http_request(http, "GET", url, NULL, NULL, 0, 15000, 1, &hr);
   cJSON *j = (hc == 0 && hr.status == 200 && hr.body) ? cJSON_Parse(hr.body) : NULL;

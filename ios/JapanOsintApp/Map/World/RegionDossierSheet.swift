@@ -44,7 +44,7 @@ struct RegionDossierSheet: View {
                         .textSelection(.enabled)
                     switch state {
                     case .loading:
-                        HStack(spacing: 8) {
+                        HStack(spacing: Space.sm) {
                             ProgressView()
                             Text("Building dossier…").font(.caption).foregroundStyle(theme.textMuted)
                         }
@@ -138,12 +138,12 @@ struct RegionDossierSheet: View {
                     itemRow(item)
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .clipShape(RoundedRectangle(cornerRadius: Radius.md))
         }
     }
 
     private func itemRow(_ item: DossierItem) -> some View {
-        HStack(alignment: .top, spacing: 8) {
+        HStack(alignment: .top, spacing: Space.sm) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name ?? "Unnamed")
                     .font(.caption.weight(.semibold))
@@ -169,7 +169,7 @@ struct RegionDossierSheet: View {
                 .accessibilityLabel("Show \(item.name ?? "item") on map")
             }
         }
-        .padding(8)
+        .padding(Space.sm)
         .background(theme.surfaceElevated)
     }
 

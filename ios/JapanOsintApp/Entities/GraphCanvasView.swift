@@ -463,7 +463,10 @@ struct GraphCanvasView: View {
             }
 
             if labelsVisible || node.id == model.rootId || model.selected == node.id {
-                let text = node.label.isEmpty ? node.value : node.label
+                let base = node.label.isEmpty ? node.value : node.label
+                // A shared name (identity "name_only") is not one person: said on the node.
+                let text = EntityIdentity.isSharedName(node.identity)
+                    ? String(base.prefix(14)) + " (shared)" : base
                 context.draw(
                     // Was 9 pt — under the 11 pt floor.
                     Text(String(text.prefix(22)))

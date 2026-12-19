@@ -32,8 +32,6 @@ static const route_row ROUTES[] = {
   /* The request id is an unguessable capability (EventSource cannot send
    * Authorization); a bearer token, when present, only scopes the stream. */
   R(RM_ANY,  "/api/search/stream/:id",   RG_PUBLIC, RR_LOOP, 0, "search-stream"),
-  /* Mounted outside /api: it exists for when token verification is down. */
-  R(RM_ANY,  "/admin/break-glass/login", RG_PUBLIC, RR_LOOP, 0, "break-glass-login"),
   /* The httpOnly refresh-cookie token exchange (core/authcookie.h, WEB-13).
    * No bearer exists yet when these run; ac_guard (X-JO-Refresh + Origin) is
    * their gate, and the identity call runs on a worker thread. */
@@ -48,6 +46,8 @@ static const route_row ROUTES[] = {
   R(RM_ANY,  "/api/search/suggest",      RG_AUTH,   RR_WORKER, 0, "search-suggest"),
   R(RM_ANY,  "/api/search/runs",         RG_TENANT, RR_LOOP,   0, "search-runs"),
   R(RM_ANY,  "/api/search/results/:id",  RG_TENANT, RR_LOOP,   0, "search-result"),
+  /* The owner's answer to a run paused for entity review (core/progress.h). */
+  R(RM_POST, "/api/search/:id/review",   RG_TENANT, RR_LOOP,   0, "search-review"),
   R(RM_ANY,  "/api/reports/template",    RG_TENANT, RR_LOOP,   0, "reports-template"),   /* main, merged 2026-11-30: members read; owner/admin is checked inside the PUT */
 
   /* ---- sources / collectors (registry pages) -------------------------- */
@@ -56,7 +56,7 @@ static const route_row ROUTES[] = {
   R(RM_ANY,  "/api/sources/cadence",     RG_AUTH,     RR_LOOP, 0, "cadence-get"),
   R(RM_ANY,  "/api/sources/stats",       RG_AUTH,   RR_LOOP,   0, "sources-stats"),
   R(RM_ANY,  "/api/sources/semantic",    RG_AUTH,   RR_WORKER, 0, "sources-semantic"),
-  R(RM_ANY,  "/api/sources/categories",  RG_AUTH,   RR_LOOP,   0, "sources-categories"),
+  R(RM_ANY,  "/api/sources/categories",  RG_AUTH,   RR_WORKER, 0, "sources-categories"),
   R(RM_ANY,  "/api/sources/search",      RG_AUTH,   RR_WORKER, 0, "sources-search"),
   R(RM_ANY,  "/api/collectors",          RG_AUTH,   RR_WORKER, 0, "collectors"),
   R(RM_ANY,  "/api/collectors/:key",     RG_AUTH,   RR_WORKER, 0, "collector"),
@@ -104,14 +104,14 @@ static const route_row ROUTES[] = {
   /* Runs a collector now: operator, or owner/admin of a team workspace. The
    * handler adds the pod rule and the per-user budget. */
   R(RM_POST, "/api/intel/sources/:id/run", RG_RUN,  RR_WORKER, RF_STRICT, "source-run"),
-  R(RM_ANY,  "/api/follow/recent",       RG_OPERATOR, RR_LOOP, 0, "follow-recent"),
+  R(RM_ANY,  "/api/follow/recent",       RG_OPERATOR, RR_WORKER, 0, "follow-recent"),
 
   /* ---- /api/admin/(any) and /api/db/(any): platform operator, every row ------- */
   R(RM_GET,  "/api/admin/routes",        RG_OPERATOR, RR_LOOP,   RF_STRICT, "admin-routes"),
-  R(RM_ANY,  "/api/admin/translate/backfill",     RG_OPERATOR, RR_LOOP,   0, "admin-translate-backfill"),
+  R(RM_ANY,  "/api/admin/translate/backfill",     RG_OPERATOR, RR_WORKER, 0, "admin-translate-backfill"),
   R(RM_ANY,  "/api/admin/layers/review",          RG_OPERATOR, RR_WORKER, 0, "admin-layers-review"),
   R(RM_ANY,  "/api/admin/cameras/duplicates",     RG_OPERATOR, RR_WORKER, 0, "admin-camera-duplicates"),
-  R(RM_ANY,  "/api/admin/ffmpeg/capabilities",    RG_OPERATOR, RR_LOOP,   0, "admin-ffmpeg-capabilities"),
+  R(RM_ANY,  "/api/admin/ffmpeg/capabilities",    RG_OPERATOR, RR_WORKER, 0, "admin-ffmpeg-capabilities"),
   R(RM_ANY,  "/api/admin/thresholds",             RG_OPERATOR, RR_LOOP,   0, "admin-thresholds"),
   R(RM_ANY,  "/api/admin/thresholds/:key",        RG_OPERATOR, RR_LOOP,   0, "admin-threshold"),
   /* main's handlers (merged 2026-11-30); the gate is declared here, as for every route */
@@ -229,6 +229,12 @@ static const route_row ROUTES[] = {
   /* ---- entities ------------------------------------------------------- */
   R(RM_ANY,  "/api/entities/stats",      RG_TENANT, RR_LOOP,   0, "entities-stats"),
   R(RM_ANY,  "/api/entities/search",     RG_TENANT, RR_LOOP,   0, "entities-search"),
+  /* The entity merge-review queue (core/entity_review.h): a member lists its
+   * workspace's view; only a platform operator decides, because a decision
+   * on a shared-graph pair changes every workspace's graph. */
+  R(RM_GET,  "/api/entities/merge-review",         RG_TENANT,   RR_WORKER, RF_STRICT, "entities-merge-review"),
+  R(RM_POST, "/api/entities/merge-review/approve", RG_OPERATOR, RR_WORKER, RF_STRICT, "entities-merge-approve"),
+  R(RM_POST, "/api/entities/merge-review/reject",  RG_OPERATOR, RR_WORKER, RF_STRICT, "entities-merge-reject"),
   R(RM_ANY,  "/api/entities/*",          RG_TENANT, RR_LOOP,   0, "entity"),
 
   /* ---- layer data / cameras / transit -------------------------------- */

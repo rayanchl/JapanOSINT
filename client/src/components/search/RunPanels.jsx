@@ -5,6 +5,7 @@ import {
 } from 'react-icons/lu';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
+import Fold from './Fold.jsx';
 import { cx, Pill } from '../ui/kit.jsx';
 import { EntityPill, entityProfilePath } from './EntityChips.jsx';
 import CodeBlock from '../ui/CodeBlock.jsx';
@@ -15,9 +16,51 @@ import {
 } from './links.js';
 import { serviceStatusView, callStatus, statusCounts, STATUS_VIEW } from './serviceStatus.js';
 import { formatPayload } from '../ui/jsonTokens.js';
+import { OutcomeText, ProvenanceLine } from './Outcome.jsx';
 import { SearchLinks, serviceDisplayName } from './pipeline.js';
 import { entityVisual } from '../../utils/entityVisuals.js';
 import { chipPop, skeletonBar } from './motionPresets.js';
+import { formatElapsed, isTimedRunning, queryingLabel, serviceElapsedMs } from './serviceTiming.js';
+
+/**
+ * Milliseconds since the snapshot carrying `snap.snapshot_at_ms` arrived,
+ * re-rendered every 250 ms while any service is running. A running row's
+ * elapsed figure is the engine's reading plus this — never the client's own
+ * guess of when the service started (serviceTiming.js).
+ */
+export function useSinceSnapshot(snap) {
+  const at = snap?.snapshot_at_ms ?? null;
+  // Arrival time and the clock are both read in callbacks, never during
+  // render (react-hooks purity): `received` notes when this snapshot
+  // arrived, `now` is advanced by the 250 ms ticker while a row runs.
+  const [received, setReceived] = useState({ at: null, t: 0 });
+  const [now, setNow] = useState(0);
+  useEffect(() => {
+    const id = setTimeout(() => { const t = Date.now(); setReceived({ at, t }); setNow(t); }, 0);
+    return () => clearTimeout(id);
+  }, [at]);
+  const live = (snap?.services || []).some(isTimedRunning);
+  useEffect(() => {
+    if (!live) return undefined;
+    const h = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(h);
+  }, [live]);
+  if (at == null || received.at !== at) return 0;
+  return Math.max(0, now - received.t);
+}
+
+/** "querying X · 3.2 s" / "4.1 s" for a row, from the engine's readings. */
+function TimingNote({ svc, since, className }) {
+  const el = formatElapsed(serviceElapsedMs(svc, since));
+  const q = isTimedRunning(svc) ? queryingLabel(svc) : '';
+  if (!el && !q) return null;
+  return (
+    <span className={cx('font-mono text-[10px] tabular-nums truncate', className)}
+      title={q ? (svc.querying || []).map((s) => s.source_id).join(', ') : 'measured by the engine'}>
+      {q}{q && el ? ' · ' : ''}{el}
+    </span>
+  );
+}
 
 /* ------------------------------------------------------------------------
  * The expanded run sections, transposed from OSINTsaas SearchCard:
@@ -28,7 +71,7 @@ import { chipPop, skeletonBar } from './motionPresets.js';
 
 export function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
 
-/** Header + body that folds with a grid-rows transition. The body stays
+/** Header + body that folds with a height tween (Fold). The body stays
  *  mounted while folded (find-in-page and tests still see it). */
 export function Collapsible({ icon: Icon, title, count, right, open, onToggle, children, className }) {
   return (
@@ -40,11 +83,9 @@ export function Collapsible({ icon: Icon, title, count, right, open, onToggle, c
         <span className="ml-auto flex items-center gap-2">{right}</span>
         <LuChevronDown size={13} className={cx('text-osint-muted transition-transform duration-200', !open && '-rotate-90')} />
       </button>
-      <div className={cx('grid transition-[grid-template-rows] duration-300 ease-in-out', open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
-        <div className={cx('overflow-hidden transition-opacity duration-300', open ? 'opacity-100' : 'opacity-0')} aria-hidden={!open}>
-          <div className="px-3 pb-3">{children}</div>
-        </div>
-      </div>
+      <Fold open={open} keepMounted>
+        <div className="px-3 pb-3">{children}</div>
+      </Fold>
     </section>
   );
 }
@@ -228,15 +269,18 @@ export function EntitiesPanel({ snap, onPivot, defaultOpen = true }) {
 /* ============================= services ============================== */
 
 function SourceLine({ src }) {
-  const ok = (src.status || 'ok') === 'ok';
+  // No status from the server is "status not reported", in a neutral colour:
+  // never green, which would claim an answer nobody reported.
+  const status = src.status || null;
+  const tone = status === 'ok' ? 'text-neon-green' : status ? 'text-accent' : 'text-osint-text';
   return (
-    <span className="inline-flex items-center gap-1 rounded border border-osint-border bg-osint-bg/70 px-1.5 py-0.5 font-mono text-[10px]" title={src.detail || src.status}>
-      <span className={ok ? 'text-neon-green' : 'text-accent'}>{src.name}</span>
+    <span className="inline-flex items-center gap-1 rounded border border-osint-border bg-osint-bg/70 px-1.5 py-0.5 font-mono text-[10px]" title={src.detail || status || 'status not reported'}>
+      <span className={tone}>{src.name}</span>
       <span className="text-osint-muted">
         {/* `records` is null when the server could only attribute by HTTP
             host; printing 0 there would state a measurement nobody made. */}
         {typeof src.records === 'number' ? `${src.records} rec` : typeof src.requests === 'number' ? `${src.requests} req` : 'rec n/a'}
-        {' · '}{src.status || 'ok'}
+        {' · '}{status || 'status not reported'}
       </span>
     </span>
   );
@@ -260,7 +304,7 @@ function SourcesList({ sources }) {
   );
 }
 
-function ServiceCard({ svc, snap }) {
+function ServiceCard({ svc, snap, since = 0 }) {
   const ctx = useLinkContext();
   const name = serviceDisplayName(svc.name);
   const view = serviceStatusView(svc);
@@ -291,6 +335,7 @@ function ServiceCard({ svc, snap }) {
         {svc.is_followup && <Pill tone="purple">follow-up</Pill>}
         <span className="ml-auto flex items-center gap-1.5 flex-shrink-0">
           {view.note && <span className={cx('text-[10px] font-mono truncate max-w-[140px]', view.live ? 'text-neon-cyan/80' : 'text-osint-muted')}>{view.note}</span>}
+          <TimingNote svc={svc} since={since} className={cx('max-w-[200px]', view.live ? 'text-neon-cyan/80' : 'text-osint-muted')} />
           <LiveStatusBadge status={svc.status} title={view.note || undefined} />
         </span>
       </div>
@@ -313,6 +358,7 @@ function ServiceCard({ svc, snap }) {
 
 export function ServicesPanel({ snap, defaultOpen = true }) {
   const [open, setOpen] = useState(defaultOpen);
+  const since = useSinceSnapshot(snap);
   const svcs = snap?.services || [];
   if (!svcs.length) return null;
   const c = statusCounts(svcs);
@@ -331,7 +377,7 @@ export function ServicesPanel({ snap, defaultOpen = true }) {
         <AnimatePresence initial={false}>
           {svcs.map((s) => (
             <motion.div key={s.name + (s.entities || '')} layout="position" {...chipPop}>
-              <ServiceCard svc={s} snap={snap} />
+              <ServiceCard svc={s} snap={snap} since={since} />
             </motion.div>
           ))}
         </AnimatePresence>
@@ -342,6 +388,7 @@ export function ServicesPanel({ snap, defaultOpen = true }) {
 
 /** Compact live strip for the folded card: every service with its own mark. */
 export function ServiceStrip({ snap }) {
+  const since = useSinceSnapshot(snap);
   const svcs = snap?.services || [];
   if (!svcs.length) return null;
   return (
@@ -351,7 +398,7 @@ export function ServiceStrip({ snap }) {
         <AnimatePresence initial={false}>
           {svcs.map((s) => (
             <motion.span key={s.name + (s.entities || '')} className="inline-flex" layout="position" {...chipPop}>
-              <StripItem svc={s} />
+              <StripItem svc={s} since={since} />
             </motion.span>
           ))}
         </AnimatePresence>
@@ -360,7 +407,7 @@ export function ServiceStrip({ snap }) {
   );
 }
 
-function StripItem({ svc }) {
+function StripItem({ svc, since = 0 }) {
   const name = serviceDisplayName(svc.name);
   const view = serviceStatusView(svc);
   const { state, bind } = useLink({ kind: 'service', name });
@@ -375,6 +422,7 @@ function StripItem({ svc }) {
       {svc.entities && <span className="opacity-60 truncate max-w-[140px]">({svc.entities})</span>}
       <span className="opacity-60">· {view.label}</span>
       {svc.results_count > 0 && <span className="opacity-60">· {svc.results_count}</span>}
+      <TimingNote svc={svc} since={since} className="opacity-60 max-w-[220px]" />
     </span>
   );
 }
@@ -393,7 +441,11 @@ function ResultBlock({ call, snap, anchorId, flash }) {
   const meta = (
     <>
       <Pill tone={CALL_TONE[st] || 'neutral'}><StatusMark status={st} size={9} />{st === 'completed' ? 'ok' : (STATUS_VIEW[st]?.label || st)}</Pill>
-      {typeof call.confidence === 'number' && call.confidence > 0 && <Pill tone="success">{Math.round(call.confidence)}% confidence</Pill>}
+      {/* The server's own figure, labelled as such (0 included); the
+        * current server no longer sends one. Not a measurement this page made. */}
+      {typeof call.confidence === 'number' && Number.isFinite(call.confidence) && (
+        <Pill tone="neutral" title="Confidence as reported by the server for this call">server confidence {Math.round(call.confidence)}</Pill>
+      )}
     </>
   );
   return (
@@ -402,11 +454,12 @@ function ResultBlock({ call, snap, anchorId, flash }) {
         <span className="text-osint-text">{name}</span>
         {ev && <span className="text-osint-muted">→ {call.entity}</span>}
         {call.resolved_from && <span className="text-accent" title={call.resolver ? `matched by ${call.resolver}` : undefined}>asked as {call.resolved_from}</span>}
-        <span className={st === 'completed' ? 'text-neon-green' : st === 'failed' ? 'text-neon-red' : 'text-osint-muted'}>· {call.success ? 'ok' : (call.error || 'no data')}</span>
+        <span className="text-osint-muted">·</span><OutcomeText result={call} />
         {typeof call.record_count === 'number' && (
           <span className="text-osint-muted">· {call.record_count.toLocaleString()} record{call.record_count === 1 ? '' : 's'} stored</span>
         )}
       </div>
+      <ProvenanceLine provenance={call.provenance} className="mb-1" />
       {/* Which upstream providers this call actually hit, and how many
           records each returned (results.services[i].sources). */}
       {Array.isArray(call.sources) && call.sources.length > 0 && (

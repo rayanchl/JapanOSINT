@@ -345,7 +345,7 @@ static int run_gitea_search(const source_ctx *ctx, intel_sink *sink) {
   cJSON *doc = feed_get_json_h(ctx->http, url, SOC_UA, 20000);
   if (!doc) {
     fprintf(stderr, "[GITEA_REPO_SEARCH] no response for %s\n", q);
-    return 0;
+    return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */
   }
   const cJSON *arr = cJSON_GetObjectItem(doc, "data");
   if (!cJSON_IsArray(arr)) arr = cJSON_IsArray(doc) ? doc : NULL;
@@ -496,7 +496,7 @@ static int run_sourcegraph(const source_ctx *ctx, intel_sink *sink) {
   char *txt = feed_get_text(ctx->http, url, 30000);
   if (!txt) {
     fprintf(stderr, "[SOURCEGRAPH_CODE_SEARCH] no response for %s\n", q);
-    return 0;
+    return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */
   }
   /* Server-sent events: `event: <name>` then one or more `data: <json>` lines.
    * Only the `matches` frames carry results; filters/progress/done are noise. */

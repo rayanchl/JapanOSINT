@@ -382,6 +382,8 @@ struct GraphNode: Codable, Identifiable, Hashable {
     let value: String
     let label: String
     let mention_count: Int
+    /// See `EntityHit.identity`: "name_only" is a shared name, not one person.
+    let identity: String?
 }
 
 struct GraphEdge: Codable, Hashable, Identifiable {

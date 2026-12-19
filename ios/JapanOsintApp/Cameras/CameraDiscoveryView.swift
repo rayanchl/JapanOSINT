@@ -850,7 +850,11 @@ enum VisualSearchText {
         var parts: [String] = []
         if let note = meta.cameras?.note { parts.append(note) }
         if meta.candidates?.exhausted == false {
-            parts.append("best of the \(meta.candidates?.examined ?? 0) nearest frames examined — more may match")
+            if let n = meta.candidates?.examined {
+                parts.append("best of the \(n) nearest frames examined — more may match")
+            } else {
+                parts.append("not every nearby frame was examined — more may match")
+            }
         }
         return parts.joined(separator: " · ")
     }

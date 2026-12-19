@@ -262,9 +262,10 @@ static void test_labels_and_gate(void) {
          "an unlabelled pivot is never judged\n");
 }
 
-/* 2026-12-12: a bound name the card's coarse table does not know still
- * labels the pivot here (source_card bound_params), and a free-text
- * parameter makes a row with no type `*`, never a typed row. */
+/* 2026-12-12: a bound name labels the pivot here, and a free-text parameter
+ * makes a row with no type `*`, never a typed row. Since 2026-12-13 there is
+ * one parameter table (RT_PARAMS), so the card cannot know a name this does
+ * not. */
 static void test_bound_params(void) {
   if (getenv("JO_TEST_REGISTRY_STRIDE")) return;
   static const struct { const char *id; unsigned bit; } C[] = {
@@ -279,18 +280,34 @@ static void test_bound_params(void) {
     unsigned t = route_pivot_types(C[i].id, NULL, NULL);
     CHECK((t & C[i].bit) == C[i].bit, "%s: label 0x%x lacks 0x%x", C[i].id, t, C[i].bit);
   }
-  /* a row whose only card type is TEXT (`?q=`…) and no router type is `*` */
+  /* an hpengine row bound only to search words (`?q=`…) is `*`, and its
+   * card says text and nothing else */
   int any = 0, seen = 0;
   const source_card *c = NULL;
   int nc = source_cards_all(&c);
   for (int i = 0; i < nc; i++) {
-    if (c[i].kind != SC_KIND_PIVOT || c[i].entity_types != SC_ET_TEXT ||
-        !c[i].bound_params) continue;           /* hpengine rows: their own words */
+    if (c[i].kind != SC_KIND_PIVOT || !hp_spec_get(c[i].def->id)) continue;
+    const char *pv = c[i].entity_provenance;
+    if (!pv || !strstr(pv, "param:") || strstr(pv, "table:")) continue;
     if (route_pivot_types(c[i].def->id, NULL, &any)) continue;
     CHECK(any, "%s: text-only row is not `*`", c[i].def->id);
+    CHECK(c[i].entity_types == SC_ET_TEXT, "%s: `*` row's card is %#x",
+          c[i].def->id, c[i].entity_types);
     seen++;
   }
   CHECK(seen > 100, "only %d text-only rows", seen);
+  /* the one parameter table: every name normalised (lower-case [a-z0-9],
+   * as bound names are compared), once, and each says a type or free text */
+  const char *pn = NULL; unsigned pb = 0; int pt = 0;
+  for (int i = 0; route_param_row(i, &pn, &pb, &pt); i++) {
+    for (const char *p = pn; *p; p++)
+      CHECK((*p >= 'a' && *p <= 'z') || (*p >= '0' && *p <= '9'),
+            "param '%s' can never match a normalised name", pn);
+    CHECK((pb != 0) != (pt != 0), "param '%s': a type or free text, not both/neither", pn);
+    const char *qn = NULL;
+    for (int j = 0; j < i && route_param_row(j, &qn, NULL, NULL); j++)
+      CHECK(strcmp(pn, qn), "param '%s' listed twice", pn);
+  }
   /* a typed row that also binds a search word stays typed, not `*` */
   if (registry_get("CLOUDFLARE_DNS_QUERY")) {
     unsigned t = route_pivot_types("CLOUDFLARE_DNS_QUERY", NULL, &any);

@@ -816,6 +816,38 @@ const char *pw_declared_size_param(const char *url, long *size) {
   }
   return NULL;
 }
+/* The page size a URL asks for in its query under ANY spelling (Count=1000,
+ * limit=32000, rows=500, ...), matched case-insensitively, or -1. Wider than
+ * PW_PAGERS on purpose: it serves only the disclosure of a one-request answer
+ * that came back exactly full (lib/hpengine.c hp_url_full_size), never a
+ * cursor move, so a spelling we cannot advance still belongs here. `results`,
+ * `_limit` and `hitsPerPage` added 2026-12-13 (EE_ARIREGISTER_*,
+ * EE_INAADRESS_GAZETTEER, DE_DB_TRANSPORT_REST, UK_FLOOD_STATIONS,
+ * HN_AUTHOR_ACTIVITY). Kept here so the paging core stays one copy
+ * (tests/paging_core_single.py). */
+long pw_url_size_any(const char *u) {
+  static const char *const NAMES[] = { "count", "limit", "rows", "per_page", "pagesize",
+    "page_size", "size", "maxrecords", "maxresults", "max_results", "$top", "$limit",
+    "top", "results", "_limit", "hitsperpage", NULL };
+  const char *q = u ? strchr(u, '?') : NULL;
+  while (q && *q) {
+    q++;                                     /* past '?' or '&' */
+    size_t kl = strcspn(q, "=&#");
+    if (q[kl] == '=') {
+      const char *v = q + kl + 1;
+      size_t vl = strspn(v, "0123456789");
+      if (vl > 0 && vl < 10 && (v[vl] == 0 || v[vl] == '&' || v[vl] == '#')) {
+        for (int i = 0; NAMES[i]; i++)
+          if (strlen(NAMES[i]) == kl && !strncasecmp(q, NAMES[i], kl)) {
+            long n = strtol(v, NULL, 10);
+            return n > 0 ? n : -1;
+          }
+      }
+    }
+    q = strchr(q, '&');
+  }
+  return -1;
+}
 int pw_url_has_cursor(const char *url) {
   for (int i = 0; PW_CURSORS[i].name; i++)
     if ((PW_CURSORS[i].uses & PWC_SEED) && pw_url_int(url, PW_CURSORS[i].name) >= 0) return 1;
@@ -860,11 +892,168 @@ char *pw_host_of(const char *s) {
  * unparseable URL is never "safe to send credentials to". This is the CROSS-HOST
  * RULE of every walk: a next link that points at another host than the row's
  * own is followed without the row's headers, body or key. */
+/* The scheme of a URL, lower-cased into `out` ("" for a bare host), and the
+ * port it reaches: the explicit one, else the scheme's default (http 80,
+ * https 443), else 0. */
+static void pw_scheme_port(const char *u, char *out, size_t cap, long *port) {
+  out[0] = 0;
+  *port = 0;
+  if (!u) return;
+  const char *sep = strstr(u, "://");
+  if (sep && (size_t)(sep - u) < cap) {
+    size_t n = (size_t)(sep - u);
+    for (size_t i = 0; i < n; i++) out[i] = (char)tolower((unsigned char)u[i]);
+    out[n] = 0;
+  }
+  const char *p = sep ? sep + 3 : u;
+  size_t alen = strcspn(p, "/?#");
+  const char *at = NULL;
+  for (size_t i = 0; i < alen; i++) if (p[i] == '@') at = p + i;
+  if (at) { alen -= (size_t)(at + 1 - p); p = at + 1; }
+  const char *hend = p;
+  if (*p == '[') { const char *rb = memchr(p, ']', alen); hend = rb ? rb + 1 : p + alen; }
+  else           { while (hend < p + alen && *hend != ':') hend++; }
+  if (hend < p + alen && *hend == ':') {
+    char *e = NULL;
+    long v = strtol(hend + 1, &e, 10);
+    if (e && e > hend + 1 && e <= p + alen) *port = v;
+  }
+  if (*port == 0) {
+    if (!strcmp(out, "https")) *port = 443;
+    else if (!strcmp(out, "http")) *port = 80;
+  }
+}
+
+/* Same ORIGIN: host case-insensitively, AND the same scheme and effective
+ * port. It used to compare the host alone, so a next link or a `{v}` detail
+ * URL on http://same-host/ or https://same-host:8443/ was handed the row's
+ * Authorization header and key — over plaintext, or to whatever listens on
+ * the other port (review 2026-12-13). Two NULLs are still not the same. */
 int pw_same_host(const char *a, const char *b) {
   char *ha = pw_host_of(a), *hb = pw_host_of(b);
   int same = ha && hb && strcasecmp(ha, hb) == 0;
   free(ha); free(hb);
+  if (same) {
+    char sa[16], sb[16];
+    long pa = 0, pb = 0;
+    pw_scheme_port(a, sa, sizeof sa, &pa);
+    pw_scheme_port(b, sb, sizeof sb, &pb);
+    same = strcmp(sa, sb) == 0 && pa == pb;
+  }
   return same;
+}
+
+/* A URL fit to STORE or LOG in a record: the secret (raw, percent-encoded,
+ * and double-encoded) replaced by the literal "{key}", the value of every
+ * query parameter whose NAME is a credential spelling replaced by "{key}",
+ * and any userinfo in the authority replaced by "{userinfo}". The stored
+ * "endpoint", "detail_url" and a notice's failed_page_url used to carry the
+ * expanded {key} of 143 keyed rows into properties_json (review 2026-12-13).
+ * Returns malloc'd, or NULL for a NULL url / out of memory. */
+static const char *const PW_CRED_PARAMS[] = {
+  "key", "api_key", "apikey", "api-key", "x-api-key", "token", "access_token",
+  "auth", "auth_token", "authtoken", "api_token", "apitoken", "secret",
+  "client_secret", "password", "passwd", "pwd", "sig", "signature",
+  "subscription-key", "subscription_key", "appid", "app_id", "appkey",
+  "app_key", "consumer_key", "consumerkey", "access_key", "accesskey",
+  "private_token", "registrationkey", "user_key", "userkey", NULL };
+
+static char *pw_pct(const char *s) {
+  static const char hex[] = "0123456789ABCDEF";
+  size_t n = strlen(s);
+  char *o = malloc(n * 3 + 1), *w = o;
+  if (!o) return NULL;
+  for (const unsigned char *p = (const unsigned char *)s; *p; p++) {
+    if (isalnum(*p) || *p == '-' || *p == '_' || *p == '.' || *p == '~') *w++ = (char)*p;
+    else { *w++ = '%'; *w++ = hex[*p >> 4]; *w++ = hex[*p & 15]; }
+  }
+  *w = 0;
+  return o;
+}
+
+/* Every occurrence of `needle` in *s replaced by `with`; *s is reallocated. */
+static void pw_replace_all(char **s, const char *needle, const char *with) {
+  if (!*s || !needle || !*needle) return;
+  size_t nl = strlen(needle), wl = strlen(with), cnt = 0;
+  for (const char *p = strstr(*s, needle); p; p = strstr(p + nl, needle)) cnt++;
+  if (!cnt) return;
+  size_t len = strlen(*s);
+  char *o = malloc(len + cnt * wl + 1), *w = o;
+  if (!o) { (*s)[0] = 0; return; }     /* fail closed: nothing rather than the secret */
+  for (const char *p = *s;;) {
+    const char *h = strstr(p, needle);
+    if (!h) { strcpy(w, p); break; }
+    memcpy(w, p, (size_t)(h - p)); w += h - p;
+    memcpy(w, with, wl); w += wl;
+    p = h + nl;
+  }
+  free(*s);
+  *s = o;
+}
+
+char *pw_url_redact(const char *url, const char *secret) {
+  if (!url) return NULL;
+  char *out = strdup(url);
+  if (!out) return NULL;
+  if (secret && *secret) {
+    char *e1 = pw_pct(secret), *e2 = e1 ? pw_pct(e1) : NULL;
+    /* Longest form first, so the shorter one does not cut a longer match. */
+    if (e2) pw_replace_all(&out, e2, "{key}");
+    if (e1) pw_replace_all(&out, e1, "{key}");
+    pw_replace_all(&out, secret, "{key}");
+    free(e1); free(e2);
+  }
+  if (!out[0] && url[0]) { free(out); return strdup(""); }
+  /* userinfo inside the authority */
+  char *sep = strstr(out, "://");
+  if (sep) {
+    char *a = sep + 3;
+    size_t alen = strcspn(a, "/?#");
+    char *at = NULL;
+    for (size_t i = 0; i < alen; i++) if (a[i] == '@') at = a + i;
+    if (at) {
+      size_t tail = strlen(at);
+      char *o = malloc((size_t)(a - out) + strlen("{userinfo}") + tail + 1);
+      if (o) {
+        memcpy(o, out, (size_t)(a - out));
+        strcpy(o + (a - out), "{userinfo}");
+        strcat(o, at);
+        free(out);
+        out = o;
+      }
+    }
+  }
+  /* credential-named query parameters */
+  char *q = strchr(out, '?');
+  if (q) {
+    size_t len = strlen(out);
+    char *o = malloc(len * 2 + 64);
+    if (o) {
+      size_t w = (size_t)(q - out) + 1;
+      memcpy(o, out, w);
+      const char *p = q + 1;
+      while (*p && *p != '#') {
+        size_t pl = strcspn(p, "&#");
+        size_t kl = strcspn(p, "=&#");
+        int cred = 0;
+        if (kl < pl && p[kl] == '=')
+          for (int i = 0; PW_CRED_PARAMS[i]; i++)
+            if (strlen(PW_CRED_PARAMS[i]) == kl && !strncasecmp(p, PW_CRED_PARAMS[i], kl)) { cred = 1; break; }
+        if (cred && kl + 1 < pl) {
+          memcpy(o + w, p, kl + 1); w += kl + 1;
+          memcpy(o + w, "{key}", 5); w += 5;
+        } else {
+          memcpy(o + w, p, pl); w += pl;
+        }
+        p += pl;
+        if (*p == '&') { o[w++] = '&'; p++; }
+      }
+      strcpy(o + w, p);
+      free(out);
+      out = o;
+    }
+  }
+  return out;
 }
 
 /* Remove a secret (raw or percent-encoded) from a URL, in place. Used when an
@@ -1515,8 +1704,13 @@ void pw_notice_emit(intel_sink *sink, pw_notice *n) {
   if (!p) { cJSON_Delete(n->extra); return; }
   cJSON_AddStringToObject(p, "source_id", n->source_id);
   if (n->query) cJSON_AddStringToObject(p, "query", n->query);
-  if (n->url_prop)
-    cJSON_AddStringToObject(p, n->url_prop, n->url ? n->url : "");
+  /* Every URL this record stores goes through pw_url_redact(): the row's key
+   * and credential-named query values never reach properties_json. */
+  if (n->url_prop) {
+    char *ru = pw_url_redact(n->url ? n->url : "", n->secret);
+    cJSON_AddStringToObject(p, n->url_prop, ru ? ru : "");
+    free(ru);
+  }
   cJSON_AddNumberToObject(p, "records_used", (double)n->used);
   if (n->available >= 0) {
     cJSON_AddNumberToObject(p, "records_available", (double)n->available);
@@ -1541,11 +1735,23 @@ void pw_notice_emit(intel_sink *sink, pw_notice *n) {
     cJSON_AddNumberToObject(p, "failed_page", n->failed_page);
     cJSON_AddNumberToObject(p, "failed_page_status", (double)n->failed_status);
     if (n->failed_unreadable) cJSON_AddBoolToObject(p, "failed_page_unreadable", 1);
-    cJSON_AddStringToObject(p, "failed_page_url", n->failed_url ? n->failed_url : "");
+    char *rf = pw_url_redact(n->failed_url ? n->failed_url : "", n->secret);
+    cJSON_AddStringToObject(p, "failed_page_url", rf ? rf : "");
+    free(rf);
   }
   if (cJSON_IsObject(n->extra))
     for (const cJSON *m = n->extra->child; m; m = m->next) {
       if (!m->string || cJSON_GetObjectItem(p, m->string)) continue;
+      /* A URL among the engine's own facts (next_run_resumes_at is the page
+       * the next run reads) is redacted like the two above. */
+      if (cJSON_IsString(m) && m->valuestring &&
+          (!strncasecmp(m->valuestring, "http://", 7) ||
+           !strncasecmp(m->valuestring, "https://", 8))) {
+        char *rv = pw_url_redact(m->valuestring, n->secret);
+        if (rv) cJSON_AddStringToObject(p, m->string, rv);
+        free(rv);
+        continue;
+      }
       cJSON *cp = cJSON_Duplicate(m, 1);
       if (cp) cJSON_AddItemToObject(p, m->string, cp);
     }
@@ -1979,7 +2185,7 @@ static int pw_walk_impl(const source_ctx *c, intel_sink *s, const char *id,
         strcmp(hw, hg) == 0) {
       cur = strdup(resume_in);
       resumed = 1;
-      fprintf(stderr, "[%s] resuming the walk at %s\n", id, resume_in);
+      fprintf(stderr, "[%s] resuming the walk at %.*s%s\n", id, HP_LOGURL(resume_in));
     } else {
       fprintf(stderr, "[%s] stored resume position is on another host than "
                       "the row's own URL — dropped; this run starts from the "
@@ -2063,7 +2269,25 @@ static int pw_walk_impl(const source_ctx *c, intel_sink *s, const char *id,
     pages++;
     last_seen = 0;
     int emitted = emit_page(c, s, id, doc, ud, &last_seen);
-    if (emitted < 0) emitted = 0;
+    /* A NEGATIVE emit is the page's own verdict that the body is a refusal
+     * (CKAN's {"success":false,…} at HTTP 200, od_shared.inc). It was clamped
+     * to 0, so a refused page 1 became an honest empty for every od_ckan_*
+     * source (review 2026-12-13). Page 1: a failed fetch. A later page: the
+     * walk was cut there, disclosed as a failed page. */
+    if (emitted < 0) {
+      cJSON_Delete(doc);
+      if (pages == 1) {
+        fprintf(stderr, "[%s] page 1 answered with a refusal document: a failed "
+                        "fetch, not an empty source\n", id);
+        free(cur);
+        return -1;
+      }
+      pages--;                       /* it delivered nothing */
+      failed_page = pages + 1;
+      failed_status = FEED_ST_UNPARSED;   /* a 2xx whose body refused */
+      failed_url = strdup(cur);
+      break;
+    }
     if (last_seen < emitted) last_seen = emitted;   /* defensive: seen >= emitted */
     if (first_seen < 0) first_seen = last_seen;
     total   += emitted;
@@ -2240,7 +2464,7 @@ static int pw_walk_impl(const source_ctx *c, intel_sink *s, const char *id,
   if (resume_on && resume_tok) {
     if (resume_out && resume_cap && strlen(resume_tok) < resume_cap) {
       snprintf(resume_out, resume_cap, "%s", resume_tok);
-      fprintf(stderr, "[%s] the next run resumes at %s\n", id, resume_tok);
+      fprintf(stderr, "[%s] the next run resumes at %.*s%s\n", id, HP_LOGURL(resume_tok));
     } else {
       fprintf(stderr, "[%s] the next position does not fit the caller's buffer "
                       "(%zu bytes) — the next run starts over\n", id, resume_cap);

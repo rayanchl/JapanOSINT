@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { api, errorMessage, rejectBodyError } from '../../api/client.js';
+import { Table, Toolbar, SearchInput, Select, Button, ErrorNotice, cx } from '../ui/kit.jsx';
 
 const PAGE_SIZES = [25, 50, 100, 200];
 
@@ -78,35 +79,42 @@ export default function DatabaseExplorerTab() {
   const pageCount = data && data.total > 0 ? Math.ceil(data.total / limit) : 1;
   const pageIndex = Math.floor(offset / limit) + 1;
 
-  const handleSort = (col) => {
-    if (orderBy === col) {
-      setOrderDir(orderDir === 'DESC' ? 'ASC' : 'DESC');
-    } else {
-      setOrderBy(col);
-      setOrderDir('DESC');
-    }
+  // The server sorts the whole table (dbexplorerapi.c orderBy/orderDir);
+  // the Table reports the header click, the query re-runs from offset 0.
+  const handleSort = ({ key, dir }) => {
+    setOrderBy(key);
+    setOrderDir(dir === 'asc' ? 'ASC' : 'DESC');
     setOffset(0);
   };
-
   const selectedMeta = useMemo(
     () => tables.find((t) => t.name === selected),
     [tables, selected],
   );
 
+  const columns = useMemo(() => (selectedMeta?.columns || []).map((c) => ({
+    key: c.name,
+    header: c.name,
+    title: `${c.name} · ${c.type}`,
+    sortable: true,
+    defaultDir: 'desc',
+    className: 'font-mono text-osint-text',
+    render: (row) => <span title={row[c.name] != null ? String(row[c.name]) : ''}>{fmtCell(row[c.name])}</span>,
+  })), [selectedMeta]);
+
   return (
     <div className="flex h-full">
       {/* Left: table list */}
-      <div className="w-40 flex-shrink-0 border-r border-osint-border overflow-y-auto">
+      <nav aria-label="Tables" className="w-44 flex-shrink-0 border-r border-osint-border overflow-y-auto">
         {tablesError && (
-          <div className="px-3 py-2 text-[9.5px] text-status-offline leading-snug">
-            Could not load the table list ({tablesError}). This endpoint is
-            operator-gated — the list below is not a statement about the database.
-          </div>
+          <ErrorNotice className="m-2" error={tablesError} title="Could not load the table list">
+            This endpoint is operator-gated: an empty list here is not a statement about the database.
+          </ErrorNotice>
         )}
         {tables.map((t) => (
           <button
             key={t.name}
             type="button"
+            aria-current={selected === t.name ? 'true' : undefined}
             onClick={() => {
               if (selected === t.name) return;
               // Reset filter/pagination synchronously with the switch so the
@@ -117,139 +125,59 @@ export default function DatabaseExplorerTab() {
               setExpandedRow(null);
               setSelected(t.name);
             }}
-            className={`w-full text-left px-3 py-1.5 text-[11px] font-mono border-b border-osint-border/30 hover:bg-osint-panel transition-colors ${
-              selected === t.name ? 'bg-accent/10 text-accent' : 'text-osint-text'
-            }`}
+            className={cx('w-full text-left px-3 py-1.5 border-b border-osint-border/50 hover:bg-osint-panel transition-colors',
+              selected === t.name ? 'bg-accent/10 text-accent' : 'text-osint-text')}
           >
-            <div>{t.name}</div>
-            <div className="text-[9px] text-osint-muted">{t.row_count.toLocaleString()} rows</div>
+            <div className="font-mono text-xs truncate">{t.name}</div>
+            <div className="text-caption text-osint-muted">{t.row_count.toLocaleString()} rows</div>
           </button>
         ))}
-      </div>
+      </nav>
 
       {/* Right: rows */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Filter + page size */}
-        <div className="flex items-center gap-2 px-3 py-2 border-b border-osint-border/50">
-          <input
-            type="text"
-            value={q}
-            onChange={(e) => { setQ(e.target.value); setOffset(0); }}
-            placeholder="Filter text columns..."
-            className="flex-1 px-2 py-1 bg-osint-bg/60 border border-osint-border rounded text-[11px] text-osint-text placeholder:text-osint-muted/70 focus:outline-none focus:border-accent/60 font-mono"
-          />
-          <select
-            value={limit}
-            onChange={(e) => { setLimit(parseInt(e.target.value, 10)); setOffset(0); }}
-            className="px-2 py-1 bg-osint-bg/60 border border-osint-border rounded text-[10px] text-osint-text"
-          >
-            {PAGE_SIZES.map((n) => <option key={n} value={n}>{n}/page</option>)}
-          </select>
-        </div>
+      <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
+        <Toolbar className="px-3 py-2 border-b border-osint-border">
+          <SearchInput size="sm" mono aria-label="Filter text columns" placeholder="Filter text columns"
+            value={q} onChange={(e) => { setQ(e.target.value); setOffset(0); }} />
+          <Select size="sm" aria-label="Rows per page" value={limit} onChange={(e) => { setLimit(parseInt(e.target.value, 10)); setOffset(0); }}>
+            {PAGE_SIZES.map((n) => <option key={n} value={n}>{n} per page</option>)}
+          </Select>
+        </Toolbar>
 
-        {/* Data table */}
-        <div className="flex-1 overflow-auto">
-          {loading && (
-            <div className="px-3 py-2 text-[10px] text-osint-muted">Loading…</div>
-          )}
-          {!loading && rowsError && (
-            <div className="px-3 py-2 text-[10px] text-status-offline">
-              Could not read {selected} ({rowsError}). No rows were obtained — this
-              is a failed request, not an empty table.
-            </div>
-          )}
-          {!loading && !rowsError && data && data.rows.length === 0 && (
-            <div className="px-3 py-2 text-[10px] text-osint-muted">No rows.</div>
-          )}
-          {!loading && data && data.rows.length > 0 && selectedMeta && (
-            <table className="w-full text-[10px] font-mono border-collapse">
-              <thead className="sticky top-0 bg-osint-surface z-10">
-                <tr>
-                  {selectedMeta.columns.map((c) => (
-                    <th
-                      key={c.name}
-                      onClick={() => handleSort(c.name)}
-                      className="text-left px-2 py-1 border-b border-osint-border/50 text-osint-muted uppercase tracking-wider font-normal cursor-pointer hover:text-accent"
-                      title={`${c.name} · ${c.type}`}
-                    >
-                      {c.name}
-                      {orderBy === c.name && (
-                        <span className="ml-1 text-accent">
-                          {orderDir === 'DESC' ? '▾' : '▴'}
-                        </span>
-                      )}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {data.rows.map((row, idx) => {
-                  const isExpanded = expandedRow === idx;
-                  return (
-                    <React.Fragment key={idx}>
-                      <tr
-                        onClick={() => setExpandedRow(isExpanded ? null : idx)}
-                        className={`border-b border-osint-border/20 hover:bg-osint-panel cursor-pointer ${
-                          isExpanded ? 'bg-neon-cyan/5' : ''
-                        }`}
-                      >
-                        {selectedMeta.columns.map((c) => (
-                          <td
-                            key={c.name}
-                            className="px-2 py-1 text-osint-text align-top"
-                            title={row[c.name] != null ? String(row[c.name]) : ''}
-                          >
-                            {fmtCell(row[c.name])}
-                          </td>
-                        ))}
-                      </tr>
-                      {isExpanded && (
-                        <tr>
-                          <td
-                            colSpan={selectedMeta.columns.length}
-                            className="px-2 py-2 bg-black/40 border-b border-osint-border/40"
-                          >
-                            <pre className="text-[10px] text-osint-text whitespace-pre-wrap break-all max-h-64 overflow-auto">
-                              {JSON.stringify(row, null, 2)}
-                            </pre>
-                          </td>
-                        </tr>
-                      )}
-                    </React.Fragment>
-                  );
-                })}
-              </tbody>
-            </table>
+        <div className="flex-1 min-h-0">
+          {selected && (
+            <Table
+              dense framed={false} scroll="fill" className="h-full"
+              caption={`Rows of ${selected}`}
+              columns={columns}
+              rows={data && selectedMeta ? data.rows : []}
+              rowKey={(r, i) => i}
+              loading={loading}
+              loadingLabel={`Reading ${selected}…`}
+              error={rowsError}
+              errorTitle={`Could not read ${selected}: no rows were obtained (a failed request, not an empty table)`}
+              empty={q ? 'No row matches this filter.' : 'This table has no rows.'}
+              sort={orderBy ? { key: orderBy, dir: orderDir === 'ASC' ? 'asc' : 'desc' } : null}
+              onSortChange={handleSort}
+              onRowClick={(_, idx) => setExpandedRow(expandedRow === idx ? null : idx)}
+              renderExpanded={(row, idx) => (expandedRow === idx ? (
+                <pre className="text-caption font-mono text-osint-text whitespace-pre-wrap break-all max-h-64 overflow-auto">{JSON.stringify(row, null, 2)}</pre>
+              ) : null)}
+            />
           )}
         </div>
 
         {/* Pagination */}
         {data && data.total > 0 && (
-          <div className="flex items-center justify-between px-3 py-1.5 border-t border-osint-border/50 text-[10px] text-osint-muted">
-            <div>
+          <div className="flex items-center justify-between gap-2 px-3 py-1.5 border-t border-osint-border text-xs text-osint-muted">
+            <div className="font-mono">
               {offset + 1}–{Math.min(offset + data.rows.length, data.total)} of{' '}
               <span className="text-osint-text">{data.total.toLocaleString()}</span>
             </div>
             <div className="flex items-center gap-2">
-              <button
-                type="button"
-                disabled={offset <= 0}
-                onClick={() => setOffset(Math.max(0, offset - limit))}
-                className="px-2 py-0.5 rounded border border-osint-border hover:text-accent disabled:opacity-30 disabled:cursor-not-allowed"
-              >
-                ‹ Prev
-              </button>
-              <span className="font-mono">
-                Page {pageIndex} / {pageCount}
-              </span>
-              <button
-                type="button"
-                disabled={offset + limit >= data.total}
-                onClick={() => setOffset(offset + limit)}
-                className="px-2 py-0.5 rounded border border-osint-border hover:text-accent disabled:opacity-30 disabled:cursor-not-allowed"
-              >
-                Next ›
-              </button>
+              <Button size="sm" disabled={offset <= 0} onClick={() => setOffset(Math.max(0, offset - limit))}>Previous</Button>
+              <span className="font-mono">Page {pageIndex} / {pageCount}</span>
+              <Button size="sm" disabled={offset + limit >= data.total} onClick={() => setOffset(offset + limit)}>Next</Button>
             </div>
           </div>
         )}

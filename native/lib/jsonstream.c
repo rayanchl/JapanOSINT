@@ -7,6 +7,9 @@
 #include "core/httpclient.h"   /* the one curl_global_init, UA, transport policy */
 #include "core/url_override.h"
 #include "third_party/cJSON.h"
+#include "pagewalk.h"          /* pw_url_redact: no key in a stored URL */
+#include "jocore.h"            /* HP_LOGURL: no query string in a log line */
+#include "_credential_notice.inc"   /* jo_needs_credential: the gated state */
 #include <curl/curl.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -77,11 +80,30 @@ static void js_consume(js_ctx *c, size_t upto) {
  * array would mean buffering the enclosing object, which is the very thing this
  * file exists to avoid. */
 static int js_find_array(js_ctx *c) {
-  if (!c->path || !*c->path || !strcmp(c->path, "*")) {
+  int star = c->path && !strcmp(c->path, "*");
+  if (!c->path || !*c->path || star) {
     for (size_t i = 0; i < c->len; i++) {
       if (c->buf[i] == '[') { js_consume(c, i + 1); c->started = 1; return 1; }
       if (c->buf[i] == '{') break;   /* enclosing object: need the key below */
     }
+  }
+  /* "*" is jsonlist's "find the array of records" (jsonlist_find_array). It
+   * used to fall through to a search for the KEY "*", which no document has,
+   * so a "*" row over an enveloped body never started and returned 0 — an
+   * empty that was a shape failure. Streaming cannot compare arrays by size
+   * as the buffered resolver does; it takes the first array whose first
+   * element is an object, the record shape every other path asks for. */
+  if (star) {
+    for (size_t i = 0; i < c->len; i++) {
+      if (c->buf[i] != '[') continue;
+      size_t j = i + 1;
+      while (j < c->len && (c->buf[j] == ' ' || c->buf[j] == '\n' ||
+                            c->buf[j] == '\r' || c->buf[j] == '\t')) j++;
+      if (j >= c->len) break;                /* need more bytes to judge */
+      if (c->buf[j] == '{') { js_consume(c, i + 1); c->started = 1; return 1; }
+    }
+    if (c->len > JS_MAX_PREFIX) js_consume(c, c->len - 4096);
+    return 0;
   }
   const char *seg = c->path;
   if (seg && *seg) {
@@ -229,9 +251,24 @@ int jsonstream_emit(intel_sink *sink, const char *source_id, const char *url,
    * here, so an override crossing hosts has nothing to strip. */
   const char *eff = url_override_apply(url);
   if (eff && eff != url && strcmp(eff, url) != 0) {
-    fprintf(stderr, "[url-override] rewrite %s -> %s\n", url, eff);
+    fprintf(stderr, "[url-override] rewrite %.*s%s -> %.*s%s\n", HP_LOGURL(url),
+            HP_LOGURL(eff));
     url = eff;
   }
+
+  /* A host that needs a configured credential before any request (SEC's
+   * contact address): http_request() refuses it, and this path drives curl
+   * itself, so it has to ask the same question or it sends the request
+   * http_request() would not. Gated, not failed and not empty. */
+  { const char *need = http_host_needs_credential(url);
+    if (need) {
+      const char *envs[] = { need, NULL };
+      char *ru = pw_url_redact(url, NULL);
+      jo_needs_credential(sink, source_id, source_id, envs, ru ? ru : "",
+                          "set it on the Keys screen or in the environment");
+      free(ru);
+      return 0;
+    } }
 
   /* The SSRF floor, before a byte moves. A blocked destination is an explicit
    * failure, not a silent skip. */
@@ -285,16 +322,31 @@ int jsonstream_emit(intel_sink *sink, const char *source_id, const char *url,
             source_id, curl_easy_strerror(rc), status);
     return -1;
   }
+  /* A 2xx body in which the array was never found is not an empty register:
+   * it is a body of another shape (an error envelope, an HTML page, a path
+   * that no longer resolves). It used to return 0 — an honest-looking empty
+   * for a fetch that delivered nothing usable. An empty array "[]" DOES
+   * start, so a real empty still returns 0. */
+  if (!c.started) {
+    fprintf(stderr, "[%s] the body (%lld bytes, status %ld) holds no array at "
+            "path \"%s\" — not a feed of the expected shape\n", source_id,
+            (long long)got, status, path ? path : "");
+    return -1;
+  }
 
   /* Anything left on the table is disclosed as data. `done` false means the
    * array never closed — we were cut off mid-file and the true total is
-   * unknown, which is exactly the case a log line would hide. */
-  int short_read = (!c.done && rc != CURLE_OK) || c.hit_ceiling ||
+   * unknown, which is exactly the case a log line would hide. That holds
+   * whatever curl said: an array still open when the transfer ended with
+   * CURLE_OK is a short body, and used to pass without a notice. */
+  int short_read = !c.done || c.hit_ceiling ||
                    c.oversize > 0 || c.malformed > 0;
   if (short_read) {
     cJSON *p = cJSON_CreateObject();
     cJSON_AddStringToObject(p, "source_id", source_id);
-    cJSON_AddStringToObject(p, "endpoint", url);
+    { char *ru = pw_url_redact(url, NULL);
+      cJSON_AddStringToObject(p, "endpoint", ru ? ru : "");
+      free(ru); }
     cJSON_AddNumberToObject(p, "records_used", (double)c.emitted);
     cJSON_AddNumberToObject(p, "elements_scanned", (double)c.scanned);
     cJSON_AddNumberToObject(p, "bytes_downloaded", (double)got);

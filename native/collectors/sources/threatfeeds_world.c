@@ -186,12 +186,11 @@ static int tf_malwarebazaar(const source_ctx *ctx, intel_sink *sink,
    * this one moved behind an Auth-Key you obtain from an abuse.ch account.
    * Declare the gate honestly instead of emitting nothing and logging an
    * opaque 401: no key → no fetch, no rows, clear log. */
-  const char *authkey = jo_getenv("ABUSECH_AUTH_KEY");
-  if (!authkey || !*authkey) authkey = jo_getenv("MALWAREBAZAAR_AUTH_KEY");
-  if (!authkey || !*authkey) {
+  const char *authkey = jo_env("ABUSECH_AUTH_KEY");   /* legacy names: aliases (lib/joenv.c) */
+  if (!authkey) {
     fprintf(stderr, "[MALWAREBAZAAR] gated (no ABUSECH_AUTH_KEY) — abuse.ch "
                     "retired anonymous API access, unauthenticated = HTTP 401\n");
-    return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "MALWAREBAZAAR", "MALWAREBAZAAR", (const char *const[]){"ABUSECH_AUTH_KEY", "MALWAREBAZAAR_AUTH_KEY", NULL}, NULL, NULL);
+    return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "MALWAREBAZAAR", "MALWAREBAZAAR", (const char *const[]){"ABUSECH_AUTH_KEY", NULL}, NULL, NULL);
   }
   char authhdr[256];
   snprintf(authhdr, sizeof authhdr, "Auth-Key: %s", authkey);
@@ -206,11 +205,11 @@ static int tf_malwarebazaar(const source_ctx *ctx, intel_sink *sink,
   if (rc != 0 || hr.status != 200 || !hr.body) {
     fprintf(stderr, "[MALWAREBAZAAR] http status=%ld\n", hr.status);
     http_response_free(&hr);
-    return 0;
+    return -1;                       /* refused: not "no samples" */
   }
   cJSON *root = cJSON_Parse(hr.body);
   http_response_free(&hr);
-  if (!root) { fprintf(stderr, "[MALWAREBAZAAR] parse fail\n"); return 0; }
+  if (!root) { fprintf(stderr, "[MALWAREBAZAAR] parse fail\n"); return -1; }
   cJSON *arr = cJSON_GetObjectItem(root, "data");
   int emitted = 0;
   if (cJSON_IsArray(arr)) {
@@ -428,13 +427,12 @@ static cJSON *tf_abusech_rows(const char *text, const char *must) {
 static int tf_abusech_keyed(const source_ctx *ctx, intel_sink *sink,
                             const char *id, const char *url_fmt, int zipped,
                             const char *q, int max) {
-  const char *key = jo_getenv("ABUSECH_AUTH_KEY");
-  if (!key || !*key) key = jo_getenv("ABUSE_CH_AUTH_KEY");
-  if (!key || !*key) {
+  const char *key = jo_env("ABUSECH_AUTH_KEY");   /* legacy names: aliases (lib/joenv.c) */
+  if (!key) {
     fprintf(stderr, "[%s] gated (no ABUSECH_AUTH_KEY): abuse.ch exports need an "
                     "Auth-Key since 2026-10-21; the keyless URL answers 410\n", id);
     return jo_needs_credential(sink, id, id,
-        (const char *const[]){"ABUSECH_AUTH_KEY", "ABUSE_CH_AUTH_KEY", NULL}, NULL, NULL);
+        (const char *const[]){"ABUSECH_AUTH_KEY", NULL}, NULL, NULL);
   }
   char url[512];
   snprintf(url, sizeof url, url_fmt, key);
@@ -480,6 +478,15 @@ static const tf_row ROWS[] = {
   /* %s = the Auth-Key (ABUSECH_AUTH_KEY); never logged. */
   { "URLHAUS_GLOBAL",   "https://urlhaus-api.abuse.ch/v2/files/exports/%s/recent.csv",
     "malware-url", "[\"threat-intel\",\"malware-url\",\"urlhaus\"]", M_URLHAUS, -1, -1 },
+  /* URLHAUS_RECENT read the keyless csv_recent (the same 30-day file) as an
+   * hp row until abuse.ch answered it 410 (keyed since 2026-10-21, measured
+   * 2026-12-11). A duplicate stays registered and runs the one better
+   * implementation: this keyed reader. The keyed export carries the key in
+   * its PATH, which an hp row would print and store in a fetch-failure
+   * record; this reader logs the status only. (The keyed API alternative,
+   * /v1/urls/recent/, is the endpoint urlhaus-jp already reads.) */
+  { "URLHAUS_RECENT",   "https://urlhaus-api.abuse.ch/v2/files/exports/%s/recent.csv",
+    "malware-url", "[\"threat\",\"malware\",\"url\",\"abuse\"]", M_URLHAUS, -1, -1 },
   { "THREATFOX_GLOBAL", "https://threatfox-api.abuse.ch/v2/files/exports/%s/full.csv.zip",
     "threat-ioc", "[\"threat-intel\",\"ioc\",\"threatfox\"]", M_THREATFOX, -1, -1 },
   { "MALWAREBAZAAR",    "https://mb-api.abuse.ch/api/v1/",
@@ -512,8 +519,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     int max = INT_MAX;
 
     if (r->mode == M_MALWAREBAZAAR) {
-      tf_malwarebazaar(ctx, sink, q, max);
-      return 0;
+      /* its gate (jo_needs_credential) and its refusals reach the caller */
+      return tf_malwarebazaar(ctx, sink, q, max) < 0 ? -1 : 0;
     }
     if (r->mode == M_URLHAUS || r->mode == M_THREATFOX)
       return tf_abusech_keyed(ctx, sink, r->id, r->url, r->mode == M_THREATFOX, q, max);
@@ -545,10 +552,20 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
 TF_DEF(tf_urlhaus_def, "URLHAUS_GLOBAL", "URLhaus Malicious URLs", "URLhaus 悪性URL",
   3600, "https://urlhaus.abuse.ch/",
-  "abuse.ch URLhaus — recent malicious URLs (keyless JSON); pivot on URL/host");
+  "abuse.ch URLhaus — 30-day malicious URL export (keyed CSV, ABUSECH_AUTH_KEY); pivot on URL/host");
+/* Category "threat" as it had as an hp row, so it keeps its map layer. */
+static const source_def tf_urlhaus_recent_def = { .id = "URLHAUS_RECENT", .collector = "cyber",
+  .name = "URLhaus — malware distribution URLs", .name_ja = "URLhaus マルウェア配布URL",
+  .update_interval_sec = 3600, .run = run, .category = "threat", .type = "dataset",
+  .url = "https://urlhaus.abuse.ch",
+  .description = "URLs actively serving malware, each with the submission date, threat "
+    "type, the payload tags, the reporter and the hosting status (the 30-day URLhaus "
+    "export; needs a free abuse.ch Auth-Key, ABUSECH_AUTH_KEY)",
+  .layer = NULL, .free_tier = 1 };
+REGISTER_SOURCE(tf_urlhaus_recent_def)
 TF_DEF(tf_threatfox_def, "THREATFOX_GLOBAL", "ThreatFox IOCs", "ThreatFox 脅威指標",
   3600, "https://threatfox.abuse.ch/",
-  "abuse.ch ThreatFox — recent IOCs (keyless JSON); pivot on ioc value");
+  "abuse.ch ThreatFox — full IOC export (keyed CSV zip, ABUSECH_AUTH_KEY); pivot on ioc value");
 TF_DEF(tf_mb_def, "MALWAREBAZAAR", "MalwareBazaar Samples", "MalwareBazaar 検体",
   3600, "https://bazaar.abuse.ch/",
   "abuse.ch MalwareBazaar — recent malware samples (POST JSON); pivot on hash/name/signature");

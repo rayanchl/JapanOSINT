@@ -523,7 +523,12 @@ static inline int od_ckan_walk_page(const source_ctx *ctx, intel_sink *sink,
   const od_ckan_ctx *c = (const od_ckan_ctx *)ud;
   int n = od_ckan_page(ctx, sink, NULL, c->dataset_base, c->extra, c->tags,
                        doc, seen);
-  return n < 0 ? 0 : n;
+  /* -1 is passed through: a CKAN page answering {"success":false} (or with
+   * no result list) is a refusal, not an empty page. lib/pagewalk.c reads a
+   * negative page-1 emit as a failed fetch and a later one as a walk that
+   * failed midway; folding it to 0 here made every od_ckan_* row whose
+   * portal refused page 1 an honest empty. */
+  return n;
 }
 
 /* Walk a CKAN package_search to its end. `page_max` is 0 for the pagewalk
@@ -747,7 +752,7 @@ static inline int od_ods_walk_page(const source_ctx *ctx, intel_sink *sink,
   (void)id;
   const od_ods_ctx *c = (const od_ods_ctx *)ud;
   int n = od_ods_catalog_page(ctx, sink, doc, c->explore_base, c->tags, seen);
-  return n < 0 ? 0 : n;
+  return n;                       /* -1 passes through: see od_ckan_walk_page */
 }
 
 /* Walk an ODS Explore v2.1 catalogue to its end. The caller's URL must carry

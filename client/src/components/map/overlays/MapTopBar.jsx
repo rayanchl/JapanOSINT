@@ -51,6 +51,10 @@ export default function MapTopBar({
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
+  // /api/geocode answers 502 when every provider failed (thrown by api.get,
+  // shown as `error`), and 200 with `partial_error` when one of the two
+  // queries (original / alternate spelling) got no answer: said beside the hits.
+  const [partial, setPartial] = useState(null);
   const [recent, setRecent] = useState(readRecent);
   const [menu, setMenu] = useState(false);
   const wrap = useRef(null);
@@ -90,7 +94,7 @@ export default function MapTopBar({
     const trimmed = (q ?? query).trim();
     if (!trimmed) return;
     const my = ++geocodeSeq.current;
-    setOpen(true); setBusy(true); setError(null);
+    setOpen(true); setBusy(true); setError(null); setPartial(null);
     setLocalHits(searchLocal(trimmed));
     setRecent((prev) => {
       const next = [trimmed, ...prev.filter((r) => r !== trimmed)];
@@ -100,7 +104,10 @@ export default function MapTopBar({
     try {
       const j = await api.get('/api/geocode', { query: { q: trimmed } });
       if (my !== geocodeSeq.current) return;
+      // A 200 that still carries `error` is no answer either (older servers).
+      if (j?.error) { setHits([]); setError(new Error(String(j.error))); return; }
       setHits(Array.isArray(j?.results) ? j.results : []);
+      setPartial(typeof j?.partial_error === 'string' ? j.partial_error : null);
     } catch (e) {
       if (my !== geocodeSeq.current) return;
       // A failed lookup must not leave a previous query's hits under this one.
@@ -115,7 +122,7 @@ export default function MapTopBar({
     setOpen(false);
   };
 
-  const clear = () => { geocodeSeq.current += 1; setBusy(false); setQuery(''); setHits([]); setLocalHits({ rows: [], total: 0 }); setError(null); setOpen(false); };
+  const clear = () => { geocodeSeq.current += 1; setBusy(false); setQuery(''); setHits([]); setLocalHits({ rows: [], total: 0 }); setError(null); setPartial(null); setOpen(false); };
 
   const showDropdown = open && (busy || error || hits.length || localHits.rows.length || (!query && recent.length));
   const menuItems = useMemo(() => [
@@ -189,6 +196,9 @@ export default function MapTopBar({
                 </button>
               ))}
             </>
+          )}
+          {partial && !error && (
+            <div className="px-3 py-1.5 text-[11px] text-amber-300">{partial}</div>
           )}
           {hits.length > 0 && (
             <>

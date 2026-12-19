@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Fold from './Fold.jsx';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   LuChevronDown, LuChevronUp, LuClock, LuCpu, LuFlaskConical, LuRocket, LuCog, LuFileSearch,
@@ -10,9 +11,12 @@ import PipelineView, { searchedValues } from './PipelineView.jsx';
 import RunActions from './RunActions.jsx';
 import { LinkHoverProvider } from './LinkHover.jsx';
 import { StatsPills, ServiceStrip, ResultsPanel, SynthesisSkeleton } from './RunPanels.jsx';
+import EntityReviewPanel from './EntityReviewPanel.jsx';
 import { runEntities } from './links.js';
 import { RunLoader } from '../ui/LiveStatus.jsx';
 import { Button, cx } from '../ui/kit.jsx';
+import { useT } from '../../i18n/index.js';
+import { utcString } from '../../utils/time.js';
 import { PHASE_LABEL, roundSuffix, isTerminal } from './pipeline.js';
 import {
   HEADER_SLIDE_PX, headerSlide, spinnerOut, phaseFade, progressFade, skeletonBar,
@@ -25,7 +29,7 @@ const PHASE_ICON = {
   queued: LuClock, image_analyzing: LuImage, gpt_analyzing: LuFlaskConical, services_assigned: LuCpu,
   services_launching: LuRocket, agents_working: LuCog, preliminary_results: LuFileSearch,
   awaiting_review: LuMessageSquareMore, followup_analyzing: LuFlaskConical, aggregating: LuChartColumn,
-  completed: LuCircleCheck, error: LuCircleX,
+  completed: LuCircleCheck, error: LuCircleX, cancelled: LuCircleX,
 };
 const PHASE_DESC = {
   queued: 'Waiting for a pipeline slot.',
@@ -40,12 +44,14 @@ const PHASE_DESC = {
   aggregating: 'Combining every answer into the synthesis.',
   completed: 'Finished. Everything below is what the services actually returned.',
   error: 'The run stopped with an error.',
+  cancelled: 'Cancelled by its owner at an entity review. Everything below is what was gathered before that.',
 };
 const PHASE_BORDER = {
   queued: 'border-l-osint-muted', image_analyzing: 'border-l-neon-purple', gpt_analyzing: 'border-l-accent',
   services_assigned: 'border-l-osint-border-bright', services_launching: 'border-l-neon-cyan', agents_working: 'border-l-neon-cyan',
   preliminary_results: 'border-l-neon-green', awaiting_review: 'border-l-accent', followup_analyzing: 'border-l-neon-purple',
   aggregating: 'border-l-accent', completed: 'border-l-neon-green', error: 'border-l-neon-red',
+  cancelled: 'border-l-osint-muted',
 };
 
 // Expanded/folded per run, kept for the life of the tab so a card that moves
@@ -54,7 +60,7 @@ const expandedRuns = new Map();
 
 function fmtTime(sec) {
   if (!Number.isFinite(sec) || sec <= 0) return null;
-  return new Date(sec * 1000).toLocaleTimeString();
+  return utcString(new Date(sec * 1000), { timeOnly: true });
 }
 function fmtDuration(sec) {
   if (!Number.isFinite(sec) || sec < 0) return null;
@@ -98,6 +104,7 @@ function exportRun(snapshot, requestId) {
  * open; and the raw results as code blocks either way.
  */
 export default function SearchCard({ snapshot, query, onPivot, run, defaultExpanded = false }) {
+  const { t } = useT();
   const s = snapshot;
   const requestId = run?.request_id || s?.request_id;
   const [expanded, setExpandedState] = useState(() => (requestId && expandedRuns.has(requestId) ? expandedRuns.get(requestId) : defaultExpanded));
@@ -133,7 +140,7 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
   const working = !finished && !streamError;
   const pct = Math.max(0, Math.min(100, s.progress_percent || 0));
   const runObj = run || { request_id: requestId, snapshot: s, status: finished ? (isError ? 'error' : 'completed') : 'running' };
-  const phaseKey = finished && !isError ? 'completed' : s.phase;
+  const phaseKey = finished && !isError && s.phase !== 'cancelled' ? 'completed' : s.phase;
   const PhaseIcon = PHASE_ICON[phaseKey] || LuCog;
   const started = fmtTime(s.created_at);
   const ended = finished ? fmtTime(s.updated_at) : null;
@@ -235,10 +242,14 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
           </div>
         )}
 
-        {!expanded && (
-          <motion.div key="folded" className="space-y-3" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+        {s.awaiting_user_action && s.review && <EntityReviewPanel requestId={requestId} snap={s} />}
+
+        {/* Folded summary and expanded detail swap with a height tween
+            (Fold), so the card grows and shrinks instead of jumping. */}
+        <Fold open={!expanded}>
+          <div className="space-y-3">
             {s.gpt_thinking && <div className="text-xs text-osint-muted italic line-clamp-2">{s.gpt_thinking}</div>}
-            <EntityChips entities={s.entities} discovered={s.discovered_entities} onPivot={onPivot} title="Entities" />
+            <EntityChips entities={s.entities} discovered={s.discovered_entities} onPivot={onPivot} title={t('pipeline.entities')} />
             <ServiceStrip snap={s} />
             {s.results?.synthesis ? (
               <div className="rounded-[10px] border border-accent/25 bg-gradient-to-r from-accent/10 to-accent/[0.02] p-3 space-y-1.5">
@@ -248,14 +259,14 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
                 </div>
               </div>
             ) : (working && s.phase === 'aggregating' ? <SynthesisSkeleton /> : null)}
-          </motion.div>
-        )}
+          </div>
+        </Fold>
 
-        {expanded && (
-          <motion.div key="expanded" className="border-t border-osint-border pt-3" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }}>
+        <Fold open={expanded}>
+          <div className="border-t border-osint-border pt-3">
             <PipelineView run={runObj} onPivot={onPivot} />
-          </motion.div>
-        )}
+          </div>
+        </Fold>
 
         <ResultsPanel snap={s} requestId={requestId} />
 

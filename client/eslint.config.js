@@ -13,7 +13,7 @@ export default [
   { ignores: ["dist/**", "node_modules/**", "coverage/**"] },
   js.configs.recommended,
   {
-    files: ["**/*.{js,jsx}"],
+    files: ["**/*.{js,jsx,mjs}"],
     plugins: { react, "react-hooks": reactHooks },
     languageOptions: {
       ecmaVersion: "latest",
@@ -45,7 +45,7 @@ export default [
   },
   {
     // vitest globals / node-side files
-    files: ["**/*.test.{js,jsx}", "src/test/**", "vite.config.js", "tailwind.config.js", "postcss.config.js"],
+    files: ["**/*.test.{js,jsx}", "src/test/**", "vite.config.js", "tailwind.config.js", "postcss.config.js", "scripts/**"],
     languageOptions: { globals: { ...globals.node, ...globals.browser, vi: "readonly", describe: "readonly", it: "readonly", test: "readonly", expect: "readonly", beforeEach: "readonly", afterEach: "readonly", beforeAll: "readonly", afterAll: "readonly" } },
   },
 ];

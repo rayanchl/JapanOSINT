@@ -176,6 +176,11 @@ private struct ConnectStep: View {
                 // the caption below is the real description of the panel.
                 .accessibilityHidden(true)
             VStack(spacing: Space.xs) {
+                // The panel above is a drawn animation (its rows, pins and
+                // "LIVE" chip are invented for the tour): say so.
+                Text("Illustration — not live data")
+                    .font(.caption2)
+                    .foregroundStyle(theme.textMuted)
                 Text(panels[index].title).font(.headline)
                 Text(panels[index].subtitle)
                     .font(.footnote)
@@ -392,6 +397,10 @@ private struct IntroPowerStep: View {
                 .background(theme.surfaceElevated)
                 .clipShape(RoundedRectangle(cornerRadius: 18))
                 .accessibilityHidden(true)   // decorative animation
+            // The animation above is drawn, not fetched: say so.
+            Text("Illustration — not live data")
+                .font(.caption2)
+                .foregroundStyle(theme.textMuted)
 
             VStack(alignment: .leading, spacing: 14) {
                 powerRow("dot.radiowaves.up.forward", "Live feeds",
@@ -767,6 +776,12 @@ private struct WorkspaceStep: View {
                     .accessibilityLabel(m.name)
                     .accessibilityValue(m.id == auth.me?.tenant?.id ? "Active workspace" : "")
                     .accessibilityAddTraits(m.id == auth.me?.tenant?.id ? .isSelected : [])
+                }
+                if let err = auth.tenantSwitchError {
+                    Label(err, systemImage: "exclamationmark.triangle.fill")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                        .accessibilityLabel("Error: \(err)")
                 }
             }
 

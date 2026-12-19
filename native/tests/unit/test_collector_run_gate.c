@@ -39,25 +39,54 @@ int main(void) {
   assert(registry_get(k_src.id) == &k_src);
 
   int refused = -1;
-  char *b = dataapi_layer_admit(&db, k_src.id, deny, NULL, &refused);
+  char *b = dataapi_layer_admit(&db, k_src.id, NULL, deny, NULL, &refused);
   assert(!b && refused == 1 && "a refused run is reported, not served empty");
   assert(g_asked == 1 && g_runs == 0 && "refused BEFORE the collector ran");
 
-  b = dataapi_layer_admit(&db, k_src.id, admit, NULL, &refused);
+  b = dataapi_layer_admit(&db, k_src.id, NULL, admit, NULL, &refused);
   assert(b && refused == 0 && g_asked == 2 && g_runs == 1);
   free(b);
 
   /* Not a collector: the budget is never consulted. */
-  b = dataapi_layer_admit(&db, "no_such_layer_for_run_gate", deny, NULL, &refused);
+  b = dataapi_layer_admit(&db, "no_such_layer_for_run_gate", NULL, deny, NULL,
+                          &refused);
   assert(refused == 0 && g_asked == 2);
   free(b);
 
   /* NULL gate == the old dataapi_layer(). */
   int before = g_runs;
-  b = dataapi_layer(&db, k_src.id);
+  b = dataapi_layer(&db, k_src.id, NULL);
   assert(b);
   free(b);
   assert(g_runs >= before);
+
+  /* Tenancy: /api/data/<id> serves the caller's own rows plus the shared
+   * 'legacy' corpus, never another tenant's; no tenant = shared corpus only. */
+  {
+    const char *ins =
+      "INSERT INTO intel_items(uid,source_id,title,fetched_at,lat,lon,tenant_id)"
+      " VALUES('rg-legacy','rg_tenant_src','shared','2026-12-13T00:00:00Z',35,139,'legacy'),"
+      "       ('rg-a','rg_tenant_src','of-a','2026-12-13T00:00:00Z',35,139,'tenant-a'),"
+      "       ('rg-b','rg_tenant_src','of-b','2026-12-13T00:00:00Z',35,139,'tenant-b')";
+    assert(sqlite3_exec(db.h, ins, NULL, NULL, NULL) == SQLITE_OK);
+    char *fa = dataapi_layer(&db, "rg_tenant_src", "tenant-a");
+    assert(fa && strstr(fa, "rg-legacy") && strstr(fa, "rg-a"));
+    assert(!strstr(fa, "rg-b") && "another tenant's row is never served");
+    free(fa);
+    char *fs = dataapi_layer(&db, "rg_tenant_src", NULL);
+    assert(fs && strstr(fs, "rg-legacy"));
+    assert(!strstr(fs, "rg-a") && !strstr(fs, "rg-b") && "no tenant = shared only");
+    free(fs);
+    /* A source only tenant-b has rows for does not even exist for tenant-a. */
+    assert(sqlite3_exec(db.h,
+      "INSERT INTO intel_items(uid,source_id,title,fetched_at,lat,lon,tenant_id)"
+      " VALUES('rg-bonly','rg_bonly_src','b','2026-12-13T00:00:00Z',35,139,'tenant-b')",
+      NULL, NULL, NULL) == SQLITE_OK);
+    assert(dataapi_layer(&db, "rg_bonly_src", "tenant-a") == NULL);
+    char *fb = dataapi_layer(&db, "rg_bonly_src", "tenant-b");
+    assert(fb && strstr(fb, "rg-bonly"));
+    free(fb);
+  }
 
   /* Per-user budgets are independent. */
   for (int i = 0; i < 3; i++)

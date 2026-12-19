@@ -6,6 +6,7 @@
 #include "embed_pod.h"
 #include "semsearchapi.h"
 #include "translate.h"
+#include "intel_attr.h"   /* INTEL_ATTR_VISIBLE: a workspace's search rows */
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
 #include <math.h>
@@ -62,9 +63,17 @@ static char *errj(int *st, int code, const char *msg) {
   cJSON_Delete(o);
   return j;
 }
+/* The ONE Earth radius of this file: the refine (hav_m) and the bbox below
+ * both use it. The bbox used 111,320 m a degree — the EQUATORIAL radius
+ * (6,378,137 m) — against the haversine's mean 6,371,000 m, so its latitude
+ * band was 0.11% narrower than the circle it prefilters, and a row at the
+ * north or south edge of the radius was never read (audit 2026-12-12). */
+#define NEAR_EARTH_R      6371000.0
+#define NEAR_M_PER_DEG    (NEAR_EARTH_R * M_PI / 180.0)
+
 /* Same formula as alert_eval.c's circle refine. */
 static double hav_m(double la1, double lo1, double la2, double lo2) {
-  const double R = 6371000.0, D = M_PI / 180.0;
+  const double R = NEAR_EARTH_R, D = M_PI / 180.0;
   double p1 = la1 * D, p2 = la2 * D;
   double dp = (la2 - la1) * D, dl = (lo2 - lo1) * D;
   double a = sin(dp / 2) * sin(dp / 2) +
@@ -89,6 +98,19 @@ static int cmp_sim(const void *a, const void *b) {
   if (x->has_sim != y->has_sim) return x->has_sim ? -1 : 1;
   if (x->has_sim && x->sim != y->sim) return x->sim > y->sim ? -1 : 1;
   return x->d < y->d ? -1 : (x->d > y->d ? 1 : 0);
+}
+
+/* 1 when `v` is empty (no filter) or a time SQLite's datetime() reads. */
+static int near_time_ok(db_handle *db, const char *v) {
+  if (!v || !*v) return 1;
+  sqlite3_stmt *s = NULL;
+  int ok = 0;
+  if (sqlite3_prepare_v2(db->h, "SELECT datetime(?1) IS NOT NULL", -1, &s, NULL) == SQLITE_OK) {
+    sqlite3_bind_text(s, 1, v, -1, SQLITE_TRANSIENT);
+    ok = sqlite3_step(s) == SQLITE_ROW && sqlite3_column_int(s, 0);
+  }
+  sqlite3_finalize(s);
+  return ok;
 }
 
 /* `semantic` = may embed q and rank by similarity (a worker thread only). */
@@ -138,6 +160,13 @@ static char *near_run(db_handle *db, const char *tenant, const char *near,
                   "exceeded its maximum length; half a filter set cannot be "
                   "honoured\"}");
   }
+  /* since/until are compared as TIMES, not text (timelineapi.c does the
+   * same): "2026-12-13T05:00:00Z", "2026-12-13 05:00:00" and
+   * "2026-12-13T14:00:00+09:00" are one instant to datetime() and three
+   * orderings to strcmp. A value datetime() cannot read is refused, never
+   * turned into an empty answer. */
+  if (!near_time_ok(db, f_since)) return errj(status, 400, "bad_since");
+  if (!near_time_ok(db, f_until)) return errj(status, 400, "bad_until");
 
   /* ?q= (and its translated counterpart ?qAlt=) — the same MATCH expression
    * the plain feed builds (intelapi_fts_match), applied as a uid filter on the
@@ -165,31 +194,61 @@ static char *near_run(db_handle *db, const char *tenant, const char *near,
   int sem_on = qv != NULL;
   if (sem_on) { free(matchq); matchq = NULL; }
 
-  /* bbox prefilter. The longitudinal half-width uses the cosine at the query
-   * latitude; near the poles that blows up, so it is clamped and the refine
-   * pass does the real work. */
-  double dlat = radius / 111320.0;
-  double c = cos(lat * M_PI / 180.0);
-  if (c < 0.01) c = 0.01;
-  double dlon = radius / (111320.0 * c);
-  if (dlon > 180.0) dlon = 180.0;
+  /* bbox prefilter, a superset of the circle: the refine pass does the real
+   * work. The longitudinal half-width is the one at the circle's widest
+   * point, the latitude nearer a pole; a circle that reaches a pole takes
+   * every longitude. A box that crosses the antimeridian is TWO ranges of
+   * longitude: Tokyo-to-Fiji used to be one range past ±180 that no stored
+   * longitude falls in, and the far half of the circle was never read. */
+  double dlat = radius / NEAR_M_PER_DEG;
+  double lo1, hi1, lo2 = 1, hi2 = 0;          /* lo2 > hi2: second range off */
+  if (lat + dlat >= 90.0 || lat - dlat <= -90.0) {
+    lo1 = -180.0; hi1 = 180.0;
+  } else {
+    double wide = fabs(lat) + dlat;            /* < 90 here */
+    double c = cos(wide * M_PI / 180.0);
+    double dlon = (c > 1e-9) ? radius / (NEAR_M_PER_DEG * c) : 180.0;
+    if (dlon >= 180.0) { lo1 = -180.0; hi1 = 180.0; }
+    else {
+      lo1 = lon - dlon; hi1 = lon + dlon;
+      if (lo1 < -180.0) { lo2 = lo1 + 360.0; hi2 = 180.0; lo1 = -180.0; }
+      else if (hi1 > 180.0) { lo2 = -180.0; hi2 = hi1 - 360.0; hi1 = 180.0; }
+    }
+  }
 
-  char sql[900];
+  char sql[1600];
   int o = snprintf(sql, sizeof sql,
     "SELECT uid, lat, lon FROM intel_items "
-    "WHERE lat IS NOT NULL AND lat BETWEEN ?1 AND ?2 AND lon BETWEEN ?3 AND ?4 "
+    "WHERE lat IS NOT NULL AND lat BETWEEN ?1 AND ?2"
+    " AND (lon BETWEEN ?3 AND ?4 OR lon BETWEEN ?6 AND ?7) "
     /* intel_items.tenant_id is NOT NULL DEFAULT 'legacy', so the shared
      * pre-tenancy corpus is the literal 'legacy' — not NULL. This is
      * exportapi.c:461's predicate for the same table; the "IS NULL OR"
      * form used for `entities` (which IS nullable) would silently return
-     * nothing here. */
-    "AND tenant_id IN (?5,'legacy')");
-  int bi = 6;
+     * nothing here. The shared rows are narrowed by INTEL_ATTR_VISIBLE
+     * (core/intel_attr.h): a 'legacy' row another workspace's search
+     * produced is that workspace's, not the caller's. */
+    "AND " INTEL_ATTR_VISIBLE("intel_items.tenant_id", "intel_items.uid", "?5"));
+  int bi = 8;
+  /* `until` is INCLUSIVE. A bare date (YYYY-MM-DD) compared as text against
+   * a timestamp ("2026-12-13T05:00:00Z" > "2026-12-13") dropped the whole of
+   * the named day; it now means "up to the end of that day (UTC)". */
+  int until_date = strlen(f_until) == 10 && f_until[4] == '-' && f_until[7] == '-';
+  for (int k = 0; until_date && k < 10; k++)
+    if (k != 4 && k != 7 && (f_until[k] < '0' || f_until[k] > '9')) until_date = 0;
   int b_source = 0, b_rtype = 0, b_since = 0, b_until = 0, b_q = 0;
   if (f_source[0]) { b_source = bi++; sql_append(sql, sizeof sql, &o, " AND source_id=?%d", b_source); }
   if (f_rtype[0])  { b_rtype  = bi++; sql_append(sql, sizeof sql, &o, " AND record_type=?%d", b_rtype); }
-  if (f_since[0])  { b_since  = bi++; sql_append(sql, sizeof sql, &o, " AND COALESCE(published_at,fetched_at)>=?%d", b_since); }
-  if (f_until[0])  { b_until  = bi++; sql_append(sql, sizeof sql, &o, " AND COALESCE(published_at,fetched_at)<=?%d", b_until); }
+  /* An item's time: its published_at when datetime() reads it, else its
+   * fetched_at (timelineapi.c TSCOL), both as datetime() text. */
+#define NEAR_TS "COALESCE(datetime(published_at),datetime(fetched_at))"
+  if (f_since[0])  { b_since  = bi++; sql_append(sql, sizeof sql, &o, " AND " NEAR_TS ">=datetime(?%d)", b_since); }
+  if (f_until[0])  { b_until  = bi++;
+                     if (until_date)
+                       sql_append(sql, sizeof sql, &o, " AND " NEAR_TS "<datetime(?%d,'+1 day')", b_until);
+                     else
+                       sql_append(sql, sizeof sql, &o, " AND " NEAR_TS "<=datetime(?%d)", b_until); }
+#undef NEAR_TS
   if (matchq)      { b_q      = bi++; sql_append(sql, sizeof sql, &o,
                        " AND uid IN (SELECT uid FROM intel_items_fts"
                        " WHERE intel_items_fts MATCH ?%d)", b_q); }
@@ -202,9 +261,11 @@ static char *near_run(db_handle *db, const char *tenant, const char *near,
   }
   sqlite3_bind_double(st, 1, lat - dlat);
   sqlite3_bind_double(st, 2, lat + dlat);
-  sqlite3_bind_double(st, 3, lon - dlon);
-  sqlite3_bind_double(st, 4, lon + dlon);
+  sqlite3_bind_double(st, 3, lo1);
+  sqlite3_bind_double(st, 4, hi1);
   sqlite3_bind_text(st, 5, tenant ? tenant : "", -1, SQLITE_TRANSIENT);
+  sqlite3_bind_double(st, 6, lo2);
+  sqlite3_bind_double(st, 7, hi2);
   if (b_source) sqlite3_bind_text(st, b_source, f_source, -1, SQLITE_TRANSIENT);
   if (b_rtype)  sqlite3_bind_text(st, b_rtype,  f_rtype,  -1, SQLITE_TRANSIENT);
   if (b_since)  sqlite3_bind_text(st, b_since,  f_since,  -1, SQLITE_TRANSIENT);

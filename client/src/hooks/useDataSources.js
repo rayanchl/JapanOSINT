@@ -32,7 +32,9 @@ export default function useDataSources() {
     if (message.type === 'stats_update') { setStats(message.data); setLastUpdate(new Date().toISOString()); }
   }, []);
 
-  const { connected } = useWebSocket('/ws', { onMessage, respondToOnline: true });
+  // `available` is false on the native server (no /ws): then there is no live
+  // stream to be disconnected from, and the shell reports the stats poll.
+  const { connected, available: liveAvailable } = useWebSocket('/ws', { onMessage, respondToOnline: true });
 
   useEffect(() => {
     // First read from a timer callback: state is set from the async result,
@@ -45,5 +47,5 @@ export default function useDataSources() {
     return () => { clearTimeout(first); clearInterval(pollInterval); document.removeEventListener('visibilitychange', onVis); };
   }, [fetchStats]);
 
-  return { stats, isConnected: connected, lastUpdate, error };
+  return { stats, isConnected: connected, liveAvailable, lastUpdate, error };
 }

@@ -148,15 +148,24 @@ size_t http_download_cap_set(size_t cap) {
   return prev;
 }
 
-typedef struct { char *buf; size_t len; } sbuf;
+typedef struct { char *buf; size_t len, cap; } sbuf;
 
+/* The buffer grows by half again each time it fills. It grew by exactly each
+ * chunk (16 KB from libcurl), so a 500 MB body was ~32,000 reallocs, each of
+ * which may copy everything received so far (audit 2026-12-12). Half, not
+ * double: no response size is capped, so the slack is kept to a third. */
 static size_t on_data(void *ptr, size_t sz, size_t nm, void *ud) {
   size_t n = sz * nm;
   sbuf *b = (sbuf *)ud;
   if (g_download_cap && b->len + n > g_download_cap) return 0;
-  char *p = realloc(b->buf, b->len + n + 1);
-  if (!p) return 0;
-  b->buf = p;
+  if (b->len + n + 1 > b->cap) {
+    size_t nc = b->cap ? b->cap : 16384;
+    while (nc < b->len + n + 1) nc = nc > SIZE_MAX / 3 ? b->len + n + 1 : nc + nc / 2;
+    char *p = realloc(b->buf, nc);
+    if (!p) return 0;
+    b->buf = p;
+    b->cap = nc;
+  }
   memcpy(b->buf + b->len, ptr, n);
   b->len += n;
   b->buf[b->len] = '\0';
@@ -345,16 +354,57 @@ void http_client_global_init(void) {
   pthread_once(&once, curl_boot);
 }
 
+static CURLSH *share_new(void) {
+  CURLSH *s = curl_share_init();
+  if (s) {
+    curl_share_setopt(s, CURLSHOPT_SHARE, CURL_LOCK_DATA_DNS);
+    curl_share_setopt(s, CURLSHOPT_SHARE, CURL_LOCK_DATA_SSL_SESSION);
+    curl_share_setopt(s, CURLSHOPT_SHARE, CURL_LOCK_DATA_CONNECT);
+  }
+  return s;
+}
+
+/* ONE CONNECTION CACHE PER THREAD, NOT PER RUN.
+ *
+ * Every scheduled run made a client and every client its own curl share, so
+ * nothing outlived a run: each run to a CKAN host that serves tens of
+ * thousands of rows paid a new DNS lookup, TCP connect and TLS handshake
+ * (audit 2026-12-12). The share (DNS cache, TLS sessions, open connections)
+ * now belongs to the THREAD that makes the request and lives as long as it:
+ * a scheduler worker that runs one row after another on the same host reuses
+ * the connection. It is per thread, not per process, because libcurl does
+ * not support one connection cache used by concurrent threads; within a
+ * thread requests are sequential, so the share needs no lock callbacks. That
+ * also holds when one client is handed to several threads: each request uses
+ * the share of the thread it runs on. Freed when the thread exits.
+ * Cookies are not shared (never were). $JO_HTTP_SHARE_PER_RUN=1 puts back a
+ * share per client. */
+static pthread_key_t g_share_key;
+static int g_share_key_ok;
+static void share_free(void *p) { if (p) curl_share_cleanup((CURLSH *)p); }
+static void share_key_make(void) {
+  g_share_key_ok = pthread_key_create(&g_share_key, share_free) == 0;
+}
+static int share_per_run(void) {
+  return jo_env_int("JO_HTTP_SHARE_PER_RUN", 0, 0, 1) != 0;
+}
+static CURLSH *thread_share(void) {
+  static pthread_once_t once = PTHREAD_ONCE_INIT;
+  pthread_once(&once, share_key_make);
+  if (!g_share_key_ok) return NULL;
+  CURLSH *s = pthread_getspecific(g_share_key);
+  if (!s && (s = share_new()) != NULL && pthread_setspecific(g_share_key, s) != 0) {
+    curl_share_cleanup(s);
+    s = NULL;
+  }
+  return s;
+}
+
 http_client *http_client_new(void) {
   http_client_global_init();
   http_client *c = calloc(1, sizeof *c);
   if (!c) return NULL;
-  c->share = curl_share_init();
-  if (c->share) {
-    curl_share_setopt(c->share, CURLSHOPT_SHARE, CURL_LOCK_DATA_DNS);
-    curl_share_setopt(c->share, CURLSHOPT_SHARE, CURL_LOCK_DATA_SSL_SESSION);
-    curl_share_setopt(c->share, CURLSHOPT_SHARE, CURL_LOCK_DATA_CONNECT);
-  }
+  if (share_per_run()) c->share = share_new();   /* else the thread's (thread_share) */
   return c;
 }
 
@@ -999,7 +1049,8 @@ static int do_once(http_client *c, const char *method, const char *url,
   curl_easy_setopt(e, CURLOPT_NOSIGNAL, 1L);
   curl_easy_setopt(e, CURLOPT_XFERINFOFUNCTION, on_xfer_cancel);
   curl_easy_setopt(e, CURLOPT_NOPROGRESS, 0L);
-  if (c->share) curl_easy_setopt(e, CURLOPT_SHARE, c->share);
+  { CURLSH *sh = c->share ? c->share : thread_share();
+    if (sh) curl_easy_setopt(e, CURLOPT_SHARE, sh); }
   if (hl) curl_easy_setopt(e, CURLOPT_HTTPHEADER, hl);
   if (strcmp(method, "GET") != 0)
     curl_easy_setopt(e, CURLOPT_CUSTOMREQUEST, method);
@@ -1035,7 +1086,7 @@ static int do_once(http_client *c, const char *method, const char *url,
   if (rc == CURLE_HTTP2 || rc == CURLE_HTTP2_STREAM) {
     fprintf(stderr, "[http] %.*s%s: %s; retrying once over HTTP/1.1\n", LOGURL(url),
             ebuf[0] ? ebuf : curl_easy_strerror(rc));
-    free(b.buf); b.buf = NULL; b.len = 0;
+    free(b.buf); b.buf = NULL; b.len = 0; b.cap = 0;
     hs.retry_after_ms = -1;
     ebuf[0] = 0;
     curl_easy_setopt(e, CURLOPT_HTTP_VERSION, (long)CURL_HTTP_VERSION_1_1);
@@ -1298,9 +1349,10 @@ int http_request(http_client *c, const char *method, const char *url,
     if (need) {
       g_cred_refusal = need;
       g_last_te = HTTP_TE_OTHER;
-      fprintf(stderr, "[http] refused %s: %s is not configured (SEC returns "
+      /* scheme://host/path only: EDGAR full-text URLs carry the query. */
+      fprintf(stderr, "[http] refused %.*s%s: %s is not configured (SEC returns "
                       "403 to a User-Agent without a contact address)\n",
-              eff ? eff : url, need);
+              LOGURL(eff ? eff : url), need);
       return 1;
     }
   }

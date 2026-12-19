@@ -233,6 +233,10 @@ long  pw_declared_size(const char *url, unsigned uses);
 /* The first PW_PAGERS size spelling (PWP_DECL) the URL declares, or NULL; *size gets its value.
  * core/pagination_probe.c reads this instead of keeping a size list of its own. */
 const char *pw_declared_size_param(const char *url, long *size);
+/* The page size the URL's query asks for under any common spelling (count, limit, rows,
+ * per_page, $top, results, hitsPerPage, ...; case-insensitive), or -1. For full-page
+ * disclosure only (lib/hpengine.c); it never drives a cursor. */
+long  pw_url_size_any(const char *url);
 /* 1 when the URL already carries a cursor spelling from the cursor table (offset, page, ...). */
 int   pw_url_has_cursor(const char *url);
 long  pw_declared_size_below(const char *url, unsigned uses, long below);   /* first size in (0, below) */  /* the size the URL declares, or -1 */
@@ -242,6 +246,10 @@ char *pw_resolve_url(const char *base, const char *ref, unsigned flags);
 char *pw_host_of(const char *s);
 int   pw_same_host(const char *a, const char *b);      /* the cross-host rule: credentials stay with the row's host */
 void  pw_strip_secret(char *url, const char *secret);
+/* A URL fit to store or log in a record: `secret` (raw / encoded) and every
+ * credential-named query value become "{key}", userinfo "{userinfo}".
+ * malloc'd; NULL only for a NULL url or no memory. */
+char *pw_url_redact(const char *url, const char *secret);
 
 char *pw_next_link(const cJSON *doc, const char *base);   /* base NULL: absolute http(s) only */
 char *pw_next_page(const cJSON *doc, const char *page_url, int got,
@@ -292,6 +300,7 @@ typedef struct {
   cJSON *extra;
   const char *reason, *remedy, *title, *tags_json;
   int   key_style;
+  const char *secret;                   /* the row's key, redacted from every URL stored */
 } pw_notice;
 #define PW_NOTICE_INIT { .fetched = -1, .pages_read = -1, .more_pages_pending = -1, \
                          .dropped = -1, .available = -1, .failed_status = -1 }
