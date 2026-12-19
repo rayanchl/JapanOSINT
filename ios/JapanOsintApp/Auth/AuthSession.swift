@@ -20,6 +20,8 @@ final class AuthSession: ObservableObject {
     @Published private(set) var gate: Gate = .loading
     @Published private(set) var me: MeResponse?
     @Published private(set) var lastError: String?
+    /// Why the last `switchTenant` failed (its /api/me did not answer), or nil.
+    @Published private(set) var tenantSwitchError: String?
     /// Set when launch bootstrap can't even *reach* the backend (wrong URL /
     /// server down / off-LAN). The loading screen watches this to surface a
     /// "Server settings" escape so a returning user isn't trapped on the
@@ -31,6 +33,11 @@ final class AuthSession: ObservableObject {
     @Published private(set) var isOperator = false
     /// The user id the cached `isOperator` answer belongs to.
     private var operatorProbedFor: String?
+    /// Set by `performRefresh`: true when the last failed refresh was a
+    /// transport / server-side failure rather than the auth server refusing
+    /// the refresh token. Read by `bootstrap` to decide between "retry" and
+    /// "sign in again".
+    private var lastRefreshFailureWasTransient = false
 
     private unowned let settings: AppSettings
 
@@ -81,9 +88,29 @@ final class AuthSession: ObservableObject {
             // Token expired between launches — try one refresh. Route through
             // the box so this coalesces with any concurrent /api refresh
             // instead of racing it (Supabase refresh tokens are single-use).
-            if await AuthTokenBox.shared.coalescedRefresh(), let m = try? await api.me() {
-                adopt(m)
-                gate = .ready
+            //
+            // Only a refresh the auth server REFUSED, or a second 401 with the
+            // fresh token, means the session is gone. A refresh that failed
+            // in transit (offline, timeout, Supabase 5xx/429) says nothing
+            // about the session, and used to drop a signed-in user onto the
+            // sign-in screen: stay on the loading gate with the retry escape
+            // instead, exactly as for an unreachable backend.
+            if await AuthTokenBox.shared.coalescedRefresh() {
+                do {
+                    let m = try await api.me()
+                    adopt(m)
+                    gate = .ready
+                } catch APIError.http(let code, _) where code == 401 {
+                    gate = .onboarding
+                } catch let err where Self.isUnreachable(err) {
+                    connectionStalled = true
+                } catch {
+                    // The backend answered with something other than 401:
+                    // same rule as the outer catch below.
+                    gate = .ready
+                }
+            } else if lastRefreshFailureWasTransient {
+                connectionStalled = true
             } else {
                 gate = .onboarding
             }
@@ -185,12 +212,28 @@ final class AuthSession: ObservableObject {
 
     /// Switch the active tenant (multi-membership users). Persists the choice
     /// and re-reads /api/me with the new `X-Tenant-Id`.
+    ///
+    /// If /api/me fails, the switch did not happen: the previous tenant is
+    /// restored (setting and token box) and `tenantSwitchError` says why.
+    /// It used to keep the new id while `me` still described the old
+    /// workspace, so requests went to one tenant while the UI named another.
     func switchTenant(_ tenantId: String) async {
+        let previous = settings.activeTenantId
+        tenantSwitchError = nil
         settings.activeTenantId = tenantId
         AuthTokenBox.shared.set(
             accessToken: KeychainStore.get(KeychainStore.Account.accessToken),
             tenantId: tenantId.isEmpty ? nil : tenantId)
-        if let m = try? await api.me() { adopt(m) }
+        do {
+            let m = try await api.me()
+            adopt(m)
+        } catch {
+            settings.activeTenantId = previous
+            AuthTokenBox.shared.set(
+                accessToken: KeychainStore.get(KeychainStore.Account.accessToken),
+                tenantId: previous.isEmpty ? nil : previous)
+            tenantSwitchError = "Could not switch workspace: \(ServerError.message(error))"
+        }
     }
 
     /// Finalises onboarding once the wizard has a usable session (or the
@@ -251,9 +294,37 @@ final class AuthSession: ObservableObject {
             KeychainStore.set(s.access_token, for: KeychainStore.Account.accessToken)
             KeychainStore.set(s.refresh_token, for: KeychainStore.Account.refreshToken)
             applyToken(s.access_token)
+            lastRefreshFailureWasTransient = false
             return true
         } catch {
+            lastRefreshFailureWasTransient = Self.isTransientRefreshFailure(error)
             return false
         }
+    }
+
+    /// Whether a failed token refresh leaves the session's validity UNKNOWN.
+    /// Only the auth server answering 4xx (other than 408 / 429) is a verdict
+    /// on the refresh token; a transport error, a 5xx, a rate limit or an
+    /// unreadable body is not. Mirrors the web client, which keeps the session
+    /// on a transient failure.
+    private static func isTransientRefreshFailure(_ error: Error) -> Bool {
+        if case SupabaseAuth.AuthError.server(let code, _) = error {
+            if code == 408 || code == 429 { return true }
+            return !(400..<500).contains(code)
+        }
+        if let auth = error as? SupabaseAuth.AuthError {
+            switch auth {
+            case .badConfig, .insecureURL:
+                // The Supabase settings themselves are unusable. Waiting will
+                // not fix that; onboarding is where they are edited, so this
+                // keeps the old route there.
+                return false
+            default:
+                // decoding: the auth server answered with a body we could not
+                // read — not a refusal of the token.
+                return true
+            }
+        }
+        return true   // URLError and anything else in transit
     }
 }

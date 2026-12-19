@@ -114,7 +114,10 @@ function connectStream(requestId, streamKey) {
   es.addEventListener('close', () => { dropStream(requestId); reconcile(requestId); });
 }
 
-export async function startSearch(query) {
+/** Start a run. `review: true` opts this run into the entity review between
+ *  rounds (POST /api/search/:id/review answers it); without it the run is
+ *  exactly what it always was. */
+export async function startSearch(query, { review = false } = {}) {
   const q = String(query || '').trim();
   if (!q) return null;
   state.lastError = null;
@@ -123,7 +126,7 @@ export async function startSearch(query) {
     res = await fetch(apiUrl('/api/search/analyze'), {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ query: q }),
+      body: JSON.stringify(review ? { query: q, review: true } : { query: q }),
     });
   } catch (e) {
     state.lastError = `could not reach the backend (${e?.message || 'network error'})`;
@@ -143,6 +146,29 @@ export async function startSearch(query) {
   return request_id;
 }
 
+/**
+ * Answer a run paused for entity review (core/progress.h):
+ * `{ action: 'continue' | 'finish' | 'cancel', entities?, skip? }` where
+ * entities / skip are [{value, type}] narrowing what the round dispatches.
+ * Resolves to the engine's answer; throws with its status on refusal (409:
+ * the run is no longer waiting).
+ */
+export async function submitReview(requestId, body) {
+  const res = await fetch(apiUrl(`/api/search/${encodeURIComponent(requestId)}/review`), {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body || {}),
+  });
+  let j = null;
+  try { j = await res.json(); } catch { /* no body */ }
+  if (!res.ok) {
+    const err = new Error(`review failed (HTTP ${res.status}${j?.error ? `: ${j.error}` : ''})`);
+    err.status = res.status;
+    throw err;
+  }
+  return j;
+}
+
 /** Re-attach to a run by id (a permalink or a history row). Fetches the
  *  current snapshot; a still-running one gets its stream re-opened. */
 export async function attachRun(requestId) {
@@ -155,6 +181,33 @@ export async function attachRun(requestId) {
   if (isTerminal(snap)) finishActive(id, snap);
   else { upsertActive(id, { query: snap.query, snapshot: snap, status: 'running' }); connectStream(id, snap.stream_key); }
   return id;
+}
+
+/**
+ * Pick the caller's still-running searches back up after a page reload.
+ *
+ * A run lives on the server, not in this tab: leaving the Search page inside
+ * the app keeps this module (and its streams) alive, but a reload or a new tab
+ * starts with an empty store, and the run then showed only as a row under
+ * "Workspace runs" until someone pressed Open. This asks the server for the
+ * caller's recent runs once per page load and re-attaches every one that is
+ * still running, stream included. A failure is silent and is retried on the
+ * next call — the list below still offers each run by hand.
+ */
+let resumed = false;
+export async function resumeRunningSearches() {
+  if (resumed) return;
+  resumed = true;
+  try {
+    const res = await fetch(apiUrl('/api/search/runs?mine=1&limit=20'));
+    if (!res.ok) { resumed = false; return; }
+    const j = await res.json();
+    const rows = Array.isArray(j?.data) ? j.data : [];
+    for (const r of rows) {
+      if (r?.status !== 'running' || !r.request_id) continue;
+      try { await attachRun(r.request_id); } catch { /* gone since the list was built */ }
+    }
+  } catch { resumed = false; }
 }
 
 export async function fetchSuggestions(query) {
@@ -210,6 +263,7 @@ export function resetSearchStore() {
   state.active = [];
   state.completed = [];
   state.lastError = null;
+  resumed = false;   // the next account's running searches are its own
   emit();
 }
 

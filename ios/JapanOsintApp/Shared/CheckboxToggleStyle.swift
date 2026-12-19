@@ -13,7 +13,7 @@ struct ThemedCheckboxToggleStyle: ToggleStyle {
         Button {
             configuration.isOn.toggle()
         } label: {
-            HStack(spacing: 8) {
+            HStack(spacing: Space.sm) {
                 configuration.label
                 Spacer(minLength: 8)
                 // Chrome: the on/off state is published as the control's

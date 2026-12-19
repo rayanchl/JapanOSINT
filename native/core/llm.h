@@ -132,7 +132,7 @@ const char *llm_status_code(llm_status s);
 /* /v1/chat/completions. messages_json = a JSON array string. json_schema is an
  * optional JSON-schema OBJECT (as text, e.g. from schema_load); when present it
  * is sent as response_format json_schema, which constrains only the assistant's
- * FINAL channel. For reasoning models (gpt-oss) launched with --jinja
+ * FINAL channel. For reasoning models (e.g. Qwen3 with thinking) launched with --jinja
  * --reasoning-format auto, the chain-of-thought is parsed into its own channel
  * and stripped, so the returned content is the clean, schema-conformant final
  * message. (Do NOT pass a raw GBNF grammar here — it engages from the first

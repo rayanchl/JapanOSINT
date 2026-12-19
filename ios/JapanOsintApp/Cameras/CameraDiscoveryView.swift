@@ -146,8 +146,8 @@ struct CameraDiscoveryView: View {
         }
         .pickerStyle(.segmented)
         .padding(.horizontal)
-        .padding(.top, 8)
-        .padding(.bottom, 8)
+        .padding(.top, Space.sm)
+        .padding(.bottom, Space.sm)
     }
 
     private var columnsPicker: some View {
@@ -164,7 +164,7 @@ struct CameraDiscoveryView: View {
         }
         .frame(maxWidth: .infinity)   // centered under the mode picker
         .padding(.horizontal)
-        .padding(.bottom, 8)
+        .padding(.bottom, Space.sm)
     }
 
     private var gridColumns: [GridItem] {
@@ -175,7 +175,7 @@ struct CameraDiscoveryView: View {
 
     private var listView: some View {
         ScrollView {
-            LazyVStack(spacing: 8) {
+            LazyVStack(spacing: Space.sm) {
                 modePicker
                 CameraVisualSearchPanel()
                 if events.isEmpty {
@@ -255,12 +255,12 @@ struct CameraDiscoveryView: View {
                         .font(.caption)
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
+                .padding(.vertical, Space.sm)
             }
             .buttonStyle(.bordered)
             .controlSize(.small)
             .disabled(loadingMore)
-            .padding(.top, 4)
+            .padding(.top, Space.xs)
             if let loadMoreError {
                 Text(loadMoreError)
                     .font(.caption2)
@@ -308,8 +308,8 @@ struct CameraDiscoveryView: View {
                     .foregroundStyle(theme.text)
                     .multilineTextAlignment(.center)
                     .padding(10)
-                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
-                    .padding(.horizontal, 32)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: Radius.md))
+                    .padding(.horizontal, Space.xxl)
             }
         }
     }
@@ -388,7 +388,7 @@ struct CameraDiscoveryView: View {
                     .lineLimit(1)
             }
 
-            HStack(spacing: 16) {
+            HStack(spacing: Space.lg) {
                 if let lat = ev.lat, let lon = ev.lon {
                     Text(String(format: "%.4f, %.4f", lat, lon))
                         .font(.system(.caption2, design: .monospaced))
@@ -424,8 +424,8 @@ struct CameraDiscoveryView: View {
             }
         }
         .padding(10)
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12))
-        .contentShape(RoundedRectangle(cornerRadius: 12))
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
+        .contentShape(RoundedRectangle(cornerRadius: Radius.md))
         .onTapGesture {
             Haptics.selection()
             selectedFeature = feature(from: ev)
@@ -461,10 +461,10 @@ struct CameraDiscoveryView: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(8)
+            .padding(Space.sm)
         }
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12))
-        .contentShape(RoundedRectangle(cornerRadius: 12))
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
+        .contentShape(RoundedRectangle(cornerRadius: Radius.md))
         .onTapGesture {
             Haptics.selection()
             selectedFeature = feature(from: ev)
@@ -850,7 +850,11 @@ enum VisualSearchText {
         var parts: [String] = []
         if let note = meta.cameras?.note { parts.append(note) }
         if meta.candidates?.exhausted == false {
-            parts.append("best of the \(meta.candidates?.examined ?? 0) nearest frames examined — more may match")
+            if let n = meta.candidates?.examined {
+                parts.append("best of the \(n) nearest frames examined — more may match")
+            } else {
+                parts.append("not every nearby frame was examined — more may match")
+            }
         }
         return parts.joined(separator: " · ")
     }
@@ -868,7 +872,7 @@ struct CameraVisualSearchPanel: View {
     private var trimmed: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Space.sm) {
             HStack(spacing: 6) {
                 Image(systemName: "photo.on.rectangle.angled")
                     .foregroundStyle(theme.textMuted)
@@ -895,7 +899,7 @@ struct CameraVisualSearchPanel: View {
             }
         }
         .padding(10)
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12))
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
     }
 
     private func run() async {
@@ -954,7 +958,7 @@ struct VisualSearchRow: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
-        HStack(alignment: .top, spacing: 8) {
+        HStack(alignment: .top, spacing: Space.sm) {
             VisualSearchThumb(hit: hit)
             VStack(alignment: .leading, spacing: 2) {
                 Text((hit.name ?? hit.camera_id) + (hit.view.map { " · \($0)" } ?? ""))
@@ -996,7 +1000,7 @@ struct VisualSearchThumb: View {
     @State private var note: String?
 
     var body: some View {
-        RoundedRectangle(cornerRadius: 8)
+        RoundedRectangle(cornerRadius: Radius.sm)
             .fill(theme.surface)
             .frame(width: 88, height: 56)
             .overlay {
@@ -1010,7 +1014,7 @@ struct VisualSearchThumb: View {
                     ProgressView().controlSize(.mini)
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 8))
+            .clipShape(RoundedRectangle(cornerRadius: Radius.sm))
             .task(id: hit.still?.id) { await load() }
     }
 

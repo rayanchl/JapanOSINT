@@ -18,6 +18,7 @@
  * Licence: CC BY 4.0 (FMI open data). */
 #include "source.h"
 #include "lib/feedlib.h"
+#include "lib/jocore.h"
 #include "_timefmt.inc"
 #include "lib/htmlparse.h"
 #include "third_party/cJSON.h"
@@ -46,6 +47,12 @@ static const char *unit_of(const char *p) {
   return NULL;
 }
 
+/* Fetches that failed this run while others answered (one worker thread per
+ * run). A refused leg is not a leg with no data: when the run still stored
+ * something it files one truncation notice saying how many legs were not
+ * read (rule 1; the run is -1 only when nothing was read at all). */
+static __thread int eni_legs_failed;
+
 static int collect_place(const source_ctx *ctx, intel_sink *sink,
                          const char *place, const char *t0, const char *t1,
                          int *fetched) {
@@ -55,7 +62,7 @@ static int collect_place(const source_ctx *ctx, intel_sink *sink,
     "&storedquery_id=fmi::observations::weather::simple&place=%s"
     "&starttime=%s&endtime=%s", place, t0, t1);
   char *xml = feed_get_text(ctx->http, url, 45000);
-  if (!xml) return 0;
+  if (!xml) { eni_legs_failed++; return 0; }  /* counted: stated in-band */
   *fetched = 1;
 
   int n = 0;
@@ -128,6 +135,7 @@ static int collect_place(const source_ctx *ctx, intel_sink *sink,
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
+  eni_legs_failed = 0;
   time_t now = time(NULL);
   time_t then = now - 3600;
   char t0[32], t1[32];
@@ -141,6 +149,13 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   for (int i = 0; PLACES[i]; i++)
     total += collect_place(ctx, sink, PLACES[i], t0, t1, &fetched);
   if (!fetched) { fprintf(stderr, "[" SRC "] fetch failed\n"); return -1; }
+  if (eni_legs_failed > 0) {
+    char why[160];
+    snprintf(why, sizeof why, "%d fetch(es) of this run failed; their records "
+             "are missing, not absent", eni_legs_failed);
+    jo_truncation_notice_ex(sink, SRC, "failed-legs", total, -1, why,
+                            "re-run; every leg is fetched again", NULL);
+  }
   fprintf(stderr, "[" SRC "] emitted %d\n", total);
   return 0;
 }

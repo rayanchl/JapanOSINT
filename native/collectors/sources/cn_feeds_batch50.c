@@ -13,31 +13,33 @@
  * Per-row probe counts: docs/verified-sources-batch50.tsv. */
 #include "_source_macros.inc"
 
-/* ── government ──────────────────────────────────────────────────────── */
+/* ── universities (registered under the cn_gov_* collector keys of the
+ * batch, but tagged and categorised as what they are: academia, not a
+ * government; 2026-12-13) ─────────────────────────────────────────────── */
 
 RSSX(cn_b50_shzuni_com, "cn-b50-shzuni-com",
      "Shihezi University", "石河子大学",
-     "cn_gov_other", "government",
+     "cn_gov_other", "education",
      "https://shzuni.com/feed/",
-     "zh", "[\"gov\",\"country:cn\",\"publisher:Shihezi University\",\"government\",\"batch:50\"]",
+     "zh", "[\"academia\",\"country:cn\",\"publisher:Shihezi University\",\"education\",\"batch:50\"]",
      3600,
-     "Shihezi University — RSS/Atom feed declared by the official website (Wikidata P856) of this government; 1 entries at probe")
+     "Shihezi University — RSS/Atom feed declared by the official website (Wikidata P856) of this university; 1 entries at probe")
 
 RSSX(cn_b50_um_edu_mo, "cn-b50-um-edu-mo",
      "University of Macau", "澳門大學",
-     "cn_gov_macao", "government",
+     "cn_gov_macao", "education",
      "https://www.um.edu.mo/feed/",
-     "zh", "[\"gov\",\"country:cn\",\"publisher:University of Macau\",\"government\",\"batch:50\"]",
+     "zh", "[\"academia\",\"country:cn\",\"publisher:University of Macau\",\"education\",\"batch:50\"]",
      3600,
-     "University of Macau — RSS/Atom feed declared by the official website (Wikidata P856) of this government; 12 entries at probe")
+     "University of Macau — RSS/Atom feed declared by the official website (Wikidata P856) of this university; 12 entries at probe")
 
 RSSX(cn_b50_xawl_org, "cn-b50-xawl-org",
      "Xi'an University", "西安文理学院",
-     "cn_gov_other", "government",
+     "cn_gov_other", "education",
      "https://www.xawl.org/feed/",
-     "zh", "[\"gov\",\"country:cn\",\"publisher:Xi'an University\",\"government\",\"batch:50\"]",
+     "zh", "[\"academia\",\"country:cn\",\"publisher:Xi'an University\",\"education\",\"batch:50\"]",
      3600,
-     "Xi'an University — RSS/Atom feed declared by the official website (Wikidata P856) of this government; 9 entries at probe")
+     "Xi'an University — RSS/Atom feed declared by the official website (Wikidata P856) of this university; 9 entries at probe")
 
 /* ── news ────────────────────────────────────────────────────────────── */
 
@@ -45,7 +47,7 @@ RSSX(cn_b50_bbc_com_zhongwen_simp, "cn-b50-bbc-com-zhongwen-simp",
      "BBC Chinese", "BBC中文",
      "news", "media",
      "https://www.bbc.com/zhongwen/simp/index.xml",
-     "zh", "[\"news\",\"country:cn\",\"publisher:BBC Chinese\",\"media\",\"batch:50\"]",
+     "zh", "[\"news\",\"country:gb\",\"lang:zh\",\"publisher:BBC Chinese\",\"media\",\"batch:50\"]",
      3600,
      "BBC Chinese — news feed (38 entries at probe)")
 

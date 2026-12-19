@@ -1,13 +1,13 @@
 # Batch 30 — Japan OSINT sources: authoring brief for research agents
 
 You are authoring ONE beat of batch 30. Read this whole file, then
-`C:\Users\rayan\sources\repos\OSINTsaas\CLAUDE.md` (house rules; rule 1 is
+`C:\Users\<user>\sources\repos\OSINTsaas\CLAUDE.md` (house rules; rule 1 is
 absolute: NEVER fabricate — every row must name an endpoint you fetched and
 saw real records in).
 
 ## Output
 
-One file: `C:\Users\rayan\sources\repos\OSINTsaas\docs\candidate-sources-batch30.<beat>.txt`
+One file: `C:\Users\<user>\sources\repos\OSINTsaas\docs\candidate-sources-batch30.<beat>.txt`
 Pipe-delimited, 13 fields, one row per line, `#` comment lines allowed, LF endings, UTF-8.
 
 ```
@@ -65,7 +65,7 @@ Doc-only: `pagination_ok=<measured reason>`.
 ```
 wsl.exe -d Ubuntu-24.04 -- bash -s <<'EOF'
 cd ~/jolive/native
-python3 tools/probe_hp_batch.py /mnt/c/Users/rayan/sources/repos/OSINTsaas/docs/candidate-sources-batch30.<beat>.txt --jobs 6 --out ~/probe30_<beat>.tsv
+python3 tools/probe_hp_batch.py /mnt/c/Users/<user>/sources/repos/OSINTsaas/docs/candidate-sources-batch30.<beat>.txt --jobs 6 --out ~/probe30_<beat>.tsv
 grep -vc PASS ~/probe30_<beat>.tsv; grep -v PASS ~/probe30_<beat>.tsv | head -40
 EOF
 ```
@@ -74,8 +74,8 @@ EOF
 ```
 wsl.exe -d Ubuntu-24.04 -- bash -s <<'EOF'
 cd ~/jolive/native
-python3 tools/batch_exclusions.py --bin ./bin/japanosint --check /mnt/c/Users/rayan/sources/repos/OSINTsaas/docs/candidate-sources-batch30.<beat>.txt
-python3 tools/audit_batch_reachable.py /mnt/c/Users/rayan/sources/repos/OSINTsaas/docs/candidate-sources-batch30.<beat>.txt
+python3 tools/batch_exclusions.py --bin ./bin/japanosint --check /mnt/c/Users/<user>/sources/repos/OSINTsaas/docs/candidate-sources-batch30.<beat>.txt
+python3 tools/audit_batch_reachable.py /mnt/c/Users/<user>/sources/repos/OSINTsaas/docs/candidate-sources-batch30.<beat>.txt
 EOF
 ```
 

@@ -10,14 +10,17 @@
  *   needs-human classes -> needs_human, resolve
  *   url_move / site_dead -> URL-swap flow behind the deterministic gate
  *
- * The Node gate text-patched sourceRegistry.js + lint + git PR. The C engine
- * has no per-collector registry file, so a verified swap is applied at runtime:
- * UPSERT into collector_url_overrides + url_override_reload(), after which
- * httpclient.c rewrites the old URL to the new one for every collector with no
- * recompile. Honesty rule (kept from Node): only 'merged' when old_url is a
- * real http(s) URL the fetch layer can match; an internal:// or dynamically
- * built URL can't be matched by the override, so we record 'verified' (a human
- * suggestion) and leave the anomaly open — never a faked live fix.
+ * ADVISORY ONLY (owner's decision 2026-12-12). A URL swap that passes every
+ * gate is recorded as a PROPOSAL (collector_repair status 'verified', action
+ * 'url_swap', the patch and the gate evidence) and nothing is applied: no
+ * collector_url_overrides row, no url_override_reload(), no quarantine, and
+ * the anomaly stays open for an operator. The pod never records 'merged'.
+ * It used to apply the swap as a runtime override and resolve the anomaly
+ * "merged" — but hpengine rows register .url = the portal home page, which
+ * no fetch URL ever equals, so the "fix" could not take effect and the
+ * source stayed broken behind a resolved anomaly (audit 2026-12-12). A
+ * needs-human verdict is likewise recorded and left open (the SELECT skips
+ * an anomaly that already has one), never resolved by the pod.
  *
  * HEAD-OF-LINE. The batch is the oldest REPAIR_BATCH (3) triaged-open
  * anomalies. Three kinds of row used to stay at its head for good, because
@@ -34,7 +37,6 @@
 #include "core/hostgate.h"   /* hostgate_same_host */
 #include "core/source_registry.h"
 #include "core/thresholds.h"   /* repair_sem_cos_floor */
-#include "core/url_override.h"
 #include "core/llm_fault.h"
 #include "core/embed_pod.h"
 #include "lib/vecindex.h"
@@ -111,7 +113,9 @@ static char *source_url(sqlite3 *h, const char *id) {
 }
 
 /* Mirror collectorRepair.js countRecords: array length, or the length of
- * data/results/features/items, or 1 for any other object, 0 for non-JSON. */
+ * data/results/features/items, 0 for non-JSON and for an object that carries
+ * an "error"/"errors" member ({"error":"not found"} used to count as one
+ * record and pass the gate, audit 2026-12-12), else 1 for any other object. */
 static int count_records(const char *body) {
   if (!body) return 0;
   cJSON *j = cJSON_Parse(body);
@@ -125,7 +129,9 @@ static int count_records(const char *body) {
       cJSON *c = cJSON_GetObjectItem(j, keys[i]);
       if (c && cJSON_IsArray(c)) arr = c;
     }
-    n = arr ? cJSON_GetArraySize(arr) : 1;
+    if (arr) n = cJSON_GetArraySize(arr);
+    else if (cJSON_GetObjectItem(j, "error") || cJSON_GetObjectItem(j, "errors")) n = 0;
+    else n = 1;
   }
   cJSON_Delete(j);
   return n;
@@ -161,7 +167,7 @@ static int repair_attempt_count(sqlite3 *h, long anomaly_id) {
 static int has_staged_repair(sqlite3 *h, long anomaly_id) {
   sqlite3_stmt *s; int yes = 0;
   if (sqlite3_prepare_v2(h, "SELECT 1 FROM collector_repair WHERE anomaly_id=?1"
-        " AND status='verified' LIMIT 1", -1, &s, NULL) == SQLITE_OK) {
+        " AND status IN ('verified','needs_human') LIMIT 1", -1, &s, NULL) == SQLITE_OK) {
     sqlite3_bind_int64(s, 1, (sqlite3_int64)anomaly_id);
     yes = (sqlite3_step(s) == SQLITE_ROW);
     sqlite3_finalize(s);
@@ -238,41 +244,32 @@ static void reopen_for_retriage(sqlite3 *h, long anomaly_id) {
     sqlite3_step(s); sqlite3_finalize(s);
   }
 }
-static int count_recent_failed(sqlite3 *h, const char *id, int window_h) {
-  sqlite3_stmt *s; int n = 0;
-  char win[40]; snprintf(win, sizeof win, "-%d hours", window_h);
-  if (sqlite3_prepare_v2(h, "SELECT COUNT(*) FROM collector_repair WHERE source_id=?1"
-        " AND status IN ('rejected','error') AND created_at>=datetime('now',?2)",
-        -1, &s, NULL) == SQLITE_OK) {
+/* Has the source run at all since the anomaly was raised? A transient
+ * anomaly cannot be judged recovered or not until it has. */
+static int ran_after(sqlite3 *h, const char *id, const char *created_at) {
+  sqlite3_stmt *s; int yes = 0;
+  if (sqlite3_prepare_v2(h, "SELECT 1 FROM fetch_log WHERE source_id=?1 AND timestamp>?2"
+        " LIMIT 1", -1, &s, NULL) == SQLITE_OK) {
     sqlite3_bind_text(s, 1, id, -1, SQLITE_TRANSIENT);
-    sqlite3_bind_text(s, 2, win, -1, SQLITE_TRANSIENT);
-    if (sqlite3_step(s) == SQLITE_ROW) n = sqlite3_column_int(s, 0);
+    sqlite3_bind_text(s, 2, created_at ? created_at : "", -1, SQLITE_TRANSIENT);
+    yes = (sqlite3_step(s) == SQLITE_ROW);
     sqlite3_finalize(s);
   }
-  return n;
+  return yes;
 }
-/* Trip the circuit breaker if too many failed cycles in the window. */
-static void maybe_quarantine(db_handle *db, const char *id) {
-  sqlite3 *h = db->h;
-  if (is_quarantined(h, id)) return;
-  int thr = jo_env_int_strict("REPAIR_BREAKER_THRESHOLD", 3, 1, INT_MAX);
-  int win = jo_env_int_strict("REPAIR_BREAKER_WINDOW_HOURS", 24, 1, INT_MAX);
-  int qh  = jo_env_int_strict("REPAIR_QUARANTINE_HOURS", 24, 1, INT_MAX);
-  int fails = count_recent_failed(h, id, win);
-  if (fails < thr) return;
-  char reason[160], mod[40];
-  snprintf(reason, sizeof reason, "breaker: %d failed repair cycles in %dh", fails, win);
-  snprintf(mod, sizeof mod, "+%d hours", qh);
-  sqlite3_stmt *s;
-  if (sqlite3_prepare_v2(h, "UPDATE sources SET quarantined_at=datetime('now'),"
-        " quarantined_until=datetime('now',?1), quarantine_reason=?2 WHERE id=?3",
-        -1, &s, NULL) == SQLITE_OK) {
-    sqlite3_bind_text(s, 1, mod, -1, SQLITE_TRANSIENT);
-    sqlite3_bind_text(s, 2, reason, -1, SQLITE_TRANSIENT);
-    sqlite3_bind_text(s, 3, id, -1, SQLITE_TRANSIENT);
-    sqlite3_step(s); sqlite3_finalize(s);
+/* Look at this anomaly again in `sec` seconds, without counting an attempt
+ * or raising its escalation. */
+static void defer_anomaly(sqlite3 *h, long anomaly_id, int sec) {
+  char mod[40];
+  snprintf(mod, sizeof mod, "+%d seconds", sec);
+  sqlite3_stmt *u;
+  if (sqlite3_prepare_v2(h, "UPDATE collector_anomaly SET repair_next_at=datetime('now',?1)"
+        " WHERE id=?2", -1, &u, NULL) == SQLITE_OK) {
+    sqlite3_bind_text(u, 1, mod, -1, SQLITE_TRANSIENT);
+    sqlite3_bind_int64(u, 2, (sqlite3_int64)anomaly_id);
+    sqlite3_step(u);
+    sqlite3_finalize(u);
   }
-  fprintf(stderr, "[repair] quarantined %s for %dh — %s\n", id, qh, reason);
 }
 
 /* candidate URL embedded in the triage suggested_fix blob, if any. */
@@ -576,7 +573,7 @@ static void do_reject(db_handle *db, const cand_row *a, const char *new_url,
                 model, a->triage_class);
   free(patch); free(gj);
   reopen_for_retriage(db->h, a->id);
-  maybe_quarantine(db, a->source_id);
+  /* No quarantine: the pod is advisory and applies nothing to the source. */
 }
 
 /* Returns -1 when the LLM server is unreachable (the caller stops the tick),
@@ -607,16 +604,21 @@ static int attempt_repair(db_handle *db, llm_client *llm, http_client *http,
     record_repair(h, a->id, a->source_id, "needs_human", "exhausted", NULL, gj,
                   NULL, cls);
     free(gj);
-    char res[160];
-    snprintf(res, sizeof res, "needs_human: repair exhausted (esc %d, %d attempts)",
-             a->escalation, attempts);
-    resolve_anomaly(h, a->id, res);
+    /* Left open for the operator (advisory); the SELECT skips it now. */
     return 0;
   }
 
-  /* transient: resolve only if the source actually recovered. */
+  /* transient: resolve only if the source actually recovered. Until the
+   * source has run again there is nothing to judge: the anomaly is looked at
+   * later and NOTHING is counted. Triage every 60 s and repair every 120 s
+   * used to burn the three attempts on a weekly source in ten minutes and
+   * call it needs_human before it ever ran again (audit 2026-12-12). */
   if (!strcmp(cls, "transient")) {
     char ts[40] = {0}; int rec = 0;
+    if (!ran_after(h, a->source_id, a->created_at)) {
+      defer_anomaly(h, a->id, jo_env_int_strict("REPAIR_TRANSIENT_RECHECK_SEC", 600, 1, INT_MAX));
+      return 0;
+    }
     if (healthy_after(h, a->source_id, a->created_at, ts, sizeof ts, &rec)) {
       cJSON *g = cJSON_CreateObject();
       cJSON_AddStringToObject(g, "recovered_run", ts);
@@ -650,8 +652,7 @@ static int attempt_repair(db_handle *db, llm_client *llm, http_client *http,
     char *gj = cJSON_PrintUnformatted(g); cJSON_Delete(g);
     record_repair(h, a->id, a->source_id, "needs_human", cls, NULL, gj, NULL, cls);
     free(gj);
-    char res[120]; snprintf(res, sizeof res, "needs_human: %s", cls);
-    resolve_anomaly(h, a->id, res);
+    /* Left open for the operator (advisory); the SELECT skips it now. */
     return 0;
   }
 
@@ -839,58 +840,26 @@ static int attempt_repair(db_handle *db, llm_client *llm, http_client *http,
   cJSON_AddStringToObject(gp, "sanity", sreason);
   cJSON_AddStringToObject(gp, "new_url", new_url);
 
-  int dry = jo_env_bool("REPAIR_DRY", 0);
-  /* Honesty rule: merged only when old_url is matchable AND not dry. */
-  /* A swap onto a DIFFERENT host is never applied without a human: the model's
-   * URL is influenced by upstream bytes, and a live override would attribute
-   * that host's data to this source for every later fetch. It stays
-   * "verified" (the non-merged status) for the operator to approve. */
+  /* Advisory only: a proposal for the operator, nothing applied (see the
+   * head of this file). Whether a runtime override could even match is
+   * stated so the operator knows what applying it would take. */
   int cross_host = !(old_url && hostgate_same_host(old_url, new_url));
-  int live = matchable && !dry && !cross_host;
 
   cJSON *patch = cJSON_CreateObject();
   add_str(patch, "old_url", old_url);
   cJSON_AddStringToObject(patch, "new_url", new_url);
-  cJSON_AddBoolToObject(patch, "runtime_override", live);
+  cJSON_AddBoolToObject(patch, "old_url_matchable_by_override", matchable);
+  cJSON_AddBoolToObject(patch, "cross_host", cross_host);
   char *patchj = cJSON_PrintUnformatted(patch);
   cJSON_Delete(patch);
 
-  if (live) {
-    sqlite3_stmt *u;
-    if (sqlite3_prepare_v2(h,
-          "INSERT INTO collector_url_overrides (source_id,old_url,new_url,anomaly_id,created_at)"
-          " VALUES (?1,?2,?3,?4,datetime('now'))"
-          " ON CONFLICT(source_id) DO UPDATE SET old_url=excluded.old_url,"
-          " new_url=excluded.new_url, anomaly_id=excluded.anomaly_id,"
-          " created_at=excluded.created_at", -1, &u, NULL) == SQLITE_OK) {
-      sqlite3_bind_text(u, 1, a->source_id, -1, SQLITE_TRANSIENT);
-      sqlite3_bind_text(u, 2, old_url, -1, SQLITE_TRANSIENT);
-      sqlite3_bind_text(u, 3, new_url, -1, SQLITE_TRANSIENT);
-      sqlite3_bind_int64(u, 4, (sqlite3_int64)a->id);
-      sqlite3_step(u); sqlite3_finalize(u);
-    }
-    url_override_reload(db);   /* take effect immediately */
-    char *gj = cJSON_PrintUnformatted(gp);
-    record_repair(h, a->id, a->source_id, "merged", "url_swap", patchj, gj, model, cls);
-    free(gj);
-    char res[2200];
-    snprintf(res, sizeof res, "auto-repair url_swap -> %s (merged, runtime override)", new_url);
-    resolve_anomaly(h, a->id, res);
-    fprintf(stderr, "[repair] MERGED %s: %s -> %s\n", a->source_id, old_url, new_url);
-  } else {
-    /* Verified suggestion: gate passed but we can't (or won't, in dry mode)
-     * apply a live override. Leave the anomaly open for a human / the digest. */
-    cJSON_AddStringToObject(gp, "applied", dry ? "dry-run (override skipped)"
-                            : cross_host && matchable
-                              ? "cross-host url_swap: needs operator approval"
-                              : "old_url not matchable by runtime override");
-    char *gj = cJSON_PrintUnformatted(gp);
-    record_repair(h, a->id, a->source_id, "verified", "url_swap", patchj, gj, model, cls);
-    free(gj);
-    fprintf(stderr, "[repair] VERIFIED (parked) %s -> %s (%s)\n", a->source_id,
-            new_url, dry ? "dry" : cross_host && matchable
-                     ? "cross-host, needs operator approval" : "unmatchable old_url");
-  }
+  cJSON_AddStringToObject(gp, "applied",
+    "no: advisory proposal; the pod applies nothing, an operator decides");
+  char *gj = cJSON_PrintUnformatted(gp);
+  record_repair(h, a->id, a->source_id, "verified", "url_swap", patchj, gj, model, cls);
+  free(gj);
+  fprintf(stderr, "[repair] PROPOSED %s -> %s (advisory, not applied%s)\n", a->source_id,
+          new_url, cross_host ? ", cross-host" : "");
   free(patchj);
   cJSON_Delete(gp);
 
@@ -923,7 +892,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
         " WHERE a.resolved_at IS NULL AND a.triaged_at IS NOT NULL"
         "   AND (a.repair_next_at IS NULL OR a.repair_next_at <= datetime('now'))"
         "   AND NOT EXISTS (SELECT 1 FROM collector_repair r"
-        "                   WHERE r.anomaly_id=a.id AND r.status='verified')"
+        "                   WHERE r.anomaly_id=a.id AND r.status IN ('verified','needs_human'))"
         "   AND NOT EXISTS (SELECT 1 FROM sources q WHERE q.id=a.source_id"
         "                   AND q.quarantined_until IS NOT NULL"
         "                   AND q.quarantined_until>datetime('now'))"

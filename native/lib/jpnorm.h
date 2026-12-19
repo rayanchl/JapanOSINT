@@ -95,6 +95,20 @@ char *jpnorm_compat_dup(const char *in);
 size_t jpnorm_hepburn(const char *kana, char *out, size_t n);
 char  *jpnorm_hepburn_dup(const char *kana);
 
+/* The same romaji WITHOUT the long-vowel collapse (malloc'd): いのうえ →
+ * "inoue", おおの → "oono". The collapsed form is the canonical one; this one
+ * is indexed beside it (core/entitystore.c, entities_fts keywords) so that a
+ * typed "inoue" finds 井上 (collapsed "inoe") and "oono" finds 大野 and not
+ * 小野 (both collapse to "ono"). */
+char  *jpnorm_hepburn_long_dup(const char *kana);
+
+/* （株） / (株) → 株式会社, and likewise 有 有限会社, 同 合同会社, 社 社団法人,
+ * 財 財団法人 (malloc'd; NULL only on allocation failure). For entity keys:
+ * jpnorm_fold already expands the one-codepoint ㈱, this covers the
+ * three-codepoint spellings. Not part of jpnorm_fold, whose output the
+ * full-text index is built from. */
+char  *jpnorm_corp_expand_dup(const char *in);
+
 /* 1 if s contains hiragana, katakana, half-width katakana, or a CJK
  * ideograph (URI/ExtA/compat) — the set for which readings are meaningful. */
 int jpnorm_has_cjk(const char *s);

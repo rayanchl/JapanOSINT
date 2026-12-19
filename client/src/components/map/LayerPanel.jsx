@@ -1,13 +1,18 @@
 import React, { useState } from 'react';
 import { LayerIcon } from '../../utils/layerIcons';
 import LoadingSpinner from '../ui/LoadingSpinner';
+import { useT } from '../../i18n/index.js';
+import { parseServerTime, utcString } from '../../utils/time.js';
 import {
   groupByCategory,
   categoryLabel,
   classifyLayerData,
   truncationNotice,
+  windowNotice,
   loadProgress,
 } from '../../hooks/layerCatalog.js';
+import { partitionByScope, scopeSetFrom, activeCountryLabel } from '../../hooks/layerCountryScope.js';
+import { SectionLabel, Pill, Toggle, Toolbar, StatusDot } from '../ui/kit.jsx';
 
 // Modality badge: the server's declaration, verbatim. `null` is shown as
 // "geom" (rendered by each feature's own geometry) — never as a guess.
@@ -38,6 +43,13 @@ export function ModalityBadge({ modality }) {
  * holds zero records") are three different facts and get three different
  * cells.
  */
+/** The server's counts_as_of as a UTC-labelled string; the raw value when
+ * it does not parse, '' when absent. */
+export function countsAsOf(v) {
+  if (!v) return '';
+  return utcString(parseServerTime(v)) || String(v);
+}
+
 export function LayerStatusCell({ featureData, isActive, showSpinner }) {
   if (showSpinner) return <LoadingSpinner size="sm" />;
   const c = classifyLayerData(featureData);
@@ -75,6 +87,7 @@ export function LayerStatusCell({ featureData, isActive, showSpinner }) {
 
 function LayerToggleItem({ id, def, state, onToggle, onOpacityChange, onTemporalChange, featureData, forceLoading = false, renderNotices }) {
   const [showOpacity, setShowOpacity] = useState(false);
+  const { t } = useT();
   const isActive = state.visible;
   const showSpinner = state.loading || (forceLoading && isActive);
 
@@ -94,6 +107,7 @@ function LayerToggleItem({ id, def, state, onToggle, onOpacityChange, onTemporal
   })();
   const window = state.temporalWindow || null;
   const truncation = isActive ? truncationNotice(featureData) : null;
+  const windowed = isActive ? windowNotice(featureData) : null;
   const stillLoading = !!featureData?._meta?.client_loading;
   const progress = isActive ? loadProgress(featureData) : null;
 
@@ -160,10 +174,20 @@ function LayerToggleItem({ id, def, state, onToggle, onOpacityChange, onTemporal
       {progress && (
         <div className="ml-10 mt-1 text-[10px] text-accent" data-testid="load-progress" role="status">{progress}</div>
       )}
+      {windowed && (
+        <div className="ml-10 mt-1 text-[10px] text-amber-400/80" data-testid="window-notice">{windowed}</div>
+      )}
       {truncation && (
         <div className="ml-10 mt-1 text-[10px] text-amber-400/80" data-testid="truncation-notice">
           {truncation}{stillLoading ? ' — loading the rest…' : ''}
           {featureData?._meta?.truncation_reason ? ` (${featureData._meta.truncation_reason})` : ''}
+        </div>
+      )}
+
+      {/* A background refresh failed: what is drawn is the older copy. */}
+      {isActive && featureData?._refreshError && (
+        <div className="ml-10 mt-1 text-[10px] text-amber-400/80" data-testid="refresh-error">
+          {t('map.refreshFailed', { error: featureData._refreshError })}
         </div>
       )}
 
@@ -177,7 +201,7 @@ function LayerToggleItem({ id, def, state, onToggle, onOpacityChange, onTemporal
       {/* Opacity slider */}
       {showOpacity && isActive && (
         <div className="mt-2 ml-10 flex items-center gap-2">
-          <span className="text-[10px] text-osint-muted w-8">Opacity</span>
+          <span className="text-[10px] text-osint-muted w-8">{t('map.opacity')}</span>
           <input
             type="range"
             min="0"
@@ -199,6 +223,9 @@ function LayerToggleItem({ id, def, state, onToggle, onOpacityChange, onTemporal
           {def.sources.length} source{def.sources.length === 1 ? '' : 's'}
           {def.kind ? ` · ${def.kind}` : ''}
           {Number.isFinite(def.records_geocoded) ? ` · ${def.records_geocoded.toLocaleString()} geocoded` : ''}
+          {Number.isFinite(def.records_geocoded) && countsAsOf(def.counts_as_of) && (
+            <span data-testid="counts-as-of" title="When the server measured this count (its layer listing is cached)">{` · as of ${countsAsOf(def.counts_as_of)}`}</span>
+          )}
         </div>
       )}
 
@@ -206,7 +233,7 @@ function LayerToggleItem({ id, def, state, onToggle, onOpacityChange, onTemporal
       {showOpacity && isActive && temporalKey && months && months.length > 0 && (
         <div className="mt-2 ml-10">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] text-osint-muted w-8">Window</span>
+            <span className="text-[10px] text-osint-muted w-8">{t('map.window')}</span>
             <select
               value={window ? `${window[0]}|${window[1]}` : 'all'}
               onChange={(e) => {
@@ -263,11 +290,13 @@ export default function LayerPanel({
   onSetTemporalWindow,
   onSetAll,
   cameraRunActive = false,
+  activeCountry = null,
 }) {
   // Phones start with the panel folded (the iOS Map opens layers from the
   // bar); wide screens keep it open as before.
   const [collapsed, setCollapsed] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
   const [collapsedCategories, setCollapsedCategories] = useState(() => new Set());
+  const { t } = useT();
 
   const toggleCategory = (category) => {
     setCollapsedCategories((prev) => {
@@ -280,7 +309,28 @@ export default function LayerPanel({
 
   // Grouped by the SERVER's category, in the order the server first lists
   // each one (the client holds no category order of its own).
-  const groups = groupByCategory(catalog).map(([cat, ids]) => [cat, ids.filter((id) => layers[id])]);
+  // Country scope (hooks/layerCountryScope.js): only layers whose countries
+  // meet the active country + its neighbours, plus global ones. An ENABLED
+  // layer that falls outside stays listed under "Active elsewhere".
+  const [showAllCountries, setShowAllCountries] = useState(false);
+  const scopeSet = scopeSetFrom(activeCountry);
+  const { inScope, elsewhere, outOfScope } = partitionByScope(catalog, layers, scopeSet, { showAll: showAllCountries });
+  const groups = groupByCategory(catalog).map(([cat, ids]) => [cat, ids.filter((id) => layers[id] && inScope.has(id))]);
+  const elsewhereIds = elsewhere.filter((id) => layers[id]);
+  const renderItem = (id) => (
+    <LayerToggleItem
+      key={id}
+      id={id}
+      def={catalog[id]}
+      state={layers[id]}
+      onToggle={onToggleLayer}
+      onOpacityChange={onSetOpacity}
+      onTemporalChange={onSetTemporalWindow}
+      featureData={layerData[id]}
+      forceLoading={id === 'cameras' && cameraRunActive}
+      renderNotices={renderNotices[id]}
+    />
+  );
 
   const activeCount = Object.values(layers).filter((l) => l.visible).length;
 
@@ -298,36 +348,67 @@ export default function LayerPanel({
             <div className="px-3 py-3 border-b border-osint-border">
               <div className="flex items-center justify-between">
                 <h2 className="text-xs font-semibold uppercase tracking-wider text-neon-cyan">
-                  Layers
+                  {t('map.layers')}
                 </h2>
-                <span className="text-[10px] font-mono text-osint-muted">{activeCount} active</span>
+                <span className="text-[10px] font-mono text-osint-muted">{t('map.activeCount', { n: activeCount })}</span>
               </div>
 
               {/* Where the taxonomy came from. The static table is not the
                 * server's catalogue and must not be presented as it. */}
               {catalogStatus === 'loading' && (
                 <div className="mt-1 text-[10px] text-osint-muted" data-testid="catalog-status">
-                  Loading layer catalogue from server…
+                  {t('map.catalogLoading')}
                 </div>
               )}
               {catalogStatus === 'error' && (
                 <div className="mt-1 text-[10px] text-status-offline" data-testid="catalog-status">
-                  Server layer catalogue not obtained ({catalogError || 'request failed'}); showing the client table only.
+                  {t('map.catalogError', { error: catalogError || 'request failed' })}
                 </div>
               )}
+
+              {/* Active country under the map centre + the scope toggle. */}
+              <div className="mt-2 flex flex-col gap-1" data-testid="country-scope">
+                <SectionLabel
+                  right={activeCountry?.data?.country ? (
+                    <a
+                      href={`/console/alerts?tab=digest&country=${encodeURIComponent(activeCountry.data.country)}`}
+                      className="text-[10px] text-accent hover:underline"
+                      title="Counts of stored alert, hazard, conflict and news records for this country"
+                      data-testid="country-digest-link"
+                    >
+                      Digest
+                    </a>
+                  ) : null}
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <StatusDot
+                      status={activeCountry?.status === 'ready' ? 'online' : activeCountry?.status === 'error' ? 'error' : 'pending'}
+                      title={activeCountry?.error || undefined}
+                    />
+                    <span data-testid="active-country">{activeCountryLabel(activeCountry)}</span>
+                  </span>
+                </SectionLabel>
+                <Toolbar
+                  right={!showAllCountries && outOfScope > 0
+                    ? <Pill title="Layers outside this country and its neighbours (not global)">{outOfScope} hidden</Pill>
+                    : null}
+                >
+                  <Toggle on={showAllCountries} onChange={setShowAllCountries} label="Show all countries" />
+                </Toolbar>
+              </div>
 
               <div className="flex gap-2 mt-2">
                 <button
                   onClick={() => onSetAll(true)}
                   className="text-[10px] px-2 py-0.5 rounded border border-osint-border-bright text-osint-muted hover:text-accent hover:border-neon-cyan/30 transition-colors"
                 >
-                  All On
+                  {t('map.allOn')}
                 </button>
                 <button
                   onClick={() => onSetAll(false)}
                   className="text-[10px] px-2 py-0.5 rounded border border-osint-border-bright text-osint-muted hover:text-neon-red hover:border-neon-red/30 transition-colors"
                 >
-                  All Off
+                  {t('map.allOff')}
                 </button>
               </div>
             </div>
@@ -355,23 +436,24 @@ export default function LayerPanel({
                       {activeInCat > 0 ? `${activeInCat}/${ids.length}` : ids.length}
                     </span>
                   </button>
-                  {!isCollapsed && ids.map((id) => (
-                    <LayerToggleItem
-                      key={id}
-                      id={id}
-                      def={catalog[id]}
-                      state={layers[id]}
-                      onToggle={onToggleLayer}
-                      onOpacityChange={onSetOpacity}
-                      onTemporalChange={onSetTemporalWindow}
-                      featureData={layerData[id]}
-                      forceLoading={id === 'cameras' && cameraRunActive}
-                      renderNotices={renderNotices[id]}
-                    />
-                  ))}
+                  {!isCollapsed && ids.map(renderItem)}
                 </div>
               );
             })}
+
+            {/* Enabled layers outside the current country scope: still on the
+              * map, so still listed — never silently dropped. */}
+            {elsewhereIds.length > 0 && (
+              <div className="border-b border-osint-border/50" data-testid="active-elsewhere">
+                <SectionLabel
+                  className="px-3 py-1.5"
+                  right={<Pill tone="warning" title="Enabled, but outside the active country and its neighbours">{elsewhereIds.length}</Pill>}
+                >
+                  Active elsewhere
+                </SectionLabel>
+                {elsewhereIds.map(renderItem)}
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -381,7 +463,7 @@ export default function LayerPanel({
         onClick={() => setCollapsed(!collapsed)}
         className="absolute top-3 bg-osint-surface border border-osint-border rounded-r px-1 py-2 text-osint-muted hover:text-accent transition-colors z-40"
         style={{ left: collapsed ? 0 : '256px' }}
-        aria-label={collapsed ? 'Expand layer panel' : 'Collapse layer panel'}
+        aria-label={collapsed ? t('map.expandPanel') : t('map.collapsePanel')}
       >
         <span className="text-xs">{collapsed ? '>>' : '<<'}</span>
       </button>

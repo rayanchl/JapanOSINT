@@ -19,6 +19,12 @@
  * against concurrent url_override_apply() callers. */
 void url_override_reload(db_handle *db);
 
+/* Would url_override_reload() accept this (old,new) pair? 0 (HG_URL_OK) when
+ * it would, else a hostgate HG_URL_* code (hostgate_url_reason() explains).
+ * The approve path calls it BEFORE writing the row: an override reload would
+ * skip is not an applied repair and must not be answered as one. */
+int url_override_validate(const char *old_url, const char *new_url);
+
 /* Returns the replacement URL when `url` exactly matches a stored old_url, else
  * `url` unchanged. The returned pointer is stable for the process lifetime. */
 const char *url_override_apply(const char *url);

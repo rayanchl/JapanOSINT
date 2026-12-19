@@ -34,13 +34,17 @@
 #define HK_ROUTES_PER_RUN 10  /* exhaustive-ok: a cycle slice; the position advances every run and is disclosed */
 #include "lib/seenset.h"
 
+/* Stop and route-stop fetches that failed this run (one worker thread per
+ * run): stated in-band at the end, never read as "no stops". */
+static __thread int hk_failed_fetches;
+
 static int emit_stop(const source_ctx *ctx, intel_sink *sink,
                      const char *stop_id) {
   char url[192];
   snprintf(url, sizeof url,
            "https://rt.data.gov.hk/v2/transport/citybus/stop/%s", stop_id);
   cJSON *doc = feed_get_json(ctx->http, url, 15000);
-  if (!doc) return 0;
+  if (!doc) { hk_failed_fetches++; return 0; }
   cJSON *d = cJSON_GetObjectItem(doc, "data");
   const char *en = d ? jo_sv(d, "name_en") : NULL;
   if (!d || !en) { cJSON_Delete(doc); return 0; }
@@ -86,7 +90,7 @@ static int emit_route_stops(const source_ctx *ctx, intel_sink *sink,
            "https://rt.data.gov.hk/v2/transport/citybus/route-stop/CTB/%s/%s",
            route, dir);
   cJSON *doc = feed_get_json(ctx->http, url, 15000);
-  if (!doc) return 0;
+  if (!doc) { hk_failed_fetches++; return 0; }
 
   int n = 0;
   cJSON *rs;
@@ -102,6 +106,7 @@ static int emit_route_stops(const source_ctx *ctx, intel_sink *sink,
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
+  hk_failed_fetches = 0;
   cJSON *doc = feed_get_json(ctx->http, HK_ROUTES, 30000);
   if (!doc) {
     fprintf(stderr, "[hongkong-citybus-network] route fetch/parse failed\n");
@@ -194,8 +199,15 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
                            "the next run resolves the next slice; raise "
                            "HK_ROUTES_PER_RUN to finish a cycle sooner");
   }
-  fprintf(stderr, "[hongkong-citybus-network] emitted %d (%d stops resolved)\n",
-          n, seen_count);
+  if (hk_failed_fetches > 0) {
+    char why[160];
+    snprintf(why, sizeof why, "%d stop or route-stop fetch(es) failed this run; "
+             "those stops are missing, not absent", hk_failed_fetches);
+    jo_truncation_notice_ex(sink, "hongkong-citybus-network", "stop-fetch-failures",
+                            n, -1, why, "re-run; each stop is fetched again", NULL);
+  }
+  fprintf(stderr, "[hongkong-citybus-network] emitted %d (%d stops resolved, "
+          "%d fetch(es) failed)\n", n, seen_count, hk_failed_fetches);
   return 0;
 }
 

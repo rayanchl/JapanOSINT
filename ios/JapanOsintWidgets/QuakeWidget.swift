@@ -65,7 +65,15 @@ struct QuakeWidgetView: View {
                         }
                     }
                 }
+                // The warnings request failed: an absent list here would read
+                // as "no warnings in force".
+                if family == .systemMedium, entry.snapshot.warningsNotObtained == true {
+                    Divider().opacity(0.3)
+                    Text("Warnings not obtained").font(.caption2).lineLimit(1)
+                        .foregroundStyle(WidgetTheme.muted)
+                }
                 Spacer(minLength: 0)
+                refreshFailedNote
             }
             .widgetURL(quakeURL(q))
         } else {
@@ -73,9 +81,24 @@ struct QuakeWidgetView: View {
                 Image(systemName: "waveform.path.ecg")
                     .foregroundStyle(WidgetTheme.muted)
                     .accessibilityHidden(true)   // decorative; label follows
-                Text("No recent quake").font(.caption2)
+                // A failed quake request is not "no quake": say which it was.
+                Text(entry.snapshot.quakeNotObtained == true
+                     ? "Quake feed not obtained" : "No recent quake")
+                    .font(.caption2)
                     .foregroundStyle(WidgetTheme.muted)
+                refreshFailedNote
             }
+        }
+    }
+
+    /// The active-warning list is a "now" claim made at `generatedAt`; when
+    /// a later refresh failed, say so instead of presenting it as current.
+    @ViewBuilder
+    private var refreshFailedNote: some View {
+        if let failed = entry.snapshot.refreshFailedAt,
+           failed >= entry.snapshot.generatedAt {
+            WidgetStaleness(generatedAt: entry.snapshot.generatedAt,
+                            refreshFailedAt: failed)
         }
     }
 

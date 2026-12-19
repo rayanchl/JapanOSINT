@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { LuRefreshCw, LuCheck, LuX } from 'react-icons/lu';
+import { LuCheck, LuX } from 'react-icons/lu';
 import { api, ApiError } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
-import { Section, Pill, Button, Input, Segmented, ErrorNotice, EmptyState, LoadingState, PagedFooter, toast } from '../ui/kit.jsx';
+import { Section, Pill, Button, Input, Segmented, ErrorNotice, EmptyState, LoadingState, PagedFooter, toast, RefreshButton } from '../ui/kit.jsx';
 
 /**
  * Station-merge review — GET /api/admin/station-merges?status=… and
@@ -95,7 +95,7 @@ export default function StationMergesTab() {
     <div className="space-y-4">
       <Section
         label="Station merges"
-        right={<div className="flex items-center gap-2"><Segmented value={status} onChange={setStatus} options={STATUSES} /><Button size="sm" variant="ghost" onClick={() => reload()}><LuRefreshCw size={12} /></Button></div>}
+        right={<div className="flex items-center gap-2"><Segmented value={status} onChange={setStatus} options={STATUSES} /><RefreshButton size="sm" onClick={() => reload()} /></div>}
         padded={false}
       >
         <div className="px-3 pt-2 text-[11px] text-osint-muted">

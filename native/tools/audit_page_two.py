@@ -123,7 +123,7 @@ def paged_rows(tree):
             continue
         if ENTITY.search(url) or "{page" in url or "{offset" in url:
             continue          # pivot, or a token this tool cannot bind
-        if "{date" in url or "{ago" in url or "{wstart" in url:
+        if "{date" in url or "{ago" in url or "{epoch" in url or "{wstart" in url:
             continue          # a dated window; its own rules apply
         hdrs = r.get("headers") if isinstance(r.get("headers"), list) else []
         out.append({

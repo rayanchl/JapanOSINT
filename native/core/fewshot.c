@@ -117,6 +117,68 @@ const char *fewshot_static_block(void) {
   return s;
 }
 
+/* VECTORS OF EXAMPLES THAT NO LONGER EXIST (audit 2026-12-12: 156 vectors
+ * for 90 examples). vecindex_sync() adds and rewrites, it never removes, so
+ * every edited or deleted example left its old vector behind — and a stale
+ * key still takes one of the FEWSHOT_TOP_K neighbour slots, then names no
+ * loaded example, so a query could get fewer retrieved examples than there
+ * were relevant ones. After a successful sync every key the file no longer
+ * has is deleted from the index and its side tables. Returns how many. */
+static long prune_stale(db_handle *db) {
+  if (!vecindex_exists(db, &fewshot_spec)) return 0;
+  sqlite3 *h = db->h;
+  sqlite3_stmt *s;
+  char **stale = NULL; long ns = 0, cap = 0;
+  char sql[160];
+  snprintf(sql, sizeof sql, "SELECT %s FROM %s", fewshot_spec.key_col,
+           fewshot_spec.table);
+  if (sqlite3_prepare_v2(h, sql, -1, &s, NULL) != SQLITE_OK) return 0;
+  while (sqlite3_step(s) == SQLITE_ROW) {
+    const char *k = (const char *)sqlite3_column_text(s, 0);
+    if (!k) continue;
+    int live = 0;
+    for (int i = 0; i < g_n && !live; i++) live = !strcmp(g_ex[i].key, k);
+    if (live) continue;
+    if (ns == cap) {
+      long nc = cap ? cap * 2 : 32;
+      char **nv = realloc(stale, (size_t)nc * sizeof *stale);
+      if (!nv) break;               /* the rest go next process */
+      stale = nv; cap = nc;
+    }
+    if ((stale[ns] = strdup(k)) != NULL) ns++;
+  }
+  sqlite3_finalize(s);
+  long removed = 0;
+  if (ns && vecindex_begin(db) == 0) {
+    const char *tables[3] = { fewshot_spec.table, fewshot_spec.done_table,
+                              fewshot_spec.fail_table };
+    int ok = 1;
+    for (long i = 0; i < ns && ok; i++) {
+      for (int t = 0; t < 3 && ok; t++) {
+        if (!tables[t]) continue;
+        /* the side tables are keyed on the same column (vecindex.c) */
+        snprintf(sql, sizeof sql, "DELETE FROM \"%s\" WHERE \"%s\"=?1",
+                 tables[t], fewshot_spec.key_col);
+        if (sqlite3_prepare_v2(h, sql, -1, &s, NULL) != SQLITE_OK) {
+          if (t == 0) ok = 0;       /* a side table may not exist; the index must */
+          continue;
+        }
+        sqlite3_bind_text(s, 1, stale[i], -1, SQLITE_TRANSIENT);
+        if (sqlite3_step(s) != SQLITE_DONE) ok = 0;
+        sqlite3_finalize(s);
+      }
+      if (ok) removed++;
+    }
+    if (vecindex_end(db, ok) != 0 || !ok) removed = 0;
+  }
+  for (long i = 0; i < ns; i++) free(stale[i]);
+  free(stale);
+  if (ns)
+    fprintf(stderr, "[fewshot] index held %ld vector(s) of examples no longer in "
+                    "the file; removed %ld\n", ns, removed);
+  return removed;
+}
+
 /* Sync the index on first use in this process (and again at most once a
  * minute while it fails). 1 when the index is usable now. */
 static int ensure_index(db_handle *db) {
@@ -145,6 +207,7 @@ static int ensure_index(db_handle *db) {
     int rc = vecindex_sync(db, &fewshot_spec, &llm, model, it, g_n, 32, ts, ts, &st);
     free(it);
     if (rc == 0) {
+      prune_stale(db);
       pthread_mutex_lock(&g_mu);
       g_synced = 1;
       pthread_mutex_unlock(&g_mu);

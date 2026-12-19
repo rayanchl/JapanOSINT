@@ -6,10 +6,14 @@
 #include "clientip.h"
 #include "intelapi.h"
 #include "respcache.h"
+#include "reqcancel.h"
+#include "modelsapi.h"
 #include "statusapi.h"
 #include "sourceapi.h"
 #include "source_settings.h"
 #include "miscapi.h"
+#include "intel_attr.h"   /* an entity run's rows are the caller's workspace's */
+#include "countrygeo.h"
 #include "entityapi.h"
 #include "tenantapi.h"
 #include "alertsapi.h"
@@ -56,11 +60,14 @@
 #include "dbexplorerapi.h"
 #include "maintenanceapi.h"
 #include "geoproxyapi.h"
+#include "worldmobapi.h"
+#include "windapi.h"
 #include "sweepapi.h"
 #include "searchapi.h"
 #include "progress.h"
 #include "dataapi.h"
 #include "transitapi.h"
+#include "worldapi.h"
 #include "camera_store.h"
 #include "breach_store.h"
 #include "breach_jobs.h"
@@ -73,7 +80,11 @@
 #include "../third_party/cJSON.h"
 #include "scheduler.h"
 #include "routes.h"          /* the route table: gates are enforced from it */
+#include "entity_review.h"   /* /api/entities/merge-review */
+#include "httpclient.h"      /* http_credential_refusal: a run gated by SEC_CONTACT */
+#include "../lib/hpengine.h" /* hp_source_get: a row's key_env, for the /run gate */
 #include <limits.h>
+#include <errno.h>    /* ?offset= parse on /api/data/:id */
 #include <pthread.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -82,6 +93,7 @@
 #include <sys/time.h>
 #include <time.h>
 #include "lib/joenv.h"
+#include "../lib/vecindex.h"   /* vecindex_utf8_sanitize: replies are valid UTF-8 */
 
 static db_handle *g_db;
 
@@ -135,22 +147,67 @@ static void cors_mark(hs_conn *c, hs_req *hm) {
   c->data[JO_CONN_CORS] = (char) cors_verdict(o ? o->buf : NULL, o ? o->len : 0);
 }
 
+/* ── every JSON reply is valid UTF-8 ──────────────────────────────────────
+ * Invalid UTF-8 that reached the store (a case name, a search echoed back, a
+ * breach row) went out byte for byte, and strict JSON parsers reject the
+ * whole reply (audit 2026-12-12: POST /api/cases, /api/intel/search,
+ * /api/breach/search). Every reply path below checks the body and, only when
+ * it is invalid, sends a copy with each bad byte replaced by U+FFFD
+ * (vecindex_utf8_sanitize: replaced, never dropped). The check is one pass
+ * over bytes the loop is about to copy anyway. */
+static int utf8_ok(const unsigned char *p, size_t n) {
+  size_t i = 0;
+  while (i < n) {
+    unsigned char b = p[i];
+    if (b < 0x80) { i++; continue; }
+    size_t k; unsigned cp;
+    if      (b >= 0xC2 && b <= 0xDF) { k = 2; cp = b & 0x1F; }
+    else if (b >= 0xE0 && b <= 0xEF) { k = 3; cp = b & 0x0F; }
+    else if (b >= 0xF0 && b <= 0xF4) { k = 4; cp = b & 0x07; }
+    else return 0;
+    if (i + k > n) return 0;
+    for (size_t j = 1; j < k; j++) {
+      if ((p[i + j] & 0xC0) != 0x80) return 0;
+      cp = (cp << 6) | (p[i + j] & 0x3F);
+    }
+    if ((k == 3 && cp < 0x800) || (k == 4 && (cp < 0x10000 || cp > 0x10FFFF)) ||
+        (cp >= 0xD800 && cp <= 0xDFFF)) return 0;
+    i += k;
+  }
+  return 1;
+}
+/* `body` when it is valid, else a repaired copy left in *owned (free it). */
+static const char *utf8_reply(const char *body, size_t *len, char **owned) {
+  *owned = NULL;
+  if (!body || utf8_ok((const unsigned char *) body, *len)) return body;
+  *owned = vecindex_utf8_sanitize(body, NULL);
+  if (!*owned) return body;
+  *len = strlen(*owned);
+  return *owned;
+}
+
 static void reply_json_bytes(hs_conn *c, int code,
                              const char *body, size_t len) {
+  char *fixed = NULL;
+  body = utf8_reply(body, &len, &fixed);
   hs_printf(c,
     "HTTP/1.1 %d %s\r\nContent-Type: application/json\r\n"
     "X-Content-Type-Options: nosniff\r\n%sContent-Length: %lu\r\n\r\n",
     code, reply_reason(code), cors_h(c), (unsigned long) len);
   hs_send(c, body, len);
   c->is_resp = 0;                     /* framing is ours, as on the SSE path */
+  free(fixed);
 }
 
 static void reply_json(hs_conn *c, int code, const char *body) {
   size_t len = body ? strlen(body) : 0;
   if (len >= REPLY_FAST_MIN) { reply_json_bytes(c, code, body, len); return; }
+  char *fixed = NULL;
+  body = utf8_reply(body, &len, &fixed);
   char hb[CORS_HDR_MAX + 96];
   snprintf(hb, sizeof hb, "Content-Type: application/json\r\n%s", cors_h(c));
-  hs_reply(c, code, hb, "%s", body);
+  hs_reply(c, code, hb, "%s", body ? body : "");
+  free(fixed);
 }
 
 /* A failed tenant_resolve(): -403 is an X-Tenant-Id the caller is not a member
@@ -248,8 +305,18 @@ typedef struct {
   char q[256], collector[128], group[64], category[64], engine[32], skind[32],
        status[16], health[16], grade[8], sort[16], credkey[96];
   int has_items, include_also, desc, limit, offset, refresh, fresh;
+  /* WHO reads (sourceapi.h): a platform operator sees every disclosure row,
+   * a member its workspace's view of the detail page. Both are in the cache
+   * key, so one reader's page is never served to another. */
+  char tenant[64];
+  int op;
   char key[64];                       /* respcache key                        */
 } sa_arg;
+
+/* Bumped by sa_drop_detail: a write to one source drops every reader's cached
+ * detail page at once (the key carries the reader, so one key per id is no
+ * longer enough to name them). */
+static unsigned g_sa_detail_gen;
 
 static unsigned long long sa_fnv(unsigned long long h, const char *s) {
   for (const unsigned char *p = (const unsigned char *)(s ? s : ""); *p; p++)
@@ -292,6 +359,12 @@ static void sa_make_key(sa_arg *a) {
   h = sa_fnv(h, a->category); h = sa_fnv(h, a->engine); h = sa_fnv(h, a->skind);
   h = sa_fnv(h, a->status); h = sa_fnv(h, a->health); h = sa_fnv(h, a->grade); h = sa_fnv(h, a->sort);
   h = sa_fnv(h, a->credkey);
+  h = sa_fnv(h, a->tenant); h = sa_fnv(h, a->op ? "op" : "member");
+  if (a->kind == SA_DETAIL) {
+    char g[16];
+    snprintf(g, sizeof g, "%u", __atomic_load_n(&g_sa_detail_gen, __ATOMIC_RELAXED));
+    h = sa_fnv(h, g);
+  }
   snprintf(a->key, sizeof a->key, "sa:%d:%016llx:%d%d%d:%d:%d", (int)a->kind, h,
            a->has_items, a->include_also, a->desc, a->limit, a->offset);
 }
@@ -301,11 +374,11 @@ static char *sa_build(db_handle *db, const sa_arg *a, int *st) {
     .engine = a->engine, .kind = a->skind, .status = a->status, .health = a->health,
     .grade = a->grade, .credkey = a->credkey,
     .has_items = a->has_items, .include_also = a->include_also, .sort = a->sort, .desc = a->desc,
-    .limit = a->limit, .offset = a->offset };
+    .limit = a->limit, .offset = a->offset, .op = a->op };
   char *b = NULL;
   *st = 200;
   switch (a->kind) {
-    case SA_DETAIL:     b = sourceapi_detail(db, a->id); break;
+    case SA_DETAIL:     b = sourceapi_detail_scoped(db, a->id, a->tenant, a->op); break;
     case SA_SEARCH:     b = sourceapi_search(db, &q); break;
     case SA_COLLECTORS: b = sourceapi_collectors_q(db, a->q); break;
     case SA_COLLECTOR:  b = sourceapi_collector(db, a->id, &q); break;
@@ -320,6 +393,7 @@ static char *sa_build(db_handle *db, const sa_arg *a, int *st) {
 static int sa_cacheable(const sa_arg *a) { return a->kind != SA_SUMMARY; }
 static void *sa_thread(void *vp) {
   sa_arg *a = vp;
+  reqcancel_bind(a->cid);        /* a read: stop when the page is gone */
   db_handle own;
   db_handle *db = db_worker_open(&own, g_db);
   int st = 200;
@@ -332,11 +406,13 @@ static void *sa_thread(void *vp) {
   return NULL;
 }
 static void sa_serve(hs_conn *c, hs_req *hm, sa_kind kind,
-                     const char *id, int op) {
+                     const char *id, int op, const char *tenant) {
   sa_arg *a = calloc(1, sizeof *a);
   if (!a) { reply_json(c, 500, "{\"error\":\"out_of_memory\"}"); return; }
   a->mgr = c->mgr; a->cid = c->id; a->kind = kind;
   if (id) snprintf(a->id, sizeof a->id, "%s", id);
+  a->op = op;                                   /* before sa_parse: in the key */
+  snprintf(a->tenant, sizeof a->tenant, "%s", tenant ? tenant : "");
   sa_parse(hm, a);
   /* ?refresh=1 forces an LLM regeneration on every call: operators only
    * (API-08). A non-operator's flag is ignored and gets the cached summary. */
@@ -367,6 +443,9 @@ static void sa_drop_detail(const char *id) {
   snprintf(a.id, sizeof a.id, "%s", id ? id : "");
   sa_make_key(&a);
   respcache_drop(a.key);
+  /* every other reader's page of every source: retired by the generation
+   * (their keys are unreachable and age out of the cache) */
+  __atomic_add_fetch(&g_sa_detail_gen, 1, __ATOMIC_RELAXED);
 }
 
 /* GET /api/sources/stats — aggregate counts from the sources table. */
@@ -602,6 +681,22 @@ static long long si_count(db_handle *db, const char *id) {
   return n;
 }
 
+/* si_count() less the collector's own status rows (collector-*-notice, the
+ * fetch-failure disclosure): what a run FOUND, for telling a gated run (only a
+ * notice landed) from one that obtained something. */
+static long long si_count_findings(db_handle *db, const char *id) {
+  sqlite3_stmt *s; long long n = 0;
+  if (sqlite3_prepare_v2(db->h,
+        "SELECT COUNT(*) FROM intel_items WHERE source_id=?1"
+        " AND COALESCE(record_type,'') NOT LIKE 'collector-%'", -1, &s, NULL)
+      == SQLITE_OK) {
+    sqlite3_bind_text(s, 1, id, -1, SQLITE_TRANSIENT);
+    if (sqlite3_step(s) == SQLITE_ROW) n = sqlite3_column_int64(s, 0);
+    sqlite3_finalize(s);
+  }
+  return n;
+}
+
 /* ══ POST /api/data/cameras/trigger — camera-discovery fan-out ═════════════
  *
  * In Node this was ONE collector that internally walked ~20 channels. The C
@@ -789,6 +884,7 @@ static void wake_shutdown(void) {
 
 static void wakeup_reply(hs_mgr *mgr, unsigned long cid,
                          int status, const char *json) {
+  if (reqcancel_cancelled()) return;    /* the connection is gone: no reader */
   size_t jn = strlen(json);
   if (jn > WAKEUP_INLINE_MAX) {
     char *owned = malloc(jn + 1);
@@ -872,6 +968,9 @@ static char *wbody_take(unsigned tick) {
 static void wakeup_reply_big(hs_mgr *mgr, unsigned long cid,
                              int status, char *owned) {
   if (!owned) { wakeup_reply(mgr, cid, 500, "{\"error\":\"server_error\"}"); return; }
+  /* A body parked for a closed connection is never redeemed: it sat in one of
+   * the WBODY_SLOTS until something evicted it. Free it here instead. */
+  if (reqcancel_cancelled()) { free(owned); return; }
   unsigned tk = wbody_park(owned);
   char tok[24];
   int len = snprintf(tok, sizeof tok, "%03d \x01%u", status, tk);
@@ -1098,6 +1197,10 @@ static int worker_admit(void) {
 }
 
 static void worker_release(void) {
+  /* Every worker ends here, on its own thread: drop its tie to the connection
+   * (a no-op for a worker that never bound, and on the loop thread when a
+   * spawn failed). */
+  reqcancel_unbind();
   pthread_mutex_lock(&g_wk_mu);
   if (g_wk_live > 0) g_wk_live--;
   int slot;
@@ -1563,8 +1666,12 @@ static int export_offload(hs_conn *c, exp_arg *ea) {
 /* OB_BREACH_SEARCH / OB_BREACH_RESCAN are not network waits but corpus walks:
  * an FTS JOIN + COUNT over breach_items, and a monitor rescan that walks all
  * of it (plus the value_domain backfill). Same stall, same remedy. */
+/* OB_EVIDENCE_RAW / OB_STILL_RAW read a blob of up to 256 MB off disk and
+ * re-hash it before a byte is served; OB_BREACH_VERIFY asks a DNS-over-HTTPS
+ * resolver for a TXT record. All three ran inline until 2026-12-05. */
 typedef enum { OB_GEOCODE, OB_REVERSE, OB_PLATEAU, OB_PROBE, OB_CAMPROXY,
-               OB_BREACH_SEARCH, OB_BREACH_RESCAN } ob_kind;
+               OB_BREACH_SEARCH, OB_BREACH_RESCAN, OB_WORLDMOB, OB_WIND,
+               OB_EVIDENCE_RAW, OB_STILL_RAW, OB_BREACH_VERIFY } ob_kind;
 
 typedef struct {
   hs_mgr *mgr; unsigned long cid;
@@ -1574,20 +1681,73 @@ typedef struct {
   double lat, lon;
   int lod;                   /* also: breach search limit */
   long long off;             /* breach search offset */
-  tenant_ctx tc;             /* breach rescan: the resolved tenant */
+  tenant_ctx tc;             /* breach rescan / verify: the resolved tenant */
+  auth_user usr;             /* raw downloads: the gate is re-checked by the builder */
+  int email_verified;        /* auth_email_verified() of the request thread, for that re-check */
+  char *body;                /* breach verify: the request body, owned (freed by the worker) */
 } ob_arg;
+
+/* A raw blob download: the builder gates, reads, re-hashes and audits; this
+ * only frames the bytes. `what` names the header and the file ("Evidence" /
+ * "evidence" / "bin"). Never inline, never sniffed, never cached. */
+static void ob_reply_blob(const ob_arg *a, char *errj, int status,
+                          unsigned char *bytes, size_t blen, const char *sha,
+                          const char *hname, const char *fstem, const char *ext) {
+  if (errj) { wakeup_reply_big(a->mgr, a->cid, status, errj); return; }  /* consumes errj */
+  if (!bytes) {
+    wakeup_reply(a->mgr, a->cid, 500, "{\"error\":\"server_error\"}"); return; }
+  /* The id goes into a quoted header value: keep only characters that cannot
+   * end the quote or the line. */
+  char safe[128]; size_t n = 0;
+  for (const char *p = a->s1; *p && n < sizeof safe - 1; p++)
+    if (isalnum((unsigned char) *p) || *p == '-' || *p == '_' || *p == '.')
+      safe[n++] = *p;
+  safe[n] = 0;
+  char hdr[WRAW_HDR_MAX];
+  snprintf(hdr, sizeof hdr,
+    "Content-Type: application/octet-stream\r\n"
+    "X-JO-%s-SHA256: %s\r\n"
+    "Content-Disposition: attachment; filename=\"%s-%s.%s\"\r\n"
+    "X-Content-Type-Options: nosniff\r\n"
+    "Cache-Control: no-store\r\n",
+    hname, sha, fstem, safe, ext);
+  wakeup_reply_hdr(a->mgr, a->cid, bytes, blen, hdr);       /* takes the bytes */
+}
+
+extern int  auth_email_verified(void);
+extern void auth_email_verified_set(int verified);
+
+/* /api/geocode's status: a body whose top-level "error" says every provider
+ * failed is a failed upstream (502), never a 200 that reads as "no match";
+ * "partial_error" (some answered) stays 200. */
+static int geocode_status(const char *body) {
+  if (!body) return 500;
+  cJSON *j = cJSON_Parse(body);
+  int st = (j && cJSON_GetObjectItem(j, "error")) ? 502 : 200;
+  cJSON_Delete(j);
+  return st;
+}
 
 static void *ob_thread(void *vp) {
   ob_arg *a = vp;
+  auth_email_verified_set(a->email_verified);
+  /* The three proxied lookups are reads against someone else's server; the
+   * probe, the camera proxy and the breach kinds write (audit, cache, rescan)
+   * and run to the end. */
+  if (a->kind == OB_GEOCODE || a->kind == OB_REVERSE || a->kind == OB_PLATEAU)
+    reqcancel_bind(a->cid);
   switch (a->kind) {
-    case OB_GEOCODE:
-      wakeup_reply_big(a->mgr, a->cid, 200,
-                       geoproxy_geocode_forward(a->s1, a->s2));
+    case OB_GEOCODE: {
+      char *gb = geoproxy_geocode_forward(a->s1, a->s2);
+      wakeup_reply_big(a->mgr, a->cid, geocode_status(gb), gb);
       break;
-    case OB_REVERSE:
-      wakeup_reply_big(a->mgr, a->cid, 200,
-                       geoproxy_geocode_reverse(a->lat, a->lon));
+    }
+    case OB_REVERSE: {
+      /* every provider failed: 502 (an upstream failure), never 200 */
+      char *rb = geoproxy_geocode_reverse(a->lat, a->lon);
+      wakeup_reply_big(a->mgr, a->cid, geocode_status(rb), rb);
       break;
+    }
     case OB_PLATEAU: {
       int st = 200;
       char *b = geoproxy_plateau_tilesets(a->lod, &st);
@@ -1618,6 +1778,13 @@ static void *ob_thread(void *vp) {
       else    wakeup_reply_raw(a->mgr, a->cid, img, ilen, ict);
       break;
     }
+    case OB_WORLDMOB: {          /* s1 = live|aircraft|route|resolve, s2 = arg */
+      int st = 500;
+      char *b = worldmob_lookup(a->s1, a->s2, &st);
+      if (b) wakeup_reply_big(a->mgr, a->cid, st, b);
+      else   wakeup_reply(a->mgr, a->cid, 500, "{\"error\":\"server_error\"}");
+      break;
+    }
     case OB_BREACH_SEARCH: {
       db_handle own;
       db_handle *db = db_worker_open(&own, g_db);
@@ -1626,6 +1793,14 @@ static void *ob_thread(void *vp) {
       db_worker_close(&own);
       if (b) wakeup_reply_big(a->mgr, a->cid, 200, b);
       else   wakeup_reply(a->mgr, a->cid, 400, "{\"error\":\"invalid breach query\"}");
+      break;
+    }
+    case OB_WIND: {              /* NOMADS download + GRIB2 decode, up to 30 s */
+      int st = 200;
+      char *b = a->s2[0] ? windapi_at(a->s1, a->s2, &st)
+                                     : windapi_index(&st);
+      if (b) wakeup_reply_big(a->mgr, a->cid, st, b);
+      else   wakeup_reply(a->mgr, a->cid, 500, "{\"error\":\"server_error\"}");
       break;
     }
     case OB_BREACH_RESCAN: {
@@ -1640,7 +1815,36 @@ static void *ob_thread(void *vp) {
                           "{\"error\":\"server_error\"}");
       break;
     }
+    case OB_EVIDENCE_RAW:
+    case OB_STILL_RAW: {
+      db_handle own;
+      db_handle *db = db_worker_open(&own, g_db);
+      unsigned char *bytes = NULL; size_t blen = 0;
+      char sha[72] = {0}; int st = 200;
+      int ev = a->kind == OB_EVIDENCE_RAW;
+      char *errj = ev
+        ? evidence_raw(db, &a->usr, a->s1, &bytes, &blen, sha, &st)
+        : camera_stills_raw(db, &a->usr, a->s1, &bytes, &blen, sha, &st);
+      db_worker_close(&own);
+      ob_reply_blob(a, errj, st, bytes, blen, sha,
+                    ev ? "Evidence" : "Still", ev ? "evidence" : "still",
+                    ev ? "bin" : "jpg");
+      break;
+    }
+    case OB_BREACH_VERIFY: {
+      db_handle own;
+      db_handle *db = db_worker_open(&own, g_db);
+      int st = 200;
+      char *b = breach_monitors_api(db, &a->tc, "POST", "domains", "verify",
+                                    a->body, NULL, 0, &st);
+      db_worker_close(&own);
+      if (b) wakeup_reply_big(a->mgr, a->cid, st, b);
+      else   wakeup_reply(a->mgr, a->cid, st >= 400 ? st : 500,
+                          "{\"error\":\"server_error\"}");
+      break;
+    }
   }
+  free(a->body);
   free(a);
   worker_release();
   return NULL;
@@ -1650,11 +1854,14 @@ static void *ob_thread(void *vp) {
  * the same trade every other worker route in this file makes. Returns 1 when
  * the reply is deferred (caller returns), 0 when the caller must serve it. */
 static int ob_offload(hs_conn *c, const ob_arg *tmpl) {
-  if (!worker_admit()) { reply_busy(c); return 1; }
+  /* Returning 1 means the request is answered or will be, so an owned body
+   * is ours to free on the refusal path too. */
+  if (!worker_admit()) { free(tmpl->body); reply_busy(c); return 1; }
   ob_arg *a = malloc(sizeof *a);
   if (a) {
     *a = *tmpl;
     a->mgr = c->mgr; a->cid = c->id;
+    a->email_verified = auth_email_verified();
     pthread_t th;
     if (worker_spawn(&th, ob_thread, a) == 0) {
       pthread_detach(th);
@@ -1781,6 +1988,7 @@ static void fleet_reply_cached(hs_conn *c, const char *body,
 
 static void *fleet_thread(void *vp) {
   fleet_arg *a = vp;
+  reqcancel_bind(a->cid);
   db_handle own;
   db_handle *db = db_worker_open(&own, g_db);
   char *body = fleet_build(db, a);
@@ -1837,6 +2045,7 @@ typedef struct {
 
 static void *iso_thread(void *vp) {
   iso_arg *a = vp;
+  reqcancel_bind(a->cid);
   db_handle own;
   db_handle *db = db_worker_open(&own, a->db);
   int status = 200;
@@ -1861,10 +2070,12 @@ typedef struct {
   semsearch_route_fn fn;
   char tenant[128], id[600], qs[4096];
   int op;
+  int cancellable;   /* a GET: nothing is lost by stopping when the client leaves */
 } sem_arg;
 
 static void *sem_thread(void *vp) {
   sem_arg *a = vp;
+  if (a->cancellable) reqcancel_bind(a->cid);
   db_handle own;
   db_handle *db = db_worker_open(&own, g_db);
   int st = 500;
@@ -1887,18 +2098,441 @@ static char *audit_verify_route(db_handle *db, const char *tenant,
   return body;
 }
 
+/* GET /api/admin/models (op 0) and PUT /api/admin/models/:role?model= (op 1)
+ * as a semsearch_route_fn. `tenant` carries the operator's user id for the
+ * audit row — these routes are platform-wide, there is no tenant. */
+static char *models_route(db_handle *db, const char *who, const char *role,
+                          const char *qs, int op, int *status) {
+  if (op == 0) {
+    char *b = modelsapi_list();
+    *status = b ? 200 : 500;
+    return b;
+  }
+  char model[256] = {0};
+  hs_str q = hs_cstr(qs ? qs : "");
+  if (hs_get_var(&q, "model", model, sizeof model) <= 0) model[0] = 0;
+  int started = 0;
+  char *b = modelsapi_switch(role, model, status, &started);
+  if (started) {
+    char payload[400];
+    cJSON *pj = cJSON_CreateObject();
+    cJSON_AddStringToObject(pj, "model", model);
+    char *ps = pj ? cJSON_PrintUnformatted(pj) : NULL;
+    snprintf(payload, sizeof payload, "%s", ps ? ps : "{}");
+    free(ps); cJSON_Delete(pj);
+    audit_write(db, "platform", who, "model.switch", role, payload);
+  }
+  return b;
+}
+
+/* ── Inline handlers moved off the event loop (audit of 2026-12-03) ──────────
+ * Each of these ran its builder on the loop and each builder scans, counts or
+ * sorts a large table (intel_items, fetch_log, entity_mentions,
+ * collector_repair, the 110k-row sources table), so one request held every
+ * other connection for as long as the query took. They are the same calls,
+ * with the same arguments and the same error replies, run by sem_spawn on a
+ * worker with its own database handle. The request's query string is parsed
+ * here, on the worker, by the same hs_get_var the inline code used. */
+static int qv_get(const char *qs, const char *k, char *out, size_t cap) {
+  hs_str q = hs_cstr(qs ? qs : "");
+  out[0] = 0;
+  return hs_get_var(&q, k, out, cap);
+}
+static int qv_int(const char *qs, const char *k, int dflt) {
+  char v[24];
+  return qv_get(qs, k, v, sizeof v) > 0 ? atoi(v) : dflt;
+}
+static char *route_err(int *status, int code, const char *json) {
+  *status = code;
+  return strdup(json);
+}
+
+/* GET /api/db/tables (op 0), /api/db/scheduler (op 1), /api/db/tables/:name
+ * (op 2, id = the table). */
+static char *dbexplorer_route(db_handle *db, const char *who, const char *id,
+                              const char *qs, int op, int *status) {
+  (void)who;
+  *status = 200;
+  if (op == 0) return dbexplorer_tables(db);
+  if (op == 1) return dbexplorer_scheduler(db);
+  char qv[256], obv[64], odv[8];
+  qv_get(qs, "q", qv, sizeof qv);
+  qv_get(qs, "orderBy", obv, sizeof obv);
+  qv_get(qs, "orderDir", odv, sizeof odv);
+  char *b = dbexplorer_table(db, id, qv_int(qs, "limit", 0), qv_int(qs, "offset", 0),
+                             qv, obv, odv);
+  return b ? b : route_err(status, 400, "{\"error\":\"unknown table\"}");
+}
+
+/* GET /api/status/:id (op 0) and GET /api/sources/:id/logs (op 1). */
+static char *source_detail_route(db_handle *db, const char *tenant, const char *id,
+                                 const char *qs, int op, int *status) {
+  (void)tenant;
+  *status = 200;
+  char *b = op == 0 ? statusapi_one(db, id)
+                    : miscapi_source_logs(db, id, qv_int(qs, "limit", 0),
+                                          qv_int(qs, "offset", 0));
+  return b ? b : route_err(status, 404, "{\"error\":\"Source not found\"}");
+}
+
+/* GET /api/entities/stats (id ""), /api/entities/search in its default
+ * full-text mode (id "search"), /api/entities/:type/:id/mentions (id =
+ * "m" 0x1f type 0x1f entity id). op = the caller is a platform operator. */
+static char *entities_route(db_handle *db, const char *tenant, const char *id,
+                            const char *qs, int is_operator, int *status) {
+  *status = 200;
+  const char *t = tenant ? tenant : "";
+  if (!id[0]) {
+    char *b = entityapi_stats_scoped(db, t, is_operator);
+    return b ? b : route_err(status, 500, "{\"error\":\"server_error\"}");
+  }
+  if (id[0] == 'm' && id[1] == 0x1f) {
+    char type[256];
+    const char *sep = strchr(id + 2, 0x1f);
+    if (!sep) return route_err(status, 500, "{\"error\":\"server_error\"}");
+    snprintf(type, sizeof type, "%.*s", (int)(sep - (id + 2)), id + 2);
+    char *b = entityapi_mentions_scoped(db, type, sep + 1, qv_int(qs, "limit", 0),
+                                        qv_int(qs, "offset", 0), t, is_operator);
+    return b ? b : route_err(status, 404, "{\"error\":\"not_found\"}");
+  }
+  char qv[512], tv[128];
+  qv_get(qs, "q", qv, sizeof qv);
+  int ht = qv_get(qs, "type", tv, sizeof tv);
+  char *q = qv;                       /* trimmed, as the inline code did */
+  while (*q == ' ') q++;
+  size_t ql = strlen(q);
+  while (ql && q[ql - 1] == ' ') q[--ql] = 0;
+  char *b = entityapi_search_scoped(db, q, ht > 0 ? tv : NULL, qv_int(qs, "limit", 0),
+                                    qv_int(qs, "offset", 0), t, is_operator);
+  return b ? b : route_err(status, 500, "{\"error\":\"search_failed\"}");
+}
+
+/* GET /api/entities/merge-review?status=&limit=&offset= as a
+ * semsearch_route_fn. A platform operator sees every pair (tenant NULL);
+ * a member its workspace's view (merge_review_list). */
+static char *merge_review_list_route(db_handle *db, const char *tenant,
+                                     const char *id, const char *qs, int op,
+                                     int *status) {
+  (void)id;
+  char sv[16] = {0}, lv[16] = {0}, ov[16] = {0};
+  int hs = qv_get(qs, "status", sv, sizeof sv);
+  int hl = qv_get(qs, "limit", lv, sizeof lv);
+  int ho = qv_get(qs, "offset", ov, sizeof ov);
+  const char *st = hs > 0 && sv[0] ? sv : NULL;
+  if (st && strcmp(st, "pending") && strcmp(st, "approved") &&
+      strcmp(st, "rejected"))
+    return route_err(status, 400, "{\"error\":\"bad_status\",\"detail\":"
+                     "\"status is pending, approved or rejected\"}");
+  char *b = merge_review_list(db, st, op ? NULL : (tenant ? tenant : ""),
+                              hl > 0 ? atoi(lv) : 0, ho > 0 ? atoi(ov) : 0);
+  if (!b) return route_err(status, 500, "{\"error\":\"server_error\"}");
+  *status = 200;
+  return b;
+}
+
+/* POST /api/entities/merge-review/approve (op 0) and .../reject (op 1) as a
+ * semsearch_route_fn: an approve runs es_union_entities(), which re-points
+ * every mention and edge of the loser, so it is not an event-loop job. `id`
+ * is "<entity_a>\x1f<entity_b>", `tenant` the deciding operator's user id
+ * (decided_by; an operator sees every pair, so the visibility tenant is NULL).
+ * merge_review_* codes: 0 -> 200, -1 -> 404, -2 -> 409, -3 -> 409 with the
+ * reason, -4 -> 500. */
+static char *merge_review_route(db_handle *db, const char *who, const char *id,
+                                const char *qs, int op, int *status) {
+  (void)qs;
+  char a[300] = {0}, b[300] = {0};
+  const char *sep = strchr(id, '\x1f');
+  if (!sep || (size_t)(sep - id) >= sizeof a || strlen(sep + 1) >= sizeof b)
+    return route_err(status, 400, "{\"error\":\"entity_a_and_entity_b_required\"}");
+  memcpy(a, id, (size_t)(sep - id));
+  snprintf(b, sizeof b, "%s", sep + 1);
+  char err[256] = {0};
+  int rc = op == 0 ? merge_review_approve(db, a, b, who ? who : "", NULL, err, sizeof err)
+                   : merge_review_reject(db, a, b, who ? who : "", NULL);
+  cJSON *o = cJSON_CreateObject();
+  switch (rc) {
+  case 0:
+    *status = 200;
+    cJSON_AddBoolToObject(o, "ok", 1);
+    cJSON_AddStringToObject(o, "entity_a", a);
+    cJSON_AddStringToObject(o, "entity_b", b);
+    cJSON_AddStringToObject(o, "status", op == 0 ? "approved" : "rejected");
+    { cJSON *pl = cJSON_CreateObject();
+      cJSON_AddStringToObject(pl, "entity_a", a);
+      cJSON_AddStringToObject(pl, "entity_b", b);
+      char *pj = cJSON_PrintUnformatted(pl);
+      cJSON_Delete(pl);
+      audit_write(db, "platform", who, op == 0 ? "entity.merge.approve"
+                                               : "entity.merge.reject", a, pj);
+      free(pj); }
+    break;
+  case -1: *status = 404; cJSON_AddStringToObject(o, "error", "not_found"); break;
+  case -2: *status = 409; cJSON_AddStringToObject(o, "error", "not_pending"); break;
+  case -3: *status = 409;
+    cJSON_AddStringToObject(o, "error", err[0] ? err : "merge_refused"); break;
+  default: *status = 500; cJSON_AddStringToObject(o, "error", "database_error"); break;
+  }
+  char *s = cJSON_PrintUnformatted(o);
+  cJSON_Delete(o);
+  return s ? s : route_err(status, 500, "{\"error\":\"server_error\"}");
+}
+
+/* GET /api/follow/recent?limit=&before= — collector run history, newest
+ * first, from fetch_log (the scheduler writes one row per run). It answered a
+ * permanent 501 ("collector-tap history is not supported"): the per-REQUEST
+ * tap ring of the Node server does not exist here, but every run is recorded,
+ * so the history a follow panel seeds from is real at RUN granularity, and the
+ * envelope says that is what it is. Events carry the FollowEvent keys the
+ * clients decode; per-request fields (method, url, status) are null because
+ * they were never recorded, not because they were empty. Paged: `limit`
+ * (default 500, at most 5000) and `before` = the oldest event_id seen;
+ * `has_more` says whether older runs exist. */
+static char *follow_recent_route(db_handle *db, const char *tenant, const char *id,
+                                 const char *qs, int op, int *status) {
+  (void)tenant; (void)id; (void)op;
+  int lim = qv_int(qs, "limit", 500);
+  if (lim <= 0) lim = 500;
+  if (lim > 5000) lim = 5000;
+  long long before = 0;
+  { char bv[32] = {0};
+    if (qv_get(qs, "before", bv, sizeof bv) > 0) {
+      const char *bp = strncmp(bv, "fetch_log:", 10) == 0 ? bv + 10 : bv;
+      before = atoll(bp);
+    } }
+  sqlite3_stmt *s = NULL;
+  if (sqlite3_prepare_v2(db->h,
+        "SELECT id, source_id, timestamp, status, records_fetched, duration_ms,"
+        "       error FROM fetch_log WHERE (?1 <= 0 OR id < ?1)"
+        " ORDER BY id DESC LIMIT ?2", -1, &s, NULL) != SQLITE_OK)
+    return route_err(status, 500, "{\"error\":\"fetch_log_unreadable\"}");
+  sqlite3_bind_int64(s, 1, before);
+  sqlite3_bind_int(s, 2, lim + 1);              /* one more: is there an older page */
+  cJSON *o = cJSON_CreateObject();
+  cJSON *ev = cJSON_CreateArray();
+  int n = 0, more = 0;
+  long long oldest = 0;
+  while (sqlite3_step(s) == SQLITE_ROW) {
+    if (n == lim) { more = 1; break; }
+    long long fid = sqlite3_column_int64(s, 0);
+    const char *src = (const char *)sqlite3_column_text(s, 1);
+    const char *ts  = (const char *)sqlite3_column_text(s, 2);
+    const char *stv = (const char *)sqlite3_column_text(s, 3);
+    const char *err = (const char *)sqlite3_column_text(s, 6);
+    cJSON *e = cJSON_CreateObject();
+    char eid[40]; snprintf(eid, sizeof eid, "fetch_log:%lld", fid);
+    cJSON_AddStringToObject(e, "event_id", eid);
+    cJSON_AddStringToObject(e, "phase",
+      stv && !strcmp(stv, "ok") ? "response" : "error");
+    cJSON_AddStringToObject(e, "run_status", stv ? stv : "unknown");
+    cJSON_AddNullToObject(e, "method");
+    cJSON_AddNullToObject(e, "url");
+    cJSON_AddNullToObject(e, "status");
+    cJSON_AddStringToObject(e, "collector", src ? src : "");
+    cJSON_AddNumberToObject(e, "record_count", sqlite3_column_int(s, 4));
+    if (sqlite3_column_type(s, 5) == SQLITE_NULL) cJSON_AddNullToObject(e, "duration_ms");
+    else cJSON_AddNumberToObject(e, "duration_ms", sqlite3_column_double(s, 5));
+    if (err && *err) cJSON_AddStringToObject(e, "error", err);
+    /* fetch_log.timestamp is datetime('now'): UTC, "YYYY-MM-DD HH:MM:SS". */
+    if (ts && strlen(ts) == 19 && ts[10] == ' ') {
+      char iso[24]; snprintf(iso, sizeof iso, "%.10sT%sZ", ts, ts + 11);
+      cJSON_AddStringToObject(e, "timestamp", iso);
+    } else if (ts) cJSON_AddStringToObject(e, "timestamp", ts);
+    else cJSON_AddNullToObject(e, "timestamp");
+    cJSON_AddItemToArray(ev, e);
+    oldest = fid; n++;
+  }
+  sqlite3_finalize(s);
+  cJSON_AddNumberToObject(o, "count", n);
+  cJSON_AddStringToObject(o, "granularity", "run");
+  cJSON_AddStringToObject(o, "note", "one event per collector run (fetch_log); "
+    "per-request traffic is not recorded, so method/url/status are null");
+  cJSON_AddNumberToObject(o, "limit", lim);
+  cJSON_AddBoolToObject(o, "has_more", more);
+  if (more) {
+    char nb[40]; snprintf(nb, sizeof nb, "fetch_log:%lld", oldest);
+    cJSON_AddStringToObject(o, "next_before", nb);
+  }
+  cJSON_AddItemToObject(o, "events", ev);
+  char *js = cJSON_PrintUnformatted(o);
+  cJSON_Delete(o);
+  *status = js ? 200 : 500;
+  return js ? js : route_err(status, 500, "{\"error\":\"server_error\"}");
+}
+
+/* GET /api/vocab (op 0), GET /api/camera-stills/capabilities (op 1),
+ * GET /api/evidence/verify (op 2), POST /api/evidence/gc (op 3, audited under
+ * the operator id carried in `tenant`), GET /api/admin/translate/backfill
+ * (op 4), GET /api/data/cameras/discovery-feed (op 5). */
+static char *misc_scan_route(db_handle *db, const char *tenant, const char *id,
+                             const char *qs, int op, int *status) {
+  (void)id;
+  *status = 200;
+  char *b = NULL;
+  if (op == 0) {
+    char rv[8];
+    b = vocabapi_get(db, tenant ? tenant : "",
+                     qv_get(qs, "refresh", rv, sizeof rv) > 0 && rv[0] == '1');
+  } else if (op == 1) b = camera_stills_capabilities(db);
+  else if (op == 2)   b = evidence_verify(db);
+  else if (op == 3) {
+    b = evidence_gc(db);
+    if (b) audit_write(db, "platform", tenant, "evidence.gc.run", NULL, b);
+  } else if (op == 4) b = translate_backfill_status(db);
+  else if (op == 6) {
+    /* POST /api/admin/translate/backfill: probes the model first, which
+     * waited out its timeout ON the loop (5 s) when the model was down. */
+    b = translate_backfill_start(db, qv_int(qs, "max_items", 0), status);
+    if (!b) return route_err(status, 500, "{\"error\":\"server_error\"}");
+    return b;
+  } else {
+    char cv[1024], chv[256];
+    int hc = qv_get(qs, "cursor", cv, sizeof cv);
+    int hh = qv_get(qs, "channel", chv, sizeof chv);
+    b = camera_discovery_feed(db, qv_int(qs, "limit", 500), hc > 0 ? cv : NULL,
+                              hh > 0 ? chv : NULL);
+    if (!b) return route_err(status, 500, "{\"error\":\"Failed to load discovery feed\"}");
+  }
+  return b ? b : route_err(status, 500, "{\"error\":\"server_error\"}");
+}
+
+/* /api/admin/maintenance: the digest (op 0), one digest list (op 1, id = its
+ * name), one source's pipeline detail (op 2, id = the source), and that
+ * source's fetch_log / anomalies / repairs lists (op 3 / 4 / 5). */
+static char *maintenance_route(db_handle *db, const char *tenant, const char *id,
+                               const char *qs, int op, int *status) {
+  (void)tenant;
+  *status = 200;
+  int hours = qv_int(qs, "hours", 24);
+  int lim = qv_int(qs, "limit", 0), off = qv_int(qs, "offset", 0);
+  if (op == 0) {
+    char *b = maintenance_digest(db, hours);
+    return b ? b : route_err(status, 500, "{\"error\":\"server_error\"}");
+  }
+  if (op == 2) {
+    char *b = maintenance_source_detail(db, id);
+    return b ? b : route_err(status, 404, "{\"error\":\"source_not_found\"}");
+  }
+  static const char *const SUB[] = { "fetch_log", "anomalies", "repairs" };
+  char *b = op == 1 ? maintenance_list(db, id, NULL, hours, lim, off, status)
+                    : maintenance_list(db, SUB[op - 3], id, 0, lim, off, status);
+  return b ? b : route_err(status, 500, "{\"error\":\"server_error\"}");
+}
+
 /* Three heavy builders that ran ON the event loop, so one request held every
  * other connection, /api/health included (probed 2026-11-07): GET /api/layers
  * (31 s, an O(n^2) scan since fixed — still a 61,527-row build), GET
  * /api/sources (48.6 MB, 0.67 s, 8 concurrent held /api/health 5.2 s) and GET
  * /api/layers/:id/geojson (up to 50,000 features, 23 MB). They run through
  * sem_spawn's worker like every other heavy read now. */
+/* GET /api/layers took 50.7 s of CPU and returned 10.6 MB (audit 2026-12-12):
+ * a GROUP BY over every geocoded row, rebuilt on every request, so a client
+ * with a 60 s timeout saw a hang. The listing changes only as rows land, so it
+ * is CACHED for JO_LAYERS_CACHE_SEC (default 300) and rebuilt single-flight:
+ * while one worker builds, a caller with an older copy gets that copy, and a
+ * caller with none waits for the build rather than starting another 50 s one.
+ * Invalidation: the TTL, and a platform operator's ?refresh=1.
+ *
+ * In-band (rule 1, what we display is what we obtained): every layer object
+ * carries `counts_as_of`, the time its record counts were measured, so a
+ * cached listing never passes for a fresh count. */
+static struct {
+  pthread_mutex_t mu;
+  pthread_cond_t cv;
+  char *body;                    /* the last good listing, or NULL */
+  time_t built;
+  int building;
+} g_layers = { PTHREAD_MUTEX_INITIALIZER, PTHREAD_COND_INITIALIZER, NULL, 0, 0 };
+
+static char *layers_build_stamped(db_handle *db) {
+  char *raw = miscapi_list_layers(db);
+  if (!raw) return NULL;
+  cJSON *arr = cJSON_Parse(raw);
+  if (!cJSON_IsArray(arr)) { cJSON_Delete(arr); return raw; }
+  char ts[40]; jo_iso_now(ts, sizeof ts);
+  cJSON *l;
+  cJSON_ArrayForEach(l, arr)
+    if (cJSON_IsObject(l)) cJSON_AddStringToObject(l, "counts_as_of", ts);
+  char *out = cJSON_PrintUnformatted(arr);
+  cJSON_Delete(arr);
+  if (!out) return raw;
+  free(raw);
+  return out;
+}
+
+/* The cached listing is the SHARED corpus only (miscapi.h, TENANCY); the
+ * caller's own part is added per request by miscapi_layers_overlay: 1 = the
+ * caller's listing, 0 = no row of its own (the shared listing as is), -1 = the
+ * listing could not be rebuilt (500, never the shared counts passed off as the
+ * caller's). Takes ownership of `base`. */
+static char *layers_for_tenant(db_handle *db, const char *tenant, char *base,
+                               int *status) {
+  if (!base) {
+    *status = 500;
+    return strdup("{\"error\":\"Failed to list layers\"}");
+  }
+  char *mine = NULL;
+  int ov = (tenant && *tenant) ? miscapi_layers_overlay(db, tenant, base, NULL, &mine) : 0;
+  if (ov == 1 && mine) { free(base); *status = 200; return mine; }
+  if (ov == 0) { *status = 200; return base; }
+  free(mine);
+  free(base);
+  *status = 500;
+  return strdup("{\"error\":\"Failed to list layers\","
+                "\"detail\":\"the workspace's own layer counts could not be added\"}");
+}
+
 static char *layers_list_route(db_handle *db, const char *tenant, const char *id,
                                const char *qs, int op, int *status) {
+  (void)id;
+  long ttl = jo_env_int("JO_LAYERS_CACHE_SEC", 300, 0, 86400);
+  char rv[8] = {0};
+  int refresh = op && qv_get(qs, "refresh", rv, sizeof rv) > 0 && rv[0] == '1';
+  time_t now = time(NULL);
+  char *b = NULL;
+  pthread_mutex_lock(&g_layers.mu);
+  for (;;) {
+    int fresh = g_layers.body && !refresh && ttl > 0 && now - g_layers.built < ttl;
+    if (fresh || (g_layers.building && g_layers.body)) {
+      b = strdup(g_layers.body);            /* fresh, or stale while rebuilding */
+      pthread_mutex_unlock(&g_layers.mu);
+      return layers_for_tenant(db, tenant, b, status);
+    }
+    if (!g_layers.building) break;
+    pthread_cond_wait(&g_layers.cv, &g_layers.mu);   /* first build: wait for it */
+    refresh = 0;
+  }
+  g_layers.building = 1;
+  pthread_mutex_unlock(&g_layers.mu);
+
+  b = layers_build_stamped(db);
+
+  pthread_mutex_lock(&g_layers.mu);
+  if (b) {
+    char *keep = strdup(b);
+    if (keep) { free(g_layers.body); g_layers.body = keep; g_layers.built = time(NULL); }
+  }
+  g_layers.building = 0;
+  pthread_cond_broadcast(&g_layers.cv);
+  pthread_mutex_unlock(&g_layers.mu);
+  return layers_for_tenant(db, tenant, b, status);
+}
+
+/* GET /api/sources/categories (5.0 s cold, on the loop) and GET
+ * /api/admin/ffmpeg/capabilities (2.5 s: it runs the tools) as
+ * semsearch_route_fns, so sem_spawn takes them off the event loop. */
+static char *categories_route(db_handle *db, const char *tenant, const char *id,
+                              const char *qs, int op, int *status) {
   (void)tenant; (void)id; (void)qs; (void)op;
-  char *b = miscapi_list_layers(db);
+  char *b = sourceindexapi_categories(db);
   *status = b ? 200 : 500;
-  return b ? b : strdup("{\"error\":\"Failed to list layers\"}");
+  return b ? b : strdup("{\"error\":\"server_error\"}");
+}
+static char *ffmpeg_caps_route(db_handle *db, const char *tenant, const char *id,
+                               const char *qs, int op, int *status) {
+  (void)db; (void)tenant; (void)id; (void)qs; (void)op;
+  char *b = ffmpeg_capabilities();
+  *status = b ? 200 : 500;
+  return b ? b : strdup("{\"error\":\"server_error\"}");
 }
 static char *sources_list_route(db_handle *db, const char *tenant, const char *id,
                                 const char *qs, int op, int *status) {
@@ -1920,14 +2554,29 @@ static char *sources_list_route(db_handle *db, const char *tenant, const char *i
 /* GET /api/layers/:id/geojson as a semsearch_route_fn (see sem_spawn). */
 static char *layer_geojson_route(db_handle *db, const char *tenant, const char *id,
                                  const char *qs, int is_operator, int *status) {
-  (void)tenant; (void)is_operator;
+  (void)is_operator;
   hs_str q = hs_nstr(qs, strlen(qs));
   int lim = 0, off = 0;
   char v[32] = {0};
   if (hs_get_var(&q, "limit", v, sizeof v) > 0) lim = atoi(v);
   v[0] = 0;
   if (hs_get_var(&q, "offset", v, sizeof v) > 0) off = atoi(v);
-  char *body = dataapi_layer_fc(db, id, lim, off);
+  /* ?fuse=0: the stored rows one by one (an entity layer is otherwise served
+   * one feature per entity — core/entity_fusion.h). */
+  int fuse = 1;
+  v[0] = 0;
+  if (hs_get_var(&q, "fuse", v, sizeof v) > 0 && (v[0] == '0' || v[0] == 'f')) fuse = 0;
+  /* ?window=<seconds>: the time window (0 = every stored record); absent =
+   * the layer's declared default (core/layers.def LAYER_WINDOW). */
+  long win = -1;
+  v[0] = 0;
+  if (hs_get_var(&q, "window", v, sizeof v) > 0) {
+    char *end = NULL;
+    long w = strtol(v, &end, 10);
+    if (end && end != v && *end == 0 && w >= 0) win = w;
+  }
+  /* The caller's own rows plus the shared corpus, never another tenant's. */
+  char *body = dataapi_layer_fc_win(db, id, tenant, lim, off, fuse, win);
   if (!body) {
     *status = 404;
     return strdup("{\"error\":\"Layer not found\"}");
@@ -2035,6 +2684,7 @@ static void sem_spawn(hs_conn *c, hs_req *hm,
   sem_arg *sa = calloc(1, sizeof *sa);
   if (sa) {
     sa->mgr = c->mgr; sa->cid = c->id; sa->fn = fn; sa->op = op;
+    sa->cancellable = hm->method.len == 3 && memcmp(hm->method.buf, "GET", 3) == 0;
     snprintf(sa->tenant, sizeof sa->tenant, "%s", tenant ? tenant : "");
     snprintf(sa->id, sizeof sa->id, "%s", id ? id : "");
     memcpy(sa->qs, hm->query.buf, hm->query.len);
@@ -2059,6 +2709,7 @@ typedef struct {
 } apv_arg;
 static void *apv_thread(void *vp) {
   apv_arg *a = vp;
+  reqcancel_bind(a->cid);        /* a preview: evaluates, stores nothing */
   db_handle own;
   db_handle *db = db_worker_open(&own, g_db);
   int st = 500;
@@ -2094,6 +2745,10 @@ typedef struct {
 } suggest_arg;
 static void *suggest_thread(void *vp) {
   suggest_arg *a = vp;
+  /* Typeahead is the request most often abandoned: every further keystroke
+   * aborts the one before it, and an abandoned one used to hold its place in
+   * the suggest model's queue all the same. */
+  reqcancel_bind(a->cid);
   /* Its own connection: the retrieval arm reads history and the router's
    * index, and the response cache writes (core/llmcache.h). */
   db_handle own;
@@ -2116,7 +2771,54 @@ typedef struct {
   hs_mgr *mgr; unsigned long cid;
   db_handle *db; const source_def *d; char id[128];
   char entity[520];              /* "" = none (a scheduled source) */
+  char tenant[64];               /* the caller's workspace, for an entity run */
 } srcrun_arg;
+
+/* An ENTITY run writes the shared corpus exactly as a search's pivot does, so
+ * its rows are attributed to the caller's workspace (core/intel_attr.h) on the
+ * run's own connection. A scheduled-source run (no entity) is the shared
+ * corpus and is never attributed. Fails closed: 0 = bound or nothing to bind;
+ * -1 = the run must not store (no own connection, or the bind failed). */
+static int srcrun_attr_bind(db_handle *db, db_handle *shared, const char *entity,
+                            const char *tenant) {
+  if (!entity || !*entity || !intel_attr_is_workspace(tenant)) return 0;
+  if (db == shared) return -1;
+  return intel_attr_bind(db, tenant) < 0 ? -1 : 0;
+}
+
+/* A run that a missing credential stops is GATED, and the /run reply must say
+ * so. It used to answer 200 {"ran":true,"ingested":0}: byte-identical to a
+ * source that ran, asked and found nothing (audit 2026-12-12, SHODAN_HOST_BY_IP
+ * with no key), while the CLI said not_configured. The engine itself stores a
+ * collector-status-notice and returns 0 (_credential_notice.inc), which is the
+ * right thing for the scheduler and invisible here.
+ *
+ * run_gate_before(): an hpengine row whose key_env is unset is gated before
+ * anything runs (hpengine would refuse it the same way: no request is spent).
+ * The /run route has no workspace, so the key is the environment's. */
+static const char *run_gate_before(const source_def *d) {
+  const hp_source *h = d ? hp_source_get(d->id) : NULL;
+  if (!h || !h->key_env || !*h->key_env) return NULL;
+  const char *k = jo_getenv(h->key_env);
+  return (k && *k) ? NULL : h->key_env;
+}
+
+/* The gated reply: not a failure (500) and not a result (ran:true,
+ * ingested:0). `ran` says whether the collector was entered at all. */
+static char *run_gated_json(const char *id, const char *need, int ran) {
+  cJSON *r = cJSON_CreateObject();
+  cJSON_AddBoolToObject(r, "ran", ran);
+  cJSON_AddStringToObject(r, "source_id", id);
+  cJSON_AddStringToObject(r, "state", "gated");
+  cJSON_AddStringToObject(r, "outcome", "not_obtained");
+  cJSON *n = cJSON_AddArrayToObject(r, "needs_credential");
+  cJSON_AddItemToArray(n, cJSON_CreateString(need));
+  cJSON_AddStringToObject(r, "detail", "a required credential is not "
+    "configured, so nothing was fetched; this is not an empty result");
+  char *s = cJSON_PrintUnformatted(r);
+  cJSON_Delete(r);
+  return s;
+}
 
 static void *srcrun_thread(void *vp) {
   srcrun_arg *a = vp;
@@ -2134,13 +2836,38 @@ static void *srcrun_thread(void *vp) {
    * from; this endpoint and the camera fan-out below were simply missed. */
   db_handle own;
   db_handle *db = db_worker_open(&own, a->db);
+  if (srcrun_attr_bind(db, a->db, a->entity, a->tenant) < 0) {
+    db_worker_close(&own);
+    run_end(a->id);
+    wakeup_reply(a->mgr, a->cid, 503,
+                 "{\"ran\":false,\"error\":\"attribution_unavailable\","
+                 "\"detail\":\"the records this entity run would store could "
+                 "not be attributed to your workspace, so nothing was run\"}");
+    free(a);
+    worker_release();
+    return NULL;
+  }
   uint64_t t0 = hs_millis();
   long long before = si_count(db, a->id);
+  long long fbefore = si_count_findings(db, a->id);
+  http_credential_refusal_reset();
   int rc = scheduler_run_source(db, a->d, a->entity[0] ? a->entity : NULL);
+  /* Read on THIS thread, the one the run's requests were refused on. */
+  const char *refused_for = http_credential_refusal();
   long long delta = si_count(db, a->id) - before;
   if (delta < 0) delta = 0;
+  int found = si_count_findings(db, a->id) > fbefore;
   db_worker_close(&own);
   run_end(a->id);
+  if (rc >= 0 && refused_for && !found) {
+    char *gj = run_gated_json(a->id, refused_for, 1);
+    wakeup_reply(a->mgr, a->cid, 200,
+                 gj ? gj : "{\"ran\":true,\"state\":\"gated\"}");
+    free(gj);
+    free(a);
+    worker_release();
+    return NULL;
+  }
 
   /* The THREADED half of the same /run reply the inline fallback below builds
    * with cJSON. It was left on snprintf with an `%.80s`, which is the quiet
@@ -2193,25 +2920,6 @@ static void req_client_ip(hs_conn *c, hs_req *hm,
   clientip_resolve(peer, xl ? xff : NULL, out, n);
 }
 
-/* Every request a break-glass token authenticates is an audit row (M3): the
- * token is operator-equivalent and bypasses the IdP, so the log of what it was
- * used for is the only account of it. Chained under the 'platform' tenant,
- * like the login itself (keysapi_breakglass). */
-static void audit_break_glass_request(hs_conn *c,
-                                      hs_req *hm) {
-  char ip[64] = {0};
-  req_client_ip(c, hm, ip, sizeof ip);
-  char *path = hs_str_dup(hm->uri);
-  char *meth = hs_str_dup(hm->method);
-  cJSON *pl = cJSON_CreateObject();
-  cJSON_AddStringToObject(pl, "method", meth ? meth : "");
-  char *pj = cJSON_PrintUnformatted(pl);
-  cJSON_Delete(pl);
-  audit_write_ex(g_db, "platform", "break-glass-admin", "break_glass.request",
-                 path, pj, ip[0] ? ip : NULL, NULL);
-  free(pj); free(path); free(meth);
-}
-
 /* GET /api/data/<layerId> on a WORKER — the same conversion srcrun_thread got,
  * for a route that needed it just as badly and was simply missed.
  *
@@ -2247,10 +2955,15 @@ typedef struct {
    * on its OWN db handle, so the common cached read never costs a tenant
    * lookup. */
   auth_user usr; char xtid[128];
+  int email_verified;            /* the request thread's auth_email_verified() */
   db_handle *wdb;                /* db to resolve the tenant on; NULL = a->db */
   int denied;                    /* HTTP status of a gate refusal, 0 = none */
   char deny_body[256];
   int claimed;                   /* run_begin(a->id) is held: run_end after */
+  char tenant[64];               /* the caller's resolved tenant: rows read are
+                                  * its own plus the shared corpus (dataapi.h) */
+  long long offset;              /* ?offset= : a capped cold sweep layer's next
+                                  * page (sweepapi_data_at, _meta.next_offset) */
 } datarun_arg;
 
 /* Per-user budget for live collector runs reached through GET /api/data/<id>
@@ -2289,12 +3002,24 @@ static int data_allow_run(void *vp) {
 
 static void *datarun_thread(void *vp) {
   datarun_arg *a = vp;
+  auth_email_verified_set(a->email_verified);
   db_handle own;
   db_handle *db = db_worker_open(&own, a->db);
-  char *body = sweepapi_data(db, a->id);
+  /* An entity layer (core/fusion_keys.def) is served by the fused layer
+   * builder on BOTH routes, so /api/data/<id> (the app's first page) and
+   * /api/layers/<id>/geojson (the site, and the app's next pages) are one
+   * collection with one cursor. Before this, /api/data/cameras served the
+   * camera keyspace and /api/data/unified-flights only the re-emit source.
+   * The fused builder serves the caller's tenant view and honours ?offset=
+   * (in groups); anything else is the paged sweep. */
+  int foff = a->offset > 2147483647LL ? 2147483647 : (int)a->offset;
+  char *body = dataapi_layer_is_fused(a->id)
+                 ? dataapi_layer_fc(db, a->id, a->tenant, 0, foff) : NULL;
+  if (!body) body = sweepapi_data_at(db, a->id, a->offset);
   int refused = 0;
   a->wdb = db;
-  if (!body) body = dataapi_layer_admit(db, a->id, data_allow_run, a, &refused);
+  if (!body) body = dataapi_layer_admit(db, a->id, a->tenant, data_allow_run, a,
+                                        &refused);
   a->wdb = NULL;
   if (a->claimed) { run_end(a->id); a->claimed = 0; }
   db_worker_close(&own);
@@ -2451,6 +3176,17 @@ static int intel_sort_is_ranked(hs_req *hm) {
   if (strcmp(sv, "relevance") != 0 && strcmp(sv, "trust") != 0) return 0;
   int qn = hs_get_var(&hm->query, "q", qv, sizeof qv);
   return qn > 0 || qn == -3;
+}
+/* The date-ordered feed is an index walk and stays on the loop — unless it
+ * carries ?q= (every full-text hit is scored before the date sort) or ?tag=
+ * (a json_each per row until the page fills). Those two go to a worker, like
+ * the ranked sorts above. */
+static int intel_feed_scans(hs_req *hm) {
+  char v[8] = {0};
+  int n = hs_get_var(&hm->query, "q", v, sizeof v);
+  if (n > 0 || n == -3) return 1;
+  n = hs_get_var(&hm->query, "tag", v, sizeof v);
+  return n > 0 || n == -3;
 }
 static char *intel_items_route(db_handle *db, const char *tenant, const char *id,
                                const char *qs, int is_operator, int *status) {
@@ -2706,7 +3442,13 @@ static void auth_cookie_route(hs_conn *c, hs_req *hm,
       return;
     } }
   { hs_str *ah = hs_get_header(hm, "Authorization");
-    if (ah && ah->len > 7 && !strncasecmp(ah->buf, "Bearer ", 7) && ah->len - 7 < sizeof a->bearer) {
+    if (ah && ah->len > 7 && !strncasecmp(ah->buf, "Bearer ", 7)) {
+      if (ah->len - 7 >= sizeof a->bearer) {   /* sent, too long: not "absent" */
+        free(a->body); free(a);
+        reply_auth(c, 431, "{\"error\":\"header_too_large\",\"detail\":"
+                   "\"the Authorization header is 2048 bytes or longer\"}", NULL);
+        return;
+      }
       memcpy(a->bearer, ah->buf + 7, ah->len - 7); a->bearer[ah->len - 7] = 0; } }
 
   if (!worker_admit()) { free(a->body); free(a); reply_busy(c); return; }
@@ -2720,7 +3462,11 @@ static void auth_cookie_route(hs_conn *c, hs_req *hm,
 static void fn(hs_conn *c, int ev, void *ev_data) {
   if (ev == HS_EV_POLL) { search_stream_poll(c); xs_on_io(c); return; }
   if (ev == HS_EV_WRITE) { xs_on_io(c); return; }   /* a streamed export drained */
-  if (ev == HS_EV_CLOSE) { search_stream_close(c); xs_on_close(c->id); return; }
+  if (ev == HS_EV_CLOSE) {
+    search_stream_close(c); xs_on_close(c->id);
+    reqcancel_fire(c->id);             /* stop a read still working for it */
+    return;
+  }
 
   /* A body past JO_MAX_BODY_BYTES: the headers are parsed and the body is not
    * buffered — the last point at which it can still be answered rather than
@@ -2781,8 +3527,13 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       return;
     }
     { char hb[CORS_HDR_MAX + 96];
+      size_t fl = (size_t) blen;
+      char *fixed = NULL;
+      /* The wakeup payload is NUL-terminated by hs_wakeup(). */
+      const char *fb = utf8_reply(body, &fl, &fixed);
       snprintf(hb, sizeof hb, "Content-Type: application/json\r\n%s", cors_h(c));
-      hs_reply(c, status, hb, "%.*s", blen, body); }
+      hs_reply(c, status, hb, "%.*s", (int) fl, fb);
+      free(fixed); }
     return;
   }
   if (ev != HS_EV_HTTP_MSG) return;
@@ -2815,16 +3566,31 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
     return;
   }
 
+  /* A JSON request body that is not valid UTF-8 is refused, not stored: a
+   * case name with a stray byte went into the database and came back out in
+   * every later reply that carried it (audit 2026-12-12). Bodies that are
+   * not JSON (uploads, form posts) are the route's business. */
+  if (hm->body.len) {
+    hs_str *cth = hs_get_header(hm, "Content-Type");
+    int is_json = cth && cth->len >= 4 &&
+                  memmem(cth->buf, cth->len, "json", 4) != NULL;
+    if (is_json && !utf8_ok((const unsigned char *) hm->body.buf, hm->body.len)) {
+      reply_json(c, 400, "{\"error\":\"invalid_utf8\",\"detail\":\"the "
+                 "request body is not valid UTF-8\"}");
+      return;
+    }
+  }
+
   /* ---- the route table (core/routes.c) ----
-   * Every request under /api/ (and the break-glass mount) is matched against
-   * the table first. The pre-auth handlers below are reachable ONLY through a
+   * Every request under /api/ is matched against the table first (nothing is
+   * served outside /api/: the break-glass mount was removed 2026-12-12). The pre-auth handlers below are reachable ONLY through a
    * PUBLIC row, and after authentication a request that matches no row never
    * reaches the dispatch chain, so a matcher added to the chain without a row
    * cannot be served. Unauthenticated callers are told 401 either way: the
    * 404/405 is decided after the token check, not before it. */
   const route_row *rt = NULL;
   route_status rs = ROUTE_NOT_FOUND;
-  if (starts(u, "/api/") || starts(u, "/admin/break-glass"))
+  if (starts(u, "/api/"))
     rs = routes_lookup(hm->method.buf, hm->method.len, u.buf, u.len, &rt);
   const int pub = rs == ROUTE_OK && rt->gate == RG_PUBLIC;
 
@@ -2845,58 +3611,20 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       hs_str *ah = hs_get_header(hm, "Authorization");
       if (ah) {                         /* a client that CAN authenticate */
         char hdr[2048] = {0};
-        if (ah->len < sizeof hdr) { memcpy(hdr, ah->buf, ah->len); hdr[ah->len] = 0; }
+        if (ah->len >= sizeof hdr) {    /* sent, too long: never "anonymous" */
+          reply_json(c, 431, "{\"error\":\"header_too_large\",\"detail\":"
+                     "\"the Authorization header is 2048 bytes or longer\"}");
+          return;
+        }
+        memcpy(hdr, ah->buf, ah->len); hdr[ah->len] = 0;
         auth_user su;
         if (auth_check(hdr, &su) == AUTH_ALLOW) {
-          if (su.break_glass) audit_break_glass_request(c, hm);
           tenant_ctx sc;
           if (tenant_resolve_hm(hm, &su, &sc, 0) == 0)
             snprintf(stid, sizeof stid, "%s", sc.tenant_id);
         }
       }
       search_stream_open(c, sid, stid, skey); return; } }
-
-  /* /admin/break-glass/\* is mounted OUTSIDE the /api auth gate (it exists
-   * precisely for when Supabase auth is down). Only /login is implemented. */
-  if (starts(u, "/admin/break-glass")) {
-    if (!pub || !eq(u, "/admin/break-glass/login")) { reply_json(c, 404, "{\"error\":\"Not found\"}"); return; }
-    char ua[512] = {0};
-    hs_str *h = hs_get_header(hm, "User-Agent");
-    if (h && h->len < sizeof ua) { memcpy(ua, h->buf, h->len); ua[h->len] = 0; }
-    char ip[64] = {0};
-    req_client_ip(c, hm, ip, sizeof ip);
-    /* Pre-auth TOTP compare, so an unthrottled caller gets to walk 10^6 codes
-     * against a ±1-step window. 5 attempts/minute/IP leaves a fat-fingered
-     * operator room and makes brute force take longer than the emergency it
-     * exists for. Charged BEFORE the body is read so the limiter itself is
-     * cheap; the denial is deliberately indistinguishable from a wrong code
-     * apart from the status. */
-    { int retry = 0;
-      /* Keyed on the real client (X-Forwarded-For only from a configured
-       * trusted proxy, IPv6 by /64) with a global ceiling: API-11. */
-      char xffv[512] = {0};
-      hs_str *xh = hs_get_header(hm, "X-Forwarded-For");
-      if (xh && xh->len < sizeof xffv) { memcpy(xffv, xh->buf, xh->len); xffv[xh->len] = 0; }
-      if (!ratelimit_breakglass_allow(ip, xffv[0] ? xffv : NULL, &retry)) {
-        char rb[96];
-        snprintf(rb, sizeof rb,
-          "{\"error\":\"too_many_attempts\",\"retry_after_sec\":%d}", retry);
-        reply_json(c, 429, rb);
-        return;
-      } }
-    char *bdy = NULL;
-    if (hm->body.len) { bdy = malloc(hm->body.len + 1);
-      /* See the identical guard on the other bdy = malloc() sites below:
-       * unchecked, this was a NULL-pointer memcpy on an attacker-sized body. */
-      if (bdy) { memcpy(bdy, hm->body.buf, hm->body.len); bdy[hm->body.len] = 0; } }
-    int status = 200;
-    char *body = keysapi_breakglass(g_db, bdy, ip[0] ? ip : NULL,
-                                    ua[0] ? ua : NULL, &status);
-    free(bdy);
-    reply_json(c, status, body ? body : "{\"error\":\"server_error\"}");
-    free(body);
-    return;
-  }
 
   /* /api/auth/...: the httpOnly refresh-cookie token exchange (authcookie.h).
    * Pre-auth by nature; guarded by ac_guard instead of a bearer token. */
@@ -2906,11 +3634,17 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
   if (starts(u, "/api/")) {
     hs_str *h = hs_get_header(hm, "Authorization");
     char hdr[2048] = {0};
-    if (h && h->len < sizeof hdr) { memcpy(hdr, h->buf, h->len); hdr[h->len] = 0; }
+    /* An Authorization header too long to hold is refused as such (431), not
+     * read as missing: a 401 "no token" for a token that was sent is wrong. */
+    if (h && h->len >= sizeof hdr) {
+      reply_json(c, 431, "{\"error\":\"header_too_large\",\"detail\":"
+                 "\"the Authorization header is 2048 bytes or longer\"}");
+      return;
+    }
+    if (h) { memcpy(hdr, h->buf, h->len); hdr[h->len] = 0; }
     auth_user usr;
     auth_result r = auth_check(h ? hdr : NULL, &usr);
     if (r != AUTH_ALLOW) { reply_json(c, auth_status(r), auth_body(r)); return; }
-    if (usr.break_glass) audit_break_glass_request(c, hm);
     snprintf(g_req_uid, sizeof g_req_uid, "%s", usr.id);   /* worker_admit charges this */
 
     /* No row, no route: the chain below is never reached for a path the table
@@ -2934,6 +3668,9 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       cJSON *jb = bdy ? cJSON_Parse(bdy) : NULL; free(bdy);
       cJSON *qj = jb ? cJSON_GetObjectItem(jb, "query") : NULL;
       cJSON *mr = jb ? cJSON_GetObjectItem(jb, "max_rounds") : NULL;
+      /* Opt-in entity review between rounds; anything but `true` is off. */
+      cJSON *rvw = jb ? cJSON_GetObjectItem(jb, "review") : NULL;
+      int review = cJSON_IsTrue(rvw);
       /* Clamp as a DOUBLE before the narrowing cast. searchapi_analyze()
        * enforces SEARCH_MAX_ROUNDS_CEILING, but it takes an int, and
        * converting a double that is outside int range — {"max_rounds":1e300},
@@ -2956,9 +3693,9 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         return;
       }
       int ast = 200;
-      char *body = searchapi_analyze(g_db, stc.tenant_id, stc.user_id,
+      char *body = searchapi_analyze_ex(g_db, stc.tenant_id, stc.user_id,
         (qj && cJSON_IsString(qj)) ? qj->valuestring : NULL,
-        rounds, &ast);
+        rounds, review, &ast);
       if (jb) cJSON_Delete(jb);
       if (!body && ast == 429) {
         reply_json(c, 429,
@@ -3022,6 +3759,26 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
       reply_json(c, rst, body); free(body); return;
     }
+    /* POST /api/search/:id/review — {action: continue|finish|cancel,
+     * entities?: [{value,type}], skip?: [{value,type}]}: the owner's answer to
+     * a run paused for entity review. Only the run's own workspace; a run that
+     * is not waiting answers 409 (core/progress.h progress_review_submit). */
+    { char rid[64];
+      if (seg(u, "/api/search/", "/review", rid, sizeof rid) && !strchr(rid, '/')) {
+        tenant_ctx vtc;
+        if (tenant_or_reply(c, hm, &usr, &vtc) != 0) return;
+        char *bdy = NULL;
+        if (hm->body.len) { bdy = malloc(hm->body.len + 1);
+          if (bdy) { memcpy(bdy, hm->body.buf, hm->body.len); bdy[hm->body.len] = 0; } }
+        char *out = NULL;
+        int st = progress_review_submit(rid, vtc.tenant_id, bdy, &out);
+        free(bdy);
+        if (st == 200 || st == 409) {
+          reply_json(c, st, out ? out : "{}"); free(out); return; }
+        free(out);
+        if (st == 400) { reply_json(c, 400, "{\"error\":\"bad_review\",\"detail\":\"action must be continue, finish or cancel; entities and skip, when given, are arrays of {value,type}\"}"); return; }
+        reply_json(c, 404, "{\"error\":\"not_found\"}"); return;
+      } }
     { char rid[64];
       if (seg(u, "/api/search/results/", "", rid, sizeof rid)) {
         tenant_ctx rtc;
@@ -3044,7 +3801,9 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         char b[512] = {0};
         if (hm->body.len && hm->body.len < sizeof b) memcpy(b, hm->body.buf, hm->body.len);
         cadence_policy cur = cadence_get(), np; const char *err = NULL;
-        if (cadence_parse(b, &cur, &np, &err) != 0 || cadence_set(g_db, &np, usr.email, &err) != 0) {
+        /* Recorded by user id, never the operator's email (settings row,
+         * reply and log). */
+        if (cadence_parse(b, &cur, &np, &err) != 0 || cadence_set(g_db, &np, usr.id, &err) != 0) {
           char eb[256]; snprintf(eb, sizeof eb, "{\"error\":\"%s\"}", err ? err : "invalid policy");
           reply_json(c, 400, eb); return;
         }
@@ -3084,9 +3843,7 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       return;
     }
     if (eq(u, "/api/sources/categories")) {
-      char *body = sourceindexapi_categories(g_db);
-      reply_json(c, body ? 200 : 500, body ? body : "{\"error\":\"server_error\"}");
-      free(body);
+      sem_spawn(c, hm, categories_route, "", "", 0);
       return;
     }
 
@@ -3094,14 +3851,25 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
      * server, one source in full, the registry grouped by collector. These
      * precede the bare /api/sources/:id matcher below, which would otherwise
      * take "search" for an id. */
-    if (eq(u, "/api/sources/search"))  { sa_serve(c, hm, SA_SEARCH, NULL, 0); return; }
-    if (eq(u, "/api/sources/category-values")) { sa_serve(c, hm, SA_CATVALUES, NULL, 0); return; }
-    if (eq(u, "/api/collectors"))      { sa_serve(c, hm, SA_COLLECTORS, NULL, 0); return; }
+    /* `op`: a platform operator's health reads every disclosure row; anyone
+     * else's the shared corpus (sourceapi.h, sourceapi_query.op). */
+    const int sa_op = opgate_check(&usr) == 0;
+    if (eq(u, "/api/sources/search"))  { sa_serve(c, hm, SA_SEARCH, NULL, sa_op, NULL); return; }
+    if (eq(u, "/api/sources/category-values")) { sa_serve(c, hm, SA_CATVALUES, NULL, sa_op, NULL); return; }
+    if (eq(u, "/api/collectors"))      { sa_serve(c, hm, SA_COLLECTORS, NULL, sa_op, NULL); return; }
     { char ck[128];
-      if (seg(u, "/api/collectors/", "", ck, sizeof ck)) { sa_serve(c, hm, SA_COLLECTOR, ck, 0); return; }
+      if (seg(u, "/api/collectors/", "", ck, sizeof ck)) { sa_serve(c, hm, SA_COLLECTOR, ck, sa_op, NULL); return; }
       char sid[256];
-      if (seg(u, "/api/sources/", "/detail", sid, sizeof sid))  { sa_serve(c, hm, SA_DETAIL, sid, 0); return; }
-      if (seg(u, "/api/sources/", "/summary", sid, sizeof sid)) { sa_serve(c, hm, SA_SUMMARY, sid, opgate_check(&usr) == 0); return; }
+      if (seg(u, "/api/sources/", "/detail", sid, sizeof sid))  {
+        /* A member's page reads its workspace's rows and the shared corpus;
+         * a workspace that cannot be resolved (none, or not a member of the
+         * one named) gets the shared corpus only: never wider. */
+        tenant_ctx dtc = {0};
+        if (!sa_op && tenant_resolve_hm(hm, &usr, &dtc, 0) != 0) dtc.tenant_id[0] = 0;
+        sa_serve(c, hm, SA_DETAIL, sid, sa_op, sa_op ? NULL : dtc.tenant_id);
+        return;
+      }
+      if (seg(u, "/api/sources/", "/summary", sid, sizeof sid)) { sa_serve(c, hm, SA_SUMMARY, sid, sa_op, NULL); return; }
 
       /* ---- per-source operator settings (core/source_settings.c).
        * GET is plain-auth: the page shows what is configured, and the key set,
@@ -3188,7 +3956,38 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
      * keeps every geocoded intel_items row reachable. Bare array (v1 shape);
      * contract fixture tests/contract/_api_layers_v2.json. */
     if (eq(u, "/api/layers")) {
-      sem_spawn(c, hm, layers_list_route, "", "", 0);
+      /* The cached listing is the shared corpus; the caller's workspace adds
+       * its own rows (layers_for_tenant), so the tenant is resolved here. */
+      tenant_ctx lytc;
+      if (tenant_or_reply(c, hm, &usr, &lytc) != 0) return;
+      sem_spawn(c, hm, layers_list_route, lytc.tenant_id, "",
+                opgate_check(&usr) == 0);
+      return;
+    }
+
+    /* GET /api/countries/at?lat=&lon= — the ACTIVE country for a map centre
+     * (core/countrygeo.h's point rule: inside a polygon, else the nearest
+     * coast within 200 nmi, else none) + its neighbours and the layer-panel
+     * scope. GET /api/countries — the whole neighbour table
+     * (data/geo/country_neighbours.tsv). Offline, compiled-in data; cheap. */
+    if (eq(u, "/api/countries/at")) {
+      char la[32] = {0}, lo[32] = {0};
+      if (hs_get_var(&hm->query, "lat", la, sizeof la) <= 0 ||
+          hs_get_var(&hm->query, "lon", lo, sizeof lo) <= 0) {
+        reply_json(c, 400, "{\"error\":\"lat and lon are required\"}");
+        return;
+      }
+      char *e1 = NULL, *e2 = NULL;
+      double dla = strtod(la, &e1), dlo = strtod(lo, &e2);
+      char *b = (e1 && !*e1 && e2 && !*e2) ? countrygeo_at_json(dla, dlo) : NULL;
+      if (!b) { reply_json(c, 400, "{\"error\":\"lat/lon out of range\"}"); return; }
+      reply_json(c, 200, b); free(b);
+      return;
+    }
+    if (eq(u, "/api/countries")) {
+      char *b = countrygeo_table_json();
+      if (!b) { reply_json(c, 500, "{\"error\":\"country table unavailable\"}"); return; }
+      reply_json(c, 200, b); free(b);
       return;
     }
 
@@ -3251,27 +4050,20 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
           if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
           /* With q it ranks the radius by similarity to q, which embeds:
            * off-loop (nearapi_items_route; FTS fallback inside). */
-          { char nq[8] = {0};
-            int qn = hs_get_var(&hm->query, "q", nq, sizeof nq);
-            if (qn > 0 || qn == -3) {
-              sem_spawn(c, hm, nearapi_items_route, tc.tenant_id, nv,
-                        opgate_check(&usr) == 0);
-              return; } }
-          char nqs[1024] = {0};
-          if (hm->query.len >= sizeof nqs) {
+          /* Without q it is still a bounding-box scan of up to 200,000 rows
+           * and then a lookup per result — a worker's job either way. The
+           * 1023-byte limit the inline path put on the query string is kept. */
+          if (hm->query.len >= 1024) {
             reply_json(c, 414, "{\"error\":\"query_string_too_long\"}"); return; }
-          memcpy(nqs, hm->query.buf, hm->query.len);
-          int nst = 200;
-          char *nb = nearapi_items(g_db, tc.tenant_id, nv, nqs, &nst);
-          if (!nb) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
-          if (nst == 200) nb = intel_lang_view(hm, nb);
-          reply_json(c, nst, nb); free(nb); return;
+          sem_spawn(c, hm, nearapi_items_route, tc.tenant_id, nv,
+                    opgate_check(&usr) == 0);
+          return;
         } }
       if (intel_sort_hybrid(c, hm, &usr)) return;
       int qtl = 0, ist = 200;
       tenant_ctx itc;
       if (tenant_or_reply(c, hm, &usr, &itc) != 0) return;
-      if (intel_sort_is_ranked(hm)) {
+      if (intel_sort_is_ranked(hm) || intel_feed_scans(hm)) {
         sem_spawn(c, hm, intel_items_route, itc.tenant_id, "", 0);
         return;
       }
@@ -3306,6 +4098,15 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       int item_sub = seg(u, "/api/intel/items/", "/evidence", pe, sizeof pe) ||
                      seg(u, "/api/intel/items/", "/entities", pe, sizeof pe) ||
                      seg(u, "/api/intel/items/", "/media", pe, sizeof pe);
+      /* A breach uid skips the tenant check below because the breach corpus
+       * has its own gate — so /media and /evidence must APPLY that gate, or
+       * any signed-in user could list a breach record's media and custody
+       * rows. (/entities answers breach chips only to operators itself.) */
+      if (item_sub && strncmp(pe, "breach:", 7) == 0) {
+        char pe2[600];
+        if (!seg(u, "/api/intel/items/", "/entities", pe2, sizeof pe2) &&
+            breach_gate(c, &usr)) return;
+      }
       if (item_sub && strncmp(pe, "breach:", 7) != 0 && opgate_check(&usr) != 0) {
         tenant_ctx vtc;
         if (tenant_or_reply(c, hm, &usr, &vtc) != 0) return;
@@ -3512,13 +4313,12 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
 
     /* GET /api/sources/:id/logs  (before /:id) */
     if (seg(u, "/api/sources/", "/logs", p, sizeof p)) {
-      char lim[16] = {0}, ofs[16] = {0};
-      int hv = hs_get_var(&hm->query, "limit", lim, sizeof lim);
-      int hof = hs_get_var(&hm->query, "offset", ofs, sizeof ofs);
-      char *body = miscapi_source_logs(g_db, p, hv > 0 ? atoi(lim) : 0,
-                                       hof > 0 ? atoi(ofs) : 0);
-      if (!body) { reply_json(c, 404, "{\"error\":\"Source not found\"}"); return; }
-      reply_json(c, 200, body); free(body); return;
+      /* Off-loop: a COUNT and a sort over every fetch_log row of the source.
+       * An id longer than the worker's id field is refused, not truncated. */
+      if (strlen(p) >= sizeof ((sem_arg *)0)->id) {
+        reply_json(c, 414, "{\"error\":\"source_id_too_long\"}"); return; }
+      sem_spawn(c, hm, source_detail_route, "", p, 1);
+      return;
     }
     /* GET /api/sources/:id */
     if (seg(u, "/api/sources/", "", p, sizeof p)) {
@@ -3589,9 +4389,12 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       reply_json(c, st, body); free(body); return;
     }
     if (seg(u, "/api/status/", "", p, sizeof p)) {
-      char *body = statusapi_one(g_db, p);
-      if (!body) { reply_json(c, 404, "{\"error\":\"Source not found\"}"); return; }
-      reply_json(c, 200, body); free(body); return;
+      /* Off-loop: answering for ONE source runs the whole-corpus aggregates
+       * (intel_items GROUP BY source_id, 30 days of fetch_log). */
+      if (strlen(p) >= sizeof ((sem_arg *)0)->id) {
+        reply_json(c, 414, "{\"error\":\"source_id_too_long\"}"); return; }
+      sem_spawn(c, hm, source_detail_route, "", p, 0);
+      return;
     }
 
     /* GET /api/layers/:layerId/geojson?limit=&offset= — the REAL fused
@@ -3602,7 +4405,9 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
     if (seg(u, "/api/layers/", "/geojson", p, sizeof p)) {
       /* Off-loop (API-07): a COUNT(*) over the layer predicate plus up to
        * 50,000 features of per-row JSON parsing is not an event-loop job. */
-      sem_spawn(c, hm, layer_geojson_route, "", p, 0);
+      tenant_ctx ltc;
+      if (tenant_or_reply(c, hm, &usr, &ltc) != 0) return;
+      sem_spawn(c, hm, layer_geojson_route, ltc.tenant_id, p, 0);
       return;
     }
 
@@ -3625,7 +4430,7 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       int qtl = 0, ist = 200;
       tenant_ctx itc;
       if (tenant_or_reply(c, hm, &usr, &itc) != 0) return;
-      if (intel_sort_is_ranked(hm)) {
+      if (intel_sort_is_ranked(hm) || intel_feed_scans(hm)) {
         sem_spawn(c, hm, intel_items_route, itc.tenant_id, "", 0);
         return;
       }
@@ -3720,6 +4525,9 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         int gs = collector_run_gate(g_db, &usr, xtid, sched_is_pod(d), rk, gb, sizeof gb);
         if (gs) { reply_json(c, gs, gb); return; }
       }
+      /* An entity run's rows belong to the caller's workspace (srcrun_attr_bind). */
+      tenant_ctx rtc = {0};
+      if (ent[0] && tenant_or_reply(c, hm, &usr, &rtc) != 0) return;
       /* Who ran what, in the chain: a run writes the shared corpus. */
       if (d) audit_write(g_db, "platform", usr.id, "collector.run", p, NULL);
       /* `p` is a URL-DECODED path segment of up to 1023 bytes, so it can carry
@@ -3729,6 +4537,15 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
        * and a 206-byte id truncated the body mid-string. Build it with cJSON,
        * which escapes and sizes itself. */
       if (!d) { reply_json_err_id(c, 404, "no_collector_registered", p); return; }
+      {
+        const char *need = run_gate_before(d);
+        if (need) {
+          char *gj = run_gated_json(p, need, 0);
+          reply_json(c, 200, gj ? gj : "{\"ran\":false,\"state\":\"gated\"}");
+          free(gj);
+          return;
+        }
+      }
       if (!run_begin(p)) { reply_json_err_id(c, 409, "run_in_flight", p); return; }
       /* Admission comes AFTER run_begin so the single-flight slot is released
        * on refusal (run_end below), and before the allocation so a refused
@@ -3738,6 +4555,7 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       if (ra) {
         ra->mgr = c->mgr; ra->cid = c->id; ra->db = g_db; ra->d = d;
         snprintf(ra->entity, sizeof ra->entity, "%s", ent);
+        snprintf(ra->tenant, sizeof ra->tenant, "%s", rtc.tenant_id);
         /* `p` is up to 1023 bytes and ra->id is 128. registry_get() has
          * already matched it against a real registration (the longest id in
          * the tree is under 40 chars), so this cannot fire — but refusing
@@ -3761,14 +4579,39 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       /* Thread spawn failed (rare): fall back to running inline rather than
        * dropping the request, and release the single-flight slot either way. */
       {
+        /* Its own connection, for srcrun_thread's reason (emit()'s
+         * BEGIN/COMMIT must not interleave with the loop's transactions on
+         * g_db) and so an entity run's rows can be attributed to the
+         * caller's workspace, which is never done on the shared handle. */
+        db_handle rown;
+        db_handle *rdb = db_worker_open(&rown, g_db);
+        if (srcrun_attr_bind(rdb, g_db, ent, rtc.tenant_id) < 0) {
+          db_worker_close(&rown);
+          run_end(p);
+          reply_json(c, 503, "{\"ran\":false,\"error\":\"attribution_unavailable\","
+                     "\"detail\":\"the records this entity run would store could "
+                     "not be attributed to your workspace, so nothing was run\"}");
+          return;
+        }
         uint64_t t0 = hs_millis();
-        long long before = si_count(g_db, p);
-        int rc = scheduler_run_source(g_db, d, ent[0] ? ent : NULL);
-        long long delta = si_count(g_db, p) - before;
+        long long before = si_count(rdb, p);
+        long long fbefore = si_count_findings(rdb, p);
+        http_credential_refusal_reset();
+        int rc = scheduler_run_source(rdb, d, ent[0] ? ent : NULL);
+        const char *refused_for = http_credential_refusal();
+        long long delta = si_count(rdb, p) - before;
         if (delta < 0) delta = 0;
+        int found = si_count_findings(rdb, p) > fbefore;
+        db_worker_close(&rown);
         run_end(p);
         if (rc < 0) {
           reply_json_err_id(c, 500, "collector_run_failed", p); return;
+        }
+        if (refused_for && !found) {
+          char *gj = run_gated_json(p, refused_for, 1);
+          reply_json(c, 200, gj ? gj : "{\"ran\":true,\"state\":\"gated\"}");
+          free(gj);
+          return;
         }
         /* Same reason as the two replies above: `p` is decoded, so it is
          * neither guaranteed JSON-safe nor guaranteed to fit a fixed body. */
@@ -3792,11 +4635,10 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
      * (index.js mounts /api/follow with NO requirePlatformOperator); gated
      * here by product decision, same opgate triad as /api/db,/api/admin. */
     if (eq(u, "/api/follow/recent")) {
-      /* operator: enforced by the route table (follow-recent) */
-      char lim[16] = {0};
-      int hv = hs_get_var(&hm->query, "limit", lim, sizeof lim);
-      char *body = miscapi_follow_recent(hv > 0 ? atoi(lim) : 500);
-      reply_json(c, 501, body); free(body); return;
+      /* operator: enforced by the route table (follow-recent). Run history
+       * from fetch_log, off the loop (follow_recent_route). */
+      sem_spawn(c, hm, follow_recent_route, "", "", 1);
+      return;
     }
 
     /* ---- /api/admin/\* and /api/db/\* — requirePlatformOperator ---- */
@@ -3827,12 +4669,15 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       if (eq(u,"/api/admin/translate/backfill")) {
         int status = 200; char *body = NULL;
         if (hm->method.len == 3 && memcmp(hm->method.buf, "GET", 3) == 0) {
-          body = translate_backfill_status(g_db);
+          /* Off-loop: counts the whole untranslated backlog. */
+          sem_spawn(c, hm, misc_scan_route, "", "", 4);
+          return;
         } else if (hm->method.len == 4 && memcmp(hm->method.buf, "POST", 4) == 0) {
-          char mv[16] = {0};
-          int hv = hs_get_var(&hm->query, "max_items", mv, sizeof mv);
-          body = translate_backfill_start(g_db, hv > 0 ? atoi(mv) : 0, &status);
+          /* Off-loop too: the start probes the model (misc_scan_route op 6).
+           * The request is audited here, on the loop, where the caller is. */
           audit_write(g_db, "platform", usr.id, "translate.backfill.start", "translate", NULL);
+          sem_spawn(c, hm, misc_scan_route, "", "", 6);
+          return;
         } else if (hm->method.len == 6 && memcmp(hm->method.buf, "DELETE", 6) == 0) {
           body = translate_backfill_cancel(&status);
           audit_write(g_db, "platform", usr.id, "translate.backfill.cancel", "translate", NULL);
@@ -3859,9 +4704,8 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         return;
       }
       if (eq(u,"/api/admin/ffmpeg/capabilities")) {
-        char *body = ffmpeg_capabilities();
-        if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
-        reply_json(c, 200, body); free(body); return;
+        sem_spawn(c, hm, ffmpeg_caps_route, "", "", 1);
+        return;
       }
 
       /* Embedding-similarity thresholds (core/thresholds.h): list every
@@ -3947,48 +4791,56 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         }
       }
 
+      /* Model picker (core/modelsapi.h). Off the loop: it lists a directory
+       * that may sit on a slow mount, and a switch forks. */
+      if (eq(u,"/api/admin/models")) {
+        if (hs_strcmp(hm->method, hs_cstr("GET")) != 0) {
+          reply_json(c,405,"{\"error\":\"method_not_allowed\"}"); return; }
+        sem_spawn(c, hm, models_route, usr.id, "", 0);
+        return;
+      }
+      {
+        char mrole[32] = {0};
+        if (seg(u,"/api/admin/models/","",mrole,sizeof mrole)) {
+          if (hs_strcmp(hm->method, hs_cstr("PUT")) != 0) {
+            reply_json(c,405,"{\"error\":\"method_not_allowed\"}"); return; }
+          sem_spawn(c, hm, models_route, usr.id, mrole, 1);
+          return;
+        }
+      }
+      /* Kept 501, with the precise reason: the server never re-executes
+       * itself (a self-restart from a request would drop every in-flight
+       * collector run and SSE stream, and has nothing to come back with if
+       * the new start fails). The service manager restarts it. */
       if (eq(u,"/api/admin/restart")) {
         reply_json(c,501,"{\"error\":\"not_implemented\",\"detail\":"
-          "\"restart is not supported by the native server\"}"); return;
+          "\"the native server does not restart itself; restart it through its "
+          "service manager (systemctl restart japanosint, deploy/japanosint.service)\"}");
+        return;
       }
       if (eq(u,"/api/admin/maintenance")) {
-        char hv[16]={0}; int hh=hs_get_var(&hm->query,"hours",hv,sizeof hv);
-        char *b=maintenance_digest(g_db, hh>0?atoi(hv):24);
-        /* NULL is a failed build, not an empty digest: 500, never a 200 with
-         * no body (audit 2026-11-07; the same for the routes below). */
-        reply_json(c,b?200:500,b?b:"{\"error\":\"server_error\"}"); free(b); return;
+        /* Off-loop (maintenance_route): ~18 statements, each a scan of
+         * collector_repair. NULL is a failed build, not an empty digest: 500,
+         * never a 200 with no body (audit 2026-11-07; the same below). */
+        sem_spawn(c, hm, maintenance_route, "", "", 0);
+        return;
       }
       /* The next pages of the digest's and the pipeline view's lists:
        *   GET /api/admin/maintenance/lists/:name?hours=&limit=&offset=
        *   GET /api/admin/maintenance/source/:id/{fetch_log,anomalies,repairs}
        * Both answer {data, page:{limit,offset,count,total,has_more}, meta}. */
       {
-        char lv[16]={0}, ov[16]={0}, hv[16]={0};
-        int hl=hs_get_var(&hm->query,"limit",lv,sizeof lv);
-        int ho=hs_get_var(&hm->query,"offset",ov,sizeof ov);
-        int hh=hs_get_var(&hm->query,"hours",hv,sizeof hv);
-        int lim = hl>0 ? atoi(lv) : 0, off = ho>0 ? atoi(ov) : 0;
         char lname[64]={0}, sid[128]={0};
-        const char *lsub = NULL;
-        if (seg(u,"/api/admin/maintenance/lists/","",lname,sizeof lname)) lsub = "";
-        else if (seg(u,"/api/admin/maintenance/source/","/fetch_log",sid,sizeof sid)) lsub = "fetch_log";
-        else if (seg(u,"/api/admin/maintenance/source/","/anomalies",sid,sizeof sid)) lsub = "anomalies";
-        else if (seg(u,"/api/admin/maintenance/source/","/repairs",sid,sizeof sid))   lsub = "repairs";
-        if (lsub) {
-          int st=200;
-          char *b = *lsub
-            ? maintenance_list(g_db, lsub, sid, 0, lim, off, &st)
-            : maintenance_list(g_db, lname, NULL, hh>0?atoi(hv):24, lim, off, &st);
-          reply_json(c,st,b); free(b); return;
-        }
-      }
-      /* GET /api/admin/maintenance/source/:id — per-source pipeline detail */
-      {
-        char sid[128]={0};
-        if (seg(u,"/api/admin/maintenance/source/","",sid,sizeof sid)) {
-          char *b=maintenance_source_detail(g_db,sid);
-          if (!b){ reply_json(c,404,"{\"error\":\"source_not_found\"}"); return; }
-          reply_json(c,200,b); free(b); return;
+        int mop = 0;
+        if (seg(u,"/api/admin/maintenance/lists/","",lname,sizeof lname)) mop = 1;
+        else if (seg(u,"/api/admin/maintenance/source/","/fetch_log",sid,sizeof sid)) mop = 3;
+        else if (seg(u,"/api/admin/maintenance/source/","/anomalies",sid,sizeof sid)) mop = 4;
+        else if (seg(u,"/api/admin/maintenance/source/","/repairs",sid,sizeof sid))   mop = 5;
+        /* GET /api/admin/maintenance/source/:id — per-source pipeline detail */
+        else if (seg(u,"/api/admin/maintenance/source/","",sid,sizeof sid))           mop = 2;
+        if (mop) {
+          sem_spawn(c, hm, maintenance_route, "", mop == 1 ? lname : sid, mop);
+          return;
         }
       }
       /* POST repair/anomaly/source operator actions */
@@ -4321,10 +5173,21 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         if (hm->method.len != 4 || memcmp(hm->method.buf, "POST", 4) != 0) {
           reply_json(c,405,"{\"error\":\"method_not_allowed\"}"); return;
         }
-        char lv[16]={0};
+        char lv[16]={0}, av[8]={0};
         int hl = hs_get_var(&hm->query,"limit",lv,sizeof lv);
+        int lim = hl > 0 ? atoi(lv) : 0;
+        /* An empty POST used to start the WHOLE survey: thousands of sources,
+         * thousands of outbound requests (audit 2026-12-12). The full run is
+         * asked for by name; anything else names its limit. */
+        if (lim <= 0 && !(hs_get_var(&hm->query,"all",av,sizeof av) > 0 &&
+                          av[0]=='1' && !av[1])) {
+          reply_json(c,400,"{\"error\":\"scope_required\",\"detail\":"
+                     "\"POST ?limit=N to probe the first N candidates, or ?all=1 "
+                     "for every candidate (thousands of outbound requests)\"}");
+          return;
+        }
         int st=202;
-        char *b = pagination_probe_start(g_db, hl>0?atoi(lv):0, &st);
+        char *b = pagination_probe_start(g_db, lim, &st);
         if (st==202) audit_write(g_db,"platform",usr.id,"pagination.probe",NULL,NULL);
         reply_json(c,st,b?b:"{\"error\":\"server_error\"}"); free(b); return;
       }
@@ -4333,6 +5196,16 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       }
       { char pjid[32]={0};
         if (seg(u,"/api/admin/pagination/jobs/","",pjid,sizeof pjid)) {
+          /* DELETE /api/admin/pagination/jobs/:id — stop a running survey
+           * (there was no way to, short of restarting the server). */
+          if (hm->method.len == 6 && memcmp(hm->method.buf, "DELETE", 6) == 0) {
+            int cst = 500;
+            char *cb = pagination_probe_cancel(pjid, &cst);
+            if (cst == 202)
+              audit_write(g_db,"platform",usr.id,"pagination.probe.cancel",pjid,NULL);
+            reply_json(c, cb ? cst : 500, cb ? cb : "{\"error\":\"server_error\"}");
+            free(cb); return;
+          }
           char *b=pagination_probe_status(pjid);
           cJSON *bj = b ? cJSON_Parse(b) : NULL;
           const cJSON *dj = bj ? cJSON_GetObjectItem(bj,"data") : NULL;
@@ -4344,13 +5217,13 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         }
       }
 
+      /* The database explorer runs off the loop (dbexplorer_route): a
+       * COUNT(*) of every big table, all 110k sources rows, or a LIKE scan. */
       if (eq(u,"/api/db/tables")) {
-        char *b=dbexplorer_tables(g_db);
-        reply_json(c,b?200:500,b?b:"{\"error\":\"server_error\"}"); free(b); return;
+        sem_spawn(c, hm, dbexplorer_route, "", "", 0); return;
       }
       if (eq(u,"/api/db/scheduler")) {
-        char *b=dbexplorer_scheduler(g_db);
-        reply_json(c,b?200:500,b?b:"{\"error\":\"server_error\"}"); free(b); return;
+        sem_spawn(c, hm, dbexplorer_route, "", "", 1); return;
       }
       /* /api/db/tables/:name
        *
@@ -4366,15 +5239,8 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       size_t off=strlen("/api/db/tables/");
       if (u.len>off){ size_t sl=u.len-off; if(sl<sizeof enc){
         memcpy(enc,u.buf+off,sl); hs_url_decode(enc,sl,tn,sizeof tn,0);} }
-      char lv[16]={0},ov[16]={0},qv[256]={0},obv[64]={0},odv[8]={0};
-      int hl=hs_get_var(&hm->query,"limit",lv,sizeof lv);
-      int ho=hs_get_var(&hm->query,"offset",ov,sizeof ov);
-      hs_get_var(&hm->query,"q",qv,sizeof qv);
-      hs_get_var(&hm->query,"orderBy",obv,sizeof obv);
-      hs_get_var(&hm->query,"orderDir",odv,sizeof odv);
-      char *b=dbexplorer_table(g_db,tn,hl>0?atoi(lv):0,ho>0?atoi(ov):0,qv,obv,odv);
-      if (!b){ reply_json(c,400,"{\"error\":\"unknown table\"}"); return; }
-      reply_json(c,200,b); free(b); return;
+      sem_spawn(c, hm, dbexplorer_route, "", tn, 2);
+      return;
     }
 
     /* ---- P7 Wave 4: /api/geocode + /api/plateau (under /api auth) ---- */
@@ -4394,7 +5260,7 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       snprintf(oa.s2, sizeof oa.s2, "%s", as);
       if (ob_offload(c, &oa)) return;
       char *b=geoproxy_geocode_forward(qs,as);
-      reply_json(c,200,b); free(b); return;
+      reply_json(c,geocode_status(b),b?b:"{\"error\":\"server_error\"}"); free(b); return;
     }
     if (eq(u,"/api/geocode/reverse")) {
       char la[32]={0},lo[32]={0};
@@ -4406,7 +5272,25 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       oa.kind = OB_REVERSE; oa.lat = lat; oa.lon = lon;
       if (ob_offload(c, &oa)) return;
       char *b=geoproxy_geocode_reverse(lat,lon);
-      reply_json(c,200,b); free(b); return;
+      reply_json(c,geocode_status(b),b ? b : "{\"error\":\"server_error\"}"); free(b); return;
+    }
+    /* GET /api/world/weather/wind — NOAA GFS 10 m wind (core/windapi.c).
+     * No params: {run, times[]}; ?run=&time= (or ?time=): the decoded grid,
+     * u/v in tenths of m/s. Off-loop: a miss downloads from NOMADS. */
+    if (eq(u,"/api/world/weather/wind")) {
+      ob_arg oa = {0};
+      oa.kind = OB_WIND;
+      int ht = hs_get_var(&hm->query,"time",oa.s2,sizeof oa.s2);
+      if (ht <= 0) ht = hs_get_var(&hm->query,"t",oa.s2,sizeof oa.s2);
+      hs_get_var(&hm->query,"run",oa.s1,sizeof oa.s1);
+      if (ht <= 0) oa.s2[0] = 0;
+      if (oa.s1[0] && !oa.s2[0]) {
+        reply_json(c,400,"{\"error\":\"time is required with run\"}"); return;
+      }
+      if (ob_offload(c, &oa)) return;
+      int st = 200;
+      char *b = oa.s2[0] ? windapi_at(oa.s1, oa.s2, &st) : windapi_index(&st);
+      reply_json(c, st, b ? b : "{\"error\":\"server_error\"}"); free(b); return;
     }
     if (eq(u,"/api/plateau/tilesets")) {
       char lv[16]={0}; int hl=hs_get_var(&hm->query,"lod",lv,sizeof lv);
@@ -4470,12 +5354,10 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       }
       tenant_ctx tc;
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
-      char rv[8] = {0};
-      int refresh = hs_get_var(&hm->query, "refresh", rv, sizeof rv) > 0 &&
-                    rv[0] == '1';
-      char *body = vocabapi_get(g_db, tc.tenant_id, refresh);
-      if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
-      reply_json(c, 200, body); free(body); return;
+      /* Off-loop: on a cache miss (or ?refresh=1, which anyone may send) it
+       * groups the whole of intel_items by record_type. */
+      sem_spawn(c, hm, misc_scan_route, tc.tenant_id, "", 0);
+      return;
     }
 
     /* GET /api/breach/search?q=&type=&limit=&offset= — search materialized breach
@@ -4525,23 +5407,44 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         if (bdy) { memcpy(bdy, hm->body.buf, hm->body.len); bdy[hm->body.len] = 0; } }
       cJSON *b = bdy ? cJSON_Parse(bdy) : NULL;
       free(bdy);
+      /* A body that is not a JSON object, or a predicate carrying a term the
+       * matcher does not know, is refused: it used to preview an empty
+       * predicate (everything) with 200. */
+      if (hm->body.len && !cJSON_IsObject(b)) {
+        if (b) cJSON_Delete(b);
+        reply_json(c, 400, "{\"error\":\"invalid_json\",\"detail\":"
+                   "\"the body must be a JSON object\"}");
+        return;
+      }
       cJSON *pred = b ? cJSON_GetObjectItem(b, "predicate") : NULL;
+      if (pred && !cJSON_IsNull(pred) && !cJSON_IsObject(pred)) {
+        cJSON_Delete(b);
+        reply_json(c, 400, "{\"error\":\"predicate must be an object\"}");
+        return;
+      }
+      { char eb[160];
+        const char *ue = alertsapi_predicate_keys_check(pred, eb, sizeof eb);
+        if (ue) {
+          cJSON *er = cJSON_CreateObject();
+          cJSON_AddStringToObject(er, "error", ue);
+          char *es = cJSON_PrintUnformatted(er);
+          cJSON_Delete(er);
+          cJSON_Delete(b);
+          reply_json(c, 400, es ? es : "{\"error\":\"unknown predicate term\"}");
+          free(es);
+          return;
+        } }
       cJSON *sn = b ? cJSON_GetObjectItem(b, "since") : NULL;
       char *pj = pred ? cJSON_PrintUnformatted(pred) : NULL;
-      /* A semantic rule's preview embeds its description and scans the
-       * vector index: off the event loop (apv_spawn). */
-      if (alert_sem_is_semantic(pred)) {
-        apv_spawn(c, tc.tenant_id, pj,
-                  (sn && cJSON_IsString(sn)) ? sn->valuestring : NULL);
-        free(pj); cJSON_Delete(b); return;
-      }
-      int status = 200;
-      char *body = alert_eval_preview(g_db, tc.tenant_id, pj,
-        (sn && cJSON_IsString(sn)) ? sn->valuestring : NULL, &status);
+      /* Every preview runs off the event loop (apv_spawn). A semantic rule
+       * embeds its description and scans the vector index; any other rule
+       * replays the predicate over the tenant's stored history, which is a
+       * walk of intel_items. Only the semantic kind used to be moved. */
+      apv_spawn(c, tc.tenant_id, pj,
+                (sn && cJSON_IsString(sn)) ? sn->valuestring : NULL);
       free(pj);
       if (b) cJSON_Delete(b);
-      if (!body) { reply_json(c, status, "{\"error\":\"server_error\"}"); return; }
-      reply_json(c, status, body); free(body); return;
+      return;
     }
     /* ---- /api/alert-events[...] — notification inbox (roadmap item 11).
      * "/api/alert-events" does not share the "/api/alerts" prefix, but the
@@ -4706,22 +5609,13 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
       tenant_ctx tc;
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
-      /* ?q= embeds the query (a semantic timeline): off-loop. */
-      { char tq[8] = {0};
-        int tqn = hs_get_var(&hm->query, "q", tq, sizeof tq);
-        if (tqn > 0 || tqn == -3) {
-          sem_spawn(c, hm, timelineapi_route, tc.tenant_id, "", 0); return; } }
-      /* qs_copy_or_414, not a clamp: the timeline query string IS the filter
-       * set (kinds, window, cursor, limit). Truncating it at 1023 bytes handed
-       * timelineapi_query a mangled — or, on a boundary, empty — filter and it
-       * answered with its widest default view. A caller that asked to narrow
-       * must never be given everything instead. */
-      char qs[1024] = {0};
-      if (qs_copy_or_414(c, hm, qs, sizeof qs)) return;
-      int status = 200;
-      char *body = timelineapi_query(g_db, &tc, qs, &status);
-      if (!body) { reply_json(c, status, "{\"error\":\"server_error\"}"); return; }
-      reply_json(c, status, body); free(body); return;
+      /* Always off-loop: ?q= embeds the query, and without it the histogram
+       * still counts every row of a window of up to 366 days. The query
+       * string IS the filter set (kinds, window, cursor, limit), so one too
+       * long for the worker is refused by sem_spawn (414), never truncated —
+       * a caller that asked to narrow must not be given everything instead. */
+      sem_spawn(c, hm, timelineapi_route, tc.tenant_id, "", 0);
+      return;
     }
 
 
@@ -4901,37 +5795,28 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
     if (eq(u, "/api/evidence/gc")) {
       if (hs_strcmp(hm->method, hs_cstr("POST")) != 0) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
-      /* operator: enforced by the route table (evidence-gc) */
-      char *body = evidence_gc(g_db);
-      if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
-      audit_write(g_db, "platform", usr.id, "evidence.gc.run", NULL, body);
-      reply_json(c, 200, body); free(body); return;
+      /* operator: enforced by the route table (evidence-gc).
+       * Off-loop: groups up to 200,000 evidence rows and stats their blobs.
+       * The audit row is written by the worker, under this operator. */
+      sem_spawn(c, hm, misc_scan_route, usr.id, "", 3);
+      return;
     }
     if (eq(u, "/api/evidence/verify")) {
       /* operator: enforced by the route table (evidence-verify), which
-       * answers with the same {"error":"forbidden"}. */
-      char *body = evidence_verify(g_db);
-      if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
-      reply_json(c, 200, body); free(body); return;
+       * answers with the same {"error":"forbidden"}.
+       * Off-loop: re-hashes up to 100,000 chain rows. */
+      sem_spawn(c, hm, misc_scan_route, "", "", 2);
+      return;
     }
     { char eid[128] = {0};
       if (seg(u, "/api/evidence/", "/raw", eid, sizeof eid)) {
-        unsigned char *bytes = NULL; size_t blen = 0;
-        char sha[72] = {0}; int status = 200;
-        char *errj = evidence_raw(g_db, &usr, eid, &bytes, &blen, sha, &status);
-        if (errj) { reply_json(c, status, errj); free(errj); return; }
-        hs_printf(c,
-          "HTTP/1.1 200 OK\r\n"
-          "Content-Type: application/octet-stream\r\n"
-          "Content-Length: %lu\r\n"
-          "X-JO-Evidence-SHA256: %s\r\n"
-          "Content-Disposition: attachment; filename=\"evidence-%s.bin\"\r\n"
-          "X-Content-Type-Options: nosniff\r\n"
-          "Cache-Control: no-store\r\n%s\r\n",
-          (unsigned long)blen, sha, eid, cors_h(c));
-        hs_send(c, bytes, blen);
-        c->is_resp = 0;
-        free(bytes);
+        /* Off-loop: reads and re-hashes a blob of up to 256 MB. No inline
+         * fallback — ob_offload answers 503 itself when it cannot start. */
+        ob_arg oa = {0};
+        oa.kind = OB_EVIDENCE_RAW;
+        snprintf(oa.s1, sizeof oa.s1, "%s", eid);
+        oa.usr = usr;
+        if (!ob_offload(c, &oa)) reply_busy(c);
         return;
       } }
 
@@ -4957,10 +5842,11 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
      * below, which would otherwise never see it anyway but the ordering is
      * what makes that obvious. */
     if (eq(u, "/api/camera-stills/capabilities")) {
-      /* operator: enforced by the route table (camera-stills-capabilities) */
-      char *body = camera_stills_capabilities(g_db);
-      if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
-      reply_json(c, 200, body); free(body); return;
+      /* operator: enforced by the route table (camera-stills-capabilities).
+       * Off-loop: an unindexed COUNT over intel_items plus two aggregates
+       * over camera_stills. */
+      sem_spawn(c, hm, misc_scan_route, "", "", 1);
+      return;
     }
     /* GET /api/cameras/visual-search?q=&bbox=&since=&k= — cameras by what
      * their frames show (core/visualsearchapi.h). Embeds q via the vision
@@ -4991,29 +5877,20 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         char lv[16] = {0}, cv2[512] = {0};
         int hl2 = hs_get_var(&hm->query, "limit", lv, sizeof lv);
         hs_get_var(&hm->query, "cursor", cv2, sizeof cv2);
-        char *body = camera_stills_list(g_db, cid2, hl2 > 0 ? atoi(lv) : 0,
-                                        cv2[0] ? cv2 : NULL);
+        char *body = camera_stills_list_as(g_db, cid2, hl2 > 0 ? atoi(lv) : 0,
+                                           cv2[0] ? cv2 : NULL,
+                                           opgate_check(&usr) == 0);
         if (!body) { reply_json(c, 404, "{\"error\":\"not_found\"}"); return; }
         reply_json(c, 200, body); free(body); return;
       } }
     { char sid2[128] = {0};
       if (seg(u, "/api/camera-stills/", "/raw", sid2, sizeof sid2)) {
-        unsigned char *bytes = NULL; size_t blen = 0;
-        char sha[72] = {0}; int status = 200;
-        char *errj = camera_stills_raw(g_db, &usr, sid2, &bytes, &blen, sha, &status);
-        if (errj) { reply_json(c, status, errj); free(errj); return; }
-        hs_printf(c,
-          "HTTP/1.1 200 OK\r\n"
-          "Content-Type: application/octet-stream\r\n"
-          "Content-Length: %lu\r\n"
-          "X-JO-Still-SHA256: %s\r\n"
-          "Content-Disposition: attachment; filename=\"still-%s.jpg\"\r\n"
-          "X-Content-Type-Options: nosniff\r\n"
-          "Cache-Control: no-store\r\n%s\r\n",
-          (unsigned long)blen, sha, sid2, cors_h(c));
-        hs_send(c, bytes, blen);
-        c->is_resp = 0;
-        free(bytes);
+        /* Off-loop, as /api/evidence/:id/raw above. */
+        ob_arg oa = {0};
+        oa.kind = OB_STILL_RAW;
+        snprintf(oa.s1, sizeof oa.s1, "%s", sid2);
+        oa.usr = usr;
+        if (!ob_offload(c, &oa)) reply_busy(c);
         return;
       } }
 
@@ -5232,6 +6109,16 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         oa.tc = tc;
         if (ob_offload(c, &oa)) { free(bdy); return; }
       }
+      /* POST domains/verify waits on a DNS-over-HTTPS lookup: on a worker too.
+       * The worker owns the body; if no thread could be started ob_offload
+       * hands it back and the request is served inline as before. */
+      if (!strcmp(meth, "POST") && !strcmp(mid, "domains") && !strcmp(act, "verify")) {
+        ob_arg oa = {0};
+        oa.kind = OB_BREACH_VERIFY;
+        oa.tc = tc;
+        oa.body = bdy;
+        if (ob_offload(c, &oa)) return;
+      }
       int status = 200;
       char *body = breach_monitors_api(g_db, &tc, meth, mid, act, bdy,
                                        cv[0] ? cv : NULL,
@@ -5449,16 +6336,21 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
        * can recover. /api/audit[/verify] are strict like every other route. */
 
       /* ?scope=platform (2026-11-12): the operator chain — rows written under
-       * the reserved "platform" tenant (break-glass, cadence/schedule/threshold
+       * the reserved "platform" tenant (cadence/schedule/threshold
        * edits, collector runs, raw evidence reads) — had no reader. Platform
        * operator only, decided BEFORE tenant resolution so an operator with no
-       * workspace membership (a break-glass session) can still read it; a
+       * workspace membership can still read it; a
        * workspace owner/admin gets 403. The decision is
        * tenantapi_audit_chain(), pinned in tests/unit/test_audit_chain.c. */
       if (!eq(u, "/api/me")) {
         char scv[24] = {0};
         int hs = hs_get_var(&hm->query, "scope", scv, sizeof scv);
-        if (hs < 0) { reply_json(c, 400, "{\"error\":\"bad_scope\"}"); return; }
+        /* -4 is "no such parameter" (httpsrv.c), which is the documented
+         * default, the workspace chain. Treating every negative as bad made
+         * the route answer 400 bad_scope to a request with no ?scope= at all
+         * (audit 2026-12-12). Only a scope that is present and unreadable
+         * (too long, bad escape) is refused. */
+        if (hs < 0 && hs != -4) { reply_json(c, 400, "{\"error\":\"bad_scope\"}"); return; }
         if (hs > 0 && strcmp(scv, "workspace") != 0) {
           int oc = opgate_check(&usr);
           if (oc == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
@@ -5535,8 +6427,10 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       const int e_op = (opgate_check(&usr) == 0);
 
     if (eq(u, "/api/entities/stats")) {
-      char *body = entityapi_stats_scoped(g_db, etc.tenant_id, e_op);
-      reply_json(c, 200, body); free(body); return;
+      /* Off-loop (entities_route): six uncached COUNTs, one of them over
+       * effectively the whole of intel_items. */
+      sem_spawn(c, hm, entities_route, etc.tenant_id, "", e_op);
+      return;
     }
     if (eq(u, "/api/entities/search")) {
       char qv[512] = {0}, tv[128] = {0}, lv[16] = {0}, ov[16] = {0};
@@ -5569,12 +6463,51 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         if (!eb) { reply_json(c, 500, "{\"error\":\"search_failed\"}"); return; }
         reply_json(c, 200, eb); free(eb); return;
       }
-      char *body = entityapi_search_scoped(g_db, qs, ht > 0 ? tv : NULL,
-                                           hl > 0 ? atoi(lv) : 0,
-                                           ho > 0 ? atoi(ov) : 0,
-                                           etc.tenant_id, e_op);
-      if (!body) { reply_json(c, 500, "{\"error\":\"search_failed\"}"); return; }
-      reply_json(c, 200, body); free(body); return;
+      /* A real query goes off-loop (entities_route): an unbounded COUNT of
+       * the full-text matches and a sort of all of them by mention count,
+       * fired once per keystroke by the search box. */
+      sem_spawn(c, hm, entities_route, etc.tenant_id, "search", e_op);
+      return;
+    }
+    /* GET /api/entities/merge-review?status=&limit=&offset= — the merges a
+     * person has to decide (core/entity_review.h). A member sees the pairs
+     * of its own workspace and the shared graph; an operator every pair. */
+    if (eq(u, "/api/entities/merge-review")) {
+      /* Off-loop (routes.c RR_WORKER): the tenant view checks every shared
+       * entity's mentions against the item attribution, per row. */
+      sem_spawn(c, hm, merge_review_list_route, etc.tenant_id, "", e_op);
+      return;
+    }
+    /* POST /api/entities/merge-review/approve|reject {"entity_a","entity_b"}:
+     * a platform operator's decision (the route table gates it). */
+    if (eq(u, "/api/entities/merge-review/approve") ||
+        eq(u, "/api/entities/merge-review/reject")) {
+      if (!e_op) { reply_json(c, 403, "{\"error\":\"operator_required\"}"); return; }
+      const int rej = eq(u, "/api/entities/merge-review/reject");
+      char ea[300] = {0}, eb2[300] = {0};
+      int okb = 0;
+      if (hm->body.len && hm->body.len < 4096) {
+        cJSON *jb = cJSON_ParseWithLength(hm->body.buf, hm->body.len);
+        const cJSON *ja = jb ? cJSON_GetObjectItem(jb, "entity_a") : NULL;
+        const cJSON *jbb = jb ? cJSON_GetObjectItem(jb, "entity_b") : NULL;
+        if (cJSON_IsString(ja) && cJSON_IsString(jbb) && ja->valuestring[0] &&
+            jbb->valuestring[0] && strlen(ja->valuestring) < sizeof ea &&
+            strlen(jbb->valuestring) < sizeof eb2 &&
+            !strchr(ja->valuestring, '\x1f') && !strchr(jbb->valuestring, '\x1f')) {
+          snprintf(ea, sizeof ea, "%s", ja->valuestring);
+          snprintf(eb2, sizeof eb2, "%s", jbb->valuestring);
+          okb = 1;
+        }
+        cJSON_Delete(jb);
+      }
+      if (!okb) {
+        reply_json(c, 400, "{\"error\":\"entity_a_and_entity_b_required\"}");
+        return;
+      }
+      char pid[600];
+      snprintf(pid, sizeof pid, "%s\x1f%s", ea, eb2);
+      sem_spawn(c, hm, merge_review_route, usr.id, pid, rej);
+      return;
     }
     if (starts(u, "/api/entities/")) {
       /* parse "/api/entities/<type>/<id>[/graph|/mentions]" */
@@ -5608,6 +6541,15 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
                                         etc.tenant_id, e_op);
           notfound = !body;
         } else if (strcmp(tail, "mentions") == 0) {
+          /* Off-loop (entities_route): for a hub entity this counts, joins
+           * and sorts millions of mention rows. The type and id travel in
+           * the worker's one id field; a pair too long for it is answered
+           * inline below rather than cut short. */
+          { char mid[sizeof ((sem_arg *)0)->id];
+            if (snprintf(mid, sizeof mid, "m\x1f%s\x1f%s", type, eid) < (int)sizeof mid) {
+              sem_spawn(c, hm, entities_route, etc.tenant_id, mid, e_op);
+              return;
+            } }
           char lv[16] = {0}, ov[16] = {0};
           int hl = hs_get_var(&hm->query, "limit", lv, sizeof lv);
           int ho = hs_get_var(&hm->query, "offset", ov, sizeof ov);
@@ -5663,15 +6605,46 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
      * route. Explicit (the generic /api/data/ matcher below rejects a
      * 2-segment tail). Plain-auth, not operator-gated (== Node data router). */
     if (eq(u, "/api/data/cameras/discovery-feed")) {
-      char lv[16]={0}, cv[1024]={0}, chv[256]={0};
-      int hl = hs_get_var(&hm->query, "limit",   lv,  sizeof lv);
-      int hc = hs_get_var(&hm->query, "cursor",  cv,  sizeof cv);
-      int hh = hs_get_var(&hm->query, "channel", chv, sizeof chv);
-      char *body = camera_discovery_feed(g_db, hl > 0 ? atoi(lv) : 500,
-                     hc > 0 ? cv : NULL, hh > 0 ? chv : NULL);
-      if (!body) { reply_json(c, 500,
-        "{\"error\":\"Failed to load discovery feed\"}"); return; }
-      reply_json(c, 200, body); free(body); return;
+      /* Off-loop: sorts every camera row on a JSON field no index covers. */
+      sem_spawn(c, hm, misc_scan_route, "", "", 5);
+      return;
+    }
+
+    /* GET /api/world/{aviation,cameras}/... — OSIRIS aircraft card + camera
+     * viewer lookups (core/worldmobapi.c). Upstream lookups run off-loop. */
+    if (eq(u, "/api/world/cameras/details")) {
+      char *ids = NULL;
+      {
+        size_t cap = 8192;
+        ids = calloc(1, cap);
+        if (ids) hs_get_var(&hm->query, "ids", ids, cap);
+      }
+      int st = 500;
+      char *body = ids ? worldmob_camera_details(g_db, ids, &st) : NULL;
+      free(ids);
+      if (!body) { reply_json(c, 500, "{\"error\":\"camera details failed\"}"); return; }
+      reply_json(c, st, body); free(body); return;
+    }
+    if (eq(u, "/api/world/aviation/live") || eq(u, "/api/world/aviation/aircraft") ||
+        eq(u, "/api/world/aviation/route") || eq(u, "/api/world/cameras/resolve")) {
+      ob_arg oa = {0};
+      oa.kind = OB_WORLDMOB;
+      const char *what = eq(u, "/api/world/aviation/live") ? "live"
+                       : eq(u, "/api/world/aviation/aircraft") ? "aircraft"
+                       : eq(u, "/api/world/aviation/route") ? "route" : "resolve";
+      const char *param = !strcmp(what, "route") ? "callsign"
+                        : !strcmp(what, "resolve") ? "url" : "hex";
+      snprintf(oa.s1, sizeof oa.s1, "%s", what);
+      int got = hs_get_var(&hm->query, param, oa.s2, sizeof oa.s2);
+      if (got < 0 || (size_t)got >= sizeof oa.s2 - 1) {
+        reply_json(c, 400, "{\"error\":\"missing or over-long parameter\"}");
+        return;
+      }
+      if (ob_offload(c, &oa)) return;
+      int st = 500;
+      char *body = worldmob_lookup(oa.s1, oa.s2, &st);
+      if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
+      reply_json(c, st, body); free(body); return;
     }
 
     /* GET /api/data/cameras/proxy?camera_uid= — port of data.js cameras/proxy.
@@ -5879,14 +6852,36 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
             return;
           }
         }
+        /* The layer reads intel_items: scope it to the caller's tenant (own
+         * rows + the shared corpus), as every other intel read is. */
+        tenant_ctx dtc;
+        if (tenant_or_reply(c, hm, &usr, &dtc) != 0) return;
+        /* ?offset=N: the next page of a capped cold sweep layer, as its
+         * _meta.next_offset names it. Anything but a non-negative integer is
+         * refused rather than read as 0 (that would serve page 1 again). */
+        long long doff = 0;
+        { char ov[32] = {0};
+          if (hs_get_var(&hm->query, "offset", ov, sizeof ov) > 0) {
+            char *oe = NULL;
+            errno = 0;
+            doff = strtoll(ov, &oe, 10);
+            if (errno || !oe || *oe || oe == ov || doff < 0) {
+              reply_json(c, 400, "{\"error\":\"bad_offset\",\"detail\":"
+                         "\"offset must be a non-negative integer\"}");
+              return;
+            }
+          } }
         /* Deferred to a worker: this can run a collector (see datarun_thread
          * for the measurement that forced it). */
         if (!worker_admit()) { reply_busy(c); return; }
         datarun_arg *da = calloc(1, sizeof *da);
         if (da) {
           da->mgr = c->mgr; da->cid = c->id; da->db = g_db;
+          da->offset = doff;
+          snprintf(da->tenant, sizeof da->tenant, "%s", dtc.tenant_id);
           snprintf(da->uid, sizeof da->uid, "%s", usr.id);
           da->usr = usr;
+          da->email_verified = auth_email_verified();
           { hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
             if (xt && xt->len < sizeof da->xtid) { memcpy(da->xtid, xt->buf, xt->len); da->xtid[xt->len] = 0; } }
           /* Refuse rather than truncate, like the /run route: a truncated id
@@ -5906,7 +6901,10 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         /* Thread spawn failed (rare): run inline rather than drop the request.
          * This is the old behaviour, freeze included, and it is the right
          * trade for an allocation failure that should not happen. */
-        char *body = sweepapi_data(g_db, did);
+        int foff = doff > 2147483647LL ? 2147483647 : (int)doff;
+        char *body = dataapi_layer_is_fused(did)
+                       ? dataapi_layer_fc(g_db, did, dtc.tenant_id, 0, foff) : NULL;
+        if (!body) body = sweepapi_data_at(g_db, did, doff);
         datarun_arg ia = {0};
         snprintf(ia.uid, sizeof ia.uid, "%s", usr.id);
         snprintf(ia.id, sizeof ia.id, "%s", did);
@@ -5914,7 +6912,8 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         { hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
           if (xt && xt->len < sizeof ia.xtid) { memcpy(ia.xtid, xt->buf, xt->len); ia.xtid[xt->len] = 0; } }
         int refused = 0;
-        if (!body) body = dataapi_layer_admit(g_db, did, data_allow_run, &ia,
+        if (!body) body = dataapi_layer_admit(g_db, did, dtc.tenant_id,
+                                              data_allow_run, &ia,
                                               &refused);  /* generic layer */
         if (ia.claimed) run_end(ia.id);
         if (refused && ia.denied) { reply_json(c, ia.denied, ia.deny_body); return; }
@@ -5922,6 +6921,30 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
           "{\"error\":\"collector_run_rate_limited\"}"); return; }
         if (body) { reply_json(c, 200, body); free(body); return; }
       }
+    }
+
+    /* /api/world/{places,sanctions,dossier} — core/worldapi.h (OSIRIS places,
+     * sanctions screen and region dossier). Off-loop: each may call one
+     * upstream (Wikidata, OSRM/Valhalla, OpenSanctions) or scan a radius. */
+    if (starts(u, "/api/world/places/") || starts(u, "/api/world/sanctions") ||
+        starts(u, "/api/world/dossier") || starts(u, "/api/world/digest")) {
+      char wp[256] = {0};
+      size_t pre = strlen("/api/world");
+      size_t sl = u.len - pre;
+      if (sl >= sizeof wp) {
+        reply_json(c, 414, "{\"error\":\"uri_too_long\"}");
+        return;
+      }
+      memcpy(wp, u.buf + pre, sl); wp[sl] = 0;
+      /* dossier and digest read intel_items, which is tenant-scoped */
+      if (starts(u, "/api/world/dossier") || starts(u, "/api/world/digest")) {
+        tenant_ctx tc;
+        if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
+        sem_spawn(c, hm, worldapi_route, tc.tenant_id, wp, opgate_check(&usr) == 0);
+      } else {
+        sem_spawn(c, hm, worldapi_route, "", wp, opgate_check(&usr) == 0);
+      }
+      return;
     }
 
     /* /api/transit* — port of routes/transit.js (transport sweep + gtfs_*). */
@@ -5988,12 +7011,48 @@ static void httpd_install_signal_handlers(void) {
   sigaction(SIGPIPE, &ign, NULL);
 }
 
+/* ── how long one request held the event loop ──────────────────────────────
+ *
+ * Every handler that does not hand its work to a thread runs on the one thread
+ * that also answers /api/health, pumps every SSE stream and delivers every
+ * worker's reply. This measures it for every request, always: a handler that
+ * holds the loop for JO_HTTP_SLOW_MS (default 100; 0 = off) or longer is named
+ * in the log with how long it held it. A route that shows up here is a route
+ * to move onto a worker (sem_spawn and friends). Throttled to a few lines a
+ * second so a polled slow route cannot flood the log; the count of suppressed
+ * lines is carried on the next one. */
+static void loop_slow_note(const char *what, uint64_t dt) {
+  static int lim = -1;
+  if (lim < 0) lim = jo_env_int("JO_HTTP_SLOW_MS", 100, 0, INT_MAX);
+  if (lim <= 0 || dt < (uint64_t) lim) return;
+  static uint64_t win_start; static int win_lines; static long suppressed;
+  uint64_t now = hs_millis();              /* loop thread only: no lock */
+  if (now - win_start >= 1000) { win_start = now; win_lines = 0; }
+  if (win_lines >= 5) { suppressed++; return; }
+  win_lines++;
+  if (suppressed) {
+    fprintf(stderr, "[httpd] slow on the event loop: %s held it %llu ms "
+                    "(%ld more not logged)\n", what, (unsigned long long)dt, suppressed);
+    suppressed = 0;
+  } else {
+    fprintf(stderr, "[httpd] slow on the event loop: %s held it %llu ms\n",
+            what, (unsigned long long)dt);
+  }
+}
+
 /* The event-loop entry. A request that runs SQLite on this thread is bounded by
  * JO_LOOP_QUERY_MS (core/loopdl.c): an overrun is interrupted, whatever the
  * route made of the failed query is withdrawn from the send buffer, and the
  * client is told 503 and why, rather than every client waiting behind it. */
 static void fn_deadline(hs_conn *c, int ev, void *ev_data) {
   if (ev != HS_EV_HTTP_MSG) { fn(c, ev, ev_data); return; }
+  /* Copied first: the handler may consume the receive buffer these point at. */
+  hs_req *hm = ev_data;
+  char what[176];
+  snprintf(what, sizeof what, "%.*s %.*s",
+           (int)(hm->method.len > 8 ? 8 : hm->method.len), hm->method.buf,
+           (int)(hm->uri.len > 160 ? 160 : hm->uri.len), hm->uri.buf);
+  uint64_t t0 = hs_millis();
   size_t sent0 = c->send.len;
   loopdl_arm();
   fn(c, ev, ev_data);
@@ -6004,6 +7063,7 @@ static void fn_deadline(hs_conn *c, int ev, void *ev_data) {
     snprintf(hb, sizeof hb, "Content-Type: application/json\r\nRetry-After: 5\r\n%s", cors_h(c));
     hs_reply(c, 503, hb, "%s", loopdl_body());
   }
+  loop_slow_note(what, hs_millis() - t0);
 }
 
 int httpd_serve(db_handle *db, int port) {
@@ -6017,6 +7077,14 @@ int httpd_serve(db_handle *db, int port) {
                 jo_env_int("JO_HTTP_HEADER_TIMEOUT_SEC", 30, 1, 3600) * 1000L,
                 jo_env_int("JO_HTTP_IDLE_TIMEOUT_SEC", 120, 1, 86400) * 1000L,
                 jo_env_int("JO_HTTP_MAX_CONNS", 1024, 1, 100000));
+  /* Total body deadline (slow-body DoS: a byte per read gap kept a connection
+   * and its body buffer forever). The edge in front of this server enforces
+   * its own, tighter limits too: docs/deploy/reverse-proxy.md. */
+  hs_mgr_body_deadline(mgr,
+                jo_env_int("JO_HTTP_BODY_TIMEOUT_SEC", 120, 1, 86400) * 1000L);
+  /* At most JO_HTTP_PEER_MAX open connections per non-loopback peer (0 = no
+   * cap). Loopback is the reverse proxy and is exempt (httpsrv.h). */
+  hs_mgr_peer_cap(mgr, jo_env_int("JO_HTTP_PEER_MAX", 64, 0, 100000), 0);
   /* Loopback by default. There is no TLS anywhere in this server — no
    * SSL_CTX, nothing to switch on — and every authenticated request carries
    * a Supabase bearer and X-Tenant-Id, while GET /api/tenant-keys/:name returns

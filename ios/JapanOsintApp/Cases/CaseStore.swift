@@ -222,9 +222,18 @@ final class CaseStore: ObservableObject {
     /// success or failure to the user. Silent on error on purpose: this is
     /// background reconciliation of `updated_at` / item count, not an action
     /// the user is waiting on, and a second error banner for an operation that
-    /// visibly succeeded would be misinformation.
+    /// visibly succeeded would be misinformation. But the cached item count
+    /// is now known to be out of date (the mutation changed it), so a failed
+    /// re-read forgets it: the row renders "unknown" (no chip), never the
+    /// pre-mutation count as if it were current.
     func refreshRow(_ id: String) async {
-        guard let detail = try? await apiClient.api.caseDetail(id) else { return }
+        let detail: CaseDetail
+        do {
+            detail = try await apiClient.api.caseDetail(id)
+        } catch {
+            itemCounts[id] = nil
+            return
+        }
         apply(detail)
         if let counts = detail.item_counts {
             itemCounts[id] = counts.values.reduce(0, +)
@@ -497,8 +506,6 @@ func caseRelativeTime(_ raw: String?) -> String {
 /// it.
 func caseAbsoluteTime(_ raw: String?) -> String {
     guard let d = caseDate(raw) else { return raw ?? "—" }
-    let f = DateFormatter()
-    f.dateStyle = .medium
-    f.timeStyle = .short
-    return f.string(from: d)
+    // UTC and labelled (Shared/DateFormatting.swift), not the device's zone.
+    return utcStamp(d, format: "yyyy-MM-dd HH:mm")
 }

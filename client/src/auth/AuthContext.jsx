@@ -6,6 +6,7 @@ import {
 } from './session.js';
 import { makePkcePair, AuthError } from './supabase.js';
 import { claimLocalData, releaseLocalData } from './localData.js';
+import { clearQueryCache, getQueryScope, setQueryScope } from '../api/queryClient.js';
 
 installFetchInterceptor();
 
@@ -51,6 +52,9 @@ export function AuthProvider({ children }) {
     if (m?.user?.id) claimLocalData(m.user.id);
     setMe(m);
     if (m?.tenant?.id) sessionStore.setTenantId(m.tenant.id);
+    // Cached query answers belong to one (workspace, account): a change of
+    // either clears them and re-keys every query (api/queryClient.js).
+    setQueryScope(m?.tenant?.id ?? sessionStore.tenantId, m?.user?.id ?? null);
   }, []);
 
   // Asks an operator-gated route the cheapest question there is. This used to
@@ -138,6 +142,8 @@ export function AuthProvider({ children }) {
   // refused requests costs one call — and adopt the workspace it reports.
   const tenantRecovery = useRef(null);
   useEffect(() => onTenantRejected(() => {
+    // Whatever was cached under the refused workspace is not this account's.
+    clearQueryCache();
     if (tenantRecovery.current) return;
     tenantRecovery.current = api.get('/api/me')
       .then((m) => adopt(m))
@@ -213,6 +219,9 @@ export function AuthProvider({ children }) {
 
   const switchTenant = useCallback(async (tenantId) => {
     sessionStore.setTenantId(tenantId || null);
+    // Re-key at once: nothing cached for the previous workspace is shown
+    // while /api/me answers (or if it fails).
+    setQueryScope(tenantId || null, getQueryScope()[1]);
     try { adopt(await api.get('/api/me')); } catch (e) { setLastError(e.message); }
   }, [adopt]);
 

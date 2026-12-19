@@ -6,12 +6,10 @@ import React, { useRef, useEffect, useState, useCallback, useMemo, useLayoutEffe
 import maplibregl, { installDeckTransformShim } from '../../utils/maplibre.js';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { MapboxOverlay } from '@deck.gl/mapbox';
-import { Tile3DLayer } from '@deck.gl/geo-layers';
 import { TextLayer } from '@deck.gl/layers';
-import { Tiles3DLoader } from '@loaders.gl/3d-tiles';
 import { Matrix4 } from '@math.gl/core';
 import { LAYER_DEFINITIONS } from '../../hooks/useMapLayers';
-import { renderByModality, GEO_SUFFIXES } from './renderers/modalityRenderers.js';
+import { renderByModality, GEO_SUFFIXES, geometryFamilies, rendererForModality, ARC_DATA_TYPES, arcifyLines } from './renderers/modalityRenderers.js';
 import useLiveVehicles from '../../hooks/useLiveVehicles';
 import { getLayerIcon } from '../../utils/layerIcons';
 import apiUrl from '../../utils/apiUrl.js';
@@ -19,6 +17,7 @@ import { api, ApiError, errorMessage } from '../../api/client.js';
 import { rasterizeIcon } from '../../utils/iconRaster';
 import { useSatelliteTracks } from '../../hooks/useSatelliteTracks.js';
 import { satelliteColor } from '../../utils/satelliteColor.js';
+import FeatureHost from '../../world/features/FeatureHost.jsx';
 
 /* Set once /api/transit/station-boundaries refuses with 501/404 (see the
  * station-footprint effect); module scope = this page session. */
@@ -662,6 +661,48 @@ function removeRasterSublayers(map, layerId) {
   }
 }
 
+/* What the layers built by addLayerToMap depend on besides the paint: the
+ * geometry families present (renderByModality adds a sub-layer per family).
+ * Two collections with the same key get the same layers, so the second can
+ * go to the existing source with setData. null = always rebuild (empty
+ * collection: nothing is drawn; raster: its sub-sources come from the
+ * records themselves). */
+export function layerShapeKey(geojson, layerDef) {
+  if (!geojson || !Array.isArray(geojson.features) || geojson.features.length === 0) return null;
+  if (rendererForModality(layerDef?.modality ?? null) === 'raster') return null;
+  const f = geometryFamilies(geojson);
+  return `${f.point ? 'p' : ''}${f.line ? 'l' : ''}${f.polygon ? 'a' : ''}`;
+}
+
+/** The catalogue layer id a rendered MapLibre layer id belongs to. */
+export function layerTypeOfRenderedLayer(renderedId) {
+  if (renderedId.startsWith('live-vehicles-')) return 'liveVehicle';
+  // Strip known suffixes: -heat/-extrude/-line/-fallback/-ringN, aircraft
+  // bucket suffixes (-b<num>|-mil-b<num>), and the generic -dropline
+  // ground-cross layer.
+  return renderedId
+    .replace('layer-', '')
+    .replace(/-(heat|extrude|line|fallback|dropline|ring[1-4])$/, '')
+    .replace(/(-mil)?-b-?\d+$/, '');
+}
+
+/** Distinct features under a click, top first. One record drawn by several
+ *  sub-layers (icon + ground cross, fill + outline) counts once. */
+export function clickStack(features) {
+  const out = [];
+  const seen = new Set();
+  for (const f of features || []) {
+    if (!f?.layer?.id) continue;
+    const layerType = layerTypeOfRenderedLayer(f.layer.id);
+    const fid = f.id ?? f.properties?.id ?? f.properties?.uid ?? JSON.stringify(f.properties || {});
+    const key = `${layerType}\u0000${fid}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ feature: f, layerType });
+  }
+  return out;
+}
+
 function addLayerToMap(map, layerId, geojson, layerDef, opacity, onNotice) {
   const sourceId = `source-${layerId}`;
   const mainLayerId = `layer-${layerId}`;
@@ -697,6 +738,9 @@ function addLayerToMap(map, layerId, geojson, layerDef, opacity, onNotice) {
   // zoom 10–13 strips out 40 cm–1.6 m of our server-side Chaikin arc points
   // and makes rail polylines render as raw OSM angles. Our server has
   // already run RDP at ~10 cm so the client has nothing useful left to prune.
+  // Observed-link layers (server data_type) draw each two-point link as a
+  // great-circle arc; the record's end points are unchanged.
+  if (ARC_DATA_TYPES.has(layerDef?.data_type)) geojson = arcifyLines(geojson);
   map.addSource(sourceId, { type: 'geojson', data: geojson, tolerance: 0 });
 
   // Intercept `map.addLayer` so that every `type: 'circle'` layer produced
@@ -822,6 +866,146 @@ function addLayerToMapInner(map, layerId, layerDef, opacity, sourceId, mainLayer
           'circle-stroke-width': 1,
           'circle-stroke-color': '#ff4444',
           'circle-stroke-opacity': opacity * 0.5,
+        },
+      });
+      break;
+
+    // GDACS alerts: coloured by the alert level GDACS itself assigned
+    // (Green / Orange / Red; RSS rows carry `alert_level`, the MAP API and CAP
+    // rows `alertlevel`). No level → the layer colour, never a guessed level.
+    // The layer is mixed (CAP rows carry the affected-area polygon), so the
+    // override draws both families itself.
+    case 'disasterAlerts': {
+      const level = ['downcase', ['to-string', ['coalesce', ['get', 'alert_level'], ['get', 'alertlevel'], '']]];
+      const color = ['match', level, 'red', '#d32f2f', 'orange', '#fb8c00', 'green', '#43a047', layerDef.color];
+      map.addLayer({
+        id: `${mainLayerId}-area`, type: 'fill', source: sourceId,
+        filter: ['in', ['geometry-type'], ['literal', ['Polygon', 'MultiPolygon']]],
+        paint: { 'fill-color': color, 'fill-opacity': opacity * 0.2, 'fill-outline-color': color },
+      });
+      map.addLayer({
+        id: mainLayerId, type: 'circle', source: sourceId,
+        filter: ['in', ['geometry-type'], ['literal', ['Point', 'MultiPoint']]],
+        paint: {
+          'circle-radius': ['match', level, 'red', 12, 'orange', 9, 7],
+          'circle-color': color,
+          'circle-opacity': opacity * 0.85,
+          'circle-stroke-width': 1,
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-opacity': opacity * 0.5,
+        },
+      });
+      break;
+    }
+
+    // DeepStateMap: each area keeps the fill/stroke colour the map itself
+    // publishes (occupied red, liberated blue, unknown grey …); markers are
+    // points. Missing style → the layer colour.
+    case 'conflictFrontlines':
+      map.addLayer({
+        id: `${mainLayerId}-area`, type: 'fill', source: sourceId,
+        filter: ['in', ['geometry-type'], ['literal', ['Polygon', 'MultiPolygon']]],
+        paint: {
+          'fill-color': ['coalesce', ['get', 'fill'], layerDef.color],
+          'fill-opacity': ['*', opacity, ['coalesce', ['get', 'fill-opacity'], 0.3]],
+        },
+      });
+      map.addLayer({
+        id: `${mainLayerId}-outline`, type: 'line', source: sourceId,
+        filter: ['in', ['geometry-type'], ['literal', ['Polygon', 'MultiPolygon']]],
+        paint: {
+          'line-color': ['coalesce', ['get', 'stroke'], layerDef.color],
+          'line-width': 1,
+          'line-opacity': opacity * 0.8,
+        },
+      });
+      map.addLayer({
+        id: mainLayerId, type: 'circle', source: sourceId,
+        filter: ['in', ['geometry-type'], ['literal', ['Point', 'MultiPoint']]],
+        paint: {
+          'circle-radius': 5,
+          'circle-color': layerDef.color,
+          'circle-opacity': opacity * 0.85,
+          'circle-stroke-width': 1,
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-opacity': opacity * 0.5,
+        },
+      });
+      break;
+
+    // Conflict zones: each zone is the grid cells its stored events fell in
+    // (core/conflict_zones.h). Colour by the zone's own event_count.
+    case 'conflictZones': {
+      const n = ['to-number', ['coalesce', ['get', 'event_count'], UNMEASURED]];
+      const color = unmeasuredAwareColor(n, [5, '#ffcc80', 20, '#ff7043', 100, '#e53935', 500, '#8e0000']);
+      map.addLayer({
+        id: mainLayerId, type: 'fill', source: sourceId,
+        paint: { 'fill-color': color, 'fill-opacity': opacity * 0.45 },
+      });
+      map.addLayer({
+        id: `${mainLayerId}-outline`, type: 'line', source: sourceId,
+        paint: { 'line-color': color, 'line-width': 1, 'line-opacity': opacity * 0.9 },
+      });
+      break;
+    }
+
+    // Coded conflict events (UCDP GED, ACLED): colour by the coder's own
+    // violence type, size by its fatality estimate (UCDP `best`, ACLED
+    // `fatalities`); no estimate → the small unmeasured dot.
+    case 'conflictEvents': {
+      const deaths = ['to-number', ['coalesce', ['get', 'best'], ['get', 'fatalities'], UNMEASURED]];
+      map.addLayer({
+        id: mainLayerId, type: 'circle', source: sourceId,
+        paint: {
+          'circle-radius': unmeasuredAwareRadius(deaths, [0, 3, 1, 4, 10, 7, 100, 12, 1000, 18]),
+          'circle-color': [
+            'match', ['to-number', ['coalesce', ['get', 'type_of_violence'], 0]],
+            1, '#e53935', 2, '#fb8c00', 3, '#8e24aa',
+            layerDef.color,
+          ],
+          'circle-opacity': opacity * 0.8,
+          'circle-stroke-width': 0.5,
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-opacity': opacity * 0.4,
+        },
+      });
+      break;
+    }
+
+    // Country risk choropleth: INFORM Risk (0-10) as INFORM published it.
+    // A country without an INFORM score is drawn grey, not shaded.
+    case 'countryRisk': {
+      const v = ['to-number', ['coalesce', ['get', 'inform_risk'], UNMEASURED]];
+      map.addLayer({
+        id: mainLayerId, type: 'fill', source: sourceId,
+        paint: {
+          'fill-color': unmeasuredAwareColor(v, [0, '#e8f5e9', 2, '#a5d6a7', 4, '#fff176', 6, '#ff8a65', 8, '#c62828']),
+          'fill-opacity': opacity * 0.55,
+        },
+      });
+      map.addLayer({
+        id: `${mainLayerId}-outline`, type: 'line', source: sourceId,
+        paint: { 'line-color': '#ffffff', 'line-width': 0.5, 'line-opacity': opacity * 0.6 },
+      });
+      break;
+    }
+
+    // GDELT 2.0 QuadClass: 1 verbal cooperation, 2 material cooperation,
+    // 3 verbal conflict, 4 material conflict (GDELT's own classification).
+    case 'gdeltEvents':
+      map.addLayer({
+        id: mainLayerId, type: 'circle', source: sourceId,
+        paint: {
+          'circle-radius': 4,
+          'circle-color': [
+            'match', ['to-number', ['coalesce', ['get', 'quad_class'], 0]],
+            1, '#66bb6a', 2, '#26a69a', 3, '#ffa726', 4, '#e53935',
+            layerDef.color,
+          ],
+          'circle-opacity': opacity * 0.8,
+          'circle-stroke-width': 0.5,
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-opacity': opacity * 0.3,
         },
       });
       break;
@@ -4099,10 +4283,13 @@ function removeLayerFromMap(map, layerId) {
   clearLayerAddons(layerId);
 }
 
-export default function MapView({ layers, layerData, catalog, onFeatureClick, onMapReady, onRenderNotice }) {
+export default function MapView({ layers, layerData, catalog, onFeatureClick, onMapReady, onRenderNotice, onOverlayNotice }) {
   const mapContainerRef = useRef(null);
   const mapRef = useRef(null);
   const [mapReady, setMapReady] = useState(false);
+  // The live map for the world/features overlays (rendered children may not
+  // read mapRef during render).
+  const [mapInstance, setMapInstance] = useState(null);
   const [cursorCoords, setCursorCoords] = useState(null);
   const [zoom, setZoom] = useState(5);
   const [currentStyle, setCurrentStyle] = useState('carto_dark_matter');
@@ -4139,9 +4326,32 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
   // (and similarly for subways/buses). Slice C: the same hook also polls
   // /api/transit/active-trips using the viewport bbox, merging schedule-backed
   // positions on top.
-  const liveTrainsGeo = useLiveVehicles('train', !!layers?.unifiedTrains?.visible, viewport);
-  const liveSubwaysGeo = useLiveVehicles('subway', !!layers?.unifiedSubways?.visible, viewport);
-  const liveBusesGeo = useLiveVehicles('bus', !!layers?.unifiedBuses?.visible, viewport);
+  // Redraw pauses below the layers' minzoom and while the tab is hidden.
+  const zoomNum = Number(zoom);
+  const liveTrains = useLiveVehicles('train', !!layers?.unifiedTrains?.visible, viewport, zoomNum);
+  const liveSubways = useLiveVehicles('subway', !!layers?.unifiedSubways?.visible, viewport, zoomNum);
+  const liveBuses = useLiveVehicles('bus', !!layers?.unifiedBuses?.visible, viewport, zoomNum);
+  const liveTrainsGeo = liveTrains.geojson;
+  const liveSubwaysGeo = liveSubways.geojson;
+  const liveBusesGeo = liveBuses.geojson;
+  // Failed vehicle fetches are stated next to the layer toggle (MapPage
+  // folds them into the panel's notices), never left as a silent empty map.
+  const trainErrKey = JSON.stringify(liveTrains.errors);
+  const subwayErrKey = JSON.stringify(liveSubways.errors);
+  const busErrKey = JSON.stringify(liveBuses.errors);
+  // The station-boundary overlay is drawn for any transit layer; its failure
+  // is stated beside each transit layer that is on.
+  const [stationBoundaryError, setStationBoundaryError] = useState(null);
+  useEffect(() => {
+    if (!onOverlayNotice) return;
+    const sb = stationBoundaryError
+      ? [{ code: 'station_boundaries_failed', message: `Station boundaries not obtained (${stationBoundaryError}); none are drawn.` }]
+      : [];
+    onOverlayNotice('unifiedTrains', [...JSON.parse(trainErrKey), ...(layers?.unifiedTrains?.visible ? sb : [])]);
+    onOverlayNotice('unifiedSubways', [...JSON.parse(subwayErrKey), ...(layers?.unifiedSubways?.visible ? sb : [])]);
+    onOverlayNotice('unifiedBuses', [...JSON.parse(busErrKey), ...(layers?.unifiedBuses?.visible ? sb : [])]);
+  }, [onOverlayNotice, trainErrKey, subwayErrKey, busErrKey, stationBoundaryError,
+      layers?.unifiedTrains?.visible, layers?.unifiedSubways?.visible, layers?.unifiedBuses?.visible]);
 
   const coloredSatelliteTrackingFc = useMemo(() => {
     const fc = layerData?.satelliteTracking;
@@ -4199,6 +4409,7 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
 
     map.on('load', () => {
       registerLayerIcons(map, catalogRef.current).then(() => setIconEpoch((n) => n + 1));
+      setMapInstance(map);
       setMapReady(true);
       publishViewport();
     });
@@ -4207,7 +4418,15 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
     // (useLiveVehicles Slice C poll) re-request with the current bbox.
     map.on('moveend', publishViewport);
 
-    map.on('mousemove', (e) => {
+    // Pointer moves arrive far faster than frames: keep only the latest and
+    // do the state update and the hit test once per animation frame.
+    let pendingMove = null;
+    let moveFrame = 0;
+    const flushMove = () => {
+      moveFrame = 0;
+      const e = pendingMove;
+      pendingMove = null;
+      if (!e || !mapRef.current) return;
       setCursorCoords({ lat: e.lngLat.lat.toFixed(5), lng: e.lngLat.lng.toFixed(5) });
 
       // Change cursor on hover over interactive features
@@ -4216,6 +4435,10 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
         ? map.queryRenderedFeatures(e.point, { layers: interactiveLayers })
         : [];
       map.getCanvas().style.cursor = features.length > 0 ? 'pointer' : 'default';
+    };
+    map.on('mousemove', (e) => {
+      pendingMove = e;
+      if (!moveFrame) moveFrame = requestAnimationFrame(flushMove);
     });
 
     map.on('zoom', () => {
@@ -4231,26 +4454,25 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
       if (interactiveLayers.length === 0) return;
 
       const features = map.queryRenderedFeatures(e.point, { layers: interactiveLayers });
-      if (features.length > 0) {
-        const feature = features[0];
-        let layerType;
-        if (feature.layer.id.startsWith('live-vehicles-')) {
-          layerType = 'liveVehicle';
-        } else {
-          // Strip known suffixes: -heat/-extrude/-line/-fallback/-ringN,
-          // aircraft bucket suffixes (-b<num>|-mil-b<num>), and the
-          // generic -dropline ground-cross layer.
-          layerType = feature.layer.id
-            .replace('layer-', '')
-            .replace(/-(heat|extrude|line|fallback|dropline|ring[1-4])$/, '')
-            .replace(/(-mil)?-b-?\d+$/, '');
-        }
+      // Every distinct feature under the click, not only the top one: a
+      // stack of co-located records is offered as "1 of N" in the popup.
+      const stack = clickStack(features);
+      if (stack.length > 0) {
+        const { feature, layerType } = stack[0];
+        // Map features (world/features: quake FX, aircraft card, satellite
+        // card) may claim a click by calling preventDefault() on this event;
+        // MapPopup then stays shut.
+        const claim = new CustomEvent('japanosint:featureclick', {
+          cancelable: true,
+          detail: { feature, layerType, lngLat: [e.lngLat.lng, e.lngLat.lat] },
+        });
+        if (!window.dispatchEvent(claim)) return;
         if (onFeatureClick) {
           const coords = feature.geometry?.coordinates;
           const lngLat = Array.isArray(coords) && Number.isFinite(coords[0]) && Number.isFinite(coords[1])
             ? [coords[0], coords[1]]
             : [e.lngLat.lng, e.lngLat.lat];
-          onFeatureClick(feature, layerType, lngLat);
+          onFeatureClick(feature, layerType, lngLat, stack);
         }
       }
     });
@@ -4274,6 +4496,7 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
 
     return () => {
       window.removeEventListener('japanosint:flyto', flyHandler);
+      if (moveFrame) cancelAnimationFrame(moveFrame);
       map.remove();
       mapRef.current = null;
     };
@@ -4315,9 +4538,23 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
       const wasOpacity = prev?.opacity;
       const wasIconEpoch = prev?.iconEpoch;
 
+      let shape = prev?.shape;
       if (layerState.visible && data) {
         if (!wasVisible || wasDataRef !== data || wasOpacity !== layerState.opacity || wasIconEpoch !== iconEpoch) {
-          addLayerToMap(map, layerId, data, def, layerState.opacity, onRenderNotice);
+          // New data for a layer already drawn with the same paint: hand the
+          // collection to its existing source (setData) instead of tearing
+          // down and rebuilding every source and sub-layer. Only when the
+          // layers built for it would be the same — same geometry families,
+          // not a raster (whose sub-sources come from the records), both
+          // non-empty.
+          shape = layerShapeKey(data, def);
+          const src = map.getSource(`source-${layerId}`);
+          if (wasVisible && wasOpacity === layerState.opacity && wasIconEpoch === iconEpoch
+              && shape && shape === prev?.shape && src && typeof src.setData === 'function') {
+            src.setData(data);
+          } else {
+            addLayerToMap(map, layerId, data, def, layerState.opacity, onRenderNotice);
+          }
         }
       } else if (!layerState.visible && wasVisible) {
         removeLayerFromMap(map, layerId);
@@ -4328,6 +4565,7 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
         dataRef: data,
         opacity: layerState.opacity,
         iconEpoch,
+        shape: layerState.visible ? shape : null,
       };
     }
 
@@ -4497,11 +4735,14 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
     }
 
     let cancelled = false;
+    // A viewport move abandons the previous box's request.
+    const ctl = new AbortController();
     (async () => {
       try {
         const bbox = `${viewport.minLng},${viewport.minLat},${viewport.maxLng},${viewport.maxLat}`;
-        const fc = await api.get(`/api/transit/station-boundaries?bbox=${encodeURIComponent(bbox)}`);
+        const fc = await api.get(`/api/transit/station-boundaries?bbox=${encodeURIComponent(bbox)}`, { signal: ctl.signal });
         if (cancelled) return;
+        setStationBoundaryError(null);
         if (!fc || fc.type !== 'FeatureCollection') throw new Error('the server returned no FeatureCollection');
         if (!map.getSource(SRC)) {
           map.addSource(SRC, { type: 'geojson', data: fc });
@@ -4531,13 +4772,15 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
           if (src && src.type === 'geojson') src.setData(fc);
         }
       } catch (err) {
+        if (err?.name === 'AbortError' || cancelled) return;
         if (err instanceof ApiError && (err.status === 501 || err.status === 404)) {
           stationBoundariesRefusal = errorMessage(err);
         }
-        if (!cancelled) console.warn('[MapView] station-boundaries', errorMessage(err));
+        console.warn('[MapView] station-boundaries', errorMessage(err));
+        setStationBoundaryError(errorMessage(err));
       }
     })();
-    return () => { cancelled = true; };
+    return () => { cancelled = true; ctl.abort(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps -- `viewport` is keyed by its four scalar bounds so a new object with the same box does not refetch
   }, [mapReady,
       layers?.unifiedTrains?.visible,
@@ -4707,9 +4950,16 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
     let cancelled = false;
     setBasemapBuildingsHidden(map, true);
 
-    loadPlateauTilesets()
-      .then((tilesets) => {
+    // The 3D-tiles / glTF loaders are imported only when this overlay is
+    // switched on, so the landing route does not carry them.
+    Promise.all([
+      loadPlateauTilesets(),
+      import('@deck.gl/geo-layers'),
+      import('@loaders.gl/3d-tiles'),
+    ])
+      .then(([tilesets, { Tile3DLayer }, { Tiles3DLoader }]) => {
         if (cancelled || !deckOverlayRef.current) return;
+        onOverlayNotice?.('plateauBuildings', []);
         const tint = PLATEAU_TINT_BY_STYLE[currentStyle] ?? [120, 120, 120];
         const deckLayers = tilesets.map((t) => new Tile3DLayer({
           id: `plateau-bldg-${t.id}`,
@@ -4751,7 +5001,9 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
         pushDeckLayers('plateau', deckLayers);
       })
       .catch((err) => {
-        console.warn('[MapView] PLATEAU tilesets unavailable:', err?.message);
+        // Stated next to the toggle, not only in the console: an empty 3D
+        // layer must not read as "no buildings here".
+        if (!cancelled) onOverlayNotice?.('plateauBuildings', [{ code: 'plateau_unavailable', message: `PLATEAU 3D tilesets not obtained (${err?.message || 'request failed'}); no 3D buildings are drawn.` }]);
       });
 
     return () => { cancelled = true; };
@@ -4761,6 +5013,7 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
     layers?.plateauBuildings?.opacity,
     currentStyle,
     pushDeckLayers,
+    onOverlayNotice,
   ]);
 
   // Re-channel basemap labels through deck.gl so they sit *above* PLATEAU
@@ -4884,6 +5137,10 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
           </button>
         ))}
       </div>
+
+      {/* Rain / wind / clouds boxes, camera previews and wall, quake FX,
+        * region dossier, aircraft and satellite cards (world/features). */}
+      <FeatureHost map={mapInstance} mapReady={mapReady} layers={layers} layerData={layerData} />
 
       {/* Cursor coordinates */}
       {cursorCoords && (

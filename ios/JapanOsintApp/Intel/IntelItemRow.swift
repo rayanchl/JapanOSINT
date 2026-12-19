@@ -33,7 +33,7 @@ struct IntelItemRow: View {
                 .frame(width: 26, height: 26)
                 .background(theme.textMuted.opacity(0.10),
                             in: RoundedRectangle(cornerRadius: Radius.sm))
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Space.xs) {
                 HStack(spacing: Space.xs) {
                     Pill(text: item.noticeLabel,
                          tone: item.isFetchFailure ? .warning : .info, maxWidth: 140)
@@ -66,7 +66,7 @@ struct IntelItemRow: View {
     private var findingRow: some View {
         HStack(alignment: .top, spacing: Space.md) {
             iconBadge
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Space.xs) {
                 JapaneseAware(
                     text: item.title ?? item.uid,
                     font: .subheadline.weight(.medium),

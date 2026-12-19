@@ -64,7 +64,9 @@ typedef struct {
    * 'legacy', so the shared pre-tenancy corpus is the literal string 'legacy'
    * and the IS NULL form (correct for `entities`, whose column IS nullable)
    * would match no row on this table at all. exportapi.c:461 and nearapi.c:162
-   * spell it the same way over the same table. */
+   * spell it the same way over the same table. The 'legacy' half is narrowed
+   * by INTEL_ATTR_VISIBLE (core/intel_attr.h): a shared row another
+   * workspace's search produced is not offered to this one. */
   const char *tenant;
   int         limit;
   /* ?sort= — NULL/"date" is the default and unchanged: newest first, keyset on

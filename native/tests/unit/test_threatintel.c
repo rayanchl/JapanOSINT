@@ -35,6 +35,7 @@ static cJSON *runner(const char *key, const source_ctx *ctx, void *ud) {
   (void)ctx; (void)ud;
   if (g_mode == 0) return NULL;                         /* provider failed */
   if (g_mode == 1) return cJSON_CreateObject();         /* not an array */
+  if (g_mode == 3) return cJSON_CreateArray();          /* answered: nothing found */
   cJSON *a = cJSON_CreateArray();
   for (int i = 0; i < 3; i++) {
     cJSON *f = cJSON_Parse("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[139.7,35.6]},"
@@ -84,9 +85,14 @@ int main(void) {
 
   printf("-- run callback contract\n");
   g_mode = 0; g_calls = 0; cap.n = 0;
-  ok(threatintel_collect(&ctx, &sink, "TI_TEST_KEY", NULL, runner, NULL) == 0 && cap.n == 0, "callback returns NULL -> honest 0");
+  /* NULL / a non-array is the fetcher's FAILURE (a refused, non-2xx or
+   * unparseable answer): -1, never an honest empty (review 2026-12-13). An
+   * upstream's own "nothing found" is an EMPTY ARRAY, which stays 0. */
+  ok(threatintel_collect(&ctx, &sink, "TI_TEST_KEY", NULL, runner, NULL) == -1 && cap.n == 0, "callback returns NULL -> failed fetch (-1)");
   g_mode = 1;
-  ok(threatintel_collect(&ctx, &sink, "TI_TEST_KEY", NULL, runner, NULL) == 0 && cap.n == 0, "callback returns a non-array -> honest 0, object freed");
+  ok(threatintel_collect(&ctx, &sink, "TI_TEST_KEY", NULL, runner, NULL) == -1 && cap.n == 0, "callback returns a non-array -> failed fetch (-1), object freed");
+  g_mode = 3; cap.n = 0;
+  ok(threatintel_collect(&ctx, &sink, "TI_TEST_KEY", NULL, runner, NULL) == 0 && cap.n == 0, "callback returns an EMPTY array -> honest 0");
   g_mode = 2;
   g_calls = 0; g_seen_key[0] = 'Z';
   rc = threatintel_collect(&ctx, &sink, NULL, NULL, runner, NULL);

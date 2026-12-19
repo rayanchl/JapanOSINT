@@ -119,7 +119,7 @@ struct SettingsTab: View {
                 .font(.subheadline)
                 .foregroundStyle(theme.textMuted)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, 24)
+                .padding(.horizontal, Space.xl)
             Button {
                 Task { await tryUnlock() }
             } label: {
@@ -134,7 +134,7 @@ struct SettingsTab: View {
                     .font(.caption)
                     .foregroundStyle(theme.warning)
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, 24)
+                    .padding(.horizontal, Space.xl)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -185,7 +185,7 @@ struct SettingsTab: View {
     @ViewBuilder
     private var checkConnectionButton: some View {
         Button(action: tapCheck) {
-            HStack(spacing: 8) {
+            HStack(spacing: Space.sm) {
                 icon
                 Text(label)
                     .fontWeight(.medium)
@@ -249,7 +249,7 @@ struct SettingsTab: View {
     }
 
     private func healthCard(_ info: HealthInfo) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Space.sm) {
             HStack {
                 Text("Health response")
                     .font(.caption.bold())
@@ -266,7 +266,7 @@ struct SettingsTab: View {
                 Text(info.status)
                     .font(.caption.bold())
                     .foregroundStyle(.white)
-                    .padding(.horizontal, 8).padding(.vertical, 3)
+                    .padding(.horizontal, Space.sm).padding(.vertical, 3)
                     .background(info.status == "ok" ? theme.success : theme.warning,
                                 in: Capsule())
             }
@@ -274,7 +274,7 @@ struct SettingsTab: View {
             if let ts = info.timestamp {
                 LabeledContent("Timestamp") {
                     VStack(alignment: .trailing, spacing: 1) {
-                        Text(ts.formatted(date: .abbreviated, time: .standard))
+                        Text(utcStamp(ts))
                             .font(.caption.monospacedDigit())
                         Text(relativeFormatter.localizedString(for: ts, relativeTo: Date()))
                             .font(.caption2.monospacedDigit())
@@ -283,7 +283,7 @@ struct SettingsTab: View {
                 }
             }
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, Space.xs)
     }
 
     private func failureCard(_ msg: String) -> some View {
@@ -608,7 +608,7 @@ struct SettingsTab: View {
         case .idle:
             Text(idleText).foregroundStyle(idleColor)
         case .working:
-            HStack(spacing: 8) {
+            HStack(spacing: Space.sm) {
                 ProgressView().controlSize(.small)
                 Text(idleText).foregroundStyle(idleColor.opacity(0.55))
             }
@@ -634,8 +634,8 @@ struct SettingsTab: View {
 
     private var tipsSection: some View {
         Section("Tips") {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 4) {
+            VStack(alignment: .leading, spacing: Space.xs) {
+                HStack(spacing: Space.xs) {
                     Text("Simulator use:")
                     Text("http://127.0.0.1:4000")
                         .font(.caption.monospaced())
@@ -643,7 +643,7 @@ struct SettingsTab: View {
                         .foregroundStyle(theme.accent)
                         .textSelection(.enabled)
                 }
-                HStack(spacing: 4) {
+                HStack(spacing: Space.xs) {
                     Text("Local network use:")
                     Text("http://192.168.1.X:4000")
                         .font(.caption.monospaced())

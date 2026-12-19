@@ -108,10 +108,10 @@ static int mw_gdelt_tv(const source_ctx *ctx, intel_sink *sink, const char *q) {
       fprintf(stderr, "[GDELT_TV] http status=%ld\n", hr.status);
       http_response_free(&hr);
     } else { body = hr.body; hr.body = NULL; http_response_free(&hr); } }
-  if (!body) return 0;
+  if (!body) return -1;              /* refused or timed out: not "no clips" */
   cJSON *root = cJSON_Parse(body);
   free(body);
-  if (!root) return 0;
+  if (!root) return -1;
   cJSON *clips = cJSON_GetObjectItem(root, "clips");
   int emitted = 0;
   if (cJSON_IsArray(clips)) {
@@ -299,20 +299,23 @@ static int mw_google_books(const source_ctx *ctx, intel_sink *sink, const char *
       const char *link  = jo_sv(vi, "infoLink");
       const char *pubr  = jo_sv(vi, "publisher");
 
-      /* authors[] → "A, B, C" */
-      char authors[512]; authors[0] = 0; size_t aj = 0;
+      /* authors[] → "A, B, C": every author (a fixed 512-byte buffer cut
+       * long lists silently, rule 2) */
+      size_t acap = 1;
       cJSON *auths = cJSON_GetObjectItem(vi, "authors");
-      if (cJSON_IsArray(auths)) {
-        cJSON *a; int na = 0;
-        cJSON_ArrayForEach(a, auths) {
-          if (!cJSON_IsString(a) || !a->valuestring[0]) continue;
-          size_t need = aj + strlen(a->valuestring) + 3;
-          if (need >= sizeof authors) break;
-          if (na) { authors[aj++] = ','; authors[aj++] = ' '; }
-          strcpy(authors + aj, a->valuestring); aj += strlen(a->valuestring);
-          na++;
-        }
-        authors[aj] = 0;
+      cJSON *a;
+      cJSON_ArrayForEach(a, auths)
+        if (cJSON_IsString(a) && a->valuestring[0]) acap += strlen(a->valuestring) + 2;
+      char *authors = (char *)malloc(acap);
+      if (!authors) continue;
+      authors[0] = 0;
+      size_t aj = 0; int na = 0;
+      cJSON_ArrayForEach(a, auths) {
+        if (!cJSON_IsString(a) || !a->valuestring[0]) continue;
+        if (na) { authors[aj++] = ','; authors[aj++] = ' '; }
+        memcpy(authors + aj, a->valuestring, strlen(a->valuestring) + 1);
+        aj += strlen(a->valuestring);
+        na++;
       }
 
       cJSON *data = cJSON_CreateObject();
@@ -347,7 +350,7 @@ static int mw_google_books(const source_ctx *ctx, intel_sink *sink, const char *
       it.properties_json = pj;
       it.tags_json       = "[\"osint-search\",\"GOOGLE_BOOKS\"]";
       if (sink->emit(sink, &it) >= 0) emitted++;
-      free(bj); free(pj);
+      free(bj); free(pj); free(authors);
     }
   }
   cJSON_Delete(root);

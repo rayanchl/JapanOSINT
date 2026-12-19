@@ -198,7 +198,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   snprintf(url, sizeof url,
     API_BASE "?appId=%s&statsDataId=%s&metaGetFlg=Y&limit=100000", id, sdid);
   cJSON *json = feed_get_json(ctx->http, url, 20000);
-  if (!json) { fprintf(stderr, "[estat-crime] api unreachable\n"); return 0; }
+  if (!json) { fprintf(stderr, "[estat-crime] api unreachable\n"); return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */ }
 
   cJSON *stat = cJSON_GetObjectItem(
                   cJSON_GetObjectItem(json, "GET_STATS_DATA"),

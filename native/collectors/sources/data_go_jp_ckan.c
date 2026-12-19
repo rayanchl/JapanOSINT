@@ -40,8 +40,13 @@ static int dgj_page(const source_ctx *ctx, intel_sink *sink, const char *id,
                     cJSON *data, void *ud, int *seen) {
   (void)ctx; (void)id; (void)ud;
   *seen = 0;
+  /* {"success":false,...} or a body with no result list is CKAN refusing
+   * the request (or not CKAN at all): -1, never an empty catalogue page. */
+  const cJSON *okv = cJSON_GetObjectItem(data, "success");
+  if (okv && !cJSON_IsTrue(okv)) return -1;
   cJSON *result = cJSON_GetObjectItem(data, "result");
   cJSON *results = result ? cJSON_GetObjectItem(result, "results") : NULL;
+  if (!cJSON_IsArray(results)) return -1;
   int n = 0;
   if (cJSON_IsArray(results)) {
     *seen = cJSON_GetArraySize(results);
@@ -70,9 +75,12 @@ static int dgj_page(const source_ctx *ctx, intel_sink *sink, const char *id,
         size_t L = strlen(pnotes);
         if (L > 240) L = 240;          /* byte slice, parity-neutral here */
         summary = malloc(L + 1);
-        memcpy(summary, pnotes, L);
-        summary[L] = 0;
-        if (!summary[0]) { free(summary); summary = NULL; }
+        if (summary) {
+          memcpy(summary, pnotes, L);
+          summary[L] = 0;
+          jo_utf8_trunc(summary, L);   /* never end mid-character */
+          if (!summary[0]) { free(summary); summary = NULL; }
+        }
       }
 
       /* link = p.name ? data.go.jp/data/dataset/<name> : null */
@@ -80,8 +88,9 @@ static int dgj_page(const source_ctx *ctx, intel_sink *sink, const char *id,
       if (pname) {
         size_t need = strlen(pname) + 40;
         link = malloc(need);
-        snprintf(link, need,
-                 "https://data.e-gov.go.jp/data/dataset/%s", pname);
+        if (link)
+          snprintf(link, need,
+                   "https://data.e-gov.go.jp/data/dataset/%s", pname);
       }
 
       /* published_at = metadata_modified || metadata_created || null */

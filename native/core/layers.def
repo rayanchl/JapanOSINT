@@ -53,6 +53,32 @@
  * Columns: LAYER(id, name, category, data_type, modality, match)
  *   modality ∈ "point" | "heatmap" | "line" | "polygon" | "raster" | NULL
  *   (NULL = mixed/undecided, serialized as JSON null).
+ *
+ * LAYER_WINDOW(id, seconds) (2026-12-11): a DEFAULT time window for an event
+ * layer that grows without bound. /api/layers/<id>/geojson and /api/data/<id>
+ * then serve the records whose published_at (else fetched_at) falls within
+ * the last `seconds`; _meta.window states the window, its basis and how many
+ * stored records lie outside it, and ?window=0 (or ?window=<seconds>) asks
+ * for the whole layer or another window. It changes no membership.
+ *
+ * COUNTRIES (owner decision 2026-12-09). No row here names a country — the
+ * grouping rule forbids it. Every layer's countries are DERIVED, for rows
+ * written before or after this note alike, and served on /api/layers as
+ * `countries` (ISO 3166-1 alpha-2, largest share first), `global` and
+ * `countries_basis`:
+ *   - "records": the `layer-country-tally` pod resolves each geocoded row's
+ *     0.01° cell to a country (inside a Natural Earth 1:50m polygon, else the
+ *     nearest coast within 200 nmi, else high seas — core/countrygeo.h) and
+ *     stores counts per (source, record_type, country). A country is listed
+ *     when it holds >= 1% of the layer's geocoded rows; the layer is `global`
+ *     when >= 8 countries reach 1% or >= 20% of its rows lie on the high
+ *     seas (core/layer_country.h).
+ *   - "id-prefix": a layer with no geocoded row falls back to the
+ *     jurisdiction token EVERY member id declares (JO58_AGS_US_…, jp-…).
+ *   - "none": neither — countries [] and global false, never guessed.
+ * The site and the app list a layer when its countries meet the active
+ * country (under the map centre) and its land + maritime neighbours
+ * (data/geo/country_neighbours.tsv), or when it is global.
  */
 
 /* ── Crime & policing — the modality split this table exists to enforce ── */
@@ -86,9 +112,51 @@ LAYER("police-crime-points", "Police Crime Reports", "crime",
 
 /* ── Cameras ─────────────────────────────────────────────────────────── */
 
+/* The camera-discovery collectors (cam-*) write the camera keyspace through
+ * camera_upsert(); core/dataapi.c serves that keyspace on this layer whatever
+ * source wrote it. The id: terms after them are the CAMERA BRIDGE (owner
+ * request 2026-12-09): the OSIRIS world-CCTV regions whose upstream was
+ * already read by an existing row (hpengine camera tables hp3b29a_webcams,
+ * hp3b31_survcam, hp3b68_webcams, hp3b73_cameras, and the bespoke 511 Alberta
+ * / Ontario collectors) were stored but served on infrastructure, transport,
+ * webcams… — never here. They are cameras, so they are members of this layer;
+ * their records stay as stored (upstream field names; core/camera_feed.c
+ * resolves the image) and the fusion view (core/fusion_keys.def camera-feed)
+ * merges one that a cam-world-* source also reports. The list is the hosts of
+ * the OSIRIS region table (regionTable.js + regions/<region>.js) matched against
+ * these tables' URLs; it is evidence-bound, not a pattern, so a new camera
+ * table row is not pulled in silently. NSW Live Traffic "all feeds" matched a
+ * host but is incidents + cameras mixed, and stays where it is. */
 LAYER("cameras", "Live Cameras", "cameras",
       "camera-feed", "point",
-      "layer:cameras|cat:cameras|layer:camera-discovery|id:camera-discovery")
+      "layer:cameras|cat:cameras|layer:camera-discovery|id:camera-discovery|"
+      "id:511-alberta-cameras|id:511-ontario-cameras|"
+      "id:CAM_511NY_STATEWIDE|id:CAM_COTRIP_COLORADO|id:CAM_DRIVEBC_BC|"
+      "id:CAM_IS_VEGAGERDIN|id:CAM_NZ_NZTA_CAMERAS|id:CAM_OHGO_OHIO|"
+      "id:JO29A_CAM_511AB_MAPICONS|id:JO29A_CAM_511ALASKA_MAPICONS|"
+      "id:JO29A_CAM_511GA_MAPICONS|id:JO29A_CAM_511IDAHO_MAPICONS|"
+      "id:JO29A_CAM_511LA_MAPICONS|id:JO29A_CAM_511NB_LIST|"
+      "id:JO29A_CAM_511NL_LIST|id:JO29A_CAM_511NS_LIST|"
+      "id:JO29A_CAM_511ON_MAPICONS|id:JO29A_CAM_511PA_MAPICONS|"
+      "id:JO29A_CAM_511YUKON_LIST|id:JO29A_CAM_CA_AB_CALGARY|"
+      "id:JO29A_CAM_CA_ON_OTTAWA|id:JO29A_CAM_CA_QC_QUEBEC511|"
+      "id:JO29A_CAM_CTROADS_MAPICONS|id:JO29A_CAM_DELDOT_VIDEO_CAMERAS|"
+      "id:JO29A_CAM_FL511_MAPICONS|id:JO29A_CAM_HK_TD_TRAFFIC_SNAPSHOTS|"
+      "id:JO29A_CAM_ICELAND_VEGAGERDIN_WEBCAMS|id:JO29A_CAM_LT_EISMOINFO_CAMERAS|"
+      "id:JO29A_CAM_MADRID_INFORMO_CCTV|id:JO29A_CAM_NEWENGLAND511_MAPICONS|"
+      "id:JO29A_CAM_SK_HIGHWAY_HOTLINE_LIST|id:JO29A_CAM_US_CA_ALERTCALIFORNIA|"
+      "id:JO29A_CAM_US_MI_MIDRIVE|id:JO29A_CAM_US_ND_NDDOT|"
+      "id:JO29A_CAM_US_NY_511NY_CAMERAS|id:JO29A_CAM_US_OR_TRIPCHECK|"
+      "id:JO29A_CAM_US_TX_AUSTIN|id:JO29A_CAM_US_VA_VDOT_CAMS|"
+      "id:JO29A_CAM_YORK_REGION_REDLIGHT_CAMERAS|"
+      "id:JO29A_CAM_YORK_REGION_TRAFFIC_CAMERAS|"
+      "id:JO68_CAM_CA_OTTAWA_TRAFFIC_CAMERAS|id:JO68_CAM_CA_QC_MTQ_CAMERAS|"
+      "id:JO68_CAM_CA_TORONTO_TRAFFIC_CAMERA_LIST|id:JO68_CAM_CH_GENEVA_SITG_AGS|"
+      "id:JO68_CAM_ES_EUSKADI_TRAFFIC_CAMERAS|id:JO68_CAM_FR_GRANDLYON_CAMERAS_CRITER|"
+      "id:JO68_CAM_TW_THB_CCTV|id:JO68_CAM_US_MD_CHART_CAMERAS|"
+      "id:JO68_CAM_US_MO_MODOT_STREAMING_CAMS|id:JO68_CAM_US_NM_NMROADS_CAMERAS|"
+      "id:JO68_CAM_US_TX_HOUSTON_TRANSTAR_CCTV|id:JO68_CAM_US_WI_511_MAPICONS|"
+      "id:JO73_CAM_US_NC_DRIVENC_MAPICONS|idp:JO68_CAM_JP_KAWABOU_")
 
 /* ── Satellite / earth observation ───────────────────────────────────── */
 
@@ -105,6 +173,140 @@ LAYER("satellite-imagery", "Satellite Imagery", "satellite",
 LAYER("satellite-orbits", "Satellite Tracking", "satellite",
       "satellite-orbit", "point",
       "layer:satellite-tracking|cat:space")
+
+/* ── World hazards, conflict & space (branch world/engine-hazards) ──────
+ * One contiguous block, kept together for merging. Every row matches by id:
+ * and sits ABOVE the broad cat: rows below, because its members' categories
+ * (environment, disaster, weather, energy, satellite, intelligence) would
+ * otherwise drop them into a layer of the wrong data type — a GDACS alert is
+ * not a weather observation and a frontline polygon is not "Environment".
+ * Point/area-mixed rows declare NULL (drawn per geometry), never a guess.
+ *
+ * Multi-hazard disaster ALERTS (GDACS: EC-JRC/UN), each scored green/orange/
+ * red. The RSS rows pin the event; the CAP row also carries the affected-area
+ * polygon, so the layer is mixed. Fuses across the four GDACS products. */
+LAYER("disaster-alerts", "Disaster Alerts (GDACS)", "hazard",
+      "disaster-alert", NULL,
+      "id:GDACS_DISASTERS|id:gdacs|id:gdacs-cap-alerts|idp:geo-gdacs-|"
+      "id:afr-gdacs-eq")
+
+/* Open natural events curated by NASA EONET (storms, icebergs, dust, floods,
+ * fires…), each the event's latest Point or Polygon — mixed. The
+ * volcano-only and wildfire-only EONET rows stay in `volcanoes`/`wildfires`
+ * through their own categories; these are the all-category products plus
+ * the storm product, which cat:weather would misfile as an observation. */
+LAYER("natural-events", "Natural Events (EONET)", "hazard",
+      "natural-event", NULL,
+      "id:nasa-eonet-events|id:geo-nasa-eonet-geojson|"
+      "id:sci-volcano-eonet-open|id:geo-nasa-eonet-storms")
+
+/* Official weather WARNINGS with their alert-area polygon (US NWS CAP).
+ * Zone-referenced alerts carry no geometry upstream and are not geocoded,
+ * so every served feature is an area. */
+LAYER("weather-alerts", "Weather Alerts", "weather",
+      "weather-warning", "polygon",
+      "id:nws-alerts-us|idp:geo-nws-alerts-|id:geo-nws-cap-index")
+
+/* Front-line maps: areas by control status + the map's markers — mixed. */
+LAYER("conflict-frontlines", "Conflict Frontlines", "defense",
+      "frontline-area", NULL,
+      "id:deepstate-frontlines")
+
+/* ── Conflict zones, conflict events, country risk (branch
+ * world/conflict-risk-digest, 2026-12-09) ──────────────────────────────
+ * Conflict ZONES are a density product, not events: grid cells (0.5°) where
+ * stored conflict events concentrate over a trailing window, merged where
+ * they touch, drawn as the cells themselves (core/conflict_zones.h). One
+ * source, computed from stored rows; every feature states its event count,
+ * window, sources and method. Polygon. */
+LAYER("conflict-zones", "Conflict Zones (event density)", "defense",
+      "conflict-event-density", "polygon",
+      "id:conflict-zones-derived")
+
+/* Coded organised-violence EVENTS, one point per event at the coder's own
+ * coordinates: UCDP GED Candidate (UCDP_ACCESS_TOKEN) and ACLED
+ * (ACLED_EMAIL/ACLED_PASSWORD). Fuses across the two coders — same data
+ * type, same modality. GDELT stays in its own layer below: machine-coded
+ * news events are a different data type from researcher-coded ones. */
+LAYER("conflict-events", "Conflict Events (UCDP, ACLED)", "defense",
+      "conflict-event", "point",
+      "id:ucdp-ged-candidate|id:acled-events")
+
+/* Country risk: one country outline per country carrying the published
+ * indicators (INFORM Risk, World Bank WGI, U.S. advisory level) as
+ * published — a choropleth, so polygon (core/country_risk.h). The indicator
+ * sources themselves (inform-risk-latest, wb-wgi-governance,
+ * us-state-travel-advisories) carry no geometry and join no layer. */
+LAYER("country-risk", "Country Risk Indicators", "safety",
+      "country-risk-indicator", "polygon",
+      "id:country-risk-indicators")
+
+/* Geocoded GDELT 2.0 event records (CAMEO-coded, worldwide). The id is the
+ * one the clients already request (/api/data/gdelt). */
+LAYER("gdelt", "GDELT Events", "intelligence",
+      "geopolitical-event", "point",
+      "id:gdelt-events|layer:gdelt")
+/* Worldwide since 2026-12-09: ~1-2k events per 15-minute slice, so the layer
+ * gains ~100-200k rows a day and the client's paged load (5,000 a page, up to
+ * 400 pages) would pull them all. The default view is the last 24 hours by
+ * the event's DATEADDED (published_at); the rest stays reachable with
+ * ?window=0 and is counted in _meta.window.records_outside. */
+LAYER_WINDOW("gdelt", 86400)
+
+/* Nuclear facility locations worldwide: the JP OSM list plus the Wikidata
+ * and EMODnet worldwide registers. Facilities, not radiation readings. */
+LAYER("nuclear-facilities", "Nuclear Facilities", "infrastructure",
+      "nuclear-facility", "point",
+      "id:nuclear-facilities|layer:nuclear-facilities|id:WD_NUCLEAR_PLANTS|"
+      "id:eu-emodnet-ha-nuclear")
+
+/* Satellite ground stations: the JP agency list plus the worldwide SatNOGS
+ * open network (each station's own published position). */
+LAYER("satellite-ground-stations", "Satellite Ground Stations", "satellite",
+      "ground-station", "point",
+      "id:satellite-ground-stations|layer:satellite-ground-stations|"
+      "id:satnogs-network-stations")
+/* ── end world hazards block ─────────────────────────────────────────── */
+
+/* ── Supply chain, observed malware links, live TV (world/scm-arcs-tv) ──
+ * One contiguous block, matched by id: only, placed above the transport,
+ * cyber, energy, maritime-data and media-news rows whose cat: terms would
+ * otherwise take these members (unified-ais-ships' cat:maritime used to take
+ * WD_SHIPYARDS as "vessel positions").
+ *
+ * supply-chain-facilities: production sites as public registers state them,
+ * never a curated or scored list. Wikidata factories (WD_FACTORIES, the
+ * Q83405 class tree minus the three classes with their own rows),
+ * semiconductor fabs, oil refineries, mines and shipyards (the WD_* rows of
+ * hp3b19_reference.c, each placed at its own P625), and Open Supply Hub
+ * facilities when OPEN_SUPPLY_HUB_TOKEN is set (an entity pivot: rows appear
+ * when someone asks for a brand or facility). Power stations stay in energy
+ * and nuclear plants in nuclear-facilities: generation, not production.
+ * No supplier -> customer line layer exists: no open source we read states
+ * such links between located sites (Wikidata has no supplier property). */
+LAYER("supply-chain-facilities", "Supply-Chain Facilities", "infrastructure",
+      "production-facility", "point",
+      "id:WD_FACTORIES|id:WD_SEMICONDUCTOR_FABS|id:WD_OIL_REFINERIES|"
+      "id:WD_MINES|id:WD_SHIPYARDS|id:OPEN_SUPPLY_HUB_FACILITIES")
+
+/* malware-links: one LINE per OBSERVED link, the URL host that served a
+ * malware sample (URLhaus payload record) to the C2 that sample reports to
+ * (ThreatFox IOC listing the sample) — collectors/sources/world_c2_links.c.
+ * Both ends at ip-api.com's estimate of where the address is hosted (the
+ * c2-ipgeo pod); a row with an unlocated end has no geometry and is not drawn.
+ * Never a link derived from distance, family or AS. */
+LAYER("malware-links", "Malware Links (payload host to C2, observed)", "cyber",
+      "malware-observed-link", "line",
+      "id:c2-observed-links")
+
+/* live-tv: iptv-org channels with a live stream, each at its broadcaster's
+ * headquarters as Wikidata states it (P159), joined on the channel's
+ * website — collectors/sources/world_live_tv.c. properties.geo_precision
+ * says which tier placed it; unplaced channels carry no point. */
+LAYER("live-tv", "Live TV (at broadcaster HQ)", "media",
+      "tv-channel", "point",
+      "id:world-live-tv")
+/* ── end supply chain / malware links / live TV block ────────────────── */
 
 /* ── Seismic / volcanic / hazard events ──────────────────────────────── */
 
@@ -173,6 +375,35 @@ LAYER("airspace-zones", "Airspace Zones", "transport",
       "airspace-boundary", "polygon",
       "cat:airspace")
 
+/* ── World mobility (OSIRIS port, 2026-12-09, branch world/engine-mobility) ──
+ *
+ * The OSIRIS aviation / maritime / transit groups. Positions of the SAME data
+ * type fuse into the existing layers through each source's declared `.layer`
+ * (matched by the unified-* rows below), so no layer is split by publisher:
+ *   world-aircraft (OpenSky + adsb.fi sweep)       -> unified-flights
+ *   aisstream-world (aisstream.io AIS)             -> unified-ais-ships
+ *   nga-world-port-index (NGA Pub 150, ~3.8k ports) -> unified-port-infra
+ *   OURAIRPORTS, OURAIRPORTS_LOOKUP (pivot hits)  -> unified-airports
+ * The two rows here are data types no layer carried before. Both sit ABOVE
+ * the unified-* and `transport` rows on purpose: PortWatch's chokepoint
+ * register has category "maritime", which unified-ais-ships (cat:maritime)
+ * would otherwise take — a fixed list of straits is not a ship position. */
+
+/* Live public-transport vehicles worldwide, from operators' GTFS-Realtime
+ * VehiclePositions feeds (one service, world_transit.c; Japan keeps its own
+ * unified-trains/buses). A vehicle point, not a stop and not a route. */
+LAYER("transit-vehicles", "Transit Vehicles (World)", "transport",
+      "transit-vehicle-position", "point",
+      "layer:transit-vehicles|id:world-transit-vehicles")
+
+/* Strategic maritime chokepoints (IMF PortWatch register: Hormuz, Malacca,
+ * Suez, Bab el-Mandeb, Panama, ...). Reference points, one per chokepoint. */
+LAYER("maritime-chokepoints", "Maritime Chokepoints", "ocean",
+      "chokepoint", "point",
+      "id:PORTWATCH_CHOKEPOINTS_DB")
+
+/* ── end world mobility ─────────────────────────────────────────────────── */
+
 /* ── Transport (the unified-* family keeps its ids — clients know them) ── */
 
 LAYER("unified-trains", "Trains", "transport",
@@ -204,9 +435,15 @@ LAYER("unified-highway", "Road Traffic", "transport",
       "layer:unified-highway|id:highway-traffic|layer:highway-traffic|"
       "id:jartic-traffic|layer:jartic-traffic")
 
+/* WD_PORTS (Wikidata instances of Q44782 "port", ~6.7k worldwide, each a
+ * port with its coordinate) has registry category "maritime", so until
+ * 2026-12-11 it fell to unified-ais-ships' cat:maritime below and was drawn
+ * as vessel positions. It is a port register: matched by id here, above that
+ * row (first match wins). Pinned by test_layer_ports. */
 LAYER("unified-port-infra", "Ports", "transport",
       "port-facility", "point",
-      "layer:unified-port-infra|id:mlit-c02-ports|id:osm-transport-ports")
+      "layer:unified-port-infra|id:mlit-c02-ports|id:osm-transport-ports|"
+      "id:WD_PORTS")
 
 LAYER("unified-ais-ships", "Ships (AIS)", "ocean",
       "vessel-position", "point",
@@ -221,6 +458,53 @@ LAYER("shipping", "Shipping & Navigation", "ocean",
 LAYER("transport", "Transport (Other)", "transport",
       "transport-data", NULL,
       "layer:transport|cat:transport")
+
+/* ── World intel (OSIRIS port: places, cyber C2, geotagged news) ────────
+ * ONE contiguous block, owned by the world/engine-intel branch. It sits above
+ * the cyber, geodata and media-news rows on purpose: first match wins, and
+ * each row here is a narrower data type than the broad cat: rows below
+ * (geodata is cat:geospatial, cyber is cat:cyber, media-news is cat:news),
+ * so the members would otherwise fall into those mixed layers.
+ *
+ * world-places: GeoNames towns of 5,000+ people (world-geonames-places,
+ * record_type geonames-place) — a gazetteer, one point per town, worldwide.
+ * The countries/regions the same feed stores carry no point and so never
+ * appear on a map. */
+LAYER("world-places", "World Places (GeoNames)", "geospatial",
+      "gazetteer-place", "point",
+      "id:world-geonames-places")
+
+/* malware-c2: malware and botnet command-and-control servers, one point per
+ * C2 address. The point is ip-api.com's geolocation of the IP, written by the
+ * c2-ipgeo pod (collectors/pod/c2_ipgeo_pod.c) with properties.ip_geo saying
+ * so: where the address is HOSTED, not where its operator is. An address
+ * ip-api cannot place has no point — never a country centroid. Members:
+ * abuse.ch Feodo Tracker (botnet-c2), ThreatFox ip:port IOCs (threat-ioc;
+ * needs ABUSECH_AUTH_KEY), ViriBack C2 Tracker, C2IntelFeeds (malware-c2). */
+LAYER("malware-c2", "Malware & Botnet C2 Servers", "cyber",
+      "c2-server", "point",
+      "id:FEODO_GLOBAL|id:THREATFOX_GLOBAL|id:cyb-viriback-tracker|"
+      "id:world-c2intel-feeds")
+
+/* news-geotagged: wire and newsroom articles (OSIRIS WIRE_FEEDS + newsroom
+ * desks) placed at the town or country their headline NAMES — a point derived
+ * from a place name via the GeoNames index (collectors/sources/world_geotag.c),
+ * stated in properties.geo_basis / geo_place. An article naming no listed
+ * place has no point. */
+LAYER("news-geotagged", "World News (placed by named place)", "media",
+      "news-article", "point",
+      "id:bbc-world|id:guardian-world|id:aljazeera|id:nyt-world|"
+      "id:scmp-topnews|id:africanews|id:tass|id:times-israel-2|id:eco-sg-cna|"
+      "id:anadolu-world|id:bbc-sport|id:marketwatch-topstories|"
+      "id:yahoo-finance-gspc-headlines|id:npr-news|id:politico-politics|"
+      "id:thehill-news|id:economist-finance|id:espn-news|id:guardian-climate|"
+      "id:guardian-energy|id:guardian-sport")
+
+/* telegram-geotagged: public Telegram channel posts (t.me/s/ previews,
+ * world-telegram) placed the same way, by the place a post names. */
+LAYER("telegram-geotagged", "Telegram Posts (placed by named place)", "social",
+      "social-post", "point",
+      "id:world-telegram")
 
 /* ── Cyber / network ─────────────────────────────────────────────────── */
 
@@ -599,3 +883,53 @@ LAYER("jp-google-trends", "Google Trends (Japan)", "media",
 LAYER("jp-wikimedia-photos", "Wikimedia Commons (Japan)", "media",
       "geotagged-photo", "point",
       "id:wikimedia-commons-jp")
+
+/* ── Layer-coverage audit 2026-12-09: the catch-all's largest populations ──
+ * Measured on the live DB (docs/layer-coverage-audit-2026-12-09.md): these
+ * were the geocoded rows served only by generated rt-* layers. Each row is a
+ * DATA TYPE + MODALITY, named for the kind of thing, so a later source of the
+ * same kind joins it by id; publisher and country do not appear. Sources
+ * already matched by an earlier row are unaffected (first match wins). */
+
+/* Business licence / registration locations (rt-business-licence: SF
+ * Treasurer registrations, 72,437 geocoded rows). */
+LAYER("business-registrations", "Business Registrations", "economy",
+      "business-registration", "point",
+      "id:socrata-sf-business-registrations")
+
+/* Bike-share docking stations (GBFS station_information; rt-transit). */
+LAYER("bike-share-stations", "Bike-share Stations", "transport",
+      "bike-share-station", "point",
+      "id:jpx-odpt-hello-station")
+
+/* Real-time road traffic incidents (discrete events, not flow lines). */
+LAYER("traffic-incidents", "Traffic Incidents", "transport",
+      "traffic-incident", "point",
+      "id:eco-austin-traffic")
+
+/* Small-area health prevalence estimates (CDC PLACES): model estimates per
+ * area, rendered at the area's point — statistics, not incident reports.
+ * Modality left undeclared (NULL) until a human picks point vs heatmap. */
+LAYER("health-estimates", "Health Prevalence Estimates", "health",
+      "health-prevalence-estimate", NULL,
+      "id:socrata-cdc-places")
+
+/* Offshore installations (oil/gas/wind platforms). */
+LAYER("offshore-platforms", "Offshore Platforms", "infrastructure",
+      "offshore-platform", "point",
+      "id:emodnet-offshore-platforms")
+
+/* Public safety equipment locations (street fire extinguishers, …). */
+LAYER("safety-equipment", "Public Safety Equipment", "safety",
+      "safety-equipment-location", "point",
+      "id:JO30_GOV_SETAGAYA_EXTINGUISHER_SETAGAYA")
+
+/* Geomagnetic observatories (station locations). */
+LAYER("geomagnetic-observatories", "Geomagnetic Observatories", "space",
+      "geomagnetic-observatory", "point",
+      "id:geo-bgs-geomag-observatories")
+
+/* Bright fireball / bolide detections (JPL CNEOS). */
+LAYER("fireball-events", "Fireballs & Bolides", "space",
+      "fireball-detection", "point",
+      "id:jpl-fireballs")

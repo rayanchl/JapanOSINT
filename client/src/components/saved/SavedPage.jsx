@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router';
 import { LuStar, LuMapPin, LuExternalLink, LuTrash2, LuLayoutGrid, LuList, LuImage } from 'react-icons/lu';
 import { savedStore } from '../../store/savedStore.js';
 import PinToCaseButton from '../cases/CasePickerSheet.jsx';
@@ -79,7 +79,6 @@ export default function SavedPage() {
 
   return (
     <Page
-      wide
       title="Saved"
       subtitle="Bookmarked map features, intel items and entities — kept in this browser. Pin any of them into a case to share it with the workspace."
       actions={(

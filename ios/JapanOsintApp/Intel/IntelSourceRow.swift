@@ -47,7 +47,7 @@ struct IntelSourceRow: View {
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(theme.textMuted)
                     Text("·").font(.caption2).foregroundStyle(theme.textMuted)
-                    Text("\(source.item_count) items")
+                    Text("\(knownCount(source.item_count)) items")
                         .font(.caption2)
                         .foregroundStyle(theme.textMuted)
                         .monospacedDigit()

@@ -235,10 +235,15 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   }
 
   if (!found) {
+    /* No fix: an honest empty only when every provider asked ANSWERED (an
+     * "error" in its object is a refusal or a body that was not its answer;
+     * "not_found" is its own no). A refusal is not "unknown access point". */
+    int failed = cJSON_GetObjectItem(myl, "error") != NULL ||
+                 (wig && cJSON_GetObjectItem(wig, "error") != NULL);
     free(norm);
     cJSON_Delete(myl);
     if (wig) cJSON_Delete(wig);
-    return 0;   /* no real location → emit nothing */
+    return failed ? -1 : 0;
   }
 
   /* Build the per-AP body from real resolved fields. */

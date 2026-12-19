@@ -1,16 +1,10 @@
 /* collectors/sources/maritime_world.c
- * OSINT services — WORLD MARITIME vessel/ship intelligence. Three related,
+ * OSINT services — WORLD MARITIME vessel/ship intelligence. Two related,
  * on-demand entity-pivot sources sharing ONE run() that switches on
  * ctx->source_id (entity = ship name / IMO number / MMSI / company):
  *
- *   AISSTREAM  — aisstream.io global AIS live position feed. This is a
- *                WebSocket-only API (wss://stream.aisstream.io/v0/stream) that
- *                requires a subscribe frame with an APIKey, and our http_client
- *                speaks HTTP, not WS. So AISSTREAM is honest-gated: without
- *                AISSTREAM_KEY it logs "gated" and returns 0; even WITH a key it
- *                returns 0 (honest empty) here rather than fabricate positions,
- *                because we cannot open the socket from this transport. Never a
- *                synthesized coordinate.
+ *   (AISSTREAM moved to maritime_aisstream.c on 2026-12-09, when lib/ws.c
+ *    learned to send aisstream's subscribe frame.)
  *
  *   EQUASIS    — equasis.org, the free public ship-safety database (ownership,
  *                classification society, P&I, port-state-control history). Its
@@ -38,23 +32,6 @@
 #include <string.h>
 #include "_jp_osint.inc"
 #include "_credential_notice.inc"  /* key gates file a needs-credential notice */
-
-/* AISSTREAM — WebSocket-only; gated on AISSTREAM_KEY, always honest-empty here. */
-static int run_aisstream(const source_ctx *ctx, intel_sink *sink) {
-  (void)sink;
-  const char *q = ctx->entity;
-  if (!q || !*q) return -1;
-  const char *key = jo_env("AISSTREAM_KEY");
-  if (!key) {
-    fprintf(stderr, "[aisstream] gated (no AISSTREAM_KEY)\n");
-    return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "aisstream", "aisstream", (const char *const[]){"AISSTREAM_KEY", NULL}, NULL, NULL);
-  }
-  /* aisstream is wss:// only (subscribe frame with APIKey); our HTTP client
-   * cannot open the WebSocket, so we honest-empty rather than fabricate a
-   * position report. */
-  fprintf(stderr, "[aisstream] websocket transport unavailable; honest empty\n");
-  return 0;
-}
 
 /* EQUASIS — login-gated public DB; gated on EQUASIS_USER + EQUASIS_PASS. */
 static int run_equasis(const source_ctx *ctx, intel_sink *sink) {
@@ -92,22 +69,10 @@ static int run_gisis(const source_ctx *ctx, intel_sink *sink) {
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
   const char *id = ctx->source_id ? ctx->source_id : "";
-  if (strcmp(id, "AISSTREAM") == 0) return run_aisstream(ctx, sink);
   if (strcmp(id, "EQUASIS")   == 0) return run_equasis(ctx, sink);
   if (strcmp(id, "IMO_GISIS") == 0) return run_gisis(ctx, sink);
   return -1;
 }
-
-static const source_def aisstream_def = {
-  .id = "AISSTREAM", .collector = "osint_" "transport",
-  .name = "aisstream.io Live AIS", .name_ja = "aisstream.io ライブAIS",
-  .update_interval_sec = 0, .run = run,
-  .category = "transport", .type = "api",
-  .url = "https://aisstream.io",
-  .description = "aisstream.io — global live AIS vessel positions (WebSocket, needs AISSTREAM_KEY)",
-  .layer = NULL, .free_tier = 1,
-};
-REGISTER_SOURCE(aisstream_def)
 
 static const source_def equasis_def = {
   .id = "EQUASIS", .collector = "osint_" "transport",

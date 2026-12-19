@@ -76,6 +76,10 @@ struct InboxAccessoryView: View {
                 } else {
                     Text("Nothing new").font(.caption2)
                 }
+                if let failed = entry.snapshot.refreshFailedAt,
+                   failed >= entry.snapshot.generatedAt {
+                    Text("Refresh failed").font(.caption2)
+                }
             }
         }
     }

@@ -231,6 +231,13 @@ struct API: Sendable {
     func layers() async throws -> [LayerDef] {
         try await get("/api/layers")
     }
+    /// The country under a point + its neighbours (core/countrygeo.h).
+    func countryAt(lat: Double, lon: Double) async throws -> ActiveCountry {
+        try await get("/api/countries/at", query: [
+            URLQueryItem(name: "lat", value: String(format: "%.4f", lat)),
+            URLQueryItem(name: "lon", value: String(format: "%.4f", lon)),
+        ])
+    }
     /// Set whether a source is cron-scheduled for the map (`map_cron`) or
     /// only grabbed live from the search tab (`search_only`). Both modes
     /// still write intel_items shown everywhere. Returns the updated row.
@@ -527,8 +534,12 @@ struct API: Sendable {
     }
 
     // ── Follow / Cameras / Triggers ────────────────────────────────────────
-    func recentFollow(limit: Int = 200) async throws -> FollowEnvelope {
-        try await get("/api/follow/recent", query: [URLQueryItem(name: "limit", value: String(limit))])
+    /// Collector run history, newest first. `before` is the envelope's
+    /// `next_before` for the next older page.
+    func recentFollow(limit: Int = 200, before: String? = nil) async throws -> FollowEnvelope {
+        var q = [URLQueryItem(name: "limit", value: String(limit))]
+        if let before { q.append(URLQueryItem(name: "before", value: before)) }
+        return try await get("/api/follow/recent", query: q)
     }
     func triggerCameraDiscovery() async throws {
         let url = try makeURL("/api/data/cameras/trigger")
@@ -751,6 +762,24 @@ struct API: Sendable {
         return env.data
     }
 
+    // MARK: Model picker (core/modelsapi.c)
+
+    /// Which model file each llama pod runs, and every `.gguf` on the server.
+    func llmModels() async throws -> LLMModelsListing {
+        try await get("/api/admin/models")
+    }
+
+    /// Choose `file` for `role` (`main` or `suggest`). 202: the pod is
+    /// restarting on it; poll `llmModels()` until `switchState.state` leaves
+    /// `switching`. The file name travels in the query, not the body.
+    func switchLLMModel(role: String, file: String) async throws -> LLMModelsListing {
+        let url = try makeURL("/api/admin/models/\(API.thresholdPathSegment(role))",
+                              query: [URLQueryItem(name: "model", value: file)])
+        let data = try await request(url, method: "PUT", body: Data("{}".utf8))
+        do { return try JSONDecoder().decode(LLMModelsListing.self, from: data) }
+        catch { throw APIError.decoding(error) }
+    }
+
     /// Threshold keys are `[a-z_]`, but a path segment is escaped anyway.
     private static func thresholdPathSegment(_ s: String) -> String {
         s.addingPercentEncoding(withAllowedCharacters: .alphanumerics
@@ -768,7 +797,7 @@ struct API: Sendable {
             .flatMap { try? JSONDecoder().decode(Body.self, from: $0) }
         switch code {
         case 403 where body.contains("not configured"):
-            return "Operator access is not configured on the server (set PLATFORM_OPERATOR_EMAILS)."
+            return "Operator access is not configured on the server (set PLATFORM_OPERATOR_IDS to operator user ids)."
         case 403: return "Platform operator access required."
         case 404: return "The server does not know this threshold (\(parsed?.detail ?? "unknown key"))."
         default:  return parsed?.detail ?? parsed?.error ?? (body.isEmpty ? "HTTP \(code)" : body)
@@ -777,7 +806,7 @@ struct API: Sendable {
 
     /// Operator-surface errors worth naming. A 409 is the server's one-job-at-a-
     /// time guard, not a failure; a 403 here almost always means
-    /// PLATFORM_OPERATOR_EMAILS is unset, which fails closed for everyone and is
+    /// PLATFORM_OPERATOR_IDS (user ids) is unset, which fails closed for everyone and is
     /// otherwise a baffling thing to hit while signed in as the operator.
     static func breachErrorMessage(_ error: Error) -> String {
         guard case let APIError.http(code, body) = error else {
@@ -786,7 +815,7 @@ struct API: Sendable {
         switch code {
         case 409: return "A breach job is already running — wait for it to finish."
         case 403 where body.contains("not configured"):
-            return "Operator access is not configured on the server (set PLATFORM_OPERATOR_EMAILS)."
+            return "Operator access is not configured on the server (set PLATFORM_OPERATOR_IDS to operator user ids)."
         case 403: return "Platform operator access required."
         default:  return body.isEmpty ? "HTTP \(code)" : body
         }
@@ -871,7 +900,9 @@ struct API: Sendable {
     func memberInvite(email: String, role: String) async throws -> String {
         let body = try JSONSerialization.data(withJSONObject: ["email": email, "role": role])
         let r: MemberActionResponse = try await post("/api/members/invite", body: body, timeout: API.userDefaultTimeout)
-        return r.status ?? "ok"
+        // The server's word, never a client-side "ok": a 2xx that names no
+        // status is reported as exactly that.
+        return r.status ?? "status not stated by the server"
     }
     func memberSetRole(userId: String, role: String) async throws {
         let body = try JSONSerialization.data(withJSONObject: ["role": role])
@@ -885,9 +916,21 @@ struct API: Sendable {
     }
 
     // ── OSINT search + entity graph ────────────────────────────────────────
-    func searchAnalyze(_ query: String) async throws -> SearchStartResponse {
-        let body = try JSONSerialization.data(withJSONObject: ["query": query])
+    /// `review: true` opts the run into the entity review between rounds
+    /// (core/progress.h); off, the body is exactly what it always was.
+    func searchAnalyze(_ query: String, review: Bool = false) async throws -> SearchStartResponse {
+        var obj: [String: Any] = ["query": query]
+        if review { obj["review"] = true }
+        let body = try JSONSerialization.data(withJSONObject: obj)
         return try await post("/api/search/analyze", body: body, timeout: 20)
+    }
+    /// Answer a run paused for entity review: action continue | finish |
+    /// cancel; `keep` (continue only) narrows the round to those entities.
+    func searchReview(_ id: String, action: String, keep: [ReviewEntity]? = nil) async throws -> ReviewResponse {
+        var obj: [String: Any] = ["action": action]
+        if let keep { obj["entities"] = keep.map { ["value": $0.value, "type": $0.type] } }
+        let body = try JSONSerialization.data(withJSONObject: obj)
+        return try await post("/api/search/\(id)/review", body: body, timeout: 20)
     }
     /// `cheap` is true when the server answered by retrieval, so the caller
     /// may ask again sooner; an LLM-generated answer is not cheap.
@@ -915,12 +958,21 @@ struct API: Sendable {
         let env: EntitySearchEnvelope = try await get("/api/entities/search", query: qi)
         return env.results
     }
+    /// As `entitySearch`, with the envelope: `matchedAnyWord` says the server
+    /// fell back to matching any word of the query.
+    func entitySearchEnvelope(_ q: String, type: String? = nil, limit: Int = 30) async throws -> EntitySearchEnvelope {
+        var qi = [URLQueryItem(name: "q", value: q), URLQueryItem(name: "limit", value: String(limit))]
+        if let type { qi.append(URLQueryItem(name: "type", value: type)) }
+        return try await get("/api/entities/search", query: qi)
+    }
     func entity(_ type: String, _ id: String) async throws -> EntityProfile {
-        try await get("/api/entities/\(type)/\(id)")
+        // Escaped like every other entity route (API+Roadmap `esc`): an id
+        // holding `/` or `?` used to request a different path.
+        try await get("/api/entities/\(API.pathEscape(type))/\(API.pathEscape(id))")
     }
     func entityMentions(_ type: String, _ id: String, limit: Int = 50) async throws -> [EntityMention] {
         let env: MentionsEnvelope = try await get(
-            "/api/entities/\(type)/\(id)/mentions",
+            "/api/entities/\(API.pathEscape(type))/\(API.pathEscape(id))/mentions",
             query: [URLQueryItem(name: "limit", value: String(limit))])
         return env.mentions
     }

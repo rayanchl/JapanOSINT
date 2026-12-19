@@ -59,10 +59,25 @@ int main(void) {
     printf("test_service_vec_pod: stub unavailable, server case skipped\n");
   } else {
     estub_use();
+    /* One pass per tick (JO_SVEC_RUN_SEC=0) of at most 256 cards, then the
+     * same with passes back to back for 3 s: the second tick must run more
+     * than one pass, i.e. send more than one pass's worth of requests. */
+    setenv("JO_SVEC_MAX_PER_RUN", "256", 1);
+    setenv("JO_SVEC_RUN_SEC", "0", 1);
     int posts = estub_posts();
     ok(run(&ctx, &sink) == 0, "tick against a live embedding server returns 0");
-    ok(estub_posts() > posts, "and it embedded the service catalogue (requests were sent)");
-    ok(run(&ctx, &sink) == 0, "a second tick on a steady tree returns 0");
+    int one = estub_posts() - posts;
+    ok(one > 0, "and it embedded the service catalogue (requests were sent)");
+    setenv("JO_SVEC_RUN_SEC", "3", 1);
+    posts = estub_posts();
+    ok(run(&ctx, &sink) == 0, "a tick on an incomplete index returns 0");
+    int many = estub_posts() - posts;
+    printf("    requests: one pass %d, a 3 s tick %d\n", one, many);
+    ok(many > 2 * one, "an incomplete index is built in passes back to back, not one per tick");
+    unsetenv("JO_SVEC_MAX_PER_RUN");
+    setenv("JO_SVEC_RUN_SEC", "0", 1);
+    ok(run(&ctx, &sink) == 0, "a later tick returns 0");
+    unsetenv("JO_SVEC_RUN_SEC");
     estub_stop();
   }
   db_close(&db);

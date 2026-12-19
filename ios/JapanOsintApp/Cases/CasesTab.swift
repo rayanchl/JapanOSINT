@@ -127,7 +127,7 @@ struct CasesTab: View {
     @ViewBuilder
     private var content: some View {
         if store.loading && store.cases.isEmpty {
-            ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+            LoadingStateView()
         } else if store.cases.isEmpty {
             emptyState
         } else if visible.isEmpty {

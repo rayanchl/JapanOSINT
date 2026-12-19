@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback, useRef, useLayoutEffect } from 'react';
 import { subscribe, startSearch, fetchSuggestions, fetchSuggestionSet, attachRun, getRun } from '../store/searchStore.js';
+import { useQuery } from '@tanstack/react-query';
 import { api, errorMessage } from '../api/client.js';
+import { useAppQueryClient, useQueryScope } from '../api/queryClient.js';
 
 /** Subscribe to the live search store (active + completed runs). */
 export function useSearchStore() {
@@ -55,7 +57,9 @@ export function useSearchSuggestions(query) {
     let alive = true;
     const t = setTimeout(async () => {
       const s = await fetchSuggestionSet(q);
-      if (alive) setSet({ q, suggestions: [], items: [], meta: null, ...s, expanded: false, failed: false });
+      // null = the request failed (fetchSuggestionSet): that is not "no
+      // suggestions", and `failed` says so.
+      if (alive) setSet({ q, suggestions: [], items: [], meta: null, ...s, expanded: false, failed: !s });
     }, SUGGEST_DEBOUNCE_MS);
     return () => { alive = false; clearTimeout(t); };
   }, [q]);
@@ -174,16 +178,16 @@ export function useEntitySearch(q, type, mode) {
 export const MENTION_LIMIT = 50;
 
 /** Entity profile + graph + mentions for /entities/:type/:id. */
+const NO_ERRORS = { profile: null, graph: null, mentions: null };
+const NO_GRAPH = { nodes: [], edges: [] };
+const NO_MENTIONS = [];
+
 export function useEntity(type, id) {
-  const [profile, setProfile] = useState(null);
-  const [graph, setGraph] = useState({ nodes: [], edges: [] });
-  const [mentions, setMentions] = useState([]);
   const [depth, setDepth] = useState(1);
-  const [loading, setLoading] = useState(true);
-  // One slot per request. A 500 on the graph must not reach the screen as
-  // "No relationships yet.", nor a 500 on mentions as "No mentions." — those
-  // are statements about the entity, and a failed request stated nothing.
-  const [errors, setErrors] = useState({ profile: null, graph: null, mentions: null });
+  // One slot per request (`errors`). A 500 on the graph must not reach the
+  // screen as "No relationships yet.", nor a 500 on mentions as "No
+  // mentions." — those are statements about the entity, and a failed request
+  // stated nothing.
 
   // One read of profile + graph + mentions; pure (no state), so the effect and
   // the imperative reload share it. A failed part falls back to its empty value
@@ -198,10 +202,13 @@ export function useEntity(type, id) {
     };
     // Through the shared client so a refusal carries the server's own
     // error body (ApiError.detail), not a bare "HTTP 404" (2026-11-07).
+    // Ids may hold '/', '?' or '#' (URLs, file paths): encode each segment
+    // or the request goes to another route.
+    const base = `/api/entities/${encodeURIComponent(type)}/${encodeURIComponent(id)}`;
     const [p, g, m] = await Promise.allSettled([
-      api.get(`/api/entities/${type}/${id}`),
-      api.get(`/api/entities/${type}/${id}/graph?depth=${depth}`),
-      api.get(`/api/entities/${type}/${id}/mentions?limit=${MENTION_LIMIT}`),
+      api.get(base),
+      api.get(`${base}/graph?depth=${encodeURIComponent(depth)}`),
+      api.get(`${base}/mentions?limit=${MENTION_LIMIT}`),
     ]);
     await take(p, 'profile', (j) => { out.profile = j; });
     await take(g, 'graph', (j) => { out.graph = j && typeof j === 'object' ? { nodes: j.nodes || [], edges: j.edges || [], ...j } : { nodes: [], edges: [] }; });
@@ -209,29 +216,29 @@ export function useEntity(type, id) {
     return { out, next };
   }, [type, id, depth]);
 
-  const apply = useCallback(({ out, next }) => {
-    setProfile(out.profile);
-    setGraph(out.graph);
-    setMentions(out.mentions);
-    setErrors(next);
-    setLoading(false);
-  }, []);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    apply(await fetchAll());
-  }, [fetchAll, apply]);
-
-  // A new (type, id, depth) starts a load: flagged while rendering.
-  const entityKey = `${type}/${id}/${depth}`;
-  const [prevEntityKey, setPrevEntityKey] = useState(entityKey);
-  if (prevEntityKey !== entityKey) { setPrevEntityKey(entityKey); setLoading(true); }
-
-  // State is set only from the async continuation; a superseded read is dropped.
-  useEffect(() => {
-    let alive = true;
-    fetchAll().then((r) => { if (alive) apply(r); });
-    return () => { alive = false; };
-  }, [fetchAll, apply]);
-  return { profile, graph, mentions, depth, setDepth, loading, errors, reload: load };
+  // TanStack Query (2026-12-13): keyed by (scope, type, id, depth). Only the
+  // SAME entity's answer (another depth) stays on show while the next one
+  // loads; entity A is never shown under B's URL. `placeholder` says the
+  // answer on show is that older one, so save/pin can wait for the real one.
+  const client = useAppQueryClient();
+  const scope = useQueryScope();
+  const queryKey = [...scope, 'entity', type, id, depth];
+  const q = useQuery({
+    queryKey,
+    queryFn: fetchAll,
+    placeholderData: (prev, prevQuery) => {
+      const k = prevQuery?.queryKey;
+      if (!k || k[0] !== scope[0] || k[1] !== scope[1]) return undefined;
+      return k[3] === type && k[4] === id ? prev : undefined;
+    },
+  }, client);
+  const { refetch } = q;
+  const load = useCallback(async () => { await refetch(); }, [refetch]);
+  const r = q.data;
+  const profile = r ? r.out.profile : null;
+  const graph = r ? r.out.graph : NO_GRAPH;
+  const mentions = r ? r.out.mentions : NO_MENTIONS;
+  const errors = r ? r.next : NO_ERRORS;
+  const loading = q.isPending || q.isFetching;
+  return { profile, graph, mentions, depth, setDepth, loading, errors, reload: load, placeholder: Boolean(q.isPlaceholderData) };
 }

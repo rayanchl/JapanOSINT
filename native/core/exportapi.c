@@ -30,6 +30,7 @@
 #include "jo_codec.h"
 #include "../lib/jocore.h"
 #include "intelapi.h"
+#include "intel_attr.h"   /* a workspace's search-derived shared rows */
 #include "audit.h"
 #include "fts.h"
 #include "../third_party/cJSON.h"
@@ -43,6 +44,7 @@
 #include <sys/time.h>
 #include "../lib/jocore.h"   /* jo_iso_now */
 #include "lib/joenv.h"
+#include "fts_schema.h"     /* fts_index_search_state */
 
 /* ── output stream: bounded batches through the caller's writer ─────────── */
 
@@ -383,6 +385,12 @@ static void parse_params(ekind k, const char *qs, const tenant_ctx *t,
     /* Same user-typed q as /api/intel/items, so it must be built the same way
      * — otherwise a query that lists fine fails the prepare on export. */
     if (p->iq.q && *p->iq.q) p->segq = fts_query_expr(p->iq.q);
+    /* A text match while the index is between segmentations says so, as
+     * /api/intel/items does (meta.fts_index; core/fts_schema.h v4). */
+    if (p->segq) {
+      const char *rst = fts_index_search_state(NULL, NULL);
+      if (rst) ep_filter(p, "fts_index", rst);
+    }
     return;
   }
 
@@ -455,8 +463,13 @@ static void build_intel_sql(const eparams *p, char *sql, size_t cap,
   if (has_q) BT(p->segq);                        /* MATCH is always bind #1 */
 
   /* Tenant guard first: it must never be the fragment a clamp drops. */
-  wapp(w, sizeof w, &wl, " AND %stenant_id IN (?,'legacy')", T);
-  BT(p->tenant);
+  /* Narrowed by INTEL_ATTR_VISIBLE (core/intel_attr.h): a shared row another
+   * workspace's search produced is not this one's to export. Always the
+   * qualified names (valid with and without the FTS join); the macro names
+   * its anonymous `?` twice, so the tenant is bound twice. */
+  wapp(w, sizeof w, &wl, " AND %s",
+       INTEL_ATTR_VISIBLE("intel_items.tenant_id", "intel_items.uid", "?"));
+  BT(p->tenant); BT(p->tenant);
 
   if (p->iq.source) {
     wapp(w, sizeof w, &wl, " AND %ssource_id = ?", T);           BT(p->iq.source); }
@@ -526,13 +539,19 @@ static void build_entities_sql(const eparams *p, char *sql, size_t cap,
   int nb = 0;
   int has_q = p->segq && *p->segq;
   const char *T = has_q ? "entities." : "";
-  char w[1024]; size_t wl = 0; w[0] = 0;
+  char w[2048]; size_t wl = 0; w[0] = 0;
 
   if (has_q) BT(p->segq);
   /* entities.tenant_id is NULL for the shared graph and set for tenant-private
-   * entities; both are legitimately this tenant's to export, nothing else is. */
-  wapp(w, sizeof w, &wl, " AND (%stenant_id IS NULL OR %stenant_id = ?)", T, T);
-  BT(p->tenant);
+   * entities; both are legitimately this tenant's to export, nothing else is.
+   * A shared entity every mention of which is in items this tenant cannot
+   * read (another workspace's search put it there) is not shared with it:
+   * INTEL_ATTR_ENTITY_MENTIONED (core/intel_attr.h), whose anonymous `?`
+   * appears twice. Qualified names: valid with and without the FTS join. */
+  wapp(w, sizeof w, &wl, " AND (entities.tenant_id = ? OR (entities.tenant_id"
+       " IS NULL AND %s))",
+       INTEL_ATTR_ENTITY_MENTIONED("entities.entity_id", "?"));
+  BT(p->tenant); BT(p->tenant); BT(p->tenant);
   if (p->type[0])  { wapp(w, sizeof w, &wl, " AND %stype = ?", T);          BT(p->type); }
   if (p->since[0]) { wapp(w, sizeof w, &wl, " AND %slast_seen_at >= ?", T); BT(p->since); }
   if (p->until[0]) { wapp(w, sizeof w, &wl, " AND %slast_seen_at <= ?", T); BT(p->until); }
@@ -925,6 +944,41 @@ int export_run(db_handle *db, const tenant_ctx *t, const char *kind,
    * rather than assumed. SQLite treats LIMIT -1 as unlimited (enterprise). */
   long cap = plan_row_cap(t->plan);
   sqlite3_bind_int64(s, nb + 1, cap < 0 ? -1 : (long long)cap + 1);
+
+  /* RECALL FALLBACK (core/fts.h): a text search whose AND expression matches
+   * nothing is run with the same tokens OR'd, and the export's filters say
+   * "match":"any_token" (a weaker match). First page only: a cursor belongs
+   * to the AND scan. Peeked with one step before anything is written. */
+  if ((k == K_INTEL || k == K_ENTITIES) && p.segq && *p.segq && !p.has_cursor) {
+    int prc = sqlite3_step(s);
+    sqlite3_reset(s);
+    char *anyq = prc == SQLITE_DONE
+      ? fts_query_expr_any(k == K_INTEL ? p.iq.q : p.q) : NULL;
+    if (anyq && strcmp(anyq, p.segq) != 0) {
+      sqlite3_stmt *s2 = NULL;
+      char *keep = p.segq;
+      p.segq = anyq; anyq = NULL;
+      nb = 0;
+      if (k == K_INTEL) build_intel_sql(&p, sql, sizeof sql, b, &nb);
+      else              build_entities_sql(&p, sql, sizeof sql, b, &nb);
+      if (sqlite3_prepare_v2(db->h, sql, -1, &s2, NULL) == SQLITE_OK) {
+        for (int i = 0; i < nb; i++) {
+          if (b[i].is_int == 2)   sqlite3_bind_double(s2, i + 1, b[i].d);
+          else if (b[i].is_int)   sqlite3_bind_int64(s2, i + 1, b[i].i);
+          else                    sqlite3_bind_text(s2, i + 1, b[i].t, -1, SQLITE_TRANSIENT);
+        }
+        sqlite3_bind_int64(s2, nb + 1, cap < 0 ? -1 : (long long)cap + 1);
+        sqlite3_finalize(s);
+        s = s2;
+        free(keep);
+        ep_filter(&p, "match", "any_token");
+      } else {
+        /* the fallback could not be prepared: the AND answer (empty) stands */
+        free(p.segq); p.segq = keep;
+      }
+    }
+    free(anyq);
+  }
 
   ostream *o = calloc(1, sizeof *o);
   if (!o) {

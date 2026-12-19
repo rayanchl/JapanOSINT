@@ -64,10 +64,33 @@ nonisolated struct LayerDef: Codable, Identifiable, Hashable, Sendable {
     let temporal: LayerTemporal?
     let liveOnly: Bool?
 
+    /// Country scope (server core/layer_country.h): ISO 3166-1 alpha-2 codes
+    /// the layer's geocoded records fall in (or that its member ids declare),
+    /// largest share first. nil = the server made no claim (older server).
+    let countries: [String]?
+    /// Records span many countries / the high seas: listed in every scope.
+    let isGlobal: Bool?
+    /// "records" | "id-prefix" | "none" — where `countries` came from.
+    let countriesBasis: String?
+
     enum CodingKeys: String, CodingKey {
         case id, name, category, sources, temporal, liveOnly, modality, kind
+        case countries
         case dataType = "data_type"
         case recordsGeocoded = "records_geocoded"
+        case isGlobal = "global"
+        case countriesBasis = "countries_basis"
+    }
+
+    /// Same rule as the site (client/src/hooks/layerCountryScope.js):
+    /// an unknown scope hides nothing; a layer the server made no claim
+    /// about is never filtered; global always passes; otherwise its
+    /// countries must meet the scope.
+    func isInScope(_ scope: Set<String>?) -> Bool {
+        guard let scope else { return true }
+        if countries == nil && isGlobal == nil { return true }
+        if isGlobal == true { return true }
+        return (countries ?? []).contains { scope.contains($0.uppercased()) }
     }
 
     /// Backend convention: layer id maps to /api/data/<id> for live collector output.
@@ -131,7 +154,36 @@ extension LayerDef {
          temporal: LayerTemporal?, liveOnly: Bool?) {
         self.init(id: id, name: name, category: category, sources: sources,
                   dataType: nil, modality: nil, kind: nil, recordsGeocoded: nil,
-                  temporal: temporal, liveOnly: liveOnly)
+                  temporal: temporal, liveOnly: liveOnly,
+                  countries: nil, isGlobal: nil, countriesBasis: nil)
+    }
+}
+
+/// GET /api/countries/at — the country under a point (the map centre) by the
+/// server's rule: inside a country; else the nearest coast within 200 nmi;
+/// else none (high seas). `scope` = country ∪ neighbours ∪ its sovereign.
+nonisolated struct ActiveCountry: Codable, Hashable, Sendable {
+    let country: String?
+    let name: String?
+    let method: String
+    let distanceKm: Double?
+    let neighbours: [String]
+    let scope: [String]
+
+    enum CodingKeys: String, CodingKey {
+        case country, name, method, neighbours, scope
+        case distanceKm = "distance_km"
+    }
+
+    var scopeSet: Set<String> { Set(scope.map { $0.uppercased() }) }
+
+    /// Header text, same wording as the site's panel.
+    var label: String {
+        guard let country else { return "High seas — no country within 200 nmi" }
+        let n = neighbours.count
+        let title = name.map { "\($0) (\(country))" } ?? country
+        let how = method == "nearest" ? " · offshore" : ""
+        return "\(title)\(how) · \(n) neighbour\(n == 1 ? "" : "s")"
     }
 }
 
@@ -604,6 +656,12 @@ struct GeocodeHit: Codable, Identifiable, Hashable {
     /// (qAlt), not by the user's original q. Set by the server when running
     /// in bilingual mode; nil/false for ordinary single-query results.
     let via_translation: Bool?
+    /// What the point stands for, set on hits from the engine's local
+    /// geocoder ("block", "town", "city", "postcode", "admin", "country");
+    /// nil for the online providers.
+    let precision: String?
+    /// The local dataset that answered ("geonames", "mlit-isj-a", ...).
+    let dataset: String?
 
     var id: String { "\(lat),\(lon),\(display_name ?? "")" }
     var coordinate: CLLocationCoordinate2D {
@@ -615,6 +673,10 @@ struct GeocodeHit: Codable, Identifiable, Hashable {
 struct GeocodeResponse: Decodable {
     let results: [GeocodeHit]
     let provider: String?
+    /// 200 with one of the two queries (original / alternate spelling) not
+    /// answered by any provider: the results are from the other only. (Every
+    /// provider failing is a 502, thrown by `get`.)
+    let partial_error: String?
 }
 
 struct ReverseGeocodeResponse: Decodable {
@@ -635,7 +697,10 @@ struct IntelSource: Codable, Identifiable, Hashable {
     let category: String?
     let description: String?
     let url: String?
-    let item_count: Int
+    /// nil = the server did not state a count (a search or detail row
+    /// without one). Rendered "—", never 0. Optional also decodes every
+    /// cached payload written when this was a plain Int.
+    let item_count: Int?
     let last_fetched: String?
     let last_published: String?
     let ttl_ms: Int?
@@ -652,13 +717,35 @@ struct IntelSource: Codable, Identifiable, Hashable {
     // actively misleading. Reliability is rendered from `StatusRow.trust`.
 }
 
+/// `POST /api/intel/sources/:id/run`. A source whose credential is not
+/// configured answers 200 with `{"ran":false|true,"state":"gated",
+/// "outcome":"not_obtained","needs_credential":[name],"detail"}` and no
+/// `ingested`: nothing was fetched, which is not an empty result, so it must
+/// never read as "0 new rows" (core/httpd.c run_gated_json). `ran` is true
+/// when the run started and an upstream then refused for the missing key.
 struct IntelRunResult: Decodable {
     let ran: Bool
-    let source_id: String
+    /// Optional: the server's fallback gated body carries no `source_id`.
+    let source_id: String?
     let ingested: Int?
     let kind: String?
     let duration_ms: Int?
     let error: String?
+    let state: String?
+    let outcome: String?
+    let needs_credential: [String]?
+    let detail: String?
+
+    var isGated: Bool { state == "gated" }
+
+    /// "needs credential: NAME" for a gated run, nil otherwise.
+    var needsCredentialNote: String? {
+        guard isGated else { return nil }
+        let names = (needs_credential ?? []).filter { !$0.isEmpty }
+        return names.isEmpty
+            ? "needs credential (not named by the server)"
+            : "needs credential: " + names.joined(separator: ", ")
+    }
 }
 
 struct IntelSourcesEnvelope: Decodable {
@@ -728,6 +815,10 @@ struct IntelItem: Codable, Identifiable, Hashable {
     let cluster_source_count: Int?
     let duplicates: [ClusterDuplicate]?
     let duplicates_truncated: Bool?
+    /// The cluster was decided from part of its candidates (a bound was hit,
+    /// simhash.c); `cluster_truncated_why` says which. Absent otherwise.
+    let cluster_truncated: Bool?
+    let cluster_truncated_why: String?
 
     /// The five fields above as one value, or nil when the response did not
     /// carry clustering at all (no `?collapse=1`).
@@ -911,6 +1002,66 @@ struct SimilarityThresholdsEnvelope: Decodable {
 
 /// `PUT /api/admin/thresholds/:key` — `{data:{…}}`, the row as now resolved.
 struct SimilarityThresholdEnvelope: Decodable { let data: SimilarityThreshold }
+
+/// `GET /api/admin/models` and the answer to
+/// `PUT /api/admin/models/:role?model=` (core/modelsapi.c): which model file
+/// each llama pod runs, every `.gguf` the server has, and the state of a
+/// switch in progress.
+struct LLMModelsListing: Decodable {
+    struct Role: Decodable, Identifiable, Hashable {
+        let role: String
+        let label: String
+        let purpose: String?
+        /// The file the pod is running; nil when the pod was never started.
+        let active: String?
+        /// The file the next start will load (the operator's choice).
+        let selected: String?
+        let switchable: Bool
+        let lockedReason: String?
+        var id: String { role }
+        private enum CodingKeys: String, CodingKey {
+            case role, label, purpose, active, selected, switchable
+            case lockedReason = "locked_reason"
+        }
+    }
+    struct File: Decodable, Identifiable, Hashable {
+        let file: String
+        let sizeBytes: Double
+        let usedBy: [String]
+        var id: String { file }
+        private enum CodingKeys: String, CodingKey {
+            case file, sizeBytes = "size_bytes", usedBy = "used_by"
+        }
+    }
+    struct Switch: Decodable, Hashable {
+        /// `idle`, `switching` or `failed`.
+        let state: String
+        let role: String?
+        let model: String?
+        let elapsedS: Double?
+        let detail: String?
+        private enum CodingKeys: String, CodingKey {
+            case state, role, model, elapsedS = "elapsed_s", detail
+        }
+    }
+    let switchable: Bool
+    let reason: String?
+    let modelsDir: String?
+    let roles: [Role]
+    let models: [File]
+    let switchState: Switch?
+
+    private enum CodingKeys: String, CodingKey {
+        case switchable, reason, modelsDir = "models_dir", roles, models
+        case switchState = "switch"
+    }
+
+    /// Files a role may be switched to: every model except the embedding one.
+    func choices(for role: Role) -> [File] {
+        guard role.switchable else { return [] }
+        return models.filter { !$0.usedBy.contains("embed") }
+    }
+}
 
 /// `GET /api/admin/breach/catalog/preview` — what the seed parser produced,
 /// without writing anything.
@@ -1329,6 +1480,10 @@ struct DBRowAny: Decodable, Identifiable, Hashable {
 
 // ── Follow panel events (WebSocket + GET /api/follow/recent) ───────────────
 
+/// One follow event. Live WebSocket events are per request; the history from
+/// GET /api/follow/recent is per collector RUN (fetch_log, granularity "run"):
+/// those carry `run_status` and maybe `error`, and `method` / `url` / `status`
+/// are null because they were never recorded, not because they were empty.
 struct FollowEvent: Decodable, Identifiable, Hashable {
     let id: String
     let event_id: String?
@@ -1341,9 +1496,17 @@ struct FollowEvent: Decodable, Identifiable, Hashable {
     let collector: String?
     let record_count: Int?
     let timestamp: String?
+    /// fetch_log status of a run event ("ok", "error", …); nil on live events.
+    let run_status: String?
+    /// The run's recorded error, when it has one.
+    let error: String?
+
+    /// A run-history event rather than a per-request one.
+    var isRun: Bool { run_status != nil }
 
     private enum CodingKeys: String, CodingKey {
         case event_id, phase, method, url, status, bytes, duration_ms, collector, record_count, timestamp
+        case run_status, error
     }
 
     init(from decoder: Decoder) throws {
@@ -1358,13 +1521,22 @@ struct FollowEvent: Decodable, Identifiable, Hashable {
         self.collector    = try c.decodeIfPresent(String.self, forKey: .collector)
         self.record_count = try c.decodeIfPresent(Int.self, forKey: .record_count)
         self.timestamp    = try c.decodeIfPresent(String.self, forKey: .timestamp)
+        self.run_status   = try c.decodeIfPresent(String.self, forKey: .run_status)
+        self.error        = try c.decodeIfPresent(String.self, forKey: .error)
         self.id           = self.event_id ?? UUID().uuidString
     }
 }
 
+/// GET /api/follow/recent?limit=&before=: `{count, events, granularity:"run",
+/// note, limit, has_more, next_before}`, events NEWEST first. `next_before`
+/// (present only when `has_more`) is passed back as `before` for older runs.
 struct FollowEnvelope: Decodable {
     let count: Int?
     let events: [FollowEvent]
+    let granularity: String?
+    let note: String?
+    let has_more: Bool?
+    let next_before: String?
 }
 
 // ── Camera discovery events ────────────────────────────────────────────────

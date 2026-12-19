@@ -33,17 +33,25 @@ static const char *SAMPLES[] = {
 
 static char *REF_SEG[NS], *REF_READ[NS];
 
-/* The pre-change implementation, verbatim in substance. */
+/* The single-tagger implementation, verbatim in substance, in the v4 order
+ * (FTS_SCHEMA_VERSION 4): compat fold, MeCab, then the full fold of its
+ * output. */
 static char *old_segment(mecab_t *m, const char *raw) {
-  char *text = jpnorm_fold_dup(raw);
-  if (!fts_has_japanese(text)) return text;
+  char *text = jpnorm_compat_dup(raw);
+  if (!fts_has_japanese(text)) {
+    char *f = jpnorm_fold_dup(text);
+    free(text);
+    return f;
+  }
   const char *out = mecab_sparse_tostr(m, text);
   char *res = strdup(out);
   free(text);
   size_t n = strlen(res);
   while (n > 0 && (res[n - 1] == ' ' || res[n - 1] == '\n' || res[n - 1] == '\r'))
     res[--n] = '\0';
-  return res;
+  char *f = jpnorm_fold_dup(res);
+  free(res);
+  return f;
 }
 
 static char *old_reading(mecab_t *m, const char *raw) {

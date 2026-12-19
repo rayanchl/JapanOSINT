@@ -141,6 +141,10 @@ static void test_declared(db_handle *db) {
     if (c->kind != SC_KIND_POD && source_category_is_canonical(c->category)) {
       if (!pr || strcmp(pr, "declared") || !can || strcmp(can, c->category)) bad++;
       declared++;
+    } else if (c->kind != SC_KIND_POD && source_category_synonym(c->category)) {
+      /* a plain synonym of one of the 31: labelled deterministically */
+      if (!pr || strcmp(pr, "synonym") || !can ||
+          strcmp(can, source_category_synonym(c->category))) bad++;
     } else if (pr) bad++;
     (void)cat;
   }

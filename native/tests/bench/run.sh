@@ -23,7 +23,7 @@
 #   JO_BENCH_ALLOW_REAL_DB=1 run.sh      # explicit, deliberate, destructive
 set -euo pipefail
 # Derive the repo root from this script's own location. It was hardcoded to
-# /Users/rayan/JapanOSINT — the absolute path of the machine the harness was
+# a home-directory checkout path — the absolute path of the machine the harness was
 # written on — so the suite could not run in any other checkout. The prior
 # audit report attributed this to tests/contract/run.sh; that one was fixed and
 # this one was missed, so it kept failing before its first sample. Same
@@ -91,8 +91,9 @@ export JO_DB="$BENCH_DB_ABS"
 CRED_UNSET="-u AERODATABOX_KEY -u EDINET_API_KEY -u ESTAT_API_KEY -u ESTAT_APP_ID -u FACEBOOK_ACCESS_TOKEN -u FOFA_API_KEY -u GITHUB_TOKEN -u GOOGLE_MYMAPS_IDS -u GRAYHAT_API_KEY -u GREYNOISE_API_KEY -u HOTPEPPER_API_KEY -u MARINETRAFFIC_API_KEY -u MISSKEY_TOKEN -u MLIT_N02_GEOJSON_URL -u MLS_API_KEY -u ODPT_CHALLENGE_TOKEN -u ODPT_CONSUMER_KEY -u ODPT_TOKEN -u OPENCELLID_KEY -u OPENCHARGEMAP_KEY -u OPENSKY_CLIENT_ID -u OPENSKY_CLIENT_SECRET -u QUAKE_API_KEY -u RESAS_API_KEY -u SENTINELHUB_CLIENT_ID -u SENTINELHUB_CLIENT_SECRET -u SHODAN_API_KEY -u TWITTER_BEARER_TOKEN -u UMISHIRU_API_KEY -u USGS_M2M_TOKEN -u VESSELFINDER_API_KEY -u WIGLE_API_KEY -u WINDY_API_KEY"
 
 # Operator allowlist so /api/db + /api/admin return data (not 403) for the
-# forged identity, exercising those code paths on both backends.
-OP_EMAIL=bench@local
+# forged identity, exercising those code paths on both backends. Operators are
+# recognised by user id (the token's `sub`) only since 2026-12-12.
+OP_ID=bench
 
 ROUTES=(
   /api/health
@@ -169,14 +170,14 @@ if [ "$NODE_OK" = 1 ]; then
   # `set -a; . .env` would otherwise win inside this subshell.
   ( set -a; . "$ROOT/.env"; set +a; SUPABASE_URL="" SUPABASE_JWT_SECRET="$SECRET" \
     JO_DB="$JO_DB" DB_PATH="$JO_DB" \
-    PLATFORM_OPERATOR_EMAILS="$OP_EMAIL" env $CRED_UNSET PORT=4071 \
+    PLATFORM_OPERATOR_IDS="$OP_ID" env $CRED_UNSET PORT=4071 \
     node "$ROOT/server/src/index.js" ) >/tmp/jo_bench_node.log 2>&1 &
   NPID=$!
 else
   echo "note: $ROOT/server/src/index.js is gone (Node backend removed 2026-05-17)"
   echo "      — running C-only; the NODE column will read '-'."
 fi
-SUPABASE_URL="" SUPABASE_JWT_SECRET="$SECRET" PLATFORM_OPERATOR_EMAILS="$OP_EMAIL" \
+SUPABASE_URL="" SUPABASE_JWT_SECRET="$SECRET" PLATFORM_OPERATOR_IDS="$OP_ID" \
   JO_DB="$JO_DB" env $CRED_UNSET PORT=4072 "$ROOT/native/bin/japanosint" --serve \
   >/tmp/jo_bench_c.log 2>&1 &
 CPID=$!

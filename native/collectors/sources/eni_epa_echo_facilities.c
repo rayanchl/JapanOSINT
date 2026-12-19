@@ -48,6 +48,12 @@ static void addstr(cJSON *p, const cJSON *o, const char *k, const char *out) {
 
 #define ECHO_PAGE 1000                  /* get_qid's maximum responseset */
 
+/* Fetches that failed this run while others answered (one worker thread per
+ * run). A refused leg is not a leg with no data: when the run still stored
+ * something it files one truncation notice saying how many legs were not
+ * read (rule 1; the run is -1 only when nothing was read at all). */
+static __thread int eni_legs_failed;
+
 static int echo_page_max(void) {
   /* The operator's brake: $JO_PAGE_MAX reaches this ceiling in both directions
    * (jo_page_max_for, lib/pagewalk.h). The private variable that used to sit
@@ -66,7 +72,7 @@ static int collect_state(const source_ctx *ctx, intel_sink *sink,
     "https://echodata.epa.gov/echo/echo_rest_services.get_facility_info"
     "?output=JSON&p_st=%s&p_act=Y&responseset=%d", st, ECHO_PAGE);
   cJSON *step1 = feed_get_json(ctx->http, url, 45000);
-  if (!step1) return 0;
+  if (!step1) { eni_legs_failed++; return 0; }  /* counted: stated in-band */
   *fetched = 1;
 
   cJSON *r1 = cJSON_GetObjectItem(step1, "Results");
@@ -178,10 +184,18 @@ static int emit_facilities(intel_sink *sink, cJSON *facs, const char *st) {
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
+  eni_legs_failed = 0;
   int total = 0, fetched = 0;
   for (int i = 0; STATES[i]; i++)
     total += collect_state(ctx, sink, STATES[i], &fetched);
   if (!fetched) { fprintf(stderr, "[" SRC "] fetch failed\n"); return -1; }
+  if (eni_legs_failed > 0) {
+    char why[160];
+    snprintf(why, sizeof why, "%d fetch(es) of this run failed; their records "
+             "are missing, not absent", eni_legs_failed);
+    jo_truncation_notice_ex(sink, SRC, "failed-legs", total, -1, why,
+                            "re-run; every leg is fetched again", NULL);
+  }
   fprintf(stderr, "[" SRC "] emitted %d\n", total);
   return 0;
 }

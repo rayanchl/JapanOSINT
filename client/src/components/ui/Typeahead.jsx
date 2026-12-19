@@ -45,7 +45,7 @@ export default function Typeahead({ value, valueLabel, onChange, pathFor, pick, 
     <div className={`relative ${className}`}>
       <input
         type="text" role="combobox" aria-label={label} aria-expanded={open} aria-autocomplete="list"
-        className="px-2 py-1 rounded-md bg-osint-bg border border-osint-border text-xs text-osint-text w-full min-w-[160px]"
+        className="h-control px-2 rounded-control bg-osint-bg border border-osint-border text-xs text-osint-text w-full min-w-[160px] outline-none focus:border-accent/60"
         placeholder={value ? (valueLabel || value) : placeholder}
         value={open ? text : (value ? (valueLabel || value) : '')}
         onFocus={() => setOpen(true)}
@@ -53,14 +53,14 @@ export default function Typeahead({ value, valueLabel, onChange, pathFor, pick, 
         onBlur={() => setTimeout(() => setOpen(false), 150)}
       />
       {open && (
-        <ul role="listbox" aria-label={`${label} options`} className="absolute z-30 mt-1 max-h-64 overflow-auto w-full min-w-[240px] rounded-md border border-osint-border bg-osint-surface shadow-lg text-xs">
-          <li role="option" aria-selected={!value} className="px-2 py-1 cursor-pointer text-osint-muted hover:bg-white/5" onMouseDown={(e) => { e.preventDefault(); choose(''); }}>{clearLabel}</li>
+        <ul role="listbox" aria-label={`${label} options`} className="absolute z-30 mt-1 max-h-64 overflow-auto w-full min-w-[240px] rounded-control border border-osint-border bg-osint-surface shadow-lg text-xs">
+          <li role="option" aria-selected={!value} className="px-2 py-1 cursor-pointer text-osint-muted hover:bg-osint-panel" onMouseDown={(e) => { e.preventDefault(); choose(''); }}>{clearLabel}</li>
           {busy && <li className="px-2 py-1 text-osint-muted">searching…</li>}
           {err && <li className="px-2 py-1 text-neon-red">search failed: {err.message}</li>}
           {!busy && !err && opts.length === 0 && <li className="px-2 py-1 text-osint-muted">no match</li>}
           {!busy && !err && noteText && <li className="px-2 py-1 text-[10px] text-osint-muted">{noteText}</li>}
           {opts.map((o) => (
-            <li key={o.value} role="option" aria-selected={o.value === value} className="px-2 py-1 cursor-pointer hover:bg-white/5" onMouseDown={(e) => { e.preventDefault(); choose(o.value, o); }}>
+            <li key={o.value} role="option" aria-selected={o.value === value} className="px-2 py-1 cursor-pointer hover:bg-osint-panel" onMouseDown={(e) => { e.preventDefault(); choose(o.value, o); }}>
               <div className="text-osint-text truncate">{o.label}</div>
               {o.sub && <div className="font-mono text-[10px] text-osint-muted truncate">{o.sub}</div>}
             </li>

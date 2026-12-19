@@ -8,7 +8,8 @@
 int probe_head(http_client *http, const char *url) {
   if (!http || !url || !*url) return 0;
   const char *h[] = {
-    "User-Agent: JapanOSINT/1.0 (+https://github.com/rayanchl/JapanOSINT)",
+    /* The project identity (core/httpclient.h), not a person's handle. */
+    "User-Agent: " JO_USER_AGENT,
     NULL };
   http_response r = {0};
   int rc = http_request(http, "HEAD", url, h, NULL, 0, 8000, 0, &r);

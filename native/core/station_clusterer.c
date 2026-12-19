@@ -351,7 +351,11 @@ static station_t *load_stations(db_handle *db, int *out_n) {
     station_t *arr = malloc((size_t)cap * sizeof(station_t));
     if (!arr) { sqlite3_finalize(st); *out_n = -1; return NULL; }
 
-    while (sqlite3_step(st) == SQLITE_ROW) {
+    /* The rebuild replaces the whole cluster table from this set, so a read
+     * that stopped early (BUSY, IOERR, INTERRUPT) must not count as the set:
+     * it would rebuild clusters from part of the stations. Checked below. */
+    int step_rc;
+    while ((step_rc = sqlite3_step(st)) == SQLITE_ROW) {
         if (n == cap) {
             int ncap = cap * 2;
             station_t *na = realloc(arr, (size_t)ncap * sizeof(station_t));
@@ -408,6 +412,13 @@ static station_t *load_stations(db_handle *db, int *out_n) {
         n++;
     }
     sqlite3_finalize(st);
+    if (step_rc != SQLITE_DONE) {
+        fprintf(stderr, "[stationClusterer] station read stopped early (rc=%d) "
+                        "after %d rows: not rebuilding from a partial set\n",
+                step_rc, n);
+        stations_free(arr, n);
+        *out_n = -1; return NULL;
+    }
     *out_n = n;
     return arr;
 }
@@ -638,8 +649,9 @@ static int cluster_pass(db_handle *db, station_t *S, int n, dsu_t *dsu,
         static const char *MQ =
           "SELECT uid_a, uid_b FROM llm_station_merges "
           "WHERE same = 1 AND status = 'approved'";
+        int mrc = SQLITE_DONE;
         if (sqlite3_prepare_v2(db->h, MQ, -1, &m, NULL) == SQLITE_OK) {
-            while (sqlite3_step(m) == SQLITE_ROW) {
+            while ((mrc = sqlite3_step(m)) == SQLITE_ROW) {
                 const char *ua = (const char *)sqlite3_column_text(m, 0);
                 const char *ub = (const char *)sqlite3_column_text(m, 1);
                 if (!ua || !ub) continue;
@@ -650,6 +662,9 @@ static int cluster_pass(db_handle *db, station_t *S, int n, dsu_t *dsu,
             sqlite3_finalize(m);
         }
         smap_free(&byuid);
+        /* Some approved merges unread: the rebuild would split stations an
+         * operator joined. Fail the run; the stored clusters stay. */
+        if (mrc != SQLITE_DONE) return -1;
     }
     return 0;
 }
@@ -1146,7 +1161,8 @@ static cJSON *load_lines_for_mode(db_handle *db, const char *mode) {
 
     cJSON *arr = cJSON_CreateArray();
     if (!arr) { sqlite3_finalize(st); return NULL; }
-    while (sqlite3_step(st) == SQLITE_ROW) {
+    int step_rc;
+    while ((step_rc = sqlite3_step(st)) == SQLITE_ROW) {
         const char *pj = (const char *)sqlite3_column_text(st, 0);
         const char *gj = (const char *)sqlite3_column_text(st, 1);
         cJSON *props = (pj && *pj) ? cJSON_Parse(pj) : NULL;
@@ -1175,6 +1191,9 @@ static cJSON *load_lines_for_mode(db_handle *db, const char *mode) {
         cJSON_AddItemToArray(arr, feat);
     }
     sqlite3_finalize(st);
+    /* A partial line set builds a snap index missing lines, and dots from it
+     * replace the stored ones: a failed read is a failure, not fewer lines. */
+    if (step_rc != SQLITE_DONE) { cJSON_Delete(arr); return NULL; }
     return arr;
 }
 
@@ -1220,15 +1239,18 @@ typedef struct {
     double lon, lat;
 } dot_t;
 
+/* keep_dots: the line-dots computation failed, so station_line_dots is left
+ * as it was (the last good set) instead of being emptied — an empty table
+ * reads as "no line passes this station", which nothing measured. */
 static int write_all_tx(db_handle *db, cluster_row_t *rows, int nrows,
-                        dot_t *dots, int ndots) {
+                        dot_t *dots, int ndots, int keep_dots) {
     if (sqlite3_exec(db->h, "BEGIN IMMEDIATE", NULL, NULL, NULL) != SQLITE_OK)
         return -1;
 
     int ok = 1;
     if (sqlite3_exec(db->h, "DELETE FROM station_clusters", NULL, NULL, NULL)
             != SQLITE_OK) ok = 0;
-    if (ok && sqlite3_exec(db->h, "DELETE FROM station_line_dots",
+    if (ok && !keep_dots && sqlite3_exec(db->h, "DELETE FROM station_line_dots",
                            NULL, NULL, NULL) != SQLITE_OK) ok = 0;
 
     sqlite3_stmt *ins = NULL, *insd = NULL;
@@ -1326,7 +1348,11 @@ static int compute_line_dots(db_handle *db, cluster_row_t *rows, int nrows,
     }
 
     dot_t *dots = NULL; int dn = 0, dcap = 0;
-    int rc = 0;
+    /* A mode whose index failed would leave its dots out, and this set
+     * REPLACES the stored one: a failed mode fails the whole computation so
+     * the caller keeps the last good dots. (An empty line set builds an
+     * empty index, which is a real "no lines", not a failure.) */
+    int rc = (have[0] && have[1]) ? 0 : -1;
 
     for (int i = 0; i < nrows && rc == 0; i++) {
         cluster_row_t *c = &rows[i];
@@ -1519,13 +1545,15 @@ int station_clusterer_run(db_handle *db) {
         /* line dots — JS wraps in try/catch: a failure just warns and the
          * cluster table is still written with zero dots. */
         int dc = compute_line_dots(db, rows, ng, &dots);
+        int keep_dots = 0;
         if (dc < 0) {
-            fprintf(stderr, "[stationClusterer] line dots failed\n");
-            dots = NULL; ndots = 0;
+            fprintf(stderr, "[stationClusterer] line dots failed: the stored "
+                            "line dots are kept, not emptied\n");
+            dots = NULL; ndots = 0; keep_dots = 1;
         } else {
             ndots = dc;
         }
-        if (write_all_tx(db, rows, ng, dots, ndots) == 0)
+        if (write_all_tx(db, rows, ng, dots, ndots, keep_dots) == 0)
             result = ng;
         else
             result = -1;
@@ -1562,8 +1590,11 @@ char *station_clusterer_linedots_fc_json(db_handle *db) {
       "FROM station_line_dots d "
       "LEFT JOIN station_clusters c ON c.cluster_uid = d.cluster_uid";
     sqlite3_stmt *st;
+    /* A read that fails (prepare, or a step that is not DONE) is stated in
+     * `_meta`, never served as a smaller or empty map. */
+    int read_rc = SQLITE_ERROR;
     if (sqlite3_prepare_v2(db->h, Q, -1, &st, NULL) == SQLITE_OK) {
-        while (sqlite3_step(st) == SQLITE_ROW) {
+        while ((read_rc = sqlite3_step(st)) == SQLITE_ROW) {
             const char *cu = (const char *)sqlite3_column_text(st, 0);
             const char *wu = (const char *)sqlite3_column_text(st, 1);
             const char *lc = (const char *)sqlite3_column_text(st, 2);
@@ -1595,6 +1626,12 @@ char *station_clusterer_linedots_fc_json(db_handle *db) {
             cJSON_AddItemToArray(feats, f);
         }
         sqlite3_finalize(st);
+    }
+    if (read_rc != SQLITE_DONE) {
+        cJSON *m = cJSON_AddObjectToObject(fc, "_meta");
+        cJSON_AddBoolToObject(m, "complete", 0);
+        cJSON_AddStringToObject(m, "error", "station_line_dots read failed; "
+                                "the features listed are not the whole layer");
     }
     char *js = cJSON_PrintUnformatted(fc);
     cJSON_Delete(fc);
@@ -1628,7 +1665,8 @@ static snapsta_t *load_snap_stations(db_handle *db, const char *mode,
     int cap = 256, n = 0;
     snapsta_t *a = malloc((size_t)cap * sizeof(snapsta_t));
     if (!a) { sqlite3_finalize(st); *out_n = -1; return NULL; }
-    while (sqlite3_step(st) == SQLITE_ROW) {
+    int step_rc;
+    while ((step_rc = sqlite3_step(st)) == SQLITE_ROW) {
         if (n == cap) {
             int nc = cap * 2;
             snapsta_t *na = realloc(a, (size_t)nc * sizeof(snapsta_t));
@@ -1643,6 +1681,11 @@ static snapsta_t *load_snap_stations(db_handle *db, const char *mode,
         n++;
     }
     sqlite3_finalize(st);
+    if (step_rc != SQLITE_DONE) {          /* a partial set is not the set */
+        for (int i = 0; i < n; i++) free(a[i].uid);
+        free(a);
+        *out_n = -1; return NULL;
+    }
     *out_n = n;
     return a;
 }
@@ -1657,13 +1700,15 @@ static int update_one_station_color(db_handle *db, const char *station_uid,
     static const char *SEL =
       "SELECT uid, properties FROM intel_items "
       "WHERE source_id IN ('unified-trains','unified-subways') "
-      "  AND uid LIKE ?1";
-    char like[512];
-    snprintf(like, sizeof like, "%%|%s", station_uid);
+      /* Suffix compare, not LIKE: a station uid with `%` or `_` in it was a
+       * pattern and recoloured other stations; a uid past 510 bytes was cut
+       * by the old buffer and matched by its prefix. */
+      "  AND substr(uid, length(uid) - length(?1)) = '|' || ?1 "
+      "  AND length(uid) > length(?1)";
 
     sqlite3_stmt *s;
     if (sqlite3_prepare_v2(db->h, SEL, -1, &s, NULL) != SQLITE_OK) return 0;
-    sqlite3_bind_text(s, 1, like, -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(s, 1, station_uid, -1, SQLITE_TRANSIENT);
 
     int changed = 0;
     while (sqlite3_step(s) == SQLITE_ROW) {

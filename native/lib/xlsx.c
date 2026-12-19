@@ -372,6 +372,14 @@ static size_t csv_cell_cost(const char *s) {
   return n + q + 2;
 }
 
+/* The cells a sheet's CSV grid holds for the ceilings: a row with no cells
+ * is still a line (its newline), so it counts as one cell wide —
+ * `<row r="1000000"/>` alone used to measure 0 x 0 and pass both ceilings
+ * (audit 2026-12-12). */
+static size_t xlsx_grid(unsigned mrow, unsigned mcol) {
+  return (size_t)mrow * (size_t)(mcol ? mcol : 1);
+}
+
 static size_t max_cells(void) {                      /* unset: no ceiling, as above */
   long long v = jo_env_ll_strict("JO_XLSX_MAX_CELLS", 0, 1, LLONG_MAX);
   return v > 0 ? (size_t)v : SIZE_MAX;
@@ -660,7 +668,7 @@ int xlsx_to_csv(const char *body, size_t len, int sheet_index,
   if (rc == 0) {
     size_t bceil = max_bytes();
     /* + one delimiter per grid cell for the padding of short rows. */
-    size_t grid = (size_t)mrow * (size_t)mcol;
+    size_t grid = xlsx_grid(mrow, mcol);
     if (est + grid > bceil || est + grid < est) {
       char a[64], b[64];
       snprintf(a, sizeof a, "~%llu bytes", (unsigned long long)est + (unsigned long long)grid);
@@ -671,7 +679,7 @@ int xlsx_to_csv(const char *body, size_t len, int sheet_index,
   }
   if (rc == 0) {
     size_t ceiling = max_cells();
-    if ((size_t)mrow * (size_t)mcol > ceiling) {
+    if (xlsx_grid(mrow, mcol) > ceiling) {
       char a[64], b[64];
       snprintf(a, sizeof a, "%u rows x %u cols = %llu cells", mrow, mcol,
                (unsigned long long)mrow * mcol);

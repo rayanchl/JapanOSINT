@@ -4,7 +4,7 @@
     python3 tools/test_audit_tools.py        # also: make tools-selftest
 
 No network, no real binary: a shell script stands in for `japanosint` and
-answers `--list-sources` and `--run <id>`. Each shared entry point is driven
+answers `--schedule`, `--list-sources` and `--run <id>`. Each shared entry point is driven
 through a tool that uses it, so a regression in the shared code fails here
 rather than turning every audit into a silent "0 findings":
 
@@ -29,6 +29,10 @@ ROW = "|".join(["%(id)s", "json", "x", "cat", "rt", "tag", "portal", "Name", "",
 FAKE = r"""#!/bin/sh
 # stand-in for bin/japanosint
 case "$1" in
+  --schedule)
+    # jo_registry.warm_template boots with --schedule: it opens (creates) the DB
+    python3 -c "import os,sqlite3; c=sqlite3.connect(os.environ['JO_DB']); c.execute('create table if not exists t(x)'); c.commit()"
+    ;;
   --list-sources)
     python3 -c "import os,sqlite3; c=sqlite3.connect(os.environ['JO_DB']); c.execute('create table if not exists t(x)'); c.commit()"
     echo 'GOOD_ROW collector=HP_JSON interval=3600'

@@ -37,6 +37,7 @@
 #include <string.h>
 #include <ctype.h>
 #include "_jp_osint.inc"
+#include "_hn_user.inc"
 #include "_credential_notice.inc"  /* key gates file a needs-credential notice */
 
 /* ── small helpers ──────────────────────────────────────────────────────── */
@@ -171,9 +172,9 @@ static int ps_duckduckgo(const source_ctx *ctx, intel_sink *sink, const char *na
 static int ps_hackernews(const source_ctx *ctx, intel_sink *sink, const char *name, const char *svc) {
   if (strchr(name, ' ')) return 0;                  /* username-only */
   char enc[128]; jo_urlencode_buf(name, enc, sizeof enc);
-  char url[256];
-  snprintf(url, sizeof url, "https://hacker-news.firebaseio.com/v0/user/%s.json", enc);
-  cJSON *j = ps_get_json(ctx->http, url, NULL);
+  long st = 0;
+  cJSON *j = jo_hn_user_json(ctx->http, enc, &st);
+  ps_last_status = st;
   if (!j) return ps_failed(1);       /* no such user is a 200 `null` here */
   cJSON *id = cJSON_GetObjectItem(j, "id");
   int emitted = 0;

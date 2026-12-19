@@ -145,6 +145,24 @@ int main(void) {
   ok(st == 409 && strstr(s, "probe_already_running"), "a survey already running -> 409, no second thread");
   free(s);
   g_busy = 0;
+
+  printf("-- cancel\n");
+  s = pagination_probe_cancel("pp-no-such", &st);
+  ok(st == 404 && strstr(s, "job_not_found"), "an unknown job -> 404");
+  free(s);
+  s = pagination_probe_cancel(g_jobs[1].id, &st);
+  ok(st == 409 && strstr(s, "job_not_running"), "a finished job -> 409, nothing raised");
+  free(s);
+  ok(g_probe_cancel == 0, "and the cancel flag stays down");
+  snprintf(g_jobs[1].state, sizeof g_jobs[1].state, "running");
+  s = pagination_probe_cancel(g_jobs[1].id, &st);
+  ok(st == 202 && strstr(s, "cancelling"), "the running job -> 202 cancelling");
+  free(s);
+  ok(g_probe_cancel == 1 && PROBE_STOPPING(), "the survey loop sees the stop");
+  ok(g_probe_stop == 0, "shutdown's flag is untouched: the next survey may run");
+  g_probe_cancel = 0;
+  snprintf(g_jobs[1].state, sizeof g_jobs[1].state, "done");
+
   pagination_probe_stop_all();
   ok(g_probe_stop == 1, "stop_all raises the stop flag");
   g_probe_stop = 0;

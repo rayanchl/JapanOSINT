@@ -84,7 +84,7 @@ struct CrossSourceSearchView: View {
                 Section {
                     ForEach(items) { item in
                         NavigationLink(value: item) {
-                            VStack(alignment: .leading, spacing: 4) {
+                            VStack(alignment: .leading, spacing: Space.xs) {
                                 HStack(spacing: 6) {
                                     Text(item.source_id)
                                         .font(.caption2.monospaced())

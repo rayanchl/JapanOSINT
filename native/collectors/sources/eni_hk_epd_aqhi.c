@@ -87,8 +87,10 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     char *pj = cJSON_PrintUnformatted(p);
     cJSON_Delete(p);
 
-    char title[224];
-    snprintf(title, sizeof title, "Hong Kong %s: AQHI %.0f", st[i].name, st[i].aqhi);
+    /* Sized so nothing is clipped: 10 + a name of at most 95 (st_t.name) + 7 +
+     * the longest %.0f of a double (310) + NUL. */
+    char title[512];
+    snprintf(title, sizeof title, "Hong Kong %.95s: AQHI %.0f", st[i].name, st[i].aqhi);
 
     intel_item row = {0};
     row.remote_key      = st[i].name;

@@ -513,7 +513,7 @@ struct CaseDetailView: View {
 
     @ViewBuilder
     private func noteRow(_ note: Annotation) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Space.xs) {
             HStack(spacing: 6) {
                 Image(systemName: note.isDeleted ? "trash.slash" : "note.text")
                     .font(.caption2)
@@ -768,10 +768,7 @@ struct CaseDetailView: View {
     }
 
     private func sectionHeader(_ text: String) -> some View {
-        Text(text.uppercased())
-            .font(Typography.display(10, weight: .semibold))
-            .tracking(1.2)
-            .foregroundStyle(theme.textMuted)
+        SectionHeader(text)
     }
 
     private func emptyRow(icon: String, title: String, message: String) -> some View {
@@ -1007,9 +1004,16 @@ struct CaseDetailView: View {
     }
 
     /// Re-read the header counts after a pin/unpin. The unpin itself already
-    /// reported its own outcome, so a failure here only leaves a stale count.
+    /// reported its own outcome; a failure here leaves the old count on
+    /// screen, so it is said in-band instead of passing as current.
     private func refreshCounts() async {
-        guard let d = try? await apiClient.api.caseDetail(caseId) else { return }
+        let d: CaseDetail
+        do {
+            d = try await apiClient.api.caseDetail(caseId)
+        } catch let e {
+            error = "Counts not refreshed: \(e.localizedDescription)"
+            return
+        }
         detail = d
         if let counts = d.item_counts {
             store.noteItemCount(counts.values.reduce(0, +), for: caseId)

@@ -48,7 +48,7 @@ struct SearchHistoryView: View {
     var body: some View {
         Group {
             if loading && entries.isEmpty {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                LoadingStateView()
             } else if entries.isEmpty, let error {
                 OfflineStateView(kind: .error,
                                  title: "Couldn't load history",
@@ -119,10 +119,7 @@ struct SearchHistoryView: View {
                                 loadMore: { await loadMore() })
                     .listRowBackground(theme.surface)
             } header: {
-                Text("RECENT")
-                    .font(Typography.display(10, weight: .semibold))
-                    .tracking(1.2)
-                    .foregroundStyle(theme.textMuted)
+                SectionHeader("Recent")
             } footer: {
                 Text(onRerun == nil
                      ? "The server keeps each member's most recent entries and drops older ones automatically."
@@ -257,8 +254,13 @@ struct SearchHistoryView: View {
         }
         // Author names are a nicety: without the roster a row still says
         // "you" or "a teammate", so a failure here is not an error banner.
-        if let roster = try? await apiClient.api.membersList() {
+        // A failed read clears the map, so a row reads "a teammate" (author
+        // unresolved) rather than a stale roster's email or "a former member".
+        do {
+            let roster = try await apiClient.api.membersList()
             names = AuthorLabel.names(roster)
+        } catch {
+            names = [:]
         }
     }
 

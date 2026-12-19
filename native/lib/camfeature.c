@@ -51,6 +51,14 @@ static void uid_tail(const char *url, const char *name, char *out,
 cJSON *cam_make_feature(double lat, double lon, const char *name,
                         const char *camera_type, const char *discovery_channel,
                         const cam_kv *extra, int nextra) {
+  return cam_make_feature_cc(lat, lon, name, camera_type, discovery_channel,
+                             "JP", extra, nextra);
+}
+
+cJSON *cam_make_feature_cc(double lat, double lon, const char *name,
+                           const char *camera_type,
+                           const char *discovery_channel, const char *country,
+                           const cam_kv *extra, int nextra) {
   /* uid tail prefers the "url" extra when it carries a real string. */
   const char *url = NULL;
   for (int i = 0; i < nextra; i++)
@@ -83,7 +91,8 @@ cJSON *cam_make_feature(double lat, double lon, const char *name,
                                                         : "unknown");
   cJSON_AddStringToObject(p, "discovery_channel",
                           discovery_channel ? discovery_channel : "unknown");
-  cJSON_AddStringToObject(p, "country", "JP");
+  if (country && *country) cJSON_AddStringToObject(p, "country", country);
+  else                     cJSON_AddNullToObject(p, "country");
   for (int i = 0; i < nextra; i++) {
     const cam_kv *e = &extra[i];
     if (e->is_null)      cJSON_AddNullToObject(p, e->k);

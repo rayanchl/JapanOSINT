@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Pill, cx } from '../ui/kit.jsx';
 import SaveStarButton from '../saved/SaveStarButton.jsx';
 import PinToCaseButton from '../cases/CasePickerSheet.jsx';
@@ -45,8 +45,9 @@ export default function IntelItemRow({ item, showSource = true, view = 'original
             {item.record_type && <Pill tone={notice ? noticeTone(item.record_type) : undefined}>{item.record_type}</Pill>}
             {item.language && <Pill>{item.language}</Pill>}
             {when && <span title={when}>{relativeTime(when)}</span>}
-            {item.lat != null && item.lon != null && <span title="geolocated">◎ {Number(item.lat).toFixed(3)}, {Number(item.lon).toFixed(3)}</span>}
+            {item.lat != null && item.lon != null && <span title="geolocated (coordinates as received)">◎ {String(item.lat)}, {String(item.lon)}</span>}
             {item.cluster_id && <Pill tone="cyan" title={`near-duplicate cluster ${item.cluster_id}`}>cluster</Pill>}
+            {item.cluster_truncated && <Pill tone="warning" title={item.cluster_truncated_why || 'the cluster was decided from part of its candidates'}>cluster bounded</Pill>}
             {sem && <Pill tone="purple" title={`semantic rank ${sem.rank}, score ${sem.score}`}>sem #{sem.rank}</Pill>}
             {score?.score != null && <Pill tone="accent" title={`bm25 ${score.bm25} · trust ${score.trust} · decay ${score.decay}`}>score {Number(score.score).toFixed(2)}</Pill>}
           </div>

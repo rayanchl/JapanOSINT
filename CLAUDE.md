@@ -2,7 +2,11 @@
 
 Rules and pointers only; this is the summary. Each section names its full current rule text in `docs/rules/` (read it before working on that topic). Dated history lives in `docs/history/`. Where history contradicts this file, this file is current. Both core rules are one idea: what we display is exactly what we actually obtained.
 
-**Registered source count: 255,566** (measured 2026-12-11, `make source-count`: 255,001 plus batch 88's 565 WFS layers, the types batch 87 measured and left over its per-server cap, each stored by the engine, `docs/verified-sources-batch88.tsv`, `native/collectors/OSINT_SOURCES_BATCH_88_WFS_WORLD_REST.md`). It was 255,001 after batch 87's 563 WFS layers from the batch 86 GeoServers (`docs/verified-sources-batch87.tsv`), and 254,438 on 2026-12-10 (`make source-count` on the merge of main's 253,231 (259,160 less 5,929 CKAN cross-title duplicates, #125, `docs/removed-sources-2026-12-10-duplicate.tsv`) with PR #106: batches 84–86 (1,226 rows: CMS/HealthCare.gov DKAN, Medicaid DKAN, world WFS layers; first generated as 75–77), less 19 CKAN twin rows that branch removed). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
+<!-- source-count:begin (generated: make source-count-line; do not edit) -->
+**Registered source count: 255,708** (the binary's registry, `native/tools/registry-floor.txt`, recorded by `make registry-floor-record`); `make source-count`, which reads the C statically, gives 255,690 (`native/tools/source-floor.txt`): it does not see rows registered from tables at load time.
+<!-- source-count:end -->
+
+How it moved (hand-written history; the line above is generated from the floors): measured 2026-12-13 on the merge of main 878bd954 into weko-search-rows: the binary's registry, `make registry-floor`; `make source-count`, which reads the C statically, gives 255,690 for the same reason as below. This branch adds batch 91: 72 WEKO3 `/api/records` search rows for the JAIRO Cloud repositories that had only an OAI-PMH harvest row, each probed with `--check-filter` and stored by the engine, `docs/verified-sources-batch91.tsv`; they join `WEKO3_REPOSITORIES`, 158 members to 230). It was 255,546 on 2026-12-12 (the merge of main 66988431 into concurrency-models-wal: the binary's registry, `make registry-floor`; `make source-count`, which reads the C statically, gives 255,528 because it does not see the 18 platform-family rows `collectors/sources/platform_families.c` registers from its table at load time. Against main: less 53 NHSBSA SCMD tables removed on that branch (5f43799d), plus its 15 batch-73 Chinese sources and the 18 family rows). Main measured 255,566 on 2026-12-11: 255,001 plus batch 88's 565 WFS layers, the types batch 87 measured and left over its per-server cap, each stored by the engine, `docs/verified-sources-batch88.tsv`, `native/collectors/OSINT_SOURCES_BATCH_88_WFS_WORLD_REST.md`). It was 255,001 after batch 87's 563 WFS layers from the batch 86 GeoServers (`docs/verified-sources-batch87.tsv`), and 254,438 on 2026-12-10 (`make source-count` on the merge of main's 253,231 (259,160 less 5,929 CKAN cross-title duplicates, #125, `docs/removed-sources-2026-12-10-duplicate.tsv`) with PR #106: batches 84–86 (1,226 rows: CMS/HealthCare.gov DKAN, Medicaid DKAN, world WFS layers; first generated as 75–77), less 19 CKAN twin rows that branch removed). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
 
 ## 1. Never fabricate data
 
@@ -50,6 +54,17 @@ Probe PASS does not say the engine emits; run `python3 native/tools/audit_batch_
 - Entity pivots run only when asked: sweep them under ASan+UBSan with `tools/audit-harness/pivot_sweep.py` (`make sweep-san`). `jo_sv()` points into its cJSON tree: log before `cJSON_Delete()` (`lint-sources` `use-after-delete`). A probe `CHALLENGE` is a reading of urllib: give the row an engine run before rejecting it.
 
 Detail: `docs/rules/rule4-emit-store-identity.md` — read it before authoring or auditing rows. History: `docs/history/rule4-emit-store-identity.md`, `docs/history/manifest-parser-and-tls.md`.
+
+## 5. One service per platform; every pivot says what it accepts
+
+A platform many institutions run (WEKO3, DSpace, CKAN, FDSN, …) is ONE routable service: a family in `core/source_family.c`, members matched by URL pattern (or listed, for fused exact-duplicate endpoints), hidden from the LLM's menu and fanned out to by `collectors/sources/platform_families.c`. Members keep their ids and stay runnable by id. A new tenant row joins its family automatically; a new platform with several tenants gets a family row, not N menu entries.
+
+- Every entity pivot should carry an entity-type label: derived from the parameter its `{q}` is bound to (hpengine rows), declared with `source_def.accepts`, or recorded with its evidence in `core/source_accepts.c` (hand-written run()). `text`/`*` means a free-text search. Never guess a label from a source's name.
+- ONE vocabulary (2026-12-13): the router's 26 types in `core/route_types.c` (one parameter-name table `RT_PARAMS`, the hand table, declared accepts). The card's coarse `entity_types` mask is derived from it by `route_card_bits()` only; never add a name or a type on the card side. After any name/label change, diff `--list-pivots` before/after with `tools/diff_pivot_labels.py` and justify every CHANGED label in the commit: `docs/rules/entity-types.md`.
+- An empty answer is `empty`, not `failed`; a missing key is `gated`.
+- A family run with any member's records is data; the family notice states answered/failed/quarantined/not-run/not-asked member counts in-band.
+
+Detail: `docs/rules/rule5-platform-families.md` — read it before adding a family or a pivot's label. Measurements and what is still open: `docs/catalogue-audit-2026-12-06.md`.
 
 ## Engine subtleties for row authors
 
@@ -115,7 +130,7 @@ The Makefile globs `collectors/` recursively; do not flatten it. Batch tooling t
 
 ## Search results: outcome, provenance, sourced edges, cache-friendly prompts
 
-- Every pivot result is judged `data`, `empty` or `not_obtained` (`core/result_judge.{c,h}`); `success` means data, confidence 0 otherwise. A collector record may declare `"jo_outcome"`; an hpengine row may declare `outcome_when = "path=value:outcome"`. A row whose payload is mostly static text, links or the echoed entity must say so rather than rely on the fallback.
+- Every pivot result is judged `data`, `empty` or `not_obtained` (`core/result_judge.{c,h}`); `success` means data, confidence 0 otherwise. A collector does not judge itself (honest empty = no record, refusal = failure / jo_needs_credential); an hpengine row may declare `outcome_when = "path=value:outcome"`: the dispatcher hands the declaration to the judge (`rj_declared`), which reads it against the record; the engine never stamps an outcome into a record. A row whose payload is mostly static text, links or the echoed entity must say so rather than rely on the fallback.
 - Every finding carries a `provenance` block (how obtained, host, HTTP status, time, `is_evidence`); what is not known is `unknown`, never `live_query`.
 - A graph edge without evidence is refused and counted. Search records one `reported_by` edge per finding that actually obtained the value, weighted by its provenance — never seed × discovered fan-out.
 - Analysis and follow-up prompts keep everything fixed first and the fenced query last, so llama-server reuses the prefix (`cache_prompt`, `id_slot`, `LLAMA_PARALLEL`). Do not put per-query text ahead of the examples; with an embedding server the example block opens with the fixed `core`/`spine` examples and the retrieved ones follow. `test_prompt_prefix` pins it.
@@ -135,7 +150,7 @@ History: `docs/history/osintsaas-port-audit.md`.
 
 ## Cadence, source pages API, embeddings and tenancy
 
-Every source declares `update_interval_sec`; `sched_row_interval()` is the one composition and `sched_next_due()` the one next-due function. Source settings keys are a CLOSED set. Every similarity threshold lives in `core/thresholds.{c,h}` (`threshold_get`), never a bare constant. CORS is an explicit allow-list (`JO_CORS_ORIGINS`). Measure a search-routing change with `japanosint --route-eval docs/routing-eval.tsv` before and after.
+Every source declares `update_interval_sec`; `sched_row_interval()` is the one composition and `sched_next_due()` the one next-due function. Source settings keys are a CLOSED set. Every similarity threshold lives in `core/thresholds.{c,h}` (`threshold_get`), never a bare constant. CORS is an explicit allow-list (`JO_CORS_ORIGINS`). Measure a search-routing change with `JO_DB=<scratch> japanosint --route-eval docs/routing-eval.tsv` before and after (the binary refuses the default DB without `JO_DB` or `--live-db`).
 
 Detail: `docs/rules/cadence.md`, `docs/rules/source-pages-api.md`, `docs/rules/embeddings-thresholds-tenancy.md` — read the one for your topic. History: `docs/history/cadence-and-scheduling.md`, `docs/history/batches-84-86-caps-static-cadence.md`, `docs/history/source-pages-api-and-settings.md`, `docs/history/embeddings-and-thresholds.md`, `docs/history/infra-audit.md`.
 

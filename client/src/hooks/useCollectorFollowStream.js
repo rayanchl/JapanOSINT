@@ -7,7 +7,12 @@
  * We collapse the pair into a single row keyed by `${run_id}:${request_seq}`
  * and update its status/latency/bytes/data_type when the end phase lands.
  *
- * There is no history route: only live traffic appears.
+ * History: GET /api/follow/recent seeds the list on open. The native server
+ * records collector RUNS (fetch_log), not requests, so it answers
+ * {count, events, granularity:"run", has_more, next_before}: one event per
+ * run with method/url/status null (never recorded, not empty). Those rows are
+ * marked `granularity:'run'` and shown with what exists; `loadOlder()` pages
+ * back with ?before=next_before while has_more is true.
  *
  * `collector_hit_annotate` events arrive after the run finishes (server
  * route handler attaches feature counts) and patch `record_count` onto the
@@ -16,14 +21,61 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import useWebSocket from './useWebSocket.js';
+import { api } from '../api/client.js';
 
 const HIT_CAP = 1000;
 const RUN_CAP = 200;
+export const FOLLOW_RECENT = '/api/follow/recent';
+
+/** One /api/follow/recent event (run granularity) as a list row. Only the
+ * fields the server sent are filled; method/url/status stay null. */
+export function historyRow(ev) {
+  const id = ev?.event_id != null ? String(ev.event_id) : null;
+  return {
+    key: id ? `history:${id}` : null,
+    run_id: id,
+    request_seq: null,
+    collector_key: ev?.collector || null,
+    source_id: ev?.collector || null,
+    source_name: null,
+    method: ev?.method ?? null,
+    url: ev?.url ?? null,
+    host: null,
+    path: null,
+    status: ev?.status ?? null,
+    latency_ms: typeof ev?.duration_ms === 'number' ? ev.duration_ms : null,
+    response_bytes: null,
+    data_type: null,
+    record_count: typeof ev?.record_count === 'number' ? ev.record_count : null,
+    error: ev?.error || null,
+    phase: ev?.phase || null,
+    run_status: ev?.run_status || null,
+    granularity: 'run',
+    start_ts: ev?.timestamp || null,
+    end_ts: ev?.timestamp || null,
+  };
+}
 
 export default function useCollectorFollowStream() {
-  const [hits, setHits] = useState([]);            // newest first
+  // newest first. `dropped` counts rows the HIT_CAP bound pushed out of the
+  // list, so the panel can say its history is trimmed instead of silently
+  // losing the oldest rows.
+  const [hitState, setHitState] = useState({ list: [], dropped: 0 });
+  const hits = hitState.list;
+  const hitsDropped = hitState.dropped;
+  const setHits = useCallback((fn, { cap = false } = {}) => {
+    setHitState((s) => {
+      let list = typeof fn === 'function' ? fn(s.list) : fn;
+      let dropped = s.dropped;
+      if (cap && list.length > HIT_CAP) { dropped += list.length - HIT_CAP; list = list.slice(0, HIT_CAP); }
+      return list === s.list && dropped === s.dropped ? s : { list, dropped };
+    });
+  }, []);
   const [runs, setRuns] = useState([]);            // newest first
   const [paused, setPaused] = useState(false);
+  const [history, setHistory] = useState({
+    loading: true, error: null, count: 0, hasMore: false, nextBefore: null, note: null, granularity: null,
+  });
 
   // ── Coalescer ─────────────────────────────────────────────────────────
   // Burst WS traffic (every collector request emits start+end frames) used
@@ -56,7 +108,7 @@ export default function useCollectorFollowStream() {
         }
       }
       return next;
-    });
+    }, { cap: true });
     setRuns((prev) => {
       let next = prev;
       for (const msg of batch) {
@@ -89,16 +141,49 @@ export default function useCollectorFollowStream() {
       }
       return next;
     });
-  }, []);
+  }, [setHits]);
 
   const enqueue = useCallback((msg) => {
     pendingRef.current.push(msg);
     if (rafRef.current == null) rafRef.current = requestAnimationFrame(flush);
   }, [flush]);
 
-  // There is no history seed: GET /api/follow/recent is a permanent HTTP 501
-  // on this server (collector-tap history is not implemented), so it is not
-  // called at all. The panel shows live traffic from the moment it opens.
+  // History seed (and older pages): appended after whatever is already shown,
+  // never replacing a live row with the same key.
+  const fetchHistory = useCallback(async (before, signal) => {
+    setHistory((h) => ({ ...h, loading: true, error: null }));
+    try {
+      const qs = before ? `?before=${encodeURIComponent(before)}` : '';
+      const r = await api.get(`${FOLLOW_RECENT}${qs}`, signal ? { signal } : undefined);
+      const rows = (Array.isArray(r?.events) ? r.events : []).map(historyRow).filter((x) => x.key);
+      setHits((prev) => {
+        const seen = new Set(prev.map((h) => h.key));
+        return [...prev, ...rows.filter((x) => !seen.has(x.key))];
+      });
+      setHistory((h) => ({
+        loading: false,
+        error: null,
+        count: h.count + (typeof r?.count === 'number' ? r.count : rows.length),
+        hasMore: r?.has_more === true,
+        nextBefore: r?.has_more === true ? (r?.next_before ?? null) : null,
+        note: r?.note || null,
+        granularity: r?.granularity || null,
+      }));
+    } catch (e) {
+      if (e?.name === 'AbortError') return;
+      setHistory((h) => ({ ...h, loading: false, error: e }));
+    }
+  }, [setHits]);
+
+  useEffect(() => {
+    const ac = new AbortController();
+    fetchHistory(null, ac.signal);
+    return () => ac.abort();
+  }, [fetchHistory]);
+
+  const loadOlder = useCallback(() => {
+    if (history.nextBefore && !history.loading) fetchHistory(history.nextBefore);
+  }, [history.nextBefore, history.loading, fetchHistory]);
 
   const onMessage = useCallback((msg) => {
     if (paused) return;
@@ -116,9 +201,8 @@ export default function useCollectorFollowStream() {
   }, [paused, enqueue]);
 
   // `available` is false unless the build turned /ws on (utils/wsUrl.js) —
-  // and the native server has neither /ws nor follow history (/api/follow/
-  // recent answers 501), so on it this panel has no live source at all and
-  // must say so rather than "reconnecting…" forever.
+  // the native server has no /ws, so there the panel shows run history only
+  // and must say so rather than "reconnecting…" forever.
   const { connected, available: liveAvailable } = useWebSocket('/ws', { onMessage });
 
   // Cleanup pending rAF when unmounting.
@@ -127,10 +211,12 @@ export default function useCollectorFollowStream() {
     pendingRef.current = [];
   }, []);
 
-  const clear = () => { setHits([]); setRuns([]); };
+  const clear = () => { setHitState({ list: [], dropped: 0 }); setRuns([]); };
 
   return {
     hits,
+    hitsDropped,
+    hitCap: HIT_CAP,
     runs,
     activeRuns: runs.filter((r) => !r.ended_ms),
     connected,
@@ -138,6 +224,8 @@ export default function useCollectorFollowStream() {
     paused,
     setPaused,
     clear,
+    history,
+    loadOlder,
   };
 }
 
@@ -185,8 +273,8 @@ function upsertHit(prev, msg) {
     start_ts: msg.timestamp,
     end_ts: msg.phase === 'end' ? msg.timestamp : null,
   };
-  const next = [row, ...prev];
-  return next.length > HIT_CAP ? next.slice(0, HIT_CAP) : next;
+  // The HIT_CAP bound is applied (and counted) by the caller, setHits({cap}).
+  return [row, ...prev];
 }
 
 function upsertRun(prev, run) {

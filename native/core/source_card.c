@@ -1,16 +1,17 @@
 /* core/source_card.c — see source_card.h for why one function builds every
  * source's card. */
 #include "source_card.h"
+#include "route_types.h"
 #include "service_aliases.h"
 #include "source_registry.h"
 #include "../lib/vecindex.h"
-#include "../lib/hpengine.h"
 #include <ctype.h>
 #include <pthread.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 
 /* A sentence shared verbatim by at least this many sources' descriptions is
  * template boilerplate (source_card.h). Measured 2026-10-12 over the 18,883
@@ -290,9 +291,13 @@ char *source_card_clean(const char *desc) {
 
 /* ---- entity types (pivots) ----------------------------------------------- */
 
+/* The card's ten coarse names. What a pivot accepts is decided once, in the
+ * router's vocabulary (core/route_types.c: the parameter-name table, the
+ * hand table, declared accepts); the card's mask is route_card_bits() of
+ * that label. These names remain for the column, the API and its filter. */
 static const char *const ET_NAMES[SC_ET_COUNT] = {
   "person", "company", "domain_ip", "email", "phone", "vessel", "aircraft",
-  "place", "document" };
+  "place", "document", "text" };
 
 const char *source_entity_type_name(int bit) {
   return (bit >= 0 && bit < SC_ET_COUNT) ? ET_NAMES[bit] : NULL;
@@ -318,184 +323,28 @@ long source_entity_types_parse(const char *list) {
   return m;
 }
 
-/* The NAME an entity token is bound to, and what that name takes. Names are
- * compared lower-cased with everything but [a-z0-9] removed ("e-mail" →
- * "email", "company_number" → "companynumber"). Only names that say WHAT
- * the value is: `q`, `query`, `search`, `term`, `name`, `id`, `number`,
- * `registration`, `callsign` and `entity` are deliberately absent, because
- * each is used for more than one of the nine types in this registry. */
-static const struct { const char *name; unsigned bit; } ET_PARAMS[] = {
-  { "domain", SC_ET_DOMAIN_IP }, { "domainname", SC_ET_DOMAIN_IP },
-  { "hostname", SC_ET_DOMAIN_IP }, { "host", SC_ET_DOMAIN_IP },
-  { "fqdn", SC_ET_DOMAIN_IP }, { "website", SC_ET_DOMAIN_IP },
-  { "site", SC_ET_DOMAIN_IP }, { "url", SC_ET_DOMAIN_IP },
-  { "ip", SC_ET_DOMAIN_IP }, { "ipaddress", SC_ET_DOMAIN_IP },
-  { "ipaddr", SC_ET_DOMAIN_IP }, { "asn", SC_ET_DOMAIN_IP },
-  { "autnum", SC_ET_DOMAIN_IP }, { "prefix", SC_ET_DOMAIN_IP },
-  { "resource", SC_ET_DOMAIN_IP },        /* RIPEstat: an IP, prefix or ASN */
-  { "email", SC_ET_EMAIL }, { "mail", SC_ET_EMAIL },
-  { "emailaddress", SC_ET_EMAIL },
-  { "phone", SC_ET_PHONE }, { "phonenumber", SC_ET_PHONE },
-  { "msisdn", SC_ET_PHONE }, { "tel", SC_ET_PHONE },
-  { "telephone", SC_ET_PHONE }, { "mobile", SC_ET_PHONE },
-  { "imo", SC_ET_VESSEL }, { "mmsi", SC_ET_VESSEL }, { "vessel", SC_ET_VESSEL },
-  { "vesselname", SC_ET_VESSEL }, { "ship", SC_ET_VESSEL },
-  { "shipname", SC_ET_VESSEL },
-  { "icao24", SC_ET_AIRCRAFT }, { "icao", SC_ET_AIRCRAFT },
-  { "tail", SC_ET_AIRCRAFT }, { "tailnumber", SC_ET_AIRCRAFT },
-  { "aircraft", SC_ET_AIRCRAFT },
-  { "lei", SC_ET_COMPANY }, { "cik", SC_ET_COMPANY }, { "siren", SC_ET_COMPANY },
-  { "siret", SC_ET_COMPANY }, { "company", SC_ET_COMPANY },
-  { "companyname", SC_ET_COMPANY }, { "companynumber", SC_ET_COMPANY },
-  { "corporate", SC_ET_COMPANY }, { "corporatenumber", SC_ET_COMPANY },
-  { "firm", SC_ET_COMPANY }, { "ticker", SC_ET_COMPANY },
-  { "orgnr", SC_ET_COMPANY }, { "organisation", SC_ET_COMPANY },
-  { "organization", SC_ET_COMPANY }, { "cnpj", SC_ET_COMPANY },
-  { "krs", SC_ET_COMPANY }, { "regon", SC_ET_COMPANY }, { "vat", SC_ET_COMPANY },
-  { "vatnumber", SC_ET_COMPANY }, { "ogrn", SC_ET_COMPANY },
-  { "houjinbangou", SC_ET_COMPANY }, { "businessname", SC_ET_COMPANY },
-  { "person", SC_ET_PERSON }, { "personname", SC_ET_PERSON },
-  { "surname", SC_ET_PERSON }, { "lastname", SC_ET_PERSON },
-  { "familyname", SC_ET_PERSON }, { "firstname", SC_ET_PERSON },
-  { "givenname", SC_ET_PERSON }, { "fullname", SC_ET_PERSON },
-  { "author", SC_ET_PERSON }, { "officer", SC_ET_PERSON },
-  { "officername", SC_ET_PERSON }, { "director", SC_ET_PERSON },
-  { "politician", SC_ET_PERSON }, { "candidate", SC_ET_PERSON },
-  { "lat", SC_ET_PLACE }, { "latitude", SC_ET_PLACE }, { "lon", SC_ET_PLACE },
-  { "lng", SC_ET_PLACE }, { "longitude", SC_ET_PLACE }, { "place", SC_ET_PLACE },
-  { "placename", SC_ET_PLACE }, { "city", SC_ET_PLACE },
-  { "address", SC_ET_PLACE }, { "location", SC_ET_PLACE },
-  { "geocode", SC_ET_PLACE }, { "postcode", SC_ET_PLACE },
-  { "postalcode", SC_ET_PLACE }, { "zip", SC_ET_PLACE },
-  { "zipcode", SC_ET_PLACE }, { "municipality", SC_ET_PLACE },
-  { "prefecture", SC_ET_PLACE },
-  { "doi", SC_ET_DOCUMENT }, { "isbn", SC_ET_DOCUMENT },
-  { "issn", SC_ET_DOCUMENT }, { "pmid", SC_ET_DOCUMENT },
-  { "pmcid", SC_ET_DOCUMENT }, { "arxiv", SC_ET_DOCUMENT },
-  { "arxivid", SC_ET_DOCUMENT }, { "patent", SC_ET_DOCUMENT },
-  { "patentnumber", SC_ET_DOCUMENT }, { "docket", SC_ET_DOCUMENT },
-  { "casenumber", SC_ET_DOCUMENT }, { "document", SC_ET_DOCUMENT },
-  { "documentnumber", SC_ET_DOCUMENT },
-};
-
-static int is_entity_token(const char *t, size_t n) {
-  static const char *const TOK[] = { "q", "Q", "qd", "qc", "qh", "qu", "ql",
-                                     "qU", "qn", NULL };
-  for (int i = 0; TOK[i]; i++)
-    if (strlen(TOK[i]) == n && !strncmp(TOK[i], t, n)) return 1;
-  return 0;
-}
-
-static void prov_add(char *prov, size_t cap, const char *what, const char *v) {
-  char item[96];
-  snprintf(item, sizeof item, "%s:%s", what, v);
-  /* once each */
-  const char *p = prov;
-  size_t il = strlen(item);
-  while ((p = strstr(p, item))) {
-    if ((p == prov || p[-1] == ',') && (p[il] == 0 || p[il] == ',')) return;
-    p += il;
-  }
-  size_t len = strlen(prov);
-  snprintf(prov + len, cap - len, "%s%s", len ? "," : "", item);
-}
-
-/* The normalised name `{…}` at s[p] is bound to, into key (may be ""). */
-static void bound_name(const char *s, size_t p, char *key, size_t cap) {
-  key[0] = 0;
-  if (p == 0) return;
-  size_t e = p, b;
-  char c = s[p - 1];
-  if (c == '=') {                                   /* ?name={q} */
-    e = p - 1; b = e;
-    while (b > 0 && s[b - 1] != '?' && s[b - 1] != '&' && s[b - 1] != ';' &&
-           s[b - 1] != '/') b--;
-  } else if (c == '/') {                            /* /name/{q} */
-    e = p - 1; b = e;
-    while (b > 0 && s[b - 1] != '/') b--;
-  } else if (c == '"' || c == ':' || c == ' ') {    /* "name":"{Q}" */
-    size_t i = p;
-    if (s[i - 1] == '"') i--;
-    while (i > 0 && s[i - 1] == ' ') i--;
-    if (i == 0 || s[i - 1] != ':') return;
-    i--;
-    while (i > 0 && s[i - 1] == ' ') i--;
-    if (i == 0 || s[i - 1] != '"') return;
-    e = i - 1; b = e;
-    while (b > 0 && s[b - 1] != '"') b--;
-  } else {
-    return;
-  }
-  size_t k = 0;
-  for (size_t i = b; i < e && k + 1 < cap; i++) {
-    unsigned char ch = (unsigned char)s[i];
-    if (isalnum(ch)) key[k++] = (char)tolower(ch);
-  }
-  key[k] = 0;
-}
-
-/* `wallet`: the row's gate is a blockchain-address shape, so a parameter
- * named `address` is the wallet and not a place (2026-12-06: seven ETH/BTC
- * rows were labelled `place`, pivot sweep finding B). */
-static unsigned scan_template_x(const char *s, char *prov, size_t cap, int wallet) {
-  unsigned m = 0;
-  if (!s) return 0;
-  for (size_t i = 0; s[i]; i++) {
-    if (s[i] != '{') continue;
-    size_t j = i + 1;
-    while (s[j] && s[j] != '}' && j - i < 16) j++;
-    if (s[j] != '}' || !is_entity_token(s + i + 1, j - i - 1)) continue;
-    char tok[8];
-    snprintf(tok, sizeof tok, "%.*s", (int)(j - i - 1), s + i + 1);
-    if (!strcmp(tok, "qh")) { m |= SC_ET_DOMAIN_IP; prov_add(prov, cap, "token", "qh"); }
-    if (!strcmp(tok, "qu")) { m |= SC_ET_EMAIL; prov_add(prov, cap, "token", "qu"); }
-    char key[48];
-    bound_name(s, i, key, sizeof key);
-    if (wallet && !strcmp(key, "address")) key[0] = 0;
-    for (size_t t = 0; key[0] && t < sizeof ET_PARAMS / sizeof *ET_PARAMS; t++)
-      if (!strcmp(ET_PARAMS[t].name, key)) {
-        m |= ET_PARAMS[t].bit;
-        prov_add(prov, cap, "param", key);
-        break;
-      }
-    i = j;
-  }
-  return m;
-}
-
-static inline unsigned scan_template(const char *s, char *prov, size_t cap) {
-  return scan_template_x(s, prov, cap, 0);
-}
-
-static unsigned derive_entity_types(const source_def *d, char *prov, size_t cap) {
-  prov[0] = 0;
-  const hp_source *h = hp_spec_get(d->id);
-  if (!h) return 0;                       /* hand-written: nothing declared */
-  unsigned m = 0;
-  switch (h->want) {
-    case HP_DOMAIN: m |= SC_ET_DOMAIN_IP; prov_add(prov, cap, "want", "domain"); break;
-    case HP_IP:     m |= SC_ET_DOMAIN_IP; prov_add(prov, cap, "want", "ip"); break;
-    case HP_ASN:    m |= SC_ET_DOMAIN_IP; prov_add(prov, cap, "want", "asn"); break;
-    case HP_EMAIL:  m |= SC_ET_EMAIL;     prov_add(prov, cap, "want", "email"); break;
-    case HP_ICAO24: m |= SC_ET_AIRCRAFT;  prov_add(prov, cap, "want", "icao24"); break;
-    default: break;          /* NUMERIC/HASH/ETH/BTC/ANY name no listed type */
-  }
-  int wallet = h->want == HP_ETH || h->want == HP_BTC;
-  m |= scan_template_x(h->url, prov, cap, wallet);
-  m |= scan_template_x(h->post_body, prov, cap, wallet);
-  return m;
-}
-
 /* ---- the corpus ---------------------------------------------------------- */
 
 /* Open-addressed count of sentence hashes. */
 typedef struct { unsigned long long *k; int *c; size_t cap; } sc_counts;
 
+/* The slot for `h`, or NULL when the table is full. The probe is bounded by
+ * the capacity: the old loop had no bound and, with the table full, spun
+ * forever inside pthread_once — every later caller blocked behind it. Key 0
+ * marks an empty slot, so hash 0 is stored AND looked up as 1 (it was stored
+ * as 1 but looked up as 0, which never matched). The table is sized from the
+ * measured sentence total (build_cards), so NULL is a backstop. */
 static int *count_slot(sc_counts *t, unsigned long long h) {
+  if (!h) h = 1;
   size_t i = (size_t)(h ^ (h >> 29)) & (t->cap - 1);
-  while (t->k[i] && t->k[i] != h) i = (i + 1) & (t->cap - 1);
-  t->k[i] = h ? h : 1;
-  return &t->c[i];
+  for (size_t probes = 0; probes < t->cap; probes++) {
+    if (!t->k[i] || t->k[i] == h) {
+      t->k[i] = h;
+      return &t->c[i];
+    }
+    i = (i + 1) & (t->cap - 1);
+  }
+  return NULL;
 }
 
 static source_card *g_cards;
@@ -511,15 +360,10 @@ static void build_cards(void) {
   const char ***terms = calloc((size_t)n, sizeof *terms);
   int *nsent = calloc((size_t)n, sizeof *nsent);
   sc_counts cnt = { NULL, NULL, 0 };
-  size_t want = 1;
-  while (want < (size_t)n * 16) want <<= 1;
-  cnt.cap = want;
-  cnt.k = calloc(want, sizeof *cnt.k);
-  cnt.c = calloc(want, sizeof *cnt.c);
-  if (!cards || !sents || !terms || !nsent || !cnt.k || !cnt.c) goto out;
+  if (!cards || !sents || !terms || !nsent) goto out;
 
-  /* Pass 1: clean every description and count each distinct sentence once
-   * per source. */
+  /* Pass 1a: clean every description. */
+  size_t total_sent = 0;
   for (int i = 0; i < n; i++) {
     const source_def *d = all[i];
     const src_meta *m = d && d->id ? src_meta_get(d->id) : NULL;
@@ -529,11 +373,25 @@ static void build_cards(void) {
     terms[i] = calloc(SC_MAX_SENT, sizeof **terms);
     if (!sents[i] || !terms[i]) continue;
     nsent[i] = clean_sentences(desc, sents[i], terms[i]);
+    total_sent += (size_t)nsent[i];
+  }
+  /* The count table holds at most total_sent distinct keys: sized to twice
+   * that (load <= 0.5), so it cannot fill. */
+  size_t want = 16;
+  while (want < total_sent * 2) want <<= 1;
+  cnt.cap = want;
+  cnt.k = calloc(want, sizeof *cnt.k);
+  cnt.c = calloc(want, sizeof *cnt.c);
+  if (!cnt.k || !cnt.c) goto out;
+
+  /* Pass 1b: count each distinct sentence once per source. */
+  for (int i = 0; i < n; i++) {
     for (int j = 0; j < nsent[i]; j++) {
       unsigned long long h = vecindex_hash(sents[i][j]);
       int seen_here = 0;
       for (int q = 0; q < j && !seen_here; q++) seen_here = !strcmp(sents[i][q], sents[i][j]);
-      if (!seen_here) (*count_slot(&cnt, h))++;
+      int *slot = seen_here ? NULL : count_slot(&cnt, h);
+      if (slot) (*slot)++;
     }
   }
 
@@ -546,8 +404,10 @@ static void build_cards(void) {
                      : (d->name && *d->name ? d->name : NULL);
     const char *alias = service_alias_for(d->id);
     int keep_all = 1;               /* every sentence frequent: keep them all */
-    for (int j = 0; j < nsent[i]; j++)
-      if (*count_slot(&cnt, vecindex_hash(sents[i][j])) < SC_FREQ_MIN) keep_all = 0;
+    for (int j = 0; j < nsent[i]; j++) {
+      int *slot = count_slot(&cnt, vecindex_hash(sents[i][j]));
+      if (!slot || *slot < SC_FREQ_MIN) keep_all = 0;
+    }
     size_t cap = strlen(d->id) + (nm ? strlen(nm) : 0) + 32 +
                  (alias ? strlen(alias) + 24 : 0);
     for (int j = 0; j < nsent[i]; j++) cap += strlen(sents[i][j]) + 5;
@@ -562,8 +422,10 @@ static void build_cards(void) {
       len = sc_app(t, cap, len, ".");
     }
     for (int j = 0; j < nsent[i]; j++) {
-      if (!keep_all && *count_slot(&cnt, vecindex_hash(sents[i][j])) >= SC_FREQ_MIN)
-        continue;
+      { int *slot = count_slot(&cnt, vecindex_hash(sents[i][j]));
+        /* An uncounted sentence (no slot) is kept: dropping text on a
+         * failed count would be a silent cut. */
+        if (!keep_all && slot && *slot >= SC_FREQ_MIN) continue; }
       len = sc_app(t, cap, len, " %s%s", sents[i][j],
                               terms[i][j][0] ? terms[i][j] : ".");
     }
@@ -575,9 +437,12 @@ static void build_cards(void) {
     cards[i].text = t;
     cards[i].hash = vecindex_hash(t);
     if (cards[i].kind == SC_KIND_PIVOT) {
-      char prov[512];
-      cards[i].entity_types = derive_entity_types(d, prov, sizeof prov);
-      if (cards[i].entity_types) cards[i].entity_provenance = strdup(prov);
+      /* DERIVED from the router's label (core/route_types.c) by its one
+       * mapping, route_card_bits(): the card never reads a parameter name
+       * or a declaration itself, so the two cannot disagree (2026-12-13). */
+      const char *prov = NULL;
+      cards[i].entity_types = route_pivot_card(d->id, &prov);
+      if (cards[i].entity_types && prov) cards[i].entity_provenance = strdup(prov);
     }
   }
   g_cards = cards;
@@ -585,7 +450,7 @@ static void build_cards(void) {
   cards = NULL;
 out:
   for (int i = 0; sents && i < n; i++) {
-    for (int j = 0; j < nsent[i]; j++) free(sents[i][j]);
+    for (int j = 0; nsent && j < nsent[i]; j++) free(sents[i][j]);
     free(sents[i]);
     if (terms) free((void *)terms[i]);
   }
