@@ -130,6 +130,13 @@ int main(void) {
   put(dir, "missing-master.m3u8", "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\nnope.m3u8\n");
   snprintf(url, sizeof url, "http://127.0.0.1:%d/missing-master.m3u8", port);
   assert(hls_check_input(url, why, sizeof why) == HLS_UNREADABLE);
+  /* A variant the master names as a playlist that does not read as one was
+   * not judged: refused (fail closed), and the reason carries no query. */
+  put(dir, "jpeg-master.m3u8", "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\n"
+                               "frame.jpg?token=SECRET\n");
+  snprintf(url, sizeof url, "http://127.0.0.1:%d/jpeg-master.m3u8", port);
+  assert(hls_check_input(url, why, sizeof why) == HLS_UNREADABLE);
+  assert(strstr(why, "frame.jpg") && !strstr(why, "SECRET"));
   hostgate_camera_test_allow_lan(0);
   /* Without the seam the loopback fixture itself is refused before any read. */
   snprintf(url, sizeof url, "http://127.0.0.1:%d/clean.m3u8", port);

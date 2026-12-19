@@ -19,7 +19,6 @@ static int ci_has(const char *hay, const char *needle) {
     if (strncasecmp(hay, needle, nl) == 0) return 1;
   return 0;
 }
-#define UA "JapanOSINT/1.0 (github.com/rayanchl/JapanOSINT)"
 
 static const char *ALLOWED[] = { "intel_items","sources","fetch_log",
   "cameras","transport_stations","transport_lines" };

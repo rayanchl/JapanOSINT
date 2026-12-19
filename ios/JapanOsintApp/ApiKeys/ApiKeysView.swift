@@ -78,14 +78,14 @@ struct ApiKeysView: View {
     var body: some View {
         Group {
             if loading && items.isEmpty {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                LoadingStateView()
             } else if let error, items.isEmpty {
                 OfflineStateView(retry: { Task { await load() } })
                     .overlay(alignment: .bottom) {
                         Text(error)
                             .font(.caption2)
                             .foregroundStyle(theme.textMuted)
-                            .padding(.bottom, 24)
+                            .padding(.bottom, Space.xl)
                     }
             } else {
                 listView
@@ -180,7 +180,7 @@ struct ApiKeysView: View {
                     .font(.system(.body, design: .monospaced).weight(.medium))
                     .foregroundStyle(theme.text)
                     .lineLimit(1)
-                HStack(spacing: 4) {
+                HStack(spacing: Space.xs) {
                     rolePill(item.role)
                     sourcePill(item)
                 }

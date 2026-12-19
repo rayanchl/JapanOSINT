@@ -1,8 +1,8 @@
-# collector census - ./bin/japanosint --collector-census (registry 255001 sources)
+# collector census - ./bin/japanosint --collector-census (registry 255708 sources)
 key	sources	categories
 _breach	1	breach:1
-_enrich	3	enrichment:3
-_maint	15	maintenance:15
+_enrich	4	enrichment:4
+_maint	18	maintenance:18
 _probe	1	cyber:1
 academic	371	literature:134;clinical:61;genomics:41
 ae_transport	1	transport:1
@@ -49,7 +49,7 @@ bt_tax	1	tax:1
 bw_aid	2	aid:2
 bw_company-registry	1	company-registry:1
 bw_statistics	3	statistics:3
-camera-discovery	16	infrastructure:16
+camera-discovery	62	infrastructure:62
 canada_gov	49	opendata:19;environment:15;transport:8
 cd_aid	2	aid:2
 cd_health	1	health:1
@@ -79,7 +79,7 @@ commercial	3	commercial:3
 conflict_press	20	news:20
 crime	29	safety:19;:9;crime:1
 culture	20	heritage:12;:8
-cyber	210	cyber:161;:48;infrastructure:1
+cyber	215	cyber:165;:48;infrastructure:1
 cyber_advisory	27	cyber:27
 de_civilian	3	civilian:3
 de_environment	3	environment:3
@@ -104,7 +104,7 @@ eg_health	1	health:1
 eg_microdata	1	microdata:1
 eg_statistics	6	statistics:6
 energy	77	energy-grid:71;commodities:3;statistics:3
-environment	257	environment:100;weather:45;:26
+environment	259	environment:96;weather:46;:26
 es_government	8	government:8
 es_opendata	57	opendata:57
 et_aid	2	aid:2
@@ -139,7 +139,7 @@ europe_env	120	geo:88;environment:26;hazard:6
 europe_gov	117	politics:49;statistics:44;economy:11
 europe_news	150	news:150
 fi_transport	3	transport:3
-finance	53	regulator:21;statistics:20;registry:12
+finance	57	regulator:21;statistics:20;registry:12
 finance_press	16	economy:16
 finreg	42	finance:42
 food	4	:4
@@ -167,13 +167,13 @@ gb_infrastructure	2	infrastructure:2
 gb_opendata	20	opendata:20
 gb_transport	8	transport:8
 geopolitics	102	defence:32;advisory:18;conflict:18
-geospatial	24	:11;geospatial:7;opendata:6
+geospatial	25	:11;geospatial:8;opendata:6
 gh_aid	2	aid:2
 gh_company-registry	1	company-registry:1
 gh_statistics	3	statistics:3
 gnews	545	news:545
 gnews_monitors	70	news:70
-government	126	government:99;:11;environment:8
+government	131	government:102;:11;environment:8
 gr_government	2	government:2
 gr_procurement	1	procurement:1
 health	192	health:67;clinical:53;literature:25
@@ -206,7 +206,7 @@ hp3_portals	30	government:27;transport:2;energy:1
 hp3_research	16	research:10;reference:3;health:2
 hp3_sigint	14	space:5;telecom:5;aviation:2
 hp3_society	18	government:7;health:7;infrastructure:2
-hp3_threat	17	threat:17
+hp3_threat	16	threat:16
 hp3_worldbank_sanctions	1	sanctions:1
 hp3b19_africa	52	research:23;government:10;reference:7
 hp3b19_apac	79	environment:22;corporate:18;government:12
@@ -597,10 +597,11 @@ hp3b70_keyed	14	cyber:6;threat:4;environment:1
 hp3b70_reffeeds	87	cyber:42;business:17;government:7
 hp3b70_refsearch	13	cyber:6;corporate:2;research:2
 hp3b70_unproven	2	media:1;news:1
-hp3b71_nhsbsa	69	health:69
+hp3b71_nhsbsa	16	health:16
 hp3b71_socrata	2745	open-data:2745
 hp3b72_nhsbsa_epd	5	health:5
 hp3b73_cameras	1	infrastructure:1
+hp3b73_cngov	11	government:11
 hp3b74_socrata	6683	open-data:6683
 hp3b74_socrata_budget	661	open-data:661
 hp3b74_socrata_culture	419	open-data:419
@@ -616,17 +617,17 @@ hp3b74_socrata_population	260	open-data:260
 hp3b74_socrata_safety	467	open-data:467
 hp3b74_socrata_telecom	51	open-data:51
 hp3b74_socrata_transport	985	open-data:985
-hp3b75_ckan	17218	open-data:17218
-hp3b76_ckan	17066	open-data:17066
-hp3b77_ckan	16919	open-data:16919
-hp3b78_ckan	16567	open-data:16567
-hp3b79_ckan	16530	open-data:16530
-hp3b80_ckan	14341	open-data:14341
+hp3b75_ckan	17204	open-data:17204
+hp3b76_ckan	17052	open-data:17052
+hp3b77_ckan	16912	open-data:16912
+hp3b78_ckan	16542	open-data:16542
+hp3b79_ckan	16546	open-data:16546
+hp3b80_ckan	14382	open-data:14382
 hp3b81_refapi	2	research:1;transport:1
 hp3b81_refforms	5	cyber:3;corporate:1;legal:1
 hp3b81_refwp	33	procurement:10;cyber:8;politics:6
-hp3b82_ckan	17124	open-data:17124
-hp3b83_ckan	8298	open-data:8298
+hp3b82_ckan	17120	open-data:17120
+hp3b83_ckan	8305	open-data:8305
 hp3b84_cmspd	208	health:208
 hp3b84_hcgov	20	health:20
 hp3b84_openpay	74	health:74
@@ -644,6 +645,13 @@ hp3b87_wfseurope	309	geospatial:179;transport:43;government:25
 hp3b87_wfsintl	48	environment:14;geospatial:14;government:12
 hp3b87_wfslatam	130	geospatial:53;government:17;transport:17
 hp3b87_wfsnamerica	32	education:10;geospatial:8;infrastructure:6
+hp3b88_wfsafrica	26	transport:19;geospatial:3;safety:2
+hp3b88_wfsasiapac	19	geospatial:8;government:5;environment:2
+hp3b88_wfseurope	318	geospatial:179;transport:56;infrastructure:23
+hp3b88_wfsintl	28	environment:14;government:5;geospatial:4
+hp3b88_wfslatam	128	geospatial:54;government:25;transport:13
+hp3b88_wfsnamerica	46	education:13;geospatial:11;infrastructure:11
+hp3b91_jpweko	72	research:72
 hp_americas_deep	20	government:14;economy:3;health:2
 hp_apac_deep	18	government:14;economy:3;legal:1
 hp_chain_finance	20	cyber:12;economy:8
@@ -659,6 +667,8 @@ hp_procurement_aid	12	government:12
 hp_research_ip	21	research:18;economy:2;health:1
 hp_sanctions_deep	19	investigation:9;government:5;safety:3
 hp_uk_deep	22	government:19;economy:2;health:1
+hp_world_osint	1	breach:1
+hp_world_supply	1	industry:1
 hr_opendata	6	opendata:6
 hu_opendata	11	opendata:11
 id_enforcement	1	enforcement:1
@@ -690,7 +700,7 @@ int_government	15	government:15
 int_health	19	health:19
 int_legal	1	legal:1
 int_statistics	1	statistics:1
-intelligence	11	intelligence:10;:1
+intelligence	17	intelligence:10;defense:3;safety:3
 it_opendata	22	opendata:22
 it_research	2	research:2
 itgov_altri	176	government:176
@@ -778,7 +788,7 @@ na_company-registry	1	company-registry:1
 na_statistics	2	statistics:2
 namerica_hazard	37	hazard:35;transport:2
 net_infra	38	infrastructure:38
-news	1003	media:810;wire:190;:3
+news	1015	media:810;wire:190;news:12
 news_africa	103	news:103
 news_asia_pacific	550	news:550
 news_europe_east	475	news:475
@@ -824,6 +834,7 @@ osint_infrastructure	6	infrastructure:6
 osint_investigation	62	investigation:62
 osint_media	9	media:9
 osint_news	11	news:11
+osint_platform	18	cyber:7;government:4;culture:3
 osint_safety	1	safety:1
 osint_satellite	4	satellite:4
 osint_social	17	social:17
@@ -851,7 +862,7 @@ rw_aid	2	aid:2
 rw_company-registry	1	company-registry:1
 rw_statistics	3	statistics:3
 safety	11	:11
-sanctions	51	government:33;sanctions:8;safety:6
+sanctions	54	government:34;sanctions:8;safety:6
 sasia_gov	25	news:18;economy:7
 sasia_hazard	10	hazard:10
 satellite	34	satellite:25;:9
@@ -868,7 +879,7 @@ sl_statistics	1	statistics:1
 sn_aid	2	aid:2
 sn_health	1	health:1
 sn_microdata	2	microdata:2
-social	54	:24;social:16;media:14
+social	55	:24;social:17;media:14
 space	114	astronomy:58;spaceflight:24;physics:21
 space_sci	56	space:56
 statistics	37	statistics:24;:12;economy:1
@@ -883,7 +894,7 @@ tourism	9	:9
 tr_government	2	government:2
 trade_press	20	news:20
 transparency	61	politics:45;corporate:8;procurement:6
-transport	191	transport:110;:39;transit:30
+transport	194	transport:113;:39;transit:30
 tw_registry	3	registry:3
 tz_aid	2	aid:2
 tz_company-registry	1	company-registry:1
@@ -969,7 +980,7 @@ world_gov_data_portals	29	transparency:27;opendata:1;statistics:1
 world_gov_eu_bodies	14	regulator:7;parliament:6;statistics:1
 world_gov_intergovernmental	12	road:5;transparency:4;statistics:2
 world_gov_statistics	4	statistics:4
-world_outlets	179	news:161;government:16;media:2
+world_outlets	180	news:161;government:16;media:3
 za_aid	2	aid:2
 za_company-registry	1	company-registry:1
 za_parliament	10	parliament:10

@@ -254,7 +254,7 @@ struct TimelineScreen: View {
             Text(TimelineFormat.stamp(model.displayedUntil))
                 .font(.caption2.monospacedDigit())
                 .foregroundStyle(theme.textMuted)
-            Text("JST")
+            Text("UTC")
                 .font(.caption2)
                 .foregroundStyle(theme.textMuted)
             Spacer(minLength: 0)
@@ -333,7 +333,7 @@ struct TimelineScreen: View {
     @ViewBuilder
     private var listSection: some View {
         if model.loading && model.events.isEmpty {
-            ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+            LoadingStateView()
         } else if model.events.isEmpty {
             emptyState
         } else {

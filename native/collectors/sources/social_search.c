@@ -196,22 +196,48 @@ static int emit_account(intel_sink *sink, const char *svc, const char *platform,
 
 /* email_validator_service: holehe over holehe_sites[] → ONE row per platform
  * where the account was confirmed to exist. None confirmed → emit nothing. */
+/* Returns accounts emitted, or -1 when no site answered at all. A site that
+ * refused or did not answer is counted and named in-band (one notice), never
+ * read as "no account there" (rule 1). */
 static int holehe_run(const source_ctx *ctx, intel_sink *sink,
                       const char *svc, const char *email) {
   int ns = (int)(sizeof holehe_sites / sizeof holehe_sites[0]);
+  int answered = 0, emitted = 0, asked = 0;
+  cJSON *unread = cJSON_CreateArray();
   for (int i = 0; i < ns; i++) {
     if (ctx->cancel && *ctx->cancel) break;
+    asked++;
     int exists = 0, conf = CONFIDENCE_MEDIUM;
     char info[256];
     if (!check_email_account(ctx->http, email, &holehe_sites[i],
-                             &exists, &conf, info, sizeof info))
+                             &exists, &conf, info, sizeof info)) {
+      if (unread) cJSON_AddItemToArray(unread, cJSON_CreateString(holehe_sites[i].name));
       continue;
+    }
+    answered++;
     if (!exists) continue;   /* only emit confirmed-existing accounts */
     long http_status = 0;
     sscanf(info, "HTTP: %ld", &http_status);
-    emit_account(sink, svc, holehe_sites[i].name, email, conf, http_status);
+    if (emit_account(sink, svc, holehe_sites[i].name, email, conf, http_status) > 0)
+      emitted++;
   }
-  return 0;   /* honest empty is not an error */
+  int nunread = unread ? cJSON_GetArraySize(unread) : 0;
+  if (answered == 0 && asked > 0) { cJSON_Delete(unread); return -1; }
+  if (nunread > 0) {
+    cJSON *x = cJSON_CreateObject();
+    if (x) {
+      cJSON_AddNumberToObject(x, "sites_asked", asked);
+      cJSON_AddNumberToObject(x, "sites_answered", answered);
+      cJSON_AddItemToObject(x, "sites_not_read", unread); unread = NULL;
+    }
+    char why[160];
+    snprintf(why, sizeof why, "%d of %d sites refused or did not answer; the "
+             "account's presence there is not known", nunread, asked);
+    jo_truncation_notice_ex(sink, svc, "holehe", emitted, -1, why,
+                            "re-run; refused sites are asked again", x);
+  }
+  cJSON_Delete(unread);
+  return emitted;
 }
 
 /* SOCIAL_EMAIL — email pivot fused over every email source: Holehe account
@@ -223,37 +249,36 @@ static int run_email(const source_ctx *ctx, intel_sink *sink) {
   const char *e = ctx->entity;
   if (!e || !*e) return -1;
   const char *at = strchr(e, '@');
+  /* jo_acc: a leg's -1 counts as a failure (never subtracted); the run is -1
+   * only when something failed and nothing was stored. */
+  int t = 0, failed = 0;
   if (!at) {
-    int u = 0;
-    u += jo_social_intel_run(ctx, sink);
-    u += jo_social_platforms_run(ctx, sink);
-    u += jo_sherlock_run(ctx, sink);
-    u += jo_maigret_run(ctx, sink);
-    (void)u;
-    return 0;
+    jo_acc(jo_social_intel_run(ctx, sink), &t, &failed);
+    jo_acc(jo_social_platforms_run(ctx, sink), &t, &failed);
+    jo_acc(jo_sherlock_run(ctx, sink), &t, &failed);
+    jo_acc(jo_maigret_run(ctx, sink), &t, &failed);
+    return (failed && t == 0) ? -1 : 0;
   }
-  int t = 0;
-  t += holehe_run(ctx, sink, "SOCIAL_EMAIL", e);
-  t += jo_email_reputation_run(ctx, sink);
-  t += jo_email_validator_run(ctx, sink);
-  t += jo_breach_checker_run(ctx, sink);
+  jo_acc(holehe_run(ctx, sink, "SOCIAL_EMAIL", e), &t, &failed);
+  jo_acc(jo_email_reputation_run(ctx, sink), &t, &failed);
+  jo_acc(jo_email_validator_run(ctx, sink), &t, &failed);
+  jo_acc(jo_breach_checker_run(ctx, sink), &t, &failed);
   /* parity: username presence on the email's local-part */
   char user[160]; size_t n = (size_t)(at - e);
   if (n >= sizeof user) n = sizeof user - 1;
   memcpy(user, e, n); user[n] = 0;
   if (*user) {
     source_ctx c2 = *ctx; c2.entity = user;
-    t += jo_social_intel_run(&c2, sink);
-    t += jo_social_platforms_run(&c2, sink);
-    t += jo_sherlock_run(&c2, sink);
-    t += jo_maigret_run(&c2, sink);
+    jo_acc(jo_social_intel_run(&c2, sink), &t, &failed);
+    jo_acc(jo_social_platforms_run(&c2, sink), &t, &failed);
+    jo_acc(jo_sherlock_run(&c2, sink), &t, &failed);
+    jo_acc(jo_maigret_run(&c2, sink), &t, &failed);
   }
   /* run() is a STATUS code, not a row count: core/scheduler.c does
    * `status = rc == 0 ? "ok" : "error"` and feeds it to anomaly_detect(), so
    * returning the emitted count marked every successful lookup as an errored
    * run and quarantined the source precisely because it worked. */
-  (void)t;
-  return 0;
+  return (failed && t == 0) ? -1 : 0;
 }
 
 static const source_def social_email_def = {

@@ -8,8 +8,8 @@ import wsUrl, { WS_ENABLED } from '../utils/wsUrl.js';
  * exponential-backoff reconnect on close, cancellation, and `connected` state.
  * Callers supply only the message handler and any side effects on open/close.
  *
- * Five hooks now use this: useDataSources, useLayerLoading,
- * useCameraDiscoveryStream, useCollectorFollowStream, useFtsReady.
+ * Four hooks use this: useDataSources, useLayerLoading,
+ * useCameraDiscoveryStream, useCollectorFollowStream.
  *
  * @param {string} path                       e.g. '/ws'
  * @param {object} opts
@@ -113,7 +113,8 @@ export default function useWebSocket(path, {
     if (respondToOnline) {
       const wake = () => {
         const ws = wsRef.current;
-        if (ws && ws.readyState === WebSocket.OPEN) return;
+        // Open or still dialling: a second socket would orphan the first.
+        if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
         retryRef.current = 0;
         if (timerRef.current) {
           clearTimeout(timerRef.current);

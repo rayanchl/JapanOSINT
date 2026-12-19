@@ -140,7 +140,26 @@ static const hp_source HP3B19_REFERENCE[] = {
     .record_type = "refinery",
     .tags = "\"energy\",\"oil\",\"wikidata\",\"geo\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://query.wikidata.org/sparql?query=SELECT%20%3Fitem%20%3FitemLabel%20%3FcountryLabel%20%3Flat%20%3Flon%20%3FoperatorLabel%20%3Finception%20WHERE%20%7B%0A%20%20%3Fitem%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ131734%20.%0A%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP17%20%3Fcountry%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20p%3AP625/psv%3AP625%20%3Fc%20.%20%3Fc%20wikibase%3AgeoLatitude%20%3Flat%20%3B%20wikibase%3AgeoLongitude%20%3Flon%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP137%20%3Foperator%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP571%20%3Finception%20%7D%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%2Cmul%22%20%7D%0A%7D%20LIMIT%202000&format=json",
+    /* CLASS CORRECTED 2026-12-09: this row asked for wd:Q131734 and its
+       subclasses. Q131734 is "brewery" (measured on WDQS the same day: 4,531
+       items, 1,536 with a coordinate), so the row stored breweries as oil
+       refineries. Q12353044 is "oil refinery" (416 items, 273 with a
+       coordinate, 2026-12-09). Same named-subquery shape as WD_FACTORIES:
+       one row per item, labels by GROUP_CONCAT, coordinate by geof:. 416
+       items fit one request, so no paging. */
+    .url =
+      "https://query.wikidata.org/sparql?query=SELECT%20%3Fitem%20%28SAMPLE%28%3Fil%29%20AS%20%3FitemLabel%29%20%28GROUP_CONCAT%28DISTINCT%20%3Fcl%3B%20separator%3D%22%3B%20%22%29%20AS%20%3FcountryLabel%29%20%28SAMPLE%28%3Fla%29%20AS%20%3Flat%29%20%28SAMPLE%28%3Flo%29%20AS%20%3Flon%29%20%28GROUP_CONCAT%28DISTINCT%20%3Fol%3B%20separator%3D%22%3B%20%22%29%20AS%20%3FoperatorLabel%29%20%28GROUP_CONCAT%28DISTINCT%20%3Fwl%3B%20separator%3D%22%3B%20%22%29%20AS%20%3FownerLabel%29%20%28MIN%28%3Finc%29%20AS%20%3Finception%29%20%28MIN%28%3Fdis%29%20AS%20%3Fdissolved%29%0A"
+      "WITH%20%7B%20SELECT%20DISTINCT%20%3Fitem%20WHERE%20%7B%20%3Fitem%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ12353044%20%7D%20%7D%20AS%20%25items%0A"
+      "WHERE%20%7B%0A"
+      "%20%20INCLUDE%20%25items%20.%0A"
+      "%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP625%20%3Fc%20.%20BIND%28geof%3Alatitude%28%3Fc%29%20AS%20%3Fla%29%20BIND%28geof%3Alongitude%28%3Fc%29%20AS%20%3Flo%29%20%7D%0A"
+      "%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Fil%20.%20FILTER%28LANG%28%3Fil%29%20%3D%20%22en%22%29%20%7D%0A"
+      "%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP17%20%3Fcc%20.%20%3Fcc%20rdfs%3Alabel%20%3Fcl%20.%20FILTER%28LANG%28%3Fcl%29%20%3D%20%22en%22%29%20%7D%0A"
+      "%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP137%20%3Fo%20.%20%3Fo%20rdfs%3Alabel%20%3Fol%20.%20FILTER%28LANG%28%3Fol%29%20%3D%20%22en%22%29%20%7D%0A"
+      "%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP127%20%3Fw%20.%20%3Fw%20rdfs%3Alabel%20%3Fwl%20.%20FILTER%28LANG%28%3Fwl%29%20%3D%20%22en%22%29%20%7D%0A"
+      "%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP571%20%3Finc%20%7D%0A"
+      "%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP576%20%3Fdis%20%7D%0A"
+      "%7D%20GROUP%20BY%20%3Fitem%20ORDER%20BY%20%3Fitem&format=json",
     .headers = { "User-Agent: JapanOSINT-research/1.0 (+https://github.com/)" },
     .array_path = "results.bindings",
     .id_keys = "item.value",
@@ -151,10 +170,9 @@ static const hp_source HP3B19_REFERENCE[] = {
     .title_keys = "itemLabel.value",
     .description = "Oil refineries with operator, throughput capacity, country and "
       "coordinates. Refinery capacity is the physical constraint on how "
-      "much crude a country can actually process. Returned as SPARQL "
-      "JSON bindings; the query carries LIMIT 2000, which is a guard "
-      "against the service's 60-second execution limit rather than a "
-      "cap that discards records — this class sits below it." },
+      "much crude a country can actually process. Every item of "
+      "the oil-refinery class tree (Q12353044) in one request, with "
+      "owner and dissolution date as Wikidata states them." },
 
   { .id = "WD_MINES", .name = "Wikidata — mines worldwide",
     .name_ja = "Wikidata 鉱山",
@@ -162,7 +180,29 @@ static const hp_source HP3B19_REFERENCE[] = {
     .record_type = "mine",
     .tags = "\"mining\",\"extractive\",\"wikidata\",\"geo\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://query.wikidata.org/sparql?query=SELECT%20%3Fitem%20%3FitemLabel%20%3FcountryLabel%20%3Flat%20%3Flon%20%3FoperatorLabel%20%3Finception%20WHERE%20%7B%0A%20%20%3Fitem%20wdt%3AP31%20wd%3AQ820477%20.%0A%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP17%20%3Fcountry%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20p%3AP625/psv%3AP625%20%3Fc%20.%20%3Fc%20wikibase%3AgeoLatitude%20%3Flat%20%3B%20wikibase%3AgeoLongitude%20%3Flon%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP137%20%3Foperator%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP571%20%3Finception%20%7D%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%2Cmul%22%20%7D%0A%7D%20LIMIT%205000&format=json",
+    /* PAGED 2026-12-09: the row read one request with LIMIT 5000 while the
+       class holds 51,705 items (50,076 with a coordinate; COUNT on WDQS the
+       same day), so 46,705 mines were never read and the description said
+       "this class sits below it". It now orders the items by IRI in a named
+       subquery and reads 2,500 a page through {offset} (a 5,000 page took
+       45.9 s of WDQS's 60 s) until a page comes back empty: 21 pages, hence
+       page_max 40. Owner, products and dissolution date join the fields. */
+    .url =
+      "https://query.wikidata.org/sparql?query=SELECT%20%3Fitem%20%28SAMPLE%28%3Fil%29%20AS%20%3FitemLabel%29%20%28GROUP_CONCAT%28DISTINCT%20%3Fcl%3B%20separator%3D%22%3B%20%22%29%20AS%20%3FcountryLabel%29%20%28SAMPLE%28%3Fla%29%20AS%20%3Flat%29%20%28SAMPLE%28%3Flo%29%20AS%20%3Flon%29%20%28GROUP_CONCAT%28DISTINCT%20%3Fol%3B%20separator%3D%22%3B%20%22%29%20AS%20%3FoperatorLabel%29%20%28GROUP_CONCAT%28DISTINCT%20%3Fwl%3B%20separator%3D%22%3B%20%22%29%20AS%20%3FownerLabel%29%20%28GROUP_CONCAT%28DISTINCT%20%3Fpl%3B%20separator%3D%22%3B%20%22%29%20AS%20%3FproductLabel%29%20%28MIN%28%3Finc%29%20AS%20%3Finception%29%20%28MIN%28%3Fdis%29%20AS%20%3Fdissolved%29%0A"
+      "WITH%20%7B%20SELECT%20DISTINCT%20%3Fitem%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ820477%20%7D%20ORDER%20BY%20%3Fitem%20LIMIT%202500%20OFFSET%20{offset}%20%7D%20AS%20%25items%0A"
+      "WHERE%20%7B%0A"
+      "%20%20INCLUDE%20%25items%20.%0A"
+      "%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP625%20%3Fc%20.%20BIND%28geof%3Alatitude%28%3Fc%29%20AS%20%3Fla%29%20BIND%28geof%3Alongitude%28%3Fc%29%20AS%20%3Flo%29%20%7D%0A"
+      "%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Fil%20.%20FILTER%28LANG%28%3Fil%29%20%3D%20%22en%22%29%20%7D%0A"
+      "%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP17%20%3Fcc%20.%20%3Fcc%20rdfs%3Alabel%20%3Fcl%20.%20FILTER%28LANG%28%3Fcl%29%20%3D%20%22en%22%29%20%7D%0A"
+      "%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP137%20%3Fo%20.%20%3Fo%20rdfs%3Alabel%20%3Fol%20.%20FILTER%28LANG%28%3Fol%29%20%3D%20%22en%22%29%20%7D%0A"
+      "%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP127%20%3Fw%20.%20%3Fw%20rdfs%3Alabel%20%3Fwl%20.%20FILTER%28LANG%28%3Fwl%29%20%3D%20%22en%22%29%20%7D%0A"
+      "%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP1056%20%3Fp%20.%20%3Fp%20rdfs%3Alabel%20%3Fpl%20.%20FILTER%28LANG%28%3Fpl%29%20%3D%20%22en%22%29%20%7D%0A"
+      "%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP571%20%3Finc%20%7D%0A"
+      "%20%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP576%20%3Fdis%20%7D%0A"
+      "%7D%20GROUP%20BY%20%3Fitem%20ORDER%20BY%20%3Fitem&format=json",
+    .page_size = 2500,
+    .page_max = 40,
     .headers = { "User-Agent: JapanOSINT-research/1.0 (+https://github.com/)" },
     /* The mines query is heavy: live 2026-09-15 curl waited 12.9 s for the
      * first byte (3.2 MB answer), and under load it passes the engine's 20 s
@@ -176,10 +216,9 @@ static const hp_source HP3B19_REFERENCE[] = {
     .title_keys = "itemLabel.value",
     .description = "Mines with the commodity extracted, operator, country and "
       "coordinates. Combined with a national cadastre this links a "
-      "licence to a physically located working. Returned as SPARQL JSON "
-      "bindings; the query carries LIMIT 5000, which is a guard against "
-      "the service's 60-second execution limit rather than a cap that "
-      "discards records — this class sits below it." },
+      "licence to a physically located working. Every item of "
+      "the class, read in pages of 2,500 to exhaustion (51,705 items on "
+      "2026-12-09), with owner, products and dissolution date." },
 
   { .id = "WD_PORTS", .name = "Wikidata — ports and harbours",
     .name_ja = "Wikidata 港湾",

@@ -5,6 +5,7 @@
 #include <string.h>
 #include <iconv.h>
 #include <errno.h>
+#include <limits.h>   /* INT_MAX: the repair count's ceiling as an int */
 #include <strings.h>
 
 cJSON *csv_parse(const char *text, int headers) {
@@ -407,7 +408,10 @@ size_t csv_record_end(const char *text, size_t len, size_t from, char delim) {
  * `csv-quote-repaired` notice blamed the upstream for a file that was correct.
  * csv_parse_wellformed() (the xlsx path) skips this pass entirely. */
 #define CSV_QUOTE_MAX_LINES 4
-#define CSV_QUOTE_MAX_FIXES 100000
+/* No cap on the number of repairs (review 2026-12-13). There was one of
+ * 100,000, and past it the scan simply stopped: every later unterminated
+ * field swallowed the lines after it, silently, while csv_quote_repairs()
+ * reported 100,000 as if that were all. The fix list grows as needed. */
 static _Thread_local int g_csv_repairs = 0;
 
 int csv_quote_repairs(void) { return g_csv_repairs; }
@@ -504,7 +508,6 @@ static char *csv_repair_unterminated(const char *text, const char *delim,
           size_t at = first_nl;
           if (at > 0 && text[at - 1] == '\r') at--;
           fix[nfix++] = at;
-          if (nfix >= CSV_QUOTE_MAX_FIXES) break;
           /* Re-read from the repaired line's newline: the lines that were being
            * swallowed have their own quoting and must be parsed, not assumed. */
           i = first_nl;
@@ -537,7 +540,7 @@ static char *csv_repair_unterminated(const char *text, const char *delim,
   w += n - src;
   out[w] = 0;
   free(fix);
-  *repairs = (int)nfix;
+  *repairs = nfix > (size_t)INT_MAX ? INT_MAX : (int)nfix;
   return out;
 }
 

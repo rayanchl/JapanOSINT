@@ -56,6 +56,20 @@ struct SavedTab: View {
             }
         }
         .themedScreenBackground(theme)
+        // A failed read or write of the bookmark store, said on every mode so
+        // a list that did not load is never read as "no bookmarks".
+        .safeAreaInset(edge: .top) {
+            if let err = saved.lastError {
+                Label(err, systemImage: "exclamationmark.triangle.fill")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal)
+                    .padding(.vertical, 8)
+                    .background(Color.orange.opacity(0.12))
+                    .accessibilityLabel("Error: \(err)")
+            }
+        }
         // Blank the large title in map mode and switch to inline so the
         // map gets the full viewport. The previous approach (.toolbar(.hidden)
         // + a floating chevron overlay) pulled SwiftUI into a toolbar-
@@ -92,8 +106,8 @@ struct SavedTab: View {
         }
         .pickerStyle(.segmented)
         .padding(.horizontal)
-        .padding(.top, 8)
-        .padding(.bottom, 8)
+        .padding(.top, Space.sm)
+        .padding(.bottom, Space.sm)
     }
 
     private var columnsPicker: some View {
@@ -111,7 +125,7 @@ struct SavedTab: View {
             .frame(maxWidth: 180)
         }
         .padding(.horizontal)
-        .padding(.bottom, 8)
+        .padding(.bottom, Space.sm)
     }
 
     // MARK: - List (picker scrolls with content so the large title can collapse)
@@ -286,16 +300,16 @@ struct SavedTab: View {
                     .foregroundStyle(theme.text)
                     .multilineTextAlignment(.center)
                     .padding(10)
-                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
-                    .padding(.horizontal, 32)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: Radius.md))
+                    .padding(.horizontal, Space.xxl)
             } else if filteredItems.isEmpty {
                 Text("No saved items match the current filters.")
                     .font(.caption)
                     .foregroundStyle(theme.text)
                     .multilineTextAlignment(.center)
                     .padding(10)
-                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
-                    .padding(.horizontal, 32)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: Radius.md))
+                    .padding(.horizontal, Space.xxl)
             }
         }
     }
@@ -411,13 +425,23 @@ struct SavedTab: View {
 
     // MARK: - Empty state
 
+    @ViewBuilder
     private var emptyState: some View {
-        OfflineStateView(
-            kind: .empty,
-            title: "No saved items yet",
-            message: "Tap the star icon on any feature popup or camera card to save it here.",
-            systemImage: "star.slash"
-        )
+        if let err = saved.lastError {
+            OfflineStateView(
+                kind: .error,
+                title: "Couldn’t load saved items.",
+                message: err,
+                systemImage: "exclamationmark.triangle"
+            )
+        } else {
+            OfflineStateView(
+                kind: .empty,
+                title: "No saved items yet",
+                message: "Tap the star icon on any feature popup or camera card to save it here.",
+                systemImage: "star.slash"
+            )
+        }
     }
 
     private var noMatchView: some View {

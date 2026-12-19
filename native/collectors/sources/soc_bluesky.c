@@ -33,6 +33,7 @@
 #include "lib/jocore.h"
 #include "source.h"
 #include "lib/feedlib.h"
+#include "lib/seenset.h"
 #include "third_party/cJSON.h"
 #include <ctype.h>
 #include <stdio.h>
@@ -62,10 +63,13 @@ static int looks_like_handle(const char *s) {
 /* ---- BLUESKY_ACTOR_SEARCH ---------------------------------------------- */
 
 static int emit_actor(intel_sink *sink, const cJSON *a, const char *entity,
-                      const char *from) {
+                      const char *from, seen_set *seen) {
   const char *handle = jo_sv(a, "handle");
   const char *did    = jo_sv(a, "did");
   if (!handle || !did) return 0;
+  /* searchActors and getProfile return the same actor for an exact handle:
+   * emit its DID once (the profile view, fetched first, is the richer row). */
+  if (seen && !seen_add(seen, did)) return 0;
   cJSON *p = cJSON_CreateObject();
   if (!p) return 0;
   cJSON_AddStringToObject(p, "service", "BLUESKY_ACTOR_SEARCH");
@@ -103,6 +107,21 @@ static int run_actor_search(const source_ctx *ctx, intel_sink *sink) {
   if (!enc) return 0;
   char url[512];
   int n = 0;
+  seen_set seen = {0};
+
+  /* If the pivot was a full handle or a DID, the profile view carries the
+   * follower/post counts that search results omit; fetch it first so its
+   * richer row is the one kept for that DID. 400 = no such actor, which is
+   * a clean empty, not a failure. */
+  if (strchr(q, '.') || strncmp(q, "did:", 4) == 0) {
+    snprintf(url, sizeof url,
+             BSKY_HOST "app.bsky.actor.getProfile?actor=%s", enc);
+    cJSON *prof = feed_get_json_h(ctx->http, url, SOC_UA, 20000);
+    if (prof) {
+      n += emit_actor(sink, prof, q, "app.bsky.actor.getProfile", &seen);
+      cJSON_Delete(prof);
+    }
+  }
 
   snprintf(url, sizeof url,
            BSKY_HOST "app.bsky.actor.searchActors?q=%s&limit=25", enc);
@@ -110,22 +129,10 @@ static int run_actor_search(const source_ctx *ctx, intel_sink *sink) {
   if (doc) {
     const cJSON *arr = cJSON_GetObjectItem(doc, "actors"), *a;
     if (cJSON_IsArray(arr)) cJSON_ArrayForEach(a, arr)
-      n += emit_actor(sink, a, q, "app.bsky.actor.searchActors");
+      n += emit_actor(sink, a, q, "app.bsky.actor.searchActors", &seen);
     cJSON_Delete(doc);
   }
-
-  /* If the pivot was a full handle or a DID, the profile view carries the
-   * follower/post counts that search results omit. 400 = no such actor,
-   * which is a clean empty, not a failure. */
-  if (strchr(q, '.') || strncmp(q, "did:", 4) == 0) {
-    snprintf(url, sizeof url,
-             BSKY_HOST "app.bsky.actor.getProfile?actor=%s", enc);
-    cJSON *prof = feed_get_json_h(ctx->http, url, SOC_UA, 20000);
-    if (prof) {
-      n += emit_actor(sink, prof, q, "app.bsky.actor.getProfile");
-      cJSON_Delete(prof);
-    }
-  }
+  seen_free(&seen);
   free(enc);
   fprintf(stderr, "[BLUESKY_ACTOR_SEARCH] emitted %d for %s\n", n, q);
   return 0;

@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { MdImageSearch, MdClose } from 'react-icons/md';
+import { LuScanSearch, LuX } from 'react-icons/lu';
 import { fetchStillObjectUrl } from '../../utils/cameraStills.js';
 import {
   fetchVisualSearch, fetchSimilarToStill, coverageNote,
 } from '../../utils/visualSearch.js';
+import { Button } from '../ui/kit.jsx';
 
 /**
  * "Search cameras by what they show" (native/core/visualsearchapi.h).
@@ -67,7 +68,7 @@ export function FrameThumb({ hit }) {
       : 'reference frame — no still';
   return (
     <div
-      className={`${box} flex items-center justify-center text-[8px] leading-tight text-gray-500 text-center px-1`}
+      className={`${box} flex items-center justify-center text-caption leading-tight text-osint-muted text-center px-1`}
       title={text}
       role={img.status === 'failed' ? 'note' : undefined}
     >
@@ -82,24 +83,24 @@ function HitRow({ hit, onSimilar }) {
     <li className="flex gap-2 py-1.5">
       <FrameThumb hit={hit} />
       <div className="flex-1 min-w-0">
-        <div className="text-[11px] text-gray-200 truncate" title={hit.name || hit.camera_id}>
+        <div className="text-[11px] text-osint-text truncate" title={hit.name || hit.camera_id}>
           {hit.name || hit.camera_id}
-          {hit.view ? <span className="text-gray-500"> · {hit.view}</span> : null}
+          {hit.view ? <span className="text-osint-muted"> · {hit.view}</span> : null}
         </div>
-        <div className="text-[9px] text-gray-500 font-mono">
+        <div className="text-caption text-osint-muted font-mono">
           cos {Number.isFinite(hit.cosine) ? hit.cosine.toFixed(3) : '—'}
           {' · '}{hit.frames_matched} frame{hit.frames_matched === 1 ? '' : 's'}
           {when ? ` · ${when} UTC` : ''}
           {hit.frame?.kind === 'refframe' ? ' · reference frame' : ''}
         </div>
-        <div className="flex gap-2 mt-0.5 text-[10px]">
+        <div className="flex gap-2 mt-0.5 text-caption">
           {hit.still?.id && onSimilar && (
             <button type="button" onClick={() => onSimilar(hit)} className="text-neon-cyan hover:underline">
               Find similar cameras
             </button>
           )}
           {Number.isFinite(hit.lat) && Number.isFinite(hit.lon) && (
-            <button type="button" onClick={() => openCameraOnMap(hit)} className="text-gray-400 hover:text-gray-200 hover:underline">
+            <button type="button" onClick={() => openCameraOnMap(hit)} className="text-osint-muted hover:text-osint-text hover:underline">
               Pin on map
             </button>
           )}
@@ -110,16 +111,16 @@ function HitRow({ hit, onSimilar }) {
 }
 
 function Results({ state, onSimilar }) {
-  if (state.status === 'loading') return <p className="text-[11px] text-gray-500">Searching…</p>;
-  if (state.status === 'failed') return <p role="alert" className="text-[11px] text-amber-300/90">{state.why}</p>;
+  if (state.status === 'loading') return <p className="text-[11px] text-osint-muted">Searching…</p>;
+  if (state.status === 'failed') return <p role="alert" className="text-[11px] text-accent">{state.why}</p>;
   if (state.status !== 'ok') return null;
   const rows = state.body?.data || [];
   const note = coverageNote(state.body?.meta);
   return (
     <div className="space-y-1">
-      {note && <p className="text-[10px] text-gray-500">{note}</p>}
+      {note && <p className="text-caption text-osint-muted">{note}</p>}
       {rows.length === 0
-        ? <p className="text-[11px] text-gray-500">No indexed camera matches.</p>
+        ? <p className="text-[11px] text-osint-muted">No indexed camera matches.</p>
         : (
           <ul className="divide-y divide-osint-border/40">
             {rows.map((h) => <HitRow key={h.camera_id} hit={h} onSimilar={onSimilar} />)}
@@ -143,11 +144,11 @@ export function SimilarCameras({ stillId, label, onClose, onSimilar }) {
   }, [stillId]);
   return (
     <div className="rounded border border-osint-border/60 p-2 space-y-1">
-      <div className="flex items-center justify-between text-[10px] text-gray-400">
+      <div className="flex items-center justify-between text-caption text-osint-muted">
         <span>Cameras that look like {label || 'this frame'}</span>
         {onClose && (
-          <button type="button" onClick={onClose} aria-label="Close similar cameras" className="text-gray-500 hover:text-gray-200">
-            <MdClose size={12} />
+          <button type="button" onClick={onClose} aria-label="Close similar cameras" className="text-osint-muted hover:text-osint-text">
+            <LuX size={12} />
           </button>
         )}
       </div>
@@ -179,25 +180,19 @@ export default function CameraVisualSearch() {
     <div className="border-b border-osint-border/40 px-3 py-2 space-y-1.5">
       <form onSubmit={run} className="flex items-center gap-1.5" role="search">
         <div className="relative flex-1">
-          <MdImageSearch size={14} className="absolute left-1.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
+          <LuScanSearch size={14} aria-hidden="true" className="absolute left-2 top-1/2 -translate-y-1/2 text-osint-muted pointer-events-none" />
           <input
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search cameras by what they show — e.g. snow on the road"
             aria-label="Search cameras by what they show"
-            className="w-full pl-6 pr-2 py-1 bg-osint-bg/70 border border-osint-border/60 rounded text-[11px] text-gray-200 placeholder-gray-600 focus:outline-none focus:border-neon-cyan/40"
+            className="w-full h-control-sm pl-7 pr-2 bg-osint-bg border border-osint-border rounded-control text-xs text-osint-text placeholder:text-osint-muted/70 outline-none focus:border-accent/60"
           />
         </div>
-        <button
-          type="submit"
-          disabled={!q.trim() || state.status === 'loading'}
-          className="px-2 py-1 rounded text-[10px] font-mono border bg-osint-bg/60 text-gray-300 border-osint-border/60 hover:text-neon-cyan disabled:opacity-40"
-        >
-          Search
-        </button>
+        <Button type="submit" size="sm" disabled={!q.trim() || state.status === 'loading'}>Search</Button>
       </form>
-      <p className="text-[9px] text-gray-600">
+      <p className="text-caption text-osint-muted">
         Whole-frame scene matching over public-infrastructure cameras; no person or face matching.
       </p>
       {similar

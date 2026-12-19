@@ -163,6 +163,13 @@ static void test_grid_limit(void) {
   err[0] = 0;
   rc = walk_sheet(edge, strlen(edge), NULL, 0, NULL, NULL, &mr, &mc, &est, err, sizeof err);
   ok(rc == 0 && mc == 16384 && mr == 1, "column XFD, the last one, is read");
+  /* Audit 2026-12-12: a sheet of empty rows measured 0 cells and passed both
+   * ceilings while its CSV is a newline per row. */
+  const char *empties = "<worksheet><sheetData><row r=\"1000000\"/></sheetData></worksheet>";
+  err[0] = 0;
+  rc = walk_sheet(empties, strlen(empties), NULL, 0, NULL, NULL, &mr, &mc, &est, err, sizeof err);
+  ok(rc == 0 && mr == 1000000 && mc == 0 && xlsx_grid(mr, mc) == 1000000,
+     "a million empty rows measure a million cells for the ceilings, not zero");
 }
 
 int main(void) {

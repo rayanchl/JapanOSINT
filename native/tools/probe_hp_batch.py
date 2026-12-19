@@ -124,18 +124,48 @@ def row_timeout(r):
 DATE_RE = re.compile(r"\{(date(?:[+-]\d+[dwmy]?)?(?::[^}]*)?)\}")
 
 
-AGO_RE = re.compile(r"\{ago:([^}]{1,6})\}")
+AGO_RE = re.compile(r"\{ago:([^}]{1,20})\}")
+AGO_UNITS = {"": 1, "s": 1, "m": 60, "h": 3600, "d": 86400, "w": 604800}
 
 
 def render_ago(num, now=None):
-    """{ago:N}: RFC 3339 UTC of now - N seconds (lib/datetok.c datetok_ago)."""
+    """{ago:N[s|m|h|d|w]}: RFC 3339 UTC of now - N seconds/minutes/hours/
+    days/weeks (lib/datetok.c datetok_ago). Any other tail is not a token
+    and returns None, so the caller leaves it verbatim, as the engine does."""
     import datetime as _dt
-    try:
-        secs = max(0, int(re.match(r"\s*[+-]?\d+", num).group(0)))
-    except (AttributeError, ValueError):
-        secs = 0
+    m = re.fullmatch(r"([+-]?\d+)([smhdw]?)", num)
+    if not m:
+        return None
+    secs = max(0, int(m.group(1))) * AGO_UNITS[m.group(2)]
     base = now if now is not None else _dt.datetime.now(_dt.timezone.utc)
-    return (base - _dt.timedelta(seconds=secs)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        return (base - _dt.timedelta(seconds=secs)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except OverflowError:
+        return "1970-01-01T00:00:00Z"         # the engine clamps at the epoch
+
+
+def render_quarter(tz_min=0, shift=0, now=None, step="d"):
+    """{quarter}: 1-4, the calendar quarter of the day {date} renders (same
+    tz_minutes, same date_back shift; lib/datetok.c datetok_render_any)."""
+    mo = render_date("date:%m", tz_min, shift, now=now, step=step)
+    return str((int(mo) - 1) // 3 + 1) if mo else None
+
+
+EPOCH_RE = re.compile(r"\{(epoch(?:[+-]\d{1,7}[hdw]?)?(?::ms|:s)?)\}")
+
+
+def render_epoch(spec, now=None):
+    """{epoch[±N(h|d|w)][:ms]}: Unix epoch seconds of now shifted (lib/datetok.c
+    datetok_epoch); always UTC, never stepped by date_back."""
+    import time as _t
+    m = re.fullmatch(r"epoch(?:([+-])(\d{1,7})([hdw]?))?(:ms|:s)?", spec)
+    if not m:
+        return None
+    sign, num, unit, suf = m.groups()
+    mult = {"h": 3600, "w": 604800}.get(unit or "d", 86400)
+    amount = (int(num) * (-1 if sign == "-" else 1)) if num else 0
+    t = max(0, int(now if now is not None else _t.time()) + amount * mult)
+    return str(t * 1000 if suf == ":ms" else t)
 
 
 def render_date(spec, tz_min=0, shift=0, now=None, step="d"):
@@ -182,7 +212,9 @@ def expand_runtime(s, r, shift=0):
     tz = int(o.get("tz_minutes") or 0)
     step = (o.get("date_step") or "d")[:1]
     s = DATE_RE.sub(lambda m: render_date(m.group(1), tz, shift, step=step) or m.group(0), s)
-    s = AGO_RE.sub(lambda m: render_ago(m.group(1)), s)
+    s = AGO_RE.sub(lambda m: render_ago(m.group(1)) or m.group(0), s)
+    s = s.replace("{quarter}", render_quarter(tz, shift, step=step) or "{quarter}")
+    s = EPOCH_RE.sub(lambda m: render_epoch(m.group(1)) or m.group(0), s)
     size = int(o.get("page_size") or 0)
     page = int(o.get("page_start") or 0) or (0 if o.get("page_zero_based") == "1" else 1)
     for tok, val in (("{page}", page), ("{offset}", 0), ("{offset1}", 1),
@@ -1215,11 +1247,24 @@ def self_test():
     key."""
     import http.server
     import threading
+    import datetime as _dt
     bad = []
 
     def check(label, got, want):
         if got != want:
             bad.append("%-54s got=%r want=%r" % (label, got, want))
+
+    # {ago:N<unit>} and {quarter}, as lib/datetok.c renders them
+    t0 = _dt.datetime(2026, 5, 10, 12, 0, 0, tzinfo=_dt.timezone.utc)
+    check("{ago:90} is 90 seconds", render_ago("90", t0), "2026-05-10T11:58:30Z")
+    check("{ago:7d} is 7 days", render_ago("7d", t0), "2026-05-03T12:00:00Z")
+    check("{ago:2w} is 2 weeks", render_ago("2w", t0), "2026-04-26T12:00:00Z")
+    check("{ago:3h} is 3 hours", render_ago("3h", t0), "2026-05-10T09:00:00Z")
+    check("{ago:5m} is 5 minutes", render_ago("5m", t0), "2026-05-10T11:55:00Z")
+    check("{ago:7x} is not a token", render_ago("7x", t0), None)
+    check("{ago:7dd} is not a token", render_ago("7dd", t0), None)
+    check("{quarter} of May is 2", render_quarter(0, 0, now=t0), "2")
+    check("{quarter} back 2 months is 1", render_quarter(0, 2, now=t0, step="m"), "1")
 
     seen = {}
     bodies = {

@@ -124,6 +124,9 @@ WANT = {"any": "HP_ANY", "domain": "HP_DOMAIN", "ip": "HP_IP",
 AUTO = {"mode": None, "region": "world"}
 
 STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when", "link_keys", "link_tmpl",
+            # where a JSON envelope states the upstream's total (CKAN
+            # datastore_search: result.total); hpengine.h total_path
+            "total_path",
             "charset", "next_tmpl", "next_body",
             # A JSON "table": records that are ARRAYS, with the column names in
             # a sibling array this names. Without it such rows key on POSITIONS.
@@ -139,6 +142,8 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when
             "base", "detail_url", "detail_key", "detail_path", "next_path",
             "page_param", "post_body", "content_type", "key_env", "type",
             "collector",
+            # what an entity pivot accepts (source_def.accepts), for a {q} in a path
+            "accepts",
             # The data URL is published on a landing page that re-links it
             # each edition (monthly attachment ids): hp_run fetches index_url
             # first and follows its first href containing index_href_must.
@@ -326,9 +331,19 @@ def validate_opts(r):
     return parsed
 
 
+# Bidirectional-control characters. A publisher's own name can carry them
+# (Wikidata's label for Q3809312 opens with three LEFT-TO-RIGHT MARKs); written
+# raw into a C source they are what -Wbidi-chars (gcc 12+) reports, six
+# warnings in a tree held at zero. As universal character names the compiled
+# string is byte-for-byte the same and the source holds no invisible control.
+BIDI_CONTROLS = "\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
+
+
 def cstr(s, indent="      "):
     """A C string literal, wrapped so no generated line runs long."""
     s = s.replace("\\", "\\\\").replace('"', '\\"')
+    for ch in BIDI_CONTROLS:
+        s = s.replace(ch, "\\u%04X" % ord(ch))
     out, line = [], ""
     for word in s.split(" "):
         if line and len(line) + len(word) + 1 > 64:
@@ -497,6 +512,8 @@ def self_test():
     nameable. page_resume, page_walk and lang/layer each reached the engine
     without reaching this generator, and the first batch to need one had
     every such row rejected as an unknown opt."""
+    # a bidi control reaches the C as a universal character name, never raw
+    assert cstr("Ale - \u200e\u200eX") == '"Ale - \\u200E\\u200EX"', cstr("Ale - \u200e\u200eX")
     fields = struct_fields()
     bad = []
     if len(fields) < 40:

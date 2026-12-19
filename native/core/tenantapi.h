@@ -57,7 +57,7 @@ char *tenantapi_audit_list(db_handle *db, const char *tenant_id,
 char *tenantapi_audit_verify(db_handle *db, const char *tenant_id);
 
 /* Which chain GET /api/audit[/verify] reads, from its `?scope=` parameter
- * (2026-11-12). Operator actions — break-glass logins, cadence and schedule
+ * (2026-11-12). Operator actions — cadence and schedule
  * changes, threshold edits, collector runs, raw evidence reads — are written
  * under the reserved tenant "platform" (TENANTAPI_PLATFORM_CHAIN), which no
  * workspace route could read, so the one chain recording what operators did

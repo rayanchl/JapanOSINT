@@ -22,10 +22,10 @@ struct AdminPanel: View {
             if auth.isPlatformAdmin {
                 panel
             } else {
-                ContentUnavailableView(
-                    "Operator access only",
-                    systemImage: "lock.shield",
-                    description: Text("This panel is restricted to the platform operator account.")
+                EmptyStateView(
+                    title: "Operator access only",
+                    message: "This panel is restricted to the platform operator account.",
+                    systemImage: "lock.shield"
                 )
             }
         }
@@ -93,6 +93,9 @@ struct AdminPanel: View {
         navRow(icon: "lock.trianglebadge.exclamationmark",
                title: "Breach corpus",
                subtitle: "Request, parse, ingest datasets") { BreachCorpusView() }
+        navRow(icon: "cpu",
+               title: "Models",
+               subtitle: "Which model each llama pod runs") { ModelPickerView() }
         navRow(icon: "dial.medium",
                title: "Similarity thresholds",
                subtitle: "Embedding cut-offs, tunable live") { SimilarityThresholdsView() }
@@ -183,9 +186,6 @@ struct AdminPanel: View {
     }
 
     private func sectionLabel(_ text: String) -> some View {
-        Text(text.uppercased())
-            .font(Typography.display(10, weight: .semibold))
-            .tracking(1.2)
-            .foregroundStyle(theme.textMuted)
+        SectionHeader(text)
     }
 }

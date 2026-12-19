@@ -26230,8 +26230,8 @@ static const hp_source HP3B48_NEWS[] = {
       "05:00:53 +0000. A feed the organisation itself declares or links "
       "on its site root. Wikidata classes it as newspaper, country IN." },
 
-  { .id = "JO48_NEWS_Q3809312", .name = "Karavali Ale (IN) - ‎ ‎‎ಕರಾವಳಿ ಅಲೆ",
-    .name_ja = "Karavali Ale (IN) - ‎ ‎‎ಕರಾವಳಿ ಅಲೆ",
+  { .id = "JO48_NEWS_Q3809312", .name = "Karavali Ale (IN) - \u200E \u200E\u200Eಕರಾವಳಿ ಅಲೆ",
+    .name_ja = "Karavali Ale (IN) - \u200E \u200E\u200Eಕರಾವಳಿ ಅಲೆ",
     .category = "news", .collector = "news_asia_pacific", .portal = "https://karavaliale.net/",
     .record_type = "news-article",
     .tags = "\"news\",\"press\",\"rss\"",

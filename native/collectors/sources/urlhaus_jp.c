@@ -1,6 +1,6 @@
 /* collectors/cyber/sources/urlhaus_jp.c
  * Port of server/src/collectors/urlhausJp.js (createThreatIntelCollector).
- * env ABUSE_CH_AUTH_KEY (fallback URLHAUS_AUTH_KEY) → POST recent urls,
+ * env ABUSECH_AUTH_KEY (legacy names resolve as aliases) → POST recent urls,
  * JP-host filter, slice 200. Emitted WITHOUT geometry: URLhaus gives no host
  * coordinates, so we do not invent any (the JS upstream stamped every row with a
  * hardcoded Tokyo point — dropped here per the no-fabricated-data rule). */
@@ -109,8 +109,7 @@ static cJSON *run_fetch(const char *key, const source_ctx *ctx, void *ud) {
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
-  const char *fb[] = { "URLHAUS_AUTH_KEY", NULL };
-  int n = threatintel_collect(ctx, sink, "ABUSE_CH_AUTH_KEY", fb,
+  int n = threatintel_collect(ctx, sink, "ABUSECH_AUTH_KEY", NULL,
                               run_fetch, NULL);
   return n >= 0 ? 0 : -1;
 }

@@ -84,6 +84,10 @@ static void test_hepburn(void) {
   r = jpnorm_hepburn_dup("ツヅキ ヲ");      eq(r, "tsuzuki o", "づ zu, を o"); free(r);
   r = jpnorm_hepburn_dup("NTT ドコモ");     eq(r, "ntt dokomo", "Latin passes through"); free(r);
   r = jpnorm_hepburn_dup("山 ヤマ");        eq(r, "山 yama", "unread kanji passes through"); free(r);
+  /* the un-collapsed form, indexed beside the canonical one */
+  r = jpnorm_hepburn_long_dup("イノウエ");   eq(r, "inoue", "long: inoue kept"); free(r);
+  r = jpnorm_hepburn_long_dup("オオノ オノ"); eq(r, "oono ono", "long: 大野 and 小野 stay apart"); free(r);
+  r = jpnorm_hepburn_dup("オオノ オノ");      eq(r, "ono ono", "canonical: both collapse"); free(r);
 }
 
 static void test_readings(void) {
@@ -126,6 +130,14 @@ static void test_symmetry(void) {
   char *q = fts_query_expr("ＮＴＴ");
   eq(q, "\"ntt\"*", "query folds like the write path");
   free(q);
+  /* the recall fallback: the same tokens, OR-joined */
+  q = fts_query_expr("tokyo osaka");
+  eq(q, "\"tokyo\" AND \"osaka\"*", "AND expression");
+  free(q);
+  q = fts_query_expr_any("tokyo osaka");
+  eq(q, "\"tokyo\" OR \"osaka\"*", "OR fallback has the same tokens");
+  free(q);
+  ok(fts_query_expr_any("   ") == NULL, "no token: NULL, as fts_query_expr");
 }
 
 /* End to end through the real tables: a document written full-width is
@@ -171,6 +183,19 @@ static void test_db(void) {
   char *e4 = es_upsert_entity(&db, "organization", "ヤマダ電機");
   ok(e1 && e2 && e3 && e4, "entities written");
   ok(e2 && e3 && strcmp(e2, e3) == 0, "ＮＴＴドコモ㈱ and NTTドコモ株式会社 are ONE entity");
+  { /* v2: the three-codepoint spellings key as the one-codepoint ㈱ does */
+    char *p1 = es_upsert_entity(&db, "organization", "（株）トヨタ");
+    char *p2 = es_upsert_entity(&db, "organization", "(株)トヨタ");
+    char *p3 = es_upsert_entity(&db, "organization", "株式会社トヨタ");
+    ok(p1 && p2 && p3 && !strcmp(p1, p2) && !strcmp(p2, p3),
+       "（株）トヨタ, (株)トヨタ and 株式会社トヨタ are ONE entity");
+    char *x = jpnorm_corp_expand_dup("ＡＢＣ（有）と(株)と(同)と(仮)");
+    eq(x, "ＡＢＣ有限会社と株式会社と合同会社と(仮)", "parenthesised legal forms expand");
+    free(x);
+    char *i1 = es_upsert_entity(&db, "person", "井上");
+    ok(i1 != NULL, "井上 written");
+    free(p1); free(p2); free(p3); free(i1);
+  }
   if (sqlite3_prepare_v2(h, "SELECT name_ja,name_romaji,norm_key FROM entities WHERE entity_id=?1",
                          -1, &s, NULL) == SQLITE_OK) {
     sqlite3_bind_text(s, 1, e1, -1, SQLITE_TRANSIENT);
@@ -186,6 +211,8 @@ static void test_db(void) {
     { "yamada taro", "山田太郎" }, { "やまだ",       "山田太郎" },
     { "ntt",         "ＮＴＴドコモ㈱" }, { "dokomo",  "ＮＴＴドコモ㈱" },
     { "ヤマダ",       "ヤマダ電機" },
+    /* the un-collapsed romaji in keywords (v2) */
+    { "tarou",       "山田太郎" }, { "inoue",  "井上" }, { "inoe", "井上" },
   };
   for (size_t i = 0; i < sizeof eq_cases / sizeof *eq_cases; i++) {
     char *q = fts_query_expr(eq_cases[i].q);

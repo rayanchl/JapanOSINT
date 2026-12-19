@@ -3,6 +3,7 @@
 #include "jo_codec.h"
 #include "embed_pod.h"
 #include "intelapi.h"
+#include "intel_attr.h"   /* a workspace's search-derived shared rows */
 #include "breach_meta.h"
 #include "translate.h"
 #include "fts.h"
@@ -321,7 +322,8 @@ static int materialize(db_handle *db, const char *tenant, int is_operator,
   memset(c, 0, sizeof *c);
   sqlite3_stmt *get;
   const char *sql = (tenant && *tenant)
-    ? SEL_ROW " WHERE uid=?1 AND tenant_id IN (?2,'legacy')"
+    ? SEL_ROW " WHERE uid=?1 AND "
+        INTEL_ATTR_VISIBLE("intel_items.tenant_id", "intel_items.uid", "?2")
     : SEL_ROW " WHERE uid=?1";
   if (sqlite3_prepare_v2(db->h, sql, -1, &get, NULL) != SQLITE_OK) return -1;
   sqlite3_stmt *exists = NULL;
@@ -432,7 +434,15 @@ static int fts_arm(db_handle *db, const char *tenant, const char *matchq, int k,
 #define AP(...) do { if (o > 0 && (size_t)o < sizeof sql) { \
     int _n = snprintf(sql + o, sizeof sql - (size_t)o, __VA_ARGS__); \
     o = (_n < 0 || (size_t)(o + _n) >= sizeof sql) ? -1 : o + _n; } } while (0)
-  if (scoped)        AP(" AND intel_items.tenant_id IN (?%d,'legacy')", 11 + SEMSEARCH_MAX_SOURCES);
+  if (scoped) {
+    /* The same visibility as materialize() (core/intel_attr.h), so the arm's
+     * k slots are not spent on another workspace's search-derived rows. */
+    char pn[16], vis[640];
+    snprintf(pn, sizeof pn, "?%d", 11 + SEMSEARCH_MAX_SOURCES);
+    if (intel_attr_visible_sql(vis, sizeof vis, "intel_items.tenant_id",
+                               "intel_items.uid", pn) < 0) return -1;
+    AP(" AND %s", vis);
+  }
   if (rf->nsrc) {
     AP(" AND intel_items.source_id IN (");
     for (int i = 0; i < rf->nsrc; i++) AP("%s?%d", i ? "," : "", 3 + i);
@@ -1055,7 +1065,8 @@ char *semsearchapi_case_related(db_handle *db, const char *tenant,
 static int item_visible(db_handle *db, const char *tenant, const char *uid) {
   sqlite3_stmt *s;
   const char *sql = (tenant && *tenant)
-    ? "SELECT 1 FROM intel_items WHERE uid=?1 AND tenant_id IN (?2,'legacy')"
+    ? "SELECT 1 FROM intel_items WHERE uid=?1 AND "
+        INTEL_ATTR_VISIBLE("intel_items.tenant_id", "intel_items.uid", "?2")
     : "SELECT 1 FROM intel_items WHERE uid=?1";
   if (sqlite3_prepare_v2(db->h, sql, -1, &s, NULL) != SQLITE_OK) return 0;
   sqlite3_bind_text(s, 1, uid, -1, SQLITE_STATIC);

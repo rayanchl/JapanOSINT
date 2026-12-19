@@ -7,7 +7,7 @@
  * Parse notes: the URL has NO .json suffix. station_information for this system
  * is a single degenerate row covering the whole city, so it is deliberately NOT
  * used — emitting it would put one point somewhere in Tel Aviv that stands for
- * 5,000 vehicles (R2). The vehicle list is capped per run.
+ * 5,000 vehicles (R2). Every vehicle in the list is stored.
  */
 #include "lib/jocore.h"
 #include "trn_common.inc"
@@ -15,7 +15,7 @@
 static int run(const source_ctx *ctx, intel_sink *sink) {
   int n = trn_gbfs_vehicles(ctx, sink, "gbfs-lime-tel-aviv", "Lime Tel Aviv",
       "https://data.lime.bike/api/partners/v2/gbfs/tel_aviv/free_bike_status",
-      NULL, 4000);
+      NULL, 0);
   if (n < 0) return -1;                      /* the fetch itself failed */
   fprintf(stderr, "[gbfs-lime-tel-aviv] emitted %d\n", n);
   return 0;                                  /* parsed fine → 0 (R3) */

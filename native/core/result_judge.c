@@ -27,8 +27,54 @@ static const char *const SKIP_KEYS[] = {
   "query", "endpoint", "entity", "entity_type", "request_url", "search_term",
   "searched", "q",
   "service", "source_id", "real_fetch", "fetched_at", "retrieved_at",
-  "checked_at", "record_type", "disclaimer", "jo_outcome", NULL
+  "checked_at", "record_type", "disclaimer",
+  /* Records stored before 2026-12-12 carry the engine's own `jo_outcome`
+   * stamp. It is no verdict any more (result_judge.h), and it is not
+   * something the upstream said either: bookkeeping, skipped like the rest. */
+  "jo_outcome", NULL
 };
+
+/* PAGING AND TRANSPORT NUMBERS (audit 2026-12-12). `{"total":0,"page":1,
+ * "results":[]}` was DATA at confidence 70 because `page:1` is a non-zero
+ * number. A number under one of these names says where in a listing the
+ * answer sits or how the request went, never anything about the entity. Only
+ * NUMBERS are skipped: a string under `start` or `size` is the upstream's
+ * own field and is read like any other. */
+static const char *const PAGING_NUM_KEYS[] = {
+  "page", "pages", "page_number", "pagenumber", "page_no", "pageno",
+  "current_page", "currentpage", "page_size", "pagesize", "per_page",
+  "perpage", "limit", "offset", "skip", "start", "rows", "took",
+  "status_code", "statuscode", "http_status", "httpstatus", NULL
+};
+
+/* Booleans that describe the ENVELOPE (did the call work, is there another
+ * page), not the entity. Any other boolean is an answer: `{"sanctioned":true}`
+ * and `{"valid":false}` each say something the caller did not send, and both
+ * read as no content before 2026-12-12. */
+static const char *const ENVELOPE_BOOL_KEYS[] = {
+  "success", "ok", "found", "error", "status", "cached", "from_cache",
+  "truncated", "has_more", "hasmore", "more", "has_next", "hasnext",
+  "has_previous", "hasprevious", "is_last", "islast", "is_first", "isfirst",
+  "last", "first", "incomplete_results", "timed_out", "partial", NULL
+};
+
+/* What an error or status envelope is made of. A top-level `status`, `error`,
+ * `result` or `message` decides the record ONLY when nothing outside these
+ * names says anything (self_report). */
+static const char *const ENVELOPE_KEYS[] = {
+  "status", "error", "result", "message", "msg", "code", "detail", "details",
+  "reason", "errors", "error_code", "errorcode", "error_message",
+  "errormessage", "error_description", "success", "ok", "timestamp", "time",
+  "path", "request_id", "requestid", "trace_id", "traceid", "version",
+  "documentation_url", "docs", "help", NULL
+};
+
+static int key_in(const char *k, const char *const *list) {
+  if (!k) return 0;
+  for (int i = 0; list[i]; i++)
+    if (!strcasecmp(k, list[i])) return 1;
+  return 0;
+}
 
 static int skip_key(const char *k) {
   if (!k) return 0;
@@ -74,15 +120,19 @@ typedef struct {
   int substantive;   /* a value the caller did not send                       */
   int links;         /* URL values                                            */
   int echoes;        /* the entity itself, or a skipped key                    */
+  int paging;        /* paging / transport numbers, envelope booleans         */
 } leaf_count;
 
-static void walk(const cJSON *v, const char *entity, leaf_count *c, int depth) {
+/* `key` is the name the value sits under in its parent OBJECT (NULL inside an
+ * array or at the root). */
+static void walk(const cJSON *v, const char *key, const char *entity,
+                 leaf_count *c, int depth) {
   if (!v || depth > 32) return;
   if (cJSON_IsObject(v) || cJSON_IsArray(v)) {
     const cJSON *x;
     cJSON_ArrayForEach(x, v) {
       if (cJSON_IsObject(v) && skip_key(x->string)) { c->echoes++; continue; }
-      walk(x, entity, c, depth + 1);
+      walk(x, cJSON_IsObject(v) ? x->string : NULL, entity, c, depth + 1);
     }
     return;
   }
@@ -91,13 +141,43 @@ static void walk(const cJSON *v, const char *entity, leaf_count *c, int depth) {
     if (blank(s)) return;
     if (is_url(s)) { c->links++; return; }
     if (entity && same_text(s, entity)) { c->echoes++; return; }
+    /* `"error":"none"` is envelope, not an answer. */
+    if (key && !strcasecmp(key, "error") && same_text(s, "none")) { c->paging++; return; }
     c->substantive++;
     return;
   }
   /* A number is a finding, except 0: `{"count":0,"results":[]}` is the
    * upstream saying "nothing", and counting its zero would make every empty
-   * search answer DATA. Booleans and null say nothing on their own. */
-  if (cJSON_IsNumber(v) && v->valuedouble != 0) c->substantive++;
+   * search answer DATA. Nor is a paging or transport number one
+   * (PAGING_NUM_KEYS). A boolean is a finding unless it describes the
+   * envelope (ENVELOPE_BOOL_KEYS); null says nothing. */
+  if (cJSON_IsNumber(v)) {
+    if (v->valuedouble == 0) return;
+    if (key_in(key, PAGING_NUM_KEYS)) { c->paging++; return; }
+    c->substantive++;
+    return;
+  }
+  if (cJSON_IsBool(v)) {
+    if (key_in(key, ENVELOPE_BOOL_KEYS)) c->paging++;
+    else c->substantive++;
+  }
+}
+
+/* 1 when the object says, at top level, that it counted its results and the
+ * count is zero: `{"total":0,"page":1,"results":[]}`. Asked only of a record
+ * in which nothing substantive was found, so it can turn a "no content" into
+ * an honest empty and can never demote a finding. */
+static int says_zero_count(const cJSON *doc) {
+  static const char *const K[] = { "total", "count", "total_count", "totalcount",
+    "total_results", "totalresults", "result_count", "resultcount", "hits",
+    "total_hits", "totalhits", "numfound", "num_found", "num_results",
+    "numresults", "total_records", "totalrecords", "total_items", "totalitems",
+    NULL };
+  if (!cJSON_IsObject(doc)) return 0;
+  const cJSON *x;
+  cJSON_ArrayForEach(x, doc)
+    if (cJSON_IsNumber(x) && x->valuedouble == 0 && key_in(x->string, K)) return 1;
+  return 0;
 }
 
 /* `s` begins with one of the phrases an upstream uses to report that it found
@@ -133,7 +213,8 @@ static int says_failed(const char *s) {
 /* The record's own report of how the lookup went, read from the four keys
  * upstreams use for it — top level only, because a nested `status` is almost
  * always a field of the thing found (a company's status, a case's status). */
-static rj_outcome self_report(const cJSON *doc, const char **why) {
+static rj_outcome self_report(const cJSON *doc, const char *entity,
+                              const char **why) {
   if (!cJSON_IsObject(doc)) return RJ_DATA;
   const cJSON *f = cJSON_GetObjectItem(doc, "found");
   if (cJSON_IsFalse(f)) { *why = "says_not_found"; return RJ_EMPTY; }
@@ -149,14 +230,90 @@ static rj_outcome self_report(const cJSON *doc, const char **why) {
     *why = "says_failed";
     return RJ_NOT_OBTAINED;
   }
+  /* THESE FOUR NAMES ARE ALSO ORDINARY FIELDS (audit 2026-12-12). A company
+   * record with `"status":"Unknown"` read not_obtained and a full record with
+   * `"error":"none"` read empty: the word was taken for the record's verdict
+   * although the record went on to describe the entity. So the word decides
+   * only when the record is an ENVELOPE — nothing outside ENVELOPE_KEYS says
+   * anything. And `error: "none"` is the upstream reporting NO error. */
   static const char *const K[] = { "status", "error", "result", "message", NULL };
-  for (int i = 0; K[i]; i++) {
+  rj_outcome said = RJ_DATA;
+  for (int i = 0; K[i] && said == RJ_DATA; i++) {
     const cJSON *x = cJSON_GetObjectItem(doc, K[i]);
     if (!cJSON_IsString(x)) continue;
-    if (says_not_found(x->valuestring)) { *why = "says_not_found"; return RJ_EMPTY; }
-    if (says_failed(x->valuestring)) { *why = "says_failed"; return RJ_NOT_OBTAINED; }
+    if (i == 1 && same_text(x->valuestring, "none")) continue;
+    if (says_not_found(x->valuestring)) { *why = "says_not_found"; said = RJ_EMPTY; }
+    else if (says_failed(x->valuestring)) { *why = "says_failed"; said = RJ_NOT_OBTAINED; }
   }
-  return RJ_DATA;
+  if (said == RJ_DATA) return RJ_DATA;
+  leaf_count rest = {0};
+  const cJSON *x;
+  cJSON_ArrayForEach(x, doc) {
+    if (skip_key(x->string) || key_in(x->string, ENVELOPE_KEYS)) continue;
+    walk(x, x->string, entity, &rest, 1);
+  }
+  if (rest.substantive > 0) { *why = NULL; return RJ_DATA; }
+  return said;
+}
+
+/* ── a row's declaration ──────────────────────────────────────────────────
+ * hpengine's `outcome_when` ("path=value:outcome[,…]", lib/hpengine.h) read
+ * against the stored record. The engine stores the FLATTENED record, so
+ * `path` is a top-level key of the payload, matched exactly; `value` is
+ * compared with the field rendered as the engine renders a scalar (a string
+ * as it is, an integral number without a fraction, `true`/`false`, `null`).
+ * The first matching entry wins; a malformed entry ends the reading with no
+ * match (hptest refuses to let one ship: hp_outcome_when_check). */
+static const char *scalar_text(const cJSON *v, char *buf, size_t cap) {
+  if (cJSON_IsNull(v)) return "null";
+  if (cJSON_IsString(v)) return v->valuestring && v->valuestring[0] ? v->valuestring : NULL;
+  if (cJSON_IsNumber(v)) {
+    double d = v->valuedouble;
+    if (d >= -9223372036854775808.0 && d < 9223372036854775808.0 &&
+        d == (double)(long long)d)
+      snprintf(buf, cap, "%lld", (long long)d);
+    else
+      snprintf(buf, cap, "%.10g", d);
+    return buf;
+  }
+  if (cJSON_IsBool(v)) return cJSON_IsTrue(v) ? "true" : "false";
+  return NULL;
+}
+
+int rj_declared(const char *outcome_when, const char *payload, rj_outcome *out) {
+  if (!outcome_when || !*outcome_when || blank(payload)) return 0;
+  cJSON *doc = cJSON_Parse(payload);
+  int hit = 0;
+  if (cJSON_IsObject(doc)) {
+    for (const char *p = outcome_when; *p && !hit; ) {
+      size_t n = strcspn(p, ",");
+      const char *eq = memchr(p, '=', n);
+      const char *co = NULL;
+      for (const char *q = p + n; q > p; q--) if (q[-1] == ':') { co = q - 1; break; }
+      if (!eq || eq == p || !co || co < eq) break;            /* malformed */
+      size_t pn = (size_t)(eq - p), vn = (size_t)(co - eq - 1);
+      size_t on = (size_t)(p + n - (co + 1));
+      rj_outcome o;
+      if (on == 4 && !strncmp(co + 1, "data", 4)) o = RJ_DATA;
+      else if (on == 5 && !strncmp(co + 1, "empty", 5)) o = RJ_EMPTY;
+      else if (on == 12 && !strncmp(co + 1, "not_obtained", 12)) o = RJ_NOT_OBTAINED;
+      else break;                                             /* malformed */
+      char key[256], buf[64];
+      if (pn < sizeof key) {
+        memcpy(key, p, pn); key[pn] = 0;
+        const cJSON *v = cJSON_GetObjectItemCaseSensitive(doc, key);
+        const char *txt = v ? scalar_text(v, buf, sizeof buf) : NULL;
+        if (txt && strlen(txt) == vn && !strncmp(txt, eq + 1, vn)) {
+          if (out) *out = o;
+          hit = 1;
+        }
+      }
+      p += n;
+      if (*p == ',') p++;
+    }
+  }
+  cJSON_Delete(doc);
+  return hit;
 }
 
 /* 1 when the query string of URL `u` carries `entity` as a parameter VALUE
@@ -253,31 +410,48 @@ static int title_substantive(const intel_item *it, const cJSON *doc,
   return 1;
 }
 
+/* A summary is a finding on the same terms as a title: text that is not
+ * blank, not only a link, not the entity handed back, and not the title
+ * again (which title_substantive has already judged). */
+static int summary_substantive(const intel_item *it, const char *entity) {
+  const char *s = it->summary;
+  if (blank(s) || is_url(s)) return 0;
+  if (entity && same_text(s, entity)) return 0;
+  if (it->title && same_text(s, it->title)) return 0;
+  return 1;
+}
+
 rj_outcome rj_judge_record(const intel_item *it, const char *entity,
                            const char **why) {
+  return rj_judge_record_declared(it, entity, NULL, why);
+}
+
+rj_outcome rj_judge_record_declared(const intel_item *it, const char *entity,
+                                    const char *outcome_when, const char **why) {
   const char *dummy;
   if (!why) why = &dummy;
   *why = NULL;
   if (!it) { *why = "no_content"; return RJ_NOT_OBTAINED; }
   /* the payload dual_emit() captures: body preferred, else properties */
   const char *payload = !blank(it->body) ? it->body : it->properties_json;
-  /* A row with nothing at all to read is a row we CANNOT judge — in a replay,
-   * a recorded count without its content. Never demoted (see the header). */
-  if (blank(it->title) && blank(it->summary) && blank(payload)) return RJ_DATA;
+  /* A record with NOTHING in it — no title, no summary, no payload — says
+   * nothing, and nothing is not a finding (owner's decision 2026-12-12; it
+   * was counted as data, "a row we cannot judge"). It stays stored and
+   * served; only the verdict changes. */
+  if (blank(it->title) && blank(it->summary) && blank(payload)) {
+    *why = "blank_record";
+    return RJ_NOT_OBTAINED;
+  }
 
-  cJSON *doc = payload ? cJSON_Parse(payload) : NULL;
-  /* The declared outcome wins over everything below. */
-  if (cJSON_IsObject(doc)) {
-    const cJSON *d = cJSON_GetObjectItem(doc, "jo_outcome");
-    if (cJSON_IsString(d)) {
-      rj_outcome o = !strcmp(d->valuestring, "empty") ? RJ_EMPTY
-                   : !strcmp(d->valuestring, "not_obtained") ? RJ_NOT_OBTAINED
-                   : RJ_DATA;
+  /* The ROW's declared outcome wins over everything below. */
+  {
+    rj_outcome o = RJ_DATA;
+    if (rj_declared(outcome_when, payload, &o)) {
       if (o != RJ_DATA) *why = "declared";
-      cJSON_Delete(doc);
       return o;
     }
   }
+  cJSON *doc = payload ? cJSON_Parse(payload) : NULL;
   /* A payload that is not JSON (article text, a cut recording) is read as
    * text: a finding unless it is only the entity or a link. */
   if (!doc && !blank(payload)) {
@@ -287,7 +461,7 @@ rj_outcome rj_judge_record(const intel_item *it, const char *entity,
     return title_substantive(it, NULL, entity) ? RJ_DATA : RJ_NOT_OBTAINED;
   }
 
-  rj_outcome self = self_report(doc, why);
+  rj_outcome self = self_report(doc, entity, why);
   if (self != RJ_DATA) { cJSON_Delete(doc); return self; }
   if (search_link_only(doc, it->title, entity)) {
     cJSON_Delete(doc);
@@ -295,11 +469,16 @@ rj_outcome rj_judge_record(const intel_item *it, const char *entity,
     return RJ_NOT_OBTAINED;
   }
 
-  int title_ok = title_substantive(it, doc, entity);
+  int title_ok = title_substantive(it, doc, entity) ||
+                 summary_substantive(it, entity);
   leaf_count c = {0};
-  walk(doc, entity, &c, 0);
+  walk(doc, NULL, entity, &c, 0);
+  int zero = says_zero_count(doc);
   cJSON_Delete(doc);
   if (title_ok || c.substantive) return RJ_DATA;
+  /* nothing substantive, and the upstream's own count is zero: it answered,
+   * and the answer is "nothing" */
+  if (zero) { *why = "says_not_found"; return RJ_EMPTY; }
   *why = c.links ? "link_only" : c.echoes ? "echo_only" : "no_content";
   return RJ_NOT_OBTAINED;
 }
@@ -370,12 +549,17 @@ void rj_tally_shape_hex(const rj_tally *t, char out[17]) {
 }
 
 void rj_tally_add(rj_tally *t, const intel_item *it, const char *entity) {
+  rj_tally_add_declared(t, it, entity, NULL);
+}
+
+void rj_tally_add_declared(rj_tally *t, const intel_item *it, const char *entity,
+                           const char *outcome_when) {
   if (!t) return;
   unsigned long long rh;
   if (rj_record_shape(it, entity, &rh)) { t->shape += rh; t->shape_n++; }
   else t->shape_unread++;
   const char *why = NULL;
-  switch (rj_judge_record(it, entity, &why)) {
+  switch (rj_judge_record_declared(it, entity, outcome_when, &why)) {
     case RJ_DATA: t->data++; break;
     case RJ_EMPTY:
       t->empty++;

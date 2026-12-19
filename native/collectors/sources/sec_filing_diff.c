@@ -49,6 +49,7 @@
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
 #include "_credential_notice.inc"
+#include "_sec_submissions.inc"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -95,21 +96,29 @@ static void sfd_pad_cik(const char *cik, char *out, size_t cap) {
 
 /* Resolve a ticker or company name to a CIK via SEC's own mapping file. The
  * file is an object keyed by row index: {"0":{"cik_str":320193,"ticker":"AAPL",
- * "title":"Apple Inc."}, ...}. Exact ticker match wins; otherwise the first
- * case-insensitive substring hit on the title.
+ * "title":"Apple Inc."}, ...}. Order of preference: exact ticker, then exact
+ * title (case-insensitive), then a case-insensitive substring of the title —
+ * and a substring is accepted only when it names ONE registrant. "Apple" is a
+ * substring of several titles; taking the first one in file order picked a
+ * company at random. When several match, every candidate goes into
+ * `cands` (an array the caller emits in-band) and nothing is picked.
  *
- * Returns 1 on a match, 0 when the file was read but nothing matched, and -1
- * when the fetch itself failed. The three are kept distinct on purpose: when
- * they were collapsed into 0, a 403 from SEC reported itself as "no registrant
- * matched AAPL", which is a lie about the upstream and cost real debugging
- * time. R3's distinction between "fetched fine, found nothing" and "could not
- * fetch" has to survive every layer, not just the top one. */
+ * Returns 1 on a match, 0 when the file was read but nothing matched, 2 when
+ * the name is ambiguous (candidates in `*cands`), and -1 when the fetch itself
+ * failed. The cases are kept distinct on purpose: when they were collapsed
+ * into 0, a 403 from SEC reported itself as "no registrant matched AAPL",
+ * which is a lie about the upstream and cost real debugging time. R3's
+ * distinction between "fetched fine, found nothing" and "could not fetch" has
+ * to survive every layer, not just the top one. */
 static int sfd_resolve(const source_ctx *ctx, const char *const *hdrs,
                        const char *entity,
-                       char *cik_out, size_t cap, char *name_out, size_t ncap) {
+                       char *cik_out, size_t cap, char *name_out, size_t ncap,
+                       cJSON **cands) {
+  *cands = NULL;
   cJSON *root = feed_get_json_h(ctx->http,
       "https://www.sec.gov/files/company_tickers.json", hdrs, 30000);
-  if (!root) {
+  if (!cJSON_IsObject(root)) {
+    cJSON_Delete(root);
     fprintf(stderr, "[sec-risk-diff] ticker map fetch failed "
                     "(SEC 403s an unrecognised User-Agent; see SEC_CONTACT_UA)\n");
     return -1;
@@ -117,23 +126,41 @@ static int sfd_resolve(const source_ctx *ctx, const char *const *hdrs,
 
   int found = 0;
   cJSON *row = NULL;
-  /* Pass 1: exact ticker. Pass 2: title substring. */
-  for (int pass = 0; pass < 2 && !found; pass++) {
+  /* Pass 0: exact ticker. Pass 1: exact title. Pass 2: title substring. */
+  for (int pass = 0; pass < 3 && !found; pass++) {
+    cJSON *hits = cJSON_CreateArray();
+    double first_cik = -1;
+    int distinct = 0;
     cJSON_ArrayForEach(row, root) {
       const char *tk = jo_sv(row, "ticker");
       const char *ti = jo_sv(row, "title");
       double cik = 0;
       if (!jo_num(row, "cik_str", &cik)) continue;
       int hit = 0;
-      if (pass == 0) hit = (tk && strcasecmp(tk, entity) == 0);
-      else           hit = (ti && jo_stristr(ti, entity) != NULL);
+      if (pass == 0)      hit = (tk && strcasecmp(tk, entity) == 0);
+      else if (pass == 1) hit = (ti && strcasecmp(ti, entity) == 0);
+      else                hit = (ti && jo_stristr(ti, entity) != NULL);
       if (!hit) continue;
-      snprintf(cik_out, cap, "%ld", (long)cik);
-      if (ti) snprintf(name_out, ncap, "%s", ti);
-      else if (tk) snprintf(name_out, ncap, "%s", tk);
-      found = 1;
-      break;
+      if (first_cik < 0) {
+        first_cik = cik;
+        distinct = 1;
+        snprintf(cik_out, cap, "%ld", (long)cik);
+        if (ti) snprintf(name_out, ncap, "%s", ti);
+        else if (tk) snprintf(name_out, ncap, "%s", tk);
+      } else if (cik != first_cik) {
+        distinct++;
+      }
+      if (hits) cJSON_AddItemToArray(hits, cJSON_Duplicate(row, 1));
     }
+    if (distinct == 1) found = 1;
+    else if (distinct > 1) {
+      /* Several share a ticker or title (share classes share a CIK, so
+       * `distinct` counts CIKs): a choice here would be a guess. */
+      cik_out[0] = 0; name_out[0] = 0;
+      *cands = hits; hits = NULL;
+      found = 2;
+    }
+    cJSON_Delete(hits);
   }
   cJSON_Delete(root);
   return found;
@@ -142,21 +169,21 @@ static int sfd_resolve(const source_ctx *ctx, const char *const *hdrs,
 /* One 10-K: the accession (no dashes), primary document name and filing date. */
 typedef struct { char acc[32], doc[128], date[16], report[16]; } sfd_filing;
 
-/* Fill up to `max` most-recent 10-K entries from the submissions index.
- * filings.recent is a struct-of-arrays: form[], accessionNumber[],
- * primaryDocument[], filingDate[], reportDate[] — all index-aligned, newest
- * first. Returns how many were filled. */
-static int sfd_recent_10k(cJSON *subs, sfd_filing *out, int max) {
-  cJSON *recent = cJSON_GetObjectItem(cJSON_GetObjectItem(subs, "filings"), "recent");
-  cJSON *form = cJSON_GetObjectItem(recent, "form");
-  cJSON *acc  = cJSON_GetObjectItem(recent, "accessionNumber");
-  cJSON *pdoc = cJSON_GetObjectItem(recent, "primaryDocument");
-  cJSON *fdat = cJSON_GetObjectItem(recent, "filingDate");
-  cJSON *rdat = cJSON_GetObjectItem(recent, "reportDate");
+/* Fill out[n..max) with the 10-K entries of one columnar filings block —
+ * `filings.recent`, or the top level of an older-filings file named under
+ * `filings.files[]`. Both are struct-of-arrays: form[], accessionNumber[],
+ * primaryDocument[], filingDate[], reportDate[] — index-aligned, newest
+ * first. Returns the new fill count. */
+static int sfd_scan_10k(cJSON *cols, sfd_filing *out, int n, int max) {
+  cJSON *form = cJSON_GetObjectItem(cols, "form");
+  cJSON *acc  = cJSON_GetObjectItem(cols, "accessionNumber");
+  cJSON *pdoc = cJSON_GetObjectItem(cols, "primaryDocument");
+  cJSON *fdat = cJSON_GetObjectItem(cols, "filingDate");
+  cJSON *rdat = cJSON_GetObjectItem(cols, "reportDate");
   if (!cJSON_IsArray(form) || !cJSON_IsArray(acc) || !cJSON_IsArray(pdoc))
-    return 0;
+    return n;
 
-  int n = 0, total = cJSON_GetArraySize(form);
+  int total = cJSON_GetArraySize(form);
   for (int i = 0; i < total && n < max; i++) {
     const char *f = jo_vstr(cJSON_GetArrayItem(form, i));
     /* Exact "10-K" only: 10-K/A is an amendment and 10-KSB a different form,
@@ -177,6 +204,41 @@ static int sfd_recent_10k(cJSON *subs, sfd_filing *out, int max) {
     snprintf(s->date, sizeof s->date, "%s", fd ? fd : "");
     snprintf(s->report, sizeof s->report, "%s", rd ? rd : "");
     n++;
+  }
+  return n;
+}
+
+/* The two most recent 10-Ks. `filings.recent` holds only the latest ~1,000
+ * filings; a frequent filer's previous 10-K can sit in an older file named
+ * under `filings.files[]`, which used to be ignored (the pivot then said "only
+ * one 10-K on file"). Those files are fetched, newest first, until two are
+ * found. Returns the count, or -1 when an older file needed for the answer
+ * could not be fetched. */
+static int sfd_recent_10k(const source_ctx *ctx, const char *const *hdrs,
+                          cJSON *subs, sfd_filing *out, int max) {
+  cJSON *filings = cJSON_GetObjectItem(subs, "filings");
+  int n = sfd_scan_10k(cJSON_GetObjectItem(filings, "recent"), out, 0, max);
+  cJSON *files = cJSON_GetObjectItem(filings, "files");
+  cJSON *f;
+  if (n < max && cJSON_IsArray(files)) {
+    cJSON_ArrayForEach(f, files) {
+      if (n >= max) break;
+      const char *nm = jo_sv(f, "name");
+      if (!nm || !nm[0]) continue;
+      char url[512];
+      if (!sec_submissions_file_url(url, sizeof url, nm)) {
+        fprintf(stderr, "[sec-risk-diff] older filings file name too long\n");
+        return -1;
+      }
+      cJSON *older = feed_get_json_h(ctx->http, url, hdrs, 30000);
+      if (!cJSON_IsObject(older)) {
+        cJSON_Delete(older);
+        fprintf(stderr, "[sec-risk-diff] older filings file fetch failed\n");
+        return -1;
+      }
+      n = sfd_scan_10k(older, out, n, max);
+      cJSON_Delete(older);
+    }
   }
   return n;
 }
@@ -259,11 +321,39 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (numeric) {
     snprintf(cik, sizeof cik, "%s", ctx->entity);
   } else {
-    int r = sfd_resolve(ctx, hdrs, ctx->entity, cik, sizeof cik, name, sizeof name);
+    cJSON *cands = NULL;
+    int r = sfd_resolve(ctx, hdrs, ctx->entity, cik, sizeof cik, name, sizeof name,
+                        &cands);
     if (r < 0) return -1;                       /* upstream unreachable (R3) */
     if (r == 0) {
       fprintf(stderr, "[sec-risk-diff] no registrant matched '%s'\n", ctx->entity);
       return 0;                                 /* honest empty, no row (R1) */
+    }
+    if (r == 2) {
+      /* Ambiguous name: no diff is made for a guessed company. The candidates
+       * are stated in-band so the caller can ask again by ticker or CIK. */
+      cJSON *p = cJSON_CreateObject();
+      cJSON_AddStringToObject(p, "query", ctx->entity);
+      cJSON_AddStringToObject(p, "status", "ambiguous");
+      cJSON_AddNumberToObject(p, "candidate_count", cJSON_GetArraySize(cands));
+      cJSON_AddItemToObject(p, "candidates", cands);
+      char *pj = cJSON_PrintUnformatted(p);
+      cJSON_Delete(p);
+      char rk[300], title[320];
+      snprintf(rk, sizeof rk, "riskdiff-ambiguous:%.250s", ctx->entity);
+      snprintf(title, sizeof title,
+               "SEC registrant name '%.200s' is ambiguous: ask by ticker or CIK",
+               ctx->entity);
+      intel_item it = {0};
+      it.remote_key      = rk;
+      it.title           = title;
+      it.lang            = "en";
+      it.record_type     = "entity-candidates";
+      it.properties_json = pj ? pj : "{}";
+      it.tags_json       = "[\"osint-search\",\"sec-filing\",\"ambiguous\"]";
+      sink->emit(sink, &it);
+      free(pj);
+      return 0;
     }
   }
 
@@ -281,8 +371,9 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
   sfd_filing f[2];
   memset(f, 0, sizeof f);
-  int nf = sfd_recent_10k(subs, f, 2);
+  int nf = sfd_recent_10k(ctx, hdrs, subs, f, 2);
   cJSON_Delete(subs);
+  if (nf < 0) return -1;                        /* an older-filings file refused */
   if (nf < 2) {
     fprintf(stderr, "[sec-risk-diff] only %d 10-K(s) on file for CIK %s\n", nf, cik);
     return 0;                                   /* nothing to compare against */
@@ -360,6 +451,19 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       it.tags_json       = "[\"osint-search\",\"sec-filing\",\"filing-diff\"]";
       if (sink->emit(sink, &it) >= 0) emitted = 1;
       free(pj);
+    }
+    /* content_change_diff bounds its LCS; a cut diff is stated as a notice,
+     * not only as a property a reader has to know to look for. */
+    if (truncated) {
+      cJSON *x = cJSON_CreateObject();
+      if (x) {
+        cJSON_AddStringToObject(x, "current_url", new_url);
+        cJSON_AddStringToObject(x, "prior_url", old_url);
+        cJSON_AddStringToObject(x, "scope", scope);
+      }
+      jo_truncation_notice_ex(sink, "SEC_RISK_FACTOR_DIFF", rk, added + removed, -1,
+        "the diff of the two 10-K sections exceeded the differ's bound and was cut",
+        "read both filings at current_url / prior_url for the full comparison", x);
     }
     free(excerpt);
     free(diff);

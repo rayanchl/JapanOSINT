@@ -23,6 +23,7 @@ host is recorded as unreachable. Nothing is guessed for a row whose metadata was
 import sys, os, re, json, time, hashlib, collections, datetime, urllib.parse, urllib.request, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import split_beats_by_theme as sb
+import jo_tls  # THE TLS context for tools (CLAUDE.md rule 4): reaches what the engine reaches
 
 CACHE = '/tmp/od_cache'
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -105,7 +106,7 @@ def get(url, hosts):
     _last[0] = time.time()
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/json'})
     try:
-        with urllib.request.urlopen(req, timeout=40) as resp:
+        with urllib.request.urlopen(req, timeout=40, context=jo_tls.context()) as resp:
             body = resp.read()
         if body[:2] == b'\x1f\x8b':
             import gzip

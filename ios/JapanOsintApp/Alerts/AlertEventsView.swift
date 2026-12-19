@@ -24,7 +24,7 @@ struct AlertEventsView: View {
         NavigationStack {
             Group {
                 if loading && events.isEmpty {
-                    ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                    LoadingStateView()
                 } else if events.isEmpty {
                     emptyState
                 } else {
@@ -72,7 +72,7 @@ struct AlertEventsView: View {
     @ViewBuilder
     private func row(_ ev: AlertEvent) -> some View {
         let hasItem = ev.item_title != nil || !ev.item_uid.isEmpty
-        let content = VStack(alignment: .leading, spacing: 4) {
+        let content = VStack(alignment: .leading, spacing: Space.xs) {
             HStack(spacing: 6) {
                 // Suppressed-vs-delivered is carried by this glyph alone.
                 Image(systemName: ev.suppressed == 1 ? "bell.slash.fill" : "bell.fill")
@@ -114,7 +114,7 @@ struct AlertEventsView: View {
                 Spacer(minLength: 0)
             }
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, Space.xs)
 
         if hasItem, !ev.item_uid.isEmpty {
             NavigationLink(value: ev.item_uid) { content }
@@ -125,21 +125,18 @@ struct AlertEventsView: View {
     }
 
     private var emptyState: some View {
-        VStack(spacing: Space.md) {
-            Image(systemName: "clock.badge.questionmark")
-                .font(.largeTitle).foregroundStyle(theme.textMuted)
-                .accessibilityHidden(true)   // decorative empty-state mark
-            Text("No firings yet")
-                .font(.headline).foregroundStyle(theme.text)
-            Text("This rule hasn't matched any new intel items. Use the Test action on the rule to send a synthetic event.")
-                .font(.caption).foregroundStyle(theme.textMuted)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, Space.xl)
+        VStack(spacing: Space.sm) {
+            EmptyStateView(
+                title: "No firings yet",
+                message: "This rule hasn't matched any new intel items. Use the Test action on the rule to send a synthetic event.",
+                systemImage: "clock.badge.questionmark"
+            )
             if let error {
-                Text(error).font(.caption2).foregroundStyle(theme.danger)
+                InlineNoticeRow(text: error, tone: .offline)
+                    .padding(.horizontal, Space.lg)
+                    .padding(.bottom, Space.lg)
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private func reload() async {

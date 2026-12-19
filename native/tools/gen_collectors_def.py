@@ -23,7 +23,13 @@ Labels: a hand label where one is known (LABELS), else the key humanised
 ("hp3b25_jpmedia" -> "jpmedia (batch 25)", "il_company-registry" ->
 "Israel — company registry"). A label describes the beat; the per-collector
 tallies beside it are the measurement.
+
+A key listed twice in the census (or named like a group) is refused: the
+lookup returns the first entry for a key, so a second line is unreachable.
+`--check-def core/collectors.def` makes the same check on the file the build
+compiles in (a merge can keep both sides of it); `--self-test` pins both.
 """
+import re
 import sys
 
 GROUPS = [
@@ -152,7 +158,8 @@ OVERRIDES = {
     "hp3b22_deeparchive": "grp_osint", "hp3b20_standards": "grp_osint", "hp3b19_reference": "grp_osint",
     "hp3b24_jpbulk": "grp_osint", "hp_people_ident": "grp_social",
     "hp3b22_pastechat": "grp_social", "hp3b22_extortion": "grp_cyber", "hp3b22_onion": "grp_cyber",
-    "hp3b23_jpcyber": "grp_cyber", "hp3b19_cyber": "grp_cyber",
+    "hp3b23_jpcyber": "grp_cyber", "hp3b19_cyber": "grp_cyber", "hp_world_osint": "grp_cyber",
+    "hp_world_supply": "grp_infrastructure",
     "hp3b25_jpdeep": "grp_cyber", "hp3b28_jpdeepweb": "grp_cyber", "hp3b33_supplychain": "grp_cyber",
     "hp3b35_strings": "grp_cyber", "hp3b34_ndjson": "grp_cyber", "hp_netintel_deep": "grp_cyber",
     "hp3_netintel": "grp_telecom", "hp3_netintel2": "grp_telecom", "hp3b19_iana": "grp_telecom",
@@ -183,7 +190,8 @@ OVERRIDES = {
     "hp3_maritime": "grp_transport", "hp3b19_transport": "grp_transport", "aviation": "grp_transport",
     "hp3b25_jpkaigo": "grp_health", "hp3b21_healthpay": "grp_health", "hp3b21_medreg": "grp_health",
     "hp3b21_providerreg": "grp_health", "hp3b21_foodhygiene": "grp_health", "hp3b19_health": "grp_health",
-    "hp3b35_jpweko": "grp_science", "hp3b32_jprepo2": "grp_science", "hp3b25_jpacademic": "grp_science",
+    "hp3b35_jpweko": "grp_science", "hp3b91_jpweko": "grp_science", "hp3b32_jprepo2": "grp_science",
+    "hp3b25_jpacademic": "grp_science",
     "hp3b20_scholarly": "grp_science", "hp_research_ip": "grp_science", "hp3b19_science": "grp_science",
     "hp3_research": "grp_science", "space_sci": "grp_space",
     "hp3b31_intlbody": "grp_government", "hp3b19_intlorg": "grp_government", "hp3b31_assetreg": "grp_government",
@@ -232,6 +240,8 @@ OVERRIDES = {
     "hp3b86_wfsafrica": "grp_geo", "hp3b86_wfsintl": "grp_geo", "hp3b86_wfseurope": "grp_geo",
     "hp3b87_wfslatam": "grp_geo", "hp3b87_wfsnamerica": "grp_geo", "hp3b87_wfsasiapac": "grp_geo",
     "hp3b87_wfsafrica": "grp_geo", "hp3b87_wfsintl": "grp_geo", "hp3b87_wfseurope": "grp_geo",
+    "hp3b88_wfsafrica": "grp_geo", "hp3b88_wfsintl": "grp_geo", "hp3b88_wfseurope": "grp_geo",
+    "hp3b88_wfslatam": "grp_geo", "hp3b88_wfsnamerica": "grp_geo", "hp3b88_wfsasiapac": "grp_geo",
     "hp3b63_euods": "grp_opendata",
     # Universities are Science by the group definition above (itgov_universita,
     # frgov_enseignement, hp3b41_jpuniwp, hp3b42_jpcptuni all are); hp3b57_jpedu is
@@ -354,6 +364,21 @@ CATEGORY_GROUP = {
     "surveillance": "grp_surveillance", "webcam": "grp_surveillance", "cameras": "grp_surveillance",
     "investigation": "grp_osint", "reference": "grp_osint", "osint": "grp_osint", "intelligence": "grp_osint",
     "maintenance": "grp_internal", "enrichment": "grp_internal", "test": "grp_internal",
+    # 2026-12-09: the 38 categories (818 sources) still unmapped once every SOURCE
+    # got a topic of its own (CATEGORY_TOPIC below), not only every collector.
+    "organization": "grp_government", "repository": "grp_science", "preprint": "grp_science",
+    "materials": "grp_science", "funding": "grp_science", "transient": "grp_space",
+    "flood": "grp_environment", "airquality": "grp_environment", "geology": "grp_environment",
+    "radiation": "grp_environment", "volcano": "grp_environment", "land": "grp_geo",
+    "humanitarian": "grp_procurement", "charity": "grp_procurement", "civil-society": "grp_social",
+    "society": "grp_social", "migration": "grp_government", "care": "grp_health",
+    "childcare": "grp_health", "animal-health": "grp_health", "recall": "grp_health",
+    "armscontrol": "grp_safety", "emergency": "grp_safety", "watchlist": "grp_sanctions",
+    "dns": "grp_telecom", "network": "grp_telecom", "censorship": "grp_telecom",
+    "exploitation": "grp_cyber", "phishing": "grp_cyber", "piracy": "grp_cyber",
+    "road": "grp_transport", "construction": "grp_infrastructure", "accessibility": "grp_government",
+    "events": "grp_culture", "ordinance": "grp_legal", "legacy-gov": "grp_government",
+    "analysis": "grp_osint",
     # 2026-11-14: categories that real sources carry and no rule mapped (they were
     # reaching a group only through the next category in a collector's histogram).
     "international": "grp_government", "regional": "grp_government", "organizations": "grp_government",
@@ -497,6 +522,8 @@ LABELS = {
     "_test": ("Test fixtures", "テスト用", "Fixtures for the test suite — not data sources."),
     "_probe": ("Probe tools", "プローブ", "Operator probe tools — not data sources."),
     "_breach": ("Breach corpus", "漏洩コーパス", None),
+    "hp_world_osint": ("World OSINT tools (passive)", "ワールドOSINTツール", None),
+    "hp_world_supply": ("World supply-chain production sites (Wikidata)", "世界のサプライチェーン生産拠点", None),
     "hp3b25_jpmedia": ("Japan — media (batch 25)", "日本 メディア", None),
     "hp3b25_jpkeizai": ("Japan — business press (batch 25)", "日本 経済メディア", None),
     "hp3b30_jpscada": ("Japan — SCADA and infrastructure telemetry (batch 30)", "日本 SCADA・インフラ", None),
@@ -513,6 +540,7 @@ LABELS = {
     "hp3b22_extortion": ("Extortion and ransomware leak sites (batch 22)", "恐喝・ランサムウェア", None),
     "hp3b22_deeparchive": ("Web archives (batch 22)", "ウェブアーカイブ", None),
     "hp3b35_jpweko": ("Japan — JAIRO Cloud repositories (batch 35)", "日本 機関リポジトリ", None),
+    "hp3b91_jpweko": ("Japan — more JAIRO Cloud repositories, records search (batch 91)", "日本 機関リポジトリ（検索）", None),
     "hp3b30_jplibrary": ("Japan — libraries (batch 30)", "日本 図書館", None),
     # batches 41/42: WordPress REST feeds read from the hosts' own route tables
     "hp3b41_jpcorpwp": ("Japan — company websites, WordPress feeds (batch 41)", "日本 企業サイト WordPress", None),
@@ -589,6 +617,12 @@ LABELS_AUDIT = {
     "hp3b87_wfsafrica": "Africa — more WFS layers from regional and national GeoServers (batch 87)",
     "hp3b87_wfsintl": "International bodies — more WFS layers from open GeoServers (batch 87)",
     "hp3b87_wfseurope": "Europe — more WFS layers from city, regional and agency GeoServers (batch 87)",
+    "hp3b88_wfslatam": "Latin America — the rest of the measured WFS layers from government GeoServers (batch 88)",
+    "hp3b88_wfsnamerica": "North America — the rest of the measured WFS layers from government and library GeoServers (batch 88)",
+    "hp3b88_wfsasiapac": "Asia-Pacific — the rest of the measured WFS layers from government GeoServers (batch 88)",
+    "hp3b88_wfsafrica": "Africa — the rest of the measured WFS layers from regional and national GeoServers (batch 88)",
+    "hp3b88_wfsintl": "International bodies — the rest of the measured WFS layers from open GeoServers (batch 88)",
+    "hp3b88_wfseurope": "Europe — the rest of the measured WFS layers from city, regional and agency GeoServers (batch 88)",
     "hp3b63_euods": "Europe — OpenDataSoft open-data datasets (batch 63)",
     "hp3b32_jparcgis": "Japan — local-government GIS: hydrants, permits, sensors (batch 32)",
     # government websites and feeds
@@ -1055,7 +1089,68 @@ def cstr(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+DEF_KEY_RE = re.compile(r'^COLLECTOR\(\s*"((?:[^"\\]|\\.)*)"', re.M)
+
+
+def duplicate_def_keys(text):
+    """Keys a collectors.def text defines more than once, in file order.
+
+    collector_meta_get() returns the FIRST entry for a key, so a second one is
+    unreachable: `hp3b71_nhsbsa` sat in the file twice after a merge kept both
+    sides (2026-12-11), tests/unit/test_small_modules.c failed on it, and
+    collectors-def-check passed because it only ever looked at what the
+    generator WOULD write, never at the file the build compiles in."""
+    seen, dups = set(), []
+    for m in DEF_KEY_RE.finditer(text):
+        k = m.group(1)
+        if k in seen and k not in dups:
+            dups.append(k)
+        seen.add(k)
+    return dups
+
+
+def duplicate_census_keys(rows):
+    """Census keys listed twice, or colliding with a group key: either would
+    make the generator itself write a duplicate COLLECTOR line."""
+    groups = {g[0] for g in GROUPS} | {"grp_unassigned"}
+    seen, dups = set(), []
+    for key, _n, _cats in rows:
+        if (key in seen or key in groups) and key not in dups:
+            dups.append(key)
+        seen.add(key)
+    return dups
+
+
+def check_def(path):
+    dups = duplicate_def_keys(open(path, encoding="utf-8").read())
+    if dups:
+        print(f"DUPLICATE KEY in {path}: " + " ".join(dups), file=sys.stderr)
+        print("  the lookup returns the first entry, so the second is unreachable; "
+              "regenerate with `make collectors-def`", file=sys.stderr)
+        return 1
+    print(f"{path}: no key is defined twice", file=sys.stderr)
+    return 0
+
+
+def self_test():
+    one = 'COLLECTOR("grp_a", "A", NULL,\n          "d", NULL)\nCOLLECTOR("k1", "x", NULL, NULL, "grp_a")\n'
+    assert duplicate_def_keys(one) == []
+    assert duplicate_def_keys(one + 'COLLECTOR("k1", "y", NULL, NULL, "grp_a")  /* 3 src */\n') == ["k1"]
+    # a key named only inside a label or a CATEGORY_TOPIC line is not a definition
+    assert duplicate_def_keys(one + 'COLLECTOR("k2", "see k1", NULL, "COLLECTOR(\\"k1\\"", "grp_a")\n'
+                              'CATEGORY_TOPIC("k1", "grp_a")\n') == []
+    assert duplicate_census_keys([("a", 1, []), ("b", 1, [])]) == []
+    assert duplicate_census_keys([("a", 1, []), ("b", 1, []), ("a", 2, [])]) == ["a"]
+    assert duplicate_census_keys([("grp_health", 1, [])]) == ["grp_health"]
+    print("gen_collectors_def self-test: ok")
+    return 0
+
+
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "--self-test":
+        sys.exit(self_test())
+    if len(sys.argv) >= 3 and sys.argv[1] == "--check-def":
+        sys.exit(check_def(sys.argv[2]))
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     rows = []
@@ -1070,6 +1165,11 @@ def main():
                 c, cnt = part.rsplit(":", 1)
                 parsed.append((c, int(cnt)))
         rows.append((key, int(n or 0), parsed))
+    dup_keys = duplicate_census_keys(rows)
+    if dup_keys:
+        print("DUPLICATE KEY in the census (or a collector named like a group): "
+              + " ".join(dup_keys), file=sys.stderr)
+        sys.exit(1)
 
     out = []
     out.append("/* core/collectors.def — display metadata and GROUPING for collector keys.")
@@ -1121,6 +1221,14 @@ def main():
             comment = f"  /* {n} src; {top} */" if top else f"  /* {n} src */"
             out.append(f"COLLECTOR({cstr(key)}, {cstr(lab)}, {cstr(lj)}, {cstr(desc)}, {cstr(grp)}){comment}")
         out.append("")
+    # Every category a SOURCE may carry -> its topic (a grp_* group). A collector's
+    # group is its majority category; a source's topic is its OWN category, so a
+    # university repository filed in a mixed table still reads as Science.
+    out.append("/* ── category -> topic (per source; collectortab.c source_topic_of) ── */")
+    out.append("#ifdef CATEGORY_TOPIC")
+    for c in sorted(CATEGORY_GROUP):
+        out.append(f"CATEGORY_TOPIC({cstr(c)}, {cstr(CATEGORY_GROUP[c])})")
+    out.append("#endif")
     sys.stdout.write("\n".join(out).rstrip("\n") + "\n")
     print(f"# {len(rows)} collectors, {len(GROUPS)} groups, {len(unassigned)} unassigned", file=sys.stderr)
     if unassigned:

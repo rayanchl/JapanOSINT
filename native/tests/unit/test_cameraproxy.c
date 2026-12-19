@@ -99,6 +99,40 @@ int main(void) {
     assert(ej && st == 404); free(ej); }
   expect_generic("cd1");
 
+  /* 2026-12-11: a row the `cameras` LAYER serves is proxied whatever its
+   * record_type (the bridged hpengine camera tables, layers.def), through the
+   * same SSRF gate — a loopback or metadata still is refused with the generic
+   * 502, not dialled. A row of a source that is NOT a member of the layer,
+   * with the very same properties, stays a 404. */
+  { sqlite3_stmt *s;
+    assert(layertab_layer_for_source("JO29A_CAM_511IDAHO_MAPICONS") &&
+           !strcmp(layertab_layer_for_source("JO29A_CAM_511IDAHO_MAPICONS"), "cameras"));
+    assert(sqlite3_prepare_v2(g_db.h,
+      "INSERT OR REPLACE INTO intel_items(uid,source_id,title,fetched_at,"
+      "record_type,properties) VALUES(?1,?2,'b','2026-12-11T00:00:00Z',"
+      "'camera-location',?3)", -1, &s, NULL) == SQLITE_OK);
+    const char *rows[][3] = {
+      { "JO29A_CAM_511IDAHO_MAPICONS|b1", "JO29A_CAM_511IDAHO_MAPICONS",
+        "{\"itemId\":\"b1\",\"snapshot_url\":\"http://127.0.0.1:9/b1.jpg\"}" },
+      { "JO29A_CAM_511IDAHO_MAPICONS|b2", "JO29A_CAM_511IDAHO_MAPICONS",
+        "{\"itemId\":\"b2\",\"image_url\":\"http://169.254.169.254/latest/meta-data/\"}" },
+      { "news-feed|b3", "news-feed",
+        "{\"snapshot_url\":\"http://127.0.0.1:9/b3.jpg\"}" },
+    };
+    for (int i = 0; i < 3; i++) {
+      sqlite3_reset(s);
+      sqlite3_bind_text(s, 1, rows[i][0], -1, SQLITE_STATIC);
+      sqlite3_bind_text(s, 2, rows[i][1], -1, SQLITE_STATIC);
+      sqlite3_bind_text(s, 3, rows[i][2], -1, SQLITE_STATIC);
+      assert(sqlite3_step(s) == SQLITE_DONE);
+    }
+    sqlite3_finalize(s); }
+  expect_generic("JO29A_CAM_511IDAHO_MAPICONS|b1");
+  expect_generic("JO29A_CAM_511IDAHO_MAPICONS|b2");
+  { unsigned char *img = NULL; size_t n = 0; char ct[64]; int st = 0;
+    char *ej = camera_proxy_fetch(&g_db, "news-feed|b3", &img, &n, ct, sizeof ct, &st);
+    assert(ej && st == 404 && strstr(ej, "camera not found")); free(ej); }
+
   /* The removed env opt-in is ignored: still refused, still generic. */
   setenv("JO_CAMERA_ALLOW_LAN", "1", 1);
   expect_generic("loop");

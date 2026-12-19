@@ -96,7 +96,7 @@ export default function IsochroneOverlay({ mapRef, open, onClose }) {
   const computeLabel = retryAfter ? `Rate limited · ${retryAfter}s` : running ? 'Computing…' : 'Compute';
 
   return (
-    <div className="absolute right-3 top-14 md:top-3 z-40 w-[min(94vw,360px)] glass-panel p-3 space-y-2.5 shadow-xl max-h-[calc(100%-6rem)] overflow-auto">
+    <div className="absolute right-3 top-14 md:top-3 z-40 w-[min(94vw,360px)] glass-panel p-3 space-y-2.5 shadow-xl map-side-panel overflow-auto">
       <div className="flex items-center justify-between">
         <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-accent flex items-center gap-1.5"><LuFootprints size={12} /> Travel time from…</div>
         <button type="button" onClick={onClose} className="text-osint-muted hover:text-osint-text" aria-label="Close"><LuX size={14} /></button>

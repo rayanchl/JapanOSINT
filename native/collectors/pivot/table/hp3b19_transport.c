@@ -27,7 +27,7 @@ static const hp_source HP3B19_TRANSPORT[] = {
     .record_type = "port-profile",
     .tags = "\"maritime\",\"port\",\"shipping\",\"ais\",\"imf\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/PortWatch_ports_database/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=1000",
+    .url = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/PortWatch_ports_database/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=1000&outSR=4326",
     .array_path = "features",
     .detail_key = "portid",
     .detail_path = "features",
@@ -108,7 +108,7 @@ static const hp_source HP3B19_TRANSPORT[] = {
      * eight rows). Verified the same day: offsets 0,1 -> [1, 2] — two single-record
      * pages at offsets 0 and 1 answer different records, so the sort is
      * honoured and the pages are disjoint. */
-    .url = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/airports_latest/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=1000&orderByFields=ObjectId%20ASC",
+    .url = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/airports_latest/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=1000&orderByFields=ObjectId%20ASC&outSR=4326",
     .array_path = "features",
     .id_keys = "iata_code",
     .interval = 86400,
@@ -140,7 +140,7 @@ static const hp_source HP3B19_TRANSPORT[] = {
      * eight rows). Verified the same day: offsets 0,1 -> [1, 2] — two single-record
      * pages at offsets 0 and 1 answer different records, so the sort is
      * honoured and the pages are disjoint. */
-    .url = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/FR24_airports/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=1000&orderByFields=ObjectId%20ASC",
+    .url = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/FR24_airports/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=1000&orderByFields=ObjectId%20ASC&outSR=4326",
     .array_path = "features",
     .id_keys = "iata_code",
     .interval = 86400,
@@ -426,7 +426,7 @@ static const hp_source HP3B19_TRANSPORT[] = {
      * eight rows). Verified the same day: offsets 0,1 -> [1, 2] — two single-record
      * pages at offsets 0 and 1 answer different records, so the sort is
      * honoured and the pages are disjoint. */
-    .url = "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/Runways/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=500&orderByFields=OBJECTID%20ASC",
+    .url = "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/Runways/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=500&orderByFields=OBJECTID%20ASC&outSR=4326",
     .array_path = "features",
     .id_keys = "attributes.OBJECTID",
     .interval = 86400,
@@ -456,7 +456,7 @@ static const hp_source HP3B19_TRANSPORT[] = {
      * eight rows). Verified the same day: offsets 0,1 -> [1, 2] — two single-record
      * pages at offsets 0 and 1 answer different records, so the sort is
      * honoured and the pages are disjoint. */
-    .url = "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/NAVAIDSystem/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=500&orderByFields=OBJECTID%20ASC",
+    .url = "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/NAVAIDSystem/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=500&orderByFields=OBJECTID%20ASC&outSR=4326",
     .array_path = "features",
     .id_keys = "attributes.OBJECTID",
     .interval = 88200,
@@ -487,7 +487,7 @@ static const hp_source HP3B19_TRANSPORT[] = {
      * eight rows). Verified the same day: offsets 0,1 -> [1, 2] — two single-record
      * pages at offsets 0 and 1 answer different records, so the sort is
      * honoured and the pages are disjoint. */
-    .url = "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/Special_Use_Airspace/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=500&orderByFields=OBJECTID%20ASC",
+    .url = "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/Special_Use_Airspace/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=500&orderByFields=OBJECTID%20ASC&outSR=4326",
     .array_path = "features",
     .id_keys = "attributes.OBJECTID",
     .interval = 90000,
@@ -518,7 +518,7 @@ static const hp_source HP3B19_TRANSPORT[] = {
      * eight rows). Verified the same day: offsets 0,1 -> [1, 2] — two single-record
      * pages at offsets 0 and 1 answer different records, so the sort is
      * honoured and the pages are disjoint. */
-    .url = "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/MTRSegment/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=500&orderByFields=OBJECTID%20ASC",
+    .url = "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/MTRSegment/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=500&orderByFields=OBJECTID%20ASC&outSR=4326",
     .array_path = "features",
     .id_keys = "attributes.OBJECTID",
     .interval = 91800,
@@ -549,7 +549,7 @@ static const hp_source HP3B19_TRANSPORT[] = {
      * eight rows). Verified the same day: offsets 0,1 -> [1, 2] — two single-record
      * pages at offsets 0 and 1 answer different records, so the sort is
      * honoured and the pages are disjoint. */
-    .url = "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/Digital_Obstacle_File/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=500&orderByFields=OBJECTID%20ASC",
+    .url = "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/Digital_Obstacle_File/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=500&orderByFields=OBJECTID%20ASC&outSR=4326",
     .array_path = "features",
     .id_keys = "attributes.OBJECTID",
     .interval = 93600,
@@ -581,7 +581,7 @@ static const hp_source HP3B19_TRANSPORT[] = {
      * eight rows). Verified the same day: offsets 0,1 -> [1, 2] — two single-record
      * pages at offsets 0 and 1 answer different records, so the sort is
      * honoured and the pages are disjoint. */
-    .url = "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=500&orderByFields=OBJECTID%20ASC",
+    .url = "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=500&orderByFields=OBJECTID%20ASC&outSR=4326",
     .array_path = "features",
     .id_keys = "attributes.OBJECTID",
     .interval = 95400,

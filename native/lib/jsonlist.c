@@ -294,6 +294,18 @@ static const char *num_brief(const cJSON *v) {
   return b;
 }
 
+/* Does the object hold an array (of anything, empty included) at its first
+ * or second level — where jsonlist_find_array("*") looks for records? */
+static int jl_has_any_array(const cJSON *doc) {
+  for (const cJSON *k = doc ? doc->child : NULL; k; k = k->next) {
+    if (cJSON_IsArray(k)) return 1;
+    if (cJSON_IsObject(k))
+      for (const cJSON *k2 = k->child; k2; k2 = k2->next)
+        if (cJSON_IsArray(k2)) return 1;
+  }
+  return 0;
+}
+
 static int array_of_objects(cJSON *a) {
   if (!cJSON_IsArray(a) || cJSON_GetArraySize(a) == 0) return 0;
   cJSON *first = cJSON_GetArrayItem(a, 0);  /* exhaustive-ok: type probe — is this an array OF OBJECTS; the caller then walks every element */
@@ -671,6 +683,7 @@ typedef struct {
   int  path_missing;   /* pages where the declared path resolved to nothing   */
   char path_kind[48];  /* what it resolved to                                  */
   int  pages;
+  int  page1_no_array; /* page 1 was an OBJECT with no record array at all    */
 } jl_shape;
 static _Thread_local jl_shape g_jl_shape;
 
@@ -948,7 +961,20 @@ static int emit_record(intel_sink *sink, const char *source_id, cJSON *rec,
     char hash[21] = {0};
     if (!v.rid) row_hash(&v, rec, disambiguate, hash);
     char uid[192];
-    snprintf(uid, sizeof uid, "%s|%s", source_id, v.rid ? v.rid : hash);
+    /* An id too long for the uid is replaced by its FNV-1a hash — a function
+     * of the whole value, as jl_emit_page_keyed does — never cut: snprintf
+     * used to truncate it silently, so two long ids sharing a prefix (URIs,
+     * composite codes) collapsed onto one row. Ids that fit are unchanged. */
+    const char *kpart = v.rid ? v.rid : hash;
+    char hx[24];
+    if (strlen(source_id) + 1 + strlen(kpart) >= sizeof uid) {
+      unsigned long long h = 1469598103934665603ULL;
+      for (const unsigned char *q = (const unsigned char *)kpart; *q; q++)
+        h = (h ^ *q) * 1099511628211ULL;
+      snprintf(hx, sizeof hx, "h%016llx", h);
+      kpart = hx;
+    }
+    snprintf(uid, sizeof uid, "%.160s|%s", source_id, kpart);
 
     intel_item it = {0};
     it.uid             = uid;
@@ -1173,6 +1199,21 @@ static int jl_emit_doc(intel_sink *sink, const char *source_id, cJSON *doc,
         g_jl_shape.path_missing++;
         snprintf(g_jl_shape.path_kind, sizeof g_jl_shape.path_kind, "%s", kind);
         if (!g_jl_shape.paged) jl_shape_flush(sink, source_id, path, 0);
+      } else if (cJSON_IsObject(doc) &&
+                 (!(path && !strcmp(path, "*")) || !jl_has_any_array(doc))) {
+        /* "" (a bare array) or "*" (find the records) over an OBJECT holding
+         * no array at all: an error envelope ({"message":"rate limit"},
+         * {"status":"error",…}) or a body of another shape. It returned 0
+         * with no notice on ~6,500 VJSON rows — a refusal that looked like an
+         * empty source. A "*" document that holds an EMPTY array is the
+         * upstream's own empty list and stays an honest 0. Page 1 of a paged
+         * walk is a failed fetch (jsonlist_emit_paged returns -1); a later
+         * page files the shape notice. */
+        g_jl_shape.path_missing++;
+        snprintf(g_jl_shape.path_kind, sizeof g_jl_shape.path_kind, "%s",
+                 "an object, not a record array");
+        if (g_jl_shape.pages == 1 && !jl_has_any_array(doc)) g_jl_shape.page1_no_array = 1;
+        if (!g_jl_shape.paged) jl_shape_flush(sink, source_id, path, 0);
       }
       return 0;
     }
@@ -1265,6 +1306,14 @@ int jsonlist_emit_paged(intel_sink *sink, const char *source_id,
   pw_list_ops ops = { &x, jl_paged_fetch, jl_paged_records, jl_paged_emit };
   int n = pw_walk_list(PW_FLAVOR_JSON, sink, source_id, eff, url,
                        "JO_JSONLIST_PAGE_MAX", &ops);
+  /* Page 1 an object with no array anywhere ("" / "*" rows): the body was a
+   * refusal or another shape, not an empty list — a failed fetch. */
+  if (n == 0 && g_jl_shape.page1_no_array) {
+    fprintf(stderr, "[%s] page 1 is an object holding no record array (an "
+            "error envelope or another shape): a failed fetch, not an empty "
+            "source\n", source_id);
+    n = -1;
+  }
   /* A failed FIRST fetch is a dead endpoint and belongs to the caller as an
    * error; nothing was emitted, so there is no tally to flush. */
   if (n >= 0) jl_shape_flush(sink, source_id, path, n);

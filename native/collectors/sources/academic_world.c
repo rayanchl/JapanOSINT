@@ -391,24 +391,34 @@ static int run_pubmed(const source_ctx *ctx, intel_sink *sink, const char *enc) 
   if (!cJSON_IsArray(idlist) || cJSON_GetArraySize(idlist) == 0) {
     cJSON_Delete(root); return 0;
   }
-  /* build comma-joined id csv */
-  char ids[512]; ids[0] = 0; size_t il = 0;
+  /* build comma-joined id csv: every id esearch returned (a fixed 512-byte
+   * buffer stopped silently at the first id that did not fit) */
+  size_t icap = 64, il = 0;
   const cJSON *idn;
+  cJSON_ArrayForEach(idn, idlist)
+    if (cJSON_IsString(idn) && idn->valuestring) icap += strlen(idn->valuestring) + 1;
+  char *ids = (char *)malloc(icap);
+  if (!ids) { cJSON_Delete(root); return -1; }
+  ids[0] = 0;
   cJSON_ArrayForEach(idn, idlist) {
     if (!cJSON_IsString(idn) || !idn->valuestring) continue;
-    size_t need = il + strlen(idn->valuestring) + 2;
-    if (need >= sizeof ids) break;
-    if (il) { ids[il++] = ','; ids[il] = 0; }
-    strcpy(ids + il, idn->valuestring); il += strlen(idn->valuestring);
+    if (il) ids[il++] = ',';
+    memcpy(ids + il, idn->valuestring, strlen(idn->valuestring) + 1);
+    il += strlen(idn->valuestring);
   }
   cJSON_Delete(root);
-  if (!ids[0]) return 0;
+  if (!ids[0]) { free(ids); return 0; }
 
   /* 2. esummary → per-PMID metadata */
-  snprintf(url, sizeof url,
+  size_t ulen = il + 160;
+  char *surl = (char *)malloc(ulen);
+  if (!surl) { free(ids); return -1; }
+  snprintf(surl, ulen,
     "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
     "?db=pubmed&retmode=json&id=%s", ids);
-  body = jo_get(ctx, url, hdrs, "pubmed");
+  free(ids);
+  body = jo_get(ctx, surl, hdrs, "pubmed");
+  free(surl);
   if (!body) return jo_fail_rc(jo_last_status(), 0);
   root = cJSON_Parse(body); free(body);
   if (!root) return -1;
@@ -893,21 +903,15 @@ static int ac_doaj(const source_ctx *ctx, intel_sink *sink, const char *q) {
         if (lk) fulltext = jo_sv(lk, "url");
       }
 
-      /* author list */
-      char authors[512] = {0}; size_t aj = 0; int na = 0;
+      /* author list: every author (a fixed 512-byte buffer and a 20-author
+       * stop cut long author lists silently, rule 2) */
+      aw_join ajn = {0};
       cJSON *auth = cJSON_GetObjectItem(bib, "author");
       if (cJSON_IsArray(auth)) {
         cJSON *a;
-        cJSON_ArrayForEach(a, auth) {
-          const char *nm = jo_sv(a, "name");
-          if (!nm) continue;
-          size_t need = aj + strlen(nm) + 2;
-          if (need >= sizeof authors) break;
-          if (na) { authors[aj++] = ','; authors[aj++] = ' '; }
-          strcpy(authors + aj, nm); aj += strlen(nm);
-          if (++na >= 20) break;
-        }
+        cJSON_ArrayForEach(a, auth) aw_join_add(&ajn, jo_sv(a, "name"));
       }
+      const char *authors = ajn.p ? ajn.p : "";
 
       char doi_url[256] = {0};
       if (doi) snprintf(doi_url, sizeof doi_url,
@@ -955,7 +959,7 @@ static int ac_doaj(const source_ctx *ctx, intel_sink *sink, const char *q) {
       it.properties_json = pj;
       it.tags_json       = "[\"osint-search\",\"DOAJ_ARTICLES\"]";
       if (sink->emit(sink, &it) >= 0) emitted++;
-      free(bj); free(pj);
+      free(bj); free(pj); free(ajn.p);
     }
   }
   cJSON_Delete(root);

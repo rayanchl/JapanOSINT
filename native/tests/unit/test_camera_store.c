@@ -143,6 +143,37 @@ int main(void) {
   cJSON_Delete(p);
   ok(scalar("SELECT COUNT(*) FROM intel_items WHERE record_type='camera'") == 1, "still one row (identity is the camera uid)");
 
+  /* frame URLs are volatile: a time-stamped frame must not freeze at the
+   * first sighting's (2026-12-09), while identity keeps the stored value */
+  cam_kv x3[] = { { .k = "url", .sv = "https://cams.example/other-page" },
+                  { .k = "image_url", .sv = "https://cams.example/f.jpg?t=1" },
+                  { .k = "thumbnail_url", .sv = "https://cams.example/th.jpg?t=1" } };
+  f = cam_make_feature(35.6895, 139.6917, "Again", "x", "chan-a", x3, 3);
+  cJSON_ReplaceItemInObject(cJSON_GetObjectItem(f, "properties"), "camera_uid", cJSON_CreateString(uid));
+  up(f, "chan-a");
+  cJSON_Delete(f);
+  cam_kv x4[] = { { .k = "image_url", .sv = "https://cams.example/f.jpg?t=2" },
+                  { .k = "thumbnail_url", .sv = "https://cams.example/th.jpg?t=2" } };
+  f = cam_make_feature(35.6895, 139.6917, "Again", "x", "chan-a", x4, 2);
+  cJSON_ReplaceItemInObject(cJSON_GetObjectItem(f, "properties"), "camera_uid", cJSON_CreateString(uid));
+  up(f, "chan-a");
+  cJSON_Delete(f);
+  p = props_of(master);
+  ok(!strcmp(S(p, "image_url"), "https://cams.example/f.jpg?t=2") &&
+     !strcmp(S(p, "thumbnail_url"), "https://cams.example/th.jpg?t=2"),
+     "the newest frame URL wins (image_url, thumbnail_url)");
+  ok(!strcmp(S(p, "url"), "https://cams.example/a") && !strcmp(S(p, "name"), "Shibuya Crossing"),
+     "the camera's page URL and name keep the stored value");
+  cJSON_Delete(p);
+  f = cam_make_feature(35.6895, 139.6917, "Again", "x", "chan-a", NULL, 0);
+  cJSON_ReplaceItemInObject(cJSON_GetObjectItem(f, "properties"), "camera_uid", cJSON_CreateString(uid));
+  up(f, "chan-a");
+  cJSON_Delete(f);
+  p = props_of(master);
+  ok(!strcmp(S(p, "image_url"), "https://cams.example/f.jpg?t=2"),
+     "a sighting without a frame keeps the stored one");
+  cJSON_Delete(p);
+
   printf("-- camera_fc_json\n");
   for (int i = 0; i < 4; i++) {
     char nm[40];

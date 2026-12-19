@@ -37,7 +37,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (n < 0) return -1;                     /* the fetch itself failed */
   if (have_bikes) {
     int v = trn_gbfs_vehicles(ctx, sink, "gbfs-veturilo-warsaw", "Veturilo",
-                              bikes, NULL, 4000);
+                              bikes, NULL, 0);
     if (v > 0) n += v;
   }
   fprintf(stderr, "[gbfs-veturilo-warsaw] emitted %d\n", n);

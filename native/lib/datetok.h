@@ -5,7 +5,9 @@
  * `{date-1d:%Y%m%d}` formats it with strftime; `{date:@s}` / `{date:@ms}` is
  * the epoch instant. The engine's first spelling, `{date:FORMAT:±N}` (a SIGNED
  * day offset after the last ':'), renders identically here, and `{ago:N}` is
- * RFC 3339 UTC of now minus N seconds. Rendered in UTC+tz_min, then stepped back `shift` units
+ * RFC 3339 UTC of now minus N seconds. `{epoch}`, `{epoch-7d}`, `{epoch+6h}`,
+ * `{epoch-1w:ms}` are Unix epoch seconds (`:ms` milliseconds) of now shifted
+ * by N hours/days/weeks, always UTC and never stepped (datetok_epoch). Rendered in UTC+tz_min, then stepped back `shift` units
  * of `shift_unit` ('d' 'w' 'm' 'y') -- the date_back walk.
  *
  * Used by lib/hpengine.c (hp rows: url, post_body, headers, detail_url) and by
@@ -25,8 +27,15 @@ int datetok_render(const char *spec, size_t n, time_t now_in, int tz_min,
  * `spec` is the token body without braces. */
 int datetok_render_any(const char *spec, size_t n, time_t now_in, int tz_min,
                        int shift, char shift_unit, char *out, size_t cap);
+/* {epoch[±N(h|d|w)][:ms|:s]} body -> epoch seconds/ms of now shifted; 0 when
+ * malformed. Reached through datetok_render_any / datetok_expand too. */
+int datetok_epoch(const char *spec, size_t n, time_t now_in, char *out, size_t cap);
 /* Does `s` contain a {date…} token? */
 int datetok_present(const char *s);
+/* Does `s` contain an {epoch…} token? */
+int datetok_epoch_present(const char *s);
+/* Any token that moves with the clock: {date…}, {epoch…}, {ago:N} or {quarter}. */
+int datetok_moving_present(const char *s);
 /* `tmpl` with every {date…} token rendered; malloc'd, or NULL when `tmpl`
  * holds none. A malformed token is left verbatim, as is one that was never
  * closed (its body would reach into the next token's braces). */

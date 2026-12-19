@@ -67,10 +67,20 @@ static void llmcache_key(const char *prompt, const char *params, char out[65]) {
  * carries no meaning for the answer, so it is masked before hashing; every
  * other byte still counts. */
 #define FENCE_ANNOUNCE "-----BEGIN <NAME> "
+/* The deferred layout (sb_add_rule_deferred, every builder since 2026-12-13)
+ * writes the rule with a literal "<FENCE_ID>" and states the id on its own
+ * line just before the first block. Looked for FIRST: in that layout the
+ * sixteen bytes after FENCE_ANNOUNCE are "<FENCE_ID>-----\n", which masked
+ * nothing, so the key changed on every call and the cache never hit. The
+ * line is operator text and precedes every untrusted byte, so its first
+ * occurrence is the real one. */
+#define FENCE_STATED   "FENCE_ID for this request: "
 #define FENCE_ID_LEN   16
 
 void llmcache_key_prompt(const char *prompt, const char *params, char out[65]) {
-  const char *a = prompt ? strstr(prompt, FENCE_ANNOUNCE) : NULL;
+  const char *a = prompt ? strstr(prompt, FENCE_STATED) : NULL;
+  if (a) a += sizeof FENCE_STATED - 1 - (sizeof FENCE_ANNOUNCE - 1);
+  else   a = prompt ? strstr(prompt, FENCE_ANNOUNCE) : NULL;
   if (!a || strlen(a) < sizeof FENCE_ANNOUNCE - 1 + FENCE_ID_LEN) {
     llmcache_key(prompt, params, out);
     return;

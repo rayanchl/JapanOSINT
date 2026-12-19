@@ -31,6 +31,8 @@
 #include "embed_pod.h"
 #include "db.h"
 #include "../source.h"
+#include "../lib/joenv.h"
+#include "../lib/joclock.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -53,7 +55,36 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     db_worker_close(&own);
     return 0;
   }
-  int n = service_vec_build(db);
+  /* A FRESH INDEX IS BUILT IN PASSES BACK TO BACK, not one pass per tick.
+   *
+   * One pass embeds at most JO_SVEC_MAX_PER_RUN cards (4,096), pivots first;
+   * at the 9-15 s per 40 cards measured on 2026-12-12 that is 15-25 minutes,
+   * after which the pod used to sleep out its 900 s interval before the next
+   * pass. 259,121 cards need 64 passes, so the idle gaps added most of a day
+   * on top of the embedding time (the routing menu itself, the PIVOT kind,
+   * is ready after the first pass: service_vec.c records each kind's
+   * readiness as it completes). So while the index is incomplete the pod runs
+   * the next pass at once, for up to $JO_SVEC_RUN_SEC (default 3600; 0 = one
+   * pass per tick, the old behaviour), and stops early on cancel, on a failed
+   * pass, or on a pass that indexed nothing new. Each pass is the same
+   * resumable unit as before, so a stop loses nothing. */
+  long run_sec = jo_env_long("JO_SVEC_RUN_SEC", 3600, 0, 86400);
+  long long t0 = jo_mono_ms();
+  int n = -1, prev = -1, passes = 0, ready = 0;
+  for (;;) {
+    n = service_vec_build(db);
+    passes++;
+    if (n < 0) break;
+    if ((ready = service_vec_ready_all(db, NULL, 0)) != 0) break;
+    if (n <= prev) break;                      /* no progress: the server or the budget */
+    prev = n;
+    if (ctx->cancel && *ctx->cancel) break;
+    if (jo_mono_ms() - t0 >= run_sec * 1000LL) break;
+  }
+  if (n >= 0 && !ready)
+    fprintf(stderr, "[svec] index incomplete after %d pass(es) in %lld s: %d card(s) "
+                    "indexed so far; the build continues next tick\n",
+            passes, (jo_mono_ms() - t0) / 1000, n);
   /* Derived labels read the finished index; a no-op unless it changed. */
   if (n >= 0) source_category_derive(db);
   db_worker_close(&own);

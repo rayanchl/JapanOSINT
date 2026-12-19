@@ -39,6 +39,9 @@ struct SourceDetailView: View {
     @State private var cadence: CadenceEnvelope?
     @State private var loading = true
     @State private var loadError: String?
+    /// Status / settings / cadence requests that failed while the detail
+    /// itself loaded (see `loadAll`).
+    @State private var partialError: String?
 
     @State private var summary: SourceSummaryResponse?
     @State private var summaryLoading = false
@@ -55,13 +58,13 @@ struct SourceDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Space.md) {
                 if loading && detail == nil {
                     ProgressView("Loading source…")
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 24)
+                        .padding(.vertical, Space.xl)
                 } else if let loadError, detail == nil {
-                    VStack(spacing: 8) {
+                    VStack(spacing: Space.sm) {
                         Text(loadError)
                             .font(.caption)
                             .foregroundStyle(theme.danger)
@@ -69,7 +72,7 @@ struct SourceDetailView: View {
                         Button("Retry") { Task { await loadAll() } }
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 24)
+                    .padding(.vertical, Space.xl)
                 } else if let d = detail {
                     content(d)
                 }
@@ -94,13 +97,19 @@ struct SourceDetailView: View {
     private func content(_ d: SourceDetailEnvelope) -> some View {
         header(d)
 
+        if let partialError {
+            Text(partialError)
+                .font(.caption)
+                .foregroundStyle(theme.danger)
+        }
+
         if let desc = d.registry?.description, !desc.isEmpty {
             Text(desc)
                 .font(.subheadline)
                 .foregroundStyle(theme.text)
                 .padding(10)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 8))
+                .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.sm))
         }
 
         summarySection
@@ -127,7 +136,7 @@ struct SourceDetailView: View {
             ProbeActionsView(row: row, onUpdate: { updated in statusRow = updated })
                 .padding(10)
                 .frame(maxWidth: .infinity)
-                .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 8))
+                .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.sm))
         }
 
         if (d.data?.item_count ?? 0) > 0 {
@@ -153,7 +162,7 @@ struct SourceDetailView: View {
         HStack(alignment: .top, spacing: 10) {
             Circle().fill(stateColor(healthState(d)))
                 .frame(width: 14, height: 14)
-                .padding(.top, 4)
+                .padding(.top, Space.xs)
             VStack(alignment: .leading, spacing: 2) {
                 Text(d.registry?.name ?? sourceId)
                     .font(.title3.bold())
@@ -177,7 +186,7 @@ struct SourceDetailView: View {
         section("Summary") {
             VStack(alignment: .leading, spacing: 6) {
                 if summaryLoading {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Space.sm) {
                         ProgressView().controlSize(.small)
                         Text("Summarising from measured facts…")
                             .font(.caption).foregroundStyle(theme.textMuted)
@@ -212,7 +221,7 @@ struct SourceDetailView: View {
                 .controlSize(.small)
                 .disabled(summaryLoading)
             }
-            .padding(8)
+            .padding(Space.sm)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(theme.surfaceElevated)
         }
@@ -265,7 +274,7 @@ struct SourceDetailView: View {
             kv("Records, last run", SourceFormat.count(d.status?.records_last_run))
         }
         if let err = d.status?.error_message, !err.isEmpty {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Space.xs) {
                 Label("Last error", systemImage: "exclamationmark.triangle.fill")
                     .font(.caption.bold())
                     .foregroundStyle(theme.danger)
@@ -276,7 +285,7 @@ struct SourceDetailView: View {
             }
             .padding(10)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(theme.danger.opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+            .background(theme.danger.opacity(0.1), in: RoundedRectangle(cornerRadius: Radius.sm))
         }
     }
 
@@ -296,7 +305,7 @@ struct SourceDetailView: View {
             TrustBadge(trust: trust, sourceName: detail?.registry?.name ?? sourceId)
             Spacer(minLength: 0)
         }
-        .padding(8)
+        .padding(Space.sm)
         .background(theme.surfaceElevated)
     }
 
@@ -318,7 +327,7 @@ struct SourceDetailView: View {
         // owner/admin, and a pod for an operator only (403 otherwise).
         let allowed = pod ? auth.canRunPods : auth.canRunSources
         section("Run") {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Space.sm) {
                 if pod {
                     Text("This is a maintenance pod, not a feed: it works on data already stored and fetches nothing from outside.")
                         .font(.caption2).foregroundStyle(theme.textMuted)
@@ -332,7 +341,7 @@ struct SourceDetailView: View {
                     runControls(pivot: pivot, pod: pod)
                 }
             }
-            .padding(8)
+            .padding(Space.sm)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(theme.surfaceElevated)
         }
@@ -378,6 +387,7 @@ struct SourceDetailView: View {
         n.hasPrefix("failed") || n.hasPrefix("this source is an entity pivot")
             || n.hasPrefix("not allowed") || n.hasPrefix("rate limited")
             || n.hasPrefix("this source takes no entity")
+            || n.hasPrefix("needs credential")
     }
 
     private func runNow(pivot: Bool) {
@@ -390,6 +400,9 @@ struct SourceDetailView: View {
                 let r = try await apiClient.api.intelRunSource(sourceId, entity: pivot ? entity : nil)
                 if let e = r.error {
                     runNote = "failed: \(e)"
+                } else if let gate = r.needsCredentialNote {
+                    // Gated: nothing was fetched. Not "0 new rows".
+                    runNote = gate
                 } else {
                     let rows = r.ingested.map(String.init) ?? "?"
                     let ms = r.duration_ms.map(String.init) ?? "?"
@@ -442,10 +455,19 @@ struct SourceDetailView: View {
         let x = d.data
         if (x?.item_count ?? 0) > 0 {
             section("Data shape") {
+                kv("Measured over", {
+                    switch x?.rows_scope {
+                    case "all"?: return "every row (operator view)"
+                    case "workspace_and_shared"?: return "shared corpus + this workspace's search rows"
+                    case "shared_corpus"?: return "shared corpus only"
+                    case let o?: return o
+                    case nil: return "not stated"
+                    }
+                }())
                 kv("Record types", histText(x?.record_types?.values, shown: x?.record_types?.shown, total: x?.record_types?.total))
                 kv("Languages", histText(x?.languages, shown: nil, total: nil))
                 let fields = x?.field_inventory
-                kv("Fields (sample of \(fields?.sample_size ?? 0))",
+                kv("Fields (sample of \(knownCount(fields?.sample_size)))",
                    histText(fields?.fields?.values, shown: fields?.fields?.shown, total: fields?.fields?.total))
                 if let b = x?.bbox, let a = b.min_lat, let o = b.min_lon, let c = b.max_lat, let e = b.max_lon {
                     kv("Bounding box", String(format: "%.3f, %.3f → %.3f, %.3f", a, o, c, e))
@@ -469,7 +491,7 @@ struct SourceDetailView: View {
             if lines.isEmpty {
                 Text("The server did not declare a mechanism for this source.")
                     .font(.caption2).foregroundStyle(theme.textMuted)
-                    .padding(8)
+                    .padding(Space.sm)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(theme.surfaceElevated)
             }
@@ -528,7 +550,7 @@ struct SourceDetailView: View {
                         .font(.caption).foregroundStyle(theme.text)
                 }
             }
-            .padding(8)
+            .padding(Space.sm)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(theme.surfaceElevated)
         }
@@ -593,7 +615,7 @@ struct SourceDetailView: View {
                 kv("Quarantined", "yes", valueColor: theme.danger)
             }
             if let st = s?.stats_30d {
-                kv("Runs, 30 days", "\(st.ok_30d ?? 0) ok of \(st.runs_30d ?? 0)")
+                kv("Runs, 30 days", "\(knownCount(st.ok_30d)) ok of \(knownCount(st.runs_30d))")
                 kv("Avg duration", st.avg_duration_ms_30d.map { "\(Int($0)) ms" } ?? "—")
                 kv("Records, 30 days", st.records_30d.map { Int($0).formatted() } ?? "—")
             }
@@ -610,13 +632,13 @@ struct SourceDetailView: View {
             if counts.isEmpty && latest.isEmpty {
                 Text("No collector notices stored for this source.")
                     .font(.caption2).foregroundStyle(theme.textMuted)
-                    .padding(8)
+                    .padding(Space.sm)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(theme.surfaceElevated)
             }
             ForEach(Array(counts.enumerated()), id: \.offset) { _, c in
                 kv(NoticeText.label(forKind: c.kind),
-                   "\(c.count ?? 0) · latest \(relativeTime(c.latest_at))")
+                   "\(knownCount(c.count)) · latest \(relativeTime(c.latest_at))")
             }
             ForEach(Array(latest.enumerated()), id: \.offset) { _, n in
                 VStack(alignment: .leading, spacing: 3) {
@@ -633,7 +655,7 @@ struct SourceDetailView: View {
                     Text(relativeTime(n.fetched_at))
                         .font(.caption2).foregroundStyle(theme.textMuted)
                 }
-                .padding(8)
+                .padding(Space.sm)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(theme.surfaceElevated)
             }
@@ -649,7 +671,7 @@ struct SourceDetailView: View {
             if runs.isEmpty {
                 Text("No runs recorded yet.")
                     .font(.caption2).foregroundStyle(theme.textMuted)
-                    .padding(8)
+                    .padding(Space.sm)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(theme.surfaceElevated)
             }
@@ -673,7 +695,7 @@ struct SourceDetailView: View {
                         Text(e).font(.caption2).foregroundStyle(theme.danger).lineLimit(3)
                     }
                 }
-                .padding(8)
+                .padding(Space.sm)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(theme.surfaceElevated)
             }
@@ -694,7 +716,7 @@ struct SourceDetailView: View {
                     .controlSize(.small)
                     .disabled(loadingOlderRuns)
                 }
-                .padding(8)
+                .padding(Space.sm)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(theme.surfaceElevated)
             }
@@ -725,7 +747,7 @@ struct SourceDetailView: View {
                 if st.can_write != true {
                     Text("Only a platform operator can change these. The values below are what this source runs with.")
                         .font(.caption2).foregroundStyle(theme.textMuted)
-                        .padding(8)
+                        .padding(Space.sm)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(theme.surfaceElevated)
                 }
@@ -772,7 +794,7 @@ struct SourceDetailView: View {
                      ? "A source set by hand (Settings above) outranks this policy. Changing the policy below changes how often every scheduled source runs; it is audited."
                      : "A source set by hand (Settings above) outranks this policy. Only a platform operator can change the policy.")
                     .font(.caption2).foregroundStyle(theme.textMuted)
-                    .padding(8)
+                    .padding(Space.sm)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(theme.surfaceElevated)
                 if c.can_write == true {
@@ -837,7 +859,7 @@ struct SourceDetailView: View {
                 Text(modeError).font(.caption2).foregroundStyle(theme.danger)
             }
         }
-        .padding(8)
+        .padding(Space.sm)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(theme.surfaceElevated)
     }
@@ -876,9 +898,15 @@ struct SourceDetailView: View {
         } catch {
             loadError = error.localizedDescription
         }
-        statusRow = try? await statusTask
-        settings = try? await settingsTask
-        cadence = try? await cadenceTask
+        // Each of these feeds its own sections; a failure used to become nil
+        // and the sections simply went missing. The previous value is kept on
+        // a failed refresh, and what failed is named on screen.
+        var failed: [String] = []
+        do { statusRow = try await statusTask } catch { failed.append("status: \(error.localizedDescription)") }
+        do { settings = try await settingsTask } catch { failed.append("settings: \(error.localizedDescription)") }
+        do { cadence = try await cadenceTask } catch { failed.append("cadence policy: \(error.localizedDescription)") }
+        partialError = failed.isEmpty ? nil
+            : "Some of this page could not be loaded — " + failed.joined(separator: "; ")
     }
 
     private func loadSummary(refresh: Bool) async {
@@ -901,7 +929,7 @@ struct SourceDetailView: View {
                     category: d.registry?.category,
                     description: d.registry?.description,
                     url: d.registry?.url,
-                    item_count: d.data?.item_count ?? 0,
+                    item_count: d.data?.item_count,
                     last_fetched: d.data?.last_fetched,
                     last_published: d.data?.last_published,
                     ttl_ms: nil,
@@ -909,21 +937,16 @@ struct SourceDetailView: View {
     }
 
     private func stateColor(_ state: String) -> Color {
-        switch state {
-        case "ok", "online":        return theme.success
-        case "degraded":            return theme.warning
-        case "failing", "offline":  return theme.danger
-        default:                    return theme.textMuted
-        }
+        StatusTone.from(state).color(theme)
     }
 
     @ViewBuilder
     private func section<Content: View>(_ title: String,
                                         @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(title).font(.caption.bold()).foregroundStyle(theme.textMuted)
+        VStack(alignment: .leading, spacing: Space.xs) {
+            SectionHeader(title)
             VStack(spacing: 1) { content() }
-                .clipShape(RoundedRectangle(cornerRadius: 8))
+                .clipShape(RoundedRectangle(cornerRadius: Radius.sm))
         }
     }
 
@@ -935,7 +958,7 @@ struct SourceDetailView: View {
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(8)
+        .padding(Space.sm)
         .background(theme.surfaceElevated)
     }
 
@@ -963,7 +986,7 @@ struct SourceDetailView: View {
                 Pill(text: spec.set == true ? "SET" : "UNSET",
                      tone: spec.set == true ? .success : .warning, size: .md)
             }
-            .padding(.horizontal, 12).padding(.vertical, 8)
+            .padding(.horizontal, Space.md).padding(.vertical, Space.sm)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(theme.surfaceElevated)
             .contentShape(Rectangle())
@@ -1038,7 +1061,7 @@ private struct CadencePolicyEditor: View {
                 Text(error).font(.caption2).foregroundStyle(theme.danger)
             }
         }
-        .padding(8)
+        .padding(Space.sm)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(theme.surfaceElevated)
     }
@@ -1148,7 +1171,7 @@ private struct SourceSettingEditor: View {
                 Text(error).font(.caption2).foregroundStyle(theme.danger)
             }
         }
-        .padding(8)
+        .padding(Space.sm)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(theme.surfaceElevated)
     }

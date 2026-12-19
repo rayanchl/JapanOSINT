@@ -1,0 +1,14 @@
+# Lint config for native/tools (ruff). The rule set is the real-bug subset
+# only: syntax errors (E9), invalid comparisons (F63), misplaced
+# break/continue/return/yield (F7) and undefined names (F82). Style rules are
+# deliberately off: these are one-off batch tools and a style gate would be a
+# churn-heavy rewrite, not a bug catch.
+#
+# Run: ruff check native/tools
+# Not yet a CI step: the tree has not been measured against it (2026-12-13);
+# measure first, fix what it finds, then add the step to ci.yml.
+target-version = "py310"
+extend-exclude = ["__pycache__"]
+
+[lint]
+select = ["E9", "F63", "F7", "F82"]

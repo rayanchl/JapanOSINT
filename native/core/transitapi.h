@@ -35,20 +35,16 @@
  *                                        legacy-uid and 40-hex cluster paths)
  *   GET  /vehicle/:tripId/info           gtfs_trips/stop_times/routes/rt
  *
- * GRACEFUL-EMPTY (the upstream-fetch subsystem these depend on is not yet
- * ported to C — see DEVIATIONS; transit.js itself already returns the same
- * shape when the feed is absent / hydrate fills nothing, so this is faithful
- * to its no-data path, not a fabrication):
- *   POST /gtfs/hydrate/:orgId            hydrateOperator() pulls a remote
- *                                        GTFS-JP zip. No network collector in
- *                                        C → returns the same success-shaped
- *                                        body with zeroed counts:
- *                                        {"ok":true,"orgId":"<id>","skipped":
- *                                        true,"reason":"hydrate_not_ported"}.
- *   GET  /station-boundaries             collector imports osmTransport-
- *                                        StationBoundaries (Overpass). Not
- *                                        ported → {"type":"FeatureCollection",
- *                                        "features":[]} (== an Overpass miss).
+ *   GET  /station-boundaries?bbox=       intel_items rows of the
+ *                                        osm-transport-station-boundaries
+ *                                        collector (OSM station ways), every
+ *                                        Polygon overlapping the box; bbox
+ *                                        required; meta.stored_total says
+ *                                        whether anything was ever collected.
+ *
+ * NOT IMPLEMENTED (501, with a message naming where the data comes from):
+ *   POST /gtfs/hydrate/:orgId            per-operator fetch; the scheduled
+ *                                        gtfs-jp source loads every operator.
  *
  * DEVIATIONS (documented, no fabrication):
  *  1. Error HTTP status codes collapse to 200; JSON bodies are exact (above).

@@ -74,6 +74,20 @@ int main(void) {
   assert(near(threshold_get("repair_sem_cos_floor"), 0.70));
   assert(near(threshold_get("corpus_vec_max_distance"), 1.41421356));
   assert(near(threshold_get("route_min_cos"), 0.55));
+  assert(near(threshold_get("entity_merge_verdict_min"), 0.70));
+  { /* every embedding cut-off says it was never measured on bge-m3 */
+    cJSON *j = threshold_json("story_tau");
+    assert(!strcmp(cJSON_GetObjectItem(j, "calibration")->valuestring,
+                   "uncalibrated-for-bge-m3"));
+    cJSON_Delete(j);
+    j = threshold_json("entity_merge_verdict_min");
+    assert(!strcmp(cJSON_GetObjectItem(j, "calibration")->valuestring,
+                   "not-an-embedding-threshold"));
+    cJSON_Delete(j);
+    char *l = threshold_list_json();
+    assert(l && strstr(l, "measure_thresholds.py"));
+    free(l);
+  }
   for (int i = 0; i < n; i++) {
     double v; threshold_src s;
     assert(threshold_resolve(defs[i].key, &v, &s) == 0);

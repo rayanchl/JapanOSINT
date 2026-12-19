@@ -10,8 +10,13 @@ comma ::= ws "," ws
 
 # Allow letters, numbers, spaces, and common punctuation
 # Limited to 100 chars per suggestion to prevent garbage output
+#
+# The last alternative is every non-ASCII character. Without it a suggestion
+# could not repeat a Japanese query: "トヨタ自動車" had no way out of this
+# grammar except as romaji or as something else entirely. The ASCII set is
+# unchanged.
 text ::= char{1,100}
-char ::= [a-zA-Z0-9] | " " | "@" | "." | "-" | "_" | "/" | ":" | "(" | ")" | "#" | "&" | "+" | "'"
+char ::= [a-zA-Z0-9] | " " | "@" | "." | "-" | "_" | "/" | ":" | "(" | ")" | "#" | "&" | "+" | "'" | [^\x00-\x7F]
 
 # Compact output - single optional space only
 ws ::= " "?

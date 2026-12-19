@@ -51,7 +51,7 @@ import sqlite3
 import sys
 import time
 
-SRC = os.environ.get("JO_DB", "/home/rayan/jodata/japanmap.db")
+SRC = os.environ.get("JO_DB") or os.path.expanduser("~/jodata/japanmap.db")
 DEST_DIR = os.environ.get("JO_BACKUP_DIR", "/mnt/d/jo-backup")
 LOG = os.path.expanduser("~/jodata/backup.log")
 MIN_FREE_GB = float(os.environ.get("JO_BACKUP_MIN_FREE_GB", "15"))

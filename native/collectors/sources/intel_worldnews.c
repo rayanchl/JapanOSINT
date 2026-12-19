@@ -5,25 +5,26 @@
  * rss_collect; each article is one FTS-indexed intel row. Scheduled hourly. */
 #include "source.h"
 #include "lib/rss_atom.h"
+#include "world_geotag.inc"  /* OSIRIS wire rows: items placed by the place they name */
 
 #define COLL     "world_outlets"
 #define INTERVAL 3600
 
 #include "_source_macros.inc"
 
-RSS(wn_bbc, "bbc-world", "BBC News (World)",
+RSSG(wn_bbc, "bbc-world", "BBC News (World)",
   "BBC ワールド", "news",
   "https://feeds.bbci.co.uk/news/world/rss.xml", "en",
   "[\"news\",\"world\",\"osint\"]",
   "BBC News world desk — global breaking news");
 
-RSS(wn_guardian, "guardian-world", "The Guardian (World)",
+RSSG(wn_guardian, "guardian-world", "The Guardian (World)",
   "ガーディアン ワールド", "news",
   "https://www.theguardian.com/world/rss", "en",
   "[\"news\",\"world\",\"osint\"]",
   "The Guardian world coverage — international news and analysis");
 
-RSS(wn_aljazeera, "aljazeera", "Al Jazeera English",
+RSSG(wn_aljazeera, "aljazeera", "Al Jazeera English",
   "アルジャジーラ", "news",
   "https://www.aljazeera.com/xml/rss/all.xml", "en",
   "[\"news\",\"world\",\"mena\"]",
@@ -53,7 +54,7 @@ RSS(wn_cnn, "cnn-world", "CNN (World)",
   "[\"news\",\"world\",\"usa\"]",
   "CNN International world edition");
 
-RSS(wn_nyt, "nyt-world", "New York Times (World)",
+RSSG(wn_nyt, "nyt-world", "New York Times (World)",
   "ニューヨーク・タイムズ", "news",
   "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", "en",
   "[\"news\",\"world\",\"usa\"]",
@@ -68,7 +69,7 @@ RSS(wn_ap_top, "ap-topnews", "AP News (Top)",
   "[\"news\",\"world\",\"wire\"]",
   "Associated Press top news (via RSSHub aggregation)");
 
-RSS(wn_scmp_top, "scmp-topnews", "South China Morning Post (Top)",
+RSSG(wn_scmp_top, "scmp-topnews", "South China Morning Post (Top)",
   "SCMP トップ", "news",
   "https://www.scmp.com/rss/91/feed", "en",
   "[\"news\",\"china\",\"asia\"]",
@@ -110,7 +111,7 @@ RSS(wn_toisrael, "times-of-israel", "The Times of Israel",
   "[\"news\",\"israel\",\"mena\"]",
   "The Times of Israel — Israel and regional coverage");
 
-RSS(wn_africanews, "africanews", "Africanews",
+RSSG(wn_africanews, "africanews", "Africanews",
   "アフリカニュース", "news",
   "https://www.africanews.com/feed/rss", "en",
   "[\"news\",\"africa\",\"world\"]",

@@ -136,7 +136,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     size_t rn = 0; crow_t *rws = NULL;
     const char *env = adapter_env(p->code);
     if (env) {
-      const char *url = getenv(env);
+      const char *url = jo_getenv(env);   /* credentials/config via jo_getenv */
       if (url && *url) {
         char *txt = feed_get_text(ctx->http, url, TIMEOUT_MS);
         if (txt) { rws = parse_adapter(p->code, txt, &rn); free(txt); }

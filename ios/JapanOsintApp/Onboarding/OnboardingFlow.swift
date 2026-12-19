@@ -32,7 +32,7 @@ struct OnboardingFlow: View {
                         VStack(alignment: .leading, spacing: 20) {
                             stepContent
                         }
-                        .padding(24)
+                        .padding(Space.xl)
                         // Keep the onboarding card a readable width on the wide
                         // Mac window (no-op on iOS, where it fills the screen).
                         .compatReadableWidth(620)
@@ -85,13 +85,13 @@ struct OnboardingFlow: View {
                 Text("Continue with \(n) layer\(n == 1 ? "" : "s")")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, Space.sm)
             }
             .buttonStyle(.borderedProminent)
             .tint(theme.warning)
             .controlSize(.large)
-            .padding(.horizontal, 24)
-            .padding(.bottom, 12)
+            .padding(.horizontal, Space.xl)
+            .padding(.bottom, Space.md)
             .shadow(color: .black.opacity(0.25), radius: 10, y: 4)
             .transition(.move(edge: .bottom).combined(with: .opacity))
         }
@@ -105,8 +105,8 @@ struct OnboardingFlow: View {
                     .frame(height: 4)
             }
         }
-        .padding(.horizontal, 24)
-        .padding(.top, 16)
+        .padding(.horizontal, Space.xl)
+        .padding(.top, Space.lg)
     }
 }
 
@@ -175,14 +175,19 @@ private struct ConnectStep: View {
                 // every SF Symbol name inside it ("airplane", "tram.fill", …);
                 // the caption below is the real description of the panel.
                 .accessibilityHidden(true)
-            VStack(spacing: 4) {
+            VStack(spacing: Space.xs) {
+                // The panel above is a drawn animation (its rows, pins and
+                // "LIVE" chip are invented for the tour): say so.
+                Text("Illustration — not live data")
+                    .font(.caption2)
+                    .foregroundStyle(theme.textMuted)
                 Text(panels[index].title).font(.headline)
                 Text(panels[index].subtitle)
                     .font(.footnote)
                     .foregroundStyle(theme.textMuted)
                     .multilineTextAlignment(.center)
             }
-            .padding(.horizontal, 8)
+            .padding(.horizontal, Space.sm)
         }
         .padding(.bottom, 56)   // push the caption up so it clears the page dots
         .tag(index)
@@ -257,7 +262,7 @@ private struct AuthStep: View {
                     .foregroundStyle(theme.textMuted).fixedSize()
                 Rectangle().fill(theme.textMuted.opacity(0.3)).frame(height: 1)
             }
-            .padding(.vertical, 4)
+            .padding(.vertical, Space.xs)
 
             ForEach(OAuthProvider.allCases) { provider in
                 Button {
@@ -287,7 +292,7 @@ private struct AuthStep: View {
                             .foregroundStyle(provider.brandForeground)
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
+                    .padding(.vertical, Space.md)
                     .background(provider.brandBackground)
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                     .overlay(
@@ -308,7 +313,7 @@ private struct AuthStep: View {
             Button {
                 withAnimation(.easeInOut(duration: 0.2)) { showServer.toggle() }
             } label: {
-                HStack(spacing: 4) {
+                HStack(spacing: Space.xs) {
                     Image(systemName: "server.rack").font(.caption2)
                         .accessibilityHidden(true)
                     Text("Server settings")
@@ -392,6 +397,10 @@ private struct IntroPowerStep: View {
                 .background(theme.surfaceElevated)
                 .clipShape(RoundedRectangle(cornerRadius: 18))
                 .accessibilityHidden(true)   // decorative animation
+            // The animation above is drawn, not fetched: say so.
+            Text("Illustration — not live data")
+                .font(.caption2)
+                .foregroundStyle(theme.textMuted)
 
             VStack(alignment: .leading, spacing: 14) {
                 powerRow("dot.radiowaves.up.forward", "Live feeds",
@@ -401,7 +410,7 @@ private struct IntroPowerStep: View {
                 powerRow("bell.badge.fill", "Alerts",
                          "Get notified the instant a rule matches.")
             }
-            .padding(.top, 4)
+            .padding(.top, Space.xs)
 
             Button("Next") { advance() }
                 .buttonStyle(.borderedProminent)
@@ -411,7 +420,7 @@ private struct IntroPowerStep: View {
 
     @ViewBuilder
     private func powerRow(_ icon: String, _ title: String, _ subtitle: String) -> some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: Space.md) {
             Image(systemName: icon)
                 .font(.title3)
                 .foregroundStyle(theme.accent)
@@ -556,7 +565,7 @@ private struct AnimatedAlertsMock: View {
                             .font(.caption2)
                             .foregroundStyle(theme.textMuted)
                     }
-                    .padding(8)
+                    .padding(Space.sm)
                     .background(theme.surface)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
                     .opacity(appear)
@@ -692,7 +701,7 @@ private struct IntroLayersStep: View {
                 let n = showcase.count
                 if n > 0 { highlight = (highlight + 1) % n }
             }
-            .padding(.vertical, 8)
+            .padding(.vertical, Space.sm)
 
             Button("Next") { advance() }
                 .buttonStyle(.borderedProminent)
@@ -724,7 +733,7 @@ private struct WorkspaceStep: View {
                 .accessibilityHidden(true)
 
             if let t = auth.me?.tenant {
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Space.sm) {
                     Image(systemName: "square.stack.3d.up.fill")
                         .font(.title2)
                         .foregroundStyle(theme.accent)
@@ -741,7 +750,7 @@ private struct WorkspaceStep: View {
                             .foregroundStyle(theme.textMuted)
                     }
                 }
-                .padding(16)
+                .padding(Space.lg)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(theme.surfaceElevated)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -767,6 +776,12 @@ private struct WorkspaceStep: View {
                     .accessibilityLabel(m.name)
                     .accessibilityValue(m.id == auth.me?.tenant?.id ? "Active workspace" : "")
                     .accessibilityAddTraits(m.id == auth.me?.tenant?.id ? .isSelected : [])
+                }
+                if let err = auth.tenantSwitchError {
+                    Label(err, systemImage: "exclamationmark.triangle.fill")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                        .accessibilityLabel("Error: \(err)")
                 }
             }
 
@@ -826,7 +841,7 @@ private struct RolesAccessDiagram: View {
 
                     ForEach(0..<roles.count, id: \.self) { i in
                         let on = i == active
-                        VStack(spacing: 4) {
+                        VStack(spacing: Space.xs) {
                             // Fixed size: absolute-positioned node in a
                             // fixed-height diagram canvas (see the parent's
                             // `.accessibilityHidden`).
@@ -854,7 +869,7 @@ private struct RolesAccessDiagram: View {
                         Text("same data · role-scoped")
                             .font(.caption2).foregroundStyle(theme.textMuted)
                     }
-                    .padding(.horizontal, 12).padding(.vertical, 8)
+                    .padding(.horizontal, Space.md).padding(.vertical, Space.sm)
                     .background(theme.surface)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .overlay(RoundedRectangle(cornerRadius: 12)
@@ -892,7 +907,7 @@ private struct KeysNudgeStep: View {
             Label("Manage anytime under Console → API keys",
                   systemImage: "key.fill")
                 .font(.footnote)
-                .padding(12)
+                .padding(Space.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(theme.surfaceElevated)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
@@ -1035,7 +1050,7 @@ private struct FirstRunStep: View {
             Text("Pick any layers you want on the map. We'll activate them so your map and Intel feed aren't empty on first open. Change layers any time under Layers.")
                 .foregroundStyle(theme.textMuted)
 
-            HStack(spacing: 8) {
+            HStack(spacing: Space.sm) {
                 Image(systemName: "magnifyingglass").foregroundStyle(theme.textMuted)
                     .accessibilityHidden(true)   // the field is already labelled
                 TextField("Search layers", text: $query)
@@ -1054,7 +1069,7 @@ private struct FirstRunStep: View {
             .clipShape(RoundedRectangle(cornerRadius: 8))
 
             ForEach(groups, id: \.category) { group in
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Space.sm) {
                     Text(group.category.uppercased())
                         .font(.caption2.bold())
                         .foregroundStyle(theme.textMuted)
@@ -1064,7 +1079,7 @@ private struct FirstRunStep: View {
                         }
                     }
                 }
-                .padding(.top, 4)
+                .padding(.top, Space.xs)
             }
 
             Text("\(settings.activeLayerIds.count) layer(s) active")
@@ -1115,7 +1130,7 @@ private struct FirstRunStep: View {
                     .lineLimit(1)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 8)
+            .padding(.vertical, Space.sm)
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
                     .stroke(on ? tint : Color.clear, lineWidth: 1.5)
@@ -1146,7 +1161,7 @@ private struct FinishStep: View {
     @State private var wiggle = false
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Space.lg) {
             Spacer(minLength: 0)
 
             // Fixed size: hero glyph whose only job is to be big. It carries no

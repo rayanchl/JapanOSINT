@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { LuExternalLink, LuDownload, LuShieldCheck, LuEye } from 'react-icons/lu';
 import { api } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
-import { Page, Section, Pill, Button, ErrorNotice, LoadingState, KV, Segmented, PagedFooter, CopyButton, Input, cx, toast } from '../ui/kit.jsx';
+import { Page, Section, Pill, Button, ErrorNotice, LoadingState, KV, PagedFooter, CopyButton, Input, Tabs, cx, toast } from '../ui/kit.jsx';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import SaveStarButton from '../saved/SaveStarButton.jsx';
 import PinToCaseButton from '../cases/CasePickerSheet.jsx';
@@ -31,24 +31,24 @@ export default function IntelItemPage() {
   const title = item ? (mode !== 'original' && item.translation?.title ? item.translation.title : item.title || '(untitled)') : uid;
 
   return (
-    <Page wide
+    <Page
+      back={{ onClick: () => navigate(-1), label: 'Back' }}
       title={<span className="break-words">{loading && !item ? 'Loading…' : title}</span>}
-      subtitle={item && (
+      meta={item && (
         <span className="flex flex-wrap items-center gap-1.5">
-          <button type="button" className="hover:text-accent" onClick={() => navigate(-1)}>← back</button>
-          <span>·</span>
           <Link to={`/intel/sources/${encodeURIComponent(item.source_id)}`} className="text-accent hover:underline">{item.provenance?.source_name || item.source_id}</Link>
           {item.record_type && <Pill>{item.record_type}</Pill>}
           {item.language && <Pill>{item.language}</Pill>}
           {item.published_at && <span title={item.published_at}>published {relativeTime(item.published_at)}</span>}
           {item.cluster_id && item.cluster_id !== uid && <Link to={`/intel/items/${encodeURIComponent(item.cluster_id)}`}><Pill tone="cyan" title="near-duplicate cluster; links to its earliest member">cluster ↗</Pill></Link>}
           {item.cluster_id === uid && <Pill tone="cyan">cluster root</Pill>}
+          {item.cluster_truncated && <Pill tone="warning" title={item.cluster_truncated_why || 'the cluster was decided from part of its candidates'}>cluster bounded{item.cluster_truncated_why ? ` — ${item.cluster_truncated_why}` : ''}</Pill>}
           {isBreach && <Pill tone="danger">breach record</Pill>}
         </span>
       )}
+      tabs={item?.translation ? <Tabs label="Language" value={mode} onChange={setMode} options={[{ value: 'original', label: '原文' }, { value: 'translated', label: 'EN' }, { value: 'both', label: 'Both' }]} /> : null}
       actions={item && (
         <>
-          {item.translation && <Segmented value={mode} onChange={setMode} options={[{ value: 'original', label: '原文' }, { value: 'translated', label: 'EN' }, { value: 'both', label: 'both' }]} />}
           <SaveStarButton item={{ kind: 'intel_item', refId: uid, displayName: item.title || uid, link: item.link, lat: item.lat ?? undefined, lon: item.lon ?? undefined }} showLabel />
           <PinToCaseButton refType="intel_item" refId={uid} label={item.title || uid} size="md" />
           {item.link && isSafeUrl(item.link) && <Button onClick={() => window.open(item.link, '_blank', 'noreferrer')}><LuExternalLink size={13} /> Open source</Button>}

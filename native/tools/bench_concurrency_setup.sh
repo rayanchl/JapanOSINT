@@ -30,7 +30,7 @@ PY
 
 pkill -f "jobuild/jo --serve" 2>/dev/null
 sleep 1
-cd /mnt/c/Users/rayan/sources/repos/OSINTsaas/native
+cd "$(dirname "$0")/.."            # native/, wherever this checkout lives
 JO_DB="$W/japanmap.db" \
 SUPABASE_JWT_SECRET=conc-test-secret \
 JO_BIND=127.0.0.1 PORT=$PORT \

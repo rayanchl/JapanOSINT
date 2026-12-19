@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { LuBellPlus, LuRefreshCw, LuPencil, LuTrash2, LuFlaskConical, LuHistory, LuBell } from 'react-icons/lu';
+import { Link, useSearchParams } from 'react-router';
+import { LuBellPlus, LuPencil, LuTrash2, LuFlaskConical, LuHistory, LuBell } from 'react-icons/lu';
 import { api, errorMessage } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 import useLoadOnChange from '../../hooks/useLoadOnChange.js';
@@ -11,8 +11,7 @@ import { canWriteWorkspace, readOnlyNote } from '../../auth/roles.js';
 import { useMemberNames, authorLabel } from '../../hooks/useMembers.js';
 import {
   Page, Section, Card, Pill, Button, Input, TextArea, Field, Select, Toggle, Segmented, Sheet,
-  ConfirmDialog, ErrorNotice, EmptyState, LoadingState, BoundNote, toast, cx,
-} from '../ui/kit.jsx';
+  ConfirmDialog, ErrorNotice, EmptyState, LoadingState, BoundNote, toast, cx, RefreshButton } from '../ui/kit.jsx';
 import {
   ChannelsEditor, ChannelPills, validateChannels, isMuted, muteLabel, MUTE_OPTIONS,
   splitList, joinList, predicateSummary, emptyChannel,
@@ -101,7 +100,7 @@ export default function AlertsPage() {
       subtitle="Rules that watch new intel and deliver matches to email or webhook channels."
       actions={(
         <>
-          <Button onClick={() => reload()} title="Reload alert rules"><LuRefreshCw size={13} /></Button>
+          <RefreshButton onClick={() => reload()} label="Reload alert rules" />
           {canWrite && <Button variant="primary" onClick={() => setEditing('new')}><LuBellPlus size={14} /> New alert</Button>}
         </>
       )}
@@ -433,7 +432,7 @@ function RuleEditorSheet({ open, rule, onClose, onSaved, preset }) {
         <Section label="Rule">
           <div className="space-y-3">
             <Field label="Name"><Input value={d.name} onChange={(e) => set({ name: e.target.value })} placeholder="Name" maxLength={200} /></Field>
-            <Toggle label="Enabled" on={d.enabled} onChange={(v) => set({ enabled: v })} />
+            <Toggle block label="Enabled" on={d.enabled} onChange={(v) => set({ enabled: v })} />
           </div>
         </Section>
 

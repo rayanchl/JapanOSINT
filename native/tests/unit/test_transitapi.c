@@ -81,7 +81,26 @@ int main(void) {
   ok(!strcmp(errs(j), "not_implemented"), "hydrate: honest not_implemented body, not a fake success");
   cJSON_Delete(j);
   j = call("/station-boundaries", NULL);
-  ok(!strcmp(errs(j), "not_implemented"), "station-boundaries: honest not_implemented, not an empty FeatureCollection");
+  ok(!strncmp(errs(j), "bbox is required", 16), "station-boundaries: bbox required");
+  cJSON_Delete(j);
+  ex("DELETE FROM intel_items WHERE source_id='osm-transport-station-boundaries'");
+  j = call("/station-boundaries", "bbox=139.0,35.0,139.1,35.1");
+  ok(cJSON_GetArraySize(cJSON_GetObjectItem(j, "features")) == 0 &&
+     cJSON_GetObjectItem(cJSON_GetObjectItem(j, "meta"), "stored_total")->valueint == 0,
+     "station-boundaries: nothing collected yet says so (stored_total 0)");
+  cJSON_Delete(j);
+  ex("INSERT INTO intel_items(uid,source_id,fetched_at,record_type,tenant_id,lat,lon,geometry,properties) VALUES"
+     "('sb|1','osm-transport-station-boundaries','2026-01-01',NULL,'legacy',35.05,139.05,"
+     "'{\"type\":\"Polygon\",\"coordinates\":[[[139.04,35.04],[139.06,35.04],[139.06,35.06],[139.04,35.04]]]}',"
+     "'{\"footprint_id\":\"OSM_WAY_1\",\"name\":\"A\"}'),"
+     "('sb|2','osm-transport-station-boundaries','2026-01-01',NULL,'legacy',36.0,140.0,"
+     "'{\"type\":\"Polygon\",\"coordinates\":[[[140.0,36.0],[140.01,36.0],[140.01,36.01],[140.0,36.0]]]}','{}')");
+  j = call("/station-boundaries", "bbox=139.0,35.0,139.1,35.1");
+  { cJSON *fs = cJSON_GetObjectItem(j, "features");
+    ok(cJSON_GetArraySize(fs) == 1 &&
+       !strcmp(cJSON_GetObjectItem(cJSON_GetObjectItem(cJSON_GetArrayItem(fs, 0), "properties"), "footprint_id")->valuestring, "OSM_WAY_1") &&
+       cJSON_GetObjectItem(cJSON_GetObjectItem(j, "meta"), "stored_total")->valueint == 2,
+       "station-boundaries: the footprint in the box, with its stored properties"); }
   cJSON_Delete(j);
 
   printf("-- /routes\n");
@@ -208,6 +227,26 @@ int main(void) {
     j = call("/gtfs/stop/STOP/departures", "t=2026-01-01T00:00:00.000Z");
     ok(!strcmp(cJSON_GetObjectItem(j, "now")->valuestring, "2026-01-01T00:00:00.000Z"), "an explicit t is echoed as now");
     cJSON_Delete(j);
+    j = call("/gtfs/stop/STOP/departures", "t=2026-01-01T09:00:00%2B09:00");
+    ok(!strcmp(cJSON_GetObjectItem(j, "now")->valuestring, "2026-01-01T00:00:00.000Z"), "an offset t is normalised to UTC Z");
+    cJSON_Delete(j);
+    /* ?t= is USED: the same wall time yesterday is a day the 'daily' service
+     * was not removed, so its four departures board again. */
+    { time_t y = time(NULL) - 86400; struct tm g; gmtime_r(&y, &g);
+      char q[96];
+      snprintf(q, sizeof q, "limit=20&t=%04d-%02d-%02dT%02d:%02d:%02dZ", g.tm_year + 1900,
+               g.tm_mon + 1, g.tm_mday, g.tm_hour, g.tm_min, g.tm_sec);
+      j = call("/gtfs/stop/STOP/departures", q);
+      ok(cJSON_GetArraySize(cJSON_GetObjectItem(j, "departures")) == 4,
+         "an explicit t (yesterday) computes yesterday's board, not today's");
+      ok(cJSON_IsFalse(cJSON_GetObjectItem(j, "departures_truncated")), "4 of 4: not truncated");
+      cJSON_Delete(j);
+      snprintf(q, sizeof q, "limit=2&t=%04d-%02d-%02dT%02d:%02d:%02dZ", g.tm_year + 1900,
+               g.tm_mon + 1, g.tm_mday, g.tm_hour, g.tm_min, g.tm_sec);
+      j = call("/gtfs/stop/STOP/departures", q);
+      ok(cJSON_IsTrue(cJSON_GetObjectItem(j, "departures_truncated")) &&
+         cJSON_GetObjectItem(j, "departures_total")->valueint == 4, "a cut board says so, with the total");
+      cJSON_Delete(j); }
   }
 
   printf("-- station summary / vehicle info\n");

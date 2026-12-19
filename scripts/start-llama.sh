@@ -34,7 +34,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 LLAMA_BIN="${LLAMA_BIN:-$REPO_ROOT/native/llama/llama-server}"
-OSINT_MODEL_PATH="${OSINT_MODEL_PATH:-$REPO_ROOT/models/Qwen3.8-27B-Q8_0.gguf}"
+OSINT_MODEL_PATH="${OSINT_MODEL_PATH:-$REPO_ROOT/models/Qwen3.8-27B-Q4_K_M.gguf}"
 
 # Already up? llama.cpp exposes /health.
 if curl -s "http://localhost:${LLAMA_PORT}/health" >/dev/null 2>&1; then
@@ -74,6 +74,13 @@ fi
 # silently — the run is reported degraded with code `llm_http_error` and the
 # server log prints the prompt's byte size next to it — but it does fail.
 LLAMA_CTX="${LLAMA_CTX:-32768}"
+# Generations at once. --kv-unified makes the slots SHARE the context above
+# rather than splitting it (half of 32768 would not hold the analysis prompt).
+# Export JO_LLM_PARALLEL=$LLAMA_PARALLEL and JO_LLM_CTX_POOL_TOKENS=$LLAMA_CTX
+# for the C binary (core/llm_worker.h); launch.sh does this for you.
+LLAMA_PARALLEL="${LLAMA_PARALLEL:-2}"
+SLOT_ARGS=( --parallel "$LLAMA_PARALLEL" )
+[ "$LLAMA_PARALLEL" -gt 1 ] && SLOT_ARGS+=( --kv-unified )
 
 # ---- optional embedding server pod ---------------------------------------
 # A second llama-server on its own port with `--embedding`: an embedding model
@@ -122,6 +129,7 @@ exec "$LLAMA_BIN" \
   --port "$LLAMA_PORT" \
   --host 127.0.0.1 \
   --ctx-size "$LLAMA_CTX" \
+  "${SLOT_ARGS[@]}" \
   --n-gpu-layers 35 \
   --reasoning-format auto \
   -fa auto \

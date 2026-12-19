@@ -58,10 +58,12 @@ static int emit_validity(const source_ctx *ctx, intel_sink *sink,
            "https://rpki-validator.ripe.net/api/v1/validity/%lu/%s", asn, prefix);
   long status = 0;
   char *body = cyi_get_plain(ctx, url, &status);
-  if (!body) return 0;                            /* validator had no answer */
+  /* The validator had no answer (refused, or a body that is not JSON): -1,
+   * never "no validity". A 404 is its answer for a pair it does not know. */
+  if (!body) return status == 404 ? 0 : -1;
   cJSON *root = cJSON_Parse(body);
   free(body);
-  if (!root) return 0;
+  if (!root) return -1;
 
   const cJSON *vr = cJSON_GetObjectItem(root, "validated_route");
   const cJSON *route = cJSON_IsObject(vr) ? cJSON_GetObjectItem(vr, "route") : NULL;
@@ -129,7 +131,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (given[0]) {                                  /* explicit asn + prefix */
     int n = emit_validity(ctx, sink, asn, given);
     fprintf(stderr, "[RPKI_VALIDITY] emitted %d (AS%lu %s)\n", n, asn, given);
-    return 0;
+    return n < 0 ? -1 : 0;
   }
 
   /* bare ASN: enumerate what it announces, then validate each */
@@ -150,14 +152,15 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   const cJSON *pfxs = cJSON_GetObjectItem(
       cJSON_GetObjectItem(root, "data"), "prefixes");
 
-  int n = 0, tried = 0;
+  int n = 0, tried = 0, failed = 0;
   const cJSON *e;
   cJSON_ArrayForEach(e, pfxs) {
     if (ctx->cancel && *ctx->cancel) break;
     const char *pf = jo_sv(e, "prefix");
     if (!pf || !strchr(pf, '/')) continue;
     tried++;
-    n += emit_validity(ctx, sink, asn, pf);
+    int r = emit_validity(ctx, sink, asn, pf);
+    if (r < 0) failed++; else n += r;
   }
 
   /* Prefixes beyond MAX_PREFIXES were announced but never validated: say how
@@ -192,7 +195,25 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   }
 
   cJSON_Delete(root);
-  fprintf(stderr, "[RPKI_VALIDITY] emitted %d of %d prefixes for AS%lu\n", n, tried, asn);
+  fprintf(stderr, "[RPKI_VALIDITY] emitted %d of %d prefixes for AS%lu (%d not answered)\n",
+          n, tried, asn, failed);
+  /* Validations the validator refused are not "no validity": with nothing
+   * stored that is a failed run, and beside results it is said in-band. */
+  if (failed && n == 0) return -1;
+  if (failed) {
+    char fk[64], ft[160], fp[256];
+    snprintf(fk, sizeof fk, "fetch-failure|%lu", asn);
+    snprintf(ft, sizeof ft, "RPKI_VALIDITY: %d of %d prefix validations were not answered",
+             failed, tried);
+    snprintf(fp, sizeof fp, "{\"status\":\"partial_fetch_failure\",\"origin_asn\":%lu,"
+             "\"validations_attempted\":%d,\"validations_failed\":%d}", asn, tried, failed);
+    intel_item fn = {0};
+    fn.remote_key = fk; fn.title = ft; fn.lang = "en";
+    fn.record_type = "collector-fetch-failure";
+    fn.properties_json = fp;
+    fn.tags_json = "[\"fetch-failure\"]";
+    sink->emit(sink, &fn);
+  }
   return 0;                       /* an AS announcing nothing is not an error */
 }
 

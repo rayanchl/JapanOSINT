@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
-import { useApi } from './useApi.js';
+import { useQuery } from '@tanstack/react-query';
+import { api } from '../api/client.js';
+import { useAppQueryClient, useQueryScope } from '../api/queryClient.js';
 
 /**
  * Who wrote this? Everything in a workspace is visible to its members
@@ -39,6 +41,16 @@ export function authorLabel(row, names, { userId } = {}) {
  * but skips the request, so a closed sheet or dropdown fetches nothing.
  */
 export function useMemberNames({ enabled = true } = {}) {
-  const { data } = useApi(enabled ? '/api/members' : null);
+  // TanStack Query (2026-12-13): one roster request per workspace, shared by
+  // every row and sheet that names an author, instead of one per component.
+  // Keyed by (workspace, account): another workspace's roster never answers.
+  const client = useAppQueryClient();
+  const scope = useQueryScope();
+  const q = useQuery({
+    queryKey: [...scope, 'members'],
+    queryFn: ({ signal }) => api.get('/api/members', { signal }),
+    enabled: Boolean(enabled),
+  }, client);
+  const data = q.data;
   return useMemo(() => memberNameMap(data), [data]);
 }

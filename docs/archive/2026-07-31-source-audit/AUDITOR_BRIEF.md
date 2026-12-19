@@ -35,10 +35,10 @@ The `intel_item` fields that matter for this audit:
 
 ## 2. Your environment
 
-Everything runs in **WSL Ubuntu**, from `/mnt/c/Users/rayan/sources/repos/OSINTsaas/native`.
+Everything runs in **WSL Ubuntu**, from `/mnt/c/Users/<user>/sources/repos/OSINTsaas/native`.
 Invoke it from Windows as:
 
-    wsl.exe -- bash -c "cd /mnt/c/Users/rayan/sources/repos/OSINTsaas/native && <cmd>"
+    wsl.exe -- bash -c "cd /mnt/c/Users/<user>/sources/repos/OSINTsaas/native && <cmd>"
 
 Use the **PowerShell tool**, not the Bash tool, for `wsl.exe` — Git Bash mangles
 `/mnt/...` paths into `C:/Program Files/Git/mnt/...`. Avoid multi-line python

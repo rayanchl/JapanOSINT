@@ -32,7 +32,7 @@ struct CameraStillsSection: View {
     @State private var selected: CameraStill?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Space.sm) {
             Button {
                 expanded.toggle()
             } label: {
@@ -80,7 +80,7 @@ struct CameraStillsSection: View {
                     .buttonStyle(.plain)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.md))
         if loading {
             ProgressView().frame(maxWidth: .infinity)
         } else if let cursor {
@@ -95,7 +95,8 @@ struct CameraStillsSection: View {
         let targets = m.targets ?? []
         let failing = targets.filter { ($0.last_error ?? "").isEmpty == false }
         return VStack(alignment: .leading, spacing: 2) {
-            Text("\(m.total ?? 0) frames · \(m.changed ?? 0) scene changes · \(m.unknown ?? 0) undetermined")
+            // A count the server did not send is "—", not 0.
+            Text("\(knownCount(m.total)) frames · \(knownCount(m.changed)) scene changes · \(knownCount(m.unknown)) undetermined")
                 .font(.caption)
                 .foregroundStyle(theme.text)
             Text(captureLine(m, targets: targets))
@@ -112,7 +113,13 @@ struct CameraStillsSection: View {
     }
 
     private func captureLine(_ m: CameraStillsMeta, targets: [CameraStillTarget]) -> String {
-        var s = (m.capture_stills ?? false) ? "Capture ON" : "Capture OFF — an operator enables it per camera"
+        // nil = the server did not say: not reported as OFF.
+        var s: String
+        switch m.capture_stills {
+        case true?:  s = "Capture ON"
+        case false?: s = "Capture OFF — an operator enables it per camera"
+        case nil:    s = "Capture state not stated"
+        }
         if targets.count > 1 { s += " · \(targets.count) views" }
         if let total = m.targets_total, total > targets.count {
             s += " (of \(total); \(total - targets.count) beyond the per-record limit are not captured)"
@@ -138,7 +145,7 @@ struct CameraStillsSection: View {
                     .accessibilityLabel("Bytes not preserved")
             }
         }
-        .padding(8)
+        .padding(Space.sm)
         .background(selected?.id == s.id ? theme.surface : theme.surfaceElevated)
     }
 
@@ -181,7 +188,7 @@ struct CameraStillFrameView: View {
     @State private var showSimilar = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Space.xs) {
             Rectangle()
                 .fill(theme.surfaceElevated)
                 .aspectRatio(16.0 / 9.0, contentMode: .fit)
@@ -194,12 +201,12 @@ struct CameraStillFrameView: View {
                             .font(.caption2)
                             .foregroundStyle(theme.textMuted)
                             .multilineTextAlignment(.center)
-                            .padding(8)
+                            .padding(Space.sm)
                     } else {
                         ProgressView()
                     }
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .clipShape(RoundedRectangle(cornerRadius: Radius.md))
             HStack {
                 Text("\(still.captured_at) UTC" + (still.view.map { " · \($0)" } ?? ""))
                     .font(.caption2.monospaced())

@@ -252,6 +252,7 @@ struct RootView: View {
                 case .aoi:            AOIListView()
                 case .watchlists:     WatchlistsView()
                 case .breachMonitors: BreachMonitorsView()
+                case .entityMerges:   EntityMergeReviewView()
                 }
             }
         }
@@ -278,7 +279,7 @@ private struct LoadingGate: View {
     var body: some View {
         ZStack {
             theme.surface.ignoresSafeArea()
-            VStack(spacing: 16) {
+            VStack(spacing: Space.lg) {
                 ProgressView().tint(theme.accent)
                 if auth.connectionStalled {
                     VStack(spacing: 6) {
@@ -290,7 +291,7 @@ private struct LoadingGate: View {
                         Text("Check the server URL or that the backend is running on this network.")
                             .font(.caption).foregroundStyle(theme.textMuted)
                             .multilineTextAlignment(.center)
-                            .padding(.horizontal, 32)
+                            .padding(.horizontal, Space.xxl)
                     }
                     .transition(.opacity)
                 }
