@@ -14,6 +14,10 @@ int collector_meta_is_group(const collector_meta *m);
  * fails while any registered collector lands there. */
 const char *collector_group_of(const char *collector_key);
 #define COLLECTOR_GROUP_UNASSIGNED "grp_unassigned"
+/* A SOURCE's topic: the group its OWN category maps to (CATEGORY_TOPIC in
+ * collectors.def), which can differ from its collector's majority group.
+ * "grp_unassigned" for a category no rule maps. */
+const char *source_topic_of(const char *category);
 int                   collector_meta_count(void);
 const collector_meta *collector_meta_at(int i);
 #endif

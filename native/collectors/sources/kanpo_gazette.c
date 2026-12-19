@@ -12,6 +12,7 @@
  * TITLE</span></a> entries. uid = kanpo|sha1(date|href|title). */
 #include "source.h"
 #include "lib/feedlib.h"
+#include "lib/jocore.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -63,7 +64,7 @@ static int scrape_date(const source_ctx *ctx, intel_sink *sink, const char *ymd)
   char url[256];
   snprintf(url, sizeof url, "https://www.kanpo.go.jp/%s/%s.fullcontents.html", ymd, ymd);
   char *html = feed_get_text(ctx->http, url, 25000);
-  if (!html) return 0;
+  if (!html) return -1;            /* an issue the top page lists, not read */
 
   char iso[11];
   snprintf(iso, sizeof iso, "%c%c%c%c-%c%c-%c%c",
@@ -137,9 +138,17 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   free(top);
   if (nd == 0) { fprintf(stderr, "[kanpo] no issue dates found\n"); return -1; }
 
-  int total = 0;
-  for (int i = 0; i < nd; i++) total += scrape_date(ctx, sink, dates[i]);
-  fprintf(stderr, "[kanpo] emitted %d (dates=%d)\n", total, nd);
+  int total = 0, failed = 0;
+  for (int i = 0; i < nd; i++) jo_acc(scrape_date(ctx, sink, dates[i]), &total, &failed);
+  fprintf(stderr, "[kanpo] emitted %d (dates=%d, unread=%d)\n", total, nd, failed);
+  /* An issue the top page lists but whose contents page was refused is not
+   * an issue with no notices: every issue failing is a failed run, some
+   * failing is stated in-band. */
+  if (failed && total == 0) return -1;
+  if (failed)
+    jo_truncation_notice_ex(sink, "kanpo-gazette", "issues", total, -1,
+                            "some issues listed on the top page could not be read",
+                            "re-run; each issue is fetched again", NULL);
   /* run() is a STATUS code, not a row count: fetch/parse failures already
    * returned -1 above, so reaching here with zero rows is an honest empty.
    * Returning -1 here had scheduler.c quarantine the source for working. */

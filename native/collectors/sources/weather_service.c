@@ -20,6 +20,11 @@
 #include <ctype.h>
 #include <time.h>
 
+/* Set when a provider this run asked refused or did not answer (not when it
+ * answered "no such place"): with nothing emitted, the run is then -1,
+ * never "no weather". One run per thread. */
+static __thread int g_failed;
+
 static int is_valid_ip(const char *s) {
   /* lightweight: dotted quad or contains ':' */
   int dots = 0;
@@ -45,9 +50,12 @@ static int geocode_location(http_client *http, const char *loc,
   free(enc);
   http_response hr = {0};
   int hc = http_request(http, "GET", url, NULL, NULL, 0, 30000, 1, &hr);
-  if (hc != 0 || hr.status != 200 || !hr.body) { http_response_free(&hr); return 0; }
+  if (hc != 0 || hr.status != 200 || !hr.body) {
+    g_failed = 1; http_response_free(&hr); return 0;
+  }
   cJSON *json = cJSON_Parse(hr.body);
   http_response_free(&hr);
+  if (!cJSON_IsArray(json)) g_failed = 1;   /* not Nominatim's answer */
   if (!json || !cJSON_IsArray(json) || cJSON_GetArraySize(json) == 0) {
     if (json) cJSON_Delete(json);
     return 0;
@@ -77,6 +85,7 @@ static cJSON *get_weather_wttr(http_client *http, const char *loc) {
   http_response hr = {0};
   int hc = http_request(http, "GET", url, NULL, NULL, 0, 30000, 1, &hr);
   if (hc != 0 || hr.status != 200 || !hr.body) {
+    if (hc != 0 || hr.status != 404) g_failed = 1;   /* 404: wttr.in's unknown place */
     http_response_free(&hr);
     cJSON_AddStringToObject(result, "status", "error");
     return result;
@@ -166,9 +175,12 @@ static cJSON *get_weather_open_meteo_raw(http_client *http, double lat, double l
     lat, lon);
   http_response hr = {0};
   int hc = http_request(http, "GET", url, NULL, NULL, 0, 30000, 1, &hr);
-  if (hc != 0 || hr.status != 200 || !hr.body) { http_response_free(&hr); return NULL; }
+  if (hc != 0 || hr.status != 200 || !hr.body) {
+    g_failed = 1; http_response_free(&hr); return NULL;
+  }
   cJSON *json = cJSON_Parse(hr.body);
   http_response_free(&hr);
+  if (!json) g_failed = 1;
   return json;
 }
 
@@ -217,6 +229,7 @@ static cJSON *get_weather_owm(http_client *http, const char *loc,
   int hc = http_request(http, "GET", url, NULL, NULL, 0, 30000, 1, &hr);
   if (hc != 0 || hr.status != 200 || !hr.body) {
     int code = (int)hr.status;
+    if (hc != 0 || code != 404) g_failed = 1;
     http_response_free(&hr);
     cJSON_AddStringToObject(result, "status", code == 404 ? "not_found" : "error");
     return result;
@@ -321,6 +334,7 @@ static int run_weather(const source_ctx *ctx, intel_sink *sink) {
   if (!loc || !*loc) return 0;
   /* OSINTsaas skips IPs and emails. */
   if (is_valid_ip(loc) || strchr(loc, '@')) return 0;
+  g_failed = 0;
 
   double lat = 0, lon = 0;
   int have_geo = (sscanf(loc, "%lf,%lf", &lat, &lon) == 2 ||
@@ -424,8 +438,9 @@ static int run_weather(const source_ctx *ctx, intel_sink *sink) {
   }
 
   if (om_raw) cJSON_Delete(om_raw);
-  (void)emitted;
-  return 0;   /* honest empty is not an error */
+  /* Every provider asked answered and none knew the place: an honest empty.
+   * Nothing emitted while one refused: not obtained (-1). */
+  return (emitted == 0 && g_failed) ? -1 : 0;
 }
 
 static const source_def weather_service_def = {

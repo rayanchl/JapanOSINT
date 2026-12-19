@@ -10,6 +10,7 @@
  * Licence: CC BY 4.0 (license_info: "... from Bundesnetzagentur | SMARD.de"). */
 #include "source.h"
 #include "lib/feedlib.h"
+#include "lib/jocore.h"
 #include "third_party/cJSON.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -19,12 +20,18 @@
 
 static const char *ZONES[] = { "DE-LU", "FR", "NL", "PL", NULL };
 
+/* Fetches that failed this run while others answered (one worker thread per
+ * run). A refused leg is not a leg with no data: when the run still stored
+ * something it files one truncation notice saying how many legs were not
+ * read (rule 1; the run is -1 only when nothing was read at all). */
+static __thread int eni_legs_failed;
+
 static int collect_zone(const source_ctx *ctx, intel_sink *sink,
                         const char *bzn, int *fetched) {
   char url[192];
   snprintf(url, sizeof url, "https://api.energy-charts.info/price?bzn=%s", bzn);
   cJSON *doc = feed_get_json(ctx->http, url, 25000);
-  if (!doc) return 0;
+  if (!doc) { eni_legs_failed++; return 0; }  /* counted: stated in-band */
   *fetched = 1;
 
   cJSON *ts = cJSON_GetObjectItem(doc, "unix_seconds");
@@ -73,10 +80,18 @@ static int collect_zone(const source_ctx *ctx, intel_sink *sink,
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
+  eni_legs_failed = 0;
   int total = 0, fetched = 0;
   for (int i = 0; ZONES[i]; i++)
     total += collect_zone(ctx, sink, ZONES[i], &fetched);
   if (!fetched) { fprintf(stderr, "[" SRC "] fetch failed\n"); return -1; }
+  if (eni_legs_failed > 0) {
+    char why[160];
+    snprintf(why, sizeof why, "%d fetch(es) of this run failed; their records "
+             "are missing, not absent", eni_legs_failed);
+    jo_truncation_notice_ex(sink, SRC, "failed-legs", total, -1, why,
+                            "re-run; every leg is fetched again", NULL);
+  }
   fprintf(stderr, "[" SRC "] emitted %d\n", total);
   return 0;
 }

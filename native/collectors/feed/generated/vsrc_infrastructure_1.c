@@ -279,16 +279,24 @@ VRSS(cyb_internetsociety, "cyb-internetsociety", "Internet Society", "インタ�
   "en", "[\"isoc\",\"governance\",\"encryption\"]", 86400,
   "Internet Society positions on encryption, routing security and fragmentation.");
 
+/* IODA windows were frozen at from=1754697600&until=1754784000 (2025-08-09)
+ * until 2026-12-12; {epoch…} rolls them at run time (lib/datetok.c).
+ * Alerts, measured 2026-12-12: the endpoint answers at most `limit` alerts
+ * (default 500), OLDEST first -- one day held 1,694 alerts and the default 500
+ * covered only its first 8 hours. An hourly run over the last 2 hours read 95.
+ * `limit=5000` (honoured: limit=5000 over one day returned all 1,694) is ~50x
+ * the 2-hour volume, so the window is read whole. Summary: last 24 hours,
+ * 77 countries, under the default limit of 500. */
 VJSON(cyb_ioda_alerts_epoch, "cyb-ioda-alerts-epoch", "IODA Internet Outage Alerts", "IODA インターネット停止アラート",
   "infrastructure", "outage",
-  "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/alerts?from=1754697600&until=1754784000",
+  "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/alerts?from={epoch-2h}&until={epoch}&limit=5000",
   "data",
   "en", "[\"ioda\",\"outage\",\"shutdown\",\"measurement\"]", 3600,
   "Georgia Tech IODA alerts on country and AS level internet outages.");
 
 VJSON(cyb_ioda_summary, "cyb-ioda-summary", "IODA Country Outage Summary", "IODA 国別停止サマリ",
   "infrastructure", "outage",
-  "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/summary?from=1754697600&until=1754784000&entityType=country",
+  "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/summary?from={epoch-1d}&until={epoch}&entityType=country",
   "data",
   "en", "[\"ioda\",\"outage\",\"country\"]", 3600,
   "Country-level rollup of internet connectivity loss scored by IODA.");

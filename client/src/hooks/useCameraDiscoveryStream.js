@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import useWebSocket from './useWebSocket.js';
 import apiUrl from '../utils/apiUrl.js';
+import { isDocumentHidden } from '../utils/visibility.js';
 
 /**
  * Subscribe to the camera discovery stream on the server's /ws endpoint,
@@ -22,8 +23,12 @@ import apiUrl from '../utils/apiUrl.js';
  * event with a uid that's already in the list *promotes* (removes the old
  * row, prepends the new one with isLive:true) instead of duplicating.
  */
-const MAX_EVENTS = 2000;
-const SEED_LIMIT = 500;
+// Both bounds are stated in-band (house rule 2): the hook returns
+// `maxEvents` and `bufferTrimmed` (events were trimmed off the buffer) and
+// `headLimit`/`headTruncated` (a post-run re-read that came back full, so
+// more of that run's cameras exist than were read).
+export const MAX_EVENTS = 2000;
+export const SEED_LIMIT = 500;
 
 function camUid(ev) {
   const p = ev?.camera?.properties || {};
@@ -42,7 +47,19 @@ export default function useCameraDiscoveryStream() {
   // about the server's schedule built out of a failed request.
   const [seedError, setSeedError] = useState(null);
   const [loadMoreError, setLoadMoreError] = useState(null);
+  // A failed run-status or feed-head poll; cleared by the next good one.
+  const [pollError, setPollError] = useState(null);
+  const [bufferTrimmed, setBufferTrimmed] = useState(false);
+  const [headTruncated, setHeadTruncated] = useState(false);
   const seededRef = useRef(false);
+  // Trims the buffer to MAX_EVENTS from the given end and records that it
+  // did (a flag, not a count: state updaters may run twice in strict mode).
+  const trim = useCallback((list, fromNewest = false) => {
+    if (list.length <= MAX_EVENTS) return list;
+    const over = list.length - MAX_EVENTS;
+    setBufferTrimmed(true);
+    return fromNewest ? list.slice(over) : list.slice(0, MAX_EVENTS);
+  }, []);
 
   // Seed from the backfill endpoint on mount — runs once even under React
   // strict-mode double-invoke thanks to the ref guard. There is deliberately
@@ -70,7 +87,7 @@ export default function useCameraDiscoveryStream() {
             if (uid) seen.add(uid);
           }
           merged.sort((a, b) => (b.ts || '').localeCompare(a.ts || ''));
-          return merged.slice(0, MAX_EVENTS);
+          return trim(merged);
         });
         setCursor(data.cursor || null);
         setSeedError(null);
@@ -79,12 +96,13 @@ export default function useCameraDiscoveryStream() {
         setSeedError(e?.message || 'request failed');
       }
     })();
-  }, []);
+  }, [trim]);
 
   // Tick `activeRun.elapsed_ms` once per second while a run is active.
   useEffect(() => {
     const tick = setInterval(() => {
-      setActiveRun((r) => (r ? { ...r, elapsed_ms: Date.now() - r.started_ms } : r));
+      // A run whose start time the server did not give has no elapsed time.
+      setActiveRun((r) => (r && r.started_ms != null ? { ...r, elapsed_ms: Date.now() - r.started_ms } : r));
     }, 1000);
     return () => clearInterval(tick);
   }, []);
@@ -115,8 +133,7 @@ export default function useCameraDiscoveryStream() {
         const uid = camUid(incoming);
         setEvents((prev) => {
           const filtered = uid ? prev.filter((e) => camUid(e) !== uid) : prev;
-          const next = [incoming, ...filtered];
-          return next.length > MAX_EVENTS ? next.slice(0, MAX_EVENTS) : next;
+          return trim([incoming, ...filtered]);
         });
         setActiveRun((r) => {
           if (!r || r.run_id !== msg.run_id) return r;
@@ -148,7 +165,7 @@ export default function useCameraDiscoveryStream() {
       default:
         break;
     }
-  }, []);
+  }, [trim]);
 
   const { connected, available: wsAvailable } = useWebSocket('/ws', { onMessage });
 
@@ -169,9 +186,13 @@ export default function useCameraDiscoveryStream() {
     const refreshHead = async () => {
       try {
         const res = await fetch(apiUrl(`/api/data/cameras/discovery-feed?limit=${SEED_LIMIT}`));
-        if (!res.ok || cancelled) return;
+        if (cancelled) return;
+        if (!res.ok) { setPollError(`discovery feed: HTTP ${res.status}`); return; }
         const data = await res.json();
         const head = data.events || [];
+        // A full page means the run may have ingested more than was read;
+        // "Load more" walks backwards from the oldest loaded event only.
+        setHeadTruncated(head.length >= SEED_LIMIT);
         setEvents((prev) => {
           const byUid = new Map(prev.map((e) => [camUid(e), e]));
           const moved = new Set();
@@ -185,26 +206,36 @@ export default function useCameraDiscoveryStream() {
             if (old) moved.add(uid);
           }
           if (!fresh.length) return prev;
-          const next = [...fresh, ...prev.filter((e) => !moved.has(camUid(e)))];
-          return next.length > MAX_EVENTS ? next.slice(0, MAX_EVENTS) : next;
+          return trim([...fresh, ...prev.filter((e) => !moved.has(camUid(e)))]);
         });
-      } catch { /* the next tick tries again */ }
+      } catch (e) {
+        if (!cancelled) setPollError(`discovery feed: ${e?.message || 'request failed'}`);
+      }
     };
 
     const poll = async () => {
       let running = false;
+      // Hidden tab: no request; the next tick (or the tab returning) asks.
+      if (isDocumentHidden()) {
+        if (!cancelled) timer = setTimeout(poll, 20000);
+        return;
+      }
       try {
         const res = await fetch(apiUrl('/api/data/cameras/run-status'));
+        if (!res.ok && !cancelled) setPollError(`run status: HTTP ${res.status}`);
         if (res.ok && !cancelled) {
           const st = await res.json();
+          setPollError(null);
           running = !!st.running;
           if (running) {
-            const started = Date.parse(st.started_at || '') || Date.now();
+            // No start time from the server: none is shown (never "now").
+            const parsed = Date.parse(st.started_at || '');
+            const started = Number.isFinite(parsed) ? parsed : null;
             setActiveRun((r) => ({
               ...(r && r.run_id === st.run_id ? r : { run_counts: {}, channels_done: [] }),
               run_id: st.run_id || '',
               started_ms: started,
-              elapsed_ms: Date.now() - started,
+              elapsed_ms: started != null ? Date.now() - started : null,
               new_count: null,
               updated_count: null,
               ingested: st.cameras_ingested ?? null,
@@ -228,12 +259,25 @@ export default function useCameraDiscoveryStream() {
           if (lastKey !== null && key !== lastKey && !running) refreshHead();
           lastKey = key;
         }
-      } catch { /* unreachable server: keep the last state, try again */ }
+      } catch (e) {
+        // Unreachable server: keep the last state, say so, try again.
+        if (!cancelled) setPollError(`run status: ${e?.message || 'request failed'}`);
+      }
       if (!cancelled) timer = setTimeout(poll, running ? 4000 : 20000);
     };
+    const onVis = () => {
+      if (cancelled || isDocumentHidden()) return;
+      if (timer) clearTimeout(timer);
+      poll();
+    };
     poll();
-    return () => { cancelled = true; if (timer) clearTimeout(timer); };
-  }, [wsAvailable]);
+    if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVis);
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVis);
+    };
+  }, [wsAvailable, trim]);
 
   const loadMore = useCallback(async () => {
     if (!cursor || loadingMore) return;
@@ -258,9 +302,7 @@ export default function useCameraDiscoveryStream() {
         // trim from the newest end — trimming the tail would throw away the
         // page we just fetched while the cursor still advanced past it,
         // permanently skipping those events.
-        return merged.length > MAX_EVENTS
-          ? merged.slice(merged.length - MAX_EVENTS)
-          : merged;
+        return trim(merged, true);
       });
       setCursor(data.cursor || null);
     } catch (e) {
@@ -270,11 +312,12 @@ export default function useCameraDiscoveryStream() {
     } finally {
       setLoadingMore(false);
     }
-  }, [cursor, loadingMore]);
+  }, [cursor, loadingMore, trim]);
 
-  const clearEvents = () => setEvents([]);
+  const clearEvents = () => { setEvents([]); setBufferTrimmed(false); };
   return {
     events, activeRun, lastRun, connected, wsAvailable, clearEvents, loadMore,
-    hasMore: !!cursor, loadingMore, seedError, loadMoreError,
+    hasMore: !!cursor, loadingMore, seedError, loadMoreError, pollError,
+    maxEvents: MAX_EVENTS, bufferTrimmed, headLimit: SEED_LIMIT, headTruncated,
   };
 }

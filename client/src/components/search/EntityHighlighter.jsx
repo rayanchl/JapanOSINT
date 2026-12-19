@@ -1,6 +1,10 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
+import { LuSearch, LuUserRound } from 'react-icons/lu';
 import { entityVisual } from '../../utils/entityVisuals.js';
+import { cx } from '../ui/kit.jsx';
+import { useLink, linkClass } from './LinkHover.jsx';
+import { entityProfilePath } from './EntityChips.jsx';
 
 // Escape a literal value for use in a RegExp (no \b — CJK has no word
 // boundaries; OSINTsaas used value-literal matching for the same reason).
@@ -8,44 +12,77 @@ function esc(s) {
   return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-/**
- * Port of OSINTsaas EntityHighlighter: render `text` with discovered entity
- * values wrapped in type-coloured, clickable spans (→ entity profile).
- */
-export default function EntityHighlighter({ text, entities = [] }) {
+/** One highlighted mention: tinted span; hover opens a small card (type,
+ *  value, pivot, profile) and lights the services linked to the entity.
+ *  A green dot marks an entity some service was already called for. */
+function Mention({ text, entity, searched, onPivot }) {
   const navigate = useNavigate();
+  const v = entityVisual(entity.type);
+  const Icon = v.icon;
+  const { state, bind } = useLink({ kind: 'entity', value: entity.value });
+  return (
+    <span className="group/m relative inline-block align-baseline" {...bind}>
+      <button
+        type="button"
+        title={`${v.label}: ${entity.value}${searched ? ' (searched)' : ''}`}
+        onClick={() => navigate(entityProfilePath(entity))}
+        className={cx('inline-flex items-center gap-1 px-1 rounded border transition-all hover:brightness-125', v.color, linkClass(state))}
+      >
+        {text}
+        {searched && <span className="w-1.5 h-1.5 rounded-full bg-neon-green" aria-label="already searched" />}
+      </button>
+      <span className="absolute left-1/2 top-full z-40 -translate-x-1/2 pt-1 invisible opacity-0 group-hover/m:visible group-hover/m:opacity-100 group-focus-within/m:visible group-focus-within/m:opacity-100 transition-opacity delay-100">
+        <span className="flex flex-col gap-1.5 min-w-[180px] rounded-md border border-osint-border bg-osint-panel p-2 shadow-xl text-xs not-italic">
+          <span className="flex items-center gap-1.5 min-w-0">
+            <span className={cx('inline-flex items-center gap-1 px-1.5 py-0.5 rounded border font-mono text-[10px] uppercase', v.color)}>
+              <Icon size={10} /> {v.label}
+            </span>
+            <span className="truncate text-osint-text font-medium max-w-[180px]">{entity.value}</span>
+          </span>
+          <span className="flex gap-1">
+            {onPivot && (
+              <button type="button" onClick={() => onPivot(entity.value)} className="flex-1 inline-flex items-center justify-center gap-1 rounded border border-accent/40 bg-accent/15 px-2 py-1 text-[11px] text-accent hover:bg-accent/25">
+                <LuSearch size={11} /> Search entity
+              </button>
+            )}
+            <button type="button" onClick={() => navigate(entityProfilePath(entity))} className="inline-flex items-center justify-center gap-1 rounded border border-osint-border px-2 py-1 text-[11px] text-osint-muted hover:text-osint-text">
+              <LuUserRound size={11} /> Profile
+            </button>
+          </span>
+        </span>
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Port of OSINTsaas EntityHighlighter: render `text` with the run's entity
+ * values wrapped in type-coloured mentions. `searched` is a Set of lower-cased
+ * values some service was called for.
+ */
+export default function EntityHighlighter({ text, entities = [], onPivot, searched }) {
   if (!text) return null;
   const uniq = [];
   const seen = new Set();
   for (const e of entities) {
     const val = String(e?.value || '').trim();
-    if (val.length < 2 || seen.has(val)) continue;
-    seen.add(val);
+    if (val.length < 2 || seen.has(val.toLowerCase())) continue;
+    seen.add(val.toLowerCase());
     uniq.push(e);
   }
   if (uniq.length === 0) return <>{text}</>;
+  uniq.sort((a, b) => String(b.value).length - String(a.value).length);
 
-  const re = new RegExp(`(${uniq.map((e) => esc(e.value)).join('|')})`, 'g');
-  const byVal = new Map(uniq.map((e) => [e.value, e]));
+  const re = new RegExp(`(${uniq.map((e) => esc(String(e.value).trim())).join('|')})`, 'gi');
+  const byVal = new Map(uniq.map((e) => [String(e.value).trim().toLowerCase(), e]));
   const parts = String(text).split(re);
 
   return (
     <>
       {parts.map((part, i) => {
-        const e = byVal.get(part);
+        const e = byVal.get(part.toLowerCase());
         if (!e) return <React.Fragment key={i}>{part}</React.Fragment>;
-        const v = entityVisual(e.type);
-        return (
-          <button
-            key={i}
-            type="button"
-            title={`${v.label} — open profile`}
-            onClick={() => navigate(`/entities/${encodeURIComponent(String(e.type).toLowerCase())}/lookup?q=${encodeURIComponent(e.value)}`)}
-            className={`inline px-1 rounded border ${v.color} hover:brightness-125`}
-          >
-            {part}
-          </button>
-        );
+        return <Mention key={i} text={part} entity={e} onPivot={onPivot} searched={Boolean(searched?.has(part.toLowerCase()))} />;
       })}
     </>
   );

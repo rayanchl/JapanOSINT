@@ -168,6 +168,7 @@ static int g_drop_per_page = 0;
 static int script_emit(const source_ctx *c, intel_sink *s, const char *id,
                        cJSON *doc, void *ud, int *seen) {
   (void)c; (void)ud;
+  if (cJSON_IsTrue(cJSON_GetObjectItem(doc, "refused"))) { if (seen) *seen = 0; return -1; }
   cJSON *arr = cJSON_GetObjectItem(doc, "items");
   int n = 0, have = 0, dropped = 0;
   cJSON *e;
@@ -751,9 +752,26 @@ int main(void) {
     u = pw_resolve_url("https://h.test/a/b", "//other.test/z", 0);
     ok(u && !strcmp(u, "https://other.test/z"), "a protocol-relative link keeps the scheme");
     free(u);
-    ok(pw_same_host("https://H.test/a", "https://h.TEST:8443/b") == 1 &&
+    ok(pw_same_host("https://H.test/a", "https://h.TEST:443/b") == 1 &&
        pw_same_host("https://h.test/a", "https://evil.test/x?e=a@h.test") == 0 &&
        pw_same_host(NULL, NULL) == 0, "same host is case-insensitive, ignores userinfo tricks, and NULLs are not the same host");
+    /* The cross-host rule is an ORIGIN rule: credentials do not go over
+     * plaintext or to another port on the same name (review 2026-12-13). */
+    ok(pw_same_host("https://h.test/a", "http://h.test/a") == 0 &&
+       pw_same_host("https://h.test/a", "https://h.test:8443/b") == 0 &&
+       pw_same_host("http://h.test/a", "http://h.test:80/b") == 1 &&
+       pw_same_host("https://[::1]/a", "https://[::1]:443/b") == 1,
+       "same host also requires the same scheme and effective port");
+    {
+      char *r = pw_url_redact("https://u:p@h.test/a/SECRET9/x?api_key=SECRET9&q=1&token=t0k&k2=SECRET9", "SECRET9");
+      ok(r && !strstr(r, "SECRET9") && !strstr(r, "t0k") && !strstr(r, "u:p") &&
+         strstr(r, "q=1") && strstr(r, "/a/{key}/x") && strstr(r, "{userinfo}@h.test"),
+         "pw_url_redact: the secret, credential-named values and userinfo never survive");
+      free(r);
+      r = pw_url_redact("https://h.test/x?k=a%2Bb", "a+b");
+      ok(r && !strcmp(r, "https://h.test/x?k={key}"), "pw_url_redact: the percent-encoded form of the secret is redacted too");
+      free(r);
+    }
   }
 
   printf("one ceiling, one failed-page ruling\n");
@@ -933,6 +951,21 @@ int main(void) {
     script_t sc = { .body = { NULL }, .status = { 404 }, .n_body = 1 };
     cap_t cap; int n = run("https://x/fdsnws/event/1/query?limit=3", &sc, &cap);
     ok(n == -1, "control: a plain 404 (KOERI: no such service) is still a failure");
+  }
+  /* A page whose emitter says the body is a refusal (CKAN success:false at
+   * HTTP 200, od_shared.inc returns -1): page 1 is a failed fetch, a later
+   * page a disclosed cut — never an honest empty (review 2026-12-13). */
+  {
+    script_t sc = { .body = { "{\"refused\":true}" }, .n_body = 1 };
+    cap_t cap; int n = run("https://x/api?rows=3&start=0", &sc, &cap);
+    ok(n == -1 && cap.records == 0, "pw_walk: a refused page 1 (emit < 0) is a failed fetch");
+  }
+  {
+    script_t sc = { .body = { P3_of3, "{\"refused\":true}" }, .n_body = 2 };
+    cap_t cap; int n = run("https://x/api?rows=3&start=0", &sc, &cap);
+    ok(n == 3 && cap.notices == 1 &&
+       prop_num(cap.last_notice_props, "failed_page") == 2,
+       "pw_walk: a refused later page keeps page 1 and discloses the cut at page 2");
   }
   {
     script_t sc = { .body = { NULL }, .status = { 204 }, .n_body = 1 };

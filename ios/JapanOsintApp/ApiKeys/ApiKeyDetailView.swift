@@ -152,7 +152,7 @@ struct ApiKeyDetailView: View {
 
                 if canManage {
                     Section {
-                        HStack(spacing: 8) {
+                        HStack(spacing: Space.sm) {
                             SecureField("New value", text: $newValue)
                                 .font(.system(.body, design: .monospaced))
                                 .compatNoAutocap()
@@ -297,12 +297,7 @@ struct ApiKeyDetailView: View {
     }
 
     private func statusColor(_ s: String?) -> Color {
-        switch s {
-        case "online":   return theme.success
-        case "degraded": return theme.warning
-        case "offline":  return theme.danger
-        default:         return theme.textMuted
-        }
+        StatusTone.from(s).color(theme)
     }
 
     // MARK: - Actions
@@ -413,11 +408,12 @@ private struct UsedByRow: View {
     @EnvironmentObject var apiClient: APIClient
     @Environment(\.theme) private var theme
     @State private var statusRow: StatusRow?
+    @State private var statusError: String?
 
     var body: some View {
         VStack(spacing: 6) {
             Button(action: open) {
-                HStack(spacing: 8) {
+                HStack(spacing: Space.sm) {
                     Circle().fill(dotColor)
                         .frame(width: 8, height: 8)
                     VStack(alignment: .leading, spacing: 1) {
@@ -437,7 +433,7 @@ private struct UsedByRow: View {
                         .foregroundStyle(theme.textMuted)
                         .accessibilityHidden(true)   // navigation affordance
                 }
-                .padding(.vertical, 4)
+                .padding(.vertical, Space.xs)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -447,9 +443,21 @@ private struct UsedByRow: View {
                     statusRow = updated
                 }
             }
+            // The probe actions above come from this source's status row; a
+            // failed request used to leave them silently absent.
+            if let statusError {
+                Text("Probe state could not be loaded — \(statusError)")
+                    .font(.caption2)
+                    .foregroundStyle(theme.danger)
+            }
         }
         .task(id: source.id) {
-            statusRow = try? await apiClient.api.statusRow(source.id)
+            do {
+                statusRow = try await apiClient.api.statusRow(source.id)
+                statusError = nil
+            } catch {
+                statusError = error.localizedDescription
+            }
         }
     }
 

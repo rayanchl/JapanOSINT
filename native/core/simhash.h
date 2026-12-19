@@ -338,7 +338,9 @@
 
 /* Candidates examined per item. A 16-bit band bucket is ~N/65536 rows, so this
  * is unreachable in normal data; it is a latency guard against a degenerate
- * bucket. Hitting it costs recall inside that one bucket only. */
+ * bucket. Hitting it costs recall inside that one bucket only. They are the
+ * first in uid order (deterministic: the same corpus clusters the same way),
+ * and a hit is recorded beside the row (simhash_cluster_truncated). */
 #define SIMHASH_MAX_CANDIDATES 256
 
 /* Distinct clusters one item may merge in a single call. Cost bound AND drift
@@ -404,5 +406,14 @@ void simhash_on_item_segmented(db_handle *db, const char *tenant_id,
  * return of 0 means the corpus is fully fingerprinted, which is the normal
  * steady state and costs one empty index range read. */
 long simhash_backfill(db_handle *db, int limit, volatile int *cancel);
+
+/* How many bounds decided `uid`'s cluster from part of what it could have
+ * seen (0: none — the cluster is what every candidate said): the candidate
+ * cap (SIMHASH_MAX_CANDIDATES) and the merge cap (SIMHASH_MAX_MERGE_CLUSTERS).
+ * `why` (may be NULL) gets one line naming them, for a reader of the row: a
+ * cluster decided under a bound is stated as such, never only logged. The
+ * record is cleared when a later join of the row is not bounded. */
+int simhash_cluster_truncated(db_handle *db, const char *uid, char *why,
+                              size_t why_cap);
 
 #endif

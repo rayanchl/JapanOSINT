@@ -39,10 +39,16 @@ typedef struct {
   double cos, dist;                 /* NAN = not measured                   */
 } dpair;
 
+/* The error text can carry sqlite3_errmsg() or a camera id, either of which
+ * may hold a quote or a backslash: built with cJSON so the reply is always
+ * valid JSON. */
 static char *err_json(int *status, int code, const char *error) {
   *status = code;
-  char *s = malloc(64 + strlen(error));
-  if (s) sprintf(s, "{\"error\":\"%s\"}", error);
+  cJSON *o = cJSON_CreateObject();
+  if (!o) return NULL;
+  cJSON_AddStringToObject(o, "error", error ? error : "");
+  char *s = cJSON_PrintUnformatted(o);
+  cJSON_Delete(o);
   return s;
 }
 

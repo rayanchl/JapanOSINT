@@ -19,7 +19,7 @@ WORKDIR /app
 COPY native/ native/
 COPY grammars/ grammars/
 WORKDIR /app/native
-RUN make -j"$(nproc)" && rm -rf obj
+RUN make -j"$(nproc)" && strip --strip-debug bin/japanosint && rm -rf obj
 
 # ---- runtime --------------------------------------------------------------
 FROM ubuntu:24.04

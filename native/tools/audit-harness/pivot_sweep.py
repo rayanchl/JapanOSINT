@@ -142,11 +142,13 @@ TYPE_SAMPLE = {
     "aircraft":  "3c6444",                  # an airliner's ICAO24 address
     "place":     "Tokyo",
     "document":  "10.1038/nature12373",     # a DOI
+    "text":      "Toyota",                  # a free-text search: the word the unlabelled rows were swept with
 }
 # A more exact sample where the card's PROVENANCE names the parameter the
 # entity is bound to: `?imo={qd}` wants a number, `?shipname={q}` a name.
-# (type, sample). --self-test checks every key against the table in
-# core/source_card.c, so this cannot quietly disagree with the card.
+# (type, sample). --self-test checks every key against THE parameter table
+# (core/route_types.c RT_PARAMS) mapped to the card by route_card_bits, so
+# this cannot quietly disagree with the card.
 PARAM_SAMPLE = {
     "ip": ("domain_ip", "8.8.8.8"), "ipaddress": ("domain_ip", "8.8.8.8"),
     "ipaddr": ("domain_ip", "8.8.8.8"), "resource": ("domain_ip", "8.8.8.8"),
@@ -1248,14 +1250,27 @@ def self_test():
         check("WANT_SAMPLE[%s] passes its own gate" % w, want_ok(w, e), True)
     check("a name is not a domain", want_ok("domain", "Linus Torvalds"), False)
     check("a name is not numeric", want_ok("numeric", "Toyota"), False)
-    # 2. PARAM_SAMPLE agrees with the card's own table (core/source_card.c)
-    src = open(os.path.join(NATIVE, "core", "source_card.c"), encoding="utf-8").read()
-    table = dict(re.findall(r'\{\s*"([a-z0-9]+)",\s*SC_ET_([A-Z_]+)\s*\}', src))
-    check("the card's parameter table was found", len(table) > 50, True)
+    # 2. PARAM_SAMPLE agrees with THE parameter table (core/route_types.c
+    #    RT_PARAMS) read through the one router -> card mapping
+    #    (route_card_bits) — since 2026-12-13 the card has no table of its own
+    src = open(os.path.join(NATIVE, "core", "route_types.c"), encoding="utf-8").read()
+    body = re.search(r"unsigned route_card_bits\(unsigned rt, int any\) \{(.*?)\n\}", src, re.S)
+    to_card = {}
+    for rts, et in re.findall(r"if \(rt & \(?([A-Z_ |]+?)\)?\) m \|= SC_ET_([A-Z_]+);",
+                              body.group(1) if body else ""):
+        for rt in re.findall(r"RT_[A-Z_]+", rts):
+            to_card.setdefault(rt, set()).add(et.lower())
+    check("the router -> card mapping was found", len(to_card) >= 12, True)
+    table = {}
+    for name, bits in re.findall(r'\{\s*"([a-z0-9]+)",\s*([A-Z_ |0]+?),\s*(?:0|TXT)\s*\}', src):
+        table[name] = set().union(*(to_card.get(rt, set())
+                                    for rt in re.findall(r"RT_[A-Z_]+", bits)))
+    check("the parameter table was found", len(table) > 100, True)
     for k, (t, _) in PARAM_SAMPLE.items():
-        check("PARAM_SAMPLE[%s] type" % k, table.get(k, "").lower(), t)
-    check("every card type has a sample", sorted(TYPE_SAMPLE),
-          sorted(set(v.lower() for v in table.values())))
+        check("PARAM_SAMPLE[%s] maps to %s" % (k, t), t in table.get(k, set()), True)
+    card_types = set().union(*to_card.values()) | (
+        {"text"} if body and "SC_ET_TEXT" in body.group(1) else set())
+    check("every card type has a sample", sorted(TYPE_SAMPLE), sorted(card_types))
     # 2b. ROUTE_SAMPLE speaks core/route_types.c's vocabulary, and each value
     #     passes the gate of the shape it stands for
     rsrc = open(os.path.join(NATIVE, "core", "route_types.c"), encoding="utf-8").read()

@@ -28,7 +28,7 @@
 set -euo pipefail
 # Derive the repo root from this script's own location. It used to be the
 # hardcoded absolute path of the machine the harness was written on
-# (/Users/rayan/JapanOSINT), so the suite could not run anywhere else — on this
+# (a home-directory checkout), so the suite could not run anywhere else — on this
 # WSL checkout it failed before executing a single test, which meant a whole
 # audit ran with no regression suite available. `cd`-based resolution follows
 # the checkout wherever it lives; JO_REPO_ROOT still overrides for odd layouts.

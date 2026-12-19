@@ -3,14 +3,75 @@
 #include "entity_enrich.h"
 #include "entitystore.h"
 #include "entity_vec.h"
+#include "entity_review.h"
+#include "thresholds.h"
 #include "prompts.h"
 #include "llm_fault.h"
+#include "../lib/jpnorm.h"
+#include "../lib/vecindex.h"      /* vecindex_served_model: the judge's model */
 #include "../third_party/sqlite3.h"
 #include "../third_party/cJSON.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "lib/joenv.h"
+
+/* ── grounding ───────────────────────────────────────────────────────────
+ *
+ * The model's values used to be stored as written, with a confidence mapped
+ * from the model's own high/medium/low: nothing checked that the item said
+ * them. With the grammar now admitting any script (grammars/
+ * entity_extraction.gbnf), a translated, romanised or invented value would go
+ * straight into the graph. A value is kept only if the item's own text holds
+ * it (both sides folded the same way). */
+static long g_ungrounded;
+
+long entity_enrich_ungrounded(void) {
+  return __atomic_load_n(&g_ungrounded, __ATOMIC_RELAXED);
+}
+
+/* copy without the separators a phone number is written with */
+static char *phone_compact(const char *s) {
+  char *o = malloc(strlen(s) + 1);
+  if (!o) return NULL;
+  size_t w = 0;
+  for (; *s; s++)
+    if (!strchr(" -.()", *s)) o[w++] = *s;
+  o[w] = 0;
+  return o;
+}
+
+int entity_value_grounded(const char *folded_text, const char *value,
+                          const char *type) {
+  if (!folded_text || !value) return 0;
+  char *fv = jpnorm_fold_dup(value);
+  if (!fv) return 0;
+  int ok = 0;
+  if (fv[0]) {
+    ok = strstr(folded_text, fv) != NULL;
+    if (!ok && type && !strcmp(type, "phone")) {
+      char *ct = phone_compact(folded_text), *cv = phone_compact(fv);
+      ok = ct && cv && cv[0] && strstr(ct, cv) != NULL;
+      free(ct); free(cv);
+    }
+  }
+  free(fv);
+  return ok;
+}
+
+/* the item's whole text, folded: title, body and summary */
+static char *item_text_folded(const char *title, const char *body,
+                              const char *summary) {
+  size_t L = (title ? strlen(title) : 0) + (body ? strlen(body) : 0) +
+             (summary ? strlen(summary) : 0) + 4;
+  char *raw = malloc(L);
+  if (!raw) return NULL;
+  snprintf(raw, L, "%s\n%s\n%s", title ? title : "", body ? body : "",
+           summary ? summary : "");
+  char *f = jpnorm_fold_dup(raw);
+  free(raw);
+  return f;
+}
 
 
 /* first balanced {...} -> cJSON (== llmClient completeJSON tolerance). */
@@ -31,11 +92,24 @@ static cJSON *extract_json(const char *raw) {
   return NULL;
 }
 
-static double conf_of(const char *c) {
-  if (c && !strcmp(c, "high"))   return 0.9;
-  if (c && !strcmp(c, "medium")) return 0.6;
-  if (c && !strcmp(c, "low"))    return 0.3;
-  return 0.5;                                  /* CONF[..] ?? 0.5 */
+/* entity_resolve_state (defined with the resolver below): the extractor's
+ * oldest-first keyset lives in the same small table. */
+static void  resolve_state_ensure(sqlite3 *h);
+static char *state_get(sqlite3 *h, const char *k);
+static void  state_set(sqlite3 *h, const char *k, const char *v);
+
+/* MENTION CONFIDENCE FROM THE GROUNDING (2026-12-13), not from the model's
+ * own high/medium/low label (a self-assessment nothing checked): a value the
+ * item holds byte for byte is mention_prior_exact; one found only after
+ * width/kana/case folding (or, for a phone, without its separators) is
+ * mention_prior_folded. Both are priors in core/thresholds.c, not
+ * measurements. */
+static double mention_conf(const char *title, const char *body,
+                           const char *summary, const char *value) {
+  int exact = value && *value &&
+              ((title && strstr(title, value)) || (body && strstr(body, value)) ||
+               (summary && strstr(summary, value)));
+  return threshold_get(exact ? "mention_prior_exact" : "mention_prior_folded");
 }
 
 static char *dupcol(sqlite3_stmt *s, int i) {
@@ -43,31 +117,104 @@ static char *dupcol(sqlite3_stmt *s, int i) {
   return c ? strdup(c) : NULL;
 }
 
-typedef struct { char *uid,*src,*title,*body,*summary,*lang; } prow;
+/* The item's own 法人番号, when its properties state one (a corporate
+ * registry record does): the identifier es_upsert_entity_ident keys the
+ * company on. Only for a company named exactly as the item's title — the
+ * record ABOUT that company — never for every company the text mentions. */
+static int item_corp_number(const char *props_json, const char *title,
+                            const char *value, char out[14]) {
+  if (!props_json || !title || !value) return 0;
+  char *ft = jpnorm_fold_dup(title), *fv = jpnorm_fold_dup(value);
+  int same = ft && fv && fv[0] && !strcmp(ft, fv);
+  free(ft); free(fv);
+  if (!same) return 0;
+  cJSON *p = cJSON_Parse(props_json);
+  if (!cJSON_IsObject(p)) { cJSON_Delete(p); return 0; }
+  static const char *const KEYS[] = { "corporate_number", "corporateNumber",
+                                      "houjin_bangou", "法人番号", NULL };
+  int ok = 0;
+  for (int k = 0; KEYS[k] && !ok; k++) {
+    const cJSON *v = cJSON_GetObjectItem(p, KEYS[k]);
+    char num[32];
+    if (cJSON_IsString(v)) ok = entity_corp_number(v->valuestring, out);
+    else if (cJSON_IsNumber(v) && v->valuedouble >= 1e12 && v->valuedouble < 1e13) {
+      snprintf(num, sizeof num, "%.0f", v->valuedouble);
+      ok = entity_corp_number(num, out);
+    }
+  }
+  cJSON_Delete(p);
+  return ok;
+}
+
+typedef struct { char *uid,*src,*title,*body,*summary,*lang,*props,*fetched; } prow;
+
+/* Every other call takes the OLDEST pending items instead of the newest, from
+ * a persisted keyset (entity_resolve_state 'extract_old_at'/'extract_old_uid')
+ * that wraps when it reaches the end. Newest-first alone meant a corpus that
+ * grows faster than the extractor drains it never reached an old item. */
+static unsigned g_extract_calls;
+
+#define EXTRACT_SELECT \
+  "SELECT i.uid,i.source_id,i.title,i.body,i.summary,i.language," \
+  "i.properties,i.fetched_at" \
+  " FROM intel_items i" \
+  " LEFT JOIN entity_extraction_state st ON st.item_uid=i.uid" \
+  " WHERE (st.item_uid IS NULL OR (st.extracted_at='' AND st.failed_count<5))" \
+  "   AND (i.title IS NOT NULL OR i.body IS NOT NULL OR i.summary IS NOT NULL)" \
+  /* The pipeline's own synthesis row: entities the MODEL wrote, which      \
+   * extracted here would enter the entity graph as mentions in a           \
+   * collected record. The run's real entities are already linked to it    \
+   * by pipeline.c with their own provenance. */                            \
+  "   AND (i.record_type IS NULL OR i.record_type <> 'osint_search_run')"
+
+static long g_cliques_skipped;
+long entity_enrich_cliques_skipped(void) {
+  return __atomic_load_n(&g_cliques_skipped, __ATOMIC_RELAXED);
+}
+static long g_lists_at_cap;
+long entity_enrich_lists_at_cap(void) {
+  return __atomic_load_n(&g_lists_at_cap, __ATOMIC_RELAXED);
+}
 
 int entity_enrich_extract(db_handle *db, llm_client *llm, int batch) {
   sqlite3 *h = db->h;
   int TIMEOUT = jo_env_int_strict("LLM_TIMEOUT_MS", 30000, 1, INT_MAX);
   if (batch <= 0) batch = jo_env_int_strict("ENTITY_BACKFILL_BATCH", 50, 1, INT_MAX);
+  /* The grammar admits ENTITY_EXTRACT_MAX entities; an object is up to ~120
+   * tokens, so 1024 tokens cut a long list mid-object and the unparseable
+   * answer was held against the item (retired after 5). */
+  int max_tokens = jo_env_int_strict("JO_ENTITY_EXTRACT_MAX_TOKENS",
+                                     ENTITY_EXTRACT_MAX_TOKENS, 256, 65536);
 
   /* fetch the pending batch first (== JS stmtPending.all), then close it
    * before doing the per-item writes. */
-  prow *rows = calloc(batch, sizeof(prow));
+  prow *rows = calloc((size_t)batch, sizeof(prow));
+  if (!rows) return 0;
   int nr = 0;
   sqlite3_stmt *s;
-  if (sqlite3_prepare_v2(h,
-      "SELECT i.uid,i.source_id,i.title,i.body,i.summary,i.language"
-      " FROM intel_items i"
-      " LEFT JOIN entity_extraction_state st ON st.item_uid=i.uid"
-      " WHERE (st.item_uid IS NULL OR (st.extracted_at='' AND st.failed_count<5))"
-      "   AND (i.title IS NOT NULL OR i.body IS NOT NULL OR i.summary IS NOT NULL)"
-      /* The pipeline's own synthesis row: entities the MODEL wrote, which
-       * extracted here would enter the entity graph as mentions in a
-       * collected record. The run's real entities are already linked to it
-       * by pipeline.c with their own provenance. */
-      "   AND (i.record_type IS NULL OR i.record_type <> 'osint_search_run')"
-      " ORDER BY i.fetched_at DESC LIMIT ?1", -1, &s, NULL) == SQLITE_OK) {
+  int oldest = (__atomic_fetch_add(&g_extract_calls, 1, __ATOMIC_RELAXED) & 1u) != 0;
+  char *wm_at = NULL, *wm_uid = NULL;
+  if (oldest) {
+    resolve_state_ensure(h);
+    wm_at = state_get(h, "extract_old_at");
+    wm_uid = state_get(h, "extract_old_uid");
+  }
+  int keyset = oldest && wm_at && wm_uid;
+  /* (fetched_at, uid) > (?2, ?3) as a range on fetched_at the index can
+   * seek to, so a lap does not rescan the items it already passed. */
+  const char *sql = !oldest
+    ? EXTRACT_SELECT " ORDER BY i.fetched_at DESC LIMIT ?1"
+    : keyset
+    ? EXTRACT_SELECT "   AND i.fetched_at >= ?2"
+                     "   AND (i.fetched_at > ?2 OR i.uid > ?3)"
+                     " ORDER BY i.fetched_at ASC, i.uid ASC LIMIT ?1"
+    : EXTRACT_SELECT " ORDER BY i.fetched_at ASC, i.uid ASC LIMIT ?1";
+  if (sqlite3_prepare_v2(h, sql, -1, &s, NULL) == SQLITE_OK) {
     sqlite3_bind_int(s, 1, batch);
+    if (keyset) {
+      sqlite3_bind_text(s, 2, wm_at, -1, SQLITE_TRANSIENT);
+      sqlite3_bind_text(s, 3, wm_uid, -1, SQLITE_TRANSIENT);
+    }
     while (nr < batch && sqlite3_step(s) == SQLITE_ROW) {
       rows[nr].uid     = dupcol(s, 0);
       rows[nr].src     = dupcol(s, 1);
@@ -75,13 +222,23 @@ int entity_enrich_extract(db_handle *db, llm_client *llm, int batch) {
       rows[nr].body    = dupcol(s, 3);
       rows[nr].summary = dupcol(s, 4);
       rows[nr].lang    = dupcol(s, 5);
+      rows[nr].props   = dupcol(s, 6);
+      rows[nr].fetched = dupcol(s, 7);
       if (rows[nr].uid) nr++;
     }
     sqlite3_finalize(s);
+  } else {
+    /* A query that does not prepare read as "nothing pending" (attempted=0)
+     * every tick; say why instead. */
+    fprintf(stderr, "[entity-enrich] pending-items query failed: %s\n",
+            sqlite3_errmsg(h));
   }
+  free(wm_at); free(wm_uid);
 
   const char *grammar = grammar_load("entity_extraction");
   int processed = 0, failed = 0, deferred = 0;
+  long grounded = 0, ungrounded = 0;
+  int lists_capped = 0, cliques_skipped = 0;
 
   for (int r = 0; r < nr; r++) {
     prow *pr = &rows[r];
@@ -89,7 +246,7 @@ int entity_enrich_extract(db_handle *db, llm_client *llm, int batch) {
                                             pr->lang, pr->src);
     long t0 = llm_fault_now_ms();
     char *raw = llm_complete(llm, prompt, grammar && *grammar ? grammar : NULL,
-                             1024, 0.1, TIMEOUT);
+                             max_tokens, 0.1, TIMEOUT);
     long elapsed = llm_fault_now_ms() - t0;
     free(prompt);
     /* failed_count is a verdict on the ITEM, and an item at 5 is never
@@ -124,6 +281,23 @@ int entity_enrich_extract(db_handle *db, llm_client *llm, int batch) {
       continue;
     }
 
+    char *folded = item_text_folded(pr->title, pr->body, pr->summary);
+    if (!folded) {                  /* out of memory: try the item next tick */
+      cJSON_Delete(out);
+      deferred = nr - r;
+      fprintf(stderr, "[entity-enrich] out of memory folding %s; %d item(s) "
+                      "left for the next tick\n", pr->uid, deferred);
+      break;
+    }
+    /* The grammar's ceiling reached: the model may have had more to name.
+     * Counted and logged, never silent (entity_enrich_lists_at_cap). */
+    if (cJSON_GetArraySize(list) >= ENTITY_EXTRACT_MAX) {
+      lists_capped++;
+      __atomic_add_fetch(&g_lists_at_cap, 1, __ATOMIC_RELAXED);
+      fprintf(stderr, "[entity-enrich] %s: the model named %d entities, the "
+                      "grammar's maximum; any further ones were not extracted\n",
+              pr->uid, ENTITY_EXTRACT_MAX);
+    }
     sqlite3_exec(h, "BEGIN", 0, 0, 0);
     char **ids = NULL; int nids = 0, cids = 0;
     cJSON *ent;
@@ -132,11 +306,19 @@ int entity_enrich_extract(db_handle *db, llm_client *llm, int batch) {
       cJSON *et = cJSON_GetObjectItem(ent, "type");
       if (!cJSON_IsString(ev) || !ev->valuestring[0] ||
           !cJSON_IsString(et) || !et->valuestring[0]) continue;
-      char *id = es_upsert_entity(db, et->valuestring, ev->valuestring);
+      if (!entity_value_grounded(folded, ev->valuestring, et->valuestring)) {
+        ungrounded++;
+        __atomic_add_fetch(&g_ungrounded, 1, __ATOMIC_RELAXED);
+        continue;
+      }
+      grounded++;
+      char jcn[14];
+      int has_jcn = item_corp_number(pr->props, pr->title, ev->valuestring, jcn);
+      char *id = es_upsert_entity_ident(db, et->valuestring, ev->valuestring,
+                                        has_jcn ? jcn : NULL, NULL);
       if (!id) continue;
-      cJSON *ec = cJSON_GetObjectItem(ent, "confidence");
       es_add_mention(db, id, pr->uid, pr->src, ev->valuestring, "body",
-                     conf_of(cJSON_IsString(ec) ? ec->valuestring : NULL),
+                     mention_conf(pr->title, pr->body, pr->summary, ev->valuestring),
                      "ner-llm");
       int dup = 0;
       for (int k = 0; k < nids; k++) if (!strcmp(ids[k], id)) { dup = 1; break; }
@@ -160,12 +342,33 @@ int entity_enrich_extract(db_handle *db, llm_client *llm, int batch) {
       }
       ids[nids++] = id;
     }
-    /* co_mention edges among distinct entities in the same item */
-    for (int a = 0; a < nids; a++)
-      for (int b = a + 1; b < nids; b++)
-        es_add_relationship(db, ids[a], ids[b], "co_mention", 1.0, pr->uid);
+    /* co_mention edges among distinct entities in the same item: ONE edge per
+     * unordered pair, written in canonical order (smaller id first) so A-B
+     * and B-A are one edge, at the co_mention prior (weight below 1: being
+     * named in the same text is weak evidence; a second item raises it by
+     * noisy-OR, the item being the origin). An item naming more than
+     * co_mention_max_entities gets no clique at all — a directory or a list
+     * page would otherwise tie every name on it to every other — and that is
+     * counted (entity_enrich_cliques_skipped) and logged. */
+    int clique_max = jo_env_int_strict("JO_CO_MENTION_MAX_ENTITIES",
+                                       CO_MENTION_MAX_ENTITIES, 2, 10000);
+    if (nids > clique_max) {
+      cliques_skipped++;
+      __atomic_add_fetch(&g_cliques_skipped, 1, __ATOMIC_RELAXED);
+      fprintf(stderr, "[entity-enrich] %s: %d entities, over %d; no co_mention "
+                      "edges written for this item\n", pr->uid, nids, clique_max);
+    } else {
+      double w = threshold_get("edge_prior_co_mention");
+      for (int a = 0; a < nids; a++)
+        for (int b = a + 1; b < nids; b++) {
+          int lo = strcmp(ids[a], ids[b]) < 0;
+          es_add_relationship_from(db, lo ? ids[a] : ids[b], lo ? ids[b] : ids[a],
+                                   "co_mention", w, pr->uid, pr->uid);
+        }
+    }
     for (int k = 0; k < nids; k++) free(ids[k]);
     free(ids);
+    free(folded);
     if (sqlite3_prepare_v2(h,
         "INSERT OR REPLACE INTO entity_extraction_state"
         " (item_uid,extracted_at,extractor_version,failed_count)"
@@ -192,13 +395,33 @@ int entity_enrich_extract(db_handle *db, llm_client *llm, int batch) {
     processed++;
   }
 
+  /* The oldest-first keyset moves past every item this call reached (a
+   * deferred tail is met again next lap or by a newest-first call), and wraps
+   * to the start when a window came back short: the end was reached. */
+  if (oldest) {
+    int reached = nr - deferred;
+    if (nr < batch && deferred == 0) {
+      state_set(h, "extract_old_at", NULL);
+      state_set(h, "extract_old_uid", NULL);
+    } else if (reached > 0 && rows[reached - 1].fetched) {
+      state_set(h, "extract_old_at", rows[reached - 1].fetched);
+      state_set(h, "extract_old_uid", rows[reached - 1].uid);
+    }
+  }
   for (int r = 0; r < nr; r++) {
     free(rows[r].uid); free(rows[r].src); free(rows[r].title);
     free(rows[r].body); free(rows[r].summary); free(rows[r].lang);
+    free(rows[r].props); free(rows[r].fetched);
   }
   free(rows);
-  fprintf(stderr, "[entity-enrich] extract: attempted=%d processed=%d failed=%d"
-                  " deferred=%d\n", nr - deferred, processed, failed, deferred);
+  /* ungrounded: values the model gave that the item's text does not hold,
+   * dropped (see entity_value_grounded) */
+  fprintf(stderr, "[entity-enrich] extract (%s): attempted=%d processed=%d "
+                  "failed=%d deferred=%d values_kept=%ld values_ungrounded=%ld "
+                  "lists_at_cap=%d cliques_skipped=%d\n",
+          oldest ? "oldest-first" : "newest-first",
+          nr - deferred, processed, failed, deferred, grounded, ungrounded,
+          lists_capped, cliques_skipped);
   return processed;
 }
 
@@ -417,7 +640,8 @@ static void reset_prefix_cursor(sqlite3 *h) {
  * stored neighbours of the same type and scope with cosine >=
  * entity_vec_cos_floor() become candidates for the SAME judge. Nothing about
  * the decision changes: a vector neighbour is a question, recorded as same=0
- * when the judge says so, and merged only by the union pass's 0.7 rule.
+ * when the judge says so, and merged only by entity_merge_decide()
+ * (core/entity_review.h): a shared exact identifier, else the review queue.
  *
  * Its own keyset (entity_resolve_state 'vec_after', by entity_id) walks the
  * entities that have a vector. An entity's candidates are taken whole or not
@@ -534,12 +758,30 @@ int entity_enrich_resolve(db_handle *db, llm_client *llm, int batch) {
   int n_prefix = ps.n - n_vec;
 
   sqlite3_stmt *s;
+  /* The verdict is constrained ({same, confidence, reason}); it used to be a
+   * raw completion whose first {...} was parsed. */
+  const char *dgram = grammar_load("entity_dedup");
+  /* Which model gave the verdicts: kept with every queued pair, so verdicts
+   * of two models are never read as one. "" when it cannot be read. */
+  char model[256] = "";
+  if (ps.n > 0 &&
+      vecindex_served_model(llm->http, llm->base_url, model, sizeof model) != 0)
+    model[0] = 0;
+  double vmin = threshold_get("entity_merge_verdict_min");
+  int queued = 0, rejected = 0, merged = 0;
   int attempted = 0, decided = 0, deferred = 0, last_attempted = -1;
   for (int i = 0; i < ps.n && attempted < batch; i++) {
     if (es_merge_pair_exists(db, ps.v[i].a, ps.v[i].b)) { last_attempted = i; continue; }
+    if (merged > 0) {           /* folded away by a merge earlier this tick */
+      char *ca = canonical_of(h, ps.v[i].a), *cb = canonical_of(h, ps.v[i].b);
+      int gone = !ca || !cb;
+      free(ca); free(cb);
+      if (gone) { last_attempted = i; continue; }
+    }
     char *pr = prompt_entity_dedup(ps.v[i].ty, ps.v[i].ca, ps.v[i].cb);
     long t0 = llm_fault_now_ms();
-    char *raw = llm_complete(llm, pr, NULL, 512, 0.2, TIMEOUT);
+    char *raw = llm_complete(llm, pr, dgram && *dgram ? dgram : NULL, 512, 0.2,
+                             TIMEOUT);
     long elapsed = llm_fault_now_ms() - t0;
     free(pr);
     /* An outage says nothing about the pair: stop, and leave the cursor
@@ -556,10 +798,18 @@ int entity_enrich_resolve(db_handle *db, llm_client *llm, int batch) {
     cJSON *cf = out ? cJSON_GetObjectItem(out, "confidence") : NULL;
     if (sm && cJSON_IsBool(sm) && cf && cJSON_IsNumber(cf)) {
       cJSON *rs = cJSON_GetObjectItem(out, "reason");
+      const char *reason = (rs && cJSON_IsString(rs)) ? rs->valuestring : NULL;
       es_record_merge(db, ps.v[i].a, ps.v[i].b, cJSON_IsTrue(sm),
-                      cf->valuedouble,
-                      (rs && cJSON_IsString(rs)) ? rs->valuestring : NULL);
+                      cf->valuedouble, reason);
       decided++;
+      /* decided now, with the model that answered */
+      if (cJSON_IsTrue(sm) && cf->valuedouble >= vmin) {
+        entity_decision d = entity_merge_decide(db, ps.v[i].a, ps.v[i].b,
+                                                cf->valuedouble, reason, model);
+        if (d == ENTITY_DECIDE_MERGED) merged++;
+        else if (d == ENTITY_DECIDE_QUEUED) queued++;
+        else if (d == ENTITY_DECIDE_REJECTED) rejected++;
+      }
     }
     if (out) cJSON_Delete(out);
   }
@@ -593,31 +843,57 @@ int entity_enrich_resolve(db_handle *db, llm_client *llm, int batch) {
                     "%d by norm_key prefix\n", n_vec, entity_vec_cos_floor(),
             n_prefix);
 
-  /* union pass: fold same=1 & confidence>=0.7 (RESOLVE_THRESHOLD) */
-  int merged = 0;
-  if (sqlite3_prepare_v2(h, "SELECT entity_a,entity_b FROM entity_merges"
-      " WHERE same=1 AND confidence>=0.7", -1, &s, NULL) == SQLITE_OK) {
+  /* The other confident verdicts: ones recorded before this rule (the union
+   * pass used to merge every same=1 at >= 0.7 on the judge's word alone) and
+   * pairs still pending review, whose corroboration may have arrived since.
+   * Each goes through the same decision; a pair a person (or the 法人番号
+   * check) has closed is not revisited. A verdict from before the queue
+   * carries no model: it is queued with model "" (unknown). Collected first,
+   * because a merge rewrites entity_merges' neighbourhood. */
+  entity_review_ensure(db);
+  if (sqlite3_prepare_v2(h,
+      "SELECT m.entity_a,m.entity_b,m.confidence,m.reason,r.model"
+      " FROM entity_merges m LEFT JOIN entity_merge_review r"
+      "   ON r.entity_a=m.entity_a AND r.entity_b=m.entity_b"
+      " WHERE m.same=1 AND m.confidence>=?1"
+      "   AND (r.status IS NULL OR r.status='pending')", -1, &s, NULL) == SQLITE_OK) {
+    sqlite3_bind_double(s, 1, vmin);
+    typedef struct { char *a, *b, *reason, *model; double conf; } cand;
+    cand *cv = NULL; int nc = 0, cc = 0;
     while (sqlite3_step(s) == SQLITE_ROW) {
-      char *ea = strdup((const char *)sqlite3_column_text(s, 0));
-      char *eb = strdup((const char *)sqlite3_column_text(s, 1));
-      /* skip if either side already folded away this tick */
-      int ok = 1;
-      for (int w = 0; w < 2; w++) {
-        sqlite3_stmt *q;
-        if (sqlite3_prepare_v2(h, "SELECT 1 FROM entities WHERE entity_id=?1",
-                               -1, &q, NULL) == SQLITE_OK) {
-          sqlite3_bind_text(q, 1, w ? eb : ea, -1, SQLITE_TRANSIENT);
-          if (sqlite3_step(q) != SQLITE_ROW) ok = 0;
-          sqlite3_finalize(q);
+      if (nc == cc) {
+        int ncap = cc ? cc * 2 : 16;
+        cand *nv = realloc(cv, (size_t)ncap * sizeof *cv);
+        if (!nv) {
+          fprintf(stderr, "[entity-enrich] out of memory after %d stored "
+                          "verdict(s); the rest are decided next tick\n", nc);
+          break;
         }
+        cv = nv; cc = ncap;
       }
-      if (ok && es_union_entities(db, ea, eb)) merged++;
-      free(ea); free(eb);
+      cv[nc].a = dupcol(s, 0);
+      cv[nc].b = dupcol(s, 1);
+      cv[nc].conf = sqlite3_column_double(s, 2);
+      cv[nc].reason = dupcol(s, 3);
+      cv[nc].model = dupcol(s, 4);
+      nc++;
     }
     sqlite3_finalize(s);
+    for (int k = 0; k < nc; k++) {
+      if (cv[k].a && cv[k].b) {
+        entity_decision d = entity_merge_decide(db, cv[k].a, cv[k].b, cv[k].conf,
+                                                cv[k].reason, cv[k].model);
+        if (d == ENTITY_DECIDE_MERGED) merged++;
+        else if (d == ENTITY_DECIDE_REJECTED) rejected++;
+      }
+      free(cv[k].a); free(cv[k].b); free(cv[k].reason); free(cv[k].model);
+    }
+    free(cv);
   }
-  fprintf(stderr, "[entity-enrich] resolve: attempted=%d decided=%d merged=%d\n",
-          attempted, decided, merged);
+  fprintf(stderr, "[entity-enrich] resolve: attempted=%d decided=%d merged=%d "
+                  "(shared identifier) queued_for_review=%d rejected=%d "
+                  "(different 法人番号)\n",
+          attempted, decided, merged, queued, rejected);
   return merged;
 }
 

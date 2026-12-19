@@ -10,6 +10,7 @@
 #include "source.h"
 #include "lib/overpass.h"
 #include <stdio.h>
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -55,9 +56,26 @@ static cJSON *map(cJSON *el, int i, double lon, double lat, void *ud) {
   if (!tt) tt = ov_tag(el, "man_made");
   if (tt) cJSON_AddStringToObject(p, "tower_type", tt);
   else cJSON_AddItemToObject(p, "tower_type", cJSON_CreateNull());
-  const char *h = ov_tag(el, "height");           /* parseFloat||null */
+  /* OSM `height` is free text ("45", "45 m", "approx. 30", "unknown").
+   * atof() read every non-number as 0 m. A number counts only when the whole
+   * tag is a number with an optional metre unit; anything else stays as the
+   * text the mapper wrote (height_raw) and height_m is null. */
+  const char *h = ov_tag(el, "height");
+  double hm = 0;
+  int hok = 0;
+  if (h) {
+    char *end = NULL;
+    hm = strtod(h, &end);
+    if (end && end != h) {
+      while (*end == ' ') end++;
+      if (*end == 'm' && (end[1] == 0 || end[1] == ' ')) end++;
+      while (*end == ' ') end++;
+      hok = (*end == 0) && isfinite(hm);
+    }
+  }
   cJSON_AddItemToObject(p, "height_m",
-                        h ? cJSON_CreateNumber(atof(h)) : cJSON_CreateNull());
+                        hok ? cJSON_CreateNumber(hm) : cJSON_CreateNull());
+  if (h && !hok) cJSON_AddStringToObject(p, "height_raw", h);
   const char *mp = ov_tag(el, "communication:mobile_phone");
   cJSON_AddStringToObject(p, "radio",
                           (mp && strcmp(mp, "yes") == 0) ? "mobile"

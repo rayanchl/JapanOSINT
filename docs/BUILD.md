@@ -114,25 +114,16 @@ override CFLAGS += -DJO_REPO_ROOT='"$(REPO_ROOT)"'
 so any `make`-produced binary resolves against its own checkout. Verified: all
 seven `.gbnf` files exist under `grammars/` and resolve.
 
-**The unfixed half.** Twelve `.c` files carry a fallback for when
-`-DJO_REPO_ROOT` is *not* passed:
+**The fallback.** A TU compiled without `-DJO_REPO_ROOT` (a hand-rolled `cc`
+line, an IDE index, an ad-hoc test harness) used to fall back, in twelve files,
+to a path on one developer's laptop. Since 2026-12-13 there is one fallback,
+in `core/reporoot.h`, included by every reader: `".."`, native/'s parent, which
+is the repo root as seen from where the binary normally runs (cwd `native/`).
+`core/catrust.c` and `core/breach_index.c` also honour a runtime
+`$JO_REPO_ROOT` (a relocated install) before the compiled-in value. A wrong
+root is still silent in one place, because:
 
-```c
-#ifndef JO_REPO_ROOT
-#define JO_REPO_ROOT "/Users/rayan/OSINTsaas"
-#endif
-```
-
-`core/breach_index.c:20`, `core/breach_jobs.c:14`, `core/breach_meta.c:10`,
-`core/camera_stills.c:95`, `core/db.c:17`, `core/evidence.c:21`,
-`core/keysapi.c:18`, `core/media.c:88`, `core/prompts.c:17`,
-`core/statusapi.c:39`, `core/uploadapi.c:33`, `main.c:33`.
-
-That path exists on exactly one machine in the world. It only bites when
-something compiles a TU without the Makefile — a hand-rolled `cc` line, an IDE
-index, an ad-hoc test harness — and then the failure is silent, because:
-
-**`grammar_load()` (`core/prompts.c:610-650`) caches the empty string on
+**`grammar_load()` (`core/prompts.c`, ~line 800) caches the empty string on
 failure.** A missing grammar file is cached as `""` for the process lifetime,
 `llm_chat` is then called with no grammar, and the LLM happily returns
 unconstrained prose that fails to parse — with no message anywhere saying "I
@@ -158,8 +149,11 @@ regardless.
 | `make audit-sources` | house rule 2's mechanical scan (`tests/audit_source_exhaustiveness.py`) for discarded data. Gates `collectors/sources/hp*_*.c` strictly (held at 0); reports the wider tree's heuristic count without failing on it — see `docs/SOURCE_EXHAUSTIVENESS.md` | anywhere (python3) |
 | `make asan-test` / `make tsan-test` | the same unit tests under ASan / TSan | Linux |
 | `make tsan-sched` | 90 s of the real scheduler worker pool under TSan | Linux (`setarch -R`) |
-| `native/tests/contract/run.sh` | route/JSON parity of the C server against committed Node fixtures | needs a built binary |
-| `native/tests/bench/run.sh` | per-route latency table | needs a built binary |
+| `make contract` → `native/tests/contract/run.sh` | route/JSON parity of the C server against committed Node fixtures (scratch DB unless `JO_DB` is set) | needs a built binary; by hand, not a CI gate |
+| `make rank-contract` → `native/tests/contract/rank_contract.sh` | `/api/intel/items` ranking/total/snippet/collapse shapes | `JO_DB` = a copy of a populated DB; by hand |
+| `native/tests/contract/source_contract.py` | runs sources and judges the rows they persisted | network; by hand |
+| `make bench` → `native/tests/bench/run.sh` | per-route latency table | needs a built binary; by hand |
+| `make bench-sink` → `native/tests/bench/bench_sink_rewrite.c` | sink cost of re-storing an unchanged feed (`N=` records) | scratch DB; by hand |
 
 **The contract fixtures are irreplaceable.** They were captured from
 `server/src/index.js`, deleted 2026-05-17 and not recoverable from git. Treat

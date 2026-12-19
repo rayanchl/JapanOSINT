@@ -261,10 +261,6 @@ static void t_misc(db_handle *db) {
   cJSON_ArrayForEach(l, j) if (!cJSON_IsNull(cJSON_GetObjectItem(l, "records_geocoded"))) nn = 0;
   ok(nn, "NULL db: counts are null (unmeasured), never 0");
   cJSON_Delete(j);
-
-  j = pj(miscapi_follow_recent(10));
-  ok(!strcmp(cJSON_GetObjectItem(j, "error")->valuestring, "not_implemented"), "follow/recent: honest not_implemented");
-  cJSON_Delete(j);
 }
 
 /* A deployed database keeps the CHECK list it was created with. Recreate the

@@ -94,7 +94,7 @@ Areas only skimmed / not substantiated: simhash.c internals, fts_schema.c, entit
 - Confidence: medium (needs concurrent operator writes).
 
 ### ENG-14  LOW  Missing TLS intermediates bundle fails silent when the path does not resolve
-- core/catrust.c:56-63 (fopen failure -> g_n=0, "say nothing"), 9-11 and 18-28 (compiled-in fallback `/Users/rayan/OSINTsaas`, or $JO_REPO_ROOT). A relocated binary/container that sets neither loses the nine-host fix with no log line; the engine then reports `tls_cause: no_local_issuer` for hosts that were fixed. PEM parse stops at the first bad entry (line 69) and silently drops the rest.
+- core/catrust.c:56-63 (fopen failure -> g_n=0, "say nothing"), 9-11 and 18-28 (compiled-in fallback `/Users/<user>/OSINTsaas`, or $JO_REPO_ROOT). A relocated binary/container that sets neither loses the nine-host fix with no log line; the engine then reports `tls_cause: no_local_issuer` for hosts that were fixed. PEM parse stops at the first bad entry (line 69) and silently drops the rest.
 - Fix: log once when the file is absent AND any `no_local_issuer` is later seen; log how many certs loaded; continue past a bad PEM block.
 - Confidence: medium.
 

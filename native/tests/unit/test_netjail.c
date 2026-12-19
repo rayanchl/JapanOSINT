@@ -188,13 +188,49 @@ int main(void) {
   setenv("JO_HTTP_BLOCK_PRIVATE", "0", 1);
   signal(SIGPIPE, SIG_IGN);
   printf("  sandbox mode on this host: %s\n", netjail_mode());
+  char why0[384];
+
+  /* 0. the child's environment is an allow-list: no server secret reaches a
+   *    media tool (a decoder bug could read /proc/self/environ). */
+  assert(netjail_env_allowed("PATH=/usr/bin"));
+  assert(netjail_env_allowed("LC_ALL=C.UTF-8") && netjail_env_allowed("TZ=UTC"));
+  assert(!netjail_env_allowed("JWT_SECRET=x"));
+  assert(!netjail_env_allowed("SHODAN_API_KEY=x"));
+  assert(!netjail_env_allowed("JO_BREACH_KEY=x"));
+  assert(!netjail_env_allowed("PATHX=1") && !netjail_env_allowed("LC_") &&
+         !netjail_env_allowed(NULL));
+  assert(!netjail_env_allowed("http_proxy=http://evil:1"));
+  {
+    setenv("JO_TEST_NETJAIL_SECRET", "s3cr3t", 1);
+    netjail *ej = netjail_new("http://example.invalid/a", NJ_PROXY, 1000,
+                              NULL, why0, sizeof why0);
+    if (ej) {
+      int path = 0;
+      for (char *const *e = netjail_envp(ej); *e; e++) {
+        assert(strncmp(*e, "JO_TEST_NETJAIL_SECRET=", 23) != 0);
+        if (!strncmp(*e, "PATH=", 5)) path = 1;
+      }
+      assert(path || !getenv("PATH"));
+      netjail_free(ej);
+    }
+    unsetenv("JO_TEST_NETJAIL_SECRET");
+  }
 
   /* 1. plans and URL surgery */
   char why[384];
   assert(netjail_plan("http://x/a", "http", why, sizeof why) == NJ_PROXY);
   assert(netjail_plan("https://x/a", "https", why, sizeof why) == NJ_PROXY);
-  assert(netjail_plan("rtsp://x/a", "rtsp", why, sizeof why) == NJ_RELAY);
-  assert(netjail_plan("rtsps://x/a", "rtsps", why, sizeof why) == NJ_RELAY);
+  if (!strcmp(netjail_mode(), "namespace")) {
+    assert(netjail_plan("rtsp://x/a", "rtsp", why, sizeof why) == NJ_RELAY);
+    assert(netjail_plan("rtsps://x/a", "rtsps", why, sizeof why) == NJ_RELAY);
+  }
+  /* proxy-only: rtsp is refused and the reason names the mode */
+  netjail_test_force_no_ns(1);
+  why[0] = '\0';
+  assert(netjail_plan("rtsp://x/a", "rtsp", why, sizeof why) < 0);
+  assert(strstr(why, "proxy-only"));
+  assert(netjail_plan("http://x/a", "http", why, sizeof why) == NJ_PROXY);
+  netjail_test_force_no_ns(0);
   assert(netjail_plan("rtmp://x/a", "rtmp", why, sizeof why) < 0);
   assert(netjail_plan("udp://x:1", "udp", why, sizeof why) < 0);
   int blocked = -1;

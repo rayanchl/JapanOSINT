@@ -8,6 +8,7 @@
 #ifndef JO_DB_H
 #define JO_DB_H
 
+#include <stddef.h>
 #include "../third_party/sqlite3.h"
 
 typedef struct { sqlite3 *h; } db_handle;
@@ -60,6 +61,25 @@ int  db_attach(db_handle *db, const char *db_path);
 db_handle *db_worker_open(db_handle *own, db_handle *fallback);
 void       db_worker_close(db_handle *own);
 
+/* Serve-path boot only, before any worker opens its own connection: a
+ * TRUNCATE checkpoint, which then has no reader to wait for. The scheduled
+ * wal-checkpoint pod is skipped whenever a collector holds a snapshot, so on
+ * a busy fleet the -wal only grows (66 GB in two days, 2026-12-05) and every
+ * later opener pays to read it. This bounds the log at each restart.
+ * JO_NO_BOOT_CHECKPOINT=1 skips it. Returns 0 when the log was truncated or
+ * the step was skipped, -1 otherwise (logged; never fatal). */
+int  db_boot_checkpoint(db_handle *db);
+
+/* The statements this process's connections have started and not finished
+ * (or stepped to a row and never reset), at least `min_age_sec` old, oldest
+ * information first come: "[3965s] SELECT ... | [12s] INSERT ...". `self`
+ * (may be NULL) is skipped. Lock-free with respect to SQLite: it reads what
+ * each connection's trace hook recorded, so it answers even while every
+ * connection is inside a call. Returns how many statements it listed. A
+ * diagnostic for the wal-checkpoint pod: the reader a TRUNCATE is waiting
+ * for is one of these. */
+int  db_readers_summary(char *buf, size_t cap, sqlite3 *self, int min_age_sec);
+
 /* PRAGMA integrity_check — returns 1 if "ok", else 0 (msg via out). */
 int  db_integrity_ok(db_handle *db, char *out, int out_sz);
 
@@ -93,5 +113,34 @@ void db_set_busy_ms(sqlite3 *h, long ms);
 /* The limit db_set_busy_ms last set on this handle, or -1 if none was set
  * (SQLite cannot report it; PRAGMA busy_timeout reads 0 under a handler). */
 long db_busy_ms_get(sqlite3 *h);
+
+/* The file db_open()/db_attach() use when given no path: $JO_DB, else the
+ * compiled-in live database ONLY after db_allow_default_path() (main() calls
+ * it for --serve, --sched and --live-db). Otherwise NULL, with the reason on
+ * stderr, and the open fails: a test or a tool never opens the live database
+ * by leaving JO_DB unset. */
+const char *db_default_path(void);
+void        db_allow_default_path(void);
+
+/* How many lines the JO_DB_SLOW_MS tracer has printed in this process (0 while
+ * it is off). For tests/unit/test_db_trace.c: the tracer shares the
+ * connection's one trace slot with two other diagnostics. */
+long db_slow_trace_lines(void);
+
+/* THE WAL GUARD (core/db.c, where the why is written down). Every connection
+ * db_open()/db_attach() makes wakes a guard thread once the log passes
+ * $JO_DB_WAL_TRUNCATE_MB (default 1024, 0 = off); the thread folds and
+ * truncates it on its own connection, with a backoff while readers hold it,
+ * and logs the statements open 5 s or more that hold it. No reader is
+ * interrupted (owner's decision 2026-12-14: a stray reader is fixed where the
+ * behaviour appears).
+ *
+ * db_wal_guard_once()       one pass on `own` (a connection of the caller's):
+ *                           1 = under `trunc_bytes` or truncated, 0 = still
+ *                           past it (logged with sizes and open statements),
+ *                           -1 = no connection.
+ * db_wal_guard_stats()      passes run, truncated, refused. */
+int  db_wal_guard_once(db_handle *own, long long trunc_bytes);
+void db_wal_guard_stats(long *runs, long *ok, long *busy);
 
 #endif

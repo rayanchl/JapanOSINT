@@ -2,6 +2,9 @@
 #include "cameraproxy.h"
 #include "hostgate.h"          /* the SSRF floor every outbound fetch must clear */
 #include "httpclient.h"        /* http_client_global_init() — the one curl init */
+#include "urlredact.h"         /* log lines carry scheme://host/path only */
+#include "layertab.h"          /* is the row a member of the `cameras` layer?   */
+#include "camera_feed.h"       /* where a bridged row keeps its image           */
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
 #include <curl/curl.h>
@@ -13,6 +16,7 @@
 #include <time.h>
 
 #define CAM_SOURCE_ID       "camera-discovery"
+#define CAM_PROXY_LAYER     "cameras"   /* bridged members served too */
 #define CAM_PROXY_TIMEOUT_MS 5000
 #define CAM_PROXY_MAX_BYTES  (5 * 1024 * 1024)
 #define CAM_PROXY_TTL_SEC    30
@@ -188,23 +192,58 @@ char *camera_proxy_fetch(db_handle *db, const char *camera_uid,
 
   sqlite3_stmt *s = NULL;
   char *props = NULL;
+  int bridged = 0;
+  char sid[192] = "";
   if (sqlite3_prepare_v2(db->h,
         /* Camera records only (API-17): the uid used to be accepted for ANY
          * intel item, which made this an open fetcher for every image URL a
          * feed ever reported. record_type is how the store models a camera
          * (camera_store.c writes 'camera'; camera_refframe.c reads the pair
-         * below). Anything else answers the same 404 as an unknown uid. */
-        "SELECT properties FROM intel_items WHERE uid=?1 "
-        "AND record_type IN ('camera','camera-discovery')", -1, &s, NULL)
+         * below). Anything else answers the same 404 as an unknown uid.
+         *
+         * PLUS the rows the `cameras` LAYER serves (2026-12-11). layers.def
+         * bridges hpengine camera tables (511 map icons, TripCheck, …) onto
+         * that layer as stored, under their own record_type, so the map drew
+         * them and this route refused them. Membership is the engine's own
+         * resolver (layertab_layer_for_source), the same one /api/layers and
+         * the layer's geojson use — a closed, evidence-bound list, not "any
+         * row with an image". Everything after this point (hostgate, the
+         * pinned protocols, the per-hop address check) is unchanged. */
+        "SELECT properties, record_type, source_id FROM intel_items "
+        "WHERE uid=?1", -1, &s, NULL)
       == SQLITE_OK) {
     sqlite3_bind_text(s, 1, cam, -1, SQLITE_TRANSIENT);
-    if (sqlite3_step(s) == SQLITE_ROW) props = dupcol(s, 0);
+    if (sqlite3_step(s) == SQLITE_ROW) {
+      const char *rt = (const char *)sqlite3_column_text(s, 1);
+      const char *si = (const char *)sqlite3_column_text(s, 2);
+      int is_cam = rt && (!strcmp(rt, "camera") || !strcmp(rt, "camera-discovery"));
+      const char *lid = (!is_cam && si) ? layertab_layer_for_source(si) : NULL;
+      bridged = lid && !strcmp(lid, CAM_PROXY_LAYER);
+      if (is_cam || bridged) {
+        props = dupcol(s, 0);
+        snprintf(sid, sizeof sid, "%s", si ? si : "");
+      }
+    }
     sqlite3_finalize(s);
   }
   free(cam);
   if (!props) { if (status) *status = 404; return errj("camera not found"); }
 
-  char *url = upstream_url_of(props);
+  /* A camera-store row keeps its image under camera_store's names; a bridged
+   * row keeps its UPSTREAM's (attributes.ImageURL, views.0.url, …), which is
+   * what core/camera_feed.c resolves — its best-ranked target, the record's
+   * own still before any page url. */
+  char *url = bridged ? NULL : upstream_url_of(props);
+  if (bridged) {
+    camera_feed_target t[CAM_FEED_MAX_TARGETS];
+    int nt = camera_feed_resolve(props, sid, t, CAM_FEED_MAX_TARGETS);
+    if (nt > CAM_FEED_MAX_TARGETS) nt = CAM_FEED_MAX_TARGETS;
+    int best = -1;
+    for (int i = 0; i < nt; i++)
+      if (best < 0 || t[i].rank < t[best].rank) best = i;
+    if (best >= 0 && t[best].url) url = strdup(t[best].url);
+    camera_feed_free(t, nt);
+  }
   free(props);
   if (!url) return errj("camera has no url");
   /* The uid → URL indirection narrows WHO chooses the URL, not WHAT it may
@@ -231,8 +270,9 @@ char *camera_proxy_fetch(db_handle *db, const char *camera_uid,
   { int gk = hostgate_url_check(url);
     if (gk == HG_URL_OK) gk = hostgate_camera_url_check(url, 0);
     if (gk != HG_URL_OK) {
-      fprintf(stderr, "[camera-proxy] refused %s: %s\n", url,
-              hostgate_url_reason(gk));
+      char lu[URL_REDACT_MAX];
+      fprintf(stderr, "[camera-proxy] refused %s: %s\n",
+              url_redact(url, lu, sizeof lu), hostgate_url_reason(gk));
       free(url);
       /* 502, not 400: the caller's request was well-formed — it is the
        * upstream this row points at that we refuse to dial. */
@@ -314,14 +354,17 @@ char *camera_proxy_fetch(db_handle *db, const char *camera_uid,
    * Refused with its own status — the refusal says nothing about the
    * upstream the caller did not already choose (API-17). */
   if (!why && strncasecmp(upstream_ct, "image/svg", 9) == 0) {
-    fprintf(stderr, "[camera-proxy] %s: refused image/svg+xml\n", url);
+    char lu[URL_REDACT_MAX];
+    fprintf(stderr, "[camera-proxy] %s: refused image/svg+xml\n",
+            url_redact(url, lu, sizeof lu));
     free(url);
     free(sk.buf);
     if (status) *status = 415;
     return errj("unsupported media type");
   }
   if (why) {
-    fprintf(stderr, "[camera-proxy] %s: %s\n", url, why);
+    char lu[URL_REDACT_MAX];
+    fprintf(stderr, "[camera-proxy] %s: %s\n", url_redact(url, lu, sizeof lu), why);
     free(url);
     free(sk.buf);
     if (status) *status = 502;

@@ -7,6 +7,7 @@
 #include <strings.h>
 #include <ctype.h>
 #include "jocore.h"
+#include "utf8.h"      /* utf8_complete_len: cut a label on a character boundary */
 
 /* Case-insensitive (ASCII) strstr, local so this file stays free-standing
  * (tests/htmlparse_test.c links it alone). strcasestr() is a GNU extension:
@@ -258,7 +259,11 @@ const char *html_anchor_next(const char *from, html_anchor *out) {
     while (hlen && (*h == ' ' || *h == '\t' || *h == '\n' || *h == '\r')) { h++; hlen--; }
     while (hlen && (h[hlen - 1] == ' ' || h[hlen - 1] == '\t' ||
                     h[hlen - 1] == '\n' || h[hlen - 1] == '\r')) hlen--;
-    if (!hlen || hlen > 800) continue;
+    /* No length bound: `href` points into the caller's buffer, so a long URL
+     * costs nothing here. There was an 800-byte bound, and every anchor whose
+     * href was longer (a signed download link, a long query) was skipped in
+     * silence — the record behind it with it. */
+    if (!hlen) continue;
     const char *atext = strchr(after, '>');
     /* Case-insensitive: everything else in this scanner (the opening `<a`
      * test above, href's name match) is explicitly case-tolerant because
@@ -274,10 +279,26 @@ const char *html_anchor_next(const char *from, html_anchor *out) {
 
     size_t tj = 0;
     int intag = 0;
-    for (const char *q = atext; q < aclose && tj < sizeof out->text - 1; q++) {
-      if (*q == '<') intag = 1;
-      else if (*q == '>') intag = 0;
-      else if (!intag && *q != '\n' && *q != '\t' && *q != '\r') out->text[tj++] = *q;
+    out->text_truncated = 0;
+    const char *tq = atext;
+    for (; tq < aclose && tj < sizeof out->text - 1; tq++) {
+      if (*tq == '<') intag = 1;
+      else if (*tq == '>') intag = 0;
+      else if (!intag && *tq != '\n' && *tq != '\t' && *tq != '\r') out->text[tj++] = *tq;
+    }
+    /* Stopped by the buffer, not by </a>: is there visible text left? Then the
+     * label was cut — on a character boundary (it used to be cut mid-UTF-8,
+     * storing invalid text), and said so in `text_truncated`. */
+    if (tj == sizeof out->text - 1) {
+      for (; tq < aclose; tq++) {
+        if (*tq == '<') intag = 1;
+        else if (*tq == '>') intag = 0;
+        else if (!intag && *tq != '\n' && *tq != '\t' && *tq != '\r' && *tq != ' ') {
+          out->text_truncated = 1;
+          break;
+        }
+      }
+      if (out->text_truncated) tj = utf8_complete_len(out->text, tj);
     }
     while (tj && out->text[tj - 1] == ' ') tj--;
     size_t lead = 0;

@@ -25,12 +25,104 @@
 #include "_timefmt.inc"
 #include "_credential_notice.inc"  /* key gates file a needs-credential notice */
 
+/* now - secs as an FDSNWS starttime ("YYYY-MM-DDTHH:MM:SS", UTC). 0 when the
+ * clock cannot be rendered — the caller then fails the run rather than ask
+ * for an unbounded or frozen window. */
+static int hz_since_iso(long secs, char *out, size_t n) {
+  return jo_time_fmt(time(NULL) - (time_t)secs, "%Y-%m-%dT%H:%M:%S", out, n) != NULL;
+}
+
+/* GDACS <item> extension fields. Every <gdacs:NAME …> element in the item
+ * block is kept: its text (when it has plain text) under "gdacs_NAME", and
+ * each attribute under "gdacs_NAME_ATTR" (population/severity carry their
+ * number in `value=` and the unit in `unit=`; <gdacs:resource> carries the
+ * report URLs). A name that repeats becomes an array. Nothing is mapped or
+ * renamed beyond the prefix, so nothing the feed sent is dropped (rule 2);
+ * alert level and event type are also copied to plain `alert_level` /
+ * `event_type` for the map's styling. */
+static void hz_add_or_append(cJSON *o, const char *k, cJSON *v) {
+  cJSON *cur = cJSON_GetObjectItemCaseSensitive(o, k);
+  if (!cur) { cJSON_AddItemToObject(o, k, v); return; }
+  if (!cJSON_IsArray(cur)) {
+    cJSON *arr = cJSON_CreateArray();
+    cJSON_AddItemToArray(arr, cJSON_DetachItemViaPointer(o, cur));
+    cJSON_AddItemToObject(o, k, arr);
+    cur = arr;
+  }
+  cJSON_AddItemToArray(cur, v);
+}
+
+static void hz_gdacs_fields(const char *blk, const char *end, cJSON *props) {
+  const char *p = blk;
+  while (p && (!end || p < end)) {
+    const char *o = strstr(p, "<gdacs:");
+    if (!o || (end && o >= end)) break;
+    const char *nm = o + 7;
+    size_t nl = 0;
+    while (nm[nl] && (isalnum((unsigned char)nm[nl]) || nm[nl] == '_')) nl++;
+    const char *gt = strchr(nm, '>');
+    if (!nl || !gt || (end && gt >= end)) { p = o + 7; continue; }
+    char name[64];
+    snprintf(name, sizeof name, "%.*s", (int)(nl < 60 ? nl : 60), nm);
+    /* attributes: key="value" pairs between the name and '>' */
+    const char *a = nm + nl;
+    while (a < gt) {
+      while (a < gt && isspace((unsigned char)*a)) a++;
+      const char *eq = memchr(a, '=', (size_t)(gt - a));
+      if (!eq || eq + 1 >= gt || (eq[1] != '"' && eq[1] != '\'')) break;
+      char q = eq[1];
+      const char *vs = eq + 2;
+      const char *ve = memchr(vs, q, (size_t)(gt - vs));
+      if (!ve) break;
+      char key[160], val[1024];
+      snprintf(key, sizeof key, "gdacs_%s_%.*s", name, (int)(eq - a), a);
+      snprintf(val, sizeof val, "%.*s", (int)(ve - vs), vs);
+      char *endp = NULL;
+      double d = strtod(val, &endp);
+      if (val[0] && endp && *endp == 0) hz_add_or_append(props, key, cJSON_CreateNumber(d));
+      else hz_add_or_append(props, key, cJSON_CreateString(val));
+      a = ve + 1;
+    }
+    int self_close = (gt > nm && gt[-1] == '/');
+    p = gt + 1;
+    if (self_close) continue;
+    /* plain text content up to the next tag, only when that tag closes this
+     * element (a container like <gdacs:resources> has no text of its own) */
+    const char *lt = strchr(p, '<');
+    if (!lt || (end && lt >= end)) continue;
+    char closing[80];
+    snprintf(closing, sizeof closing, "</gdacs:%s>", name);
+    if (strncmp(lt, closing, strlen(closing)) != 0) continue;
+    size_t tl = (size_t)(lt - p);
+    while (tl && isspace((unsigned char)*p)) { p++; tl--; }
+    while (tl && isspace((unsigned char)p[tl - 1])) tl--;
+    if (!tl) continue;
+    char key[96];
+    snprintf(key, sizeof key, "gdacs_%s", name);
+    char *txt = malloc(tl + 1);
+    if (!txt) continue;
+    memcpy(txt, p, tl); txt[tl] = 0;
+    hz_add_or_append(props, key, cJSON_CreateString(txt));
+    free(txt);
+  }
+  const char *al = jo_sv(props, "gdacs_alertlevel");
+  if (al) cJSON_AddStringToObject(props, "alert_level", al);
+  const char *et = jo_sv(props, "gdacs_eventtype");
+  if (et) cJSON_AddStringToObject(props, "event_type", et);
+}
+
 /* ---- USGS earthquakes (GeoJSON FeatureCollection) ----------------------- *
  * features[].geometry.coordinates = [lon, lat, depth]
  * features[].properties = { mag, place, time(ms), url, title } */
 static int hz_usgs(const source_ctx *ctx, intel_sink *sink) {
-  const char *url =
-    "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=50&orderby=time";
+  /* A trailing 24 h WINDOW, not `limit=50`: the limit was a slice with no
+   * paging (rule 2) — 50 of the ~230 events a day holds. FDSNWS returns the
+   * whole window in one answer (its own cap is 20,000 events). */
+  char url[256], since[40];
+  if (!hz_since_iso(86400, since, sizeof since)) return -1;
+  snprintf(url, sizeof url,
+    "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&orderby=time&starttime=%s",
+    since);
   const char *hdrs[] = { "Accept: application/json",
                          NULL };
   char *body = jo_get(ctx, url, hdrs, "USGS_QUAKES");
@@ -110,8 +202,12 @@ static int hz_usgs(const source_ctx *ctx, intel_sink *sink) {
  * seismicportal fdsnws returns a GeoJSON FeatureCollection whose
  * properties carry { mag, flynn_region, time, unid, source_id, url }. */
 static int hz_emsc(const source_ctx *ctx, intel_sink *sink) {
-  const char *url =
-    "https://www.seismicportal.eu/fdsnws/event/1/query?format=json&limit=50";
+  /* Same trailing-24 h window as USGS (was `limit=50`, an unpaged slice). */
+  char url[256], since[40];
+  if (!hz_since_iso(86400, since, sizeof since)) return -1;
+  snprintf(url, sizeof url,
+    "https://www.seismicportal.eu/fdsnws/event/1/query?format=json&starttime=%s",
+    since);
   const char *hdrs[] = { "Accept: application/json",
                          NULL };
   char *body = jo_get(ctx, url, hdrs, "EMSC_QUAKES");
@@ -239,6 +335,8 @@ static int hz_rss(const source_ctx *ctx, intel_sink *sink, const char *url,
       cJSON_AddStringToObject(props, "service", service);
       cJSON_AddStringToObject(props, "hazard", hazard);
       cJSON_AddBoolToObject(props, "success", 1);
+      if (strcmp(service, "GDACS_DISASTERS") == 0)
+        hz_gdacs_fields(item, iend, props);
       char *pj = cJSON_PrintUnformatted(props);
       cJSON_Delete(props);
 
@@ -387,25 +485,31 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   return -1;
 }
 
-#define HZ_DEF(SYM, ID, NAME, NAMEJA, IVAL, URL, DESC, FREE) \
+/* CAT is the data type, which is what core/layers.def groups on: seismic
+ * events land in `earthquakes`, volcanic reports in `volcanoes`, fire
+ * detections in `wildfires`. They all used to say "environment", which put
+ * every one of them in the undeclared-modality `environment` layer, where the
+ * map could not size a quake by its magnitude. GDACS is a multi-hazard alert
+ * feed and is routed by id (layers.def `disaster-alerts`). */
+#define HZ_DEF(SYM, ID, NAME, NAMEJA, IVAL, URL, DESC, FREE, CAT) \
   static const source_def SYM = { .id = ID, .collector = "environment", \
     .name = NAME, .name_ja = NAMEJA, .update_interval_sec = IVAL, .run = run, \
-    .category = "environment", .type = "api", .url = URL, .description = DESC, \
+    .category = CAT, .type = "api", .url = URL, .description = DESC, \
     .layer = NULL, .free_tier = FREE }; \
   REGISTER_SOURCE(SYM)
 
 HZ_DEF(hz_usgs_def, "USGS_QUAKES", "USGS Global Earthquakes", "USGS 世界地震",
   300, "https://earthquake.usgs.gov/fdsnws/event/1/query",
-  "USGS FDSNWS — latest global earthquakes (GeoJSON): magnitude, place, time, geo", 1);
+  "USGS FDSNWS — every global earthquake of the trailing 24 h (GeoJSON): magnitude, place, time, geo", 1, "seismic");
 HZ_DEF(hz_emsc_def, "EMSC_QUAKES", "EMSC Global Earthquakes", "EMSC 世界地震",
   300, "https://www.seismicportal.eu/fdsnws/event/1/query",
-  "EMSC/seismicportal FDSNWS — latest global earthquakes (JSON): magnitude, region, geo", 1);
+  "EMSC/seismicportal FDSNWS — every global earthquake of the trailing 24 h (JSON): magnitude, region, geo", 1, "seismic");
 HZ_DEF(hz_gvp_def, "GVP_VOLCANOES", "Smithsonian GVP Volcanoes", "スミソニアン GVP 火山",
   86400, "https://volcano.si.edu/news/WeeklyVolcanoRSS.xml",
-  "Smithsonian Global Volcanism Program — weekly volcanic activity report (RSS)", 1);
+  "Smithsonian Global Volcanism Program — weekly volcanic activity report (RSS)", 1, "volcano");
 HZ_DEF(hz_gdacs_def, "GDACS_DISASTERS", "GDACS Global Disasters", "GDACS 世界災害",
   1800, "https://www.gdacs.org/xml/rss.xml",
-  "GDACS — global multi-hazard disaster alerts (RSS): quakes, cyclones, floods, geo", 1);
+  "GDACS — global multi-hazard disaster alerts (RSS): quakes, cyclones, floods, volcanoes, wildfires, droughts; alert level, severity, population exposure, geo", 1, "environment");
 HZ_DEF(hz_firms_def, "FIRMS_GLOBAL", "NASA FIRMS Active Fires", "NASA FIRMS 火災",
   3600, "https://firms.modaps.eosdis.nasa.gov/",
-  "NASA FIRMS — global active fires (VIIRS area CSV; needs FIRMS_MAP_KEY): geo, confidence, FRP", 1);
+  "NASA FIRMS — global active fires (VIIRS area CSV; needs FIRMS_MAP_KEY): geo, confidence, FRP", 1, "wildfire");

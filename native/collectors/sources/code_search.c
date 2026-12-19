@@ -235,13 +235,9 @@ static cJSON *credential_scan(http_client *h, const char *q) {
   }
   cJSON_AddItemToObject(r, "findings", lf);
   cJSON_AddNumberToObject(r, "total_potential_leaks", total);
-  if (total > 0) {
-    cJSON_AddStringToObject(r, "risk_level", total > 10 ? "HIGH" : "MEDIUM");
-    cJSON_AddStringToObject(r, "recommendation",
-      "Review findings and rotate any exposed credentials immediately");
-  } else {
-    cJSON_AddStringToObject(r, "risk_level", "LOW");
-  }
+  /* No local risk_level (HIGH > 10 hits, MEDIUM, and LOW for none, a clean
+   * bill from a search that may simply have matched nothing): removed
+   * 2026-12-12, owner's decision. The counts are the record. */
   return r;
 }
 

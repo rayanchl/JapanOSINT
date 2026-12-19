@@ -87,9 +87,11 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       snprintf(summary, sizeof summary, "%s JPY · %s · %s", tp, dn, ls);
 
       char *rawj = cJSON_PrintUnformatted(r);
-      char *body = malloc((rawj ? strlen(rawj) : 2) + 64);
-      sprintf(body, "MLIT webland TradeListSearch %dQ%d area=%s: %s",
-              year, quarter, area, rawj ? rawj : "{}");
+      size_t bcap = (rawj ? strlen(rawj) : 2) + strlen(area) + 64;
+      char *body = malloc(bcap);
+      if (!body) { free(rawj); continue; }        /* out of memory: skip the row */
+      snprintf(body, bcap, "MLIT webland TradeListSearch %dQ%d area=%s: %s",
+               year, quarter, area, rawj ? rawj : "{}");
 
       cJSON *p = cJSON_CreateObject();   /* EXACT JS key order */
       cJSON_AddNumberToObject(p, "prefCode", pref);

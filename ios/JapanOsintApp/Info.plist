@@ -42,8 +42,8 @@
 	     registered in Background/BackgroundRefresh.swift verbatim. -->
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>com.rayanchl.japanosint.refresh</string>
-		<string>com.rayanchl.japanosint.sync</string>
+		<string>RCorp.JapanOsintApp.refresh</string>
+		<string>RCorp.JapanOsintApp.sync</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>

@@ -32,8 +32,17 @@ static int emit_place(intel_sink *sink, const cJSON *g) {
   const char *disp    = name ? name : toponym;
   if (!disp || (!lat_s && !lng_s)) return 0;
 
+  /* Both coordinates must parse whole and in range: atof("") is 0, which
+   * pinned a record with empty coordinates at (0,0) off West Africa. */
   int have_geo = 0; double lat = 0, lon = 0;
-  if (lat_s && lng_s) { lat = atof(lat_s); lon = atof(lng_s); have_geo = 1; }
+  if (lat_s && lng_s && lat_s[0] && lng_s[0]) {
+    char *e1 = NULL, *e2 = NULL;
+    double a = strtod(lat_s, &e1), b = strtod(lng_s, &e2);
+    if (e1 && e1 != lat_s && !*e1 && e2 && e2 != lng_s && !*e2 &&
+        a >= -90 && a <= 90 && b >= -180 && b <= 180) {
+      lat = a; lon = b; have_geo = 1;
+    }
+  }
 
   char keybuf[32];
   const char *rkey = disp;

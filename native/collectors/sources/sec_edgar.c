@@ -28,6 +28,9 @@
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
 #include "_credential_notice.inc"
+#include "_partial_failure.inc"
+#include "_sec_efts.inc"
+#include "_sec_submissions.inc"
 #include <ctype.h>
 #include <string.h>
 #include <stdio.h>
@@ -61,7 +64,12 @@ static char *pad_cik(const char *cik) {
   return padded;
 }
 
-static cJSON *search_company(http_client *http, const char *company_name) {
+/* Resolve a company name to its EFTS hits (page 1 only: this is the
+ * name -> CIK resolution step, and only the best hit is used). NULL when the
+ * search was refused or did not answer with a hit list — a failure, never
+ * "no such company". */
+static cJSON *search_company(http_client *http, const char *company_name,
+                             jo_failset *fs) {
   char *enc = jo_urlencode(company_name);
   if (!enc) return NULL;
   char url[1024];
@@ -70,59 +78,119 @@ static cJSON *search_company(http_client *http, const char *company_name) {
     enc);
   free(enc);
 
+  feed_last_json_status_reset();
   cJSON *json = feed_get_json_h(http, url, SEC_HEADERS, 30000);
+  long st = feed_last_json_status();
+  cJSON *hits = json ? cJSON_GetObjectItem(json, "hits") : NULL;
+  cJSON *hits_arr = hits ? cJSON_GetObjectItem(hits, "hits") : NULL;
+  if (!cJSON_IsArray(hits_arr)) {
+    jo_failset_note(fs, url, 0, json ? 200 : st,
+                    json ? "HTTP 200 whose body is not an EFTS hit list" : NULL);
+    cJSON_Delete(json);
+    return NULL;
+  }
+  jo_failset_note(fs, url, 1, 200, NULL);
+
   cJSON *result = cJSON_CreateObject();
   cJSON_AddStringToObject(result, "query", company_name);
-
-  if (json) {
-    cJSON *hits = cJSON_GetObjectItem(json, "hits");
-    if (hits) {
-      cJSON *hits_arr = cJSON_GetObjectItem(hits, "hits");
-      if (hits_arr && cJSON_IsArray(hits_arr)) {
-        cJSON *companies = cJSON_CreateArray();
-        int count = cJSON_GetArraySize(hits_arr);
-        for (int i = 0; i < count; i++) {
-          cJSON *hit = cJSON_GetArrayItem(hits_arr, i);
-          cJSON *source = cJSON_GetObjectItem(hit, "_source");
-          if (source) {
-            cJSON *company = cJSON_CreateObject();
-            cJSON *dn = cJSON_GetObjectItem(source, "display_names");
-            cJSON *ciks = cJSON_GetObjectItem(source, "ciks");
-            if (dn && cJSON_IsArray(dn) && cJSON_GetArraySize(dn) > 0) {
-              cJSON *first = cJSON_GetArrayItem(dn, 0);  /* exhaustive-ok: display pick; names_all carries every filer */
-              if (cJSON_GetArraySize(dn) > 1)
-                cJSON_AddItemToObject(company, "names_all", cJSON_Duplicate(dn, 1));
-              if (first && first->valuestring)
-                cJSON_AddStringToObject(company, "name", first->valuestring);
-            }
-            if (ciks && cJSON_IsArray(ciks) && cJSON_GetArraySize(ciks) > 0) {
-              cJSON *first = cJSON_GetArrayItem(ciks, 0);  /* exhaustive-ok: display pick; ciks_all carries every CIK */
-              if (first && first->valuestring)
-                cJSON_AddStringToObject(company, "cik", first->valuestring);
-              if (cJSON_GetArraySize(ciks) > 1)
-                cJSON_AddItemToObject(company, "ciks_all", cJSON_Duplicate(ciks, 1));
-            }
-            cJSON_AddItemToArray(companies, company);
-          }
-        }
-        cJSON_AddItemToObject(result, "companies", companies);
-        cJSON_AddNumberToObject(result, "count", count);
+  cJSON *companies = cJSON_CreateArray();
+  int count = cJSON_GetArraySize(hits_arr);
+  for (int i = 0; i < count; i++) {
+    cJSON *hit = cJSON_GetArrayItem(hits_arr, i);
+    cJSON *source = cJSON_GetObjectItem(hit, "_source");
+    if (source) {
+      cJSON *company = cJSON_CreateObject();
+      cJSON *dn = cJSON_GetObjectItem(source, "display_names");
+      cJSON *ciks = cJSON_GetObjectItem(source, "ciks");
+      if (dn && cJSON_IsArray(dn) && cJSON_GetArraySize(dn) > 0) {
+        cJSON *first = cJSON_GetArrayItem(dn, 0);  /* exhaustive-ok: display pick; names_all carries every filer */
+        if (cJSON_GetArraySize(dn) > 1)
+          cJSON_AddItemToObject(company, "names_all", cJSON_Duplicate(dn, 1));
+        if (first && first->valuestring)
+          cJSON_AddStringToObject(company, "name", first->valuestring);
       }
+      if (ciks && cJSON_IsArray(ciks) && cJSON_GetArraySize(ciks) > 0) {
+        cJSON *first = cJSON_GetArrayItem(ciks, 0);  /* exhaustive-ok: display pick; ciks_all carries every CIK */
+        if (first && first->valuestring)
+          cJSON_AddStringToObject(company, "cik", first->valuestring);
+        if (cJSON_GetArraySize(ciks) > 1)
+          cJSON_AddItemToObject(company, "ciks_all", cJSON_Duplicate(ciks, 1));
+      }
+      cJSON_AddItemToArray(companies, company);
     }
-    cJSON_Delete(json);
   }
+  cJSON_AddItemToObject(result, "companies", companies);
+  cJSON_AddNumberToObject(result, "count", count);
+  cJSON_Delete(json);
   return result;
 }
 
-static cJSON *get_company_info(http_client *http, const char *cik) {
+/* One filing per row of a columnar EDGAR submissions block (`filings.recent`,
+ * or the top level of an older-filings file under `filings.files[]`): every
+ * column's i-th value is kept under its own name (rule 2), with the three the
+ * emitters read mapped to their usual names. */
+static void append_filing_columns(cJSON *cols, const char *cik, cJSON *farr) {
+  if (!cJSON_IsObject(cols) || !farr) return;
+  cJSON *forms = cJSON_GetObjectItem(cols, "form");
+  if (!cJSON_IsArray(forms)) return;
+  int count = cJSON_GetArraySize(forms);
+  for (int i = 0; i < count; i++) {
+    cJSON *filing = cJSON_CreateObject();
+    for (cJSON *c = cols->child; c; c = c->next) {
+      if (!c->string || !cJSON_IsArray(c)) continue;
+      cJSON *v = cJSON_GetArrayItem(c, i);
+      if (!v) continue;
+      const char *k = c->string;
+      if (strcmp(k, "form") == 0)                 k = "form_type";
+      else if (strcmp(k, "filingDate") == 0)      k = "filing_date";
+      else if (strcmp(k, "accessionNumber") == 0) k = "accession_number";
+      cJSON_AddItemToObject(filing, k, cJSON_Duplicate(v, 1));
+    }
+    cJSON *acc = cJSON_GetObjectItem(filing, "accession_number");
+    if (cJSON_IsString(acc)) {
+      char acc_no_dash[32] = {0};
+      int j = 0;
+      for (int k = 0; acc->valuestring[k] && j < 31; k++)
+        if (acc->valuestring[k] != '-') acc_no_dash[j++] = acc->valuestring[k];
+      char doc_url[512];
+      snprintf(doc_url, sizeof doc_url,
+        "https://www.sec.gov/Archives/edgar/data/%s/%s", cik, acc_no_dash);
+      cJSON_AddStringToObject(filing, "url", doc_url);
+    }
+    cJSON_AddItemToArray(farr, filing);
+  }
+}
+
+/* Company profile plus EVERY filing: `filings.recent` holds the latest ~1,000
+ * and `filings.files[]` names the files with the older ones, which are fetched
+ * too (each counted in `fs`; a refused file is named in the run's
+ * fetch-failure notice). NULL when the submissions document itself was not
+ * obtained; `*not_found` is set when data.sec.gov answered 404 for the CIK
+ * (an entity in the PATH: an honest "no such CIK"). */
+static cJSON *get_company_info(http_client *http, const char *cik,
+                               jo_failset *fs, int *not_found) {
+  if (not_found) *not_found = 0;
   char *padded = pad_cik(cik);
   if (!padded) return NULL;
   char url[256];
   snprintf(url, sizeof url, "https://data.sec.gov/submissions/CIK%s.json", padded);
   free(padded);
 
+  feed_last_json_status_reset();
   cJSON *json = feed_get_json_h(http, url, SEC_HEADERS, 30000);
-  if (!json) return NULL;
+  long st = feed_last_json_status();
+  if (!cJSON_IsObject(json)) {
+    if (!json && st == 404) {
+      if (not_found) *not_found = 1;
+      jo_failset_note(fs, url, 1, 404, NULL);
+    } else {
+      jo_failset_note(fs, url, 0, json ? 200 : st,
+                      json ? "HTTP 200 whose body is not a submissions object" : NULL);
+    }
+    cJSON_Delete(json);
+    return NULL;
+  }
+  jo_failset_note(fs, url, 1, 200, NULL);
 
   cJSON *result = cJSON_CreateObject();
   struct { const char *src, *dst; } fields[] = {
@@ -143,11 +211,11 @@ static cJSON *get_company_info(http_client *http, const char *cik) {
       cJSON *addr = cJSON_CreateObject();
       cJSON *s1 = cJSON_GetObjectItem(mailing, "street1");
       cJSON *ci = cJSON_GetObjectItem(mailing, "city");
-      cJSON *st = cJSON_GetObjectItem(mailing, "stateOrCountry");
+      cJSON *st2 = cJSON_GetObjectItem(mailing, "stateOrCountry");
       cJSON *zp = cJSON_GetObjectItem(mailing, "zipCode");
       if (s1 && cJSON_IsString(s1)) cJSON_AddStringToObject(addr, "street", s1->valuestring);
       if (ci && cJSON_IsString(ci)) cJSON_AddStringToObject(addr, "city", ci->valuestring);
-      if (st && cJSON_IsString(st)) cJSON_AddStringToObject(addr, "state", st->valuestring);
+      if (st2 && cJSON_IsString(st2)) cJSON_AddStringToObject(addr, "state", st2->valuestring);
       if (zp && cJSON_IsString(zp)) cJSON_AddStringToObject(addr, "zip", zp->valuestring);
       cJSON_AddItemToObject(result, "mailing_address", addr);
     }
@@ -155,48 +223,42 @@ static cJSON *get_company_info(http_client *http, const char *cik) {
 
   cJSON *filings = cJSON_GetObjectItem(json, "filings");
   if (filings) {
-    cJSON *recent = cJSON_GetObjectItem(filings, "recent");
-    if (recent) {
-      cJSON *forms = cJSON_GetObjectItem(recent, "form");
-      cJSON *dates = cJSON_GetObjectItem(recent, "filingDate");
-      cJSON *accessions = cJSON_GetObjectItem(recent, "accessionNumber");
-      if (forms && cJSON_IsArray(forms)) {
-        cJSON *farr = cJSON_CreateArray();
-        int count = cJSON_GetArraySize(forms);
-        for (int i = 0; i < count; i++) {
-          cJSON *filing = cJSON_CreateObject();
-          cJSON *form = cJSON_GetArrayItem(forms, i);
-          if (form && cJSON_IsString(form))
-            cJSON_AddStringToObject(filing, "form_type", form->valuestring);
-          if (dates && cJSON_IsArray(dates)) {
-            cJSON *d = cJSON_GetArrayItem(dates, i);
-            if (d && cJSON_IsString(d)) cJSON_AddStringToObject(filing, "filing_date", d->valuestring);
-          }
-          if (accessions && cJSON_IsArray(accessions)) {
-            cJSON *acc = cJSON_GetArrayItem(accessions, i);
-            if (acc && cJSON_IsString(acc)) {
-              cJSON_AddStringToObject(filing, "accession_number", acc->valuestring);
-              char acc_no_dash[32] = {0};
-              int j = 0;
-              for (int k = 0; acc->valuestring[k] && j < 31; k++)
-                if (acc->valuestring[k] != '-') acc_no_dash[j++] = acc->valuestring[k];
-              char doc_url[512];
-              snprintf(doc_url, sizeof doc_url,
-                "https://www.sec.gov/Archives/edgar/data/%s/%s", cik, acc_no_dash);
-              cJSON_AddStringToObject(filing, "url", doc_url);
-            }
-          }
-          cJSON_AddItemToArray(farr, filing);
+    cJSON *farr = cJSON_CreateArray();
+    append_filing_columns(cJSON_GetObjectItem(filings, "recent"), cik, farr);
+    cJSON *files = cJSON_GetObjectItem(filings, "files");
+    if (cJSON_IsArray(files)) {
+      cJSON *f;
+      cJSON_ArrayForEach(f, files) {
+        cJSON *nm = cJSON_GetObjectItem(f, "name");
+        if (!cJSON_IsString(nm) || !nm->valuestring[0]) continue;
+        char furl[512];
+        if (!sec_submissions_file_url(furl, sizeof furl, nm->valuestring)) {
+          jo_failset_note(fs, "https://data.sec.gov/submissions/", 0, 0,
+                          "an older filings file name too long to request");
+          continue;
         }
-        cJSON_AddItemToObject(result, "recent_filings", farr);
+        feed_last_json_status_reset();
+        cJSON *older = feed_get_json_h(http, furl, SEC_HEADERS, 30000);
+        long fst = feed_last_json_status();
+        if (!cJSON_IsObject(older)) {
+          jo_failset_note(fs, furl, 0, older ? 200 : fst,
+                          older ? "HTTP 200 whose body is not a filings file" : NULL);
+          cJSON_Delete(older);
+          continue;
+        }
+        jo_failset_note(fs, furl, 1, 200, NULL);
+        append_filing_columns(older, cik, farr);
+        cJSON_Delete(older);
       }
     }
+    cJSON_AddItemToObject(result, "recent_filings", farr);
   }
   cJSON_Delete(json);
   return result;
 }
 
-static cJSON *get_insider_trades(http_client *http, const char *cik) {
+static cJSON *get_insider_trades(http_client *http, const char *cik,
+                                 jo_failset *fs, sec_efts_info *info) {
   char *padded = pad_cik(cik);
   if (!padded) return NULL;
   char url[512];
@@ -205,42 +267,48 @@ static cJSON *get_insider_trades(http_client *http, const char *cik) {
     padded);
   free(padded);
 
-  cJSON *json = feed_get_json_h(http, url, SEC_HEADERS, 30000);
-  if (!json) return NULL;
+  cJSON *hits_arr = sec_efts_walk(http, url, SEC_HEADERS, fs, info);
+  if (!hits_arr) return NULL;
 
   cJSON *result = cJSON_CreateArray();
-  cJSON *hits = cJSON_GetObjectItem(json, "hits");
-  if (hits) {
-    cJSON *hits_arr = cJSON_GetObjectItem(hits, "hits");
-    if (hits_arr && cJSON_IsArray(hits_arr)) {
-      int count = cJSON_GetArraySize(hits_arr);
-      for (int i = 0; i < count; i++) {
-        cJSON *hit = cJSON_GetArrayItem(hits_arr, i);
-        cJSON *source = cJSON_GetObjectItem(hit, "_source");
-        if (source) {
-          cJSON *trade = cJSON_CreateObject();
-          cJSON *fd = cJSON_GetObjectItem(source, "file_date");
-          cJSON *dn = cJSON_GetObjectItem(source, "display_names");
-          if (fd && cJSON_IsString(fd)) cJSON_AddStringToObject(trade, "filing_date", fd->valuestring);
-          if (dn && cJSON_IsArray(dn)) {
-            for (int j = 0; j < cJSON_GetArraySize(dn); j++) {
-              cJSON *name = cJSON_GetArrayItem(dn, j);
-              if (name && cJSON_IsString(name) && strchr(name->valuestring, ',')) {
-                cJSON_AddStringToObject(trade, "insider_name", name->valuestring);
-                break;
-              }
-            }
+  int count = cJSON_GetArraySize(hits_arr);
+  for (int i = 0; i < count; i++) {
+    cJSON *hit = cJSON_GetArrayItem(hits_arr, i);
+    cJSON *source = cJSON_GetObjectItem(hit, "_source");
+    if (source) {
+      cJSON *trade = cJSON_CreateObject();
+      cJSON *fd = cJSON_GetObjectItem(source, "file_date");
+      cJSON *dn = cJSON_GetObjectItem(source, "display_names");
+      if (fd && cJSON_IsString(fd)) cJSON_AddStringToObject(trade, "filing_date", fd->valuestring);
+      if (dn && cJSON_IsArray(dn)) {
+        cJSON_AddItemToObject(trade, "display_names", cJSON_Duplicate(dn, 1));
+        for (int j = 0; j < cJSON_GetArraySize(dn); j++) {
+          cJSON *name = cJSON_GetArrayItem(dn, j);
+          if (name && cJSON_IsString(name) && strchr(name->valuestring, ',')) {
+            cJSON_AddStringToObject(trade, "insider_name", name->valuestring);
+            break;
           }
-          cJSON_AddItemToArray(result, trade);
         }
       }
+      /* Identity: the hit's own `_id` ("<accession>:<file>") and accession
+       * (`adsh`), not its position in the answer — an index moved whenever
+       * EFTS returned the hits in another order. */
+      cJSON *adsh = cJSON_GetObjectItem(source, "adsh");
+      if (cJSON_IsString(adsh))
+        cJSON_AddStringToObject(trade, "accession_number", adsh->valuestring);
+      cJSON *hid = cJSON_GetObjectItem(hit, "_id");
+      if (cJSON_IsString(hid))
+        cJSON_AddStringToObject(trade, "doc_id", hid->valuestring);
+      cJSON_AddItemToArray(result, trade);
     }
   }
-  cJSON_Delete(json);
+  cJSON_Delete(hits_arr);
   return result;
 }
 
-static cJSON *search_filings(http_client *http, const char *company_name, const char *form_type) {
+static cJSON *search_filings(http_client *http, const char *company_name,
+                             const char *form_type, jo_failset *fs,
+                             sec_efts_info *info) {
   char *enc = jo_urlencode(company_name);
   if (!enc) return NULL;
   char url[1024];
@@ -249,50 +317,44 @@ static cJSON *search_filings(http_client *http, const char *company_name, const 
     enc, form_type);
   free(enc);
 
-  cJSON *json = feed_get_json_h(http, url, SEC_HEADERS, 30000);
-  if (!json) return NULL;
+  cJSON *hits_arr = sec_efts_walk(http, url, SEC_HEADERS, fs, info);
+  if (!hits_arr) return NULL;
 
   cJSON *result = cJSON_CreateArray();
-  cJSON *hits = cJSON_GetObjectItem(json, "hits");
-  if (hits) {
-    cJSON *hits_arr = cJSON_GetObjectItem(hits, "hits");
-    if (hits_arr && cJSON_IsArray(hits_arr)) {
-      int count = cJSON_GetArraySize(hits_arr);
-      for (int i = 0; i < count; i++) {
-        cJSON *hit = cJSON_GetArrayItem(hits_arr, i);
-        cJSON *source = cJSON_GetObjectItem(hit, "_source");
-        if (source) {
-          cJSON *filing = cJSON_CreateObject();
-          cJSON *form = cJSON_GetObjectItem(source, "form");
-          cJSON *fd = cJSON_GetObjectItem(source, "file_date");
-          cJSON *dn = cJSON_GetObjectItem(source, "display_names");
-          cJSON *fn = cJSON_GetObjectItem(source, "file_num");
-          if (form && cJSON_IsString(form)) cJSON_AddStringToObject(filing, "form_type", form->valuestring);
-          if (fd && cJSON_IsString(fd)) cJSON_AddStringToObject(filing, "filing_date", fd->valuestring);
-          if (dn && cJSON_IsArray(dn) && cJSON_GetArraySize(dn) > 0) {
-            cJSON *first = cJSON_GetArrayItem(dn, 0);  /* exhaustive-ok: display pick; companies_all carries every filer */
-            if (cJSON_GetArraySize(dn) > 1)
-              cJSON_AddItemToObject(filing, "companies_all", cJSON_Duplicate(dn, 1));
-            if (first && first->valuestring) cJSON_AddStringToObject(filing, "company", first->valuestring);
-          }
-          if (fn && cJSON_IsString(fn)) cJSON_AddStringToObject(filing, "file_number", fn->valuestring);
-          /* A full-text hit is one DOCUMENT of a filing: `_id` is
-           * "<accession>:<file name>" and `adsh` the accession. Without them
-           * every hit fell back to the key cik:form:date, so two 10-Qs filed
-           * the same day — or two documents of one filing — collapsed onto one
-           * row (110 of 1,202 records for Tesla, 2026-10-02). */
-          cJSON *adsh = cJSON_GetObjectItem(source, "adsh");
-          if (adsh && cJSON_IsString(adsh))
-            cJSON_AddStringToObject(filing, "accession_number", adsh->valuestring);
-          cJSON *hid = cJSON_GetObjectItem(hit, "_id");
-          const char *colon = (hid && cJSON_IsString(hid)) ? strchr(hid->valuestring, ':') : NULL;
-          if (colon && colon[1]) cJSON_AddStringToObject(filing, "document", colon + 1);
-          cJSON_AddItemToArray(result, filing);
-        }
+  int count = cJSON_GetArraySize(hits_arr);
+  for (int i = 0; i < count; i++) {
+    cJSON *hit = cJSON_GetArrayItem(hits_arr, i);
+    cJSON *source = cJSON_GetObjectItem(hit, "_source");
+    if (source) {
+      cJSON *filing = cJSON_CreateObject();
+      cJSON *form = cJSON_GetObjectItem(source, "form");
+      cJSON *fd = cJSON_GetObjectItem(source, "file_date");
+      cJSON *dn = cJSON_GetObjectItem(source, "display_names");
+      cJSON *fn = cJSON_GetObjectItem(source, "file_num");
+      if (form && cJSON_IsString(form)) cJSON_AddStringToObject(filing, "form_type", form->valuestring);
+      if (fd && cJSON_IsString(fd)) cJSON_AddStringToObject(filing, "filing_date", fd->valuestring);
+      if (dn && cJSON_IsArray(dn) && cJSON_GetArraySize(dn) > 0) {
+        cJSON *first = cJSON_GetArrayItem(dn, 0);  /* exhaustive-ok: display pick; companies_all carries every filer */
+        if (cJSON_GetArraySize(dn) > 1)
+          cJSON_AddItemToObject(filing, "companies_all", cJSON_Duplicate(dn, 1));
+        if (first && first->valuestring) cJSON_AddStringToObject(filing, "company", first->valuestring);
       }
+      if (fn && cJSON_IsString(fn)) cJSON_AddStringToObject(filing, "file_number", fn->valuestring);
+      /* A full-text hit is one DOCUMENT of a filing: `_id` is
+       * "<accession>:<file name>" and `adsh` the accession. Without them
+       * every hit fell back to the key cik:form:date, so two 10-Qs filed
+       * the same day — or two documents of one filing — collapsed onto one
+       * row (110 of 1,202 records for Tesla, 2026-10-02). */
+      cJSON *adsh = cJSON_GetObjectItem(source, "adsh");
+      if (adsh && cJSON_IsString(adsh))
+        cJSON_AddStringToObject(filing, "accession_number", adsh->valuestring);
+      cJSON *hid = cJSON_GetObjectItem(hit, "_id");
+      const char *colon = (hid && cJSON_IsString(hid)) ? strchr(hid->valuestring, ':') : NULL;
+      if (colon && colon[1]) cJSON_AddStringToObject(filing, "document", colon + 1);
+      cJSON_AddItemToArray(result, filing);
     }
   }
-  cJSON_Delete(json);
+  cJSON_Delete(hits_arr);
   return result;
 }
 
@@ -403,20 +465,24 @@ static int emit_filing(intel_sink *sink, const char *entity, const char *cik,
 /* Emit one row per insider Form-4 trade. `trade` carries filing_date and
  * insider_name. Returns 1 if emitted. */
 static int emit_form4(intel_sink *sink, const char *entity, const char *cik,
-                      cJSON *trade, int idx) {
+                      cJSON *trade) {
   if (!trade) return 0;
   const char *date   = cjson_str(trade, "filing_date");
   const char *person = cjson_str(trade, "insider_name");
+  const char *docid  = cjson_str(trade, "doc_id");
+  const char *acc    = cjson_str(trade, "accession_number");
 
   char *bj = cJSON_PrintUnformatted(trade);
   char *pj = make_props(entity, cik, "4");
 
-  /* No accession available from the FTS hit shape used upstream; build a stable
-   * key from CIK + date + person (+ index to disambiguate same-day duplicates). */
-  char rk[256];
-  snprintf(rk, sizeof rk, "form4:%s:%s:%s:%d",
-           cik ? cik : (entity ? entity : "?"),
-           date ? date : "?", person ? person : "?", idx);
+  /* Keyed on the hit's own identity: `_id` ("<accession>:<file>"), else the
+   * accession. The hit's position in the answer is not an identity. */
+  char rk[320];
+  if (docid)    snprintf(rk, sizeof rk, "form4:%s", docid);
+  else if (acc) snprintf(rk, sizeof rk, "form4:%s", acc);
+  else          snprintf(rk, sizeof rk, "form4:%s:%s:%s",
+                         cik ? cik : (entity ? entity : "?"),
+                         date ? date : "?", person ? person : "?");
 
   char title[384];
   snprintf(title, sizeof title, "Form 4 insider trade — %s%s%s",
@@ -442,19 +508,23 @@ static int emit_form4(intel_sink *sink, const char *entity, const char *cik,
   return rc >= 0 ? 1 : 0;
 }
 
-/* Emit all filings inside a company-info object's recent_filings array.
- * `cik` is the canonical CIK for keying. Returns count emitted. */
-static int emit_filings_array(intel_sink *sink, const char *entity,
-                              const char *cik, cJSON *arr) {
+static int emit_array(intel_sink *sink, const char *entity, const char *cik,
+                      cJSON *arr, int form4) {
   int n = 0;
-  if (arr && cJSON_IsArray(arr)) {
+  if (cJSON_IsArray(arr)) {
     int c = cJSON_GetArraySize(arr);
     for (int i = 0; i < c; i++)
-      n += emit_filing(sink, entity, cik, cJSON_GetArrayItem(arr, i));
+      n += form4 ? emit_form4(sink, entity, cik, cJSON_GetArrayItem(arr, i))
+                 : emit_filing(sink, entity, cik, cJSON_GetArrayItem(arr, i));
   }
   return n;
 }
 
+/* Every fetch is recorded in a jo_failset: when something failed and nothing
+ * was stored the run returns -1 (the dispatcher files the fetch-failure
+ * disclosure); when some legs answered, the run stores what it got and one
+ * `collector-fetch-failure` row names the endpoints that did not. A refused,
+ * 5xx or non-JSON answer used to read as "no filings" (rc 0, no rows). */
 static int run(const source_ctx *ctx, intel_sink *sink) {
   const char *query = ctx->entity;
   if (!query || !*query) return -1;
@@ -468,33 +538,35 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
                                "an e-mail address SEC can reach, set from the "
                                "Keys screen or the environment");
 
+  const char *sid = ctx->source_id ? ctx->source_id : "SEC_EDGAR_SEARCH";
   int is_cik = 1;
   for (int i = 0; query[i]; i++)
     if (!isdigit((unsigned char)query[i])) { is_cik = 0; break; }
 
+  jo_failset fs;
+  jo_failset_init(&fs);
   int emitted = 0;
 
   if (is_cik) {
-    cJSON *company_info = get_company_info(ctx->http, query);
+    int nf = 0;
+    cJSON *company_info = get_company_info(ctx->http, query, &fs, &nf);
     if (company_info) {
       const char *cik = cjson_str(company_info, "cik");
       if (!cik) cik = query;
-      /* Per-filing rows from recent_filings. */
-      cJSON *recent = cJSON_GetObjectItem(company_info, "recent_filings");
-      emitted += emit_filings_array(sink, query, cik, recent);
+      /* Per-filing rows from every filing (recent + older files). */
+      emitted += emit_array(sink, query, cik,
+                            cJSON_GetObjectItem(company_info, "recent_filings"), 0);
       /* Company-profile row (genuine fetched data). */
       emitted += emit_company(sink, query, cik, company_info);
       cJSON_Delete(company_info);
 
-      /* Per-trade Form-4 rows. */
-      cJSON *insider = get_insider_trades(ctx->http, query);
+      /* Per-trade Form-4 rows, every EFTS page. */
+      sec_efts_info inf;
+      cJSON *insider = get_insider_trades(ctx->http, query, &fs, &inf);
       if (insider) {
-        if (cJSON_IsArray(insider)) {
-          int c = cJSON_GetArraySize(insider);
-          for (int i = 0; i < c; i++)
-            emitted += emit_form4(sink, query, query,
-                                  cJSON_GetArrayItem(insider, i), i);
-        }
+        int n4 = emit_array(sink, query, query, insider, 1);
+        emitted += n4;
+        sec_efts_disclose(sink, sid, "form4", n4, &inf);
         cJSON_Delete(insider);
       }
     }
@@ -502,7 +574,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     /* Name search: resolve to a CIK, then emit that company's filings/profile. */
     const char *resolved_cik = NULL;
     char cik_buf[32] = {0};
-    cJSON *sr = search_company(ctx->http, query);
+    cJSON *sr = search_company(ctx->http, query, &fs);
     if (sr) {
       cJSON *companies = cJSON_GetObjectItem(sr, "companies");
       if (companies && cJSON_IsArray(companies) && cJSON_GetArraySize(companies) > 0) {
@@ -511,12 +583,13 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
         if (cik) {
           snprintf(cik_buf, sizeof cik_buf, "%s", cik);
           resolved_cik = cik_buf;
-          cJSON *ci = get_company_info(ctx->http, cik);
+          int nf = 0;
+          cJSON *ci = get_company_info(ctx->http, cik, &fs, &nf);
           if (ci) {
             const char *ccik = cjson_str(ci, "cik");
             if (!ccik) ccik = cik;
-            cJSON *recent = cJSON_GetObjectItem(ci, "recent_filings");
-            emitted += emit_filings_array(sink, query, ccik, recent);
+            emitted += emit_array(sink, query, ccik,
+                                  cJSON_GetObjectItem(ci, "recent_filings"), 0);
             emitted += emit_company(sink, query, ccik, ci);
             cJSON_Delete(ci);
           }
@@ -525,29 +598,22 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       cJSON_Delete(sr);
     }
 
-    /* 10-K / 10-Q full-text filing hits keyed by company name. */
-    cJSON *ar = search_filings(ctx->http, query, "10-K");
-    if (ar) {
-      if (cJSON_IsArray(ar)) {
-        int c = cJSON_GetArraySize(ar);
-        for (int i = 0; i < c; i++)
-          emitted += emit_filing(sink, query, resolved_cik, cJSON_GetArrayItem(ar, i));
-      }
-      cJSON_Delete(ar);
-    }
-    cJSON *qr = search_filings(ctx->http, query, "10-Q");
-    if (qr) {
-      if (cJSON_IsArray(qr)) {
-        int c = cJSON_GetArraySize(qr);
-        for (int i = 0; i < c; i++)
-          emitted += emit_filing(sink, query, resolved_cik, cJSON_GetArrayItem(qr, i));
-      }
-      cJSON_Delete(qr);
+    /* 10-K / 10-Q full-text filing hits keyed by company name, every page. */
+    static const char *const forms[] = { "10-K", "10-Q" };
+    for (int f = 0; f < 2; f++) {
+      sec_efts_info inf;
+      cJSON *arr = search_filings(ctx->http, query, forms[f], &fs, &inf);
+      if (!arr) continue;
+      int nf = emit_array(sink, query, resolved_cik, arr, 0);
+      emitted += nf;
+      sec_efts_disclose(sink, sid, forms[f], nf, &inf);
+      cJSON_Delete(arr);
     }
   }
 
-  (void)emitted;        /* honest empty (emitted == 0) is not an error */
-  return 0;
+  int rc = jo_failset_rc(&fs, emitted);
+  jo_failset_flush(&fs, sink, sid, query, emitted);
+  return rc;            /* honest empty (nothing failed, nothing found) is 0 */
 }
 
 static const source_def sec_edgar_def = {

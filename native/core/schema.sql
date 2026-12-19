@@ -189,6 +189,43 @@ CREATE TABLE IF NOT EXISTS entity_relationships (
       last_seen_at  TEXT NOT NULL DEFAULT (datetime('now')),
       PRIMARY KEY (src_entity_id, dst_entity_id, rel_type)
     );
+-- One row per distinct piece of evidence behind an entity_relationships edge;
+-- the edge's weight is their noisy-OR (core/entitystore.c, EDGE_EV_DDL: the
+-- same CREATE, which that module also runs on first use).
+CREATE TABLE IF NOT EXISTS entity_edge_evidence (
+      src_entity_id TEXT NOT NULL REFERENCES entities(entity_id) ON DELETE CASCADE,
+      dst_entity_id TEXT NOT NULL REFERENCES entities(entity_id) ON DELETE CASCADE,
+      rel_type      TEXT NOT NULL,
+      evidence_uid  TEXT NOT NULL,
+      origin        TEXT NOT NULL,
+      weight        REAL,
+      first_seen_at TEXT NOT NULL DEFAULT (datetime('now')),
+      last_seen_at  TEXT NOT NULL DEFAULT (datetime('now')),
+      PRIMARY KEY (src_entity_id, dst_entity_id, rel_type, evidence_uid));
+CREATE INDEX IF NOT EXISTS idx_eee_dst
+      ON entity_edge_evidence(dst_entity_id);
+-- The merges a person has to decide (core/entity_review.c, REVIEW_DDL: the
+-- same CREATE, which that module also runs on first use).
+CREATE TABLE IF NOT EXISTS entity_merge_review (
+      entity_a      TEXT NOT NULL,
+      entity_b      TEXT NOT NULL,
+      type          TEXT,
+      canonical_a   TEXT,
+      canonical_b   TEXT,
+      tenant_a      TEXT,
+      tenant_b      TEXT,
+      confidence    REAL,
+      reason        TEXT,
+      model         TEXT NOT NULL DEFAULT '',
+      corroboration TEXT,
+      status        TEXT NOT NULL DEFAULT 'pending'
+                    CHECK(status IN ('pending','approved','rejected')),
+      created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+      decided_at    TEXT,
+      decided_by    TEXT,
+      PRIMARY KEY (entity_a, entity_b));
+CREATE INDEX IF NOT EXISTS idx_emr_status
+      ON entity_merge_review(status, created_at DESC);
 -- NOTE: the live table has one more column than this CREATE -- `stored`,
 -- added by db.c's ensure_column() block (house rule 4b). records_fetched
 -- counts emit() CALLS; stored counts the distinct rows they left behind.
@@ -376,7 +413,9 @@ CREATE TABLE IF NOT EXISTS intel_items (
     fetched_at   TEXT NOT NULL,
     tags         TEXT,
     properties   TEXT NOT NULL DEFAULT '{}'
-  , keywords TEXT, keywords_at TEXT, keywords_failed INTEGER DEFAULT 0, lat REAL, lon REAL, geom_source TEXT, geom_at TEXT, record_type TEXT, sub_source_id TEXT, geometry TEXT, geom_failed INTEGER DEFAULT 0, tenant_id TEXT NOT NULL DEFAULT 'legacy');
+  , keywords TEXT, keywords_at TEXT, keywords_failed INTEGER DEFAULT 0, lat REAL, lon REAL, geom_source TEXT, geom_at TEXT, record_type TEXT, sub_source_id TEXT, geometry TEXT, geom_failed INTEGER DEFAULT 0, tenant_id TEXT NOT NULL DEFAULT 'legacy', translated_by TEXT);
+-- translated_by: the engine that produced the row's translation (core/
+-- translate.c, whose ensure_column adds it to a deployed table).
 -- Search index over intel_items. The column set is ALSO encoded in
 -- core/fts_schema.h (FTS_SCHEMA_COLUMNS / FTS_SCHEMA_VERSION); the two must
 -- agree. This CREATE only ever runs on a fresh database — CREATE ... IF NOT
@@ -390,6 +429,19 @@ CREATE TABLE IF NOT EXISTS intel_items_fts_uid_map (
          uid   TEXT    NOT NULL PRIMARY KEY,
          rowid INTEGER NOT NULL
        ) WITHOUT ROWID;
+-- Which workspace's search stored or re-stored a SHARED ('legacy') row
+-- (core/intel_attr.{c,h}; the same CREATE as intel_attr_ensure()). Every
+-- tenant-scoped intel read names it through INTEL_ATTR_VISIBLE(), so it must
+-- exist before the first read, not only after the first search binds it.
+-- The tenant index serves the per-workspace additions to /api/layers counts.
+CREATE TABLE IF NOT EXISTS intel_item_tenant (
+    uid       TEXT NOT NULL,
+    tenant_id TEXT NOT NULL,
+    first_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    PRIMARY KEY (uid, tenant_id)
+  ) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS idx_intel_item_tenant_t
+      ON intel_item_tenant(tenant_id, uid);
 -- Breach corpus materialized as searchable intel. Dedicated lean table + its own
 -- FTS so billions of breach rows never dilute intel_items / operational search.
 -- Populated by core/breach_store.c (eager --materialize ingest). Passwords are
@@ -1087,4 +1139,58 @@ CREATE TABLE IF NOT EXISTS source_summary (
     facts_used   INTEGER,
     generated_at TEXT NOT NULL DEFAULT (datetime('now')),
     PRIMARY KEY (source_id, fingerprint, model)
+  );
+-- Where the geocoded rows of each (source, record_type) fall, by country:
+-- refreshed by the `layer-country-tally` _maint pod (core/layer_country.c)
+-- with the point rule of core/countrygeo.h. cc '' = no country within 200 nmi
+-- (high seas). GET /api/layers reads this small table to give every layer its
+-- `countries` / `global` — derived from the data, never per request.
+CREATE TABLE IF NOT EXISTS geo_country_tally (
+    source_id    TEXT NOT NULL,
+    record_type  TEXT NOT NULL DEFAULT '',
+    cc           TEXT NOT NULL DEFAULT '',
+    n            INTEGER NOT NULL,
+    computed_at  TEXT NOT NULL,
+    PRIMARY KEY (source_id, record_type, cc)
+  );
+
+-- Local geocoder backfill state (collectors/pod/localgeo_pod.c). One row per
+-- source that had rows without a coordinate when the current index
+-- (core/localgeo.h; built_at in its own file) was built: where the walk is
+-- (last_rowid), what it read and placed, and in `detail` WHY the rest was not
+-- placed (no_match / ambiguous / conflict / no_country / no_fields) and at
+-- what precision the placed rows landed. A new index restarts every row.
+CREATE TABLE IF NOT EXISTS localgeo_backfill (
+    source_id        TEXT PRIMARY KEY,
+    last_rowid       INTEGER NOT NULL DEFAULT 0,
+    scanned          INTEGER NOT NULL DEFAULT 0,
+    placed_crs       INTEGER NOT NULL DEFAULT 0,
+    placed_geocoded  INTEGER NOT NULL DEFAULT 0,
+    detail           TEXT NOT NULL DEFAULT '{}',
+    index_built_at   TEXT,
+    done_at          TEXT,
+    updated_at       TEXT
+  );
+
+-- IP geolocation cache for the C2 map points (collectors/pod/c2_ipgeo_pod.c).
+-- One row per address ip-api.com was asked about, success or not: a failed
+-- lookup (private/reserved range, "invalid query") is kept with its message so
+-- it is not asked again every cycle. The point is ip-api.com's estimate of
+-- where the ADDRESS is registered/hosted, never where an operator sits; rows
+-- that take it say so (geom_source='ipgeo', properties.ip_geo.basis).
+CREATE TABLE IF NOT EXISTS ipgeo_cache (
+    ip           TEXT PRIMARY KEY,
+    status       TEXT NOT NULL,          -- 'success' | 'fail' (ip-api's own word)
+    message      TEXT,
+    lat          REAL,
+    lon          REAL,
+    country_code TEXT,
+    country      TEXT,
+    region       TEXT,
+    city         TEXT,
+    isp          TEXT,
+    org          TEXT,
+    asn          TEXT,
+    provider     TEXT NOT NULL,
+    fetched_at   TEXT NOT NULL
   );

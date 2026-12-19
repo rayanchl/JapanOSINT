@@ -54,6 +54,7 @@ import json
 import os
 import random
 import re
+import secrets
 import sqlite3
 import sys
 import tempfile
@@ -290,7 +291,7 @@ button.p{border-color:var(--acc)}input{font:inherit;width:100%%;box-sizing:borde
 </style></head><body>%s</body></html>"""
 
 
-def render(sess):
+def render(sess, token=""):
     idx, c = sess.next()
     total, done = len(sess.cands), len(sess.done)
     if c is None:
@@ -304,16 +305,35 @@ def render(sess):
         "<div class=lbl>B</div><div class=box>%s</div>"
         "<form method=post action=/label>"
         "<input type=hidden name=i value=%d>"
+        "<input type=hidden name=t value=\"%s\">"
         "<input name=note placeholder='note (optional): why'>"
         "<button class=p name=v value=1 accesskey=s>Same / should match (s)</button>"
         "<button name=v value=0 accesskey=d>Different (d)</button>"
         "<button name=v value=skip accesskey=k>Skip (k)</button></form>"
     ) % (done, idx + 1, total, e(c["key"]), e(QUESTION_FOR.get(c["key"], "")),
-         e(c["a"]), e(c["b"]), idx)
+         e(c["a"]), e(c["b"]), idx, e(token))
     return PAGE % body
 
 
-def make_handler(sess):
+def request_allowed(headers, port, form_token, token, is_post):
+    """The page shows corpus text and the POST writes the labels file, so a
+    web page the labeller happens to have open must not drive it: the Host
+    must be this loopback address (DNS rebinding), a POST's Origin/Referer,
+    when the browser sends one, must be this page, and a POST must carry the
+    per-session token the page was rendered with."""
+    ok_hosts = {"127.0.0.1:%d" % port, "localhost:%d" % port}
+    if (headers.get("Host") or "") not in ok_hosts:
+        return False
+    if not is_post:
+        return True
+    origin = headers.get("Origin") or headers.get("Referer") or ""
+    if origin and not any(origin == "http://" + h or origin.startswith("http://" + h + "/")
+                          for h in ok_hosts):
+        return False
+    return bool(token) and secrets.compare_digest(form_token or "", token)
+
+
+def make_handler(sess, port, token):
     skipped = set()
 
     class H(http.server.BaseHTTPRequestHandler):
@@ -326,12 +346,16 @@ def make_handler(sess):
             self.wfile.write(b)
 
         def do_GET(self):
-            self._send(200, render(sess))
+            if not request_allowed(self.headers, port, None, token, False):
+                return self._send(403, "forbidden", "text/plain")
+            self._send(200, render(sess, token))
 
         def do_POST(self):
             from urllib.parse import parse_qs
             n = int(self.headers.get("Content-Length") or 0)
             f = parse_qs(self.rfile.read(n).decode())
+            if not request_allowed(self.headers, port, f.get("t", [""])[0], token, True):
+                return self._send(403, "forbidden", "text/plain")
             try:
                 i = int(f.get("i", ["-1"])[0])
             except ValueError:
@@ -354,7 +378,9 @@ def make_handler(sess):
 
 def cmd_serve(args):
     sess = Session(args.candidates, args.out)
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(sess))
+    token = secrets.token_urlsafe(24)
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", args.port),
+                                          make_handler(sess, args.port, token))
     print("labelling %d pair(s), %d already labelled -> %s\nopen http://127.0.0.1:%d"
           % (len(sess.cands), len(sess.done), args.out, args.port), file=sys.stderr)
     try:
@@ -421,6 +447,17 @@ def self_test():
     check(s2.next()[0] == 1, "a resumed session skips what is already labelled")
     page = render(s2)
     check("score" not in page.lower() and "Same / should match" in page, "the page never shows a score")
+    page = render(s2, "tok123")
+    check('name=t value="tok123"' in page, "the form carries the session token")
+    good = {"Host": "127.0.0.1:8765", "Origin": "http://127.0.0.1:8765"}
+    check(request_allowed(good, 8765, "tok123", "tok123", True), "same-origin POST with the token passes")
+    check(not request_allowed(good, 8765, "nope", "tok123", True), "a wrong token is refused")
+    check(not request_allowed(good, 8765, "", "tok123", True), "a missing token is refused")
+    check(not request_allowed({"Host": "127.0.0.1:8765", "Origin": "http://evil.example"},
+                              8765, "tok123", "tok123", True), "a foreign Origin is refused")
+    check(not request_allowed({"Host": "evil.example:8765"}, 8765, None, "tok123", False),
+          "a rebinding Host is refused, GET too")
+    check(request_allowed({"Host": "localhost:8765"}, 8765, None, "tok123", False), "GET on localhost passes")
     print("threshold_label self-test: %s" % ("ok" if ok else "FAILED"))
     return 0 if ok else 1
 

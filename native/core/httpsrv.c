@@ -51,8 +51,11 @@ struct hs_mgr {
   unsigned long next_id;
   /* limits */
   size_t max_body;
-  long read_ms, head_ms, idle_ms;
+  long read_ms, head_ms, idle_ms, body_ms;
   int max_conns;
+  int max_per_peer;              /* open connections one non-loopback address may hold */
+  int cap_loopback;              /* apply max_per_peer to loopback peers too */
+  long long accept_pause_until;  /* EMFILE/ENFILE: listeners left out of poll until then */
   /* the wakeup queue: the only state another thread touches */
   pthread_mutex_t wmu;
   int wake_open;
@@ -632,6 +635,7 @@ static int conn_step(hs_conn *c) {
     c->head_len = (size_t) r;
     c->req_head = ml == 4 && memcmp(meth, "HEAD", 4) == 0;
     c->phase = PH_BODY;
+    c->body_start = (long long) hs_millis();
     if (!c->chunked) {
       if (declared > (unsigned long long) m->max_body) {
         conn_oversize(c, declared > (unsigned long long) ((size_t) -1 >> 1)
@@ -744,7 +748,9 @@ hs_mgr *hs_mgr_new(hs_handler handler) {
   m->read_ms = 15000;
   m->head_ms = 30000;
   m->idle_ms = 120000;
+  m->body_ms = 120000;
   m->max_conns = 1024;
+  m->max_per_peer = 64;
   for (int i = 0; i < HS_MAX_LISTEN; i++) m->lfd[i] = -1;
   int pp[2];
   if (pipe(pp) != 0) { free(m); return NULL; }
@@ -764,6 +770,35 @@ void hs_mgr_limits(hs_mgr *m, size_t max_body, long read_ms, long head_ms,
   if (head_ms > 0) m->head_ms = head_ms;
   if (idle_ms > 0) m->idle_ms = idle_ms;
   if (max_conns > 0) m->max_conns = max_conns;
+}
+
+void hs_mgr_body_deadline(hs_mgr *m, long body_ms) {
+  if (m && body_ms > 0) m->body_ms = body_ms;
+}
+
+void hs_mgr_peer_cap(hs_mgr *m, int max_per_peer, int cap_loopback) {
+  if (!m) return;
+  if (max_per_peer >= 0) m->max_per_peer = max_per_peer;
+  m->cap_loopback = cap_loopback ? 1 : 0;
+}
+
+/* Loopback is the reverse proxy every deployment sits behind (docs/deploy/
+ * reverse-proxy.md): all its connections share one address, and the proxy
+ * enforces its own per-client limits, so loopback is not capped here. */
+static int addr_is_loopback(const hs_addr *a) {
+  if (a->family == 4) return a->ip[0] == 127;
+  if (a->family == 6) {
+    static const unsigned char lo6[16] = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 };
+    static const unsigned char v4m[12] = { 0,0,0,0,0,0,0,0,0,0,0xff,0xff };
+    if (!memcmp(a->ip, lo6, 16)) return 1;
+    if (!memcmp(a->ip, v4m, 12) && a->ip[12] == 127) return 1;
+  }
+  return 0;
+}
+
+static int addr_eq(const hs_addr *a, const hs_addr *b) {
+  return a->family == b->family &&
+         !memcmp(a->ip, b->ip, a->family == 4 ? 4 : 16);
 }
 
 int hs_listen(hs_mgr *m, const char *url) {
@@ -887,7 +922,13 @@ static void accept_ready(hs_mgr *m, int lfd) {
     socklen_t sl = sizeof ss;
     int fd = accept(lfd, (struct sockaddr *) &ss, &sl);
     if (fd < 0) {
-      if (errno == EMFILE || errno == ENFILE) usleep(10000);   /* do not spin on it */
+      /* Out of descriptors: the pending connection stays queued and the
+       * listener stays readable, so polling it again would spin. It used to
+       * usleep(10 ms) here, ON the event loop, stalling every connection on
+       * every pass. Now the listeners sit out of poll for 100 ms and the loop
+       * keeps serving (and closing) what it already has. */
+      if (errno == EMFILE || errno == ENFILE)
+        m->accept_pause_until = (long long) hs_millis() + 100;
       return;
     }
     set_nonblock(fd);
@@ -897,6 +938,18 @@ static void accept_ready(hs_mgr *m, int lfd) {
     setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &one, sizeof one);
 #endif
     if ((int) m->nconns >= m->max_conns) { close(fd); continue; }
+    /* Per-peer cap: one address holding connections idle up to the global
+     * cap starved everyone else. Counted over the live set (<= max_conns). */
+    if (m->max_per_peer > 0) {
+      hs_addr pa;
+      fill_addr(&pa, (struct sockaddr *) &ss);
+      if (pa.family && (m->cap_loopback || !addr_is_loopback(&pa))) {
+        int same = 0;
+        for (size_t i = 0; i < m->nconns; i++)
+          if (!m->conns[i]->is_closing && addr_eq(&m->conns[i]->rem, &pa)) same++;
+        if (same >= m->max_per_peer) { close(fd); continue; }
+      }
+    }
     hs_conn *c = calloc(1, sizeof *c);
     if (!c) { close(fd); continue; }
     if (m->nconns == m->capconns) {
@@ -930,6 +983,7 @@ static void conn_read(hs_conn *c) {
       } else {
         if (c->phase == PH_HEAD && !c->in_req && c->recv.len == 0) c->req_start = now;
         c->last_rx = c->last_io = now;
+        c->got_bytes = 1;
         c->recv.len += (size_t) n;
       }
       got += (size_t) n;
@@ -991,12 +1045,18 @@ static void conn_timers(hs_conn *c, long long now, const hs_mgr *m) {
   }
   if (c->is_draining || c->in_req) return;
   if (c->recv.len == 0 && c->phase == PH_HEAD) {
-    if (!c->send.len && now - c->last_io > m->idle_ms) c->is_closing = 1;
+    /* A connection that has never sent a byte gets head_ms, not the
+     * keep-alive idle_ms: opening sockets and saying nothing held each slot
+     * for idle_ms (120 s), which is how max_conns was exhausted cheaply. */
+    long lim = c->got_bytes ? m->idle_ms : m->head_ms;
+    if (!c->send.len && now - c->last_io > lim) c->is_closing = 1;
     return;
   }
   /* Mid-request: the client owes us bytes. */
   int slow = now - c->last_rx > m->read_ms ||
-             (c->phase == PH_HEAD && now - c->req_start > m->head_ms);
+             (c->phase == PH_HEAD && now - c->req_start > m->head_ms) ||
+             (c->phase == PH_BODY && m->body_ms > 0 &&
+              now - c->body_start > m->body_ms);
   if (slow) conn_fail(c, 408, "request_timeout");
 }
 
@@ -1026,8 +1086,17 @@ void hs_mgr_poll(hs_mgr *m, int timeout_ms) {
   }
   size_t k = 0;
   m->pf[k].fd = m->wake_rd; m->pf[k].events = POLLIN; m->pf[k].revents = 0; k++;
+  /* A negative fd is skipped by poll(): that is how listeners sit out an
+   * EMFILE pause (accept_ready) without changing the slot layout. */
+  int accept_paused = m->accept_pause_until &&
+                      (long long) hs_millis() < m->accept_pause_until;
   for (int i = 0; i < m->nlisten; i++) {
-    m->pf[k].fd = m->lfd[i]; m->pf[k].events = POLLIN; m->pf[k].revents = 0; k++;
+    m->pf[k].fd = accept_paused ? -1 : m->lfd[i];
+    m->pf[k].events = POLLIN; m->pf[k].revents = 0; k++;
+  }
+  if (accept_paused) {
+    long long left = m->accept_pause_until - (long long) hs_millis();
+    if (timeout_ms < 0 || left < timeout_ms) timeout_ms = left > 0 ? (int) left : 0;
   }
   size_t base = k, snap = m->nconns;
   for (size_t i = 0; i < snap; i++) {

@@ -28,7 +28,8 @@ struct AlertInboxWidgetView: View {
                 header
                 if family == .systemMedium { matches }
                 Spacer(minLength: 0)
-                WidgetStaleness(generatedAt: entry.snapshot.generatedAt)
+                WidgetStaleness(generatedAt: entry.snapshot.generatedAt,
+                                refreshFailedAt: entry.snapshot.refreshFailedAt)
             }
             .widgetURL(URL(string: "japanosint://inbox"))
         }

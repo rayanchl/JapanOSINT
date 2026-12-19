@@ -1,0 +1,4 @@
+# native/data/geo/country_neighbours_extra.tsv - hand-declared neighbour pairs the cited datasets do not carry.
+# Read by tools/gen_country_geo.py; every row is applied symmetrically and must say why.
+# a	b	basis
+JP	KP	owner decision 2026-12-09: Japan and North Korea face each other across the Sea of Japan; no delimited or claimed EEZ line between them appears in Marine Regions, so the maritime derivation alone omits the pair

@@ -36,10 +36,10 @@ struct SimilarityThresholdsView: View {
     }
 
     private var denied: some View {
-        ContentUnavailableView(
-            "Operator access only",
-            systemImage: "lock.shield",
-            description: Text("Similarity thresholds are restricted to the platform operator account.")
+        EmptyStateView(
+            title: "Operator access only",
+            message: "Similarity thresholds are restricted to the platform operator account.",
+            systemImage: "lock.shield"
         )
     }
 
@@ -65,9 +65,9 @@ struct SimilarityThresholdsView: View {
                 if loading && !loaded {
                     ProgressView().frame(maxWidth: .infinity)
                 } else if loaded && rows.isEmpty && errorText == nil {
-                    ContentUnavailableView("No thresholds",
-                                           systemImage: "slider.horizontal.3",
-                                           description: Text("The server registers no thresholds."))
+                    EmptyStateView(title: "No thresholds",
+                                   message: "The server registers no thresholds.",
+                                   systemImage: "slider.horizontal.3")
                 }
                 ForEach(rows) { t in
                     SimilarityThresholdRow(threshold: t) { updated in

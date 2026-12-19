@@ -5,7 +5,7 @@
 import React from 'react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 import { recordSearch, intelHistoryParams, intelHistoryRoute } from '../../api/searchHistory.js';
 import EntitiesPage from '../entities/EntitiesPage.jsx';
 import IntelPage from '../intel/IntelPage.jsx';

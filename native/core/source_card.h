@@ -59,19 +59,18 @@ const char *source_kind_name(source_kind k);
 /* "pivot"/"scheduled"/"pod"/"manual" → kind; -1 for anything else. */
 int source_kind_parse(const char *s);
 
-/* ENTITY TYPES a PIVOT accepts, as a bitmask — what kind of thing it can be
- * asked about. DERIVED, deterministically, from the row's own declaration,
- * never from its prose:
- *   - hpengine's `want` shape gate (HP_DOMAIN, HP_IP, HP_ASN → domain_ip;
- *     HP_EMAIL → email; HP_ICAO24 → aircraft);
- *   - the entity TOKEN in its url/post_body ({qh} is a host → domain_ip,
- *     {qu} is an email's local part → email);
- *   - the NAME the token is bound to: `?imo={qd}`, `/domain/{q}`,
- *     `"email":"{Q}"` — a parameter called imo takes a vessel's number.
- * Each contributing fact is recorded in `entity_provenance`
- * ("want:domain,param:ip"). A pivot none of these speak for — `?q={q}`, a
- * hand-written collector with no hp row — has mask 0: UNLABELLED, which is
- * reported as such and never filled with a guess. Non-pivots are always 0. */
+/* ENTITY TYPES a PIVOT accepts, as a coarse bitmask — what kind of thing it
+ * can be asked about. Since 2026-12-13 there is ONE source of truth: the
+ * router's label (core/route_types.h route_pivot_types — hpengine's `want`
+ * gate, the parameter name its token is bound to, the hand table, declared
+ * accepts). This mask is route_card_bits() of that label and nothing else
+ * (ip/domain/url/asn/subnet → domain_ip, tax_id → company, address/
+ * coordinates → place, flight → aircraft, `*` → text), so the two can never
+ * disagree. `entity_provenance` carries the facts the label came from
+ * ("want:domain,param:ip", "table:ip|domain", "declared:person,text"). A
+ * pivot the router cannot type, or types only as something with no coarse
+ * bit (hash, cve, username, …), has mask 0: UNLABELLED here, never filled
+ * with a guess. Non-pivots are always 0. docs/rules/entity-types.md. */
 enum {
   SC_ET_PERSON    = 1u << 0,
   SC_ET_COMPANY   = 1u << 1,
@@ -82,7 +81,16 @@ enum {
   SC_ET_AIRCRAFT  = 1u << 6,
   SC_ET_PLACE     = 1u << 7,
   SC_ET_DOCUMENT  = 1u << 8,
-  SC_ET_COUNT     = 9
+  /* FREE TEXT: the entity is bound to a search parameter that takes any term
+   * (`?q=`, `query=`, `keyword=`, `srsearch=`, …). It says what the row
+   * DOES with the value — searches for it — not what the value is, so it is
+   * compatible with every entity type: a router excludes a pivot for a type
+   * only when the pivot is labelled, carries no TEXT bit, and accepts none of
+   * the types asked about. Before it existed those rows were simply
+   * unlabelled, which made "takes any word" indistinguishable from "nobody
+   * has read this row". */
+  SC_ET_TEXT      = 1u << 9,
+  SC_ET_COUNT     = 10
 };
 /* "person", "company", "domain_ip", … for bit i; NULL past the end. */
 const char *source_entity_type_name(int bit);

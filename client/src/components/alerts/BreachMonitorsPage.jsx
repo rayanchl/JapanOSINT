@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { LuRefreshCw, LuShieldPlus, LuTrash2, LuShieldCheck, LuShieldAlert, LuLock } from 'react-icons/lu';
 import { api, errorMessage, ApiError } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
@@ -10,8 +10,7 @@ import { canWriteWorkspace, isWorkspaceAdmin, readOnlyNote } from '../../auth/ro
 import { useMemberNames, authorLabel } from '../../hooks/useMembers.js';
 import {
   Page, Section, Card, Pill, Button, Input, Field, Select, Sheet, ConfirmDialog, ErrorNotice, EmptyState,
-  LoadingState, BoundNote, CopyButton, KV, toast, 
-} from '../ui/kit.jsx';
+  LoadingState, BoundNote, CopyButton, KV, toast, RefreshButton } from '../ui/kit.jsx';
 
 /**
  * Breach exposure monitors — port of iOS `BreachMonitorsView`.
@@ -72,7 +71,7 @@ export default function BreachMonitorsPage() {
       subtitle="Watch an address, domain, username or phone number against the breach corpus. Only a hash is stored."
       actions={(
         <>
-          <Button onClick={() => reload()} title="Reload"><LuRefreshCw size={13} /></Button>
+          <RefreshButton onClick={() => reload()} label="Reload" />
           {canWrite && <Button variant="primary" onClick={() => setAdding(true)}><LuShieldPlus size={13} /> Add monitor</Button>}
         </>
       )}
@@ -221,7 +220,7 @@ function DomainsSection({ canWrite }) {
   };
 
   return (
-    <Section label="Verified domains" right={<Button size="sm" variant="ghost" onClick={() => reload()}><LuRefreshCw size={11} /></Button>}>
+    <Section label="Verified domains" right={<RefreshButton size="sm" onClick={() => reload()} />}>
       <div className="space-y-2 text-xs">
         <div className="text-osint-muted">An analyst may monitor an email or a domain once this workspace has proved control of the domain: publish the TXT record the server issues, then verify. Owners and admins may monitor without it; every creation is audited.</div>
         {error && <ErrorNotice error={error} title="Could not load domains" onRetry={reload} />}

@@ -7,6 +7,8 @@
 #include "fts.h"
 #include "progress.h"
 #include "prompts.h"
+#include "llm_fault.h"      /* a transport failure is not the item's fault */
+#include "llmcache.h"       /* llmcache_model: the served model, recorded */
 #include "../lib/utf8.h"
 #include "../lib/vecindex.h"
 #include "embed_pod.h"
@@ -55,10 +57,13 @@ static char *err_env(int *st, int code, const char *msg) {
 
 
 /* Engine label written into the response so the UI can say WHAT translated
- * this, not merely that a machine did. */
-static const char *engine_id(void) {
-  const char *m = getenv("LLM_MODEL");
-  return (m && *m) ? m : "llama-server/local";
+ * this, not merely that a machine did: the served model recorded on the row
+ * when it was translated (intel_items.translated_by). It used to be the
+ * LLM_MODEL env name at READ time — neither the served model nor, after a
+ * model swap, the one that translated. Rows translated before the column
+ * existed, or when the server did not say, are "unknown". */
+static const char *engine_id(const char *translated_by) {
+  return (translated_by && *translated_by) ? translated_by : "unknown";
 }
 
 /* first balanced {...} → cJSON. Same tolerance as entity_enrich.c's
@@ -209,6 +214,8 @@ void translate_migrate(db_handle *db) {
   ensure_column(db, "intel_items", "summary_en",        "TEXT");
   ensure_column(db, "intel_items", "translated_at",     "TEXT");
   ensure_column(db, "intel_items", "translate_failed",  "INTEGER DEFAULT 0");
+  /* the served model that wrote the translation (NULL: not known) */
+  ensure_column(db, "intel_items", "translated_by",     "TEXT");
 
   static const char *DDL =
     "CREATE TABLE IF NOT EXISTS translate_state ("
@@ -651,35 +658,110 @@ int translate_run_ex(db_handle *db, llm_client *llm, int limit,
   trow *rows = calloc((size_t)limit, sizeof *rows);
   if (!rows) { free(nsrc); return 0; }
   int nr = 0;
+  /* THE NARROWED READ IS THREE SHORT INDEX-DRIVEN STATEMENTS, NOT ONE SCAN.
+   *
+   * It used to be a single statement over the pending index:
+   *   ... WHERE <pending> AND (uid IN (viewed) OR lower(source_id) IN (rules))
+   *       ORDER BY fetched_at DESC LIMIT n
+   * which walks EVERY pending row, newest first, until n of them match — and
+   * when fewer than n match it walks them all. Measured 2026-12-06 on the
+   * 117 GB database: one sqlite3_step() of it had been running for 1,705 s.
+   * A statement holds its snapshot for as long as it runs, the write-ahead
+   * log cannot be folded past a held snapshot, and the log grew 8 GB in those
+   * 28 minutes (the wal-checkpoint thread named this statement).
+   *
+   * Now the small sets drive: the viewed uids are looked up by uid, and each
+   * watched source is read through idx(source_id, published_at). Order is
+   * viewed items first, then each watched source newest first. */
+#define TR_SEL "SELECT i.uid,i.title,i.body,i.summary,i.language FROM "
+#define TR_COND \
+  " AND i.translated_at IS NULL AND i.translate_failed >= 0" \
+  " AND i.translate_failed < 3" \
+  " AND (i.record_type IS NULL OR i.record_type <> 'osint_search_run')" \
+  " AND (i.title IS NOT NULL OR i.body IS NOT NULL OR i.summary IS NOT NULL)"
   sqlite3_stmt *s;
-  if (sqlite3_prepare_v2(h, narrowed
-      ? "SELECT uid,title,body,summary,language FROM intel_items"
-        " WHERE " TR_PENDING_WHERE " AND " TR_ELIGIBLE_TYPE
-        "   AND (title IS NOT NULL OR body IS NOT NULL OR summary IS NOT NULL)"
-        "   AND (uid IN (SELECT uid FROM item_views WHERE viewed_at >= datetime('now',?2))"
-        "        OR lower(source_id) IN (SELECT lower(value) FROM json_each(?3)))"
-        " ORDER BY fetched_at DESC LIMIT ?1"
-      : "SELECT uid,title,body,summary,language FROM intel_items"
-        " WHERE " TR_PENDING_WHERE " AND " TR_ELIGIBLE_TYPE
-        "   AND (title IS NOT NULL OR body IS NOT NULL OR summary IS NOT NULL)"
-        " ORDER BY fetched_at DESC LIMIT ?1", -1, &s, NULL) == SQLITE_OK) {
-    sqlite3_bind_int(s, 1, limit);
-    if (narrowed) {
-      char ago[32];
-      snprintf(ago, sizeof ago, "-%d days", view_days);
+  if (!narrowed) {
+    if (sqlite3_prepare_v2(h,
+          "SELECT uid,title,body,summary,language FROM intel_items"
+          " WHERE " TR_PENDING_WHERE " AND " TR_ELIGIBLE_TYPE
+          "   AND (title IS NOT NULL OR body IS NOT NULL OR summary IS NOT NULL)"
+          " ORDER BY fetched_at DESC LIMIT ?1", -1, &s, NULL) == SQLITE_OK) {
+      sqlite3_bind_int(s, 1, limit);
+      while (nr < limit && sqlite3_step(s) == SQLITE_ROW) {
+        rows[nr].uid     = dupcol(s, 0);
+        rows[nr].title   = dupcol(s, 1);
+        rows[nr].body    = dupcol(s, 2);
+        rows[nr].summary = dupcol(s, 3);
+        rows[nr].lang    = dupcol(s, 4);
+        if (rows[nr].uid) nr++;
+      }
+      sqlite3_finalize(s);
+    }
+  } else {
+    char ago[32];
+    snprintf(ago, sizeof ago, "-%d days", view_days);
+    /* 1. items somebody opened */
+    if (sqlite3_prepare_v2(h,
+          /* CROSS JOIN fixes the order: item_views (small) outside, one
+           * primary-key lookup inside. Left to itself the planner walked the
+           * pending index of intel_items and probed item_views per row:
+           * 342 s for one step on the live database, snapshot held. */
+          TR_SEL "item_views v CROSS JOIN intel_items i ON i.uid = v.uid"
+          " WHERE v.viewed_at >= datetime('now',?2)" TR_COND
+          " ORDER BY v.viewed_at DESC LIMIT ?1", -1, &s, NULL) == SQLITE_OK) {
+      sqlite3_bind_int(s, 1, limit);
       sqlite3_bind_text(s, 2, ago, -1, SQLITE_TRANSIENT);
-      sqlite3_bind_text(s, 3, nsrc, -1, SQLITE_TRANSIENT);
+      while (nr < limit && sqlite3_step(s) == SQLITE_ROW) {
+        rows[nr].uid     = dupcol(s, 0);
+        rows[nr].title   = dupcol(s, 1);
+        rows[nr].body    = dupcol(s, 2);
+        rows[nr].summary = dupcol(s, 3);
+        rows[nr].lang    = dupcol(s, 4);
+        if (rows[nr].uid) nr++;
+      }
+      sqlite3_finalize(s);
     }
-    while (nr < limit && sqlite3_step(s) == SQLITE_ROW) {
-      rows[nr].uid     = dupcol(s, 0);
-      rows[nr].title   = dupcol(s, 1);
-      rows[nr].body    = dupcol(s, 2);
-      rows[nr].summary = dupcol(s, 3);
-      rows[nr].lang    = dupcol(s, 4);
-      if (rows[nr].uid) nr++;
+    /* 2. the watched sources. The old statement compared lower(source_id),
+     *    which no index can serve; here each rule's id is tried in the
+     *    spelling the registry stores, as written, and in both cases. */
+    char *ids[64]; int nid = 0;
+    if (nr < limit && sqlite3_prepare_v2(h,
+          "SELECT id FROM sources WHERE lower(id) IN"
+          " (SELECT lower(value) FROM json_each(?1))"
+          " UNION SELECT value FROM json_each(?1)"
+          " UNION SELECT upper(value) FROM json_each(?1)"
+          " UNION SELECT lower(value) FROM json_each(?1)", -1, &s, NULL) == SQLITE_OK) {
+      sqlite3_bind_text(s, 1, nsrc, -1, SQLITE_TRANSIENT);
+      while (nid < 64 && sqlite3_step(s) == SQLITE_ROW)
+        if ((ids[nid] = dupcol(s, 0))) nid++;
+      sqlite3_finalize(s);
     }
-    sqlite3_finalize(s);
+    /* 3. each watched source's pending rows, newest first */
+    for (int k = 0; k < nid; k++) {
+      if (nr < limit && sqlite3_prepare_v2(h,
+            TR_SEL "intel_items i WHERE i.source_id = ?2" TR_COND
+            " ORDER BY i.published_at DESC LIMIT ?1", -1, &s, NULL) == SQLITE_OK) {
+        sqlite3_bind_int(s, 1, limit);
+        sqlite3_bind_text(s, 2, ids[k], -1, SQLITE_TRANSIENT);
+        while (nr < limit && sqlite3_step(s) == SQLITE_ROW) {
+          const char *u = (const char *) sqlite3_column_text(s, 0);
+          int dup = 0;
+          for (int r = 0; u && r < nr && !dup; r++) dup = !strcmp(rows[r].uid, u);
+          if (!u || dup) continue;
+          rows[nr].uid     = dupcol(s, 0);
+          rows[nr].title   = dupcol(s, 1);
+          rows[nr].body    = dupcol(s, 2);
+          rows[nr].summary = dupcol(s, 3);
+          rows[nr].lang    = dupcol(s, 4);
+          if (rows[nr].uid) nr++;
+        }
+        sqlite3_finalize(s);
+      }
+      free(ids[k]);
+    }
   }
+#undef TR_SEL
+#undef TR_COND
   free(nsrc);
 
   /* Optional response_format json_schema (grammars/translation.schema.json).
@@ -688,7 +770,12 @@ int translate_run_ex(db_handle *db, llm_client *llm, int limit,
    * file degrades quality slightly rather than breaking the module. */
   const char *schema = schema_load("translation");
   if (schema && !*schema) schema = NULL;
-  int done = 0, skipped = 0, failed = 0;
+  int done = 0, skipped = 0, failed = 0, deferred = 0;
+  /* WHAT translated: the model the server says it serves (GET /v1/models),
+   * recorded on the row. NULL when it cannot be read — then the row says
+   * "unknown", never the LLM_MODEL env name, which is not the served model. */
+  char served[256] = "";
+  if (llmcache_model(llm, served, sizeof served) != 0) served[0] = 0;
 
   for (int r = 0; r < nr; r++) {
     if (cancel && *cancel) break;
@@ -705,8 +792,22 @@ int translate_run_ex(db_handle *db, llm_client *llm, int limit,
     free(bclip);
     if (!msgs) { mark_fail(h, tr->uid); failed++; continue; }
 
+    long t0 = llm_fault_now_ms();
     char *raw = llm_chat(llm, msgs, schema, max_tokens, 0.1, timeout);
+    long elapsed = llm_fault_now_ms() - t0;
     free(msgs);
+    /* translate_failed is a verdict on the ITEM (three and it is retired).
+     * A server that is down, restarting or timing out says nothing about
+     * the item, so a transport failure leaves this row and the rest of the
+     * batch for the next tick, uncounted — it used to retire up to a whole
+     * batch per outage. Only an answer the model gave is held against it. */
+    if (!raw && llm_fault_is_transport(llm, elapsed, timeout)) {
+      deferred = nr - r;
+      fprintf(stderr, "[translate] LLM unreachable or timed out; %d item(s) "
+                      "left for the next tick, not counted as failures\n",
+              deferred);
+      break;
+    }
     cJSON *out = extract_json(raw);
     free(raw);
 
@@ -734,12 +835,13 @@ int translate_run_ex(db_handle *db, llm_client *llm, int limit,
     int ok = 0;
     if (sqlite3_prepare_v2(h,
         "UPDATE intel_items SET title_en=?1, summary_en=?2, body_en=?3,"
-        " translated_at=datetime('now'), translate_failed=0"
+        " translated_at=datetime('now'), translate_failed=0, translated_by=?5"
         " WHERE uid=?4", -1, &s, NULL) == SQLITE_OK) {
       bind_txt_or_null(s, 1, et);
       bind_txt_or_null(s, 2, es);
       bind_txt_or_null(s, 3, eb);
       sqlite3_bind_text(s, 4, tr->uid, -1, SQLITE_TRANSIENT);
+      bind_txt_or_null(s, 5, served[0] ? served : NULL);
       ok = sqlite3_step(s) == SQLITE_DONE;
       sqlite3_finalize(s);
     }
@@ -759,7 +861,8 @@ int translate_run_ex(db_handle *db, llm_client *llm, int limit,
   free(rows);
   if (nr)
     fprintf(stderr, "[translate] batch: attempted=%d translated=%d "
-                    "not_japanese=%d failed=%d\n", nr, done, skipped, failed);
+                    "not_japanese=%d failed=%d deferred=%d\n",
+            nr - deferred, done, skipped, failed, deferred);
   return done;
 }
 
@@ -1000,7 +1103,8 @@ translate_view translate_view_parse(const char *lang_view) {
 }
 
 /* Attach the translation to one item object. `s` is a prepared, reusable
- * statement over (title_en, summary_en, body_en, translated_at) by uid. */
+ * statement over (title_en, summary_en, body_en, translated_at,
+ * translated_by) by uid. */
 static void attach_one(sqlite3_stmt *s, cJSON *item) {
   cJSON *uid = cJSON_GetObjectItem(item, "uid");
   if (!uid || !cJSON_IsString(uid) || !uid->valuestring) {
@@ -1015,13 +1119,13 @@ static void attach_one(sqlite3_stmt *s, cJSON *item) {
     return;
   }
   const char *t = ctext(s, 0), *sm = ctext(s, 1), *b = ctext(s, 2),
-             *at = ctext(s, 3);
+             *at = ctext(s, 3), *by = ctext(s, 4);
   if (!at) { cJSON_AddNullToObject(item, "translation"); return; }
 
   cJSON *tr = cJSON_CreateObject();
   cJSON_AddStringToObject(tr, "lang", "en");
   cJSON_AddBoolToObject(tr, "machine", 1);   /* never present this as human */
-  cJSON_AddStringToObject(tr, "engine", engine_id());
+  cJSON_AddStringToObject(tr, "engine", engine_id(by));
   cJSON_AddStringToObject(tr, "translated_at", at);
   cJSON_AddItemToObject(tr, "title",
                         t ? cJSON_CreateString(t) : cJSON_CreateNull());
@@ -1048,8 +1152,8 @@ char *translate_shape_items(db_handle *db, const char *envelope_json,
 
   sqlite3_stmt *s;
   if (sqlite3_prepare_v2(db->h,
-      "SELECT title_en,summary_en,body_en,translated_at FROM intel_items"
-      " WHERE uid=?1", -1, &s, NULL) != SQLITE_OK) {
+      "SELECT title_en,summary_en,body_en,translated_at,translated_by"
+      " FROM intel_items WHERE uid=?1", -1, &s, NULL) != SQLITE_OK) {
     cJSON_Delete(root);
     return NULL;
   }

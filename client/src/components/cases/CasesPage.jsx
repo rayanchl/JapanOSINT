@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { LuFolder, LuPlus, LuRefreshCw, LuDownload, LuArchive, LuCheck } from 'react-icons/lu';
+import { Link } from 'react-router';
+import { LuFolder, LuPlus, LuDownload, LuArchive, LuCheck } from 'react-icons/lu';
 import { api, errorMessage } from '../../api/client.js';
 import {
   usePaged, CASE_STATUSES, CaseStatus, CASE_PRIORITIES, CasePriority, downloadBlob, filenameFromDisposition,
@@ -8,8 +8,7 @@ import {
 } from '../../hooks/useCases.js';
 import {
   Page, Card, Pill, Button, Input, TextArea, Field, Select, Segmented, Sheet, ErrorNotice, EmptyState,
-  LoadingState, BoundNote, cx, toast,
-} from '../ui/kit.jsx';
+  LoadingState, BoundNote, cx, toast, RefreshButton } from '../ui/kit.jsx';
 import { relativeTime } from '../../utils/time.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import { canWriteWorkspace } from '../../auth/roles.js';
@@ -83,7 +82,7 @@ export default function CasesPage() {
       subtitle="Investigations: pin intel items, entities and map features as findings, keep notes and an activity trail, and export a report."
       actions={(
         <>
-          <Button onClick={reload} title="Reload cases"><LuRefreshCw size={13} /></Button>
+          <RefreshButton onClick={reload} label="Reload cases" />
           <Button busy={exporting} onClick={() => exportCases('csv')} title="Export every case as CSV (GET /api/export/case)"><LuDownload size={13} /> CSV</Button>
           <Button busy={exporting} onClick={() => exportCases('json')} title="Export every case as JSON"><LuDownload size={13} /> JSON</Button>
           {canWrite && <Button variant="primary" onClick={() => setShowCreate(true)}><LuPlus size={13} /> New case</Button>}

@@ -37,10 +37,10 @@ struct CollectorTtlsView: View {
     }
 
     private var denied: some View {
-        ContentUnavailableView(
-            "Operator access only",
-            systemImage: "lock.shield",
-            description: Text("Collector TTLs are restricted to the platform operator account.")
+        EmptyStateView(
+            title: "Operator access only",
+            message: "Collector TTLs are restricted to the platform operator account.",
+            systemImage: "lock.shield"
         )
     }
 

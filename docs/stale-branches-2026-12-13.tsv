@@ -1,0 +1,80 @@
+# Branches not merged into origin/main (defc5052), read from local refs on 2026-12-13 without fetching; worktrees as `git worktree list` shows them. A list only: nothing was deleted.
+branch	kind	last_commit_date	last_commit	ahead_of_main	behind_main	subject
+origin/claude/japan-data-map-platform-2xcqf	remote	2026-04-08	4b1dca71	2	1656	fix: fix popup data display, expand stations, improve air quality variance
+origin/claude/list-missing-api-creds-8EFuK	remote	2026-04-12	547e2707	1	1638	Document missing API credentials referenced by collectors
+origin/claude/add-gbizinfo-geocoded-data-oGNaH	remote	2026-04-13	d695fffd	2	1631	Merge branch 'main' into claude/add-gbizinfo-geocoded-data-oGNaH
+origin/claude/pin-flat-icon-0WJ7c	remote	2026-04-13	1971f461	1	1608	Render map markers as flat 2D pin shapes instead of emoji glyphs
+origin/claude/osint-collector-sources-hchk9u	remote	2026-07-22	aa683d2a	1	1419	feat(collectors): add 318 high-penetrancy OSINT collectors (batch 4)
+origin/claude/frenchbreach-sources-integration-jv723t	remote	2026-07-24	9252e415	1	1414	feat(breach): add major French breaches (frenchbreach) to corpus
+origin/claude/osint-cyber-health-saas-studies-6bewhk	remote	2026-10-01	dd1f5642	1	1290	docs: correct retrieval date to 2026-10-01
+origin/batch58-global-arcgis-rss	remote	2026-11-11	61dc4a56	6	586	batch 59: 2,543 Japanese public GIS layers and 439 Chinese government notice pages
+origin/batch60-jp-us-eu-cn	remote	2026-11-12	565c219a	1	585	batch 60: 3,759 US and European public GIS layers (ArcGIS Online, org-attributed)
+origin/batch61-cn-us-jp	remote	2026-11-12	1b91aeb5	1	584	batch 61: 4,697 sources — US staging drain, deeper Japan, China re-probe
+origin/batch62-europe	remote	2026-11-12	fe901372	1	583	batch 62: 4,535 European public GIS layers (multilingual ArcGIS Online)
+origin/batch63-cn-eu-nonagol	remote	2026-11-14	018b415a	3	582	batch 63 (euods): 1,859 European OpenDataSoft portal datasets
+origin/batch64-ckan-ods-derest	remote	2026-11-14	afdc2734	2	581	batch 64: 5,623 EU non-AGOL — CKAN datastore, more ODS portals, DE/IT ArcGIS-REST
+origin/batch65-more-eu-opendata	remote	2026-11-14	cf8da4e7	1	580	batch 65: 4,643 more EU open data — tier-2 ODS portals + deeper CKAN datastore
+origin/batch66-ods-ckan-dcat-socrata	remote	2026-11-14	0759f07a	1	579	batch 66: 5,565 — Socrata family, deepest CKAN datastore, ODS long tail
+origin/batch67-dcat-socrata-ckanhosts	remote	2026-11-14	6e03f56d	1	577	batch 67: 6,501 — new portal hosts (DCAT + dataportals.org) and the full Socrata scroll
+origin/batch68-sort-titles-retries	remote	2026-11-23	70b36a74	8	576	batch 68: 5,058 new rows, stable sort on CKAN/ODS rows, retries, 486 removals
+origin/batch68-followups	remote	2026-11-24	37becfd0	1	575	Socrata page 2 fix for 8,282 rows; remove 154 rows on dead domains; refresh records
+origin/gaps-cleanup	remote	2026-11-29	c9d83c37	2	572	Merge main (registry audit, batch 69) into gaps-cleanup; registry measured at 110,195
+origin/post-merge-fixes	remote	2026-11-29	4091ba6c	3	569	Merge main into post-merge-fixes
+origin/claude/app-consolidation	remote	2026-12-01	af1d4768	2	568	iOS: one destination per job, matching the web client
+origin/down-rule-followups	remote	2026-12-01	445f2c64	5	567	Merge main; restore 648 unreachable rows as down, no default body ceiling, 552 large ODS rows read whole
+origin/no-size-limits	remote	2026-12-05	e6fff633	3	564	Regenerate docs/ENVIRONMENT.md after removing JO_HTTP_MAX_BODY
+origin/fix-pools	remote	2026-12-06	ea75b4a9	13	563	Feed a large worker-built reply to the socket a slice at a time
+origin/claude/osintsaas-sweep	remote	2026-12-06	fbde073c	11	562	Merge remote-tracking branch 'origin/main' into claude/osintsaas-sweep
+origin/claude/osintsaas-sources	remote	2026-12-06	c2a2593d	12	562	CLAUDE.md: state the search-form counts exactly
+origin/claude/osintsaas-routing	remote	2026-12-06	35891172	8	560	Merge remote-tracking branch 'origin/main' into claude/osintsaas-routing
+origin/prescribing-and-pools	remote	2026-12-06	cb3268f4	5	559	Merge main (#101); regenerate ENVIRONMENT.md on the merged tree
+origin/claude/osintsaas-repair	remote	2026-12-06	14f52634	51	558	Merge remote-tracking branch 'origin/main' into claude/osintsaas-repair
+origin/socrata-tranche	remote	2026-12-07	baab3762	5	556	Batch 74: 14,590 Socrata datasets; count 129,150, floors re-recorded
+origin/ckan-tranche-76	remote	2026-12-07	1571d207	3	236	Batch 76: 18,000 CKAN datastore tables (generated, engine audit in progress)
+origin/ckan-tranche-75	remote	2026-12-07	f5831d5a	5	229	unit: link every test in parallel, then run them one at a time
+origin/ckan-tranche-76-77	remote	2026-12-08	19252102	2	228	CKAN 75-77: remove 721 duplicate tables; count 182,420
+origin/ckan-tranche-78	remote	2026-12-08	371ee584	2	224	Merge main (#114 teo re-read) into batch 78; regenerate collectors.def and census
+origin/ckan-tranche-79	remote	2026-12-08	e2f69809	1	220	Batch 79: 17,157 CKAN datastore tables (843 duplicates left out); count 217,176
+origin/ckan-tranche-80	remote	2026-12-08	3d49a738	1	219	Batch 80: 14,995 CKAN datastore tables (240 duplicates left out); count 232,171
+origin/ckan-followups	remote	2026-12-09	aba9bd79	3	218	Census: one collector-census-latest.tsv, overwritten in place; delete the 29 dated copies
+origin/claude/osintsaas-port-audit	remote	2026-12-09	770de4c4	14	218	Merge origin/main (#110-#118) into claude/osintsaas-port-audit
+origin/claude/osintsaas-mechanics	remote	2026-12-09	004a6a5a	16	216	Merge origin/main (#109 port audit, #119 CI split) into claude/osintsaas-mechanics
+origin/ckan-tranche-82	remote	2026-12-09	1ccb015b	1	215	Batch 82: 17,981 CKAN datastore tables from hosts the first probe skipped; count 250,152
+origin/ckan-tranche-83	remote	2026-12-09	2a84ce41	1	214	Batch 83: 8,989 CKAN datastore tables, the rest of the re-probed hosts; count 259,141
+origin/nosniff-json	remote	2026-12-09	9cc7a91b	1	213	HTTP: every reply carries X-Content-Type-Options: nosniff; fix the httpclient -Waddress warning
+origin/ckan-tooling	remote	2026-12-10	6fd9ab8e	3	211	tools/ckan README: the self-test samples about 500 rows, not every row
+origin/claude/japanosint-followups	remote	2026-12-10	b247068d	7	211	Merge remote-tracking branch 'origin/main' into claude/japanosint-followups
+origin/ckan-crosstitle-dups	remote	2026-12-10	f8802366	6	210	Merge main (#123) into ckan-crosstitle-dups
+origin/cn-down-sources	remote	2026-12-11	e11b254c	3	187	CI: restore the Ubuntu archive when a runner boots without it
+origin/claude/japanosint-round2	remote	2026-12-11	2a2321c1	11	179	Merge remote-tracking branch 'origin/main' into claude/japanosint-round2
+origin/ckan-keep-live	remote	2026-12-11	154306e9	4	178	Merge remote-tracking branch 'origin/main' into ckan-keep-live
+origin/claude/japan-prefectural-it-osint-4ju8wi	remote	2026-12-11	4a32058c	95	177	Merge origin/main (batch 87, #126-#129) into the branch
+origin/claude/nifty-archimedes-6a6rt4	remote	2026-12-11	02c8d32d	57	171	Merge main (#130 batch 88 WFS layers, #127 CKAN duplicates); count 256,103
+origin/claude/categorise-uncategorised-sources-oozztu	remote	2026-12-11	22991711	5	171	Batch 90 (in progress): 252 WFS layer candidates, 5 per GeoServer, probed 2026-12-11
+origin/batch89-ckan	remote	2026-12-11	ceaf0179	3	171	Batch 89: drop the 3 tables whose content equals another (473 rows)
+origin/weko-search-rows	remote	2026-12-13	084f6a28	1	133	WEKO3: search rows for the 72 repositories that only had a weekly harvest
+origin/unify-entity-types	remote	2026-12-13	222bb67a	1	0	Entity types: one vocabulary, the router's; the card mask is derived
+origin/world/round3	remote	2026-12-13	3ff1014e	22	0	Merge origin/main (#132, #133) into world/round3
+catalogue-unify-backup	local	2026-12-08	f2cd3a52	8	555	Fused services fetch their endpoint once: per-run response memo
+catalogue-unify-pre-rebase2	local	2026-12-09	0de8e887	3	211	Mirror main's C back into the batch manifests; audit report updated
+catalogue-unify-pre-reword	local	2026-12-09	2179b0cc	10	212	Mirror IHR_HEGEMONY_PREFIXES back from main's C (free_tier, outcome_when)
+world/fusion-search-followups	local	2026-12-12	a09fc78d	4	84	Site and iOS: live per-service elapsed and "querying <source>", entity review panel, review opt-in
+world/ui-followups	local	2026-12-12	d638be23	7	84	Drawer: portal to body (no offset under the shell), probe counters formatted, three per row
+world/engine-data-followups	local	2026-12-13	7ad9643c	6	84	Docs: why EDINET major-customer supply links are not added yet
+phase2-labels	local	2026-12-13	d07ecfa8	2	134	Merge remote-tracking branch 'origin/concurrency-models-wal' into phase2-labels
+weko-rows-house	local	2026-12-13	084f6a28	1	133	WEKO3: search rows for the 72 repositories that only had a weekly harvest
+weko-search-rows	local	2026-12-13	084f6a28	1	133	WEKO3: search rows for the 72 repositories that only had a weekly harvest
+manifest-paging	local	2026-12-13	7d25cbfc	2	133	Mirror IHR_HEGEMONY_PREFIXES back from main's C (free_tier, outcome_when)
+rule2-limits	local	2026-12-13	f202e391	1	133	WIP rule 2: measured single-response rows; ANAC 2022 table read from the CKAN dump
+unify-entity-types	local	2026-12-13	222bb67a	1	0	Entity types: one vocabulary, the router's; the card mask is derived
+cams/jp-rejects-and-sources	local	2026-12-13	8840691f	3	0	Merge remote-tracking branch 'origin/main' into cams/jp-rejects-and-sources
+world/round3	local	2026-12-13	3ff1014e	22	0	Merge origin/main (#132, #133) into world/round3
+worktree:JapanOSINT	worktree	2026-12-12	5eb5dc27			branch concurrency-models-wal
+worktree:agent-a99396a944e436689	worktree	2026-12-13	084f6a28			branch weko-rows-house
+worktree:agent-ad2544fa74af18529	worktree	2026-12-13	222bb67a			branch unify-entity-types
+worktree:JapanOSINT-cams	worktree	2026-12-13	8840691f			branch cams/jp-rejects-and-sources
+worktree:JapanOSINT-paging	worktree	2026-12-13	7d25cbfc			branch manifest-paging
+worktree:JapanOSINT-phase2	worktree	2026-12-13	f202e391			branch rule2-limits
+worktree:JapanOSINT-probehw	worktree	2026-12-13	defc5052			branch probe-handwritten-pivots
+worktree:JapanOSINT-r3	worktree	2026-12-13	3ff1014e			branch world/round3
+worktree:JapanOSINT-unify	worktree	2026-12-10	1e51229e			branch catalogue-unify

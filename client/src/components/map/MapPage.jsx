@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useEffect, useRef, useMemo, useLayoutEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router';
 import { LuX } from 'react-icons/lu';
 import MapView from './MapView';
 import LayerPanel from './LayerPanel';
@@ -17,11 +17,16 @@ import useCameraDiscoveryStream from '../../hooks/useCameraDiscoveryStream';
 import useTimeWindow, { applyTimeWindow } from '../../hooks/useTimeWindow.js';
 import useAoi from '../../hooks/useAoi.js';
 import usePermalink from '../../hooks/usePermalink.js';
+import useActiveCountry from '../../hooks/useActiveCountry.js';
 import apiUrl from '../../utils/apiUrl.js';
 import { api } from '../../api/client.js';
-import { CopyButton } from '../ui/kit.jsx';
+import { utcString } from '../../utils/time.js';
+import { useT } from '../../i18n/index.js';
+import { CopyButton, cx } from '../ui/kit.jsx';
+import useDockClearance from './overlays/useDockClearance.js';
 
 export default function MapPage() {
+  const { t: tr } = useT();
   const {
     layers,
     toggleLayer,
@@ -50,6 +55,28 @@ export default function MapPage() {
       return next;
     });
   }, []);
+
+  // Client-side overlay failures (live vehicles, PLATEAU 3D) per layer; kept apart from the
+  // renderer's own notices for the same layer and merged for the panel.
+  const [overlayNotices, setOverlayNotices] = useState({});
+  const handleOverlayNotice = useCallback((layerId, notices) => {
+    setOverlayNotices((prev) => {
+      const had = prev[layerId];
+      if ((!notices || notices.length === 0) && !had) return prev;
+      if (had && notices && JSON.stringify(had) === JSON.stringify(notices)) return prev;
+      const next = { ...prev };
+      if (!notices || notices.length === 0) delete next[layerId];
+      else next[layerId] = notices;
+      return next;
+    });
+  }, []);
+  const panelNotices = useMemo(() => {
+    const ids = Object.keys(overlayNotices);
+    if (ids.length === 0) return renderNotices;
+    const merged = { ...renderNotices };
+    for (const id of ids) merged[id] = [...(renderNotices[id] || []), ...overlayNotices[id]];
+    return merged;
+  }, [renderNotices, overlayNotices]);
 
   const { activeRun: cameraActiveRun } = useCameraDiscoveryStream();
 
@@ -92,6 +119,8 @@ export default function MapPage() {
 
   const [popup, setPopup] = useState(null);
   const mapRef = useRef(null);
+  const dockRef = useRef(null);
+  useDockClearance(dockRef);
   // A state counter so overlays that subscribe to the map instance re-run
   // their effects once the map exists (a ref alone would not re-render).
   const [mapReadyTick, setMapReadyTick] = useState(0);
@@ -117,11 +146,23 @@ export default function MapPage() {
     mapRef.current = map;
     setMapReadyTick((t) => t + 1);
   }, []);
+  // The country under the map centre scopes the layer panel.
+  const activeCountry = useActiveCountry(mapRef, mapReadyTick);
 
-  const handleFeatureClick = useCallback((feature, layerType, lngLat) => {
+  const handleFeatureClick = useCallback((feature, layerType, lngLat, stack) => {
     // While drawing an AOI, map clicks place vertices — not popups.
     if (aoiDrawingRef.current) return;
-    setPopup({ feature, layerType, lngLat });
+    // `stack`: every distinct feature under the click (MapView clickStack);
+    // the popup steps through them instead of showing only the top one.
+    const all = Array.isArray(stack) && stack.length > 0 ? stack : [{ feature, layerType }];
+    setPopup({ feature, layerType, lngLat, stack: all, index: 0 });
+  }, []);
+  const stepPopup = useCallback((d) => {
+    setPopup((p) => {
+      if (!p || !p.stack || p.stack.length < 2) return p;
+      const index = (p.index + d + p.stack.length) % p.stack.length;
+      return { ...p, index, feature: p.stack[index].feature, layerType: p.stack[index].layerType };
+    });
   }, []);
 
   const popupPosition = useMapProjection(mapRef, popup?.lngLat);
@@ -264,6 +305,7 @@ export default function MapPage() {
         onFeatureClick={handleFeatureClick}
         onMapReady={handleMapReady}
         onRenderNotice={handleRenderNotice}
+        onOverlayNotice={handleOverlayNotice}
       />
 
       {/* Layer Panel */}
@@ -273,31 +315,13 @@ export default function MapPage() {
         catalog={catalog}
         catalogStatus={catalogStatus}
         catalogError={catalogError}
-        renderNotices={renderNotices}
+        renderNotices={panelNotices}
         onToggleLayer={toggleLayer}
         onSetOpacity={setLayerOpacity}
         onSetTemporalWindow={setLayerTemporalWindow}
         onSetAll={setAllLayers}
         cameraRunActive={!!cameraActiveRun}
-      />
-
-      {/* Floating top bar: layers pill · geocode · reverse-geocode · more menu */}
-      <MapTopBar
-        mapRef={mapRef}
-        layers={layers}
-        layerDataView={timed.view}
-        catalog={catalog}
-        activeCount={activeCount}
-        onOpenIsochrone={() => { setIsoOpen(true); setStatsOpen(false); }}
-        onOpenShare={() => setShareOpen(true)}
-        onToggleStats={() => { setStatsOpen((v) => !v); setIsoOpen(false); }}
-        statsOpen={statsOpen}
-        onStartAoi={() => { setAoiDrawing(true); setPopup(null); }}
-        aoiLayerOn={aoiLayerOn}
-        onToggleAoiLayer={() => setAoiLayerOn((v) => !v)}
-        timeOpen={timeOpen}
-        onToggleTime={() => { setTimeOpen((v) => !v); setTimeCollapsed(false); }}
-        onReverseGeocode={reverseGeocodeCentre}
+        activeCountry={activeCountry}
       />
 
       {/* Saved areas of interest (optional layer) + drawing */}
@@ -321,15 +345,44 @@ export default function MapPage() {
       {/* Share permalink */}
       <ShareSheet open={shareOpen} onClose={() => setShareOpen(false)} mapRef={mapRef} layers={layers} timeWindow={tw} />
 
-      {/* Time window + playback */}
-      {timeOpen && (
-        <TimeSlider tw={tw} report={timed.report} view={timed.view} layers={layers} catalog={catalog} collapsed={timeCollapsed} onToggleCollapsed={() => setTimeCollapsed((v) => !v)} />
-      )}
+      {/* Bottom-centre dock: time controls (when open) stacked above the
+        * location search. Centred in the map area right of the layer panel,
+        * above the info bar, clear of the basemap switcher and zoom stack
+        * (top-right) and the scale/attribution (bottom-right, under the bar).
+        * Hidden while an AOI is being drawn: that panel takes the same spot.
+        * Its measured height is published as --map-dock-clear (useDockClearance)
+        * so the top-right panels stop above it at any viewport height. */}
+      <div ref={dockRef} className={cx('absolute bottom-9 left-12 right-3 md:left-[17rem] z-30 flex flex-col items-center gap-2 pointer-events-none', aoiDrawing && 'invisible')}>
+        {timeOpen && (
+          <div className="pointer-events-auto w-full max-w-[620px]">
+            <TimeSlider tw={tw} report={timed.report} view={timed.view} layers={layers} catalog={catalog} collapsed={timeCollapsed} onToggleCollapsed={() => setTimeCollapsed((v) => !v)} />
+          </div>
+        )}
+        <div className="pointer-events-auto w-full max-w-[560px]">
+          <MapTopBar
+            mapRef={mapRef}
+            layers={layers}
+            layerDataView={timed.view}
+            catalog={catalog}
+            activeCount={activeCount}
+            onOpenIsochrone={() => { setIsoOpen(true); setStatsOpen(false); }}
+            onOpenShare={() => setShareOpen(true)}
+            onToggleStats={() => { setStatsOpen((v) => !v); setIsoOpen(false); }}
+            statsOpen={statsOpen}
+            onStartAoi={() => { setAoiDrawing(true); setPopup(null); }}
+            aoiLayerOn={aoiLayerOn}
+            onToggleAoiLayer={() => setAoiLayerOn((v) => !v)}
+            timeOpen={timeOpen}
+            onToggleTime={() => { setTimeOpen((v) => !v); setTimeCollapsed(false); }}
+            onReverseGeocode={reverseGeocodeCentre}
+          />
+        </div>
+      </div>
 
       {permalinkError && (
         <div className="absolute top-16 left-1/2 -translate-x-1/2 z-40 glass-panel px-3 py-2 text-xs text-neon-red max-w-md flex items-start gap-2">
-          <span>Shared view could not be restored ({permalinkError.message}). The map is showing its default view, not the shared one.</span>
-          <button type="button" onClick={() => setPermalinkError(null)} className="text-osint-muted hover:text-osint-text" aria-label="Dismiss"><LuX size={13} /></button>
+          <span>{tr('map.permalinkFailed', { error: permalinkError.message })}</span>
+          <button type="button" onClick={() => setPermalinkError(null)} className="text-osint-muted hover:text-osint-text" aria-label={tr('common.dismiss')}><LuX size={13} /></button>
         </div>
       )}
 
@@ -337,14 +390,14 @@ export default function MapPage() {
       {reverse && reversePosition && (
         <div className="absolute z-40 glass-panel map-popup-ridge p-3 min-w-[220px] max-w-[320px] shadow-lg" style={{ left: reversePosition.x, top: reversePosition.y, transform: 'translate(-50%, -110%)' }}>
           <div className="flex items-center justify-between mb-1">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-accent">Reverse geocode</span>
-            <button type="button" onClick={closeReverse} className="text-osint-muted hover:text-osint-text" aria-label="Close"><LuX size={13} /></button>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-accent">{tr('map.reverseGeocode')}</span>
+            <button type="button" onClick={closeReverse} className="text-osint-muted hover:text-osint-text" aria-label={tr('common.close')}><LuX size={13} /></button>
           </div>
-          {reverse.busy && <div className="text-xs text-osint-muted">Looking up…</div>}
-          {reverse.error && <div className="text-xs text-neon-red">Lookup failed ({reverse.error.message}) — no address was obtained.</div>}
+          {reverse.busy && <div className="text-xs text-osint-muted">{tr('map.lookingUp')}</div>}
+          {reverse.error && <div className="text-xs text-neon-red">{tr('map.lookupFailed', { error: reverse.error.message })}</div>}
           {!reverse.busy && !reverse.error && (reverse.label
             ? <div className="text-sm text-osint-text">{reverse.label}{reverse.source && <span className="ml-1 text-[10px] font-mono text-osint-muted">via {reverse.source}</span>}</div>
-            : <div className="text-xs text-osint-muted">The geocoder returned no address for this point.</div>)}
+            : <div className="text-xs text-osint-muted">{tr('map.noAddress')}</div>)}
           <div className="mt-1 flex items-center gap-2 font-mono text-[10px] text-osint-muted">
             {reverse.lat.toFixed(5)}, {reverse.lon.toFixed(5)}
             <CopyButton text={`${reverse.lat.toFixed(6)}, ${reverse.lon.toFixed(6)}`} />
@@ -381,6 +434,7 @@ export default function MapPage() {
             layerDef={catalog[popup.layerType]}
             position={popupPosition}
             onClose={handleClosePopup}
+            stack={popup.stack?.length > 1 ? { index: popup.index, count: popup.stack.length, step: stepPopup } : null}
           />
         </ErrorBoundary>
       )}
@@ -402,7 +456,7 @@ export default function MapPage() {
           Last update:{' '}
           <span className="text-osint-muted">
             {lastUpdate
-              ? `${new Date(lastUpdate).toLocaleTimeString('en-GB', { timeZone: 'Asia/Tokyo' })} JST`
+              ? utcString(new Date(lastUpdate), { timeOnly: true })
               : 'no layer loaded'}
           </span>
         </div>

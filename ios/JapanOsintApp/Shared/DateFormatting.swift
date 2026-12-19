@@ -46,6 +46,31 @@ func isoToDate(_ s: String?) -> Date? {
     return sqlite.date(from: s)
 }
 
+/// THE display zone. Owner's decision 2026-12-12: every absolute time the app
+/// shows is UTC and says so — the same instant the server stores, whatever
+/// zone the device is in. (Before this the map, timeline and isochrone showed
+/// JST and Cases / Evidence / Settings showed the device's own zone.)
+/// Relative phrases ("3h ago") have no zone and are unaffected.
+let displayTimeZone: TimeZone = TimeZone(identifier: "UTC") ?? .gmt
+
+/// `date` in UTC in the given pattern, with a trailing " UTC" label unless
+/// `labelled` is false (for a row whose caption already carries the label).
+func utcStamp(_ date: Date, format: String = "yyyy-MM-dd HH:mm:ss",
+              labelled: Bool = true) -> String {
+    let f = DateFormatter()
+    f.locale = Locale(identifier: "en_US_POSIX")
+    f.timeZone = displayTimeZone
+    f.dateFormat = format
+    return labelled ? f.string(from: date) + " UTC" : f.string(from: date)
+}
+
+/// A server timestamp re-rendered as labelled UTC. Unparseable input comes
+/// back as the raw server string: a shape we do not know is shown, not hidden.
+func utcStamp(iso raw: String?, format: String = "yyyy-MM-dd HH:mm:ss") -> String {
+    guard let d = isoToDate(raw) else { return raw ?? "—" }
+    return utcStamp(d, format: format)
+}
+
 /// An ISO-8601 timestamp as an abbreviated relative phrase ("3h ago"), or "—"
 /// when it is absent or unparseable. Never returns the raw string: a bare
 /// timestamp dropped into a row that otherwise reads "3h ago" looks like data,

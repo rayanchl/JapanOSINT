@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include <arpa/inet.h>
 #include "../lib/jocore.h"
-#include "../lib/joenv.h"
+#include "clientip.h"
 
 #define RL_SLOTS  512            /* open-addressed; recycled, never grown */
 #define RL_KEYLEN 64             /* an IPv6 text form is 45 bytes worst case */
@@ -22,7 +22,7 @@ typedef struct {
 
 /* See ratelimit.h: a live counter of these classes is never recycled. */
 static int fail_closed(int cls) {
-  return cls == RL_BREAKGLASS || cls == RL_JWKS || cls == RL_AUTH_EXCHANGE;
+  return cls == RL_JWKS || cls == RL_AUTH_EXCHANGE;
 }
 
 static rl_slot         g_slots[RL_SLOTS];
@@ -121,7 +121,7 @@ long ratelimit_denials(void) {
   return n;
 }
 
-/* ---- break-glass client identity and ceilings (API-11) ------------------- */
+/* ---- client identity (API-11) --------------------------------------------- */
 
 /* Text address -> canonical bucket text. 0 when `s` is not an address. */
 static int canon_addr(const char *s, char *out, size_t cap) {
@@ -141,65 +141,22 @@ static int canon_addr(const char *s, char *out, size_t cap) {
   return 0;
 }
 
-static int trusted_proxy(const char *canon) {
-  const char *env = getenv("JO_TRUSTED_PROXIES");
-  if (!env || !*env) return 0;
-  const char *p = env;
-  while (*p) {
-    while (*p == ' ' || *p == ',') p++;
-    const char *e = p;
-    while (*e && *e != ',' && *e != ' ') e++;
-    if (e > p && e - p < 64) {
-      char tok[64], c2[RL_KEYLEN];
-      memcpy(tok, p, (size_t)(e - p)); tok[e - p] = 0;
-      if (canon_addr(tok, c2, sizeof c2) && strcmp(c2, canon) == 0) return 1;
-    }
-    p = e;
-  }
-  return 0;
-}
-
+/* Which peers are proxies, and which X-Forwarded-For entry is the client, is
+ * decided in ONE place: core/clientip.c. This file used to carry its own
+ * reading of JO_TRUSTED_PROXIES that accepted single addresses only, so behind
+ * a proxy named by CIDR (the documented form) the peer was "untrusted" here:
+ * every user shared one login bucket and the refresh cookie lost Secure
+ * (audit 2026-12-12). What stays here is only the bucket's spelling. */
 int ratelimit_peer_trusted(const char *peer) {
-  char pc[RL_KEYLEN];
-  return peer && *peer && canon_addr(peer, pc, sizeof pc) && trusted_proxy(pc);
+  return clientip_peer_trusted(peer);
 }
 
 void ratelimit_client_key(const char *peer, const char *xff,
                           char *out, size_t cap) {
   if (!out || !cap) return;
-  char pc[RL_KEYLEN];
-  if (!peer || !*peer || !canon_addr(peer, pc, sizeof pc)) {
-    snprintf(out, cap, "%s", (peer && *peer) ? peer : "-");
-    return;
-  }
-  snprintf(out, cap, "%s", pc);
-  if (!xff || !*xff || !trusted_proxy(pc)) return;
-  /* Walk the chain from the right (the hop our own proxy appended) and stop at
-   * the first address that is not itself a trusted proxy. A left-most entry is
-   * client-supplied and proves nothing. */
-  size_t n = strlen(xff);
-  while (n > 0) {
-    size_t e = n;
-    while (n > 0 && xff[n - 1] != ',') n--;
-    size_t b = n;                              /* entry is xff[b..e) */
-    if (n > 0) n--;                            /* skip the comma */
-    while (b < e && (xff[b] == ' ' || xff[b] == '\t')) b++;
-    size_t e2 = e;
-    while (e2 > b && (xff[e2 - 1] == ' ' || xff[e2 - 1] == '\t')) e2--;
-    char tok[64], c2[RL_KEYLEN];
-    if (e2 <= b || e2 - b >= sizeof tok) return;      /* garbage: keep peer */
-    memcpy(tok, xff + b, e2 - b); tok[e2 - b] = 0;
-    if (!canon_addr(tok, c2, sizeof c2)) return;      /* garbage: keep peer */
-    if (!trusted_proxy(c2)) { snprintf(out, cap, "%s", c2); return; }
-  }
-}
-
-int ratelimit_breakglass_allow(const char *peer, const char *xff,
-                               int *retry_after_sec) {
-  char key[RL_KEYLEN];
-  ratelimit_client_key(peer, xff, key, sizeof key);
-  if (!ratelimit_allow(RL_BREAKGLASS, key, 5, 60, retry_after_sec)) return 0;
-  long g = jo_env_long("JO_BREAKGLASS_GLOBAL_PER_MIN", 60, 0, 1000000);
-  if (g == 0) return 1;
-  return ratelimit_allow(RL_BREAKGLASS, "*global*", (int)g, 60, retry_after_sec);
+  char who[64];
+  clientip_resolve(peer, (xff && *xff) ? xff : NULL, who, sizeof who);
+  char c[RL_KEYLEN];
+  if (who[0] && canon_addr(who, c, sizeof c)) snprintf(out, cap, "%s", c);
+  else snprintf(out, cap, "%s", who[0] ? who : "-");
 }

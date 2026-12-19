@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { parseServerTime } from '../utils/time.js';
 
 /**
  * Global playback time window — the web port of the iOS `PlaybackState` +
@@ -28,15 +29,25 @@ const STORAGE = 'osint:map:time-window';
 function parseTs(v) {
   if (v == null || v === '') return NaN;
   if (typeof v === 'number') return v < 1e12 ? v * 1000 : v; // epoch s vs ms
-  const t = Date.parse(String(v));
+  // Server times are UTC; a zone-less SQLite stamp is read as UTC, never as
+  // this browser's local time (parseServerTime).
+  const t = parseServerTime(String(v)).getTime();
   return Number.isFinite(t) ? t : NaN;
 }
 
-/** Event time of one feature under a catalogue temporal spec, or NaN. */
+// When the catalogue declares no temporal spec, only fields that name the
+// EVENT's time are read. fetched_at / updated_at say when we fetched or the
+// row changed, not when anything happened, and are never used as event time.
+const EVENT_TIME_FIELDS = ['published_at', 'observed_at', 'timestamp', 'time'];
+
+/** Event time of one feature under a catalogue temporal spec, or NaN. A
+ *  declared spec is the only source of the time; without one, an event-time
+ *  field. */
 export function featureTime(feature, temporal) {
   const p = feature?.properties;
   if (!p) return NaN;
-  const cand = [temporal?.field, temporal?.fallbackField, 'published_at', 'fetched_at', 'timestamp', 'time', 'observed_at', 'updated_at'];
+  const declared = [temporal?.field, temporal?.fallbackField].filter(Boolean);
+  const cand = declared.length ? declared : EVENT_TIME_FIELDS;
   for (const k of cand) {
     if (!k) continue;
     const t = parseTs(p[k]);
@@ -76,7 +87,9 @@ export function applyTimeWindow(layerDataView, layers, catalog, { at, windowSec 
       continue;
     }
     report.timeAware.push(id);
-    view[id] = { ...fc, features: kept, _timeWindow: { shown: kept.length, of: fc.features.length, withTime: seen } };
+    // Records with no parsable event time are not shown in a window; count
+    // them so the UI can say how many were left out for that reason.
+    view[id] = { ...fc, features: kept, _timeWindow: { shown: kept.length, of: fc.features.length, withTime: seen, noTime: fc.features.length - seen } };
   }
   return { view, report, filtering: true };
 }

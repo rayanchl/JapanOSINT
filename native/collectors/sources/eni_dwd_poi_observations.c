@@ -20,6 +20,7 @@
  * Deutscher Wetterdienst. */
 #include "source.h"
 #include "lib/feedlib.h"
+#include "lib/jocore.h"
 #include "third_party/cJSON.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -33,6 +34,12 @@ static const char *STATIONS[] = { "10381", "10865", "10147", "10637", "10488",
                                   "10739", NULL };
 
 /* Positional split on ';' that never collapses empty fields. */
+/* Fetches that failed this run while others answered (one worker thread per
+ * run). A refused leg is not a leg with no data: when the run still stored
+ * something it files one truncation notice saying how many legs were not
+ * read (rule 1; the run is -1 only when nothing was read at all). */
+static __thread int eni_legs_failed;
+
 static int split_semi(char *s, char **out, int max) {
   int n = 0;
   out[n++] = s;
@@ -74,7 +81,7 @@ static int collect_station(const source_ctx *ctx, intel_sink *sink,
   snprintf(url, sizeof url,
     "https://opendata.dwd.de/weather/weather_reports/poi/%s-BEOB.csv", sid);
   char *txt = feed_get_text(ctx->http, url, 30000);
-  if (!txt) return 0;
+  if (!txt) { eni_legs_failed++; return 0; }  /* counted: stated in-band */
   *fetched = 1;
 
   char *save = txt;
@@ -146,10 +153,18 @@ static int collect_station(const source_ctx *ctx, intel_sink *sink,
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
+  eni_legs_failed = 0;
   int total = 0, fetched = 0;
   for (int i = 0; STATIONS[i]; i++)
     total += collect_station(ctx, sink, STATIONS[i], &fetched);
   if (!fetched) { fprintf(stderr, "[" SRC "] fetch failed\n"); return -1; }
+  if (eni_legs_failed > 0) {
+    char why[160];
+    snprintf(why, sizeof why, "%d fetch(es) of this run failed; their records "
+             "are missing, not absent", eni_legs_failed);
+    jo_truncation_notice_ex(sink, SRC, "failed-legs", total, -1, why,
+                            "re-run; every leg is fetched again", NULL);
+  }
   fprintf(stderr, "[" SRC "] emitted %d\n", total);
   return 0;
 }

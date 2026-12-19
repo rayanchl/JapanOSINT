@@ -3,6 +3,7 @@
 #include "joclock.h"
 #include <time.h>
 #include <ctype.h>
+#include <limits.h>   /* LONG_MAX: an {ago:N<unit>} too large saturates */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -129,8 +130,28 @@ static int datetok_ago(const char *spec, size_t n, time_t now_in, char *out, siz
   char num[24];
   size_t k = n - 4 < sizeof num - 1 ? n - 4 : sizeof num - 1;
   memcpy(num, spec + 4, k); num[k] = 0;
-  long secs = strtol(num, NULL, 10);   /* as main: "{ago:x}" reads as 0 = now */
+  /* A unit suffix is honoured — s, m, h, d, w — and any other tail is not a
+   * token: it is left verbatim (return 0) so the typo shows in the logged URL.
+   * strtol alone read "{ago:7d}" as 7 SECONDS and "{ago:x}" as now, a window
+   * of the wrong size with nothing to say so (audit #51). */
+  char *end = NULL;
+  long secs = strtol(num, &end, 10);
+  if (!end || end == num) return 0;
+  long mult = 1;
+  if (*end) {
+    if (end[1]) return 0;
+    switch (*end) {
+      case 's': mult = 1; break;
+      case 'm': mult = 60; break;
+      case 'h': mult = 3600; break;
+      case 'd': mult = 86400; break;
+      case 'w': mult = 604800; break;
+      default:  return 0;
+    }
+  }
   if (secs < 0) secs = 0;
+  if (mult > 1 && secs > LONG_MAX / mult) secs = LONG_MAX;
+  else secs *= mult;
   time_t t = now_in ? now_in : time(NULL);
   t = (long long)secs >= (long long)t ? 0 : t - (time_t)secs;   /* never before 1970 */
   if (cap < 21) return 0;               /* "YYYY-MM-DDTHH:MM:SSZ" + NUL */
@@ -138,9 +159,60 @@ static int datetok_ago(const char *spec, size_t n, time_t now_in, char *out, siz
   return out[0] != 0;
 }
 
+/* {epoch}, {epoch-7d}, {epoch+6h}, {epoch-1w:ms}: Unix epoch seconds (or
+ * milliseconds with `:ms`) of now shifted by N hours/days/weeks (unit h, d or
+ * w; none = days, as {date-7} reads). For an upstream whose window is two
+ * epoch instants -- IODA's from=/until= -- which {date} cannot spell without
+ * a strftime round-trip. Pure second arithmetic, always UTC (an instant has
+ * no timezone), never stepped by date_back. Months/years are refused: they
+ * are not a fixed number of seconds, and {date-1m:@s} already exists for a
+ * calendar shift. Malformed -> 0, the token is left verbatim. */
+int datetok_epoch(const char *spec, size_t n, time_t now_in, char *out, size_t cap) {
+  if (n < 5 || strncmp(spec, "epoch", 5)) return 0;
+  size_t i = 5;
+  long long amount = 0, unit = 86400;
+  if (i < n && (spec[i] == '+' || spec[i] == '-')) {
+    int sign = spec[i++] == '-' ? -1 : 1;
+    if (i >= n || !isdigit((unsigned char)spec[i])) return 0;
+    int nd = 0;
+    while (i < n && isdigit((unsigned char)spec[i])) {
+      if (++nd > 7) return 0;
+      amount = amount * 10 + (spec[i++] - '0');
+    }
+    if (i < n && strchr("hdw", spec[i])) {
+      unit = spec[i] == 'h' ? 3600 : spec[i] == 'w' ? 604800 : 86400;
+      i++;
+    }
+    amount *= sign;
+  }
+  int ms = 0;
+  if (i < n) {
+    if (n - i == 3 && !strncmp(spec + i, ":ms", 3)) ms = 1;
+    else if (!(n - i == 2 && !strncmp(spec + i, ":s", 2))) return 0;
+  }
+  long long t = (long long)(now_in ? now_in : time(NULL)) + amount * unit;
+  if (t < 0) t = 0;                                    /* never before 1970 */
+  int w = snprintf(out, cap, "%lld", ms ? t * 1000 : t);
+  return w > 0 && (size_t)w < cap;
+}
+
 int datetok_render_any(const char *spec, size_t n, time_t now_in, int tz_min,
                        int shift, char shift_unit, char *out, size_t cap) {
   if (n >= 4 && !strncmp(spec, "ago:", 4)) return datetok_ago(spec, n, now_in, out, cap);
+  /* {quarter}: 1-4, the calendar quarter of the same day {date} renders (same
+   * timezone, same date_back shift), so `{date:%Y}/QTR{quarter}` is always one
+   * consistent quarter — SEC's daily-index/<year>/QTR<n>/ layout. */
+  if (n == 7 && !strncmp(spec, "quarter", 7)) {
+    char mb[8];
+    if (!datetok_render("date:%m", 7, now_in, tz_min, shift, shift_unit, mb, sizeof mb))
+      return 0;
+    int m = atoi(mb);
+    if (m < 1 || m > 12 || cap < 2) return 0;
+    out[0] = (char)('0' + (m - 1) / 3 + 1);
+    out[1] = 0;
+    return 1;
+  }
+  if (n >= 5 && !strncmp(spec, "epoch", 5)) return datetok_epoch(spec, n, now_in, out, cap);
   return datetok_render(spec, n, now_in, tz_min, shift, shift_unit, out, cap);
 }
 
@@ -150,17 +222,30 @@ int datetok_present(const char *s) {
   return 0;
 }
 
+int datetok_epoch_present(const char *s) {
+  for (const char *p = s ? strstr(s, "{epoch") : NULL; p; p = strstr(p + 1, "{epoch"))
+    if (p[6] && strchr("}+-:", p[6])) return 1;
+  return 0;
+}
+
+int datetok_moving_present(const char *s) {
+  return datetok_present(s) || datetok_epoch_present(s) ||
+         (s && (strstr(s, "{ago:") || strstr(s, "{quarter}")));
+}
+
 
 char *datetok_expand(const char *tmpl, time_t now_in, int tz_min,
                      int shift, char shift_unit) {
-  if (!tmpl || (!datetok_present(tmpl) && !strstr(tmpl, "{ago:"))) return NULL;
+  if (!tmpl || !datetok_moving_present(tmpl)) return NULL;
   size_t cap = strlen(tmpl) + 256, len = 0;
   char *out = malloc(cap);
   if (!out) return NULL;
   for (const char *p = tmpl; *p; ) {
     char dbuf[128];
     const char *close = (*p == '{' && ((!strncmp(p + 1, "date", 4) && p[5] && strchr("}+-:", p[5])) ||
-                                       !strncmp(p + 1, "ago:", 4)))
+                                       (!strncmp(p + 1, "epoch", 5) && p[6] && strchr("}+-:", p[6])) ||
+                                       !strncmp(p + 1, "ago:", 4) ||
+                                       !strncmp(p + 1, "quarter}", 8)))
                         ? strchr(p, '}') : NULL;
     /* A '{' inside the body means THIS token was never closed and the '}'
      * belongs to the next one ("{date:%Y&b={q}"): leave it verbatim. */

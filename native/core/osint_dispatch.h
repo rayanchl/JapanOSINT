@@ -13,12 +13,16 @@
 #define JO_OSINT_DISPATCH_H
 #include "db.h"
 #include "../source.h"
+#include "../lib/derive_pivot.h"
 #include "../third_party/cJSON.h"
 
 typedef struct {
   char  service[64];     /* canonical (upper-cased) id */
   int   success;         /* 1 if the service emitted a usable result */
-  int   confidence;      /* 0..100 (JS: success?70:0 unless service set it) */
+  /* (No `confidence`, 2026-12-13. It was success ? 70 : 0, a constant that
+   *  measured nothing and that the clients printed as "70%". What a reader
+   *  weighs an answer by is `outcome` / `outcome_why` and the provenance
+   *  block's `obtained` and `is_evidence` — osint_provenance_json().) */
   /* malloc'd JSON string of EVERY record the service emitted, or NULL:
    *   {"record_count":N,"records":[<payload>, …]
    *    [,"notice_count":K,"notices":[<payload>, …]]}
@@ -113,7 +117,8 @@ typedef struct {
  * sibling project's cache needs it; no cache sits between a pivot and its
  * upstream in this tree (core/respcache.c caches OUR responses, not theirs),
  * so a pivot answer is never labelled from it today. `is_evidence` is true
- * only for an outcome of data obtained by a live query. */
+ * only for a successful run (rc >= 0) whose outcome is data obtained by a
+ * live query — a host that answered 2xx/3xx. */
 cJSON *osint_provenance_json(const osint_result *r);
 
 /* "live_query" | "model_inferred" | "link_only" | "refused" |
@@ -217,6 +222,15 @@ char *osint_analysis_schema_dynamic_ids(const char *const *ids, int n);
  * survives; the caller then sends the round unconstrained and says so. */
 char *osint_phase2_schema_dynamic_ids(const char *const *ids, int n);
 char *osint_phase2_schema_dynamic_limited(int limit);
+
+/* Is this registered SCHEDULED row answerable as a derived pivot
+ * (lib/derive_pivot.h)? The one rule the dispatcher and the pipeline's
+ * derived routing both use: a scheduled hp row whose URL derives to an
+ * ENABLED family (measured to honour its filter). On 1 the derived URL is in
+ * `url` and the family's overrides in *di (may be NULL). 0 for an entity
+ * pivot, a non-hp row, a POST row or an unmeasured family. */
+int osint_derived_pivot(const source_def *def, char *url, size_t cap,
+                        derive_info *di);
 
 /* Handler-dedup key (== JS handlerKey). Unified model: the canonical id IS
  * the key (distinct source_def per service); alias-grouping is an additive

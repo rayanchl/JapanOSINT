@@ -144,10 +144,17 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     http_response_free(&hr);
     return -1;
   }
-  if (hr.status != 200 || !hr.body) {   /* throttled or unknown: honest empty */
-    fprintf(stderr, "[PSKREPORTER_CALLSIGN] %s http status=%ld\n", call, hr.status);
+  /* A throttle (PSK Reporter answers 503 / 429 when asked too often) or any
+   * other refusal is no answer, never "no spots": -1. Only a 404 for the
+   * callsign is its not-found. */
+  if (hr.status == 404) {
     http_response_free(&hr);
     return 0;
+  }
+  if (hr.status != 200 || !hr.body) {
+    fprintf(stderr, "[PSKREPORTER_CALLSIGN] %s http status=%ld\n", call, hr.status);
+    http_response_free(&hr);
+    return -1;
   }
   char *body = hr.body;
   hr.body = NULL;

@@ -19,11 +19,31 @@
 /* ── the curated table ──────────────────────────────────────────────────── */
 
 #define LAYER(ID, NAME, CAT, DT, MOD, MATCH) { ID, NAME, CAT, DT, MOD, MATCH },
+#define LAYER_WINDOW(ID, SECONDS)
 static const layer_row TAB[] = {
 #include "layers.def"
 };
 #undef LAYER
+#undef LAYER_WINDOW
 enum { NTAB = (int)(sizeof TAB / sizeof *TAB) };
+
+/* The declared default time windows (LAYER_WINDOW rows of layers.def). */
+typedef struct { const char *id; long seconds; } layer_window_row;
+#define LAYER(ID, NAME, CAT, DT, MOD, MATCH)
+#define LAYER_WINDOW(ID, SECONDS) { ID, SECONDS },
+static const layer_window_row WIN[] = {
+#include "layers.def"
+  { NULL, 0 }
+};
+#undef LAYER
+#undef LAYER_WINDOW
+
+long layertab_window_sec(const char *layer_id) {
+  if (!layer_id) return 0;
+  for (int i = 0; WIN[i].id; i++)
+    if (strcmp(WIN[i].id, layer_id) == 0) return WIN[i].seconds > 0 ? WIN[i].seconds : 0;
+  return 0;
+}
 
 int layertab_count(void) { return NTAB; }
 const layer_row *layertab_at(int i) {

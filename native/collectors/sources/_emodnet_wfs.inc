@@ -48,9 +48,11 @@ static inline int emw_page(const source_ctx *ctx, intel_sink *sink,
   const emw_ctx *c = (const emw_ctx *)ud;
   cJSON *feats = cJSON_GetObjectItem(doc, "features");
   *seen = cJSON_IsArray(feats) ? cJSON_GetArraySize(feats) : 0;
-  if (!cJSON_IsArray(feats)) return 0;
+  /* No features array: a WFS exception report or an error page, not an
+   * empty page. -1 passes through (see od_ckan_walk_page in od_shared.inc). */
+  if (!cJSON_IsArray(feats)) return -1;
   int n = c->fn(ctx, sink, feats, c->ud);
-  return n < 0 ? 0 : n;
+  return n;
 }
 
 /* Walk `url` (which must carry `count=` and `startIndex=0`) to its end, or to

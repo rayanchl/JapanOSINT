@@ -16,11 +16,15 @@
 #include "source.h"
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
+#include "_partial_failure.inc"   /* a refused provider is not "no breach" */
 #include <string.h>
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+
+/* This run's fetch outcomes (run() owns it; one run per thread). */
+static __thread jo_failset *g_fs;
 
 typedef enum { D_EMAIL, D_USERNAME, D_IP, D_PHONE, D_PASSWORD,
                D_HASH, D_NAME, D_DOMAIN } dtype_t;
@@ -117,9 +121,13 @@ static cJSON *query_dehashed(http_client *http, const char *q, dtype_t t) {
 
   http_response hr = {0};
   int hc = http_request(http, "GET", url, hdr, NULL, 0, 20000, 1, &hr);
-  if (hc != 0 || hr.status != 200 || !hr.body) { http_response_free(&hr); return NULL; }
+  if (hc != 0 || hr.status != 200 || !hr.body) {
+    jo_failset_note(g_fs, url, 0, hc != 0 ? -1 : hr.status, NULL);
+    http_response_free(&hr); return NULL;
+  }
   cJSON *j = cJSON_Parse(hr.body);
   http_response_free(&hr);
+  jo_failset_note(g_fs, url, j != NULL, 200, j ? NULL : "HTTP 200 whose body is not JSON");
   if (!j) return NULL;
   cJSON *entries = cJSON_GetObjectItem(j, "entries");
   cJSON *dup = (entries && cJSON_IsArray(entries) && cJSON_GetArraySize(entries) > 0)
@@ -137,11 +145,20 @@ static cJSON *query_leakcheck(http_client *http, const char *q) {
   snprintf(url, sizeof url, "https://leakcheck.io/api/public?check=%s", enc);
   http_response hr = {0};
   int hc = http_request(http, "GET", url, NULL, NULL, 0, 15000, 1, &hr);
-  if (hc != 0 || hr.status != 200 || !hr.body) { http_response_free(&hr); return NULL; }
+  if (hc != 0 || hr.status != 200 || !hr.body) {
+    jo_failset_note(g_fs, url, 0, hc != 0 ? -1 : hr.status, NULL);
+    http_response_free(&hr); return NULL;
+  }
   cJSON *j = cJSON_Parse(hr.body);
   http_response_free(&hr);
-  if (!j) return NULL;
+  if (!j) { jo_failset_note(g_fs, url, 0, 200, "HTTP 200 whose body is not JSON"); return NULL; }
   cJSON *found = cJSON_GetObjectItem(j, "found");
+  /* An answer states `found`, or says "not found" in its error; any other
+   * error ("Too many requests", "Invalid type") was no answer at all. */
+  const char *lerr = jo_sv(j, "error");
+  int answered = cJSON_IsNumber(found) ||
+                 (lerr && (strstr(lerr, "Not found") || strstr(lerr, "not found")));
+  jo_failset_note(g_fs, url, answered, 200, answered ? NULL : (lerr ? lerr : "no `found` in the answer"));
   cJSON *dup = NULL;
   if (found && cJSON_IsNumber(found) && found->valueint > 0) {
     cJSON *src = cJSON_GetObjectItem(j, "sources");
@@ -233,6 +250,9 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
   dtype_t t = detect_type(q);
   int emitted = 0;
+  jo_failset fs;
+  jo_failset_init(&fs);
+  g_fs = &fs;
 
   cJSON *lc = query_leakcheck(ctx->http, q);
   if (lc) { emitted += emit_from_array(sink, q, "LeakCheck", lc); cJSON_Delete(lc); }
@@ -240,8 +260,12 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   cJSON *dh = query_dehashed(ctx->http, q, t);   /* NULL unless keys set + hits */
   if (dh) { emitted += emit_from_array(sink, q, "Dehashed", dh); cJSON_Delete(dh); }
 
-  (void)emitted;
-  return 0;   /* honest empty is not an error */
+  /* Honest empty only when every provider asked answered; a refusal beside
+   * hits is named in-band, and with nothing stored the run failed (-1). */
+  g_fs = NULL;
+  int rc = jo_failset_rc(&fs, emitted);
+  jo_failset_flush(&fs, sink, ctx->source_id, "providers", emitted);
+  return rc;
 }
 
 static const source_def dehashed_search_def = {

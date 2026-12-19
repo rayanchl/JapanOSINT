@@ -14,21 +14,22 @@
  *   1. SHAPE: what type a value is by its characters alone (route_shape_type),
  *      and which types a whole query shows (route_query_types).
  *   2. LABELS: which types a pivot takes (route_pivot_types), from — in this
- *      order of authority — hpengine's own `want` gate, the parameter name
- *      its entity token is bound to (core/source_card.c's derivation, read at
- *      finer grain), and a hand table for the hand-written pivots, each row
- *      restating what that pivot's own description says it takes.
+ *      order of authority — a hand table for the hand-written pivots, each
+ *      row restating what that pivot's own description says it takes, then
+ *      hpengine's own `want` gate, the parameter name its entity token is
+ *      bound to, and the source's declared accepts.
  *   3. GROUNDING: whether a value occurs in a text (route_value_in_text).
  *
- * WHY NOT THE 9-TYPE CARD MASK (core/source_card.h SC_ET_*). It was the
- * intended source and it cannot carry this: it folds domain, IP, ASN, URL and
- * prefix into one `domain_ip` bit, so it cannot tell DNS_RECORDS from
- * IP_GEOLOCATION, and it has no bit for a hash, a CVE, a MAC or a username.
- * And it labels 150 of 2,231 pivots (measured 2026-12-04) — none of them the
- * hand-written ones a bare IP or domain actually needs, because those have no
- * hpengine row to derive from. That mask is left exactly as it is (the
- * sources-search API and the clients read it); this is a second, finer
- * vocabulary — the analysis schema's own type names — beside it.
+ * ONE VOCABULARY (2026-12-13, owner's decision). The card's coarse mask
+ * (core/source_card.h SC_ET_*) folds domain, IP, ASN, URL and prefix into one
+ * `domain_ip` bit and has no bit for a hash, a CVE, a MAC or a username, so
+ * it cannot route. Until 2026-12-13 it was ALSO a second, independent source
+ * of truth with its own parameter-name table, and a name added to one table
+ * labelled a row in that system only. Now this module holds the one table
+ * (RT_PARAMS, every name the card's table knew folded in), reads declared
+ * accepts (route_accepts_parse, the card's old words kept as aliases), and
+ * the card's mask is DERIVED from the label here by route_card_bits(). The
+ * procedure for changing a name or a label: docs/rules/entity-types.md.
  *
  * WHAT IS NOT CLAIMED. 1,934 of 2,231 pivots stayed UNLABELLED here when
  * this was written; core/route_labels.def (2026-12-06) labelled 587 more of
@@ -191,5 +192,36 @@ const char *route_pivot_sample(const char *id);
 /* "ip,domain|url" — the pivot's label in the hand table's own notation
  * (primary|accepted, `*` = free text), written into buf; "" = unlabelled. */
 const char *route_pivot_label(const char *id, char *buf, size_t cap);
+
+/* ---- the one vocabulary (2026-12-13) --------------------------------------
+ * route_card_bits: THE mapping from a router label (RT_* mask, `*` flag) to
+ * the card's coarse SC_ET_* mask. ip/domain/url/asn/subnet → domain_ip;
+ * company/tax_id → company; address/coordinates → place; flight → aircraft;
+ * person, email, phone, vessel, document → themselves; `*` → text; every
+ * other type → no bit. Nothing else may translate between the two.
+ *
+ * route_pivot_card: route_card_bits() of pivot `id`'s label — what the card
+ * stores — and (prov may be NULL) the facts the label came from; 0 and NULL
+ * for a non-pivot or a pivot with no coarse type.
+ *
+ * route_accepts_parse: a declared accepts list ("person,company,text",
+ * "ip,asn", "tax_id") in the router vocabulary; the card's old words are
+ * aliases (domain_ip → domain,ip; place → address; aircraft → flight;
+ * text → `*`). 0, or -1 on a word neither knows.
+ *
+ * route_scan_template: the RT_* types an hpengine url/body template's entity
+ * tokens say — the name each `{q}` is bound to (also behind quotes,
+ * operators and functions), looked up in the one parameter table, plus the
+ * {qh}/{qu} token shapes. *text (may be NULL) is set when a name is a
+ * free-text search word. `wallet`: the row's gate is a blockchain address,
+ * so `address=` is the wallet. Facts are appended to prov ("param:imo").
+ *
+ * route_param_row: the parameter table's row i (0 past the end), for tests. */
+unsigned route_card_bits(unsigned rt, int any);
+unsigned route_pivot_card(const char *id, const char **prov);
+int route_accepts_parse(const char *list, unsigned *types, int *any);
+unsigned route_scan_template(const char *tmpl, int wallet, int *text,
+                             char *prov, size_t cap);
+int route_param_row(int i, const char **name, unsigned *bits, int *text);
 
 #endif

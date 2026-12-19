@@ -42,8 +42,14 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   cJSON *props = cJSON_CreateObject();
   cJSON_AddStringToObject(props, "status", "not_implemented");
   cJSON_AddStringToObject(props, "endpoint", DAM_BASE);
+  /* Re-measured 2026-12-13: the http URL now answers 302 to the https URL
+   * WITHOUT its query string, and https with the proven parameters answers
+   * 404 (a 38 KB UTF-8 page). The 2026-08-16 contract no longer holds, so the
+   * collector cannot be built from it; the state below says so. */
   cJSON_AddStringToObject(props, "endpoint_state",
-      "live; returns 任意期間ダム諸量検索結果 when given KIND/ID/BGNDATE/ENDDATE");
+      "changed: on 2026-08-16 it returned 任意期間ダム諸量検索結果 for "
+      "KIND/ID/BGNDATE/ENDDATE; on 2026-12-13 http redirects to https dropping "
+      "the query and https answers 404 for the same parameters");
   cJSON_AddStringToObject(props, "proven_url_form",
       DAM_BASE "?KIND=1&ID=<15-digit 観測所記号>&BGNDATE=YYYYMMDD&ENDDATE=YYYYMMDD");
   cJSON_AddStringToObject(props, "missing",

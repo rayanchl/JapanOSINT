@@ -207,7 +207,13 @@ int prompt_rank_select(prompt_rank *pr, cJSON *records, int keep, int *ranked_ou
   int i = 0;
   cJSON *it;
   cJSON_ArrayForEach(it, records) all[i++] = it;
-  for (int k = 0; k < keep; k++) chosen[k] = all[sc[k].idx];
+  /* JO_PROMPT_RERANK_MAX below `keep`: only m records were scored, so the
+   * first m slots go by score and the rest of `keep` follows positionally from
+   * record m on (sc[] has m entries; reading sc[k] for k >= m was out of
+   * bounds, and stopping at m would drop records the prompt had room for). */
+  int scored = keep < m ? keep : m;
+  for (int k = 0; k < scored; k++) chosen[k] = all[sc[k].idx];
+  for (int k = scored; k < keep; k++) chosen[k] = all[k];   /* k >= m: unscored */
   for (int k = 0; k < keep; k++)
     cJSON_DetachItemViaPointer(records, chosen[k]);
   while (cJSON_GetArraySize(records) > 0) cJSON_DeleteItemFromArray(records, 0);

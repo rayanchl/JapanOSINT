@@ -134,22 +134,40 @@ export function usePaged(path, { limit = 50, enabled = true, deps = [], key = 'i
   const [loadingMore, setLoadingMore] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const seq = useRef(0);
+  // The request in flight (first page or a later one): a reload, a new path
+  // or unmount aborts it. `moreBusy` guards loadMore synchronously (two
+  // clicks in one tick would otherwise fetch the same cursor twice).
+  const inflight = useRef(null);
+  const moreBusy = useRef(false);
+  // Which (path, query) the rows on show answer.
+  const rowsFor = useRef(null);
   const qkey = JSON.stringify(query || {});
 
-  const fetchPage = useCallback(async (cur) => {
+  const fetchPage = useCallback(async (cur, signal) => {
     const sep = path.includes('?') ? '&' : '?';
     const url = `${path}${sep}limit=${limit}${cur ? `&cursor=${encodeURIComponent(cur)}` : ''}`;
-    return api.get(url, query ? { query } : undefined);
+    return api.get(url, query ? { query, signal } : { signal });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path, limit, qkey]);
 
   const reload = useCallback(async ({ silent = false } = {}) => {
     if (!path || !enabled) { setLoading(false); return; }
     const my = ++seq.current;
-    if (!silent) setLoading(true);
+    inflight.current?.abort();
+    const ctl = new AbortController();
+    inflight.current = ctl;
+    moreBusy.current = false;
+    setLoadingMore(false);
+    const forKey = `${path}\u0000${qkey}`;
+    if (!silent) {
+      setLoading(true);
+      // Another path's (or filter's) rows never stand in for this one's.
+      if (rowsFor.current !== forKey) { setRows([]); setPage(null); setCursor(null); setMeta(null); }
+    }
     try {
-      const j = await fetchPage(null);
+      const j = await fetchPage(null, ctl.signal);
       if (my !== seq.current) return;
+      rowsFor.current = forKey;
       setRows(Array.isArray(j?.data) ? j.data : []);
       setPage(j?.page || null);
       setCursor(nextCursorOf(j?.page));
@@ -159,17 +177,25 @@ export function usePaged(path, { limit = 50, enabled = true, deps = [], key = 'i
       setLoaded(true);
     } catch (e) {
       if (my !== seq.current || e?.name === 'AbortError') return;
+      if (!silent) {
+        // A failed foreground load leaves no earlier answer standing as this one.
+        setRows([]); setPage(null); setCursor(null); setMeta(null);
+        rowsFor.current = null;
+      }
       setError(e);
     } finally { if (my === seq.current) setLoading(false); }
     // eslint-disable-next-line react-hooks/exhaustive-deps, react-hooks/use-memo -- caller-supplied `deps` are spread by design
-  }, [fetchPage, path, enabled, ...deps]);
+  }, [fetchPage, path, enabled, qkey, ...deps]);
 
   const loadMore = useCallback(async () => {
-    if (!cursor || loadingMore) return;
+    if (!cursor || loadingMore || moreBusy.current) return;
+    moreBusy.current = true;
     const my = seq.current;
+    const ctl = new AbortController();
+    inflight.current = ctl;
     setLoadingMore(true);
     try {
-      const j = await fetchPage(cursor);
+      const j = await fetchPage(cursor, ctl.signal);
       if (my !== seq.current) return;              // a reload replaced the list
       const next = Array.isArray(j?.data) ? j.data : [];
       setRows((xs) => {
@@ -182,10 +208,18 @@ export function usePaged(path, { limit = 50, enabled = true, deps = [], key = 'i
       setMoreError(null);
     } catch (e) {
       if (my === seq.current && e?.name !== 'AbortError') setMoreError(e);
-    } finally { if (my === seq.current) setLoadingMore(false); }
+    } finally {
+      if (my === seq.current) { setLoadingMore(false); moreBusy.current = false; }
+      if (inflight.current === ctl) inflight.current = null;
+    }
   }, [cursor, loadingMore, fetchPage, key]);
 
-  useEffect(() => { reload(); }, [reload]);
+  useEffect(() => {
+    reload();
+    // Unmount or a new path: abandon the request in flight; bumping `seq`
+    // keeps its late settle from touching state.
+    return () => { seq.current += 1; inflight.current?.abort(); inflight.current = null; };
+  }, [reload]);
 
   return {
     rows, setRows, page, meta, hasMore: Boolean(cursor), total: cursorTotalOf(page),

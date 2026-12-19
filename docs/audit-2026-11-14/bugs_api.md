@@ -116,7 +116,7 @@ No `sqlite3_progress_handler`/`sqlite3_interrupt` exists in the tree. Inline-on-
 - File: native/core/keysapi.c:111-120 (overlay_write), callers at :252-256 (PUT /api/keys/:name)
 - Trigger: `fopen(tmp,"wb")` creates the file 0666&~umask (typically 0644) holding PLAINTEXT third-party API keys; rename()
   failure / disk full is ignored and the handler still answers 200 with `set:true`. Also JO_REPO_ROOT defaults to a
-  hard-coded `/Users/rayan/OSINTsaas` path when not defined at build. b64_decode() (keysapi.c:63-78) uses a signed int
+  hard-coded `/Users/<user>/OSINTsaas` path when not defined at build. b64_decode() (keysapi.c:63-78) uses a signed int
   shift accumulator (the same UB auth.c already fixed).
 - Fix: open with mode 0600 (fchmod), fsync, check return of fwrite/rename and return 500; unsigned accumulator.
   Confidence: high.

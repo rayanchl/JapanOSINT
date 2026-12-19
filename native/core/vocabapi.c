@@ -14,6 +14,7 @@
  */
 #include "vocabapi.h"
 #include "annotationsapi.h"
+#include "intel_attr.h"
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
 #include <pthread.h>
@@ -75,13 +76,20 @@ static cJSON *count_vocab(db_handle *db, const char *table, const char *col,
                           const char *tenant_col, const char *tenant,
                           int legacy_form) {
   cJSON *arr = cJSON_CreateArray();
-  char sql[360];
-  if (tenant_col && legacy_form)
+  char sql[1024];
+  if (tenant_col && legacy_form) {
+    /* The intel_items form, narrowed by INTEL_ATTR_VISIBLE (core/
+     * intel_attr.h): a shared row another workspace's search produced is not
+     * counted here. Its columns qualified by the table, which has a uid. */
+    char ct[96], cu[96], vis[640];
+    snprintf(ct, sizeof ct, "%s.%s", table, tenant_col);
+    snprintf(cu, sizeof cu, "%s.uid", table);
+    if (intel_attr_visible_sql(vis, sizeof vis, ct, cu, "?1") < 0) return arr;
     snprintf(sql, sizeof sql,
       "SELECT %s, COUNT(*) FROM %s WHERE %s IS NOT NULL AND %s<>'' "
-      "AND %s IN (?1,'legacy') GROUP BY %s ORDER BY COUNT(*) DESC LIMIT %d",
-      col, table, col, col, tenant_col, col, VOCAB_MAX_VALUES);
-  else if (tenant_col)
+      "AND %s GROUP BY %s ORDER BY COUNT(*) DESC LIMIT %d",
+      col, table, col, col, vis, col, VOCAB_MAX_VALUES);
+  } else if (tenant_col)
     snprintf(sql, sizeof sql,
       "SELECT %s, COUNT(*) FROM %s WHERE %s IS NOT NULL AND %s<>'' "
       "AND (%s IS NULL OR %s=?1) GROUP BY %s ORDER BY COUNT(*) DESC LIMIT %d",

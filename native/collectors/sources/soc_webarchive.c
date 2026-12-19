@@ -147,7 +147,7 @@ static int run_archive_it(const source_ctx *ctx, intel_sink *sink) {
   char *txt = feed_get_text(ctx->http, url, 30000);
   if (!txt) {
     fprintf(stderr, "[ARCHIVE_IT_TIMEMAP] no timemap for %s\n", dom);
-    return 0;                       /* not archived / 404 → honest empty */
+    return (feed_last_json_status() == 404 || feed_status_declared_empty(feed_last_json_status())) ? 0 : -1;  /* 404 = not found; else a failure */                       /* not archived / 404 → honest empty */
   }
 
   /* Pass 1: count mementos. RFC 8288: <uri>; rel="..."; datetime="..." */

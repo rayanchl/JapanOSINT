@@ -1,6 +1,7 @@
 /* lib/threatintel.c — port of threatIntelCollectorFactory.js. See header. */
 #include "threatintel.h"
 #include "geojson.h"
+#include "jocore.h"                /* jo_env — the one credential reader */
 #include "_credential_notice.inc"   /* jo_needs_credential — see the gate below */
 #include <stdlib.h>
 #include <stdio.h>
@@ -18,9 +19,10 @@ const char *abusech_auth_header(void) {
   /* Same variable the existing key-gated abuse.ch collectors already use
    * (urlhaus-jp, threatfox-jp via threatintel_collect; threatfeeds-world and
    * HASH_LOOKUP inline). One credential, one spelling (plus the legacy alias). */
-  const char *k = jo_getenv("ABUSE_CH_AUTH_KEY");
-  if (!k || !*k) k = jo_getenv("THREATFOX_AUTH_KEY");
-  if (!k || !*k) return NULL;
+  /* The canonical name; jo_getenv() resolves the legacy spellings
+   * (ABUSE_CH_AUTH_KEY, THREATFOX_AUTH_KEY, ...) as aliases (lib/joenv.c). */
+  const char *k = jo_env("ABUSECH_AUTH_KEY");
+  if (!k) return NULL;
   /* Truncation would send a corrupt key and get a confusing 401, so refuse
    * rather than half-send it. */
   int n = snprintf(g_abusech_hdr, sizeof g_abusech_hdr, "Auth-Key: %s", k);
@@ -73,10 +75,17 @@ int threatintel_collect(const source_ctx *ctx, intel_sink *sink,
   }
 
   cJSON *features = run(key, ctx, ud);
+  /* NULL (or not an array) is the fetcher's FAILURE: every one of the ~18
+   * callers returns NULL on a refused/non-2xx/unparseable answer and an
+   * array — empty when nothing matched — on success. This returned 0, so a
+   * 401, a 5xx or an HTML wall read as "ran and found nothing" (rule 1). A
+   * fetcher whose upstream states "no results" must hand back an empty
+   * array, not NULL. */
   if (!features || !cJSON_IsArray(features)) {  /* JS "<id>_error" */
     if (features) cJSON_Delete(features);
-    fprintf(stderr, "[threatintel] %s no features\n", ctx->source_id);
-    return 0;
+    fprintf(stderr, "[threatintel] %s fetch failed: no features document\n",
+            ctx->source_id);
+    return -1;
   }
   int n = geojson_emit_features(sink, ctx->source_id, features);
   cJSON_Delete(features);

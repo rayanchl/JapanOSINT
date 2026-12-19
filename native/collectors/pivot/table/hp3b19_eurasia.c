@@ -1733,7 +1733,7 @@ static const hp_source HP3B19_EURASIA[] = {
      * eight rows). Verified the same day: offsets 0,1 -> [85555, 85556] — two single-record
      * pages at offsets 0 and 1 answer different records, so the sort is
      * honoured and the pages are disjoint. */
-    .url = "https://services5.arcgis.com/CI1e5PKQXvJgmJK8/arcgis/rest/services/Fingal_Planning_Applications/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=100&orderByFields=OBJECTID%20ASC",
+    .url = "https://services5.arcgis.com/CI1e5PKQXvJgmJK8/arcgis/rest/services/Fingal_Planning_Applications/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=100&orderByFields=OBJECTID%20ASC&outSR=4326",
     .array_path = "features",
     .id_keys = "attributes.Planning_Reference",
     .interval = 21600,
@@ -1767,7 +1767,7 @@ static const hp_source HP3B19_EURASIA[] = {
      * eight rows). Verified the same day: offsets 0,1 -> [1, 2] — two single-record
      * pages at offsets 0 and 1 answer different records, so the sort is
      * honoured and the pages are disjoint. */
-    .url = "https://services-eu1.arcgis.com/HyjXgkV6KGMSF3jt/arcgis/rest/services/SMROpenData/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=100&orderByFields=OBJECTID%20ASC",
+    .url = "https://services-eu1.arcgis.com/HyjXgkV6KGMSF3jt/arcgis/rest/services/SMROpenData/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=100&orderByFields=OBJECTID%20ASC&outSR=4326",
     .array_path = "features",
     .id_keys = "attributes.SMRS",
     .interval = 604800,
@@ -1963,7 +1963,7 @@ static const hp_source HP3B19_EURASIA[] = {
     .record_type = "traffic-measurement",
     .tags = "\"iceland\",\"reykjavik\",\"traffic\",\"municipal\",\"arcgis\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://borgarvefsja.reykjavik.is/arcgis/rest/services/Borgarvefsja/LifandiGogn/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=100",
+    .url = "https://borgarvefsja.reykjavik.is/arcgis/rest/services/Borgarvefsja/LifandiGogn/FeatureServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=100&outSR=4326",
     .array_path = "features",
     .interval = 900,
     .page_param = "resultOffset",

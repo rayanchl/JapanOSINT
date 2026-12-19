@@ -87,8 +87,28 @@
  * bodies): 200,000 rows in 13.5 s ≈ 15k rows/s, so a 13M-row database is
  * ~15 minutes with the process not yet serving — longer if bodies are
  * bigger. Atomic, not resumable: an interrupted run rolls back to the v2
- * index and retries next boot; JO_FTS_REBUILD=0 defers it for one boot. */
-#define FTS_SCHEMA_VERSION 3
+ * index and retries next boot; JO_FTS_REBUILD=0 defers it for one boot.
+ *
+ *   v4: same columns; the kana fold moved AFTER MeCab (core/fts.c
+ *       fts_segment: compat fold → MeCab → jpnorm_fold), on the write and
+ *       the query path alike, because a katakana word folded to hiragana
+ *       before MeCab was segmented differently in a document and in a query.
+ *
+ * A CONTENT-ONLY bump (the column set already right, _fts_meta.version lower
+ * or missing) no longer drops the index. It is RE-INDEXED IN PLACE, off the
+ * boot path: fts_schema_migrate() only notes that it is due, and the serving
+ * process's fts_reindex_start() walks intel_items by uid on its own connection,
+ * re-segmenting each row and UPDATEing its index row by rowid (uid_map and
+ * keywords untouched; a row missing from the index is inserted). Segmentation
+ * runs with no transaction open; each batch of FTS_REBUILD_BATCH rows is then
+ * written in one short BEGIN IMMEDIATE behind the writer gate, with its
+ * progress row (_fts_reindex) in the same commit, so an interrupted run
+ * resumes where it stopped. The old index answers queries throughout: every
+ * row is either the old or the new form, and fts_query_expr() asks the old
+ * form too, so search loses nothing it had; /api/intel/items says so
+ * (meta.fts_index) while the pass runs. A corpus of at most one batch is
+ * re-indexed synchronously at boot. JO_FTS_REBUILD=0 defers it. */
+#define FTS_SCHEMA_VERSION 4
 
 /* The single source of truth for the column set. schema.sql repeats it
  * verbatim for the fresh-database case (CREATE ... IF NOT EXISTS cannot widen
@@ -119,9 +139,11 @@ char *fts_flatten_json(const char *json);
  * other body exactly as fts_segment() would. Returns malloc'd. */
 char *fts_segment_body(const char *body);
 
-/* Idempotent. No-op when intel_items_fts already carries FTS_SCHEMA_COLUMNS.
- * Otherwise rebuilds the index in one transaction (see the header comment) and
- * rewrites intel_items_fts_uid_map to match. Call from db_open()'s boot
+/* Idempotent. No-op when intel_items_fts already carries FTS_SCHEMA_COLUMNS
+ * at FTS_SCHEMA_VERSION. A wrong column set (v1) is rebuilt here, drop and
+ * refill in resumable batches, and intel_items_fts_uid_map rewritten to
+ * match; a content-only bump is only NOTED here (re-indexed in place by
+ * fts_reindex_start, or at once when the corpus is one batch or less). Call from db_open()'s boot
  * migration block, AFTER translate_migrate() (whose translate_state table this
  * rewinds) and before the server starts. Failures are logged and leave the
  * existing index untouched. */
@@ -145,5 +167,34 @@ int fts_index_is_v2(sqlite3 *h);
  * see the header comment: it is translate.c's and media.c's column, not the
  * ingest path's. */
 const char *fts_insert_sql(sqlite3 *h);
+
+/* ── the in-place re-index (content-only version bumps; see v4 above) ───── */
+
+/* Serve path only, after the server's other workers are up: starts the
+ * background re-index if fts_schema_migrate() found one due (no-op
+ * otherwise, and under JO_FTS_REBUILD=0). Opens its own connection.
+ * fts_reindex_stop() asks it to stop after the current row and joins it;
+ * call before db_close(). Progress already committed is kept. */
+void fts_reindex_start(db_handle *db);
+void fts_reindex_stop(void);
+
+/* The pass itself, synchronously, on `db` (which must be a connection this
+ * thread owns). At most `max_batches` batches (<= 0: until done). Returns 1
+ * when the index is current (meta stamped, progress row gone), 0 when it
+ * stopped early with its progress committed, -1 on an error (the failed
+ * batch rolled back, earlier ones kept). For the worker and the tests. */
+int fts_reindex_run(db_handle *db, const volatile int *cancel, long long max_batches);
+
+/* The index's state for /api/status: {"version","target","state",
+ * "reindexed","total","lastUid","startedAt","rowsPerSec","etaSec","note"}.
+ * state: current | pending | rebuilding | deferred | failed. Point reads
+ * only. Caller owns the returned cJSON (void * keeps cJSON out of this
+ * header; cast to cJSON *). */
+void *fts_index_status_json(db_handle *db);
+
+/* For a search answer: NULL while the index is current, else the state word
+ * above, with the rows re-indexed so far and the corpus size at the start of
+ * the pass (-1 when not known). No database access; safe on the event loop. */
+const char *fts_index_search_state(long long *done, long long *total);
 
 #endif

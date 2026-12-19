@@ -27,6 +27,10 @@ struct IntelDetail: View {
     /// Roadmap 27 — media assets (EXIF/OCR/pHash) for this item, fetched in
     /// `load()`; the Media section stays hidden when empty.
     @State private var media: [MediaAsset] = []
+    /// The entities / media request failed. Each used to be folded into `[]`,
+    /// which hid the section exactly as "this item has none" does.
+    @State private var entitiesError: String?
+    @State private var mediaError: String?
     @State private var revealed: RevealResult?
     @State private var revealing = false
     @State private var revealError: String?
@@ -93,6 +97,11 @@ struct IntelDetail: View {
                                          if let u = dup.uid { openDuplicateUID = u }
                                      })
                     }
+                    if listItem?.cluster_truncated == true {
+                        Text("Cluster bounded: decided from part of its candidates"
+                             + (listItem?.cluster_truncated_why.map { " — \($0)" } ?? ""))
+                            .font(.caption).foregroundColor(theme.warning)
+                    }
                     // Roadmap 29 — original / translated / both. Replaces the
                     // plain body block when a translation came back with the
                     // list, so the machine-output banner always travels with
@@ -129,6 +138,10 @@ struct IntelDetail: View {
                         .buttonStyle(.borderedProminent)
                     }
                     if !entities.isEmpty { entityChips }
+                    if let entitiesError {
+                        Text("Entities could not be loaded — \(entitiesError)")
+                            .font(.caption).foregroundStyle(theme.warning)
+                    }
                     if isBreach && hasSecret { revealSection }
                     if let prov = item.provenance {
                         Text("Provenance").font(.headline).foregroundStyle(theme.text)
@@ -160,6 +173,10 @@ struct IntelDetail: View {
                     // fetches its own data and renders nothing until it has some.
                     if !media.isEmpty {
                         MediaSection(assets: media)
+                    }
+                    if let mediaError {
+                        Text("Media could not be loaded — \(mediaError)")
+                            .font(.caption).foregroundStyle(theme.warning)
                     }
                     EvidenceSection(itemUid: uid)
                     AnnotationsSection(refType: "intel_item", refId: uid)
@@ -234,7 +251,7 @@ struct IntelDetail: View {
     }
 
     private func metaRow(_ it: IntelItem) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Space.sm) {
             Text(relativeTime(it.published_at ?? it.fetched_at))
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(theme.textMuted)
@@ -274,7 +291,7 @@ struct IntelDetail: View {
             ForEach(rows.indices, id: \.self) { i in
                 let (label, value) = rows[i]
                 if let value, !value.isEmpty, value != "—" {
-                    HStack(alignment: .top, spacing: 8) {
+                    HStack(alignment: .top, spacing: Space.sm) {
                         Text(label)
                             .font(.caption.bold())
                             .foregroundStyle(theme.textMuted)
@@ -293,12 +310,12 @@ struct IntelDetail: View {
                         }
                         Spacer(minLength: 0)
                     }
-                    .padding(8)
+                    .padding(Space.sm)
                     .background(theme.surfaceElevated)
                 }
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.md))
     }
 
     private func provCollector(_ p: Provenance) -> String {
@@ -331,7 +348,7 @@ struct IntelDetail: View {
     private func propertiesGrid(_ properties: [String: AnyCodable]) -> some View {
         VStack(spacing: 1) {
             ForEach(properties.keys.sorted(), id: \.self) { key in
-                HStack(alignment: .top, spacing: 8) {
+                HStack(alignment: .top, spacing: Space.sm) {
                     Text(key)
                         .font(.caption.bold())
                         .foregroundStyle(theme.textMuted)
@@ -342,11 +359,11 @@ struct IntelDetail: View {
                         foregroundStyle: AnyShapeStyle(theme.text)
                     )
                 }
-                .padding(8)
+                .padding(Space.sm)
                 .background(theme.surfaceElevated)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.md))
     }
 
     /// Pull a map-able coordinate for this datum. The geocoded point is served
@@ -414,14 +431,27 @@ struct IntelDetail: View {
         defer { loading = false }
         do {
             item = try await apiClient.api.intelItem(uid: uid)
-            // Non-fatal: an item with no extracted entities simply shows no chips.
-            entities = (try? await apiClient.api.itemEntities(uid: uid)) ?? []
-            // Roadmap 27 — EXIF/OCR/pHash media for this item, if any. Best
-            // effort: no media just means the section stays hidden.
-            media = (try? await apiClient.api.mediaAssets(forItem: uid)) ?? []
             error = nil
         } catch let err {
             error = err.localizedDescription
+            return
+        }
+        // Non-fatal for the item itself, but a FAILED request is named: an
+        // item with no extracted entities shows no chips, and one whose
+        // entities could not be fetched says so.
+        do {
+            entities = try await apiClient.api.itemEntities(uid: uid)
+            entitiesError = nil
+        } catch let err {
+            entitiesError = err.localizedDescription
+        }
+        // Roadmap 27 — EXIF/OCR/pHash media for this item, if any. No media
+        // keeps the section hidden; a failed request does not.
+        do {
+            media = try await apiClient.api.mediaAssets(forItem: uid)
+            mediaError = nil
+        } catch let err {
+            mediaError = err.localizedDescription
         }
     }
 
@@ -436,7 +466,7 @@ struct IntelDetail: View {
                     NavigationLink {
                         EntityDetailView(type: e.type.lowercased(), entityId: e.entity_id)
                     } label: {
-                        HStack(spacing: 4) {
+                        HStack(spacing: Space.xs) {
                             Text(e.type)
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(theme.textMuted)
@@ -445,7 +475,7 @@ struct IntelDetail: View {
                                 .foregroundStyle(theme.text)
                                 .lineLimit(1)
                         }
-                        .padding(.horizontal, 8).padding(.vertical, 4)
+                        .padding(.horizontal, Space.sm).padding(.vertical, Space.xs)
                         .background(Capsule().fill(theme.accentAlt.opacity(0.15)))
                         .overlay(Capsule().strokeBorder(theme.accentAlt.opacity(0.3), lineWidth: 0.5))
                     }
@@ -478,8 +508,8 @@ struct IntelDetail: View {
                                 .foregroundStyle(theme.text)
                         }
                     }
-                    .padding(8)
-                    .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 8))
+                    .padding(Space.sm)
+                    .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.sm))
                 }
             } else {
                 // The server refuses a reveal without a reason and writes it

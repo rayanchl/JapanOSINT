@@ -4,6 +4,7 @@ import apiUrl from '../utils/apiUrl.js';
 import { LAYER_DEFINITIONS, LAYER_CATEGORIES } from './layerDefinitions.js';
 import useLayerCatalog, { loadServerLayers } from './useLayerCatalog.js';
 import { buildCatalog } from './layerCatalog.js';
+import { getQueryScope, useQueryScope } from '../api/queryClient.js';
 
 // sessionStorage survives page reloads within the same tab but clears on
 // tab close, so we can cache FCs across F5 without bloating long-term
@@ -19,14 +20,35 @@ const SS_MAX_BYTES_PER_LAYER = 5 * 1024 * 1024; // 5 MB cap; bigger layers skip 
 export const LAYER_PAGE_LIMIT = 5000;
 const PAGE_CEILING = 400;
 
+// Cached collections are per (workspace, account): the prefix carries the
+// query scope, so one workspace's layer data is never restored into another,
+// and sign-out drops every entry (clearMapLayerCache, auth/localData.js).
+function scopedPrefix(scope = getQueryScope()) {
+  return `${SS_PREFIX}${encodeURIComponent(scope[0] || '-')}|${encodeURIComponent(scope[1] || '-')}:`;
+}
+
+/** Sign-out / account change: drop every cached layer collection in this tab. */
+export function clearMapLayerCache() {
+  if (typeof window === 'undefined' || !window.sessionStorage) return;
+  try {
+    const drop = [];
+    for (let i = 0; i < sessionStorage.length; i += 1) {
+      const k = sessionStorage.key(i);
+      if (k && k.startsWith(SS_PREFIX)) drop.push(k);
+    }
+    drop.forEach((k) => sessionStorage.removeItem(k));
+  } catch { /* storage unavailable */ }
+}
+
 function loadPersistedCache() {
   const out = {};
   if (typeof window === 'undefined' || !window.sessionStorage) return out;
+  const prefix = scopedPrefix();
   try {
     for (let i = 0; i < sessionStorage.length; i += 1) {
       const key = sessionStorage.key(i);
-      if (!key || !key.startsWith(SS_PREFIX)) continue;
-      const layerId = key.slice(SS_PREFIX.length);
+      if (!key || !key.startsWith(prefix)) continue;
+      const layerId = key.slice(prefix.length);
       const raw = sessionStorage.getItem(key);
       if (!raw) continue;
       try {
@@ -45,7 +67,7 @@ function persistToSession(layerId, fc) {
   try {
     const json = JSON.stringify(fc);
     if (json.length > SS_MAX_BYTES_PER_LAYER) return;
-    sessionStorage.setItem(SS_PREFIX + layerId, json);
+    sessionStorage.setItem(scopedPrefix() + layerId, json);
   } catch { /* quota exceeded: silently drop this entry */ }
 }
 
@@ -58,6 +80,40 @@ class HttpError extends Error {
     super(`HTTP ${status}`);
     this.status = status;
   }
+}
+
+function abortError() {
+  const e = new Error('aborted');
+  e.name = 'AbortError';
+  return e;
+}
+
+// At most this many layer fetches run at once ("show all" asks for every
+// layer in the catalogue; each pages to exhaustion). The rest wait their turn.
+export const LAYER_FETCH_CONCURRENCY = 4;
+
+/** A FIFO limiter: `run(task)` starts `task()` when fewer than `max` run. */
+export function makeLimiter(max) {
+  let active = 0;
+  const waiting = [];
+  const next = () => {
+    if (active >= max || waiting.length === 0) return;
+    active += 1;
+    const { task, resolve, reject } = waiting.shift();
+    Promise.resolve().then(task).then(resolve, reject).finally(() => { active -= 1; next(); });
+  };
+  return {
+    run(task) { return new Promise((resolve, reject) => { waiting.push({ task, resolve, reject }); next(); }); },
+    get active() { return active; },
+    get waiting() { return waiting.length; },
+  };
+}
+
+// Progressive painting: repaint a partial collection only when it has
+// doubled since the last paint, so the total re-parse work stays linear in
+// the number of features however many pages arrive.
+export function shouldPaintPartial(pages) {
+  return pages > 0 && (pages & (pages - 1)) === 0;
 }
 
 function toFeatureCollection(data) {
@@ -75,21 +131,30 @@ function toFeatureCollection(data) {
  * collection so far (its `_meta.truncated` is true until the last page
  * lands) so the map can paint progressively and the panel can state
  * "showing N of M" while the rest is still arriving.
+ *
+ * The collection handed to `onPage` shares one growing feature array with
+ * the pages still to come (appending is O(1) per feature; re-copying the
+ * whole collection on each of up to 400 pages was quadratic). A caller that
+ * keeps a partial collection must copy its `features`.
+ *
+ * `signal` (an AbortSignal) stops the walk between pages and aborts the
+ * request in flight: a layer switched off stops fetching.
  */
-export async function fetchLayerGeojsonPaged(serverId, { limit = LAYER_PAGE_LIMIT, onPage, fetchImpl } = {}) {
+export async function fetchLayerGeojsonPaged(serverId, { limit = LAYER_PAGE_LIMIT, onPage, fetchImpl, signal } = {}) {
   const doFetch = fetchImpl || fetch;
   let offset = 0;
-  let features = [];
+  const features = [];
   let meta = null;
   let pages = 0;
   for (;;) {
+    if (signal?.aborted) throw abortError();
     const url = apiUrl(`/api/layers/${encodeURIComponent(serverId)}/geojson?limit=${limit}&offset=${offset}`);
-    const res = await doFetch(url);
+    const res = await doFetch(url, signal ? { signal } : undefined);
     if (!res.ok) throw new HttpError(res.status);
     const page = toFeatureCollection(await res.json());
     const pageMeta = page._meta || {};
     const got = Array.isArray(page.features) ? page.features : [];
-    features = features.concat(got);
+    for (const f of got) features.push(f);
     pages += 1;
     const total = Number.isFinite(pageMeta.records_available) ? pageMeta.records_available : null;
     const truncated = !!pageMeta.truncated;
@@ -227,9 +292,31 @@ export default function useMapLayers() {
   // Internal: do the network fetch + cache update. `background: true` skips
   // the `loading: true` flag so the spinner doesn't flash while we're
   // silently refreshing behind an already-rendered cached copy.
+  const limiterRef = useRef(null);
+  if (!limiterRef.current) limiterRef.current = makeLimiter(LAYER_FETCH_CONCURRENCY);
+  // One in-flight walk per layer; switching the layer off aborts it.
+  const controllersRef = useRef(new Map());
+  const abortLayerFetch = useCallback((layerId) => {
+    const c = controllersRef.current.get(layerId);
+    if (c) { c.abort(); controllersRef.current.delete(layerId); }
+  }, []);
+  useEffect(() => () => {
+    for (const c of controllersRef.current.values()) c.abort();
+    controllersRef.current.clear();
+  }, []);
+
   const doFetch = useCallback(async (layerId, { background = false } = {}) => {
     const entry = await resolveEntry(layerId);
     if (!entry || (!entry.serverId && !entry.endpoint)) return;
+
+    abortLayerFetch(layerId);
+    const controller = new AbortController();
+    controllersRef.current.set(layerId, controller);
+    const { signal } = controller;
+    const superseded = () => {
+      const cur = controllersRef.current.get(layerId);
+      return !!cur && cur !== controller;
+    };
 
     if (!background) {
       setLayers((prev) => ({
@@ -238,25 +325,40 @@ export default function useMapLayers() {
       }));
     }
 
+    let lastPartial = null;
     try {
       let geojson;
-      if (entry.serverId) {
-        geojson = await fetchLayerGeojsonPaged(entry.serverId, {
-          onPage: (partial) => {
-            // Paint what has arrived so far; the collection carries
-            // _meta.truncated=true until the last page, so the panel states
-            // the bound while the rest is in flight.
-            if (!partial._meta?.truncated) return;
-            partial._meta = { ...partial._meta, client_stored_at: Date.now(), client_loading: true };
-            setLayerData((prev) => ({ ...prev, [layerId]: partial }));
-          },
-        });
-      } else {
-        // Client-only layer (no server layer with this id): legacy per-source path.
-        const res = await fetch(apiUrl(entry.endpoint));
-        if (!res.ok) throw new HttpError(res.status);
-        geojson = toFeatureCollection(await res.json());
-      }
+      await limiterRef.current.run(async () => {
+        // Switched off (or superseded) while it waited its turn: never start.
+        if (signal.aborted) throw abortError();
+        if (entry.serverId) {
+          geojson = await fetchLayerGeojsonPaged(entry.serverId, {
+            signal,
+            onPage: (partial) => {
+              lastPartial = partial;
+              // Paint what has arrived so far; the collection carries
+              // _meta.truncated=true until the last page, so the panel states
+              // the bound while the rest is in flight. A BACKGROUND refresh
+              // paints nothing partial: the complete cached copy stays on
+              // screen until the whole new collection has arrived, so a
+              // refresh that fails half-way never leaves half a layer.
+              if (background || !partial._meta?.truncated) return;
+              if (!shouldPaintPartial(partial._meta.pages)) return;
+              const snap = {
+                type: 'FeatureCollection',
+                features: partial.features.slice(),
+                _meta: { ...partial._meta, client_stored_at: Date.now(), client_loading: true },
+              };
+              setLayerData((prev) => ({ ...prev, [layerId]: snap }));
+            },
+          });
+        } else {
+          // Client-only layer (no server layer with this id): legacy per-source path.
+          const res = await fetch(apiUrl(entry.endpoint), { signal });
+          if (!res.ok) throw new HttpError(res.status);
+          geojson = toFeatureCollection(await res.json());
+        }
+      });
 
       // Stamp receipt time so the cache can age (isCachedFresh) and so the
       // map's "last update" can report the data's age instead of the clock.
@@ -266,20 +368,45 @@ export default function useMapLayers() {
       persistToSession(layerId, geojson);
       setLayerData((prev) => ({ ...prev, [layerId]: geojson }));
     } catch (err) {
+      if (err?.name === 'AbortError' || signal.aborted) {
+        if (superseded()) return;   // a newer fetch of this layer owns its data
+        // Switched off or superseded: not a failure. A half-painted partial
+        // must not stay behind as if it were the layer; the last complete
+        // copy (if any) is what the layer holds.
+        setLayerData((prev) => {
+          if (!prev[layerId]?._meta?.client_loading) return prev;
+          const next = { ...prev };
+          if (cacheRef.current[layerId]) next[layerId] = cacheRef.current[layerId];
+          else delete next[layerId];
+          return next;
+        });
+        return;
+      }
       console.warn(`[useMapLayers] Failed to fetch ${layerId}:`, err.message);
-      if (!background) {
+      if (background) {
+        // The cached copy stays on screen, but it is now known to be older
+        // than the refresh that failed: say so with the layer (LayerPanel).
+        const msg = err?.message || 'request failed';
+        setLayerData((prev) => (prev[layerId]
+          ? { ...prev, [layerId]: { ...prev[layerId], _stale: true, _refreshError: msg } }
+          : prev));
+      } else {
         // Only surface the failure placeholder on foreground failure; a
         // background-refresh error leaves the cached copy in place.
         // The failure travels WITH the collection: an empty FC on its own is
         // pixel-identical to a source that legitimately returned zero
         // records, so the panel could never tell them apart. A 404 is a
         // third, distinct fact ("no such layer") and is flagged as such.
+        // Pages that did arrive before the failure are real records: they are
+        // kept (rule 2) and marked truncated with the reason, beside the error.
         const status = Number.isFinite(err?.status) ? err.status : null;
+        const got = lastPartial ? lastPartial.features.slice() : [];
         setLayerData((prev) => ({
           ...prev,
           [layerId]: {
             type: 'FeatureCollection',
-            features: [],
+            features: got,
+            ...(got.length ? { _meta: { ...lastPartial._meta, truncated: true, truncation_reason: `fetch failed after ${lastPartial._meta.pages} page(s): ${err.message || 'request failed'}` } } : {}),
             _error: err.message || 'request failed',
             _status: status,
             _notFound: status === 404,
@@ -287,14 +414,16 @@ export default function useMapLayers() {
         }));
       }
     } finally {
-      if (!background) {
+      const newer = superseded();
+      if (controllersRef.current.get(layerId) === controller) controllersRef.current.delete(layerId);
+      if (!background && !newer) {
         setLayers((prev) => ({
           ...prev,
           [layerId]: { ...prev[layerId], loading: false },
         }));
       }
     }
-  }, [resolveEntry]);
+  }, [resolveEntry, abortLayerFetch]);
 
   const fetchLayerData = useCallback(async (layerId) => {
     const cached = cacheRef.current[layerId];
@@ -309,6 +438,24 @@ export default function useMapLayers() {
     // No cache yet — do a foreground fetch with spinner.
     await doFetch(layerId, { background: false });
   }, [doFetch]);
+
+  // Workspace / account change: nothing fetched for the previous scope may
+  // stay on the map. Abort in-flight walks, drop the in-memory copies, reload
+  // this scope's cache, and fetch the visible layers again.
+  const scope = useQueryScope();
+  const scopeRef = useRef(scope);
+  useEffect(() => {
+    if (scopeRef.current === scope) return;
+    scopeRef.current = scope;
+    for (const c of controllersRef.current.values()) c.abort();
+    controllersRef.current.clear();
+    cacheRef.current = loadPersistedCache();
+    viewCacheRef.current = {};
+    setLayerData({});
+    for (const [id, st] of Object.entries(layersRef.current)) {
+      if (st?.visible) fetchLayerData(id);
+    }
+  }, [scope, fetchLayerData]);
 
   const toggleLayer = useCallback((layerId) => {
     const def = catalogRef.current[layerId] || LAYER_DEFINITIONS[layerId];
@@ -343,8 +490,10 @@ export default function useMapLayers() {
       // Always call fetchLayerData — it decides whether to render cached,
       // background-refresh, or foreground-fetch based on cache state.
       fetchLayerData(layerId);
+    } else {
+      abortLayerFetch(layerId);
     }
-  }, [fetchLayerData]);
+  }, [fetchLayerData, abortLayerFetch]);
 
   const setLayerOpacity = useCallback((layerId, opacity) => {
     setLayers((prev) => ({
@@ -383,8 +532,11 @@ export default function useMapLayers() {
 
     // fetchLayerData handles its own cache / staleness decision. Kept out of
     // the updater so StrictMode's double-invoke can't double every request.
+    // At most LAYER_FETCH_CONCURRENCY run at once (the limiter in doFetch);
+    // "hide all" aborts every walk still running or waiting.
     if (visible) for (const key of keys) fetchLayerData(key);
-  }, [fetchLayerData]);
+    else for (const key of keys) abortLayerFetch(key);
+  }, [fetchLayerData, abortLayerFetch]);
 
   // Auto-follow: unifiedSubways visibility mirrors unifiedTrains (subways
   // are folded under the Trains toggle in the panel). unifiedStations +

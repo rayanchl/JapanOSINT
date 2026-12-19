@@ -94,7 +94,7 @@ wrong; nothing is lost that was not a copy.
 against the reader** (2026-10-20; 16,944 rows now: 5,723 IT, 9,651 FR, 1,570
 WD). The 414 rows of this batch that had answered 403 to the engine's client
 were re-probed with `header1=User-Agent: Mozilla/5.0 (compatible\;
-JapanOSINT/1.0\; +https://github.com/rayanchl/JapanOSINT)` — the same
+JapanOSINT/1.0\; +https://github.com/RCorp/OSINTsaas)` — the same
 identified client with the browser-compatible prefix the walls key on — and
 328 French, 58 Italian and 8 Wikidata rows answered with their feed AND store
 it in the engine under that header (the four Italian school sites that refused

@@ -17,11 +17,11 @@ function fmtDelay(sec) {
 
 export default function DeparturesBoard({ title, rows, emptyMsg, nowSec }) {
   if (!rows || rows.length === 0) {
-    return <div className="py-1 text-xs text-gray-500">{emptyMsg}</div>;
+    return <div className="py-1 text-xs text-osint-muted">{emptyMsg}</div>;
   }
   return (
     <div>
-      <div className="text-[10px] uppercase tracking-wider text-gray-500 mb-1">{title}</div>
+      <div className="text-[10px] uppercase tracking-wider text-osint-muted mb-1">{title}</div>
       <div className="space-y-0.5">
         {rows.map((d, i) => {
           const delay = fmtDelay(d.delay_s);
@@ -32,10 +32,10 @@ export default function DeparturesBoard({ title, rows, emptyMsg, nowSec }) {
                 refText={d.route_short}
                 name={d.route_long}
               />
-              <span className="flex-1 truncate text-gray-300" title={d.headsign || ''}>
+              <span className="flex-1 truncate text-osint-text" title={d.headsign || ''}>
                 {d.headsign || ''}
               </span>
-              <span className="font-mono text-gray-200 tabular-nums">
+              <span className="font-mono text-osint-text tabular-nums">
                 {fmtMinutes(d.wall_sec, nowSec)}
               </span>
               {delay && (
