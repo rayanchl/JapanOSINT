@@ -1649,3 +1649,4 @@ https://geonode.igad.int/geoserver/ows			NO_CAPABILITIES	-1 URLError: <urlopen e
 https://nationalgeoportal.gov.np/geoserver/ows			NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
 https://sigmine.dnpm.gov.br/geoserver/ows			NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
 https://www.geosur.info/geoserver/ows			NO_CAPABILITIES	522 <none>
+https://drive.emodnet-geology.eu/geoserver/ows	bgs:P_Submerged_Karst	EMODnet Geology — Submerged Karst - point	ENGINE_FETCH_FAILED	JO90_WFS_F35072204C: GetFeature answers HTTP 400 on every run (2026-12-11, twice); the server streams the features, then fails partway (java.lang.ArrayIndexOutOfBoundsException at char 130,853) and appends an ows:ExceptionReport, so the body is never a complete FeatureCollection, gzip or not. The probe read only count=1.

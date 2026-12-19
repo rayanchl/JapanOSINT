@@ -225,32 +225,6 @@ static const hp_source HP3B90_WFSINTL[] = {
       "geometry MultiLineString. Enumerated from the server's own "
       "GetCapabilities." },
 
-  { .id = "JO90_WFS_F35072204C", .name = "EMODnet Geology — Submerged Karst - point "
-      "[bgs:P_Submerged_Karst]",
-    .name_ja = "EMODnet Geology — Submerged Karst - point [bgs:P_Submerged_Karst]",
-    .category = "geospatial", .portal = "https://drive.emodnet-geology.eu",
-    .record_type = "gis-feature",
-    .tags = "\"wfs\",\"gis\",\"int\",\"geospatial\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://drive.emodnet-geology.eu/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=bgs%3AP_Submerged_Karst&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
-    .array_path = "features",
-    .id_keys = "id",
-    .interval = 604800,
-    .lat_key = "geometry.coordinates.1",
-    .lon_key = "geometry.coordinates.0",
-    .page_param = "startIndex",
-    .page_size = 1000,
-    .page_zero_based = 1,
-    .timeout_ms = 180000,
-    .title_keys = "properties.name,id",
-    .description = "WFS 2.0 feature type 'bgs:P_Submerged_Karst' ('Submerged Karst - "
-      "point') served by EMODnet Geology (drive.emodnet-geology.eu). "
-      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 254 features on 2026-12-11, 16 "
-      "properties (objectid, code, feature_ty, fea_sub_ty, fea_gen_ty, "
-      "scale, chron_yng, chron_old, ...), geometry Point. Enumerated "
-      "from the server's own GetCapabilities." },
-
   { .id = "JO90_WFS_91BE05B499", .name = "EMODnet Geology — Polymetallic Sulphides "
       "[gsi:PolymetallicSulphidesPoint]",
     .name_ja = "EMODnet Geology — Polymetallic Sulphides [gsi:PolymetallicSulphidesPoint]",
