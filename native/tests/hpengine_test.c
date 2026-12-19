@@ -993,6 +993,16 @@ static const hp_source T[] = {
   /* ── tests 67-68: a JavaScript-literal body, and a page whose records are
    * its images (docs/rejected-sources-batch30.jpcam.tsv: UNPARSEABLE_JSON5 and
    * IMG_ONLY) ── */
+  /* 75: a link template's {v} in the path keeps the value's `/`; in a query
+   * it stays fully encoded (hp_urlenc_path, 2026-12-19). */
+  { .id = "T_LINKPATH", .name = "path value after a host", .url = "https://x.test/lp.json",
+    .array_path = "items", .id_keys = "id", .title_keys = "name", .interval = 3600,
+    .link_keys = "path", .link_tmpl = "https://static.x.test/{v}",
+    .record_type = "t-linkpath", .free_tier = 1, .description = "d" },
+  { .id = "T_LINKQ", .name = "query value", .url = "https://x.test/lq.json",
+    .array_path = "items", .id_keys = "id", .title_keys = "name", .interval = 3600,
+    .link_keys = "path", .link_tmpl = "https://x.test/view?f={v}",
+    .record_type = "t-linkq", .free_tier = 1, .description = "d" },
   { .id = "T_JSON5", .name = "javascript literal", .url = "https://x.test/point.json5",
     .json_lenient = 1, .array_path = ".", .title_keys = "name", .id_keys = "point_id",
     .lat_key = "lat", .lon_key = "lng", .interval = 3600,
@@ -1402,6 +1412,186 @@ static const hp_source TZIPALL[] = {
     .interval = 3600, .record_type = "t-zipall", .free_tier = 1, .description = "d" },
 };
 HP_REGISTER_TABLE(TZIPALL)
+
+/* Tests 72-74 (2026-12-19): three record shapes the engine could not read,
+ * each measured on a live upstream and rejected as ENGINE_GAP in batch 89
+ * (docs/rejected-sources-batch89.camjpvendor.tsv / .osintcn.tsv).
+ *   72 object_map   records are the MEMBERS of an object (Ibaraki, Toyama)
+ *   73 json_attr    the JSON is HTML-escaped in an attribute (Hyogo)
+ *   74 string_path  the records are a STRING holding JSON (HKEX) or an HTML
+ *                   fragment (MOFCOM / SAMR jpaas data.html)
+ * The TM_LIVE_* rows carry the real URLs: with $HPT_LIVE_DIR pointing at
+ * bodies saved from them with curl, 72L/73L/74L read those bodies through the
+ * same stub (no network) and report what the engine made of them. */
+static const hp_source TMAP[] = {
+  { .id = "TM_OBJMAP", .name = "object map at the root", .url = "https://x.test/itv.json",
+    .object_map = 1, .array_path = ".", .title_keys = "an", .id_keys = "_key",
+    .lat_key = "lat", .lon_key = "lng",
+    .interval = 600, .record_type = "t-objmap", .free_tier = 1, .description = "d" },
+  { .id = "TM_OBJMAP_NOPATH", .name = "object map, no array_path (= the root)",
+    .url = "https://x.test/itv.json", .object_map = 1, .title_keys = "an", .id_keys = "_key",
+    .interval = 600, .record_type = "t-objmap", .free_tier = 1, .description = "d" },
+  { .id = "TM_OBJMAP_NESTED", .name = "object map under an envelope", .url = "https://x.test/omn",
+    .object_map = 1, .array_path = "data.cams", .title_keys = "name", .id_keys = "_key",
+    .link_keys = "_key", .link_tmpl = "https://x.test/kl/camimg/{v}.jpg", .link_prop = "snapshot_url",
+    .interval = 600, .record_type = "t-objmapn", .free_tier = 1, .description = "d" },
+  { .id = "TM_OBJMAP_OFF", .name = "the same map without object_map", .url = "https://x.test/itv.json",
+    .array_path = ".", .title_keys = "an", .id_keys = "_key",
+    .interval = 600, .record_type = "t-objmapoff", .free_tier = 1, .description = "d" },
+  { .id = "TM_ATTR", .name = "json in an html attribute", .url = "https://x.test/hyogo/",
+    .json_attr = "data-river-cameras", .array_path = ".", .title_keys = "camera_name",
+    .id_keys = "id", .lat_key = "latitude", .lon_key = "longitude",
+    .interval = 600, .record_type = "t-attr", .free_tier = 1, .description = "d" },
+  { .id = "TM_STRJSON", .name = "json inside a json string", .url = "https://x.test/tss.do?rowRange=2",
+    .string_path = "result", .array_path = "result", .title_keys = "TITLE", .id_keys = "NEWS_ID",
+    .total_path = "recordCnt",
+    .interval = 600, .record_type = "t-strjson", .free_tier = 1, .description = "d" },
+  { .id = "TM_STRJSON_OFF", .name = "the same without string_path", .url = "https://x.test/tss.do?rowRange=2",
+    .array_path = "result", .title_keys = "TITLE", .id_keys = "NEWS_ID",
+    .interval = 600, .record_type = "t-strjsonoff", .free_tier = 1, .description = "d" },
+  { .id = "TM_STRHTML", .name = "html anchors inside a json string",
+    .url = "https://x.test/api-gateway/jpaas-publish-server/front/page/build/unit?pageId=a",
+    .mode = HP_HTML, .string_path = "data.html", .href_must = "/art/",
+    .interval = 600, .record_type = "t-strhtml", .free_tier = 1, .description = "d" },
+  { .id = "TM_STRTABLE", .name = "an html table inside a json string",
+    .url = "https://x.test/api-gateway/jpaas-publish-server/front/page/build/unit?pageId=t",
+    .mode = HP_HTML, .string_path = "data.html", .table_must = "<th>", .title_keys = "名称",
+    .id_keys = "名称", .interval = 600, .record_type = "t-strtable", .free_tier = 1, .description = "d" },
+
+  /* The live upstreams (bodies saved 2026-12-19; see the note above). */
+  { .id = "TM_LIVE_IBARAKI", .name = "Ibaraki river cameras",
+    .url = "http://www.kasen.pref.ibaraki.jp/pc/ajax/itv.json",
+    .object_map = 1, .array_path = ".", .title_keys = "an", .id_keys = "_key",
+    .lat_key = "lat", .lon_key = "lng",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_TOYAMA_CAM", .name = "Toyama road cameras",
+    .url = "https://www.toyama-douro.toyama.toyama.jp/json/camera_master.json",
+    .object_map = 1, .array_path = ".", .title_keys = "name", .id_keys = "_key",
+    .lat_key = "lat", .lon_key = "lng",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_TOYAMA_SNOW", .name = "Toyama snow gauges",
+    .url = "https://www.toyama-douro.toyama.toyama.jp/json/snow_master.json",
+    .object_map = 1, .array_path = ".", .title_keys = "name", .id_keys = "_key",
+    .lat_key = "lat", .lon_key = "lng",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_TOYAMA_FREEZE", .name = "Toyama freeze sensors",
+    .url = "https://www.toyama-douro.toyama.toyama.jp/json/freeze_master.json",
+    .object_map = 1, .array_path = ".", .title_keys = "name", .id_keys = "_key",
+    .lat_key = "lat", .lon_key = "lng",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_HYOGO_RIVER", .name = "Hyogo river cameras", .url = "https://hyogo.kasenkanshi.info/",
+    .json_attr = "data-river-cameras", .array_path = ".", .title_keys = "camera_name",
+    .id_keys = "id", .lat_key = "latitude", .lon_key = "longitude",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_HYOGO_DAM", .name = "Hyogo dam cameras", .url = "https://hyogo.kasenkanshi.info/",
+    .json_attr = "data-dam-cameras", .array_path = ".", .title_keys = "camera_name",
+    .id_keys = "id", .lat_key = "latitude", .lon_key = "longitude",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_HKEX", .name = "HKEX title search",
+    .url = "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime"
+           "&category=0&market=SEHK&stockId=-1&documentType=-1&fromDate=20261216&toDate=20261218"
+           "&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=100&lang=E",
+    .string_path = "result", .array_path = "result", .title_keys = "TITLE", .id_keys = "NEWS_ID",
+    .total_path = "recordCnt",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_MOFCOM", .name = "MOFCOM announcements (jpaas data.html)",
+    .url = "https://www.mofcom.gov.cn/api-gateway/jpaas-publish-server/front/page/build/unit"
+           "?parseType=bulidstatic&webId=8f43c7ad3afc411fb56f281724b73708"
+           "&tplSetId=52551ea0e2c14bca8c84792f7aa37ead&pageType=column"
+           "&tagId=%E5%88%86%E9%A1%B5%E5%88%97%E8%A1%A8&editType=null"
+           "&pageId=e17b35bcd44d43908368d7e92c7bef00",
+    .mode = HP_HTML, .string_path = "data.html", .href_must = "/art/",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_SAMR", .name = "SAMR consumer-goods recalls (jpaas data.html)",
+    .url = "https://www.samrdprc.org.cn/api-gateway/jpaas-publish-server/front/page/build/unit"
+           "?parseType=bulidstatic&webId=VCswhVy4jx8aJOSwL9vnk&tplSetId=EUiBCTIffX3miw82HR5TP"
+           "&pageType=column&tagId=%E5%88%86%E9%A1%B5%E5%88%97%E8%A1%A8&editType=null"
+           "&pageId=WECv6bGROQomXvG1juqWU",
+    .mode = HP_HTML, .string_path = "data.html", .href_must = "/art/",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+};
+HP_REGISTER_TABLE(TMAP)
+
+/* A sink that COUNTS, for the live bodies (the capture above holds 64): data
+ * records, their distinct remote keys (rule 4 — emitted must be storable),
+ * and the notices beside them. */
+static int g_lc_n, g_lc_notices, g_lc_geo, g_lc_cap;
+static char **g_lc_keys;
+static char g_lc_first[512], g_lc_notice_types[256];
+static int lc_emit(struct intel_sink *s, const intel_item *it) {
+  (void)s;
+  const char *rt = it->record_type ? it->record_type : "";
+  if (!strncmp(rt, "collector-", 10)) {
+    g_lc_notices++;
+    size_t w = strlen(g_lc_notice_types);
+    snprintf(g_lc_notice_types + w, sizeof g_lc_notice_types - w, "%s%s", w ? "," : "", rt);
+    return 1;
+  }
+  if (g_lc_n == g_lc_cap) {
+    g_lc_cap = g_lc_cap ? g_lc_cap * 2 : 256;
+    g_lc_keys = realloc(g_lc_keys, (size_t)g_lc_cap * sizeof *g_lc_keys);
+  }
+  g_lc_keys[g_lc_n++] = strdup(it->remote_key ? it->remote_key : "");
+  if (it->has_geo) g_lc_geo++;
+  if (g_lc_n == 1)
+    snprintf(g_lc_first, sizeof g_lc_first, "%s | %s | %s", it->remote_key ? it->remote_key : "",
+             it->title ? it->title : "", it->link ? it->link : "");
+  return 1;
+}
+static int lc_strcmp(const void *a, const void *b) {
+  return strcmp(*(char *const *)a, *(char *const *)b);
+}
+/* -> records emitted; *distinct = distinct remote keys among them. */
+static int run_source_count(const char *id, int *distinct) {
+  for (int i = 0; i < g_lc_n; i++) free(g_lc_keys[i]);
+  g_lc_n = g_lc_notices = g_lc_geo = 0;
+  g_lc_first[0] = g_lc_notice_types[0] = 0;
+  const source_def *d = find_def(id);
+  if (!d) { printf("FAIL  no such source %s\n", id); g_fail++; return -1; }
+  intel_sink sink = { .ctx = NULL, .emit = lc_emit };
+  source_ctx ctx = { .source_id = id, .entity = NULL };
+  d->run(&ctx, &sink);
+  qsort(g_lc_keys, (size_t)g_lc_n, sizeof *g_lc_keys, lc_strcmp);
+  int dn = 0;
+  for (int i = 0; i < g_lc_n; i++) if (!i || strcmp(g_lc_keys[i], g_lc_keys[i - 1])) dn++;
+  *distinct = dn;
+  return g_lc_n;
+}
+/* A saved live body, whole (binary-safe), or NULL. Caller frees. */
+static char *live_body(const char *name, size_t *len) {
+  const char *dir = getenv("HPT_LIVE_DIR");
+  if (!dir || !*dir) return NULL;
+  char path[1024];
+  snprintf(path, sizeof path, "%s/%s", dir, name);
+  FILE *f = fopen(path, "rb");
+  if (!f) return NULL;
+  fseek(f, 0, SEEK_END);
+  long n = ftell(f);
+  fseek(f, 0, SEEK_SET);
+  char *b = n > 0 ? malloc((size_t)n + 1) : NULL;
+  if (b && fread(b, 1, (size_t)n, f) != (size_t)n) { free(b); b = NULL; }
+  fclose(f);
+  if (b) { b[n] = 0; *len = (size_t)n; }
+  return b;
+}
+/* Run one live row over its saved body; print and check what came out. A
+ * missing body is a skip, said so — the offline cases above are the gate. */
+static void live_case(const char *tag, const char *id, const char *file, const char *match) {
+  size_t len = 0;
+  char *b = live_body(file, &len);
+  if (!b) { printf("  skip  %s: %s (no $HPT_LIVE_DIR/%s)\n", tag, id, file); return; }
+  fx_reset();
+  fx_add_bin(match, 200, b, len);
+  int distinct = 0;
+  int n = run_source_count(id, &distinct);
+  printf("        %s: %s body=%zu bytes -> records=%d distinct_keys=%d geo=%d notices=%d [%s]\n"
+         "          first: %s\n", tag, id, len, n, distinct, g_lc_geo, g_lc_notices,
+         g_lc_notice_types, g_lc_first);
+  char what[160];
+  snprintf(what, sizeof what, "%s: %s reads the live body, every record a distinct key", tag, id);
+  ok(n > 0 && distinct == n && !strstr(g_lc_notice_types, "fetch-failure"), what);
+  free(b);
+}
 
 /* A ZIP of `n` STORED entries (no compression, so the test needs no zlib and
  * the payload bytes appear in the archive verbatim), with a central directory
@@ -7836,6 +8026,251 @@ int main(void) {
     ok(n1 == -1 && n2 == -1 && n3 == 0,
        "70h: VJSON object-with-no-array page 1 is -1; \"*\" over an empty array is an honest 0");
   }
+
+  /* 72. OBJECT MAP (hp_source.object_map). Ibaraki's itv.json is an object
+   *     keyed by camera number, and its key is the only identity a camera
+   *     has; array_path="." made the whole map one record. */
+  {
+    const char *MAP =
+      "{\"26\":{\"an\":\"高橋\",\"lat\":\"36.290277\",\"lng\":\"140.421944\",\"rn\":\"涸沼川\"},"
+      "\"27\":{\"an\":\"下石崎\",\"lat\":\"36.294999\",\"lng\":\"140.528611\",\"rn\":\"涸沼川\"},"
+      "\"101\":{\"an\":\"水戸\",\"lat\":\"36.37\",\"lng\":\"140.47\",\"rn\":\"那珂川\"}}";
+    fx_reset();
+    fx_add("/itv.json", 200, MAP);
+    rc = run_source("TM_OBJMAP", NULL);
+    const cap *c0 = NULL;
+    int n72 = cap_count("t-objmap", &c0);
+    ok(rc == 0 && n72 == 3 && g_cap_ids_has("26") && g_cap_ids_has("27") && g_cap_ids_has("101"),
+       "72: every member of the map is one record, keyed on its member name");
+    ok(c0 && !strcmp(c0->title, "高橋") && strstr(c0->props, "\"_key\":\"26\"") &&
+       strstr(c0->props, "\"rn\":\"涸沼川\"") && c0->has_geo && fabs(c0->lat - 36.290277) < 1e-6,
+       "72: the member's fields, its name as _key, and its coordinates are the record's");
+    ok(!strcmp(g_cap[0].key + strlen(g_cap[0].key) - 3, "|26") &&
+       !strcmp(g_cap[2].key + strlen(g_cap[2].key) - 4, "|101"),
+       "72: records come in the upstream's member order");
+    /* 72b. No array_path means the root. */
+    rc = run_source("TM_OBJMAP_NOPATH", NULL);
+    ok(rc == 0 && cap_count("t-objmap", NULL) == 3,
+       "72b: object_map with no array_path reads the root's members");
+    /* 72c. THE CONTROL: the same body without object_map is ONE record — the
+     *      gap this field closes. */
+    rc = run_source("TM_OBJMAP_OFF", NULL);
+    ok(rc == 0 && cap_count("t-objmapoff", NULL) == 1,
+       "72c: control — without object_map the whole map is one record");
+    /* 72d. Under an envelope (Toyama's still is built from the key): a member
+     *      with its own _key keeps it (the name goes to _member_key), and a
+     *      scalar member is kept as {_key, value}, never dropped. */
+    fx_reset();
+    fx_add("/omn", 200,
+      "{\"updated\":\"2026-12-19T10:00\",\"data\":{\"cams\":{"
+      "\"camera_272\":{\"name\":\"魚津市観音堂\",\"lat\":\"36.78506\",\"lng\":\"137.41971\"},"
+      "\"camera_273\":{\"name\":\"滑川\",\"_key\":\"own\"},"
+      "\"note\":\"maintenance window 02:00\"}}}");
+    rc = run_source("TM_OBJMAP_NESTED", NULL);
+    int n72d = cap_count("t-objmapn", NULL);
+    int has_snap = 0, has_member = 0, has_wrapped = 0;
+    for (int i = 0; i < g_ncap; i++) {
+      if (strstr(g_cap[i].props, "\"snapshot_url\":\"https://x.test/kl/camimg/camera_272.jpg\"")) has_snap = 1;
+      if (strstr(g_cap[i].props, "\"_key\":\"own\"") &&
+          strstr(g_cap[i].props, "\"_member_key\":\"camera_273\"")) has_member = 1;
+      if (strstr(g_cap[i].props, "\"_key\":\"note\"") &&
+          strstr(g_cap[i].props, "\"value\":\"maintenance window 02:00\"")) has_wrapped = 1;
+    }
+    ok(rc == 0 && n72d == 3 && has_snap && has_member && has_wrapped,
+       "72d: nested map — link built from _key, an upstream _key kept, a scalar member kept as {_key, value}");
+    /* 72e. RULE 1: a root refusal envelope is a failed fetch, not two records
+     *      named "status" and "message". */
+    fx_reset();
+    fx_add("/itv.json", 200, "{\"status\":\"ng\",\"message\":\"system maintenance\"}");
+    rc = run_source("TM_OBJMAP", NULL);
+    ok(cap_count("t-objmap", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 1,
+       "72e: a refusal envelope where a map was declared is a fetch failure");
+    /* 72f. RULE 1: an object of scalars that is not an envelope is not a map of
+     *      records either — a shape notice, no records. */
+    fx_reset();
+    fx_add("/itv.json", 200, "{\"updated\":\"2026-12-19\",\"cameras\":143}");
+    rc = run_source("TM_OBJMAP", NULL);
+    const cap *n72f = NULL;
+    ok(cap_count("t-objmap", NULL) == 0 && cap_count(NOTICE, &n72f) == 1 && n72f &&
+       strstr(n72f->props, "none of whose members is an object"),
+       "72f: an object with no object member is the declared shape not resolving, disclosed");
+    /* 72g. An empty map is the upstream's own empty: no record, no failure. */
+    fx_reset();
+    fx_add("/itv.json", 200, "{}");
+    rc = run_source("TM_OBJMAP", NULL);
+    ok(rc == 0 && cap_count("t-objmap", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 0,
+       "72g: an empty object is an honest empty");
+    /* 72h. Never streamed: the tree is rewritten first, at any body size. */
+    fx_reset();
+    fx_add("/itv.json", 200, MAP);
+    setenv("JO_HP_STREAM_MIN_BYTES", "0", 1);
+    long s72 = hp_json_streamed_pages();
+    rc = run_source("TM_OBJMAP", NULL);
+    unsetenv("JO_HP_STREAM_MIN_BYTES");
+    ok(rc == 0 && cap_count("t-objmap", NULL) == 3 && hp_json_streamed_pages() == s72,
+       "72h: an object_map row reads its map whatever the stream threshold");
+  }
+
+  /* 73. JSON IN AN HTML ATTRIBUTE (hp_source.json_attr). Hyogo's root page
+   *     carries 375 river cameras as data-river-cameras="[{&quot;id&quot;…". */
+  {
+    const char *PAGE =
+      "<!DOCTYPE html><html><head><title>兵庫県河川監視</title></head><body>"
+      "<div x-data-river-cameras=\"[{&quot;id&quot;:99,&quot;camera_name&quot;:&quot;decoy&quot;}]\"></div>"
+      "<div id=\"map\"\n   data-river-cameras=\"[{&quot;id&quot;:1,&quot;camera_name&quot;:"
+      "&quot;姫路カメラ1&quot;,&quot;latitude&quot;:&quot;34.819634&quot;,&quot;longitude&quot;:"
+      "&quot;134.740319&quot;,&quot;note&quot;:&quot;A &amp; B &lt;5m&gt;&quot;},{&quot;id&quot;:2,"
+      "&quot;camera_name&quot;:&quot;加古川&#12459;&#x30E1;&#x30E9;&quot;,&quot;latitude&quot;:null}]\""
+      " data-dam-cameras=\"[{&quot;id&quot;:7,&quot;camera_name&quot;:&quot;dam&quot;}]\"></div>"
+      "<script>var s = el.getAttribute(\"data-river-cameras\");</script></body></html>";
+    fx_reset();
+    fx_add("/hyogo/", 200, PAGE);
+    rc = run_source("TM_ATTR", NULL);
+    const cap *a0 = NULL;
+    int n73 = cap_count("t-attr", &a0);
+    ok(rc == 0 && n73 == 2 && g_cap_ids_has("1") && g_cap_ids_has("2") && !g_cap_ids_has("99") &&
+       !g_cap_ids_has("7"),
+       "73: the named attribute's JSON array is the records (not a look-alike name, not the sibling attribute)");
+    /* The page is asked for as a page: Hyogo answers `Accept: application/json`
+     * with HTTP 500 and no attribute (measured 2026-12-19). */
+    ok(g_ncalls == 1 && !strstr(g_last_hdrs, "application/json"),
+       "73: a json_attr row does not ask the page for JSON");
+    ok(a0 && !strcmp(a0->title, "姫路カメラ1") && strstr(a0->props, "\"note\":\"A & B <5m>\"") &&
+       a0->has_geo && fabs(a0->lon - 134.740319) < 1e-6 &&
+       !strcmp(g_cap[1].title, "加古川カメラ"),
+       "73: entities and numeric references are decoded before the JSON is read");
+    /* 73b. Several elements carry it: every one is read, arrays concatenated. */
+    fx_reset();
+    fx_add("/hyogo/", 200,
+      "<html><body><div data-river-cameras='[{\"id\":7,\"camera_name\":\"north\"}]'></div>"
+      "<div DATA-RIVER-CAMERAS=\"[{&quot;id&quot;:8,&quot;camera_name&quot;:&quot;south&quot;},"
+      "{&quot;id&quot;:9,&quot;camera_name&quot;:&quot;east&quot;}]\"></div></body></html>");
+    rc = run_source("TM_ATTR", NULL);
+    ok(rc == 0 && cap_count("t-attr", NULL) == 3 && g_cap_ids_has("7") && g_cap_ids_has("8") &&
+       g_cap_ids_has("9"),
+       "73b: two elements carrying the attribute (single-quoted, upper-case) are both read");
+    /* 73c. RULE 1: a page without the attribute (redesigned, or a wall) is a
+     *      failed fetch, never an empty camera list. */
+    fx_reset();
+    fx_add("/hyogo/", 200, "<!DOCTYPE html><html><head><title>兵庫県</title></head>"
+                           "<body><p>サイトをリニューアルしました</p></body></html>");
+    rc = run_source("TM_ATTR", NULL);
+    ok(cap_count("t-attr", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 1,
+       "73c: a page with no such attribute is a fetch failure");
+    /* 73d. An attribute that holds something other than JSON is too. */
+    fx_reset();
+    fx_add("/hyogo/", 200, "<html><body><div data-river-cameras=\"loading…\"></div></body></html>");
+    rc = run_source("TM_ATTR", NULL);
+    ok(cap_count("t-attr", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 1,
+       "73d: an attribute whose value is not JSON is a fetch failure");
+  }
+
+  /* 74. RECORDS INSIDE A JSON STRING (hp_source.string_path). */
+  {
+    /* 74. HKEX: the page's filings serialised into "result". The envelope
+     *     beside it still declares the total, so the bound is disclosed. */
+    const char *HK =
+      "{\"result\":\"[{\\\"NEWS_ID\\\":\\\"12460388\\\",\\\"TITLE\\\":\\\"ANNOUNCEMENT\\\\nEGM\\\","
+      "\\\"STOCK_CODE\\\":\\\"01831\\\"},{\\\"NEWS_ID\\\":\\\"12460386\\\",\\\"TITLE\\\":\\\"CCT\\\","
+      "\\\"STOCK_CODE\\\":\\\"00005\\\"}]\",\"hasNextRow\":true,\"rowRange\":2,\"recordCnt\":5}";
+    fx_reset();
+    fx_add("/tss.do", 200, HK);
+    rc = run_source("TM_STRJSON", NULL);
+    const cap *h0 = NULL;
+    ok(rc == 0 && cap_count("t-strjson", &h0) == 2 && g_cap_ids_has("12460388") &&
+       g_cap_ids_has("12460386") && h0 && strstr(h0->props, "\"STOCK_CODE\":\"01831\""),
+       "74: the JSON array inside the string field is the records");
+    ok(cap_count("collector-truncation-notice", NULL) == 1,
+       "74: the envelope's recordCnt still reads, so 2 of 5 is disclosed");
+    /* 74b. THE CONTROL: without string_path the path holds a string. */
+    rc = run_source("TM_STRJSON_OFF", NULL);
+    const cap *h1 = NULL;
+    ok(cap_count("t-strjsonoff", NULL) == 0 && cap_count(NOTICE, &h1) == 1 && h1 &&
+       strstr(h1->props, "a string"),
+       "74b: control — without string_path the records are unreachable (path is a string)");
+    /* 74c. RULE 1: a string that is not JSON is a failed fetch. */
+    fx_reset();
+    fx_add("/tss.do", 200, "{\"result\":\"<html><title>Service Unavailable</title></html>\",\"recordCnt\":0}");
+    rc = run_source("TM_STRJSON", NULL);
+    ok(cap_count("t-strjson", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 1,
+       "74c: a string_path that does not hold JSON is a fetch failure");
+    /* 74d. jpaas (MOFCOM, SAMR): the column's list is HTML in data.html. */
+    fx_reset();
+    fx_add("pageId=a", 200,
+      "{\"success\":true,\"message\":\"生成成功\",\"code\":\"200\",\"data\":{\"html\":"
+      "\"<style>.x{}</style><ul><li><a href=\\\"/zcfb/blgg/art/2026/art_1.html\\\" "
+      "title=\\\"商务部公告2026年第1号\\\">商务部公告2026年第1号</a><span>2026-12-18</span></li>"
+      "<li><a href=\\\"/zcfb/blgg/art/2026/art_2.html\\\">商务部公告2026年第2号</a></li>"
+      "<li><a href=\\\"/about.html\\\">关于我们</a></li></ul>\"}}");
+    rc = run_source("TM_STRHTML", NULL);
+    const cap *m0 = NULL;
+    ok(rc == 0 && cap_count("t-strhtml", &m0) == 2 && m0 &&
+       !strcmp(m0->link, "https://x.test/zcfb/blgg/art/2026/art_1.html") &&
+       !strcmp(m0->title, "商务部公告2026年第1号"),
+       "74d: the anchors of the HTML string are the records, resolved against the API URL");
+    /* 74e. The same fragment holding a table reads through table_must. */
+    fx_reset();
+    fx_add("pageId=t", 200,
+      "{\"success\":true,\"data\":{\"html\":\"<table><tr><th>名称</th><th>日期</th></tr>"
+      "<tr><td><a href=\\\"/xfpzh/art/2026/a1.html\\\">召回A</a></td><td>2026-12-01</td></tr>"
+      "<tr><td>召回B</td><td>2026-12-02</td></tr></table>\"}}");
+    rc = run_source("TM_STRTABLE", NULL);
+    const cap *t0 = NULL;
+    ok(rc == 0 && cap_count("t-strtable", &t0) == 2 && t0 && !strcmp(t0->title, "召回A") &&
+       strstr(t0->props, "\"日期\":\"2026-12-01\""),
+       "74e: an HTML table inside the string reads through table_must");
+    /* 74f. RULE 1 for the HTML form: a refusal envelope, and a body that is
+     *      not JSON, are failed fetches; a success envelope with no payload is
+     *      the upstream's own empty. */
+    fx_reset();
+    fx_add("pageId=a", 200, "{\"success\":false,\"message\":\"系统错误\",\"data\":null}");
+    rc = run_source("TM_STRHTML", NULL);
+    int f1 = cap_count("collector-fetch-failure", NULL);
+    fx_reset();
+    fx_add("pageId=a", 200, "<!DOCTYPE html><html><head><title>403 Forbidden</title></head></html>");
+    rc = run_source("TM_STRHTML", NULL);
+    int f2 = cap_count("collector-fetch-failure", NULL);
+    fx_reset();
+    fx_add("pageId=a", 200, "{\"success\":true,\"data\":null}");
+    rc = run_source("TM_STRHTML", NULL);
+    int f3 = cap_count("collector-fetch-failure", NULL) + cap_count("t-strhtml", NULL);
+    fx_reset();
+    fx_add("pageId=a", 200, "{\"success\":true,\"code\":\"200\",\"data\":{\"other\":1}}");
+    rc = run_source("TM_STRHTML", NULL);
+    int f4 = cap_count("collector-fetch-failure", NULL);
+    ok(f1 == 1 && f2 == 1 && f3 == 0 && f4 == 1,
+       "74f: refusal / non-JSON / no string at the path fail; an empty success envelope is empty");
+  }
+
+  /* 72L-74L. The live bodies (saved with curl on 2026-12-19) through the same
+   * rows. Skipped, and said so, when $HPT_LIVE_DIR is unset. */
+  live_case("72L", "TM_LIVE_IBARAKI", "ibaraki_itv.json", "kasen.pref.ibaraki.jp/pc/ajax/itv.json");
+  live_case("72L", "TM_LIVE_TOYAMA_CAM", "toyama_camera_master.json", "/json/camera_master.json");
+  live_case("72L", "TM_LIVE_TOYAMA_SNOW", "toyama_snow_master.json", "/json/snow_master.json");
+  live_case("72L", "TM_LIVE_TOYAMA_FREEZE", "toyama_freeze_master.json", "/json/freeze_master.json");
+  live_case("73L", "TM_LIVE_HYOGO_RIVER", "hyogo_root.html", "hyogo.kasenkanshi.info/");
+  live_case("73L", "TM_LIVE_HYOGO_DAM", "hyogo_root.html", "hyogo.kasenkanshi.info/");
+  live_case("74L", "TM_LIVE_HKEX", "hkex.json", "titleSearchServlet.do");
+  live_case("74L", "TM_LIVE_MOFCOM", "mofcom_unit.json", "pageId=e17b35bcd44d43908368d7e92c7bef00");
+  live_case("74L", "TM_LIVE_SAMR", "samr_unit.json", "pageId=WECv6bGROQomXvG1juqWU");
+
+
+  /* 75. link_tmpl: a path value keeps its `/`, a query value is encoded. */
+  fx_reset();
+  fx_add("/lp.json", 200,
+    "{\"items\":[{\"id\":\"1\",\"name\":\"A\",\"path\":\"finalpage/2025-12-01/1 2.PDF\"},"
+    "{\"id\":\"2\",\"name\":\"B\",\"path\":\"/api/v1/dl?n=x&y=1\"}]}");
+  g_ncap = 0; rc = run_source("T_LINKPATH", NULL);
+  ok(rc == 0 && g_ncap == 2 &&
+     !strcmp(g_cap[0].link, "https://static.x.test/finalpage/2025-12-01/1%202.PDF"),
+     "75a: a path value keeps its slashes; only the space is encoded");
+  ok(g_ncap >= 2 && !strcmp(g_cap[1].link, "https://static.x.test//api/v1/dl?n=x&y=1"),
+     "75a: a value carrying its own path and query keeps them");
+  fx_reset();
+  fx_add("/lq.json", 200, "{\"items\":[{\"id\":\"1\",\"name\":\"A\",\"path\":\"a/b&c=d\"}]}");
+  g_ncap = 0; rc = run_source("T_LINKQ", NULL);
+  ok(rc == 0 && g_ncap == 1 && !strcmp(g_cap[0].link, "https://x.test/view?f=a%2Fb%26c%3Dd"),
+     "75b: THE CONTROL: a query value is one parameter, fully encoded");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

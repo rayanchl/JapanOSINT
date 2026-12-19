@@ -1,6 +1,6 @@
 # batch 89: every row of docs/candidate-sources-batch89.*.txt run through the engine by
 # tools/audit_batch_emit.py on 2026-12-13/14 (each run in a fresh warm DB; `stored` is checked by the tool).
-# Verdicts: OK=523.
+# Verdicts: OK=532 (523 on 2026-12-14, 9 more on 2026-12-19).
 # Pivots are run with the entity their probe URL carries, decoded (audit_batch_emit.entity_of fix of
 # 2026-12-14); before that fix 13 pivots read EMPTY_UPSTREAM/UNPARSEABLE because the entity was
 # encoded twice. Identity fixes made after the first pass: MIC giteki rows key on
@@ -531,3 +531,12 @@ osintfr	JO89_OSINTFR_CNIL_SANCTIONS_2013	OK	13	13
 osintfr	JO89_OSINTFR_CNIL_SANCTIONS_2012	OK	15	15		
 osintfr	JO89_OSINTFR_CNIL_SANCTIONS_2011	OK	8	8		
 osintfr	JO89_OSINTFR_BDNB_BUILDINGS_BY_OWNER_SIREN	OK	110	110	412280737	
+camjpvendor2	JO89_CAMJPVENDOR_IBARAKI_ITV	OK	143	143			2026-12-19, after the object_map / json_attr / string_path engine modes
+camjpvendor2	JO89_CAMJPVENDOR_TOYAMA_DOURO_CAMS	OK	176	176			2026-12-19, after the object_map / json_attr / string_path engine modes
+camjpvendor2	JO89_CAMJPVENDOR_TOYAMA_SNOW	OK	32	32			2026-12-19, after the object_map / json_attr / string_path engine modes
+camjpvendor2	JO89_CAMJPVENDOR_TOYAMA_FREEZE	OK	26	26			2026-12-19, after the object_map / json_attr / string_path engine modes
+camjpvendor2	JO89_CAMJPVENDOR_HYOGO_RIVER_CAMS	OK	375	375			2026-12-19, after the object_map / json_attr / string_path engine modes
+camjpvendor2	JO89_CAMJPVENDOR_HYOGO_DAM_CAMS	OK	42	42			2026-12-19, after the object_map / json_attr / string_path engine modes
+osintcn2	JO89_OSINTCN_HKEX_TITLESEARCH_SERVLET	OK	819	819			2026-12-19, after the object_map / json_attr / string_path engine modes
+osintcn2	JO89_OSINTCN_MOFCOM_ANNOUNCEMENTS	OK	2564	2564			2026-12-19, after the object_map / json_attr / string_path engine modes
+osintcn2	JO89_OSINTCN_SAMR_RECALLS	OK	6609	6609			2026-12-19, after the object_map / json_attr / string_path engine modes

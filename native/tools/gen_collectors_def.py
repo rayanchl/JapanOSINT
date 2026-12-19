@@ -279,6 +279,7 @@ OVERRIDES = {
     #   JavaScript-literal point files (batch 89), beside hp3b30_jpcam.
     "hp3b89_jpcam": "grp_surveillance",
     "hp3b89_camjpvendor": "grp_surveillance",
+    "hp3b89_camjpvendor2": "grp_surveillance",
     "hp3b89_camjpimg": "grp_surveillance",
     "hp3b89_camjpops": "grp_surveillance",
     "hp3b89_camasia": "grp_surveillance",
@@ -649,6 +650,7 @@ LABELS_AUDIT = {
     "hp3b68_webcams": "Webcams — river, road and municipal public cameras (batch 68)",
     "hp3b89_jpcam": "Japan — prefectural and expressway cameras read from image walls and point files (batch 89)",
     "hp3b89_camjpvendor": "Japan — prefectural river and road camera systems (batch 89)",
+    "hp3b89_camjpvendor2": "Japan — prefectural camera and road-sensor lists read as object maps and page attributes (batch 89)",
     "hp3b89_camjpimg": "Japan — MLIT office and expressway camera pages (batch 89)",
     "hp3b89_camjpops": "Japan — operator cameras and official live-camera channels (batch 89)",
     "hp3b89_camasia": "Asia — operator-published traffic and river cameras (batch 89)",

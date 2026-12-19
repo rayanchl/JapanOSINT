@@ -155,6 +155,32 @@ static char *hp_urlenc(const char *s) {
   return out;
 }
 
+/* A value placed in the PATH of a link template (no `?` before its {v}):
+ * keep every character that structures a URL -- RFC 3986's unreserved and
+ * reserved sets and an existing %XX -- and percent-encode only what may not
+ * appear in a URL (space, controls, non-ASCII, `"<>\^`{|}`). hp_urlenc
+ * encoded the `/` too, so a row linking a stored path to its host built a
+ * dead link: https://static.cninfo.com.cn/finalpage%2F2025-12-01%2F1.PDF
+ * (CNINFO announcement PDFs) and https://ardata.cy.gov.tw%2Fapi%2Fv1%2F...
+ * (Control Yuan downloads), 2026-12-19. A value in a query (`?x={v}`) keeps
+ * the full encoding: there a `&` or `=` inside it would split the parameter. */
+static char *hp_urlenc_path(const char *s) {
+  if (!s) s = "";
+  size_t n = strlen(s);
+  char *out = malloc(n * 3 + 1);
+  if (!out) return NULL;
+  static const char hx[] = "0123456789ABCDEF";
+  size_t j = 0;
+  for (size_t i = 0; i < n; i++) {
+    unsigned char c = (unsigned char)s[i];
+    if (isalnum(c) || strchr("-._~:/?#[]@!$&'()*+,;=%", c))
+      out[j++] = (char)c;
+    else { out[j++] = '%'; out[j++] = hx[c >> 4]; out[j++] = hx[c & 15]; }
+  }
+  out[j] = 0;
+  return out;
+}
+
 /* base64 of "<s>:" — HTTP Basic with an empty password, which is how the
  * Companies House / Prozorro style key-as-username APIs authenticate. */
 static char *hp_b64_userpass(const char *s) {
@@ -2851,7 +2877,12 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
 
   char linkbuf[1024] = {0};
   if (s->link_tmpl && lnk) {
-    char *enc = hp_urlenc(lnk);
+    /* {v} in the path keeps the value's own `/`; in a query it is one
+     * parameter and is fully encoded (see hp_urlenc_path). */
+    const char *vpos = strstr(s->link_tmpl, "{v}");
+    const char *qpos = strchr(s->link_tmpl, '?');
+    int in_path = vpos && (!qpos || vpos < qpos);
+    char *enc = in_path ? hp_urlenc_path(lnk) : hp_urlenc(lnk);
     char *l = hp_expand(s->link_tmpl, st->vars, "v", enc ? enc : lnk);
     free(enc);
     if (l) { snprintf(linkbuf, sizeof linkbuf, "%s", l); free(l); }
@@ -3746,6 +3777,8 @@ static int hp_run_json_stream(hp_run_state *st, const char *body) {
   const hp_source *s = st->s;
   if (!body || st->pw) return -1;
   if (s->row_header_path && s->row_header_path[0]) return -1;
+  /* object_map / string_path rewrite the tree before the records are read */
+  if (s->object_map || (s->string_path && s->string_path[0])) return -1;
   const char *ap = s->array_path;
   if (!ap || !*ap || strchr(ap, '+')) return -1;
   int root = !strcmp(ap, ".");
@@ -3872,6 +3905,94 @@ static int hp_run_json_stream(hp_run_state *st, const char *body) {
   return st->emitted;
 }
 
+/* hp_source.string_path, HP_JSON (see hpengine.h): the string at the path is
+ * parsed and takes the string's place in `doc`, so array_path, next_path and
+ * total_path resolve through it as if the upstream had nested it. The node is
+ * converted in place (its key, siblings and parent untouched) because hp_path
+ * hands back the node and not its parent.
+ * 0 = applied, or nothing to apply (absent, null, already structured: the
+ * array_path rules decide); -1 = the string is not JSON, a FAILED fetch. */
+static int hp_string_path_json(hp_run_state *st, cJSON *doc) {
+  const hp_source *s = st->s;
+  cJSON *n = hp_path(doc, s->string_path);
+  if (!cJSON_IsString(n) || !n->valuestring) return 0;
+  const char *v = n->valuestring;
+  while (*v == ' ' || *v == '\t' || *v == '\r' || *v == '\n') v++;
+  if (!*v) {                       /* "" carries nothing: read it as null */
+    cJSON_free(n->valuestring);
+    n->valuestring = NULL;
+    n->type = (n->type & cJSON_StringIsConst) | cJSON_NULL;
+    return 0;
+  }
+  cJSON *in = jo_json_parse(v);
+  if (!in) {
+    hp_body_refusal(st, v);
+    fprintf(stderr, "[hp:%s] non-JSON body: the string at string_path \"%s\" "
+                    "is not JSON (%.80s)%s\n", s->id, s->string_path, v,
+            st->unreadable_ratelimit ? " — it is a RATE-LIMIT page"
+          : st->unreadable_botwall   ? " — it is a BOT-WALL page" : "");
+    st->unreadable = 1;
+    return -1;
+  }
+  char *old = n->valuestring;
+  n->type = (n->type & cJSON_StringIsConst) | (in->type & 0xFF);
+  n->child = in->child;
+  n->valuestring = in->valuestring;
+  n->valueint = in->valueint;
+  n->valuedouble = in->valuedouble;
+  in->child = NULL;
+  in->valuestring = NULL;
+  in->type = cJSON_NULL;
+  cJSON_Delete(in);
+  cJSON_free(old);
+  return 0;
+}
+
+/* hp_source.object_map (see hpengine.h): the object `node` becomes an array
+ * of its members, in order, each object member gaining `_key` (or
+ * `_member_key` when it has a `_key` of its own) and each other member
+ * wrapped as {"_key":<name>,"value":<member>}. In place, as above.
+ * -> members converted (0 for an empty object); -1 when `node` is not an
+ * object (nothing changed); -2 when it has members and none is an object
+ * (not a map of records; nothing changed); -3 out of memory. */
+static int hp_object_map_apply(cJSON *node, int *wrapped) {
+  *wrapped = 0;
+  if (!cJSON_IsObject(node)) return -1;
+  int n = 0, objs = 0;
+  for (cJSON *m = node->child; m; m = m->next) {
+    n++;
+    if (cJSON_IsObject(m)) objs++;
+  }
+  if (n > 0 && objs == 0) return -2;
+  for (cJSON *m = node->child; m; ) {
+    cJSON *next = m->next;
+    const char *k = m->string ? m->string : "";
+    if (cJSON_IsObject(m)) {
+      const char *kn = cJSON_GetObjectItemCaseSensitive(m, "_key") ? "_member_key" : "_key";
+      if (!cJSON_AddStringToObject(m, kn, k)) return -3;
+    } else {
+      cJSON *w = cJSON_CreateObject();
+      cJSON *v = cJSON_Duplicate(m, 1);
+      if (!w || !v || !cJSON_AddStringToObject(w, "_key", k)) {
+        cJSON_Delete(w); cJSON_Delete(v);
+        return -3;
+      }
+      cJSON_AddItemToObject(w, "value", v);
+      cJSON_ReplaceItemViaPointer(node, m, w);   /* frees `m` and its name */
+      (*wrapped)++;
+    }
+    m = next;
+  }
+  /* The members' names are now fields; an array element carries none. */
+  for (cJSON *m = node->child; m; m = m->next) {
+    if (m->string && !(m->type & cJSON_StringIsConst)) cJSON_free(m->string);
+    m->string = NULL;
+    m->type &= ~cJSON_StringIsConst;
+  }
+  node->type = (node->type & ~0xFF) | cJSON_Array;
+  return n;
+}
+
 static int hp_run_json_strict(hp_run_state *st, const char *body) {
   const hp_source *s = st->s;
   /* Every leading UTF-8 BOM, not one: cJSON skips a single BOM itself, and a
@@ -3901,12 +4022,78 @@ static int hp_run_json_strict(hp_run_state *st, const char *body) {
     return st->emitted;
   }
 
+  /* The records are a STRING inside the JSON (hp_source.string_path): parse
+   * it into the tree before anything resolves a path. */
+  if (s->mode == HP_JSON && s->string_path && s->string_path[0] &&
+      hp_string_path_json(st, doc) < 0) {
+    cJSON_Delete(doc);
+    return st->emitted;
+  }
+  /* The array_path this page resolves. object_map without one means the root. */
+  const char *ap = s->array_path;
+  if (s->mode == HP_JSON && s->object_map) {
+    if (!ap || !*ap) ap = ".";
+    /* A root envelope is judged before it is read as a map: an error or a
+     * refusal is a failed fetch, an empty success envelope the upstream's own
+     * empty — never one "record" per envelope word. */
+    cJSON *root_map = hp_path(doc, ap);
+    if (root_map == doc && cJSON_IsObject(doc)) {
+      char emsg[256]; long ecode = -1;
+      int rd = 0;
+      if (hp_json_error_doc(doc, emsg, sizeof emsg, &ecode) ||
+          (rd = hp_json_refusal_doc(doc, emsg, sizeof emsg)) == 1) {
+        st->upstream_error = 1;
+        st->err_code = ecode;
+        snprintf(st->err_msg, sizeof st->err_msg, "%s", emsg);
+        fprintf(stderr, "[hp:%s] HTTP 200 carrying an error document where an "
+                        "object map was declared: %s\n", s->id, emsg);
+        cJSON_Delete(doc);
+        return st->emitted;
+      }
+      if (rd == 2) {
+        fprintf(stderr, "[hp:%s] HTTP 200 success envelope with no records: the "
+                "upstream's own empty\n", s->id);
+        cJSON_Delete(doc);
+        return st->emitted;
+      }
+    }
+    /* Every alternative of an `a+b` path is a map of its own. */
+    char *dup = strdup(ap);
+    char *save = NULL;
+    for (char *alt = dup ? strtok_r(dup, "+", &save) : NULL; alt;
+         alt = strtok_r(NULL, "+", &save)) {
+      while (*alt == ' ') alt++;
+      if (!*alt) continue;
+      int wrapped = 0;
+      int mr = hp_object_map_apply(hp_path(doc, alt), &wrapped);
+      if (mr == -2 || mr == -3) {
+        /* Not a map of records (or no memory to read it as one): what the row
+         * declared is not what came back. Filed as the path not resolving —
+         * a shape notice and no records — never as an empty answer. */
+        st->sh_path_missing++;
+        snprintf(st->sh_path_kind, sizeof st->sh_path_kind, "%s",
+                 mr == -2 ? "an object none of whose members is an object (object_map)"
+                          : "an object map that could not be converted (out of memory)");
+        fprintf(stderr, "[hp:%s] object_map: \"%s\" is %s, emitting nothing\n",
+                s->id, alt, st->sh_path_kind);
+        free(dup);
+        cJSON_Delete(doc);
+        return st->emitted;
+      }
+      if (wrapped > 0)
+        fprintf(stderr, "[hp:%s] object_map: %d of %d member(s) of \"%s\" were "
+                        "not objects; each is kept as {_key, value}\n",
+                s->id, wrapped, mr, alt);
+    }
+    free(dup);
+  }
+
   cJSON *arr = NULL;
   /* Set when `arr` is a hp_path_multi() reference wrapper rather than a node
    * borrowed from `doc`. It must be deleted on EVERY exit below — deleting it
    * frees the wrapper only, never the records it points at. */
   cJSON *arr_owned = NULL;
-  if (s->array_path && strchr(s->array_path, '+')) {
+  if (ap && strchr(ap, '+')) {
     /* `a+b+c`: the records live in SEVERAL sibling arrays of one response —
      * SIDOF answers one date with NotasMatutinas, NotasVespertinas and
      * NotasExtraordinarias, and a row that names one of them discards the
@@ -3917,7 +4104,7 @@ static int hp_run_json_strict(hp_run_state *st, const char *body) {
      * because the batch manifests are pipe-delimited, and because `+` already
      * means "this AND that" in id_keys. */
     cJSON *u = cJSON_CreateArray();
-    char *dup = u ? strdup(s->array_path) : NULL;
+    char *dup = u ? strdup(ap) : NULL;
     char *save = NULL;
     for (char *alt = dup ? strtok_r(dup, "+", &save) : NULL; alt;
          alt = strtok_r(NULL, "+", &save)) {
@@ -3939,13 +4126,13 @@ static int hp_run_json_strict(hp_run_state *st, const char *body) {
     free(dup);
     if (u && cJSON_GetArraySize(u) > 0) arr = arr_owned = u;
     else cJSON_Delete(u);
-  } else if (s->array_path && *s->array_path) {
-    cJSON *n = hp_path(doc, s->array_path);
+  } else if (ap && *ap) {
+    cJSON *n = hp_path(doc, ap);
     if (!n) {
       /* hp_path cannot cross an array. Retry with the descending walk, which
        * takes EVERY node at this path rather than one. Only reached when the
        * plain walk already failed, so no row that resolves today changes. */
-      cJSON *multi = hp_path_multi(doc, s->array_path);
+      cJSON *multi = hp_path_multi(doc, ap);
       if (multi && cJSON_GetArraySize(multi) > 0) { arr = arr_owned = multi; }
       else cJSON_Delete(multi);
     }
@@ -3973,7 +4160,7 @@ static int hp_run_json_strict(hp_run_state *st, const char *body) {
    * its records live, so discovery and the single-object case are the only
    * things it can be served by, and tests 3 / 11 / 12 cover them. */
   int path_declared_missing = 0;
-  if (!arr && s->array_path && *s->array_path) path_declared_missing = 1;
+  if (!arr && ap && *ap) path_declared_missing = 1;
 
   if (!arr && !path_declared_missing) {
     hp_arrfind f = { 0 };
@@ -4008,7 +4195,7 @@ static int hp_run_json_strict(hp_run_state *st, const char *body) {
        * to, so the notice tells "the key is gone" from "the key now holds a
        * string". (An object at the path was filed as a single record above,
        * and an array — even an empty one — resolved, so neither reaches this.) */
-      cJSON *n = hp_path(doc, s->array_path);
+      cJSON *n = hp_path(doc, ap);
       const char *kind = !n ? "absent"
                        : cJSON_IsString(n) ? "a string" : cJSON_IsNumber(n) ? "a number"
                        : cJSON_IsBool(n)   ? "a boolean" : cJSON_IsNull(n) ? "null"
@@ -4024,7 +4211,7 @@ static int hp_run_json_strict(hp_run_state *st, const char *body) {
       if (st->page > 1 && st->emitted > 0 && (!n || cJSON_IsNull(n))) {
         fprintf(stderr, "[hp:%s] page %d: array_path \"%s\" is %s after %d "
                 "record(s) — the upstream's end of data\n",
-                s->id, st->page, s->array_path, kind, st->emitted);
+                s->id, st->page, ap, kind, st->emitted);
         cJSON_Delete(doc);
         return st->emitted;
       }
@@ -4032,7 +4219,7 @@ static int hp_run_json_strict(hp_run_state *st, const char *body) {
       snprintf(st->sh_path_kind, sizeof st->sh_path_kind, "%s", kind);
       fprintf(stderr,
               "[hp:%s] array_path \"%s\" did not resolve — response is not the "
-              "declared shape, emitting nothing\n", s->id, s->array_path);
+              "declared shape, emitting nothing\n", s->id, ap);
       cJSON_Delete(doc);
       return st->emitted;
     }
@@ -4207,15 +4394,172 @@ static int hp_run_json_strict(hp_run_state *st, const char *body) {
   return st->emitted;
 }
 
+/* hp_source.json_attr (see hpengine.h): the value of EVERY `name="…"` /
+ * `name='…'` attribute in `html` whose name sits on a whitespace boundary,
+ * character references decoded, as ONE malloc'd JSON text — the value itself
+ * when there is one; the arrays concatenated when there are several and all
+ * are arrays; else a list holding each value. NULL when the page carries no
+ * such attribute (or memory ran out); *found is how many were read. */
+static char *hp_attr_json(const char *html, const char *name, int *found) {
+  *found = 0;
+  size_t nl = name ? strlen(name) : 0;
+  if (!html || !nl) return NULL;
+  char **vals = NULL;
+  int nv = 0, cv = 0;
+  const char *p = html, *hit;
+  while ((hit = jo_strcasestr(p, name)) != NULL) {
+    p = hit + nl;
+    if (hit == html || !isspace((unsigned char)hit[-1])) continue;
+    const char *q = p;
+    while (isspace((unsigned char)*q)) q++;
+    if (*q != '=') continue;
+    q++;
+    while (isspace((unsigned char)*q)) q++;
+    char quote = *q;
+    if (quote != '"' && quote != '\'') continue;
+    const char *vs = q + 1, *ve = strchr(vs, quote);
+    if (!ve) break;                              /* unterminated: no value */
+    p = ve + 1;
+    if (nv == cv) {
+      int nc = cv ? cv * 2 : 4;
+      char **nvals = realloc(vals, (size_t)nc * sizeof *nvals);
+      if (!nvals) break;
+      vals = nvals; cv = nc;
+    }
+    char *v = malloc((size_t)(ve - vs) + 1);
+    if (!v) break;
+    memcpy(v, vs, (size_t)(ve - vs));
+    v[ve - vs] = 0;
+    hp_xml_decode(v);
+    vals[nv++] = v;
+  }
+  *found = nv;
+  if (nv == 0) { free(vals); return NULL; }
+  if (nv == 1) { char *one = vals[0]; free(vals); return one; }
+  int all_arr = 1;
+  size_t total = 3;
+  for (int i = 0; i < nv; i++) {
+    const char *b = vals[i], *e = b + strlen(b);
+    while (b < e && isspace((unsigned char)*b)) b++;
+    while (e > b && isspace((unsigned char)e[-1])) e--;
+    if (e - b < 2 || *b != '[' || e[-1] != ']') all_arr = 0;
+    total += (size_t)(e - b) + 1;
+  }
+  char *out = malloc(total);
+  size_t w = 0;
+  if (out) {
+    out[w++] = '[';
+    int first = 1;
+    for (int i = 0; i < nv; i++) {
+      const char *b = vals[i], *e = b + strlen(b);
+      while (b < e && isspace((unsigned char)*b)) b++;
+      while (e > b && isspace((unsigned char)e[-1])) e--;
+      if (all_arr) {                             /* splice the elements */
+        b++; e--;
+        while (b < e && isspace((unsigned char)*b)) b++;
+        while (e > b && isspace((unsigned char)e[-1])) e--;
+      }
+      if (b >= e) continue;                      /* [] or an empty value */
+      if (!first) out[w++] = ',';
+      memcpy(out + w, b, (size_t)(e - b));
+      w += (size_t)(e - b);
+      first = 0;
+    }
+    out[w++] = ']';
+    out[w] = 0;
+  }
+  for (int i = 0; i < nv; i++) free(vals[i]);
+  free(vals);
+  return out;
+}
+
 /* A row that says its body is a JavaScript literal (hp_source.json_lenient)
  * has it re-spelled as strict JSON first — lib/json5.h. Spelling only: what
- * is not a literal still fails the parse inside and is reported there. */
+ * is not a literal still fails the parse inside and is reported there.
+ * A row whose JSON lives in an HTML attribute (hp_source.json_attr) has it
+ * taken out of the page first; a page without it is a failed fetch. */
 static int hp_run_json(hp_run_state *st, const char *body) {
-  if (!st->s->json_lenient || !body) return hp_run_json_strict(st, body);
-  char *strict = json5_to_json(body);
-  int out = hp_run_json_strict(st, strict ? strict : body);
-  free(strict);
+  char *attr = NULL;
+  if (st->s->mode == HP_JSON && st->s->json_attr && st->s->json_attr[0] && body) {
+    int found = 0;
+    attr = hp_attr_json(body, st->s->json_attr, &found);
+    if (!attr) {
+      hp_body_refusal(st, body);
+      char what[200];
+      snprintf(what, sizeof what, "%s %.80s=\"…\" attribute in the page (json_attr)",
+               found ? "out of memory reading the" : "no", st->s->json_attr);
+      hp_unreadable_log(st, what);
+      st->unreadable = 1;
+      st->page_records = 0;
+      return st->emitted;
+    }
+    if (found > 1)
+      fprintf(stderr, "[hp:%s] json_attr: %d %s attributes in the page, all read\n",
+              st->s->id, found, st->s->json_attr);
+    body = attr;
+  }
+  int out;
+  if (!st->s->json_lenient || !body) out = hp_run_json_strict(st, body);
+  else {
+    char *strict = json5_to_json(body);
+    out = hp_run_json_strict(st, strict ? strict : body);
+    free(strict);
+  }
+  free(attr);
   return out;
+}
+
+/* hp_source.string_path on an HP_HTML row (see hpengine.h): the body is JSON
+ * and the page to read is the HTML string at the path. Everything after that
+ * is hp_run_html — anchors, table_must, img_must — on the fragment. */
+static int hp_run_html(hp_run_state *st, const char *html);
+static int hp_run_html_in_json(hp_run_state *st, const char *body) {
+  const hp_source *s = st->s;
+  while (body && (unsigned char)body[0] == 0xEF && (unsigned char)body[1] == 0xBB &&
+         (unsigned char)body[2] == 0xBF) body += 3;
+  char *jsonp = hp_jsonp_inner(body);
+  cJSON *doc = body ? jo_json_parse(jsonp ? jsonp : body) : NULL;
+  free(jsonp);
+  st->page_records = 0;
+  if (!doc) {
+    hp_body_refusal(st, body);
+    hp_unreadable_log(st, "the body is not JSON, so no string_path HTML in it");
+    st->unreadable = 1;
+    return st->emitted;
+  }
+  cJSON *n = hp_path(doc, s->string_path);
+  if (cJSON_IsString(n) && n->valuestring) {
+    hp_run_html(st, n->valuestring);
+    cJSON_Delete(doc);
+    return st->emitted;
+  }
+  char emsg[256]; long ecode = -1;
+  int rd = 0;
+  if (hp_json_error_doc(doc, emsg, sizeof emsg, &ecode) ||
+      (rd = hp_json_refusal_doc(doc, emsg, sizeof emsg)) == 1) {
+    st->upstream_error = 1;
+    st->err_code = ecode;
+    snprintf(st->err_msg, sizeof st->err_msg, "%s", emsg);
+    fprintf(stderr, "[hp:%s] HTTP 200 carrying an error document: code=%ld %s\n",
+            s->id, ecode, emsg);
+  } else if (rd == 2) {
+    fprintf(stderr, "[hp:%s] HTTP 200 success envelope with no records: the "
+            "upstream's own empty\n", s->id);
+  } else if (st->page > 1 && st->emitted > 0 && (!n || cJSON_IsNull(n))) {
+    fprintf(stderr, "[hp:%s] page %d: string_path \"%s\" is %s after %d "
+            "record(s) — the upstream's end of data\n", s->id, st->page,
+            s->string_path, n ? "null" : "absent", st->emitted);
+  } else {
+    char what[200];
+    snprintf(what, sizeof what, "string_path \"%.80s\" is %s, not an HTML string",
+             s->string_path, !n ? "absent" : cJSON_IsNull(n) ? "null"
+             : cJSON_IsObject(n) ? "an object" : cJSON_IsArray(n) ? "an array"
+             : "a scalar");
+    hp_unreadable_log(st, what);
+    st->unreadable = 1;
+  }
+  cJSON_Delete(doc);
+  return st->emitted;
 }
 
 static int hp_emit_rows(hp_run_state *st, cJSON *rows);
@@ -6724,7 +7068,11 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
     if (!strncasecmp(hdrs[i], "Accept:", 7)) has_accept = 1;
     if (!strncasecmp(hdrs[i], "Content-Type:", 13)) has_ctype = 1;
   }
-  if (s->mode == HP_JSON && !has_accept && nh < 7)
+  /* Not on a json_attr row: what it fetches is an HTML PAGE, and asking a page
+   * for JSON can lose it — Hyogo's root answers `Accept: application/json`
+   * with HTTP 500 (836 bytes, no attribute) and the bare request with the
+   * 870 KB page (measured 2026-12-19). */
+  if (s->mode == HP_JSON && !(s->json_attr && s->json_attr[0]) && !has_accept && nh < 7)
     hdrs[nh++] = "Accept: application/json";
   if (body && !has_ctype && nh < 7)
     hdrs[nh++] = s->content_type ? s->content_type : "Content-Type: application/json";
@@ -7104,7 +7452,8 @@ dated_restart:;
    * followed WITHOUT the row's headers, body or key. Before, the walk sent the
    * row's Authorization header and POST body to whatever host the response
    * named. `xhost` is set where the next URL is chosen, below. */
-  const char *xhost_hdrs[2] = { s->mode == HP_JSON ? "Accept: application/json" : NULL, NULL };
+  const char *xhost_hdrs[2] = { s->mode == HP_JSON && !(s->json_attr && s->json_attr[0])
+                                  ? "Accept: application/json" : NULL, NULL };
   int xhost = 0;
   for (int page = 0; page < page_max && page_url; page++) {
     st.page = page + 1;
@@ -7443,7 +7792,10 @@ dated_restart:;
       out = st.emitted;
     } else
     switch (s->mode) {
-      case HP_HTML: out = hp_run_html(&st, pbody); break;
+      case HP_HTML:
+        out = (s->string_path && s->string_path[0]) ? hp_run_html_in_json(&st, pbody)
+                                                    : hp_run_html(&st, pbody);
+        break;
       case HP_CSV:  out = hp_run_csv(&st, pbody);  break;
       case HP_XML:  out = hp_run_xml(&st, pbody);  break;
       case HP_RECJAR: out = hp_run_recjar(&st, pbody); break;
@@ -8832,6 +9184,9 @@ char *hp_describe_json(const char *id) {
   hp_desc_int(pa, "json_lenient", s->json_lenient);
   hp_desc_str(pa, "img_must", s->img_must);
   hp_desc_int(pa, "img_id_basename", s->img_id_basename);
+  hp_desc_int(pa, "object_map", s->object_map);
+  hp_desc_str(pa, "json_attr", s->json_attr);
+  hp_desc_str(pa, "string_path", s->string_path);
   hp_desc_str(pa, "xlsx_sheet", s->xlsx_sheet);
   hp_desc_int(pa, "xlsx_sheet_index", s->xlsx_sheet_index);
   hp_desc_int(pa, "xlsx_sheet_all", s->xlsx_sheet_all);

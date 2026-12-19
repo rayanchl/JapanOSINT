@@ -67,7 +67,7 @@ COLLECTOR("grp_unassigned", "Unassigned — add to core/collectors.def", "未分
           "Collectors the registry carries that collectors.def does not list yet. Should be empty.", NULL)
 
 /* ── collectors (parent = group) ─────────────────────────────────────── */
-/* Government & public administration: 182 collector(s), 26260 sources */
+/* Government & public administration: 182 collector(s), 26262 sources */
 COLLECTOR("frgov_mairies", "France — mairies (municipal councils)", "フランス — 市町村役場", "Town halls (mairies, mairies déléguées) from the service-public.fr local directory; municipal news feeds.", "grp_government")  /* 6185 src; local-gov 6185 */
 COLLECTOR("hp3b44_ukgov", "United Kingdom — councils, parish & town councils (batch 44)", NULL, NULL, "grp_government")  /* 1714 src; government 1714 */
 COLLECTOR("usgov_cities", "United States — cities & towns (.gov)", "米国 — 市・町", "City and town sites from the .gov registry.", "grp_government")  /* 1167 src; government 1167 */
@@ -215,6 +215,7 @@ COLLECTOR("id_permits", "Indonesia — permits", NULL, NULL, "grp_government")  
 COLLECTOR("cn_gov_macao", "Macao — government feeds", "マカオ — 政府フィード", NULL, "grp_government")  /* 5 src; government 4, education 1 */
 COLLECTOR("eg_government", "Egypt — government", NULL, NULL, "grp_government")  /* 5 src; government 5 */
 COLLECTOR("hp3b38_china", "Hong Kong — GLEIF, OpenAlex & GBIF country slices (batch 38)", NULL, NULL, "grp_government")  /* 5 src; economy 2, environment 2, research 1 */
+COLLECTOR("cn_government", "cn government", NULL, NULL, "grp_government")  /* 4 src; government 4 */
 COLLECTOR("hp3b38_uk", "United Kingdom — GLEIF, OpenAlex & GBIF country slices (batch 38)", NULL, NULL, "grp_government")  /* 4 src; economy 1, environment 1, health 1 */
 COLLECTOR("mo_government", "mo government", NULL, NULL, "grp_government")  /* 4 src; government 4 */
 COLLECTOR("hp3b37_jp", "Japan — e-Gov & BODIK CKAN portals (batch 37)", NULL, NULL, "grp_government")  /* 3 src; government 2, opendata 1 */
@@ -224,7 +225,6 @@ COLLECTOR("hp3b52_hklegco", "Hong Kong — Legislative Council OData (batch 52)"
 COLLECTOR("hp3b57_jppref", "Japan — prefectural websites (batch 57)", NULL, NULL, "grp_government")  /* 3 src; government 3 */
 COLLECTOR("il_government", "Israel — government", NULL, NULL, "grp_government")  /* 3 src; government 3 */
 COLLECTOR("au_regulatory", "Australia — regulatory", NULL, NULL, "grp_government")  /* 2 src; regulatory 2 */
-COLLECTOR("cn_government", "cn government", NULL, NULL, "grp_government")  /* 2 src; government 2 */
 COLLECTOR("gr_government", "Greece — government", NULL, NULL, "grp_government")  /* 2 src; government 2 */
 COLLECTOR("hp3b66_ods_government", "OpenDataSoft (b66): government, elections & councils datasets", "OpenDataSoft (b66): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 2 src; open-data 2 */
 COLLECTOR("id_property", "Indonesia — property", NULL, NULL, "grp_government")  /* 2 src; property 2 */
@@ -289,7 +289,7 @@ COLLECTOR("nl_legal", "Netherlands — legal", NULL, NULL, "grp_legal")  /* 1 sr
 COLLECTOR("ph_legal", "Philippines — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 COLLECTOR("sk_legal", "Slovakia — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 
-/* Companies, finance & markets: 111 collector(s), 7302 sources */
+/* Companies, finance & markets: 111 collector(s), 7303 sources */
 COLLECTOR("hp3b49_jpwpcci", "Japan — chambers of commerce & industry (batch 49)", "日本 商工会議所", NULL, "grp_corporate")  /* 1021 src; business 1021 */
 COLLECTOR("hp3b42_jpcptcorp", "Japan — company sites, WordPress custom post types (batch 42)", "日本 企業サイト カスタム投稿", NULL, "grp_corporate")  /* 905 src; corporate 905 */
 COLLECTOR("hp3b74_socrata_economy", "Socrata (b74): economy & business datasets", "Socrata (b74): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 497 src; open-data 497 */
@@ -357,8 +357,8 @@ COLLECTOR("hp3b19_crypto", "Crypto — on-chain records and sanctioned addresses
 COLLECTOR("hp3b66_ods_economy", "OpenDataSoft (b66): economy & business datasets", "OpenDataSoft (b66): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 7 src; open-data 7 */
 COLLECTOR("lk_finance", "Sri Lanka — finance", NULL, NULL, "grp_corporate")  /* 7 src; finance 7 */
 COLLECTOR("osint_commercial", "OSINT pivots — commercial", "OSINTピボット — commercial", "Hand-written entity pivots whose category is commercial (collectors/sources/, DEFR/DEF rows).", "grp_corporate")  /* 7 src; commercial 7 */
+COLLECTOR("hk_finance", "hk finance", NULL, NULL, "grp_corporate")  /* 6 src; finance 6 */
 COLLECTOR("sk_corporate", "Slovakia — corporate", NULL, NULL, "grp_corporate")  /* 6 src; corporate 6 */
-COLLECTOR("hk_finance", "hk finance", NULL, NULL, "grp_corporate")  /* 5 src; finance 5 */
 COLLECTOR("tw_registry", "Taiwan — registry", NULL, NULL, "grp_corporate")  /* 5 src; registry 5 */
 COLLECTOR("hp3b69_wwecofeeds", "World — central banks, exchanges & economic bodies, feeds (batch 69)", NULL, NULL, "grp_corporate")  /* 4 src; economy 4 */
 COLLECTOR("il_insolvency", "Israel — insolvency", NULL, NULL, "grp_corporate")  /* 4 src; insolvency 4 */
@@ -1103,7 +1103,7 @@ COLLECTOR("hp3b67_ods_education", "OpenDataSoft (b67): education datasets", "Ope
 COLLECTOR("hp3b49_jpwpedu", "Japan — junior-college & private-university associations (batch 49)", "日本 短大協会・私大協", NULL, "grp_education")  /* 3 src; education 3 */
 COLLECTOR("world_gis_education", "World / publisher not attributable GIS — schools & education", "世界・提供者不明 GIS — 学校・教育", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_education")  /* 2 src; geospatial 2 */
 
-/* Cameras, sensors & exposure: 16 collector(s), 666 sources */
+/* Cameras, sensors & exposure: 17 collector(s), 672 sources */
 COLLECTOR("hp3b29a_webcams", "Public webcams (batch 29)", "公開ウェブカメラ", NULL, "grp_surveillance")  /* 147 src; infrastructure 96, transport 25, environment 9 */
 COLLECTOR("hp3b89_camjpops", "Japan — operator cameras and official live-camera channels (batch 89)", NULL, NULL, "grp_surveillance")  /* 117 src; infrastructure 116, maritime 1 */
 COLLECTOR("hp3b68_webcams", "Webcams — river, road and municipal public cameras (batch 68)", NULL, NULL, "grp_surveillance")  /* 85 src; infrastructure 80, webcam 5 */
@@ -1120,6 +1120,7 @@ COLLECTOR("hp3b31_survcam", "Road cameras — transport agencies' public cameras
 COLLECTOR("hp3b89_camjpvendor", "Japan — prefectural river and road camera systems (batch 89)", NULL, NULL, "grp_surveillance")  /* 12 src; infrastructure 12 */
 COLLECTOR("hp3b31_survsensor", "Environmental sensors — GDACS, air-quality station inventories (batch 31)", NULL, NULL, "grp_surveillance")  /* 10 src; surveillance 10 */
 COLLECTOR("hp3b89_jpcam", "Japan — prefectural and expressway cameras read from image walls and point files (batch 89)", NULL, NULL, "grp_surveillance")  /* 7 src; infrastructure 7 */
+COLLECTOR("hp3b89_camjpvendor2", "Japan — prefectural camera and road-sensor lists read as object maps and page attributes (batch 89)", NULL, NULL, "grp_surveillance")  /* 6 src; infrastructure 6 */
 
 /* Investigation pivots & reference: 11 collector(s), 345 sources */
 COLLECTOR("hp3b22_deeparchive", "Web archives (batch 22)", "ウェブアーカイブ", NULL, "grp_osint")  /* 190 src; investigation 123, cyber 41, government 20 */

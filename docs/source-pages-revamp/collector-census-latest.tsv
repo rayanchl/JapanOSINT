@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 256232 sources)
+# collector census - ./bin/japanosint --collector-census (registry 256241 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	4	enrichment:4
@@ -72,7 +72,7 @@ cn_finance	8	finance:8
 cn_gov_hongkong	39	government:39
 cn_gov_macao	5	government:4;education:1
 cn_gov_other	12	government:10;education:2
-cn_government	2	government:2
+cn_government	4	government:4
 co_company-registry	1	company-registry:1
 co_health-regulator	1	health-regulator:1
 co_microdata	1	microdata:1
@@ -189,7 +189,7 @@ government	131	government:102;:11;environment:8
 gr_government	2	government:2
 gr_procurement	1	procurement:1
 health	192	health:67;clinical:53;literature:25
-hk_finance	5	finance:5
+hk_finance	6	finance:6
 hp2_asia_central	15	government:14;safety:1
 hp2_asia_east	18	government:10;economy:3;legal:2
 hp2_asia_south_sea	20	government:11;economy:6;legal:2
@@ -669,6 +669,7 @@ hp3b89_camfr	14	infrastructure:14
 hp3b89_camjpimg	30	infrastructure:30
 hp3b89_camjpops	117	infrastructure:116;maritime:1
 hp3b89_camjpvendor	12	infrastructure:12
+hp3b89_camjpvendor2	6	infrastructure:6
 hp3b89_camus	24	infrastructure:24
 hp3b89_jpcam	7	infrastructure:7
 hp3b91_jpweko	72	research:72

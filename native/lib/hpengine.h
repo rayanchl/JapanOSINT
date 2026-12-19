@@ -806,6 +806,93 @@ typedef struct hp_source {
    * says what the link IS; an upstream field of the same name is never
    * overwritten. Appended last. */
   const char *link_prop;
+  /* ── HP_JSON: the records are the MEMBERS of an object, not an array ──────
+   * Some publishers key their records by id instead of listing them:
+   *
+   *   Ibaraki river cameras  http://www.kasen.pref.ibaraki.jp/pc/ajax/itv.json
+   *                          {"26":{"an":"高橋","lat":…,"lng":…},"27":{…},…}
+   *                          143 cameras, Shift_JIS (measured 2026-12-19)
+   *   Toyama road sensors    …/json/camera_master.json {"camera_272":{…},…}
+   *                          176 cameras; snow_master 32, freeze_master 26
+   *
+   * `array_path` names an object (array_path="." alone made the whole map ONE
+   * record; no path mined anything, because there is no array), so all of
+   * them were rejected as ENGINE_GAP (docs/rejected-sources-batch89.
+   * camjpvendor.tsv). And the member's NAME is often the only identity there
+   * is: Ibaraki's 143 cameras and Toyama's 176 are keyed by member name only.
+   *
+   * With `object_map = 1`, the object at `array_path` ("." or unset = the
+   * root) is read as a list: ONE record per member, in the upstream's order,
+   * each carrying the member's name as the field `_key` — so `id_keys=_key`
+   * works. (A still built from the key needs the key verbatim: Toyama's key
+   * is `camera_272` but its still is `camimg272.jpg`, and Ibaraki's still
+   * zero-pads the number, so link_tmpl cannot build either.) A member that
+   * already has a `_key` of its own keeps it, and the name goes into
+   * `_member_key` instead (an upstream field is never overwritten). A member
+   * that is a scalar or an array beside object members is still a member the
+   * upstream sent: it becomes {"_key":<name>,"value":<it>} rather than being
+   * dropped (rule 2), and stderr counts them.
+   *
+   * Rule 1: an object NONE of whose members is an object is not a map of
+   * records — `{"status":"ng","message":"…"}` would otherwise become two
+   * "records" — so it is filed as the declared path not resolving (shape
+   * notice, no records), and a root that is an error or refusal envelope is
+   * judged as one before anything is converted. An EMPTY object is the
+   * upstream's own empty. A path that resolves to an array is read as the
+   * array it is. Not streamed (lib JSON stream reader): the map is converted
+   * in the tree. Appended last. */
+  int         object_map;
+  /* ── HP_JSON: the JSON is inside an HTML ATTRIBUTE of the page ────────────
+   * A page can carry its whole dataset as HTML-escaped JSON in one attribute
+   * of one element, for a script to read. Hyogo's river monitoring root page
+   * (https://hyogo.kasenkanshi.info/, 870,699 bytes, measured 2026-12-19)
+   * holds its 375 river cameras in `data-river-cameras="[{&quot;id&quot;:1,…`
+   * and its 42 dam cameras in `data-dam-cameras`, each with WGS84, still URL
+   * and detail page; there is no standalone JSON endpoint. HTML mode reads
+   * anchors, images or tables, and JSON mode cannot parse a page, so both
+   * were ENGINE_GAP.
+   *
+   * `json_attr = "data-river-cameras"` takes the value of every attribute of
+   * that name (case-insensitive, on a boundary: `x-data-river-cameras` does
+   * not answer), decodes its character references (&quot; &amp; &lt; &gt;
+   * &apos; and numeric — hp_xml_decode), and hands the result to the JSON path
+   * unchanged: array_path, keys, paging and every notice apply as to any JSON
+   * row. Several elements carrying the attribute are ALL read: their arrays
+   * are concatenated, or, when they are not all arrays, each value becomes
+   * one element of a list. A page with no such attribute is a FAILED fetch
+   * (the wall tests run on it, `unreadable body:` names the attribute) — a
+   * redesigned or walled page must never read as an empty dataset. The page
+   * is requested WITHOUT the `Accept: application/json` every other HP_JSON
+   * row sends: Hyogo answers that header with HTTP 500 (836 bytes, no
+   * attribute). HP_JSON only. Appended last. */
+  const char *json_attr;
+  /* ── the records arrive as a STRING inside the JSON ───────────────────────
+   * Two shapes, one field: the dotted path of a string member whose CONTENT
+   * is the payload.
+   *
+   *   HP_JSON: the string holds JSON. HKEX's titleSearchServlet answers
+   *     {"result":"[{\"NEWS_ID\":\"12460388\",…}]","recordCnt":2252,…} —
+   *     the 100 filings of a page serialised into "result" (measured
+   *     2026-12-19). The string is parsed and put IN PLACE of itself, so
+   *     `string_path=result` + `array_path=result` read the records, and the
+   *     envelope beside it (recordCnt for total_path, next_path) is still
+   *     there. A string that does not parse is a FAILED fetch (`non-JSON
+   *     body`), never an empty one; "" is read as null (the path-missing /
+   *     end-of-data rules then decide).
+   *   HP_HTML: the string holds an HTML fragment. The jpaas CMS that runs
+   *     MOFCOM and SAMR's recall centre renders every column list server-side
+   *     into {"success":true,"data":{"html":"<ul><li><a href=…"}} from
+   *     /api-gateway/jpaas-publish-server/front/page/build/unit; the column
+   *     page itself holds no record link. `string_path=data.html` reads that
+   *     fragment with the HTML machinery the row would use on a page —
+   *     anchors (href_must), `table_must` tables or `img_must` images —
+   *     relative hrefs resolving against `base`, else the API URL. A body that
+   *     is not JSON, or whose path is not a string, is a FAILED fetch (an
+   *     error/refusal envelope is reported as one); a later page whose path
+   *     is null after records were read is the end of data.
+   *
+   * Not streamed. Appended last. */
+  const char *string_path;
 } hp_source;
 
 /* Register `n` rows. `defs` must be static storage of at least n entries owned
