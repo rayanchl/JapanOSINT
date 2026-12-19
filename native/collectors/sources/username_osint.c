@@ -5,7 +5,7 @@
  * (osint_dispatcher.c:149 {SERVICE_SHERLOCK_SEARCH, handle_sherlock_search,
  * "SHERLOCK_SEARCH", true}; WHATSMYNAME_SEARCH / USERNAME_CHECKER alias the
  * same handler/fn, so SHERLOCK_SEARCH is the dedup id). On-demand (interval 0);
- * ctx->entity = a username. No key. Probes the 511-entry platform table.
+ * ctx->entity = a username. No key. Probes the 495-entry platform table.
  *
  * SOFT-404 DIFFERENTIAL DETECTION: ~98% of the table uses `status_code`==200
  * detection, but many sites (Twitter, Instagram, Facebook, LinkedIn, …) return
@@ -32,7 +32,7 @@
  * sink->emit() is serialized under a mutex.
  *
  * PER-RECORD EMIT: emits ONE osint_service_result row per CONFIRMED-FOUND
- * profile (keyed "profile:<platform>:<username>"), carrying
+ * profile (keyed "profile:<profile_url>"), carrying
  * platform/url/http_status/response_time_ms with link = the profile URL. No
  * confirmed hits → emits nothing (honest empty — no seeded rows). */
 #include "source.h"
@@ -126,8 +126,10 @@ static int emit_profile(intel_sink *sink, const char *user,
   cJSON_AddStringToObject(props, "category", p->category);
   char *pj = cJSON_PrintUnformatted(props);
 
-  /* Stable per-profile key = platform + username (unique within this service). */
-  char rk[400]; snprintf(rk, sizeof rk, "profile:%s:%s", p->name, user);
+  /* Stable per-profile key = the profile URL: platform names repeat in the
+   * table (Venmo, Imgur) and a name-based key collapsed their hits
+   * (UID-COLLISION, measured 2026-12-13). */
+  char rk[1100]; snprintf(rk, sizeof rk, "profile:%s", url);
   char title[400]; snprintf(title, sizeof title, "%s: %s", p->name, user);
   char summary[400]; snprintf(summary, sizeof summary, "%s on %s", user, p->name);
 
@@ -283,6 +285,7 @@ typedef struct {
   intel_sink *sink;
   volatile int *cancel;
   http_client *http;         /* the run's client; workers absorb into it */
+  int emitted;               /* protected by mu */
 } work_t;
 
 static void *worker(void *arg) {
@@ -301,7 +304,7 @@ static void *worker(void *arg) {
     char url[1024]; long status = 0; double ms = 0;
     if (detect_platform(h, p, w->user, url, sizeof url, &status, &ms)) {
       pthread_mutex_lock(&w->mu);
-      emit_profile(w->sink, w->user, p, url, status, ms);
+      if (emit_profile(w->sink, w->user, p, url, status, ms)) w->emitted++;
       pthread_mutex_unlock(&w->mu);
     }
   }
@@ -343,9 +346,11 @@ int jo_sherlock_run(const source_ctx *ctx, intel_sink *sink) {
     for (int i = 0; i < spawned; i++) pthread_join(th[i], NULL);
   }
 
+  int emitted = w.emitted;
   pthread_mutex_destroy(&w.mu);
-  /* Honest empty: no confirmed profiles → emit nothing (return 0 either way). */
-  return 0;
+  /* Emitted count: jo_acc in SOCIAL_USERNAME counts this leg's hits (a 0 here
+   * made a run with Sherlock profiles and one failed leg look like a failure). */
+  return emitted;
 }
 
 /* Fused into SOCIAL_USERNAME — exposed via social_fuse.h as jo_sherlock_run. */
