@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { fmtAbs } from '../../utils/time.js';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { LuRefreshCw, LuCheck, LuX } from 'react-icons/lu';
 import { api, ApiError } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
