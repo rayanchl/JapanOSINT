@@ -40,9 +40,13 @@ static int run_scrape(const source_ctx *ctx, intel_sink *sink) {
   for (size_t i = 0; i < sizeof ROWS / sizeof ROWS[0]; i++) {
     if (strcmp(ctx->source_id, ROWS[i].id) != 0) continue;
     const char *q = (ctx->entity && *ctx->entity) ? ctx->entity : NULL;
-    jo_emit_anchors(ctx, sink, ROWS[i].url, ROWS[i].href_must, ROWS[i].service,
-                    ROWS[i].rectype, ROWS[i].base, q, ROWS[i].max, ROWS[i].id);
-    return 0;
+    /* A failed fetch is filed as a record AND returns -1 (rule 1): a
+     * scheduled run of this page must not read as a clean empty run. */
+    int failed = 0;
+    jo_emit_anchors_ex(ctx, sink, ROWS[i].url, ROWS[i].href_must, ROWS[i].service,
+                       ROWS[i].rectype, ROWS[i].base, q, ROWS[i].max, ROWS[i].id,
+                       &failed);
+    return failed ? -1 : 0;
   }
   return -1;
 }

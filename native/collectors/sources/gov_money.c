@@ -255,7 +255,7 @@ static int run_customs(const source_ctx *ctx, intel_sink *sink) {
   return gm_emit_anchors(ctx, sink,
     "https://www.customs.go.jp/toukei/info/index.htm", "/toukei/",
     "Customs Trade Statistics", "trade-statistics", "https://www.customs.go.jp",
-    NULL, 30, "customs") < 0 ? -1 : 0;
+    NULL, 0, "customs") < 0 ? -1 : 0;
 }
 
 #define DEF(SYM, ID, NAME, NAMEJA, RUN, CAT, TYPE, URL, DESC, FREE) \

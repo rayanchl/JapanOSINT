@@ -13,7 +13,7 @@
 #include "_jp_osint.inc"
 
 typedef struct { const char *id, *url, *base, *service, *rectype,
-                            *href_must; } scrape_row;
+                            *href_must; int max; } scrape_row;
 
 /* `href_must` is the substring every emitted anchor's href must contain.
  * It was NULL for all six rows, which meant jo_emit_anchors() harvested the
@@ -36,36 +36,40 @@ static const scrape_row ROWS[] = {
   { "PMDA_APPROVALS",
     "https://www.pmda.go.jp/review-services/drug-reviews/review-information/p-drugs/0010.html",
     "https://www.pmda.go.jp", "PMDA Approvals", "drug-device-approval",
-    "/review-services/drug-reviews/review-information/p-drugs/" },
+    "/review-services/drug-reviews/review-information/p-drugs/", 0 },
   { "MHLW_LABOR_VIOLATIONS",
     "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/anzen/anzeneisei14/index.html",
     "https://www.mhlw.go.jp", "MHLW Labor Violations", "labor-violation",
-    "/content/11300000/" },
+    "/content/11300000/", 0 },
   { "MLIT_NEGATIVE_INFO",
     "https://www.mlit.go.jp/nega-inf/",
     "https://www.mlit.go.jp", "MLIT Negative Info", "sanctioned-operator",
-    "/nega-inf/cgi-bin/" },
+    "/nega-inf/cgi-bin/", 0 },
   { "CAA_ENFORCEMENT",
     "https://www.caa.go.jp/policies/policy/consumer_transaction/public_notice/",
     "https://www.caa.go.jp", "Consumer Affairs Enforcement", "consumer-penalty",
-    "/policies/policy/consumer_transaction/public_notice/" },
+    "/policies/policy/consumer_transaction/public_notice/", 30 },
   { "FSA_ENFORCEMENT",
     "https://www.fsa.go.jp/status/index.html",
     "https://www.fsa.go.jp", "FSA Enforcement", "fsa-penalty",
-    "/status/" },
+    "/status/", 0 },
   { "JFTC_ENFORCEMENT",
     "https://www.jftc.go.jp/houdou/index.html",
     "https://www.jftc.go.jp", "JFTC Enforcement", "antitrust-decision",
-    "/houdou/" },
+    "/houdou/", 30 },
 };
 
 static int run_scrape(const source_ctx *ctx, intel_sink *sink) {
   for (size_t i = 0; i < sizeof ROWS / sizeof ROWS[0]; i++) {
     if (strcmp(ctx->source_id, ROWS[i].id) != 0) continue;
     const char *q = (ctx->entity && *ctx->entity) ? ctx->entity : NULL;
-    jo_emit_anchors(ctx, sink, ROWS[i].url, ROWS[i].href_must, ROWS[i].service,
-                    ROWS[i].rectype, ROWS[i].base, q, 30, ROWS[i].id);
-    return 0;
+    /* A failed fetch is filed as a record AND returns -1 (rule 1): a
+     * scheduled run of this page must not read as a clean empty run. */
+    int failed = 0;
+    jo_emit_anchors_ex(ctx, sink, ROWS[i].url, ROWS[i].href_must, ROWS[i].service,
+                       ROWS[i].rectype, ROWS[i].base, q, ROWS[i].max, ROWS[i].id,
+                       &failed);
+    return failed ? -1 : 0;
   }
   return -1;
 }
