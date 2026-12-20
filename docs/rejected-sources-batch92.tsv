@@ -1,0 +1,5 @@
+id	stage	reason	url
+JO92_PART_Q7141010	name-check	the domain has lapsed: the feed is software tips ("Aplisonline.com - Programación de Software"), not the party	https://www.pds.org.pe/feeds/posts/default
+JO92_PART_Q15977739	probe	NET_ERR on 2026-12-20 (connection reset by peer: unmeasured rather than dead, since this container's egress can look the same); not registered because it never stored a record	https://accionacionalistavalenciana.com/feed/
+JO92_PART_Q96058307	probe	NET_ERR on 2026-12-20 (connection reset by peer: unmeasured rather than dead, since this container's egress can look the same); not registered because it never stored a record	https://www.ellhnes.net/feed/
+JO92_PART_Q141524225	probe	HTTP_ERR on 2026-12-20 (the site answered 520, Cloudflare reaching no origin: an outage on the publisher's side, so unmeasured rather than dead); not registered because it never stored a record	https://symmaxia.net/feed/
