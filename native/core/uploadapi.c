@@ -33,9 +33,7 @@
 #include <unistd.h>
 #include "lib/joenv.h"
 
-#ifndef JO_REPO_ROOT
-#define JO_REPO_ROOT "/Users/rayan/OSINTsaas"
-#endif
+#include "reporoot.h"
 
 #define UP_DEF_MAX_BYTES   67108864LL   /* 64 MiB per file                    */
 #define UP_DEF_PART_MAX    1048576LL    /* 1 MiB per part (3 MiB recv cap)     */

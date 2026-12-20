@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { api, errorMessage } from '../api/client.js';
+import { api, ApiError, errorMessage } from '../api/client.js';
 import { buildCatalog } from './layerCatalog.js';
 import { LAYER_DEFINITIONS } from './layerDefinitions.js';
 import { sessionStore } from '../auth/session.js';
@@ -37,6 +37,32 @@ function writeSession(arr) {
 
 function notify() { for (const fn of listeners) fn(); }
 
+// The server does not queue a request it has no worker for: it refuses it with
+// 429 (this user already holds JO_HTTP_USER_WORKERS, default 4) or 503 (the
+// whole pool is taken), and `retry_after_sec`. The map page starts its layer
+// data fetches in the same tick as this one, so on a page with four or more
+// layers enabled the catalogue was the request refused — and one refusal used
+// to be final: the panel said "not obtained" for the rest of the page load.
+// A refusal that names its own retry time is asked again; anything else is
+// still a failure on the first answer.
+const BUSY_TRIES = 8;            // 1+2+4+8+8+8+8 s of waiting at the default 1 s
+const BUSY_MAX_WAIT_SEC = 8;
+function isBusyRefusal(err) {
+  return err instanceof ApiError && (err.status === 429 || err.status === 503)
+    && Number(err.body?.retry_after_sec) > 0;
+}
+async function getWhenNotBusy(path) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await api.get(path);
+    } catch (err) {
+      if (!isBusyRefusal(err) || attempt >= BUSY_TRIES) throw err;
+      const wait = Math.min(Number(err.body.retry_after_sec) * 2 ** (attempt - 1), BUSY_MAX_WAIT_SEC);
+      await new Promise((resolve) => { setTimeout(resolve, wait * 1000); });
+    }
+  }
+}
+
 /**
  * Fetch the server catalogue (once; concurrent callers share the promise).
  * Resolves to the array or null on failure — never throws, so a consumer
@@ -51,7 +77,7 @@ export function loadServerLayers({ force = false } = {}) {
     try {
       // Shared client (2026-11-07): the error text carries the server's own
       // reason, not just "HTTP 500".
-      const body = await api.get('/api/layers');
+      const body = await getWhenNotBusy('/api/layers');
       const arr = Array.isArray(body) ? body : (Array.isArray(body?.layers) ? body.layers : null);
       if (!arr) throw new Error('unexpected /api/layers shape');
       cachedServerLayers = arr;

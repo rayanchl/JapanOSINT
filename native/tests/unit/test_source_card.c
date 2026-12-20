@@ -20,6 +20,7 @@
  * obj/core/source_card.o and obj/main.o. */
 
 #include "../../core/source_card.c"
+#include "../../lib/hpengine.h"
 
 #include <assert.h>
 
@@ -98,9 +99,19 @@ static void test_aliases(void) {
   printf("  %d aliases, every id registered and on its card: ok\n", n);
 }
 
+/* A template's coarse types, read the one way there is since 2026-12-13:
+ * the router's parameter table (core/route_types.c route_scan_template),
+ * then the one mapping (route_card_bits). A free-text name makes the
+ * template `*` only when nothing else types it, as for a whole row. */
+static unsigned scan_template(const char *t, char *prov, size_t cap) {
+  int text = 0;
+  unsigned rt = route_scan_template(t, 0, &text, prov, cap);
+  return route_card_bits(rt, text && !rt);
+}
+
 /* 5. Entity types: pivots only, every label backed by a recorded fact, and
- * the declaration-derived facts agree with the row (want=HP_DOMAIN →
- * domain_ip). Prints how many pivots stay unlabelled. */
+ * the card mask is exactly route_card_bits() of the router's label — the two
+ * vocabularies cannot disagree. Prints how many pivots stay unlabelled. */
 static void test_entity_types(void) {
   char prov[256] = {0};
   assert(scan_template("https://x/api?imo={qd}&page={page}", prov, sizeof prov)
@@ -162,21 +173,52 @@ static void test_entity_types(void) {
          (long)(SC_ET_VESSEL | SC_ET_DOMAIN_IP));
   assert(source_entity_types_parse("ship") == -1);
 
+  /* THE mapping, router → card */
+  assert(route_card_bits(RT_IP | RT_ASN, 0) == SC_ET_DOMAIN_IP);
+  assert(route_card_bits(RT_TAX_ID, 0) == SC_ET_COMPANY);
+  assert(route_card_bits(RT_COORDINATES, 0) == SC_ET_PLACE);
+  assert(route_card_bits(RT_FLIGHT, 0) == SC_ET_AIRCRAFT);
+  assert(route_card_bits(0, 1) == SC_ET_TEXT);
+  assert(route_card_bits(RT_CVE | RT_HASH | RT_USERNAME | RT_PACKAGE, 0) == 0);
+  /* declared accepts: the router's words, the card's old ones as aliases */
+  unsigned dt = 0; int da = 0;
+  assert(route_accepts_parse("person,company,text", &dt, &da) == 0 &&
+         dt == (RT_PERSON | RT_COMPANY) && da);
+  assert(route_accepts_parse("domain_ip,place,aircraft", &dt, &da) == 0 &&
+         dt == (RT_DOMAIN | RT_IP | RT_ADDRESS | RT_FLIGHT) && !da);
+  assert(route_accepts_parse("tax_id,cve,*", &dt, &da) == 0 &&
+         dt == (RT_TAX_ID | RT_CVE) && da);
+  assert(route_accepts_parse("ship", &dt, &da) == -1);
+
   const source_card *c = NULL;
   int n = source_cards_all(&c), pivots = 0, labelled = 0, per[SC_ET_COUNT] = {0};
   for (int i = 0; i < n; i++) {
     if (!c[i].text) continue;
     if (c[i].kind != SC_KIND_PIVOT) { assert(c[i].entity_types == 0); continue; }
     pivots++;
+    /* one source of truth: the card is the router's label, mapped */
+    int rany = 0;
+    unsigned rt = route_pivot_types(c[i].def->id, NULL, &rany);
+    if (c[i].entity_types != route_card_bits(rt, rany)) {
+      fprintf(stderr, "%s: card %#x is not route_card_bits(%#x, %d)\n",
+              c[i].def->id, c[i].entity_types, rt, rany);
+      assert(0);
+    }
     if (!c[i].entity_types) { assert(!c[i].entity_provenance); continue; }
     labelled++;
     assert(c[i].entity_provenance && *c[i].entity_provenance);
     for (int b = 0; b < SC_ET_COUNT; b++) if (c[i].entity_types & (1u << b)) per[b]++;
     const hp_source *h = hp_spec_get(c[i].def->id);
     /* A hand-written pivot (or a platform family) has no row to read: its
-     * label can only be DECLARED — source_def.accepts or the evidence table
-     * core/source_accepts.c — and its provenance must say so. */
-    if (!h) { assert(strstr(c[i].entity_provenance, "declared:")); continue; }
+     * label can only come from the hand table or be DECLARED —
+     * source_def.accepts or the evidence table core/source_accepts.c — and
+     * its provenance must say so. */
+    if (!h) {
+      assert(strstr(c[i].entity_provenance, "declared:") ||
+             strstr(c[i].entity_provenance, "table:"));
+      continue;
+    }
+    if (strstr(c[i].entity_provenance, "table:")) continue;   /* the table decides */
     if (h->want == HP_DOMAIN) assert(c[i].entity_types & SC_ET_DOMAIN_IP);
     if (h->want == HP_EMAIL) assert(c[i].entity_types & SC_ET_EMAIL);
     /* `address=` on a row gated to a wallet shape is the wallet, not a
@@ -196,7 +238,27 @@ static void test_entity_types(void) {
   printf("): ok\n");
 }
 
+/* count_slot: a full table answers NULL instead of probing forever (it ran
+ * inside pthread_once, so a spin there hung every caller), and hash 0 is
+ * one key, found again on lookup. */
+static void test_count_slot(void) {
+  unsigned long long k[4] = {0};
+  int c[4] = {0};
+  sc_counts t = { k, c, 4 };
+  for (unsigned long long h = 10; h < 14; h++) { int *s = count_slot(&t, h); assert(s); (*s)++; }
+  assert(count_slot(&t, 99) == NULL);
+  assert(*count_slot(&t, 12) == 1);
+  unsigned long long k2[4] = {0};
+  int c2[4] = {0};
+  sc_counts t2 = { k2, c2, 4 };
+  (*count_slot(&t2, 0))++;
+  (*count_slot(&t2, 0))++;
+  assert(*count_slot(&t2, 0) == 2);
+  printf("  count_slot: bounded when full, hash 0 is one key: ok\n");
+}
+
 int main(void) {
+  test_count_slot();
   test_noise();
   test_entity_types();
   test_cards();

@@ -102,7 +102,7 @@ static int query_host(intel_sink *sink, http_client *http,
   snprintf(url, sizeof url, "%s/hosts/%s", CENSYS_BASE, ip);
   long code = 0;
   cJSON *j = censys_req(http, "GET", url, NULL, auth, &code);
-  if (!j || code != 200) { if (j) cJSON_Delete(j); return 0; }
+  if (!j || code != 200) { if (j) cJSON_Delete(j); return code == 404 ? 0 : -1; }  /* refused / 5xx / unreadable: a failure, not empty */
   cJSON *hr = cJSON_GetObjectItem(j, "result");
   if (!hr) { cJSON_Delete(j); return 0; }
 
@@ -216,7 +216,7 @@ static int search_hosts(intel_sink *sink, http_client *http,
   long code = 0;
   cJSON *j = censys_req(http, "POST", url, bs, auth, &code);
   free(bs);
-  if (!j || code != 200) { if (j) cJSON_Delete(j); return 0; }
+  if (!j || code != 200) { if (j) cJSON_Delete(j); return code == 404 ? 0 : -1; }  /* refused / 5xx / unreadable: a failure, not empty */
 
   cJSON *ro = cJSON_GetObjectItem(j, "result");
   cJSON *hits = ro ? cJSON_GetObjectItem(ro, "hits") : NULL;
@@ -288,7 +288,7 @@ static int search_certs(intel_sink *sink, http_client *http,
   long code = 0;
   cJSON *j = censys_req(http, "POST", url, bs, auth, &code);
   free(bs);
-  if (!j || code != 200) { if (j) cJSON_Delete(j); return 0; }
+  if (!j || code != 200) { if (j) cJSON_Delete(j); return code == 404 ? 0 : -1; }  /* refused / 5xx / unreadable: a failure, not empty */
 
   cJSON *ro = cJSON_GetObjectItem(j, "result");
   cJSON *hits = ro ? cJSON_GetObjectItem(ro, "hits") : NULL;
@@ -354,17 +354,20 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   snprintf(auth, sizeof auth, "Authorization: Basic %s", enc ? enc : "");
   free(enc);
 
+  /* A refused (401/403/429) or broken call is a failure, never "nothing
+   * found": the run is -1 when something failed and nothing was stored. */
+  int n = 0, failed = 0;
   if (looks_ipv4(entity)) {
-    query_host(sink, ctx->http, entity, auth);
+    jo_acc(query_host(sink, ctx->http, entity, auth), &n, &failed);
   } else if (looks_domain(entity)) {
     char sq[256];
     snprintf(sq, sizeof sq, "dns.names: %s", entity);
-    search_hosts(sink, ctx->http, sq, auth);
-    search_certs(sink, ctx->http, entity, auth);
+    jo_acc(search_hosts(sink, ctx->http, sq, auth), &n, &failed);
+    jo_acc(search_certs(sink, ctx->http, entity, auth), &n, &failed);
   } else {
-    search_hosts(sink, ctx->http, entity, auth);
+    jo_acc(search_hosts(sink, ctx->http, entity, auth), &n, &failed);
   }
-  return 0;
+  return (failed && n == 0) ? -1 : 0;
 }
 
 static const source_def censys_search_def = {

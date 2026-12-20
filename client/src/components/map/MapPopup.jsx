@@ -14,42 +14,58 @@ import fetchImageObjectUrl from '../../utils/authedImage.js';
 import CameraStills from './CameraStills.jsx';
 import { cameraIdForProperties } from '../../utils/cameraStills.js';
 import ErrorBoundary from '../ui/ErrorBoundary.jsx';
+import { fmtObtainedTime } from '../../utils/time.js';
 import AddToWallButton from '../../world/cameras/AddToWallButton.jsx';
 import FusedSources, { isFused } from './popups/FusedSources.jsx';
 
 /**
  * Fetch a reverse-geocoded address label for a feature, using the server's
  * multi-provider chain (Nominatim -> Photon -> GSI). Renders nothing until
- * the lookup resolves, and silently renders nothing on failure.
+ * the lookup resolves. The answer is held WITH the feature it answers, so a
+ * new feature never shows the previous one's address; a failed lookup says so
+ * (an answer with no address is simply not shown).
  */
 function ReverseGeocodeLabel({ feature }) {
-  const [label, setLabel] = useState(null);
+  const [answer, setAnswer] = useState({ feature: null, label: null, error: null });
 
   useEffect(() => {
     let cancelled = false;
     const coords = feature?.geometry?.coordinates;
-    if (!Array.isArray(coords) || coords.length < 2) return;
+    if (!Array.isArray(coords) || coords.length < 2) return undefined;
     const [lon, lat] = coords;
-    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return undefined;
 
     // Skip if the feature already has a human address tag.
     const p = feature.properties || {};
-    if (p.address || p['addr:full']) return;
+    if (p.address || p['addr:full']) return undefined;
 
     (async () => {
+      let next;
       try {
         const res = await fetch(apiUrl(`/api/geocode/reverse?lat=${lat}&lon=${lon}`));
-        if (!res.ok) return;
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        if (!cancelled && data?.display_name) {
-          setLabel({ text: data.display_name, source: data.source });
-        }
-      } catch { /* silent */ }
+        next = data?.display_name
+          ? { label: { text: data.display_name, source: data.source }, error: null }
+          : { label: null, error: null };
+      } catch (e) {
+        next = { label: null, error: e?.message || 'request failed' };
+      }
+      if (!cancelled) setAnswer({ feature, ...next });
     })();
 
     return () => { cancelled = true; };
   }, [feature]);
 
+  const current = answer.feature === feature ? answer : null;
+  if (current?.error) {
+    return (
+      <div className="mt-2 pt-2 border-t border-osint-border/50 text-[10px] text-amber-400/80">
+        Address lookup failed: {current.error}
+      </div>
+    );
+  }
+  const label = current?.label;
   if (!label) return null;
   return (
     <div className="mt-2 pt-2 border-t border-osint-border/50">
@@ -128,14 +144,11 @@ function isIsoDate(v) {
   return /^\d{4}[-/]\d{1,2}[-/]\d{1,2}([T ]|$)/.test(v);
 }
 
+/* What was obtained, not a rewrite of it (utils/time.js): a date stays a
+ * date, a zoned instant is shown in UTC and labelled, and a zone-less upstream
+ * time is printed as written with "(zone not stated)". */
 function formatTimestamp(v) {
-  try {
-    const d = new Date(v);
-    if (Number.isNaN(d.getTime())) return String(v);
-    return d.toLocaleString('en-GB', { timeZone: 'Asia/Tokyo' }) + ' JST';
-  } catch {
-    return String(v);
-  }
+  return fmtObtainedTime(v);
 }
 
 function formatValue(key, value) {
@@ -408,6 +421,8 @@ function CameraDetail({ properties }) {
           className="w-full aspect-video rounded border border-osint-border"
           allow="autoplay; encrypted-media"
           allowFullScreen
+          sandbox="allow-scripts allow-same-origin allow-presentation"
+          referrerPolicy="strict-origin"
         />
       ) : iframeSrc ? (
         <iframe
@@ -416,7 +431,11 @@ function CameraDetail({ properties }) {
           className="w-full aspect-video rounded border border-osint-border"
           allow="autoplay; fullscreen"
           loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
+          // A third-party camera page: it may run its own player script, but
+          // gets no top navigation, popups, forms or downloads, and is not
+          // told which page embedded it.
+          sandbox="allow-scripts allow-same-origin"
+          referrerPolicy="no-referrer"
         />
       ) : imgSrc ? (
         <img
@@ -1027,7 +1046,7 @@ const DETAIL_RENDERERS = {
   'supply-chain-facilities': SupplySiteDetail,
 };
 
-export default function MapPopup({ feature, layerType, layerDef: catalogDef, onClose, position }) {
+export default function MapPopup({ feature, layerType, layerDef: catalogDef, onClose, position, stack = null }) {
   if (!feature) return null;
 
   const properties = feature.properties || feature;
@@ -1084,6 +1103,13 @@ export default function MapPopup({ feature, layerType, layerDef: catalogDef, onC
           </button>
         </span>
       </div>
+      {stack && stack.count > 1 && (
+        <div className="flex items-center justify-between mb-2 text-[10px] font-mono text-osint-muted" data-testid="popup-stack">
+          <button type="button" onClick={() => stack.step(-1)} aria-label="Previous feature here" className="px-1 hover:text-gray-200">‹</button>
+          <span>feature {stack.index + 1} of {stack.count} at this point</span>
+          <button type="button" onClick={() => stack.step(1)} aria-label="Next feature here" className="px-1 hover:text-gray-200">›</button>
+        </div>
+      )}
       {/* A renderer that throws (an unexpected body shape) fails HERE, inside
         * the popup frame with its close button, instead of unmounting the
         * map. */}

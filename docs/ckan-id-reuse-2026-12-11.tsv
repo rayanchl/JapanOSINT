@@ -1,0 +1,10 @@
+id	host	resource_id	id_observed_2026_12_09	key_chosen	whole_table_rows	distinct_ceiling	best_key_without_dates_or_most_of_record	engine_read_expected_distinct	engine_stored	verdict
+JO75_CKAN_079EC2F21A	data.gov.lv	7806ba15-62a1-465a-8602-99446f7e7f36	4 of first 20 kept _id, 4 moved, 12 gone	$record	4893	4524	Majas_lietas_numurs+Darba_gads+Darbu_grupa+Darba_veids+Darba_elements+Buves_kadastra_apzimejums (3046)	4524	4524	CONFIRMED
+JO75_CKAN_858B0C52C9	datosabiertos.navarra.es	39334b0f-be23-40c5-a336-dcb6825286e3	empty, then reloaded: 18 moved, 2 gone	$record	1463	1463	FECHA(dd/MM/yyyy HH:mm) only (a timestamp) (1463)	1463	1463	CONFIRMED
+JO77_CKAN_8A5B2BC06F	data.gov.lv	6b86f47a-e1b0-45b5-bb64-6d7f86de4650	10 kept, 10 moved	$record	19779	19779	Dokumenta_numurs+Majas_lietas_numurs+Dokumenta_veids (19746)	19779	19779	CONFIRMED
+JO77_CKAN_FCB13C5201	data.gov.lv	d2395c0e-c208-4128-a4d8-feb889789e95	7 kept, 12 moved, 1 gone	$record	136779	136768	Kadastra_objekta_apzimejums+Majas_lietas_numurs+Ekspluatacijas_lietas_numurs (136736)	19997	19997	CONFIRMED
+JO79_CKAN_E90D9074F3	data.gov.lv	361c547a-e45a-4310-bf01-555d9484b215	1 kept, 15 moved, 4 gone	$record	9350	9350	Registracijas_numurs_registra+Klasifikacijas_veids+Pieskirtas_klases_vertiba (with Datums_no, a date: 9350) (3036)	9350	9350	CONFIRMED
+JO79_CKAN_F3736F6915	data.gov.lv	a51c3ac5-fc98-4f43-bc07-80a6883f3270	11 kept, 8 moved	$record	45338	37860	Lemuma_pienemsanas_protokola_numurs+Majas_lietas_numurs+Lemuma_saturs (37722)	16149	16149	CONFIRMED
+JO79_CKAN_FF51D98744	data.gov.lv	98717d85-d414-4d75-a191-86ae553904ce	5 kept, 13 moved, 2 gone	$record	159955	158989	Registracijas_numurs_registra+Statuss+Pamatojums (80926)	19841	19841	CONFIRMED
+JO79_CKAN_1B1055CED3	data.gov.lv	995139f7-ec05-489a-b2bb-732d5cf7ca7b	0 kept, 14 moved, 6 gone	WEATHER_WARNING_EV_ID+NOV_ID	25	25	WEATHER_WARNING_EV_ID+NOV_ID (25)	25	25	CONFIRMED
+JO79_CKAN_98ECA5E1C7	data.gov.lv	59c111fb-8c9a-4a63-8284-0a64a2920681	0 kept, 1 moved, 2 gone	WEATHER_WARNING_EV_ID	1	1	WEATHER_WARNING_EV_ID (1)	1	1	CONFIRMED

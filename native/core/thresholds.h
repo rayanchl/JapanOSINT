@@ -28,7 +28,10 @@ typedef struct {
   const char *env;          /* environment override, e.g. "JO_STORY_TAU"     */
   double      dflt;         /* compiled default (the module's constant)      */
   double      min, max;     /* inclusive range for env and runtime values    */
-  const char *metric;       /* "cosine" | "cosine_margin" | "l2_distance"    */
+  const char *metric;       /* "cosine" | "cosine_margin" | "l2_distance" |
+                             * "llm_confidence" | "prior" (a stated, never
+                             * measured confidence: calibration
+                             * "prior-not-measured")                         */
   const char *description;
 } threshold_def;
 

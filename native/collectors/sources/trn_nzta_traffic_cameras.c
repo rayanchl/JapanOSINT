@@ -38,6 +38,13 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     fprintf(stderr, "[nzta-traffic-cameras] fetch failed\n");
     return -1;
   }
+  /* The camera index is <response><camera>...; a 200 without that root (an
+   * HTML or error page) is a failed fetch, never an empty index. */
+  if (!trn_xml_root_is(xml, "response")) {
+    fprintf(stderr, "[nzta-traffic-cameras] 200 body is not the camera index\n");
+    free(xml);
+    return -1;
+  }
 
   int n = 0;
   const char *cur = xml;
@@ -68,7 +75,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       const char *after = strchr(jend, '>');
       if (after) coord_from = after + 1;
     }
-    double la, lo;
+    double la = 0, lo = 0;   /* read only when geo, i.e. both parsed */
     int geo = trn_xml_num(coord_from, "latitude", &la) &&
               trn_xml_num(coord_from, "longitude", &lo) && trn_geo_ok(la, lo);
 

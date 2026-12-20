@@ -82,6 +82,12 @@ int main(void) {
   fc = parse(sweepapi_data(&db, "unified-flights"));
   assert(nfeat(fc) == 3 && cJSON_IsTrue(cJSON_GetObjectItem(meta(fc), "capped")) &&
          "a row beyond the limit is left out AND says so");
+  assert(cJSON_GetObjectItem(meta(fc), "next_offset")->valueint == 3);
+  cJSON_Delete(fc);
+  /* the next page continues the same (rowid) order: the one left out */
+  fc = parse(sweepapi_data_at(&db, "unified-flights", 3));
+  assert(nfeat(fc) == 1 && cJSON_IsFalse(cJSON_GetObjectItem(meta(fc), "capped")) &&
+         cJSON_IsNull(cJSON_GetObjectItem(meta(fc), "next_offset")));
   cJSON_Delete(fc);
   setenv("JO_SWEEP_LIMIT", "10", 1);
   fc = parse(sweepapi_data(&db, "unified-flights"));

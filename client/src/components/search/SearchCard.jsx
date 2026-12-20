@@ -15,6 +15,8 @@ import EntityReviewPanel from './EntityReviewPanel.jsx';
 import { runEntities } from './links.js';
 import { RunLoader } from '../ui/LiveStatus.jsx';
 import { Button, cx } from '../ui/kit.jsx';
+import { useT } from '../../i18n/index.js';
+import { utcString } from '../../utils/time.js';
 import { PHASE_LABEL, roundSuffix, isTerminal } from './pipeline.js';
 import {
   HEADER_SLIDE_PX, headerSlide, spinnerOut, phaseFade, progressFade, skeletonBar,
@@ -58,7 +60,7 @@ const expandedRuns = new Map();
 
 function fmtTime(sec) {
   if (!Number.isFinite(sec) || sec <= 0) return null;
-  return new Date(sec * 1000).toLocaleTimeString();
+  return utcString(new Date(sec * 1000), { timeOnly: true });
 }
 function fmtDuration(sec) {
   if (!Number.isFinite(sec) || sec < 0) return null;
@@ -102,6 +104,7 @@ function exportRun(snapshot, requestId) {
  * open; and the raw results as code blocks either way.
  */
 export default function SearchCard({ snapshot, query, onPivot, run, defaultExpanded = false }) {
+  const { t } = useT();
   const s = snapshot;
   const requestId = run?.request_id || s?.request_id;
   const [expanded, setExpandedState] = useState(() => (requestId && expandedRuns.has(requestId) ? expandedRuns.get(requestId) : defaultExpanded));
@@ -246,7 +249,7 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
         <Fold open={!expanded}>
           <div className="space-y-3">
             {s.gpt_thinking && <div className="text-xs text-osint-muted italic line-clamp-2">{s.gpt_thinking}</div>}
-            <EntityChips entities={s.entities} discovered={s.discovered_entities} onPivot={onPivot} title="Entities" />
+            <EntityChips entities={s.entities} discovered={s.discovered_entities} onPivot={onPivot} title={t('pipeline.entities')} />
             <ServiceStrip snap={s} />
             {s.results?.synthesis ? (
               <div className="rounded-[10px] border border-accent/25 bg-gradient-to-r from-accent/10 to-accent/[0.02] p-3 space-y-1.5">

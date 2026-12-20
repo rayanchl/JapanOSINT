@@ -163,7 +163,10 @@ static cJSON *query_keybase(http_client *http, const char *username) {
   cJSON *them = cJSON_GetObjectItem(json, "them");
   if (!them || !cJSON_IsArray(them) || cJSON_GetArraySize(them) == 0) { cJSON_Delete(json); return NULL; }
   cJSON *user = cJSON_GetArrayItem(them, 0);  /* exhaustive-ok: Keybase lookup of ONE user */
-  if (!user) { cJSON_Delete(json); return NULL; }
+  /* An unknown username is 200 {"status":{"code":0},"them":[null]} — the
+   * array holds JSON null, not an object. Treating that pointer as a user
+   * emitted a "found" profile for every impossible name (measured 2026-12-13). */
+  if (!user || !cJSON_IsObject(user)) { cJSON_Delete(json); return NULL; }
 
   cJSON *result = cJSON_CreateObject();
   cJSON_AddStringToObject(result, "platform", "keybase");
@@ -274,9 +277,10 @@ int jo_social_intel_run(const source_ctx *ctx, intel_sink *sink) {
 
   /* PER-RECORD EMIT: one row per platform where a real profile was found.
    * No aggregate / presence_level / assessment row. None found → emit nothing. */
-  emit_profile(sink, username, query_github(ctx->http, username));
-  emit_profile(sink, username, query_reddit(ctx->http, username));
-  emit_profile(sink, username, query_keybase(ctx->http, username));
+  int n = 0;
+  n += emit_profile(sink, username, query_github(ctx->http, username));
+  n += emit_profile(sink, username, query_reddit(ctx->http, username));
+  n += emit_profile(sink, username, query_keybase(ctx->http, username));
 
   /* AUDIT 2026-12-07 (docs/osintsaas-port-audit-2026-12-07.tsv). The rest of
    * PLATFORMS[] went through check_platform_simple(): "a page over 1,000
@@ -289,7 +293,7 @@ int jo_social_intel_run(const source_ctx *ctx, intel_sink *sink) {
    * answers it differently. One reading per site, the better one: the shallow
    * loop and its table are gone. The three API lookups above are kept — they read the
    * platform's own user API, not a page size. */
-  return 0;   /* honest empty is not an error */
+  return n;   /* emitted count: jo_acc in SOCIAL_USERNAME counts hits, not 0 */
 }
 
 /* Fused into SOCIAL_USERNAME (social_username.c) — no standalone registration.

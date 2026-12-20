@@ -25,6 +25,8 @@ struct JapanOsintApp: App {
     @StateObject private var playback = PlaybackState()
 
     @StateObject private var cases: CaseStore
+    /// Why the last permalink did not open, shown as an alert.
+    @State private var permalinkError: String?
 
     init() {
         let container = AppDataContainer.make()
@@ -101,6 +103,13 @@ struct JapanOsintApp: App {
                 // Permalinks (roadmap 38), the inbox widget's link and the
                 // share extension's deep link (roadmap 36) all arrive as URLs.
                 .onOpenURL { handleOpenURL($0) }
+                .alert("Link not opened",
+                       isPresented: Binding(get: { permalinkError != nil },
+                                            set: { if !$0 { permalinkError = nil } })) {
+                    Button("OK", role: .cancel) { permalinkError = nil }
+                } message: {
+                    Text(permalinkError ?? "")
+                }
                 // A Spotlight hit re-enters here with the item's identifier.
                 .onContinueUserActivity(CSSearchableItemActionType) { handleSpotlight($0) }
                 .onChange(of: scenePhase) { _, phase in
@@ -175,11 +184,27 @@ struct JapanOsintApp: App {
         }
         if let token = PermalinkResolver.token(from: url) {
             Task { @MainActor in
-                if let state = try? await PermalinkResolver.resolve(token, api: apiClient.api),
-                   let q = (state["q"]?.value as? String)
-                        ?? (state["query"]?.value as? String),
+                // A link that did not open says so: it used to fail silently
+                // (`try?`), which reads as "the app ignored my tap".
+                let state: [String: AnyCodable]
+                do {
+                    state = try await PermalinkResolver.resolve(token, api: apiClient.api)
+                } catch {
+                    permalinkError = "Could not open this link: \(ServerError.message(error))"
+                    return
+                }
+                // The server's vocabulary nests the query under `params`
+                // (`{"kind":…,"params":{"q":…}}`, PermalinkShareSheet); the
+                // top-level spellings are kept for older links.
+                let params = state["params"]?.value as? [String: Any?]
+                let nestedQ = (params?["q"] ?? nil) as? String
+                if let q = (state["q"]?.value as? String)
+                        ?? (state["query"]?.value as? String)
+                        ?? nestedQ,
                    !q.isEmpty {
                     mapNav.showSearch(q)
+                } else {
+                    permalinkError = "This link opened, but it describes a view this app cannot show yet (only search links are applied)."
                 }
             }
         }

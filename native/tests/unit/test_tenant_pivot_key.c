@@ -18,9 +18,11 @@
  *      exactly the place a key would leak. The tenant key was USED (the
  *      environment's value is absent) and is NOT stored ("[redacted]" is);
  *      dispatched with no tenant, or for a workspace with no saved key, the
- *      same row uses the environment's value. The env variable deliberately
- *      has a name core/intel.c does not treat as secret, so its value staying
- *      visible proves which key the request carried;
+ *      same row uses the environment's value. Since 2026-12-12 core/intel.c
+ *      scrubs every DECLARED key_env too (this row declares KEY_ENV), so the
+ *      environment's value is redacted as well. Since 2026-12-13 hpengine
+ *      stores every URL with the literal {key} token put back (hp_url_redact),
+ *      so both runs store "api_key={key}" and neither value;
  *   4. WHERE the rows go (2026-11-14, the owner's decision "workspace-private"):
  *      the run made with tA's own key stores under tenant tA and a
  *      workspace-qualified uid ("<source>|ws:tA|…"), so it neither lands in nor
@@ -47,7 +49,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define KEY_ENV   "JO_TEST_PIVOT_CRED"        /* not *_KEY: intel.c leaves it */
+#define KEY_ENV   "JO_TEST_PIVOT_CRED"        /* not *_KEY, but declared: scrubbed */
 #define ENV_VAL   "envcred-0123456789"
 #define TENANT_A  "tenantcred-ABCDEFGHIJ"
 
@@ -209,7 +211,9 @@ int main(void) {
   assert(strstr(txt, "acme-tenant") && "the fetch-failure record was stored");
   assert(!strstr(txt, TENANT_A) && "the workspace key is never stored");
   assert(!strstr(txt, ENV_VAL) && "the workspace key, not the env's, was sent");
-  assert(strstr(txt, "[redacted]"));
+  /* hpengine puts the literal token back in every URL it stores (hp_url_redact,
+   * 2026-12-13), before core/intel.c's scrub ("[redacted]") would see a key. */
+  assert(strstr(txt, "api_key={key}") && "the stored URL carries the token, not the key");
   assert(!r.data || !strstr(r.data, TENANT_A));
   assert(!r.error || !strstr(r.error, TENANT_A));
   assert(rows_for(&db, "acme-tenant", "tA", 1) >= 1 && "stored as tA's, under a ws uid");
@@ -219,8 +223,9 @@ int main(void) {
 
   run_pivot(&db, "acme-env", NULL, &r);
   txt = stored_text(&db);
-  assert(strstr(txt, "acme-env") && strstr(txt, ENV_VAL)
-         && "no workspace: the environment's key, as before");
+  assert(strstr(txt, "acme-env") && !strstr(txt, ENV_VAL) && !strstr(txt, TENANT_A)
+         && strstr(txt, "api_key={key}")
+         && "no workspace: the environment's key was sent, and the stored URL carries the token");
   assert(rows_for(&db, "acme-env", "legacy", 0) >= 1 && "shared, as before");
   free(txt);
   osint_result_free(&r);
@@ -267,8 +272,9 @@ int main(void) {
       "AND title='acme-bespoke-env'", -1, &q, NULL) == SQLITE_OK);
     assert(sqlite3_step(q) == SQLITE_ROW);
     assert(!strcmp((const char *)sqlite3_column_text(q, 0), "legacy"));
-    assert(strstr((const char *)sqlite3_column_text(q, 1), ENV_VAL)
-           && "no workspace: the environment's key, shared corpus");
+    assert(strstr((const char *)sqlite3_column_text(q, 1), "api_key=[redacted]") &&
+           !strstr((const char *)sqlite3_column_text(q, 1), ENV_VAL)
+           && "no workspace: the environment's key, shared corpus, scrubbed by its declared name");
     sqlite3_finalize(q); }
   osint_result_free(&r);
   assert(jo_getenv(KEY_ENV) && !strcmp(jo_getenv(KEY_ENV), ENV_VAL)

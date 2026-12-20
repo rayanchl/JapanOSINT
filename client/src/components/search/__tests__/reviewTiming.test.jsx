@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render as rtlRender, screen, cleanup, fireEvent } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 import React from 'react';
 import SearchCard from '../SearchCard.jsx';
 import { formatElapsed, serviceElapsedMs, queryingLabel, queryingSources } from '../serviceTiming.js';

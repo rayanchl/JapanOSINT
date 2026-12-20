@@ -21,9 +21,7 @@
 #include "lib/joenv.h"
 #include "../lib/jocore.h"
 
-#ifndef JO_REPO_ROOT
-#define JO_REPO_ROOT "/Users/rayan/OSINTsaas"
-#endif
+#include "reporoot.h"
 
 #define EV_DEFAULT_MAX_BYTES  2147483648LL   /* 2 GiB of blob bytes total   */
 /* 64 MiB per stored blob.

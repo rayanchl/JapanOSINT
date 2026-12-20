@@ -40,6 +40,24 @@
 #include <sys/time.h>
 #include "joclock.h"
 
+/* ---------------------------------------------------------------- log URLs */
+
+/* A URL as it may appear in a log line: everything before the query string
+ * (keys live there: 143 hpengine rows carry {key}, and these lines go to
+ * stderr, audit 2026-12-12). The same rule core/httpclient.c applies to its
+ * own lines. Use as `"%.*s%s", HP_LOGURL(u)`. Moved here from lib/hpengine.c
+ * so pagewalk, jsonstream and arcgis_dir log through the same one. */
+static inline int jo_url_log_len(const char *u) {
+  if (!u) return 0;
+  size_t n = strcspn(u, "?#");
+  return n > 400 ? 400 : (int)n;
+}
+static inline const char *jo_url_log_str(const char *u) { return u ? u : ""; }
+static inline const char *jo_url_log_tail(const char *u) {
+  return u && strpbrk(u, "?#") ? "?[query not logged]" : "";
+}
+#define HP_LOGURL(u) jo_url_log_len(u), jo_url_log_str(u), jo_url_log_tail(u)
+
 /* ---------------------------------------------------------------- cJSON get */
 
 /* Object field as a NON-EMPTY string, else NULL. The workhorse: `""` reads as
@@ -815,7 +833,45 @@ static inline void jo_props_absorb(cJSON *p, const char *json) {
  *
  * One notice per source per endpoint: remote_key is "truncation" (+ a caller
  * scope), so the sink upserts it and a re-run refreshes the disclosure rather
- * than piling up duplicates. */
+ * than piling up duplicates.
+ *
+ * The endpoint is STORED, so it is redacted here (jo_endpoint_redact), never
+ * trusted to the ~100 callers: a collector passes the URL it fetched, and a
+ * key in its query string or user:pass@ in its authority would otherwise sit
+ * in a shared row. */
+
+/* scheme://host[:port]/path of `url` into `out`: userinfo dropped, the query
+ * replaced by "?..." (keys live there), the fragment dropped — the same cut
+ * as core/urlredact.h's url_redact, inline because this header is linked by
+ * minimal tests that carry no core/ object. Always NUL-terminates (cap >= 1).
+ * Returns out. */
+static inline char *jo_endpoint_redact(const char *url, char *out, size_t cap) {
+  if (!out || cap == 0) return out;
+  out[0] = 0;
+  if (!url) return out;
+  size_t o = 0;
+  const char *p = url;
+  const char *ss = strstr(url, "://");
+  if (ss) {                                  /* scheme:// */
+    size_t n = (size_t)(ss + 3 - url);
+    if (n >= cap) n = cap - 1;
+    memcpy(out, url, n); o = n; out[o] = 0;
+    p = ss + 3;
+  }
+  /* authority ends at / ? or #; userinfo is everything up to its last '@' */
+  size_t alen = strcspn(p, "/?#");
+  const char *at = NULL;
+  for (size_t i = 0; i < alen; i++) if (p[i] == '@') at = p + i;
+  if (at) { alen -= (size_t)(at + 1 - p); p = at + 1; }
+  size_t plen = alen + strcspn(p + alen, "?#");     /* host + path */
+  if (o + plen >= cap) plen = cap - 1 - o;
+  memcpy(out + o, p, plen); o += plen; out[o] = 0;
+  if (p[alen + strcspn(p + alen, "?#")] == '?' && o + 4 < cap) {
+    memcpy(out + o, "?...", 4); o += 4; out[o] = 0;
+  }
+  return out;
+}
+
 static inline void jo_trunc_notice_scoped(intel_sink *sink, const char *source_id,
                                           const char *scope, const char *endpoint,
                                           long used, long available,
@@ -824,7 +880,10 @@ static inline void jo_trunc_notice_scoped(intel_sink *sink, const char *source_i
   cJSON *p = cJSON_CreateObject();
   if (!p) return;
   if (source_id) cJSON_AddStringToObject(p, "source_id", source_id);
-  if (endpoint)  cJSON_AddStringToObject(p, "endpoint", endpoint);
+  if (endpoint) {
+    char red[1024];
+    cJSON_AddStringToObject(p, "endpoint", jo_endpoint_redact(endpoint, red, sizeof red));
+  }
   cJSON_AddNumberToObject(p, "records_used", (double) used);
   if (available >= 0) cJSON_AddNumberToObject(p, "records_available", (double) available);
   else cJSON_AddStringToObject(p, "records_available",
@@ -1024,8 +1083,30 @@ static inline void jo_ws_oversize_notice(intel_sink *sink, const char *source_id
  * finaliser is what stops a +1 in one figure cancelling a -1 in another
  * (measured on Oakland's Form 460 summary: 83,609 keys for 97,258 distinct
  * records without it). */
+/* `ex` is a '-'-separated list of field names left out of the hash, matched
+ * against a field's LAST dotted segment case-insensitively, as hp_flat_get
+ * matches ("" leaves nothing out). It is for `$record-A-B`: an upstream whose
+ * "id" is minted per REQUEST rather than per row — on BfG's ArcGIS query
+ * layers ESRI_OID differs between two identical requests (418 of 1,000 shared,
+ * the records themselves identical, measured 2026-12-02), so a key including
+ * it re-keys the layer every run. */
+static inline int jo_record_key_excluded(const char *name, const char *ex) {
+  if (!ex || !*ex) return 0;
+  const char *seg = strrchr(name, '.');
+  seg = seg ? seg + 1 : name;
+  size_t sl = strlen(seg);
+  for (const char *e = ex; *e; ) {
+    const char *ce = strchr(e, '-');
+    size_t el = ce ? (size_t)(ce - e) : strlen(e);
+    if (el == sl && !strncasecmp(e, seg, el)) return 1;
+    e = ce ? ce + 1 : e + el;
+  }
+  return 0;
+}
+
 static inline void jo_record_key_walk(const cJSON *v, const char *name,
-                                      unsigned long long *h, int *present) {
+                                      unsigned long long *h, int *present,
+                                      const char *ex) {
   if (!v) return;
   if (cJSON_IsObject(v) || cJSON_IsArray(v)) {
     int idx = 0;
@@ -1036,7 +1117,7 @@ static inline void jo_record_key_walk(const cJSON *v, const char *name,
       if (!*name && (leaf[0] == ':' || leaf[0] == '_')) continue;
       snprintf(sub, sizeof sub, "%s%s%s", name, *name ? "." : "", leaf);
       if (!strncmp(sub, "detail.", 7) || !strcmp(sub, "detail")) continue;
-      jo_record_key_walk(c, sub, h, present);
+      jo_record_key_walk(c, sub, h, present, ex);
     }
     return;
   }
@@ -1052,6 +1133,7 @@ static inline void jo_record_key_walk(const cJSON *v, const char *name,
     val = buf;
   } else if (cJSON_IsBool(v)) val = cJSON_IsTrue(v) ? "true" : "false";
   if (!val || !*val) return;
+  if (jo_record_key_excluded(name, ex)) return;
   (*present)++;
   unsigned long long fh = 1469598103934665603ULL;
   for (const unsigned char *c = (const unsigned char *)name; *c; c++) { fh ^= *c; fh *= 1099511628211ULL; }
@@ -1065,12 +1147,16 @@ static inline void jo_record_key_walk(const cJSON *v, const char *name,
 
 /* Writes "r:<16 hex>" into `out`; returns 0 when the record has no field to
  * hash (the caller then falls back as for any unmatched key). */
-static inline int jo_record_key(const cJSON *rec, char *out, size_t cap) {
+static inline int jo_record_key_ex(const cJSON *rec, char *out, size_t cap,
+                                   const char *ex) {
   unsigned long long h = 0; int present = 0;
-  jo_record_key_walk(rec, "", &h, &present);
+  jo_record_key_walk(rec, "", &h, &present, ex);
   if (!present) return 0;
   snprintf(out, cap, "r:%016llx", h);
   return 1;
+}
+static inline int jo_record_key(const cJSON *rec, char *out, size_t cap) {
+  return jo_record_key_ex(rec, out, cap, "");
 }
 
 #endif /* JO_CORE_H */

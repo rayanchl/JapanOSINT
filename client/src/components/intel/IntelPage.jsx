@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router';
 import { useRecordSearch } from '../../api/searchHistory.js';
 import { LuBellPlus, LuChartPie } from 'react-icons/lu';
 import { useApi } from '../../hooks/useApi.js';
@@ -9,6 +9,7 @@ import { saveAsAlertPath } from '../../utils/saveAsAlert.js';
 import { useIntelItems, SINCE_PRESETS, useSinceIso } from '../../hooks/useIntel.js';
 import { Page, Tabs, Pill, Button, Input, Select, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, SectionLabel, LinkButton } from '../ui/kit.jsx';
 import IntelItemRow from './IntelItemRow.jsx';
+import { useT } from '../../i18n/index.js';
 
 /**
  * Intel tab — Search · Recent (iOS `IntelTab` + `CrossSourceSearchView`):
@@ -22,14 +23,15 @@ export default function IntelPage() {
   // catalogue tab this page used to open on, still found in old links.
   const view = params.get('view') === 'recent' ? 'recent' : 'search';
   const setView = (v) => { const p = new URLSearchParams(params); p.set('view', v); setParams(p, { replace: true }); };
+  const { t } = useT();
   return (
-    <Page title="Intel" subtitle="Everything the collectors stored, searched across all sources."
+    <Page title={t('intel.title')} subtitle={t('intel.subtitle')}
       actions={(
         <>
-          <LinkButton to="/console/sources"><LuChartPie size={13} aria-hidden="true" /> Browse sources</LinkButton>
+          <LinkButton to="/console/sources"><LuChartPie size={13} aria-hidden="true" /> {t('intel.browseSources')}</LinkButton>
         </>
       )}
-      tabs={<Tabs label="Intel views" value={view} onChange={setView} options={[{ value: 'search', label: 'Search' }, { value: 'recent', label: 'Recent' }]} />}>
+      tabs={<Tabs label="Intel views" value={view} onChange={setView} options={[{ value: 'search', label: t('intel.search') }, { value: 'recent', label: t('intel.recent') }]} />}>
       {view === 'search' && <SearchView />}
       {view === 'recent' && <RecentView />}
     </Page>
@@ -39,6 +41,7 @@ export default function IntelPage() {
 /* ----------------------------------------------------------------- search */
 
 function SearchView() {
+  const { t } = useT();
   const [params, setParams] = useSearchParams();
   // Creating a rule needs analyst or above (alertsapi.c); a viewer is not
   // offered a button whose editor the server would refuse.
@@ -100,42 +103,44 @@ function SearchView() {
         {/* In Nearby mode q RANKS the radius by similarity when the server has
           * an embedding index (nearapi.c, meta.q_mode "semantic"), and falls
           * back to the full-text filter without one (meta.q_mode "fts"). */}
-        <Input className="flex-1 min-w-[200px]" aria-label="Search query" placeholder={mode === 'semantic' ? 'describe what you are looking for…' : mode === 'near' ? 'optional: rank the radius by meaning (kanji or romaji)…' : 'search every stored item (kanji or romaji)…'} value={draft} onChange={(e) => setDraft(e.target.value)} />
-        <Button type="submit" variant="primary">Search</Button>
+        <Input className="flex-1 min-w-[200px]" aria-label={t('intel.queryLabel')} placeholder={mode === 'semantic' ? t('intel.phSemantic') : mode === 'near' ? t('intel.phNear') : t('intel.phFts')} value={draft} onChange={(e) => setDraft(e.target.value)} />
+        <Button type="submit" variant="primary">{t('intel.search')}</Button>
         {/* The committed query as a new alert rule: full-text → an FTS rule,
           * semantic → a "describe it in words" rule. Nearby has no rule form. */}
         {canAlert && mode !== 'near' && q && (
-          <Link to={saveAsAlertPath(mode === 'semantic' ? { mode: 'llm', nl_query: q } : { mode: 'fts', q })} title="Open the alert editor pre-filled with this query">
-            <Button><LuBellPlus size={13} /> Save as alert</Button>
+          <Link to={saveAsAlertPath(mode === 'semantic' ? { mode: 'llm', nl_query: q } : { mode: 'fts', q })} title={t('intel.saveAsAlertTitle')}>
+            <Button><LuBellPlus size={13} /> {t('search.saveAsAlert')}</Button>
           </Link>
         )}
       </form>
       {mode === 'fts' && q && <FtsResults q={q} sort={sort} view={view} />}
       {mode === 'semantic' && q && <SemanticResults q={q} semMode={semMode} filters={{ source: semSource, record_type: semType, since: semSince, bbox: semBbox }} />}
       {mode === 'near' && params.get('near') && <NearResults near={params.get('near')} radius={params.get('radius_m')} q={q} view={view} />}
-      {!q && mode !== 'near' && <EmptyState title="Enter a query.">{mode === 'semantic' ? 'Semantic search needs the embedding pod; the server says so if it is not running.' : 'Full-text search runs over titles, summaries and bodies across every source, with Japanese normalisation.'}</EmptyState>}
+      {!q && mode !== 'near' && <EmptyState title={t('intel.enterQuery')}>{mode === 'semantic' ? t('intel.semanticHint') : t('intel.ftsHint')}</EmptyState>}
     </div>
   );
 }
 
-function FeedList({ feed, view, emptyTitle = 'No items matched.', noun = 'items' }) {
+function FeedList({ feed, view, emptyTitle, noun = 'items' }) {
+  const { t } = useT();
   const { items, error, loading, loadingMore, hasMore, loadMore, reload, total, totalGte, meta } = feed;
   return (
     <div className="space-y-2">
       {loading && items.length === 0 && <LoadingState />}
-      {error && <ErrorNotice error={error} title="Feed request failed" onRetry={reload} />}
+      {error && <ErrorNotice error={error} title={t('intel.feedFailed')} onRetry={reload} />}
       {!loading && !error && (
         <div className="flex flex-wrap items-center gap-3">
           <BoundNote shown={items.length} total={total ?? (totalGte == null && !hasMore ? items.length : null)} atLeast={totalGte} more={hasMore} noun={noun} />
           {meta?.q_applied === false && <Pill tone="danger">query NOT applied by the server</Pill>}
+          {meta?.match === 'any_token' && <Pill tone="warning" title={t('intel.matchedAnyTitle')}>{t('intel.matchedAny')}</Pill>}
           {meta?.collapsed > 0 && <span className="font-mono text-[11px] text-osint-muted">{meta.collapsed} near-duplicates collapsed</span>}
           {meta?.rerank?.bounded && <span className="font-mono text-[11px] text-accent" title={meta.rerank.formula}>reranked within a window of {meta.rerank.window}</span>}
           {Array.isArray(meta?.notes) && meta.notes.map((n, i) => <Pill key={i} tone="warning">{typeof n === 'string' ? n : JSON.stringify(n)}</Pill>)}
         </div>
       )}
-      {!loading && !error && items.length === 0 && <EmptyState title={emptyTitle} />}
+      {!loading && !error && items.length === 0 && <EmptyState title={emptyTitle ?? t('intel.noMatch')} />}
       {items.map((it) => <IntelItemRow key={it.uid} item={it} view={view} />)}
-      {hasMore && <div className="flex justify-center"><Button busy={loadingMore} onClick={loadMore}>Load more</Button></div>}
+      {hasMore && <div className="flex justify-center"><Button busy={loadingMore} onClick={loadMore}>{t('common.loadMore')}</Button></div>}
     </div>
   );
 }

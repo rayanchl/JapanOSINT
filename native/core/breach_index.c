@@ -18,14 +18,12 @@
 #include <openssl/hmac.h>
 
 /* The Makefile -D's JO_REPO_ROOT to this checkout. A TU compiled without it
- * (an IDE index, a hand-rolled cc line) used to fall back to
- * "/Users/rayan/OSINTsaas" — a path on one developer's laptop — so ingest
- * mkdir()ed shards there or failed, and lookups answered "not found" for every
- * identifier. ".." is native/'s parent, the repo root, which is where the
- * binary normally runs from (native/bin/japanosint, cwd native/). */
-#ifndef JO_REPO_ROOT
-#define JO_REPO_ROOT ".."
-#endif
+ * (an IDE index, a hand-rolled cc line) used to fall back to a path on one
+ * developer's laptop, so ingest mkdir()ed shards there or failed, and lookups
+ * answered "not found" for every identifier. The one fallback now lives in
+ * core/reporoot.h: ".." (native/'s parent, the repo root, where the binary
+ * normally runs from: native/bin/japanosint, cwd native/). */
+#include "reporoot.h"
 
 /* ── type helpers ─────────────────────────────────────────────────────── */
 static const char *TYPE_NAME[] = { "email", "username", "phone", "password", "auto" };
@@ -453,7 +451,7 @@ int breach_index_ingest_ex(const char *source_id, const char *path, breach_type 
 
     /* identity dumps: "identifier[:secret]" or "identifier[\tsecret]". */
     char *copy = NULL; const char *ident = line, *secret = NULL;
-    char *delim = strpbrk(line, ":\t");
+    const char *delim = strpbrk(line, ":\t");
     if (delim) {
       size_t il = (size_t)(delim - line);
       copy = malloc(il + 1);

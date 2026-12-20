@@ -80,18 +80,8 @@ jobs:
 
       - name: Install build dependencies
         run: |
-          sudo apt-get update
-          # Some ubuntu-26.04 runners boot without the Ubuntu archive in their apt
-          # sources (only packages.microsoft.com answers, then every package is
-          # "Unable to locate": PRs #123 and #126, 2026-12-10). Add it back.
-          if ! apt-cache policy | grep -q 'archive\.ubuntu\.com'; then
-            echo "::warning::runner has no Ubuntu archive in its apt sources; adding archive.ubuntu.com"
-            ls -l /etc/apt/sources.list /etc/apt/sources.list.d/ || true
-            . /etc/os-release
-            printf 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: %s %s-updates %s-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
-              "$VERSION_CODENAME" "$VERSION_CODENAME" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/jo-ubuntu-archive.sources
-            sudo apt-get update
-          fi
+          # Third-party runner repositories out, Ubuntu archive in: see the script.
+          .github/scripts/apt-update.sh
           sudo apt-get install -y --no-install-recommends \
             libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev \
             mecab-ipadic-utf8 ffmpeg
@@ -103,18 +93,25 @@ jobs:
         # half most likely to break.
 
       # ccache (audit OPS-12). The Makefile uses $(CC) for every recipe, so
-      # CC="ccache cc" reaches all 1,889 objects and the vendored ones. Keyed on
-      # the compiler version and a hash of the Makefile (flags live there); the
-      # restore-key lets a PR start from main's objects.
+      # CC="ccache cc" reaches all the objects and the vendored ones. The cache
+      # is keyed per job and shard; ccache itself keys each object on the
+      # compiler, the flags and the preprocessed source, so a Makefile edit
+      # invalidates only what it changes. The restore-keys let a PR start from
+      # main's objects.
       - name: Install ccache
         run: sudo apt-get install -y --no-install-recommends ccache
       - name: Restore ccache
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/ccache
-          key: ccache-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-${{ github.sha }}
+          # One key per job and matrix shard: two jobs saving the same key race and
+          # one save fails, and a Makefile hash in the prefix threw the whole cache
+          # away on any Makefile edit (ccache already keys every object on its flags).
+          key: ccache-${{ runner.os }}-gcc-${{ github.job }}-${{ strategy.job-index }}-${{ github.sha }}
           restore-keys: |
-            ccache-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-
+            ccache-${{ runner.os }}-gcc-${{ github.job }}-${{ strategy.job-index }}-
+            ccache-${{ runner.os }}-gcc-${{ github.job }}-
+            ccache-${{ runner.os }}-gcc-
       - name: Build
         working-directory: native
         env:
@@ -137,6 +134,14 @@ jobs:
         working-directory: native
         run: make collectors-def-check
 
+      # core/static_cadence.def is generated from the registry and nothing
+      # failed when it went stale: #127 swapped 260 CKAN tables, and the table
+      # kept naming the 260 it removed while the 260 it added ran at the
+      # policy cadence instead of their static one.
+      - name: The static-cadence table matches the registry (static-cadence-check)
+        working-directory: native
+        run: make static-cadence-check
+
       # The measuring tools' own fixtures: each tool's model of the engine
       # (request headers, wall vocabulary, JSON path, key resolution, page-2
       # arithmetic, C row reader, struct-field coverage). A tool whose model
@@ -154,7 +159,12 @@ jobs:
         working-directory: native
         env:
           JO_UNIT_SKIP: '^test_s'
-        run: make unit
+        # Offline suite (tests/unit/run.sh): ubuntu-24.04 runners refuse
+        # unprivileged user namespaces under AppArmor; lift that, then
+        # require the namespace so the suite cannot fall back to the network.
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          JO_UNIT_REQUIRE_OFFLINE=1 make unit
 
       # The offline engine tests. hpengine.c is the only code path with
       # pagination, detail hops and in-band truncation notices, and
@@ -252,6 +262,13 @@ jobs:
         working-directory: native
         run: make registry-floor
 
+      # The count line in CLAUDE.md is generated from the two floor files
+      # (tools/source_count_line.py); a floor recorded without regenerating
+      # it, or a hand edit of the line, fails here.
+      - name: Count line matches the floors
+        working-directory: native
+        run: make source-count-line-check
+
       # audit-sources is a heuristic scan for discarded data
       # (docs/SOURCE_EXHAUSTIVENESS.md). ANY finding anywhere in the scanned
       # tree exits 1 and fails this job; the strict-set summary line (hp
@@ -335,18 +352,8 @@ jobs:
         run: echo "JO_DB=$RUNNER_TEMP/ci-unit-s.db" >> "$GITHUB_ENV"
       - name: Install build dependencies
         run: |
-          sudo apt-get update
-          # Some ubuntu-26.04 runners boot without the Ubuntu archive in their apt
-          # sources (only packages.microsoft.com answers, then every package is
-          # "Unable to locate": PRs #123 and #126, 2026-12-10). Add it back.
-          if ! apt-cache policy | grep -q 'archive\.ubuntu\.com'; then
-            echo "::warning::runner has no Ubuntu archive in its apt sources; adding archive.ubuntu.com"
-            ls -l /etc/apt/sources.list /etc/apt/sources.list.d/ || true
-            . /etc/os-release
-            printf 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: %s %s-updates %s-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
-              "$VERSION_CODENAME" "$VERSION_CODENAME" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/jo-ubuntu-archive.sources
-            sudo apt-get update
-          fi
+          # Third-party runner repositories out, Ubuntu archive in: see the script.
+          .github/scripts/apt-update.sh
           sudo apt-get install -y --no-install-recommends \
             libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev \
             mecab-ipadic-utf8 ffmpeg
@@ -356,9 +363,14 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/ccache
-          key: ccache-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-${{ github.sha }}
+          # One key per job and matrix shard: two jobs saving the same key race and
+          # one save fails, and a Makefile hash in the prefix threw the whole cache
+          # away on any Makefile edit (ccache already keys every object on its flags).
+          key: ccache-${{ runner.os }}-gcc-${{ github.job }}-${{ strategy.job-index }}-${{ github.sha }}
           restore-keys: |
-            ccache-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-
+            ccache-${{ runner.os }}-gcc-${{ github.job }}-${{ strategy.job-index }}-
+            ccache-${{ runner.os }}-gcc-${{ github.job }}-
+            ccache-${{ runner.os }}-gcc-
       - name: Build
         working-directory: native
         env:
@@ -370,7 +382,12 @@ jobs:
         working-directory: native
         env:
           JO_UNIT_ONLY: '^test_s'
-        run: make unit
+        # Offline suite (tests/unit/run.sh): ubuntu-24.04 runners refuse
+        # unprivileged user namespaces under AppArmor; lift that, then
+        # require the namespace so the suite cannot fall back to the network.
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          JO_UNIT_REQUIRE_OFFLINE=1 make unit
 
   # The race class this repo has already been bitten by — a strtok() cursor
   # shared between 8 scheduler workers and the HTTP thread, and transactions
@@ -502,18 +519,8 @@ jobs:
 
       - name: Install build dependencies
         run: |
-          sudo apt-get update
-          # Some ubuntu-26.04 runners boot without the Ubuntu archive in their apt
-          # sources (only packages.microsoft.com answers, then every package is
-          # "Unable to locate": PRs #123 and #126, 2026-12-10). Add it back.
-          if ! apt-cache policy | grep -q 'archive\.ubuntu\.com'; then
-            echo "::warning::runner has no Ubuntu archive in its apt sources; adding archive.ubuntu.com"
-            ls -l /etc/apt/sources.list /etc/apt/sources.list.d/ || true
-            . /etc/os-release
-            printf 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: %s %s-updates %s-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
-              "$VERSION_CODENAME" "$VERSION_CODENAME" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/jo-ubuntu-archive.sources
-            sudo apt-get update
-          fi
+          # Third-party runner repositories out, Ubuntu archive in: see the script.
+          .github/scripts/apt-update.sh
           sudo apt-get install -y --no-install-recommends \
             libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev \
             mecab-ipadic-utf8 util-linux
@@ -530,9 +537,14 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/ccache
-          key: ccache-tsan-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-${{ github.sha }}
+          # One key per job and matrix shard: two jobs saving the same key race and
+          # one save fails, and a Makefile hash in the prefix threw the whole cache
+          # away on any Makefile edit (ccache already keys every object on its flags).
+          key: ccache-tsan-${{ runner.os }}-gcc-${{ github.job }}-${{ strategy.job-index }}-${{ github.sha }}
           restore-keys: |
-            ccache-tsan-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-
+            ccache-tsan-${{ runner.os }}-gcc-${{ github.job }}-${{ strategy.job-index }}-
+            ccache-tsan-${{ runner.os }}-gcc-${{ github.job }}-
+            ccache-tsan-${{ runner.os }}-gcc-
       - name: Unit tests under ThreadSanitizer
         working-directory: native
         env:
@@ -542,7 +554,12 @@ jobs:
           # test_s* and the three DB tests run in thread-sanitizer-split
           # below, test_source_category in its own job.
           JO_UNIT_SKIP: '^test_s|^test_(ops_db_modules|db_seed|db_migrations)$'
-        run: make tsan-test
+        # Offline suite (tests/unit/run.sh): ubuntu-24.04 runners refuse
+        # unprivileged user namespaces under AppArmor; lift that, then
+        # require the namespace so the suite cannot fall back to the network.
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          JO_UNIT_REQUIRE_OFFLINE=1 make tsan-test
 
   # test_source_category under TSan, split out of the job above (see there).
   thread-sanitizer-source-category:
@@ -555,18 +572,8 @@ jobs:
 
       - name: Install build dependencies
         run: |
-          sudo apt-get update
-          # Some ubuntu-26.04 runners boot without the Ubuntu archive in their apt
-          # sources (only packages.microsoft.com answers, then every package is
-          # "Unable to locate": PRs #123 and #126, 2026-12-10). Add it back.
-          if ! apt-cache policy | grep -q 'archive\.ubuntu\.com'; then
-            echo "::warning::runner has no Ubuntu archive in its apt sources; adding archive.ubuntu.com"
-            ls -l /etc/apt/sources.list /etc/apt/sources.list.d/ || true
-            . /etc/os-release
-            printf 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: %s %s-updates %s-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
-              "$VERSION_CODENAME" "$VERSION_CODENAME" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/jo-ubuntu-archive.sources
-            sudo apt-get update
-          fi
+          # Third-party runner repositories out, Ubuntu archive in: see the script.
+          .github/scripts/apt-update.sh
           sudo apt-get install -y --no-install-recommends \
             libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev \
             mecab-ipadic-utf8 util-linux
@@ -575,7 +582,12 @@ jobs:
         working-directory: native
         env:
           JO_UNIT_ONLY: '^test_source_category$'
-        run: make tsan-test
+        # Offline suite (tests/unit/run.sh): ubuntu-24.04 runners refuse
+        # unprivileged user namespaces under AppArmor; lift that, then
+        # require the namespace so the suite cannot fall back to the network.
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          JO_UNIT_REQUIRE_OFFLINE=1 make tsan-test
 
   # 2026-12-09: on PR #118 (232,171 sources) the thread-sanitizer job took 88
   # of its 150 min, and 112 on PR #117: 80 min running tests, of which
@@ -606,18 +618,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install build dependencies
         run: |
-          sudo apt-get update
-          # Some ubuntu-26.04 runners boot without the Ubuntu archive in their apt
-          # sources (only packages.microsoft.com answers, then every package is
-          # "Unable to locate": PRs #123 and #126, 2026-12-10). Add it back.
-          if ! apt-cache policy | grep -q 'archive\.ubuntu\.com'; then
-            echo "::warning::runner has no Ubuntu archive in its apt sources; adding archive.ubuntu.com"
-            ls -l /etc/apt/sources.list /etc/apt/sources.list.d/ || true
-            . /etc/os-release
-            printf 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: %s %s-updates %s-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
-              "$VERSION_CODENAME" "$VERSION_CODENAME" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/jo-ubuntu-archive.sources
-            sudo apt-get update
-          fi
+          # Third-party runner repositories out, Ubuntu archive in: see the script.
+          .github/scripts/apt-update.sh
           sudo apt-get install -y --no-install-recommends \
             libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev \
             mecab-ipadic-utf8 util-linux
@@ -627,9 +629,14 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/ccache
-          key: ccache-tsan-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-${{ github.sha }}
+          # One key per job and matrix shard: two jobs saving the same key race and
+          # one save fails, and a Makefile hash in the prefix threw the whole cache
+          # away on any Makefile edit (ccache already keys every object on its flags).
+          key: ccache-tsan-${{ runner.os }}-gcc-${{ github.job }}-${{ strategy.job-index }}-${{ github.sha }}
           restore-keys: |
-            ccache-tsan-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-
+            ccache-tsan-${{ runner.os }}-gcc-${{ github.job }}-${{ strategy.job-index }}-
+            ccache-tsan-${{ runner.os }}-gcc-${{ github.job }}-
+            ccache-tsan-${{ runner.os }}-gcc-
       - name: Unit tests under ThreadSanitizer
         working-directory: native
         env:
@@ -638,7 +645,12 @@ jobs:
           CCACHE_MAXSIZE: 1G
           JO_UNIT_ONLY: ${{ matrix.only }}
           JO_UNIT_SKIP: ${{ matrix.skip }}
-        run: make tsan-test
+        # Offline suite (tests/unit/run.sh): ubuntu-24.04 runners refuse
+        # unprivileged user namespaces under AppArmor; lift that, then
+        # require the namespace so the suite cannot fall back to the network.
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          JO_UNIT_REQUIRE_OFFLINE=1 make tsan-test
 
   # 57 JS files, a tracked lockfile and a vitest block that was configured in
   # vite.config.js and never run by anything. A syntax error in the web client
@@ -661,16 +673,15 @@ jobs:
         working-directory: client
         run: npm ci
 
-      # OPS-08: flat config in client/eslint.config.js. Real-bug rules are
-      # errors; the existing style/compiler-rule findings are warnings (see the
-      # file) so this gates new errors without a churn-heavy rewrite.
-      - name: Client lint (ESLint)
+      # `npm run check` (client/package.json) is the one client gate, the same
+      # command a developer runs: ESLint (flat config in client/eslint.config.js;
+      # real-bug rules are errors, OPS-08), check:api (every /api/ path the
+      # client spells matches a route row in native/core/routes.c, read live
+      # from this checkout, and src/api/routes.generated.js is current), and
+      # the vitest suite.
+      - name: Client lint, API paths and tests (npm run check)
         working-directory: client
-        run: npm run lint
-
-      - name: Client tests
-        working-directory: client
-        run: npx vitest run
+        run: npm run check
 
       # The suite covers 3 files; the build covers all 57. Most breakage in this
       # client is an import or JSX error that only a real bundle pass sees.
@@ -778,18 +789,8 @@ jobs:
         run: echo "JO_DB=$RUNNER_TEMP/ci-asan.db" >> "$GITHUB_ENV"
       - name: Install build dependencies
         run: |
-          sudo apt-get update
-          # Some ubuntu-26.04 runners boot without the Ubuntu archive in their apt
-          # sources (only packages.microsoft.com answers, then every package is
-          # "Unable to locate": PRs #123 and #126, 2026-12-10). Add it back.
-          if ! apt-cache policy | grep -q 'archive\.ubuntu\.com'; then
-            echo "::warning::runner has no Ubuntu archive in its apt sources; adding archive.ubuntu.com"
-            ls -l /etc/apt/sources.list /etc/apt/sources.list.d/ || true
-            . /etc/os-release
-            printf 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: %s %s-updates %s-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
-              "$VERSION_CODENAME" "$VERSION_CODENAME" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/jo-ubuntu-archive.sources
-            sudo apt-get update
-          fi
+          # Third-party runner repositories out, Ubuntu archive in: see the script.
+          .github/scripts/apt-update.sh
           sudo apt-get install -y --no-install-recommends \
             libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev \
             mecab-ipadic-utf8
@@ -799,9 +800,14 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/ccache
-          key: ccache-asan-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-${{ github.sha }}
+          # One key per job and matrix shard: two jobs saving the same key race and
+          # one save fails, and a Makefile hash in the prefix threw the whole cache
+          # away on any Makefile edit (ccache already keys every object on its flags).
+          key: ccache-asan-${{ runner.os }}-gcc-${{ github.job }}-${{ strategy.job-index }}-${{ github.sha }}
           restore-keys: |
-            ccache-asan-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-
+            ccache-asan-${{ runner.os }}-gcc-${{ github.job }}-${{ strategy.job-index }}-
+            ccache-asan-${{ runner.os }}-gcc-${{ github.job }}-
+            ccache-asan-${{ runner.os }}-gcc-
       - name: Unit tests under AddressSanitizer
         working-directory: native
         env:
@@ -810,7 +816,12 @@ jobs:
           CCACHE_MAXSIZE: 1G
           JO_UNIT_ONLY: ${{ matrix.only }}
           JO_UNIT_SKIP: ${{ matrix.skip }}
-        run: make asan-test
+        # Offline suite (tests/unit/run.sh): ubuntu-24.04 runners refuse
+        # unprivileged user namespaces under AppArmor; lift that, then
+        # require the namespace so the suite cannot fall back to the network.
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          JO_UNIT_REQUIRE_OFFLINE=1 make asan-test
 
   # libFuzzer smoke (audit OPS-07b): zipread, xlsx, csv, htmlparse and rss_atom
   # for 20 s each under ASan+UBSan. Not a campaign, a tripwire: it catches a
@@ -825,18 +836,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install build dependencies
         run: |
-          sudo apt-get update
-          # Some ubuntu-26.04 runners boot without the Ubuntu archive in their apt
-          # sources (only packages.microsoft.com answers, then every package is
-          # "Unable to locate": PRs #123 and #126, 2026-12-10). Add it back.
-          if ! apt-cache policy | grep -q 'archive\.ubuntu\.com'; then
-            echo "::warning::runner has no Ubuntu archive in its apt sources; adding archive.ubuntu.com"
-            ls -l /etc/apt/sources.list /etc/apt/sources.list.d/ || true
-            . /etc/os-release
-            printf 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: %s %s-updates %s-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
-              "$VERSION_CODENAME" "$VERSION_CODENAME" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/jo-ubuntu-archive.sources
-            sudo apt-get update
-          fi
+          # Third-party runner repositories out, Ubuntu archive in: see the script.
+          .github/scripts/apt-update.sh
           sudo apt-get install -y --no-install-recommends \
             clang libclang-rt-dev libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev
       - name: Fuzz smoke (20 s per target)
@@ -896,9 +897,14 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/ccache
-          key: ccache-macos-${{ runner.os }}-${{ hashFiles('native/Makefile') }}-${{ github.sha }}
+          # One key per job and matrix shard: two jobs saving the same key race and
+          # one save fails, and a Makefile hash in the prefix threw the whole cache
+          # away on any Makefile edit (ccache already keys every object on its flags).
+          key: ccache-macos-${{ runner.os }}-${{ github.job }}-${{ strategy.job-index }}-${{ github.sha }}
           restore-keys: |
-            ccache-macos-${{ runner.os }}-${{ hashFiles('native/Makefile') }}-
+            ccache-macos-${{ runner.os }}-${{ github.job }}-${{ strategy.job-index }}-
+            ccache-macos-${{ runner.os }}-${{ github.job }}-
+            ccache-macos-${{ runner.os }}-
 
       - name: Build
         working-directory: native

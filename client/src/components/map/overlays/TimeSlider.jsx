@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { LuPlay, LuPause, LuRadio, LuChevronDown, LuChevronUp } from 'react-icons/lu';
 import { TIME_WINDOWS } from '../../../hooks/useTimeWindow.js';
 import { Button, cx } from '../../ui/kit.jsx';
+import { utcString } from '../../../utils/time.js';
 
 const RANGE_SEC = 7 * 86400;   // scrubber spans the last 7 days
 const STEPS = [
@@ -20,8 +21,9 @@ function relativeAgo(at) {
   return `${Math.floor(h / 24)}d ${h % 24}h ago`;
 }
 
-function jst(ms) {
-  return new Date(ms).toLocaleString('en-GB', { timeZone: 'Asia/Tokyo', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+/* UTC, labelled (owner's decision: UTC everywhere). */
+function utc(ms) {
+  return utcString(new Date(ms), { seconds: false });
 }
 
 /**
@@ -38,12 +40,12 @@ export default function TimeSlider({ tw, report, view, layers, catalog, collapse
   const norm = tw.at == null ? 1 : Math.max(0, Math.min(1, (tw.at - lo) / (now - lo)));
 
   const shown = useMemo(() => {
-    let a = 0, b = 0;
+    let a = 0, b = 0, n = 0;
     for (const id of report?.timeAware || []) {
       const m = view?.[id]?._timeWindow;
-      if (m) { a += m.shown; b += m.of; }
+      if (m) { a += m.shown; b += m.of; n += m.noTime || 0; }
     }
-    return { shown: a, of: b };
+    return { shown: a, of: b, noTime: n };
   }, [report, view]);
 
   const name = (id) => catalog?.[id]?.name || id;
@@ -64,7 +66,7 @@ export default function TimeSlider({ tw, report, view, layers, catalog, collapse
           <LuRadio size={11} className={tw.isReplaying ? '' : 'pulse-live'} /> LIVE
         </button>
         <div className="flex-1 min-w-0 text-[11px] font-mono text-osint-text truncate">
-          {tw.isReplaying ? `Replay · ${TIME_WINDOWS.find((w) => w.sec === tw.windowSec)?.label || ''} window · ${jst(tw.at)} JST (${relativeAgo(tw.at)})` : 'Now · JST'}
+          {tw.isReplaying ? `Replay · ${TIME_WINDOWS.find((w) => w.sec === tw.windowSec)?.label || ''} window · ${utc(tw.at)} (${relativeAgo(tw.at)})` : 'Now · UTC'}
         </div>
         <div className="hidden sm:flex items-center gap-0.5">
           {TIME_WINDOWS.map((w) => (
@@ -104,12 +106,15 @@ export default function TimeSlider({ tw, report, view, layers, catalog, collapse
           </div>
           <div className="flex items-center gap-1 flex-wrap text-[10px]">
             {STEPS.map((s) => <Button key={s.label} size="sm" variant="ghost" onClick={() => { tw.setPlaying(false); tw.step(s.sec); }}>{s.label}</Button>)}
-            <span className="ml-auto font-mono text-osint-muted">{jst(lo)} — now</span>
+            <span className="ml-auto font-mono text-osint-muted">{utc(lo)} — now</span>
           </div>
           {tw.isReplaying && (
             <div className="text-[10px] font-mono">
               <span className="text-accent">showing {shown.shown} of {shown.of}</span>
               <span className="text-osint-muted"> records across {report?.timeAware?.length || 0} time-coded layer{(report?.timeAware?.length || 0) === 1 ? '' : 's'} — from what this browser has fetched; history the server was not asked for is not shown.</span>
+              {shown.noTime > 0 && (
+                <span className="text-osint-muted"> {shown.noTime} record{shown.noTime === 1 ? '' : 's'} with no event time left out.</span>
+              )}
               {excluded.length > 0 && (
                 <div className="text-osint-muted mt-0.5">
                   Not filtered by time: {excluded.map((id) => `${name(id)}${(report.liveOnly || []).includes(id) ? ' (live snapshot)' : ' (no timestamps)'}`).join(', ')}

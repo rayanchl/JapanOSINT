@@ -12,6 +12,7 @@
  * target,monitor_type,tor_search,paste_search,intelx?,total_mentions,
  * risk_score,risk_level>, disclaimer}. success=true conf 70. Emits one
  * osint_service_result row (body = {success,confidence,data}). */
+#include "_partial_failure.inc"   /* a refused leg is not "no mentions" */
 #include "lib/jocore.h"
 #include "source.h"
 #include "third_party/cJSON.h"
@@ -171,6 +172,9 @@ static cJSON *search_pastebin(http_client *h, const char *q, int *reached) {
  * where a transport error printed it), and the result records are what is
  * returned: an array of IntelX result objects, NULL when IntelX did not
  * answer, and NULL without INTELX_API_KEY (*gated = 1). */
+/* This run's fetch outcomes (run() owns it; one run per thread). */
+static __thread jo_failset *g_fs;
+
 static cJSON *search_intelx(http_client *h, const char *q, int *gated) {
   *gated = 0;
   const char *key = jo_getenv("INTELX_API_KEY");
@@ -203,10 +207,18 @@ static cJSON *search_intelx(http_client *h, const char *q, int *gated) {
   for (int tries = 0; tries < 6; tries++) {
     http_response rr = {0};
     if (http_request(h, "GET", url, rh, NULL, 0, 20000, 1, &rr) != 0 ||
-        rr.status != 200 || !rr.body) { http_response_free(&rr); break; }
+        rr.status != 200 || !rr.body) {
+      /* results already read stay; the refused poll is said in-band */
+      jo_failset_note(g_fs, url, 0, rr.status > 0 ? rr.status : -1,
+                      "an IntelX result poll failed; later results not read");
+      http_response_free(&rr); break;
+    }
     cJSON *r = cJSON_Parse(rr.body);
     http_response_free(&rr);
-    if (!r) break;
+    if (!r) {
+      jo_failset_note(g_fs, url, 0, 200, "an IntelX result poll was not JSON");
+      break;
+    }
     const cJSON *recs = cJSON_GetObjectItem(r, "records"), *x;
     cJSON_ArrayForEach(x, recs) cJSON_AddItemToArray(out, cJSON_Duplicate(x, 1));
     const cJSON *st = cJSON_GetObjectItem(r, "status");
@@ -269,10 +281,15 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (!q || !*q) return 0;
 
   int emitted = 0;
+  jo_failset fs;
+  jo_failset_init(&fs);
+  g_fs = &fs;
 
   int reached = 0;
   /* One item per discovered .onion URL. */
   cJSON *onions = search_ahmia(ctx->http, q);
+  jo_failset_note(&fs, "https://ahmia.fi/search/", onions != NULL, -1,
+                  onions ? NULL : "Ahmia was not searched (refused, or no result list)");
   if (onions) reached++;
   else onions = cJSON_CreateArray();
   int on_n = cJSON_GetArraySize(onions);
@@ -295,6 +312,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   int pb_reached = 0;
   cJSON *pastes = search_pastebin(ctx->http, q, &pb_reached);
   if (pb_reached) reached++;
+  jo_failset_note(&fs, "https://pastebin.com/", pb_reached, -1,
+                  pb_reached ? NULL : "the Pastebin search was not reached");
   int paste_n = cJSON_GetArraySize(pastes);
   for (int i = 0; i < paste_n; i++) {
     cJSON *pu = cJSON_GetArrayItem(pastes, i);
@@ -313,6 +332,9 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   /* IntelX only when INTELX_API_KEY is set: one record per result. */
   int ix_gated = 0;
   cJSON *ix = search_intelx(ctx->http, q, &ix_gated);
+  if (!ix_gated)
+    jo_failset_note(&fs, "https://2.intelx.io/intelligent/search", ix != NULL, -1,
+                    ix ? NULL : "IntelX refused the search");
   if (ix) {
     reached++;
     const cJSON *r;
@@ -332,8 +354,14 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
   /* Nothing answered and nothing emitted: the dark web was not searched,
    * which must not read as "no mentions" (rule 1). */
-  if (!reached && emitted == 0) return -1;
-  return 0;   /* an answer with no hits is an honest empty */
+  g_fs = NULL;
+  if (!reached && emitted == 0) { jo_failset_flush(&fs, NULL, NULL, NULL, 0); return -1; }
+  /* An answer with no hits is an honest empty only when every leg answered:
+   * a refused leg beside empty ones is a failure (-1), and beside hits it is
+   * named in-band. */
+  int rc = jo_failset_rc(&fs, emitted);
+  jo_failset_flush(&fs, sink, ctx->source_id, "legs", emitted);
+  return rc;
 }
 
 static const source_def dark_web_monitor_def = {

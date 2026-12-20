@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { LuExternalLink, LuDownload, LuShieldCheck, LuEye } from 'react-icons/lu';
 import { api } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
@@ -42,6 +42,7 @@ export default function IntelItemPage() {
           {item.published_at && <span title={item.published_at}>published {relativeTime(item.published_at)}</span>}
           {item.cluster_id && item.cluster_id !== uid && <Link to={`/intel/items/${encodeURIComponent(item.cluster_id)}`}><Pill tone="cyan" title="near-duplicate cluster; links to its earliest member">cluster ↗</Pill></Link>}
           {item.cluster_id === uid && <Pill tone="cyan">cluster root</Pill>}
+          {item.cluster_truncated && <Pill tone="warning" title={item.cluster_truncated_why || 'the cluster was decided from part of its candidates'}>cluster bounded{item.cluster_truncated_why ? ` — ${item.cluster_truncated_why}` : ''}</Pill>}
           {isBreach && <Pill tone="danger">breach record</Pill>}
         </span>
       )}

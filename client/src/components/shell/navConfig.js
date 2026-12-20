@@ -2,7 +2,7 @@ import {
   LuMap, LuNewspaper, LuSearch, LuFolder, LuNetwork,
   LuChartPie, LuVideo, LuBellRing, LuMapPin, LuEye, LuShieldHalf,
   LuKey, LuUsers, LuSettings, LuLockKeyhole, LuDatabase, LuClock, LuScrollText,
-  LuSlidersHorizontal, LuLayers,
+  LuSlidersHorizontal, LuLayers, LuGitMerge, LuActivity,
 } from 'react-icons/lu';
 
 /**
@@ -43,12 +43,14 @@ export const CONSOLE_NAV = [
   { group: 'Discovery', to: '/console/alerts', label: 'Alerts', subtitle: 'Inbox, rules and channels, timeline', icon: LuBellRing, badge: 'unread' },
   { group: 'Discovery', to: '/console/aoi', label: 'Areas of interest', subtitle: 'Saved geofences for alert rules', icon: LuMapPin },
   { group: 'Discovery', to: '/console/watchlists', label: 'Watchlists', subtitle: 'Entities the workspace follows', icon: LuEye },
+  { group: 'Discovery', to: '/console/merge-review', label: 'Merge review', subtitle: 'Entity merges waiting for a decision', icon: LuGitMerge },
   { group: 'Discovery', to: '/console/breach-monitors', label: 'Breach monitors', subtitle: 'Watch an address or domain', icon: LuShieldHalf },
 
   { group: 'Configuration', to: '/console/api-keys', label: 'API keys', subtitle: 'Credentials & overlays', icon: LuKey },
   // Every member: the Switch tab lives here. Members is gated inside.
   { group: 'Configuration', to: '/console/workspace', label: 'Workspace', subtitle: 'Switch workspace · members (owner/admin) · report template', icon: LuUsers },
-  { group: 'Configuration', to: '/console/settings', label: 'Settings', subtitle: 'Appearance, limits', icon: LuSettings },
+  { group: 'Configuration', to: '/console/readouts', label: 'Server readouts', subtitle: 'Entity stats, vocabulary, categories, stories, metrics', icon: LuActivity },
+  { group: 'Configuration', to: '/console/settings', label: 'Settings', subtitle: 'Appearance, language, limits', icon: LuSettings },
 
   { group: 'Admin', to: '/console/admin', label: 'Admin panel', subtitle: 'Maintenance, breach corpus, thresholds, server', icon: LuLockKeyhole, requires: 'operator' },
   { group: 'Admin', to: '/console/database', label: 'Database', subtitle: 'Raw table browser', icon: LuDatabase, requires: 'operator' },

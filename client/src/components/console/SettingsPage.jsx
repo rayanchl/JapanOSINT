@@ -1,14 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { LuWifi, LuCircleCheck, LuCircleX, LuSun, LuMoon } from 'react-icons/lu';
 import { api } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import { savedStore } from '../../store/savedStore.js';
+import { clearLayerCatalogCache } from '../../hooks/useLayerCatalog.js';
+import { clearMapLayerCache } from '../../hooks/useMapLayers.js';
 import { ServerSettings } from '../auth/OnboardingFlow.jsx';
 import { ProbeActions } from './ApiKeysPage.jsx';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
+import { useT, LOCALES } from '../../i18n/index.js';
 import {
   Page, Section, Row, Pill, Button, Input, Segmented, ConfirmDialog,
   ErrorNotice, EmptyState, LoadingState, PagedFooter, cx, toast,
@@ -115,6 +118,7 @@ function BackendSection() {
 
 function AppearanceSection() {
   const [theme, setTheme] = useState(readTheme);
+  const { t, locale, setLocale } = useT();
   useEffect(() => {
     const onChange = (e) => { if (e.detail === 'light' || e.detail === 'dark') setTheme(e.detail); };
     window.addEventListener('osint:theme-change', onChange);
@@ -130,6 +134,9 @@ function AppearanceSection() {
           onChange={(t) => { setTheme(t); applyTheme(t); }}
           options={[{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }]}
         />
+      </Row>
+      <Row label={t('settings.language')} hint={t('settings.languageHint')}>
+        <Segmented value={locale} onChange={setLocale} options={LOCALES} />
       </Row>
       <Row label="Preview">
         <span className="flex items-center gap-1">{theme === 'dark' ? <LuMoon size={13} /> : <LuSun size={13} />}<span className="font-mono">{theme}</span></span>
@@ -160,7 +167,8 @@ function countCache() {
     for (let i = 0; i < sessionStorage.length; i += 1) {
       const k = sessionStorage.key(i);
       if (k && k.startsWith('useMapLayers:cache:')) layers += 1;
-      if (k === 'useLayerCatalog:v2') catalog = 1;
+      // The catalogue key carries the workspace (useLayerCatalog:v2:<tenant>).
+      if (k && k.startsWith('useLayerCatalog:v2')) catalog = 1;
     }
   } catch { /* blocked storage */ }
   return { layers, catalog };
@@ -173,11 +181,9 @@ function DataCacheSection() {
   useEffect(() => savedStore.subscribe((xs) => setSavedCount(xs.length)), []);
 
   const clearLayerCache = () => {
-    try {
-      const keys = [];
-      for (let i = 0; i < sessionStorage.length; i += 1) keys.push(sessionStorage.key(i));
-      keys.forEach((k) => { if (k && (k.startsWith('useMapLayers:cache:') || k === 'useLayerCatalog:v2')) sessionStorage.removeItem(k); });
-    } catch { /* ignore */ }
+    // The same helpers sign-out uses: memory and storage, every workspace key.
+    clearMapLayerCache();
+    clearLayerCatalogCache();
     setCache(countCache());
     toast('Layer cache cleared — layers refetch on next map open', { tone: 'success' });
   };

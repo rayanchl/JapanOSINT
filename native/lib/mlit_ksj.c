@@ -138,7 +138,9 @@ static void prop_set(cJSON *p, const char *k, cJSON *val /*takes ownership*/) {
 static cJSON *normalize(const ksj_cfg *cfg, cJSON *f, int i) {
   if (!f) return NULL;
   cJSON *geom = cJSON_GetObjectItemCaseSensitive(f, "geometry");
-  if (!geom || cJSON_IsNull(geom)) return NULL;
+  /* A feature with no geometry is still a record of the register: kept, with
+   * the spec's `"geometry": null`, rather than dropped. */
+  if (geom && cJSON_IsNull(geom)) geom = NULL;
   cJSON *props = cJSON_GetObjectItemCaseSensitive(f, "properties");
 
   /* resolve norm fields (alias chain) */
@@ -146,32 +148,66 @@ static cJSON *normalize(const ksj_cfg *cfg, cJSON *f, int i) {
   for (int k = 0; cfg->fields[k].key; k++)
     resolved[k] = pick_field(props, cfg->fields[k].aliases);
 
-  cJSON *geometry;
-  if (cfg->geometry == GEO_PRESERVE) {
-    geometry = cJSON_Duplicate(geom, 1);
-  } else {
-    double lon, lat;
-    if (!geom_to_point(geom, cfg->geometry, &lon, &lat)) return NULL;
-    geometry = cJSON_CreateObject();
-    cJSON_AddStringToObject(geometry, "type", "Point");
-    cJSON *co = cJSON_CreateArray();
-    cJSON_AddItemToArray(co, cJSON_CreateNumber(lon));
-    cJSON_AddItemToArray(co, cJSON_CreateNumber(lat));
-    cJSON_AddItemToObject(geometry, "coordinates", co);
-  }
-
+  /* THE UPSTREAM'S OWN FEATURE, kept whole (review 2026-12-13). This used to
+   * build a new properties object holding only the alias fields — every other
+   * KSJ attribute was discarded (rule 2) — replaced a line or polygon with a
+   * single derived Point, keyed every feature on its ARRAY INDEX (so one
+   * inserted feature re-keyed the rest), and wrote route_type "bus" where the
+   * upstream said nothing. Now: the upstream geometry and every upstream
+   * property are kept; the normalised names are ADDED beside them (never over
+   * an upstream key of the same name); the representative point is stored as
+   * labelled derived properties; the id is the upstream's, else a content
+   * hash; and a value the upstream did not give is null. */
   cJSON *feat = cJSON_CreateObject();
   cJSON_AddStringToObject(feat, "type", "Feature");
-  cJSON_AddItemToObject(feat, "geometry", geometry);
+  cJSON_AddItemToObject(feat, "geometry", geom ? cJSON_Duplicate(geom, 1) : cJSON_CreateNull());
 
-  cJSON *p = cJSON_CreateObject();
-  char idv[64];
-  snprintf(idv, sizeof idv, "%s_%d", cfg->id_prefix, i);
-  cJSON_AddStringToObject(p, cfg->id_field, idv);            /* [idField] */
+  cJSON *p = cJSON_IsObject(props) ? cJSON_Duplicate(props, 1) : cJSON_CreateObject();
+  if (!cJSON_GetObjectItemCaseSensitive(p, cfg->id_field)) {   /* [idField] */
+    cJSON *fid = cJSON_GetObjectItemCaseSensitive(f, "id");
+    char idv[96];
+    if (cJSON_IsString(fid) && fid->valuestring && fid->valuestring[0])
+      snprintf(idv, sizeof idv, "%.90s", fid->valuestring);
+    else if (cJSON_IsNumber(fid))
+      snprintf(idv, sizeof idv, "%.17g", fid->valuedouble);
+    else {
+      /* FNV-1a over the feature as served: stable across a re-ordered file. */
+      char *txt = cJSON_PrintUnformatted(f);
+      unsigned long long h = 1469598103934665603ULL;
+      for (const unsigned char *q = (const unsigned char *)(txt ? txt : ""); *q; q++)
+        h = (h ^ *q) * 1099511628211ULL;
+      free(txt);
+      snprintf(idv, sizeof idv, "%s_h%016llx", cfg->id_prefix, h);
+    }
+    cJSON_AddStringToObject(p, cfg->id_field, idv);
+  }
+  (void)i;
+  if (geom && cfg->geometry != GEO_PRESERVE) {
+    double lon, lat;
+    if (geom_to_point(geom, cfg->geometry, &lon, &lat)) {
+      cJSON_AddNumberToObject(p, "point_lon", lon);
+      cJSON_AddNumberToObject(p, "point_lat", lat);
+      cJSON_AddStringToObject(p, "point_basis",
+        cfg->geometry == GEO_MIDPOINT ? "derived: midpoint of the upstream geometry"
+        : cfg->geometry == GEO_CENTROID ? "derived: centroid of the upstream geometry"
+        : "derived: the upstream point");
+    }
+  }
 
   const char *norm_name = NULL;                              /* ...norm */
   for (int k = 0; cfg->fields[k].key; k++) {
     const char *key = cfg->fields[k].key;
+    cJSON *have = cJSON_GetObjectItemCaseSensitive(p, key);
+    int blank = have && (cJSON_IsNull(have) ||
+                         (cJSON_IsString(have) && (!have->valuestring || !have->valuestring[0])));
+    if (have && !(blank && resolved[k])) {
+      /* An upstream key of the same name with a value of its own is kept as
+       * the upstream wrote it; a blank one yields to the alias that answered. */
+      if (!strcmp(key, "name") && cJSON_IsString(have) && have->valuestring[0])
+        norm_name = have->valuestring;
+      continue;
+    }
+    if (have) cJSON_DeleteItemFromObjectCaseSensitive(p, key);
     cJSON *v = resolved[k] ? cJSON_Duplicate(resolved[k], 1)
                            : cJSON_CreateNull();
     cJSON_AddItemToObject(p, key, v);
@@ -179,21 +215,26 @@ static cJSON *normalize(const ksj_cfg *cfg, cJSON *f, int i) {
   }
 
   /* ...extras (Object.entries order; *_field stripped already) */
-  if (cfg->extra_name_ja)
+  if (cfg->extra_name_ja && !cJSON_GetObjectItemCaseSensitive(props, "name_ja"))
     prop_set(p, "name_ja", norm_name ? cJSON_CreateString(norm_name)
                                      : cJSON_CreateNull());
-  if (cfg->extra_status) {
+  if (cfg->extra_status && !cJSON_GetObjectItemCaseSensitive(props, "status")) {
+    /* Derived from the closing year the upstream gave; when it gave none the
+     * status is not known, and "active" would be a claim nobody made. */
     cJSON *cy = cJSON_GetObjectItemCaseSensitive(p, "closed_year");
-    int abolished = cy && !cJSON_IsNull(cy) &&
-                    !(cJSON_IsString(cy) && !cy->valuestring[0]);
-    prop_set(p, "status", cJSON_CreateString(abolished ? "abolished"
-                                                       : "active"));
+    if (!cy || cJSON_IsNull(cy))
+      prop_set(p, "status", cJSON_CreateNull());
+    else {
+      int abolished = !(cJSON_IsString(cy) && !cy->valuestring[0]);
+      prop_set(p, "status", cJSON_CreateString(abolished ? "abolished"
+                                                         : "active"));
+    }
   }
   if (cfg->extra_route_type) {
     cJSON *rt = cJSON_GetObjectItemCaseSensitive(p, "route_type");
     int has = rt && cJSON_IsString(rt) && rt->valuestring[0];
-    prop_set(p, "route_type",
-             cJSON_CreateString(has ? rt->valuestring : "bus"));
+    if (!has && !(rt && cJSON_IsNumber(rt)))
+      prop_set(p, "route_type", cJSON_CreateNull());   /* not given: unknown, never "bus" */
   }
   cJSON_AddStringToObject(p, "source", cfg->source_tag);
   cJSON_AddItemToObject(feat, "properties", p);

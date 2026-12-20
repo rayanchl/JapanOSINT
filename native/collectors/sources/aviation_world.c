@@ -260,17 +260,20 @@ static int hexdb_emit(intel_sink *sink, const cJSON *r, const char *hex) {
 }
 
 /* Query adsb.fi to resolve a registration/callsign to a currently-live hex.
- * Writes lowercase 6-hex into hexout (>=7 bytes). Returns 1 on success. */
+ * Writes lowercase 6-hex into hexout (>=7 bytes). Returns 1 on success, 0
+ * when adsb.fi answered and nothing is airborne under that name, -1 when
+ * adsb.fi was not read (a refusal is not "no live aircraft"). */
 static int adsbfi_resolve_hex(const source_ctx *ctx, const char *kind,
                               const char *enc, char *hexout) {
   char url[256];
   snprintf(url, sizeof url, "https://opendata.adsb.fi/api/v2/%s/%s", kind, enc);
   char *body = jo_get(ctx, url, NULL, "hexdb");
-  if (!body) return 0;
+  if (!body) return jo_fail_rc(jo_last_status(), 1);
   cJSON *root = cJSON_Parse(body); free(body);
-  if (!root) return 0;
+  if (!root) return -1;
   int ok = 0;
   cJSON *ac = cJSON_GetObjectItem(root, "ac");
+  if (!cJSON_IsArray(ac)) { cJSON_Delete(root); return -1; }
   if (cJSON_IsArray(ac) && cJSON_GetArraySize(ac) > 0) {
     const char *h = jo_sv(cJSON_GetArrayItem(ac, 0), "hex");  /* exhaustive-ok: registration->hex resolution step */
     if (h && is_hex6(h)) { snprintf(hexout, 7, "%s", h); ok = 1; }
@@ -287,10 +290,14 @@ static int run_hexdb(const source_ctx *ctx, intel_sink *sink, const char *q) {
     /* entity is a registration or callsign — resolve to a live hex first */
     char *enc = jo_urlencode(q);
     if (!enc) return 0;
-    int got = adsbfi_resolve_hex(ctx, "registration", enc, hex)
-           || adsbfi_resolve_hex(ctx, "callsign", enc, hex);
+    int r1 = adsbfi_resolve_hex(ctx, "registration", enc, hex);
+    int r2 = r1 == 1 ? 1 : adsbfi_resolve_hex(ctx, "callsign", enc, hex);
     free(enc);
-    if (!got) { fprintf(stderr, "[hexdb] no live hex for '%s'\n", q); return 0; }
+    if (r1 != 1 && r2 != 1) {
+      if (r1 < 0 || r2 < 0) return -1;      /* adsb.fi not read: not "none" */
+      fprintf(stderr, "[hexdb] no live hex for '%s'\n", q);
+      return 0;
+    }
   }
 
   char url[128];

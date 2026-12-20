@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import od_publisher_tags as T
 import od_publisher_categories as pc
+import jo_tls  # THE TLS context for tools (CLAUDE.md rule 4): reaches what the engine reaches
 
 CACHE = '/tmp/od_desc'
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,7 +43,7 @@ def get(url):
     _last[host] = time.time()
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/json'})
     try:
-        with urllib.request.urlopen(req, timeout=40) as resp:
+        with urllib.request.urlopen(req, timeout=40, context=jo_tls.context()) as resp:
             body = resp.read()
         if body[:2] == b'\x1f\x8b':
             import gzip

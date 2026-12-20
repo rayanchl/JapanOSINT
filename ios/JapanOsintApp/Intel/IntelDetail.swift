@@ -27,6 +27,10 @@ struct IntelDetail: View {
     /// Roadmap 27 — media assets (EXIF/OCR/pHash) for this item, fetched in
     /// `load()`; the Media section stays hidden when empty.
     @State private var media: [MediaAsset] = []
+    /// The entities / media request failed. Each used to be folded into `[]`,
+    /// which hid the section exactly as "this item has none" does.
+    @State private var entitiesError: String?
+    @State private var mediaError: String?
     @State private var revealed: RevealResult?
     @State private var revealing = false
     @State private var revealError: String?
@@ -93,6 +97,11 @@ struct IntelDetail: View {
                                          if let u = dup.uid { openDuplicateUID = u }
                                      })
                     }
+                    if listItem?.cluster_truncated == true {
+                        Text("Cluster bounded: decided from part of its candidates"
+                             + (listItem?.cluster_truncated_why.map { " — \($0)" } ?? ""))
+                            .font(.caption).foregroundColor(theme.warning)
+                    }
                     // Roadmap 29 — original / translated / both. Replaces the
                     // plain body block when a translation came back with the
                     // list, so the machine-output banner always travels with
@@ -129,6 +138,10 @@ struct IntelDetail: View {
                         .buttonStyle(.borderedProminent)
                     }
                     if !entities.isEmpty { entityChips }
+                    if let entitiesError {
+                        Text("Entities could not be loaded — \(entitiesError)")
+                            .font(.caption).foregroundStyle(theme.warning)
+                    }
                     if isBreach && hasSecret { revealSection }
                     if let prov = item.provenance {
                         Text("Provenance").font(.headline).foregroundStyle(theme.text)
@@ -160,6 +173,10 @@ struct IntelDetail: View {
                     // fetches its own data and renders nothing until it has some.
                     if !media.isEmpty {
                         MediaSection(assets: media)
+                    }
+                    if let mediaError {
+                        Text("Media could not be loaded — \(mediaError)")
+                            .font(.caption).foregroundStyle(theme.warning)
                     }
                     EvidenceSection(itemUid: uid)
                     AnnotationsSection(refType: "intel_item", refId: uid)
@@ -414,14 +431,27 @@ struct IntelDetail: View {
         defer { loading = false }
         do {
             item = try await apiClient.api.intelItem(uid: uid)
-            // Non-fatal: an item with no extracted entities simply shows no chips.
-            entities = (try? await apiClient.api.itemEntities(uid: uid)) ?? []
-            // Roadmap 27 — EXIF/OCR/pHash media for this item, if any. Best
-            // effort: no media just means the section stays hidden.
-            media = (try? await apiClient.api.mediaAssets(forItem: uid)) ?? []
             error = nil
         } catch let err {
             error = err.localizedDescription
+            return
+        }
+        // Non-fatal for the item itself, but a FAILED request is named: an
+        // item with no extracted entities shows no chips, and one whose
+        // entities could not be fetched says so.
+        do {
+            entities = try await apiClient.api.itemEntities(uid: uid)
+            entitiesError = nil
+        } catch let err {
+            entitiesError = err.localizedDescription
+        }
+        // Roadmap 27 — EXIF/OCR/pHash media for this item, if any. No media
+        // keeps the section hidden; a failed request does not.
+        do {
+            media = try await apiClient.api.mediaAssets(forItem: uid)
+            mediaError = nil
+        } catch let err {
+            mediaError = err.localizedDescription
         }
     }
 

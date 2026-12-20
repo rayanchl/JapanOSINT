@@ -43,9 +43,18 @@ export function serviceStatusView(svc) {
   return { ...v, note };
 }
 
-/** Status of one results.services[] call — pipeline.c pipeline_service_status. */
+/** Status of one results.services[] call — pipeline.c pipeline_service_status.
+ *  The server's judged `outcome` (result_judge.h) decides when it is present:
+ *  data -> completed, empty -> empty, not_obtained -> gated when the reason
+ *  is a missing credential, else failed. A call stored before `outcome`
+ *  existed falls back to the older success/error fields. */
 export function callStatus(call) {
   if (!call) return 'pending';
+  if (call.outcome === 'data') return 'completed';
+  if (call.outcome === 'empty') return call.error === 'needs_credential' ? 'gated' : 'empty';
+  if (call.outcome === 'not_obtained') {
+    return call.outcome_why === 'not_configured' || call.error === 'needs_credential' ? 'gated' : 'failed';
+  }
   if (call.success) return 'completed';
   if (call.error === 'no_data') return 'empty';
   if (call.error === 'needs_credential') return 'gated';

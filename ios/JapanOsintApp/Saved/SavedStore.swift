@@ -77,45 +77,61 @@ final class SavedStore: ObservableObject {
     func toggle(_ feature: GeoFeature) -> Bool {
         if contains(id: feature.id) {
             remove(id: feature.id)
-            Haptics.tap()
-            return false
+            // The store's own answer: a failed write leaves it saved.
+            let saved = contains(id: feature.id)
+            if !saved { Haptics.tap() }
+            return saved
         }
         if let item = SavedItem.from(feature) {
             add(item)
-            Haptics.success()
-            return true
+            let saved = contains(id: feature.id)
+            if saved { Haptics.success() }
+            return saved
         }
         Haptics.warning()
         return false
     }
 
     func add(_ item: SavedItem) {
-        deleteRows(matching: item.id)
+        // Inserting after a failed lookup could leave two rows for one id.
+        guard deleteRows(matching: item.id) else { return }
         context.insert(SavedFeature(from: item))
         save()
         refresh()
     }
 
     func remove(id: String) {
-        deleteRows(matching: id)
+        guard deleteRows(matching: id) else { return }
         save()
         refresh()
     }
 
     func clearAll() {
-        try? context.delete(model: SavedFeature.self)
+        do {
+            try context.delete(model: SavedFeature.self)
+        } catch {
+            lastError = "Couldn’t clear bookmarks: \(error.localizedDescription)"
+            return
+        }
         save()
         refresh()
     }
 
     // MARK: - Internals
 
-    private func deleteRows(matching id: String) {
+    /// False (and `lastError` set) when the rows could not be looked up.
+    @discardableResult
+    private func deleteRows(matching id: String) -> Bool {
         let descriptor = FetchDescriptor<SavedFeature>(
             predicate: #Predicate { $0.id == id }
         )
-        if let existing = try? context.fetch(descriptor) {
-            for row in existing { context.delete(row) }
+        do {
+            for row in try context.fetch(descriptor) { context.delete(row) }
+            return true
+        } catch {
+            lastError = "Couldn’t read bookmarks: \(error.localizedDescription)"
+            Haptics.error()
+            return false
         }
     }
 
@@ -123,8 +139,13 @@ final class SavedStore: ObservableObject {
         let descriptor = FetchDescriptor<SavedFeature>(
             sortBy: [SortDescriptor(\.savedAt, order: .reverse)]
         )
-        let rows = (try? context.fetch(descriptor)) ?? []
-        items = rows.map { $0.toSavedItem() }
+        do {
+            items = try context.fetch(descriptor).map { $0.toSavedItem() }
+        } catch {
+            // A failed read is not "no bookmarks": keep what is on screen and
+            // say the store could not be read.
+            lastError = "Couldn’t read bookmarks: \(error.localizedDescription)"
+        }
     }
 
     private func save() {

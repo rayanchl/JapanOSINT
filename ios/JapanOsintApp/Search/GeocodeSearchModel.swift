@@ -22,6 +22,11 @@ final class GeocodeSearchModel: ObservableObject {
     @Published var featureHits: [TaggedFeatureHit] = []
     @Published var loading: Bool = false
     @Published var showResults: Bool = false
+    /// The last place search failed (502: every provider failed, or the
+    /// request did not complete) — never shown as "no places".
+    @Published var geocodeError: String?
+    /// 200 with `partial_error`: one of the two queries got no answer.
+    @Published var partialError: String?
     /// Snapshot of the bilingual query for the in-flight search. Written by
     /// `BilingualSearchModifier` (via the view that owns this model) and
     /// consumed by `runSearch`. Drives the "Also searching" chip in the bar.
@@ -37,6 +42,8 @@ final class GeocodeSearchModel: ObservableObject {
         hits = []
         featureHits = []
         showResults = false
+        geocodeError = nil
+        partialError = nil
         bilingual = .empty
     }
 
@@ -62,9 +69,9 @@ final class GeocodeSearchModel: ObservableObject {
     }
 
     /// Local active-layer search runs first (synchronous + cheap) so results
-    /// surface before the geocode round-trip completes. Geocode failures are
-    /// swallowed silently — the dropdown just keeps whatever feature hits it
-    /// already has.
+    /// surface before the geocode round-trip completes. A geocode failure is
+    /// kept in `geocodeError` and shown in the dropdown beside whatever feature
+    /// hits it already has — never as "no places".
     ///
     /// Bilingual: when `bilingual.translated` is set, local feature search
     /// runs against both strings and dedupes by feature id; the geocode
@@ -91,13 +98,17 @@ final class GeocodeSearchModel: ObservableObject {
 
         loading = true
         defer { loading = false }
+        geocodeError = nil
+        partialError = nil
         do {
             let resp = try await api.geocode(query: trimmed, queryAlt: bilingual.translated)
             hits = resp.results
-            showResults = !hits.isEmpty || !featureHits.isEmpty
+            partialError = resp.partial_error
+            showResults = !hits.isEmpty || !featureHits.isEmpty || partialError != nil
         } catch {
             hits = []
-            showResults = !featureHits.isEmpty
+            geocodeError = error.localizedDescription
+            showResults = true
         }
     }
 }

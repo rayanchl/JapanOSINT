@@ -31,6 +31,12 @@ describe('service status mapping (rule 1: outcomes stay distinct)', () => {
     expect(callStatus({ success: false, error: 'needs_credential' })).toBe('gated');
     expect(callStatus({ success: false, error: 'service_error' })).toBe('failed');
   });
+  it('reads the judged outcome before success when the server sends one', () => {
+    expect(callStatus({ success: true, outcome: 'not_obtained', outcome_why: 'refused' })).toBe('failed');
+    expect(callStatus({ success: true, outcome: 'empty' })).toBe('empty');
+    expect(callStatus({ success: false, outcome: 'not_obtained', outcome_why: 'not_configured' })).toBe('gated');
+    expect(callStatus({ success: false, outcome: 'data' })).toBe('completed');
+  });
   it('counts statuses, folding the error alias into failed', () => {
     const c = statusCounts([{ status: 'running' }, { status: 'error' }, { status: 'failed' }, { status: 'gated' }, { status: 'weird' }]);
     expect(c).toMatchObject({ running: 1, failed: 2, gated: 1, other: 1 });

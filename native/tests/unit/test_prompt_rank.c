@@ -151,6 +151,33 @@ int main(void) {
   printf("  second view (phase 2 / synthesis) sends nothing new: ok\n");
   prompt_rank_free(pr);
 
+  /* 4b. JO_PROMPT_RERANK_MAX below keep (3 < 8): the first 3 slots go by score
+   * among records 0..2, the other 5 follow positionally from record 3, and
+   * nothing is read past the 3 scores (it read sc[3..7] out of bounds). */
+  {
+    setenv("JO_PROMPT_RERANK_MAX", "3", 1);
+    cJSON *recs = cJSON_CreateArray();
+    for (int i = 0; i < 20; i++) {
+      cJSON *r = cJSON_CreateObject();
+      char t[96];
+      snprintf(t, sizeof t, i == 2 ? "acme shipping holdings %d" : "zoning permit bakery %d", i);
+      cJSON_AddStringToObject(r, "title", t);
+      cJSON_AddNumberToObject(r, "n", i);
+      cJSON_AddItemToArray(recs, r);
+    }
+    prompt_rank *p3 = prompt_rank_new("acme shipping");
+    int rk = 0;
+    assert(prompt_rank_select(p3, recs, 8, &rk) == 1 && rk == 3);
+    assert(cJSON_GetArraySize(recs) == 8);
+    assert(cJSON_GetObjectItem(cJSON_GetArrayItem(recs, 0), "n")->valueint == 2);
+    for (int k = 3; k < 8; k++)
+      assert(cJSON_GetObjectItem(cJSON_GetArrayItem(recs, k), "n")->valueint == k);
+    prompt_rank_free(p3);
+    cJSON_Delete(recs);
+    unsetenv("JO_PROMPT_RERANK_MAX");
+    printf("  rerank max below keep: scored first, rest positional, no OOB: ok\n");
+  }
+
   /* 5. a server that stops answering: positional, ranker off */
   pr = prompt_rank_new("acme shipping");
   setenv("JO_EMBED_URL", "http://127.0.0.1:1", 1);

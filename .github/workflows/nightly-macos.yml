@@ -1,0 +1,63 @@
+# The FULL unit suite on macOS, nightly. The per-push `macos` job in ci.yml
+# skips test_s* (JO_UNIT_SKIP='^test_s') to fit its budget, and the macOS leg
+# cannot run the suite offline (no unprivileged network namespaces), so the
+# skipped half and the networked tests run here once a day on main instead of
+# never. A separate workflow so the nightly does not re-run all of ci.yml.
+name: nightly-macos
+
+on:
+  schedule:
+    - cron: "17 3 * * *"        # 03:17 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos-full:
+    runs-on: macos-latest
+    timeout-minutes: 180
+    env:
+      JO_SCHEMA: ${{ github.workspace }}/native/core/schema.sql
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve the scratch DB path
+        run: echo "JO_DB=$RUNNER_TEMP/ci-macos-nightly.db" >> "$GITHUB_ENV"
+
+      - name: Install build dependencies
+        run: |
+          for f in curl openssl@3 mecab mecab-ipadic pkg-config ccache; do
+            brew list --formula "$f" >/dev/null 2>&1 || brew install "$f"
+          done
+
+      # Restores the per-push macOS job's cache (ci.yml, job `macos`); saves
+      # under its own key so the two never race.
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ccache-macos-${{ runner.os }}-${{ github.job }}-${{ github.sha }}
+          restore-keys: |
+            ccache-macos-${{ runner.os }}-${{ github.job }}-
+            ccache-macos-${{ runner.os }}-macos-
+            ccache-macos-${{ runner.os }}-
+
+      - name: Build
+        working-directory: native
+        env:
+          CC: ccache cc
+          CCACHE_DIR: ${{ runner.temp }}/ccache
+          CCACHE_MAXSIZE: 1G
+        run: |
+          make -j"$(sysctl -n hw.ncpu)"
+          ccache -s | head -8
+
+      - name: Selftest
+        working-directory: native
+        run: make selftest
+
+      - name: Unit tests (all, test_s* included)
+        working-directory: native
+        run: make unit

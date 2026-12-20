@@ -11,8 +11,11 @@
  * the client is wrong — 'T' (0x54) sorts after ' ' (0x20). Every timestamp is
  * therefore normalised in SQL to a single fixed-width form,
  * strftime('%Y-%m-%dT%H:%M:%SZ', ts), before it is compared, bucketed, sorted
- * or handed out as a cursor. A row whose timestamp SQLite cannot parse
- * normalises to NULL and is silently excluded (it has no place on a timeline).
+ * or handed out as a cursor. An intel item whose published_at SQLite cannot
+ * parse is placed at its fetched_at (2026-12-13; it used to normalise to NULL
+ * and be excluded without a word); meta.item_time states the rule. Buckets
+ * are UTC hours/days (meta.bucket_tz): no 'localtime' anywhere, and a stored
+ * offset is converted to UTC by the parser.
  *
  * ── Tenant isolation (read this before changing any SQL) ────────────────────
  * intel_items and alert_events carry `tenant_id` and are filtered on it
@@ -76,7 +79,8 @@
  *            sort/cursor key ("i:"|"m:"|"a:" prefixed); clients should treat
  *            it as opaque and navigate with `uid`.
  *   page     {"next_cursor":str|null,"limit":int,"total":null}
- *   meta     {"fetched_at","bucket","since","until","totals":{intel,mentions,
+ *   meta     {"fetched_at","bucket","bucket_tz","item_time","since","until",
+ *             "totals":{intel,mentions,
  *             alerts},"filters":{source,bbox,case_id},"notes":[str,…]}
  *
  * Errors: 400 {"error":"invalid_bucket"|"invalid_limit"|"invalid_bbox"|

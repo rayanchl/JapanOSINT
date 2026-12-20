@@ -122,8 +122,16 @@ typedef struct {
  * 2 = alert_events; the arrays are parallel and the loop below is written once
  * for all three. `i` is always the intel item a row hangs off — the sole
  * source of title/source_id/lat/lon, and (for stream 1) the tenant predicate. */
+/* An item's time is its published_at WHEN THAT PARSES, else its fetched_at
+ * (2026-12-13). COALESCE(published_at,fetched_at) took a published_at that
+ * SQLite cannot read ("2026年12月1日", "Mon, 01 Dec 2026 ...") and strftime()
+ * of it was NULL, so the row was in no bucket and in no window: counted
+ * nowhere, silently. datetime() is NULL for exactly those, so they fall back
+ * to the time we fetched them; meta.notes says so. Every bucket is a UTC hour
+ * or day: strftime() without 'localtime', and an offset in the stored value
+ * (+09:00) is converted to UTC by the same parser. */
 static const char *TSCOL[3] = {
-  "COALESCE(i.published_at,i.fetched_at)", "em.created_at", "e.matched_at" };
+  "COALESCE(datetime(i.published_at),i.fetched_at)", "em.created_at", "e.matched_at" };
 static const char *FROMX[3] = {
   "FROM intel_items i",
   /* INNER: a mention whose parent item is absent or belongs to another tenant
@@ -553,6 +561,9 @@ char *timelineapi_query(db_handle *db, const tenant_ctx *t,
   cJSON *meta = cJSON_CreateObject();
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddStringToObject(meta, "bucket", by_hour ? "hour" : "day");
+  cJSON_AddStringToObject(meta, "bucket_tz", "UTC");
+  cJSON_AddStringToObject(meta, "item_time",
+    "published_at when it parses as a date, else fetched_at");
   cJSON_AddStringToObject(meta, "since", since_n);
   cJSON_AddStringToObject(meta, "until", until_n);
   cJSON_AddItemToObject(meta, "totals",  totals);

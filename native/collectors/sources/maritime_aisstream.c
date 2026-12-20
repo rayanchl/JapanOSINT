@@ -368,6 +368,7 @@ static const source_def aisstream_def = {
   .url = "https://aisstream.io",
   .description = "aisstream.io — one ship's live AIS by MMSI (WebSocket subscription "
     "filtered to that MMSI for a bounded window; needs AISSTREAM_KEY or AIS_API_KEY)",
-  .layer = NULL, .free_tier = 1, .accepts = "mmsi",
+  /* an MMSI is a vessel's number; "mmsi" named no type and was ignored */
+  .layer = NULL, .free_tier = 1, .accepts = "vessel",
 };
 REGISTER_SOURCE(aisstream_def)

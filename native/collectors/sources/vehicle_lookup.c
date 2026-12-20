@@ -245,13 +245,17 @@ static int parse_ymm(const char *q, char *year, size_t ycap,
   return year[0] && *nwords >= 2;
 }
 
-/* Join words[a..b) with single spaces. */
-static void join_words(char words[][64], int a, int b, char *out, size_t cap) {
+/* Join words[a..b) with single spaces. Returns 1 when everything fitted, 0
+ * when `out` was too small (it then holds a clipped string the caller must not
+ * ask an upstream about). A buffer of VEH_MAX_WORDS * 64 always fits. */
+static int join_words(char words[][64], int a, int b, char *out, size_t cap) {
   out[0] = 0;
   for (int i = a; i < b; i++) {
     size_t u = strlen(out);
-    snprintf(out + u, cap - u, "%s%s", i > a ? " " : "", words[i]);
+    int w = snprintf(out + u, cap - u, "%s%s", i > a ? " " : "", words[i]);
+    if (w < 0 || (size_t)w >= cap - u) return 0;
   }
+  return 1;
 }
 
 /* Step 1-2: ask vPIC which models `make` had in `year`, and find `model`
@@ -335,14 +339,16 @@ static int run_ymm_mask(const source_ctx *ctx, intel_sink *sink, const char *svc
   char year[8], words[VEH_MAX_WORDS][64];
   int nw = 0;
   if (!parse_ymm(q, year, sizeof year, words, &nw)) return 0;   /* not this shape */
-  char make[200], model[200], mk[128], md[128];
+  /* make and model hold up to VEH_MAX_WORDS words of 63 bytes: at 200 a long
+   * model name was clipped and vPIC was asked about a model nobody typed. */
+  char make[VEH_MAX_WORDS * 64], model[VEH_MAX_WORDS * 64], mk[128], md[128];
   int vpic_failed = 0;
   cJSON *match = NULL;
   int hit = 0;
   /* the make is the first one or two words ("Land Rover", "Alfa Romeo") */
   for (int k = 1; k <= 2 && k < nw && !hit; k++) {
-    join_words(words, 0, k, make, sizeof make);
-    join_words(words, k, nw, model, sizeof model);
+    if (!join_words(words, 0, k, make, sizeof make) ||
+        !join_words(words, k, nw, model, sizeof model)) return 0;   /* cannot happen at this size */
     int r = vpic_match_model(ctx, svc, make, model, year, mk, sizeof mk, md, sizeof md, &match);
     if (r < 0) vpic_failed = 1;
     else if (r > 0) hit = 1;

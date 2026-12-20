@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import { visibleConsoleNav, groupBy } from './navConfig.js';
 import { useUnreadCount } from './AppShell.jsx';
 import { Page, Section, Row, Button, ConfirmDialog, cx } from '../ui/kit.jsx';
+import { useT, navText, navGroupText } from '../../i18n/index.js';
 
 /**
  * The Console hub — the phone's fourth tab on iOS (`ConsoleHub`). On wide
@@ -15,11 +16,12 @@ export default function ConsoleHubPage() {
   const unread = useUnreadCount();
   const [confirmOut, setConfirmOut] = useState(false);
   const groups = groupBy(visibleConsoleNav(auth));
+  const { t } = useT();
 
   return (
-    <Page title="Console" subtitle="Operations, discovery and configuration surfaces for this workspace.">
+    <Page title={t('console.title')} subtitle={t('console.subtitle')}>
       {groups.map((g) => (
-        <Section key={g.group} label={g.group} padded={false}>
+        <Section key={g.group} label={navGroupText(t, g.group)} padded={false}>
           <ul className="divide-y divide-osint-border">
             {g.rows.map((r) => (
               <li key={r.to}>
@@ -28,8 +30,8 @@ export default function ConsoleHubPage() {
                     <r.icon size={15} />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-medium text-osint-text">{r.label}</span>
-                    <span className="block text-[11px] text-osint-muted">{r.subtitle}</span>
+                    <span className="block text-sm font-medium text-osint-text">{navText(t, r)}</span>
+                    <span className="block text-[11px] text-osint-muted">{navText(t, r, 'subtitle')}</span>
                   </span>
                   {r.badge === 'unread' && unread > 0 && (
                     <span className="font-mono text-[10px] rounded-full bg-accent text-black px-1.5">{unread}</span>
@@ -42,11 +44,11 @@ export default function ConsoleHubPage() {
         </Section>
       ))}
 
-      <Section label="Account">
-        {auth.accountEmail && <Row label="Signed in as">{auth.accountEmail}</Row>}
-        {auth.tenantName && <Row label="Workspace">{auth.tenantName}{auth.role ? ` · ${auth.role}` : ''}</Row>}
-        <Row label={<span className="text-neon-red">Disconnect</span>} hint="Switch backend, workspace or account.">
-          <Button variant="danger" size="sm" onClick={() => setConfirmOut(true)}>Disconnect</Button>
+      <Section label={t('console.account')}>
+        {auth.accountEmail && <Row label={t('console.signedInAs')}>{auth.accountEmail}</Row>}
+        {auth.tenantName && <Row label={t('console.workspace')}>{auth.tenantName}{auth.role ? ` · ${auth.role}` : ''}</Row>}
+        <Row label={<span className="text-neon-red">{t('shell.disconnect')}</span>} hint={t('console.disconnectHint')}>
+          <Button variant="danger" size="sm" onClick={() => setConfirmOut(true)}>{t('shell.disconnect')}</Button>
         </Row>
       </Section>
 
@@ -54,9 +56,9 @@ export default function ConsoleHubPage() {
         open={confirmOut}
         onClose={() => setConfirmOut(false)}
         onConfirm={() => { setConfirmOut(false); auth.signOut(); }}
-        title="Disconnect?"
-        confirmLabel="Disconnect"
-        message="Signs you out and returns to the sign-in screen. Saved items and cached layers in this browser are kept."
+        title={t('shell.disconnectQ')}
+        confirmLabel={t('shell.disconnect')}
+        message={t('shell.disconnectMsg')}
       />
       <div className={cx('h-4')} />
     </Page>

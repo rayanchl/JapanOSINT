@@ -6,6 +6,8 @@
 #include "fts.h"
 #include "breach_meta.h"
 #include "breach_adapter.h"
+#include "intel_attr.h"      /* INTEL_ATTR_VISIBLE: a workspace's search rows */
+#include "simhash.h"         /* simhash_cluster_truncated */
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
 #include <stdio.h>
@@ -17,6 +19,7 @@
 #include "source_trust.h"
 #include "../lib/jocore.h"   /* jo_iso_now */
 #include "lib/joenv.h"
+#include "fts_schema.h"     /* fts_index_search_state */
 
 /* explicit column order shared by item-by-uid and list-items so rows can be
  * read by fixed index (== rowToItem field access in intelStore.js). */
@@ -117,7 +120,18 @@ cJSON *intelapi_row_to_item(sqlite3_stmt *s, int full) {
    * earliest member) only when the row has been fingerprinted and clustered:
    * a row that is not in any cluster carries no key rather than a null, so
    * the pre-simhash contract fixtures stay byte-identical. */
-  if (c_cl && *c_cl) cJSON_AddStringToObject(out,"cluster_id", c_cl);
+  if (c_cl && *c_cl) {
+    cJSON_AddStringToObject(out,"cluster_id", c_cl);
+    /* A cluster a bound decided from part of what it could have seen says so
+     * on the row (simhash_cluster_truncated), never only in a log. Absent
+     * when no bound was hit, so ordinary rows are unchanged. */
+    db_handle sh = { sqlite3_db_handle(s) };
+    char why[256];
+    if (c_uid && simhash_cluster_truncated(&sh, c_uid, why, sizeof why) > 0) {
+      cJSON_AddTrueToObject(out, "cluster_truncated");
+      cJSON_AddStringToObject(out, "cluster_truncated_why", why);
+    }
+  }
   /* The story this item joined (core/story.h; separate from simhash's
    * cluster_id) and how novel it was against its nearest neighbours. Both
    * were computed by the embed hook and returned by no route, so the stories
@@ -156,8 +170,8 @@ char *intelapi_item_by_uid_tenant(db_handle *db, const char *uid,
   static const char *Q_ANY =
     "SELECT " ITEM_COLS " FROM intel_items WHERE uid=?1";
   static const char *Q_TENANT =
-    "SELECT " ITEM_COLS " FROM intel_items WHERE uid=?1"
-    " AND tenant_id IN (?2,'legacy')";
+    "SELECT " ITEM_COLS " FROM intel_items WHERE uid=?1 AND "
+    INTEL_ATTR_VISIBLE("intel_items.tenant_id", "intel_items.uid", "?2");
   int scoped = tenant && *tenant;
   sqlite3_stmt *s;
   if (sqlite3_prepare_v2(db->h, scoped ? Q_TENANT : Q_ANY, -1, &s, NULL)
@@ -276,9 +290,16 @@ int intelapi_where(const intel_items_query *Q, char *wbuf, size_t cap,
    * fragment a clamp drops. `IN (?,'legacy')` because intel_items.tenant_id is
    * NOT NULL DEFAULT 'legacy' (schema.sql:308) — the `IS NULL OR tenant_id=?`
    * spelling used for the nullable `entities` column returns nothing here.
-   * NULL/"" leaves the predicate off; see intel_items_query::tenant. */
-  if (Q && Q->tenant && *Q->tenant)
-                             { WPUSH("intel_items.tenant_id IN (?,'legacy')"); if (nb < maxb) bnd[nb++] = Q->tenant; }
+   * NULL/"" leaves the predicate off; see intel_items_query::tenant.
+   * The shared corpus is narrowed by INTEL_ATTR_VISIBLE (core/intel_attr.h):
+   * a shared row another workspace's search produced is not this one's. The
+   * macro names its parameter twice and these are anonymous `?`, so the
+   * tenant is bound twice, in text order. */
+  if (Q && Q->tenant && *Q->tenant) {
+    WPUSH(INTEL_ATTR_VISIBLE("intel_items.tenant_id", "intel_items.uid", "?"));
+    if (nb < maxb) bnd[nb++] = Q->tenant;
+    if (nb < maxb) bnd[nb++] = Q->tenant;
+  }
   if (Q && Q->source)        { WPUSH("intel_items.source_id = ?");        if (nb < maxb) bnd[nb++] = Q->source; }
   if (Q && Q->since)         { WPUSH("COALESCE(intel_items.published_at,intel_items.fetched_at) >= ?"); if (nb < maxb) bnd[nb++] = Q->since; }
   if (Q && Q->until)         { WPUSH("COALESCE(intel_items.published_at,intel_items.fetched_at) <= ?"); if (nb < maxb) bnd[nb++] = Q->until; }
@@ -370,9 +391,16 @@ int intelapi_relevance_uids(db_handle *db, const intel_items_query *Q, int k,
  *
  * The breach branch below takes no tenant: breach_items is a global catalog
  * with no tenant column, gated instead by httpd.c's breach_gate(). */
-char *intelapi_list_items_st(db_handle *db, const intel_items_query *Q,
-                             int *status) {
+static char *fts_match_any(const char *q, const char *q_alt);
+
+/* `any`: the RECALL FALLBACK (core/fts.h fts_query_expr_any) — the same
+ * tokens OR'd, asked by intelapi_list_items_st() only after the AND
+ * expression matched nothing; the answer then says meta.match="any_token".
+ * *rows_out = rows on the page. */
+static char *list_items_impl(db_handle *db, const intel_items_query *Q,
+                             int *status, int any, int *rows_out) {
   if (status) *status = 200;
+  if (rows_out) *rows_out = 0;
 
   /* Resolve the sort FIRST: a ranking request that cannot be honoured must
    * not silently become the date feed. */
@@ -459,7 +487,8 @@ char *intelapi_list_items_st(db_handle *db, const intel_items_query *Q,
    * i.e. the text filter is dropped rather than the request failing — the
    * same shape as any other unparseable filter here, and disclosed in
    * meta.q_applied / meta.notes. */
-  char *matchq = Q ? intelapi_fts_match(Q->q, Q->q_alt) : NULL;
+  char *matchq = !Q ? NULL : any ? fts_match_any(Q->q, Q->q_alt)
+                                 : intelapi_fts_match(Q->q, Q->q_alt);
   int has_q = matchq != NULL;
   char *segq = matchq;
 
@@ -751,6 +780,27 @@ char *intelapi_list_items_st(db_handle *db, const intel_items_query *Q,
     }
     if (notes) cJSON_AddItemToObject(meta, "notes", notes);
   }
+  /* An OR match is weaker than the AND one the caller asked for: said so. */
+  if (any) cJSON_AddStringToObject(meta, "match", "any_token");
+  /* A text match answered while the index is between two segmentations
+   * (core/fts_schema.h v4): said in the answer, not only in the log. */
+  if (has_q) {
+    long long rdone = 0, rtotal = -1;
+    const char *rst = fts_index_search_state(&rdone, &rtotal);
+    if (rst) {
+      cJSON *fi = cJSON_AddObjectToObject(meta, "fts_index");
+      cJSON_AddStringToObject(fi, "state", rst);
+      cJSON_AddNumberToObject(fi, "reindexed", (double)rdone);
+      if (rtotal >= 0) cJSON_AddNumberToObject(fi, "total", (double)rtotal);
+      else             cJSON_AddNullToObject(fi, "total");
+      cJSON_AddStringToObject(fi, "note",
+        "the full-text index is not fully in its current segmentation: rows "
+        "not yet re-indexed match through the previous form only, so a "
+        "width/kana variant of the query can miss them until the re-index "
+        "ends (/api/status ftsIndex)");
+    }
+  }
+  if (rows_out) *rows_out = cJSON_GetArraySize(data);
 
   cJSON *env = cJSON_CreateObject();
   cJSON_AddItemToObject(env, "data", data);
@@ -762,8 +812,46 @@ char *intelapi_list_items_st(db_handle *db, const intel_items_query *Q,
   return js;
 }
 
+char *intelapi_list_items_st(db_handle *db, const intel_items_query *Q,
+                             int *status) {
+  int st = 200, rows = 0;
+  char *js = list_items_impl(db, Q, &st, 0, &rows);
+  /* A first page whose AND match found nothing is asked again with any
+   * token (not a later page: its cursor belongs to the AND scan). */
+  if (js && st == 200 && rows == 0 && Q && Q->q && *Q->q &&
+      !(Q->cursor && *Q->cursor)) {
+    char *a = intelapi_fts_match(Q->q, Q->q_alt), *b = fts_match_any(Q->q, Q->q_alt);
+    int differs = a && b && strcmp(a, b) != 0;
+    free(a); free(b);
+    if (differs) {
+      int st2 = 200, rows2 = 0;
+      char *js2 = list_items_impl(db, Q, &st2, 1, &rows2);
+      if (js2 && st2 == 200 && rows2 > 0) { free(js); js = js2; }
+      else free(js2);
+    }
+  }
+  if (status) *status = st;
+  return js;
+}
+
 char *intelapi_list_items(db_handle *db, const intel_items_query *Q) {
   return intelapi_list_items_st(db, Q, NULL);
+}
+
+/* intelapi_fts_match's OR form: each side through fts_query_expr_any. */
+static char *fts_match_any(const char *q, const char *q_alt) {
+  if (!q || !*q) return NULL;
+  char *ea = fts_query_expr_any(q);
+  char *eb = (q_alt && *q_alt) ? fts_query_expr_any(q_alt) : NULL;
+  if (ea && eb && strcmp(ea, eb) != 0) {
+    size_t n = strlen(ea) + strlen(eb) + 12;
+    char *m = malloc(n);
+    if (m) snprintf(m, n, "(%s) OR (%s)", ea, eb);
+    free(ea); free(eb);
+    return m;
+  }
+  if (ea && eb) free(eb);
+  return ea ? ea : eb;
 }
 
 /* fts_query_expr() quotes every token, so no character the user types can

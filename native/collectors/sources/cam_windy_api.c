@@ -41,6 +41,7 @@
 #include "lib/geojson.h"
 #include "lib/jocore.h"
 #include "source.h"
+#include "_credential_notice.inc"
 #include "core/camera_store.h"
 #include "lib/feedlib.h"
 #include "third_party/cJSON.h"
@@ -104,7 +105,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (!key || !*key) {
     fprintf(stderr,
       "[cam-windy_api] WINDY_API_KEY not set, skipping (0 cameras)\n");
-    return 0;                          /* envFor()→'' → return [] */
+    return jo_needs_credential(sink, ctx->source_id, "Windy webcams", (const char *const[]){"WINDY_API_KEY", NULL}, NULL, NULL);
   }
 
   char hdr[256];

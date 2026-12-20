@@ -6,7 +6,7 @@
 import React from 'react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, renderHook, cleanup, fireEvent, screen } from '@testing-library/react';
-import { MemoryRouter, Routes, Route } from 'react-router-dom';
+import { MemoryRouter, Routes, Route } from 'react-router';
 import { useIntelItems, sinceIso, useSinceIso } from '../useIntel.js';
 import IntelPage from '../../components/intel/IntelPage.jsx';
 import IntelSourceItemsPage from '../../components/intel/IntelSourceItemsPage.jsx';

@@ -49,7 +49,8 @@ from manifest import COLS, parse_opts, iter_lines                      # noqa: E
 # bogus interval onto a row that is already reachable as a pivot, while the
 # scheduler skips it every tick because hp_uses_entity() still sees the
 # entity token it needs and was never given.
-ENTITY_TOKEN = re.compile(r"\{q|\{Q\}")
+# {quarter} starts "{q" too and is a DATE token; hp_uses_entity() skips it.
+ENTITY_TOKEN = re.compile(r"\{q(?!uarter\})|\{Q\}")
 
 
 def rows(path):
@@ -102,6 +103,7 @@ def self_test():
     for sid, url, opts in (("FQ", "https://e.example/sdn.csv", "filter_query=1"),
                            ("PIV", "https://e.example/?q={q}", ""),
                            ("DEAD", "https://e.example/static.csv", ""),
+                           ("QTR", "https://e.example/{date:%Y}/QTR{quarter}/i.json", ""),
                            ("FQ0", "https://e.example/b.csv", "filter_query=0")):
         f = dict(fields, id=sid, url=url, opts=opts)
         lines.append("|".join(f[c] for c in COLS))
@@ -124,10 +126,10 @@ def self_test():
         sys.argv = old
         os.unlink(path)
     out = buf2.getvalue()
-    want_dead = {"DEAD", "FQ0"}
-    got_dead = {sid for sid in ("FQ", "PIV", "DEAD", "FQ0")
+    want_dead = {"DEAD", "FQ0", "QTR"}
+    got_dead = {sid for sid in ("FQ", "PIV", "DEAD", "FQ0", "QTR")
                 if re.search(r"\s%s\s+static URL" % sid, out)}
-    ok = got_dead == want_dead and rc == 1 and "2 of 4 rows can never run" in buf.getvalue()
+    ok = got_dead == want_dead and rc == 1 and "3 of 5 rows can never run" in buf.getvalue()
     if not ok:
         print("audit_batch_reachable SELF-TEST FAIL  never-runs=%s want %s"
               % (sorted(got_dead), sorted(want_dead)))

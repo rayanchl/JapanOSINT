@@ -51,8 +51,15 @@ int main(void) {
     "record_type,properties) VALUES('stations|TRT1','stations','Test stop',"
     "strftime('%Y-%m-%dT%H:%M:%SZ','now'),'station','{\"stop_id\":\"TRT_S1\"}')");
   exec_ok(&db,
-    "INSERT OR REPLACE INTO gtfs_trips(org_id,feed_id,trip_id,route_id,headsign)"
-    " VALUES('orgA','f','T1','3','North'),('orgA','f','T2','1_2','East')");
+    "INSERT OR REPLACE INTO gtfs_trips(org_id,feed_id,trip_id,route_id,service_id,headsign)"
+    " VALUES('orgA','f','T1','3','DAILY','North'),('orgA','f','T2','1_2','DAILY','East')");
+  /* The board lists only trips whose service runs today (core/transitapi.c
+   * query_stop_times joins the calendar): a service that runs every day, with
+   * no date range, keeps the trips on the board whatever the wall clock. */
+  exec_ok(&db,
+    "INSERT OR REPLACE INTO gtfs_calendar(org_id,feed_id,service_id,mon,tue,wed,"
+    "thu,fri,sat,sun,start_date,end_date)"
+    " VALUES('orgA','f','DAILY',1,1,1,1,1,1,1,NULL,NULL)");
   exec_ok(&db,
     "INSERT OR REPLACE INTO gtfs_stop_times(org_id,feed_id,trip_id,stop_sequence,"
     "stop_id,arrival_sec,departure_sec) VALUES"

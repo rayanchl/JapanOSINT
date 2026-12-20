@@ -26,6 +26,7 @@
 #include <pthread.h>
 #include "../lib/jocore.h"   /* jo_iso_now */
 #include "../lib/joclock.h"
+#include "fts_schema.h"       /* fts_index_status_json */
 
 static const char *ctext(sqlite3_stmt *s, int i) {
   return sqlite3_column_type(s, i) == SQLITE_NULL
@@ -43,9 +44,7 @@ static void add_num_or_null(cJSON *o, const char *k, sqlite3_stmt *s, int i) {
  * API-keys tab store) is written into process.env, overriding .env/ambient.
  * getCredentialStatus then reads process.env. To match byte-for-byte we
  * resolve the same way: overlay non-empty string wins, else getenv. */
-#ifndef JO_REPO_ROOT
-#define JO_REPO_ROOT "/Users/rayan/OSINTsaas"
-#endif
+#include "reporoot.h"
 /* Loaded exactly once, through pthread_once. The fleet build runs on worker
  * threads now (httpd.c fleet_thread), and the old `if (done) return; done = 1;
  * ...parse...; g_overlay = j;` let a second worker see done==1 while the first
@@ -57,7 +56,13 @@ static cJSON *g_overlay;     /* loaded once; NULL if absent/unparseable */
 static pthread_once_t g_overlay_once = PTHREAD_ONCE_INIT;
 static void overlay_load_once(void) {
   char path[1024];
-  snprintf(path, sizeof path, "%s/data/api-keys.json", JO_REPO_ROOT);
+  /* The same file keysapi.c reads and writes: $JO_API_KEYS_FILE when set
+   * (tests, containers with a read-only tree), else data/api-keys.json under
+   * the repo root. Ignoring the variable made this report credentials from a
+   * different file than the one the keys page edits. */
+  const char *kf = getenv("JO_API_KEYS_FILE");
+  if (kf && *kf) snprintf(path, sizeof path, "%s", kf);
+  else snprintf(path, sizeof path, "%s/data/api-keys.json", JO_REPO_ROOT);
   FILE *f = fopen(path, "rb");
   if (!f) return;
   fseek(f, 0, SEEK_END); long n = ftell(f); fseek(f, 0, SEEK_SET);
@@ -831,6 +836,10 @@ char *statusapi_build_view(db_handle *db, int include_breach,
    * that answers from 40,000 of 12.9M rows is a coverage fact a client should
    * be able to see without running a search first. */
   cJSON_AddItemToObject(env, "vectorIndexes", vecindex_status_json(db));
+  /* The intel full-text index's segmentation version and, while a re-index
+   * to a new one runs, its progress (core/fts_schema.h). Two point reads. */
+  { cJSON *fi = (cJSON *)fts_index_status_json(db);
+    if (fi) cJSON_AddItemToObject(env, "ftsIndex", fi); }
   cJSON_AddStringToObject(env,"timestamp", ts);
   char *js = cJSON_PrintUnformatted(env);
   cJSON_Delete(env);
@@ -881,10 +890,16 @@ static char *probe_err(int *st, int code, const char *msg) {
 
 /* A bounded, printable snippet. Truncation is disclosed by the caller via
  * `body_truncated`, never silently. */
+/* The STORED row says so too: probe_response_body is read later on its own
+ * (the source page), where the reply's body_truncated is long gone, so a cut
+ * snippet ends with "[truncated: first N of M bytes]". The cut steps back to
+ * a UTF-8 lead byte rather than split a character. */
 static char *probe_snip(const char *body, size_t len, int *truncated) {
   size_t n = len < PROBE_BODY_MAX ? len : PROBE_BODY_MAX;
   *truncated = (len > n);
-  char *out = malloc(n + 1);
+  if (*truncated)
+    while (n > 0 && ((unsigned char)body[n] & 0xC0) == 0x80) n--;
+  char *out = malloc(n + 80);
   if (!out) return NULL;
   size_t o = 0;
   for (size_t i = 0; i < n; i++) {
@@ -894,6 +909,8 @@ static char *probe_snip(const char *body, size_t len, int *truncated) {
     else out[o++] = (char)ch;
   }
   out[o] = 0;
+  if (*truncated)
+    snprintf(out + o, 80, " [truncated: first %zu of %zu bytes]", n, len);
   return out;
 }
 

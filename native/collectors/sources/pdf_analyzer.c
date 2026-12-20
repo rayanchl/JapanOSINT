@@ -52,7 +52,11 @@ static int pdf_run(const source_ctx *ctx, intel_sink *sink) {
   http_response hr = {0};
   /* The query's own URL: strict ruleset, every hop re-judged (audit 2026-12-07). */
   if (http_request_strict(ctx->http, "GET", url, NULL, NULL, 0, 20000, 1, 1, &hr) != 0 ||
-      hr.status != 200 || !hr.body || hr.body_len < 5) { http_response_free(&hr); return 0; }
+      hr.status != 200 || !hr.body || hr.body_len < 5) {
+    /* the document was not obtained: not "a PDF with no metadata" */
+    fprintf(stderr, "[PDF_ANALYZER] fetch failed status=%ld\n", hr.status);
+    http_response_free(&hr); return -1;
+  }
   if (memcmp(hr.body, "%PDF-", 5) != 0) { http_response_free(&hr); return 0; }  /* not a PDF */
 
   cJSON *data = cJSON_CreateObject();

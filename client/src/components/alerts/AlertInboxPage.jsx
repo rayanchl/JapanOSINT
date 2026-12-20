@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import useLoadOnChange from '../../hooks/useLoadOnChange.js';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { LuMailOpen, LuCheckCheck, LuBellOff, LuBell, LuExternalLink } from 'react-icons/lu';
 import { api, errorMessage } from '../../api/client.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
@@ -65,7 +65,7 @@ export function DeliveriesPanel({ eventId }) {
   return (
     <div className="mt-2 border-t border-osint-border/40 pt-2 text-[11px]">
       <div className="font-mono text-osint-muted">
-        {rows.length} row{rows.length === 1 ? '' : 's'} · {sum.total_attempts ?? 0} attempts · ok {sum.ok ?? 0} · pending {sum.pending ?? 0} · failed {sum.failed ?? 0} · dead {sum.dead ?? 0} · skipped {sum.skipped ?? 0}
+        {rows.length} row{rows.length === 1 ? '' : 's'} · {sum.total_attempts ?? '—'} attempts · ok {sum.ok ?? '—'} · pending {sum.pending ?? '—'} · failed {sum.failed ?? '—'} · dead {sum.dead ?? '—'} · skipped {sum.skipped ?? '—'}
       </div>
       {sum.note && <div className="text-osint-muted mt-0.5">{sum.note}</div>}
       {rows.length > 0 && (

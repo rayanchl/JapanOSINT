@@ -1223,18 +1223,23 @@ def check_dup_endpoint():
     # page-relative fetches are joined to, not itself a fetched endpoint. Two
     # tables naming the same host in `.base` while fetching different pages
     # were being reported as one duplicated request (batch 25, jc3.or.jp).
+    # `.token_url` (2026-12-06) is where a row EXCHANGES its credential for an
+    # access token, once a run; the data it reads is `.url`. A bespoke
+    # collector that does the same OAuth exchange by hand (flight_adsb.c,
+    # OpenSky) names the same token endpoint, and the first build with the
+    # field reported that as one source fetched twice.
     # `.href_must` is the same shape again: a prefix a stored link must start
     # with (a filter on what a fetched page links to), never itself requested.
     # The t.me/s/{qn} row's `.href_must = "https://t.me/"` read as the bare
     # endpoint "t.me", shared with world_telegram.c's handle-stripping prefix.
-    portal_re = re.compile(r'\.(?:portal|base|href_must)\s*=\s*"[^"]*"')
+    portal_re = re.compile(r'\.(?:portal|base|token_url|href_must)\s*=\s*"[^"]*"')
     # A `Referer:` / `Origin:` header VALUE names the site the request claims
     # to come from; it is never fetched. Batch 39 sends `Referer:
     # https://www.sse.com.cn/` from two tables (SSE's query API demands it),
     # and the check reported that as one endpoint fetched by two files.
     # A `User-Agent:` value is the same shape: the 491 feed rows recovered from
     # bot walls on 2026-10-20 declare `Mozilla/5.0 (compatible; JapanOSINT/1.0;
-    # +https://github.com/rayanchl/JapanOSINT)`, and that contact URL — never
+    # +<the project's repository URL>)`, and that contact URL — never
     # fetched, it is who to write to — read as one endpoint shared by six
     # tables and failed this gate.
     header_re = re.compile(r'"(?:Referer|Origin|User-Agent)\s*:\s*[^"]*"', re.I)
@@ -1985,8 +1990,45 @@ def check_busy_timeout_outside_db():
     return out
 
 
+_AGO_TOK = re.compile(r"\{ago:([^}\"]*)\}")
+_AGO_OK = re.compile(r"[+-]?\d+[smhdw]?")
+_AGO_FIXTURES = [
+    ('"https://x/?since={ago:3600}"', 0),
+    ('"https://x/?since={ago:7d}&u={ago:2w}"', 0),
+    ('"https://x/?since={ago:7days}"', 1),
+    ('"https://x/?since={ago:x}"', 1),
+    ('"https://x/?a={ago:}&b={ago:5y}"', 2),
+]
+
+
+def _ago_findings(path, text):
+    return ["%s:%d: `{ago:%s}` -- lib/datetok.c reads only a number with an "
+            "optional s/m/h/d/w suffix; any other tail is left verbatim in the "
+            "URL" % (path, text[:m.start()].count("\n") + 1, m.group(1))
+            for m in _AGO_TOK.finditer(text)
+            if not _AGO_OK.fullmatch(m.group(1))]
+
+
+def check_ago_tail():
+    """Every `{ago:…}` token is a number plus an optional s/m/h/d/w unit.
+
+    The engine (lib/datetok.c datetok_ago) leaves any other tail verbatim so
+    the typo shows in the logged URL, which means the upstream is asked with
+    a literal `{ago:7days}`: caught here instead, before it ships."""
+    for i, (src, want) in enumerate(_AGO_FIXTURES, 1):
+        if len(_ago_findings("fixture.c", src)) != want:
+            sys.stderr.write("lint-sources: ago-tail fixture %d failed\n" % i)
+            sys.exit(2)
+    out = []
+    for path in source_files():
+        out.extend(_ago_findings(os.path.relpath(path, REPO),
+                                 strip_comments(read(path))))
+    return out
+
+
 CHECKS = [
     ("dup-id", check_dup_id),
+    ("ago-tail", check_ago_tail),
     ("page-size-on-page-number", check_page_size_on_page_number),
     ("csv-delim-name", check_csv_delim_name),
     ("page-param-spelling", check_page_param_spelling),

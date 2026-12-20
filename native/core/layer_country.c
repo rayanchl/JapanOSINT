@@ -164,12 +164,17 @@ int layer_country_refresh(db_handle *db, long *cells, long *rows) {
   sqlite3_stmt *s = NULL;
   /* One pass; 0.01° cells (~1 km) — a record within ~1 km of a border may be
    * credited to the neighbour, the bounded error this cache trades for not
-   * running a polygon test per row. */
+   * running a polygon test per row. The tally feeds the SHARED layer listing
+   * (core/miscapi.c), so it counts the shared corpus only: 'legacy' rows no
+   * workspace's search produced (core/intel_attr.h). A workspace's own rows
+   * must not put a country on a layer another workspace sees. */
   if (sqlite3_prepare_v2(db->h,
         "SELECT source_id, COALESCE(record_type,''),"
         "       CAST(round(lat*100) AS INTEGER), CAST(round(lon*100) AS INTEGER),"
         "       COUNT(*)"
         "  FROM intel_items WHERE lat IS NOT NULL AND lon IS NOT NULL"
+        "   AND tenant_id = 'legacy' AND NOT EXISTS (SELECT 1 FROM intel_item_tenant"
+        "       iat WHERE iat.uid = intel_items.uid)"
         " GROUP BY 1,2,3,4", -1, &s, NULL) != SQLITE_OK) {
     fprintf(stderr, "[layer-country] tally query failed: %s\n", sqlite3_errmsg(db->h));
     return -1;

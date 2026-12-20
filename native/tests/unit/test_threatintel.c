@@ -4,8 +4,8 @@
  * WHAT IS PROTECTED. A key-gated feed with no key must say so as DATA (a
  * credential notice, rc 0 — "gated is a state, not a failure") and must not
  * call the provider at all; with a key, the callback receives the key and its
- * features go to the sink; a callback that returns nothing / a non-array is an
- * honest 0, never a crash; and the abuse.ch `Auth-Key` header is built once,
+ * features go to the sink; a callback that returns nothing / a non-array is a
+ * failed fetch (rc -1, which the scheduler discloses), never a crash; and the abuse.ch `Auth-Key` header is built once,
  * refuses an over-long key rather than truncating it into a wrong credential,
  * and is absent (NULL) when no key is configured. */
 #include "../../lib/threatintel.c"
@@ -35,6 +35,7 @@ static cJSON *runner(const char *key, const source_ctx *ctx, void *ud) {
   (void)ctx; (void)ud;
   if (g_mode == 0) return NULL;                         /* provider failed */
   if (g_mode == 1) return cJSON_CreateObject();         /* not an array */
+  if (g_mode == 3) return cJSON_CreateArray();          /* answered: nothing found */
   cJSON *a = cJSON_CreateArray();
   for (int i = 0; i < 3; i++) {
     cJSON *f = cJSON_Parse("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[139.7,35.6]},"
@@ -84,9 +85,14 @@ int main(void) {
 
   printf("-- run callback contract\n");
   g_mode = 0; g_calls = 0; cap.n = 0;
-  ok(threatintel_collect(&ctx, &sink, "TI_TEST_KEY", NULL, runner, NULL) == 0 && cap.n == 0, "callback returns NULL -> honest 0");
+  /* NULL / a non-array is the fetcher's FAILURE (a refused, non-2xx or
+   * unparseable answer): -1, never an honest empty (review 2026-12-13). An
+   * upstream's own "nothing found" is an EMPTY ARRAY, which stays 0. */
+  ok(threatintel_collect(&ctx, &sink, "TI_TEST_KEY", NULL, runner, NULL) == -1 && cap.n == 0, "callback returns NULL -> failed fetch (-1)");
   g_mode = 1;
-  ok(threatintel_collect(&ctx, &sink, "TI_TEST_KEY", NULL, runner, NULL) == 0 && cap.n == 0, "callback returns a non-array -> honest 0, object freed");
+  ok(threatintel_collect(&ctx, &sink, "TI_TEST_KEY", NULL, runner, NULL) == -1 && cap.n == 0, "callback returns a non-array -> failed fetch (-1), object freed");
+  g_mode = 3; cap.n = 0;
+  ok(threatintel_collect(&ctx, &sink, "TI_TEST_KEY", NULL, runner, NULL) == 0 && cap.n == 0, "callback returns an EMPTY array -> honest 0");
   g_mode = 2;
   g_calls = 0; g_seen_key[0] = 'Z';
   rc = threatintel_collect(&ctx, &sink, NULL, NULL, runner, NULL);

@@ -136,7 +136,16 @@ struct ServiceSource: Codable, Hashable, Sendable, Identifiable {
     init(name: String, status: String?, records: Int?, detail: String?) {
         self.name = name; self.status = status; self.records = records; self.detail = detail
     }
-    var ok: Bool { (status ?? "ok") == "ok" }
+    /// Only the server's own "ok". A missing status used to count as ok,
+    /// which put a green check on a source that never reported.
+    var ok: Bool { status == "ok" }
+    /// The source answered and had nothing — distinct from a failure.
+    var isEmpty: Bool { status == "empty" }
+    /// The server said this source failed.
+    var isFailed: Bool { status == "error" }
+    /// No status, or one this client does not know: shown as unreported,
+    /// never guessed into ok or failed.
+    var isUnreported: Bool { !ok && !isEmpty && !isFailed }
 }
 
 struct ServiceResult: Codable, Hashable, Sendable, Identifiable {
@@ -152,10 +161,24 @@ struct ServiceResult: Codable, Hashable, Sendable, Identifiable {
     let error: String?
     /// Underlying sources/providers this service call hit.
     let sources: [ServiceSource]?
+    /// The server's verdict on this call (core/result_judge.h, written by
+    /// pipeline.c beside `success`): `"data"`, `"empty"` or `"not_obtained"`.
+    /// `success` only says "data or not", so without this an honest empty
+    /// answer and a refused request were the same red cross. Nil from a
+    /// server that predates the field — see `judged`.
+    let outcome: String?
+    /// The short reason beside a non-data outcome ("refused", "link_only",
+    /// "says_not_found", "not_configured", …). Absent for data.
+    let outcome_why: String?
+    /// How the answer was obtained (osint_provenance_json).
+    let provenance: ResultProvenance?
+    /// Records the service emitted for this call, as counted by the server.
+    let record_count: Int?
     var id: String { "\(name)|\(entity ?? "")" }
 
     enum CodingKeys: String, CodingKey {
         case name, entity, success, confidence, data, error, sources
+        case outcome, outcome_why, provenance, record_count
     }
 
     init(from decoder: Decoder) throws {
@@ -165,13 +188,77 @@ struct ServiceResult: Codable, Hashable, Sendable, Identifiable {
         success = try? c.decode(Bool.self, forKey: .success)
         confidence = try? c.decode(Double.self, forKey: .confidence)
         error = try? c.decode(String.self, forKey: .error)
-        sources = try? c.decode([ServiceSource].self, forKey: .sources)
+        // Per element, so one odd entry does not blank the attribution list.
+        sources = c.contains(.sources)
+            ? c.lossyArray(ServiceSource.self, forKey: .sources) : nil
+        outcome = try? c.decode(String.self, forKey: .outcome)
+        outcome_why = try? c.decode(String.self, forKey: .outcome_why)
+        provenance = try? c.decode(ResultProvenance.self, forKey: .provenance)
+        record_count = try? c.decode(Int.self, forKey: .record_count)
         if let s = try? c.decode(String.self, forKey: .data) {
             data = s
         } else if let raw = try? c.decode(JSONValue.self, forKey: .data) {
             data = raw.jsonString
         } else {
             data = nil
+        }
+    }
+
+    /// The four things a call's row can honestly say.
+    enum Judged: Sendable {
+        /// The source returned something about the entity.
+        case data
+        /// The source answered and has nothing for this entity.
+        case empty
+        /// Nothing was obtained: refused, gated, not configured, link only…
+        /// This is NOT "nothing exists".
+        case notObtained
+        /// The server sent no usable `outcome` (an older build, or a value
+        /// this client does not know). Shown as unreported, never guessed
+        /// into `empty` or `notObtained`.
+        case unreported
+    }
+
+    /// The server's `outcome`, read as-is. Only when it is absent does
+    /// `success == true` stand in, and only for `data` — that is what
+    /// `success` has always meant. A false `success` with no outcome cannot
+    /// tell an empty answer from a refusal, so it stays `unreported`.
+    var judged: Judged {
+        switch outcome ?? "" {
+        case "data":         return .data
+        case "empty":        return .empty
+        case "not_obtained": return .notObtained
+        default:             return success == true ? .data : .unreported
+        }
+    }
+}
+
+/// Mirror of the per-result `provenance` block (core/osint_dispatch.h):
+/// `{"obtained": "live_query" | "from_cache" | "model_inferred" | "link_only" |
+/// "refused" | "not_configured" | "unknown", "host": S|null,
+/// "http_status": N|null, "observed_at": S|null (ISO-8601 UTC),
+/// "is_evidence": B}`. Every field optional: the server writes null for what
+/// it does not know, and that is rendered as unknown, not filled in.
+struct ResultProvenance: Codable, Hashable, Sendable {
+    let obtained: String?
+    let host: String?
+    let http_status: Int?
+    let observed_at: String?
+    let is_evidence: Bool?
+
+    /// Reader-facing wording for `obtained`. An unknown or new value is shown
+    /// as the server spelled it rather than mapped onto a familiar one.
+    var obtainedLabel: String {
+        let how = obtained ?? "unknown"
+        switch how {
+        case "live_query":     return "live query"
+        case "from_cache":     return "from cache"
+        case "model_inferred": return "model inferred"
+        case "link_only":      return "link only"
+        case "refused":        return "refused"
+        case "not_configured": return "not configured"
+        case "unknown", "":    return "obtained: unknown"
+        default:               return how.replacingOccurrences(of: "_", with: " ")
         }
     }
 }
@@ -219,8 +306,12 @@ struct ResultsBlob: Codable, Hashable, Sendable {
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         synthesis = try? c.decode(String.self, forKey: .synthesis)
-        // Never let a malformed service entry throw away the whole snapshot.
-        services = try? c.decode([ServiceResult].self, forKey: .services)
+        // Never let a malformed service entry throw away the whole snapshot
+        // — nor the whole list: `try? decode([ServiceResult])` dropped every
+        // service when one element was not an object. Decode per element.
+        // nil (key absent) stays distinct from [] (sent, none decodable).
+        services = c.contains(.services)
+            ? c.lossyArray(ServiceResult.self, forKey: .services) : nil
     }
 }
 
@@ -308,7 +399,27 @@ struct EntityHit: Codable, Hashable, Sendable, Identifiable {
     let type: String
     let value: String
     let mention_count: Int?
+    /// What the node IS (entityapi.c): "corporate_number", "name+identifier",
+    /// "name_only" (a NAME shared by every namesake mentioned without an
+    /// identifier, never one person) or nil (recorded before identity was
+    /// kept: unknown). See `EntityIdentity`.
+    let identity: String?
     var id: String { entity_id }
+}
+
+/// How an entity's `identity` reads on screen. `name_only` is a shared name,
+/// not one person; nil is unknown, never "resolved".
+enum EntityIdentity {
+    static func label(_ identity: String?) -> String {
+        switch identity {
+        case "corporate_number": return "法人番号"
+        case "name+identifier": return "name + identifier"
+        case "name_only": return "shared name — not one person"
+        case nil: return "identity unknown"
+        case let other?: return other
+        }
+    }
+    static func isSharedName(_ identity: String?) -> Bool { identity == "name_only" }
 }
 /// `/api/entities/search` keeps its row array under `results` and now adds a
 /// `page` block with a MEASURED `total`, the same envelope the intel and
@@ -319,9 +430,19 @@ struct EntitySearchPage: Codable, Sendable {
     let limit: Int?
     let total: Int?
 }
+/// `meta.filters.match`: "all_tokens", or "any_token" when no entity matched
+/// every word and the server answered the ones matching ANY word (weaker).
+struct EntitySearchFilters: Codable, Sendable {
+    let match: String?
+}
+struct EntitySearchMeta: Codable, Sendable {
+    let filters: EntitySearchFilters?
+}
 struct EntitySearchEnvelope: Codable, Sendable {
     let results: [EntityHit]
     let page: EntitySearchPage?
+    let meta: EntitySearchMeta?
+    var matchedAnyWord: Bool { meta?.filters?.match == "any_token" }
 }
 
 struct EntityProfile: Codable, Hashable, Sendable {
@@ -334,6 +455,10 @@ struct EntityProfile: Codable, Hashable, Sendable {
     let mention_count: Int?
     let first_seen_at: String?
     let last_seen_at: String?
+    /// See `EntityHit.identity`; the profile also carries the server's own
+    /// sentence for it (`identity_note`), shown as written.
+    let identity: String?
+    let identity_note: String?
 }
 
 // The old `EntityGraph` / `EntityNode` / `EntityEdge` shape lived here, fed

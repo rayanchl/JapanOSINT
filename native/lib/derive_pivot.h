@@ -27,6 +27,13 @@ typedef struct {
    * own (package_list → package_search, recentchanges → list=search). NULL
    * keeps the row's value. */
   const char *array_path, *id_keys, *title_keys;
+  /* The derived endpoint's OWN paging when it differs from the row's: the
+   * row's page_param means nothing to package_search or list=search, and
+   * without these the derived run read one page (rows=100 / srlimit=500) as
+   * the whole answer. page_param NULL keeps the row's; when set it is an
+   * OFFSET parameter advanced by page_size (hpengine's page_size rule). */
+  const char *page_param;
+  int page_size;
 } derive_info;
 
 /* Writes the derived URL TEMPLATE ({q} = the entity, URL-encoded) to `out`

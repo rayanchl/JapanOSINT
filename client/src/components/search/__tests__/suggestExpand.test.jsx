@@ -5,7 +5,7 @@
 import React from 'react';
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render, cleanup, fireEvent, screen, act, createEvent } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 import SearchPage from '../SearchPage.jsx';
 import { SUGGEST_DEBOUNCE_MS, SUGGEST_EXPAND_PAUSE_MS } from '../../../hooks/useSearch.js';
 

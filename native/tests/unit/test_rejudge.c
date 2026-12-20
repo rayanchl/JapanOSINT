@@ -190,7 +190,7 @@ int main(void) {
   live_vs_replay(&db, &ps, "TEST_RJ_NOTFOUND", 0, "no_data", "empty");
   { osint_result r;
     osint_dispatch(&db, NULL, "TEST_RJ_LINKONLY", "acme shipping", "company", &ps, &r);
-    assert(r.confidence == 0 && !strcmp(r.outcome_why, "link_only"));
+    assert(!r.success && !strcmp(r.outcome_why, "link_only"));
     cJSON *pv = osint_provenance_json(&r);
     assert(!strcmp(jstr(pv, "obtained"), "link_only"));
     assert(cJSON_IsFalse(cJSON_GetObjectItem(pv, "is_evidence")));
@@ -226,6 +226,8 @@ int main(void) {
   v = judge("{\"entity\":\"x\",\"rc\":0,\"hosts\":1,\"hosts_ok\":0,\"http_status\":403,\"items\":[]}");
   assert(!strcmp(jstr(v, "outcome"), "not_obtained") && !strcmp(jstr(v, "outcome_why"), "refused") &&
          !strcmp(jstr(v, "error"), "not_obtained"));
+  /* and fetch_log says error, so the breaker sees the refusal (2026-12-13) */
+  assert(!strcmp(jstr(v, "status"), "error"));
   cJSON_Delete(v);
   v = judge("{\"entity\":\"x\",\"rc\":0,\"hosts\":1,\"hosts_ok\":0,\"http_status\":404,\"items\":[]}");
   assert(!strcmp(jstr(v, "outcome"), "empty") && !strcmp(jstr(v, "error"), "no_data"));
@@ -262,6 +264,83 @@ int main(void) {
   cJSON_Delete(v);
   printf("  n repeats a row; lexical ignores the echo and abstains under %d: ok\n",
          RELEV_MIN_RECORDS);
+
+  /* 6 (2026-12-13): a PLATFORM FAMILY's outcome is its own notice's, never
+   * the first member notice's, so thread timing cannot change it; with no
+   * record a failed member makes it not_obtained; any record makes it data;
+   * the member counts ride in-band. */
+#define FAM_NOTE(st, m, a, f) \
+  "{\"record_type\":\"collector-status-notice\",\"sub_source_id\":\"WEKO3_REPOSITORIES\"," \
+  "\"title\":\"fan-out\",\"properties\":\"{\\\"status\\\":\\\"" st "\\\",\\\"members\\\":" #m \
+  ",\\\"members_asked\\\":" #a ",\\\"members_failed\\\":" #f "}\"}"
+#define MEM_EMPTY \
+  "{\"record_type\":\"collector-status-notice\",\"sub_source_id\":\"M1\"," \
+  "\"title\":\"none\",\"properties\":\"{\\\"status\\\":\\\"no_data\\\"}\"}"
+#define MEM_FAIL \
+  "{\"record_type\":\"collector-fetch-failure\",\"sub_source_id\":\"M2\"," \
+  "\"title\":\"HTTP 403\",\"properties\":\"{\\\"http_status\\\":403}\"}"
+  { const char *orders[2] = {
+      "{\"id\":\"WEKO3_REPOSITORIES\",\"entity\":\"x\",\"rc\":0,\"items\":["
+        MEM_EMPTY "," MEM_FAIL "," FAM_NOTE("no_data", 158, 158, 1) "]}",
+      "{\"id\":\"WEKO3_REPOSITORIES\",\"entity\":\"x\",\"rc\":0,\"items\":["
+        MEM_FAIL "," MEM_EMPTY "," FAM_NOTE("no_data", 158, 158, 1) "]}" };
+    for (int i = 0; i < 2; i++) {
+      v = judge(orders[i]);
+      assert(!strcmp(jstr(v, "outcome"), "not_obtained"));
+      assert(!strcmp(jstr(v, "outcome_why"), "members_failed"));
+      const cJSON *fc = cJSON_GetObjectItem(v, "family");
+      assert(cJSON_IsObject(fc));
+      assert(cJSON_GetObjectItem(fc, "members")->valueint == 158);
+      assert(cJSON_GetObjectItem(fc, "answered")->valueint == 157);
+      assert(cJSON_GetObjectItem(fc, "failed")->valueint == 1);
+      assert(cJSON_GetObjectItem(fc, "unanswered")->valueint == 0);
+      cJSON_Delete(v);
+    }
+    /* every asked member answered nothing: an honest empty; 40 never asked */
+    v = judge("{\"id\":\"WEKO3_REPOSITORIES\",\"entity\":\"x\",\"rc\":0,\"items\":["
+              MEM_EMPTY "," FAM_NOTE("no_data", 158, 118, 0) "]}");
+    assert(!strcmp(jstr(v, "outcome"), "empty"));
+    assert(cJSON_GetObjectItem(cJSON_GetObjectItem(v, "family"), "unanswered")->valueint == 40);
+    cJSON_Delete(v);
+    /* quarantined and not-run members are NOT read: no honest empty; the
+     * notice's own members_answered / members_not_asked are used */
+    v = judge("{\"id\":\"WEKO3_REPOSITORIES\",\"entity\":\"x\",\"rc\":0,\"items\":["
+              MEM_EMPTY ",{\"record_type\":\"collector-status-notice\","
+              "\"sub_source_id\":\"WEKO3_REPOSITORIES\",\"title\":\"fan-out\","
+              "\"properties\":\"{\\\"status\\\":\\\"no_data\\\",\\\"members\\\":158,"
+              "\\\"members_asked\\\":150,\\\"members_failed\\\":0,"
+              "\\\"members_answered\\\":147,\\\"members_quarantined\\\":2,"
+              "\\\"members_not_run\\\":1,\\\"members_not_asked\\\":8}\"}]}");
+    assert(!strcmp(jstr(v, "outcome"), "not_obtained") &&
+           !strcmp(jstr(v, "outcome_why"), "members_failed"));
+    { const cJSON *fc = cJSON_GetObjectItem(v, "family");
+      assert(cJSON_GetObjectItem(fc, "answered")->valueint == 147);
+      assert(cJSON_GetObjectItem(fc, "quarantined")->valueint == 2);
+      assert(cJSON_GetObjectItem(fc, "not_run")->valueint == 1);
+      assert(cJSON_GetObjectItem(fc, "unanswered")->valueint == 8); }
+    cJSON_Delete(v);
+    /* every asked member failed */
+    v = judge("{\"id\":\"WEKO3_REPOSITORIES\",\"entity\":\"x\",\"rc\":0,\"items\":["
+              MEM_FAIL "," FAM_NOTE("no_data", 3, 3, 3) "]}");
+    assert(!strcmp(jstr(v, "outcome"), "not_obtained") && !strcmp(jstr(v, "outcome_why"), "refused"));
+    cJSON_Delete(v);
+    /* any member's data is the family's data, failures notwithstanding */
+    v = judge("{\"id\":\"WEKO3_REPOSITORIES\",\"entity\":\"x\",\"rc\":0,\"items\":["
+              MEM_FAIL ",{\"record_type\":\"record\",\"sub_source_id\":\"M3\","
+              "\"title\":\"x: a thesis\",\"properties\":\"{\\\"title\\\":\\\"a thesis on x\\\"}\"},"
+              FAM_NOTE("ok", 158, 158, 1) "]}");
+    assert(!strcmp(jstr(v, "outcome"), "data"));
+    assert(cJSON_GetObjectItem(cJSON_GetObjectItem(v, "family"), "answered_with_records")->valueint == 1);
+    cJSON_Delete(v);
+    /* not a family: no `family` block */
+    v = judge("{\"id\":\"NOT_A_FAMILY\",\"entity\":\"x\",\"rc\":0,\"items\":["
+              FAM_NOTE("no_data", 3, 3, 1) "]}");
+    assert(cJSON_GetObjectItem(v, "family") == NULL);
+    cJSON_Delete(v);
+    printf("  family: own notice decides in any member order; counts in-band: ok\n"); }
+#undef FAM_NOTE
+#undef MEM_EMPTY
+#undef MEM_FAIL
 
   /* 5: malformed input is refused */
   cJSON *bad = cJSON_Parse("{\"entity\":\"x\",\"items\":[]}");          /* no rc */

@@ -16,6 +16,7 @@
 #   ./launch.sh build [--rebuild]
 #   ./launch.sh serve | web | web-stop | llama | maint | status | down | logs [server|web|llama]
 #   ./launch.sh tags            print EVERY launch tag/env knob (grouped)
+#   ./launch.sh stack           print every model and component a launch uses
 #
 # Pod skips / knobs (any subset):  --no-build --no-server --no-web --no-llama --maint
 #   --rebuild  --force  --port N  --web-port N  --db PATH  --env-file PATH  --model PATH
@@ -640,8 +641,11 @@ cmd_llama(){
 # ---- suggest llama pod (small fast model, /api/search/suggest only) -------
 cmd_llama_suggest(){
   alive llama-suggest && { warn "suggest-llama pod already running (pid $(cat "$(pidfile llama-suggest)"))"; return; }
-  [ -x "$LLAMA_BIN" ]            || die "llama-server missing/not executable: $LLAMA_BIN"
-  [ -f "$LLAMA_SUGGEST_MODEL" ]  || die "suggest model missing: $LLAMA_SUGGEST_MODEL (see plan: download qwen2.5-1.5b-instruct-q4_k_m.gguf into models/)"
+  # Optional pod: the binary falls back to LLM_BASE_URL for suggestions, so a
+  # missing server or model skips it instead of aborting `up` before the
+  # status report (which `up --no-llama` on a machine without llama did).
+  [ -x "$LLAMA_BIN" ]            || { warn "suggest-llama skipped: llama-server missing ($LLAMA_BIN)"; return; }
+  [ -f "$LLAMA_SUGGEST_MODEL" ]  || { warn "suggest-llama skipped: model missing: $LLAMA_SUGGEST_MODEL (download qwen2.5-1.5b-instruct-q4_k_m.gguf into models/)"; return; }
   local lg; lg="$(logfile llama-suggest)"; : >"$lg"
   say "suggest-llama: $(basename "$LLAMA_BIN")  $(basename "$LLAMA_SUGGEST_MODEL")  :$LLAMA_SUGGEST_PORT (ctx $LLAMA_SUGGEST_CTX)"
   # same exec-chain/dyld pattern as cmd_llama; --jinja for /v1/chat/completions
@@ -1069,8 +1073,70 @@ cmd_status(){
 cmd_down(){ cmd_freeze; }
 cmd_logs(){ local w="${1:-server}"; tail -n 60 -f "$(logfile "$w")"; }
 
+# ---- stack: every model and component this launch uses ---------------------
+# Printed FIRST by `up`. The main and suggest models are started after the
+# server listens, and a server folding a large write-ahead log can take an hour
+# to do that — so a launch could sit for that long having named only the
+# embedding model. Everything here is read from what is on disk and in the
+# environment now (a missing model file is said to be missing), never a list
+# typed in by hand: versions come from the vendored headers and package.json.
+stack_model(){ # label  file  port  will-start(0|1)  detail
+  local size="" state
+  if [ -f "$2" ]; then size="$(du -h "$2" 2>/dev/null | cut -f1)"; state="will start"
+  else state="FILE MISSING"; fi
+  [ "$4" = 1 ] || state="not started (skipped by flag)"
+  printf '    %-13s %s%s  :%s  %s — %s\n' "$1" "$(basename "$2")" "${size:+ ($size)}" "$3" "$5" "$state"
+}
+stack_pkg(){ # version of a client dependency as package.json declares it
+  grep -m1 "\"$1\":" "$REPO/client/package.json" 2>/dev/null | sed 's/.*: *"\([^"]*\)".*/\1/' || true; }
+stack_def(){ # a string #define from a vendored header
+  grep -m1 "#define $2 " "$1" 2>/dev/null | sed 's/.*"\(.*\)".*/\1/' || true; }
+cmd_stack(){
+  local tp="$NATIVE/third_party" dev="CPU" gpu=""
+  if [ "$LLAMA_BIN" = "$LLAMA_GPU_BIN" ]; then
+    gpu="$(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null | head -1 || true)"
+    dev="CUDA${gpu:+ on $gpu}"
+  fi
+  local aux="CPU"; [ "$LLAMA_BIN" = "$LLAMA_GPU_BIN" ] && [ "$LLAMA_AUX_GPU" != 0 ] && aux="GPU"
+  say "stack: models"
+  printf '    %-13s %s  (%s)\n' "llama-server" "$LLAMA_BIN" "$dev"
+  [ -x "$LLAMA_BIN" ] || warn "llama-server missing/not executable: $LLAMA_BIN"
+  stack_model "main LLM"   "$LLAMA_MODEL"         "$LLAMA_PORT"         "$DO_LLAMA" \
+    "analysis, enrichment, NER; ctx $LLAMA_CTX shared by $LLAMA_PARALLEL slot(s); $dev"
+  stack_model "suggest LLM" "$LLAMA_SUGGEST_MODEL" "$LLAMA_SUGGEST_PORT" "$DO_SUGGEST_LLAMA" \
+    "/api/search/suggest; ctx $LLAMA_SUGGEST_CTX x $LLAMA_SUGGEST_PARALLEL slot(s); $aux"
+  stack_model "embeddings"  "$LLAMA_EMBED_MODEL"   "$LLAMA_EMBED_PORT"   "$DO_EMBED_LLAMA" \
+    "semantic search, routing; ctx $LLAMA_EMBED_CTX x $LLAMA_EMBED_PARALLEL slot(s); $aux"
+  if [ "$VISION_EMBED_STUB" = 1 ]; then
+    printf '    %-13s %s\n' "vision" "STUB (hash vectors, tests only)  :$VISION_EMBED_PORT"
+  elif [ -n "$VISION_EMBED_MODEL" ]; then
+    printf '    %-13s %s\n' "vision" "$VISION_EMBED_MODEL  :$VISION_EMBED_PORT  camera stills + text in one space ($VISION_PYTHON)"
+  else
+    printf '    %-13s %s\n' "vision" "off — VISION_EMBED_MODEL unset (no image embeddings)"
+  fi
+  say "stack: software"
+  printf '    %-13s %s\n' "server"   "bin/japanosint — C, own HTTP server and scheduler  :$PORT"
+  printf '    %-13s %s\n' "database" "SQLite $(stack_def "$tp/sqlite3.h" SQLITE_VERSION) (WAL) + sqlite-vec $(stack_def "$tp/sqlite-vec.h" SQLITE_VEC_VERSION)  $JO_DB"
+  printf '    %-13s %s\n' "vendored"  "cJSON, picohttpparser (native/third_party)"
+  printf '    %-13s %s\n' "web"      "React $(stack_pkg react), Vite $(stack_pkg vite), MapLibre GL $(stack_pkg maplibre-gl), deck.gl $(stack_pkg @deck.gl/core), Tailwind $(stack_pkg tailwindcss), Recharts $(stack_pkg recharts)  :$WEB_PORT"
+  if [ -n "$(envget SUPABASE_URL)" ]; then printf '    %-13s %s\n' "auth" "Supabase (RS256 via JWKS)"
+  else printf '    %-13s %s\n' "auth" "Supabase URL not set — HS256/dev only"; fi
+  local t v
+  for t in ffmpeg tesseract; do
+    if command -v "$t" >/dev/null 2>&1; then
+      v="$("$t" -version 2>&1 | head -1 || true)"; [ "$t" = tesseract ] && v="$(tesseract --version 2>&1 | head -1 || true)"
+      printf '    %-13s %s\n' "$t" "$v"
+    else printf '    %-13s %s\n' "$t" "not installed"; fi
+  done
+  if   command -v magick  >/dev/null 2>&1; then printf '    %-13s %s\n' "images" "$(magick -version 2>&1 | head -1 || true)"
+  elif command -v convert >/dev/null 2>&1; then printf '    %-13s %s\n' "images" "$(convert -version 2>&1 | head -1 || true)"
+  elif command -v gm      >/dev/null 2>&1; then printf '    %-13s %s\n' "images" "$(gm version 2>&1 | head -1 || true)"
+  else printf '    %-13s %s\n' "images" "no ImageMagick/GraphicsMagick"; fi
+}
+
 # ---- orchestrate -----------------------------------------------------------
 cmd_up(){
+  cmd_stack
   cmd_freeze
   [ "$DO_BUILD"  = 1 ] && cmd_build  || say "build skipped (--no-build)"
   # embed pod BEFORE the server: cmd_serve snapshots JO_EMBED_URL into BINENV.
@@ -1101,10 +1167,11 @@ case "$CMD" in
   vision)       cmd_vision ;;
   maint)        cmd_maint ;;
   status)       cmd_status ;;
+  stack)        cmd_stack ;;
   down|stop)    cmd_down ;;
   logs)         cmd_logs "${1:-server}" ;;
   freeze)       cmd_freeze ;;
   preflight)    media_preflight ;;
   tags|help)    cmd_tags ;;
-  *) die "unknown command '$CMD' (up|build|serve|web|web-stop|llama|maint|status|down|logs|tags)";;
+  *) die "unknown command '$CMD' (up|build|serve|web|web-stop|llama|maint|status|stack|down|logs|tags)";;
 esac

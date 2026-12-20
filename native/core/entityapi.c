@@ -1,4 +1,5 @@
 #include "entityapi.h"
+#include "intel_attr.h"   /* INTEL_ATTR_ENTITY_MENTIONED */
 #include "jo_page.h"
 #include "../lib/jocore.h"
 #include "entitystore.h"          /* ES_BREACH_TENANT + the scope migration */
@@ -21,6 +22,16 @@ static const char *ctext(sqlite3_stmt *s, int i) {
 }
 static void add_str_or_null(cJSON *o, const char *k, const char *v) {
   cJSON_AddItemToObject(o, k, v ? cJSON_CreateString(v) : cJSON_CreateNull());
+}
+/* What a node IS (entitystore.h, "identity"): "corporate_number",
+ * "name+identifier", or "name_only" — a NAME shared by every namesake
+ * mentioned without an identifier, never one resolved person — or null for a
+ * node written before identity was recorded (unknown, not "resolved").
+ * `ident` is json_extract(properties,'$.identity'); the note is added only
+ * when given (the profile carries it). */
+static void add_identity(cJSON *o, const char *ident, const char *note) {
+  add_str_or_null(o, "identity", ident);
+  if (note) cJSON_AddStringToObject(o, "identity_note", note);
 }
 static long count1(sqlite3 *h, const char *sql) {
   sqlite3_stmt *s; long n = 0;
@@ -161,6 +172,22 @@ static void bind_scope(sqlite3_stmt *s, int idx, int is_operator) {
   else             sqlite3_bind_null(s, idx);
 }
 
+/* ── search-derived shared entities ───────────────────────────────────────
+ * A shared entity (tenant_id NULL) is the extraction of the items that
+ * mention it. When every one of those items is a shared row another
+ * workspace's search produced (core/intel_attr.h), the entity exists only
+ * because of that search, and showing it to this workspace names the subject
+ * of someone else's investigation. So the "tenant_id IS NULL" disjunct is
+ * narrowed to shared entities with at least one mention this tenant can read
+ * (or none at all), INTEL_ATTR_ENTITY_MENTIONED. A platform operator keeps
+ * the whole shared graph: `ps` is the breach-scope parameter bind_scope()
+ * binds, non-NULL exactly for an operator, so no new parameter is needed.
+ * `al` is the entities table's name or alias in the query, `pt` the tenant
+ * parameter. */
+#define ENT_SHARED_VIS(al, pt, ps)                                            \
+  "(" al ".tenant_id IS NULL AND (" ps " IS NOT NULL OR "                     \
+  INTEL_ATTR_ENTITY_MENTIONED(al ".entity_id", pt) "))"
+
 /* count1_t with the breach-scope disjunct bound at ?2. */
 static long count1_ts(sqlite3 *h, const char *sql, const char *tenant,
                       int is_operator) {
@@ -180,8 +207,9 @@ char *entityapi_stats_scoped(db_handle *db, const char *tenant,
   tenant = vis_tenant(tenant);
   cJSON *o = cJSON_CreateObject();
   cJSON_AddNumberToObject(o, "intel_items",
-    (double)count1_t(db->h, "SELECT COUNT(*) FROM intel_items "
-                            "WHERE tenant_id='legacy' OR tenant_id=?1", tenant));
+    (double)count1_t(db->h, "SELECT COUNT(*) FROM intel_items WHERE "
+                            INTEL_ATTR_VISIBLE("intel_items.tenant_id",
+                                               "intel_items.uid", "?1"), tenant));
   /* Extraction-pipeline health is a platform-wide property of the corpus, not
    * a per-tenant number; there is no tenant column to filter it by and
    * inventing one here would report a plausible-looking wrong figure. */
@@ -341,17 +369,22 @@ char *entityapi_search_scoped(db_handle *db, const char *q, const char *type,
    * disjunct — a count taken over a different predicate than the page query
    * would be a number about a different question, and for an operator it
    * would under-report the rows they can actually see. */
+  /* RECALL FALLBACK (core/fts.h): an AND expression that matched nothing is
+   * asked once more with the same tokens OR'd, and the answer says so
+   * (filters.match = "any_token"), since an OR hit is a weaker match. */
+  int match_any = 0;
+retry_any:;
   long total = -1;
   { const char *csql = type
       ? "SELECT COUNT(*) FROM entities_fts "
         "JOIN entities ON entities.entity_id=entities_fts.uid "
         "WHERE entities_fts MATCH ?1 AND entities.type=?2 "
-        "AND (entities.tenant_id IS NULL OR entities.tenant_id=?3 "
+        "AND (" ENT_SHARED_VIS("entities", "?3", "?4") " OR entities.tenant_id=?3 "
         "     OR entities.tenant_id=?4)"
       : "SELECT COUNT(*) FROM entities_fts "
         "JOIN entities ON entities.entity_id=entities_fts.uid "
         "WHERE entities_fts MATCH ?1 "
-        "AND (entities.tenant_id IS NULL OR entities.tenant_id=?2 "
+        "AND (" ENT_SHARED_VIS("entities", "?2", "?3") " OR entities.tenant_id=?2 "
         "     OR entities.tenant_id=?3)";
     sqlite3_stmt *cs = NULL;
     if (sqlite3_prepare_v2(db->h, csql, -1, &cs, NULL) == SQLITE_OK) {
@@ -380,17 +413,19 @@ char *entityapi_search_scoped(db_handle *db, const char *q, const char *type,
    * operator. (Belt and braces: those nodes are also absent from entities_fts,
    * so the JOIN cannot produce them regardless.) */
   const char *sql = type
-    ? "SELECT entities.*, snippet(entities_fts,-1,'<mark>','</mark>','…',12) "
+    ? "SELECT entities.*, json_extract(entities.properties,'$.identity'),"
+      " snippet(entities_fts,-1,'<mark>','</mark>','…',12) "
       "FROM entities_fts JOIN entities ON entities.entity_id=entities_fts.uid "
       "WHERE entities_fts MATCH ?1 AND entities.type=?2 "
-      "AND (entities.tenant_id IS NULL OR entities.tenant_id=?4 "
+      "AND (" ENT_SHARED_VIS("entities", "?4", "?5") " OR entities.tenant_id=?4 "
       "     OR entities.tenant_id=?5) "
       "ORDER BY entities.mention_count DESC, entities.entity_id ASC "
       "LIMIT ?3 OFFSET ?6"
-    : "SELECT entities.*, snippet(entities_fts,-1,'<mark>','</mark>','…',12) "
+    : "SELECT entities.*, json_extract(entities.properties,'$.identity'),"
+      " snippet(entities_fts,-1,'<mark>','</mark>','…',12) "
       "FROM entities_fts JOIN entities ON entities.entity_id=entities_fts.uid "
       "WHERE entities_fts MATCH ?1 "
-      "AND (entities.tenant_id IS NULL OR entities.tenant_id=?3 "
+      "AND (" ENT_SHARED_VIS("entities", "?3", "?4") " OR entities.tenant_id=?3 "
       "     OR entities.tenant_id=?4) "
       "ORDER BY entities.mention_count DESC, entities.entity_id ASC "
       "LIMIT ?2 OFFSET ?5";
@@ -423,10 +458,19 @@ char *entityapi_search_scoped(db_handle *db, const char *q, const char *type,
                             (double)sqlite3_column_int64(s, 8));
     add_str_or_null(r, "last_seen_at", ctext(s, 10));
     add_str_or_null(r, "excerpt", ctext(s, n - 1));
+    add_identity(r, ctext(s, n - 2), NULL);
     cJSON_AddItemToArray(results, r);
   }
   int failed = (rc != SQLITE_DONE);
   sqlite3_finalize(s);
+  if (!failed && !match_any && total == 0 && cJSON_GetArraySize(results) == 0) {
+    char *anyq = fts_query_expr_any(q);
+    if (anyq && strcmp(anyq, segq) != 0) {
+      free(segq); segq = anyq; match_any = 1;
+      goto retry_any;
+    }
+    free(anyq);
+  }
   free(segq);
   if (failed) { cJSON_Delete(results); return NULL; }        /* → 500 */
 
@@ -438,6 +482,7 @@ char *entityapi_search_scoped(db_handle *db, const char *q, const char *type,
   add_str_or_null(f, "q", q);
   add_str_or_null(f, "type", type);
   cJSON_AddBoolToObject(f, "q_applied", 1);
+  cJSON_AddStringToObject(f, "match", match_any ? "any_token" : "all_tokens");
   add_page_meta(o, lim, off, total, f);
   char *js = cJSON_PrintUnformatted(o);
   cJSON_Delete(o);
@@ -466,15 +511,18 @@ char *entityapi_search_scoped(db_handle *db, const char *q, const char *type,
 #define ENTITY_HYBRID_ARM_K 50
 
 static int fts_arm_scoped(db_handle *db, const char *segq, const char *tl,
-                          const char *tenant, vecindex_fused *f) {
+                          const char *tenant, int is_operator,
+                          vecindex_fused *f) {
+  /* ?5 is the operator flag of ENT_SHARED_VIS only: a breach-scoped node is
+   * in no index, so this arm never admits one (see entityapi_search_scoped). */
   const char *sql = tl[0]
     ? "SELECT entities.entity_id FROM entities_fts JOIN entities"
       " ON entities.entity_id=entities_fts.uid WHERE entities_fts MATCH ?1"
-      " AND (entities.tenant_id IS NULL OR entities.tenant_id=?2)"
+      " AND (" ENT_SHARED_VIS("entities", "?2", "?5") " OR entities.tenant_id=?2)"
       " AND entities.type=?4 ORDER BY bm25(entities_fts) LIMIT ?3"
     : "SELECT entities.entity_id FROM entities_fts JOIN entities"
       " ON entities.entity_id=entities_fts.uid WHERE entities_fts MATCH ?1"
-      " AND (entities.tenant_id IS NULL OR entities.tenant_id=?2)"
+      " AND (" ENT_SHARED_VIS("entities", "?2", "?5") " OR entities.tenant_id=?2)"
       " ORDER BY bm25(entities_fts) LIMIT ?3";
   sqlite3_stmt *s;
   if (sqlite3_prepare_v2(db->h, sql, -1, &s, NULL) != SQLITE_OK) return -1;
@@ -482,6 +530,7 @@ static int fts_arm_scoped(db_handle *db, const char *segq, const char *tl,
   sqlite3_bind_text(s, 2, tenant, -1, SQLITE_TRANSIENT);
   sqlite3_bind_int(s, 3, ENTITY_HYBRID_ARM_K);
   if (tl[0]) sqlite3_bind_text(s, 4, tl, -1, SQLITE_TRANSIENT);
+  bind_scope(s, 5, is_operator);
   int rank = 0, rc;
   while ((rc = sqlite3_step(s)) == SQLITE_ROW)
     if (!vecindex_fused_add(f, (const char *)sqlite3_column_text(s, 0), 0, ++rank, 0)) break;
@@ -564,20 +613,21 @@ char *entityapi_search_hybrid(db_handle *db, const char *q, const char *type,
   /* FTS arm, same predicate as the plain search; a query with no usable
    * token simply contributes nothing. */
   char *segq = fts_query_expr(q);
-  int nf = segq ? fts_arm_scoped(db, segq, tl, tenant, &f) : 0;
+  int nf = segq ? fts_arm_scoped(db, segq, tl, tenant, is_operator, &f) : 0;
   long fts_total = -1;
   if (segq) {
     sqlite3_stmt *cs = NULL;
     if (sqlite3_prepare_v2(db->h, tl[0]
           ? "SELECT COUNT(*) FROM entities_fts JOIN entities ON entities.entity_id="
-            "entities_fts.uid WHERE entities_fts MATCH ?1 AND (entities.tenant_id"
-            " IS NULL OR entities.tenant_id=?2) AND entities.type=?3"
+            "entities_fts.uid WHERE entities_fts MATCH ?1 AND (" ENT_SHARED_VIS(
+            "entities", "?2", "?4") " OR entities.tenant_id=?2) AND entities.type=?3"
           : "SELECT COUNT(*) FROM entities_fts JOIN entities ON entities.entity_id="
-            "entities_fts.uid WHERE entities_fts MATCH ?1 AND (entities.tenant_id"
-            " IS NULL OR entities.tenant_id=?2)", -1, &cs, NULL) == SQLITE_OK) {
+            "entities_fts.uid WHERE entities_fts MATCH ?1 AND (" ENT_SHARED_VIS(
+            "entities", "?2", "?4") " OR entities.tenant_id=?2)", -1, &cs, NULL) == SQLITE_OK) {
       sqlite3_bind_text(cs, 1, segq, -1, SQLITE_TRANSIENT);
       sqlite3_bind_text(cs, 2, tenant, -1, SQLITE_TRANSIENT);
       if (tl[0]) sqlite3_bind_text(cs, 3, tl, -1, SQLITE_TRANSIENT);
+      bind_scope(cs, 4, is_operator);
       fts_total = count_step(cs);
     }
   }
@@ -588,20 +638,38 @@ char *entityapi_search_hybrid(db_handle *db, const char *q, const char *type,
    * row can outlive its entity (a union folded it away) until the pod prunes
    * it, and a vanished entity is skipped, never fabricated. */
   cJSON *results = cJSON_CreateArray();
-  sqlite3_stmt *es = NULL;
+  sqlite3_stmt *es = NULL, *ex = NULL;
   int stale = 0;
   if (sqlite3_prepare_v2(db->h,
-        "SELECT entity_id,type,canonical,mention_count,last_seen_at FROM entities"
-        " WHERE entity_id=?1 AND (tenant_id IS NULL OR tenant_id=?2)",
+        "SELECT entity_id,type,canonical,mention_count,last_seen_at,"
+        " json_extract(properties,'$.identity') FROM entities"
+        " WHERE entity_id=?1 AND (" ENT_SHARED_VIS("entities", "?2", "?3")
+        " OR tenant_id=?2)",
         -1, &es, NULL) != SQLITE_OK) {
     vecindex_fused_free(&f); cJSON_Delete(results); return NULL;
   }
+  /* A vector hit the predicate refuses is either gone (stale: a union folded
+   * it away) or not this tenant's (ENT_SHARED_VIS): only the first is
+   * counted, since how many of another workspace's entities matched is
+   * itself information about that workspace. */
+  if (sqlite3_prepare_v2(db->h, "SELECT 1 FROM entities WHERE entity_id=?1",
+                         -1, &ex, NULL) != SQLITE_OK) ex = NULL;
   int live = 0;
   for (int i = 0; i < f.n; i++) {
     sqlite3_reset(es);
     sqlite3_bind_text(es, 1, f.v[i].key, -1, SQLITE_TRANSIENT);
     sqlite3_bind_text(es, 2, tenant, -1, SQLITE_TRANSIENT);
-    if (sqlite3_step(es) != SQLITE_ROW) { stale++; continue; }
+    bind_scope(es, 3, is_operator);
+    if (sqlite3_step(es) != SQLITE_ROW) {
+      int gone = 1;
+      if (ex) {
+        sqlite3_reset(ex);
+        sqlite3_bind_text(ex, 1, f.v[i].key, -1, SQLITE_TRANSIENT);
+        gone = sqlite3_step(ex) != SQLITE_ROW;
+      }
+      if (gone) stale++;
+      continue;
+    }
     if (live++ < off || cJSON_GetArraySize(results) >= lim) continue;
     cJSON *r = cJSON_CreateObject();
     cJSON_AddStringToObject(r, "entity_id", (const char *)sqlite3_column_text(es, 0));
@@ -610,6 +678,7 @@ char *entityapi_search_hybrid(db_handle *db, const char *q, const char *type,
     cJSON_AddNumberToObject(r, "mention_count", (double)sqlite3_column_int64(es, 3));
     add_str_or_null(r, "last_seen_at", ctext(es, 4));
     add_str_or_null(r, "excerpt", NULL);
+    add_identity(r, ctext(es, 5), NULL);
     cJSON *ra = cJSON_AddObjectToObject(r, "arms");
     if (f.v[i].frank) cJSON_AddNumberToObject(ra, "fts_rank", f.v[i].frank);
     else cJSON_AddNullToObject(ra, "fts_rank");
@@ -623,6 +692,7 @@ char *entityapi_search_hybrid(db_handle *db, const char *q, const char *type,
     cJSON_AddItemToArray(results, r);
   }
   sqlite3_finalize(es);
+  sqlite3_finalize(ex);
   vecindex_fused_free(&f);
   if (is_operator) search_breach_exact(db, q, type, lim, results);
 
@@ -695,7 +765,8 @@ static sqlite3_stmt *entity_by_id(db_handle *db, const char *id,
         "SELECT entity_id,type,canonical,norm_key,name_ja,name_romaji,"
         "aliases_json,properties,mention_count,first_seen_at,last_seen_at,"
         "tenant_id FROM entities WHERE entity_id=?1 "
-        "AND (tenant_id IS NULL OR tenant_id=?2 OR tenant_id=?3)",
+        "AND (" ENT_SHARED_VIS("entities", "?2", "?3")
+        " OR tenant_id=?2 OR tenant_id=?3)",
         -1, &s, NULL) != SQLITE_OK)
     return NULL;
   sqlite3_bind_text(s, 1, id, -1, SQLITE_TRANSIENT);
@@ -910,6 +981,12 @@ char *entityapi_get_scoped(db_handle *db, const char *type, const char *id,
   add_str_or_null(o, "name_ja", ctext(s, 4));
   add_str_or_null(o, "name_romaji", ctext(s, 5));
   cJSON_AddItemToObject(o, "aliases", aliases);
+  { /* top level, so a client need not know where entitystore keeps it */
+    cJSON *pi = cJSON_GetObjectItem(props, "identity");
+    cJSON *pn = cJSON_GetObjectItem(props, "identity_note");
+    add_identity(o, cJSON_IsString(pi) ? pi->valuestring : NULL,
+                 cJSON_IsString(pn) ? pn->valuestring : NULL);
+  }
   cJSON_AddItemToObject(o, "properties", props);
   cJSON_AddNumberToObject(o, "mention_count", (double)sqlite3_column_int64(s, 8));
   add_str_or_null(o, "first_seen_at", ctext(s, 9));
@@ -935,7 +1012,7 @@ char *entityapi_get_scoped(db_handle *db, const char *type, const char *id,
 }
 
 /* ── getGraph(): BFS ego-network, fan-out 25/node, depth 1..3 ───────────── */
-typedef struct { char *id, *type, *canon; long mc; } gnode;
+typedef struct { char *id, *type, *canon, *ident; long mc; } gnode;
 
 static int gn_find(gnode *v, int n, const char *id) {
   for (int i = 0; i < n; i++) if (strcmp(v[i].id, id) == 0) return i;
@@ -946,9 +1023,11 @@ static int fetch_node(db_handle *db, const char *id, const char *tenant,
                       int is_operator, gnode *out) {
   sqlite3_stmt *s;
   if (sqlite3_prepare_v2(db->h,
-        "SELECT entity_id,type,canonical,mention_count FROM entities "
+        "SELECT entity_id,type,canonical,mention_count,"
+        " json_extract(properties,'$.identity') FROM entities "
         "WHERE entity_id=?1 "
-        "AND (tenant_id IS NULL OR tenant_id=?2 OR tenant_id=?3)",
+        "AND (" ENT_SHARED_VIS("entities", "?2", "?3")
+        " OR tenant_id=?2 OR tenant_id=?3)",
         -1, &s, NULL) != SQLITE_OK) return 0;
   sqlite3_bind_text(s, 1, id, -1, SQLITE_TRANSIENT);
   sqlite3_bind_text(s, 2, tenant ? tenant : "", -1, SQLITE_TRANSIENT);
@@ -959,6 +1038,7 @@ static int fetch_node(db_handle *db, const char *id, const char *tenant,
     out->type  = strdup((const char *)sqlite3_column_text(s, 1));
     out->canon = strdup((const char *)sqlite3_column_text(s, 2));
     out->mc    = sqlite3_column_int64(s, 3);
+    out->ident = ctext(s, 4) ? strdup(ctext(s, 4)) : NULL;
     ok = 1;
   }
   sqlite3_finalize(s);
@@ -1052,7 +1132,7 @@ char *entityapi_graph_scoped(db_handle *db, const char *type, const char *id,
       if (np) { nodes = np; ncap = 16; }
     }
     if (nn < ncap) nodes[nn++] = root;
-    else { free(root.id); free(root.type); free(root.canon); }
+    else { free(root.id); free(root.type); free(root.canon); free(root.ident); }
   }
   PUSH(visited, vcap, nv, strdup(id));
   PUSH(frontier, fcap, nf, strdup(id));
@@ -1100,7 +1180,7 @@ char *entityapi_graph_scoped(db_handle *db, const char *type, const char *id,
         { gnode probe;
           if (gn_find(nodes, nn, other) < 0) {
             if (!fetch_node(db, other, tenant, is_operator, &probe)) continue;
-            free(probe.id); free(probe.type); free(probe.canon);
+            free(probe.id); free(probe.type); free(probe.canon); free(probe.ident);
           } }
 
         char key[600];
@@ -1137,7 +1217,7 @@ char *entityapi_graph_scoped(db_handle *db, const char *type, const char *id,
                 if (np) { nodes = np; ncap = _nc; }
               }
               if (nn < ncap) nodes[nn++] = g;
-              else { free(g.id); free(g.type); free(g.canon); }
+              else { free(g.id); free(g.type); free(g.canon); free(g.ident); }
             }
           }
         }
@@ -1175,8 +1255,9 @@ char *entityapi_graph_scoped(db_handle *db, const char *type, const char *id,
     cJSON_AddStringToObject(e, "value", nodes[i].canon);
     cJSON_AddStringToObject(e, "label", nodes[i].canon);
     cJSON_AddNumberToObject(e, "mention_count", (double)nodes[i].mc);
+    add_identity(e, nodes[i].ident, NULL);
     cJSON_AddItemToArray(jnodes, e);
-    free(nodes[i].id); free(nodes[i].type); free(nodes[i].canon);
+    free(nodes[i].id); free(nodes[i].type); free(nodes[i].canon); free(nodes[i].ident);
   }
   free(nodes);
 
@@ -1247,7 +1328,11 @@ char *entityapi_mentions_scoped(db_handle *db, const char *type, const char *id,
         "LEFT JOIN intel_items i ON i.uid=m.item_uid "
         "WHERE m.entity_id=?1 "
         "AND (m.tenant_id IS NOT '" ES_BREACH_TENANT "' OR m.tenant_id=?5) "
-        "AND (i.uid IS NULL OR i.tenant_id='legacy' OR i.tenant_id=?4) "
+        /* The item side: INTEL_ATTR_VISIBLE (core/intel_attr.h), so a mention
+         * in a shared row another workspace's search produced is not listed;
+         * an operator (?5 bound) keeps every shared row. */
+        "AND (i.uid IS NULL OR (?5 IS NOT NULL AND i.tenant_id='legacy') OR "
+        INTEL_ATTR_VISIBLE("i.tenant_id", "i.uid", "?4") ") "
         /* Tiebreak added for the same reason as entityapi_search: created_at
          * is a datetime('now') to the SECOND and one extraction pass writes a
          * whole item's mentions inside that second, so created_at alone is
@@ -1295,10 +1380,17 @@ char *entityapi_mentions_scoped(db_handle *db, const char *type, const char *id,
           "SELECT COUNT(*) FROM entity_mentions m "
           "LEFT JOIN intel_items i ON i.uid=m.item_uid "
           "WHERE m.entity_id=?1 "
-          "AND (i.uid IS NULL OR i.tenant_id='legacy' OR i.tenant_id=?2)",
+          /* the list's breach-scope term too: without it the total counted
+           * breach mentions a viewer is not shown, i.e. disclosed how many
+           * breaches the identifier is in, the number the scope note below
+           * deliberately withholds */
+          "AND (m.tenant_id IS NOT '" ES_BREACH_TENANT "' OR m.tenant_id=?3) "
+          "AND (i.uid IS NULL OR (?3 IS NOT NULL AND i.tenant_id='legacy') OR "
+          INTEL_ATTR_VISIBLE("i.tenant_id", "i.uid", "?2") ")",
           -1, &cs, NULL) == SQLITE_OK) {
       sqlite3_bind_text(cs, 1, id, -1, SQLITE_TRANSIENT);
       sqlite3_bind_text(cs, 2, tenant ? tenant : "", -1, SQLITE_TRANSIENT);
+      bind_scope(cs, 3, is_operator);
       total = count_step(cs);
     } }
 
@@ -1347,13 +1439,14 @@ static char *merges_body(db_handle *db, const char *id, const char *tenant,
     " FROM entity_merges m JOIN entities o ON o.entity_id="
     "  (CASE WHEN m.entity_a=?1 THEN m.entity_b ELSE m.entity_a END)"
     " WHERE (m.entity_a=?1 OR m.entity_b=?1)"
-    "   AND (o.tenant_id IS NULL OR o.tenant_id=?2 OR o.tenant_id=?3)";
+    "   AND (" ENT_SHARED_VIS("o", "?2", "?3")
+    " OR o.tenant_id=?2 OR o.tenant_id=?3)";
 
   /* Visible total first, so the bounded view can say how many of how many it
    * is showing (house rule 2) instead of ending at an unexplained page edge. */
   long total = -1;          /* -1 = the count failed: "total": null, not 0 */
   {
-    char csql[512];
+    char csql[1536];
     snprintf(csql, sizeof csql, "SELECT COUNT(*)%s", WHERE_VIS);
     sqlite3_stmt *cs;
     if (sqlite3_prepare_v2(db->h, csql, -1, &cs, NULL) != SQLITE_OK) return NULL;
@@ -1364,7 +1457,7 @@ static char *merges_body(db_handle *db, const char *id, const char *tenant,
     sqlite3_finalize(cs);
   }
 
-  char sql[768];
+  char sql[1792];
   snprintf(sql, sizeof sql,
     "SELECT m.entity_a,m.entity_b,m.same,m.confidence,m.reason,m.decided_at,"
     "o.entity_id,o.type,o.canonical,o.mention_count%s"

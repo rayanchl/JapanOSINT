@@ -170,6 +170,8 @@ void http_response_free(http_response *r) { if (r) { free(r->body); r->body = NU
  * not what a sentence in another file says. test_http_tls_cause.c owns the
  * classifier and the wording. */
 int http_last_tls_cause(void) { return g_fx_tls; }
+static const char *g_fx_eff_host = "";
+const char *http_last_effective_host(void) { return g_fx_eff_host; }
 /* A host-level credential refusal (SEC_CONTACT): whatever a test set. */
 static const char *g_fx_cred = NULL;
 const char *http_credential_refusal(void) { return g_fx_cred; }
@@ -400,7 +402,7 @@ static const hp_source T[] = {
     .next_path = "next_page_token",
     .next_body = "{\"pkg\":\"{Q}\",\"page_token\":\"{v}\"}", .page_max = 5,
     .record_type = "t-bodycur", .free_tier = 1, .description = "d" },
-  /* 68. A snapshot of one EDITION: the edition is read off an index page
+  /* 78. A snapshot of one EDITION: the edition is read off an index page
    * (index_capture), the walk cycles, and a completed cycle supersedes. */
   { .id = "T_SNAP", .name = "snapshot of the newest edition",
     .index_url = "https://x.test/edidx", .index_href_must = "/ed_", .index_capture = "/ed_",
@@ -409,7 +411,12 @@ static const hp_source T[] = {
     .page_param = "offset", .page_size = 2, .page_max = 2, .page_resume = 1,
     .snapshot = 1, .interval = 3600,
     .record_type = "t-snap", .free_tier = 1, .description = "d" },
-  /* 68f. An entity inside a quoted SQL string. */
+  /* 66f. An entity inside a quoted SQL string. */
+  { .id = "T_ERRARR", .name = "error array, no path", .url = "https://x.test/errarr?q={q}",
+    .id_keys = "Domain", .record_type = "t-errarr", .interval = 0 },
+  { .id = "T_QJSON", .name = "json literal", .url = "https://x.test/qjson",
+    .post_body = "{\"email\":\"{qjson}\"}", .array_path = "rows", .id_keys = "id",
+    .record_type = "t-qjson", .interval = 0 },
   { .id = "T_QSQL", .name = "sql literal", .url = "https://x.test/sql?w='{qsql}'",
     .array_path = "rows", .id_keys = "id", .record_type = "t-qsql",
     .free_tier = 1, .description = "d" },
@@ -417,6 +424,42 @@ static const hp_source T[] = {
   { .id = "T_BODY_CURSOR_OFF", .name = "body cursor, undeclared", .url = "https://x.test/bq",
     .post_body = "{\"pkg\":\"{Q}\"}", .array_path = "vulns", .id_keys = "id",
     .record_type = "t-bodycur", .free_tier = 1, .description = "d" },
+
+  /* 71. {qptr}: the reverse-DNS name of an IP entity (a PTR question). */
+  { .id = "T_PTR", .name = "ptr", .url = "https://x.test/dns?name={qptr}&type=PTR",
+    .array_path = "Answer", .id_keys = "data", .record_type = "t-ptr",
+    .free_tier = 1, .description = "d" },
+  /* 77. {qbin}: an issuer lookup sends the card prefix, never the number. */
+  { .id = "T_QBIN", .name = "qbin", .url = "https://x.test/bin/{qbin}",
+    .array_path = ".", .require_keys = "scheme", .record_type = "t-qbin",
+    .free_tier = 1, .description = "d" },
+  /* 76. {qaddr}: a public address the host entity resolves to. */
+  { .id = "T_QADDR", .name = "qaddr",
+    .url = "https://x.test/ep?host={qh}&s={qaddr}&fromCache=on",
+    .array_path = ".", .id_keys = "ipAddress", .require_keys = "ipAddress",
+    .record_type = "t-qaddr", .free_tier = 1, .description = "d" },
+  /* 72. OAuth: a key "id:secret" exchanged for a bearer token once a run. */
+  { .id = "T_OAUTH", .name = "oauth", .url = "https://x.test/api?q={q}",
+    .key_env = "HP_TEST_OAUTH", .token_url = "https://auth.test/token",
+    .token_body = "grant_type=client_credentials&client_id={key1}&client_secret={key2}",
+    .headers = { "Authorization: Bearer {token}", NULL },
+    .array_path = "hits", .id_keys = "id", .record_type = "t-oauth",
+    .free_tier = 1, .description = "d" },
+  /* 75. key_env2: the two halves of a credential in two variables. */
+  { .id = "T_OAUTH2", .name = "oauth two vars", .url = "https://x.test/api?q={q}",
+    .key_env = "HP_TEST_CID", .key_env2 = "HP_TEST_CSEC",
+    .token_url = "https://auth.test/token",
+    .token_body = "client_id={key1}&client_secret={key2}",
+    .headers = { "Authorization: Bearer {token}", "X-Basic: {keybasic}", NULL },
+    .array_path = "hits", .id_keys = "id", .record_type = "t-oauth2",
+    .free_tier = 1, .description = "d" },
+  /* 74. {qpath}: a record named by two path segments. */
+  { .id = "T_QPATH", .name = "path", .url = "https://x.test/companies/{qpath}",
+    .array_path = ".", .record_type = "t-qpath", .free_tier = 1, .description = "d" },
+  /* 73. {keybasic}: a basic-auth pair stored whole, base64'd as given. */
+  { .id = "T_KEYBASIC", .name = "basic pair", .url = "https://x.test/kb?q={q}",
+    .key_env = "HP_TEST_PAIR", .headers = { "Authorization: Basic {keybasic}", NULL },
+    .array_path = "hits", .record_type = "t-kb", .free_tier = 1, .description = "d" },
 
   { .id = "T_ICAO", .name = "icao24 gated", .url = "https://x.test/i?h={ql}",
     .want = HP_ICAO24, .array_path = "ac", .title_keys = "r", .id_keys = "hex",
@@ -867,6 +910,9 @@ static const hp_source T[] = {
 
   /* Conventional key names holding JSON NUMBERS (SEC's cik, RIPEstat's number,
    * BrandMeister's id). cJSON_IsString alone was blind to every one of them. */
+  { .id = "T_RECID", .name = "record identity", .url = "https://x.test/rid?q={q}",
+    .array_path = "items", .record_type = "t-recid", .title_keys = "name",
+    .id_keys = "$record-oid", .free_tier = 1, .description = "d" },
   { .id = "T_NUM_ID", .name = "numeric identifier", .url = "https://x.test/n?q={q}",
     .array_path = "items", .record_type = "t-num",
     .free_tier = 1, .description = "d" },
@@ -1187,6 +1233,15 @@ static const hp_source T[] = {
   { .id = "T_REQKEYS", .name = "require_keys", .url = "https://x.test/rq",
     .array_path = ".", .require_keys = "code", .id_keys = "code", .title_keys = "name",
     .interval = 3600, .record_type = "t-reqkeys", .free_tier = 1, .description = "d" },
+  /* total_path (37i): CKAN states the table size at result.total. */
+  { .id = "T_TOTALPATH", .name = "total_path", .url = "https://x.test/tp?resource_id=r&limit=32000",
+    .array_path = "result.records", .total_path = "result.total", .id_keys = "_id",
+    .title_keys = "name", .interval = 3600, .record_type = "t-totalpath", .free_tier = 1,
+    .description = "d" },
+  /* A one-request row whose URL asks for Count=2 (37j, KKJ's shape). */
+  { .id = "T_PAGEFULL", .name = "page full", .url = "https://x.test/pf?Query=x&Count=2",
+    .array_path = "items", .id_keys = "id", .title_keys = "name",
+    .interval = 3600, .record_type = "t-pagefull", .free_tier = 1, .description = "d" },
   /* outcome_when (37h): the row declares what a record IS. */
   { .id = "T_OUTCOME", .name = "outcome_when", .url = "https://x.test/oc",
     .array_path = "items", .id_keys = "id", .title_keys = "name",
@@ -1223,6 +1278,46 @@ static const hp_source T[] = {
     .interval = 3600, .record_type = "t-deeptime", .free_tier = 1, .description = "d" },
 };
 HP_REGISTER_TABLE(T)
+
+/* Review 2026-12-13 (engine3): key redaction, refusal envelopes, detail error
+ * documents, {Q} by context, XML protocol errors, sizes a full answer is
+ * measured against, and null/"" kept by the flatten. */
+static const hp_source TR[] = {
+  { .id = "TR_KEYED", .name = "keyed url", .url = "https://x.test/rk?q={q}&api_key={key}",
+    .key_env = "HP_TEST_RKEY", .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .detail_url = "https://x.test/rkd/{v}?k={key}", .detail_key = "id",
+    .record_type = "t-rk", .free_tier = 1, .description = "d" },
+  { .id = "TR_ROOT", .name = "root is the record", .url = "https://x.test/rr?q={q}",
+    .record_type = "t-rr", .free_tier = 1, .description = "d" },
+  { .id = "TR_DEEPERR", .name = "detail answers an error document", .url = "https://x.test/de?q={q}",
+    .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .detail_url = "https://x.test/ded/{v}", .detail_key = "id", .detail_path = "record",
+    .record_type = "t-de", .free_tier = 1, .description = "d" },
+  { .id = "TR_QBODY", .name = "{Q} in a JSON body", .url = "https://x.test/qb",
+    .post_body = "{\"q\":\"{Q}\"}", .array_path = "items", .title_keys = "name",
+    .id_keys = "id", .record_type = "t-qb", .free_tier = 1, .description = "d" },
+  { .id = "TR_QPATH", .name = "{Q} in a URL path", .url = "https://x.test/qp/{Q}/meta",
+    .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .record_type = "t-qp", .free_tier = 1, .description = "d" },
+  { .id = "TR_XML", .name = "OAI-PMH list", .url = "https://x.test/oai?q={q}",
+    .mode = HP_XML, .array_path = "record", .title_keys = "title", .id_keys = "identifier",
+    .record_type = "t-oai", .free_tier = 1, .description = "d" },
+  { .id = "TR_HPP", .name = "hitsPerPage one request", .url = "https://x.test/hpp?q={q}&hitsPerPage=3",
+    .array_path = "hits", .title_keys = "name", .id_keys = "id",
+    .record_type = "t-hpp", .free_tier = 1, .description = "d" },
+  { .id = "TR_NOMI", .name = "nominatim capped", .url = "https://nominatim.openstreetmap.org/search?q={q}&format=jsonv2&limit=50",
+    .array_path = "", .title_keys = "name", .id_keys = "place_id",
+    .record_type = "t-nomi", .free_tier = 1, .description = "d" },
+  { .id = "TR_QTR", .name = "current quarter", .url = "https://x.test/di/{date:%Y}/QTR{quarter}/index.json",
+    .array_path = "directory.item", .title_keys = "name", .id_keys = "name", .interval = 86400,
+    .record_type = "t-qtr", .free_tier = 1, .description = "d" },
+  /* A scheduled list row with page-NUMBER paging and a next link of its own:
+   * a derived pivot onto package_search must page by start/size instead. */
+  { .id = "TR_DRVPG", .name = "derived pivot paging", .url = "https://x.test/api/3/action/package_list?page=1",
+    .array_path = "result", .page_param = "page", .next_path = "next",
+    .interval = 86400, .record_type = "t-drv", .free_tier = 1, .description = "d" },
+};
+HP_REGISTER_TABLE(TR)
 
 /* A row with an id and NO `.url` cannot be fetched, so hp_register refuses it
  * — and until 2026-10-21 it refused it in silence, which is how two rows of
@@ -3945,11 +4040,12 @@ int main(void) {
   rc = run_source("T_REQKEYS", "");
   ok(rc == 0 && g_ncap == 0, "37g: a file holding only the placeholder stores nothing and is not an error");
 
-  /* 37h. outcome_when (2026-12-07): a record the upstream uses to say
-   * "nothing" or "error" is KEPT and carries "jo_outcome", which the
-   * dispatcher's judge (core/result_judge.c) takes at its word. A record that
-   * matches no entry is untouched; a number, a bool and a nested path match
-   * as written. */
+  /* 37h. outcome_when (2026-12-07; unstamped 2026-12-12): a record the
+   * upstream uses to say "nothing" or "error" is KEPT, whole and unmarked —
+   * a collector does not judge itself. The dispatcher hands the row's spec
+   * to the judge (core/result_judge.c rj_declared). Pinned here: the engine
+   * stores all four records with no "jo_outcome", and hp_outcome_when_match
+   * reads the spec as written (a number, a bool and a nested path). */
   fx_reset();
   fx_add("/oc", 200, "{\"items\":[{\"id\":\"1\",\"found\":false},"
                      "{\"id\":\"2\",\"name\":\"Real\",\"found\":true},"
@@ -3957,30 +4053,92 @@ int main(void) {
                      "{\"id\":\"4\",\"name\":\"Y\",\"meta\":{\"status\":\"ERROR\"}}]}");
   rc = run_source("T_OUTCOME", "");
   {
-    int e = 0, n = 0, d = 0;
-    for (int i = 0; i < g_ncap; i++) {
-      const char *p = g_cap[i].props;
-      if (strstr(g_cap[i].key, "1") && strstr(p, "\"jo_outcome\":\"empty\"")) e++;
-      else if (strstr(g_cap[i].key, "3") && strstr(p, "\"jo_outcome\":\"not_obtained\"")) n++;
-      else if (!strstr(p, "jo_outcome")) d++;
-    }
-    ok(rc == 0 && g_ncap == 4 && e == 1 && n == 1 && d == 2,
-       "37h: outcome_when marks found:false empty and meta.status=ERR not_obtained, "
-       "keeps all four, leaves ERROR and found:true alone");
+    int marked = 0;
+    for (int i = 0; i < g_ncap; i++) if (strstr(g_cap[i].props, "jo_outcome")) marked++;
+    ok(rc == 0 && g_ncap == 4 && marked == 0,
+       "37h: outcome_when keeps all four records and stamps none of them");
+    const hp_source *oc = hp_spec_get("T_OUTCOME");
+    cJSON *r1 = cJSON_Parse("{\"id\":\"1\",\"found\":false}");
+    cJSON *r2 = cJSON_Parse("{\"id\":\"2\",\"name\":\"Real\",\"found\":true}");
+    cJSON *r3 = cJSON_Parse("{\"id\":\"3\",\"meta.status\":\"ERR\"}");
+    cJSON *r4 = cJSON_Parse("{\"id\":\"4\",\"meta.status\":\"ERROR\"}");
+    const char *o1 = oc ? hp_outcome_when_match(oc->outcome_when, r1) : NULL;
+    const char *o3 = oc ? hp_outcome_when_match(oc->outcome_when, r3) : NULL;
+    ok(oc && o1 && !strcmp(o1, "empty") && o3 && !strcmp(o3, "not_obtained") &&
+       !hp_outcome_when_match(oc->outcome_when, r2) &&
+       !hp_outcome_when_match(oc->outcome_when, r4),
+       "37h: the spec matches found:false empty and meta.status=ERR not_obtained, "
+       "leaves ERROR and found:true alone");
+    cJSON_Delete(r1); cJSON_Delete(r2); cJSON_Delete(r3); cJSON_Delete(r4);
   }
   /* the row it was written for: IIJ IHR's empty answer (pivot sweeps
    * 2026-12-04 / 12-06, origin AS 320193) */
   fx_reset();
   fx_add("hegemony/prefixes", 200, "{\"count\":0,\"next\":null,\"previous\":null,\"results\":[]}");
   rc = run_source("IHR_HEGEMONY_PREFIXES", "320193");
-  ok(rc == 0 && g_ncap == 1 && strstr(g_cap[0].props, "\"jo_outcome\":\"empty\""),
-     "37h: IHR's {count:0, results:[]} is stored and declared empty");
+  {
+    const hp_source *ihr = hp_spec_get("IHR_HEGEMONY_PREFIXES");
+    cJSON *rec = g_ncap == 1 ? cJSON_Parse(g_cap[0].props) : NULL;
+    const char *o = (ihr && rec) ? hp_outcome_when_match(ihr->outcome_when, rec) : NULL;
+    ok(rc == 0 && g_ncap == 1 && !strstr(g_cap[0].props, "jo_outcome") && o && !strcmp(o, "empty"),
+       "37h: IHR's {count:0, results:[]} is stored unmarked and its row's spec reads it empty");
+    cJSON_Delete(rec);
+  }
   fx_reset();
   fx_add("hegemony/prefixes", 200, "{\"count\":1,\"next\":null,\"results\":"
          "[{\"prefix\":\"203.0.113.0/24\",\"asn\":2497,\"hege\":0.9}]}");
   rc = run_source("IHR_HEGEMONY_PREFIXES", "320193");
-  ok(rc == 0 && g_ncap >= 1 && !strstr(g_cap[0].props, "jo_outcome"),
-     "37h: an IHR answer with prefixes is not marked");
+  {
+    const hp_source *ihr = hp_spec_get("IHR_HEGEMONY_PREFIXES");
+    cJSON *rec = g_ncap >= 1 ? cJSON_Parse(g_cap[0].props) : NULL;
+    ok(rc == 0 && g_ncap >= 1 && ihr && rec && !hp_outcome_when_match(ihr->outcome_when, rec),
+       "37h: an IHR answer with prefixes matches no declaration");
+    cJSON_Delete(rec);
+  }
+  /* 37i. total_path: CKAN's datastore_search states the table size at
+   * result.total, which the shared reader does not know. 228 rows read one
+   * limit=32000 request; a table past that was cut in silence. */
+  fx_reset();
+  fx_add("/tp", 200, "{\"success\":true,\"result\":{\"total\":40000,\"records\":["
+                     "{\"_id\":1,\"name\":\"a\"},{\"_id\":2,\"name\":\"b\"}]}}");
+  rc = run_source("T_TOTALPATH", "");
+  {
+    int recs = 0, notice = 0;
+    for (int i = 0; i < g_ncap; i++) {
+      if (!strcmp(g_cap[i].rtype, "collector-truncation-notice")) {
+        notice++;
+        ok(strstr(g_cap[i].props, "40000") != NULL, "37i: the notice states the upstream's 40000");
+      } else recs++;
+    }
+    ok(rc == 0 && recs == 2 && notice == 1,
+       "37i: result.total above the records fetched files a truncation notice");
+  }
+  fx_reset();
+  fx_add("/tp", 200, "{\"success\":true,\"result\":{\"total\":2,\"records\":["
+                     "{\"_id\":1,\"name\":\"a\"},{\"_id\":2,\"name\":\"b\"}]}}");
+  rc = run_source("T_TOTALPATH", "");
+  ok(rc == 0 && g_ncap == 2, "37i: result.total equal to what was fetched: no notice");
+
+  /* 37j. A one-request row whose answer is exactly its URL's size parameter,
+   * with no stated total (KKJ caps Count at 1,000 and honours no offset). */
+  fx_reset();
+  fx_add("/pf", 200, "{\"items\":[{\"id\":\"1\",\"name\":\"a\"},{\"id\":\"2\",\"name\":\"b\"}]}");
+  rc = run_source("T_PAGEFULL", "");
+  {
+    int notice = 0;
+    for (int i = 0; i < g_ncap; i++)
+      if (!strcmp(g_cap[i].rtype, "collector-truncation-notice")) {
+        notice++;
+        ok(strstr(g_cap[i].title, "exactly the 2") != NULL, "37j: the notice says the page came back exactly full");
+      }
+    ok(rc == 0 && g_ncap == 3 && notice == 1,
+       "37j: a reply exactly as full as Count= with no total is disclosed");
+  }
+  fx_reset();
+  fx_add("/pf", 200, "{\"items\":[{\"id\":\"1\",\"name\":\"a\"}]}");
+  rc = run_source("T_PAGEFULL", "");
+  ok(rc == 0 && g_ncap == 1, "37j: a reply short of Count= is whole: no notice");
+
   char ow_why[160];
   ok(hp_outcome_when_check("count=0:empty", ow_why, sizeof ow_why) &&
      !hp_outcome_when_check("count=0:none", ow_why, sizeof ow_why),
@@ -4811,10 +4969,15 @@ int main(void) {
          "<TotalCount>99999</TotalCount></SearchResult>\n"
          "</SearchResults>\n</Results>\n");
   rc = run_source("T_XML_TOTAL", NULL);
-  ok(rc == 0 && cap_count("collector-truncation-notice", NULL) == 0 &&
-     g_cap_ids_has("k1") && g_cap_ids_has("k2"),
-     "42c: a count-shaped field inside a record is not read as the "
-     "collection's total");
+  /* Since 2026-12-12 a reply exactly as full as Count=2 with no stated total
+   * files the page-full notice (37j); what matters here is that it is THAT
+   * notice, not one claiming the record's 99999. */
+  { const cap *nt = NULL;
+    ok(rc == 0 && cap_count("collector-truncation-notice", &nt) == 1 && nt &&
+       strstr(nt->props, "99999") == NULL && strstr(nt->title, "exactly the 2") != NULL &&
+       g_cap_ids_has("k1") && g_cap_ids_has("k2"),
+       "42c: a count-shaped field inside a record is not read as the "
+       "collection's total"); }
 
   /* 42d-42g. THE TOTALS AN ELEMENT SEARCH FOR `<name>` COULD NOT REACH
    *      (audit 2026-11-07): a namespace-prefixed element (SRU's
@@ -4864,8 +5027,10 @@ int main(void) {
          "<SearchResult><Key>k2</Key><ProjectName>two</ProjectName></SearchResult>"
          "</wfs:FeatureCollection>");
   rc = run_source("T_XML_TOTAL", NULL);
-  ok(rc == 0 && cap_count("collector-truncation-notice", NULL) == 0,
-     "42g: WFS 1.1's numberOfFeatures (this response's size) is NOT a total");
+  { const cap *nt = NULL;   /* the page-full notice (37j), never 9999 */
+    ok(rc == 0 && cap_count("collector-truncation-notice", &nt) == 1 && nt &&
+       strstr(nt->props, "9999") == NULL && strstr(nt->title, "exactly the 2") != NULL,
+       "42g: WFS 1.1's numberOfFeatures (this response's size) is NOT a total"); }
 
   /* 43. A REPEAT AFTER A SHORT PAGE IS NOT EVIDENCE OF AN IGNORED PARAMETER.
    *     Two identical bodies fit two readings — the parameter was ignored, or
@@ -6566,6 +6731,161 @@ int main(void) {
      g_cap_ids_has("1234567890123456781") && g_cap_ids_has("1234567890123456782") && g_cap_ids_has("42"),
      "LIB-08: ids beyond 2^53 keep their exact digits and stay distinct records");
 
+
+  /* ── 66. AN HTTP-200 ERROR DOCUMENT IS A REFUSAL, AND IT WAS A SILENT ONE.
+   *
+   * Test 13 made the engine store nothing for {"error":{"code":400,...}}
+   * served with HTTP 200 — and nothing is all it did: the body PARSES, so
+   * `unreadable` was not set, the status was 200, and the fetch-failure
+   * record's condition was false. rc=0 records=0 and no notice: byte for byte
+   * a source that ran and found nothing. The record names the document's own
+   * code and message as what the BODY said, apart from the HTTP status. */
+  fx_reset();
+  fx_add("/ed?q=", 200,
+         "{\"error\":{\"code\":400,\"message\":\"Invalid query parameters\"}}");
+  rc = run_source("T_ERRDOC", "x");
+  { const cap *nt = NULL;
+    ok(rc == 0 && cap_count("t-errdoc", NULL) == 0 &&
+       cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "\"http_status\":200") != NULL &&
+       strstr(nt->props, "\"upstream_error_code\":400") != NULL &&
+       strstr(nt->props, "\"upstream_error_message\":\"Invalid query parameters\"") != NULL,
+       "66: an HTTP-200 error document on page 1 files one fetch-failure record "
+       "naming the body's own code and message beside http_status 200"); }
+  /* 63b. The control: a served, parsed, EMPTY result stays silent. */
+  fx_reset();
+  fx_add("/ed?q=", 200, "{\"results\":[]}");
+  rc = run_source("T_ERRDOC", "x");
+  ok(rc == 0 && g_ncap == 0,
+     "66b: an honest empty result array still files nothing at all");
+  /* 63c. And a run that got records is untouched by an `error` member. */
+  fx_reset();
+  fx_add("/ed?q=", 200,
+         "{\"error\":{\"code\":400,\"message\":\"partial\"},"
+         "\"results\":[{\"name\":\"Widget\",\"id\":\"1\"}]}");
+  rc = run_source("T_ERRDOC", "x");
+  ok(rc == 0 && cap_count("t-errdoc", NULL) == 1 &&
+     cap_count("collector-fetch-failure", NULL) == 0,
+     "66c: an envelope carrying records AND an error member keeps its records "
+     "and files no fetch-failure");
+
+  /* ── 67. A WINDOW THAT WAS NOT SERVED DOES NOT ADVANCE, WHATEVER ITS STATUS.
+   *
+   * 41b-iv pins this for an HTTP 500. `served` keyed on first_status == 200,
+   * which is what the status is after ANY HTTP-200 parse attempt — so a wall
+   * page or an error document served as 200 advanced the window, and a window
+   * walk never goes back: those dates' records were never requested again. */
+  fx_reset();
+  fx_add("/wz?from=", 200,
+         "<html><head><title>Rate limit reached</title></head>"
+         "<body>Too many requests</body></html>");
+  rc = run_source_resume("T_WINDOW", NULL, "w=2020-03-04");
+  ok(g_res_set && strcmp(g_res_out, "w=2020-03-04") == 0,
+     "67: a window answered 200 with an unreadable page is re-read, not skipped");
+  fx_reset();
+  fx_add("/wz?from=", 200,
+         "{\"error\":{\"code\":400,\"message\":\"Invalid query parameters\"}}");
+  rc = run_source_resume("T_WINDOW", NULL, "w=2020-03-04");
+  ok(g_res_set && strcmp(g_res_out, "w=2020-03-04") == 0,
+     "67b: a window answered 200 with an error document is re-read, not skipped");
+  /* 64c. The control is 41b-ii's, repeated beside these: an empty window that
+   *      WAS served still advances, or the cycle stalls on a quiet week. */
+  fx_reset();
+  fx_add("/wz?from=", 200, "{\"items\":[]}");
+  rc = run_source_resume("T_WINDOW", NULL, "w=2020-03-04");
+  ok(rc == 0 && g_res_set && strcmp(g_res_out, "w=2020-03-11") == 0,
+     "67c: a served empty window still advances");
+
+  /* ── 68. THE FIRST ENTRY OF A ZIP MADE FROM A FOLDER IS THE FOLDER.
+   *
+   * zip_first_entry() read a stored entry declaring 0 bytes as "the rest of
+   * the archive", so a leading directory entry came back as the following
+   * local headers, data and central directory, handed to the CSV parser as
+   * the file. zip_read_member() had the fix on the central-directory path. */
+  {
+    static const char csv[] = "id,name\n1,alpha\n2,gamma\n";
+    const char *nm[2] = { "data/", "data/a.csv" };
+    const char *dt[2] = { "", csv };
+    size_t ln[2] = { 0, sizeof csv - 1 };
+    size_t zl = 0;
+    char *z = mk_zip(nm, dt, ln, 2, &zl);
+    fx_reset();
+    fx_add_bin("/z.zip", 200, z, zl);
+    rc = run_source("T_ZIPCSV", "");
+    const cap *r = NULL;
+    ok(rc == 0 && cap_count("t-zip", &r) == 2 && r && !strcmp(r->title, "alpha"),
+       "68: a ZIP whose first entry is a directory reads the first FILE (2 records)");
+    free(z);
+
+    /* 65b. A first entry that cannot be opened (a compression method this
+     *      reader does not have) is a FAILED FETCH. The raw PK bytes used to
+     *      go to the mode driver as text: rc=0, no records, no notice. */
+    const char *n1[1] = { "a.csv" };
+    const char *d1[1] = { csv };
+    size_t l1[1] = { sizeof csv - 1 };
+    z = mk_zip(n1, d1, l1, 1, &zl);
+    z[8] = 99;                                  /* method: not stored, not deflate */
+    fx_reset();
+    fx_add_bin("/z.zip", 200, z, zl);
+    rc = run_source("T_ZIPCSV", "");
+    const cap *nt = NULL;
+    ok(cap_count("t-zip", NULL) == 0 && g_ncap == 1 &&
+       cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "\"body_parsed\":false") != NULL &&
+       strstr(nt->props, "ZIP archive whose first file entry") != NULL,
+       "68b: a ZIP whose first entry will not open files one fetch-failure "
+       "record instead of parsing archive bytes");
+    free(z);
+  }
+
+  /* ── 69. A BODY OF THE WRONG SHAPE FROM ANOTHER HOST IS A REDIRECT.
+   *
+   * Nine OpenGov-hosted CKAN portals redirected every API call to the
+   * vendor's status page, which answers a JSON client with its own
+   * well-formed JSON; 745 rows filed "re-point array_path" (2026-12-02). */
+  fx_reset();
+  fx_add("/ed?q=", 200, "{\"page\":{\"name\":\"Vendor\"},\"status\":{\"indicator\":\"critical\"}}");
+  g_fx_eff_host = "status.vendor.test";
+  rc = run_source("T_ERRDOC", "x");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-shape-notice", &nt) >= 1 && nt &&
+       strstr(nt->props, "\"redirected_to_host\":\"status.vendor.test\"") != NULL &&
+       strstr(nt->props, "re-point array_path in the manifest") == NULL,
+       "69: a wrong-shaped body answered by another host names the redirect, "
+       "not a changed envelope"); }
+  /* 66b. The control: the same body from the row's own host (www. or not)
+   * keeps the envelope remedy. */
+  fx_reset();
+  fx_add("/ed?q=", 200, "{\"page\":{\"name\":\"Vendor\"},\"status\":{\"indicator\":\"critical\"}}");
+  g_fx_eff_host = "www.x.test";
+  rc = run_source("T_ERRDOC", "x");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-shape-notice", &nt) >= 1 && nt &&
+       strstr(nt->props, "redirected_to_host") == NULL &&
+       strstr(nt->props, "re-point array_path in the manifest") != NULL,
+       "69b: the same body from the row's own host keeps the envelope remedy"); }
+  g_fx_eff_host = "";
+
+  /* ── 70. `$record-<field>`: THE RECORD IS ITS OWN IDENTITY when the upstream's id
+   * is regenerated per request (ESRI_OID on a query layer: two identical
+   * requests return the same records under different ids). */
+  { char k1[2][256];
+    fx_reset();
+    fx_add("/rid?q=", 200, "{\"items\":[{\"oid\":1,\"name\":\"a\",\"v\":10},{\"oid\":2,\"name\":\"b\",\"v\":20}]}");
+    g_ncap = 0;
+    rc = run_source("T_RECID", "x");
+    int n1 = cap_count("t-recid", NULL);
+    snprintf(k1[0], sizeof k1[0], "%s", g_ncap > 0 ? g_cap[0].key : "");
+    snprintf(k1[1], sizeof k1[1], "%s", g_ncap > 1 ? g_cap[1].key : "");
+    fx_reset();
+    fx_add("/rid?q=", 200, "{\"items\":[{\"oid\":7,\"name\":\"a\",\"v\":10},{\"oid\":9,\"name\":\"b\",\"v\":21}]}");
+    g_ncap = 0;
+    rc = run_source("T_RECID", "x");
+    ok(n1 == 2 && cap_count("t-recid", NULL) == 2 && k1[0][0] &&
+       strcmp(k1[0], k1[1]) != 0 && !strcmp(g_cap[0].key, k1[0]),
+       "70: with id_keys \"$record-oid\" the same record keeps its uid when only the excluded id changed");
+    ok(strcmp(g_cap[1].key, k1[1]) != 0,
+       "70b: and a record whose own field changed is a different uid"); }
   /* 64. The table and record-jar sub-modes run the ONE refusal test.
    *     hp_run_table returned 0 on "no table" and hp_run_recjar never looked at
    *     its body, so a wall / rate-limit / maintenance page served as 200 ended
@@ -6879,6 +7199,128 @@ int main(void) {
       ok(g_ncap == 1 && hp_json_streamed_pages() == s0, "66q: a body under the default 1 MiB threshold is read as a tree"); }
   }
 
+  /* 71. {qptr} reverses an IPv4 address's octets under in-addr.arpa, and an
+   *     IPv6 address's nibbles under ip6.arpa; a name does not fire. */
+  fx_reset();
+  fx_add("/dns", 200, "{\"Answer\":[{\"data\":\"dns.google.\"}]}");
+  g_ncap = 0; rc = run_source("T_PTR", "8.8.4.1");
+  ok(rc == 0 && g_ncap == 1 && strstr(g_last_url, "name=1.4.8.8.in-addr.arpa&type=PTR"),
+     "71: an IPv4 entity becomes its reversed in-addr.arpa name");
+  fx_reset();
+  fx_add("/dns", 200, "{\"Answer\":[{\"data\":\"x.\"}]}");
+  run_source("T_PTR", "2001:db8::1");
+  ok(strstr(g_last_url, "name=1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa") != NULL,
+     "71b: an IPv6 entity becomes its 32 reversed nibbles under ip6.arpa");
+  fx_reset(); run_source("T_PTR", "example.com");
+  ok(g_ncalls == 0, "71c: a host name does not fire a {qptr} row");
+
+  /* 72. The token request carries both halves of the key, and the data
+   *     request carries the token it returned — two calls, in that order. */
+  fx_reset();
+  setenv("HP_TEST_OAUTH", "cid:se:cret", 1);
+  fx_add("auth.test/token", 200, "{\"access_token\":\"TOK123\",\"expires_in\":1800}");
+  fx_add("x.test/api", 200, "{\"hits\":[{\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_OAUTH", "acme");
+  ok(rc == 0 && g_ncalls == 2 && g_ncap == 1, "72: one token request, then the data request");
+  ok(strstr(g_call_hdrs[1], "Authorization: Bearer TOK123") != NULL,
+     "72b: the data request carries the exchanged token");
+  ok(strstr(g_call_hdrs[0], "application/x-www-form-urlencoded") != NULL,
+     "72c: a body not starting with '{' is sent as a form");
+  /* 72e. A refused token request makes no data request and fails the run. */
+  fx_reset();
+  fx_add("auth.test/token", 401, "{\"error\":\"invalid_client\"}");
+  fx_add("x.test/api", 200, "{\"hits\":[{\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_OAUTH", "acme");
+  ok(rc == -1 && g_ncalls == 1 && g_ncap == 0,
+     "72e: a refused token is rc=-1 and no data request");
+  ok(strstr(g_last_body, "client_id=cid&client_secret=se%3Acret") != NULL,
+     "72d: the key splits at the FIRST ':', the secret keeps its own (encoded)");
+  /* 72f. A key with no ':' cannot fill {key1}/{key2}: no request at all. */
+  fx_reset();
+  setenv("HP_TEST_OAUTH", "onlyonevalue", 1);
+  g_ncap = 0; rc = run_source("T_OAUTH", "acme");
+  ok(rc == -1 && g_ncalls == 0, "72f: a key that is not \"first:second\" makes no request");
+  unsetenv("HP_TEST_OAUTH");
+
+  /* 73. {keybasic} = base64 of the key as stored ("AC1:tok" → QUMxOnRvaw==),
+   *     where {keyb64} would add a second ':' (the control). */
+  fx_reset();
+  setenv("HP_TEST_PAIR", "AC1:tok", 1);
+  fx_add("x.test/kb", 200, "{\"hits\":[{\"id\":\"1\"}]}");
+  run_source("T_KEYBASIC", "acme");
+  ok(strstr(g_last_hdrs, "Authorization: Basic QUMxOnRvaw==") != NULL,
+     "73: {keybasic} sends the stored pair as given");
+  unsetenv("HP_TEST_PAIR");
+
+  /* 74. {qpath} keeps the '/' between segments and encodes the rest; a ".."
+   *     segment cannot walk out of the row's path. */
+  fx_reset();
+  fx_add("/companies/", 200, "{\"name\":\"A\",\"id\":\"1\"}");
+  run_source("T_QPATH", "gb/00102 498");
+  ok(strstr(g_last_url, "/companies/gb/00102%20498") != NULL,
+     "74: {qpath} keeps the '/' and encodes inside a segment");
+  fx_reset(); run_source("T_QPATH", "gb/../admin");
+  ok(g_ncalls == 0, "74b: a \"..\" segment does not fire");
+  fx_reset(); run_source("T_QPATH", "/etc");
+  ok(g_ncalls == 0, "74c: a leading '/' does not fire");
+
+  /* 75. key_env2: gated until BOTH variables are set; then {key1}/{key2} are
+   *     the two variables (a ':' in the first is not a split) and {keybasic}
+   *     is base64("<key1>:<key2>"). */
+  fx_reset();
+  setenv("HP_TEST_CID", "id:x", 1); unsetenv("HP_TEST_CSEC");
+  g_ncap = 0; rc = run_source("T_OAUTH2", "acme");
+  ok(rc == 0 && g_ncalls == 0 && g_ncap == 1 &&
+     strstr(g_cap[0].props, "HP_TEST_CSEC") != NULL,
+     "75: with the second variable unset the row is gated and names it");
+  fx_reset();
+  setenv("HP_TEST_CSEC", "s3", 1);
+  fx_add("auth.test/token", 401, "{}");
+  run_source("T_OAUTH2", "acme");
+  ok(strstr(g_last_body, "client_id=id%3Ax&client_secret=s3") != NULL,
+     "75b: {key1}/{key2} are the two variables, the first not split at its ':'");
+  fx_reset();
+  fx_add("auth.test/token", 200, "{\"access_token\":\"T2\"}");
+  fx_add("x.test/api", 200, "{\"hits\":[{\"id\":\"1\"}]}");
+  run_source("T_OAUTH2", "acme");
+  ok(strstr(g_call_hdrs[1], "X-Basic: aWQ6eDpzMw==") != NULL,
+     "75c: {keybasic} is base64(\"<key1>:<key2>\")");
+
+  /* 76. {qaddr}: a literal public address resolves to itself with no network
+   *     (getaddrinfo is numeric for an address), and the record is read. */
+  fx_reset();
+  fx_add("/ep", 200, "{\"ipAddress\":\"8.8.4.1\",\"grade\":\"A\"}");
+  g_ncap = 0; rc = run_source("T_QADDR", "8.8.4.1");
+  ok(rc == 0 && g_ncap == 1 && strstr(g_last_url, "host=8.8.4.1&s=8.8.4.1&fromCache=on"),
+     "76: {qaddr} carries the host's public address");
+  /* 76b. A loopback, private or link-local address is never handed out. */
+  fx_reset(); run_source("T_QADDR", "127.0.0.1");
+  ok(g_ncalls == 0, "76b: a loopback address does not fire a {qaddr} row");
+  fx_reset(); run_source("T_QADDR", "10.1.2.3");
+  ok(g_ncalls == 0, "76c: an RFC1918 address does not fire a {qaddr} row");
+  fx_reset(); run_source("T_QADDR", "169.254.169.254");
+  ok(g_ncalls == 0, "76d: the metadata address does not fire a {qaddr} row");
+  /* 76e. The upstream's "not found" object has no ipAddress: no record. */
+  fx_reset();
+  fx_add("/ep", 200, "{\"errors\":[{\"message\":\"Endpoint not found\"}]}");
+  g_ncap = 0; rc = run_source("T_QADDR", "8.8.4.1");
+  ok(g_ncalls == 1 && g_ncap == 0, "76e: an endpoint with no stored report stores nothing");
+
+  /* 77. {qbin} sends at most 8 digits of a full card number, 6 of a 6-digit
+   *     prefix, and nothing at all for fewer than 6. */
+  fx_reset();
+  fx_add("/bin/", 200, "{\"scheme\":\"visa\"}");
+  g_ncap = 0; rc = run_source("T_QBIN", "4571 7360 1234 5678");
+  ok(rc == 0 && g_ncap == 1 && strstr(g_last_url, "/bin/45717360") &&
+     !strstr(g_last_url, "1234"), "77: a full card number sends only its first 8 digits");
+  fx_reset();
+  fx_add("/bin/", 200, "{\"scheme\":\"visa\"}");
+  run_source("T_QBIN", "457173");
+  ok(strstr(g_last_url, "/bin/457173") != NULL, "77b: a 6-digit prefix is sent as given");
+  fx_reset(); run_source("T_QBIN", "45717");
+  ok(g_ncalls == 0, "77c: fewer than 6 digits does not fire a {qbin} row");
+  unsetenv("HP_TEST_CID"); unsetenv("HP_TEST_CSEC");
+  /* 78. index_capture: the newest edition named by the index page becomes
   /* 66. OVERPASS REPORTS A FAILED QUERY INSIDE A PARSEABLE HTTP 200.
    *
    *     The REAL bytes, measured 2026-11-29 on maps.mail.ru's mirror: a query
@@ -7185,22 +7627,22 @@ int main(void) {
   fx_add("sn?ed=202506&all=1", 200, P1);
   rc = run_source_resume("T_SNAP", NULL, NULL);
   ok(rc == 0 && cap_count("t-snap", NULL) == 4 && strstr(g_last_url, "ed=202506"),
-     "68: the edition the index names first is the one read");
+     "78: the edition the index names first is the one read");
   ok(g_res_set && !strncmp(g_res_out, "s=", 2) && strstr(g_res_out, " https://x.test/sn?ed=202506") &&
      strstr(g_res_out, "offset=4") && g_sup_calls == 0,
-     "68: the position carries the cycle start, and an unfinished cycle supersedes nothing");
-  /* 68b. The run that finds the end supersedes, with the cycle start it was
+     "78: the position carries the cycle start, and an unfinished cycle supersedes nothing");
+  /* 78b. The run that finds the end supersedes, with the cycle start it was
    *      handed, and clears the position. */
   rc = run_source_resume("T_SNAP", NULL, "s=12345 https://x.test/sn?ed=202506&all=1&offset=2");
   ok(rc == 0 && g_sup_calls == 1 && g_sup_start == 12345 && g_res_set && g_res_out[0] == 0,
-     "68b: a completed cycle supersedes everything not seen since it began");
-  /* 68c. A position for another edition is dropped: the new edition starts at
+     "78b: a completed cycle supersedes everything not seen since it began");
+  /* 78c. A position for another edition is dropped: the new edition starts at
    *      its first page with a new cycle start. */
   rc = run_source_resume("T_SNAP", NULL, "s=12345 https://x.test/sn?ed=202505&all=1&offset=2");
   ok(rc == 0 && g_cap_ids_has("1") && g_sup_calls == 0 &&
      !strncmp(g_res_out, "s=", 2) && strtoll(g_res_out + 2, NULL, 10) > 12345,
-     "68c: a stored position of another edition starts a new cycle");
-  /* 68d. A transient failure keeps the failed page as the position; nothing
+     "78c: a stored position of another edition starts a new cycle");
+  /* 78d. A transient failure keeps the failed page as the position; nothing
    *      is superseded, because the edition was not read whole. */
   fx_reset();
   fx_add("offset=2", 503, NULL);
@@ -7208,8 +7650,8 @@ int main(void) {
   fx_add("sn?ed=202506&all=1", 200, P1);
   rc = run_source_resume("T_SNAP", NULL, "s=99 https://x.test/sn?ed=202506&all=1");
   ok(g_sup_calls == 0 && g_res_set && !strncmp(g_res_out, "s=99 ", 5) && strstr(g_res_out, "offset=2"),
-     "68d: a 503 keeps the page that failed, with the same cycle start");
-  /* 68e. THE CONTROL: a 400 is not transient and clears, as for any cycle. */
+     "78d: a 503 keeps the page that failed, with the same cycle start");
+  /* 78e. THE CONTROL: a 400 is not transient and clears, as for any cycle. */
   fx_reset();
   fx_add("offset=2", 400, NULL);
   fx_add("/edidx", 200, IDX);
@@ -7217,16 +7659,52 @@ int main(void) {
   rc = run_source_resume("T_SNAP", NULL, "s=99 https://x.test/sn?ed=202506&all=1");
   ok(g_sup_calls == 0 && g_res_set && g_res_out[0] == 0,
      "68e: a 400 clears the position and supersedes nothing (the control)");
+  /* 68e-iv. A byte-identical page after a full one (the page parameter
+   *      ignored) is not the end of the edition either. */
+  fx_reset();
+  fx_add("offset=4", 200, P2);
+  fx_add("offset=2", 200, P2);
+  fx_add("/edidx", 200, IDX);
+  fx_add("sn?ed=202506&all=1", 200, P1);
+  rc = run_source_resume("T_SNAP", NULL, "s=12345 https://x.test/sn?ed=202506&all=1&offset=2");
+  ok(rc == 0 && g_sup_calls == 0,
+     "68e-iv: a repeated page after a full one supersedes nothing");
   /* 68e-ii. No index match: the row fails rather than reading a stale URL. */
   fx_reset();
   fx_add("/edidx", 200, "<a href=\"/other.csv\">x</a>");
   rc = run_source_resume("T_SNAP", NULL, NULL);
-  ok(rc < 0 && g_ncalls == 1 && g_sup_calls == 0, "68e-ii: no edition on the index page is a failure");
-  /* 68f. {qsql}: a quote and a backslash are escaped before URL encoding. */
+  ok(rc < 0 && g_ncalls == 1 && g_sup_calls == 0, "78e-ii: no edition on the index page is a failure");
+  /* 78f. {qsql}: a quote and a backslash are escaped before URL encoding. */
   fx_reset();
   fx_add("w='O%5C%27Br%5C%5Cien'", 200, "{\"rows\":[{\"id\":\"1\"}]}");
   g_ncap = 0; rc = run_source("T_QSQL", "O'Br\\ien");
-  ok(rc == 0 && g_ncap == 1, "68f: {qsql} escapes a quote and a backslash for a SQL literal");
+  ok(rc == 0 && g_ncap == 1, "78f: {qsql} escapes a quote and a backslash for a SQL literal");
+
+  /* 79. {qjson}: a quote, a backslash and a control character are escaped so
+   * the POST body stays one valid JSON string; {Q} inserted the raw entity. */
+  fx_reset();
+  fx_add("/qjson", 200, "{\"rows\":[{\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_QJSON", "a\"b\\c\td");
+  ok(rc == 0 && g_ncap == 1 && !strcmp(g_last_body, "{\"email\":\"a\\\"b\\\\c\\u0009d\"}"),
+     "79: {qjson} escapes a quote, a backslash and a control character for a JSON string");
+  { cJSON *j = cJSON_Parse(g_last_body);
+    ok(j && !strcmp(cJSON_GetObjectItem(j, "email")->valuestring, "a\"b\\c\td"),
+       "79b: the body parses and the string round-trips to the entity");
+    cJSON_Delete(j); }
+
+  /* 80. A row with no array_path whose only array is the root's `Errors`
+   * member stores nothing: BuiltWith's bad-key answer, measured. */
+  fx_reset();
+  fx_add("/errarr", 200, "{\"Errors\":[{\"Message\":\"You need to login\",\"Code\":-2}]}");
+  g_ncap = 0; rc = run_source("T_ERRARR", "acme");
+  ok(cap_count("t-errarr", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 1, "80: an Errors array is not mined as records when no array_path is declared");
+  /* 80b. The control: an envelope with records AND an errors list keeps the
+   * records (two candidates, so the guess is not overridden). */
+  fx_reset();
+  fx_add("/errarr", 200, "{\"Companies\":[{\"Domain\":\"a.com\"},{\"Domain\":\"b.com\"}],"
+                         "\"errors\":[{\"message\":\"one lookup failed\"}]}");
+  g_ncap = 0; rc = run_source("T_ERRARR", "acme");
+  ok(rc == 0 && cap_count("t-errarr", NULL) == 2 && cap_count("collector-fetch-failure", NULL) == 0, "80b: records beside a partial-errors list are kept");
 
   /* 69. TELEGRAM_CHANNEL_PREVIEW (2026-12-11): a name that is not a public
    * channel lands on t.me's "Contact @x" page. Its anchors, as served on
@@ -7255,6 +7733,174 @@ int main(void) {
     "</body></html>");
   rc = run_source("TELEGRAM_CHANNEL_PREVIEW", "durov");
   ok(rc == 0 && g_ncap == 2, "69b: a channel keeps its own link and its post, not telegram.org's chrome");
+
+  /* 70. Review 2026-12-13 (engine3). */
+  /* 70a. The expanded {key} never reaches a stored record: "endpoint" and
+   *      "detail_url" carry the literal {key}; the request still sends it. */
+  setenv("HP_TEST_RKEY", "S3CRETk3y", 1);
+  fx_reset();
+  fx_add("/rk?q=", 200, "{\"items\":[{\"id\":\"7\",\"name\":\"Seven\"}]}");
+  fx_add("/rkd/7", 200, "{\"extra\":\"x\"}");
+  rc = run_source("TR_KEYED", "acme");
+  ok(rc == 0 && g_ncap == 1 && strstr(g_full[0], "S3CRETk3y") == NULL &&
+     strstr(g_full[0], "\"endpoint\":\"https://x.test/rk?q=acme&api_key={key}\"") != NULL &&
+     strstr(g_full[0], "\"detail_url\":\"https://x.test/rkd/7?k={key}\"") != NULL,
+     "70a: no API key in endpoint/detail_url; the literal {key} instead");
+  ok(strstr(g_last_url, "k=S3CRETk3y") != NULL, "70a: the request itself still carries the key");
+  unsetenv("HP_TEST_RKEY");
+  /* 70b. A root-level refusal envelope at HTTP 200 is a failed fetch, not a
+   *      record; a success envelope with nothing in it is the honest empty;
+   *      a real single-object record (with "success": false among its own
+   *      fields) is still a record. */
+  fx_reset();
+  fx_add("/rr?q=", 200, "{\"message\":\"API rate limit exceeded\"}");
+  rc = run_source("TR_ROOT", "acme");
+  ok(g_ncap == 1 && !strcmp(g_cap[0].rtype, "collector-fetch-failure") &&
+     strstr(g_cap[0].props, "API rate limit exceeded") != NULL,
+     "70b: {\"message\":…} alone is a refusal, filed as a fetch failure");
+  fx_reset();
+  fx_add("/rr?q=", 200, "{\"status\":\"error\",\"code\":17}");
+  rc = run_source("TR_ROOT", "acme");
+  ok(g_ncap == 1 && !strcmp(g_cap[0].rtype, "collector-fetch-failure"),
+     "70b: {\"status\":\"error\"} is a refusal");
+  fx_reset();
+  fx_add("/rr?q=", 200, "{\"status\":\"ok\",\"message\":\"no results\",\"data\":[]}");
+  rc = run_source("TR_ROOT", "acme");
+  ok(rc == 0 && g_ncap == 0, "70b: an empty success envelope stores nothing and is no failure");
+  fx_reset();
+  fx_add("/rr?q=", 200, "{\"id\":\"L1\",\"name\":\"Launch one\",\"success\":false}");
+  rc = run_source("TR_ROOT", "acme");
+  ok(rc == 0 && g_ncap == 1 && !strcmp(g_cap[0].rtype, "t-rr"),
+     "70b: control — a record with fields of its own is still a record");
+  /* 70c. A detail hop answering an error document, or one whose detail_path
+   *      does not resolve, is a failed hop (stamped), never cached data. */
+  fx_reset();
+  fx_add("/de?q=", 200, "{\"items\":[{\"id\":\"1\",\"name\":\"A\"},{\"id\":\"2\",\"name\":\"B\"}]}");
+  fx_add("/ded/1", 200, "{\"error\":{\"code\":403,\"message\":\"quota\"}}");
+  fx_add("/ded/2", 200, "{\"other\":{\"k\":1}}");
+  rc = run_source("TR_DEEPERR", "acme");
+  ok(g_ncap == 2 && strstr(g_cap[0].props, "detail answered an error document") &&
+     strstr(g_cap[1].props, "detail_path did not resolve"),
+     "70c: detail error document / unresolved detail_path are stamped as failed hops");
+  /* 70d. {Q} is JSON-escaped in a JSON body, and an entity that would climb
+   *      a URL path is not asked at all (not an empty answer). */
+  fx_reset();
+  fx_add("/qb", 200, "{\"items\":[]}");
+  rc = run_source("TR_QBODY", "a\"b\\c");
+  ok(strstr(g_last_body, "{\"q\":\"a\\\"b\\\\c\"}") != NULL, "70d: {Q} is JSON-escaped in a JSON body");
+  fx_reset();
+  fx_add("/qp/", 200, "{\"items\":[]}");
+  rc = run_source("TR_QPATH", "../admin");
+  ok(rc == 0 && g_ncalls == 0 && hp_last_not_asked() != NULL,
+     "70d: {Q} with '..' in a URL path: not asked, and hp_last_not_asked says why");
+  fx_reset();
+  fx_add("/qp/owner/repo%2B1/meta", 200, "{\"items\":[{\"id\":\"1\",\"name\":\"x\"}]}");
+  rc = run_source("TR_QPATH", "owner/repo+1");
+  ok(rc == 0 && g_ncap == 1 && hp_last_not_asked() == NULL,
+     "70d: {Q} keeps the path's slash and percent-encodes the rest");
+  /* 70e. OAI-PMH <error> is a refusal; noRecordsMatch is the honest empty. */
+  fx_reset();
+  fx_add("/oai?q=", 200, "<?xml version=\"1.0\"?><OAI-PMH><error code=\"badArgument\">"
+                         "bad set</error></OAI-PMH>");
+  rc = run_source("TR_XML", "x");
+  ok(g_ncap == 1 && !strcmp(g_cap[0].rtype, "collector-fetch-failure") &&
+     strstr(g_cap[0].props, "badArgument"), "70e: an OAI-PMH <error> is a fetch failure");
+  fx_reset();
+  fx_add("/oai?q=", 200, "<?xml version=\"1.0\"?><OAI-PMH><error code=\"noRecordsMatch\">"
+                         "none</error></OAI-PMH>");
+  rc = run_source("TR_XML", "x");
+  ok(rc == 0 && g_ncap == 0, "70e: noRecordsMatch is the honest empty");
+  /* 70f. A one-request answer exactly as full as `hitsPerPage` asks is
+   *      disclosed; so is Nominatim's 40 under limit=50 (its documented cap). */
+  fx_reset();
+  fx_add("/hpp?q=", 200, "{\"hits\":[{\"id\":\"1\",\"name\":\"a\"},{\"id\":\"2\",\"name\":\"b\"},"
+                         "{\"id\":\"3\",\"name\":\"c\"}]}");
+  rc = run_source("TR_HPP", "x");
+  ok(g_ncap == 4 && !strcmp(g_cap[3].rtype, "collector-truncation-notice"),
+     "70f: hitsPerPage=3 answered with 3 files the full-page notice");
+  {
+    static char nomi[40 * 64 + 8];
+    size_t w = 0;
+    w += (size_t)snprintf(nomi + w, sizeof nomi - w, "[");
+    for (int i = 0; i < 40; i++)
+      w += (size_t)snprintf(nomi + w, sizeof nomi - w, "%s{\"place_id\":%d,\"name\":\"p%d\"}",
+                            i ? "," : "", i + 1, i + 1);
+    snprintf(nomi + w, sizeof nomi - w, "]");
+    fx_reset();
+    fx_add("nominatim.openstreetmap.org/search", 200, nomi);
+    rc = run_source("TR_NOMI", "x");
+    ok(g_ncap == 41 && !strcmp(g_cap[40].rtype, "collector-truncation-notice"),
+       "70f: Nominatim limit=50 answered with its cap of 40 files the full-page notice");
+  }
+  /* 70g. null and "" are stored as the values the upstream sent. */
+  fx_reset();
+  fx_add("/hpp?q=", 200, "{\"hits\":[{\"id\":\"1\",\"name\":\"a\",\"end\":null,\"mid\":\"\"}]}");
+  rc = run_source("TR_HPP", "x");
+  ok(g_ncap >= 1 && strstr(g_cap[0].props, "\"end\":null") && strstr(g_cap[0].props, "\"mid\":\"\""),
+     "70g: null and \"\" fields are kept");
+  /* 70i. {quarter} renders beside {date:%Y} (the SEC daily-index layout). */
+  {
+    fx_reset();
+    fx_add("/di/", 200, "{\"directory\":{\"item\":[{\"name\":\"form.idx\"}]}}");
+    rc = run_source("TR_QTR", NULL);
+    time_t now = time(NULL); struct tm tmv; gmtime_r(&now, &tmv);
+    char want[64];
+    snprintf(want, sizeof want, "/di/%04d/QTR%d/index.json", tmv.tm_year + 1900, tmv.tm_mon / 3 + 1);
+    if (!(rc == 0 && g_ncap == 1 && strstr(g_last_url, want) != NULL))
+      printf("      rc=%d ncap=%d url=%s want=%s\n", rc, g_ncap, g_last_url, want);
+    ok(rc == 0 && g_ncap == 1 && strstr(g_last_url, want) != NULL,
+       "70i: {date:%Y}/QTR{quarter} renders the current UTC year and quarter");
+  }
+  /* 70j. A derived pivot pages by the derived endpoint's own offset
+   *      (derive_info page_param/page_size), from 0, not by the row's page
+   *      number or next link. */
+  {
+    fx_reset();
+    fx_add("start=4", 200, "{\"result\":{\"results\":[]}}");
+    fx_add("start=2", 200,
+           "{\"result\":{\"results\":[{\"id\":\"c\",\"title\":\"C\"},{\"id\":\"d\",\"title\":\"D\"}]}}");
+    fx_add("package_search", 200,
+           "{\"result\":{\"results\":[{\"id\":\"a\",\"title\":\"A\"},{\"id\":\"b\",\"title\":\"B\"}]}}");
+    hp_run_derived_set("https://x.test/api/3/action/package_search?q={q}&rows=2",
+                       "result.results", "id", "title", "start", 2);
+    rc = run_source("TR_DRVPG", "tokyo");
+    hp_run_derived_set(NULL, NULL, NULL, NULL, NULL, 0);
+    if (!(rc == 0 && g_ncap == 4 && strstr(g_last_url, "start=4") && !strstr(g_last_url, "page=")))
+      printf("      rc=%d ncap=%d calls=%d url=%s\n", rc, g_ncap, g_ncalls, g_last_url);
+    ok(rc == 0 && g_ncap == 4 && strstr(g_last_url, "start=4") != NULL &&
+       strstr(g_last_url, "page=") == NULL,
+       "70j: derived pivot pages package_search by start=0,2,4 (its own page_param/page_size)");
+  }
+  /* 70k. An entity-less run of an on-demand row asks nothing and says why
+   *      (hp_last_not_asked, read by the dispatcher to judge not_obtained). */
+  {
+    fx_reset();
+    rc = run_source("TR_HPP", NULL);
+    ok(rc == 0 && g_ncalls == 0 && hp_last_not_asked() != NULL,
+       "70k: an on-demand row with no entity is not asked, with a reason");
+    rc = run_source("TR_HPP", "x");
+    ok(hp_last_not_asked() == NULL, "70k: an asked run clears the reason");
+  }
+  /* 70h. VJSON (jsonlist_emit_paged): an OBJECT page 1 with no array at all,
+   *      on a "" or "*" path, is a failed fetch; "*" over an empty array is
+   *      the honest empty. */
+  {
+    intel_sink vs = { .ctx = NULL, .emit = cap_emit };
+    fx_reset(); g_ncap = 0;
+    fx_add("/vj1", 200, "{\"message\":\"API rate limit exceeded\"}");
+    int n1 = jsonlist_emit_paged(&vs, "VJ_T", NULL, "https://x.test/vj1", 1000, "",
+                                 "t-vj", "en", "[]");
+    fx_reset(); g_ncap = 0;
+    fx_add("/vj2", 200, "{\"error_code\":5,\"msg\":\"bad key\"}");
+    int n2 = jsonlist_emit_paged(&vs, "VJ_T", NULL, "https://x.test/vj2", 1000, "*",
+                                 "t-vj", "en", "[]");
+    fx_reset(); g_ncap = 0;
+    fx_add("/vj3", 200, "{\"results\":[],\"count\":0}");
+    int n3 = jsonlist_emit_paged(&vs, "VJ_T", NULL, "https://x.test/vj3", 1000, "*",
+                                 "t-vj", "en", "[]");
+    ok(n1 == -1 && n2 == -1 && n3 == 0,
+       "70h: VJSON object-with-no-array page 1 is -1; \"*\" over an empty array is an honest 0");
+  }
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

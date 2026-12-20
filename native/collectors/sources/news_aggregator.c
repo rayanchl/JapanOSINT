@@ -240,7 +240,10 @@ static int run_svc(const source_ctx *ctx, intel_sink *sink, const char *svc) {
   emitted += emit_articles(sink, svc, query, tags, newsapi);
 
   int gdelt_failed = !gdelt || cJSON_GetObjectItem(gdelt, "error") != NULL;
-  int newsapi_failed = !newsapi || cJSON_GetObjectItem(newsapi, "error") != NULL;
+  /* NULL = no NEWSAPI_KEY, so NewsAPI was not asked: not a failure. A keyed
+   * NewsAPI that refused is one. */
+  int newsapi_asked = newsapi != NULL;
+  int newsapi_failed = newsapi_asked && cJSON_GetObjectItem(newsapi, "error") != NULL;
   cJSON_Delete(gdelt);
   if (newsapi) cJSON_Delete(newsapi);
 
@@ -248,8 +251,11 @@ static int run_svc(const source_ctx *ctx, intel_sink *sink, const char *svc) {
    * or refused GDELT with no NewsAPI key returned 0 here — "no coverage" for a
    * search that reached nothing (measured that day for "Toyota": hosts_ok=0,
    * error=no_data). Nothing obtained from any configured source is -1. */
-  if (emitted == 0 && gdelt_failed && newsapi_failed) return -1;
-  return 0;   /* honest empty is not an error */
+  /* And a refused source beside one that answered empty is not "no
+   * coverage" either: with nothing emitted, any configured source that
+   * failed makes the run a failure. */
+  if (emitted == 0 && (gdelt_failed || newsapi_failed)) return -1;
+  return 0;   /* every asked source answered: an honest empty */
 }
 
 /* NEWS_AGGREGATOR and NEWS_ARCHIVE both run this (news_archive.c, folded

@@ -83,6 +83,10 @@ int main(void) {
    * is the JO_SINK_BATCH=1 contract; section 9 repeats the content assertions
    * under the default batching (see also test_intel_sink_batch.c). */
   setenv("JO_SINK_BATCH", "1", 1);
+  /* Section 1 watches last_seen_at move on a re-fetch milliseconds after the
+   * first write, so the step (core/intel.c rec_write, default one hour) is
+   * off here; the stepped behaviour itself is pinned by test_supersede.c §6. */
+  setenv("JO_LAST_SEEN_STEP_SEC", "0", 1);
   const char *U = "t-src|k1";
 
   /* ── 1/2: unchanged re-fetch ───────────────────────────────────────── */
@@ -327,6 +331,7 @@ int main(void) {
   }
 
   free(fetched0); free(fetched1); free(fetched2); free(seen1);
+  db_trace_release(db.h);
   assert(sqlite3_close(db.h) == SQLITE_OK && "no statement left open by a sink");
   db.h = NULL;
   printf("  sink frees its cached statements; connection closes cleanly: ok\n");

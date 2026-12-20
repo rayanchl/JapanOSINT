@@ -45,6 +45,8 @@ typedef struct {
   size_t      href_len;
   char        text[512]; /* inner text, tags stripped, trimmed            */
   size_t      text_len;
+  int         text_truncated; /* the inner text was longer than `text` and
+                                 was cut, on a UTF-8 character boundary   */
 } html_anchor;
 
 /* Next anchor at/after `from`. Returns where to resume, or NULL when done.

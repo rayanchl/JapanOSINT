@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { LuKey, LuKeyRound, LuLock } from 'react-icons/lu';
 import { api, ApiError, isForbidden, errorMessage } from '../../api/client.js';
 import { probeSource, setProbeConsent, mergeStatusRow, probeSummary } from '../../api/probe.js';
@@ -350,7 +350,7 @@ function KeyDetailSheet({ row, scope, canManage, statusRows, gatedPaging, onClos
         </Section>
 
         <Section label={`Waiting on this key · ${usedBy.length}`}>
-          <div className="text-[11px] text-osint-muted mb-1">Sources the server reports as waiting on a credential. Sources whose key is already set are healthy and are not listed here.</div>
+          <div className="text-[11px] text-osint-muted mb-1">Sources the server reports as waiting on a credential. Sources whose key is already set are not listed here (a set key says nothing about whether the upstream accepts it).</div>
           {usedBy.length === 0 ? (
             <div className="text-xs text-osint-muted">No loaded source is waiting on this key{gatedPaging?.hasMore ? ' — more sources are still unloaded, use Load more below' : ''}.</div>
           ) : (

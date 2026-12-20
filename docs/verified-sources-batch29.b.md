@@ -5,7 +5,7 @@ manifests `docs/candidate-sources-batch29.{deepweb,govosint}.txt`.
 
 Every row was found by live discovery (Socrata catalog API searches, GOV.UK search-API format facets,
 direct API probing), fetched by hand while authoring, and then pushed through every gate in CLAUDE.md
-against a private build tree (`/home/rayan/jo_b29b`). Record counts in row descriptions are what the
+against a private build tree (`/home/<user>/jo_b29b`). Record counts in row descriptions are what the
 upstream reported at authoring time (Socrata `count(*)`, an API `total`, or the length of a full
 document), never estimates.
 

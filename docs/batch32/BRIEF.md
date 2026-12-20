@@ -1,7 +1,7 @@
 # Batch 32 — Japan OSINT sources: authoring brief for research agents
 
 You are authoring ONE beat of batch 32. Read this whole file, then
-`/Users/rayan/OSINTsaas/CLAUDE.md` (house rules; rule 1 is absolute: NEVER
+`/Users/<user>/OSINTsaas/CLAUDE.md` (house rules; rule 1 is absolute: NEVER
 fabricate — every row must name an endpoint you fetched and saw real records in).
 
 The goal of batch 32 is **data yield**: sources that hand back many real records
@@ -10,12 +10,12 @@ that returns 12 records is worth writing only if nothing better exists on that
 beat. Prefer the deep endpoint (the full register, the whole layer, the complete
 list) over a catalogue listing or a "latest 10" widget.
 
-Machine: macOS, zsh. Repo at `/Users/rayan/OSINTsaas`. `curl` and `python3` are
+Machine: macOS, zsh. Repo at `/Users/<user>/OSINTsaas`. `curl` and `python3` are
 local. There is no `timeout` command; use `curl --max-time`.
 
 ## Output
 
-One file: `/Users/rayan/OSINTsaas/docs/candidate-sources-batch32.<beat>.txt`
+One file: `/Users/<user>/OSINTsaas/docs/candidate-sources-batch32.<beat>.txt`
 Pipe-delimited, 13 fields, one row per line, `#` comment lines allowed, LF
 endings, UTF-8. Start the file with 2–4 `#` lines saying what the beat covers
 and when it was fetched.
@@ -114,7 +114,7 @@ Doc-only: `pagination_ok=<measured reason>`.
    drop failures:
 
 ```sh
-cd /Users/rayan/OSINTsaas/native
+cd /Users/<user>/OSINTsaas/native
 python3 tools/probe_hp_batch.py ../docs/candidate-sources-batch32.<beat>.txt --jobs 6 --out ../docs/batch32/probe32_<beat>.tsv
 grep -vc PASS ../docs/batch32/probe32_<beat>.tsv; grep -v PASS ../docs/batch32/probe32_<beat>.tsv | head -40
 ```
@@ -122,7 +122,7 @@ grep -vc PASS ../docs/batch32/probe32_<beat>.tsv; grep -v PASS ../docs/batch32/p
    Then the dedup and reachability gates (both must be clean):
 
 ```sh
-cd /Users/rayan/OSINTsaas/native
+cd /Users/<user>/OSINTsaas/native
 python3 tools/batch_exclusions.py --bin ./bin/japanosint --check ../docs/candidate-sources-batch32.<beat>.txt
 python3 tools/audit_batch_reachable.py ../docs/candidate-sources-batch32.<beat>.txt
 python3 tools/audit_batch_pagination.py ../docs/candidate-sources-batch32.<beat>.txt

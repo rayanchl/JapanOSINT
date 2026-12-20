@@ -241,11 +241,11 @@ static int run_lens(const source_ctx *ctx, intel_sink *sink) {
   if (rc != 0 || hr.status != 200 || !hr.body) {
     fprintf(stderr, "[lens_patents] http status=%ld\n", hr.status);
     http_response_free(&hr);
-    return 0;
+    return -1;                       /* refused: not "no patents" */
   }
   cJSON *root = cJSON_Parse(hr.body);
   http_response_free(&hr);
-  if (!root) return 0;
+  if (!root) return -1;
   cJSON *data = cJSON_GetObjectItem(root, "data");
   int emitted = 0;
   if (cJSON_IsArray(data)) {

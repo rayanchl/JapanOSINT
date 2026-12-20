@@ -442,8 +442,15 @@ extension API {
         guard !p.isEmpty else { return }
         var body: [String: Any] = ["kind": kind, "params": p]
         if let n = resultCount, n >= 0 { body["result_count"] = n }
-        guard let data = try? enc(body) else { return }
-        let _: Ignored? = try? await post("/api/search-history", body: data, timeout: 10)
+        // Fire-and-forget, but not silent: a history write that fails is
+        // logged (the user sees no banner, by design, but the failure is not
+        // swallowed into nothing).
+        do {
+            let data = try enc(body)
+            let _: Ignored = try await post("/api/search-history", body: data, timeout: 10)
+        } catch {
+            print("[search-history] not recorded (\(kind)): \(error.localizedDescription)")
+        }
     }
 
     func permalinkMint(_ state: [String: Any]) async throws -> String {
@@ -556,8 +563,15 @@ extension API {
         let url = try makeURL("/api/admin/sources/\(esc(sourceId))/capture-evidence")
         let data = try await request(url, method: enabled ? "POST" : "DELETE",
                                      timeout: 20)
-        let r = try? JSONDecoder().decode(Reply.self, from: data)
-        return r?.capture_evidence ?? enabled
+        // The server's stated state, never the requested one: a reply that
+        // does not say is an error, not an assumed success.
+        let r: Reply
+        do { r = try JSONDecoder().decode(Reply.self, from: data) }
+        catch { throw APIError.decoding(error) }
+        guard let on = r.capture_evidence else {
+            throw APIError.http(200, "reply did not state capture_evidence")
+        }
+        return on
     }
 
     /// `POST` (on) / `DELETE` (off) `/api/admin/cameras/:uid/capture-stills`.
@@ -573,8 +587,13 @@ extension API {
         let url = try makeURL("/api/admin/cameras/\(esc(cameraUID))/capture-stills")
         let data = try await request(url, method: enabled ? "POST" : "DELETE",
                                      timeout: 20)
-        let r = try? JSONDecoder().decode(Reply.self, from: data)
-        return (r?.capture_stills ?? enabled, r?.note)
+        let r: Reply
+        do { r = try JSONDecoder().decode(Reply.self, from: data) }
+        catch { throw APIError.decoding(error) }
+        guard let on = r.capture_stills else {
+            throw APIError.http(200, "reply did not state capture_stills")
+        }
+        return (on, r.note)
     }
 
     // ── Item 32: GTFS travel-time reachability ─────────────────────────────

@@ -3,6 +3,7 @@
 #include "joclock.h"
 #include <time.h>
 #include <ctype.h>
+#include <limits.h>   /* LONG_MAX: an {ago:N<unit>} too large saturates */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -129,8 +130,28 @@ static int datetok_ago(const char *spec, size_t n, time_t now_in, char *out, siz
   char num[24];
   size_t k = n - 4 < sizeof num - 1 ? n - 4 : sizeof num - 1;
   memcpy(num, spec + 4, k); num[k] = 0;
-  long secs = strtol(num, NULL, 10);   /* as main: "{ago:x}" reads as 0 = now */
+  /* A unit suffix is honoured — s, m, h, d, w — and any other tail is not a
+   * token: it is left verbatim (return 0) so the typo shows in the logged URL.
+   * strtol alone read "{ago:7d}" as 7 SECONDS and "{ago:x}" as now, a window
+   * of the wrong size with nothing to say so (audit #51). */
+  char *end = NULL;
+  long secs = strtol(num, &end, 10);
+  if (!end || end == num) return 0;
+  long mult = 1;
+  if (*end) {
+    if (end[1]) return 0;
+    switch (*end) {
+      case 's': mult = 1; break;
+      case 'm': mult = 60; break;
+      case 'h': mult = 3600; break;
+      case 'd': mult = 86400; break;
+      case 'w': mult = 604800; break;
+      default:  return 0;
+    }
+  }
   if (secs < 0) secs = 0;
+  if (mult > 1 && secs > LONG_MAX / mult) secs = LONG_MAX;
+  else secs *= mult;
   time_t t = now_in ? now_in : time(NULL);
   t = (long long)secs >= (long long)t ? 0 : t - (time_t)secs;   /* never before 1970 */
   if (cap < 21) return 0;               /* "YYYY-MM-DDTHH:MM:SSZ" + NUL */
@@ -178,6 +199,19 @@ int datetok_epoch(const char *spec, size_t n, time_t now_in, char *out, size_t c
 int datetok_render_any(const char *spec, size_t n, time_t now_in, int tz_min,
                        int shift, char shift_unit, char *out, size_t cap) {
   if (n >= 4 && !strncmp(spec, "ago:", 4)) return datetok_ago(spec, n, now_in, out, cap);
+  /* {quarter}: 1-4, the calendar quarter of the same day {date} renders (same
+   * timezone, same date_back shift), so `{date:%Y}/QTR{quarter}` is always one
+   * consistent quarter — SEC's daily-index/<year>/QTR<n>/ layout. */
+  if (n == 7 && !strncmp(spec, "quarter", 7)) {
+    char mb[8];
+    if (!datetok_render("date:%m", 7, now_in, tz_min, shift, shift_unit, mb, sizeof mb))
+      return 0;
+    int m = atoi(mb);
+    if (m < 1 || m > 12 || cap < 2) return 0;
+    out[0] = (char)('0' + (m - 1) / 3 + 1);
+    out[1] = 0;
+    return 1;
+  }
   if (n >= 5 && !strncmp(spec, "epoch", 5)) return datetok_epoch(spec, n, now_in, out, cap);
   return datetok_render(spec, n, now_in, tz_min, shift, shift_unit, out, cap);
 }
@@ -195,7 +229,8 @@ int datetok_epoch_present(const char *s) {
 }
 
 int datetok_moving_present(const char *s) {
-  return datetok_present(s) || datetok_epoch_present(s) || (s && strstr(s, "{ago:"));
+  return datetok_present(s) || datetok_epoch_present(s) ||
+         (s && (strstr(s, "{ago:") || strstr(s, "{quarter}")));
 }
 
 
@@ -209,7 +244,8 @@ char *datetok_expand(const char *tmpl, time_t now_in, int tz_min,
     char dbuf[128];
     const char *close = (*p == '{' && ((!strncmp(p + 1, "date", 4) && p[5] && strchr("}+-:", p[5])) ||
                                        (!strncmp(p + 1, "epoch", 5) && p[6] && strchr("}+-:", p[6])) ||
-                                       !strncmp(p + 1, "ago:", 4)))
+                                       !strncmp(p + 1, "ago:", 4) ||
+                                       !strncmp(p + 1, "quarter}", 8)))
                         ? strchr(p, '}') : NULL;
     /* A '{' inside the body means THIS token was never closed and the '}'
      * belongs to the next one ("{date:%Y&b={q}"): leave it verbatim. */

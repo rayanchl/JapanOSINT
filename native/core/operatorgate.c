@@ -23,32 +23,26 @@ static int csv_has(const char *csv, const char *needle, int lower) {
   }
   return 0;
 }
+/* Operators are recognised by USER ID only (owner's decision 2026-12-12).
+ * `sub` is the identity provider's own subject identifier: a sign-up cannot
+ * choose it. The former e-mail arm (PLATFORM_OPERATOR_EMAILS) matched a claim
+ * whose "verified" flag Supabase mirrors in user-writable `user_metadata`, so
+ * it is gone: a deployment that still sets only that variable has NO operator
+ * (-1403, "not configured"), and the first check that meets it says so on
+ * stderr. There is no break-glass token either; with the identity provider
+ * down, nobody is an operator until it is back. */
 int opgate_check(const auth_user *u) {
   if (!u || !u->id[0]) return -401;
-  /* A verified break-glass token (auth.c bg_claims_ok) IS the operator: the
-   * path exists for when the IdP is down, so it cannot depend on the IdP's
-   * allowlisted ids or verified emails, nor on the allowlist being configured.
-   * Every request it authenticates is audited in httpd.c. */
-  if (u->break_glass) return 0;
   const char *em = getenv("PLATFORM_OPERATOR_EMAILS");
+  if (em && *em) {
+    static int warned;
+    if (!__atomic_exchange_n(&warned, 1, __ATOMIC_RELAXED))
+      fprintf(stderr, "[operator] PLATFORM_OPERATOR_EMAILS is set but no longer "
+                      "read (operators by id only since 2026-12-12): list the "
+                      "operators' user ids in PLATFORM_OPERATOR_IDS\n");
+  }
   const char *id = getenv("PLATFORM_OPERATOR_IDS");
-  int has_cfg = (em && *em) || (id && *id);
-  if (!has_cfg) return -403 - 1000;            /* not configured */
-  /* The email arm requires a VERIFIED address. An `email` claim is whatever the
-   * IdP was told at sign-up, and matching an unverified one turns "I can sign
-   * up as ops@example.com" into "I am a platform operator" — which unlocks
-   * /api/admin, the DB explorer, the breach corpus and the cleartext key
-   * reveal. auth.c grew auth_email_verified() for exactly this hazard, and
-   * tenantapi.c applied it to the tenant-invite path; the strictly
-   * higher-privilege gate here was left matching the raw claim.
-   *
-   * The id arm is unaffected: `sub` is the IdP's own subject identifier, not
-   * something a signup can choose. An operator listed by id still works when
-   * their address is unconfirmed. */
-  extern int auth_email_verified(void);
-  char le[256]; snprintf(le, sizeof le, "%s", u->email);
-  for (char *p=le; *p; p++) *p=tolower((unsigned char)*p);
-  if (le[0] && auth_email_verified() && csv_has(em, le, 1)) return 0;
+  if (!id || !*id) return -403 - 1000;         /* not configured */
   if (csv_has(id, u->id, 0)) return 0;
   return -403;
 }

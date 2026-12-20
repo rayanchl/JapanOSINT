@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router';
 import { api } from '../../api/client.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 import { isSafeUrl } from '../../utils/safeUrl.js';

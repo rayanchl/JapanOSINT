@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Page, Tabs } from '../ui/kit.jsx';
 import CameraDiscoveryThread, { CAMERA_DISCOVERY_INTRO } from '../panels/CameraDiscoveryThread.jsx';
 import DatabaseExplorerTab from '../panels/DatabaseExplorerTab.jsx';

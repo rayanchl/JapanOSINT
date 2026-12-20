@@ -24,6 +24,7 @@ static int js_ws(unsigned char c) {
 /* name = raw.replace(/\s+/g,' ').trim() into malloc'd string. */
 static char *normalize_name(const char *s, int len) {
   char *out = malloc((size_t)len + 1);
+  if (!out) return NULL;
   int o = 0, i = 0, prev_ws = 0;
   /* leading trim handled by collapse + final trim */
   for (; i < len; i++) {
@@ -144,16 +145,18 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       seen[idx] = 1;
     }
     char *name = normalize_name(inner, inner_len);
+    if (!name) continue;
     if (!name[0]) { free(name); continue; }
 
-    size_t nl = strlen(name);
+    size_t nl = strlen(name) + strlen(code);
     char *title = malloc(nl + 16);
-    sprintf(title, "%s (%s)", name, code);
+    char *body = malloc(nl + 64);
+    if (!title || !body) { free(title); free(body); free(name); continue; }
+    snprintf(title, nl + 16, "%s (%s)", name, code);
     char summary[48];
     snprintf(summary, sizeof summary, "J-REIT listed issue %s", code);
-    char *body = malloc(nl + 64);
-    sprintf(body, "japan-reit.com listed J-REIT issue: code=%s, name=%s",
-            code, name);
+    snprintf(body, nl + 64, "japan-reit.com listed J-REIT issue: code=%s, name=%s",
+             code, name);
     char link[64];
     snprintf(link, sizeof link, "https://www.japan-reit.com/meigara/%s/", code);
 

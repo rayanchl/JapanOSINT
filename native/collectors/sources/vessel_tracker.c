@@ -8,8 +8,7 @@
  * + check-digit), analyze_mmsi (9-digit MMSI: type from first digit, flag
  * country via MID ranges, MID) and the vessel-name resource fallback. The C
  * builder produced items {"IMO Analysis"|"MMSI Analysis"|"MarineTraffic"};
- * here the single item's data object is the envelope payload. confidence 75.
- * Emits ONE osint_service_result row like dns_records.c. */
+ * the check now rides a collector-status-notice (see run()), never a finding. */
 #include "source.h"
 #include "third_party/cJSON.h"
 #include <string.h>
@@ -17,7 +16,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>
-#include "lib/jocore.h"   /* jo_props_absorb */
 
 typedef struct { int s, e; const char *c; } mid_range_t;
 static const mid_range_t MID_CODES[] = {
@@ -148,9 +146,9 @@ static cJSON *analyze_mmsi(const char *m) {
   return r;
 }
 
-/* PER-RECORD EMIT: one item for a validated IMO or MMSI identity (real
- * computed fields). Vessel-name / invalid input → emit nothing, return 0
- * (no static link-list fallback). */
+/* No finding is ever emitted: this file queries no vessel source. A valid IMO
+ * or MMSI gets one status notice carrying the local identifier check; a
+ * vessel name or invalid input emits nothing, return 0. */
 static int run(const source_ctx *ctx, intel_sink *sink) {
   const char *q = ctx->entity;
   if (!q || !*q) return 0;
@@ -167,50 +165,50 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   }
   if (!data) return 0;   /* invalid / unsupported input → nothing */
 
-  cJSON *env = cJSON_CreateObject();
-  cJSON_AddStringToObject(env, "jo_outcome", "not_obtained");
-  cJSON_AddItemToObject(env, "confidence", cJSON_CreateNull());
-  cJSON_AddItemToObject(env, "data", cJSON_Duplicate(data, 1));
-  char *bj = cJSON_PrintUnformatted(env);
-
   /* AUDIT 2026-12-07 (docs/osintsaas-port-audit-2026-12-07.tsv). OSINTsaas's
    * audit (§3.3) names this module: zero network calls, results at high
    * confidence. The port kept the computation honestly (an IMO check digit,
    * an MMSI's ITU MID country) but emitted it as `success: true` for a
    * service called VESSEL_TRACKER, which the dispatcher counted as a vessel
    * found. Nothing was obtained about any vessel: the record is the input
-   * checked against arithmetic and an allocation table. It now says so in the
-   * judge's own contract (`jo_outcome`, core/result_judge.h) and in words;
-   * the vessel itself is looked up by DIGITRAFFIC_AIS_VESSEL, USCG_PSIX_VESSEL,
+   * checked against arithmetic and an allocation table.
+   *
+   * 2026-12-12 (owner's decision: collectors do not declare their own
+   * outcome). It used to be stored as a finding carrying a self-declared
+   * "not_obtained". It is now not a finding at all: the check is filed as a
+   * `collector-status-notice` (status "computed_locally"), which no findings
+   * surface reads as an observation, and the run stores no record. The vessel
+   * itself is looked up by DIGITRAFFIC_AIS_VESSEL, USCG_PSIX_VESSEL,
    * GFW_VESSEL_SEARCH and IMO_GISIS. Pinned by tests/unit/test_vessel_tracker.c. */
   cJSON *props = cJSON_CreateObject();
-  cJSON_AddStringToObject(props, "service", "VESSEL_TRACKER");
+  cJSON_AddStringToObject(props, "status", "computed_locally");
+  cJSON_AddStringToObject(props, "source_id", "VESSEL_TRACKER");
   cJSON_AddStringToObject(props, "entity", q);
-  cJSON_AddStringToObject(props, "jo_outcome", "not_obtained");
   cJSON_AddStringToObject(props, "computed_locally",
     "identifier check only: IMO check digit or MMSI MID allocation; no vessel "
     "source was queried");
-  cJSON_AddItemToObject(props, "confidence", cJSON_CreateNull());
-  jo_props_absorb(props, bj); char *pj = cJSON_PrintUnformatted(props);
+  cJSON_AddBoolToObject(props, "request_spent", 0);
+  cJSON_AddItemToObject(props, "identifier_check", data);   /* ownership -> props */
+  char *pj = cJSON_PrintUnformatted(props);
   cJSON_Delete(props);
 
-  /* remote_key = vessel:<imo-or-mmsi> (the canonical identifier itself). */
-  char rk[300]; snprintf(rk, sizeof rk, "vessel:%s", q);
-  char title[320]; snprintf(title, sizeof title, "%s %s", id_kind, q);
+  char rk[300]; snprintf(rk, sizeof rk, "vessel-identifier-check:%s", q);
+  char title[360];
+  snprintf(title, sizeof title, "%s %s: identifier check only, no vessel source queried",
+           id_kind, q);
 
   intel_item it = {0};
   it.remote_key      = rk;
   it.title           = title;
-  it.body = bj;
   it.summary         = "identifier check (no vessel source queried)";
-  it.record_type     = "osint_service_result";
-  it.properties_json = pj;
-  it.tags_json       = "[\"osint-search\",\"VESSEL_TRACKER\"]";
+  it.lang            = "en";
+  it.record_type     = "collector-status-notice";
+  it.sub_source_id   = "VESSEL_TRACKER";
+  it.properties_json = pj ? pj : "{}";
+  it.tags_json       = "[\"collector-status\",\"computed-locally\"]";
   int rc = sink->emit(sink, &it);
 
-  free(bj); free(pj);
-  cJSON_Delete(env);
-  cJSON_Delete(data);
+  free(pj);
   return rc >= 0 ? 0 : -1;
 }
 

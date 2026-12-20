@@ -26,7 +26,7 @@ function mockServer(initial) {
     calls.push({ url, method, body: init.body ? JSON.parse(init.body) : undefined });
     const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
     if (method === 'GET' && url.endsWith('/api/admin/thresholds')) {
-      return json(200, { data: state, meta: { count: state.length, order: 'db > env > default' } });
+      return json(200, { data: state, meta: { count: state.length, order: 'db > env > default', calibration: 'Measured on model A; the indexes use model B.' } });
     }
     const m = url.match(/\/api\/admin\/thresholds\/([^/?]+)$/);
     if (method === 'PUT' && m) {
@@ -53,6 +53,17 @@ describe('threshold helpers', () => {
   it('uses a finer slider step for a narrow range', () => {
     expect(stepFor(0.01, 1)).toBe(0.01);
     expect(stepFor(0.9, 1)).toBe(0.001);
+  });
+});
+
+describe('ThresholdsTab calibration', () => {
+  it('shows the server calibration note and each key\'s calibration state', async () => {
+    mockServer([row({ calibration: 'uncalibrated-for-bge-m3' }), row({ key: 'llm_conf', metric: 'llm_confidence', calibration: 'not-an-embedding-threshold' }), row({ key: 'x', calibration: 'something-new' })]);
+    render(<ThresholdsTab />);
+    expect((await screen.findByTestId('thresholds-calibration-note')).textContent).toBe('Measured on model A; the indexes use model B.');
+    expect(within(screen.getByTestId('threshold-story_tau')).getByText('not measured on the live model')).toBeTruthy();
+    expect(within(screen.getByTestId('threshold-llm_conf')).getByText('not an embedding threshold')).toBeTruthy();
+    expect(within(screen.getByTestId('threshold-x')).getByText('something-new')).toBeTruthy();
   });
 });
 

@@ -193,7 +193,7 @@ struct TimeSliderView: View {
                 .truncationMode(.tail)
                 .contentTransition(.numericText())
                 .animation(.snappy, value: dt)
-            Text(playback.isReplaying ? "Replay · \(playback.window.label) window" : "Now · JST")
+            Text(playback.isReplaying ? "Replay · \(playback.window.label) window" : "Now · UTC")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .lineLimit(1)
@@ -231,10 +231,10 @@ struct TimeSliderView: View {
 
     private var bubbleTimeFormatter: DateFormatter {
         let f = DateFormatter()
-        // Compact bubble: MM-dd HH:mm in JST — enough resolution while
-        // scrubbing without overflowing the bubble.
-        f.dateFormat = "MM-dd  HH:mm"
-        f.timeZone = TimeZone(identifier: "Asia/Tokyo")
+        // Compact bubble: MM-dd HH:mm in UTC, labelled — enough resolution
+        // while scrubbing without overflowing the bubble.
+        f.dateFormat = "MM-dd  HH:mm 'UTC'"
+        f.timeZone = displayTimeZone
         return f
     }
 
@@ -332,6 +332,10 @@ struct TimeSliderView: View {
             )
             .labelsHidden()
             .font(.caption)
+            // Edit in UTC, the zone the time label beside it is written in.
+            // Without this the wheel is device-local and reads a different
+            // wall-clock than the label for the same instant.
+            .environment(\.timeZone, displayTimeZone)
             Spacer(minLength: 0)
             VStack(spacing: 6) {
                 stepButton("+1h", seconds: 3600)
@@ -386,8 +390,8 @@ struct TimeSliderView: View {
 
     private var timeFormatter: DateFormatter {
         let f = DateFormatter()
-        f.dateFormat = "yyyy-MM-dd  HH:mm:ss"
-        f.timeZone = TimeZone(identifier: "Asia/Tokyo")
+        f.dateFormat = "yyyy-MM-dd  HH:mm:ss 'UTC'"
+        f.timeZone = displayTimeZone
         return f
     }
 

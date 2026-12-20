@@ -574,6 +574,21 @@ static int v6_class(const unsigned char *a) {
     return v4_class(v4_at(a + 12));
   if (a[0] == 0x20 && a[1] == 0x02)             /* 2002::/16 6to4           */
     return v4_class(v4_at(a + 2));
+  /* 64:ff9b:1::/48, the LOCAL-USE NAT64 prefix (RFC 8215): a site's own
+   * translator, so never less than strict-private, and the floor when the
+   * IPv4 it embeds (last 32 bits) is. */
+  if (a[0] == 0 && a[1] == 0x64 && a[2] == 0xFF && a[3] == 0x9B &&
+      a[4] == 0 && a[5] == 1) {
+    int c = v4_class(v4_at(a + 12));
+    return c == 1 ? 1 : 2;
+  }
+  /* 2001::/32 Teredo: a relay tunnels to the client IPv4 it embeds
+   * (bit-inverted in the last 32 bits) — and to whatever a crafted address
+   * says. Refused at the floor (review 2026-12-13): nothing legitimate a
+   * collector fetches lives behind a Teredo address. */
+  if (a[0] == 0x20 && a[1] == 0x01 && a[2] == 0 && a[3] == 0) return 1;
+  /* fec0::/10, the deprecated site-local range: private like fc00::/7. */
+  if (a[0] == 0xFE && (a[1] & 0xC0) == 0xC0) return 2;
   int all_zero = 1;
   for (int i = 0; i < 16; i++) if (a[i]) { all_zero = 0; break; }
   if (all_zero)                       return 1;  /* ::  unspecified          */
@@ -599,20 +614,94 @@ static int v6_class(const unsigned char *a) {
  * per-connection callback in httpclient.c reaches (through
  * hostgate_addr_check_floor), so a redirect or a rebound DNS
  * answer is judged on the address we actually connected to rather than on the
- * name we started from. Unparseable text is allowed (fail open: the floor check
- * has already run on the URL, and a curl-reported peer we cannot parse is not
- * evidence of an attack). */
+ * name we started from. A host NAME (no ':') is allowed here — it is judged on
+ * what it resolves to — but text with a ':' that does not parse as IPv6, and
+ * any zone-scoped address, is refused (fail closed, 2026-12-13). */
+/* One IPv4 literal read the way inet_aton(3) reads it on glibc: one to four
+ * dot-separated numbers, each decimal, 0-prefixed octal or 0x-prefixed hex,
+ * the last one filling every byte left ("127.1", "2130706433"). Read by hand
+ * because the libc does not read them all alike: the macOS CI job failed on
+ * "0177.0.0.1" (2026-12-14), and an SSRF floor must not depend on which libc
+ * it was built against. 1 and the address in host order, or 0 (not this form;
+ * the caller falls back to inet_aton, so nothing is read LESS than before). */
+static int v4_classic(const char *s, unsigned *out) {
+  unsigned long long part[4];
+  int n = 0;
+  const char *p = s;
+  for (;;) {
+    unsigned base = 10;
+    if (p[0] == '0' && (p[1] == 'x' || p[1] == 'X')) { base = 16; p += 2; }
+    else if (p[0] == '0' && p[1] >= '0' && p[1] <= '9') base = 8;
+    unsigned long long v = 0;
+    int nd = 0;
+    for (;; p++) {
+      int c = (unsigned char)*p, dv;
+      if (c >= '0' && c <= '9') dv = c - '0';
+      else if (base == 16 && (c | 32) >= 'a' && (c | 32) <= 'f') dv = (c | 32) - 'a' + 10;
+      else break;
+      if ((unsigned)dv >= base) return 0;
+      v = v * base + (unsigned)dv;
+      if (v > 0xFFFFFFFFull) return 0;
+      nd++;
+    }
+    if (!nd) return 0;
+    part[n++] = v;
+    if (*p == '.') { if (n == 4) return 0; p++; continue; }
+    if (*p) return 0;                                   /* trailing text */
+    break;
+  }
+  unsigned long long a = 0;
+  for (int i = 0; i < n - 1; i++) {
+    if (part[i] > 255) return 0;
+    a |= part[i] << (24 - 8 * i);
+  }
+  if (part[n - 1] >= (1ull << (8 * (5 - n)))) return 0;
+  a |= part[n - 1];
+  *out = (unsigned)a;
+  return 1;
+}
+
 int hostgate_addr_check(const char *ip_text, int strict) {
   if (!ip_text || !*ip_text) return HG_URL_OK;
   struct in_addr  v4;
+  unsigned        v4h;
   struct in6_addr v6;
   int cls;
-  if (inet_pton(AF_INET, ip_text, &v4) == 1)
+  /* A SCOPED IPv6 address ("fe80::1%2", "[fe80::1%25eth0]" in a URL) names an
+   * interface of THIS host. inet_pton refuses the zone suffix, so it fell to
+   * the fail-open branch below and was allowed — the link-local floor walked
+   * past by a '%' (review 2026-12-13). Any zone is refused. */
+  if (strchr(ip_text, ':') && strchr(ip_text, '%')) return HG_URL_PRIVATE;
+  if (inet_pton(AF_INET, ip_text, &v4) == 1) {
     cls = v4_class(ntohl(v4.s_addr));
-  else if (inet_pton(AF_INET6, ip_text, &v6) == 1)
+    /* macOS's inet_pton reads "0177.0.0.1" as DECIMAL 177.0.0.1 while
+     * getaddrinfo and curl read it as octal 127.0.0.1: judge the spelling both
+     * ways and keep the stricter class (1 = always refused, 2 = strict only,
+     * 0 = allowed). */
+    if (v4_classic(ip_text, &v4h)) {
+      int c2 = v4_class(v4h);
+      if (c2 == 1 || (c2 == 2 && cls == 0)) cls = c2;
+    }
+  } else if (inet_pton(AF_INET6, ip_text, &v6) == 1)
     cls = v6_class((const unsigned char *)&v6);
+  /* The other IPv4 spellings the resolver and curl accept — decimal
+   * "2130706433", octal "0177.0.0.1", hex "0x7f.1", short "127.1" — each
+   * reach 127.0.0.1, and inet_pton (dotted-quad only) passed every one of
+   * them as "not an address" (review 2026-12-13). inet_aton reads all of
+   * them the way getaddrinfo will. v4_classic reads the documented forms
+   * itself (same answer on every libc); inet_aton stays behind it for
+   * anything stranger it would have caught before. */
+  else if (v4_classic(ip_text, &v4h))
+    cls = v4_class(v4h);
+  else if (inet_aton(ip_text, &v4) != 0)
+    cls = v4_class(ntohl(v4.s_addr));
+  /* Text with a ':' is an IPv6 literal or nothing: one that does not parse
+   * is refused rather than waved through. A host NAME (no ':') is judged on
+   * the addresses it resolves to, by the per-connection check. */
+  else if (strchr(ip_text, ':'))
+    return HG_URL_PRIVATE;
   else
-    return HG_URL_OK;                    /* not an address literal: fail open */
+    return HG_URL_OK;                    /* a host name, not a literal */
   if (cls == 1) return HG_URL_PRIVATE;
   if (cls == 2 && strict) return HG_URL_PRIVATE;
   return HG_URL_OK;

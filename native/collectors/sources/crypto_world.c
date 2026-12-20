@@ -601,13 +601,20 @@ static int c2_solana(const source_ctx *ctx, intel_sink *sink, const char *addr) 
   free(rb);
   if (hc != 0 || hr.status != 200 || !hr.body) {
     fprintf(stderr, "[SOLANA_RPC] http status=%ld\n", hr.status);
-    http_response_free(&hr); return 0;
+    http_response_free(&hr); return -1;     /* refused: not "no account" */
   }
   cJSON *root = cJSON_Parse(hr.body);
   http_response_free(&hr);
-  if (!root) return 0;
+  if (!root) return -1;
 
   cJSON *result = cJSON_GetObjectItem(root, "result");
+  /* A JSON-RPC error object (rate limit, bad params) carries no `result`:
+   * that is a refusal, never the "account not found" below. */
+  if (!cJSON_IsObject(result)) {
+    cJSON_Delete(root);
+    fprintf(stderr, "[SOLANA_RPC] answer carries no result (an RPC error)\n");
+    return -1;
+  }
   cJSON *value  = result ? cJSON_GetObjectItem(result, "value") : NULL;
   if (!value || cJSON_IsNull(value)) {
     cJSON_Delete(root);

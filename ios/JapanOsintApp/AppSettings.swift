@@ -310,14 +310,21 @@ final class AppSettings: ObservableObject {
 
     private func writeJSON<T: Encodable>(_ value: T,
                                          into keyPath: ReferenceWritableKeyPath<AppPreferences, Data>) {
-        let data = (try? JSONEncoder().encode(value)) ?? Data()
+        // An unencodable value used to be stored as empty Data, which reads
+        // back as the default: the setting silently reset. Keep the old value
+        // and log instead.
+        let data: Data
+        do { data = try JSONEncoder().encode(value) }
+        catch { print("[settings] preference not encoded, kept previous: \(error)"); return }
         prefs[keyPath: keyPath] = data
         save()
     }
 
     private func save() {
+        // A single-row write must not take down the UI, but a lost setting
+        // is logged rather than swallowed.
         do { try context.save() }
-        catch { /* single-row writes shouldn't take down the UI */ }
+        catch { print("[settings] preference not saved: \(error)") }
     }
 
     private static func decode<T: Decodable>(_ data: Data, default fallback: T) -> T {

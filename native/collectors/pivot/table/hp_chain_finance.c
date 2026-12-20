@@ -122,7 +122,7 @@ static const hp_source HP_CHAINFIN[] = {
     .tags = "\"crypto\",\"solana\"", .free_tier = 1,
     .url = "https://api.mainnet-beta.solana.com",
     .post_body = "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"getSignaturesForAddress\","
-                 "\"params\":[\"{Q}\",{\"limit\":50}]}",
+                 "\"params\":[\"{qjson}\",{\"limit\":50}]}",
     .array_path = "result", .title_keys = "signature,memo", .id_keys = "signature",
     .date_keys = "blockTime",
     .description = "Recent transaction signatures for a Solana account with slot, "
@@ -204,7 +204,7 @@ static const hp_source HP_CHAINFIN[] = {
     .portal = "https://www.openfigi.com", .record_type = "financial-instrument",
     .tags = "\"securities\",\"identifiers\"", .free_tier = 1,
     .url = "https://api.openfigi.com/v3/mapping",
-    .post_body = "[{\"idType\":\"ID_ISIN\",\"idValue\":\"{Q}\"}]",
+    .post_body = "[{\"idType\":\"ID_ISIN\",\"idValue\":\"{qjson}\"}]",
     .array_path = "0.data", .title_keys = "name,securityDescription",
     .id_keys = "figi",
     .description = "Maps an ISIN, ticker or other identifier to FIGIs with the "

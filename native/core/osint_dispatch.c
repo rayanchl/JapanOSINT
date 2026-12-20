@@ -47,8 +47,10 @@ const char *osint_obtained(const osint_result *r) {
      * of what it fetched: a claim, not an observation. */
     if (r->llm_calls > 0) return "model_inferred";
     /* No request at all: a local computation or a read of the stored corpus.
-     * Neither is a live query, and which one it was is not known here. */
-    return r->hosts > 0 ? "live_query" : "unknown";
+     * Neither is a live query, and which one it was is not known here. A run
+     * whose every contacted host refused did not obtain its rows from a live
+     * answer either, so that is not live_query: it needs a host that ANSWERED. */
+    return r->hosts_ok > 0 ? "live_query" : "unknown";
   }
   if (!strcmp(r->outcome, "empty"))
     return r->hosts_ok > 0 ? "live_query" : "unknown";
@@ -71,7 +73,7 @@ cJSON *osint_provenance_json(const osint_result *r) {
   if (r && r->observed_at[0]) cJSON_AddStringToObject(p, "observed_at", r->observed_at);
   else cJSON_AddNullToObject(p, "observed_at");
   cJSON_AddBoolToObject(p, "is_evidence",
-                        r && r->outcome && !strcmp(r->outcome, "data") &&
+                        r && r->success && r->outcome && !strcmp(r->outcome, "data") &&
                         (!strcmp(how, "live_query") || !strcmp(how, "from_cache")));
   return p;
 }
@@ -151,7 +153,9 @@ static const source_def *osint_lookup(const char *canon) {
  *   2. Edit distance ≤ 2 over registered ids of similar length, accepted only
  *      when the best candidate is strictly better than the second best. Two
  *      equally-near names mean we do not know which was meant, and answering
- *      would be a coin flip presented as a result.
+ *      would be a coin flip presented as a result. The budget shrinks with
+ *      the name (resolve_edit_budget): two edits in a three-letter id is most
+ *      of the id, and `ENS` was answered by `DNS` (audit 2026-12-12).
  *
  * There is deliberately no fuzzy substring rule ("contains WHOIS"): it matches
  * a dozen services and picks by registry order, which is precisely the bias
@@ -201,6 +205,14 @@ static int resolve_edit(const char *a, const char *b, int max) {
   return prev[lb];
 }
 
+/* How many edits a name of this length may be from a registered id and still
+ * be "the same name, misspelt": none under 5 characters, one under 10, two
+ * from there. A short id differs from its neighbours by one or two letters
+ * BY DESIGN (ENS / DNS / NS), so a near miss there is another service. */
+static int resolve_edit_budget(size_t len) {
+  return len < 5 ? 0 : len < 10 ? 1 : 2;
+}
+
 /* Defined with the routing catalogue below; the resolver needs the same rule. */
 static int is_entity_pivot(const source_def *d);
 
@@ -223,12 +235,14 @@ int osint_resolve_near(const char *canon, char *out, size_t n) {
   }
 
   const source_def **all = registry_all();          /* (2) one clear winner */
-  int cnt = registry_count(), best = 3, bestn = 0;
+  int budget = resolve_edit_budget(strlen(norm));
+  if (budget <= 0) return 0;             /* too short to call anything a typo */
+  int cnt = registry_count(), best = budget + 1, bestn = 0;
   const char *bestid = NULL;
   for (int i = 0; i < cnt; i++) {
     if (!all[i] || !all[i]->id || !is_entity_pivot(all[i])) continue;
-    int d = resolve_edit(norm, all[i]->id, 2);
-    if (d > 2) continue;
+    int d = resolve_edit(norm, all[i]->id, budget);
+    if (d > budget) continue;
     if (d < best) { best = d; bestid = all[i]->id; bestn = 1; }
     else if (d == best) bestn++;
   }
@@ -317,6 +331,12 @@ int osint_resolve_near_db(db_handle *db, const char *canon, char *out, size_t n,
   if (by_emb) *by_emb = 0;
   if (osint_resolve_near(canon, out, n)) return 1;   /* spelling first */
   if (!canon || !*canon || !out || n == 0) return 0;
+  /* A name too short for even one edit (under 5 characters: ENS, DNS, NS)
+   * is a name whose neighbours are OTHER services by design; meaning is no
+   * better a guide there than spelling, so nothing is substituted. */
+  { char norm[128];
+    resolve_normalise(canon, norm, sizeof norm);
+    if (resolve_edit_budget(strlen(norm)) <= 0) return 0; }
   if (!resolve_by_embedding(db, canon, out, n)) return 0;
   if (by_emb) *by_emb = 1;
   return 1;
@@ -766,7 +786,100 @@ typedef struct {
    * the pivot was asked about (`entity`, may be NULL) */
   rj_tally    tally;
   const char *entity;
+  /* the running row's hpengine `outcome_when`, or NULL: the row's declaration
+   * of what a record IS, handed to the judge (core/result_judge.h). It is the
+   * row that declares, never the record. */
+  const char *outcome_when;
+  /* A PLATFORM FAMILY run (core/source_family.h): the family's id, else NULL.
+   * Its members run on several threads and each may file its own status
+   * notice; "the first notice decides" then made the family's outcome a
+   * matter of thread timing (157 honest empties and one bot wall read empty
+   * or not_obtained run to run, audit 2026-12-12). The family's OWN notice,
+   * filed once after every member finished, decides instead (family_status),
+   * and its member counts ride in-band in the result (`family`). */
+  const char *family_id;
+  char        family_status[48];
+  int         fam_members, fam_asked, fam_failed, fam_answered, fam_seen;
+  int         fam_quarantined, fam_not_run, fam_not_asked;
 } dual_sink;
+
+/* The family notice's status, made deterministic. Records decide nothing here
+ * (any data means data: rj_verdict reads the records first). With no record,
+ * a failed member means the platform was NOT fully read: "members_failed"
+ * (not_obtained) — never the "no_data" an honest empty earns, which only
+ * every asked member answering can. */
+static void family_take_notice(dual_sink *d, const cJSON *p) {
+  const cJSON *st = cJSON_GetObjectItem(p, "status");
+  const cJSON *m  = cJSON_GetObjectItem(p, "members");
+  const cJSON *a  = cJSON_GetObjectItem(p, "members_asked");
+  const cJSON *f  = cJSON_GetObjectItem(p, "members_failed");
+  d->fam_seen    = 1;
+  d->fam_members = cJSON_IsNumber(m) ? m->valueint : 0;
+  d->fam_asked   = cJSON_IsNumber(a) ? a->valueint : 0;
+  d->fam_failed  = cJSON_IsNumber(f) ? f->valueint : 0;
+  const cJSON *ok = cJSON_GetObjectItem(p, "members_answered");
+  d->fam_answered = cJSON_IsNumber(ok) ? ok->valueint : -1;   /* -1: not stated */
+  /* Members the platform has that were meant to be read and were not: a
+   * quarantined member is skipped, a not-run one never started (cancel,
+   * client failure). Both leave the platform NOT fully read, exactly as a
+   * failed member does; members_not_asked (the index gate) is a choice of
+   * what to ask, not a failure to read. */
+  const cJSON *q  = cJSON_GetObjectItem(p, "members_quarantined");
+  const cJSON *nr = cJSON_GetObjectItem(p, "members_not_run");
+  const cJSON *na = cJSON_GetObjectItem(p, "members_not_asked");
+  d->fam_quarantined = cJSON_IsNumber(q) ? q->valueint : 0;
+  d->fam_not_run     = cJSON_IsNumber(nr) ? nr->valueint : 0;
+  d->fam_not_asked   = cJSON_IsNumber(na) ? na->valueint : -1;   /* -1: not stated */
+  int not_read = d->fam_failed + d->fam_quarantined + d->fam_not_run;
+  const char *s = cJSON_IsString(st) ? st->valuestring : "";
+  if (!strcmp(s, "no_data") && not_read > 0) {
+    int answered = d->fam_answered >= 0 ? d->fam_answered
+                                        : d->fam_asked - not_read;
+    s = answered <= 0 ? "fetch_failed" : "members_failed";
+  }
+  snprintf(d->family_status, sizeof d->family_status, "%s", s);
+}
+
+/* The family's member counts, in-band beside its records: how many members
+ * the platform has, how many were asked, how many answered (with data or an
+ * honest empty), how many failed, and how many were not asked at all. NULL
+ * for a run that is not a family or never filed its notice. */
+static cJSON *family_counts(const dual_sink *d) {
+  if (!d->family_id || !d->fam_seen) return NULL;
+  int with_data = 0;
+  for (int i = 0; i < d->n_srcs; i++)
+    if (d->srcs[i].name && *d->srcs[i].name &&
+        strcmp(d->srcs[i].name, d->family_id) != 0) with_data++;
+  cJSON *o = cJSON_CreateObject();
+  if (!o) return NULL;
+  int not_read = d->fam_failed + d->fam_quarantined + d->fam_not_run;
+  int answered = d->fam_answered >= 0 ? d->fam_answered
+                                      : d->fam_asked - not_read;
+  if (answered < 0) answered = 0;
+  int unanswered = d->fam_not_asked >= 0 ? d->fam_not_asked
+                 : d->fam_members - answered - not_read;
+  cJSON_AddStringToObject(o, "family", d->family_id);
+  cJSON_AddNumberToObject(o, "members", d->fam_members);
+  cJSON_AddNumberToObject(o, "asked", d->fam_asked);
+  cJSON_AddNumberToObject(o, "answered", answered);
+  cJSON_AddNumberToObject(o, "answered_with_records", with_data);
+  cJSON_AddNumberToObject(o, "failed", d->fam_failed);
+  cJSON_AddNumberToObject(o, "quarantined", d->fam_quarantined);
+  cJSON_AddNumberToObject(o, "not_run", d->fam_not_run);
+  /* not asked (the index gate); stated by the notice, else derived */
+  cJSON_AddNumberToObject(o, "unanswered", unanswered > 0 ? unanswered : 0);
+  cJSON_AddStringToObject(o, "rule", "any member's data is the family's data; "
+                          "with none, a failed, quarantined or not-run member "
+                          "makes it not_obtained");
+  return o;
+}
+
+/* The declaration of the hpengine row behind `id`; NULL for a hand-written
+ * collector, an unknown id, or a row that declares none. */
+static const char *row_outcome_when(const char *id) {
+  const hp_source *h = (id && *id) ? hp_spec_get(id) : NULL;
+  return h ? h->outcome_when : NULL;
+}
 
 /* Bump the record count for `name`, or append it. `name` may be "". */
 static void acc_add(dual_sink *d, const char *name) {
@@ -810,6 +923,10 @@ static int dual_emit(struct intel_sink *s, const intel_item *it) {
     if (!*dst) *dst = cJSON_CreateArray();
     if (*dst) {
       cJSON *p = cJSON_Parse(payload);
+      if (notice && p && d->family_id && it->sub_source_id &&
+          !strcmp(it->sub_source_id, d->family_id) && it->record_type &&
+          !strcmp(it->record_type, "collector-status-notice"))
+        family_take_notice(d, p);
       if (notice && p && !d->notice_status[0] && it->record_type &&
           !strcmp(it->record_type, "collector-status-notice")) {
         const cJSON *st = cJSON_GetObjectItem(p, "status");
@@ -839,11 +956,17 @@ static int dual_emit(struct intel_sink *s, const intel_item *it) {
   } else {
     acc_add(d, (it->sub_source_id && *it->sub_source_id) ? it->sub_source_id : "");
     d->n_emit++;
-    rj_tally_add(&d->tally, it, d->entity);
+    rj_tally_add_declared(&d->tally, it, d->entity, d->outcome_when);
     relev_sample_add(&d->rs, it);       /* no-op once the sample is full */
     if (rc > 0) d->any_new = 1;
   }
   return rc;
+}
+
+/* The notice status the verdict reads: a family's own, when it filed one
+ * (deterministic, see dual_sink), else the first notice's. */
+static const char *ds_notice_status(const dual_sink *d) {
+  return d->family_status[0] ? d->family_status : d->notice_status;
 }
 
 /* The run verdict is core/scheduler.c's run_status(), exported as
@@ -877,7 +1000,7 @@ static int refused_by_status(int hosts, int hosts_ok, long status) {
 static const char *dispatch_verdict(const char *service, int rc, int n_emit,
                                     const char *notice_status,
                                     const rj_tally *tally, int refused,
-                                    int *success, int *confidence,
+                                    int *success,
                                     rj_outcome *outcome, const char **why) {
   /* THE OUTCOME DECIDES SUCCESS (2026-12-07). Records are no longer enough:
    * a run whose records only echo the entity, link to a search page or say
@@ -906,7 +1029,11 @@ static const char *dispatch_verdict(const char *service, int rc, int n_emit,
     }
   }
   *success    = (rc >= 0 && n_emit > 0 && *outcome == RJ_DATA) ? 1 : 0;
-  *confidence = *success ? 70 : 0;             /* JS default */
+  /* Records judged data from a run that then FAILED (rc < 0): the rows were
+   * obtained and stay, but the run is not a success, and the reason says so —
+   * outcome=data with no why beside success=false read as a clean answer.
+   * osint_provenance_json() gives is_evidence only to a success. */
+  if (!*success && rc < 0 && *outcome == RJ_DATA) *why = "run_failed_after_records";
   if (*success) return NULL;
   if (rc < 0) return "service_error";
   /* records that were judged to say nothing: the outcome is the error */
@@ -938,6 +1065,10 @@ cJSON *osint_rejudge(const cJSON *rec) {
   ds.base.ctx = &ds;
   ds.base.emit = dual_emit;                    /* real == NULL: nothing stored */
   ds.entity = entity;
+  { const cJSON *rid = cJSON_GetObjectItem(rec, "id");
+    const char *sid = cJSON_IsString(rid) ? rid->valuestring : NULL;
+    ds.outcome_when = row_outcome_when(sid);
+    ds.family_id = (sid && source_family_get(sid)) ? sid : NULL; }
   relev_sample lex = {0};
   const cJSON *row;
   cJSON_ArrayForEach(row, items) {
@@ -961,15 +1092,21 @@ cJSON *osint_rejudge(const cJSON *rec) {
     }
   }
 
-  int success = 0, confidence = 0;
+  int success = 0;
   rj_outcome oc = RJ_DATA;
   const char *owhy = NULL;
   const cJSON *jid = cJSON_GetObjectItem(rec, "id");
   const char *err = dispatch_verdict(cJSON_IsString(jid) ? jid->valuestring : NULL,
-                                     rc, ds.n_emit, ds.notice_status, &ds.tally,
-                                     refused, &success, &confidence, &oc, &owhy);
+                                     rc, ds.n_emit, ds_notice_status(&ds), &ds.tally,
+                                     refused, &success, &oc, &owhy);
   const char *why = NULL;
   const char *status = sched_run_status(rc, ds.n_emit, hosts, hosts_ok, &why);
+  /* as dispatch_impl writes fetch_log: a refusal judged here is an error */
+  if (!strcmp(status, "ok") && oc == RJ_NOT_OBTAINED && owhy &&
+      (!strcmp(owhy, "refused") || !strcmp(owhy, "says_failed"))) {
+    status = "error";
+    why = "upstream refused (dispatcher verdict: not_obtained)";
+  }
 
   cJSON *o = cJSON_CreateObject();
   cJSON_AddBoolToObject(o, "success", success);
@@ -993,6 +1130,8 @@ cJSON *osint_rejudge(const cJSON *rec) {
     cJSON_AddNumberToObject(l, "sampled", lex.n);
     cJSON_AddNumberToObject(l, "carrying", carrying);
   } else cJSON_AddNullToObject(o, "lexical");
+  { cJSON *fc = family_counts(&ds);
+    if (fc) cJSON_AddItemToObject(o, "family", fc); }
 
   relev_sample_free(&lex);
   relev_sample_free(&ds.rs);
@@ -1147,7 +1286,23 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   }
   snprintf(out->service, sizeof out->service, "%s", canon);
 
-  const source_def *def = osint_lookup(canon);
+  /* THE NAME AS TYPED FIRST. `reliefweb` (a scheduled feed) and `RELIEFWEB`
+   * (an osint pivot) are two sources; upper-casing before the exact lookup
+   * answered a question about the first with the second. Only when the typed
+   * spelling is not an id does the upper-cased / case-fold lookup apply. */
+  const source_def *def = NULL;
+  {
+    char typed[64];
+    const char *s = service;
+    while (*s == ' ' || *s == '\t' || *s == '\n' || *s == '\r') s++;
+    size_t w = 0;
+    for (; s[w] && w < sizeof typed - 1; w++) typed[w] = s[w];
+    while (w && (typed[w-1]==' '||typed[w-1]=='\t'||typed[w-1]=='\n'||typed[w-1]=='\r')) w--;
+    typed[w] = 0;
+    if (w && strcmp(typed, canon) != 0 && (def = registry_get(typed)) != NULL)
+      snprintf(out->service, sizeof out->service, "%s", def->id);
+  }
+  if (!def) def = osint_lookup(canon);
   /* AN EXACT ID IS NOT PERMISSION TO RUN IT ON AN ENTITY. The near-name
    * resolver below was already limited to entity pivots, but an exact hit was
    * returned for ANY registered source — so a model (or a hand-written POST
@@ -1249,6 +1404,8 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   ds.base.ctx = &ds;
   ds.base.emit = dual_emit;
   ds.entity = entity;
+  ds.outcome_when = row_outcome_when(def->id);
+  ds.family_id = source_family_get(def->id) ? def->id : NULL;
   ds.real = lazy ? &route.base
           : (tkey && own_ok) ? &wsu.base : own_ok ? &own : persist;
 
@@ -1306,7 +1463,8 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   content_change_scope_begin(db, def->id);
 
   if (derived) {
-    hp_run_derived_set(drv_url, drv.array_path, drv.id_keys, drv.title_keys);
+    hp_run_derived_set(drv_url, drv.array_path, drv.id_keys, drv.title_keys,
+                       drv.page_param, drv.page_size);
     fprintf(stderr, "[dispatch] %s: derived pivot (%s) %s\n", def->id, drv.family, drv_url);
   }
   /* Generation calls the collector makes while it runs (this thread): any
@@ -1314,9 +1472,12 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   long llm_before = llm_generation_count();
   progress_source_begin(def->id);     /* the search run view: "querying <id>" */
   int rc = def->run(&ctx, run_sink);
+  /* Why the hpengine row asked nothing (hp_last_not_asked, thread-local):
+   * read before anything else can run an hpengine row on this thread. */
+  const char *not_asked = hps ? hp_last_not_asked() : NULL;
   progress_source_end(def->id);
   out->llm_calls = (int)(llm_generation_count() - llm_before);
-  if (derived) hp_run_derived_set(NULL, NULL, NULL, NULL);
+  if (derived) hp_run_derived_set(NULL, NULL, NULL, NULL, NULL, 0);
   if (tkey) hp_run_key_set(NULL, NULL);
   if (lazy) jo_env_resolver_set(NULL, NULL);
 
@@ -1347,11 +1508,28 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
 
   rj_outcome oc = RJ_DATA;
   const char *owhy = NULL;
-  int refused = refused_by_status(hosts, hosts_ok,
-                                  hosts > 0 ? http_client_host_status(http, 0) : 0);
-  const char *verdict_err = dispatch_verdict(def->id, rc, ds.n_emit, ds.notice_status,
+  /* Refused only when EVERY contacted host refused: the first host's status
+   * alone called a run refused whose second host answered an honest 404. */
+  int refused = hosts > 0;
+  for (int i = 0; i < hosts && refused; i++)
+    refused = refused_by_status(hosts, hosts_ok, http_client_host_status(http, i));
+  const char *verdict_err = dispatch_verdict(def->id, rc, ds.n_emit, ds_notice_status(&ds),
                                              &ds.tally, refused, &out->success,
-                                             &out->confidence, &oc, &owhy);
+                                             &oc, &owhy);
+  /* NOT ASKED: the row was given an entity it cannot use (wrong shape, no
+   * value for a required token, not placeable in the URL path) and spent no
+   * request. No answer was given, so it is never empty/no_records: it is
+   * not_obtained, with the engine's reason in the error. */
+  if (not_asked && rc >= 0 && ds.n_emit == 0) {
+    oc = RJ_NOT_OBTAINED;
+    owhy = "not_asked";
+    out->success = 0;
+    if (!out->error) {
+      char nb[192];
+      snprintf(nb, sizeof nb, "not_asked: %s", not_asked);
+      out->error = strdup(nb);
+    }
+  }
   out->outcome = rj_outcome_name(oc);
   rj_tally_shape_hex(&ds.tally, out->shape);
   snprintf(out->outcome_why, sizeof out->outcome_why, "%s", owhy ? owhy : "");
@@ -1401,6 +1579,8 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
       cJSON_AddItemToObject(wrap, "notices", ds.notes);
       ds.notes = NULL;
     }
+    cJSON *fc = family_counts(&ds);             /* a family: its member counts */
+    if (fc) cJSON_AddItemToObject(wrap, "family", fc);
     out->data = cJSON_PrintUnformatted(wrap);
     cJSON_Delete(wrap);
   }
@@ -1494,10 +1674,23 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
    * the breaker see it. Without this a pivot source could fail every time and
    * never be benched, because the only code path that writes fetch_log was the
    * scheduler's. Same internal-kind guard — internal pods emit nothing and would trip
-   * duration_outlier on their own LLM calls. */
-  if (db && def->collector && !source_def_is_internal(def)) {
+   * duration_outlier on their own LLM calls. A run that asked nothing
+   * (outcome_why "not_asked") made no fetch, so it writes no fetch_log row:
+   * "ok, 0 records" there would read as an empty source. */
+  if (db && def->collector && !source_def_is_internal(def) &&
+      strcmp(out->outcome_why, "not_asked")) {
     const char *why = NULL;
     const char *status = sched_run_status(rc, ds.n_emit, hosts, hosts_ok, &why);
+    /* The dispatcher's own verdict counts: a run that returned 0 after every
+     * host refused (403, 429, 5xx, transport) is judged not_obtained/refused
+     * above, and sched_run_status — which sees only rc — called it ok, so the
+     * breaker and the trust score never saw the refusal. */
+    if (!strcmp(status, "ok") && out->outcome &&
+        !strcmp(out->outcome, rj_outcome_name(RJ_NOT_OBTAINED)) &&
+        (!strcmp(out->outcome_why, "refused") || !strcmp(out->outcome_why, "says_failed"))) {
+      status = "error";
+      why = "upstream refused (dispatcher verdict: not_obtained)";
+    }
     long flid = fetch_log_write(db, def->id, status, ds.n_emit, duration_ms, why);
     sched_fetch_log_set_bytes(db, flid, bytes_in);   /* as the scheduler records it */
     if (stored >= 0) sched_fetch_log_set_stored(db, flid, stored, stored_exact);

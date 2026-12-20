@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import { Navigate, useLocation, useSearchParams } from 'react-router-dom';
+import { Navigate, useLocation, useSearchParams } from 'react-router';
 import { LoadingState, Page, SegmentContext, Tabs } from '../ui/kit.jsx';
 
 /**

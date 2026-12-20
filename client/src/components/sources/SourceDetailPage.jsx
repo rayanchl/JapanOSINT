@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router';
 import { LuRefreshCw, LuExternalLink } from 'react-icons/lu';
 import { api, errorMessage } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
@@ -272,7 +272,11 @@ function Hist({ values, keyName, shown, total, noun }) {
 export function describeEffective(sch) {
   if (!sch) return NOT_MEASURED;
   const basis = sch.cadenceBasis || null;
-  if (sch.effectiveInterval != null) return `${fmtInterval(sch.effectiveInterval)}${basis ? ` (${basis})` : ''}`;
+  /* runInterval is what the scheduler will space attempts by NOW;
+   * effectiveInterval is what the last run stored and is stale after a policy
+   * or override change (sourceapi.c sched_json). Prefer the first. */
+  const live = sch.runInterval ?? sch.effectiveInterval;
+  if (live != null) return `${fmtInterval(live)}${basis ? ` (${basis})` : ''}`;
   if (basis === 'on demand' || (sch.declaredInterval != null && sch.declaredInterval <= 0)) return 'on demand (entity pivot — never scheduled)';
   const v = basis === 'override' ? sch.overrideInterval
     : basis === 'declared' ? sch.declaredInterval
@@ -408,7 +412,7 @@ export default function SourceDetailPage() {
       actions={<div className="flex flex-wrap items-center gap-2">
         {reg.url && isSafeUrl(reg.url) && <LinkButton href={reg.url}><LuExternalLink size={12} aria-hidden="true" /> Upstream</LinkButton>}
         <LinkButton to={`/intel/sources/${encodeURIComponent(reg.id)}`}>Stored items</LinkButton>
-        <RunControl source={{ id: reg.id, kind: reg.kind, is_entity_pivot: reg.is_entity_pivot }} onDone={() => { detail.reload({ silent: true }); samples.reload({ silent: true }); }} />
+        <RunControl source={{ id: reg.id, kind: reg.kind, is_entity_pivot: reg.is_entity_pivot }} onDone={() => { reloadDetailFresh(); samples.reload({ silent: true }); }} />
       </div>}
     >
       {Array.isArray(d.also_listed_under) && d.also_listed_under.length > 0 && (
@@ -532,6 +536,14 @@ export default function SourceDetailPage() {
               ['published range', data.first_published || data.last_published ? `${data.first_published || '?'} → ${data.last_published || '?'}` : NOT_MEASURED],
               ['languages', (data.languages || []).map((l) => `${l.language} (${fmtCount(l.count)})`).join(', ') || 'none stored'],
               ['DB text size', `${fmtBytes(data.db_text_bytes)} (title + body + properties; not transfer size)`],
+              // Which rows the record types, languages and fields were read from
+              // (sourceapi.c rows_scope): your workspace's searches can see rows
+              // another workspace cannot, and an operator sees all of them.
+              ['measured over', data.rows_scope == null ? NOT_MEASURED
+                : data.rows_scope === 'all' ? 'every row (operator view)'
+                  : data.rows_scope === 'workspace_and_shared' ? 'shared corpus + this workspace’s search rows'
+                    : data.rows_scope === 'shared_corpus' ? 'shared corpus only'
+                      : String(data.rows_scope)],
             ]} />
           </Card>
           <Card>

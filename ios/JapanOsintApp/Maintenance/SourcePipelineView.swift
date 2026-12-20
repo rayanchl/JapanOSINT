@@ -168,7 +168,7 @@ struct SourcePipelineView: View {
                         Text(r.timestamp.map(RepairUI.shortTime) ?? "—")
                             .font(.caption2.monospacedDigit()).foregroundStyle(theme.textMuted)
                         Spacer()
-                        Text("\(r.recordsFetched ?? 0) rec").font(.caption2).foregroundStyle(theme.textMuted)
+                        Text("\(knownCount(r.recordsFetched)) rec").font(.caption2).foregroundStyle(theme.textMuted)
                         if let d = r.durationMs {
                             Text("\(d)ms").font(.caption2.monospacedDigit()).foregroundStyle(theme.textMuted)
                         }

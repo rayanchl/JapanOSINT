@@ -32,8 +32,10 @@
  * Requests are paced per host — this is a survey, not a stampede.
  *
  * Routes (operator-gated with the rest of /api/admin):
- *   POST /api/admin/pagination/probe            start; 202 + job id
+ *   POST /api/admin/pagination/probe?limit=N|all=1   start; 202 + job id
+ *                                                (no scope: 400 scope_required)
  *   GET  /api/admin/pagination/jobs[/:job_id]   progress / results
+ *   DELETE /api/admin/pagination/jobs/:job_id   stop it (pagination_probe_cancel)
  */
 #ifndef JO_PAGINATION_PROBE_H
 #define JO_PAGINATION_PROBE_H
@@ -53,5 +55,11 @@ char *pagination_probe_status(const char *job_id);
  * shutdown path — a detached survey holding a DB handle must not outlive the
  * server that opened it. */
 void pagination_probe_stop_all(void);
+
+/* An operator's stop for ONE job (DELETE /api/admin/pagination/jobs/:id).
+ * Sets *http_status: 202 the running job was told to stop (it does within one
+ * request, and ends in state "cancelled" with its counters kept), 409 the job
+ * exists but is not running, 404 no such job. Always a malloc'd envelope. */
+char *pagination_probe_cancel(const char *job_id, int *http_status);
 
 #endif /* JO_PAGINATION_PROBE_H */

@@ -56,6 +56,7 @@ int http_request(http_client *c, const char *method, const char *url,
 void http_response_free(http_response *r) { if (r) { free(r->body); r->body = NULL; } }
 int http_last_transport_error(void) { return HTTP_TE_NONE; }
 int http_last_tls_cause(void) { return HTTP_TLS_NONE; }
+const char *http_last_effective_host(void) { return ""; }
 const char *http_credential_refusal(void) { return NULL; }
 void http_credential_refusal_reset(void) {}
 int http_last_body_over(void) { return 0; }
@@ -235,6 +236,22 @@ int main(void) {
   rc = run("<rss><channel><item><title>iso</title><link>http://real/5</link>"
            "<pubDate>2026-99-99 garbage</pubDate></item></channel></rss>", 200);
   ok(rc == 1 && !strcmp(g_pub, "(null)"), "LIB-15b: a bogus 'dddd-' string is not passed through");
+
+  /* Review 2026-12-13. An ISO date with an offset is stored in UTC "Z"
+   * (owner: UTC everywhere); one already in Z, or with no zone, as written. */
+  rc = run("<rss><channel><item><title>tz</title><link>http://real/6</link>"
+           "<pubDate>2026-01-01T08:00:00+09:00</pubDate></item></channel></rss>", 200);
+  ok(rc == 1 && !strcmp(g_pub, "2025-12-31T23:00:00Z"), "ISO +09:00 is converted to UTC Z");
+  rc = run("<rss><channel><item><title>tz2</title><link>http://real/7</link>"
+           "<pubDate>2026-03-01T01:30:00.250-0500</pubDate></item></channel></rss>", 200);
+  ok(rc == 1 && !strcmp(g_pub, "2026-03-01T06:30:00Z"), "ISO -0500 with fraction is converted to UTC Z");
+  rc = run("<rss><channel><item><title>tz3</title><link>http://real/8</link>"
+           "<pubDate>2026-01-01T08:00:00Z</pubDate></item></channel></rss>", 200);
+  ok(rc == 1 && !strcmp(g_pub, "2026-01-01T08:00:00Z"), "ISO Z is kept as written");
+  /* An item that opens and never closes is disclosed, not a quiet stop. */
+  rc = run("<rss><channel><item><title>a</title><link>http://real/9</link></item>"
+           "<item><title>cut</title><link>http://real/10</link>", 200);
+  ok(rc == 1 && g_notices == 1, "an unclosed <item> files a truncation notice");
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;
 }

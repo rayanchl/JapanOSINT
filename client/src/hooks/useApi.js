@@ -11,8 +11,17 @@ import { api } from '../api/client.js';
  * `transform` maps the raw body before it lands in `data`.
  */
 export function useApi(path, { deps = [], transform, enabled = true, poll = 0 } = {}) {
-  const [data, setData] = useState(null);
-  const [error, setError] = useState(null);
+  const [data, setDataRaw] = useState(null);
+  /* The path `data` was loaded FROM, and the path `error` belongs to. A body
+   * belongs to the path that answered it: when `path` changes (another :id,
+   * another filter) the old body is not shown while the new one loads, nor
+   * under the new path's error. A reload of the SAME path — silent or not —
+   * keeps it beside any error, which says it is not current. Masked at render
+   * from state (not a ref), so even the render between a path change and the
+   * effect that starts the new request shows nothing stale. */
+  const [dataPath, setDataPath] = useState(null);
+  const [error, setErrorRaw] = useState(null);
+  const [errPath, setErrPath] = useState(null);
   const [loading, setLoading] = useState(Boolean(path) && enabled);
   const [loadedAt, setLoadedAt] = useState(null);
   const seq = useRef(0);
@@ -37,12 +46,16 @@ export function useApi(path, { deps = [], transform, enabled = true, poll = 0 } 
     try {
       const j = await api.get(path, query ? { query, signal: ctl.signal } : { signal: ctl.signal });
       if (my !== seq.current) return;
-      setData(transformRef.current ? transformRef.current(j) : j);
-      setError(null);
+      setDataRaw(transformRef.current ? transformRef.current(j) : j);
+      setDataPath(path);
+      setErrorRaw(null);
       setLoadedAt(Date.now());
     } catch (e) {
       if (my !== seq.current || e?.name === 'AbortError') return;
-      setError(e);
+      // Another path's answer is masked below; this path's earlier answer
+      // stays beside the error, which says it is not current.
+      setErrorRaw(e);
+      setErrPath(path);
     } finally {
       if (my === seq.current) setLoading(false);
     }
@@ -70,7 +83,10 @@ export function useApi(path, { deps = [], transform, enabled = true, poll = 0 } 
     };
   }, [poll, path, enabled, load]);
 
-  return { data, error, loading, loadedAt, reload: load, setData };
+  const setData = useCallback((v) => { setDataRaw(v); setDataPath(path); }, [path]);
+  const current = dataPath === path;
+  return { data: current ? data : null, error: errPath === path ? error : null, loading,
+           loadedAt: current ? loadedAt : null, reload: load, setData };
 }
 
 /** Imperative mutation wrapper: `const { run, busy, error } = useMutation(fn)`. */

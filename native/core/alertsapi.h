@@ -78,4 +78,13 @@ char *alertdeliveriesapi(db_handle *db, const char *tenant_id,
                          const char *user_id, const char *event_id,
                          int *status);
 
+/* NULL when every key of the predicate object `pred` is a term the matcher
+ * knows (NULL or a non-object is not judged here); otherwise `ebuf` filled
+ * with "predicate.<key> is not a known predicate term" and returned. Used by
+ * rule create/update and by POST /api/alerts/preview, both of which answer
+ * 400 with it. */
+struct cJSON;
+const char *alertsapi_predicate_keys_check(const struct cJSON *pred, char *ebuf,
+                                           size_t ecap);
+
 #endif
