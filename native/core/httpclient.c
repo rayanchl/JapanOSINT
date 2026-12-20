@@ -52,19 +52,20 @@ typedef struct { char *host; int requests; int ok; long status; } host_log;
 
 struct http_client { CURLSH *share; host_log *hosts; int n_hosts, cap_hosts;
                      unsigned long long bytes_in; int requests;
-                     http_memo *memo;   /* borrowed; see http_memo_new() */ };
+                     http_memo *memo;   /* borrowed; see http_memo_new() */
+                     /* One client may be handed to several threads (each
+                      * uses its own curl share): the counters and the host
+                      * log are written by all of them. */
+                     pthread_mutex_t stat_mu; };
 
 /* Record one request's host (parsed from the effective URL) + outcome. */
-static void log_host(http_client *c, const char *url, long status, int hard) {
+static void log_host_locked(http_client *c, const char *url, long status, int hard) {
   if (!c || !url) return;
-  const char *p = strstr(url, "://");
-  p = p ? p + 3 : url;
-  size_t n = 0;
-  while (p[n] && p[n] != '/' && p[n] != ':' && p[n] != '?' && p[n] != '#') n++;
-  if (n == 0 || n >= 256) return;
+  /* One host parser (hostgate's): a private copy here kept `user:pass@` and
+   * the IPv6 brackets, so a URL-embedded token was logged — and stored in the
+   * fetch-failure record — as the host. */
   char host[256];
-  for (size_t i = 0; i < n; i++) host[i] = (char)tolower((unsigned char)p[i]);
-  host[n] = 0;
+  if (!hostgate_url_host(url, host, sizeof host) || !host[0]) return;
   int ok = (!hard && status >= 200 && status < 400) ? 1 : 0;
   for (int i = 0; i < c->n_hosts; i++) {
     if (strcmp(c->hosts[i].host, host) == 0) {
@@ -85,6 +86,13 @@ static void log_host(http_client *c, const char *url, long status, int hard) {
   c->hosts[c->n_hosts].ok = ok;
   c->hosts[c->n_hosts].status = hard ? 0 : status;
   c->n_hosts++;
+}
+
+static void log_host(http_client *c, const char *url, long status, int hard) {
+  if (!c) return;
+  pthread_mutex_lock(&c->stat_mu);
+  log_host_locked(c, url, status, hard);
+  pthread_mutex_unlock(&c->stat_mu);
 }
 
 void http_client_test_log_host(http_client *c, const char *url, long status) {
@@ -404,6 +412,7 @@ http_client *http_client_new(void) {
   http_client_global_init();
   http_client *c = calloc(1, sizeof *c);
   if (!c) return NULL;
+  pthread_mutex_init(&c->stat_mu, NULL);
   if (share_per_run()) c->share = share_new();   /* else the thread's (thread_share) */
   return c;
 }
@@ -413,6 +422,7 @@ void http_client_free(http_client *c) {
   if (c->share) curl_share_cleanup(c->share);
   for (int i = 0; i < c->n_hosts; i++) free(c->hosts[i].host);
   free(c->hosts);
+  pthread_mutex_destroy(&c->stat_mu);
   free(c);
 }
 
@@ -715,6 +725,9 @@ int http_last_transport_error(void) { return g_last_te; }
  * thread-local reasoning as g_last_te. */
 static __thread int g_last_tls = HTTP_TLS_NONE;
 int http_last_tls_cause(void) { return g_last_tls; }
+
+static __thread char g_last_eff_host[256];
+const char *http_last_effective_host(void) { return g_last_eff_host; }
 /* Both are per-THREAD and a scheduler worker outlives the run it is on, so a
  * run that made no request used to read the previous source's cause back out
  * of them and print it in its own fetch-failure notice. The scheduler clears
@@ -1096,6 +1109,12 @@ static int do_once(http_client *c, const char *method, const char *url,
   long code = 0;
   curl_easy_getinfo(e, CURLINFO_RESPONSE_CODE, &code);
   {
+    char *eff = NULL;                 /* the host that ANSWERED, after redirects */
+    g_last_eff_host[0] = 0;
+    if (curl_easy_getinfo(e, CURLINFO_EFFECTIVE_URL, &eff) == CURLE_OK && eff)
+      hostgate_url_host(eff, g_last_eff_host, sizeof g_last_eff_host);
+  }
+  {
     /* A timeout before the connection completed is a host that is not there
      * (black-holed), not a slow answer; the LLM worker retries the first and
      * never the second, so the two must not share a verdict. */
@@ -1216,7 +1235,7 @@ static int do_follow(http_client *c, const char *method, const char *url,
         strcmp(m, "HEAD") != 0) {
       m = "GET"; b = NULL; bl = 0;
     }
-    if (c) c->bytes_in += (unsigned long long)out->body_len;
+    if (c) { pthread_mutex_lock(&c->stat_mu); c->bytes_in += (unsigned long long)out->body_len; pthread_mutex_unlock(&c->stat_mu); }
     http_response_free(out);
     hard = do_once(c, m, next, hdrs, b, bl, timeout_ms, out, retry_after_ms, 1);
     if (hard) { free(stripped); return hard; }
@@ -1420,7 +1439,7 @@ int http_request(http_client *c, const char *method, const char *url,
                          &ra_ms);
     /* Every attempt's body counts, retried ones included: transfer is what
      * the upstream sent us, not what we kept. */
-    if (c) { c->bytes_in += (unsigned long long)r.body_len; c->requests++; }   /* NULL client: do_once answered a hard failure */
+    if (c) { pthread_mutex_lock(&c->stat_mu); c->bytes_in += (unsigned long long)r.body_len; c->requests++; pthread_mutex_unlock(&c->stat_mu); }   /* NULL client: do_once answered a hard failure */
     /* A redirect status with NO target is an incomplete answer, not a
      * verdict: libcurl follows every 3xx that names a Location (and a loop
      * is a hard CURLE_TOO_MANY_REDIRECTS), so a 3xx that reaches here — 304

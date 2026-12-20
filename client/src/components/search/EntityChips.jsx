@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { LuSparkles } from 'react-icons/lu';
 import { entityVisual } from '../../utils/entityVisuals.js';

@@ -331,6 +331,7 @@ int main(void) {
   }
 
   free(fetched0); free(fetched1); free(fetched2); free(seen1);
+  db_trace_release(db.h);
   assert(sqlite3_close(db.h) == SQLITE_OK && "no statement left open by a sink");
   db.h = NULL;
   printf("  sink frees its cached statements; connection closes cleanly: ok\n");

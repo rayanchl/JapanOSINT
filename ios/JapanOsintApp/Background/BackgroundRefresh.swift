@@ -34,8 +34,8 @@ import BackgroundTasks
 // foregrounded, so nothing silently stops working — it just is not proactive.
 
 enum BackgroundRefresh {
-    static let refreshTaskId = "com.rayanchl.japanosint.refresh"
-    static let syncTaskId    = "com.rayanchl.japanosint.sync"
+    static let refreshTaskId = "RCorp.JapanOsintApp.refresh"
+    static let syncTaskId    = "RCorp.JapanOsintApp.sync"
 
 #if !os(iOS)
     /// See the note above: deliberate no-ops, so callers stay platform-agnostic.

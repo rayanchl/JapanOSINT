@@ -19,7 +19,10 @@
  *   5. (audit 2026-12-12) a text-check hit is kept only when the CONTROL
  *      handle's page shows the site's own not-found phrase: a consent page,
  *      an unknown interstitial, a 403/429 or a failed control is inconclusive;
- *   6. the handle is percent-encoded into the URL. */
+ *   6. the handle is percent-encoded into the URL;
+ *   7. no two enabled platform rows probe the same URL (11 exact duplicate
+ *      rows and 5 templates under two names collapsed profile rows onto one
+ *      uid in the 2026-12-13 measurement). */
 #include "../../collectors/sources/username_osint.c"
 #include "_port_audit_helpers.h"
 
@@ -109,6 +112,20 @@ int main(void) {
   pa_ok(!strcmp(u, "https://example.com/u/a%2Fb%3Fc%20d%23e/about"), "the handle is percent-encoded");
   fill_url(u, sizeof u, "https://example.com/u/{}", "tor.valds_1-x");
   pa_ok(!strcmp(u, "https://example.com/u/tor.valds_1-x"), "an ordinary handle is unchanged");
+
+  /* 7 */
+  int dups = 0, np = (int)(sizeof PLATFORMS / sizeof PLATFORMS[0]);
+  for (int i = 0; i < np; i++) if (PLATFORMS[i].enabled) {
+    char a[1024]; fill_url(a, sizeof a, PLATFORMS[i].url_template, "dupcheck");
+    for (int j = 0; j < i; j++) if (PLATFORMS[j].enabled) {
+      char b[1024]; fill_url(b, sizeof b, PLATFORMS[j].url_template, "dupcheck");
+      if (!strcmp(a, b)) {
+        dups++;
+        printf("        duplicate URL: %s and %s\n", PLATFORMS[j].name, PLATFORMS[i].name);
+      }
+    }
+  }
+  pa_ok(dups == 0, "no two enabled platform rows probe the same URL");
   printf("test_username_osint: %s\n", pa_fail ? "FAILED" : "ok");
   return pa_fail ? 1 : 0;
 }

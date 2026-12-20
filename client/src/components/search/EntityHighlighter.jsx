@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { LuSearch, LuUserRound } from 'react-icons/lu';
 import { entityVisual } from '../../utils/entityVisuals.js';
 import { cx } from '../ui/kit.jsx';

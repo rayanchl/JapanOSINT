@@ -349,7 +349,32 @@ typedef struct { intel_sink *sink; const char *id; http_client *http; int timeou
 
 static cJSON *gj_paged_fetch(void *ud, const char *url) {
   gj_paged *x = ud;
-  return feed_get_json(x->http, url, x->timeout_ms);
+  cJSON *doc = feed_get_json(x->http, url, x->timeout_ms);
+  /* HTTP 200 carrying an ArcGIS error document — {"error":{"code":500,
+   * "message":"Could not find service"}} — parses, has no `features`, and
+   * would end the walk as an honest empty: rc 0, nothing emitted, nothing
+   * said. Only when there is NO features array and `error` is an OBJECT, so
+   * `"features":[]` and an `"error":null` beside real features are untouched.
+   * Answered as a failed fetch, so page 1 hands it to the scheduler's
+   * fetch-failure disclosure and a later page is disclosed as a cut walk. */
+  if (doc && cJSON_IsObject(doc) &&
+      !cJSON_IsArray(cJSON_GetObjectItem(doc, "features"))) {
+    cJSON *err = cJSON_GetObjectItem(doc, "error");
+    if (cJSON_IsObject(err)) {
+      cJSON *ec = cJSON_GetObjectItem(err, "code");
+      cJSON *em = cJSON_GetObjectItem(err, "message");
+      char code[32] = "none";
+      if (cJSON_IsNumber(ec)) snprintf(code, sizeof code, "%ld", (long)ec->valuedouble);
+      else if (cJSON_IsString(ec) && ec->valuestring) snprintf(code, sizeof code, "%.30s", ec->valuestring);
+      fprintf(stderr, "[%s] HTTP 200 carrying an error document, not features: "
+                      "code=%s %.200s — a failed fetch, not an empty layer\n",
+              x->id, code,
+              cJSON_IsString(em) && em->valuestring ? em->valuestring : "(no message)");
+      cJSON_Delete(doc);
+      return NULL;
+    }
+  }
+  return doc;
 }
 static cJSON *gj_paged_records(void *ud, cJSON *doc) {
   (void)ud;

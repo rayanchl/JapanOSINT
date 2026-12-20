@@ -28,7 +28,7 @@ static const hp_source HP3B70_REFSEARCH[] = {
     .record_type = "web-capture",
     .tags = "\"web-archive\",\"capture\",\"ghostarchive\"",
     .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ghostarchive.org/search?term={q}",
+    .url = "https://ghostarchive.org/search?term={q}&page=0",
     .href_must = "/archive/",
     /* Paged, batch 74 (2026-12-06): the result page links `&page=1` for the
      * SECOND page, so the parameter is 0-based — page=0 answered the same 20
@@ -50,7 +50,7 @@ static const hp_source HP3B70_REFSEARCH[] = {
     .record_type = "onion-service",
     .tags = "\"tor\",\"onion\",\"directory\"",
     .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://onion.live/?search={q}",
+    .url = "https://onion.live/?search={q}&page=1",
     .href_must = "/site/",
     /* Paged, batch 74 (2026-12-06): `page` is 1-based (page=1 is the bare
      * page; 2 and 3 twelve new entries each for "market"). Past the last page
@@ -123,8 +123,10 @@ static const hp_source HP3B70_REFSEARCH[] = {
     .record_type = "dataset",
     .tags = "\"dataset\",\"machine-learning\",\"uci\"",
     .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://archive.ics.uci.edu/datasets?search={q}",
+    .url = "https://archive.ics.uci.edu/datasets?search={q}&skip=0&take=100",
     .href_must = "/dataset/",
+    .page_param = "skip", .page_size = 100, .page_start = 0, .page_max = 20, .timeout_ms = 60000,
+    /* measured 2026-12-06: take is honoured to 500 (461 datasets for "data" in one request) and skip is a record offset (skip=10 at take=10 returns 10 new datasets). A take=500 page is 6.2 MB and did not arrive in the engine's 20 s, so pages of 100 with a 60 s timeout */
     .description = "OSINTsaas catalogue reference row 64. Datasets of the UCI "
       "repository matching a word, each a link to the dataset page. "
       "Measured 2026-12-06 with the engine client: the page for data "

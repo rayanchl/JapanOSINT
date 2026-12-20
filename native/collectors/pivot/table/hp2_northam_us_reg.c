@@ -350,7 +350,7 @@ static const hp_source HP2_US_REG[] = {
     .portal = "https://www.grants.gov", .record_type = "us-grant",
     .tags = "\"us\",\"grants\",\"spending\"", .free_tier = 1,
     .url = "https://api.grants.gov/v1/api/search2",
-    .post_body = "{\"keyword\":\"{Q}\",\"rows\":100,\"startRecordNum\":0}",
+    .post_body = "{\"keyword\":\"{qjson}\",\"rows\":100,\"startRecordNum\":0}",
     .array_path = "data.oppHits", .title_keys = "title,agency",
     .id_keys = "id", .date_keys = "openDate",
     .description = "Federal grant opportunities and their awarding agencies — "

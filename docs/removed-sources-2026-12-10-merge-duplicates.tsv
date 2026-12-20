@@ -1,0 +1,7 @@
+id	host	removed	reason
+JO70_REFAPI_IATA_PRESS	www.iata.org	2026-12-10	byte-identical row to IATA_PRESS_RELEASES_RSS (main, hp3b81_refapi.c): same URL, array_path, id_keys and interval; main merged it first
+WEBSITE_INFORMER_DOMAIN_SEARCH	website.informer.com	2026-12-10	byte-identical pivot to WEBSITE_INFORMER_SEARCH (main, hp3b81_refforms.c): same URL and href_must; main merged it first
+JO70_REFWP_FLASHPOINT_POSTS	flashpoint.io	2026-12-10	same WordPress posts collection as JO81_WP_FLASHPOINTIO_POSTS (main, hp3b81_refwp.c); main walks it orderby=id asc (stable), this row orderby=date desc; main merged it first
+JO70_REFWP_FLASHPOINT_NEWS	flashpoint.io	2026-12-10	same WordPress news collection as JO81_WP_FLASHPOINTIO_NEWS (main); main walks it orderby=id asc; main merged it first
+JO70_REFWP_FLASHPOINT_REPORT	flashpoint.io	2026-12-10	same WordPress report collection as JO81_WP_FLASHPOINTIO_REPORT (main); main walks it orderby=id asc; main merged it first
+JO70_REFWP_FLASHPOINT_RESEARCH	flashpoint.io	2026-12-10	same WordPress research collection as JO81_WP_FLASHPOINTIO_RESEARCH (main); main walks it orderby=id asc; main merged it first

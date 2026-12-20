@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router';
 import { LuDownload, LuNetwork, LuSearchX } from 'react-icons/lu';
 import { useEntitySearch } from '../../hooks/useSearch.js';
 import { IdentityBadge } from './identity.jsx';

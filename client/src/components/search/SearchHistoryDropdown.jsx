@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { LuUsers, LuRotateCcw, LuTrash2 } from 'react-icons/lu';
 import { api } from '../../api/client.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
