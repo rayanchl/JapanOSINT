@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { Pill } from '../ui/kit.jsx';
 import { relativeTime } from '../../utils/time.js';
 import { fmtCount, fmtInterval, statusTone, gradeTone } from '../../utils/sourceFormat.js';

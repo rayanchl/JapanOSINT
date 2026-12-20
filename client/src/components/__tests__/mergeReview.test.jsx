@@ -3,7 +3,7 @@
 import React from 'react';
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 import MergeReviewPage, { listUrl } from '../entities/MergeReviewPage.jsx';
 
 vi.mock('../../auth/AuthContext.jsx', () => ({ useAuthOptional: () => globalThis.__testAuth ?? null }));

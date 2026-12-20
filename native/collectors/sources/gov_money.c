@@ -113,7 +113,9 @@ static int gm_emit_anchors(const source_ctx *ctx, intel_sink *sink,
                            const char *base, const char *query,
                            int max, const char *tag) {
   char *html = gm_fetch_utf8(ctx, url, tag);
-  if (!html) return 0;
+  /* A refused or missing page is a failure, not an empty listing (rule 1):
+   * the caller returns -1 and the scheduler files collector-fetch-failure. */
+  if (!html) return -1;
   int emitted = 0, matched = 0;
   const char *p = html;
   /* The dedupe table used to be `char *seen[64]` with `if (nseen < 64)`
@@ -204,21 +206,22 @@ static int gm_emit_anchors(const source_ctx *ctx, intel_sink *sink,
 
 static int run_polifunds(const source_ctx *ctx, intel_sink *sink) {
   /* Scheduled feed: only the report pages themselves — the site header and
-   * language selector links on this page are chrome, never records. */
-  gm_emit_anchors(ctx, sink,
+   * language selector links on this page are chrome, never records. A failed
+   * fetch returns -1 (rule 1). */
+  return gm_emit_anchors(ctx, sink,
     "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/",
     "/senkyo/seiji_s/seijishikin/reports/",
     "Political Funds", "political-funds-report", "https://www.soumu.go.jp",
-    NULL, 0, "polifunds");
-  return 0;
+    NULL, 0, "polifunds") < 0 ? -1 : 0;
 }
 
 static int run_assets(const source_ctx *ctx, intel_sink *sink) {
-  gm_emit_anchors(ctx, sink,
-    "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/sisan.htm",
+  /* 2026-12-17: the old /statics/shiryo/sisan.htm returns 404; the page is
+   * /statics/tetuzuki/sisan.htm ("衆議院議員の資産等報告書等の閲覧案内"). */
+  return gm_emit_anchors(ctx, sink,
+    "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/tetuzuki/sisan.htm",
     NULL, "Diet Asset Disclosure", "asset-disclosure", "https://www.shugiin.go.jp",
-    (ctx->entity && *ctx->entity) ? ctx->entity : NULL, 30, "assets");
-  return 0;
+    (ctx->entity && *ctx->entity) ? ctx->entity : NULL, 30, "assets") < 0 ? -1 : 0;
 }
 
 static int run_geps(const source_ctx *ctx, intel_sink *sink) {
@@ -226,10 +229,9 @@ static int run_geps(const source_ctx *ctx, intel_sink *sink) {
   char url[640];
   if (q) { snprintf(url, sizeof url, "https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101?keyword=%s", q); free(q); }
   else snprintf(url, sizeof url, "https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101");
-  gm_emit_anchors(ctx, sink, url, NULL, "GEPS Procurement", "gov-tender",
+  return gm_emit_anchors(ctx, sink, url, NULL, "GEPS Procurement", "gov-tender",
                   "https://www.p-portal.go.jp",
-                  (ctx->entity && *ctx->entity) ? ctx->entity : NULL, 30, "geps");
-  return 0;
+                  (ctx->entity && *ctx->entity) ? ctx->entity : NULL, 30, "geps") < 0 ? -1 : 0;
 }
 
 static int run_tenders(const source_ctx *ctx, intel_sink *sink) {
@@ -240,10 +242,9 @@ static int run_tenders(const source_ctx *ctx, intel_sink *sink) {
   char url[640];
   snprintf(url, sizeof url, "https://www.geps.go.jp/bizportal/searchKoukoku?keyword=%s", q);
   free(q);
-  gm_emit_anchors(ctx, sink, url, NULL, "Local Tenders", "local-tender",
+  return gm_emit_anchors(ctx, sink, url, NULL, "Local Tenders", "local-tender",
                   "https://www.geps.go.jp",
-                  (ctx->entity && *ctx->entity) ? ctx->entity : NULL, 30, "tenders");
-  return 0;
+                  (ctx->entity && *ctx->entity) ? ctx->entity : NULL, 30, "tenders") < 0 ? -1 : 0;
 }
 
 /* Index-page anchor scrape of the trade-statistics section. customs.go.jp
@@ -251,11 +252,10 @@ static int run_tenders(const source_ctx *ctx, intel_sink *sink) {
  * transcodes. NOTE: these rows are the section's link labels, NOT import/
  * export statistics; the real numbers sit behind the e-Stat query forms. */
 static int run_customs(const source_ctx *ctx, intel_sink *sink) {
-  gm_emit_anchors(ctx, sink,
+  return gm_emit_anchors(ctx, sink,
     "https://www.customs.go.jp/toukei/info/index.htm", "/toukei/",
     "Customs Trade Statistics", "trade-statistics", "https://www.customs.go.jp",
-    NULL, 30, "customs");
-  return 0;
+    NULL, 30, "customs") < 0 ? -1 : 0;
 }
 
 #define DEF(SYM, ID, NAME, NAMEJA, RUN, CAT, TYPE, URL, DESC, FREE) \
@@ -281,7 +281,7 @@ FEDEF(polifunds_def, "POLITICAL_FUNDS", "Political Funds Reports", "政治資金
     "Political funds and party-funding report pages (publication index feed)", 1);
 DEF(assets_def, "ASSET_DISCLOSURE", "Diet Asset Disclosures", "国会議員 資産公開",
     run_assets, "government", "scraped", "https://www.shugiin.go.jp/",
-    "Legislators' assets, real estate & securities disclosures", 1);
+    "House of Representatives asset-report viewing guidance (資産等報告書等の閲覧案内; in-person viewing, no online records)", 1);
 DEF(geps_def, "GEPS_PROCUREMENT", "GEPS Procurement", "政府電子調達 調達ポータル",
     run_geps, "government", "scraped", "https://www.p-portal.go.jp/",
     "Central-government tenders, bidders, awards & contract values", 1);

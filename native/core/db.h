@@ -27,6 +27,10 @@ int  db_attach(db_handle *db, const char *db_path);
 
 void db_close(db_handle *db);
 
+/* Release the per-connection trace state of a handle that is about to be
+ * closed with a raw sqlite3_close() (a test; db_close() does it itself). */
+void db_trace_release(sqlite3 *h);
+
 /* Secondary connection to the SAME database: identical path resolution and
  * pragmas as db_open(), but no schema apply and no boot migrations — those
  * already ran on the primary handle.

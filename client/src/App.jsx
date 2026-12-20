@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router';
 import { AuthProvider, useAuth, GATE } from './auth/AuthContext.jsx';
 import { sessionStore } from './auth/session.js';
 import AppShell from './components/shell/AppShell.jsx';

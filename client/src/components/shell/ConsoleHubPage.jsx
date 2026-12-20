@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import { visibleConsoleNav, groupBy } from './navConfig.js';
 import { useUnreadCount } from './AppShell.jsx';

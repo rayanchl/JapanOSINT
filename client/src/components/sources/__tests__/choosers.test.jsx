@@ -4,7 +4,7 @@
 import React from 'react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, cleanup, screen, waitFor, fireEvent } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 import Typeahead from '../../ui/Typeahead.jsx';
 import IntelItemRow from '../../intel/IntelItemRow.jsx';
 import { categoryOptions, categoryFooter } from '../SourcesListPage.jsx';

@@ -189,11 +189,10 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (!root) return -1;
 
   cJSON *companies = cJSON_GetObjectItem(root, "companies");
-  int emitted = 0, cap = 0;
+  int emitted = 0;
   if (cJSON_IsArray(companies)) {
     cJSON *c;
     cJSON_ArrayForEach(c, companies) {
-      if (cap++ >= 25) break;         /* bound broad name matches */
       emitted += emit_company(sink, c);
     }
   }

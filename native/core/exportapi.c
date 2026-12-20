@@ -44,6 +44,7 @@
 #include <sys/time.h>
 #include "../lib/jocore.h"   /* jo_iso_now */
 #include "lib/joenv.h"
+#include "fts_schema.h"     /* fts_index_search_state */
 
 /* ── output stream: bounded batches through the caller's writer ─────────── */
 
@@ -384,6 +385,12 @@ static void parse_params(ekind k, const char *qs, const tenant_ctx *t,
     /* Same user-typed q as /api/intel/items, so it must be built the same way
      * — otherwise a query that lists fine fails the prepare on export. */
     if (p->iq.q && *p->iq.q) p->segq = fts_query_expr(p->iq.q);
+    /* A text match while the index is between segmentations says so, as
+     * /api/intel/items does (meta.fts_index; core/fts_schema.h v4). */
+    if (p->segq) {
+      const char *rst = fts_index_search_state(NULL, NULL);
+      if (rst) ep_filter(p, "fts_index", rst);
+    }
     return;
   }
 

@@ -15900,7 +15900,10 @@ static const hp_source HP3B64_DEREST[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://geoportal.bafg.de/arcgis/rest/services/FGG_Elbe_2021/2_1_Signifikante_hydromorphologische_Belastungen_von_OWK/MapServer/11/query?where=1%3D1&outFields=*&returnGeometry=false&returnCentroid=true&outSR=4326&orderByFields=ESRI_OID%20ASC&resultRecordCount=1000&f=json",
     .array_path = "features",
-    .id_keys = "attributes.ESRI_OID",
+    /* ESRI_OID is generated per request on this layer: two identical
+     * requests returned the same records under different ids (measured
+     * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -15924,7 +15927,10 @@ static const hp_source HP3B64_DEREST[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://geoportal.bafg.de/arcgis/rest/services/FGG_Elbe_2021/2_1_Signifikante_hydromorphologische_Belastungen_von_OWK/MapServer/12/query?where=1%3D1&outFields=*&returnGeometry=false&returnCentroid=true&outSR=4326&orderByFields=ESRI_OID%20ASC&resultRecordCount=1000&f=json",
     .array_path = "features",
-    .id_keys = "attributes.ESRI_OID",
+    /* ESRI_OID is generated per request on this layer: two identical
+     * requests returned the same records under different ids (measured
+     * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -15948,7 +15954,10 @@ static const hp_source HP3B64_DEREST[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://geoportal.bafg.de/arcgis/rest/services/FGG_Elbe_2021/2_1_Signifikante_hydromorphologische_Belastungen_von_OWK/MapServer/15/query?where=1%3D1&outFields=*&returnGeometry=false&returnCentroid=true&outSR=4326&orderByFields=ESRI_OID%20ASC&resultRecordCount=1000&f=json",
     .array_path = "features",
-    .id_keys = "attributes.ESRI_OID",
+    /* ESRI_OID is generated per request on this layer: two identical
+     * requests returned the same records under different ids (measured
+     * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16040,7 +16049,10 @@ static const hp_source HP3B64_DEREST[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://geoportal.bafg.de/arcgis/rest/services/FGG_Elbe_2021/2_1_Signifikante_hydromorphologische_Belastungen_von_OWK/MapServer/22/query?where=1%3D1&outFields=*&returnGeometry=false&returnCentroid=true&outSR=4326&orderByFields=ESRI_OID%20ASC&resultRecordCount=1000&f=json",
     .array_path = "features",
-    .id_keys = "attributes.ESRI_OID",
+    /* ESRI_OID is generated per request on this layer: two identical
+     * requests returned the same records under different ids (measured
+     * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16086,7 +16098,10 @@ static const hp_source HP3B64_DEREST[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://geoportal.bafg.de/arcgis/rest/services/FGG_Elbe_2021/2_1_Signifikante_hydromorphologische_Belastungen_von_OWK/MapServer/24/query?where=1%3D1&outFields=*&returnGeometry=false&returnCentroid=true&outSR=4326&orderByFields=ESRI_OID%20ASC&resultRecordCount=1000&f=json",
     .array_path = "features",
-    .id_keys = "attributes.ESRI_OID",
+    /* ESRI_OID is generated per request on this layer: two identical
+     * requests returned the same records under different ids (measured
+     * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16177,7 +16192,10 @@ static const hp_source HP3B64_DEREST[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://geoportal.bafg.de/arcgis/rest/services/FGG_Elbe_2021/2_1_Signifikante_hydromorphologische_Belastungen_von_OWK/MapServer/29/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&orderByFields=ESRI_OID%20ASC&resultRecordCount=1000&f=json",
     .array_path = "features",
-    .id_keys = "attributes.ESRI_OID",
+    /* ESRI_OID is generated per request on this layer: two identical
+     * requests returned the same records under different ids (measured
+     * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16200,7 +16218,10 @@ static const hp_source HP3B64_DEREST[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://geoportal.bafg.de/arcgis/rest/services/FGG_Elbe_2021/2_1_Signifikante_hydromorphologische_Belastungen_von_OWK/MapServer/31/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&orderByFields=ESRI_OID%20ASC&resultRecordCount=1000&f=json",
     .array_path = "features",
-    .id_keys = "attributes.ESRI_OID",
+    /* ESRI_OID is generated per request on this layer: two identical
+     * requests returned the same records under different ids (measured
+     * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16223,7 +16244,10 @@ static const hp_source HP3B64_DEREST[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://geoportal.bafg.de/arcgis/rest/services/FGG_Elbe_2021/2_1_Signifikante_hydromorphologische_Belastungen_von_OWK/MapServer/32/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&orderByFields=ESRI_OID%20ASC&resultRecordCount=1000&f=json",
     .array_path = "features",
-    .id_keys = "attributes.ESRI_OID",
+    /* ESRI_OID is generated per request on this layer: two identical
+     * requests returned the same records under different ids (measured
+     * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16246,7 +16270,10 @@ static const hp_source HP3B64_DEREST[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://geoportal.bafg.de/arcgis/rest/services/FGG_Elbe_2021/2_1_Signifikante_hydromorphologische_Belastungen_von_OWK/MapServer/33/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&orderByFields=ESRI_OID%20ASC&resultRecordCount=1000&f=json",
     .array_path = "features",
-    .id_keys = "attributes.ESRI_OID",
+    /* ESRI_OID is generated per request on this layer: two identical
+     * requests returned the same records under different ids (measured
+     * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16269,7 +16296,10 @@ static const hp_source HP3B64_DEREST[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://geoportal.bafg.de/arcgis/rest/services/FGG_Elbe_2021/2_1_Signifikante_hydromorphologische_Belastungen_von_OWK/MapServer/34/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&orderByFields=ESRI_OID%20ASC&resultRecordCount=1000&f=json",
     .array_path = "features",
-    .id_keys = "attributes.ESRI_OID",
+    /* ESRI_OID is generated per request on this layer: two identical
+     * requests returned the same records under different ids (measured
+     * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16292,7 +16322,10 @@ static const hp_source HP3B64_DEREST[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://geoportal.bafg.de/arcgis/rest/services/FGG_Elbe_2021/2_1_Signifikante_hydromorphologische_Belastungen_von_OWK/MapServer/35/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&orderByFields=ESRI_OID%20ASC&resultRecordCount=1000&f=json",
     .array_path = "features",
-    .id_keys = "attributes.ESRI_OID",
+    /* ESRI_OID is generated per request on this layer: two identical
+     * requests returned the same records under different ids (measured
+     * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16315,7 +16348,10 @@ static const hp_source HP3B64_DEREST[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://geoportal.bafg.de/arcgis/rest/services/FGG_Elbe_2021/2_1_Signifikante_hydromorphologische_Belastungen_von_OWK/MapServer/37/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&orderByFields=ESRI_OID%20ASC&resultRecordCount=1000&f=json",
     .array_path = "features",
-    .id_keys = "attributes.ESRI_OID",
+    /* ESRI_OID is generated per request on this layer: two identical
+     * requests returned the same records under different ids (measured
+     * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16338,7 +16374,10 @@ static const hp_source HP3B64_DEREST[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://geoportal.bafg.de/arcgis/rest/services/FGG_Elbe_2021/2_1_Signifikante_hydromorphologische_Belastungen_von_OWK/MapServer/38/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&orderByFields=ESRI_OID%20ASC&resultRecordCount=1000&f=json",
     .array_path = "features",
-    .id_keys = "attributes.ESRI_OID",
+    /* ESRI_OID is generated per request on this layer: two identical
+     * requests returned the same records under different ids (measured
+     * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,

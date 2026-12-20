@@ -70,8 +70,16 @@ export function pageBound(page, shown) {
  * re-reads as many rows as are on screen, up to the server's 200 per request,
  * so pinning one entry does not collapse a list the user has paged through.
  */
+const NO_ROWS = [];
+
 export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabled = true, maxPage = 200 } = {}) {
-  const [rows, setRows] = useState([]);
+  const [rows, setRowsRaw] = useState(NO_ROWS);
+  /* The path the rows (and page/meta) were loaded FROM, and the path the
+   * error belongs to. On a path change (a new filter) the old list is masked
+   * at render, from state, so it is not shown while the new one loads, nor
+   * under the new one's error. */
+  const [rowsPath, setRowsPath] = useState(null);
+  const [errPath, setErrPath] = useState(null);
   const [page, setPage] = useState(null);
   const [meta, setMeta] = useState(null);
   const [error, setError] = useState(null);
@@ -106,7 +114,8 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
     try {
       const j = await api.get(pageUrl(path, size, 0), { signal: ctl.signal });
       if (my !== seq.current) return;
-      setRows(Array.isArray(j?.data) ? j.data : []);
+      setRowsRaw(Array.isArray(j?.data) ? j.data : NO_ROWS);
+      setRowsPath(path);
       setPage(j?.page ?? null);
       setMeta(j?.meta ?? null);
       setError(null);
@@ -115,12 +124,13 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
     } catch (e) {
       if (my !== seq.current || e?.name === 'AbortError') return;
       setError(e);
+      setErrPath(path);
       // A full (non-silent) load is a new list: a new path, filter or a
       // retry. Its failure must not leave the previous list's rows on screen
       // beside the error as if they answered this one. A silent refresh of
       // the same list keeps what is shown and states the error.
       if (!silent) {
-        setRows([]);
+        setRowsRaw(NO_ROWS);
         setPage(null);
         setMeta(null);
         setLoaded(false);
@@ -147,7 +157,7 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
     try {
       const j = await api.get(pageUrl(path, pageSize, nextOffset(page, shown.current)), { signal: ctl.signal });
       if (my !== seq.current) return;              // a reload replaced the list
-      setRows((prev) => appendPage(prev, Array.isArray(j?.data) ? j.data : [], key));
+      setRowsRaw((prev) => appendPage(prev, Array.isArray(j?.data) ? j.data : [], key));
       setPage(j?.page ?? null);
       setMoreError(null);
     } catch (e) {
@@ -160,8 +170,14 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
     }
   }, [path, page, pageSize, key, tracked]);
 
-  const { total, hasMore } = pageBound(page, rows.length);
-  return { rows, page, meta, total, hasMore, error, moreError, loading, loaded, loadingMore, loadMore, reload, setRows };
+  const setRows = useCallback((v) => { setRowsRaw(v); setRowsPath(path); }, [path]);
+  const current = rowsPath === path;
+  const shownRows = current ? rows : NO_ROWS;
+  const shownPage = current ? page : null;
+  const { total, hasMore } = pageBound(shownPage, shownRows.length);
+  return { rows: shownRows, page: shownPage, meta: current ? meta : null, total, hasMore,
+           error: errPath === path ? error : null, moreError: current ? moreError : null,
+           loading, loaded: current && loaded, loadingMore, loadMore, reload, setRows };
 }
 
 /**
