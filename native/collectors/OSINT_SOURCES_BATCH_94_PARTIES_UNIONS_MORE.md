@@ -1,4 +1,4 @@
-# Batch 92: more political parties and labour unions (2026-12-20)
+# Batch 94: more political parties and labour unions (2026-12-20)
 
 206 RSS/Atom feeds that political parties and labour unions publish on their
 own websites, from 67 countries (13 rows have no country on Wikidata), in two
@@ -6,11 +6,11 @@ beats:
 
 | Beat | Table | Rows | Category |
 |---|---|---|---|
-| Political parties | `hp3b92_parties.c` | 136 | politics |
-| Labour unions | `hp3b92_unions.c` | 70 | labour |
+| Political parties | `hp3b94_parties.c` | 136 | politics |
+| Labour unions | `hp3b94_unions.c` | 70 | labour |
 
 All 206 were run through the engine: 206 OK, 5,155 records stored, and no
-record lost to a uid collision. Per row: `docs/verified-sources-batch92.tsv`.
+record lost to a uid collision. Per row: `docs/verified-sources-batch94.tsv`.
 
 ## Where they came from
 
@@ -41,7 +41,7 @@ with a feed and registered the freshest of each beat up to a quota. The other
 
 ## What was removed, and why
 
-`docs/rejected-sources-batch92.tsv`:
+`docs/rejected-sources-batch94.tsv`:
 
 * **One feed belonged to another publisher**: a Peruvian party's lapsed
   domain now serves software tips.

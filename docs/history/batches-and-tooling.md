@@ -1364,7 +1364,7 @@ entity (see `docs/history/osintsaas-mechanics.md`, 2026-12-11); over batch 70
 it found HACKERTARGET_REVERSE_IP's error line and OPENIBAN_VALIDATE's
 `valid:false`, both now declared with `outcome_when`.
 
-## 2026-12-20: batch 92, more parties and unions from batch 89's staging record
+## 2026-12-20: batch 94, more parties and unions from batch 89's staging record
 
 Batch 89 registered the freshest feeds of each beat up to a quota and recorded
 the other 1,039 fresh ones in `docs/staging-sources-batch89.tsv`. Batch 92
@@ -1373,4 +1373,4 @@ each country, read every feed whose title shares no word with the
 organisation's name, and ran the 206 that passed through the engine (206 OK,
 5,155 stored). The staging record stays a record: a row drawn from it is
 measured again, never registered on the old reading. Detail:
-`native/collectors/OSINT_SOURCES_BATCH_92_PARTIES_UNIONS_MORE.md`.
+`native/collectors/OSINT_SOURCES_BATCH_94_PARTIES_UNIONS_MORE.md`.
