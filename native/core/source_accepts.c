@@ -132,8 +132,8 @@ static const acc_row ROWS[] = {
   { "CINII", "person,text" },
   /* collectors/sources/domains_world.c:383-385,265 "CIRCL takes the raw domain in the path"; `www.circl.lu/pdns/query/%s` */
   { "CIRCL_PDNS", "domain_ip" },
-  /* collectors/sources/vuln_world.c:184-186 filters the fixed KEV catalog on cveID/vendor/product/...; measured 2026-12-13 (--run): CVE-2021-44228 -> stored=2; zqxjv8kw3plm -> 0 */
-  { "CISA_KEV_GLOBAL", "cve" },
+  /* collectors/sources/vuln_world.c:184-186 filters the fixed KEV catalog on cveID/vendor/product/...; measured 2026-12-13 (--run): CVE-2021-44228 -> stored=2; zqxjv8kw3plm -> 0; re-measured 2026-12-21: "Microsoft" (a vendor) -> stored=459, "Exchange Server" (a product) -> stored=21, zqxjv8kw3plm -> 0 */
+  { "CISA_KEV_GLOBAL", "cve,company,package" },
   /* feed/generated/world_reg_cis.c:5 "ctx->entity (a company name / person / EDRPOU / INN)"; :43 `rusprofile.ru/search?query=%s`, :51 `fssp.gov.ru/iss/ip/?is[fio]=%s` */
   { "CIS_REGISTRY", "person,company,text" },
   /* collectors/sources/misc_world.c:105 `codeberg.org/api/v1/repos/search?q=%s&limit=20` */
