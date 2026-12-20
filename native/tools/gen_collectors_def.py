@@ -633,6 +633,11 @@ LABELS_AUDIT = {
     "hp3b90_wfsafrica": "Africa — further WFS layers from regional and national GeoServers (batch 90)",
     "hp3b90_wfsintl": "International bodies — further WFS layers from open GeoServers (batch 90)",
     "hp3b90_wfseurope": "Europe — further WFS layers from city, regional and agency GeoServers (batch 90)",
+    "hp3b89_parties": "World — feeds political parties declare on their own homepages (batch 89)",
+    "hp3b89_unions": "World — feeds labour unions declare on their own homepages (batch 89)",
+    "hp3b89_airports": "World — feeds airports and airfields declare on their own homepages (batch 89)",
+    "hp3b89_ports": "World — feeds ports and port authorities declare on their own homepages (batch 89)",
+    "hp3b89_exchanges": "World — feeds stock and commodity exchanges declare on their own homepages (batch 89)",
     "hp3b63_euods": "Europe — OpenDataSoft open-data datasets (batch 63)",
     "hp3b32_jparcgis": "Japan — local-government GIS: hydrants, permits, sensors (batch 32)",
     # government websites and feeds
