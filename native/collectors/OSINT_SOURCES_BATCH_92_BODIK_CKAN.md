@@ -1,4 +1,4 @@
-# Batch 92 — 459 BODIK municipal datastore tables (data.bodik.jp)
+# Batch 92 — 456 BODIK municipal datastore tables (data.bodik.jp)
 
 BODIK (data.bodik.jp) hosts the open data of Japanese prefectures, cities,
 towns and villages on one CKAN. The enumeration behind batches 75-83 stopped
@@ -10,7 +10,7 @@ admin.opendata.az, which refuse the API), it read all 18,797 packages:
 
 This batch takes 500 of them, chosen round-robin over the 381 publishing
 bodies (in resource-id order within each, file names that say PDF left out),
-so the 500 cover every body; the 459 kept cover 361. Generated first as batch 89 and
+so the 500 cover every body; the 456 kept cover 359. Generated first as batch 89 and
 renumbered before merging: 89 and 90 are used on other branches and 91 is on
 main.
 
@@ -29,17 +29,18 @@ registered on a probe alone.
 
 ## Engine reading
 
-459 of 459 store records: 58,367 emitted, 58,373 stored. The six extra stored
+456 of 456 store records: 58,001 emitted, 58,007 stored. The six extra stored
 rows are `collector-truncation-notice` rows written by the audit's three-page
 limit on the six tables that reach it (five hold more than 3,000 rows; the
 sixth holds exactly 2,880, read whole, and the engine cannot see the end
-within three pages). Under the engine's own 20-page limit these tables are
-read whole. No uid collision. Declared rows over the batch: 197,853; 11 tables
+within three pages). Under the engine's own 20-page limit four of these tables are
+read whole; the two over 20,000 rows (46,872 and 59,563) carry `page_resume`
+and are read over a cycle. No uid collision. Declared rows over the batch: 197,487; 11 tables
 hold more than 1,000.
 
 ## Files
 
-- `collectors/pivot/table/hp3b92_ckan_1.c` (459 rows, 361 publishing bodies)
+- `collectors/pivot/table/hp3b92_ckan_1.c` (456 rows, 359 publishing bodies)
 - `docs/verified-sources-batch92.tsv` (per row: declared rows, title column, engine verdict, emitted and stored)
 
 ## Left for later
@@ -47,3 +48,16 @@ hold more than 1,000.
 About 53,000 BODIK datastore tables remain unregistered. The same steps
 (`ckan_probe.py`, the content check against every registered BODIK table, an
 engine audit at one job) apply; keep the engine audit to `--jobs 1` on this host.
+
+## Removed at review: three tables already registered
+
+Three of the 459 tables the engine stored were already registered on main
+under the same `resource_id` (batches 64 and 65 read them 100 a page; the URLs
+differ only in `limit`, so `lint-sources`' dup-endpoint did not see them).
+They were dropped from this batch, leaving 456:
+
+| batch 92 id (dropped) | resource_id | registered as |
+| --- | --- | --- |
+| JO92_CKAN_08580A7E0D | 6a6cad49-af9f-4b9a-8ac7-53e350daa609 | JO64_CKANDS_50B0129707 (`hp3b64_ckands.c`) |
+| JO92_CKAN_12F70B0C39 | 57803024-20b4-4e8a-b5a6-4957f098a051 | JO64_CKANDS_C3DBF38444 (`hp3b64_ckands.c`) |
+| JO92_CKAN_A79264DE54 | 007e6216-8429-4b71-bf31-db336fe75564 | JO65_CKANDS_4991E507FF (`hp3b65_ckands.c`) |
