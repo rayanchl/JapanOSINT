@@ -152,8 +152,13 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       i++;
     }
   }
+  int fetch_failed = !json;  /* no parseable answer: a failed fetch, not an empty result */
   if (json) cJSON_Delete(json);
   fprintf(stderr, "[urlscan-jp] emitted %d\n", n);
+  if (fetch_failed) {
+    fprintf(stderr, "[urlscan-jp] the upstream gave no parseable answer — reporting a failed fetch\n");
+    return -1;
+  }
   return n >= 0 ? 0 : -1;
 }
 

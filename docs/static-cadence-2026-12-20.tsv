@@ -36239,6 +36239,9 @@ JO69_WP_YTMOCA_USERS	wordpress-static	2592000	86400	url shape	ytmoca.jp — auth
 JO69_WP_YUBUJIMA_USERS	wordpress-static	2592000	86400	url shape	由布島  /  亜熱帯植物楽園 — author/staff register (WordPress REST)
 JO69_WP_YUINOZOMIHOSPITAL_USERS	wordpress-static	2592000	86400	url shape	結のぞみ病院 — author/staff register (WordPress REST)
 JO69_WP_ZENJINKAIGROUP_USERS	wordpress-static	2592000	86400	url shape	善仁会グループ — author/staff register (WordPress REST)
+JO70_REFHTML_US_CENSUS_API_CATALOG	dataset-catalogue	604800	604800	url shape	U.S. Census Bureau - API dataset catalogue
+JO70_REFHTML_US_GSA_DATA_CATALOG	dataset-catalogue	604800	604800	url shape	U.S. General Services Administration - data catalogue
+JO70_REFHTML_US_PACER_CMECF_COURTS	dataset-catalogue	604800	604800	url shape	PACER - federal court CM/ECF directory
 JO71_SOCRATA_0006A37AF1	declared-static	604800	604800	declared 604800 s, no volatile word	data.kcmo.org - Illegal Dumping Statistics
 JO71_SOCRATA_00368B42FF	declared-static	604800	604800	declared 604800 s, no volatile word	data.kingcounty.gov - King County Metro - Water Taxi Routes 773/775
 JO71_SOCRATA_0048F09BEE	declared-static	604800	604800	declared 604800 s, no volatile word	data.bts.gov - Containerized Exports' Value and Weight by Port in 2023

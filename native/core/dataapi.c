@@ -298,7 +298,7 @@ static cJSON *intel_fc_features(db_handle *db, const char *source_id,
 /* COUNT(*) over `where` (a complete WHERE-clause tail). -1 if the count could
  * not be taken — rule 1: never report a number we did not obtain. */
 static long long count_where(db_handle *db, const char *where) {
-  char *q = sqlite3_mprintf("SELECT COUNT(*) FROM intel_items WHERE %s", where);
+  char *q = sqlite3_mprintf("SELECT COUNT(*) FROM intel_items WHERE (%s) AND tenant_id='legacy'", where);
   if (!q) return -1;
   sqlite3_stmt *s = NULL;
   long long n = -1;
@@ -319,7 +319,7 @@ static cJSON *fc_features_where(db_handle *db, const char *where,
     "SELECT uid, source_id, sub_source_id, record_type, lat, lon, geometry,"
     "       title, summary, link, language, published_at, fetched_at,"
     "       properties, tags"
-    "  FROM intel_items WHERE %s ORDER BY rowid LIMIT %d OFFSET %d",
+    "  FROM intel_items WHERE (%s) AND tenant_id='legacy' ORDER BY rowid LIMIT %d OFFSET %d",
     where, limit, offset);
   if (!q) return NULL;
   cJSON *feats = cJSON_CreateArray();

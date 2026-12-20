@@ -15,6 +15,7 @@
  * needs-credential note (jo_needs_credential) instead of a silent 0. */
 #include "lib/jocore.h"
 #include "source.h"
+#include "_credential_notice.inc"
 #include "social_fuse.h"
 #include "_credential_notice.inc"
 #include "core/httpclient.h"

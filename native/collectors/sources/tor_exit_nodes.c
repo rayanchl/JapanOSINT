@@ -132,11 +132,16 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       cJSON_AddItemToArray(features, f);
     }
   }
+  int fetch_failed = !data;  /* no parseable answer: a failed fetch, not an empty result */
   if (data) cJSON_Delete(data);
 
   int n = geojson_emit_features(sink, ctx->source_id, features);
   cJSON_Delete(features);
   fprintf(stderr, "[tor-exit-nodes] emitted %d\n", n);
+  if (fetch_failed) {
+    fprintf(stderr, "[tor-exit-nodes] the upstream gave no parseable answer — reporting a failed fetch\n");
+    return -1;
+  }
   return n >= 0 ? 0 : -1;
 }
 

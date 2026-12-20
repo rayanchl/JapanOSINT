@@ -117,6 +117,9 @@ describe('source detail', () => {
       .toMatch(/6 ?h \(policy\).*not recorded/);
     expect(describeEffective({ declaredInterval: 3600, effectiveInterval: 900, cadenceBasis: 'override' })).toMatch(/15 ?min \(override\)/);
     expect(describeEffective({ declaredInterval: 0, effectiveInterval: null, cadenceBasis: 'on demand' })).toMatch(/on demand/);
+    // runInterval (what the scheduler uses next) wins over the last run's stored figure
+    expect(describeEffective({ declaredInterval: 3600, runInterval: 3600, effectiveInterval: 21600, cadenceBasis: 'override' })).toMatch(/1 ?h \(override\)/);
+    expect(describeEffective({ declaredInterval: 3600, runInterval: null, effectiveInterval: 900, cadenceBasis: 'override' })).toMatch(/15 ?min \(override\)/);
     // never "as declared" for a row the policy holds
     expect(describeEffective({ declaredInterval: 3600, effectiveInterval: null, policyInterval: 21600, cadenceBasis: 'policy' })).not.toMatch(/as declared/);
   });

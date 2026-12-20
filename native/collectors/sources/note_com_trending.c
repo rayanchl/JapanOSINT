@@ -113,10 +113,9 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   walk(data, items);
   cJSON_Delete(data);
 
-  int n = 0, idx = 0;
+  int n = 0;
   cJSON *it;
   cJSON_ArrayForEach(it, items) {
-    if (idx >= 100) break;                        /* slice(0,100) */
     const cJSON *jt = cJSON_GetObjectItem(it, "title");
     const cJSON *ju = cJSON_GetObjectItem(it, "url");
     const cJSON *jk = cJSON_GetObjectItem(it, "kind");
@@ -147,7 +146,6 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
     free(tj); free(pj);
     cJSON_Delete(tags); cJSON_Delete(props);
-    idx++;
   }
   cJSON_Delete(items);
   fprintf(stderr, "[note-com-trending] emitted %d\n", n);

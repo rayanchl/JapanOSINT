@@ -206,7 +206,7 @@ static const hp_source HP2_EU_INSTITUTIONS[] = {
     .mode = HP_JSON, .free_tier = 1,
     .url = "https://www.tmdn.org/tmview/api/search/results",
     .post_body = "{\"page\":\"{page}\",\"pageSize\":\"100\",\"criteria\":\"C\","
-      "\"basicSearch\":\"{Q}\",\"fOffices\":[\"EM\"]}",
+      "\"basicSearch\":\"{qjson}\",\"fOffices\":[\"EM\"]}",
     .headers = { "User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
                  "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36",
                  "Origin: https://www.tmdn.org",

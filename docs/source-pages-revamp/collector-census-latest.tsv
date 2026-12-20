@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 256418 sources)
+# collector census - ./bin/japanosint --collector-census (registry 256955 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	4	enrichment:4
@@ -593,9 +593,13 @@ hp3b69_wwvulnfeeds	99	cyber:99
 hp3b70_catalogue	16	cyber:5;research:5;finance:2
 hp3b70_coords	3	environment:1;geospatial:1;safety:1
 hp3b70_handlers	2	corporate:1;transport:1
-hp3b70_keyed	14	cyber:6;threat:4;environment:1
+hp3b70_keyed	27	cyber:13;investigation:5;threat:4
+hp3b70_recovered	6	corporate:1;cyber:1;government:1
+hp3b70_refapi	9	archive:1;aviation:1;crypto:1
 hp3b70_reffeeds	87	cyber:42;business:17;government:7
+hp3b70_refhtml	78	cyber:26;government:15;telecom:12
 hp3b70_refsearch	13	cyber:6;corporate:2;research:2
+hp3b70_refwp	21	cyber:8;human-rights:5;politics:3
 hp3b70_unproven	2	media:1;news:1
 hp3b71_nhsbsa	16	health:16
 hp3b71_socrata	2745	open-data:2745
@@ -651,6 +655,11 @@ hp3b88_wfseurope	318	geospatial:179;transport:56;infrastructure:23
 hp3b88_wfsintl	28	environment:14;government:5;geospatial:4
 hp3b88_wfslatam	128	geospatial:54;government:25;transport:13
 hp3b88_wfsnamerica	46	education:13;geospatial:11;infrastructure:11
+hp3b89_airports	105	aviation:105
+hp3b89_exchanges	25	markets:25
+hp3b89_parties	127	politics:127
+hp3b89_ports	45	maritime:45
+hp3b89_unions	108	labour:108
 hp3b90_wfsafrica	10	geospatial:7;transport:2;education:1
 hp3b90_wfsasiapac	10	transport:5;environment:4;geospatial:1
 hp3b90_wfseurope	142	geospatial:84;transport:17;government:12
