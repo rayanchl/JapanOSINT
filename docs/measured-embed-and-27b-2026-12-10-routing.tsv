@@ -1,0 +1,6 @@
+# route-eval over docs/routing-eval.tsv (63 queries, 103 expected pivots), 2026-12-10, bge-m3-Q8_0 via llama_cpp.server (PyPI 0.3.38), 2,285 pivot cards indexed
+config	bare_all_offered	sentence_all_offered	pivots_offered	mean_menu_ids	ranked_by_index
+typed+bge-m3	35/36	25/27	99/103	59	63/63
+JO_ROUTE_TYPED=0+bge-m3	8/36	24/27	47/103	58	63/63
+no_embed(typed)	29/36	23/27	92/103	475	0/63
+no_embed(JO_ROUTE_TYPED=0)	29/36	23/27	92/103	475	0/63
