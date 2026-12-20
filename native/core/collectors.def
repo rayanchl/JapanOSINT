@@ -934,7 +934,7 @@ COLLECTOR("marketplace", "Marketplaces", "マーケットプレイス", NULL, "g
 COLLECTOR("classifieds", "Classifieds", "クラシファイド広告", NULL, "grp_social")  /* 1 src;  1 */
 COLLECTOR("np_people", "Nepal — people", NULL, NULL, "grp_social")  /* 1 src; people 1 */
 
-/* Geospatial & mapping: 67 collector(s), 11116 sources */
+/* Geospatial & mapping: 73 collector(s), 11367 sources */
 COLLECTOR("eu_gis_other", "Europe GIS — other / unclassified by layer name", "欧州 GIS — その他・名称から分類不能", "Layers whose name, service name and category type nothing: the honest residue.", "grp_geo")  /* 1636 src; geospatial 1336, infrastructure 298, defense 1 */
 COLLECTOR("eu_gis_boundaries", "Europe GIS — boundaries & administrative areas", "欧州 GIS — 境界・行政区域", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 1291 src; geospatial 978, infrastructure 170, environment 99 */
 COLLECTOR("us_gis_other", "United States GIS — other / unclassified by layer name", "米国 GIS — その他・名称から分類不能", "Layers whose name, service name and category type nothing: the honest residue.", "grp_geo")  /* 741 src; geospatial 600, infrastructure 137, industry 3 */
@@ -954,6 +954,7 @@ COLLECTOR("jp_gis_parcels_landuse", "Japan GIS — parcels, buildings, addresses
 COLLECTOR("hp3b86_wfseurope", "Europe — WFS layers from city, regional and agency GeoServers (batch 86)", NULL, NULL, "grp_geo")  /* 242 src; geospatial 140, infrastructure 35, transport 28 */
 COLLECTOR("jp_gis_boundaries", "Japan GIS — boundaries & administrative areas", "日本 GIS — 境界・行政区域", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 174 src; geospatial 128, infrastructure 20, safety 11 */
 COLLECTOR("hp3b67_socrata_geo", "Socrata (b67): geography & boundaries datasets", "Socrata (b67): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 167 src; open-data 167 */
+COLLECTOR("hp3b90_wfseurope", "Europe — further WFS layers from city, regional and agency GeoServers (batch 90)", NULL, NULL, "grp_geo")  /* 142 src; geospatial 84, transport 17, government 12 */
 COLLECTOR("hp3b87_wfslatam", "Latin America — more WFS layers from government GeoServers (batch 87)", NULL, NULL, "grp_geo")  /* 130 src; geospatial 53, government 17, transport 17 */
 COLLECTOR("hp3b88_wfslatam", "Latin America — the rest of the measured WFS layers from government GeoServers (batch 88)", NULL, NULL, "grp_geo")  /* 128 src; geospatial 54, government 25, transport 13 */
 COLLECTOR("hp3b63_euods_geo", "OpenDataSoft (Europe, b63): geography & boundaries datasets", "OpenDataSoft (Europe, b63): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 113 src; open-data 113 */
@@ -964,6 +965,7 @@ COLLECTOR("hp3b66_ckands_geo", "CKAN datastore (b66): geography & boundaries dat
 COLLECTOR("hp3b64_ods_geo", "OpenDataSoft (b64): geography & boundaries datasets", "OpenDataSoft (b64): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 77 src; open-data 77 */
 COLLECTOR("hp3b65_ckands_geo", "CKAN datastore (b65): geography & boundaries datasets", "CKAN datastore (b65): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 76 src; open-data 76 */
 COLLECTOR("hp3b65_ods_geo", "OpenDataSoft (b65): geography & boundaries datasets", "OpenDataSoft (b65): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 68 src; open-data 68 */
+COLLECTOR("hp3b90_wfslatam", "Latin America — further WFS layers from government GeoServers (batch 90)", NULL, NULL, "grp_geo")  /* 60 src; geospatial 32, government 8, transport 6 */
 COLLECTOR("hp3b32_jparcgis", "Japan — local-government GIS: hydrants, permits, sensors (batch 32)", NULL, NULL, "grp_geo")  /* 53 src; infrastructure 18, public-safety 12, environment 8 */
 COLLECTOR("hp3b64_ckands_geo", "CKAN datastore (b64): geography & boundaries datasets", "CKAN datastore (b64): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 49 src; open-data 49 */
 COLLECTOR("hp3b87_wfsintl", "International bodies — more WFS layers from open GeoServers (batch 87)", NULL, NULL, "grp_geo")  /* 48 src; environment 14, geospatial 14, government 12 */
@@ -984,8 +986,12 @@ COLLECTOR("world_gis_boundaries", "World / publisher not attributable GIS — bo
 COLLECTOR("hp3b86_wfsasiapac", "Asia-Pacific — WFS layers from government GeoServers (batch 86)", NULL, NULL, "grp_geo")  /* 20 src; geospatial 10, government 4, infrastructure 3 */
 COLLECTOR("hp3b87_wfsafrica", "Africa — more WFS layers from regional and national GeoServers (batch 87)", NULL, NULL, "grp_geo")  /* 20 src; transport 9, geospatial 7, government 2 */
 COLLECTOR("hp3b88_wfsasiapac", "Asia-Pacific — the rest of the measured WFS layers from government GeoServers (batch 88)", NULL, NULL, "grp_geo")  /* 19 src; geospatial 8, government 5, environment 2 */
+COLLECTOR("hp3b90_wfsintl", "International bodies — further WFS layers from open GeoServers (batch 90)", NULL, NULL, "grp_geo")  /* 19 src; geospatial 11, safety 4, government 3 */
 COLLECTOR("hp3b86_wfsafrica", "Africa — WFS layers from regional and national GeoServers (batch 86)", NULL, NULL, "grp_geo")  /* 14 src; geospatial 5, health 3, transport 3 */
 COLLECTOR("us_civilian", "United States — civilian", NULL, NULL, "grp_geo")  /* 14 src; civilian 14 */
+COLLECTOR("hp3b90_wfsafrica", "Africa — further WFS layers from regional and national GeoServers (batch 90)", NULL, NULL, "grp_geo")  /* 10 src; geospatial 7, transport 2, education 1 */
+COLLECTOR("hp3b90_wfsasiapac", "Asia-Pacific — further WFS layers from government GeoServers (batch 90)", NULL, NULL, "grp_geo")  /* 10 src; transport 5, environment 4, geospatial 1 */
+COLLECTOR("hp3b90_wfsnamerica", "North America — further WFS layers from government and library GeoServers (batch 90)", NULL, NULL, "grp_geo")  /* 10 src; education 3, geospatial 3, infrastructure 2 */
 COLLECTOR("world_gis_planning_zoning", "World / publisher not attributable GIS — planning, zoning & development", "世界・提供者不明 GIS — 都市計画・用途地域・開発", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 10 src; government 7, geospatial 2, infrastructure 1 */
 COLLECTOR("ar_geography", "Argentina — geography", NULL, NULL, "grp_geo")  /* 7 src; geography 7 */
 COLLECTOR("hp3b67_ckands_geo", "CKAN datastore (b67): geography & boundaries datasets", "CKAN datastore (b67): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 6 src; open-data 6 */
@@ -1106,22 +1112,22 @@ COLLECTOR("world_gis_education", "World / publisher not attributable GIS — sch
 
 /* Cameras, sensors & exposure: 17 collector(s), 672 sources */
 COLLECTOR("hp3b29a_webcams", "Public webcams (batch 29)", "公開ウェブカメラ", NULL, "grp_surveillance")  /* 147 src; infrastructure 96, transport 25, environment 9 */
-COLLECTOR("hp3b89_camjpops", "Japan — operator cameras and official live-camera channels (batch 89)", NULL, NULL, "grp_surveillance")  /* 117 src; infrastructure 116, maritime 1 */
+COLLECTOR("hp3b93_camjpops", "Japan — operator cameras and official live-camera channels (batch 93)", NULL, NULL, "grp_surveillance")  /* 117 src; infrastructure 116, maritime 1 */
 COLLECTOR("hp3b68_webcams", "Webcams — river, road and municipal public cameras (batch 68)", NULL, NULL, "grp_surveillance")  /* 85 src; infrastructure 80, webcam 5 */
 COLLECTOR("hp3b30_jpcam", "Japan — webcams (batch 30)", "日本 ウェブカメラ", NULL, "grp_surveillance")  /* 63 src; webcam 63 */
 COLLECTOR("camera-discovery", "Camera discovery", "カメラ探索", "The per-channel camera discovery fan-out (one source per channel).", "grp_surveillance")  /* 62 src; infrastructure 62 */
 COLLECTOR("us_cameras", "United States — cameras", NULL, NULL, "grp_surveillance")  /* 35 src; transport 23, cameras 12 */
-COLLECTOR("hp3b89_camjpimg", "Japan — MLIT office and expressway camera pages (batch 89)", NULL, NULL, "grp_surveillance")  /* 30 src; infrastructure 30 */
-COLLECTOR("hp3b89_camus", "United States — DOT and operator camera lists (batch 89)", NULL, NULL, "grp_surveillance")  /* 24 src; infrastructure 24 */
-COLLECTOR("hp3b89_camasia", "Asia — operator-published traffic and river cameras (batch 89)", NULL, NULL, "grp_surveillance")  /* 18 src; infrastructure 16, webcam 2 */
+COLLECTOR("hp3b93_camjpimg", "Japan — MLIT office and expressway camera pages (batch 93)", NULL, NULL, "grp_surveillance")  /* 30 src; infrastructure 30 */
+COLLECTOR("hp3b93_camus", "United States — DOT and operator camera lists (batch 93)", NULL, NULL, "grp_surveillance")  /* 24 src; infrastructure 24 */
+COLLECTOR("hp3b93_camasia", "Asia — operator-published traffic and river cameras (batch 93)", NULL, NULL, "grp_surveillance")  /* 18 src; infrastructure 16, webcam 2 */
 COLLECTOR("hp3b31_survnet", "Internet telemetry — Cloudflare Radar, crt.sh, RIPE Atlas (batch 31)", NULL, NULL, "grp_surveillance")  /* 15 src; surveillance 15 */
-COLLECTOR("hp3b89_camfr", "France — road operator and departement cameras (batch 89)", NULL, NULL, "grp_surveillance")  /* 14 src; infrastructure 14 */
+COLLECTOR("hp3b93_camfr", "France — road operator and departement cameras (batch 93)", NULL, NULL, "grp_surveillance")  /* 14 src; infrastructure 14 */
 COLLECTOR("hp_exposure_geo", "Exposure & code search — Nominatim, grep.app, combolists (hp)", NULL, NULL, "grp_surveillance")  /* 14 src; cyber 9, geospatial 4, satellite 1 */
 COLLECTOR("hp3b31_survcam", "Road cameras — transport agencies' public cameras (batch 31)", NULL, NULL, "grp_surveillance")  /* 13 src; surveillance 13 */
-COLLECTOR("hp3b89_camjpvendor", "Japan — prefectural river and road camera systems (batch 89)", NULL, NULL, "grp_surveillance")  /* 12 src; infrastructure 12 */
+COLLECTOR("hp3b93_camjpvendor", "Japan — prefectural river and road camera systems (batch 93)", NULL, NULL, "grp_surveillance")  /* 12 src; infrastructure 12 */
 COLLECTOR("hp3b31_survsensor", "Environmental sensors — GDACS, air-quality station inventories (batch 31)", NULL, NULL, "grp_surveillance")  /* 10 src; surveillance 10 */
-COLLECTOR("hp3b89_jpcam", "Japan — prefectural and expressway cameras read from image walls and point files (batch 89)", NULL, NULL, "grp_surveillance")  /* 7 src; infrastructure 7 */
-COLLECTOR("hp3b89_camjpvendor2", "Japan — prefectural camera and road-sensor lists read as object maps and page attributes (batch 89)", NULL, NULL, "grp_surveillance")  /* 6 src; infrastructure 6 */
+COLLECTOR("hp3b93_jpcam", "Japan — prefectural and expressway cameras read from image walls and point files (batch 93)", NULL, NULL, "grp_surveillance")  /* 7 src; infrastructure 7 */
+COLLECTOR("hp3b93_camjpvendor2", "Japan — prefectural camera and road-sensor lists read as object maps and page attributes (batch 93)", NULL, NULL, "grp_surveillance")  /* 6 src; infrastructure 6 */
 
 /* Investigation pivots & reference: 11 collector(s), 345 sources */
 COLLECTOR("hp3b22_deeparchive", "Web archives (batch 22)", "ウェブアーカイブ", NULL, "grp_osint")  /* 190 src; investigation 123, cyber 41, government 20 */

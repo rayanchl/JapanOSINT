@@ -1414,8 +1414,8 @@ static const hp_source TZIPALL[] = {
 HP_REGISTER_TABLE(TZIPALL)
 
 /* Tests 72-74 (2026-12-19): three record shapes the engine could not read,
- * each measured on a live upstream and rejected as ENGINE_GAP in batch 89
- * (docs/rejected-sources-batch89.camjpvendor.tsv / .osintcn.tsv).
+ * each measured on a live upstream and rejected as ENGINE_GAP in batch 93 (first numbered 89)
+ * (docs/rejected-sources-batch93.camjpvendor.tsv / .osintcn.tsv).
  *   72 object_map   records are the MEMBERS of an object (Ibaraki, Toyama)
  *   73 json_attr    the JSON is HTML-escaped in an attribute (Hyogo)
  *   74 string_path  the records are a STRING holding JSON (HKEX) or an HTML

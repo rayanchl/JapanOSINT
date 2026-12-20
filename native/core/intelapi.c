@@ -19,6 +19,7 @@
 #include "source_trust.h"
 #include "../lib/jocore.h"   /* jo_iso_now */
 #include "lib/joenv.h"
+#include "fts_schema.h"     /* fts_index_search_state */
 
 /* explicit column order shared by item-by-uid and list-items so rows can be
  * read by fixed index (== rowToItem field access in intelStore.js). */
@@ -781,6 +782,24 @@ static char *list_items_impl(db_handle *db, const intel_items_query *Q,
   }
   /* An OR match is weaker than the AND one the caller asked for: said so. */
   if (any) cJSON_AddStringToObject(meta, "match", "any_token");
+  /* A text match answered while the index is between two segmentations
+   * (core/fts_schema.h v4): said in the answer, not only in the log. */
+  if (has_q) {
+    long long rdone = 0, rtotal = -1;
+    const char *rst = fts_index_search_state(&rdone, &rtotal);
+    if (rst) {
+      cJSON *fi = cJSON_AddObjectToObject(meta, "fts_index");
+      cJSON_AddStringToObject(fi, "state", rst);
+      cJSON_AddNumberToObject(fi, "reindexed", (double)rdone);
+      if (rtotal >= 0) cJSON_AddNumberToObject(fi, "total", (double)rtotal);
+      else             cJSON_AddNullToObject(fi, "total");
+      cJSON_AddStringToObject(fi, "note",
+        "the full-text index is not fully in its current segmentation: rows "
+        "not yet re-indexed match through the previous form only, so a "
+        "width/kana variant of the query can miss them until the re-index "
+        "ends (/api/status ftsIndex)");
+    }
+  }
   if (rows_out) *rows_out = cJSON_GetArraySize(data);
 
   cJSON *env = cJSON_CreateObject();

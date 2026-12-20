@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import useLoadOnChange from '../../hooks/useLoadOnChange.js';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { LuMailOpen, LuCheckCheck, LuBellOff, LuBell, LuExternalLink } from 'react-icons/lu';
 import { api, errorMessage } from '../../api/client.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';

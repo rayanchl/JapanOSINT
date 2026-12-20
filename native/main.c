@@ -47,6 +47,7 @@
 #include "core/alert_eval.h"
 #include "core/uploadapi.h"
 #include "core/evidence.h"
+#include "core/fts_schema.h"    /* fts_reindex_start/stop */
 #include "core/source_card.h"
 #include "core/feeddisc.h"
 #include "core/route_types.h"   /* route_pivot_label — --list-pivots */
@@ -876,10 +877,16 @@ int main(int argc, char **argv) {
      * deleting a row would break the hash chain and be indistinguishable
      * from tampering. JO_NO_EVIDENCE_GC disables it. */
     evidence_gc_start(&db);
+    /* The intel FTS re-index a content-only FTS_SCHEMA_VERSION bump calls
+     * for (core/fts_schema.h): db_open() only noted it; it runs here, on its
+     * own connection, in batches, while the old index keeps answering.
+     * JO_FTS_REBUILD=0 defers it; /api/status ftsIndex shows its progress. */
+    fts_reindex_start(&db);
     int rc = httpd_serve(&db, port);
     /* Order matters. Drain the collector pool FIRST: its workers are the ones
      * inside libcurl/OpenSSL, and the pods below are quick to stop. */
     scheduler_stop_background(3000);
+    fts_reindex_stop();          /* after its current row; progress is kept */
     evidence_gc_stop();
     alert_eval_sweep_stop();
     alert_deliver_stop();

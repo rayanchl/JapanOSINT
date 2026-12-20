@@ -1231,7 +1231,7 @@ def check_dup_endpoint():
     # current data link (lib/hpengine.h index_url) and stores nothing
     # from it; the row's records come from the page it resolves to, whose
     # last-known address is the row's `.url`, still checked here. Batch
-    # 89's MIC political-funds row resolves the newest reports/SD page from
+    # 93's MIC political-funds row resolves the newest reports/SD page from
     # the seijishikin index that gov_money.c reads as a list of links:
     # two different record sets, one shared lookup page.
     portal_re = re.compile(r'\.(?:portal|base|href_must|index_url)\s*=\s*"[^"]*"')

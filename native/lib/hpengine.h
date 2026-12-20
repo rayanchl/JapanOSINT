@@ -817,7 +817,7 @@ typedef struct hp_source {
    *
    * `array_path` names an object (array_path="." alone made the whole map ONE
    * record; no path mined anything, because there is no array), so all of
-   * them were rejected as ENGINE_GAP (docs/rejected-sources-batch89.
+   * them were rejected as ENGINE_GAP (docs/rejected-sources-batch93.
    * camjpvendor.tsv). And the member's NAME is often the only identity there
    * is: Ibaraki's 143 cameras and Toyama's 176 are keyed by member name only.
    *

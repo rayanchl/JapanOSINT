@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import useLoadOnChange from '../../hooks/useLoadOnChange.js';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { LuMapPin, LuFileText, LuAtSign, LuBell, LuX } from 'react-icons/lu';
 import { api } from '../../api/client.js';

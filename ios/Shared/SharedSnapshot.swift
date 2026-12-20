@@ -24,7 +24,7 @@ enum AppGroup {
     /// back to placeholder data — a failure that looks like "widgets are
     /// broken" rather than "the entitlement is wrong", so it is worth
     /// checking first when something is empty.
-    static let identifier = "group.com.rayanchl.japanosint"
+    static let identifier = "group.RCorp.JapanOsintApp"
 
     /// Log-once diagnostic. A `static let` initialiser runs exactly once per
     /// process and is thread-safe, which is precisely the semantics we want:

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router';
 import { LuPanelLeftClose, LuPanelLeftOpen, LuSun, LuMoon, LuLogOut } from 'react-icons/lu';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import { WORKSPACE_NAV, TAB_BAR, visibleConsoleNav, groupBy } from './navConfig.js';

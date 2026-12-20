@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { LuChevronDown, LuChevronRight } from 'react-icons/lu';
 import { useApi } from '../../hooks/useApi.js';
 import { Page, Card, Pill, Button, Segmented, ErrorNotice, EmptyState, LoadingState, BoundNote, cx, RefreshButton, SearchInput, LinkButton } from '../ui/kit.jsx';
