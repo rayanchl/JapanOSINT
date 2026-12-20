@@ -538,6 +538,23 @@ distinct count of what they read. Found and not changed: a `1..N` reload that
 inserts or re-sorts rows moves records between `_id`s (9 of 826 measured, 8 on
 `data.gov.lv`) — no growth, but one record overwrites another.
 
+**CKAN `_id` reuse, the nine tables (2026-12-11,
+`docs/ckan-id-reuse-2026-12-11.tsv`).** The nine `1..N` tables the 2026-12-09
+pass saw move records between `_id`s (8 on `data.gov.lv`, 1 Navarra air
+quality) were read whole. Only the two weather-warning tables have a publisher
+key that reaches the distinct-record ceiling with no row missing it:
+`WEATHER_WARNING_EV_ID+NOV_ID` (warning x municipality, 25 of 25) and
+`WEATHER_WARNING_EV_ID` (1 of 1). The other seven are on `$record`: their best
+key without a date or most of the record stops short (house register documents
+19,746 of 19,779; cadastre objects 136,736 of 136,768; building-company
+classifications reach 9,350 only with the `Datums_no` date; Navarra's only
+reaching column is the measurement timestamp). `$record` skips `_`-fields, so
+`_id` does not enter the hash. Engine, one run at a time on a fresh database:
+9 of 9 store exactly the distinct count of what the run reads (4,524 of 4,893
+for the repairs table, whose upstream repeats 369 records byte for byte).
+`audit_distinctness.py` reports a `$record` row as KEY_UNMATCHED (it falls back
+to a content hash, which is the same thing).
+
 **Pivot repair, second round (2026-12-07,
 `docs/pivot-repair-2026-12-07.{md,tsv}`).** Of the 84 pivots the 2026-12-06
 sweep left at HTTP 400/404, **nine had a request no sample could satisfy**:
