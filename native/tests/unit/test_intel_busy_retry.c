@@ -101,7 +101,7 @@ int main(void) {
   assert(count("t-busy-c") == 0);
   printf("  a lock held past the retry bound is counted as failed: ok\n");
 
-  sqlite3_close(db.h);
+  db_trace_release(db.h); sqlite3_close(db.h);
   printf("\nall passed\n");
   return 0;
 }
