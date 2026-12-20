@@ -164,7 +164,7 @@ static const hp_source HP_RESEARCH[] = {
     .portal = "https://reporter.nih.gov", .record_type = "research-grant",
     .tags = "\"research\",\"funding\",\"us\"", .free_tier = 1,
     .url = "https://api.reporter.nih.gov/v2/projects/search",
-    .post_body = "{\"criteria\":{\"pi_names\":[{\"any_name\":\"{Q}\"}]},"
+    .post_body = "{\"criteria\":{\"pi_names\":[{\"any_name\":\"{qjson}\"}]},"
                  "\"include_fields\":[\"ProjectNum\",\"ProjectTitle\",\"Organization\","
                  "\"AwardAmount\",\"FiscalYear\",\"PrincipalInvestigators\","
                  "\"AgencyIcAdmin\",\"ProjectStartDate\"],\"offset\":{offset},\"limit\":{size}}",

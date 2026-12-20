@@ -445,6 +445,24 @@ bytes within 1%" flagged 16 pairs of FULL pages holding different records as
 identical; the verdict needs matching record hashes now. Both are fixtures.
 
 
+
+## Correction from this branch, 2026-11-30 (moved verbatim from CLAUDE.md at the 2026-12-07 merge)
+
+* **CORRECTION, 2026-11-30: THE BULLET BELOW HAS THE RUN LINE BACKWARDS, and
+  the "fix" it records hid collisions.** `records=` is `cs.n`, and `count_emit`
+  (`core/scheduler.c`) has sent every `collector-*-notice` to `cs->notices`
+  since 2026-10-12 — so `records=` EXCLUDES notices and only `stored=` includes
+  them. Measured: `uk-govuk-search-cma-cases` at `JO_PAGE_MAX=2` prints
+  `records=200 stored=201 notices=1` with 200 real rows in the database. The
+  test `rows + notices < emitted` therefore forgave one real collapsed record
+  per notice, and two of that change's own "healthy" fixtures were collisions.
+  The only disclosure counted into `records=` is `collector-fetch-failure`, so
+  the test is `rows + fetch_failure_rows < emitted` now, with 13 fixtures (9
+  fail against the old logic). The five rows the bullet calls false positives
+  had `emitted == stored` with a notice among the stored uids, i.e. one record
+  each really had collapsed. The column split that follows it (42 rows
+  "purely for having filed a notice") is unreliable for the same reason and
+  has NOT been recomputed.
 **FROZEN FILTERS, SECOND PASS (2026-12-07,
 `docs/filter-and-collision-2026-12-07.md`).** `audit_scheduled_filter.py` now
 reads VRSS/RSSX/VCSV rows (6,972 macro invocations it had never opened) and

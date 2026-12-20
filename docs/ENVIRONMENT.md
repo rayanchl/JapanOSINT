@@ -4,15 +4,15 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-587 variables. A first-boot subset, with example values, is in `.env.example`.
+592 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
-| `ABR_GUID` |  |  | `collectors/pivot/table/hp_apac_deep.c`, `collectors/sources/reg_au_abr.c` |
+| `ABR_GUID` |  |  | `collectors/pivot/table/hp3b70_recovered.c`, `collectors/pivot/table/hp_apac_deep.c`, `collectors/sources/reg_au_abr.c` |
 | `ABUSECH_AUTH_KEY` |  |  | `collectors/pivot/table/hp3b19_cyber.c`, `collectors/sources/hash_lookup.c`, `collectors/sources/threatfeeds_world.c` and 2 more |
 | `ABUSEIPDB_API_KEY` |  |  | `collectors/sources/abuseipdb_jp.c`, `collectors/sources/ipthreat_world2.c` |
 | `ABUSEIPDB_LIMIT` | `10000` | `1..LONG_MAX` | `collectors/sources/abuseipdb_jp.c` |
-| `ACLED_EMAIL` |  |  | `collectors/sources/conflict_acled.c` |
+| `ACLED_EMAIL` |  |  | `collectors/pivot/table/hp3b70_recovered.c`, `collectors/sources/conflict_acled.c` |
 | `ACLED_PASSWORD` |  |  | `collectors/sources/conflict_acled.c` |
 | `ACLED_WINDOW_DAYS` | `30` | `1..3650` | `collectors/sources/conflict_acled.c` |
 | `AERODATABOX_KEY` |  |  | `collectors/sources/flight_adsb.c` |
@@ -21,6 +21,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `AIS_API_KEY` |  |  | `collectors/sources/maritime_aisstream.c` |
 | `ALEPH_API_KEY` |  |  | `collectors/sources/global_aleph.c` |
 | `ALPHAVANTAGE_KEY` |  |  | `collectors/sources/finance_world2.c` |
+| `ANYMAILFINDER_API_KEY` |  |  | `collectors/pivot/table/hp3b70_keyed.c` |
 | `APRS_FI_KEY` |  |  | `collectors/sources/wireless_world2.c` |
 | `AQICN_TOKEN` |  |  | `collectors/sources/airquality_world.c` |
 | `ASFINAG_ODO_PASSWORD` |  |  | `collectors/sources/cam_world_asfinag.c` |
@@ -36,6 +37,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `BLUESKY_JETSTREAM_WINDOW_MS` | `8000` | `1..INT_MAX` | `collectors/sources/bluesky_jetstream_jp.c` |
 | `BR_TRANSPARENCIA_KEY` |  |  | `collectors/pivot/table/hp_americas_deep.c` |
 | `BUFFETT_CODE_TOKEN` |  |  | `collectors/sources/corp_financials.c` |
+| `BUILTWITH_API_KEY` |  |  | `collectors/pivot/table/hp3b70_keyed.c` |
 | `BUNDESTAG_DIP_API_KEY` |  |  | `collectors/pivot/table/hp3b31_eunat.c` |
 | `CAM_STILLS_BATCH` | `48` | `INT_MIN..INT_MAX` | `core/camera_stills.c` |
 | `CAM_STILLS_ENABLED` |  |  | `core/camera_stills.c` |
@@ -459,6 +461,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `NETLAS_LIMIT` | `100` | `1..LONG_MAX` | `collectors/sources/netlas_jp.c` |
 | `NETLAS_QUERY` |  |  | `collectors/sources/netlas_jp.c` |
 | `NEWSAPI_KEY` |  |  | `collectors/sources/news_aggregator.c`, `collectors/sources/news_world2.c` |
+| `NEWSDATA_API_KEY` |  |  | `collectors/pivot/table/hp3b70_refapi.c` |
 | `NSW_TRANSPORT_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survcam.c` |
 | `NTA_HOUJIN_APP_ID` |  |  | `collectors/pivot/table/hp3b31_jpgov.c` |
 | `NTA_INVOICE_APP_ID` |  |  | `collectors/pivot/table/hp3b31_jpgov.c` |
@@ -482,12 +485,11 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `OPENCAGE_KEY` |  |  | `collectors/sources/geopremium_world.c` |
 | `OPENCELLID_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survnet.c` |
 | `OPENCELLID_KEY` |  |  | `collectors/sources/wireless_world2.c` |
-| `OPENCORPORATES_API_KEY` |  |  | `collectors/pivot/table/hp_people_ident.c`, `collectors/sources/corporate_world2.c`, `collectors/sources/people_finder.c` |
+| `OPENCORPORATES_API_KEY` |  |  | `collectors/pivot/table/hp3b70_recovered.c`, `collectors/pivot/table/hp_people_ident.c`, `collectors/sources/corporate_world2.c`, `collectors/sources/people_finder.c` |
 | `OPENSANCTIONS_API_KEY` |  |  | `collectors/pivot/table/hp_maritime_air.c`, `collectors/sources/pep_watchlist.c` |
 | `OPENSECRETS_KEY` |  |  | `collectors/sources/transparency_world.c` |
-| `OPENSKY_CLIENT_ID` |  |  | `collectors/sources/_opensky_auth.inc`, `collectors/sources/world_aircraft.c` |
+| `OPENSKY_CLIENT_ID` |  |  | `collectors/pivot/table/hp3b31_survtransport.c`, `collectors/sources/_opensky_auth.inc`, `collectors/sources/world_aircraft.c` |
 | `OPENSKY_CLIENT_SECRET` |  |  | `collectors/sources/_opensky_auth.inc`, `collectors/sources/world_aircraft.c` |
-| `OPENSKY_CREDENTIALS` |  |  | `collectors/pivot/table/hp3b31_survtransport.c` |
 | `OPENWEATHERMAP_API_KEY` |  |  | `collectors/pivot/table/hp3b70_coords.c`, `collectors/sources/weather_service.c` |
 | `OPEN_SUPPLY_HUB_TOKEN` |  |  | `collectors/pivot/table/hp2_world_critical.c` |
 | `OSV_PACKAGES` |  |  | `collectors/sources/osv_dev.c` |
@@ -495,6 +497,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `PATENTSVIEW_API_KEY` |  |  | `collectors/pivot/table/hp_research_ip.c`, `collectors/sources/patent_search.c` |
 | `PATH` |  |  | `core/ffmpeg.c`, `core/media.c` |
 | `PHISHTANK_APP_KEY` |  |  | `collectors/sources/phishing_feeds_jp.c` |
+| `PHONEVALIDATOR_API_KEY` |  |  | `collectors/pivot/table/hp3b70_keyed.c` |
 | `PLATE_LOOKUP_API_KEY` |  |  | `collectors/sources/license_plate.c` |
 | `PLATE_LOOKUP_URL` |  |  | `collectors/sources/license_plate.c` |
 | `PLATFORM_OPERATOR_EMAILS` |  |  | `core/operatorgate.c` |
@@ -503,6 +506,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `PORT` | `4000` | `0..65535` | `main.c` |
 | `PSN_NPSSO` |  |  | `collectors/sources/psn_xbox_jp.c` |
 | `PSN_XBOX_WATCHLIST` |  |  | `collectors/sources/psn_xbox_jp.c` |
+| `PUBLICWWW_API_KEY` |  |  | `collectors/pivot/table/hp3b70_keyed.c` |
 | `PULSEDIVE_API_KEY` |  |  | `collectors/sources/ipthreat_world2.c` |
 | `PURPLEAIR_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survsensor.c` |
 | `QUAKE_API_KEY` |  |  | `collectors/sources/quake360_jp.c` |
@@ -562,6 +566,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `TRIAGE_BATCH` | `5` | `1..INT_MAX` | `collectors/pod/anomaly_triage.c` |
 | `TRIAGE_REFETCH_TIMEOUT_MS` | `10000` | `1..INT_MAX` | `collectors/pod/anomaly_triage.c` |
 | `TRICKEST_CVE_LIMIT` |  | `1..LONG_MAX` | `collectors/sources/trickest_cve.c` |
+| `TWILIO_ACCOUNT_SID` |  |  | `collectors/pivot/table/hp3b70_recovered.c` |
 | `TWITTER_BEARER_TOKEN` |  |  | `collectors/sources/social_platforms.c` |
 | `UCDP_ACCESS_TOKEN` |  |  | `collectors/sources/conflict_ucdp_ged.c` |
 | `UCDP_GED_VERSION` |  |  | `collectors/sources/conflict_ucdp_ged.c` |

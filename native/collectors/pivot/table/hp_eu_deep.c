@@ -125,7 +125,7 @@ static const hp_source HP_EU[] = {
     .portal = "https://ted.europa.eu", .record_type = "eu-tender",
     .tags = "\"eu\",\"procurement\"", .free_tier = 1,
     .url = "https://api.ted.europa.eu/v3/notices/search",
-    .post_body = "{\"query\":\"FT~\\\"{Q}\\\"\",\"limit\":100,\"page\":{page},"
+    .post_body = "{\"query\":\"FT~\\\"{qjson}\\\"\",\"limit\":100,\"page\":{page},"
                  "\"fields\":[\"publication-number\",\"notice-title\",\"buyer-name\","
                  "\"place-of-performance\",\"publication-date\",\"deadline-receipt-request\"]}",
     .page_max = 20,
@@ -175,7 +175,7 @@ static const hp_source HP_EU[] = {
     .portal = "https://www.zefix.ch", .record_type = "ch-company",
     .tags = "\"ch\",\"registry\"", .free_tier = 1,
     .url = "https://www.zefix.admin.ch/ZefixPublicREST/api/v1/firm/search.json",
-    .post_body = "{\"name\":\"{Q}\",\"languageKey\":\"en\",\"maxEntries\":40}",
+    .post_body = "{\"name\":\"{qjson}\",\"languageKey\":\"en\",\"maxEntries\":40}",
     .title_keys = "name", .id_keys = "uid", .date_keys = "shabDate",
     .detail_url = "https://www.zefix.admin.ch/ZefixPublicREST/api/v1/company/uid/{v}",
     .detail_key = "uid",

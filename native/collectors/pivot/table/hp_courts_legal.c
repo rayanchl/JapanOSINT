@@ -231,7 +231,7 @@ static const hp_source HP_COURTS[] = {
     .portal = "https://www.govinfo.gov", .record_type = "us-govinfo-document",
     .tags = "\"us\",\"congress\",\"courts\"", .key_env = "GOVINFO_API_KEY",
     .free_tier = 1, .url = "https://api.govinfo.gov/search?api_key={key}",
-    .post_body = "{\"query\":\"{Q}\",\"pageSize\":40,\"offsetMark\":\"*\","
+    .post_body = "{\"query\":\"{qjson}\",\"pageSize\":40,\"offsetMark\":\"*\","
                  "\"sorts\":[{\"field\":\"publishdate\",\"sortOrder\":\"DESC\"}]}",
     .array_path = "results", .title_keys = "title", .id_keys = "packageId",
     .date_keys = "dateIssued",

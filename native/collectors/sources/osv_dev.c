@@ -106,10 +106,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
         ? (seed ? SEED_PACKAGES[qi] : (const char *)pkgs[qi]) : NULL;
       cJSON *vulns = cJSON_GetObjectItem(group, "vulns");
       if (cJSON_IsArray(vulns)) {
-        int vi = 0;
         cJSON *v;
         cJSON_ArrayForEach(v, vulns) {
-          if (vi >= 6) break;                    /* slice(0,6) */
           cJSON *f = cJSON_CreateObject();
           cJSON_AddStringToObject(f, "type", "Feature");
           /* NO GEOMETRY. Every row here used to be emitted at Tokyo Station
@@ -156,12 +154,12 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
           }
           cJSON_AddItemToObject(f, "properties", p);
           cJSON_AddItemToArray(features, f);
-          vi++;
         }
       }
       qi++;
     }
   }
+  int fetch_failed = !json;  /* no parseable answer: a failed fetch, not an empty result */
   if (json) cJSON_Delete(json);
 
   int n = geojson_emit_features(sink, ctx->source_id, features);
@@ -169,6 +167,10 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   free(pkgs);
   free(envcopy);
   fprintf(stderr, "[osv-dev] emitted %d\n", n);
+  if (fetch_failed) {
+    fprintf(stderr, "[osv-dev] the upstream gave no parseable answer — reporting a failed fetch\n");
+    return -1;
+  }
   return n >= 0 ? 0 : -1;
 }
 
