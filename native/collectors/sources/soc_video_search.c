@@ -63,7 +63,7 @@ static int run_sepia(const source_ctx *ctx, intel_sink *sink) {
            "https://sepiasearch.org/api/v1/search/videos?search=%s&count=20", enc);
   free(enc);
   cJSON *doc = feed_get_json_h(ctx->http, url, SOC_UA, 25000);
-  if (!doc) { fprintf(stderr, "[SEPIASEARCH_PEERTUBE] no response for %s\n", q); return 0; }
+  if (!doc) { fprintf(stderr, "[SEPIASEARCH_PEERTUBE] no response for %s\n", q); return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */ }
   const cJSON *arr = cJSON_GetObjectItem(doc, "data");
   const cJSON *tot = cJSON_GetObjectItem(doc, "total");
   int n = 0;
@@ -234,7 +234,7 @@ static int run_dailymotion(const source_ctx *ctx, intel_sink *sink) {
            "&limit=20", enc);
   free(enc);
   cJSON *doc = feed_get_json_h(ctx->http, url, SOC_UA, 20000);
-  if (!doc) { fprintf(stderr, "[DAILYMOTION_SEARCH] no response for %s\n", q); return 0; }
+  if (!doc) { fprintf(stderr, "[DAILYMOTION_SEARCH] no response for %s\n", q); return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */ }
   const cJSON *list = cJSON_GetObjectItem(doc, "list");
   int n = 0;
   const cJSON *v;

@@ -31,7 +31,12 @@ struct SourceDashboardTab: View {
     @State private var summary: StatusSummary?
     @State private var collectorList: [CollectorSummary] = []
     @State private var registryTotal: Int?
+    /// meta.health_scope of the facets answer: which rows health was read from.
+    @State private var healthScope: String?
     @State private var overviewFacets: SourceFacets?
+    /// Why the last facet read failed (nil = it succeeded). Shown beside the
+    /// chart and in the filter sheet, so a failed read is not "no facets".
+    @State private var facetsError: String?
     @State private var loading = false
     @State private var errorMessage: String?
 
@@ -160,12 +165,12 @@ struct SourceDashboardTab: View {
         let s = summary
         let cols = [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)]
         return LazyVGrid(columns: cols, spacing: 8) {
-            statCard("Total",    s?.total ?? registryTotal ?? 0, color: theme.accent,  icon: "square.stack.3d.up.fill")
-            statCard("Online",   s?.online ?? 0,         color: theme.success, icon: "checkmark.circle.fill")
-            statCard("Degraded", s?.degraded ?? 0,       color: theme.warning, icon: "exclamationmark.triangle.fill")
-            statCard("Offline",  s?.offline ?? 0,        color: theme.danger,  icon: "xmark.octagon.fill")
-            statCard("Gated",    s?.gated ?? 0,          color: theme.textMuted, icon: "lock.fill")
-            statCard("Pending",  s?.pending ?? 0,        color: theme.textMuted, icon: "clock")
+            statCard("Total",    s?.total ?? registryTotal, color: theme.accent,  icon: "square.stack.3d.up.fill")
+            statCard("Online",   s?.online,         color: theme.success, icon: "checkmark.circle.fill")
+            statCard("Degraded", s?.degraded,       color: theme.warning, icon: "exclamationmark.triangle.fill")
+            statCard("Offline",  s?.offline,        color: theme.danger,  icon: "xmark.octagon.fill")
+            statCard("Gated",    s?.gated,          color: theme.textMuted, icon: "lock.fill")
+            statCard("Pending",  s?.pending,        color: theme.textMuted, icon: "clock")
             if hasBreaches {
                 statCard("Breaches", breachTotal, color: theme.danger,
                          icon: "lock.trianglebadge.exclamationmark")
@@ -191,7 +196,7 @@ struct SourceDashboardTab: View {
     private var breachStrip: some View {
         let pending = max(0, breachTotal - breachMaterialized)
         let frac = breachTotal > 0 ? Double(breachMaterialized) / Double(breachTotal) : 0
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: Space.sm) {
             HStack(spacing: 6) {
                 Image(systemName: "lock.trianglebadge.exclamationmark")
                     .font(.caption).foregroundStyle(theme.danger)
@@ -219,12 +224,12 @@ struct SourceDashboardTab: View {
             Text("Catalog entries come from the local seed. Records arrive only after an operator ingest.")
                 .font(.caption2).foregroundStyle(theme.textMuted)
         }
-        .padding(12)
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12))
+        .padding(Space.md)
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
     }
 
     private var emptyState: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Space.sm) {
             Image(systemName: "chart.pie")
                 .font(.largeTitle)
                 .foregroundStyle(theme.textMuted)
@@ -240,11 +245,14 @@ struct SourceDashboardTab: View {
         }
         .frame(maxWidth: .infinity)
         .padding(20)
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12))
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
     }
 
-    private func statCard(_ label: String, _ value: Int, color: Color, icon: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+    /// nil = the server did not say (summary not loaded or field absent):
+    /// shown as "—", never as a confident 0.
+    private func statCard(_ label: String, _ value: Int?, color: Color, icon: String) -> some View {
+        let shown = value.map { "\($0)" } ?? "—"
+        return VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: Space.xs) {
                 Image(systemName: icon)
                     .font(.caption2)
@@ -252,12 +260,12 @@ struct SourceDashboardTab: View {
                     .accessibilityHidden(true)   // the label beside it says it
                 Text(label).font(.caption2).foregroundStyle(theme.textMuted)
             }
-            Text("\(value)")
+            Text(shown)
                 .font(.title3.bold().monospacedDigit())
                 .foregroundStyle(color)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(label): \(value)")
+        .accessibilityLabel("\(label): \(value.map(String.init) ?? "not known")")
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Space.md - 2)
         .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
@@ -265,29 +273,31 @@ struct SourceDashboardTab: View {
 
     // MARK: - Status breakdown (counts, not one dot per source)
 
-    private var statusParts: [(label: String, count: Int, color: Color)] {
+    /// `count` nil = the server did not state it: the bar leaves it out and
+    /// the legend says "—" rather than plotting an invented 0.
+    private var statusParts: [(label: String, count: Int?, color: Color)] {
         let s = summary
         return [
-            (label: "Online",   count: s?.online ?? 0,   color: theme.success),
-            (label: "Degraded", count: s?.degraded ?? 0, color: theme.warning),
-            (label: "Offline",  count: s?.offline ?? 0,  color: theme.danger),
-            (label: "Gated",    count: s?.gated ?? 0,    color: theme.textMuted),
-            (label: "Pending",  count: s?.pending ?? 0,  color: theme.textMuted.opacity(0.5)),
+            (label: "Online",   count: s?.online,   color: theme.success),
+            (label: "Degraded", count: s?.degraded, color: theme.warning),
+            (label: "Offline",  count: s?.offline,  color: theme.danger),
+            (label: "Gated",    count: s?.gated,    color: theme.textMuted),
+            (label: "Pending",  count: s?.pending,  color: theme.textMuted.opacity(0.5)),
         ]
     }
 
     private var statusBreakdown: some View {
         // Bound ONCE: the parts array is rebuilt on every access.
         let parts = statusParts
-        let total = max(1, parts.reduce(0) { $0 + $1.count })
-        return VStack(alignment: .leading, spacing: 8) {
+        let total = max(1, parts.reduce(0) { $0 + ($1.count ?? 0) })
+        return VStack(alignment: .leading, spacing: Space.sm) {
             Text("Status").font(.headline).foregroundStyle(theme.text)
             GeometryReader { geo in
                 HStack(spacing: 2) {
                     ForEach(Array(parts.enumerated()), id: \.offset) { _, p in
-                        if p.count > 0 {
+                        if let n = p.count, n > 0 {
                             RoundedRectangle(cornerRadius: 2).fill(p.color)
-                                .frame(width: max(2, geo.size.width * CGFloat(p.count) / CGFloat(total)))
+                                .frame(width: max(2, geo.size.width * CGFloat(n) / CGFloat(total)))
                         }
                     }
                 }
@@ -296,10 +306,10 @@ struct SourceDashboardTab: View {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 6, alignment: .leading)],
                       alignment: .leading, spacing: 6) {
                 ForEach(Array(parts.enumerated()), id: \.offset) { _, p in
-                    HStack(spacing: 4) {
+                    HStack(spacing: Space.xs) {
                         Circle().fill(p.color).frame(width: 8, height: 8)
                             .accessibilityHidden(true)
-                        Text("\(p.label) \(p.count.formatted())")
+                        Text("\(p.label) \(p.count?.formatted() ?? "—")")
                             .font(.caption2.monospacedDigit())
                             .foregroundStyle(theme.textMuted)
                     }
@@ -308,8 +318,8 @@ struct SourceDashboardTab: View {
             Text("Counts for the whole registry, from the server. Search or filter to see the sources themselves.")
                 .font(.caption2).foregroundStyle(theme.textMuted)
         }
-        .padding(12)
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12))
+        .padding(Space.md)
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
     }
 
     // MARK: - Category chart (the registry's own facet, top 12)
@@ -327,7 +337,9 @@ struct SourceDashboardTab: View {
             let name = v.keyText
             // Breaches are excluded deliberately — see `breachStrip`.
             if name.isEmpty || name == "breach" { continue }
-            out.append(CategoryBucket(name: name, count: v.count ?? 0))
+            // A bucket the server gave no count for is not plotted as 0.
+            guard let n = v.count else { continue }
+            out.append(CategoryBucket(name: name, count: n))
             if out.count == 12 { break }
         }
         return out
@@ -337,6 +349,11 @@ struct SourceDashboardTab: View {
     private var categoryChart: some View {
         // Bound once — read twice per body pass otherwise.
         let buckets = categoryBuckets
+        if let facetsError {
+            Text("Category breakdown not obtained: \(facetsError)")
+                .font(.caption)
+                .foregroundStyle(theme.danger)
+        }
         if !buckets.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Sources by category (top 12)").font(.headline).foregroundStyle(theme.text)
@@ -349,8 +366,8 @@ struct SourceDashboardTab: View {
                 }
                 .frame(height: CGFloat(max(140, buckets.count * 18)))
             }
-            .padding(12)
-            .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12))
+            .padding(Space.md)
+            .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
         }
     }
 
@@ -450,14 +467,14 @@ struct SourceDashboardTab: View {
                 Text("No source matches. The server searched the whole registry.")
                     .font(.caption)
                     .foregroundStyle(theme.textMuted)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, Space.sm)
             }
             LazyVStack(spacing: 1) {
                 ForEach(flatRows) { src in
                     SourceRow(row: src) { selected = SourceRef(id: src.id) }
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .clipShape(RoundedRectangle(cornerRadius: Radius.md))
             PagedFooter(shown: flatRows.count,
                         total: flatPage?.total,
                         hasMore: flatPage?.has_more == true,
@@ -471,6 +488,11 @@ struct SourceDashboardTab: View {
     // Facet helpers for the filter sheet. They read the registry-wide facets
     // from the unfiltered overview, so every option stays selectable.
 
+    /// A failed facet read says so; only a read still pending is "not loaded".
+    private var facetsEmptyText: String {
+        facetsError.map { "Filter options not obtained: \($0)" } ?? "No facets loaded yet"
+    }
+
     private func facetItems(_ set: SourceFacetSet?) -> [String] {
         (set?.values ?? []).compactMap { v in
             let k = v.keyText
@@ -478,8 +500,9 @@ struct SourceDashboardTab: View {
         }
     }
 
-    private func facetCount(_ set: SourceFacetSet?, _ key: String) -> Int {
-        (set?.values ?? []).first(where: { $0.keyText == key })?.count ?? 0
+    /// nil when the facet gave no count: the row shows none, not "0".
+    private func facetCount(_ set: SourceFacetSet?, _ key: String) -> Int? {
+        (set?.values ?? []).first(where: { $0.keyText == key })?.count
     }
 
     private func facetLabel(_ set: SourceFacetSet?, _ key: String) -> String {
@@ -508,7 +531,7 @@ struct SourceDashboardTab: View {
             FilterMultiSelectSection(
                 title: "Group",
                 items: facetItems(f?.groups),
-                emptyText: "No facets loaded yet",
+                emptyText: facetsEmptyText,
                 label: { facetLabel(f?.groups, $0) },
                 count: { facetCount(f?.groups, $0) },
                 isSelected: { groupFilter == $0 },
@@ -517,7 +540,7 @@ struct SourceDashboardTab: View {
             FilterMultiSelectSection(
                 title: "Engine",
                 items: facetItems(f?.engines),
-                emptyText: "No facets loaded yet",
+                emptyText: facetsEmptyText,
                 label: { $0 },
                 count: { facetCount(f?.engines, $0) },
                 isSelected: { engineFilter == $0 },
@@ -526,7 +549,7 @@ struct SourceDashboardTab: View {
             FilterMultiSelectSection(
                 title: "Kind",
                 items: facetItems(f?.kinds),
-                emptyText: "No facets loaded yet",
+                emptyText: facetsEmptyText,
                 label: { $0 },
                 count: { facetCount(f?.kinds, $0) },
                 isSelected: { kindFilter == $0 },
@@ -535,7 +558,7 @@ struct SourceDashboardTab: View {
             FilterMultiSelectSection(
                 title: "Health",
                 items: facetItems(f?.healths),
-                emptyText: "No facets loaded yet",
+                emptyText: facetsEmptyText,
                 label: { $0 },
                 count: { facetCount(f?.healths, $0) },
                 isSelected: { healthFilter == $0 },
@@ -544,7 +567,7 @@ struct SourceDashboardTab: View {
             FilterMultiSelectSection(
                 title: "Last run status",
                 items: facetItems(f?.statuses),
-                emptyText: "No facets loaded yet",
+                emptyText: facetsEmptyText,
                 label: { $0 },
                 count: { facetCount(f?.statuses, $0) },
                 isSelected: { statusFilter == $0 },
@@ -553,7 +576,7 @@ struct SourceDashboardTab: View {
             FilterMultiSelectSection(
                 title: "Category",
                 items: facetItems(f?.categories),
-                emptyText: "No facets loaded yet",
+                emptyText: facetsEmptyText,
                 label: { $0.capitalized },
                 count: { facetCount(f?.categories, $0) },
                 isSelected: { categoryFilter == $0 },
@@ -619,11 +642,12 @@ struct SourceDashboardTab: View {
                     .font(.headline.monospacedDigit())
                     .foregroundStyle(theme.text)
                 Spacer()
-                Text("\((registryTotal ?? 0).formatted()) sources")
+                Text("\(registryTotal.map { $0.formatted() } ?? "—") sources"
+                     + (healthScope.map { $0 == "all" ? " · health: every row" : " · health: shared corpus" } ?? ""))
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(theme.textMuted)
             }
-            VStack(spacing: 8) {
+            VStack(spacing: Space.sm) {
                 ForEach(secs) { section in
                   HStack {
                     Text(section.label)
@@ -657,7 +681,7 @@ struct SourceDashboardTab: View {
                             Spacer()
                         }
                         .foregroundStyle(theme.textMuted)
-                        .padding(.vertical, 4)
+                        .padding(.vertical, Space.xs)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("\(singles.count) single-source collectors in \(section.label)")
@@ -773,7 +797,16 @@ struct SourceDashboardTab: View {
             for row in env.data ?? [] {
                 if row.category == "breach" || row.isInternal { continue }
                 if row.needsEntity { skipped += 1; continue }
-                do { _ = try await apiClient.api.intelRunSource(row.id) }
+                do {
+                    // A gated or failed run is not a clean one: say so per
+                    // source rather than let it pass as a run that found nothing.
+                    let r = try await apiClient.api.intelRunSource(row.id)
+                    if let e = r.error {
+                        failures.append("\(row.id): failed: \(e)")
+                    } else if let gate = r.needsCredentialNote {
+                        failures.append("\(row.id): \(gate)")
+                    }
+                }
                 catch { failures.append("\(row.id): \(API.runFailureMessage(error))") }
             }
             if skipped > 0 {
@@ -806,10 +839,17 @@ struct SourceDashboardTab: View {
             errorMessage = error.localizedDescription
         }
         // The facets only decorate (category chart, filter options); a
-        // failure there must not hide the tree.
-        if let f = try? await facetTask {
+        // failure there must not hide the tree — but it is said, and the old
+        // facets are dropped rather than shown as current.
+        do {
+            let f = try await facetTask
             overviewFacets = f.meta?.facets
+            facetsError = nil
             if registryTotal == nil { registryTotal = f.meta?.registry_total }
+            healthScope = f.meta?.health_scope
+        } catch {
+            overviewFacets = nil
+            facetsError = error.localizedDescription
         }
         // Open collectors re-read their first page so counts and health are
         // current after a reload or a run.
@@ -841,7 +881,7 @@ struct SemanticSourceResults: View {
     private var key: String { query + "|" + (kind ?? "") }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Space.sm) {
             Picker("Kind", selection: $kind) {
                 Text("Any").tag(String?.none)
                 Text("Entity pivots").tag(String?.some("pivot"))
@@ -850,7 +890,7 @@ struct SemanticSourceResults: View {
             .pickerStyle(.segmented)
 
             if loading && envelope == nil {
-                HStack(spacing: 8) {
+                HStack(spacing: Space.sm) {
                     ProgressView().controlSize(.small)
                     Text("Searching the source index by meaning…")
                         .font(.caption).foregroundStyle(theme.textMuted)
@@ -884,13 +924,13 @@ struct SemanticSourceResults: View {
                                     .lineLimit(2)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(8)
+                            .padding(Space.sm)
                             .background(theme.surfaceElevated)
                         }
                         .buttonStyle(.plain)
                     }
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .clipShape(RoundedRectangle(cornerRadius: Radius.md))
             }
         }
         // A new query or kind cancels the one in flight; the pause keeps a
@@ -1036,7 +1076,7 @@ struct CollectorRow: View {
                 expandedBody
             }
         }
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 10))
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.md))
     }
 
     private var header: some View {
@@ -1141,14 +1181,14 @@ struct CollectorRow: View {
                         Text(basis)
                             .font(.caption2)
                             .foregroundStyle(theme.textMuted)
-                            .padding(.horizontal, 8)
-                            .padding(.bottom, 4)
+                            .padding(.horizontal, Space.sm)
+                            .padding(.bottom, Space.xs)
                     }
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(8)
+        .padding(Space.sm)
         .background(theme.surfaceElevated)
     }
 
@@ -1165,7 +1205,7 @@ struct CollectorRow: View {
                 .foregroundStyle(theme.textMuted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(8)
+        .padding(Space.sm)
         .background(theme.surfaceElevated)
     }
 
@@ -1180,13 +1220,13 @@ struct CollectorRow: View {
     }
 
     private var refreshFooter: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Space.xs) {
             if let err = refreshError {
                 Text(err)
                     .font(.caption2)
                     .foregroundStyle(theme.danger)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 8)
+                    .padding(.horizontal, Space.sm)
             }
             HStack {
                 Spacer()
@@ -1206,8 +1246,8 @@ struct CollectorRow: View {
                 .disabled(isRefreshing || collector.sourceCount > SourceDashboardTab.runAllMax)
                 Spacer()
             }
-            .padding(.horizontal, 8)
-            .padding(.top, 4)
+            .padding(.horizontal, Space.sm)
+            .padding(.top, Space.xs)
             if collector.pivotCount > 0 && collector.sourceCount <= SourceDashboardTab.runAllMax {
                 Text("Entity pivots are skipped: open one to run it with an entity.")
                     .font(.caption2)
@@ -1246,7 +1286,7 @@ struct SourceRow: View {
 
     var body: some View {
         Button(action: onTap) {
-            HStack(spacing: 8) {
+            HStack(spacing: Space.sm) {
                 Circle().fill(statusColor)
                     .frame(width: 10, height: 10)
                 VStack(alignment: .leading, spacing: 2) {
@@ -1267,7 +1307,7 @@ struct SourceRow: View {
                     if let note = reasonLine {
                         Text(note)
                             .font(.caption2)
-                            .foregroundStyle(row.healthState == "gated" ? theme.warning : theme.textMuted)
+                            .foregroundStyle(row.healthState == "gated" ? StatusTone.gated.color(theme) : theme.textMuted)
                             .lineLimit(2)
                     }
                 }
@@ -1278,7 +1318,7 @@ struct SourceRow: View {
                         .foregroundStyle(theme.textMuted)
                 }
             }
-            .padding(8)
+            .padding(Space.sm)
             .background(theme.surfaceElevated)
         }
         .buttonStyle(.plain)

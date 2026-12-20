@@ -2,7 +2,7 @@ import Foundation
 
 extension AuthSession {
     /// Platform-operator gate. The SERVER decides who is an operator
-    /// (`PLATFORM_OPERATOR_EMAILS`, `opgate_check`); the app asks it, exactly
+    /// (`PLATFORM_OPERATOR_IDS`, user ids, `opgate_check`); the app asks it, exactly
     /// as the web client does, by calling an operator-gated route once per
     /// session (`AuthSession.probeOperatorIfNeeded`) and caching the answer.
     /// Nothing about who the operator is is baked into the binary.

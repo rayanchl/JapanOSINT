@@ -128,6 +128,18 @@ const char *sched_run_status(int rc, long records, int hosts, int hosts_ok,
  * column for "at least", and writing the floor as though it were the truth
  * would be exactly the quiet over-reporting rule 4b exists to stop; a reader
  * seeing stored < 0 knows the real value is >= -stored. */
+/* Step a one-shot write and SAY when it did not land (audit #81): these
+ * writes used to ignore sqlite3_step's result, so a run whose figures or
+ * reading position were refused (busy past the limit, disk full) left the
+ * table stale with nothing in the log. */
+static void sched_step_write(sqlite3 *h, sqlite3_stmt *s, const char *what,
+                             const char *id) {
+  int rc = sqlite3_step(s);
+  if (rc != SQLITE_DONE)
+    fprintf(stderr, "[sched] %s%s%s: write not stored (%d: %s)\n", what,
+            id ? " for " : "", id ? id : "", rc, sqlite3_errmsg(h));
+}
+
 static void fetch_log_set_bytes(db_handle *db, long flid, unsigned long long bytes) {
   if (flid <= 0) return;
   sqlite3_stmt *s = NULL;
@@ -135,7 +147,7 @@ static void fetch_log_set_bytes(db_handle *db, long flid, unsigned long long byt
                          -1, &s, NULL) != SQLITE_OK) return;
   sqlite3_bind_int64(s, 1, (sqlite3_int64)bytes);
   sqlite3_bind_int64(s, 2, flid);
-  sqlite3_step(s);
+  sched_step_write(db->h, s, "fetch_log.bytes_fetched", NULL);
   sqlite3_finalize(s);
 }
 void sched_fetch_log_set_bytes(db_handle *db, long flid, unsigned long long bytes) {
@@ -154,7 +166,7 @@ static void fetch_log_set_stored(db_handle *db, long flid, long stored,
     return;
   sqlite3_bind_int64(s, 1, (sqlite3_int64)(exact ? stored : -stored));
   sqlite3_bind_int64(s, 2, (sqlite3_int64)flid);
-  sqlite3_step(s);
+  sched_step_write(db->h, s, "fetch_log.stored", NULL);
   sqlite3_finalize(s);
 }
 
@@ -423,34 +435,67 @@ double sched_priority(const sched_state *st, double score, double overdue_ratio)
   return band + (1.0 - s) * 4.0 - overdue_ratio;
 }
 
+/* The state columns, in the order sched_state_row() reads them from column
+ * `c0` on. */
+#define SCHED_STATE_COLS \
+  "consecutive_failures,consecutive_empties,effective_interval," \
+  "backoff_until,quarantined,quarantined_at,last_probe,freshness_interval," \
+  "updated_at,stable_runs,resume_token IS NOT NULL AND resume_token<>''"
+static void sched_state_row(sqlite3_stmt *s, int c0, sched_state *st) {
+  memset(st, 0, sizeof *st);
+  st->consecutive_failures = sqlite3_column_int(s, c0 + 0);
+  st->consecutive_empties  = sqlite3_column_int(s, c0 + 1);
+  st->effective_interval   = (long)sqlite3_column_int64(s, c0 + 2);
+  st->backoff_until        = (time_t)sqlite3_column_int64(s, c0 + 3);
+  st->quarantined          = sqlite3_column_int(s, c0 + 4);
+  st->quarantined_at       = (time_t)sqlite3_column_int64(s, c0 + 5);
+  st->last_probe           = (time_t)sqlite3_column_int64(s, c0 + 6);
+  st->freshness_interval   = (long)sqlite3_column_int64(s, c0 + 7);   /* NULL → 0 */
+  st->last_run             = (time_t)sqlite3_column_int64(s, c0 + 8);
+  st->stable_runs          = sqlite3_column_int(s, c0 + 9);           /* NULL → 0 */
+  st->cycling              = sqlite3_column_int(s, c0 + 10);
+}
+
 int sched_state_load_one(db_handle *db, const char *id, sched_state *st) {
   memset(st, 0, sizeof *st);
   if (!db || !db->h) return -1;
   sqlite3_stmt *s;
   if (sqlite3_prepare_v2(db->h,
-        "SELECT consecutive_failures,consecutive_empties,effective_interval,"
-        "backoff_until,quarantined,quarantined_at,last_probe,freshness_interval,"
-        "updated_at,stable_runs,resume_token IS NOT NULL AND resume_token<>'' "
-        "FROM source_sched_state WHERE source_id=?1", -1, &s, NULL) != SQLITE_OK)
+        "SELECT " SCHED_STATE_COLS " FROM source_sched_state WHERE source_id=?1",
+        -1, &s, NULL) != SQLITE_OK)
     return -1;
   sqlite3_bind_text(s, 1, id, -1, SQLITE_TRANSIENT);
   int rc = 0;
-  if (sqlite3_step(s) == SQLITE_ROW) {
-    st->consecutive_failures = sqlite3_column_int(s, 0);
-    st->consecutive_empties  = sqlite3_column_int(s, 1);
-    st->effective_interval   = (long)sqlite3_column_int64(s, 2);
-    st->backoff_until        = (time_t)sqlite3_column_int64(s, 3);
-    st->quarantined          = sqlite3_column_int(s, 4);
-    st->quarantined_at       = (time_t)sqlite3_column_int64(s, 5);
-    st->last_probe           = (time_t)sqlite3_column_int64(s, 6);
-    st->freshness_interval   = (long)sqlite3_column_int64(s, 7);   /* NULL → 0 */
-    st->last_run             = (time_t)sqlite3_column_int64(s, 8);
-    st->stable_runs          = sqlite3_column_int(s, 9);           /* NULL → 0 */
-    st->cycling              = sqlite3_column_int(s, 10);
-    rc = 1;
-  }
+  if (sqlite3_step(s) == SQLITE_ROW) { sched_state_row(s, 0, st); rc = 1; }
   sqlite3_finalize(s);
   return rc;
+}
+
+/* Every stored row in ONE scan, into states[registry_index(source_id)] (audit
+ * #87: boot prepared one statement per registered row, ~255,000 of them).
+ * Rows for ids no longer registered are skipped. Returns how many registered
+ * rows were restored, or -1 when the table cannot be read. `states` is
+ * zeroed first. */
+static int sched_state_load_all(db_handle *db, sched_state *states, int n) {
+  memset(states, 0, (size_t)n * sizeof *states);
+  if (!db || !db->h) return -1;
+  sqlite3_stmt *s;
+  if (sqlite3_prepare_v2(db->h,
+        "SELECT source_id," SCHED_STATE_COLS " FROM source_sched_state",
+        -1, &s, NULL) != SQLITE_OK)
+    return -1;
+  int got = 0, rc;
+  while ((rc = sqlite3_step(s)) == SQLITE_ROW) {
+    int i = registry_index((const char *)sqlite3_column_text(s, 0));
+    if (i < 0 || i >= n) continue;
+    sched_state_row(s, 1, &states[i]);
+    got++;
+  }
+  if (rc != SQLITE_DONE)
+    fprintf(stderr, "[sched] health: reading source_sched_state stopped early "
+                    "(%d: %s); %d row(s) restored\n", rc, sqlite3_errmsg(db->h), got);
+  sqlite3_finalize(s);
+  return got;
 }
 
 /* ── WHERE A COLLECTOR STOPPED, kept across runs (source.h's resume_in /
@@ -506,7 +551,7 @@ static void sched_resume_store(db_handle *db, const char *id, const char *token)
   if (token && token[0]) sqlite3_bind_text(s, 2, token, -1, SQLITE_TRANSIENT);
   else                   sqlite3_bind_null(s, 2);
   sqlite3_bind_int64(s, 3, (sqlite3_int64)time(NULL));
-  sqlite3_step(s);
+  sched_step_write(db->h, s, "source_sched_state.resume_token", id);
   sqlite3_finalize(s);
 }
 
@@ -531,12 +576,58 @@ static void sched_resume_out(const source_ctx *ctx, const char *token) {
   sched_resume_store(ctx->db, ctx->source_id, token);
 }
 
-/* A snapshot row read a whole edition: replace the previous one (source.h). */
+/* A snapshot row read a whole edition: replace the previous one (source.h).
+ *
+ * DEFERRED until this run's writes are flushed (2026-12-11). The collector
+ * asks from inside run(), but the sink batches and is flushed only after run()
+ * returns (intel_sink_flush below), so at the moment of the call this run's
+ * records still carried the PREVIOUS run's last_seen_at: superseding then
+ * deleted every record of an unchanged edition, and the flush re-inserted
+ * them -- a new rowid and fetched_at, and the uid-keyed derived rows
+ * (embeddings, FTS) gone with the delete (measured: test_snapshot_flush, and
+ * 125 areas on a re-run of DeepState's unchanged snapshot). The request is
+ * recorded here, per thread (a run is one thread), and carried out by
+ * sched_supersede_after_flush(); the earliest cut asked wins. Returns 0: the
+ * count is known only after the flush, and is logged there. */
+static __thread long long g_sup_cut;
 static long long sched_supersede(const source_ctx *ctx, long long cycle_start) {
   if (!ctx || !ctx->db || !ctx->source_id || cycle_start <= 0) return -1;
+  if (!g_sup_cut || cycle_start < g_sup_cut) g_sup_cut = cycle_start;
+  return 0;
+}
+
+/* After intel_sink_flush(): every record this run emitted is now written
+ * (stamped, or left unstamped within the last_seen_at step: see the cut-off
+ * below), so "not seen since the cut" is what the edition no longer holds. Not when the store was partial: a record the sink refused
+ * was seen upstream and is simply not in the table, and the edition it belongs
+ * to is not whole here -- deleting on it would delete the stored copy of a
+ * record that still exists. */
+static void sched_supersede_after_flush(db_handle *db, const char *id,
+                                        long failed_emits, intel_sink *inner) {
+  long long cut = g_sup_cut;
+  g_sup_cut = 0;
+  if (cut <= 0) return;
+  long refused = intel_sink_failed(inner);
+  long owed = intel_sink_failed_pending(inner);
+  if (owed > refused) refused = owed;
+  if (failed_emits > 0 || refused > 0) {
+    fprintf(stderr, "[sched] %s snapshot NOT superseded: %ld record(s) were not "
+                    "stored this run, so the edition is not whole in the table\n",
+            id, failed_emits > refused ? failed_emits : refused);
+    return;
+  }
+  /* The cut-off is the cycle start less the last_seen_at step
+   * (intel_last_seen_step_sec): an unchanged row seen within one step of now
+   * is not stamped again, so its last_seen_at can be up to one step older
+   * than the cycle start although this run read it. A row dropped from the
+   * edition near a cycle boundary is then removed one cycle later, never a
+   * row that is in the edition (test_supersede 7). */
+  cut -= intel_last_seen_step_sec();
   char iso[40];
-  jo_iso_fmt((time_t)cycle_start, 0, iso, sizeof iso);   /* the stored shape */
-  return intel_supersede(ctx->db, ctx->source_id, iso);
+  jo_iso_fmt((time_t)cut, 0, iso, sizeof iso);   /* the stored shape */
+  long long del = intel_supersede(db, id, iso);
+  fprintf(stderr, "[sched] %s snapshot superseded after the flush: %lld record(s) "
+                  "not seen since %s removed\n", id, del, iso);
 }
 
 int sched_state_save(db_handle *db, const char *id, const sched_state *st,
@@ -979,6 +1070,10 @@ int scheduler_run_source(db_handle *db, const source_def *d,
   volatile int local_cancel = 0;
   volatile int *cancel = entity ? NULL : sched_cancel_slot(d->id);
   if (!cancel) cancel = &local_cancel;
+  intel_sink_set_cancel(&inner, cancel);   /* a busy-retrying flush stops too */
+  /* A scheduled (entity-less) run feeds the shared corpus: a row a
+   * workspace's search stored first stops being that workspace's alone. */
+  if (!entity) intel_sink_set_shared_store(&inner, 1);
   http_client *http = http_client_new();   /* sources expect ctx->http set */
   llm_client llm; llm_init(&llm, http);
   source_ctx ctx = {0};
@@ -1016,6 +1111,7 @@ int scheduler_run_source(db_handle *db, const source_def *d,
    * sched_disclose_fetch_failure; clear it so a status from the PREVIOUS run
    * on this worker thread cannot be attributed to this one. */
   feed_last_json_status_reset();
+  g_sup_cut = 0;                       /* a request is this run's only */
   int rc = d->run(&ctx, &sink);
   /* Everything still waiting in the batch is written NOW, before anything
    * below reads a count. A refusal learned at flush is reported through the
@@ -1023,6 +1119,7 @@ int scheduler_run_source(db_handle *db, const source_def *d,
    * what is still owed at the end is added below as intel_sink_failed_pending)
    * - ONE mechanism, so a refused record is counted failed exactly once. */
   intel_sink_flush(&inner);
+  sched_supersede_after_flush(db, d->id, cs.failed, &inner);
   hostgate_set_cancel(NULL);
   content_change_scope_end();
   evidence_scope_end();
@@ -1254,17 +1351,29 @@ int sched_is_quarantined(db_handle *db, const char *id) {
 
 /* 1 when the dispatcher must not run `id` now: the user set it search_only
  * (the search tab triggers it on demand; default 'map_cron' if the row or
- * column is absent), or the breaker has it benched. One query per due row. */
+ * column is absent), or the breaker has it benched. One query per due row,
+ * on ONE statement prepared once per connection (audit #87: it was prepared
+ * and finalized for every due row of every tick). Only the dispatcher thread
+ * calls this (sched_tick), so the cached statement is that thread's. */
 static int sched_row_benched(db_handle *db, const char *id) {
-  sqlite3_stmt *s; int b = 0;
-  if (sqlite3_prepare_v2(db->h,
-        "SELECT 1 FROM sources WHERE id=?1 AND (schedule_mode='search_only' OR "
-        "(quarantined_until IS NOT NULL AND quarantined_until>datetime('now')))"
-        " LIMIT 1", -1, &s, NULL) != SQLITE_OK)
-    return sched_is_quarantined(db, id);        /* a database without schedule_mode */
+  static __thread sqlite3_stmt *s;
+  static __thread sqlite3 *s_db;
+  int b = 0;
+  if (s && s_db != db->h) { sqlite3_finalize(s); s = NULL; }
+  if (!s) {
+    if (sqlite3_prepare_v2(db->h,
+          "SELECT 1 FROM sources WHERE id=?1 AND (schedule_mode='search_only' OR "
+          "(quarantined_until IS NOT NULL AND quarantined_until>datetime('now')))"
+          " LIMIT 1", -1, &s, NULL) != SQLITE_OK) {
+      s = NULL;
+      return sched_is_quarantined(db, id);      /* a database without schedule_mode */
+    }
+    s_db = db->h;
+  }
   sqlite3_bind_text(s, 1, id, -1, SQLITE_TRANSIENT);
   b = (sqlite3_step(s) == SQLITE_ROW);
-  sqlite3_finalize(s);
+  sqlite3_reset(s);
+  sqlite3_clear_bindings(s);
   return b;
 }
 
@@ -1342,15 +1451,22 @@ enum { LANE_COLLECT = 0, LANE_MAINT = 1, LANE_N = 2 };
 /* PRIORITY, NOT FIFO. The ring used to hand sources to workers in the order
  * the dispatcher walked the registry, so a healthy 60 s feed queued behind
  * 200 dead hosts waited for every one of their connect timeouts. Each lane is
- * an unordered set with a key per entry (sched_priority): pop takes the
- * lowest key. A linear scan of at most SCHED_QCAP entries per pop is ~2 µs
- * against runs that take seconds; a heap would buy nothing legible. */
+ * a set with a key per entry (sched_priority): pop takes the lowest key.
+ *
+ * The arrays are a BINARY HEAP on (key, seq), not an unordered set. Pop used
+ * to scan all SCHED_QCAP entries under g_q.mu and ask hostgate (a second
+ * mutex) about every one, on every pop by every one of 40 workers (audit
+ * 2026-12-12). It now walks the heap best-first and stops at the first entry
+ * that may run, so it reads only the entries that are better than the one it
+ * takes and are blocked, and asks hostgate at most once per host per pop
+ * (host_blocked_memo). Index 0 is the best entry; the order of the rest means
+ * nothing outside the heap invariant. */
 typedef struct {
   int          idx[SCHED_QCAP];      /* registry indices awaiting a worker    */
   double       key[SCHED_QCAP];      /* sched_priority() at push time         */
   unsigned long seq[SCHED_QCAP];     /* push order: equal keys run first-in-first-out */
   time_t       force_at[SCHED_QCAP]; /* host-aware pop: taken regardless of its host after this */
-  unsigned     skips[SCHED_QCAP];    /* pops that passed this entry over for a busy host */
+  unsigned     skips[SCHED_QCAP];    /* pops that took a worse entry while this one's host was busy */
   int          count;
   int          workers;              /* threads serving this lane             */
   long         dropped;              /* enqueues refused because it was full  */
@@ -1428,6 +1544,11 @@ static char  **g_hname;         /* host id -> hostname                         *
 static int    *g_hinfl;         /* host id -> workers running a source on it   */
 static int    *g_hcap;          /* host id -> in-flight cap                    */
 static int     g_nh;
+/* host_blocked_memo: host id -> the pop serial its verdict was taken at, and
+ * the verdict, so one pop asks hostgate once per host. Under g_q.mu. */
+static unsigned long *g_hmemo_at;
+static char          *g_hmemo_v;
+static unsigned long  g_pop_serial;
 static int     g_host_cap_default = 2;
 static unsigned g_skip_max = 1000;
 static atomic_long g_skip_pops, g_forced_pops;
@@ -1460,13 +1581,28 @@ static int sched_pool_init(const source_def **all, int n) {
   g_hname     = calloc((size_t)SCHED_HOSTS_MAX + 1, sizeof(char *));
   g_hinfl     = calloc((size_t)SCHED_HOSTS_MAX + 1, sizeof(int));
   g_hcap      = calloc((size_t)SCHED_HOSTS_MAX + 1, sizeof(int));
+  g_hmemo_at  = calloc((size_t)SCHED_HOSTS_MAX + 1, sizeof(unsigned long));
+  g_hmemo_v   = calloc((size_t)SCHED_HOSTS_MAX + 1, 1);
   g_nh        = 0;
+  /* The lanes' timed wait (q_pop) is measured on the MONOTONIC clock, so a
+   * wall clock set back does not lengthen it. Initialized here, before any
+   * worker exists to wait on them; macOS has no pthread_condattr_setclock and
+   * waits a relative time instead (lane_wait_ms). */
+#if !defined(__APPLE__)
+  for (int ln = 0; ln < LANE_N; ln++) {
+    pthread_condattr_t a;
+    pthread_condattr_init(&a);
+    pthread_condattr_setclock(&a, CLOCK_MONOTONIC);
+    pthread_cond_init(&g_q.lane[ln].cv, &a);
+    pthread_condattr_destroy(&a);
+  }
+#endif
   g_host_cap_default = (int)jo_env_long("JO_SCHED_HOST_INFLIGHT", 2, 1, 64);
   g_skip_max  = (unsigned)jo_env_long("JO_SCHED_HOST_SKIP_MAX", 1000, 1, 1000000);
   if (!g_q.running || !g_q.claimed || !g_q.started || !g_q.warned ||
       !g_q.next || !g_q.due || !g_q.cancel || !g_state || !g_q.dflag ||
       !g_q.act || !g_q.actpos || !g_q.held || !g_hid || !g_htab || !g_hname ||
-      !g_hinfl || !g_hcap)
+      !g_hinfl || !g_hcap || !g_hmemo_at || !g_hmemo_v)
     return -1;
   atomic_store(&g_ready, 1);
   return 0;
@@ -1556,6 +1692,19 @@ static int host_blocked(int i) {
   return hostgate_peek_ready_ms(g_hname[id]) > 0;
 }
 
+/* host_blocked(), asked once per host per pop (`serial`, g_pop_serial). Nothing
+ * that host_blocked reads under g_q.mu changes during one pop, and hostgate's
+ * gap is read once instead of once per queued entry. Caller holds g_q.mu. */
+static int host_blocked_memo(int i, unsigned long serial) {
+  int id = g_hid ? g_hid[i] : 0;
+  if (!id) return 0;
+  if (g_hmemo_at[id] != serial) {
+    g_hmemo_v[id] = (char)host_blocked(i);
+    g_hmemo_at[id] = serial;
+  }
+  return g_hmemo_v[id];
+}
+
 /* ── the due-time heap (see sched_queue) ─────────────────────────────────── */
 typedef struct sched_due sched_due;
 
@@ -1633,7 +1782,10 @@ static void defer_add(int ln, int i) {                  /* caller holds g_q.mu *
   if (g_q.def[ln].n == g_q.def[ln].cap) {
     size_t nc = g_q.def[ln].cap ? g_q.def[ln].cap * 2 : 1024;
     int *na = realloc(g_q.def[ln].a, nc * sizeof(int));
-    if (!na) return;                  /* stays in next[]; the heap pair is gone, so rebuild */
+    /* It stays due in next[], but its heap pair is already popped: ask the
+     * dispatcher for the rebuild that serves it again (it said so here and
+     * never flagged it, so the row waited until some other rebuild). */
+    if (!na) { g_q.heap_lost = 1; return; }
     g_q.def[ln].a = na; g_q.def[ln].cap = nc;
   }
   g_q.def[ln].a[g_q.def[ln].n++] = i;
@@ -1703,6 +1855,68 @@ static void sched_publish(const source_def *d, const sched_state *st, time_t now
  * run in flight IS this cycle's refresh); -1 = the lane is full. The
  * dispatcher reserves room before it pushes, so -1 is not expected there —
  * it is counted, and the caller leaves the row due. */
+/* ── the lane heap (see sched_lane). Caller holds g_q.mu. ── */
+static int lane_less(const sched_lane *L, int a, int b) {
+  return L->key[a] < L->key[b] || (L->key[a] == L->key[b] && L->seq[a] < L->seq[b]);
+}
+
+static void lane_swap(sched_lane *L, int a, int b) {
+  int ti = L->idx[a]; L->idx[a] = L->idx[b]; L->idx[b] = ti;
+  double tk = L->key[a]; L->key[a] = L->key[b]; L->key[b] = tk;
+  unsigned long ts = L->seq[a]; L->seq[a] = L->seq[b]; L->seq[b] = ts;
+  time_t tf = L->force_at[a]; L->force_at[a] = L->force_at[b]; L->force_at[b] = tf;
+  unsigned tp = L->skips[a]; L->skips[a] = L->skips[b]; L->skips[b] = tp;
+}
+
+static void lane_up(sched_lane *L, int k) {
+  while (k > 0) {
+    int p = (k - 1) / 2;
+    if (!lane_less(L, k, p)) break;
+    lane_swap(L, k, p);
+    k = p;
+  }
+}
+
+static void lane_down(sched_lane *L, int k) {
+  for (;;) {
+    int c = 2 * k + 1;
+    if (c >= L->count) break;
+    if (c + 1 < L->count && lane_less(L, c + 1, c)) c++;
+    if (!lane_less(L, c, k)) break;
+    lane_swap(L, k, c);
+    k = c;
+  }
+}
+
+/* Remove heap position k: the last entry takes its place and moves whichever
+ * way restores the order. */
+static void lane_remove(sched_lane *L, int k) {
+  int last = --L->count;
+  if (k == last) return;
+  L->idx[k] = L->idx[last];
+  L->key[k] = L->key[last];
+  L->seq[k] = L->seq[last];
+  L->force_at[k] = L->force_at[last];
+  L->skips[k] = L->skips[last];
+  lane_up(L, k);
+  lane_down(L, k);
+}
+
+/* Wait on lane `L` for at most `ms`, on the clock sched_pool_init gave it. */
+static void lane_wait_ms(sched_lane *L, long ms) {
+#if defined(__APPLE__)
+  struct timespec rel = { ms / 1000, (ms % 1000) * 1000000L };
+  pthread_cond_timedwait_relative_np(&L->cv, &g_q.mu, &rel);
+#else
+  struct timespec ts;
+  clock_gettime(CLOCK_MONOTONIC, &ts);
+  ts.tv_sec += ms / 1000;
+  ts.tv_nsec += (ms % 1000) * 1000000L;
+  if (ts.tv_nsec >= 1000000000L) { ts.tv_sec++; ts.tv_nsec -= 1000000000L; }
+  pthread_cond_timedwait(&L->cv, &g_q.mu, &ts);
+#endif
+}
+
 static int q_push(int i, double key) {
   sched_lane *L = &g_q.lane[lane_of(g_all[i])];
   int r;
@@ -1718,6 +1932,7 @@ static int q_push(int i, double key) {
     long iv = sched_row_interval(&g_state[i], g_all[i]);
     L->force_at[L->count] = time(NULL) + (time_t)(iv > 0 ? iv : 1);
     L->count++;
+    lane_up(L, L->count - 1);
     pthread_cond_signal(&L->cv);
     r = 1;
   }
@@ -1734,46 +1949,67 @@ static int q_push(int i, double key) {
  * queued entry waits on a busy host the worker sleeps - woken by any run
  * finishing, else every 200 ms for a gap to elapse - instead of parking inside
  * hostgate_acquire. The maintenance lane is not host-aware (pods reach no
- * upstream). */
+ * upstream).
+ *
+ * The walk is best-first over the lane heap: a small frontier heap of
+ * positions starts at the root, and each blocked entry it passes over adds
+ * its two children. So the first entry that may run is the best one that may
+ * run, and the cost is the number of blocked entries better than it (each
+ * host asked once, host_blocked_memo), not the queue length. `skips` counts
+ * exactly those pass-overs: an entry is skipped when a WORSE entry is taken
+ * while its own host is busy. */
 static int q_pop(int ln) {
   sched_lane *L = &g_q.lane[ln];
-  unsigned char blk[SCHED_QCAP];       /* 1 = skippable, 2 = blocked but forced */
-  int best;
+  int front[SCHED_QCAP], nf;           /* frontier: heap positions, min-heap by lane_less */
+  int pass[SCHED_QCAP], np;            /* positions passed over (blocked, not forced) */
+  int best, forced;
   pthread_mutex_lock(&g_q.mu);
   for (;;) {
     while (L->count == 0 && !atomic_load(&g_shutdown))
       pthread_cond_wait(&L->cv, &g_q.mu);
     if (atomic_load(&g_shutdown)) { pthread_mutex_unlock(&g_q.mu); return -1; }
     time_t now = time(NULL);
-    best = -1;
-    for (int k = 0; k < L->count; k++) {
-      blk[k] = 0;
-      if (ln == LANE_COLLECT && host_blocked(L->idx[k]))
-        blk[k] = (L->skips[k] < g_skip_max && now < L->force_at[k]) ? 1 : 2;
-      if (blk[k] == 1) continue;
-      if (best < 0 || L->key[k] < L->key[best] ||
-          (L->key[k] == L->key[best] && L->seq[k] < L->seq[best])) best = k;
+    unsigned long serial = ++g_pop_serial;
+    best = -1; forced = 0; np = 0;
+    nf = 0;
+    front[nf++] = 0;
+    while (nf > 0) {
+      /* take the frontier's best position */
+      int k = front[0];
+      front[0] = front[--nf];
+      for (int f = 0;;) {
+        int c = 2 * f + 1;
+        if (c >= nf) break;
+        if (c + 1 < nf && lane_less(L, front[c + 1], front[c])) c++;
+        if (!lane_less(L, front[c], front[f])) break;
+        int t = front[f]; front[f] = front[c]; front[c] = t;
+        f = c;
+      }
+      int blocked = ln == LANE_COLLECT && host_blocked_memo(L->idx[k], serial);
+      if (!blocked || L->skips[k] >= g_skip_max || now >= L->force_at[k]) {
+        best = k; forced = blocked;
+        break;
+      }
+      pass[np++] = k;
+      for (int c = 2 * k + 1; c <= 2 * k + 2 && c < L->count; c++) {
+        int u = nf++;
+        front[u] = c;
+        while (u > 0) {
+          int p = (u - 1) / 2;
+          if (!lane_less(L, front[u], front[p])) break;
+          int t = front[u]; front[u] = front[p]; front[p] = t;
+          u = p;
+        }
+      }
     }
     if (best >= 0) break;
-    struct timespec ts;
-    clock_gettime(CLOCK_REALTIME, &ts);
-    ts.tv_nsec += 200L * 1000000L;
-    if (ts.tv_nsec >= 1000000000L) { ts.tv_sec++; ts.tv_nsec -= 1000000000L; }
-    pthread_cond_timedwait(&L->cv, &g_q.mu, &ts);
+    lane_wait_ms(L, 200);
   }
-  int passed = 0;
-  for (int k = 0; k < L->count; k++)
-    if (blk[k] == 1) { L->skips[k]++; passed = 1; }
-  if (passed) atomic_fetch_add(&g_skip_pops, 1);
-  if (blk[best] == 2) atomic_fetch_add(&g_forced_pops, 1);
+  for (int k = 0; k < np; k++) L->skips[pass[k]]++;
+  if (np) atomic_fetch_add(&g_skip_pops, 1);
+  if (forced) atomic_fetch_add(&g_forced_pops, 1);
   int i = L->idx[best];
-  /* swap-remove: order inside the array carries no meaning, the key does */
-  L->count--;
-  L->idx[best] = L->idx[L->count];
-  L->key[best] = L->key[L->count];
-  L->seq[best] = L->seq[L->count];
-  L->force_at[best] = L->force_at[L->count];
-  L->skips[best] = L->skips[L->count];
+  lane_remove(L, best);
   g_q.started[i] = time(NULL);
   g_q.warned[i]  = 0;
   set_cancel(i, 0);
@@ -1801,8 +2037,11 @@ static void q_done(int i) {
   g_q.held[i] = 0;
   if (hid && g_hinfl[hid] > 0) {
     g_hinfl[hid]--;
-    /* a worker may be asleep because this host was at its cap */
-    pthread_cond_broadcast(&g_q.lane[LANE_COLLECT].cv);
+    /* A worker may be asleep because this host was at its cap. One slot was
+     * freed, so ONE worker is woken: a broadcast woke all forty to walk the
+     * queue, and all but one went back to sleep. Any other sleeper still
+     * re-checks every 200 ms (hostgate gaps elapse without a signal). */
+    pthread_cond_signal(&g_q.lane[LANE_COLLECT].cv);
   }
   pthread_mutex_unlock(&g_q.mu);
 }
@@ -1930,6 +2169,10 @@ static void watchdog_scan(void) {
   for (int a = 0; a < g_q.nact; a++) {
     int i = g_q.act[a];
     if (!g_q.started[i]) continue;
+    /* A manual /run (scheduler_claim) is never cancelled by the deadline:
+     * an operator asked for it and is watching it. Claimed runs are not in
+     * `act` today; this states the rule where it is enforced. */
+    if (g_q.claimed[i]) continue;
     long over = (long)(now - g_q.started[i]);
     if (over <= g_deadline_sec) continue;
     int first = 0;
@@ -2228,12 +2471,10 @@ void scheduler_loop(db_handle *db) {
   if (dbf && *dbf) snprintf(g_db_path, sizeof g_db_path, "%s", dbf);
   /* Health state survives restarts: a source that was on its 11th failure
    * yesterday is on its 11th failure now, not its 0th. */
-  int n_restored = 0, n_q0 = 0;
+  int n_restored = sched_state_load_all(db, g_state, n), n_q0 = 0;
+  if (n_restored < 0) n_restored = 0;
   for (int i = 0; i < n; i++)
-    if (sched_state_load_one(db, g_all[i]->id, &g_state[i]) > 0) {
-      n_restored++;
-      if (g_state[i].quarantined) n_q0++;
-    }
+    if (g_state[i].quarantined) n_q0++;
   fprintf(stderr, "[sched] health: restored state for %d source(s), %d in "
                   "health quarantine; backoff cap %lds, quarantine after %d "
                   "failures, probe every %lds\n",

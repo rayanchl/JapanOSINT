@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router';
 import { AuthProvider, useAuth, GATE } from './auth/AuthContext.jsx';
 import { sessionStore } from './auth/session.js';
 import AppShell from './components/shell/AppShell.jsx';
@@ -7,12 +7,6 @@ import ConsoleHubPage from './components/shell/ConsoleHubPage.jsx';
 import { SegmentRedirect } from './components/shell/SegmentHub.jsx';
 import OnboardingFlow from './components/auth/OnboardingFlow.jsx';
 import AuthCallback from './components/auth/AuthCallback.jsx';
-import SearchPage from './components/search/SearchPage';
-import EntitiesPage from './components/entities/EntitiesPage';
-import EntityProfile from './components/entities/EntityProfile';
-import CameraDiscoveryThread from './components/panels/CameraDiscoveryThread.jsx';
-import DatabasePanel from './components/panels/DatabasePanel.jsx';
-import FollowPanel from './components/panels/FollowPanel.jsx';
 import useDataSources from './hooks/useDataSources';
 import { Button, LoadingState, Page, EmptyState } from './components/ui/kit.jsx';
 import { ServerSettings } from './components/auth/OnboardingFlow.jsx';
@@ -37,6 +31,15 @@ const ApiKeysPage = lazy(() => import('./components/console/ApiKeysPage.jsx'));
 const WorkspacePage = lazy(() => import('./components/console/WorkspacePage.jsx'));
 const SettingsPage = lazy(() => import('./components/console/SettingsPage.jsx'));
 const AdminPage = lazy(() => import('./components/console/AdminPage.jsx'));
+const SearchPage = lazy(() => import('./components/search/SearchPage'));
+const EntitiesPage = lazy(() => import('./components/entities/EntitiesPage'));
+const EntityProfile = lazy(() => import('./components/entities/EntityProfile'));
+const toolPage = (name) => lazy(() => import('./components/console/ToolPages.jsx').then((m) => ({ default: m[name] })));
+const CameraDiscoveryPage = toolPage('CameraDiscoveryPage');
+const DatabasePage = toolPage('DatabasePage');
+const FollowPage = toolPage('FollowPage');
+const MergeReviewPage = lazy(() => import('./components/entities/MergeReviewPage.jsx'));
+const ServerReadoutsPage = lazy(() => import('./components/console/ServerReadoutsPage.jsx'));
 
 const THEME_STORAGE_KEY = 'osint:theme';
 
@@ -102,7 +105,7 @@ function OperatorOnly({ children }) {
     return (
       <Page title="Platform operators only">
         <EmptyState title="This surface affects every workspace on the host.">
-          The server answered 403 for this account. Operators are listed in PLATFORM_OPERATOR_EMAILS / PLATFORM_OPERATOR_IDS.
+          The server answered 403 for this account. Operators are listed by user id in PLATFORM_OPERATOR_IDS.
         </EmptyState>
       </Page>
     );
@@ -113,9 +116,9 @@ function OperatorOnly({ children }) {
 function Fallback() { return <LoadingState />; }
 
 function Shell() {
-  const { stats, isConnected, lastUpdate, error: sourcesError } = useDataSources();
+  const { stats, isConnected, liveAvailable, lastUpdate, error: sourcesError } = useDataSources();
   const { theme, toggle } = useTheme();
-  const status = { isConnected, activeSources: stats?.online, sourcesError, lastUpdate };
+  const status = { isConnected, liveAvailable, activeSources: stats?.online, sourcesError, lastUpdate };
   const location = useLocation();
 
   // A page that throws while rendering fails inside the shell (navigation
@@ -141,12 +144,14 @@ function Shell() {
           <Route path="/console/sources/:id" element={<SourceDetailPage />} />
           <Route path="/console/collectors" element={<CollectorsPage />} />
           <Route path="/console/collectors/:key" element={<CollectorDetailPage />} />
-          <Route path="/console/cameras" element={<div className="h-full overflow-hidden"><CameraDiscoveryThread /></div>} />
+          <Route path="/console/cameras" element={<CameraDiscoveryPage />} />
           {/* Inbox · Rules · Timeline (?tab=) */}
           <Route path="/console/alerts" element={<AlertsHubPage />} />
           <Route path="/console/aoi" element={<AOIPage />} />
           <Route path="/console/watchlists" element={<WatchlistsPage />} />
           <Route path="/console/breach-monitors" element={<BreachMonitorsPage />} />
+          <Route path="/console/merge-review" element={<MergeReviewPage />} />
+          <Route path="/console/readouts" element={<ServerReadoutsPage />} />
           <Route path="/console/api-keys" element={<ApiKeysPage />} />
           {/* Every member may open it: the Switch tab is the only place a
             * viewer/analyst can change workspace. WorkspacePage gates its
@@ -154,9 +159,9 @@ function Shell() {
           <Route path="/console/workspace" element={<WorkspacePage />} />
           <Route path="/console/settings" element={<SettingsPage />} />
           <Route path="/console/admin" element={<OperatorOnly><AdminPage /></OperatorOnly>} />
-          <Route path="/console/database" element={<OperatorOnly><div className="h-full overflow-auto p-4 flex justify-center"><DatabasePanel /></div></OperatorOnly>} />
-          <Route path="/console/scheduler" element={<OperatorOnly><div className="h-full overflow-auto p-4 flex justify-center"><DatabasePanel initialTab="scheduler" /></div></OperatorOnly>} />
-          <Route path="/console/follow" element={<OperatorOnly><div className="h-full overflow-hidden"><FollowPanel embedded /></div></OperatorOnly>} />
+          <Route path="/console/database" element={<OperatorOnly><DatabasePage /></OperatorOnly>} />
+          <Route path="/console/scheduler" element={<OperatorOnly><DatabasePage initialTab="scheduler" /></OperatorOnly>} />
+          <Route path="/console/follow" element={<OperatorOnly><FollowPage /></OperatorOnly>} />
 
           {/* Old paths. The four below became segments of Cases and Alerts;
             * the query string is carried over (a case-scoped timeline link). */}

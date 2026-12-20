@@ -24,9 +24,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 
-#ifndef JO_REPO_ROOT
-#define JO_REPO_ROOT "/Users/rayan/OSINTsaas"
-#endif
+#include "reporoot.h"
 
 /* ── helpers ──────────────────────────────────────────────────────────── */
 static char *jerr(int *st, int code, const char *msg) {
@@ -327,6 +325,62 @@ static int can_manage(db_handle *db, const tenant_ctx *t) {
   return 0;
 }
 
+/* ── publishing a key into the RUNNING process ────────────────────────────
+ * PUT /api/keys/:name used to call setenv()/unsetenv() on the event loop while
+ * collector and dispatcher threads were in getenv(). setenv() may realloc the
+ * `environ` array (and some libcs free the replaced string), so a concurrent
+ * reader could walk freed memory: a data race with a crash at the end of it
+ * (audit 2026-12-12).
+ *
+ * The environment is still the one place every reader looks (jo_getenv, the
+ * engine's getenv, the libc itself), so it is still what is updated; what
+ * changed is HOW. A complete new array is built beside the old one and
+ * `environ` is switched to it with one atomic pointer store. Nothing a reader
+ * can hold is ever written or freed afterwards: the old array, and the string
+ * a replaced or cleared variable pointed at, are deliberately left allocated.
+ * A reader therefore sees the old array or the new one, whole, and a pointer
+ * getenv() returned stays valid for the life of the process. The cost is one
+ * array (a few kilobytes) plus one string per PUT, an operator action.
+ *
+ * value NULL removes the variable. Returns 0, or -1 (nothing changed) when an
+ * allocation fails. Boot-time setenv (keysapi_apply_overlay_env, main.c's
+ * .env loader) runs before any thread exists and is unaffected. */
+extern char **environ;
+static pthread_mutex_t g_env_pub_mu = PTHREAD_MUTEX_INITIALIZER;
+
+static int env_publish(const char *name, const char *value) {
+  if (!name || !*name || strchr(name, '=')) return -1;
+  size_t nl = strlen(name);
+  char *kv = NULL;
+  if (value) {
+    size_t vl = strlen(value);
+    kv = malloc(nl + 1 + vl + 1);
+    if (!kv) return -1;
+    memcpy(kv, name, nl); kv[nl] = '=';
+    memcpy(kv + nl + 1, value, vl + 1);
+  }
+  pthread_mutex_lock(&g_env_pub_mu);
+  char **old = environ;
+  size_t n = 0;
+  while (old && old[n]) n++;
+  char **nw = malloc((n + 2) * sizeof *nw);
+  if (!nw) { pthread_mutex_unlock(&g_env_pub_mu); free(kv); return -1; }
+  size_t o = 0; int placed = 0;
+  for (size_t i = 0; i < n; i++) {
+    if (strncmp(old[i], name, nl) == 0 && old[i][nl] == '=') {
+      if (kv && !placed) { nw[o++] = kv; placed = 1; }
+      continue;                                  /* the old string is left alone */
+    }
+    nw[o++] = old[i];
+  }
+  if (kv && !placed) nw[o++] = kv;
+  nw[o] = NULL;
+  __atomic_store_n(&environ, nw, __ATOMIC_SEQ_CST);
+  /* `old` is NOT freed: a getenv() on another thread may be walking it. */
+  pthread_mutex_unlock(&g_env_pub_mu);
+  return 0;
+}
+
 /* ── /api/keys (requirePlatformAdmin) ─────────────────────────────────── */
 char *keysapi_platform(db_handle *db, const tenant_ctx *t, const char *method,
                        const char *name, const char *body, int *st) {
@@ -389,9 +443,14 @@ char *keysapi_platform(db_handle *db, const tenant_ctx *t, const char *method,
     /* Collectors see the overlay only through the process environment
      * (keysapi_apply_overlay_env, at boot). Mirror a PUT there too so a key
      * set from the Keys screen takes effect without a restart; clearing an
-     * overlay value unsets only a value that came from the overlay. */
-    if (val[0]) setenv(name,val,1);
-    else if (had_overlay) unsetenv(name);
+     * overlay value unsets only a value that came from the overlay. Through
+     * env_publish(), never setenv(): see there. */
+    if (val[0] || had_overlay) {
+      if (env_publish(name, val[0] ? val : NULL) != 0)
+        fprintf(stderr, "[keys] %s saved, but the running process could not "
+                        "take it (out of memory): it applies at the next start\n",
+                name);
+    }
     if (jb) cJSON_Delete(jb);
     cJSON *o=cJSON_CreateObject();
     cJSON_AddStringToObject(o,"name",name);
@@ -593,6 +652,15 @@ char *keysapi_tenant(db_handle *db, const tenant_ctx *t, const char *method,
       }
       sqlite3_finalize(s);
     } else {
+      /* No (or an undecodable) SECRETS_MASTER_KEY is a deployment that cannot
+       * store workspace keys at all, not a failed write: say which, as 503,
+       * instead of the 500 "Failed to write key" the audit met (2026-12-12). */
+      { unsigned char mk[32];
+        int have = master_key(mk);
+        OPENSSL_cleanse(mk, sizeof mk);
+        if (!have) { if(jb)cJSON_Delete(jb); cJSON_Delete(ov);
+          return jerr(st,503,"Workspace keys are not available: "
+                             "SECRETS_MASTER_KEY is not configured on this server"); } }
       int bl=0; unsigned char *blob=secret_encrypt(t->tenant_id,val,&bl);
       if (!blob){ if(jb)cJSON_Delete(jb); cJSON_Delete(ov);
         return jerr(st,500,"Failed to write key"); }
@@ -732,126 +800,6 @@ void keysapi_scrub_sink_init(keysapi_scrub_sink *w, intel_sink *inner,
   w->secret_len = secret ? strlen(secret) : 0;
   w->base.ctx = w;
   w->base.emit = scrub_emit;
-}
-
-/* ── /admin/break-glass/login (breakGlass.js) ─────────────────────────── */
-static int base32_decode(const char *s, unsigned char *out, int cap) {
-  int val=0,bits=0,o=0;
-  for (const char *p=s; *p; p++) {
-    if (*p=='='||isspace((unsigned char)*p)) continue;
-    char ch=*p; if (ch>='a'&&ch<='z') ch-=32;
-    int idx;
-    if (ch>='A'&&ch<='Z') idx=ch-'A';
-    else if (ch>='2'&&ch<='7') idx=26+(ch-'2');
-    else return -1;
-    val=(val<<5)|idx; bits+=5;
-    if (bits>=8){ bits-=8; if(o<cap) out[o++]=(unsigned char)((val>>bits)&0xFF); }
-  }
-  return o;
-}
-static void totp_at(const unsigned char *key,int klen,long step,char out[7]){
-  unsigned char buf[8];
-  for (int i=7;i>=0;i--){ buf[i]=(unsigned char)(step&0xFF); step>>=8; }
-  unsigned char mac[20]; unsigned int ml=20;
-  HMAC(EVP_sha1(),key,klen,buf,8,mac,&ml);
-  int off=mac[ml-1]&0x0F;
-  unsigned bin=((mac[off]&0x7F)<<24)|((mac[off+1]&0xFF)<<16)|
-               ((mac[off+2]&0xFF)<<8)|(mac[off+3]&0xFF);
-  snprintf(out,7,"%06u",bin%1000000u);
-}
-
-char *keysapi_breakglass(db_handle *db, const char *body,
-                         const char *ip, const char *ua, int *st) {
-  const char *enabled=getenv("BREAK_GLASS_ENABLED");
-  if (!enabled || strcmp(enabled,"1")!=0) return jerr(st,404,"Not found");
-  const char *totp=getenv("ADMIN_TOTP_SECRET");
-  const char *jwt=getenv("BREAK_GLASS_JWT_SECRET");
-  const char *sup=getenv("SUPABASE_JWT_SECRET");
-  if (!totp||!*totp||!jwt||!*jwt) return jerr(st,503,"Break-glass not configured");
-  if (sup && *sup && strcmp(jwt,sup)==0)            /* secret-reuse guard */
-    return jerr(st,503,"Break-glass not configured");
-
-  cJSON *jb=(body&&*body)?cJSON_Parse(body):NULL;
-  cJSON *jc=jb?cJSON_GetObjectItem(jb,"code"):NULL;
-  char code[32]={0}; int ci=0;
-  if (jc&&cJSON_IsString(jc))
-    for (const char *p=jc->valuestring; *p && ci<31; p++)
-      if (!isspace((unsigned char)*p)) code[ci++]=*p;
-  int six = strlen(code)==6;
-  for (int i=0;six&&i<6;i++) if (!isdigit((unsigned char)code[i])) six=0;
-  if (!six){ if(jb)cJSON_Delete(jb); return jerr(st,400,"Six-digit TOTP code required"); }
-
-  unsigned char key[128];
-  int klen=base32_decode(totp,key,sizeof key);
-  /* base32_decode returns -1 on the first character outside the alphabet, and
-   * HMAC()'s key_len is an int that OpenSSL widens to size_t — so an
-   * ADMIN_TOTP_SECRET containing 0/1/8/9/-/_ (a hex or URL-safe secret, or a
-   * transcription slip) turned every unauthenticated break-glass POST into a
-   * read of SIZE_MAX bytes from a 128-byte stack buffer. A secret we cannot
-   * decode is a configuration failure, not a failed code. */
-  if (klen<=0){ if(jb)cJSON_Delete(jb);
-    return jerr(st,503,"Break-glass not configured"); }
-  long now=(long)time(NULL), step=now/30;
-  int valid=0;
-  /* CRYPTO_memcmp, not strcmp: this compares an unauthenticated caller's code
-   * against the real TOTP value for an admin-bypass login, and strcmp's
-   * early-exit-on-first-mismatch is exactly the timing side channel
-   * CRYPTO_memcmp exists to close (see auth.c's verify_hs256 for the same
-   * reasoning against the JWT HMAC). Both sides are fixed 6-digit strings
-   * validated above, so comparing 6 bytes is safe. */
-  long matched_step=0;
-  for (int d=-1; d<=1 && !valid; d++){ char e[7]; totp_at(key,klen,step+d,e);
-    if (CRYPTO_memcmp(e,code,6)==0) { valid=1; matched_step=step+d; } }
-  /* A TOTP code is single-use (RFC 6238 §5.2): remember the newest step ever
-   * accepted and refuse that step or any older one, so a code that was
-   * shoulder-surfed or logged is not a reusable 90 s operator login. The
-   * ±1-step window still tolerates clock skew; it just cannot be replayed. */
-  if (valid) {
-    static pthread_mutex_t bg_mu = PTHREAD_MUTEX_INITIALIZER;
-    static long bg_last_step = 0;
-    pthread_mutex_lock(&bg_mu);
-    if (matched_step <= bg_last_step) valid = 0;
-    else bg_last_step = matched_step;
-    pthread_mutex_unlock(&bg_mu);
-  }
-
-  /* Audit every attempt, through the chained writer under the 'platform'
-   * tenant. This was a raw INSERT that left the chain columns NULL — the one
-   * login that bypasses the IdP was the one event kept out of the chain. Its
-   * RAND_bytes return was also unchecked; audit_write_ex() has the fallback. */
-  audit_write_ex(db, "platform", NULL,
-                 valid ? "break_glass.login.ok" : "break_glass.login.denied",
-                 NULL, "{}", ip, ua);
-
-  if (!valid){ if(jb)cJSON_Delete(jb); return jerr(st,401,"Invalid TOTP"); }
-
-  /* HS256 JWT, BREAK_GLASS_TTL_SEC, platform admin scope. auth.c verifies
-   * exactly these claims (bg_claims_ok) — change them together. */
-  cJSON *hd=cJSON_CreateObject();
-  cJSON_AddStringToObject(hd,"alg","HS256"); cJSON_AddStringToObject(hd,"typ","JWT");
-  char *hj=cJSON_PrintUnformatted(hd); cJSON_Delete(hd);
-  cJSON *pl=cJSON_CreateObject();
-  cJSON_AddStringToObject(pl,"sub","break-glass-admin");
-  cJSON_AddStringToObject(pl,"email","break-glass@local");
-  cJSON_AddStringToObject(pl,"role","service_role");
-  cJSON_AddStringToObject(pl,"tenant_id","platform");
-  cJSON_AddBoolToObject(pl,"break_glass",1);
-  cJSON_AddNumberToObject(pl,"iat",(double)now);
-  cJSON_AddNumberToObject(pl,"exp",(double)(now+BREAK_GLASS_TTL_SEC));
-  char *pj=cJSON_PrintUnformatted(pl); cJSON_Delete(pl);
-  char *h64=jo_b64url_encode((unsigned char*)hj, strlen(hj));
-  char *p64=jo_b64url_encode((unsigned char*)pj, strlen(pj));
-  char si[4096]; snprintf(si,sizeof si,"%s.%s",h64,p64);
-  unsigned char mac[32]; unsigned int ml=32;
-  HMAC(EVP_sha256(),jwt,(int)strlen(jwt),(unsigned char*)si,strlen(si),mac,&ml);
-  char *s64=jo_b64url_encode(mac, 32);
-  char tok[4608]; snprintf(tok,sizeof tok,"%s.%s.%s",h64,p64,s64);
-  free(hj);free(pj);free(h64);free(p64);free(s64);
-  if(jb)cJSON_Delete(jb);
-  cJSON *o=cJSON_CreateObject();
-  cJSON_AddStringToObject(o,"token",tok);
-  cJSON_AddNumberToObject(o,"expires_in",BREAK_GLASS_TTL_SEC);
-  return jstr(o,st,200);
 }
 
 /* Push every overlay key into the process environment at boot.

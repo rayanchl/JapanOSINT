@@ -62,6 +62,27 @@ void         http_easy_harden(void *curl_easy);
 http_client *http_client_new(void);
 void         http_client_free(http_client *);
 
+/* A RESPONSE MEMO: answers a request that was already answered, without
+ * sending it again. For a caller that knows several of its runs ask the SAME
+ * question — a fused platform family (core/source_family.h), whose twin rows
+ * call one endpoint and read different parts of the answer. Attach one memo
+ * to the clients of one such run, free it when the run ends; it is never
+ * global and never outlives the run, so it cannot serve a stale answer to a
+ * later question.
+ *   - keyed on method, effective URL (after url_override), every header and
+ *     the body: two requests that differ in any byte are two requests;
+ *   - stores only a COMPLETED 2xx answer: a refusal or a transport failure is
+ *     asked again, as it would have been;
+ *   - a hit transfers nothing and is not counted in the client's requests or
+ *     host log, because nothing was sent;
+ *   - thread-safe, bounded (64 MB of bodies; past that it stops storing). */
+typedef struct http_memo http_memo;
+http_memo *http_memo_new(void);
+void       http_memo_free(http_memo *);
+int        http_memo_hits(const http_memo *);
+/* Attach (or with NULL detach) `m` to `c`. The client borrows it. */
+void       http_client_set_memo(http_client *c, http_memo *m);
+
 /* method: "GET"/"POST"/... ; headers: NULL-terminated array or NULL;
  * body/body_len for POST (may be NULL). timeout_ms<=0 → 30000. retries: extra
  * attempts on transport error, 429, 5xx or a 3xx naming no redirect target (exp backoff; a Retry-After on a

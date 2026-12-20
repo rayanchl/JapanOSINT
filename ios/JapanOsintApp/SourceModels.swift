@@ -57,6 +57,9 @@ struct SourceSearchMeta: Decodable, Hashable {
     let credential: SourceCredentialMeta?
     let registry_total: Int?
     let snapshot_at: String?
+    /// Which disclosure rows `health` was read from: "shared_corpus", or
+    /// "all" for an operator (sourceapi.c).
+    let health_scope: String?
 }
 
 /// The server's one answer to "does this source work": `state` is one of
@@ -151,7 +154,7 @@ struct SourceSearchRow: Decodable, Identifiable, Hashable {
                     category: category,
                     description: description,
                     url: url,
-                    item_count: item_count ?? 0,
+                    item_count: item_count,
                     last_fetched: last_fetched,
                     last_published: nil,
                     ttl_ms: nil,
@@ -397,6 +400,9 @@ struct SourceDetailData: Decodable, Hashable {
     let languages: [SourceCountedValue]?
     let field_inventory: SourceFieldInventory?
     let bbox: SourceBBox?
+    /// Which rows the shape above was measured over: "shared_corpus",
+    /// "workspace_and_shared" or "all" (operator) — sourceapi.c.
+    let rows_scope: String?
 }
 
 /// One counted value of a histogram. The server names the label key per

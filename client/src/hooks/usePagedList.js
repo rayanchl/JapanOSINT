@@ -73,15 +73,13 @@ export function pageBound(page, shown) {
 const NO_ROWS = [];
 
 export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabled = true, maxPage = 200 } = {}) {
-  const [rowsRaw, setRowsRaw] = useState(NO_ROWS);
-  /* The path the rows were loaded FROM: a different path (another filter)
-   * never shows the previous one's rows, while loading or under an error. A
-   * reload of the SAME path keeps them. */
+  const [rows, setRowsRaw] = useState(NO_ROWS);
+  /* The path the rows (and page/meta) were loaded FROM, and the path the
+   * error belongs to. On a path change (a new filter) the old list is masked
+   * at render, from state, so it is not shown while the new one loads, nor
+   * under the new one's error. */
   const [rowsPath, setRowsPath] = useState(null);
-  const lastPath = useRef(path);
-  /* The path the current error belongs to, as STATE: reading the ref during
-   * render is what react-hooks/refs forbids. */
-  const [errPath, setErrPath] = useState(path);
+  const [errPath, setErrPath] = useState(null);
   const [page, setPage] = useState(null);
   const [meta, setMeta] = useState(null);
   const [error, setError] = useState(null);
@@ -91,26 +89,32 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
   const [loaded, setLoaded] = useState(false);
   const seq = useRef(0);
   const shown = useRef(0);
-  const current = rowsPath === path;
-  const rows = current ? rowsRaw : NO_ROWS;
-  const setRows = useCallback((v) => { setRowsRaw(v); setRowsPath(path); }, [path]);
   useLayoutEffect(() => { shown.current = rows.length; });
+  // Requests in flight (a reload and/or a "load more"). Leaving the page or
+  // replacing the list aborts them, so the server stops building pages nobody
+  // will read (native/core/reqcancel.h).
+  const inflight = useRef(new Set());
+  const tracked = useCallback(() => {
+    const ctl = new AbortController();
+    inflight.current.add(ctl);
+    return ctl;
+  }, []);
+  const abortAll = useCallback(() => {
+    inflight.current.forEach((c) => c.abort());
+    inflight.current.clear();
+  }, []);
 
   const reload = useCallback(async ({ silent = false } = {}) => {
     if (!path || !enabled) { setLoading(false); return; }
     const my = ++seq.current;
-    if (lastPath.current !== path) {               // a different list: drop the old one's rows and errors
-      lastPath.current = path;
-      setErrPath(path);
-      setRowsRaw(NO_ROWS); setRowsPath(null); setPage(null); setMeta(null);
-      setError(null); setMoreError(null); setLoaded(false);
-    }
+    abortAll();
+    const ctl = tracked();
     if (!silent) setLoading(true);
     const size = silent ? Math.min(maxPage, Math.max(pageSize, shown.current)) : pageSize;
     try {
-      const j = await api.get(pageUrl(path, size, 0));
+      const j = await api.get(pageUrl(path, size, 0), { signal: ctl.signal });
       if (my !== seq.current) return;
-      setRowsRaw(Array.isArray(j?.data) ? j.data : []);
+      setRowsRaw(Array.isArray(j?.data) ? j.data : NO_ROWS);
       setRowsPath(path);
       setPage(j?.page ?? null);
       setMeta(j?.meta ?? null);
@@ -120,20 +124,38 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
     } catch (e) {
       if (my !== seq.current || e?.name === 'AbortError') return;
       setError(e);
+      setErrPath(path);
+      // A full (non-silent) load is a new list: a new path, filter or a
+      // retry. Its failure must not leave the previous list's rows on screen
+      // beside the error as if they answered this one. A silent refresh of
+      // the same list keeps what is shown and states the error.
+      if (!silent) {
+        setRowsRaw(NO_ROWS);
+        setPage(null);
+        setMeta(null);
+        setLoaded(false);
+      }
     } finally {
+      inflight.current.delete(ctl);
       if (my === seq.current) setLoading(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps, react-hooks/use-memo -- caller-supplied `deps` are spread by design
   }, [path, enabled, pageSize, maxPage, ...deps]);
 
-  useEffect(() => { reload(); }, [reload]);
+  useEffect(() => {
+    reload();
+    // Unmount, or a new path/deps: drop what is in flight. Bumping `seq`
+    // keeps a late settle from touching state.
+    return () => { seq.current += 1; abortAll(); };
+  }, [reload, abortAll]);
 
   const loadMore = useCallback(async () => {
     if (!path || !pageBound(page, shown.current).hasMore) return;
     const my = seq.current;
+    const ctl = tracked();
     setLoadingMore(true);
     try {
-      const j = await api.get(pageUrl(path, pageSize, nextOffset(page, shown.current)));
+      const j = await api.get(pageUrl(path, pageSize, nextOffset(page, shown.current)), { signal: ctl.signal });
       if (my !== seq.current) return;              // a reload replaced the list
       setRowsRaw((prev) => appendPage(prev, Array.isArray(j?.data) ? j.data : [], key));
       setPage(j?.page ?? null);
@@ -141,13 +163,21 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
     } catch (e) {
       if (my === seq.current && e?.name !== 'AbortError') setMoreError(e);
     } finally {
-      if (my === seq.current) setLoadingMore(false);
+      inflight.current.delete(ctl);
+      // An aborted "load more" belongs to a list that was replaced or left;
+      // the spinner is cleared either way.
+      setLoadingMore(false);
     }
-  }, [path, page, pageSize, key]);
+  }, [path, page, pageSize, key, tracked]);
 
-  const samePath = errPath === path;
-  const { total, hasMore } = pageBound(current ? page : null, rows.length);
-  return { rows, page: current ? page : null, meta: current ? meta : null, total, hasMore, error: samePath ? error : null, moreError: samePath ? moreError : null, loading, loaded: loaded && current, loadingMore, loadMore, reload, setRows };
+  const setRows = useCallback((v) => { setRowsRaw(v); setRowsPath(path); }, [path]);
+  const current = rowsPath === path;
+  const shownRows = current ? rows : NO_ROWS;
+  const shownPage = current ? page : null;
+  const { total, hasMore } = pageBound(shownPage, shownRows.length);
+  return { rows: shownRows, page: shownPage, meta: current ? meta : null, total, hasMore,
+           error: errPath === path ? error : null, moreError: current ? moreError : null,
+           loading, loaded: current && loaded, loadingMore, loadMore, reload, setRows };
 }
 
 /**

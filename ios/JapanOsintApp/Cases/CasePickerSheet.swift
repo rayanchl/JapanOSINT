@@ -260,10 +260,7 @@ struct CasePickerSheet: View {
     }
 
     private func header(_ text: String) -> some View {
-        Text(text.uppercased())
-            .font(Typography.display(10, weight: .semibold))
-            .tracking(1.2)
-            .foregroundStyle(theme.textMuted)
+        SectionHeader(text)
     }
 
     // MARK: - Ordering

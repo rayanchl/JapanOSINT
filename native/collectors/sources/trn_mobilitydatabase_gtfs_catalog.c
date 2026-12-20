@@ -72,6 +72,30 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     trn_put_str(pr, "latest_url", cell(r, "urls.latest"));
     trn_put_str(pr, "license_url", cell(r, "urls.license"));
     trn_put_str(pr, "status", cell(r, "status"));
+    /* Every other non-empty cell, under its own column name (rule 2): the
+     * catalogue has more columns than the twelve above (feed features,
+     * redirects, entity types, the authentication fields, …) and new ones
+     * appear without notice. The columns already mapped above are skipped. */
+    {
+      static const char *const MAPPED[] = {
+        "mdb_source_id", "data_type", "provider", "name",
+        "location.country_code", "location.subdivision_name",
+        "location.municipality", "urls.direct_download", "urls.latest",
+        "urls.license", "status",
+        "location.bounding_box.minimum_latitude",
+        "location.bounding_box.maximum_latitude",
+        "location.bounding_box.minimum_longitude",
+        "location.bounding_box.maximum_longitude", NULL };
+      const cJSON *c;
+      cJSON_ArrayForEach(c, r) {
+        if (!c->string || !cJSON_IsString(c) || !c->valuestring[0]) continue;
+        int mapped = 0;
+        for (int k = 0; MAPPED[k]; k++)
+          if (!strcmp(MAPPED[k], c->string)) { mapped = 1; break; }
+        if (mapped || cJSON_GetObjectItem(pr, c->string)) continue;
+        cJSON_AddStringToObject(pr, c->string, c->valuestring);
+      }
+    }
 
     double la0, la1, lo0, lo1;
     int have_bbox =

@@ -1,3 +1,4 @@
+#include "source_aggs.h"
 #include "cadence.h"
 #include "../lib/jocore.h"
 #include "source_interval.h"
@@ -25,6 +26,7 @@
 #include <pthread.h>
 #include "../lib/jocore.h"   /* jo_iso_now */
 #include "../lib/joclock.h"
+#include "fts_schema.h"       /* fts_index_status_json */
 
 static const char *ctext(sqlite3_stmt *s, int i) {
   return sqlite3_column_type(s, i) == SQLITE_NULL
@@ -42,9 +44,7 @@ static void add_num_or_null(cJSON *o, const char *k, sqlite3_stmt *s, int i) {
  * API-keys tab store) is written into process.env, overriding .env/ambient.
  * getCredentialStatus then reads process.env. To match byte-for-byte we
  * resolve the same way: overlay non-empty string wins, else getenv. */
-#ifndef JO_REPO_ROOT
-#define JO_REPO_ROOT "/Users/rayan/OSINTsaas"
-#endif
+#include "reporoot.h"
 /* Loaded exactly once, through pthread_once. The fleet build runs on worker
  * threads now (httpd.c fleet_thread), and the old `if (done) return; done = 1;
  * ...parse...; g_overlay = j;` let a second worker see done==1 while the first
@@ -56,7 +56,13 @@ static cJSON *g_overlay;     /* loaded once; NULL if absent/unparseable */
 static pthread_once_t g_overlay_once = PTHREAD_ONCE_INIT;
 static void overlay_load_once(void) {
   char path[1024];
-  snprintf(path, sizeof path, "%s/data/api-keys.json", JO_REPO_ROOT);
+  /* The same file keysapi.c reads and writes: $JO_API_KEYS_FILE when set
+   * (tests, containers with a read-only tree), else data/api-keys.json under
+   * the repo root. Ignoring the variable made this report credentials from a
+   * different file than the one the keys page edits. */
+  const char *kf = getenv("JO_API_KEYS_FILE");
+  if (kf && *kf) snprintf(path, sizeof path, "%s", kf);
+  else snprintf(path, sizeof path, "%s/data/api-keys.json", JO_REPO_ROOT);
   FILE *f = fopen(path, "rb");
   if (!f) return;
   fseek(f, 0, SEEK_END); long n = ftell(f); fseek(f, 0, SEEK_SET);
@@ -338,8 +344,17 @@ static cJSON *status_row(sqlite3_stmt *s, agg_t *A, int na,
   const char *status = ctext(s,5);
   int probeConsent = sqlite3_column_int(s,18) == 1;
 
+  /* A is sorted by source id (load_aggs): a linear search here made the
+   * full list ~114,000 x 114,000 string compares. */
   agg_t *g = NULL;
-  for (int k = 0; k < na; k++) if (strcmp(A[k].src,id)==0) { g=&A[k]; break; }
+  if (A && na > 0 && id) {
+    int lo = 0, hi = na - 1;
+    while (lo <= hi) {
+      int mid = lo + (hi - lo) / 2, c = strcmp(A[mid].src, id);
+      if (!c) { g = &A[mid]; break; }
+      if (c < 0) lo = mid + 1; else hi = mid - 1;
+    }
+  }
 
   cJSON *o = cJSON_CreateObject();
   add_str_or_null(o,"id", id);
@@ -551,44 +566,47 @@ cJSON *statusapi_cred_json(const char *id) {
   "probe_response_headers,probe_response_body,probe_kind,probe_consent " \
   "FROM sources"
 
-/* aggregates (== listSources()) into a fresh malloc'd table; caller frees. */
+static void agg_from(agg_t *r, const source_agg *x) {
+  memset(r, 0, sizeof *r);
+  snprintf(r->src, sizeof r->src, "%s", x->id);
+  r->ic = (long)x->items; r->gc = (long)x->geocoded;
+  r->uc = (long)x->ungeocoded; r->ag = (long)x->awaiting_geo;
+  r->has_lf = x->last_fetched[0] != 0;
+  snprintf(r->lf, sizeof r->lf, "%s", x->last_fetched);
+}
+/* aggregates (== listSources()) into a fresh malloc'd table sorted by source
+ * id; caller frees. Copied from core/source_aggs.c, which computes them off
+ * the request path: this used to be a GROUP BY over all of intel_items on
+ * every call, and on the live database that scan takes longer than 15 minutes.
+ * In a process without the background thread (tests, CLI) it is still computed
+ * on each call, as before. */
 static agg_t *load_aggs(db_handle *db, int *out_n) {
-  static const char *AQ =
-    "SELECT source_id,COUNT(*),"
-    "SUM(CASE WHEN lat IS NOT NULL THEN 1 ELSE 0 END),"
-    "SUM(CASE WHEN lat IS NULL THEN 1 ELSE 0 END),"
-    "SUM(CASE WHEN lat IS NULL AND geom_source IS NULL THEN 1 ELSE 0 END),"
-    "MAX(fetched_at) FROM intel_items GROUP BY source_id";
-  sqlite3_stmt *s;
   *out_n = 0;
-  if (sqlite3_prepare_v2(db->h, AQ, -1, &s, NULL) != SQLITE_OK) return NULL;
-  int cap = 64, n = 0;
-  agg_t *A = malloc(cap * sizeof *A);
-  if (!A) { sqlite3_finalize(s); return NULL; }
-  while (sqlite3_step(s) == SQLITE_ROW) {
-    /* unchecked realloc leaked the old block and then wrote through NULL */
-    if (n == cap) {
-      agg_t *NA = realloc(A, (size_t)cap * 2 * sizeof *A);
-      if (!NA) break;
-      A = NA; cap *= 2;
-    }
-    agg_t *r = &A[n++];
-    snprintf(r->src, sizeof r->src, "%s", (const char *)sqlite3_column_text(s,0));
-    r->ic = sqlite3_column_int64(s,1); r->gc = sqlite3_column_int64(s,2);
-    r->uc = sqlite3_column_int64(s,3); r->ag = sqlite3_column_int64(s,4);
-    r->has_lf = sqlite3_column_type(s,5) != SQLITE_NULL;
-    snprintf(r->lf, sizeof r->lf, "%s",
-             r->has_lf ? (const char *)sqlite3_column_text(s,5) : "");
-  }
-  sqlite3_finalize(s);
+  const source_agg *arr = NULL; int n = 0;
+  source_aggs_acquire(db, 0, &arr, &n, NULL);
+  agg_t *A = malloc((size_t)(n > 0 ? n : 1) * sizeof *A);
+  if (A) for (int i = 0; i < n; i++) agg_from(&A[i], &arr[i]);
+  source_aggs_release();
+  if (!A) return NULL;
   *out_n = n;
+  return A;
+}
+/* One source's aggregate, counted through intel_items' source_id index. */
+static agg_t *load_agg_one(db_handle *db, const char *id, int *out_n) {
+  *out_n = 0;
+  source_agg x;
+  if (source_aggs_one(db->h, id, &x) != 0 || x.items == 0) return NULL;
+  agg_t *A = malloc(sizeof *A);
+  if (!A) return NULL;
+  agg_from(A, &x);
+  *out_n = 1;
   return A;
 }
 
 /* GET /api/status/:id — single serializeRow, or NULL if no such source. */
 char *statusapi_one(db_handle *db, const char *id) {
   int na = 0, nt = 0, ns = 0;
-  agg_t *A = load_aggs(db, &na);
+  agg_t *A = load_agg_one(db, id, &na);
   source_trust *TT = source_trust_load(db, &nt);
   sched_t *S = load_sched(db, &ns);
   sched_policy pol; sched_policy_load(&pol);
@@ -818,6 +836,10 @@ char *statusapi_build_view(db_handle *db, int include_breach,
    * that answers from 40,000 of 12.9M rows is a coverage fact a client should
    * be able to see without running a search first. */
   cJSON_AddItemToObject(env, "vectorIndexes", vecindex_status_json(db));
+  /* The intel full-text index's segmentation version and, while a re-index
+   * to a new one runs, its progress (core/fts_schema.h). Two point reads. */
+  { cJSON *fi = (cJSON *)fts_index_status_json(db);
+    if (fi) cJSON_AddItemToObject(env, "ftsIndex", fi); }
   cJSON_AddStringToObject(env,"timestamp", ts);
   char *js = cJSON_PrintUnformatted(env);
   cJSON_Delete(env);
@@ -868,10 +890,16 @@ static char *probe_err(int *st, int code, const char *msg) {
 
 /* A bounded, printable snippet. Truncation is disclosed by the caller via
  * `body_truncated`, never silently. */
+/* The STORED row says so too: probe_response_body is read later on its own
+ * (the source page), where the reply's body_truncated is long gone, so a cut
+ * snippet ends with "[truncated: first N of M bytes]". The cut steps back to
+ * a UTF-8 lead byte rather than split a character. */
 static char *probe_snip(const char *body, size_t len, int *truncated) {
   size_t n = len < PROBE_BODY_MAX ? len : PROBE_BODY_MAX;
   *truncated = (len > n);
-  char *out = malloc(n + 1);
+  if (*truncated)
+    while (n > 0 && ((unsigned char)body[n] & 0xC0) == 0x80) n--;
+  char *out = malloc(n + 80);
   if (!out) return NULL;
   size_t o = 0;
   for (size_t i = 0; i < n; i++) {
@@ -881,6 +909,8 @@ static char *probe_snip(const char *body, size_t len, int *truncated) {
     else out[o++] = (char)ch;
   }
   out[o] = 0;
+  if (*truncated)
+    snprintf(out + o, 80, " [truncated: first %zu of %zu bytes]", n, len);
   return out;
 }
 

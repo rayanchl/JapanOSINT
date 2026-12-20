@@ -58,7 +58,7 @@ int main(void) {
   /* "declared" is a CHOICE now: an operator saves zeros, which stores a policy
    * that outranks the compiled default. */
   { const char *e0 = NULL; cadence_policy z = {0, 0, 0};
-    assert(cadence_set(&db, &z, "ops@example.test", &e0) == 0); }
+    assert(cadence_set(&db, &z, "user-ops-1", &e0) == 0); }
   assert(!strcmp(cadence_source(), "db"));
   assert(cadence_apply(3600) == 3600 && !strcmp(cadence_mode_for(3600), "declared"));
   printf("  zeros saved: declared stands, from the db\n");
@@ -66,7 +66,7 @@ int main(void) {
   const char *err = NULL;
   cadence_policy p = {21600, 0, 0, CAD_DEFAULT_REALTIME_SEC};
   unsigned g0 = cadence_generation();
-  assert(cadence_set(&db, &p, "ops@example.test", &err) == 0);
+  assert(cadence_set(&db, &p, "user-ops-1", &err) == 0);
   assert(cadence_generation() == g0 + 1);
   assert(cadence_apply(7200) == 21600 && cadence_apply(604800) == 21600 && cadence_apply(0) == 0);
   /* a real-time feed (declared under an hour) is outside the policy: an
@@ -78,7 +78,7 @@ int main(void) {
   printf("  global 21600: every scheduled row at 6 h, pivots untouched\n");
 
   cadence_policy c = {0, 7200, 86400, CAD_DEFAULT_REALTIME_SEC};
-  assert(cadence_set(&db, &c, "ops@example.test", &err) == 0);
+  assert(cadence_set(&db, &c, "user-ops-1", &err) == 0);
   assert(cadence_apply(3600) == 7200 && cadence_apply(14400) == 14400 && cadence_apply(604800) == 86400);
   assert(cadence_apply(60) == 60 && cadence_apply(1800) == 1800);   /* nor does an operator's floor hold a real-time row */
   assert(!strcmp(cadence_mode_for(3600), "clamped") && !strcmp(cadence_mode_for(14400), "declared") &&
@@ -96,7 +96,7 @@ int main(void) {
   cadence_init(&db);
   assert(!strcmp(cadence_source(), "db") && cadence_apply(3600) == 7200);
   cadence_policy none = {0, 0, 0};
-  assert(cadence_set(&db, &none, "ops@example.test", &err) == 0);
+  assert(cadence_set(&db, &none, "user-ops-1", &err) == 0);
   assert(cadence_apply(3600) == 3600 && !strcmp(cadence_mode_for(3600), "declared"));
   printf("  cleared: zeros mean declared again, env ignored while a db row exists\n");
 
@@ -122,13 +122,13 @@ int main(void) {
 
   /* the JSON: policy, provenance, cost */
   cadence_policy g = {86400, 0, 0, CAD_DEFAULT_REALTIME_SEC};
-  assert(cadence_set(&db, &g, "ops@example.test", &err) == 0);
+  assert(cadence_set(&db, &g, "user-ops-1", &err) == 0);
   char *js = cadence_json(&db);
   cJSON *j = cJSON_Parse(js);
   assert(j && cJSON_GetObjectItem(j, "policy") && cJSON_GetObjectItem(j, "estimate"));
   assert(!strcmp(cJSON_GetObjectItem(cJSON_GetObjectItem(j, "policy"), "mode")->valuestring, "global"));
   assert(!strcmp(cJSON_GetObjectItem(j, "source")->valuestring, "db"));
-  assert(!strcmp(cJSON_GetObjectItem(j, "updated_by")->valuestring, "ops@example.test"));
+  assert(!strcmp(cJSON_GetObjectItem(j, "updated_by")->valuestring, "user-ops-1"));
   cJSON *est = cJSON_GetObjectItem(j, "estimate");
   double rows = cJSON_GetObjectItem(est, "scheduled_rows")->valuedouble;
   double eff = cJSON_GetObjectItem(est, "runs_per_day_effective")->valuedouble;
@@ -171,21 +171,21 @@ int main(void) {
   {
     const char *e = NULL;
     cadence_policy g6 = {21600, 0, 0, 300};
-    assert(cadence_set(&db, &g6, "ops@example.test", &e) == 0);
+    assert(cadence_set(&db, &g6, "user-ops-1", &e) == 0);
     assert(cadence_apply(60) == 60 && cadence_apply(3600) == 21600 && cadence_apply(301) == 21600);
     /* the clamps do NOT reach a real-time row (the owner's decision of
      * 2026-11-14: outside the policy altogether - global, floor and ceiling) */
     cadence_policy cl = {21600, 120, 0, 300};
-    assert(cadence_set(&db, &cl, "ops@example.test", &e) == 0);
+    assert(cadence_set(&db, &cl, "user-ops-1", &e) == 0);
     assert(cadence_apply(10) == 10 && "a floor does not reach a real-time row");
     assert(cadence_apply(3600) == 21600);
     /* 0 switches the exemption off: every row at the global interval */
     cadence_policy off = {21600, 0, 0, 0};
-    assert(cadence_set(&db, &off, "ops@example.test", &e) == 0);
+    assert(cadence_set(&db, &off, "user-ops-1", &e) == 0);
     assert(cadence_apply(10) == 21600 && !strcmp(cadence_mode_for(10), "global"));
     /* a raised limit exempts more rows */
     cadence_policy wide = {21600, 0, 0, 3600};
-    assert(cadence_set(&db, &wide, "ops@example.test", &e) == 0);
+    assert(cadence_set(&db, &wide, "user-ops-1", &e) == 0);
     assert(cadence_apply(3600) == 3600 && cadence_apply(3601) == 21600);
     cadence_policy bad = {0, 0, 0, -1};
     assert(cadence_set(&db, &bad, NULL, &e) != 0 && strstr(e, "negative"));
@@ -194,10 +194,10 @@ int main(void) {
     printf("  realtime: persisted, clamps still apply, 0 switches it off, refusals by name\n");
 
     /* it survives a re-init, including the stored 0 (an operator's choice) */
-    assert(cadence_set(&db, &off, "ops@example.test", &e) == 0);
+    assert(cadence_set(&db, &off, "user-ops-1", &e) == 0);
     cadence_init(&db);
     assert(cadence_get().realtime_max_sec == 0 && cadence_apply(10) == 21600);
-    cadence_set(&db, &wide, "ops@example.test", &e);
+    cadence_set(&db, &wide, "user-ops-1", &e);
     cadence_init(&db);
     assert(cadence_get().realtime_max_sec == 3600);
     /* a policy saved BEFORE the key existed reads as the default, not as off */
@@ -217,7 +217,7 @@ int main(void) {
 
     /* GET: the field, the exempt-row count, and the estimate counting it */
     cadence_policy gl = {21600, 0, 0, 300};
-    assert(cadence_set(&db, &gl, "ops@example.test", &e) == 0);
+    assert(cadence_set(&db, &gl, "user-ops-1", &e) == 0);
     char *js = cadence_json(&db);
     cJSON *j = cJSON_Parse(js);
     assert(j);
@@ -263,7 +263,7 @@ int main(void) {
 
   printf("  boot: an invalid stored or env policy is ignored, not honoured\n");
 
-  assert(cadence_set(&db, &none, "ops@example.test", &err) == 0);
+  assert(cadence_set(&db, &none, "user-ops-1", &err) == 0);
   db_close(&db);
   printf("test_cadence: all passed\n");
   return 0;

@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { LuRefreshCw, LuChevronDown, LuChevronRight } from 'react-icons/lu';
+import { Link } from 'react-router';
+import { LuChevronDown, LuChevronRight } from 'react-icons/lu';
 import { useApi } from '../../hooks/useApi.js';
-import { Page, Card, Pill, Button, Input, Segmented, ErrorNotice, EmptyState, LoadingState, BoundNote, cx } from '../ui/kit.jsx';
+import { Page, Card, Pill, Button, Segmented, ErrorNotice, EmptyState, LoadingState, BoundNote, cx, RefreshButton, SearchInput, LinkButton } from '../ui/kit.jsx';
 import { relativeTime } from '../../utils/time.js';
 import { fmtCount, statusTone } from '../../utils/sourceFormat.js';
 
@@ -81,7 +81,7 @@ function GroupSection({ g, open, onToggle }) {
   const unassigned = g.key === 'grp_unassigned';
   return (
     <section className={cx('rounded-[12px] border', unassigned ? 'border-neon-red/40' : 'border-osint-border/60')}>
-      <button type="button" onClick={onToggle} className="w-full text-left p-3 hover:bg-white/5 rounded-t-[12px]">
+      <button type="button" onClick={onToggle} className="w-full text-left p-3 hover:bg-osint-panel rounded-t-[12px]">
         <div className="flex items-start gap-2">
           {open ? <LuChevronDown size={16} className="mt-1 text-osint-muted" /> : <LuChevronRight size={16} className="mt-1 text-osint-muted" />}
           <div className="min-w-0 flex-1">
@@ -128,7 +128,7 @@ export function SingletonFold({ items, groupKey }) {
   if (!items.length) return null;
   return (
     <div className="rounded-[10px] border border-osint-border/40">
-      <button type="button" onClick={() => setOpen((o) => !o)} className="w-full text-left px-3 py-2 text-[11px] text-osint-muted hover:bg-white/5 flex items-center gap-2" data-testid={`singletons-${groupKey}`}>
+      <button type="button" onClick={() => setOpen((o) => !o)} className="w-full text-left px-3 py-2 text-[11px] text-osint-muted hover:bg-osint-panel flex items-center gap-2" data-testid={`singletons-${groupKey}`}>
         {open ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
         <span>{fmtCount(items.length)} single-source collector{items.length === 1 ? '' : 's'}</span>
       </button>
@@ -178,15 +178,16 @@ export default function CollectorsPage() {
   const toggle = (k) => setClosed((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; });
 
   return (
-    <Page wide title="Collectors"
-      subtitle={<span>Every source sits in exactly one collector, every collector under one heading · <Link to="/console/sources" className="text-accent hover:underline">all sources</Link></span>}
-      actions={<div className="flex gap-2">
-        <Button size="sm" onClick={() => { setAllOpen((v) => !v); setClosed(new Set()); }}>{allOpen ? 'collapse all' : 'expand all'}</Button>
-        <Button size="sm" onClick={() => reload()} title="Reload"><LuRefreshCw size={12} /></Button>
-      </div>}
+    <Page title="Collectors"
+      subtitle="Every source sits in exactly one collector, every collector under one heading."
+      actions={<>
+        <LinkButton to="/console/sources">All sources</LinkButton>
+        <Button onClick={() => { setAllOpen((v) => !v); setClosed(new Set()); }}>{allOpen ? 'Collapse all' : 'Expand all'}</Button>
+        <RefreshButton onClick={() => reload()} label="Reload collectors" />
+      </>}
     >
       <div className="flex flex-wrap items-center gap-2">
-        <Input className="flex-1 min-w-[200px]" placeholder="filter groups and collectors (key, label, 日本語, description)…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <SearchInput aria-label="Filter collectors" placeholder="filter groups and collectors (key, label, 日本語, description)…" value={q} onChange={(e) => setQ(e.target.value)} />
         <Segmented value={sort} onChange={setSort} options={[{ value: 'sources', label: 'most sources' }, { value: 'items', label: 'most items' }, { value: 'fetched', label: 'last fetched' }, { value: 'name', label: 'name' }]} />
       </div>
       {loading && rows.length === 0 && <LoadingState label="Loading collectors…" />}

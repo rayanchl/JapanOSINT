@@ -42,6 +42,18 @@ export function categoryLabel(cat) {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+// Country scope as the server states it (GET /api/layers `countries`,
+// `global`, `countries_basis`). Absent keys stay absent: "no claim" is a
+// different fact from "no countries" (layerCountryScope.js reads the gap).
+function countryFields(srv) {
+  if (!srv) return {};
+  const out = {};
+  if (Array.isArray(srv.countries)) out.countries = srv.countries.filter((c) => typeof c === 'string');
+  if (typeof srv.global === 'boolean') out.global = srv.global;
+  if (typeof srv.countries_basis === 'string') out.countries_basis = srv.countries_basis;
+  return out;
+}
+
 function pickModality(v) {
   return MODALITIES.includes(v) ? v : null;
 }
@@ -57,7 +69,7 @@ function pickModality(v) {
  *
  * Entry shape:
  *   { id, serverId, name, category, modality, data_type, kind, sources,
- *     records_geocoded, temporal, color, icon, endpoint, hidden, sensitive,
+ *     records_geocoded, counts_as_of, temporal, color, icon, endpoint, hidden, sensitive,
  *     subtitle, clientOnly, temporalKey, serverOrder }
  *
  * `serverOrder` is the layer's index in the server's response (null for a
@@ -94,6 +106,9 @@ export function buildCatalog(serverLayers, clientDefs) {
       kind: srv ? (srv.kind || null) : 'client',
       sources: srv && Array.isArray(srv.sources) ? srv.sources : [],
       records_geocoded: srv && Number.isFinite(srv.records_geocoded) ? srv.records_geocoded : null,
+      // when the server measured that count (its /api/layers listing is cached)
+      counts_as_of: srv && typeof srv.counts_as_of === 'string' ? srv.counts_as_of : null,
+      ...countryFields(srv),
       temporal: srv?.temporal || (def.temporal ? { field: def.temporalKey || 'year_month' } : null),
       // The temporal WINDOW selector in the panel filters on year_month-style
       // strings and only for layers the client table declared temporal; the
@@ -124,6 +139,8 @@ export function buildCatalog(serverLayers, clientDefs) {
       kind: srv.kind || null,
       sources: Array.isArray(srv.sources) ? srv.sources : [],
       records_geocoded: Number.isFinite(srv.records_geocoded) ? srv.records_geocoded : null,
+      counts_as_of: typeof srv.counts_as_of === 'string' ? srv.counts_as_of : null,
+      ...countryFields(srv),
       temporal: srv.temporal || null,
       temporalKey: null,
       clientTemporal: false,
@@ -191,6 +208,25 @@ export function truncationNotice(fc) {
   if (c.state !== 'loaded' || !c.truncated) return null;
   const total = Number.isFinite(c.available) ? c.available.toLocaleString() : 'unknown';
   return `Showing ${c.count.toLocaleString()} of ${total} records`;
+}
+
+/**
+ * In-band statement of a TIME-WINDOWED view (server `_meta.window`, from a
+ * layer's declared default window in core/layers.def, e.g. GDELT's last 24
+ * hours): what the window is and how many stored records it leaves out.
+ * Null when the layer was served whole. An unknown count is said, not
+ * guessed.
+ */
+export function windowNotice(fc) {
+  const w = fc?._meta?.window;
+  if (!w || !Number.isFinite(w.seconds) || w.seconds <= 0) return null;
+  const s = w.seconds;
+  const span = s % 86400 === 0 ? `${s / 86400} day${s === 86400 ? '' : 's'}`
+    : s % 3600 === 0 ? `${s / 3600} h` : `${s} s`;
+  const outside = Number.isFinite(w.records_outside)
+    ? `${w.records_outside.toLocaleString()} older stored record${w.records_outside === 1 ? '' : 's'} not loaded`
+    : 'older stored records not counted';
+  return `Last ${span} only (by publication time, from ${w.from || 'unknown'}); ${outside}`;
 }
 
 /**

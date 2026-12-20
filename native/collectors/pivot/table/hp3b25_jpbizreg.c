@@ -33,7 +33,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"pivot\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?Query={q}&Count=1000",
+    .url = "https://www.kkj.go.jp/api/?Query={q}&Count=1000",   /* exhaustive-ok: KKJ caps Count at 1,000 (Count=1001 returns 1,000) and ignores every offset (Start=1001 returns the same page), measured 2026-12-13; an entity search has no date window to walk, and the shortfall is stated in-band from <SearchHits> (hpengine truncation notice) */
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
     .date_keys = "CftIssueDate,Date",
@@ -74,7 +74,7 @@ static const hp_source HP3B25_JPBIZREG[] = {
     .lang = "ja",
     .tags = "\"japan\",\"procurement\",\"tender\",\"kkj\",\"organisation\",\"pivot\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kkj.go.jp/api/?Organization_Name={q}&Count=1000",
+    .url = "https://www.kkj.go.jp/api/?Organization_Name={q}&Count=1000",   /* exhaustive-ok: KKJ caps Count at 1,000 and ignores every offset (measured 2026-12-13); the shortfall is stated in-band from <SearchHits> (hpengine truncation notice) */
     .array_path = "SearchResult",
     .body_keys = "ProjectDescription",
     .date_keys = "CftIssueDate,Date",

@@ -10,7 +10,7 @@
  * Parse note: station_information here is NOT physical docks — every entry is
  * is_virtual_station:true, a mandated parking bay. trn_gbfs_stations tags those
  * rows geo_precision="parking-zone" so a bay is never read as survey-grade
- * infrastructure. The vehicle feed is capped per run (5,000+ vehicles, 5-minute
+ * infrastructure. The vehicle feed is stored whole (5,000+ vehicles, 5-minute
  * refresh).
  */
 #include "lib/jocore.h"
@@ -19,7 +19,7 @@
 static int run(const source_ctx *ctx, intel_sink *sink) {
   int v = trn_gbfs_vehicles(ctx, sink, "gbfs-dott-brussels", "Dott Brussels",
       "https://gbfs.api.ridedott.com/public/v2/brussels/free_bike_status.json",
-      NULL, 4000);
+      NULL, 0);
   if (v < 0) return -1;                      /* the fetch itself failed */
 
   trn_gbfs_cfg cfg = {

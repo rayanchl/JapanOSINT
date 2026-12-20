@@ -6,6 +6,7 @@
 #include "lib/threatintel.h"
 #include "core/httpclient.h"
 #include "third_party/cJSON.h"
+#include "_credential_notice.inc"   /* jo_needs_credential: the missing secret */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -153,6 +154,16 @@ static cJSON *run_fetch(const char *key, const source_ctx *ctx, void *ud) {
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
+  /* Basic auth needs BOTH halves. With the id set and the secret missing,
+   * threatintel_collect's gate passes and the fetch returned NULL: a bare -1
+   * that read as a broken upstream. It is a missing credential. */
+  const char *id = jo_getenv("CENSYS_API_ID");
+  const char *secret = jo_getenv("CENSYS_API_SECRET");
+  if (id && *id && (!secret || !*secret))
+    return jo_needs_credential(sink, ctx->source_id, ctx->source_id,
+                               (const char *[]){ "CENSYS_API_SECRET", NULL },
+                               CENSYS_URL,
+                               "set CENSYS_API_SECRET beside CENSYS_API_ID in .env");
   int n = threatintel_collect(ctx, sink, "CENSYS_API_ID", NULL,
                               run_fetch, NULL);
   return n >= 0 ? 0 : -1;

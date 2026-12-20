@@ -50,6 +50,13 @@ def exported(src):
     return names
 
 
+def exported_data(src):
+    """Non-static column-0 data definitions: a generated table module such as
+    core/country_geo.gen.c defines no function, only `const T NAME[] = ...`."""
+    return set(re.findall(r'^(?!static\b)[A-Za-z_][\w \t\*]*?[\s\*]([A-Za-z_]\w*)\s*(?:\[\s*\])?\s*=',
+                          src, flags=re.M))
+
+
 def load_allow(path):
     allow = {}
     if os.path.exists(path):
@@ -76,10 +83,16 @@ def analyse(root, allow_path):
         if base + ".c" in incs or base + ".h" in incs:
             why = "includes " + base
         else:
-            for fn in sorted(exported(read(m))):
+            src = read(m)
+            for fn in sorted(exported(src)):
                 if re.search(r'\b' + re.escape(fn) + r'\s*\(', stripped):
                     why = "calls " + fn
                     break
+            if why is None and not exported(src):
+                for sym in sorted(exported_data(src)):
+                    if re.search(r'\b' + re.escape(sym) + r'\b', stripped):
+                        why = "reads " + sym
+                        break
         res.append((rel, why))
     return res, load_allow(allow_path)
 

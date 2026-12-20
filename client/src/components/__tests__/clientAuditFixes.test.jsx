@@ -3,7 +3,7 @@
 import React from 'react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, renderHook, cleanup, screen, waitFor, act, fireEvent } from '@testing-library/react';
-import { MemoryRouter, Routes, Route } from 'react-router-dom';
+import { MemoryRouter, Routes, Route } from 'react-router';
 import { pageBound } from '../../hooks/usePagedList.js';
 import { usePaged, nextCursorOf } from '../../hooks/useCases.js';
 import { rejectBodyError, ApiError } from '../../api/client.js';

@@ -13,7 +13,7 @@
 import React from 'react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, cleanup, screen, waitFor, fireEvent } from '@testing-library/react';
-import { MemoryRouter, Routes, Route } from 'react-router-dom';
+import { MemoryRouter, Routes, Route } from 'react-router';
 import SourcesListPage, { readFilters, writeFilters } from '../SourcesListPage.jsx';
 import SourceDetailPage, { SummaryCard, SettingsSection } from '../SourceDetailPage.jsx';
 import CollectorsPage, { groupCollectors } from '../../collectors/CollectorsPage.jsx';
@@ -151,7 +151,7 @@ describe('SourceDetailPage', () => {
     expect(screen.getByText(/docs\/x.tsv:4/)).toBeTruthy();                 // provenance row
     expect(screen.getAllByText(/2.0 KB/).length).toBeGreaterThan(0);         // db text size (data + size sections)
     expect(screen.getAllByText(new RegExp(NOT_MEASURED)).length).toBeGreaterThan(0);   // nulls say so
-    expect(screen.getByText(/this source has never run/)).toBeTruthy();
+    expect(screen.getByText(/this source has never run/i)).toBeTruthy();
     expect(screen.getAllByText(/never run|no runs in 30 days/).length).toBeGreaterThan(0);   // transfer rows say so for a source that never ran
   });
   it('shows the llm status and the facts, never prose, when the model is unreachable', async () => {

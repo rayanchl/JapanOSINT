@@ -32,10 +32,11 @@ export const PHASE_LABEL = {
   agents_working: 'Running services', preliminary_results: 'Preliminary results',
   awaiting_review: 'Awaiting review', followup_analyzing: 'Follow-up analysis',
   aggregating: 'Aggregating', completed: 'Completed', error: 'Error',
+  cancelled: 'Cancelled',
 };
 
 export function isTerminal(snap) {
-  return Boolean(snap && (snap.done || snap.phase === 'completed' || snap.phase === 'error'));
+  return Boolean(snap && (snap.done || snap.phase === 'completed' || snap.phase === 'error' || snap.phase === 'cancelled'));
 }
 
 export function stageFailures(snap) {
@@ -64,6 +65,12 @@ export function stageOrdinalForPercent(p) {
 /** [{stage, state}] with state ∈ done | current | pending | error. */
 export function pipelineStages(snap) {
   if (!snap) return STAGES.map((s, i) => ({ stage: s, state: i === 0 ? 'current' : 'pending' }));
+  // Stopped by its owner at an entity review (progress.c "cancelled"): the
+  // stages it reached are done, the rest never ran — nothing failed.
+  if (snap.phase === 'cancelled') {
+    const k = stageOrdinalForPercent(snap.progress_percent);
+    return STAGES.map((s, i) => ({ stage: s, state: i <= k ? 'done' : 'pending' }));
+  }
   if (snap.done || snap.phase === 'completed') {
     // A completed run is not a successful one: a stage that produced
     // nothing is painted as an error even though the run walked past it.
@@ -92,13 +99,17 @@ export function targetStageIndex(snap) {
 
 export function currentStageTitle(snap) {
   if (snap?.phase === 'error') return 'Error';
+  if (snap?.phase === 'cancelled') return 'Cancelled';
   const cur = pipelineStages(snap).find((r) => r.state === 'current');
   return cur ? cur.stage.title : STAGES[LAST_STAGE].title;
 }
 
 export function roundSuffix(snap) {
   const r = Number(snap?.current_round) || 0;
-  return r > 0 ? ` · round ${r}/${snap?.max_rounds ?? 5}` : '';
+  if (r <= 0) return '';
+  // "/N" only when the server said how many rounds there are.
+  const max = Number(snap?.max_rounds);
+  return Number.isFinite(max) && max > 0 ? ` · round ${r}/${max}` : ` · round ${r}`;
 }
 
 /** Human wording for the codes pipeline.c emits; unknown codes fall back to
@@ -112,6 +123,10 @@ export function stageErrorHeadline(code) {
     case 'llm_empty': return 'The analysis model returned nothing usable';
     case 'no_entities_extracted': return 'No entities could be extracted';
     case 'service_catalogue_bounded': return 'Service catalogue was trimmed to fit';
+    case 'review_continue': return 'Entities reviewed before the round';
+    case 'review_finish': return 'Investigation ended at review';
+    case 'review_cancel': return 'Run cancelled at review';
+    case 'review_timed_out': return 'Review not answered in time; the round ran';
     default: return String(code || '').replace(/_/g, ' ');
   }
 }
@@ -182,19 +197,22 @@ export const SearchLinks = {
     return (snap?.results?.services || []).filter((r) => serviceDisplayName(r.name) === service);
   },
   /** Underlying providers a service hit, aggregated across its per-entity calls
-   *  (deduped by name; records summed ONLY when measured; any non-ok status wins). */
+   *  (deduped by name; records summed ONLY when measured; any non-ok status wins).
+   *  A provider whose status the server did not report has status null
+   *  ("status not reported"), never 'ok'; null loses only to a stated failure. */
   sourcesOf(service, snap) {
     const order = [];
     const acc = new Map();
     for (const r of snap?.results?.services || []) {
       if (serviceDisplayName(r.name) !== service) continue;
       for (const s of r.sources || []) {
-        const st = s.status || 'ok';
+        const st = s.status || null;
         const cur = acc.get(s.name);
         if (cur) {
           if (typeof s.records === 'number') cur.records = (cur.records ?? 0) + s.records;
           if (typeof s.requests === 'number') cur.requests = (cur.requests ?? 0) + s.requests;
-          if (st !== 'ok') cur.status = st;
+          if (st && st !== 'ok') cur.status = st;
+          else if (!st && cur.status === 'ok') cur.status = null;
           if (!cur.detail && s.detail) cur.detail = s.detail;
         } else {
           order.push(s.name);

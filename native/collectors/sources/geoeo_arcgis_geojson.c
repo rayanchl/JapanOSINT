@@ -25,7 +25,9 @@
  *    zero rows and reports success.
  *  - outFields must be '*' on the WFIGS layer; naming a subset is what triggers
  *    that 400.
- *  - exceededTransferLimit is surfaced in the log when the page was truncated.
+ *  - exceededTransferLimit is followed: the query pages with resultOffset
+ *    until the layer stops flagging it (arcgis_fetch_all), and a walk cut
+ *    short files a truncation notice.
  *  - The NCEI service is named web_mercator, but f=geojson reprojects to WGS84
  *    degrees (verified: -72.42, 39.60 is off New Jersey). NO mercator inverse is
  *    applied — doing so would move every track.
@@ -40,6 +42,8 @@
  */
 #include "source.h"
 #include "lib/feedlib.h"
+#include "lib/jocore.h"
+#include "lib/pagewalk.h"
 #include "geoeo_common.inc"
 
 #define NIFC_URL                                                              \
@@ -80,9 +84,57 @@ static cJSON *arcgis_fetch(const source_ctx *ctx, const char *sid,
     cJSON_Delete(doc);
     return NULL;
   }
-  cJSON *props = cJSON_GetObjectItem(doc, "properties");
-  if (props && cJSON_IsTrue(cJSON_GetObjectItem(props, "exceededTransferLimit")))
-    fprintf(stderr, "[%s] page truncated (exceededTransferLimit)\n", sid);
+  return doc;
+}
+
+/* 1 when the layer says this page was cut at its transfer limit. f=geojson
+ * puts the flag under "properties"; f=json at the top level. */
+static int arcgis_exceeded(const cJSON *doc) {
+  const cJSON *props = cJSON_GetObjectItem(doc, "properties");
+  return cJSON_IsTrue(cJSON_GetObjectItem(props, "exceededTransferLimit")) ||
+         cJSON_IsTrue(cJSON_GetObjectItem(doc, "exceededTransferLimit"));
+}
+
+/* Every page of a layer query. The query asks resultRecordCount=N, and a
+ * layer with more answers exceededTransferLimit:true — which used to be only
+ * logged, so every NIFC / NCEI / 3DEP run kept its first page and dropped the
+ * rest without a word (rule 2). This pages with resultOffset while the layer
+ * says it was cut, up to jo_page_max() pages ($JO_PAGE_MAX); a walk stopped by
+ * that ceiling or by a refused later page files a truncation notice. Returns
+ * page 1's document with EVERY page's features moved into its "features", or
+ * NULL when page 1 failed. */
+static cJSON *arcgis_fetch_all(const source_ctx *ctx, intel_sink *sink,
+                               const char *sid, const char *url) {
+  cJSON *doc = arcgis_fetch(ctx, sid, url);
+  if (!doc) return NULL;
+  cJSON *all = cJSON_GetObjectItem(doc, "features");
+  int more = arcgis_exceeded(doc);
+  long offset = cJSON_GetArraySize(all);
+  int pages = 1, page_max = jo_page_max(NULL);
+  const char *stop = NULL;
+  while (more) {
+    if (pages >= page_max) { stop = "the page ceiling ($JO_PAGE_MAX) was reached"; break; }
+    if (ctx->cancel && *ctx->cancel) { stop = "the run was cancelled"; break; }
+    char purl[1024];
+    snprintf(purl, sizeof purl, "%s&resultOffset=%ld", url, offset);
+    cJSON *pg = arcgis_fetch(ctx, sid, purl);
+    if (!pg) { stop = "a later page was refused or was an ArcGIS error"; break; }
+    pages++;
+    cJSON *feats = cJSON_GetObjectItem(pg, "features");
+    int got = cJSON_GetArraySize(feats);
+    while (cJSON_GetArraySize(feats) > 0)
+      cJSON_AddItemToArray(all, cJSON_DetachItemFromArray(feats, 0));
+    more = arcgis_exceeded(pg);
+    cJSON_Delete(pg);
+    if (got == 0) {
+      if (more) stop = "the layer flagged more records but returned an empty page";
+      break;
+    }
+    offset += got;
+  }
+  if (stop)
+    jo_truncation_notice_ex(sink, sid, url, cJSON_GetArraySize(all), -1, stop,
+      "raise $JO_PAGE_MAX or re-run; the layer pages with resultOffset", NULL);
   return doc;
 }
 
@@ -161,7 +213,7 @@ static int arcgis_emit(intel_sink *sink, cJSON *feats, const char *sid,
 
 /* ---- NIFC wildfires: richer title/summary from known WFIGS attributes ---- */
 static int nifc_run(const source_ctx *ctx, intel_sink *sink) {
-  cJSON *doc = arcgis_fetch(ctx, "nifc-wildfires", NIFC_URL);
+  cJSON *doc = arcgis_fetch_all(ctx, sink, "nifc-wildfires", NIFC_URL);
   if (!doc) return -1;
 
   static const char *NAMEK[] = { "IncidentName", "attr_IncidentName",
@@ -242,7 +294,7 @@ static int nifc_run(const source_ctx *ctx, intel_sink *sink) {
 }
 
 static int ncei_run(const source_ctx *ctx, intel_sink *sink) {
-  cJSON *doc = arcgis_fetch(ctx, "ncei-multibeam", NCEI_MB_URL);
+  cJSON *doc = arcgis_fetch_all(ctx, sink, "ncei-multibeam", NCEI_MB_URL);
   if (!doc) return -1;
   static const char *NAMEK[] = { "SURVEY_ID", "survey_id", "SURVEY", "NAME",
                                  "survey_name", "PLATFORM", "platform_name",
@@ -259,7 +311,7 @@ static int ncei_run(const source_ctx *ctx, intel_sink *sink) {
 }
 
 static int tdep_run(const source_ctx *ctx, intel_sink *sink) {
-  cJSON *doc = arcgis_fetch(ctx, "usgs-3dep-index", TDEP_URL);
+  cJSON *doc = arcgis_fetch_all(ctx, sink, "usgs-3dep-index", TDEP_URL);
   if (!doc) return -1;
   static const char *NAMEK[] = { "project", "PROJECT", "workunit", "WORKUNIT",
                                  "project_id", "Project", "prod_name",

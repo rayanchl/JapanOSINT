@@ -33,10 +33,12 @@ export default function StationPopup({ properties }) {
 
   const shownError = stationUid ? error : 'No stationUid';
   if (shownError) return <div className="text-xs text-red-400">{shownError}</div>;
-  if (!data) return <div className="text-xs text-gray-500">Loading…</div>;
+  if (!data) return <div className="text-xs text-osint-muted">Loading…</div>;
 
-  const now = new Date();
-  const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+  // The timetable is Japan service time (UTC+9, no DST): read the JST wall
+  // clock from UTC, never the viewer's own zone.
+  const now = new Date(new Date().getTime() + 9 * 3600_000);
+  const nowSec = now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds();
 
   const lines = Array.isArray(data.lines) ? data.lines : [];
   const alerts = Array.isArray(data.alerts) ? data.alerts : [];
@@ -46,18 +48,18 @@ export default function StationPopup({ properties }) {
   return (
     <div className="space-y-2">
       <div className="flex items-baseline justify-between gap-2">
-        <div className="text-sm font-medium text-gray-200">{data.station.name}</div>
+        <div className="text-sm font-medium text-osint-text">{data.station.name}</div>
         {isCluster && memberCount > 1 && (
-          <span className="text-[9px] uppercase tracking-wider text-gray-500">
+          <span className="text-[9px] uppercase tracking-wider text-osint-muted">
             {memberCount} platforms
           </span>
         )}
       </div>
       {data.station.name_ja && data.station.name_ja !== data.station.name && (
-        <div className="text-[11px] text-gray-400">{data.station.name_ja}</div>
+        <div className="text-[11px] text-osint-muted">{data.station.name_ja}</div>
       )}
       {data.station.operator && (
-        <div className="text-[10px] text-gray-500 font-mono">{data.station.operator}</div>
+        <div className="text-[10px] text-osint-muted font-mono">{data.station.operator}</div>
       )}
       {lines.length > 0 && (
         <div className="flex flex-wrap gap-1">

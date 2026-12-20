@@ -2430,12 +2430,15 @@ static const hp_source HP3B22_DEEPARCHIVE[] = {
       "undocumented JSON form of the EDGAR archive directory and is how "
       "bulk filers discover new index files." },
 
-  { .id = "SEC_EDGAR_DAILY_INDEX_CURRENT_QTR_LISTING", .name = "SEC EDGAR - current-quarter daily index files",
-    .category = "finance", .portal = "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR3/",
+  /* The current quarter, from the run's own date: {date:%Y} and {quarter}
+   * (lib/datetok.c) render the same UTC day, so the year and QTR<n> always
+   * agree. It was pinned to 2026/QTR3 while named "current quarter". */
+  { .id = "SEC_EDGAR_DAILY_INDEX_CURRENT_QTR_LISTING", .name = "SEC EDGAR - current quarter daily index files",
+    .category = "finance", .portal = "https://www.sec.gov/Archives/edgar/daily-index/",
     .record_type = "archive-directory-entry",
     .tags = "\"sec\",\"edgar\",\"archive\",\"directory\",\"listing\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR3/index.json",
+    .url = "https://www.sec.gov/Archives/edgar/daily-index/{date:%Y}/QTR{quarter}/index.json",
     .array_path = "directory.item",
     .date_keys = "last-modified",
     .id_keys = "href,name",
@@ -2443,10 +2446,10 @@ static const hp_source HP3B22_DEEPARCHIVE[] = {
     .link_keys = "href",
     .title_keys = "name",
     .description = "SEC EDGAR archive listing: every daily index file of the current "
-      "quarter: the company, form, master and XBRL index for each "
-      "filing day, with modification timestamps. A new file appears "
-      "each business day and its timestamp is when EDGAR closed that "
-      "day's index. Each entry is a file or folder with its name, type, "
+      "calendar quarter (UTC): the company, form, master and XBRL index "
+      "for each filing day so far, with modification timestamps; a new "
+      "file appears each business day and its timestamp is when EDGAR "
+      "closed that day's index. Each entry is a file or folder with its name, type, "
       "last-modified date, size and link. The listing is the "
       "undocumented JSON form of the EDGAR archive directory and is how "
       "bulk filers discover new index files." },

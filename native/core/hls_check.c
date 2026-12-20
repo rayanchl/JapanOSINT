@@ -1,6 +1,7 @@
 /* core/hls_check.c — see hls_check.h. */
 #include "hls_check.h"
 #include "hostgate.h"
+#include "urlredact.h"
 #include <curl/curl.h>
 #include <ctype.h>
 #include <stdio.h>
@@ -23,8 +24,11 @@ typedef struct {
   char hosts[HLS_HOST_MEMO][256];
 } hls_walk;
 
+/* `a` is always a URL: it reaches logs and err strings as scheme://host/path
+ * (url_redact), never with its userinfo or query. */
 static void set_why(char *why, size_t cap, const char *fmt, const char *a) {
-  if (why && cap) snprintf(why, cap, fmt, a ? a : "");
+  char lu[URL_REDACT_MAX];
+  if (why && cap) snprintf(why, cap, fmt, url_redact(a, lu, sizeof lu));
 }
 
 /* ── resolution ─────────────────────────────────────────────────────────── */
@@ -131,7 +135,9 @@ static int fetch_playlist(const char *url, char **text, char *why, size_t cap) {
 #endif
   curl_easy_setopt(e, CURLOPT_TIMEOUT_MS, (long)HLS_TIMEOUT_MS);
   curl_easy_setopt(e, CURLOPT_CONNECTTIMEOUT_MS, 5000L);
-  curl_easy_setopt(e, CURLOPT_USERAGENT, "JapanOSINT/1.0 (+native)");
+  /* The same agent ffmpeg is given (-user_agent, core/ffmpeg.c), so a server
+   * that varies its answer by agent answers this check as it answers ffmpeg. */
+  curl_easy_setopt(e, CURLOPT_USERAGENT, HLS_FETCH_UA);
   curl_easy_setopt(e, CURLOPT_NOSIGNAL, 1L);
   CURLcode rc = curl_easy_perform(e);
   long code = 0;
@@ -178,7 +184,9 @@ static int judge_url(hls_walk *w, const char *url, char *why, size_t cap) {
     if (!strcmp(w->hosts[i], host)) return HLS_OK;   /* already judged */
   int hg = hostgate_camera_url_check(u, 1);
   if (hg != HG_URL_OK) {
-    if (why && cap) snprintf(why, cap, "playlist names %s: %s", url, hostgate_url_reason(hg));
+    char lu[URL_REDACT_MAX];
+    if (why && cap) snprintf(why, cap, "playlist names %s: %s",
+                             url_redact(url, lu, sizeof lu), hostgate_url_reason(hg));
     return HLS_BLOCKED;
   }
   if (w->nhosts < HLS_HOST_MEMO)
@@ -204,7 +212,14 @@ static int check_url(hls_walk *w, const char *url, int depth, int follow,
   char *text = NULL;
   const char *u = !strncasecmp(url, "hls+", 4) ? url + 4 : url;
   rc = fetch_playlist(u, &text, why, cap);
-  if (rc <= 0) return rc;            /* not a playlist (0) or a refusal */
+  if (rc < 0) return rc;             /* a refusal */
+  if (rc == 0) {
+    /* The parent playlist names this as a playlist, and ffmpeg will read it
+     * as one, but it did not read as one here. Not judged, so refused: the
+     * same server may answer ffmpeg differently (fail closed). */
+    set_why(why, cap, "%s is named as a playlist but did not read as one", u);
+    return HLS_UNREADABLE;
+  }
   rc = check_text(w, u, text, depth + 1, follow, why, cap);
   free(text);
   return rc;

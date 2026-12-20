@@ -124,10 +124,10 @@ static int exif_run(const source_ctx *ctx, intel_sink *sink) {
   /* The query's own URL: strict ruleset, every hop re-judged (audit 2026-12-07). */
   if (http_request_strict(ctx->http, "GET", url, NULL, NULL, 0, 15000, 1, 1, &hr) != 0 ||
       hr.status != 200 || !hr.body || hr.body_len < 4) {
-    fprintf(stderr, "[EXIF_EXTRACTOR] fetch failed status=%ld len=%zu %s\n",
-            hr.status, hr.body_len, url);
+    fprintf(stderr, "[EXIF_EXTRACTOR] fetch failed status=%ld len=%zu\n",
+            hr.status, hr.body_len);   /* no URL: its query may carry a key */
     http_response_free(&hr);
-    return 0;
+    return -1;                       /* the image was not obtained: not "no EXIF" */
   }
 
   cJSON *data = cJSON_CreateObject();

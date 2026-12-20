@@ -119,6 +119,19 @@ int main(void) {
   ok(zip_find_entry((char *)z.b, z.n, "nope.txt", &n) == NULL, "absent name -> NULL");
   ok(zip_find_entry((char *)z.b, z.n, NULL, &n) == NULL && n == 0, "NULL name -> NULL, out_len zeroed");
 
+  {
+    /* Audit 2026-12-12: a DIRECTORY as the first entry ("data/", stored,
+     * size 0) returned the whole rest of the archive as the first member. */
+    ent_t ed[2] = { {"data/", "", 0, 0}, {"data/a.csv", csv, strlen(csv), 8} };
+    size_t co, cp[2], lp[2];
+    buf_t zd = build(ed, 2, &co, cp, lp);
+    r = zip_first_entry((char *)zd.b, zd.n, &n);
+    ok(r && n == strlen(csv) && !memcmp(r, csv, n),
+       "a directory first entry is skipped: the first FILE is returned, not the rest of the archive");
+    free(r);
+    free(zd.b);
+  }
+
   printf("-- hostile input\n");
   ok(zip_first_entry(NULL, 0, &n) == NULL, "NULL buffer");
   ok(zip_first_entry("PK\3\4", 4, &n) == NULL, "shorter than a local header");

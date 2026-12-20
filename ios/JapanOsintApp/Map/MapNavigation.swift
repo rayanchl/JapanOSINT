@@ -18,6 +18,9 @@ enum AppTab: Int { case map = 0, intel = 1, console = 3, search = 4, cases = 5 }
 enum ConsoleDestination: Hashable {
     case sources, database, scheduler, cameras, followLog, apiKeys, alerts, settings, workspace, admin
     case aoi, watchlists, breachMonitors
+    /// Entity merge-review queue: readable by any workspace member,
+    /// decided by the platform operator (`EntityMergeReviewView`).
+    case entityMerges
 }
 
 /// Segments of the Cases tab (`CasesHub`): server-side cases, starred map
@@ -36,12 +39,13 @@ enum CasesSegment: String, CaseIterable, Identifiable {
 
 /// Segments of Console › Alerts (`AlertsHub`).
 enum AlertsSegment: String, CaseIterable, Identifiable {
-    case inbox, rules, timeline
+    case inbox, rules, digest, timeline
     var id: String { rawValue }
     var label: String {
         switch self {
         case .inbox:    return "Inbox"
         case .rules:    return "Rules"
+        case .digest:   return "Digest"
         case .timeline: return "Timeline"
         }
     }

@@ -91,6 +91,18 @@ endif
 override CFLAGS += $(HARDEN_CFLAGS) -Wformat-security
 ifeq ($(UNAME_S),Linux)
   override LDFLAGS += -pie -Wl,-z,relro,-z,now
+  # Packed relative relocations (DT_RELR). The registry is ~255k static
+  # source_def structs full of string pointers, and in a PIE every pointer is
+  # a 24-byte RELA entry; RELR stores runs of them in a few bytes. Needs
+  # binutils >= 2.38 and glibc >= 2.36 (Ubuntu 24.04, the CI and Docker base).
+  # Probed, not assumed: an older ld only WARNS on an unknown -z option, and a
+  # new ld over an old glibc links a binary the loader refuses
+  # (GLIBC_ABI_DT_RELR), so the flag is added only when a trivial PIE links
+  # with no output at all AND runs.
+  RELR_OK := $(shell t=$$(mktemp) && out=$$(printf 'int main(void){return 0;}\n' | $(CC) -x c - -pie -Wl,-z,pack-relative-relocs -o "$$t" 2>&1) && [ -z "$$out" ] && "$$t" && echo ok; rm -f "$$t")
+  ifeq ($(RELR_OK),ok)
+    override LDFLAGS += -Wl,-z,pack-relative-relocs
+  endif
 else
   override LDFLAGS += -pie
 endif
@@ -143,7 +155,13 @@ $(OBJ)/third_party/picohttpparser.o: third_party/picohttpparser.c
 
 $(OBJ)/%.o: %.c
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(TABLE_DEBUG) -c $< -o $@
+
+# Generated row tables are data, not code anyone steps through: -g1 keeps
+# function names and line tables (backtraces) and drops local-variable info.
+# Measured on hp3b25_jpbizreg.o: 186,896 -> 177,464 bytes (-5%); text/data
+# unchanged. A later -g level overrides the earlier one in GCC and clang.
+$(OBJ)/collectors/pivot/table/%.o $(OBJ)/collectors/feed/generated/%.o: TABLE_DEBUG := -g1
 
 # DELETING A COLLECTOR MUST RELINK. `$(BIN): $(OBJS)` only notices a
 # prerequisite that is NEWER than the binary; one that disappeared from the
@@ -173,8 +191,35 @@ $(BIN): $(OBJS) $(OBJLIST)
 test-coverage-list:
 	python3 tools/audit_test_coverage.py
 
+# The binary refuses the built-in database (the live one) without JO_DB, so
+# the selftest names a scratch file of its own (core/db.c db_default_path).
 selftest: $(BIN)
-	./$(BIN) --selftest
+	@mkdir -p .run
+	JO_DB=.run/selftest.db ./$(BIN) --selftest
+
+# ── harnesses that need a built binary and are run by hand ──────────────────
+# Not CI gates: contract diffs the C server against Node captures from before
+# 2026-05-17 (some diffs are known and listed in the script), rank-contract
+# asserts ranking shapes on a WARM database you point it at, and the two bench
+# targets print numbers rather than pass/fail. Each runs on a scratch DB
+# unless JO_DB (contract, rank-contract) or JO_BENCH_DB (bench) names a COPY.
+.PHONY: contract rank-contract bench bench-sink
+contract: $(BIN)
+	@mkdir -p .run
+	JO_DB=$${JO_DB:-$(CURDIR)/.run/contract.db} bash tests/contract/run.sh
+rank-contract: $(BIN)
+	@test -n "$$JO_DB" || { echo "rank-contract: set JO_DB to a COPY of a populated database"; exit 2; }
+	bash tests/contract/rank_contract.sh
+bench: $(BIN)
+	bash tests/bench/run.sh
+bench-sink: $(BIN)
+	@mkdir -p .run/bench-sink
+	$(CC) $(CFLAGS) tests/bench/bench_sink_rewrite.c \
+	  $$(find $(OBJ) -name '*.o' ! -name main.o) -o .run/bench-sink/bench_sink $(LDFLAGS) $(LDLIBS)
+	rm -f .run/bench-sink/b.db*; \
+	JO_DB=$(CURDIR)/.run/bench-sink/b.db JO_SCHEMA=$(CURDIR)/core/schema.sql \
+	  .run/bench-sink/bench_sink $${N:-20000}; rc=$$?; \
+	rm -f .run/bench-sink/bench_sink .run/bench-sink/b.db*; exit $$rc
 
 # ── one source of truth for dependency resolution ───────────────────────────
 # tests/unit/run.sh used to re-derive its own link line with a bare
@@ -281,7 +326,7 @@ gtfsrttest:
 authtest:
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o bin/auth_jwk_test tests/auth_jwk_test.c \
-	  core/jo_codec.c third_party/cJSON.c $(LDLIBS)
+	  core/jo_codec.c lib/joenv.c third_party/cJSON.c $(LDLIBS)
 	./bin/auth_jwk_test
 
 # Unit/contract tests. Each test #includes the .c it exercises so it can reach
@@ -457,6 +502,18 @@ lint-baseline:
 source-count:
 	@python3 tools/lint_sources.py --count
 
+# The count line in CLAUDE.md is generated from the two floor files, between
+# `source-count:begin/end` markers (tools/source_count_line.py); the history
+# prose around it stays hand-written. Both *-floor-record targets rewrite it,
+# so recording a floor and stating it are one step. -check fails when the
+# line and the floors disagree.
+COUNT_LINE_FILES := ../CLAUDE.md
+.PHONY: source-count-line source-count-line-check
+source-count-line:
+	@python3 tools/source_count_line.py --write $(COUNT_LINE_FILES)
+source-count-line-check:
+	@python3 tools/source_count_line.py --check $(COUNT_LINE_FILES)
+
 # Regenerate core/collectors.def from the binary's OWN registry. The census
 # used to mean: start a server on a scratch DB, GET /api/collectors, convert
 # it to TSV, run the generator by hand, rebuild — a manual loop that let a
@@ -469,12 +526,19 @@ source-count:
 # decision 2026-12-09): the dated copies it replaced are in git history, and
 # `git log -p -- <that file>` gives the census as of any commit.
 # collectors-def-check runs the generator WITHOUT writing: it exits non-zero
-# while any registered collector key has no def line.
+# while any registered collector key has no def line, and (--check-def) while
+# the committed core/collectors.def defines a key twice. The second half reads
+# the FILE, not the generator's output: a merge that keeps both sides leaves a
+# duplicate the generator would never write (hp3b71_nhsbsa, 2026-12-11), and
+# the lookup returns only the first, so the second entry is unreachable.
+# collectors-def writes through a temporary so a refused run (unassigned or
+# duplicate key) leaves the committed def as it was instead of truncated.
 CENSUS_DIR := ../docs/source-pages-revamp
 collectors-def: $(BIN)
 	@mkdir -p .run; f=$(CENSUS_DIR)/collector-census-latest.tsv; \
 	JO_DB=.run/census.db ./$(BIN) --collector-census > $$f && \
-	python3 tools/gen_collectors_def.py $$f > core/collectors.def && \
+	python3 tools/gen_collectors_def.py $$f > .run/collectors.def.new && \
+	mv .run/collectors.def.new core/collectors.def && \
 	echo "core/collectors.def regenerated from $$f -- run make again to compile it in"
 # The static-cadence table (core/static_cadence.h): which scheduled rows read
 # data that does not move in time, and so run monthly or weekly above the
@@ -488,7 +552,8 @@ static-cadence: $(BIN)
 collectors-def-check: $(BIN)
 	@mkdir -p .run && JO_DB=.run/census.db ./$(BIN) --collector-census > .run/census-check.tsv && \
 	python3 tools/gen_collectors_def.py .run/census-check.tsv > /dev/null && \
-	echo "collectors-def-check: every registered collector has a def line"
+	python3 tools/gen_collectors_def.py --check-def core/collectors.def && \
+	echo "collectors-def-check: every registered collector has a def line, none twice"
 
 # core/also_listed.def: the secondary listings of open-data rows whose publisher's
 # labels name more than one subject (tools/gen_also_listed.py). Generated from the
@@ -505,7 +570,8 @@ also-listed-check:
 TOOLS_SELFTEST := lint_clock ctable jo_http hpjson gen_hp_batch audit_idkeys \
                   diagnose_emit_keys audit_page_two audit_batch_reachable \
                   probe_hp_batch measure_thresholds threshold_label wfs_sweep \
-                  static_cadence_sweep audit_batch_emit
+                  static_cadence_sweep gen_collectors_def source_count_line \
+                  audit_batch_emit
 # Also (OPS-13): every tool byte-compiles warning-free, the fake-binary audit
 # tests run offline, and the test-coverage audit checks itself.
 tools-selftest:
@@ -580,6 +646,7 @@ registry-floor-record: $(BIN)
 	   | wc -l | tr -d ' ' > tools/registry-floor.txt; \
 	 rm -rf "$$d"
 	@echo "recorded registry floor: $$(cat tools/registry-floor.txt)"
+	@python3 tools/source_count_line.py --write $(COUNT_LINE_FILES)
 
 registry-floor: $(BIN)
 	@test -f tools/registry-floor.txt || { echo "no floor recorded; run make registry-floor-record"; exit 1; }
@@ -620,6 +687,7 @@ registry-floor: $(BIN)
 source-floor-record:
 	@python3 tools/lint_sources.py --count | grep -oE '[0-9]+' | head -1 > tools/source-floor.txt
 	@echo "recorded source floor: $$(cat tools/source-floor.txt)"
+	@python3 tools/source_count_line.py --write $(COUNT_LINE_FILES)
 
 source-floor:
 	@test -f tools/source-floor.txt || { echo "no floor recorded; run make source-floor-record"; exit 1; }

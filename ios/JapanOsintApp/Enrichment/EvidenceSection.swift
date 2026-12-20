@@ -491,7 +491,8 @@ private func evidenceStatusTone(_ status: Int?) -> Pill.Tone {
 
 private func evidenceAbsoluteTime(_ iso: String) -> String {
     guard let d = evidenceDate(iso) else { return iso }
-    return d.formatted(date: .abbreviated, time: .standard)
+    // UTC and labelled (Shared/DateFormatting.swift), not the device's zone.
+    return utcStamp(d)
 }
 
 private func evidenceDate(_ s: String) -> Date? {

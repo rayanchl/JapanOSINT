@@ -43,6 +43,10 @@ static const cred_def CREDS[] = {
   {"misskey-timeline",    {"MISSKEY_TOKEN"},{0},{0}},
   {"cam-windy_api",       {"WINDY_API_KEY"},{0},{0}},
   {"cam-youtube_live",    {"YOUTUBE_API_KEY"},{0},{0}},
+  {"cam-asfinag",         {"ASFINAG_ODO_USER","ASFINAG_ODO_PASSWORD"},{0},{0}},
+  /* conflict events (world/conflict-risk-digest) */
+  {"ucdp-ged-candidate",  {"UCDP_ACCESS_TOKEN"},{0},{0}},
+  {"acled-events",        {"ACLED_EMAIL","ACLED_PASSWORD"},{0},{0}},
   /* ── OSINTsaas-ported entity-pivot services (Batches 1–5) ── */
   {"PHONE_LOOKUP",        {0},{0},{"NUMVERIFY_API_KEY"}},
   {"CARRIER_LOOKUP",      {0},{0},{"NUMVERIFY_API_KEY"}},
@@ -124,6 +128,11 @@ static const cred_def CREDS[] = {
   {"mapfan-api",                {"MAPFAN_API_KEY"},{0},{0}},
   {"marinetraffic-jp",          {"MARINETRAFFIC_API_KEY"},{0},{0}},
   {"nasa-firms-jp",             {0},{"NASA_FIRMS_MAP_KEY","FIRMS_MAP_KEY"},{0}},
+  /* world hazards (branch world/engine-hazards) */
+  {"FIRMS_GLOBAL",              {"FIRMS_MAP_KEY"},{0},{0}},
+  {"OPENAQ_GLOBAL",             {0},{"OPENAQ_API_KEY","OPENAQ_KEY"},{0}},
+  {"cloudflare-radar-outages",  {"CLOUDFLARE_API_TOKEN"},{0},{0}},
+  {"cloudflare-radar-l3-origins",{"CLOUDFLARE_API_TOKEN"},{0},{0}},
   {"navitime-api",              {"NAVITIME_API_KEY"},{0},{0}},
   {"nvd-cpe-dictionary",        {"NVD_API_KEY"},{0},{0}},
   {"psn-xbox-jp",               {"XBOX_API_KEY"},{0},{0}},

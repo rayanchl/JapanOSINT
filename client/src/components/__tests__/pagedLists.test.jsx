@@ -8,7 +8,7 @@
 import React from 'react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, renderHook, cleanup, fireEvent, screen, waitFor, act } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 import { pageUrl, appendPage, nextOffset, pageBound, usePagedList } from '../../hooks/usePagedList.js';
 import SavedSearchesPage from '../alerts/SavedSearchesPage.jsx';
 import SearchHistoryDropdown from '../search/SearchHistoryDropdown.jsx';

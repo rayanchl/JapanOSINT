@@ -94,7 +94,25 @@ import jo_ulimit                                            # noqa: E402
 # the token on a row whose only entity reference is {Q}, so this tool invokes
 # `--run <id>` with no entity at all and the row comes back NO_ENTITY_RECOVERED
 # (unmeasured, not a false pass) instead of actually being exercised.
-TOKEN = re.compile(r"\{q[a-zA-Z]*\}|\{Q\}")
+# {quarter} starts "{q" too and is a DATE token (lib/datetok.c), not the
+# entity: hp_uses_entity() skips it, so this must as well.
+TOKEN = re.compile(r"\{q(?!uarter\})[a-zA-Z]*\}|\{Q\}")
+
+
+def self_test():
+    """{quarter} is not an entity token; {q}, {qd} and {Q} are."""
+    cases = (("https://e.example/{date:%Y}/QTR{quarter}/i.json", False),
+             ("https://e.example/?q={q}", True),
+             ("https://e.example/{date:%Y}/QTR{quarter}/?q={qd}", True),
+             ("https://e.example/post", False))
+    bad = [u for u, want in cases if bool(TOKEN.search(u)) != want]
+    probe = {"url": "https://e.example/QTR{quarter}/?q={q}&x=1",
+             "probe": "https://e.example/QTR{quarter}/?q=tokyo&x=1", "opts": ""}
+    if entity_of(probe) != "tokyo":
+        bad.append("entity_of across {quarter}: %r" % entity_of(probe))
+    for b in bad:
+        print("audit_batch_emit SELF-TEST FAIL  %s" % b)
+    return not bad
 EMITTED = re.compile(r"\[hp:([^\]]+)\] emitted (\d+) of (\d+) available")
 
 # When the engine prints no `emitted` line it has still said WHY, and the first
@@ -305,7 +323,7 @@ def run_one(args):
     return (r["id"], verdict, emitted, avail, ent or "")
 
 
-def self_test():
+def self_test_rows():
     """entity_of() and rows(), no binary and no network. -> 0 ok, 1 broken.
 
     The two marked NEW were confirmed to fail against the code before them:
@@ -363,10 +381,10 @@ def self_test():
 
 
 def main():
-    # Before the parser: the manifest argument is required for a real run and
-    # the self-test needs neither it nor a binary.
     if "--self-test" in sys.argv[1:]:
-        raise SystemExit(self_test())
+        ok = self_test() and self_test_rows() == 0
+        print("audit_batch_emit fixtures: %s" % ("all pass" if ok else "FAILED"))
+        return 0 if ok else 1
     ap = argparse.ArgumentParser()
     ap.add_argument("manifests", nargs="+")
     ap.add_argument("--bin", required=True)

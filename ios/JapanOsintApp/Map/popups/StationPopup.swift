@@ -9,7 +9,7 @@ struct StationPopup: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Space.md) {
                 BilingualHeader(feature: feature) {
                     Text("·").font(.title3).foregroundStyle(theme.textMuted)
                     Text(LayerRegistry.displayName(forId: feature.layerId))
@@ -17,6 +17,10 @@ struct StationPopup: View {
                         .foregroundStyle(theme.textMuted)
                         .lineLimit(1)
                 }
+
+                // "Reported by N sources" when the server merged this station
+                // from several sources (renders nothing otherwise).
+                FusedSourcesSection(feature: feature)
 
                 if hasProperties {
                     PopupSectionHeader("Properties", icon: "list.bullet.rectangle")
@@ -39,7 +43,7 @@ struct StationPopup: View {
                     CoordinateAddressView(coordinate: coord)
                 }
 
-                Divider().padding(.vertical, 4)
+                Divider().padding(.vertical, Space.xs)
 
                 DeparturesBoard(stationKey: stationKey)
             }
@@ -89,7 +93,7 @@ struct StationPopup: View {
             )
                 .layoutPriority(0)
         }
-        .padding(8)
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 8))
+        .padding(Space.sm)
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.sm))
     }
 }

@@ -46,7 +46,10 @@ static int ag_page(const source_ctx *ctx, intel_sink *sink, const char *sid,
   (void)ctx; (void)sid; (void)ud;
   const cJSON *feats = cJSON_GetObjectItem(doc, "features");
   *seen = cJSON_IsArray(feats) ? cJSON_GetArraySize(feats) : 0;
-  if (!cJSON_IsArray(feats)) return 0;
+  /* ArcGIS answers its errors with HTTP 200 and {"error":{...}}: no features
+   * array is a refused query, not an empty layer (-1; lib/pagewalk.c reads a
+   * negative page as a failed fetch). */
+  if (cJSON_GetObjectItem(doc, "error") || !cJSON_IsArray(feats)) return -1;
   const cJSON *rootsr = cJSON_GetObjectItem(doc, "spatialReference");
   const cJSON *exceeded = cJSON_GetObjectItem(doc, "exceededTransferLimit");
 

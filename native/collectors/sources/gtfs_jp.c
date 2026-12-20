@@ -522,8 +522,13 @@ static void load_stops(feedctx *c, const char *zip, size_t zl,
       char **a = realloc(c->sid, (size_t)cap * sizeof *a);
       double *b = realloc(c->slat, (size_t)cap * sizeof *b);
       double *d = realloc(c->slon, (size_t)cap * sizeof *d);
-      if (!a || !b || !d) { c->sid = a ? a : c->sid; break; }
-      c->sid = a; c->slat = b; c->slon = d;
+      /* Keep every block that DID move: realloc frees the old one on
+       * success, so storing only `a` left slat/slon dangling when they moved
+       * and a later block failed. */
+      if (a) c->sid = a;
+      if (b) c->slat = b;
+      if (d) c->slon = d;
+      if (!a || !b || !d) break;
     }
     c->sid[c->ns] = strdup(id);
     c->slat[c->ns] = strtod(la, NULL);
@@ -590,8 +595,10 @@ static void load_shapes(feedctx *c, const char *zip, size_t zl) {
       shpt *a = realloc(pool, (size_t)poolcap * sizeof *a);
       int *b = realloc(pshape, (size_t)poolcap * sizeof *b);
       int *d = realloc(pseq, (size_t)poolcap * sizeof *d);
-      if (!a || !b || !d) { pool = a ? a : pool; break; }
-      pool = a; pshape = b; pseq = d;
+      if (a) pool = a;                 /* see load_stops: keep moved blocks */
+      if (b) pshape = b;
+      if (d) pseq = d;
+      if (!a || !b || !d) break;
     }
     pool[npool].lat = strtod(la, NULL);
     pool[npool].lon = strtod(lo, NULL);

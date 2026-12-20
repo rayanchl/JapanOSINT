@@ -255,7 +255,21 @@ static size_t collapse_long(char *tok, size_t len) {
   return w;
 }
 
+static size_t hepburn_impl(const char *kana, char *out, size_t n, int collapse);
+
 size_t jpnorm_hepburn(const char *kana, char *out, size_t n) {
+  return hepburn_impl(kana, out, n, 1);
+}
+
+char *jpnorm_hepburn_long_dup(const char *kana) {
+  size_t L = kana ? strlen(kana) : 0;
+  char *o = malloc(JPNORM_OUT_CAP(L));
+  if (!o) return NULL;
+  hepburn_impl(kana, o, JPNORM_OUT_CAP(L), 0);
+  return o;
+}
+
+static size_t hepburn_impl(const char *kana, char *out, size_t n, int collapse) {
   if (!n) return 0;
   out[0] = 0;
   if (!kana) return 0;
@@ -270,7 +284,7 @@ size_t jpnorm_hepburn(const char *kana, char *out, size_t n) {
   while (*p) {
     int adv; unsigned cp = utf8_decode(p, &adv); p += adv;
     if (cp == ' ') {
-      o = tok_start + collapse_long(out + tok_start, o - tok_start);
+      if (collapse) o = tok_start + collapse_long(out + tok_start, o - tok_start);
       if (o && o + 1 < n) out[o++] = ' ';
       tok_start = syl_start = o; gem = 0;
       continue;
@@ -314,7 +328,7 @@ size_t jpnorm_hepburn(const char *kana, char *out, size_t n) {
     }
     for (const char *q = r; *q; q++) PUT(*q);
   }
-  o = tok_start + collapse_long(out + tok_start, o - tok_start);
+  if (collapse) o = tok_start + collapse_long(out + tok_start, o - tok_start);
 #undef PUT
   out[o] = 0;
   free(h);
@@ -327,4 +341,50 @@ char *jpnorm_hepburn_dup(const char *kana) {
   if (!o) return NULL;
   jpnorm_hepburn(kana, o, JPNORM_OUT_CAP(L));
   return o;
+}
+
+/* ── parenthesised legal-form abbreviations ─────────────────────────────
+ *
+ * ㈱ is one codepoint and the fold expands it; （株） and (株) are three, and
+ * were left alone, so （株）トヨタ and 株式会社トヨタ keyed as two entities.
+ * Expanded here, for ENTITY KEYS only (core/entitystore.c): jpnorm_fold
+ * itself is unchanged because the full-text index is segmented through it,
+ * and changing it would need a rebuild of that index. */
+static const struct { const char *abbr; const char *full; } CORP_ABBR[] = {
+  { "株", "株式会社" }, { "有", "有限会社" }, { "同", "合同会社" },
+  { "社", "社団法人" }, { "財", "財団法人" },
+};
+
+char *jpnorm_corp_expand_dup(const char *in) {
+  if (!in) in = "";
+  size_t L = strlen(in);
+  char *out = malloc(L * 4 + 1);        /* (株) 5 bytes → 株式会社 12 bytes */
+  if (!out) return NULL;
+  size_t o = 0;
+  const char *p = in;
+  while (*p) {
+    size_t open = 0;
+    if (*p == '(') open = 1;
+    else if (!strncmp(p, "\xEF\xBC\x88", 3)) open = 3;          /* （ */
+    if (open) {
+      const char *q = p + open;
+      for (size_t k = 0; k < sizeof CORP_ABBR / sizeof *CORP_ABBR; k++) {
+        size_t al = strlen(CORP_ABBR[k].abbr);
+        if (strncmp(q, CORP_ABBR[k].abbr, al)) continue;
+        const char *c = q + al;
+        size_t close = *c == ')' ? 1 : !strncmp(c, "\xEF\xBC\x89", 3) ? 3 : 0; /* ） */
+        if (!close) continue;
+        size_t fl = strlen(CORP_ABBR[k].full);
+        memcpy(out + o, CORP_ABBR[k].full, fl);
+        o += fl;
+        p = c + close;
+        open = 0;
+        break;
+      }
+      if (!open) continue;
+    }
+    out[o++] = *p++;
+  }
+  out[o] = 0;
+  return out;
 }

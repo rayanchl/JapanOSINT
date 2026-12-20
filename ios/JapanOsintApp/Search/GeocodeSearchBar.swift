@@ -15,7 +15,7 @@ struct GeocodeSearchBar: View {
     let onChange: (String) -> Void
 
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Space.xs) {
             field
             if model.bilingual.hasTranslation {
                 translationChip

@@ -44,6 +44,8 @@ struct BreachCorpusView: View {
 
     // 5 — jobs
     @State private var jobs: [BreachJob] = []
+    /// The last jobs poll failed; the list below is stale or was never read.
+    @State private var jobsError: String?
     @State private var pollTask: Task<Void, Never>?
 
     @State private var errorText: String?
@@ -74,10 +76,10 @@ struct BreachCorpusView: View {
     }
 
     private var denied: some View {
-        ContentUnavailableView(
-            "Operator access only",
-            systemImage: "lock.shield",
-            description: Text("The breach corpus is restricted to the platform operator account.")
+        EmptyStateView(
+            title: "Operator access only",
+            message: "The breach corpus is restricted to the platform operator account.",
+            systemImage: "lock.shield"
         )
     }
 
@@ -195,7 +197,7 @@ struct BreachCorpusView: View {
             .font(Typography.display(9, weight: .semibold))
             .tracking(0.8)
             .foregroundStyle(theme.textMuted)
-            .padding(.vertical, 4)
+            .padding(.vertical, Space.xs)
 
             ForEach(rows) { r in
                 HStack(spacing: Space.sm) {
@@ -391,8 +393,15 @@ struct BreachCorpusView: View {
 
     private var jobsCard: some View {
         card(5, "Jobs", hint: "In-memory on the server — the list resets when it restarts.") {
+            if let jobsError {
+                Text("Jobs could not be read — \(jobsError)" + (jobs.isEmpty ? "" : " Showing the last list read."))
+                    .font(.caption).foregroundStyle(theme.danger)
+            }
             if jobs.isEmpty {
-                Text("No jobs yet.").font(.caption).foregroundStyle(theme.textMuted)
+                // Said only when the server answered with none.
+                if jobsError == nil {
+                    Text("No jobs yet.").font(.caption).foregroundStyle(theme.textMuted)
+                }
             } else {
                 let charted = jobs.filter { ($0.rowsNew ?? 0) > 0 }
                 if !charted.isEmpty {
@@ -587,7 +596,14 @@ struct BreachCorpusView: View {
     }
 
     private func refreshJobs() async {
-        if let j = try? await api.breachJobs() { jobs = j }
+        // A failed poll keeps the last list on screen and says it is stale;
+        // it used to leave "No jobs yet." standing for a request that failed.
+        do {
+            jobs = try await api.breachJobs()
+            jobsError = nil
+        } catch {
+            jobsError = API.breachErrorMessage(error)
+        }
     }
 
     /// Fast cadence only while something is actually running; otherwise a slow
@@ -615,10 +631,7 @@ struct BreachCorpusView: View {
                     .foregroundStyle(theme.accent)
                     .frame(width: 20, height: 20)
                     .background(theme.accent.opacity(0.12), in: Circle())
-                Text(title.uppercased())
-                    .font(Typography.display(10, weight: .semibold))
-                    .tracking(1.2)
-                    .foregroundStyle(theme.textMuted)
+                SectionHeader(title)
             }
             Text(hint).font(.caption2).foregroundStyle(theme.textMuted)
             content()

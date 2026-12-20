@@ -35,6 +35,12 @@ static const struct { const char *area, *unit, *label; } AREAS[] = {
 };
 static const char *REGIONS[] = { "ROI", "NI", NULL };
 
+/* Fetches that failed this run while others answered (one worker thread per
+ * run). A refused leg is not a leg with no data: when the run still stored
+ * something it files one truncation notice saying how many legs were not
+ * read (rule 1; the run is -1 only when nothing was read at all). */
+static __thread int eni_legs_failed;
+
 static int collect(const source_ctx *ctx, intel_sink *sink, const char *area,
                    const char *unit, const char *label, const char *region,
                    const char *from, const char *to, int *fetched) {
@@ -43,7 +49,7 @@ static int collect(const source_ctx *ctx, intel_sink *sink, const char *area,
     "https://www.smartgriddashboard.com/DashboardService.svc/data"
     "?area=%s&region=%s&datefrom=%s&dateto=%s", area, region, from, to);
   cJSON *doc = feed_get_json(ctx->http, url, 30000);
-  if (!doc) return 0;
+  if (!doc) { eni_legs_failed++; return 0; }  /* counted: stated in-band */
   *fetched = 1;
 
   cJSON *rows = cJSON_GetObjectItem(doc, "Rows");
@@ -97,6 +103,7 @@ static int collect(const source_ctx *ctx, intel_sink *sink, const char *area,
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
+  eni_legs_failed = 0;
   time_t now = time(NULL);
   char day[16];
   /* exactly dd-MMM-yyyy; the C locale gives the English %b the service wants */
@@ -114,6 +121,13 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       total += collect(ctx, sink, AREAS[a].area, AREAS[a].unit, AREAS[a].label,
                        REGIONS[r], from, to, &fetched);
   if (!fetched) { fprintf(stderr, "[" SRC "] fetch failed\n"); return -1; }
+  if (eni_legs_failed > 0) {
+    char why[160];
+    snprintf(why, sizeof why, "%d fetch(es) of this run failed; their records "
+             "are missing, not absent", eni_legs_failed);
+    jo_truncation_notice_ex(sink, SRC, "failed-legs", total, -1, why,
+                            "re-run; every leg is fetched again", NULL);
+  }
   fprintf(stderr, "[" SRC "] emitted %d\n", total);
   return 0;
 }

@@ -30,6 +30,16 @@ export function useCanRun() {
   return Boolean(auth?.isPlatformAdmin || auth?.canManageWorkspace);
 }
 
+/** A gated run (POST /run answers 200 {ran, state:"gated", outcome:
+ * "not_obtained", needs_credential:[name], detail}): a missing credential,
+ * nothing fetched — never "0 ingested". Returns the line to show, or null
+ * when the body is not a gated answer. */
+export function gatedRunMessage(r) {
+  if (!r || r.state !== 'gated') return null;
+  const names = Array.isArray(r.needs_credential) ? r.needs_credential.filter(Boolean) : [];
+  return `needs credential: ${names.length ? names.join(', ') : 'unnamed'}`;
+}
+
 /** POST the run. Returns {ok, message, tone}; never throws. */
 export async function runSource(id, { kind, entity, is_entity_pivot } = {}) {
   const pivot = isEntityPivot({ kind, is_entity_pivot });
@@ -39,6 +49,10 @@ export async function runSource(id, { kind, entity, is_entity_pivot } = {}) {
   }
   try {
     const r = await api.post(`/api/intel/sources/${encodeURIComponent(id)}/run`, pivot ? { entity: ent } : undefined);
+    const gated = gatedRunMessage(r);
+    if (gated) {
+      return { ok: false, gated: true, tone: 'danger', message: pivot ? `not run for "${ent}": ${gated}` : gated, detail: r?.detail || null, result: r };
+    }
     const n = `${r?.ingested ?? '?'} new rows in ${r?.duration_ms ?? '?'} ms`;
     return { ok: true, tone: 'accent', message: pivot ? `ran for "${ent}": ${n}` : `ran: ${n}`, result: r };
   } catch (e) {
@@ -89,10 +103,10 @@ export default function RunControl({ source, onDone, compact = false, label }) {
     setBusy(true); setNote(null);
     const r = await runSource(id, { kind: source.kind, is_entity_pivot: source.is_entity_pivot, entity });
     setBusy(false);
-    if (r.needsEntity) setNote(r.message);
+    if (r.needsEntity || r.gated) setNote(r.message);
     else if (r.unknown) { setNote(r.message); if (onDone) onDone(r); }
     else toast(`${compact ? `${id}: ` : ''}${r.message}`, { tone: r.tone, ttl: 5000 });
-    if (r.ok && onDone) onDone(r);
+    if ((r.ok || r.gated) && onDone) onDone(r);
   };
 
   if (!pivot) {
@@ -100,7 +114,7 @@ export default function RunControl({ source, onDone, compact = false, label }) {
       <span className="inline-flex flex-wrap items-center gap-2">
         <Button variant="primary" size={compact ? 'sm' : undefined} busy={busy} onClick={go} aria-label={`Run ${id} now`}><LuPlay size={13} /> {label || 'Run now'}</Button>
         {busy && <span className="text-[10px] text-osint-muted" role="status">running on the server; a long run keeps this open until it finishes</span>}
-        {note && <span role="status" className="text-[11px] text-accent basis-full">{note}</span>}
+        {note && <span role="status" className="text-[11px] text-accent basis-full" data-testid="run-note">{note}</span>}
       </span>
     );
   }
@@ -108,7 +122,7 @@ export default function RunControl({ source, onDone, compact = false, label }) {
     <form onSubmit={go} className="flex flex-wrap items-center gap-2" aria-label={`Run pivot ${id}`}>
       <Input className={compact ? 'w-[180px]' : 'w-[240px]'} placeholder="entity (name, id, domain…)" aria-label={`Entity for ${id}`} value={entity} onChange={(e) => { setEntity(e.target.value); setNote(null); }} />
       <Button type="submit" variant="primary" size={compact ? 'sm' : undefined} busy={busy} disabled={!entity.trim()} aria-label={`Run pivot ${id}`}><LuPlay size={13} /> Run</Button>
-      {note && <span role="alert" className="text-[11px] text-neon-red basis-full">{note}</span>}
+      {note && <span role="alert" className="text-[11px] text-neon-red basis-full" data-testid="run-note">{note}</span>}
     </form>
   );
 }

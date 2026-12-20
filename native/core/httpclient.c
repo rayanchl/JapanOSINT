@@ -51,7 +51,8 @@ static const char *url_log_tail(const char *u) {
 typedef struct { char *host; int requests; int ok; long status; } host_log;
 
 struct http_client { CURLSH *share; host_log *hosts; int n_hosts, cap_hosts;
-                     unsigned long long bytes_in; int requests; };
+                     unsigned long long bytes_in; int requests;
+                     http_memo *memo;   /* borrowed; see http_memo_new() */ };
 
 /* Record one request's host (parsed from the effective URL) + outcome. */
 static void log_host(http_client *c, const char *url, long status, int hard) {
@@ -144,15 +145,24 @@ size_t http_download_cap_set(size_t cap) {
   return prev;
 }
 
-typedef struct { char *buf; size_t len; } sbuf;
+typedef struct { char *buf; size_t len, cap; } sbuf;
 
+/* The buffer grows by half again each time it fills. It grew by exactly each
+ * chunk (16 KB from libcurl), so a 500 MB body was ~32,000 reallocs, each of
+ * which may copy everything received so far (audit 2026-12-12). Half, not
+ * double: no response size is capped, so the slack is kept to a third. */
 static size_t on_data(void *ptr, size_t sz, size_t nm, void *ud) {
   size_t n = sz * nm;
   sbuf *b = (sbuf *)ud;
   if (g_download_cap && b->len + n > g_download_cap) return 0;
-  char *p = realloc(b->buf, b->len + n + 1);
-  if (!p) return 0;
-  b->buf = p;
+  if (b->len + n + 1 > b->cap) {
+    size_t nc = b->cap ? b->cap : 16384;
+    while (nc < b->len + n + 1) nc = nc > SIZE_MAX / 3 ? b->len + n + 1 : nc + nc / 2;
+    char *p = realloc(b->buf, nc);
+    if (!p) return 0;
+    b->buf = p;
+    b->cap = nc;
+  }
   memcpy(b->buf + b->len, ptr, n);
   b->len += n;
   b->buf[b->len] = '\0';
@@ -288,6 +298,17 @@ void http_easy_harden(void *curl_easy) {
 
 /* usleep() takes a 32-bit useconds_t and POSIX allows EINVAL past one second;
  * a 30 s Retry-After is 3e10 µs. */
+/* libcurl's progress hook, used only to STOP: a non-zero return aborts the
+ * transfer (CURLE_ABORTED_BY_CALLBACK). The cancel flag was read once, before
+ * curl_easy_perform, so a run cancelled a second into a 120 s generation or a
+ * slow upstream still held its connection — and its llama-server slot — to
+ * the end. libcurl calls this about once a second while a transfer is idle. */
+static int on_xfer_cancel(void *p, curl_off_t dt, curl_off_t dn,
+                          curl_off_t ut, curl_off_t un) {
+  (void)p; (void)dt; (void)dn; (void)ut; (void)un;
+  return hostgate_cancelled();
+}
+
 static void sleep_ms(long ms) {
   if (ms <= 0) return;
   /* In slices, so a cancelled run does not sleep out a 30 s Retry-After. */
@@ -330,16 +351,57 @@ void http_client_global_init(void) {
   pthread_once(&once, curl_boot);
 }
 
+static CURLSH *share_new(void) {
+  CURLSH *s = curl_share_init();
+  if (s) {
+    curl_share_setopt(s, CURLSHOPT_SHARE, CURL_LOCK_DATA_DNS);
+    curl_share_setopt(s, CURLSHOPT_SHARE, CURL_LOCK_DATA_SSL_SESSION);
+    curl_share_setopt(s, CURLSHOPT_SHARE, CURL_LOCK_DATA_CONNECT);
+  }
+  return s;
+}
+
+/* ONE CONNECTION CACHE PER THREAD, NOT PER RUN.
+ *
+ * Every scheduled run made a client and every client its own curl share, so
+ * nothing outlived a run: each run to a CKAN host that serves tens of
+ * thousands of rows paid a new DNS lookup, TCP connect and TLS handshake
+ * (audit 2026-12-12). The share (DNS cache, TLS sessions, open connections)
+ * now belongs to the THREAD that makes the request and lives as long as it:
+ * a scheduler worker that runs one row after another on the same host reuses
+ * the connection. It is per thread, not per process, because libcurl does
+ * not support one connection cache used by concurrent threads; within a
+ * thread requests are sequential, so the share needs no lock callbacks. That
+ * also holds when one client is handed to several threads: each request uses
+ * the share of the thread it runs on. Freed when the thread exits.
+ * Cookies are not shared (never were). $JO_HTTP_SHARE_PER_RUN=1 puts back a
+ * share per client. */
+static pthread_key_t g_share_key;
+static int g_share_key_ok;
+static void share_free(void *p) { if (p) curl_share_cleanup((CURLSH *)p); }
+static void share_key_make(void) {
+  g_share_key_ok = pthread_key_create(&g_share_key, share_free) == 0;
+}
+static int share_per_run(void) {
+  return jo_env_int("JO_HTTP_SHARE_PER_RUN", 0, 0, 1) != 0;
+}
+static CURLSH *thread_share(void) {
+  static pthread_once_t once = PTHREAD_ONCE_INIT;
+  pthread_once(&once, share_key_make);
+  if (!g_share_key_ok) return NULL;
+  CURLSH *s = pthread_getspecific(g_share_key);
+  if (!s && (s = share_new()) != NULL && pthread_setspecific(g_share_key, s) != 0) {
+    curl_share_cleanup(s);
+    s = NULL;
+  }
+  return s;
+}
+
 http_client *http_client_new(void) {
   http_client_global_init();
   http_client *c = calloc(1, sizeof *c);
   if (!c) return NULL;
-  c->share = curl_share_init();
-  if (c->share) {
-    curl_share_setopt(c->share, CURLSHOPT_SHARE, CURL_LOCK_DATA_DNS);
-    curl_share_setopt(c->share, CURLSHOPT_SHARE, CURL_LOCK_DATA_SSL_SESSION);
-    curl_share_setopt(c->share, CURLSHOPT_SHARE, CURL_LOCK_DATA_CONNECT);
-  }
+  if (share_per_run()) c->share = share_new();   /* else the thread's (thread_share) */
   return c;
 }
 
@@ -985,7 +1047,10 @@ static int do_once(http_client *c, const char *method, const char *url,
     curl_easy_setopt(e, CURLOPT_USERAGENT, ua ? ua : JO_USER_AGENT);
   }
   curl_easy_setopt(e, CURLOPT_NOSIGNAL, 1L);
-  if (c->share) curl_easy_setopt(e, CURLOPT_SHARE, c->share);
+  curl_easy_setopt(e, CURLOPT_XFERINFOFUNCTION, on_xfer_cancel);
+  curl_easy_setopt(e, CURLOPT_NOPROGRESS, 0L);
+  { CURLSH *sh = c->share ? c->share : thread_share();
+    if (sh) curl_easy_setopt(e, CURLOPT_SHARE, sh); }
   if (hl) curl_easy_setopt(e, CURLOPT_HTTPHEADER, hl);
   if (strcmp(method, "GET") != 0)
     curl_easy_setopt(e, CURLOPT_CUSTOMREQUEST, method);
@@ -1021,7 +1086,7 @@ static int do_once(http_client *c, const char *method, const char *url,
   if (rc == CURLE_HTTP2 || rc == CURLE_HTTP2_STREAM) {
     fprintf(stderr, "[http] %.*s%s: %s; retrying once over HTTP/1.1\n", LOGURL(url),
             ebuf[0] ? ebuf : curl_easy_strerror(rc));
-    free(b.buf); b.buf = NULL; b.len = 0;
+    free(b.buf); b.buf = NULL; b.len = 0; b.cap = 0;
     hs.retry_after_ms = -1;
     ebuf[0] = 0;
     curl_easy_setopt(e, CURLOPT_HTTP_VERSION, (long)CURL_HTTP_VERSION_1_1);
@@ -1167,6 +1232,113 @@ static int do_follow(http_client *c, const char *method, const char *url,
   return hard;
 }
 
+
+/* ── the response memo ─────────────────────────────────────────────────
+ * See http_memo_new() in httpclient.h. One mutex, a list, a byte budget. */
+typedef struct memo_ent {
+  char *key; size_t key_len;
+  long status; char *body; size_t body_len;
+  struct memo_ent *next;
+} memo_ent;
+struct http_memo {
+  pthread_mutex_t mu;
+  memo_ent *head;
+  size_t bytes;
+  int hits, stores;
+};
+#define MEMO_MAX_BYTES (64u * 1024u * 1024u)
+
+http_memo *http_memo_new(void) {
+  http_memo *m = calloc(1, sizeof *m);
+  if (m) pthread_mutex_init(&m->mu, NULL);
+  return m;
+}
+
+void http_memo_free(http_memo *m) {
+  if (!m) return;
+  for (memo_ent *e = m->head, *n; e; e = n) {
+    n = e->next; free(e->key); free(e->body); free(e);
+  }
+  pthread_mutex_destroy(&m->mu);
+  free(m);
+}
+
+int http_memo_hits(const http_memo *m) { return m ? m->hits : 0; }
+
+void http_client_set_memo(http_client *c, http_memo *m) { if (c) c->memo = m; }
+
+/* method \n url \n header \n header … \0 body — every byte that makes two
+ * requests the same request. */
+static char *memo_key(const char *method, const char *url,
+                      const char *const *headers, const char *body,
+                      size_t body_len, size_t *len_out) {
+  size_t n = strlen(method) + strlen(url) + 3 + body_len;
+  for (const char *const *h = headers; h && *h; h++) n += strlen(*h) + 1;
+  char *k = malloc(n + 1);
+  if (!k) return NULL;
+  size_t o = 0;
+  o += (size_t)sprintf(k + o, "%s\n%s\n", method, url);
+  for (const char *const *h = headers; h && *h; h++)
+    o += (size_t)sprintf(k + o, "%s\n", *h);
+  k[o++] = 0;
+  if (body_len) { memcpy(k + o, body, body_len); o += body_len; }
+  *len_out = o;
+  return k;
+}
+
+static int memo_get(http_memo *m, const char *method, const char *url,
+                    const char *const *headers, const char *body,
+                    size_t body_len, http_response *out) {
+  size_t kl = 0;
+  char *k = memo_key(method, url, headers, body, body_len, &kl);
+  if (!k) return 0;
+  int hit = 0;
+  pthread_mutex_lock(&m->mu);
+  for (memo_ent *e = m->head; e; e = e->next) {
+    if (e->key_len != kl || memcmp(e->key, k, kl) != 0) continue;
+    char *b = malloc(e->body_len + 1);
+    if (b) {
+      if (e->body_len) memcpy(b, e->body, e->body_len);
+      b[e->body_len] = 0;
+      out->status = e->status; out->body = b; out->body_len = e->body_len;
+      m->hits++;
+      hit = 1;
+    }
+    break;
+  }
+  pthread_mutex_unlock(&m->mu);
+  free(k);
+  return hit;
+}
+
+static void memo_put(http_memo *m, const char *method, const char *url,
+                     const char *const *headers, const char *body,
+                     size_t body_len, const http_response *r) {
+  if (r->status < 200 || r->status > 299) return;        /* answers only */
+  size_t kl = 0;
+  char *k = memo_key(method, url, headers, body, body_len, &kl);
+  if (!k) return;
+  pthread_mutex_lock(&m->mu);
+  if (m->bytes + r->body_len + kl > MEMO_MAX_BYTES) {
+    pthread_mutex_unlock(&m->mu); free(k); return;
+  }
+  for (memo_ent *e = m->head; e; e = e->next)
+    if (e->key_len == kl && !memcmp(e->key, k, kl)) {
+      pthread_mutex_unlock(&m->mu); free(k); return;
+    }
+  memo_ent *e = calloc(1, sizeof *e);
+  char *b = malloc(r->body_len + 1);
+  if (!e || !b) { free(e); free(b); free(k); pthread_mutex_unlock(&m->mu); return; }
+  if (r->body_len) memcpy(b, r->body, r->body_len);
+  b[r->body_len] = 0;
+  e->key = k; e->key_len = kl; e->status = r->status;
+  e->body = b; e->body_len = r->body_len;
+  e->next = m->head; m->head = e;
+  m->bytes += r->body_len + kl;
+  m->stores++;
+  pthread_mutex_unlock(&m->mu);
+}
+
 int http_request(http_client *c, const char *method, const char *url,
                   const char *const *headers, const char *body, size_t body_len,
                   int timeout_ms, int retries, http_response *out) {
@@ -1183,9 +1355,10 @@ int http_request(http_client *c, const char *method, const char *url,
     if (need) {
       g_cred_refusal = need;
       g_last_te = HTTP_TE_OTHER;
-      fprintf(stderr, "[http] refused %s: %s is not configured (SEC returns "
+      /* scheme://host/path only: EDGAR full-text URLs carry the query. */
+      fprintf(stderr, "[http] refused %.*s%s: %s is not configured (SEC returns "
                       "403 to a User-Agent without a contact address)\n",
-              eff ? eff : url, need);
+              LOGURL(eff ? eff : url), need);
       return 1;
     }
   }
@@ -1238,6 +1411,13 @@ int http_request(http_client *c, const char *method, const char *url,
     url = eff;
   }
   headers = eff_headers;
+  /* A request this run has already had answered is answered again from the
+   * memo — no transfer, no request counted, no host logged: nothing was
+   * sent. Keyed AFTER the override, on what would really have gone out. */
+  if (c && c->memo && memo_get(c->memo, method, url, headers, body, body_len, out)) {
+    free(stripped);
+    return 0;
+  }
   int attempt = 0;
   for (;;) {
     http_response r = {0};
@@ -1271,6 +1451,8 @@ int http_request(http_client *c, const char *method, const char *url,
     }
     if (!retryable || attempt >= retries) {
       *out = r;
+      if (c && c->memo && !hard)
+        memo_put(c->memo, method, url, headers, body, body_len, &r);
       log_host(c, url, r.status, hard);   /* attribute to the real upstream host */
       /* Chain of custody (roadmap 17). No-op unless the calling thread has an
        * evidence scope bound AND the source opted in — this file has no

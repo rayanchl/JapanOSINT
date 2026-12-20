@@ -177,10 +177,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   free(idlist);
   cJSON *videos = feed_get_json_h(ctx->http, vurl, NULL, 20000);
   free(vurl);
-  if (!videos) {                       /* the details call failed: not an empty result */
-    fprintf(stderr, "[cam-youtube_live] videos lookup failed — reporting a failed fetch\n");
-    return -1;
-  }
+  if (!videos) return feed_status_declared_empty(feed_last_json_status()) ? 0 : -1;  /* refused/unreadable is a failure, not empty */               /* JS: videos?.items || [] → []  */
 
   cJSON *vitems = cJSON_GetObjectItem(videos, "items");
   int count = 0;

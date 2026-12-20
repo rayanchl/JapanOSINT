@@ -478,6 +478,37 @@ static void test_floor_address_classes(void) {
   assert(hostgate_addr_check("::", 0) == HG_URL_PRIVATE);
 }
 
+/* Review 2026-12-13: the IPv4 spellings inet_pton does not read, Teredo and
+ * the other new ranges, and scoped IPv6 (which failed OPEN). */
+static void test_literal_forms_and_scopes(void) {
+  unsetenv("JO_HTTP_BLOCK_PRIVATE");
+  /* every non-dotted-quad spelling of 127.0.0.1 / 169.254.169.254 */
+  assert(hostgate_addr_check("2130706433", 1) == HG_URL_PRIVATE);     /* decimal */
+  assert(hostgate_addr_check("0177.0.0.1", 1) == HG_URL_PRIVATE);     /* octal   */
+  assert(hostgate_addr_check("0x7f.1", 1) == HG_URL_PRIVATE);         /* hex     */
+  assert(hostgate_addr_check("127.1", 1) == HG_URL_PRIVATE);          /* short   */
+  assert(hostgate_addr_check("0xa9fea9fe", 0) == HG_URL_PRIVATE);     /* metadata, floor */
+  assert(hostgate_url_check_strict_nodns("http://2130706433/") == HG_URL_PRIVATE);
+  assert(hostgate_url_check_strict_nodns("http://0x7f.1:8080/x") == HG_URL_PRIVATE);
+  /* a host NAME is not a literal and is judged on what it resolves to */
+  assert(hostgate_addr_check("example.org", 1) == HG_URL_OK);
+  assert(hostgate_addr_check("8.8.8.8", 1) == HG_URL_OK);
+  /* Teredo, site-local, local-use NAT64 */
+  assert(hostgate_addr_check("2001:0:4136:e378:8000:63bf:3fff:fdd2", 0) == HG_URL_PRIVATE);
+  assert(hostgate_addr_check("fec0::1", 1) == HG_URL_PRIVATE);
+  assert(hostgate_addr_check("fec0::1", 0) == HG_URL_OK);
+  assert(hostgate_addr_check("64:ff9b:1::808:808", 1) == HG_URL_PRIVATE);
+  assert(hostgate_addr_check("64:ff9b:1::a9fe:a9fe", 0) == HG_URL_PRIVATE);
+  /* a global 2001:db8-style address outside Teredo is untouched */
+  assert(hostgate_addr_check("2001:4860:4860::8888", 1) == HG_URL_OK);
+  /* scoped IPv6 and an unparseable v6 literal fail CLOSED */
+  assert(hostgate_addr_check("fe80::1%2", 0) == HG_URL_PRIVATE);
+  assert(hostgate_addr_check("fe80::1%eth0", 0) == HG_URL_PRIVATE);
+  assert(hostgate_addr_check("2606:4700::1%3", 1) == HG_URL_PRIVATE);
+  assert(hostgate_addr_check("fe80::zz", 0) == HG_URL_PRIVATE);
+  assert(hostgate_url_check_strict_nodns("http://[fe80::1%25eth0]/") == HG_URL_PRIVATE);
+}
+
 int main(void) {
   setenv("JO_HOST_MIN_GAP_OVERRIDES",
          " Padded.Example = 700 ,\tTABBED.example\t=900,plain.example=300", 1);
@@ -495,6 +526,7 @@ int main(void) {
   test_camera_policy();
   test_general_floor();
   test_floor_address_classes();
+  test_literal_forms_and_scopes();
   printf("test_hostgate: OK\n");
   return 0;
 }

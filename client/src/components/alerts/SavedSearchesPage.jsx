@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { LuRefreshCw, LuPlay, LuPencil, LuTrash2, LuBellRing, LuPin, LuPinOff, LuHistory, LuEraser } from 'react-icons/lu';
+import { useNavigate } from 'react-router';
+import { LuPlay, LuPencil, LuTrash2, LuBellRing, LuPin, LuPinOff, LuHistory, LuEraser } from 'react-icons/lu';
 import { api, errorMessage, ApiError } from '../../api/client.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { intelHistoryRoute } from '../../api/searchHistory.js';
@@ -8,8 +8,7 @@ import { useMemberNames, authorLabel } from '../../hooks/useMembers.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 import {
   Page, Section, Card, Pill, Button, Input, Field, Segmented, Sheet, ConfirmDialog, ErrorNotice, EmptyState,
-  LoadingState, PagedFooter, KV, toast, cx,
-} from '../ui/kit.jsx';
+  LoadingState, PagedFooter, KV, toast, cx, RefreshButton } from '../ui/kit.jsx';
 import { ChannelsEditor, validateChannels, emptyChannel } from './alertShared.jsx';
 
 /**
@@ -103,7 +102,7 @@ export default function SavedSearchesPage() {
         <>
           <Segmented value={kind} onChange={setKind} options={KINDS.map((k) => ({ value: k, label: k }))} />
           <Segmented value={whose} onChange={setWhose} options={WHOSE} />
-          <Button onClick={() => reload()} title="Reload"><LuRefreshCw size={13} /></Button>
+          <RefreshButton onClick={() => reload()} label="Reload" />
         </>
       )}
     >
@@ -254,7 +253,7 @@ function HistorySection({ onRun, mine = false }) {
       label={mine ? 'Recent · yours' : 'Recent · this workspace'}
       right={(
         <div className="flex gap-1">
-          <Button size="sm" variant="ghost" onClick={() => reload()} title="Reload"><LuRefreshCw size={11} /></Button>
+          <RefreshButton size="sm" onClick={() => reload()} label="Reload" />
           <Button size="sm" variant="ghost" busy={busy} disabled={rows.length === 0} onClick={() => setConfirmClear(true)} title="Clear history"><LuEraser size={11} /> Clear</Button>
         </div>
       )}

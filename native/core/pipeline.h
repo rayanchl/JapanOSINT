@@ -39,7 +39,33 @@ typedef struct {
   char types[96];      /* "ip" / "person, company or username"; "" = none    */
   int bare;            /* the query IS the entity                            */
   int guessed;         /* the types are a guess from plain words, not a shape */
+  int derived;         /* derived pivots appended (pipeline_menu_add_derived);
+                        * -1: the index could not route scheduled sources   */
+  char derived_why[160]; /* why none, when derived <= 0                      */
+  int ja_sentence;     /* a Japanese sentence: not taken as a bare name      */
 } osint_menu_info;
+
+/* THE QUERY AS ROUTING READS IT (2026-12-13). A query typed with a Japanese
+ * IME arrives full-width: ０９０－１２３４－５６７８, ｊｏｈｎ＠ｅｘａｍｐｌｅ．ｃｏｍ,
+ * １９２．１６８．０．１. None of them has a shape until it is folded, so each was
+ * guessed a person, company or username and routed as one.
+ *
+ * pipeline_query_fold() is the WIDTH fold only, nothing else: full-width ASCII
+ * U+FF01–FF5E to ASCII, the ideographic space U+3000 to ' ', the dashes
+ * U+2010–2015 and U+2212 to '-', and the long-vowel mark ー/ｰ to '-' only
+ * between two digits (an IME's phone-number dash). No case fold (a base58
+ * address is case-sensitive), no kana fold (the model reads the query). Never
+ * longer than its input; malloc'd; NULL only when out of memory. */
+char *pipeline_query_fold(const char *query);
+
+/* 1 when `query` reads as a JAPANESE SENTENCE rather than a name: it has
+ * sentence punctuation (。、？！) next to Japanese text, or at least two runs
+ * of hiragana that follow kanji or katakana (particles and okurigana:
+ * トヨタ|の|最近|の|リコール情報|を|調べて). A name has at most one
+ * (山田さん). route_types tokenises on ASCII spaces with English function
+ * words, so without this a whole Japanese sentence was one "word" and guessed
+ * a bare name. */
+int pipeline_ja_sentence(const char *query);
 
 /* The service menu the phase-1 analysis model is shown for `query`, cut to
  * `max_bytes` (0 = no measured budget), with the ids on it in `ids`/`n`
@@ -63,5 +89,26 @@ long osint_phase1_menu_budget(size_t ctx_chars, const char *query,
  * (core/llmcache.h) on `db` when JO_LLM_CACHE_TTL_SEC is set; `db` NULL = no
  * cache. (The cache-less osint_suggest() had no caller; removed 2026-11-07.) */
 char *osint_suggest_db(db_handle *db, llm_client *llm, const char *query);
+
+/* Which scheduled sources answer `entity` live as DERIVED pivots
+ * (lib/derive_pivot.h): the service index's nearest scheduled cards to
+ * "type: entity\nquery", keeping the first k that osint_derived_pivot()
+ * accepts. Returns how many (ids malloc'd into *out_ids, free with
+ * service_vec_free_ids), or -1 with the index's reason in `why` (no
+ * embedding server, index not built, model changed). */
+int pipeline_route_derived(db_handle *db, const char *entity,
+                           const char *type, const char *query, int k,
+                           char ***out_ids, char *why, size_t why_cap);
+
+/* Append a "derived pivots" section to a menu: the JO_DERIVED_ROUTE_K
+ * (default 8) derivable scheduled sources nearest `drive`, with their
+ * descriptions, cut to `budget` bytes (0 = no cap). Their ids are appended to
+ * *ids / *n (the menu's enum vocabulary; the schema builders admit them).
+ * Returns how many were listed, 0 when none (or K=0), -1 when the index could
+ * not route scheduled sources (`why` says why). The phase-1 menu and every
+ * follow-up round's menu call it, so a later round's entities reach them. */
+int pipeline_menu_add_derived(db_handle *db, const char *drive, size_t budget,
+                              char **menu, char ***ids, int *n,
+                              char *why, size_t why_cap);
 
 #endif

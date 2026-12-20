@@ -82,7 +82,7 @@ export default function FeatureStats({ mapRef, layers, view, catalog, open, onCl
   const sumTotal = rows.reduce((a, r) => a + r.total, 0);
 
   return (
-    <div className="absolute right-3 top-14 md:top-3 z-40 w-[min(94vw,320px)] glass-panel shadow-xl max-h-[calc(100%-6rem)] flex flex-col">
+    <div className="absolute right-3 top-14 md:top-3 z-40 w-[min(94vw,320px)] glass-panel shadow-xl map-side-panel flex flex-col">
       <div className="flex items-center justify-between px-3 py-2 border-b border-osint-border/60">
         <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-accent">Feature stats</div>
         <button type="button" onClick={onClose} className="text-osint-muted hover:text-osint-text" aria-label="Close"><LuX size={14} /></button>

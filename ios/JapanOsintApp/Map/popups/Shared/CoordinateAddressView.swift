@@ -36,7 +36,7 @@ struct CoordinateAddressView: View {
     @ViewBuilder
     private func addressRow(_ value: String?, isJapanese: Bool) -> some View {
         if loading {
-            HStack(spacing: 4) {
+            HStack(spacing: Space.xs) {
                 ProgressView().controlSize(.mini)
                 Text(isJapanese ? "Resolving 日本語…" : "Resolving English…")
                     .font(.caption)

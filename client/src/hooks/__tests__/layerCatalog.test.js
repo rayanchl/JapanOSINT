@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import {
-  buildCatalog, groupByCategory, classifyLayerData, truncationNotice,
+  buildCatalog, groupByCategory, classifyLayerData, truncationNotice, windowNotice,
 } from '../layerCatalog.js';
 import { LAYER_DEFINITIONS } from '../layerDefinitions.js';
 
@@ -191,5 +191,19 @@ describe('truncationNotice', () => {
   it('is silent when complete', () => {
     const fc = { type: 'FeatureCollection', features: [{}], _meta: { truncated: false, records_available: 1 } };
     expect(truncationNotice(fc)).toBeNull();
+  });
+});
+
+describe('windowNotice', () => {
+  it('states a declared time window and what it leaves out', () => {
+    const fc = { type: 'FeatureCollection', features: [{}], _meta: { window: { seconds: 86400, from: '2026-12-10T00:00:00Z', records_outside: 640, declared: true } } };
+    expect(windowNotice(fc)).toBe('Last 1 day only (by publication time, from 2026-12-10T00:00:00Z); 640 older stored records not loaded');
+  });
+  it('says when the count outside is unknown, never guesses', () => {
+    const fc = { type: 'FeatureCollection', features: [], _meta: { window: { seconds: 7200, from: 'x', records_outside: null } } };
+    expect(windowNotice(fc)).toBe('Last 2 h only (by publication time, from x); older stored records not counted');
+  });
+  it('is silent for a whole layer', () => {
+    expect(windowNotice({ type: 'FeatureCollection', features: [{}], _meta: {} })).toBeNull();
   });
 });

@@ -36,9 +36,14 @@ struct CameraPopup: View {
                     }
                     .buttonStyle(.borderedProminent)
                 }
+                // Camera wall (max 9, persisted) — see Map/World/CameraWall.swift.
+                CameraWallButton(feature: feature)
                 if let stillsId {
                     CameraStillsSection(cameraId: stillsId)
                 }
+                // "Reported by N sources" when several sources list this
+                // camera (renders nothing otherwise).
+                FusedSourcesSection(feature: feature)
                 if !metadataKeys.isEmpty {
                     PopupSectionHeader("Properties", icon: "list.bullet.rectangle")
                     metadataGrid
@@ -83,7 +88,7 @@ struct CameraPopup: View {
     private var metadataGrid: some View {
         VStack(spacing: 1) {
             ForEach(metadataKeys, id: \.self) { key in
-                HStack(alignment: .top, spacing: 8) {
+                HStack(alignment: .top, spacing: Space.sm) {
                     Text(key)
                         .font(.caption.bold())
                         .foregroundStyle(theme.textMuted)
@@ -94,11 +99,11 @@ struct CameraPopup: View {
                         foregroundStyle: AnyShapeStyle(theme.text)
                     )
                 }
-                .padding(8)
+                .padding(Space.sm)
                 .background(theme.surfaceElevated)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.md))
     }
 
     @ViewBuilder
@@ -137,6 +142,7 @@ struct CameraPopup: View {
         // or that are internal identifiers users don't care about.
         let consumed = CameraFeedFields.consumedKeys
             .union(["icon", "name", "name_ja", "title"])
+            .union(FusedSourcesSection.isFused(feature) ? FusedSourcesSection.fusionKeys : [])
         return feature.properties.keys.filter { !consumed.contains($0) }.sorted()
     }
 

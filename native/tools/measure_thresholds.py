@@ -164,17 +164,27 @@ def compiled_defaults(root):
     return {k: v for k, v in vals.items() if v is not None}
 
 
-def live_values(api):
-    """The value in force per key, from GET /api/admin/thresholds, or {}."""
+def live_values(api, token=None):
+    """The value in force per key, from GET /api/admin/thresholds, or {} when
+    no --api was given. The route is authenticated, so the bearer token goes
+    with it (--token / JO_API_TOKEN), over the one TLS context (jo_tls). When
+    --api IS given and cannot be read, that is a hard error: silently falling
+    back to compiled defaults would report them as the values in force."""
     if not api:
         return {}
+    req = urllib.request.Request(api.rstrip("/") + "/api/admin/thresholds")
+    if token:
+        req.add_header("Authorization", "Bearer " + token)
     try:
-        with urllib.request.urlopen(api.rstrip("/") + "/api/admin/thresholds",
-                                    timeout=20) as r:
+        if req.full_url.startswith("https://") and jo_tls_context is not None:
+            r = urllib.request.urlopen(req, timeout=20, context=jo_tls_context())
+        else:
+            r = urllib.request.urlopen(req, timeout=20)
+        with r:
             j = json.load(r)
     except Exception as e:
-        print("  (could not read live thresholds from %s: %s)" % (api, e), file=sys.stderr)
-        return {}
+        sys.exit("could not read live thresholds from %s: %s%s" % (
+            api, e, "" if token else " (no --token / JO_API_TOKEN given)"))
     rows = j.get("thresholds") or j.get("data") or []
     return {t.get("key"): t for t in rows if isinstance(t, dict)}
 
@@ -558,6 +568,20 @@ def self_test():
     return 1 if fails else 0
 
 
+def open_db(path):
+    """The live database, read-only, as this tool only reads it.
+
+    Two readings on 2026-12-09 that measured nothing: the label queries died
+    on "database is locked" while the service-index pod held a write
+    transaction (a busy timeout waits it out; read-only cannot take one), and
+    on a stored `cluster_id` whose bytes are not UTF-8 (a BR_CVM_ISSUERS title
+    carrying Latin-1). A label is compared as text, so undecodable bytes are
+    replaced rather than allowed to abort every key."""
+    db = sqlite3.connect("file:%s?mode=ro" % path, uri=True, timeout=600)
+    db.text_factory = lambda b: b.decode("utf-8", errors="replace")
+    return db
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--self-test", action="store_true",
@@ -568,6 +592,8 @@ def main():
     ap.add_argument("--registry", default=os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "..", "core", "thresholds.c"))
     ap.add_argument("--api", help="a running server, to read the values in force")
+    ap.add_argument("--token", default=os.environ.get("JO_API_TOKEN"),
+                    help="bearer token for --api (default $JO_API_TOKEN)")
     ap.add_argument("--cap", type=int, default=200, help="pairs per class per key")
     ap.add_argument("--out", default="-")
     a = ap.parse_args()
@@ -590,7 +616,7 @@ def main():
         sys.exit("embedding server at %s did not answer /v1/models: %s" % (a.embed_url, e))
     print("# model: %s" % model, file=sys.stderr)
 
-    live = live_values(a.api)
+    live = live_values(a.api, a.token)
     labels = {}
     if a.labels:
         for ln in open(a.labels, encoding="utf-8"):
@@ -600,7 +626,7 @@ def main():
             o = json.loads(ln)
             labels.setdefault(o["key"], []).append(o)
 
-    db = sqlite3.connect(a.db) if a.db else None
+    db = open_db(a.db) if a.db else None
     out = sys.stdout if a.out == "-" else open(a.out, "w", encoding="utf-8")
     print("# measured %s against model %s" % (
         __import__("datetime").date.today().isoformat(), model), file=out)
@@ -646,6 +672,15 @@ def main():
             label_source = {"story_tau": "intel_items.cluster_id (simhash)",
                             "entity_vec_cos_floor": "entities.norm_key + aliases",
                             "camera_dup_cosine_min": "camera_stills.sha256"}[key]
+
+        if metric in ("llm_confidence", "prior"):
+            # A model's stated confidence (entity_merge_verdict_min) or a
+            # stated prior ("prior-not-measured"), not a distance between two
+            # embeddings: nothing here can measure it.
+            print("\t".join([key, metric, _f(in_force), src,
+                             "NONE (not an embedding threshold)", "0", "0", "", "",
+                             "", "", "", "", "", "NOT AN EMBEDDING THRESHOLD"]), file=out)
+            continue
 
         if metric == "cosine_margin":
             # A margin is the GAP between the best and the runner-up, so a pair

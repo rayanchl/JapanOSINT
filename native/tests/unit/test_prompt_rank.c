@@ -75,13 +75,41 @@ int main(void) {
   /* 1. inert */
   prompt_rank *pr = prompt_rank_new("acme shipping");
   assert(pr == NULL);
-  char *pos = results_view_for_prompt(results, pr);
+  char *pos = results_view_for_prompt(results, pr, 0, NULL);
   assert(!strstr(pos, "records_selected_by"));
   assert(strstr(pos, "only the first records are shown here"));
   cJSON *v = view_data(pos);
   for (int k = 0; k < 8; k++) assert(shown_n(v, k) == k);
   cJSON_Delete(v);
   printf("  inert: positional view, no new keys: ok\n");
+
+  /* 6. A byte budget fits the WHOLE view (2026-12-09: rounds and the
+   * synthesis overflowed the context and got HTTP 400). Records go first,
+   * then services, each step stated in-band; the stored result is untouched. */
+  {
+    view_fit f;
+    size_t full = strlen(pos);
+    char *w = results_view_for_prompt(results, NULL, full, &f);
+    assert(strlen(w) == full && f.keep == 8 && f.omitted == 0);
+    free(w);
+    w = results_view_for_prompt(results, NULL, full - 1, &f);
+    assert(strlen(w) <= full - 1 && f.keep < 8 && f.keep > 0 && f.omitted == 0);
+    cJSON *fv = view_data(w);
+    cJSON *s0 = cJSON_GetArrayItem(cJSON_GetObjectItem(fv, "services"), 0);
+    assert(cJSON_GetObjectItem(cJSON_GetObjectItem(s0, "data"), "records_shown")->valueint == f.keep);
+    cJSON_Delete(fv);
+    free(w);
+    /* nothing fits: every service is left out, and the view still says how
+     * many (it cannot shrink below its own note) */
+    w = results_view_for_prompt(results, NULL, 1, &f);
+    assert(f.keep == 0 && f.omitted == 2 && f.services == 2);
+    assert(strstr(w, "\"services\":[]") && strstr(w, "\"services_not_shown\":2"));
+    free(w);
+    char *after_fit = cJSON_PrintUnformatted(results);
+    assert(!strcmp(before, after_fit));
+    free(after_fit);
+    printf("  budget: fewer records, then fewer services, said in-band: ok\n");
+  }
 
   if (estub_start(18340, 256, "stub-bow") != 0) {
     printf("test_prompt_rank: stub unavailable, ranked cases skipped\n");
@@ -93,7 +121,7 @@ int main(void) {
   /* 2 + 3 */
   pr = prompt_rank_new("acme shipping");
   assert(pr && prompt_rank_active(pr));
-  char *ranked = results_view_for_prompt(results, pr);
+  char *ranked = results_view_for_prompt(results, pr, 0, NULL);
   v = view_data(ranked);
   cJSON *d0 = cJSON_GetObjectItem(cJSON_GetArrayItem(cJSON_GetObjectItem(v, "services"), 0), "data");
   assert(!strcmp(cJSON_GetObjectItem(d0, "records_selected_by")->valuestring,
@@ -116,17 +144,44 @@ int main(void) {
   long sent = prompt_rank_sent(pr);
   assert(sent == 1 + 20);                    /* the query + 20 distinct titles */
   int posts = estub_posts();
-  char *again = results_view_for_prompt(results, pr);
+  char *again = results_view_for_prompt(results, pr, 0, NULL);
   assert(!strcmp(again, ranked));
   assert(prompt_rank_sent(pr) == sent && estub_posts() == posts);
   free(again);
   printf("  second view (phase 2 / synthesis) sends nothing new: ok\n");
   prompt_rank_free(pr);
 
+  /* 4b. JO_PROMPT_RERANK_MAX below keep (3 < 8): the first 3 slots go by score
+   * among records 0..2, the other 5 follow positionally from record 3, and
+   * nothing is read past the 3 scores (it read sc[3..7] out of bounds). */
+  {
+    setenv("JO_PROMPT_RERANK_MAX", "3", 1);
+    cJSON *recs = cJSON_CreateArray();
+    for (int i = 0; i < 20; i++) {
+      cJSON *r = cJSON_CreateObject();
+      char t[96];
+      snprintf(t, sizeof t, i == 2 ? "acme shipping holdings %d" : "zoning permit bakery %d", i);
+      cJSON_AddStringToObject(r, "title", t);
+      cJSON_AddNumberToObject(r, "n", i);
+      cJSON_AddItemToArray(recs, r);
+    }
+    prompt_rank *p3 = prompt_rank_new("acme shipping");
+    int rk = 0;
+    assert(prompt_rank_select(p3, recs, 8, &rk) == 1 && rk == 3);
+    assert(cJSON_GetArraySize(recs) == 8);
+    assert(cJSON_GetObjectItem(cJSON_GetArrayItem(recs, 0), "n")->valueint == 2);
+    for (int k = 3; k < 8; k++)
+      assert(cJSON_GetObjectItem(cJSON_GetArrayItem(recs, k), "n")->valueint == k);
+    prompt_rank_free(p3);
+    cJSON_Delete(recs);
+    unsetenv("JO_PROMPT_RERANK_MAX");
+    printf("  rerank max below keep: scored first, rest positional, no OOB: ok\n");
+  }
+
   /* 5. a server that stops answering: positional, ranker off */
   pr = prompt_rank_new("acme shipping");
   setenv("JO_EMBED_URL", "http://127.0.0.1:1", 1);
-  char *fb = results_view_for_prompt(results, pr);
+  char *fb = results_view_for_prompt(results, pr, 0, NULL);
   assert(!prompt_rank_active(pr));
   assert(!strcmp(fb, pos));                  /* exactly the positional view */
   free(fb);

@@ -136,14 +136,7 @@ struct SourcePipelineView: View {
 
     private func statusPill(_ status: String?) -> some View {
         let s = status ?? "unknown"
-        let color: Color = {
-            switch s {
-            case "online": return theme.success
-            case "degraded": return theme.warning
-            case "offline": return theme.danger
-            default: return theme.textMuted
-            }
-        }()
+        let color = StatusTone.from(s).color(theme)
         return Text(s.uppercased())
             .font(.caption2.weight(.bold))
             .padding(.horizontal, Space.sm).padding(.vertical, 2)
@@ -175,7 +168,7 @@ struct SourcePipelineView: View {
                         Text(r.timestamp.map(RepairUI.shortTime) ?? "—")
                             .font(.caption2.monospacedDigit()).foregroundStyle(theme.textMuted)
                         Spacer()
-                        Text("\(r.recordsFetched ?? 0) rec").font(.caption2).foregroundStyle(theme.textMuted)
+                        Text("\(knownCount(r.recordsFetched)) rec").font(.caption2).foregroundStyle(theme.textMuted)
                         if let d = r.durationMs {
                             Text("\(d)ms").font(.caption2.monospacedDigit()).foregroundStyle(theme.textMuted)
                         }

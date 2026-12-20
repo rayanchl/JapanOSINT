@@ -21,6 +21,7 @@
 #include "third_party/cJSON.h"
 #include "_timefmt.inc"
 #include "_credential_notice.inc"
+#include "_partial_failure.inc"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -259,6 +260,35 @@ static inline int trn_xml_num(const char *block, const char *tag, double *out) {
   return ok;
 }
 
+/* 1 when the document's ROOT element (past the XML declaration, comments,
+ * processing instructions and a DOCTYPE) has the local name `root`. A 200
+ * whose body is an HTML error page, a WAF wall or another service's error
+ * document has no such root, and holds no record — without this check it read
+ * as an honest empty feed (rc 0, no rows). */
+static inline int trn_xml_root_is(const char *xml, const char *root) {
+  if (!xml || !root) return 0;
+  const char *p = xml;
+  if ((unsigned char)p[0] == 0xEF && (unsigned char)p[1] == 0xBB &&
+      (unsigned char)p[2] == 0xBF) p += 3;
+  for (;;) {
+    while (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n') p++;
+    if (*p != '<') return 0;
+    if (p[1] == '?' || p[1] == '!') {             /* prolog item: skip it */
+      const char *e = strncmp(p, "<!--", 4) == 0 ? strstr(p, "-->") : strchr(p, '>');
+      if (!e) return 0;
+      p = e + (strncmp(p, "<!--", 4) == 0 ? 3 : 1);
+      continue;
+    }
+    const char *q = p + 1, *ne = q;
+    while (*ne && *ne != ' ' && *ne != '>' && *ne != '/' && *ne != '\t' &&
+           *ne != '\n' && *ne != '\r') ne++;
+    const char *base = q;
+    for (const char *c = q; c < ne; c++) if (*c == ':') base = c + 1;
+    size_t rl = strlen(root);
+    return (size_t)(ne - base) == rl && strncasecmp(base, root, rl) == 0;
+  }
+}
+
 /* Iterate <tag>…</tag> records. *cur is advanced past the record; returns the
  * record's inner XML as a malloc'd NUL-terminated buffer (caller frees), or
  * NULL when there are no more. */
@@ -361,6 +391,19 @@ static inline int trn_gbfs_discover(const source_ctx *ctx, const char *gbfs_url,
   return found;
 }
 
+/* One leg of a multi-document run (station_status beside
+ * station_information, the vehicle feed beside the stations) could not be
+ * read while the rest was stored: say so in-band, naming the endpoint. A
+ * caller whose ONLY leg failed returns -1 instead. */
+static inline void trn_leg_failed(intel_sink *sink, const char *sid,
+                                  const char *url, const char *what,
+                                  long stored) {
+  jo_failset fs;
+  jo_failset_init(&fs);
+  jo_failset_note(&fs, url, 0, feed_last_json_status(), what);
+  jo_failset_flush(&fs, sink, sid, what, stored);
+}
+
 typedef struct {
   const char *sid;              /* source id — also the uid/remote_key prefix */
   const char *op;               /* operator label, recorded in properties     */
@@ -381,13 +424,18 @@ static inline int trn_gbfs_stations(const source_ctx *ctx, intel_sink *sink,
     return -1;
   }
   cJSON *sdoc = NULL;
-  if (c->status_url)
+  if (c->status_url) {
+    feed_last_json_status_reset();
     sdoc = feed_get_json_h(ctx->http, c->status_url, c->hdrs, 30000);
+  }
 
   cJSON *stations = cJSON_GetObjectItem(
                       cJSON_GetObjectItem(info, "data"), "stations");
   cJSON *sstat = sdoc ? cJSON_GetObjectItem(
                           cJSON_GetObjectItem(sdoc, "data"), "stations") : NULL;
+  /* station_status unreadable: the stations are still stored, without their
+   * live counts — and the run says so instead of looking complete. */
+  int status_failed = c->status_url && !cJSON_IsArray(sstat);
 
   int n = 0;
   cJSON *s;
@@ -482,31 +530,42 @@ static inline int trn_gbfs_stations(const source_ctx *ctx, intel_sink *sink,
     cJSON_Delete(pr);
   }
 
+  if (status_failed)
+    trn_leg_failed(sink, c->sid, c->status_url,
+                   "station_status (live vehicle and dock counts) was not read; "
+                   "stations are stored without them", n);
   if (sdoc) cJSON_Delete(sdoc);
   cJSON_Delete(info);
   return n;
 }
 
 /* One intel row per free-floating GBFS vehicle (free_bike_status / v3
- * vehicle_status). `cap` bounds how many rows a single run writes — the
- * dockless feeds run to 8,000+ vehicles every few minutes. Returns the number
- * emitted, or -1 on a fetch/parse failure. */
+ * vehicle_status). `cap` is no longer applied: it dropped every vehicle past
+ * 4,000 without a word (rule 2; the owner's "no caps"), and the feeds are
+ * read whole. A positive `cap` is accepted for the callers' signature only.
+ * On a fetch/parse failure the failure is disclosed in-band (a run that also
+ * stored stations would otherwise look complete) and -1 is returned. */
 static inline int trn_gbfs_vehicles(const source_ctx *ctx, intel_sink *sink,
                                     const char *sid, const char *op,
                                     const char *url,
                                     const char *const *hdrs, int cap) {
+  (void)cap;
+  feed_last_json_status_reset();
   cJSON *doc = feed_get_json_h(ctx->http, url, hdrs, 30000);
-  if (!doc) { fprintf(stderr, "[%s] vehicle feed fetch/parse failed\n", sid);
-              return -1; }
-  cJSON *data = cJSON_GetObjectItem(doc, "data");
+  cJSON *data = doc ? cJSON_GetObjectItem(doc, "data") : NULL;
   cJSON *arr = cJSON_GetObjectItem(data, "bikes");
   if (!cJSON_IsArray(arr)) arr = cJSON_GetObjectItem(data, "vehicles");
+  if (!cJSON_IsArray(arr)) {
+    fprintf(stderr, "[%s] vehicle feed fetch/parse failed\n", sid);
+    trn_leg_failed(sink, sid, url, "the free-floating vehicle feed was not read", -1);
+    cJSON_Delete(doc);
+    return -1;
+  }
 
   int n = 0;
   cJSON *v;
   cJSON_ArrayForEach(v, arr) {
     if (!cJSON_IsObject(v)) continue;
-    if (cap > 0 && n >= cap) break;
     double la, lo;
     if (!trn_num(v, "lat", &la) || !trn_num(v, "lon", &lo)) continue;
     if (!trn_geo_ok(la, lo)) continue;          /* no coord → no row (R2) */
@@ -666,7 +725,8 @@ static inline int trn_511_cameras(const source_ctx *ctx, intel_sink *sink,
  *
  * `extra` (may be NULL) is called with the properties object and the raw item
  * so a caller can pull service-specific values out of the free-text description
- * lines. Returns the number emitted, or -1 when the road index itself failed. */
+ * lines. Returns the number emitted, or -1 when the road index itself failed
+ * or when roads failed and nothing at all was stored. */
 static inline int trn_autobahn_service(
     const source_ctx *ctx, intel_sink *sink, const char *sid,
     const char *service, const char *record_type, const char *tags_json,
@@ -683,6 +743,12 @@ static inline int trn_autobahn_service(
   }
 
   int n = 0;
+  /* One bad road does not fail the run, but it is not silent either: every
+   * road is recorded, a run that stored something names the roads that
+   * failed in one fetch-failure notice, and a run where roads failed and
+   * nothing was stored returns -1. */
+  jo_failset fs;
+  jo_failset_init(&fs);
   cJSON *road;
   cJSON_ArrayForEach(road, roads) {
     if (!cJSON_IsString(road) || !road->valuestring[0]) continue;
@@ -691,9 +757,16 @@ static inline int trn_autobahn_service(
     snprintf(url, sizeof url,
              "https://verkehr.autobahn.de/o/autobahn/%s/services/%s", rd,
              service);
+    feed_last_json_status_reset();
     cJSON *doc = feed_get_json(ctx->http, url, 20000);
-    if (!doc) continue;                      /* one bad road is not a failure */
-    cJSON *arr = cJSON_GetObjectItem(doc, service);
+    cJSON *arr = doc ? cJSON_GetObjectItem(doc, service) : NULL;
+    if (!cJSON_IsArray(arr)) {
+      jo_failset_note(&fs, url, 0, doc ? 200 : feed_last_json_status(),
+                      doc ? "HTTP 200 without the service's array" : NULL);
+      cJSON_Delete(doc);
+      continue;
+    }
+    jo_failset_note(&fs, url, 1, 200, NULL);
 
     cJSON *item;
     cJSON_ArrayForEach(item, arr) {
@@ -752,7 +825,9 @@ static inline int trn_autobahn_service(
     cJSON_Delete(doc);
   }
   cJSON_Delete(idx);
-  return n;
+  int rc = jo_failset_rc(&fs, n);
+  jo_failset_flush(&fs, sink, sid, service, n);
+  return rc < 0 ? -1 : n;
 }
 
 /* Pull "<label>: <number>" out of the German free-text description lines that

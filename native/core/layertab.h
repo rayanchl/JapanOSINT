@@ -36,6 +36,15 @@ int              layertab_count(void);
 const layer_row *layertab_at(int i);
 const layer_row *layertab_get(const char *layer_id);   /* curated rows only */
 
+/* The layer's DECLARED default time window in seconds (a LAYER_WINDOW row in
+ * core/layers.def), or 0 when it declares none. An event layer that grows
+ * without bound (GDELT: ~1-2k events per 15-minute slice, worldwide) is served
+ * by default as its records published within the window; core/dataapi.c
+ * states the window and how many stored records lie outside it in _meta, and
+ * ?window=0 asks for the whole layer (house rule 2: bounded in-band, never
+ * silently sliced). */
+long layertab_window_sec(const char *layer_id);
+
 /* Resolved layer id for a registered source (steps 1–2 above), or NULL when
  * the source is unassigned (step 3). Returned pointer aliases static
  * storage; valid for the process lifetime. */

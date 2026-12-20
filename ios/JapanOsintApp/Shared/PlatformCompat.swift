@@ -346,6 +346,23 @@ extension Color {
         #endif
     }
 
+    /// `light` under a light appearance, `dark` under a dark one. Resolved by
+    /// the platform at draw time, so it follows `.preferredColorScheme` (the
+    /// cyberpunk theme forces dark) as well as the OS setting.
+    static func compatDynamic(light: Color, dark: Color) -> Color {
+        #if canImport(UIKit)
+        Color(uiColor: UIColor { trait in
+            trait.userInterfaceStyle == .dark ? UIColor(dark) : UIColor(light)
+        })
+        #elseif canImport(AppKit)
+        Color(nsColor: NSColor(name: nil) { appearance in
+            appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(dark) : NSColor(light)
+        })
+        #else
+        dark
+        #endif
+    }
+
     static var compatSecondaryLabel: Color {
         #if canImport(UIKit)
         Color(uiColor: .secondaryLabel)

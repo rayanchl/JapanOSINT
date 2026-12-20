@@ -32,6 +32,12 @@
 #include <stdlib.h>
 #include <arpa/inet.h>
 #include "lib/jocore.h"   /* jo_props_absorb */
+#include "_credential_notice.inc"   /* a domain needs SHODAN_API_KEY */
+
+/* Set when a request this run made was refused or not answered (anything
+ * but 200, and 404 — both InternetDB and Shodan answer an IP they hold
+ * nothing on with 404 "No information available", their not-found). */
+static __thread int g_failed;
 
 #define SHODAN_API_BASE  "https://api.shodan.io"
 #define INTERNETDB_URL   "https://internetdb.shodan.io/%s"
@@ -49,9 +55,13 @@ static cJSON *query_internetdb(http_client *http, const char *ip) {
   snprintf(url, sizeof url, INTERNETDB_URL, ip);
   http_response hr = {0};
   int hc = http_request(http, "GET", url, NULL, NULL, 0, 30000, 2, &hr);
-  if (hc != 0 || hr.status != 200 || !hr.body) { http_response_free(&hr); return NULL; }
+  if (hc != 0 || hr.status != 200 || !hr.body) {
+    if (hc != 0 || hr.status != 404) g_failed = 1;
+    http_response_free(&hr); return NULL;
+  }
   cJSON *json = cJSON_Parse(hr.body);
   http_response_free(&hr);
+  if (!json) g_failed = 1;
   return json;
 }
 
@@ -62,9 +72,13 @@ static cJSON *query_shodan_host(http_client *http, const char *ip, const char *a
   snprintf(url, sizeof url, "%s/shodan/host/%s?key=%s", SHODAN_API_BASE, ip, api_key);
   http_response hr = {0};
   int hc = http_request(http, "GET", url, NULL, NULL, 0, 30000, 2, &hr);
-  if (hc != 0 || hr.status != 200 || !hr.body) { http_response_free(&hr); return NULL; }
+  if (hc != 0 || hr.status != 200 || !hr.body) {
+    if (hc != 0 || hr.status != 404) g_failed = 1;
+    http_response_free(&hr); return NULL;
+  }
   cJSON *json = cJSON_Parse(hr.body);
   http_response_free(&hr);
+  if (!json) g_failed = 1;
   return json;
 }
 
@@ -75,6 +89,7 @@ static char *shodan_dns_resolve(http_client *http, const char *domain, const cha
   snprintf(url, sizeof url, "%s/dns/resolve?hostnames=%s&key=%s", SHODAN_API_BASE, domain, api_key);
   cJSON *json = feed_get_json(http, url, 30000);
   char *ipdup = NULL;
+  if (!json) g_failed = 1;           /* no answer: not "the name has no IP" */
   if (json) {
     cJSON *ip = cJSON_GetObjectItem(json, domain);
     if (ip && ip->valuestring) ipdup = strdup(ip->valuestring);
@@ -304,19 +319,29 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (strchr(entity, '@')) return 0;
 
   const char *api_key = jo_getenv("SHODAN_API_KEY");
+  g_failed = 0;
 
+  /* An honest empty only when every request asked answered (200, or the
+   * upstreams' own 404 not-found); with nothing emitted, a refusal is -1. */
   if (is_valid_ip(entity)) {
-    emit_ip(sink, ctx->http, entity, api_key);
-    return 0;                               /* honest empty is not an error */
+    int n = emit_ip(sink, ctx->http, entity, api_key);
+    return (n == 0 && g_failed) ? -1 : 0;
   }
 
-  /* domain → requires key for DNS resolution */
+  /* domain → requires key for DNS resolution: without one the domain is not
+   * asked at all, which is a missing credential, never "nothing found". */
+  if (!api_key || !*api_key)
+    return jo_needs_credential(sink, ctx->source_id, ctx->source_id,
+                               (const char *[]){ "SHODAN_API_KEY", NULL }, NULL,
+                               "a domain is resolved through Shodan's DNS API, "
+                               "which needs the key (an IP is looked up keyless)");
   char *rip = shodan_dns_resolve(ctx->http, entity, api_key);
+  int n = 0;
   if (rip) {
-    emit_ip(sink, ctx->http, rip, api_key);
+    n = emit_ip(sink, ctx->http, rip, api_key);
     free(rip);
   }
-  return 0;
+  return (n == 0 && g_failed) ? -1 : 0;
 }
 
 static const source_def shodan_search_def = {

@@ -8,12 +8,16 @@
  *   INSTAGRAM_LOOKUP — web profile endpoint (best-effort; often gated)
  *   LINKEDIN_LOOKUP  — no lawful public API → honest-empty
  *
- * Real data only; honest-empty when a platform is auth-gated and no key/usable
- * response is available. */
+ * Real data only. Each leg returns its count, 0 for the platform's own "no
+ * such user" (404, or X's 200 with no `data`), and -1 when the platform
+ * refused or broke (401/403/429/5xx, a login wall, an unparseable body): a
+ * refusal is never "no profile" (rule 1). A missing token files a
+ * needs-credential note (jo_needs_credential) instead of a silent 0. */
 #include "lib/jocore.h"
 #include "source.h"
 #include "_credential_notice.inc"
 #include "social_fuse.h"
+#include "_credential_notice.inc"
 #include "core/httpclient.h"
 #include "third_party/cJSON.h"
 #include <stdio.h>
@@ -51,11 +55,14 @@ static int reddit_run(const source_ctx *ctx, intel_sink *sink) {
   char url[256]; snprintf(url, sizeof url, "https://www.reddit.com/user/%s/about.json", u);
   http_response hr = {0};
   if (http_request(ctx->http, "GET", url, NULL, NULL, 0, 12000, 1, &hr) != 0 ||
-      hr.status != 200 || !hr.body) { http_response_free(&hr); return 0; }
+      hr.status != 200 || !hr.body) {
+    long st = hr.status; http_response_free(&hr);
+    return st == 404 ? 0 : -1;               /* 404: no such Reddit user */
+  }
   cJSON *j = cJSON_Parse(hr.body); http_response_free(&hr);
-  if (!j) return 0;
+  if (!j) return -1;
   cJSON *d = cJSON_GetObjectItem(j, "data");
-  if (!d) { cJSON_Delete(j); return 0; }
+  if (!d) { cJSON_Delete(j); return -1; }
   cJSON *out = cJSON_CreateObject();
   cJSON_AddStringToObject(out, "source", "reddit.com");
   cJSON_AddStringToObject(out, "username", u);
@@ -79,8 +86,10 @@ static int twitter_run(const source_ctx *ctx, intel_sink *sink) {
   const char *u = handle(ctx->entity);
   if (!u || !*u) return 0;
   const char *tok = jo_getenv("TWITTER_BEARER_TOKEN");
-  if (!tok || !*tok) 
-    return jo_needs_credential(sink, ctx->source_id, "X API", (const char *const[]){"TWITTER_BEARER_TOKEN", NULL}, NULL, NULL);
+  if (!tok || !*tok)
+    return jo_needs_credential(sink, "TWITTER_LOOKUP", "X/Twitter API v2",
+                               (const char *[]){ "TWITTER_BEARER_TOKEN", NULL },
+                               "https://api.twitter.com/2/users/by/username/", NULL);
   char url[320];
   snprintf(url, sizeof url,
     "https://api.twitter.com/2/users/by/username/%s?user.fields=description,public_metrics,created_at,location,verified", u);
@@ -88,10 +97,22 @@ static int twitter_run(const source_ctx *ctx, intel_sink *sink) {
   const char *headers[] = { auth, NULL };
   http_response hr = {0};
   if (http_request(ctx->http, "GET", url, headers, NULL, 0, 12000, 1, &hr) != 0 ||
-      hr.status != 200 || !hr.body) { http_response_free(&hr); return 0; }
+      hr.status != 200 || !hr.body) {
+    long st = hr.status; http_response_free(&hr);
+    return st == 404 ? 0 : -1;
+  }
   cJSON *j = cJSON_Parse(hr.body); http_response_free(&hr);
-  cJSON *d = j ? cJSON_GetObjectItem(j, "data") : NULL;
-  if (!d) { if (j) cJSON_Delete(j); return 0; }
+  if (!j) return -1;
+  cJSON *d = cJSON_GetObjectItem(j, "data");
+  /* X answers an unknown user with 200 {"errors":[{"title":"Not Found Error"}]}:
+   * that is "no such user"; any other shape without data is a failure. */
+  if (!d) {
+    const cJSON *er = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "errors"), 0);
+    const char *et = er ? jo_str(er, "title") : NULL;
+    int notfound = et && strstr(et, "Not Found") != NULL;
+    cJSON_Delete(j);
+    return notfound ? 0 : -1;
+  }
   cJSON_AddStringToObject(d, "source", "api.twitter.com");
   char link[256]; snprintf(link, sizeof link, "https://x.com/%s", u);
   int r = emit(sink, ctx->entity, "TWITTER_LOOKUP", "[\"osint-search\",\"TWITTER_LOOKUP\"]",
@@ -105,15 +126,22 @@ static int facebook_run(const source_ctx *ctx, intel_sink *sink) {
   const char *u = handle(ctx->entity);
   if (!u || !*u) return 0;
   const char *tok = jo_getenv("FACEBOOK_ACCESS_TOKEN");
-  if (!tok || !*tok) 
-    return jo_needs_credential(sink, ctx->source_id, "Facebook Graph API", (const char *const[]){"FACEBOOK_ACCESS_TOKEN", NULL}, NULL, NULL);
+  if (!tok || !*tok)
+    return jo_needs_credential(sink, "FACEBOOK_LOOKUP", "Facebook Graph API",
+                               (const char *[]){ "FACEBOOK_ACCESS_TOKEN", NULL },
+                               "https://graph.facebook.com/", NULL);
   char url[400];
   snprintf(url, sizeof url, "https://graph.facebook.com/v19.0/%s?fields=name,about,link&access_token=%s", u, tok);
   http_response hr = {0};
   if (http_request(ctx->http, "GET", url, NULL, NULL, 0, 12000, 1, &hr) != 0 ||
-      hr.status != 200 || !hr.body) { http_response_free(&hr); return 0; }
+      hr.status != 200 || !hr.body) {
+    /* Graph answers errors as 4xx with an error object; an unknown object is
+     * code 803 at HTTP 404. Everything else is a refusal. */
+    long st = hr.status; http_response_free(&hr);
+    return st == 404 ? 0 : -1;
+  }
   cJSON *j = cJSON_Parse(hr.body); http_response_free(&hr);
-  if (!j || cJSON_GetObjectItem(j, "error")) { if (j) cJSON_Delete(j); return 0; }
+  if (!j || cJSON_GetObjectItem(j, "error")) { if (j) cJSON_Delete(j); return -1; }
   cJSON_AddStringToObject(j, "source", "graph.facebook.com");
   int r = emit(sink, ctx->entity, "FACEBOOK_LOOKUP", "[\"osint-search\",\"FACEBOOK_LOOKUP\"]",
                "facebook.com", j, NULL);
@@ -131,11 +159,15 @@ static int instagram_run(const source_ctx *ctx, intel_sink *sink) {
   const char *headers[] = { "X-IG-App-ID: 936619743392459", NULL };
   http_response hr = {0};
   if (http_request(ctx->http, "GET", url, headers, NULL, 0, 12000, 1, &hr) != 0 ||
-      hr.status != 200 || !hr.body) { http_response_free(&hr); return 0; }
+      hr.status != 200 || !hr.body) {
+    long st = hr.status; http_response_free(&hr);
+    return st == 404 ? 0 : -1;        /* 401/429 login wall: not "no profile" */
+  }
   cJSON *j = cJSON_Parse(hr.body); http_response_free(&hr);
   cJSON *data = j ? cJSON_GetObjectItem(j, "data") : NULL;
-  cJSON *user = data ? cJSON_GetObjectItem(data, "user") : NULL;
-  if (!user) { if (j) cJSON_Delete(j); return 0; }
+  if (!data) { if (j) cJSON_Delete(j); return -1; }
+  cJSON *user = cJSON_GetObjectItem(data, "user");
+  if (!user || cJSON_IsNull(user)) { cJSON_Delete(j); return 0; }  /* {"data":{"user":null}}: no such user */
   cJSON *out = cJSON_CreateObject();
   cJSON_AddStringToObject(out, "source", "instagram.com");
   cJSON_AddStringToObject(out, "username", u);
@@ -161,11 +193,20 @@ static int linkedin_run(const source_ctx *ctx, intel_sink *sink) {
  * register standalone services. Exposed via social_fuse.h: one pass runs every
  * platform for the handle, key-gated platforms honest-empty without their key. */
 int jo_social_platforms_run(const source_ctx *ctx, intel_sink *sink) {
-  int t = 0;
-  t += reddit_run(ctx, sink);
-  t += twitter_run(ctx, sink);
-  t += facebook_run(ctx, sink);
-  t += instagram_run(ctx, sink);
-  t += linkedin_run(ctx, sink);
-  return t;
+  int t = 0, failed = 0;
+  jo_acc(reddit_run(ctx, sink), &t, &failed);
+  jo_acc(twitter_run(ctx, sink), &t, &failed);
+  jo_acc(facebook_run(ctx, sink), &t, &failed);
+  jo_acc(instagram_run(ctx, sink), &t, &failed);
+  jo_acc(linkedin_run(ctx, sink), &t, &failed);
+  /* Some platforms refused while others answered: said in-band. Nothing
+   * stored and something refused: -1 (never "no profiles"). */
+  if (failed && t > 0) {
+    char why[128];
+    snprintf(why, sizeof why, "%d of the platform lookups were refused or "
+             "failed; their profiles are not known", failed);
+    jo_truncation_notice_ex(sink, "SOCIAL_PLATFORMS", ctx->entity, t, -1, why,
+                            "re-run; refused platforms are asked again", NULL);
+  }
+  return (failed && t == 0) ? -1 : t;
 }

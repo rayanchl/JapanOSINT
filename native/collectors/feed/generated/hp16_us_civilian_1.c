@@ -101,7 +101,7 @@ static const hp_source T[] = {
      * layer's declared objectIdField, read from its metadata. The size is 1000
      * against a declared maxRecordCount of 2000 — comfortably one page, since
      * the layer's own returnCountOnly answers 297. */
-    .url = "https://maps.austintexas.gov/arcgis/rest/services/CrimeViewer_new/APD_Reported_Crimes_new/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=OBJECTID&resultRecordCount=1000&f=json",
+    .url = "https://maps.austintexas.gov/arcgis/rest/services/CrimeViewer_new/APD_Reported_Crimes_new/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=OBJECTID&resultRecordCount=1000&f=json&outSR=4326",
     .array_path = "features",
     /* DETAIL HOP REMOVED 2026-11-23 (SAME, measured 2026-11-16, one list record against its own hop: the detail returned no field the list record lacks). It cost a request per record and stamped the rest _detail_pending for nothing. docs/detail-hop-measured-2026-11-16.tsv */
     .id_keys = "attributes.OBJECTID",

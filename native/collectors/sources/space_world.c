@@ -218,7 +218,7 @@ static int sp_spacetrack(const source_ctx *ctx, intel_sink *sink, const char *q,
   if (rc != 0 || (lr.status != 200 && lr.status != 302)) {
     fprintf(stderr, "[SPACETRACK] login status=%ld\n", lr.status);
     http_response_free(&lr);
-    return 0;
+    return -1;                       /* login refused: nothing was asked */
   }
   http_response_free(&lr);
 

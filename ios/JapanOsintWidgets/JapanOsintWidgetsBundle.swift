@@ -54,11 +54,18 @@ struct WidgetDisconnected: View {
 }
 
 /// Relative age of the snapshot. A widget whose data is hours old should say
-/// so rather than presenting it as current.
+/// so rather than presenting it as current. When a later refresh FAILED
+/// (`refreshFailedAt`), it says that too: the numbers on screen are the last
+/// good ones, not a fresh reading.
 struct WidgetStaleness: View {
     let generatedAt: Date
+    var refreshFailedAt: Date? = nil
     var body: some View {
-        if generatedAt > .distantPast {
+        if let failed = refreshFailedAt, failed >= generatedAt {
+            Text("Refresh failed · data \(Text(generatedAt, style: .relative)) old")
+                .font(.caption2)
+                .foregroundStyle(WidgetTheme.danger)
+        } else if generatedAt > .distantPast {
             // Was a hardcoded 9 pt — below the 11 pt legibility floor and blind
             // to Dynamic Type. `.caption2` is 11 pt by default and scales.
             Text(generatedAt, style: .relative)

@@ -1,18 +1,22 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router';
 import { LuDatabase, LuClock, LuScrollText, LuKey, LuRefreshCw, LuPlay, LuLockOpen, LuWrench } from 'react-icons/lu';
 import { api, ApiError, errorMessage } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 import { useMoreRows } from '../../hooks/usePagedList.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import ThresholdsTab from './ThresholdsTab.jsx';
-import RunControl from '../sources/RunControl.jsx';
+import ModelsTab from './ModelsTab.jsx';
+import RunControl, { gatedRunMessage } from '../sources/RunControl.jsx';
 import CollectorTtlsTab from './CollectorTtlsTab.jsx';
 import StationMergesTab from './StationMergesTab.jsx';
+import { isDocumentHidden } from '../../utils/visibility.js';
 import {
-  Page, Section, Row, Card, Pill, Button, Input, Field, Segmented, Sheet, Toggle,
-  ConfirmDialog, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, KV, Spinner, cx, toast,
-} from '../ui/kit.jsx';
+  Page, Section, SectionLabel, Row, Card, Pill, Button, Input, Field, Segmented, Sheet, Toggle, StatTile, Table,
+  ConfirmDialog, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, KV, Spinner, cx, toast, RefreshButton, Tabs } from '../ui/kit.jsx';
+
+/** A count the server sent, or '—' when it sent none (never a made-up 0). */
+const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v.toLocaleString() : '—');
 
 /**
  * Admin panel — port of the iOS `AdminPanel` + `RepairWorkerView` +
@@ -24,6 +28,7 @@ const TABS = [
   { value: 'maintenance', label: 'Maintenance' },
   { value: 'breach', label: 'Breach corpus' },
   { value: 'pagination', label: 'Pagination' },
+  { value: 'models', label: 'Models' },
   { value: 'thresholds', label: 'Thresholds' },
   { value: 'ttls', label: 'Cache TTLs' },
   { value: 'station-merges', label: 'Station merges' },
@@ -94,13 +99,13 @@ export default function AdminPage() {
     <Page
       title="Admin panel"
       subtitle="Operator tools that affect every workspace on this host: the self-healing pipeline, the breach corpus, the pagination survey, the embedding-similarity thresholds and the server itself."
-      actions={<Segmented value={tab} onChange={setTab} options={TABS} />}
-      wide
+      tabs={<Tabs label="Admin sections" value={tab} onChange={setTab} options={TABS} />}
     >
       <OperatorLinks />
       {tab === 'maintenance' && <MaintenanceTab onOpenSource={setPipelineId} />}
       {tab === 'breach' && <BreachTab />}
       {tab === 'pagination' && <PaginationTab />}
+      {tab === 'models' && <ModelsTab />}
       {tab === 'thresholds' && <ThresholdsTab />}
       {tab === 'ttls' && <CollectorTtlsTab />}
       {tab === 'station-merges' && <StationMergesTab />}
@@ -108,7 +113,7 @@ export default function AdminPage() {
       {tab === 'server' && <ServerTab />}
       <SourcePipelineSheet sourceId={pipelineId} onClose={() => setPipelineId(null)} />
       {auth.isPlatformAdmin === false && (
-        <ErrorNotice title="The server answered 403 for this account on an operator route">Everything on this page will be refused until the account is listed in PLATFORM_OPERATOR_EMAILS / PLATFORM_OPERATOR_IDS.</ErrorNotice>
+        <ErrorNotice title="The server answered 403 for this account on an operator route">Everything on this page will be refused until the account&apos;s user id is listed in PLATFORM_OPERATOR_IDS.</ErrorNotice>
       )}
     </Page>
   );
@@ -124,13 +129,25 @@ export default function AdminPage() {
  * more", which is what the footer says.
  *
  * `?scope=platform` (2026-11-12) reads the OPERATOR chain instead — rows the
- * server writes under the reserved "platform" tenant (break-glass logins,
+ * server writes under the reserved "platform" tenant (operator actions,
  * cadence/schedule/threshold edits, collector runs, raw evidence reads),
  * which no page could show before. The server answers it to a platform
  * operator only and 403s anyone else, so the switch is offered to operators
  * and a refusal is still rendered as the server's.
  */
 const AUDIT_PAGE = 100;
+/* Paged by chain order on the server: no column sorts in the browser. */
+const AUDIT_COLUMNS = [
+  { key: 'chain_seq', header: 'Seq', className: 'font-mono', render: (r) => r.chain_seq ?? '—' },
+  { key: 'ts', header: 'When', className: 'font-mono', nowrap: true, render: (r) => <span title={r.ts}>{shortTime(r.ts)}</span> },
+  { key: 'action', header: 'Action', className: 'font-mono' },
+  { key: 'target', header: 'Target', className: 'font-mono break-all', render: (r) => r.target || '' },
+  { key: 'user_id', header: 'User', className: 'font-mono break-all', render: (r) => r.user_id || '' },
+  { key: 'ip', header: 'IP', className: 'font-mono', render: (r) => r.ip || '' },
+  { key: 'row_hash', header: 'Hash', className: 'font-mono text-osint-muted',
+    render: (r) => <span title={r.row_hash || 'unchained'}>{r.row_hash ? `${String(r.row_hash).slice(0, 10)}…` : 'unchained'}</span> },
+];
+
 export function AuditTab() {
   const auth = useAuth();
   const [chain, setChain] = useState('workspace');
@@ -185,30 +202,11 @@ export function AuditTab() {
           ].filter(Boolean)} />
         )}
       </Section>
-      <Section label="Audit events" right={<Button size="sm" variant="ghost" onClick={() => load(0)}><LuRefreshCw size={12} /></Button>} padded={false}>
+      <Section label="Audit events" right={<RefreshButton size="sm" onClick={() => load(0)} />} padded={false}>
         {state.loading && rows.length === 0 && <LoadingState label="Loading audit events…" />}
         {state.error && <div className="p-2"><ErrorNotice error={state.error} title={opError(state.error) || 'Could not load the audit log'} onRetry={() => load(0)} /></div>}
         {!state.loading && !state.error && rows.length === 0 && <EmptyState title={chain === 'platform' ? 'No audit events recorded in the platform chain.' : 'No audit events recorded for this workspace.'} />}
-        {rows.length > 0 && (
-          <div className="overflow-x-auto">
-            <table className="w-full text-[11px]">
-              <thead><tr className="text-osint-muted text-left border-b border-osint-border"><th className="px-3 py-1">seq</th><th className="pr-2">when</th><th className="pr-2">action</th><th className="pr-2">target</th><th className="pr-2">user</th><th className="pr-2">ip</th><th>hash</th></tr></thead>
-              <tbody>
-                {rows.map((r) => (
-                  <tr key={r.id} className="border-b border-osint-border/30 align-top">
-                    <td className="px-3 py-1 font-mono">{r.chain_seq ?? '—'}</td>
-                    <td className="pr-2 font-mono whitespace-nowrap" title={r.ts}>{shortTime(r.ts)}</td>
-                    <td className="pr-2 font-mono">{r.action}</td>
-                    <td className="pr-2 font-mono break-all">{r.target || ''}</td>
-                    <td className="pr-2 font-mono break-all">{r.user_id || ''}</td>
-                    <td className="pr-2 font-mono">{r.ip || ''}</td>
-                    <td className="font-mono text-osint-muted" title={r.row_hash || 'unchained'}>{r.row_hash ? `${String(r.row_hash).slice(0, 10)}…` : 'unchained'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+        {rows.length > 0 && <Table dense framed={false} caption="Audit events" rows={rows} columns={AUDIT_COLUMNS} />}
         {rows.length > 0 && (
           <div className="flex items-center gap-2 px-3 py-2 text-[11px] font-mono text-osint-muted">
             <span>{rows.length} events shown{mayHaveMore ? ' · the last page was full, so more may exist (the server reports no total)' : ' · end of the log'}</span>
@@ -253,16 +251,6 @@ function parsePatch(patch) {
   if (!patch) return null;
   if (typeof patch === 'object') return patch;
   try { return JSON.parse(patch); } catch { return null; }
-}
-
-function StatCard({ label, value, tone }) {
-  const color = { success: 'text-neon-green', warning: 'text-accent', cyan: 'text-neon-cyan', danger: 'text-neon-red', neutral: 'text-osint-muted' }[tone] || 'text-osint-text';
-  return (
-    <Card className="text-center py-3">
-      <div className={cx('font-mono text-xl font-bold', color)}>{value ?? 0}</div>
-      <div className="text-[10px] text-osint-muted">{label}</div>
-    </Card>
-  );
 }
 
 function UrlDiff({ oldUrl, newUrl }) {
@@ -378,7 +366,7 @@ export function MaintenanceTab({ onOpenSource }) {
         <Segmented value={hours} onChange={setHours} options={WINDOWS} />
         <div className="flex items-center gap-2 text-[10px] font-mono text-osint-muted">
           {d?.generated_at && <span>generated {shortTime(d.generated_at)}</span>}
-          <Button size="sm" variant="ghost" onClick={() => reload()}><LuRefreshCw size={12} /></Button>
+          <RefreshButton size="sm" onClick={() => reload()} />
         </div>
       </div>
       {loading && !d && <LoadingState label="Loading the maintenance digest…" />}
@@ -387,16 +375,19 @@ export function MaintenanceTab({ onOpenSource }) {
 
       {d && (
         <>
-          <Section label={`Last ${d.window_hours ?? hours}h`}>
-            <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
-              <StatCard label="Auto-fixed" value={t.merged} tone="success" />
-              <StatCard label="Awaiting" value={awaitingList.total ?? (awaitingList.hasMore ? `${awaiting.length}+` : awaiting.length)} tone="warning" />
-              <StatCard label="Needs human" value={t.needs_human} tone="cyan" />
-              <StatCard label="Verified" value={t.verified} tone="warning" />
-              <StatCard label="Rejected" value={t.rejected} tone="neutral" />
-              <StatCard label="Errors" value={t.error} tone="danger" />
+          {/* A count the digest did not carry is not measured: StatTile shows
+              it as such instead of the 0 the old tiles printed. */}
+          <section className="space-y-1.5" aria-label={`Last ${d.window_hours ?? hours}h`}>
+            <SectionLabel>{`Last ${d.window_hours ?? hours}h`}</SectionLabel>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
+              <StatTile label="Auto-fixed" value={t.merged} tone="success" />
+              <StatTile label="Awaiting" value={awaitingList.total ?? (awaitingList.hasMore ? `${awaiting.length}+` : awaiting.length)} tone="warning" />
+              <StatTile label="Needs human" value={t.needs_human} tone="cyan" />
+              <StatTile label="Verified" value={t.verified} tone="warning" />
+              <StatTile label="Rejected" value={t.rejected} />
+              <StatTile label="Errors" value={t.error} tone="danger" />
             </div>
-          </Section>
+          </section>
 
           <Section label={`Awaiting your review · ${boundLabel(awaiting.length, awaitingList.total, awaitingList.hasMore)}`} padded={false}>
             {awaiting.length === 0 ? <EmptyState title="No staged fixes waiting." /> : (
@@ -426,7 +417,7 @@ export function MaintenanceTab({ onOpenSource }) {
           )}
 
           {(fixed.rows.length > 0 || overrides.rows.length > 0) && (
-            <Section label={`Recently auto-fixed · ${boundLabel(fixed.rows.length, fixed.total, fixed.hasMore)}`} padded={false}>
+            <Section label={`Applied by an operator · ${boundLabel(fixed.rows.length, fixed.total, fixed.hasMore)}`} padded={false}>
               {fixed.rows.length > 0 && (
                 <div className="p-2 grid gap-2 md:grid-cols-2">
                   {fixed.rows.map((r) => <RepairCard key={r.id} row={r} busy={busy.has(`r${r.id}`)} onRevert={revert} onOpenSource={onOpenSource} />)}
@@ -469,7 +460,7 @@ export function MaintenanceTab({ onOpenSource }) {
                 {d.success_by_class.map((c) => (
                   <Row key={c.class} label={<span className="font-mono">{c.class}</span>}>
                     {c.success_rate != null && <span className={c.success_rate >= 0.5 ? 'text-neon-green' : 'text-accent'}>{Math.round(c.success_rate * 100)}%</span>}
-                    <span>{c.success ?? 0}✓ / {c.fail ?? 0}✗{c.needs_human ? ` / ${c.needs_human}?` : ''}</span>
+                    <span>{num(c.success)}✓ / {num(c.fail)}✗{c.needs_human ? ` / ${c.needs_human}?` : ''}</span>
                   </Row>
                 ))}
               </Section>
@@ -477,7 +468,7 @@ export function MaintenanceTab({ onOpenSource }) {
             {worst.rows.length > 0 && (
               <Section label={`Worst sources · ${boundLabel(worst.rows.length, worst.total, worst.hasMore)}`}>
                 {worst.rows.map((s) => (
-                  <Row key={s.source_id} label={<span className="font-mono text-xs">{s.source_id}</span>} hint={`${s.success ?? 0} fixed · ${s.fail ?? 0} failed`} onClick={() => onOpenSource(s.source_id)}>
+                  <Row key={s.source_id} label={<span className="font-mono text-xs">{s.source_id}</span>} hint={`${num(s.success)} fixed · ${num(s.fail)} failed`} onClick={() => onOpenSource(s.source_id)}>
                     {s.success_rate != null && <span>{Math.round(s.success_rate * 100)}%</span>}<span>›</span>
                   </Row>
                 ))}
@@ -490,7 +481,7 @@ export function MaintenanceTab({ onOpenSource }) {
             Auto-repair runs only while the worker (LLM) is enabled on the host. Approving a fix writes a live runtime URL override; rejecting resolves the anomaly so the worker stops re-deriving it.
             {d.concurrency?.heavy?.limit != null && d.concurrency?.mid?.limit != null && (
               <> Configured LLM concurrency — heavy {d.concurrency.heavy.limit}, mid {d.concurrency.mid.limit}
-                {d.concurrency.heavy.inflight != null ? ` (in flight ${d.concurrency.heavy.inflight}/${d.concurrency.mid.inflight ?? 0}, waiting ${d.concurrency.heavy.waiting ?? 0}/${d.concurrency.mid.waiting ?? 0})` : ' (the C runtime reports no live in-flight gauge)'}.
+                {d.concurrency.heavy.inflight != null ? ` (in flight ${d.concurrency.heavy.inflight}/${num(d.concurrency.mid.inflight)}, waiting ${num(d.concurrency.heavy.waiting)}/${num(d.concurrency.mid.waiting)})` : ' (the C runtime reports no live in-flight gauge)'}.
               </>
             )}
           </div>
@@ -621,7 +612,7 @@ function SourcePipelineSheet({ sourceId, onClose }) {
                         <span className="font-mono text-osint-muted">{shortTime(r.timestamp)}</span>
                         <span className="font-mono text-osint-muted">{r.status}</span>
                         {r.error && <span className="text-neon-red truncate flex-1" title={r.error}>{r.error}</span>}
-                        <span className="ml-auto font-mono text-osint-muted">{r.records_fetched ?? 0} rec{r.duration_ms != null ? ` · ${r.duration_ms}ms` : ''}</span>
+                        <span className="ml-auto font-mono text-osint-muted">{num(r.records_fetched)} rec{r.duration_ms != null ? ` · ${r.duration_ms}ms` : ''}</span>
                       </div>
                     ))}
                   </div>
@@ -630,7 +621,7 @@ function SourcePipelineSheet({ sourceId, onClose }) {
               )}
             </Section>
             <Section label={`Anomalies & triage · ${boundLabel(anomList.rows.length, anomList.total, anomList.hasMore)}`} padded={false}>
-              {anomList.rows.length === 0 ? <EmptyState title="No anomalies — pipeline healthy." /> : (
+              {anomList.rows.length === 0 ? <EmptyState title="No open anomalies reported by the server." /> : (
                 <div className="p-2 space-y-2">
                   {anomList.rows.map((a) => <AnomalyCard key={a.id} a={a} busy={busy.has(`a${a.id}`)} onRequeue={(x) => act(`a${x.id}`, () => api.post(`/api/admin/anomalies/${x.id}/requeue`), `Anomaly #${x.id} re-queued`)} />)}
                 </div>
@@ -686,6 +677,13 @@ function elapsed(j) {
   return secs < 60 ? `${secs}s` : `${Math.floor(secs / 60)}m ${secs % 60}s`;
 }
 
+/* A sample of the parse, not the whole of it (BoundNote says so): not sortable. */
+const PREVIEW_COLUMNS = [
+  { key: 'breach_id', header: 'ID', render: (r) => <><div className="font-mono text-osint-text truncate max-w-[220px]">{r.breach_id}</div><div className="text-osint-muted truncate max-w-[220px]">{r.name}</div></> },
+  { key: 'pwn_count', header: 'Accounts', align: 'right', className: 'font-mono text-osint-muted', render: (r) => (r.pwn_count != null ? r.pwn_count.toLocaleString() : '—') },
+  { key: 'breach_date', header: 'Breached', align: 'right', className: 'font-mono text-osint-muted', render: (r) => r.breach_date || '—' },
+];
+
 function StepCard({ n, title, hint, children }) {
   return (
     <Card className="space-y-2">
@@ -708,7 +706,7 @@ function BreachTab() {
   const timer = useRef(null);
   useEffect(() => {
     clearInterval(timer.current);
-    timer.current = setInterval(() => jobsQ.reload({ silent: true }), busyAny ? 2000 : 15000);
+    timer.current = setInterval(() => { if (!isDocumentHidden()) jobsQ.reload({ silent: true }); }, busyAny ? 2000 : 15000);
     return () => clearInterval(timer.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [busyAny]);
@@ -746,9 +744,10 @@ function BreachTab() {
     finally { setBusy(false); }
   };
   const runCollector = () => wrap(setRunningCollector, async () => {
-    await api.post('/api/intel/sources/breach-corpus/run');
+    const r = await api.post('/api/intel/sources/breach-corpus/run');
     await status.reload({ silent: true });
-    setNotice('Collector run complete — the catalog count above is refreshed.');
+    const gated = gatedRunMessage(r);
+    setNotice(gated ? `Collector not run: ${gated}. Nothing was fetched.` : 'Collector run complete — the catalog count above is refreshed.');
   });
   const runPreview = () => wrap(setPreviewing, async () => {
     setPreview(await api.get('/api/admin/breach/catalog/preview', { query: { path: seedPath.trim() || undefined, limit: 50 } }));
@@ -782,9 +781,9 @@ function BreachTab() {
 
       <div className="grid gap-4 md:grid-cols-2">
         <StepCard n={1} title="Catalog" hint="Breaches known to the server, from the local seed file.">
-          <div className="flex gap-6">
-            <div><div className="font-mono text-xl font-bold text-osint-text">{summary ? (summary.breachTotal ?? 0).toLocaleString() : '—'}</div><div className="text-[10px] text-osint-muted">catalogued</div></div>
-            <div><div className="font-mono text-xl font-bold text-neon-red">{summary ? (summary.breachMaterialized ?? 0).toLocaleString() : '—'}</div><div className="text-[10px] text-osint-muted">with records</div></div>
+          <div className="grid grid-cols-2 gap-2">
+            <StatTile label="Catalogued" value={summary?.breachTotal != null ? summary.breachTotal.toLocaleString() : null} />
+            <StatTile label="With records" value={summary?.breachMaterialized != null ? summary.breachMaterialized.toLocaleString() : null} tone="danger" />
           </div>
           <Button busy={runningCollector} onClick={runCollector}><LuPlay size={12} /> Run collector</Button>
           <div className="text-[11px] text-osint-muted">Runs the breach-corpus collector, which loads the seed straight into the catalog — the same thing step 3 does, on the server&apos;s daily schedule.</div>
@@ -800,20 +799,7 @@ function BreachTab() {
                 <Pill tone="success">{preview.rows_new} new</Pill><Pill>{preview.rows_existing} existing</Pill><Pill>{preview.format}</Pill>
               </div>
               <div className="font-mono text-[10px] text-osint-muted break-all">{preview.path}</div>
-              <div className="overflow-x-auto rounded-md border border-osint-border bg-osint-bg">
-                <table className="w-full text-[11px]">
-                  <thead><tr className="text-left font-mono text-[9px] uppercase tracking-wider text-osint-muted"><th className="px-2 py-1">ID</th><th className="px-2 py-1 text-right">Accounts</th><th className="px-2 py-1 text-right">Breached</th></tr></thead>
-                  <tbody>
-                    {(preview.sample || []).map((r) => (
-                      <tr key={r.breach_id} className="border-t border-osint-border">
-                        <td className="px-2 py-1"><div className="font-mono text-osint-text truncate max-w-[220px]">{r.breach_id}</div><div className="text-[10px] text-osint-muted truncate max-w-[220px]">{r.name}</div></td>
-                        <td className="px-2 py-1 text-right font-mono text-osint-muted">{r.pwn_count != null ? r.pwn_count.toLocaleString() : '—'}</td>
-                        <td className="px-2 py-1 text-right font-mono text-osint-muted">{r.breach_date || '—'}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <Table dense scroll="none" caption="Parsed rows (sample)" rowKey="breach_id" rows={preview.sample || []} columns={PREVIEW_COLUMNS} empty="The parse returned no sample rows." />
               <BoundNote shown={(preview.sample || []).length} total={preview.rows_parsed} noun="parsed rows (sample)" />
               {preview.rows_skipped > 0 && <div className="text-[11px] text-osint-muted">Skipped rows are the header plus names that normalize to an empty id (non-Latin catalog names have no usable slug).</div>}
             </div>
@@ -850,8 +836,8 @@ function BreachTab() {
             <Input mono placeholder="/path/on/server" value={ingestPath} onChange={(e) => setIngestPath(e.target.value)} />
           </Field>
           <Segmented value={ingestType} onChange={setIngestType} options={['auto', 'email', 'username', 'phone', 'password'].map((t) => ({ value: t, label: t }))} />
-          <Toggle label="Dry run" on={dryRun} onChange={setDryRun} />
-          <Toggle label="Materialize records" on={materialize} onChange={setMaterialize} />
+          <Toggle block label="Dry run" on={dryRun} onChange={setDryRun} />
+          <Toggle block label="Materialize records" on={materialize} onChange={setMaterialize} />
           <div className="text-[11px] text-osint-muted">Materializing writes one searchable row per identity — roughly 4 rows per record, and tens of gigabytes on a 100M-record corpus. Leave it off to build only the hashed index.</div>
           <Button variant="primary" busy={ingesting} disabled={ingestBusy || !sourceId.trim() || !ingestPath.trim()} onClick={() => { if (materialize && !dryRun) setConfirmIngest(true); else runIngest(); }}>Start ingest</Button>
           {ingestBusy && <div className="text-[11px] text-accent">An ingest is already running.</div>}
@@ -896,14 +882,27 @@ function BreachTab() {
 
 /* ============================================================= pagination */
 
-function PaginationTab() {
+/** POST target: the server refuses an unscoped probe (400 scope_required),
+ * so a blank limit asks for the whole survey by name (?all=1). */
+export function paginationProbeUrl(limit) {
+  const n = String(limit ?? '').replace(/[^0-9]/g, '');
+  return Number(n) > 0 ? `/api/admin/pagination/probe?limit=${n}` : '/api/admin/pagination/probe?all=1';
+}
+
+function cancelError(e) {
+  if (e instanceof ApiError && e.status === 409) return 'Not cancelled (409): the job is no longer running';
+  if (e instanceof ApiError && e.status === 404) return 'Not cancelled (404): the server does not know this job (restarted?)';
+  return opError(e) || 'Could not cancel the probe';
+}
+
+export function PaginationTab() {
   const jobsQ = useApi('/api/admin/pagination/jobs');
   const rows = jobsQ.data?.data || [];
   const running = rows.some((j) => j.state === 'running');
   const timer = useRef(null);
   useEffect(() => {
     clearInterval(timer.current);
-    timer.current = setInterval(() => jobsQ.reload({ silent: true }), running ? 3000 : 20000);
+    timer.current = setInterval(() => { if (!isDocumentHidden()) jobsQ.reload({ silent: true }); }, running ? 3000 : 20000);
     return () => clearInterval(timer.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [running]);
@@ -911,16 +910,30 @@ function PaginationTab() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const [confirm, setConfirm] = useState(false);
+  const [cancelling, setCancelling] = useState(null);
+  const [cancelErr, setCancelErr] = useState(null);
 
   const start = async () => {
     setBusy(true); setErr(null);
     try {
-      const r = await api.post(`/api/admin/pagination/probe${limit ? `?limit=${encodeURIComponent(limit)}` : ''}`);
+      const r = await api.post(paginationProbeUrl(limit));
       toast(`Probe ${r?.job_id ? String(r.job_id).slice(0, 8) : ''} started over ${r?.candidates ?? '?'} candidates`, { tone: 'success' });
       if (r?.note) toast(r.note);
       await jobsQ.reload({ silent: true });
     } catch (e) { setErr(e); }
     finally { setBusy(false); }
+  };
+
+  // DELETE /api/admin/pagination/jobs/:id — 202 {state:"cancelling"}; the
+  // job then ends as "cancelled" in the list. 409 not running, 404 unknown.
+  const cancel = async (id) => {
+    setCancelling(id); setCancelErr(null);
+    try {
+      const r = await api.del(`/api/admin/pagination/jobs/${encodeURIComponent(id)}`);
+      toast(`Probe ${String(id).slice(0, 8)}: ${r?.state || 'cancelling'}`);
+      await jobsQ.reload({ silent: true });
+    } catch (e) { setCancelErr(e); }
+    finally { setCancelling(null); }
   };
 
   return (
@@ -934,8 +947,9 @@ function PaginationTab() {
           {running && <span className="text-[11px] text-accent">A probe is already running.</span>}
         </div>
         {err && <ErrorNotice error={err} title={opError(err) || 'Could not start the probe'} className="mt-2" />}
+        {cancelErr && <ErrorNotice error={cancelErr} title={cancelError(cancelErr)} className="mt-2" />}
       </Section>
-      <Section label={`Jobs · ${rows.length}`} right={<Button size="sm" variant="ghost" onClick={() => jobsQ.reload()}><LuRefreshCw size={12} /></Button>} padded={false}>
+      <Section label={`Jobs · ${rows.length}`} right={<RefreshButton size="sm" onClick={() => jobsQ.reload()} />} padded={false}>
         {jobsQ.error && <div className="p-2"><ErrorNotice error={jobsQ.error} title={opError(jobsQ.error) || 'Could not list jobs'} onRetry={jobsQ.reload} /></div>}
         {!jobsQ.error && rows.length === 0 && <EmptyState title="No probe jobs (in-memory on the server; the list resets on restart)." />}
         {rows.length > 0 && (
@@ -946,13 +960,16 @@ function PaginationTab() {
                   <Pill tone={jobTone(j.state)}>{j.state === 'running' && <Spinner size={9} />}{j.state}</Pill>
                   <span className="font-mono text-[10px] text-osint-muted">{String(j.job_id).slice(0, 8)}</span>
                   <span className="ml-auto font-mono text-[10px] text-osint-muted">{elapsed({ started: j.started_at, ended: j.ended_at })}</span>
+                  {j.state === 'running' && (
+                    <Button size="sm" variant="ghost" busy={cancelling === j.job_id} disabled={cancelling !== null} onClick={() => cancel(j.job_id)}>Cancel</Button>
+                  )}
                 </div>
                 <div className="flex flex-wrap gap-x-3 text-[10px] font-mono">
-                  <span className="text-osint-text">{j.probed ?? 0} / {j.candidates ?? 0} probed</span>
-                  <span className="text-neon-green">{j.paginates ?? 0} paginate</span>
-                  <span className="text-osint-muted">{j.ignores_offset ?? 0} ignore offset</span>
-                  <span className="text-osint-muted">{j.already_complete ?? 0} already complete</span>
-                  <span className="text-neon-red">{j.errors ?? 0} errors</span>
+                  <span className="text-osint-text">{num(j.probed)} / {num(j.candidates)} probed</span>
+                  <span className="text-neon-green">{num(j.paginates)} paginate</span>
+                  <span className="text-osint-muted">{num(j.ignores_offset)} ignore offset</span>
+                  <span className="text-osint-muted">{num(j.already_complete)} already complete</span>
+                  <span className="text-neon-red">{num(j.errors)} errors</span>
                 </div>
                 {j.candidates > 0 && <div className="h-1 rounded bg-osint-border overflow-hidden"><div className="h-full bg-accent" style={{ width: `${Math.min(100, Math.round(((j.probed || 0) / j.candidates) * 100))}%` }} /></div>}
                 {j.message && <div className="text-[11px] text-osint-muted break-all">{j.message}</div>}
@@ -961,8 +978,10 @@ function PaginationTab() {
           </ul>
         )}
       </Section>
-      <ConfirmDialog open={confirm} onClose={() => setConfirm(false)} onConfirm={() => { setConfirm(false); start(); }} title="Start the pagination probe?" confirmLabel="Start" danger={false}
-        message={`Sends two requests to ${limit ? `up to ${limit}` : 'every'} candidate upstream. Nothing is rewritten; proven sources appear under Maintenance › Awaiting review.`} />
+      <ConfirmDialog open={confirm} onClose={() => setConfirm(false)} onConfirm={() => { setConfirm(false); start(); }} title={Number(limit) > 0 ? 'Start the pagination probe?' : 'Probe every candidate source?'} confirmLabel={Number(limit) > 0 ? 'Start' : 'Probe all'} danger={false}
+        message={Number(limit) > 0
+          ? `Sends two requests to each of up to ${limit} candidate upstreams. Nothing is rewritten; proven sources appear under Maintenance › Awaiting review.`
+          : `No limit given: this probes EVERY candidate (${jobsQ.data?.candidates_now != null ? `${jobsQ.data.candidates_now} now` : 'thousands of sources'}), two outbound requests each, for minutes. Nothing is rewritten; proven sources appear under Maintenance › Awaiting review. Set a limit to probe fewer.`} />
     </div>
   );
 }
@@ -973,7 +992,7 @@ function CapabilityCard({ label, path }) {
   const { data, error, loading, reload } = useApi(path);
   const pairs = data && typeof data === 'object' ? Object.entries(data).map(([k, v]) => [k, typeof v === 'boolean' ? (v ? 'yes' : 'no') : v]) : [];
   return (
-    <Section label={label} right={<Button size="sm" variant="ghost" onClick={() => reload()}><LuRefreshCw size={12} /></Button>}>
+    <Section label={label} right={<RefreshButton size="sm" onClick={() => reload()} />}>
       {loading && !data && <LoadingState />}
       {error && <ErrorNotice error={error} title={opError(error) || 'Unavailable'} onRetry={reload} />}
       {data && (pairs.length ? <KV pairs={pairs} /> : <pre className="text-[11px] font-mono text-osint-muted">{JSON.stringify(data, null, 2)}</pre>)}

@@ -6,7 +6,7 @@
  *   SEC_FULLTEXT           efts.sec.gov/LATEST/search-index?q=
  *   BIGDATACLOUD_REVERSE   api.bigdatacloud.net/data/reverse-geocode-client (lat,lon)
  *   LOBSTERS_SEARCH        lobste.rs/search.json?q=
- *   HN_USER                hn.algolia.com/api/v1/users/<user>
+ *   HN_USER                _hn_user.inc (official Hacker News user API)
  *   OPENVERSE              api.openverse.org/v1/images/?q=
  *   STACKEXCHANGE_SEARCH   api.stackexchange.com/2.3/search/advanced?q= */
 #include "source.h"
@@ -18,6 +18,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include "_jp_osint.inc"
+#include "_sec_efts.inc"
+#include "_hn_user.inc"
 
 /* SEC EDGAR requires a declared UA with contact. */
 
@@ -88,12 +90,14 @@ static int run_sec_fulltext(const source_ctx *ctx, intel_sink *sink, const char 
   char url[512];
   snprintf(url, sizeof url, "https://efts.sec.gov/LATEST/search-index?q=%s", enc);
   const char *hdrs[] = { "Accept: application/json", NULL };
-  char *body = jo_get(ctx, url, hdrs, "SEC_FULLTEXT");
-  if (!body) return jo_fail_rc(jo_last_status(), 0);
-  cJSON *root = cJSON_Parse(body); free(body);
-  if (!root) return -1;
-  const cJSON *hits = cJSON_GetObjectItem(root, "hits");
-  const cJSON *hitarr = hits ? cJSON_GetObjectItem(hits, "hits") : NULL;
+  /* Every EFTS page (`from` offset up to hits.total.value), not page 1 only;
+   * a short walk files a truncation notice, a refused page 1 is -1. */
+  jo_failset fs;
+  jo_failset_init(&fs);
+  sec_efts_info inf;
+  cJSON *hitarr = sec_efts_walk(ctx->http, url, hdrs, &fs, &inf);
+  if (!hitarr) { jo_failset_flush(&fs, sink, "SEC_FULLTEXT", NULL, 0); return -1; }
+  jo_failset_flush(&fs, sink, "SEC_FULLTEXT", NULL, 0);
   int n = 0;
   if (cJSON_IsArray(hitarr)) {
     const cJSON *h;
@@ -144,7 +148,8 @@ static int run_sec_fulltext(const source_ctx *ctx, intel_sink *sink, const char 
        * docs/SOURCE_EXHAUSTIVENESS.md) */
     }
   }
-  cJSON_Delete(root);
+  cJSON_Delete(hitarr);
+  sec_efts_disclose(sink, "SEC_FULLTEXT", NULL, n, &inf);
   return n;
 }
 
@@ -182,32 +187,28 @@ static int run_bigdatacloud(const source_ctx *ctx, intel_sink *sink, const char 
 }
 
 static int run_hn_user(const source_ctx *ctx, intel_sink *sink, const char *enc, const char *raw) {
-  char url[256];
-  snprintf(url, sizeof url, "https://hn.algolia.com/api/v1/users/%s", enc);
-  const char *hdrs[] = { "Accept: application/json", NULL };
-  char *body = jo_get(ctx, url, hdrs, "HN_USER");
-  /* Measured 2026-11-07: hn.algolia.com answers an invented username with
-   * HTTP 500 and an HTML error page (two names tried; "pg" answers 200), not
-   * 404. A 500 is therefore ambiguous between "no such user" and an outage,
-   * and is reported as a failure — the direction that cannot pass a broken
-   * upstream off as "nothing found". */
-  if (!body) return jo_fail_rc(jo_last_status(), 1);
-  cJSON *root = cJSON_Parse(body); free(body);
-  if (!root) return -1;
-  const char *username = jo_sv(root, "username");
-  if (!username) { cJSON_Delete(root); return 0; }
+  /* Measured 2026-12-17: the official HN Firebase API (shared helper in
+   * _hn_user.inc) answers 200 `null` for an unknown user and 200 object for a
+   * real one ("pg"), while hn.algolia.com/api/v1/users/<u> answers an invented
+   * name with HTTP 500 and Google Frontend's generic error page — so an
+   * impossible user read as a fetch failure instead of an honest empty. */
+  long st = 0;
+  cJSON *root = jo_hn_user_json(ctx->http, enc, &st);
+  if (!root) return jo_fail_rc(st, 1);
+  if (cJSON_IsNull(root)) { cJSON_Delete(root); return 0; }       /* no such user */
+  if (!cJSON_IsObject(root)) { cJSON_Delete(root); return -1; }   /* not a user object */
+  const char *username = jo_sv(root, "id");
+  if (!username || !*username) { cJSON_Delete(root); return -1; } /* shape changed */
   const cJSON *karma = cJSON_GetObjectItem(root, "karma");
   const char *about = jo_sv(root, "about");
-  cJSON *d = cJSON_CreateObject();
-  cJSON_AddStringToObject(d, "username", username);
-  if (karma && cJSON_IsNumber(karma)) cJSON_AddNumberToObject(d, "karma", karma->valuedouble);
-  if (about) cJSON_AddStringToObject(d, "about", about);
-  cJSON_AddStringToObject(d, "source", "Hacker News");
+  /* Body keeps every field the API returned (id, created, karma, about,
+   * submitted, ...) — only the source tag is added. */
+  cJSON_AddStringToObject(root, "source", "Hacker News");
   cJSON *p = cJSON_CreateObject();
   char link[200]; snprintf(link, sizeof link, "https://news.ycombinator.com/user?id=%s", username);
   char title[160]; snprintf(title, sizeof title, "HN user %s (karma %.0f)", username, (karma && cJSON_IsNumber(karma)) ? karma->valuedouble : 0);
-  int rc = oe2_emit(sink, "HN_USER", "hackernews-user", username, title, about, link, d, p, 0, 0, 0);
-  cJSON_Delete(root); (void)raw;
+  int rc = oe2_emit(sink, "HN_USER", "hackernews-user", username, title, about, link, root, p, 0, 0, 0);
+  (void)raw;
   return rc;
 }
 
@@ -311,7 +312,7 @@ OE2_DEF(oe2_sec_def, "SEC_FULLTEXT", "SEC EDGAR Full-Text", "government",
 OE2_DEF(oe2_bdc_def, "BIGDATACLOUD_REVERSE", "BigDataCloud Reverse Geocode", "geospatial",
   "BigDataCloud keyless reverse geocode of lat,lon (city, subdivision, country).");
 OE2_DEF(oe2_hn_def, "HN_USER", "Hacker News User", "investigation",
-  "Hacker News keyless user profile (karma, about).");
+  "Hacker News keyless user profile (karma, about, created, submitted ids).");
 OE2_DEF(oe2_ov_def, "OPENVERSE", "Openverse Media", "investigation",
   "Openverse keyless CC-media image search (title, creator, license).");
 OE2_DEF(oe2_se_def, "STACKEXCHANGE_SEARCH", "Stack Exchange Search", "cyber",

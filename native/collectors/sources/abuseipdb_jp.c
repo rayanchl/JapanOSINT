@@ -10,11 +10,20 @@
 #include <stdlib.h>
 #include <string.h>
 #include "lib/joenv.h"
+#include "lib/jocore.h"   /* jo_truncation_notice_ex */
+
+/* What the fetch saw, for the disclosure in run(): the blacklist is GLOBAL
+ * and cut at `limit` rows by the upstream before the JP filter here, so a
+ * full list means JP rows beyond the cut were never seen (audit 2026-12-12:
+ * a 10,000-row limit followed by a client-side filter, said nowhere). */
+typedef struct { long fetched, limit; } abuse_seen;
 
 /* _satelliteSeeds TOKYO (== feodo_tracker_jp.c). */
 
 static cJSON *run_fetch(const char *key, const source_ctx *ctx, void *ud) {
   long limit = jo_env_long_strict("ABUSEIPDB_LIMIT", 10000, 1, LONG_MAX);
+  abuse_seen *seen = ud;
+  if (seen) { seen->limit = limit; seen->fetched = 0; }
   char url[256];
   snprintf(url, sizeof url,
     "https://api.abuseipdb.com/api/v2/blacklist?confidenceMinimum=90&limit=%ld",
@@ -28,6 +37,7 @@ static cJSON *run_fetch(const char *key, const source_ctx *ctx, void *ud) {
   cJSON *data = cJSON_GetObjectItem(json, "data");
   cJSON *features = cJSON_CreateArray();
   int i = 0;
+  if (seen && cJSON_IsArray(data)) seen->fetched = cJSON_GetArraySize(data);
   if (cJSON_IsArray(data)) {
     cJSON *r;
     cJSON_ArrayForEach(r, data) {
@@ -86,8 +96,22 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
                                envs, "https://api.abuseipdb.com/api/v2/blacklist",
                                "free API key at abuseipdb.com/account/api");
   }
+  abuse_seen seen = { 0, 0 };
   int n = threatintel_collect(ctx, sink, "ABUSEIPDB_API_KEY", NULL,
-                              run_fetch, NULL);
+                              run_fetch, &seen);
+  if (n >= 0 && seen.limit > 0 && seen.fetched >= seen.limit) {
+    cJSON *x = cJSON_CreateObject();
+    if (x) {
+      cJSON_AddNumberToObject(x, "global_rows_fetched", (double)seen.fetched);
+      cJSON_AddNumberToObject(x, "global_row_limit", (double)seen.limit);
+    }
+    jo_truncation_notice_ex(sink, "abuseipdb-jp", "blacklist?confidenceMinimum=90", n, -1,
+      "the AbuseIPDB blacklist is global and came back exactly at the row limit "
+      "asked for; JP addresses are filtered from it here, so JP rows past the "
+      "global cut were never seen",
+      "raise ABUSEIPDB_LIMIT (the plan's blacklist size bounds it), or ask the "
+      "upstream for JP only if the account's plan honours onlyCountries", x);
+  }
   return n >= 0 ? 0 : -1;
 }
 

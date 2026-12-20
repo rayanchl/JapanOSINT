@@ -54,6 +54,12 @@ static const char *open_str(const cJSON *o, const char *k) {
 /* One page. *fetched is set once anything came back; *seen counts the assets
  * the page carried (records, not rows — an asset with no measured emissions is
  * a legitimate skip, not a discard). Returns rows emitted. */
+/* Fetches that failed this run while others answered (one worker thread per
+ * run). A refused leg is not a leg with no data: when the run still stored
+ * something it files one truncation notice saying how many legs were not
+ * read (rule 1; the run is -1 only when nothing was read at all). */
+static __thread int eni_legs_failed;
+
 static int collect_page(const source_ctx *ctx, intel_sink *sink, int offset,
                         int *fetched, int *seen) {
   char url[160];
@@ -61,7 +67,7 @@ static int collect_page(const source_ctx *ctx, intel_sink *sink, int offset,
            "https://api.climatetrace.org/v6/assets?limit=%d&offset=%d",
            CT_PAGE_SIZE, offset);
   cJSON *doc = feed_get_json(ctx->http, url, 90000);
-  if (!doc) return 0;
+  if (!doc) { eni_legs_failed++; return 0; }  /* counted: stated in-band */
   *fetched = 1;
 
   cJSON *assets = cJSON_GetObjectItem(doc, "assets");
@@ -190,6 +196,7 @@ static int collect_page(const source_ctx *ctx, intel_sink *sink, int offset,
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
+  eni_legs_failed = 0;
   int max_pages = CT_MAX_PAGES;
   /* The operator's brake: $JO_PAGE_MAX reaches this ceiling in both directions
    * (jo_page_max_for, lib/pagewalk.h). The private variable that used to sit
@@ -211,6 +218,13 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     if (page + 1 == max_pages) more_pending = 1;
   }
   if (!fetched) { fprintf(stderr, "[" SRC "] fetch failed\n"); return -1; }
+  if (eni_legs_failed > 0) {
+    char why[160];
+    snprintf(why, sizeof why, "%d fetch(es) of this run failed; their records "
+             "are missing, not absent", eni_legs_failed);
+    jo_truncation_notice_ex(sink, SRC, "failed-legs", total, -1, why,
+                            "re-run; every leg is fetched again", NULL);
+  }
   fprintf(stderr, "[" SRC "] emitted %d row(s) from %ld asset(s) over %d "
                   "page(s)\n", total, assets_seen, pages);
   /* The walk stopped at our ceiling, not at the end of the dataset. v6

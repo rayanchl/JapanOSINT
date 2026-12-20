@@ -1,7 +1,6 @@
 /* lib/overpass.c — port of _liveHelpers.js Overpass helpers. See overpass.h. */
 #include "overpass.h"
 #include "geojson.h"
-#include "jocore.h"          /* jo_truncation_notice_ex() — the ONE notice builder */
 #include "joenv.h"
 #include "joclock.h"
 #include "../core/httpclient.h"
@@ -98,7 +97,8 @@ static cJSON *overpass_post(http_client *http, const char *endpoint,
   free(enc);
   const char *hdrs[] = {
     "Content-Type: application/x-www-form-urlencoded",
-    "User-Agent: JapanOSINT/1.0 (+https://github.com/rayanchl/JapanOSINT)",
+    /* The project identity (core/httpclient.h), not a person's handle. */
+    "User-Agent: " JO_USER_AGENT,
     NULL };
   http_response r = {0};
   int rc = http_request(http, "POST", endpoint, hdrs, body, strlen(body),
@@ -362,41 +362,38 @@ int overpass_collect_via(const source_ctx *ctx, const char *body,
   return n;
 }
 
-#define OVERPASS_TILES 12
+/* What the tile fan-out reached: tiles a mirror answered (data or an honest
+ * empty), tiles no mirror answered, and tiles never asked because the run's
+ * time budget ran out. The last two used to be log lines only, and a run in
+ * which ONE tile answered was "fetched_ok" for all twelve. */
+typedef struct { int ok, failed, unreached; } tile_tally;
 
-/* A tiled read that did not read every tile says so IN THE DATA. A tile no
- * mirror answered, and every tile after the time budget ran out, used to be
- * skipped with a log line at most: the run returned the tiles that worked as
- * if they were the country. `used` is what the run emitted. */
+/* A partial fan-out stated as data, beside whatever the answered tiles gave. */
 static void tiled_disclose(const source_ctx *ctx, intel_sink *sink,
-                           int tiles_read, long used) {
-  if (tiles_read >= OVERPASS_TILES) return;
-  fprintf(stderr, "[overpass] %s read %d of %d tiles — the other %d were not "
-                  "answered by any mirror or fell outside the time budget; "
-                  "their elements are NOT in this run\n",
-          ctx->source_id, tiles_read, OVERPASS_TILES, OVERPASS_TILES - tiles_read);
-  cJSON *extra = cJSON_CreateObject();
-  if (extra) {
-    cJSON_AddNumberToObject(extra, "tiles_read", tiles_read);
-    cJSON_AddNumberToObject(extra, "tiles_total", OVERPASS_TILES);
+                           const tile_tally *t, int used) {
+  if (!sink || (t->failed == 0 && t->unreached == 0)) return;
+  cJSON *x = cJSON_CreateObject();
+  if (x) {
+    cJSON_AddNumberToObject(x, "tiles_total", 12);
+    cJSON_AddNumberToObject(x, "tiles_answered", t->ok);
+    cJSON_AddNumberToObject(x, "tiles_failed", t->failed);
+    cJSON_AddNumberToObject(x, "tiles_unreached", t->unreached);
   }
-  jo_truncation_notice_ex(sink, ctx->source_id, "overpass-tiles", used, -1,
-    "an Overpass tile was answered by no mirror, or the tiled read's time "
-    "budget ran out before every tile was asked; the elements in the unread "
-    "tiles were never fetched",
-    "re-run; if the same tiles keep failing raise JO_OVERPASS_TOTAL_MS (the "
-    "whole read's budget, default 300000 ms) or check the mirrors by hand",
-    extra);
+  char why[200];
+  snprintf(why, sizeof why, "%d of 12 Overpass tiles were not read: %d failed on "
+           "every mirror, %d were never asked because the run's time budget ran out",
+           t->failed + t->unreached, t->failed, t->unreached);
+  jo_truncation_notice_ex(sink, ctx->source_id, NULL, used, -1, why,
+                          "re-run; raise JO_OVERPASS_TOTAL_MS if tiles go "
+                          "unreached, or check the mirrors if tiles fail", x);
 }
 
-/* Shared tile fanout for point (out center) and way (out geom) queries.
- * `tiles_read` receives how many of the OVERPASS_TILES tiles a mirror
- * answered with a parseable document (an empty one counts: it was read). */
+/* Shared tile fanout for point (out center) and way (out geom) queries. */
 static cJSON *tiled_fetch(const source_ctx *ctx, overpass_bodyfn bodyfn,
                           int query_timeout, int timeout_ms, int ways,
-                          void *ud, int *fetched_ok, int *tiles_read) {
+                          void *ud, int *fetched_ok, tile_tally *tt) {
   if (fetched_ok) *fetched_ok = 0;
-  if (tiles_read) *tiles_read = 0;
+  memset(tt, 0, sizeof *tt);
   int qt = query_timeout > 0 ? query_timeout : 180;
   /* Same budget as collect_fetch — and this path needs it more: 12 tiles x 4
    * endpoints at 60-120 s each is 48-96 minutes inside one scheduler slot if
@@ -411,7 +408,7 @@ static cJSON *tiled_fetch(const source_ctx *ctx, overpass_bodyfn bodyfn,
   seen_set seen = { .keys = calloc(200000, sizeof(char *)), .n = 0,
                     .filter = calloc(SEEN_FILTER_BYTES, 1) };
   if (!seen.keys) { free(seen.filter); cJSON_Delete(all); return NULL; }
-  for (int i = 0; i < OVERPASS_TILES; i++) {
+  for (int i = 0; i < 12; i++) {
     char bbox[96];
     snprintf(bbox, sizeof bbox, "%g,%g,%g,%g",
              TILES[i][0], TILES[i][1], TILES[i][2], TILES[i][3]);
@@ -419,11 +416,11 @@ static cJSON *tiled_fetch(const source_ctx *ctx, overpass_bodyfn bodyfn,
     bodyfn(bbox, tbody, sizeof tbody, ud);
     size_t qlen = strlen(tbody) + 96;
     char *q = malloc(qlen);
-    if (!q) continue;
+    if (!q) { tt->failed++; continue; }
     snprintf(q, qlen, "[out:json][timeout:%d];(%s);out %s;",
              qt, tbody, ways ? "geom" : "center");
     cJSON *got = NULL;
-    int tile_ok = 0;             /* some mirror answered THIS tile */
+    int answered = 0;
     for (int ei = 0; ei < N_ENDPOINTS; ei++) {
       long spent = (long)(jo_mono_ms() - t0);
       long left = total_ms - spent;
@@ -432,7 +429,11 @@ static cJSON *tiled_fetch(const source_ctx *ctx, overpass_bodyfn bodyfn,
                         "(tile %d/12, endpoint %d/%d)\n",
                 ctx->source_id, spent, i + 1, ei, N_ENDPOINTS);
         free(q);
-        if (tile_ok && tiles_read) (*tiles_read)++;   /* answered, and empty */
+        /* This tile, unless a mirror already answered it empty, and every
+         * tile after it were never read. */
+        if (answered) tt->ok++;
+        else          tt->unreached++;
+        tt->unreached += 11 - i;
         goto done;                 /* keep whatever tiles already succeeded */
       }
       int want = timeout_ms > 0 ? timeout_ms : (ways ? 120000 : 60000);
@@ -441,15 +442,15 @@ static cJSON *tiled_fetch(const source_ctx *ctx, overpass_bodyfn bodyfn,
       cJSON *doc = overpass_post(ctx->http, ep, q, this_ms);
       /* A parseable doc means a mirror answered; zero elements after that is an
        * honest empty for this tile, not a failure. */
-      if (doc && fetched_ok) *fetched_ok = 1;
-      if (doc) tile_ok = 1;
+      if (doc) { answered = 1; if (fetched_ok) *fetched_ok = 1; }
       got = ways ? filter_way_elements(doc) : filter_point_elements(doc);
       if (doc) cJSON_Delete(doc);
       if (got && cJSON_GetArraySize(got) > 0) break;
       if (got) { cJSON_Delete(got); got = NULL; }
     }
     free(q);
-    if (tile_ok && tiles_read) (*tiles_read)++;
+    if (answered) tt->ok++;
+    else          tt->failed++;
     if (!got) continue;
     cJSON *el;
     cJSON_ArrayForEach(el, got) {
@@ -473,35 +474,35 @@ done:
 int overpass_tiled_collect(const source_ctx *ctx, intel_sink *sink,
                            overpass_bodyfn bodyfn, int query_timeout,
                            int timeout_ms, overpass_map map, void *ud) {
-  int fetched_ok = 0, tiles_read = 0;
-  cJSON *all = tiled_fetch(ctx, bodyfn, query_timeout, timeout_ms, 0, ud,
-                           &fetched_ok, &tiles_read);
+  int fetched_ok = 0;
+  tile_tally tt;
+  cJSON *all = tiled_fetch(ctx, bodyfn, query_timeout, timeout_ms, 0, ud, &fetched_ok, &tt);
   if (!all) {
     fprintf(stderr, "[overpass] %s %s\n", ctx->source_id,
-            fetched_ok ? "0 elements (honest empty)" : "no endpoint answered");
-    /* Empty where it was read — but only where it was read. */
-    if (fetched_ok) tiled_disclose(ctx, sink, tiles_read, 0);
-    return fetched_ok ? 0 : -1;
+            fetched_ok ? "0 elements in the tiles answered" : "no endpoint answered");
+    if (!fetched_ok) return -1;
+    tiled_disclose(ctx, sink, &tt, 0);
+    return 0;
   }
   int n = emit_points(ctx, sink, all, map, ud);
   cJSON_Delete(all);
+  tiled_disclose(ctx, sink, &tt, n);
   fprintf(stderr, "[overpass-tiled] %s emitted %d\n", ctx->source_id, n);
-  tiled_disclose(ctx, sink, tiles_read, n);
   return n;
 }
 
 int overpass_ways_collect(const source_ctx *ctx, intel_sink *sink,
                           overpass_bodyfn bodyfn, int query_timeout,
                           int timeout_ms, overpass_way_map map, void *ud) {
-  int fetched_ok = 0, tiles_read = 0;
-  cJSON *all = tiled_fetch(ctx, bodyfn, query_timeout, timeout_ms, 1, ud,
-                           &fetched_ok, &tiles_read);
+  int fetched_ok = 0;
+  tile_tally tt;
+  cJSON *all = tiled_fetch(ctx, bodyfn, query_timeout, timeout_ms, 1, ud, &fetched_ok, &tt);
   if (!all) {
     fprintf(stderr, "[overpass] %s %s\n", ctx->source_id,
-            fetched_ok ? "0 ways (honest empty)" : "no endpoint answered");
-    /* Empty where it was read — but only where it was read. */
-    if (fetched_ok) tiled_disclose(ctx, sink, tiles_read, 0);
-    return fetched_ok ? 0 : -1;
+            fetched_ok ? "0 ways in the tiles answered" : "no endpoint answered");
+    if (!fetched_ok) return -1;
+    tiled_disclose(ctx, sink, &tt, 0);
+    return 0;
   }
   cJSON *features = cJSON_CreateArray();
   int i = 0;
@@ -529,7 +530,7 @@ int overpass_ways_collect(const source_ctx *ctx, intel_sink *sink,
   cJSON_Delete(all);
   int n = geojson_emit_features(sink, ctx->source_id, features);
   cJSON_Delete(features);
+  tiled_disclose(ctx, sink, &tt, n);
   fprintf(stderr, "[overpass-ways] %s emitted %d\n", ctx->source_id, n);
-  tiled_disclose(ctx, sink, tiles_read, n);
   return n;
 }

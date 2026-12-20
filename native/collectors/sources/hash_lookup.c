@@ -163,7 +163,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
    * as 0, so the EICAR test file read as an unknown hash (measured that day:
    * hosts_ok=0, error=no_data). Now the VirusTotal half is
    * VIRUSTOTAL_LOOKUP's implementation (its own record), MalwareBazaar is
-   * asked with ABUSECH_AUTH_KEY / MALWAREBAZAAR_AUTH_KEY as MALWAREBAZAAR
+   * asked with ABUSECH_AUTH_KEY as MALWAREBAZAAR
    * (threatfeeds_world.c) asks it, a missing key is a needs-credential
    * notice, and a lookup that reached neither is -1. */
   const char *svc = ctx->source_id && *ctx->source_id ? ctx->source_id : "HASH_LOOKUP";
@@ -171,16 +171,15 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   int vr = jo_virustotal_lookup(ctx, sink, svc);
   jo_acc(vr, &n, &failed);
   if (vr >= 0 && jo_env("VIRUSTOTAL_API_KEY")) answered = 1;
-  /* abuse.ch's one credential, under the three names this tree reads it by
-   * (lib/threatintel.c: ABUSE_CH_AUTH_KEY; threatfeeds_world.c: the other two). */
-  const char *mbkey = jo_env("ABUSE_CH_AUTH_KEY");
-  if (!mbkey) mbkey = jo_env("ABUSECH_AUTH_KEY");
-  if (!mbkey) mbkey = jo_env("MALWAREBAZAAR_AUTH_KEY");
+  /* abuse.ch's one credential under its one name; the legacy spellings
+   * (ABUSE_CH_AUTH_KEY, MALWAREBAZAAR_AUTH_KEY, ...) resolve as aliases in
+   * jo_getenv (lib/joenv.c). */
+  const char *mbkey = jo_env("ABUSECH_AUTH_KEY");
   cJSON *vt = NULL;
   cJSON *mb = NULL;
   if (!mbkey)
     jo_needs_credential(sink, svc, "MalwareBazaar",
-                        (const char *const[]){"ABUSE_CH_AUTH_KEY", "ABUSECH_AUTH_KEY", "MALWAREBAZAAR_AUTH_KEY", NULL},
+                        (const char *const[]){"ABUSECH_AUTH_KEY", NULL},
                         "https://mb-api.abuse.ch/api/v1/", "free abuse.ch account");
   else {
     mb = query_malwarebazaar(ctx->http, hash, mbkey);
@@ -188,12 +187,12 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     else answered = 1;
   }
 
-  int is_malicious = 0, is_found = 0;
+  int is_found = 0;
   const char *threat_label = NULL;
   if (mb) {
     cJSON *st = cJSON_GetObjectItem(mb, "status");
     if (st && cJSON_IsString(st) && strcmp(st->valuestring, "found") == 0) {
-      is_found = 1; is_malicious = 1;
+      is_found = 1;
       if (!threat_label) {
         cJSON *fam = cJSON_GetObjectItem(mb, "malware_family");
         if (fam && cJSON_IsString(fam)) threat_label = fam->valuestring;
@@ -213,11 +212,11 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (mb) cJSON_AddItemToObject(root, "malwarebazaar", mb);
 
   cJSON *assess = cJSON_CreateObject();
-  cJSON_AddBoolToObject(assess, "found", is_found);
-  cJSON_AddBoolToObject(assess, "malicious", is_malicious);
-  if (threat_label) cJSON_AddStringToObject(assess, "classification", threat_label);
-  const char *verdict = "MALICIOUS";   /* MalwareBazaar holds malware samples */
-  cJSON_AddStringToObject(assess, "verdict", verdict);
+  /* What MalwareBazaar stated: the sample is in its corpus, with its family.
+   * The local "malicious"/"MALICIOUS" verdict was removed 2026-12-12
+   * (owner's decision: no locally computed verdicts). */
+  cJSON_AddBoolToObject(assess, "in_malwarebazaar", is_found);
+  if (threat_label) cJSON_AddStringToObject(assess, "malware_family", threat_label);
   cJSON_AddItemToObject(root, "assessment", assess);
 
   char *bj = cJSON_PrintUnformatted(root);
@@ -225,7 +224,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   cJSON *props = cJSON_CreateObject();
   cJSON_AddStringToObject(props, "service", svc);
   cJSON_AddStringToObject(props, "entity", hash);
-  cJSON_AddStringToObject(props, "verdict", verdict);
+  cJSON_AddBoolToObject(props, "in_malwarebazaar", 1);
   if (threat_label) cJSON_AddStringToObject(props, "classification", threat_label);
   char *pj = cJSON_PrintUnformatted(props);
 
@@ -233,15 +232,15 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   snprintf(rk, sizeof rk, "hash:%s", hash);
   char title[400];
   if (threat_label)
-    snprintf(title, sizeof title, "%s — %s (%s)", hash, verdict, threat_label);
+    snprintf(title, sizeof title, "%s — in MalwareBazaar (%s)", hash, threat_label);
   else
-    snprintf(title, sizeof title, "%s — %s", hash, verdict);
+    snprintf(title, sizeof title, "%s — in MalwareBazaar", hash);
 
   intel_item it = {0};
   it.remote_key = rk;
   it.title = title;
   it.body = bj;
-  it.summary = is_malicious ? "malicious file hash" : "known file hash";
+  it.summary = "sample in MalwareBazaar";
   it.record_type = "osint_service_result";
   it.properties_json = pj;
   it.tags_json = "[\"osint-search\",\"HASH_LOOKUP\"]";

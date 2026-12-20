@@ -95,8 +95,12 @@ static char *url_with(const char *url, const char *key, long value) {
  * a request id into the envelope, so two identical result pages differ. Compare
  * the RECORDS. */
 
+/* FP_MAX bounds the fingerprints kept for the overlap test, NOT the count:
+ * `records` is every record the page held. The page-size tests below used to
+ * read `n`, which stopped at 4,096, so a source asking for 10,000 a page
+ * always looked "short" (complete) and was never probed (review 2026-12-13). */
 #define FP_MAX 4096
-typedef struct { unsigned long long h[FP_MAX]; int n; } fpset;
+typedef struct { unsigned long long h[FP_MAX]; int n; long records; } fpset;
 
 static unsigned long long fnv1a(const char *s) {
   unsigned long long h = 1469598103934665603ULL;
@@ -139,21 +143,25 @@ static cJSON *record_array(cJSON *doc, int depth) {
 /* -> 1 on a readable shape (fps filled), 0 when the body is not a record list. */
 static int fingerprint(const char *body, fpset *out) {
   out->n = 0;
+  out->records = 0;
   if (!body) return 0;
   cJSON *doc = cJSON_Parse(body);
   if (!doc) {
     /* Not JSON — treat as line-oriented (CSV), skipping the header. */
     const char *p = body;
     int line = 0;
-    while (*p && out->n < FP_MAX) {
+    while (*p) {
       const char *e = strchr(p, '\n');
       size_t len = e ? (size_t)(e - p) : strlen(p);
       if (len && line++) {
-        char *tmp = malloc(len + 1);
-        if (!tmp) break;
-        memcpy(tmp, p, len); tmp[len] = 0;
-        out->h[out->n++] = fnv1a(tmp);
-        free(tmp);
+        out->records++;
+        if (out->n < FP_MAX) {           /* fingerprint the first FP_MAX only */
+          char *tmp = malloc(len + 1);
+          if (!tmp) break;
+          memcpy(tmp, p, len); tmp[len] = 0;
+          out->h[out->n++] = fnv1a(tmp);
+          free(tmp);
+        }
       }
       if (!e) break;
       p = e + 1;
@@ -168,8 +176,9 @@ static int fingerprint(const char *body, fpset *out) {
   cJSON *arr = record_array(doc, 0);
   if (!arr) { cJSON_Delete(doc); return 0; }
   cJSON *it;
+  out->records = cJSON_GetArraySize(arr);
   cJSON_ArrayForEach(it, arr) {
-    if (out->n >= FP_MAX) break;
+    if (out->n >= FP_MAX) break;   /* exhaustive-ok: overlap sample only; `records` counts all */
     char *s = cJSON_PrintUnformatted(it);
     if (!s) continue;
     out->h[out->n++] = fnv1a(s);
@@ -214,9 +223,18 @@ static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
  * it falls back to returning the SHARED handle, which db_close() would then
  * close underneath a live survey. Checked between candidates and between the
  * two page fetches, so a stop lands within one request rather than one job. */
-static volatile sig_atomic_t g_probe_stop = 0;
+/* Written by the HTTP/shutdown threads and read by the probe thread: atomics,
+ * not `volatile sig_atomic_t` (which orders nothing across threads). */
+static int g_probe_stop = 0;
 
-void pagination_probe_stop_all(void) { g_probe_stop = 1; }
+void pagination_probe_stop_all(void) { __atomic_store_n(&g_probe_stop, 1, __ATOMIC_RELEASE); }
+
+/* The operator's stop for the running job (pagination_probe_cancel). Separate
+ * from g_probe_stop, which is shutdown's and never lowered: cancelling one
+ * survey must not refuse the next. Cleared when a job starts. */
+static int g_probe_cancel = 0;
+#define PROBE_STOPPING() (__atomic_load_n(&g_probe_stop, __ATOMIC_ACQUIRE) || \
+                          __atomic_load_n(&g_probe_cancel, __ATOMIC_ACQUIRE))
 
 static cJSON *job_json_locked(const pjob *j) {
   cJSON *o = cJSON_CreateObject();
@@ -350,7 +368,7 @@ static void *probe_thread(void *vp) {
 
   for (int i = 0; i < n; i++) {
     long size = 0; const char *sp = NULL;
-    if (g_probe_stop) break;                 /* shutdown or operator stop */
+    if (PROBE_STOPPING()) break;             /* shutdown or operator stop */
     if (!is_candidate(all[i], &size, &sp)) continue;
     if (a->limit > 0 && probed >= a->limit) break;
     probed++;
@@ -375,11 +393,11 @@ static void *probe_thread(void *vp) {
 
     /* Page 1 did not even fill the cap, so the cap is not what bounds us —
      * this source already returns everything it has. */
-    if (fp1.n < size) { bump(a->slot, "complete"); usleep(HOST_GAP_US); continue; }
+    if (fp1.records < size) { bump(a->slot, "complete"); usleep(HOST_GAP_US); continue; }
 
     const pw_cand *cands = candidates_for(url, sp);
     const char *verdict = "error";
-    for (int c = 0; cands[c].name && !g_probe_stop; c++) {
+    for (int c = 0; cands[c].name && !PROBE_STOPPING(); c++) {
       usleep(HOST_GAP_US);
       char *u2 = url_with(url, cands[c].name, cands[c].is_page ? 2 : size);
       if (!u2) break;
@@ -393,14 +411,14 @@ static void *probe_thread(void *vp) {
       int ok2 = fingerprint(r2.body, &fp2);
       http_response_free(&r2);
       if (!ok2) { free(u2); continue; }
-      if (fp2.n == 0) { verdict = "complete"; free(u2); break; }
+      if (fp2.records == 0) { verdict = "complete"; free(u2); break; }
       if (overlap(&fp1, &fp2) > 0.5) { verdict = "ignored"; free(u2); continue; }
 
       /* Proven. Propose the swap starting at the first page, and let an
        * operator decide — this function never rewrites a URL itself. */
       char *proposed = url_with(url, cands[c].name, 0);
       if (proposed) {
-        propose_swap(db, all[i], proposed, cands[c].name, fp1.n, fp2.n);
+        propose_swap(db, all[i], proposed, cands[c].name, (int)fp1.records, (int)fp2.records);
         free(proposed);
       }
       verdict = "paginates";
@@ -412,10 +430,14 @@ static void *probe_thread(void *vp) {
 
   pthread_mutex_lock(&g_lock);
   pjob *j = &g_jobs[a->slot];
-  snprintf(j->state, sizeof j->state, "done");
+  int stopped = PROBE_STOPPING();
+  snprintf(j->state, sizeof j->state, stopped ? "cancelled" : "done");
+  /* A stopped survey says how far it got: `probed` of `candidates` is the
+   * part that was measured, the rest was never asked. */
   snprintf(j->msg, sizeof j->msg,
-           "%d proven; %d ignore the offset; %d already complete; %d errored. "
+           "%s%d proven; %d ignore the offset; %d already complete; %d errored. "
            "Proven ones are queued as url_swap repairs for approval.",
+           stopped ? "stopped before the end: " : "",
            j->paginates, j->ignored, j->complete_already, j->errored);
   j->ended = (long)time(NULL);
   g_busy = 0;
@@ -425,6 +447,31 @@ static void *probe_thread(void *vp) {
   db_worker_close(&own);
   free(a);
   return NULL;
+}
+
+char *pagination_probe_cancel(const char *job_id, int *http_status) {
+  cJSON *o = cJSON_CreateObject();
+  int st = 404;
+  pthread_mutex_lock(&g_lock);
+  for (int i = 0; job_id && *job_id && i < PJ_MAX; i++) {
+    if (!g_jobs[i].used || strcmp(g_jobs[i].id, job_id)) continue;
+    if (!strcmp(g_jobs[i].state, "running")) {
+      __atomic_store_n(&g_probe_cancel, 1, __ATOMIC_RELEASE);   /* one survey runs at a time (g_busy) */
+      st = 202;
+    } else {
+      st = 409;
+    }
+    cJSON_AddStringToObject(o, "job_id", g_jobs[i].id);
+    cJSON_AddStringToObject(o, "state", st == 202 ? "cancelling" : g_jobs[i].state);
+    break;
+  }
+  pthread_mutex_unlock(&g_lock);
+  if (st == 404) cJSON_AddStringToObject(o, "error", "job_not_found");
+  if (st == 409) cJSON_AddStringToObject(o, "error", "job_not_running");
+  *http_status = st;
+  char *js = cJSON_PrintUnformatted(o);
+  cJSON_Delete(o);
+  return js;
 }
 
 char *pagination_probe_start(db_handle *shared, int limit, int *http_status) {
@@ -457,6 +504,7 @@ char *pagination_probe_start(db_handle *shared, int limit, int *http_status) {
   if (limit > 0 && limit < j->total) j->total = limit;
   j->started = (long)time(NULL);
   g_busy = 1;
+  __atomic_store_n(&g_probe_cancel, 0, __ATOMIC_RELEASE);
   pthread_mutex_unlock(&g_lock);
 
   /* Populate the argument BEFORE the thread exists. Setting these after

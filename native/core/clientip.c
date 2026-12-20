@@ -12,8 +12,16 @@ typedef struct { int fam; unsigned char a[16]; int bits; } cidr;
 #define CIP_MAX 64
 static cidr g_net[CIP_MAX];
 static int g_n;
-static pthread_once_t g_once = PTHREAD_ONCE_INIT;
 static pthread_mutex_t g_mu = PTHREAD_MUTEX_INITIALIZER;
+/* The JO_TRUSTED_PROXIES text g_net was parsed from (NULL: never parsed, or
+ * parsed from an unset variable while g_seen is 1). The list is re-parsed when
+ * the variable's text differs, which costs one strcmp per call and means there
+ * is ONE reading of the variable in the process: core/ratelimit.c used to keep
+ * a second parser that re-read the environment on every call and understood
+ * only single addresses, so a CIDR entry was a trusted proxy here and an
+ * unknown peer there (audit 2026-12-12). */
+static char *g_src;
+static int g_seen;
 
 /* Parse one address (brackets and an IPv4-mapped form accepted). */
 static int parse_addr(const char *s, int *fam, unsigned char a[16]) {
@@ -81,20 +89,37 @@ static int load_locked(void) {
   return g_n;
 }
 
-static void load_once(void) {
-  pthread_mutex_lock(&g_mu);
+/* Caller holds g_mu. Parse on first use and whenever the variable changed. */
+static void ensure_loaded_locked(void) {
+  const char *env = getenv("JO_TRUSTED_PROXIES");
+  if (env && !*env) env = NULL;
+  if (g_seen && ((!env && !g_src) || (env && g_src && !strcmp(env, g_src))))
+    return;
+  char *copy = env ? strdup(env) : NULL;
+  if (env && !copy) return;                    /* keep the list we have */
+  free(g_src); g_src = copy; g_seen = 1;
   int n = load_locked();
-  pthread_mutex_unlock(&g_mu);
   if (n) fprintf(stderr, "[clientip] X-Forwarded-For is believed from %d trusted "
                  "proxy entr%s (JO_TRUSTED_PROXIES)\n", n, n == 1 ? "y" : "ies");
 }
 
 int clientip_reload(void) {
-  pthread_once(&g_once, load_once);
   pthread_mutex_lock(&g_mu);
-  int n = load_locked();
+  free(g_src); g_src = NULL; g_seen = 0;
+  ensure_loaded_locked();
+  int n = g_n;
   pthread_mutex_unlock(&g_mu);
   return n;
+}
+
+int clientip_peer_trusted(const char *peer) {
+  if (!peer || !*peer) return 0;
+  int fam; unsigned char a[16];
+  pthread_mutex_lock(&g_mu);
+  ensure_loaded_locked();
+  int t = g_n && parse_addr(peer, &fam, a) && trusted(fam, a);
+  pthread_mutex_unlock(&g_mu);
+  return t;
 }
 
 static void put(char *out, size_t n, int fam, const unsigned char *a,
@@ -109,8 +134,8 @@ static void put(char *out, size_t n, int fam, const unsigned char *a,
 int clientip_resolve(const char *peer, const char *xff, char *out, size_t n) {
   if (!out || !n) return 0;
   snprintf(out, n, "%s", peer ? peer : "");
-  pthread_once(&g_once, load_once);
   pthread_mutex_lock(&g_mu);
+  ensure_loaded_locked();
   int fam; unsigned char a[16];
   int from_header = 0;
   if (g_n && peer && xff && *xff && parse_addr(peer, &fam, a) && trusted(fam, a)) {
