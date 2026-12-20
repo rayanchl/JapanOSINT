@@ -1,6 +1,6 @@
 # batch 89: every row of docs/candidate-sources-batch89.*.txt run through the engine by
 # tools/audit_batch_emit.py on 2026-12-13/14 (each run in a fresh warm DB; `stored` is checked by the tool).
-# Verdicts: OK=532 (523 on 2026-12-14, 9 more on 2026-12-19).
+# Verdicts: OK=546, EMPTY_UPSTREAM=4 (523 on 2026-12-14, 9 on 2026-12-19, 18 Hong Kong court lists on 2026-12-20: 14 OK and 4 courts with no hearing that day).
 # Pivots are run with the entity their probe URL carries, decoded (audit_batch_emit.entity_of fix of
 # 2026-12-14); before that fix 13 pivots read EMPTY_UPSTREAM/UNPARSEABLE because the entity was
 # encoded twice. Identity fixes made after the first pass: MIC giteki rows key on
@@ -540,3 +540,21 @@ camjpvendor2	JO89_CAMJPVENDOR_HYOGO_DAM_CAMS	OK	42	42			2026-12-19, after the ob
 osintcn2	JO89_OSINTCN_HKEX_TITLESEARCH_SERVLET	OK	819	819			2026-12-19, after the object_map / json_attr / string_path engine modes
 osintcn2	JO89_OSINTCN_MOFCOM_ANNOUNCEMENTS	OK	2564	2564			2026-12-19, after the object_map / json_attr / string_path engine modes
 osintcn2	JO89_OSINTCN_SAMR_RECALLS	OK	6609	6609			2026-12-19, after the object_map / json_attr / string_path engine modes
+hkcourts	JO89_HKCOURTS_DCL_DC	OK	23	23			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
+hkcourts	JO89_HKCOURTS_DCL_DCMC	OK	25	25			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
+hkcourts	JO89_HKCOURTS_DCL_CFA	EMPTY_UPSTREAM	0	0			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404); the page says 'There is no hearing on this day'
+hkcourts	JO89_HKCOURTS_DCL_HC_MCL	OK	13	13			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
+hkcourts	JO89_HKCOURTS_DCL_HC_CLPI	EMPTY_UPSTREAM	0	0			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404); the page says 'There is no hearing on this day'
+hkcourts	JO89_HKCOURTS_DCL_HC_O14	OK	6	6			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
+hkcourts	JO89_HKCOURTS_DCL_HC_BP	EMPTY_UPSTREAM	0	0			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404); the page says 'There is no hearing on this day'
+hkcourts	JO89_HKCOURTS_DCL_HC_CRHPI	EMPTY_UPSTREAM	0	0			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404); the page says 'There is no hearing on this day'
+hkcourts	JO89_HKCOURTS_DCL_LT_T01	OK	2	2			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
+hkcourts	JO89_HKCOURTS_DCL_LT_T02	OK	4	4			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
+hkcourts	JO89_HKCOURTS_DCL_LT_T03	OK	5	5			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
+hkcourts	JO89_HKCOURTS_DCL_LT_T04	OK	3	3			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
+hkcourts	JO89_HKCOURTS_DCL_LT_T05	OK	2	2			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
+hkcourts	JO89_HKCOURTS_DCL_LT_T06	OK	5	5			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
+hkcourts	JO89_HKCOURTS_DCL_LT_T07	OK	3	3			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
+hkcourts	JO89_HKCOURTS_DCL_LT_T08	OK	1	1			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
+hkcourts	JO89_HKCOURTS_DCL_LT_T09	OK	4	4			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
+hkcourts	JO89_HKCOURTS_DCL_LT_T10	OK	3	3			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)

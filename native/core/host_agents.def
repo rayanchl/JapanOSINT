@@ -775,3 +775,21 @@ HOST_AGENT_KIND(HA_SEC,         "JapanOSINT/1.0 research (%CONTACT%)")
    *     1,779 bytes). The cheapest that passes is HA_CONTACT. */
   HOST_AGENT("dfpi.ca.gov", HA_NOCOLLECTOR)
   HOST_AGENT("www.viaggiatreno.it", HA_CONTACT)
+
+  /* ── e-services.judiciary.hk: Hong Kong Judiciary daily cause lists ──
+   * Bisected 2026-12-19 (curl, two readings per agent 1.5 s apart, both
+   * identical) against view.jsp?lang=en&date=21122026&court=DC, the same with
+   * court=ALLMAG, and parties.jsp?date=21122026:
+   *     engine agent ("feed collector")        404 / 404 / 200 (0-byte 404s)
+   *     HA_NOCOLLECTOR                         404 / 404 / 200
+   *     HA_CONTACT                             404 / 404 / 200
+   *     bare "JapanOSINT/1.0"                  404 / 404 / 200
+   *     "Mozilla/5.0 (compatible; JapanOSINT/1.0)"  200 / 200 / 200
+   *     HA_COMPAT                              200 / 200 / 200
+   *     the browser profile                    200 / 200 / 200
+   *   (DC 82,280 bytes, ALLMAG 735,666, parties 47,544 under every 200.)
+   * The filter wants a "Mozilla/" prefix on view.jsp only; the narrowest
+   * agent that still names us is HA_COMPAT. A past or Sunday date answers 404
+   * under HA_COMPAT as well (date=20122026, 10122026): that 404 is the
+   * site's "no such list", not this wall. */
+  HOST_AGENT("e-services.judiciary.hk", HA_COMPAT)
