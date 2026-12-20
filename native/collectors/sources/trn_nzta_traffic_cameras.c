@@ -75,7 +75,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       const char *after = strchr(jend, '>');
       if (after) coord_from = after + 1;
     }
-    double la, lo;
+    double la = 0, lo = 0;   /* read only when geo, i.e. both parsed */
     int geo = trn_xml_num(coord_from, "latitude", &la) &&
               trn_xml_num(coord_from, "longitude", &lo) && trn_geo_ok(la, lo);
 
