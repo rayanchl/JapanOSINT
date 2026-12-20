@@ -127,7 +127,7 @@ OBJS     := $(patsubst %.c,$(OBJ)/%.o,$(SRCS)) \
             $(OBJ)/third_party/picohttpparser.o $(OBJ)/third_party/sqlite-vec.o
 
 .PHONY: all clean selftest unit authtest pagewalktest htmlparsetest tsan tsan-test tsan-sched asan asan-test \
-        collectors-def collectors-def-check also-listed also-listed-check static-cadence batch-gates \
+        collectors-def collectors-def-check also-listed also-listed-check static-cadence static-cadence-check batch-gates \
         lint-sources lint-baseline source-count tools-selftest test-coverage-list
 all: $(BIN)
 
@@ -326,7 +326,7 @@ gtfsrttest:
 authtest:
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o bin/auth_jwk_test tests/auth_jwk_test.c \
-	  core/jo_codec.c third_party/cJSON.c $(LDLIBS)
+	  core/jo_codec.c lib/joenv.c third_party/cJSON.c $(LDLIBS)
 	./bin/auth_jwk_test
 
 # Unit/contract tests. Each test #includes the .c it exercises so it can reach
@@ -549,6 +549,21 @@ static-cadence: $(BIN)
 	python3 tools/static_cadence_sweep.py .run/source-meta.tsv \
 	  --tsv ../docs/static-cadence-$$d.tsv --def core/static_cadence.def && \
 	echo "core/static_cadence.def regenerated -- run make again to compile it in"
+# static-cadence-check regenerates the table into .run/ and fails when the
+# committed core/static_cadence.def differs: a batch that adds, removes or
+# swaps rows without `make static-cadence` leaves ids the table names but the
+# registry no longer holds, and new rows running at the policy cadence instead
+# of their static one (#127 swapped 260 CKAN tables and left 260 of each).
+static-cadence-check: $(BIN)
+	@mkdir -p .run && JO_DB=.run/census.db ./$(BIN) --source-meta > .run/source-meta-check.tsv && \
+	python3 tools/static_cadence_sweep.py .run/source-meta-check.tsv --def .run/static_cadence.check.def > /dev/null && \
+	if cmp -s .run/static_cadence.check.def core/static_cadence.def; then \
+	  echo "static-cadence-check: core/static_cadence.def matches the registry"; \
+	else \
+	  diff .run/static_cadence.check.def core/static_cadence.def | grep -c '^[<>]' | \
+	    xargs -I{} echo "static-cadence-check: core/static_cadence.def is STALE ({} differing lines) -- run make static-cadence, then make"; \
+	  exit 1; \
+	fi
 collectors-def-check: $(BIN)
 	@mkdir -p .run && JO_DB=.run/census.db ./$(BIN) --collector-census > .run/census-check.tsv && \
 	python3 tools/gen_collectors_def.py .run/census-check.tsv > /dev/null && \
@@ -570,7 +585,8 @@ also-listed-check:
 TOOLS_SELFTEST := lint_clock ctable jo_http hpjson gen_hp_batch audit_idkeys \
                   diagnose_emit_keys audit_page_two audit_batch_reachable \
                   probe_hp_batch measure_thresholds threshold_label wfs_sweep \
-                  static_cadence_sweep gen_collectors_def source_count_line
+                  static_cadence_sweep gen_collectors_def source_count_line \
+                  audit_batch_emit
 # Also (OPS-13): every tool byte-compiles warning-free, the fake-binary audit
 # tests run offline, and the test-coverage audit checks itself.
 tools-selftest:

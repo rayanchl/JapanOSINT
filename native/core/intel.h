@@ -63,6 +63,11 @@ long intel_sink_failed(const intel_sink *k);
  * reading intel_sink_stored(), which is what flushes. -1 for a foreign sink. */
 long intel_sink_failed_pending(const intel_sink *k);
 
+/* Write whatever the sink THIS THREAD made most recently (and has not freed)
+ * still holds, and answer how many records that sink has failed to store so
+ * far (0 when the thread has no sink). For code that reads back what the run
+ * wrote, or that must not record progress past records that were lost. */
+long intel_batch_flush_current(void);
 /* The last_seen_at step, in seconds: an UNCHANGED re-fetch moves a row's
  * last_seen_at only when the stored stamp is older than this, so a feed
  * re-read every few minutes does not rewrite a page per record per run.

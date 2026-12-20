@@ -1,7 +1,10 @@
 /* core/fts.h — Japanese segmentation for FTS5 (MeCab replacement for the
  * JS Kuromoji path in jpTokenizer.js). Exact contract parity:
- *   - every input is jpnorm_fold()ed first (lib/jpnorm.h): width, kana
- *     script, Latin case, whitespace — so write and query agree byte-for-byte
+ *   - every input is jpnorm_compat()ed (width, ㈱, Latin case, whitespace),
+ *     segmented by MeCab in its own kana script, and the space-joined tokens
+ *     are then jpnorm_fold()ed (katakana → hiragana) — the same function and
+ *     order on the write and the query path (FTS_SCHEMA_VERSION 4; see
+ *     fts_segment in fts.c for why the kana fold moved after MeCab)
  *   - no Japanese char  -> return the folded input (Latin passthrough)
  *   - else              -> morpheme SURFACE forms, space-joined, no trailing
  *                          space (== kuromoji tokenize().map(surface).join(' '))
@@ -50,6 +53,14 @@ char *fts_reading(const char *text);
  * a `*` when it is 2+ characters, which is what makes search-as-you-type work:
  * without it `shibu` could never match `Shibuya`, no matter which columns are
  * indexed. At most FTS_QUERY_MAX_TOKENS tokens are used.
+ *
+ * JAPANESE QUERIES are asked in up to three segmented forms, each an AND group
+ * as above, the groups OR'd: `("a" AND "b"*) OR ("c"*)`. The first is
+ * fts_segment(), the index form; the second reads the query's hiragana as
+ * katakana before MeCab (MeCab splits 「とよた」 but not 「トヨタ」); the third
+ * is the v3 fold-first form, which matches rows the v4 rebuild has not reached
+ * yet and text the corpus writes in hiragana. Identical forms are asked once,
+ * so a Latin query is exactly the single expression it always was.
  *
  * COST: column filters (`title:tokyo`) and hand-written boolean/NEAR syntax
  * become literal text on the surfaces that call this. That is the intended

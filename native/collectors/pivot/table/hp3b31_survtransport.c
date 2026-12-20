@@ -205,17 +205,33 @@ static const hp_source HP3B31_SURVTRANSPORT[] = {
     .name_ja = "OpenSky 航空機飛行履歴", .category = "transport",
     .portal = "https://opensky-network.org", .record_type = "flight",
     .tags = "\"adsb\",\"aviation\",\"history\"", .want = HP_ICAO24,
-    .key_env = "OPENSKY_CREDENTIALS", .free_tier = 1,
+    .key_env = "OPENSKY_CLIENT_ID", .key_env2 = "OPENSKY_CLIENT_SECRET", .free_tier = 1,
+    /* REPAIRED 2026-12-06 against the publisher's documentation (read that
+     * day; the host resets this container's connections, so no live reading).
+     * The row could never have worked, for two reasons:
+     *   - OpenSky "exclusively supports the OAuth2 client credentials flow.
+     *     Basic authentication with username and password is no longer
+     *     accepted." The client id and secret are read from the two variables
+     *     flight_adsb.c already uses and exchanged for a 30-minute bearer
+     *     token once a run (token_url).
+     *   - /flights/aircraft: "The given time interval must not be larger
+     *     than 2 days!" The row asked for 2015-01-01 to 2033, which is
+     *     refused, so the "whole observed history" its description promised
+     *     was never served. It now asks for the last two days, the most one
+     *     request may cover. */
     .url = "https://opensky-network.org/api/flights/aircraft?icao24={ql}"
-      "&begin=1420070400&end=2000000000",
-    .headers = { "Authorization: Basic {keyb64}", NULL },
+      "&begin={date-2d:@s}&end={date:@s}",
+    .token_url = "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token",
+    .token_body = "grant_type=client_credentials&client_id={key1}&client_secret={key2}",
+    .headers = { "Authorization: Bearer {token}", NULL },
     .filter_query = 1,
     .title_keys = "callsign,estDepartureAirport", .id_keys = "icao24",
     .date_keys = "firstSeen",
     .description = "The historical flight list for one airframe — every "
       "departure and arrival airport pair OpenSky has observed, with first and "
-      "last seen times. Requested over the network's full retained window so "
-      "the aircraft's whole observed history is returned, not a recent slice" },
+      "last seen times, over the last two days (the longest interval the "
+      "endpoint accepts). Needs OPENSKY_CLIENT_ID and OPENSKY_CLIENT_SECRET of an "
+      "OpenSky API client" },
 
   { .id = "SPACE_LAUNCH_SCHEDULE", .name = "Launch Library — orbital launch schedule & history",
     .name_ja = "打上げスケジュール/履歴", .category = "transport",

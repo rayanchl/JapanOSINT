@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { entityVisual } from '../../utils/entityVisuals.js';
 import { identityLabel } from './identity.jsx';
 import { EmptyState } from '../ui/kit.jsx';

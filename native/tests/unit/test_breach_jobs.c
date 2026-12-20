@@ -167,14 +167,39 @@ int main(void) {
   char gone[PATH_MAX];
   snprintf(gone, sizeof gone, "%s/gone.txt", root);
   write_file(gone, "x@y.jp\n");
+  char id2[40] = "";
   for (int i = 0; i < 60; i++) {   /* wait out the single-flight slot */
     s = breach_job_ingest("unit-src2", gone, "email", 0, 1, &st);
+    if (st == 202) {
+      cJSON *j2 = cJSON_Parse(s);
+      cJSON *ji = j2 ? cJSON_GetObjectItem(j2, "job_id") : NULL;
+      if (cJSON_IsString(ji)) snprintf(id2, sizeof id2, "%s", ji->valuestring);
+      cJSON_Delete(j2);
+    }
     free(s);
     if (st != 409) break;
     struct timespec ts = { 0, 50 * 1000 * 1000 };
     nanosleep(&ts, NULL);
   }
   ok(st == 202, "a second ingest starts once the first has finished");
+  /* Wait for that detached job to finish before returning. Exiting while it
+   * still runs inside breach_index_ingest_ex let OpenSSL's exit handler free
+   * its locks under the job thread — a ThreadSanitizer race in the TEST, seen
+   * on CI 2026-12-09, not in the job code. */
+  for (int i = 0; id2[0] && i < 100; i++) {
+    s = breach_job_status(id2);
+    cJSON *r = cJSON_Parse(s);
+    free(s);
+    cJSON *one = cJSON_GetArrayItem(cJSON_GetObjectItem(r, "jobs"), 0);
+    cJSON *stt = one ? cJSON_GetObjectItem(one, "state") : NULL;
+    int live = cJSON_IsString(stt) && (!strcmp(stt->valuestring, "queued") ||
+                                       !strcmp(stt->valuestring, "running"));
+    cJSON_Delete(r);
+    if (!live) break;
+    struct timespec ts = { 0, 100 * 1000 * 1000 };
+    nanosleep(&ts, NULL);
+  }
+  { struct timespec ts = { 0, 200 * 1000 * 1000 }; nanosleep(&ts, NULL); }  /* let the thread return */
 
   unlink(link); unlink(outside); unlink(inside); unlink(sub_file); unlink(gone);
   rmdir(sub); rmdir(evil);

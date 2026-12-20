@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { api } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 import { Section, Pill, Button, ErrorNotice, LoadingState, BoundNote, KV } from '../ui/kit.jsx';

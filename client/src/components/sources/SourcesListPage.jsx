@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router';
 import { useApi } from '../../hooks/useApi.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { Page, Button, Select, Segmented, Toggle, Toolbar, SearchInput, StatTile, LinkButton, RefreshButton, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, Table, cx } from '../ui/kit.jsx';

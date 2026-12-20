@@ -445,6 +445,24 @@ bytes within 1%" flagged 16 pairs of FULL pages holding different records as
 identical; the verdict needs matching record hashes now. Both are fixtures.
 
 
+
+## Correction from this branch, 2026-11-30 (moved verbatim from CLAUDE.md at the 2026-12-07 merge)
+
+* **CORRECTION, 2026-11-30: THE BULLET BELOW HAS THE RUN LINE BACKWARDS, and
+  the "fix" it records hid collisions.** `records=` is `cs.n`, and `count_emit`
+  (`core/scheduler.c`) has sent every `collector-*-notice` to `cs->notices`
+  since 2026-10-12 — so `records=` EXCLUDES notices and only `stored=` includes
+  them. Measured: `uk-govuk-search-cma-cases` at `JO_PAGE_MAX=2` prints
+  `records=200 stored=201 notices=1` with 200 real rows in the database. The
+  test `rows + notices < emitted` therefore forgave one real collapsed record
+  per notice, and two of that change's own "healthy" fixtures were collisions.
+  The only disclosure counted into `records=` is `collector-fetch-failure`, so
+  the test is `rows + fetch_failure_rows < emitted` now, with 13 fixtures (9
+  fail against the old logic). The five rows the bullet calls false positives
+  had `emitted == stored` with a notice among the stored uids, i.e. one record
+  each really had collapsed. The column split that follows it (42 rows
+  "purely for having filed a notice") is unreliable for the same reason and
+  has NOT been recomputed.
 **FROZEN FILTERS, SECOND PASS (2026-12-07,
 `docs/filter-and-collision-2026-12-07.md`).** `audit_scheduled_filter.py` now
 reads VRSS/RSSX/VCSV rows (6,972 macro invocations it had never opened) and
@@ -537,6 +555,23 @@ field, 109 on `$record`. Engine: 170 of 170 changed rows store exactly the
 distinct count of what they read. Found and not changed: a `1..N` reload that
 inserts or re-sorts rows moves records between `_id`s (9 of 826 measured, 8 on
 `data.gov.lv`) — no growth, but one record overwrites another.
+
+**CKAN `_id` reuse, the nine tables (2026-12-11,
+`docs/ckan-id-reuse-2026-12-11.tsv`).** The nine `1..N` tables the 2026-12-09
+pass saw move records between `_id`s (8 on `data.gov.lv`, 1 Navarra air
+quality) were read whole. Only the two weather-warning tables have a publisher
+key that reaches the distinct-record ceiling with no row missing it:
+`WEATHER_WARNING_EV_ID+NOV_ID` (warning x municipality, 25 of 25) and
+`WEATHER_WARNING_EV_ID` (1 of 1). The other seven are on `$record`: their best
+key without a date or most of the record stops short (house register documents
+19,746 of 19,779; cadastre objects 136,736 of 136,768; building-company
+classifications reach 9,350 only with the `Datums_no` date; Navarra's only
+reaching column is the measurement timestamp). `$record` skips `_`-fields, so
+`_id` does not enter the hash. Engine, one run at a time on a fresh database:
+9 of 9 store exactly the distinct count of what the run reads (4,524 of 4,893
+for the repairs table, whose upstream repeats 369 records byte for byte).
+`audit_distinctness.py` reports a `$record` row as KEY_UNMATCHED (it falls back
+to a content hash, which is the same thing).
 
 **Pivot repair, second round (2026-12-07,
 `docs/pivot-repair-2026-12-07.{md,tsv}`).** Of the 84 pivots the 2026-12-06

@@ -11,7 +11,7 @@
  * identical (order-independent: only found profiles are emitted).
  *
  * PER-RECORD EMIT: emits ONE osint_service_result row per CONFIRMED-FOUND
- * profile (keyed "profile:<site>:<username>"), not a single summary blob. Each
+ * profile (keyed "profile:<profile_url>"), not a single summary blob. Each
  * row carries the profile site/url/category/response_time so individual hits
  * surface as distinct search items, with link = the profile URL. Only the live
  * per-site probe's confirmed hits are emitted; if none are found, emits nothing
@@ -130,9 +130,10 @@ static int emit_profile(intel_sink *sink, const char *username,
   cJSON_AddStringToObject(props, "category", s->category);
   char *pj = cJSON_PrintUnformatted(props);
 
-  /* Stable per-profile key = site + username (unique within this service). */
-  char rk[400];
-  snprintf(rk, sizeof rk, "profile:%s:%s", s->name, username);
+  /* Stable per-profile key = the profile URL (unique per record; site names
+   * are not unique across the fused probes). */
+  char rk[1100];
+  snprintf(rk, sizeof rk, "profile:%s", url);
   char title[400];
   snprintf(title, sizeof title, "%s: %s", s->name, username);
   char summary[400];
@@ -237,9 +238,9 @@ int jo_maigret_run(const source_ctx *ctx, intel_sink *sink) {
     if (found) emitted += emit_profile(sink, username, s, url, ms);
   }
 
-  /* Honest empty: no confirmed profiles → emit nothing. */
-  (void)emitted;
-  return 0;
+  /* Honest empty: no confirmed profiles → emit nothing → 0. Returns the
+   * emitted count so SOCIAL_USERNAME's jo_acc counts this leg's hits. */
+  return emitted;
 }
 
 /* Fused into SOCIAL_USERNAME — exposed via social_fuse.h as jo_maigret_run. */

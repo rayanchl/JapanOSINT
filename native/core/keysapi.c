@@ -64,21 +64,24 @@ static void row_keys_build(void) {
   int n = registry_count();
   const source_def **all = registry_all();
   if (n <= 0 || !all) return;
-  g_row_keys = calloc((size_t)n, sizeof *g_row_keys);
-  g_row_sched = calloc((size_t)n, 1);
+  /* two per row at most: key_env and key_env2 */
+  g_row_keys = calloc((size_t)n * 2, sizeof *g_row_keys);
+  g_row_sched = calloc((size_t)n * 2, 1);
   if (!g_row_keys || !g_row_sched) {
     free(g_row_keys); free(g_row_sched); g_row_keys = NULL; g_row_sched = NULL;
     return;
   }
   for (int i = 0; i < n; i++) {
     const hp_source *h = all[i] ? hp_source_get(all[i]->id) : NULL;
-    const char *k = h ? h->key_env : NULL;
-    if (!k || !*k) continue;
-    int sched = all[i]->update_interval_sec > 0;
-    int at = -1;
-    for (int j = 0; j < g_row_nkeys && at < 0; j++) if (!strcmp(g_row_keys[j], k)) at = j;
-    if (at < 0) { at = g_row_nkeys++; g_row_keys[at] = k; }
-    if (sched) g_row_sched[at] = 1;
+    for (int w = 0; w < 2; w++) {
+      const char *k = h ? (w ? h->key_env2 : h->key_env) : NULL;
+      if (!k || !*k) continue;
+      int sched = all[i]->update_interval_sec > 0;
+      int at = -1;
+      for (int j = 0; j < g_row_nkeys && at < 0; j++) if (!strcmp(g_row_keys[j], k)) at = j;
+      if (at < 0) { at = g_row_nkeys++; g_row_keys[at] = k; }
+      if (sched) g_row_sched[at] = 1;
+    }
   }
 }
 
@@ -345,6 +348,26 @@ static int can_manage(db_handle *db, const tenant_ctx *t) {
 extern char **environ;
 static pthread_mutex_t g_env_pub_mu = PTHREAD_MUTEX_INITIALIZER;
 
+/* env_publish() never frees what it publishes or replaces (see its last
+ * comment), so under AddressSanitizer every block it allocates is a "leak"
+ * the moment libc's own setenv() later replaces `environ` (test_host_agents
+ * does, CI 2026-12-14: 1,054 bytes in 2 blocks). The leak is the design, so
+ * it is declared to LeakSanitizer rather than freed: freeing is exactly the
+ * race the design avoids. */
+#if defined(__SANITIZE_ADDRESS__)
+#  define JO_ENV_LEAK_OK 1
+#elif defined(__has_feature)
+#  if __has_feature(address_sanitizer)
+#    define JO_ENV_LEAK_OK 1
+#  endif
+#endif
+#ifdef JO_ENV_LEAK_OK
+#  include <sanitizer/lsan_interface.h>
+#  define ENV_LEAK_OK(p) do { if (p) __lsan_ignore_object(p); } while (0)
+#else
+#  define ENV_LEAK_OK(p) ((void)(p))
+#endif
+
 static int env_publish(const char *name, const char *value) {
   if (!name || !*name || strchr(name, '=')) return -1;
   size_t nl = strlen(name);
@@ -362,6 +385,8 @@ static int env_publish(const char *name, const char *value) {
   while (old && old[n]) n++;
   char **nw = malloc((n + 2) * sizeof *nw);
   if (!nw) { pthread_mutex_unlock(&g_env_pub_mu); free(kv); return -1; }
+  ENV_LEAK_OK(kv);
+  ENV_LEAK_OK(nw);
   size_t o = 0; int placed = 0;
   for (size_t i = 0; i < n; i++) {
     if (strncmp(old[i], name, nl) == 0 && old[i][nl] == '=') {
@@ -638,13 +663,16 @@ char *keysapi_tenant(db_handle *db, const tenant_ctx *t, const char *method,
     cJSON *jb=(body&&*body)?cJSON_Parse(body):NULL;
     cJSON *jv=jb?cJSON_GetObjectItem(jb,"value"):NULL;
     const char *val=(jv&&cJSON_IsString(jv))?jv->valuestring:"";
-    sqlite3_stmt *s;
+    sqlite3_stmt *s = NULL;
+    int wrote = 0;   /* answering "set"/"cleared" and auditing it needs the write to have happened */
     if (val[0]==0) {
-      sqlite3_prepare_v2(db->h,
-        "DELETE FROM tenant_secrets WHERE tenant_id=?1 AND key_name=?2",-1,&s,NULL);
-      sqlite3_bind_text(s,1,t->tenant_id,-1,SQLITE_TRANSIENT);
-      sqlite3_bind_text(s,2,seg,-1,SQLITE_TRANSIENT);
-      sqlite3_step(s); sqlite3_finalize(s);
+      if (sqlite3_prepare_v2(db->h,
+        "DELETE FROM tenant_secrets WHERE tenant_id=?1 AND key_name=?2",-1,&s,NULL)==SQLITE_OK) {
+        sqlite3_bind_text(s,1,t->tenant_id,-1,SQLITE_TRANSIENT);
+        sqlite3_bind_text(s,2,seg,-1,SQLITE_TRANSIENT);
+        wrote = sqlite3_step(s)==SQLITE_DONE;
+      }
+      sqlite3_finalize(s);
     } else {
       /* No (or an undecodable) SECRETS_MASTER_KEY is a deployment that cannot
        * store workspace keys at all, not a failed write: say which, as 503,
@@ -658,20 +686,24 @@ char *keysapi_tenant(db_handle *db, const tenant_ctx *t, const char *method,
       int bl=0; unsigned char *blob=secret_encrypt(t->tenant_id,val,&bl);
       if (!blob){ if(jb)cJSON_Delete(jb); cJSON_Delete(ov);
         return jerr(st,500,"Failed to write key"); }
-      sqlite3_prepare_v2(db->h,
+      if (sqlite3_prepare_v2(db->h,
         "INSERT INTO tenant_secrets (tenant_id,key_name,encrypted_value,"
         "fallback_to_platform,created_by) VALUES (?1,?2,?3,1,?4) "
         "ON CONFLICT(tenant_id,key_name) DO UPDATE SET "
         "encrypted_value=excluded.encrypted_value,"
         "fallback_to_platform=excluded.fallback_to_platform,last_used_at=NULL",
-        -1,&s,NULL);
-      sqlite3_bind_text(s,1,t->tenant_id,-1,SQLITE_TRANSIENT);
-      sqlite3_bind_text(s,2,seg,-1,SQLITE_TRANSIENT);
-      sqlite3_bind_blob(s,3,blob,bl,SQLITE_TRANSIENT);
-      sqlite3_bind_text(s,4,t->user_id,-1,SQLITE_TRANSIENT);
-      sqlite3_step(s); sqlite3_finalize(s);
+        -1,&s,NULL)==SQLITE_OK) {
+        sqlite3_bind_text(s,1,t->tenant_id,-1,SQLITE_TRANSIENT);
+        sqlite3_bind_text(s,2,seg,-1,SQLITE_TRANSIENT);
+        sqlite3_bind_blob(s,3,blob,bl,SQLITE_TRANSIENT);
+        sqlite3_bind_text(s,4,t->user_id,-1,SQLITE_TRANSIENT);
+        wrote = sqlite3_step(s)==SQLITE_DONE;
+      }
+      sqlite3_finalize(s);
       free(blob);
     }
+    if (!wrote) { if(jb)cJSON_Delete(jb); cJSON_Delete(ov);
+      return jerr(st,503,"The key was not saved (the database was busy); try again"); }
     int byok = val[0]!=0;
     int platform = env_set_trim(ov,seg);
     audit_write(db,t->tenant_id,t->user_id,

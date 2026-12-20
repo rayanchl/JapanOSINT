@@ -26,6 +26,7 @@
 #include <pthread.h>
 #include "../lib/jocore.h"   /* jo_iso_now */
 #include "../lib/joclock.h"
+#include "fts_schema.h"       /* fts_index_status_json */
 
 static const char *ctext(sqlite3_stmt *s, int i) {
   return sqlite3_column_type(s, i) == SQLITE_NULL
@@ -835,6 +836,10 @@ char *statusapi_build_view(db_handle *db, int include_breach,
    * that answers from 40,000 of 12.9M rows is a coverage fact a client should
    * be able to see without running a search first. */
   cJSON_AddItemToObject(env, "vectorIndexes", vecindex_status_json(db));
+  /* The intel full-text index's segmentation version and, while a re-index
+   * to a new one runs, its progress (core/fts_schema.h). Two point reads. */
+  { cJSON *fi = (cJSON *)fts_index_status_json(db);
+    if (fi) cJSON_AddItemToObject(env, "ftsIndex", fi); }
   cJSON_AddStringToObject(env,"timestamp", ts);
   char *js = cJSON_PrintUnformatted(env);
   cJSON_Delete(env);
