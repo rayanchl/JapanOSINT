@@ -22,25 +22,6 @@
 #include "lib/hpengine.h"
 
 static const hp_source HP3B94_PARTIES[] = {
-  { .id = "JO94_PART_Q490133", .name = "Creative Korea Party (KR) - CKP 한국경영지원센터 — 공공데이터·정부지원 최신 소식",
-    .name_ja = "Creative Korea Party (KR) - CKP 한국경영지원센터 — 공공데이터·정부지원 최신 소식",
-    .category = "politics", .portal = "https://ckp.kr/",
-    .record_type = "party-statement",
-    .tags = "\"politics\",\"party\",\"rss\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "http://www.ckp.kr/rss.xml",
-    .adaptive_interval = 1,
-    .array_path = "channel.item",
-    .date_keys = "pubDate,dc:date",
-    .id_keys = "guid,link",
-    .interval = 3600,
-    .link_keys = "link",
-    .timeout_ms = 30000,
-    .title_keys = "title",
-    .description = "Fetched 2026-12-20: 50 items, RSS2 feed, newest 2026-12-20. The "
-      "feed the organisation declares on its own homepage (ckp.kr). "
-      "Wikidata classes it as political party, country KR (Q490133)." },
-
   { .id = "JO94_PART_Q17002464", .name = "El Islah (MR) - حزب الإصلاح",
     .name_ja = "El Islah (MR) - حزب الإصلاح",
     .category = "politics", .portal = "https://lislah.net/",
@@ -99,25 +80,6 @@ static const hp_source HP3B94_PARTIES[] = {
       "feed the organisation declares on its own homepage "
       "(elliniki-lisi.gr). Wikidata classes it as political party, "
       "country GR (Q50736163)." },
-
-  { .id = "JO94_PART_Q1113577", .name = "Democratic Party of Pensioners of Slovenia (SI) - Desus.si",
-    .name_ja = "Democratic Party of Pensioners of Slovenia (SI) - Desus.si",
-    .category = "politics", .portal = "https://desus.si/",
-    .record_type = "party-statement",
-    .tags = "\"politics\",\"party\",\"rss\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://desus.si/feed/",
-    .adaptive_interval = 1,
-    .array_path = "channel.item",
-    .date_keys = "pubDate,dc:date",
-    .id_keys = "guid,link",
-    .interval = 3600,
-    .link_keys = "link",
-    .timeout_ms = 30000,
-    .title_keys = "title",
-    .description = "Fetched 2026-12-20: 10 items, RSS2 feed, newest 2026-12-20. The "
-      "feed the organisation declares on its own homepage (desus.si). "
-      "Wikidata classes it as political party, country SI (Q1113577)." },
 
   { .id = "JO94_PART_Q769308", .name = "Cambodian People's Party (KH) - វិមាន៧មករា",
     .name_ja = "Cambodian People's Party (KH) - វិមាន៧មករា",
@@ -889,26 +851,6 @@ static const hp_source HP3B94_PARTIES[] = {
       "feed the organisation declares on its own homepage "
       "(constitutionparty.com). Wikidata classes it as political party, "
       "country US (Q1128321)." },
-
-  { .id = "JO94_PART_Q7987048", .name = "West Yorkshire Young Labour - westyorkshireyounglabour.co.uk",
-    .name_ja = "West Yorkshire Young Labour - westyorkshireyounglabour.co.uk",
-    .category = "politics", .portal = "https://westyorkshireyounglabour.co.uk/",
-    .record_type = "party-statement",
-    .tags = "\"politics\",\"party\",\"rss\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://westyorkshireyounglabour.co.uk/feed/",
-    .adaptive_interval = 1,
-    .array_path = "channel.item",
-    .date_keys = "pubDate,dc:date",
-    .id_keys = "guid,link",
-    .interval = 3600,
-    .link_keys = "link",
-    .timeout_ms = 30000,
-    .title_keys = "title",
-    .description = "Fetched 2026-12-20: 10 items, RSS2 feed, newest 2026-12-19. The "
-      "feed the organisation declares on its own homepage "
-      "(westyorkshireyounglabour.co.uk). Wikidata classes it as "
-      "political party, no country given (Q7987048)." },
 
   { .id = "JO94_PART_Q113840160", .name = "New Resistance (BR) - Nova Resistência",
     .name_ja = "New Resistance (BR) - Nova Resistência",

@@ -69,11 +69,9 @@ JO94_UNIO_Q98537041	unions	PASS	10	200	OK	10	10	10	https://www.massnurses.org/fe
 JO94_UNIO_Q111182499	unions	PASS	10	200	OK	10	10	10	https://www.esiepin.gr/feed/
 JO94_UNIO_Q2989339	unions	PASS	10	200	OK	10	10	10	http://www.cgas.ch/spip.php?page=backend
 JO94_UNIO_Q2948464	unions	PASS	10	200	OK	10	10	10	https://csdem.org/feed/
-JO94_PART_Q490133	parties	PASS	50	200	OK	50	50	50	http://www.ckp.kr/rss.xml
 JO94_PART_Q17002464	parties	PASS	25	200	OK	25	25	25	https://lislah.net/feed
 JO94_PART_Q600394	parties	PASS	20	200	OK	20	20	20	https://narodnidemokracie.cz/feed/
 JO94_PART_Q50736163	parties	PASS	10	200	OK	10	10	10	https://elliniki-lisi.gr/feed
-JO94_PART_Q1113577	parties	PASS	10	200	OK	10	10	10	https://desus.si/feed/
 JO94_PART_Q769308	parties	PASS	10	200	OK	10	10	10	https://www.cpp.org.kh/feed
 JO94_PART_Q1778768	parties	PASS	10	200	OK	10	10	10	https://www.clarte.se/feed/
 JO94_PART_Q12551769	parties	PASS	10	200	OK	10	10	10	https://azdemokratfirqasi.org/feed/
@@ -113,7 +111,6 @@ JO94_PART_Q1432791	parties	PASS	10	200	OK	10	10	10	https://www.upn.org/feed/
 JO94_PART_Q107185626	parties	PASS	10	200	OK	10	10	10	https://sinimustaliike.fi/feed/
 JO94_PART_Q5154407	parties	PASS	10	200	OK	10	10	10	https://cpimlm.org/feed/
 JO94_PART_Q1128321	parties	PASS	10	200	OK	10	10	10	https://constitutionparty.com/feed/
-JO94_PART_Q7987048	parties	PASS	10	200	OK	10	10	10	https://westyorkshireyounglabour.co.uk/feed/
 JO94_PART_Q113840160	parties	PASS	10	200	OK	10	10	10	https://novaresistencia.org/feed/
 JO94_PART_Q55443054	parties	PASS	10	200	OK	10	10	10	https://mihazank.hu/feed/
 JO94_PART_Q6277241	parties	PASS	10	200	OK	10	10	10	https://hashdparty-jo.com/feed/

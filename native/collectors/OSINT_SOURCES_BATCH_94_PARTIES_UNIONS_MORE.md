@@ -1,16 +1,19 @@
 # Batch 94: more political parties and labour unions (2026-12-20)
 
-206 RSS/Atom feeds that political parties and labour unions publish on their
-own websites, from 67 countries (13 rows have no country on Wikidata), in two
+203 RSS/Atom feeds that political parties and labour unions publish on their
+own websites, from 66 countries (12 rows have no country on Wikidata), in two
 beats:
 
 | Beat | Table | Rows | Category |
 |---|---|---|---|
-| Political parties | `hp3b94_parties.c` | 136 | politics |
+| Political parties | `hp3b94_parties.c` | 133 | politics |
 | Labour unions | `hp3b94_unions.c` | 70 | labour |
 
-All 206 were run through the engine: 206 OK, 5,155 records stored, and no
-record lost to a uid collision. Per row: `docs/verified-sources-batch94.tsv`.
+All 206 first registered were run through the engine: 206 OK, 5,155 records
+stored, and no
+record lost to a uid collision. Three of them were then found to be lapsed
+domains and removed (below), leaving 203 rows and 5,085 of those records.
+Per row: `docs/verified-sources-batch94.tsv`.
 
 ## Where they came from
 
@@ -45,6 +48,12 @@ with a feed and registered the freshest of each beat up to a quota. The other
 
 * **One feed belonged to another publisher**: a Peruvian party's lapsed
   domain now serves software tips.
+* **Three more belonged to another publisher**, found at review on
+  2026-12-21 by reading every registered feed's items, not only those whose
+  title shares no word with the name (a shared acronym or a bare domain title
+  had let them through): Creative Korea Party's domain now serves an SME
+  subsidy consultancy, DeSUS's a lifestyle site for seniors, and West
+  Yorkshire Young Labour's Vietnamese SEO articles.
 * **Three failed the probe**: two hosts reset the connection and one answered
   Cloudflare's 520 (no origin). All three are unmeasured rather than dead, and
   none was registered because none stored a record.

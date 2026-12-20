@@ -1371,6 +1371,8 @@ the other 1,039 fresh ones in `docs/staging-sources-batch89.tsv`. Batch 92
 fetched all of them again, kept those with an item in the last week, capped
 each country, read every feed whose title shares no word with the
 organisation's name, and ran the 206 that passed through the engine (206 OK,
-5,155 stored). The staging record stays a record: a row drawn from it is
+5,155 stored). Review then read every feed's items and removed three more
+lapsed domains whose feed title had shared an acronym or was a bare domain:
+203 rows. The staging record stays a record: a row drawn from it is
 measured again, never registered on the old reading. Detail:
 `native/collectors/OSINT_SOURCES_BATCH_94_PARTIES_UNIONS_MORE.md`.
