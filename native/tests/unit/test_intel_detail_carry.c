@@ -134,6 +134,8 @@ int main(void) {
           "batched sink: a pending re-emit keeps the stored detail");
     free(p7);
   }
+  free(f0); free(h0); free(p1); free(f1); free(h1); free(b1); free(g1);
+  free(p2); free(f2); free(f3); free(p3); free(p4); free(p5); free(p6);
   db_close(&db);
   printf(fails ? "%d FAILURES\n" : "all passed\n", fails);
   return fails ? 1 : 0;
