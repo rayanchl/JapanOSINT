@@ -10,7 +10,10 @@
  *   2. a request from another thread does not use this thread's connection
  *      (libcurl does not support one cache across concurrent threads): one
  *      more connection;
- *   3. one client handed to two threads uses each thread's own share;
+ *   3. one client handed from one thread to another uses each thread's own
+ *      share. Handed, not shared: a client is not used from two threads at
+ *      once (core/httpclient.h, http_client_absorb), so thread B takes it
+ *      only after thread A is done;
  *   4. $JO_HTTP_SHARE_PER_RUN=1 puts back the share per client: each run
  *      connects again (the control). */
 #include "../../core/httpclient.h"
@@ -143,13 +146,13 @@ int main(void) {
   long sa[2] = {0}, sb[2] = {0};
   pthread_t ta, tb;
   pthread_create(&ta, NULL, shared_client_thread, sa);
+  pthread_join(ta, NULL);                    /* A is done with it before B */
   pthread_create(&tb, NULL, shared_client_thread, sb);
-  pthread_join(ta, NULL);
   pthread_join(tb, NULL);
   http_client_free(g_shared_client);
   int a3 = atomic_load(&g_accepts);
   CHECK(sa[0] == 200 && sa[1] == 200 && sb[0] == 200 && sb[1] == 200 && a3 - a2 == 2,
-        "3: one client used from two threads: each thread's own share (2 connections for 4 requests)");
+        "3: one client handed from thread to thread: each thread's own share (2 connections for 4 requests)");
 
   /* 4: the control */
   setenv("JO_HTTP_SHARE_PER_RUN", "1", 1);

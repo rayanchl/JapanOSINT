@@ -4,6 +4,7 @@
 #include "../third_party/picohttpparser.h"
 #include "../lib/joclock.h"
 
+#include <stdatomic.h>
 #include <arpa/inet.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -53,8 +54,10 @@ struct hs_mgr {
   size_t max_body;
   long read_ms, head_ms, idle_ms, body_ms;
   int max_conns;
-  int max_per_peer;              /* open connections one non-loopback address may hold */
-  int cap_loopback;              /* apply max_per_peer to loopback peers too */
+  /* Atomic: hs_mgr_peer_cap() may retune them while another thread polls
+   * (test_httpsrv does); relaxed is enough, each is read on its own. */
+  atomic_int max_per_peer;       /* open connections one non-loopback address may hold */
+  atomic_int cap_loopback;       /* apply max_per_peer to loopback peers too */
   long long accept_pause_until;  /* EMFILE/ENFILE: listeners left out of poll until then */
   /* the wakeup queue: the only state another thread touches */
   pthread_mutex_t wmu;
@@ -750,7 +753,7 @@ hs_mgr *hs_mgr_new(hs_handler handler) {
   m->idle_ms = 120000;
   m->body_ms = 120000;
   m->max_conns = 1024;
-  m->max_per_peer = 64;
+  atomic_init(&m->max_per_peer, 64);
   for (int i = 0; i < HS_MAX_LISTEN; i++) m->lfd[i] = -1;
   int pp[2];
   if (pipe(pp) != 0) { free(m); return NULL; }
@@ -778,8 +781,8 @@ void hs_mgr_body_deadline(hs_mgr *m, long body_ms) {
 
 void hs_mgr_peer_cap(hs_mgr *m, int max_per_peer, int cap_loopback) {
   if (!m) return;
-  if (max_per_peer >= 0) m->max_per_peer = max_per_peer;
-  m->cap_loopback = cap_loopback ? 1 : 0;
+  if (max_per_peer >= 0) atomic_store_explicit(&m->max_per_peer, max_per_peer, memory_order_relaxed);
+  atomic_store_explicit(&m->cap_loopback, cap_loopback ? 1 : 0, memory_order_relaxed);
 }
 
 /* Loopback is the reverse proxy every deployment sits behind (docs/deploy/
@@ -940,14 +943,16 @@ static void accept_ready(hs_mgr *m, int lfd) {
     if ((int) m->nconns >= m->max_conns) { close(fd); continue; }
     /* Per-peer cap: one address holding connections idle up to the global
      * cap starved everyone else. Counted over the live set (<= max_conns). */
-    if (m->max_per_peer > 0) {
+    int max_per_peer = atomic_load_explicit(&m->max_per_peer, memory_order_relaxed);
+    if (max_per_peer > 0) {
       hs_addr pa;
       fill_addr(&pa, (struct sockaddr *) &ss);
-      if (pa.family && (m->cap_loopback || !addr_is_loopback(&pa))) {
+      if (pa.family && (atomic_load_explicit(&m->cap_loopback, memory_order_relaxed) ||
+                        !addr_is_loopback(&pa))) {
         int same = 0;
         for (size_t i = 0; i < m->nconns; i++)
           if (!m->conns[i]->is_closing && addr_eq(&m->conns[i]->rem, &pa)) same++;
-        if (same >= m->max_per_peer) { close(fd); continue; }
+        if (same >= max_per_peer) { close(fd); continue; }
       }
     }
     hs_conn *c = calloc(1, sizeof *c);
