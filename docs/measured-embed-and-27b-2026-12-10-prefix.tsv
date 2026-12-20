@@ -1,0 +1,7 @@
+# phase-1 prompt (prompt_analysis_with + osint_phase1_menu + fewshot_select, semantic menu), tokens counted on the Qwen3.8-27B tokenizer
+first_query	second_query	second_total_tokens	shared_prefix	second_must_evaluate
+8.8.8.8	8.8.8.8	5687	5562	125
+8.8.8.8	1.1.1.1	5902	1551	4351
+8.8.8.8	github.com	5187	1435	3752
+8.8.8.8	who owns example.org and is 8.8.8.8 malicious	5908	1210	4698
+8.8.8.8	find the company Toyota Motor Corporation and its LEI	7952	1210	6742

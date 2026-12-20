@@ -1,0 +1,11 @@
+# --dispatch PIVOT ENTITY with JO_EMBED_URL=bge-m3; verdict = relev_check line on stderr
+pivot	entity	answer_actually	verdict	correct
+GE_NBG_CURRENCIES	Toyota	currency table, unrelated	relevance-suspect (0 of 32)	yes
+METEIREANN_STATION_OBS	Toyota	weather observations, unrelated	relevance-suspect (0 of 11)	yes
+MEMPOOL_MINING_POOLS	Toyota	mining pool list, unrelated	not flagged (4 of 20 labels >= 0.40)	no (false negative)
+JPX_SHORT_SELLING	Toyota	site navigation anchors, no labels	not judged	no
+OPENALEX_WORK_BY_DOI	10.1038/nature12373	the work	not flagged (<5 records)	yes
+GLEIF_LEI_RECORD	5493006W3QUS5LMH6R84	the LEI record	not flagged (<5 records)	yes
+DEPSDEV_ADVISORY	GHSA-jfh8-c2jp-5v3q	the advisory	not flagged (<5 records)	yes
+ORCID_WORKS	0000-0002-1825-0097	the person's works (6)	not flagged (6 records, on topic)	yes
+RIPESTAT_ABUSE_CONTACT	8.8.8.8	abuse contact	not flagged (<5 records)	yes

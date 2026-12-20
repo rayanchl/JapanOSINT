@@ -15,7 +15,7 @@
 import React from 'react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, cleanup, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter, Routes, Route } from 'react-router-dom';
+import { MemoryRouter, Routes, Route } from 'react-router';
 import CasesPage from '../cases/CasesPage.jsx';
 import CaseDetailPage from '../cases/CaseDetailPage.jsx';
 import { CasePickerSheet } from '../cases/CasePickerSheet.jsx';

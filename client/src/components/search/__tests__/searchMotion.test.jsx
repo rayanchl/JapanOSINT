@@ -4,7 +4,7 @@
 import React from 'react';
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render, cleanup, fireEvent, screen, act } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 import SearchPage from '../SearchPage.jsx';
 import { SUGGEST_DEBOUNCE_MS } from '../../../hooks/useSearch.js';
 import { loaderFrame, LOADER_GLYPHS, LOADER_TICK_MS } from '../../ui/liveStatus.js';

@@ -3,7 +3,7 @@ import {
   LuChevronDown, LuTag, LuWrench, LuChartNoAxesColumn, LuSparkles, LuCog, LuSearch, LuGlobe,
   LuExternalLink, LuArrowRight, LuCheck, LuUserRound,
 } from 'react-icons/lu';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import Fold from './Fold.jsx';
 import { cx, Pill } from '../ui/kit.jsx';

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { LuKey, LuKeyRound, LuLock } from 'react-icons/lu';
 import { api, ApiError, isForbidden, errorMessage } from '../../api/client.js';
 import { probeSource, setProbeConsent, mergeStatusRow, probeSummary } from '../../api/probe.js';

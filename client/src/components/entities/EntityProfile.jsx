@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
+import { useParams, useSearchParams, useNavigate } from 'react-router';
 import apiUrl from '../../utils/apiUrl.js';
 import { LuExternalLink, LuSearchX } from 'react-icons/lu';
 import EntityTypeChip from '../ui/EntityTypeChip.jsx';
