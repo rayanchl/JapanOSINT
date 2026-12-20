@@ -1,0 +1,103 @@
+id	verdict	types	values_tried	records_impossible	records_real	notes
+OBIS_MARINE	FILTERS	identifier	impossible=zqxjv8kw3plm; identifier=Carcharodon carcharias; coordinates=35.0,139.5; country=Japan	0	identifier:Carcharodon carcharias=30; coordinates:35.0,139.5=0; country:Japan=0	species scientific name; coordinates and country gave 0
+BREACH_INDEX_USERNAME	EMPTY_ALL		impossible=zqxjv8kw3plm; username=admin; email=admin@example.com	0	username:admin=0; email:admin@example.com=0	local breach index not loaded here (no_data notice, request_spent=false); not a network source, untestable without an index
+BREACH_INDEX_PASSWORD	EMPTY_ALL		impossible=zqxjv8kw3plm; identifier=password123	0	identifier:password123=0	local breach index not loaded here (no_data notice); untestable without an index
+cve-program-record-api	FILTERS	cve	impossible=zqxjv8kw3plm; cve=CVE-2021-44228	0	cve:CVE-2021-44228=1	impossible value rejected before any request
+mitre-cwe-weakness-api	FAILED		impossible=zqxjv8kw3plm; identifier=79; identifier=CWE-79; retry=CWE-79	0	identifier:79=0; identifier:CWE-79=0; retry:CWE-79=0	cwe-api.mitre.org gave no answer (0 bytes, 3 requests) on 2 runs + 1 retry; impossible value rejected locally ("no CWE id in ctx->entity") so the code parses a CWE id
+GITHUB_GISTS	FILTERS	username	impossible=zqxjv8kw3plm; username=octocat; identifier=python asyncio	0	username:octocat=8; identifier:python asyncio=0	octocat -> 8 gists; impossible and a phrase -> HTTP 404, 0
+SHIKIHO	gated		impossible=zqxjv8kw3plm	0		SHIKIHO_API_KEY
+JPX_SHORT_SELLING	IGNORES_ENTITY		impossible=zqxjv8kw3plm; security=7203; company=トヨタ自動車	25	security:7203=25; company:トヨタ自動車=25	identical 25 anchors (site navigation: 先物・オプション, 日本証券クリアリング機構 ...) for every value incl. impossible; truncation notice 25 of 45
+FSA_FINBIZ_REGISTRY	FAILED		impossible=zqxjv8kw3plm; company=野村證券; company=SBI証券	0	company:野村證券=0; company:SBI証券=0	HTTP 403 for every value (fsa.go.jp/menkyo/menkyoj/)
+DEFI_TRACKER	gated		impossible=zqxjv8kw3plm; crypto=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045	0	crypto:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045=0	ETHERSCAN_API_KEY; impossible value rejected before the gate, an ETH address reaches the gate (accepts crypto by shape)
+EXCHANGE_FLOW	gated		impossible=zqxjv8kw3plm; crypto=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045	0	crypto:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045=0	ETHERSCAN_API_KEY; impossible value rejected before the gate, an ETH address reaches the gate (accepts crypto by shape)
+CRYPTO_TRACKER	FILTERS	crypto	impossible=zqxjv8kw3plm; crypto=1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa; crypto=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045	0	crypto:1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa=51; crypto:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045=1	BTC genesis address -> 51 (50-tx truncation notice), ETH address -> balance record; impossible rejected locally
+BTC_MEMPOOL	FILTERS	crypto	impossible=zqxjv8kw3plm; crypto=1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa	0	crypto:1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa=1	impossible -> HTTP 400 (fetch-failure notice, rc -1); BTC address -> 1
+BLOCKCHAIR	FAILED		impossible=zqxjv8kw3plm; crypto=1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa; crypto=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045; retry=1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa	0	crypto:1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa=0; crypto:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045=0; retry:1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa=0	HTTP 430 (Blockchair refusal) for BTC and ETH addresses, retried once; impossible rejected locally ("unknown chain")
+OFAC_CRYPTO	FILTERS	crypto	impossible=zqxjv8kw3plm; crypto=0x098B716B8Aaf21512996dC57EB0615e2383E2f96; crypto=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045	0	crypto:0x098B716B8Aaf21512996dC57EB0615e2383E2f96=1; crypto:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045=0	Lazarus ETH address (OFAC SDN) -> 1 sanction record; a non-sanctioned address -> 0; impossible -> 0 (bulk list scanned)
+ETH_BLOCKSCOUT	FILTERS	crypto	impossible=zqxjv8kw3plm; crypto=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045; retry=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045	0	crypto:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045=0; retry:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045=1	first run HTTP 500, retry -> 1 address record; impossible -> HTTP 422
+TRON_SCAN	FILTERS	crypto	impossible=zqxjv8kw3plm; crypto=TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t	0	crypto:TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t=1	USDT TRC20 contract address -> 1; impossible -> HTTP 400
+SOLANA_RPC	FILTERS	crypto	impossible=zqxjv8kw3plm; crypto=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA	0	crypto:TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA=1	SPL Token program address -> 1; impossible -> 0
+ENS_RESOLVE	FILTERS	crypto,domain	impossible=zqxjv8kw3plm; domain=vitalik.eth; crypto=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045	0	domain:vitalik.eth=1; crypto:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045=1	vitalik.eth (ENS name) -> address; ETH address -> reverse name vitalik.eth; impossible -> 0
+DEFILLAMA_TVL	FILTERS	company,identifier	impossible=zqxjv8kw3plm; identifier=uniswap; company=Lido	0	identifier:uniswap=8; company:Lido=5	protocol name/slug filter on one bulk list: uniswap -> 8, Lido -> 5, impossible -> 0
+BLOCKCYPHER_ADDR	FILTERS	crypto	impossible=zqxjv8kw3plm; crypto=1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa	0	crypto:1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa=1	BTC address -> 1; impossible -> 0
+BLOCKCHAIN_INFO	FILTERS	crypto	impossible=zqxjv8kw3plm; crypto=1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa	0	crypto:1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa=1	BTC address -> 1; impossible -> 0
+ETHPLORER_ADDR	FILTERS	crypto	impossible=zqxjv8kw3plm; crypto=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045	0	crypto:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045=1	ETH address -> 1; impossible -> HTTP 406
+MEMPOOL_ADDR	FILTERS	crypto	impossible=zqxjv8kw3plm; crypto=1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa	0	crypto:1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa=1	BTC address -> 1; impossible -> HTTP 400
+ETHERSCAN_BALANCE	gated		impossible=zqxjv8kw3plm; crypto=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045	0	crypto:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045=0	ETHERSCAN_API_KEY; impossible rejected before the gate, ETH address reaches the gate
+BSCSCAN_BALANCE	gated		impossible=zqxjv8kw3plm	0		ETHERSCAN_API_KEY (Etherscan V2)
+POLYGONSCAN_BALANCE	gated		impossible=zqxjv8kw3plm	0		ETHERSCAN_API_KEY (Etherscan V2)
+ARBISCAN_BALANCE	gated		impossible=zqxjv8kw3plm	0		ETHERSCAN_API_KEY (Etherscan V2)
+OPTIMISM_BALANCE	gated		impossible=zqxjv8kw3plm	0		ETHERSCAN_API_KEY (Etherscan V2)
+BASE_BALANCE	gated		impossible=zqxjv8kw3plm	0		ETHERSCAN_API_KEY (Etherscan V2)
+GNOSIS_BALANCE	gated		impossible=zqxjv8kw3plm	0		ETHERSCAN_API_KEY (Etherscan V2)
+EARTHQUAKE_MONITOR	IGNORES_ENTITY		impossible=zqxjv8kw3plm; coordinates=35.68,139.76; country=Japan; address=東京都	20	coordinates:35.68,139.76=20; country:Japan=20; address:東京都=20	identical 20 USGS events (Alaska etc.) for impossible, coordinates, country and address
+WORLDBANK_INDICATORS	FILTERS	identifier	impossible=zqxjv8kw3plm; country=JP; country=Japan; identifier=NY.GDP.MKTP.CD	0	country:JP=0; country:Japan=0; identifier:NY.GDP.MKTP.CD=262	indicator code NY.GDP.MKTP.CD -> 262 country-years; country JP/Japan -> 0; impossible -> 0
+IMF_DATA	FILTERS	identifier	impossible=zqxjv8kw3plm; country=JPN; country=Japan; identifier=NGDP_RPCH	0	country:JPN=0; country:Japan=0; identifier:NGDP_RPCH=229	indicator code NGDP_RPCH -> 229; country JPN/Japan -> 0; impossible -> 0
+EUROSTAT	FILTERS	identifier	impossible=zqxjv8kw3plm; country=DE; identifier=tps00001	0	country:DE=0; identifier:tps00001=581	dataset code tps00001 -> 581; country DE -> 0; impossible -> 0
+UN_COMTRADE	gated		impossible=zqxjv8kw3plm	0		COMTRADE_KEY
+FRED_SERIES	gated		impossible=zqxjv8kw3plm	0		FRED_KEY
+STOOQ_QUOTES	FAILED		impossible=zqxjv8kw3plm; security=AAPL.US; security=7203.JP; company=Toyota; retry=aapl.us	0	security:AAPL.US=0; security:7203.JP=0; company:Toyota=0; retry:aapl.us=0	HTTP 404 for every value (AAPL.US, 7203.JP, aapl.us retry, Toyota, impossible)
+CADASTRAL_PARCELS	FAILED		impossible=zqxjv8kw3plm; address=東京都千代田区丸の内1丁目; coordinates=35.6812,139.7671	0	address:東京都千代田区丸の内1丁目=0; coordinates:35.6812,139.7671=0	HTTP 404 (front.geospatial.jp/moj-chizu-shp-download/) for every value
+CHIKAMAP	FAILED		impossible=zqxjv8kw3plm; address=東京都千代田区丸の内1丁目; coordinates=35.6812,139.7671; retry=35.6812,139.7671	0	address:東京都千代田区丸の内1丁目=0; coordinates:35.6812,139.7671=0; retry:35.6812,139.7671=0	connect timeout (20 s x2) on 3 runs + 1 retry
+ROSENKA	IGNORES_ENTITY		impossible=zqxjv8kw3plm; address=東京都千代田区丸の内1丁目; coordinates=35.6812,139.7671; retry=	0	address:東京都千代田区丸の内1丁目=0; coordinates:35.6812,139.7671=0; retry:=30	fixed page: every value incl. a Marunouchi address/coordinates -> 0; empty entity -> 30 anchors (truncation notice); entity only substring-filters the page anchors
+GSI_HISTORICAL	FAILED		impossible=zqxjv8kw3plm; address=東京都千代田区丸の内1丁目; coordinates=35.6812,139.7671; retry=35.6812,139.7671	0	address:東京都千代田区丸の内1丁目=0; coordinates:35.6812,139.7671=0; retry:35.6812,139.7671=0	HTTP status 0 (no answer) from mapps.gsi.go.jp, retried
+REALPROPERTY_REGISTRY	gated		impossible=zqxjv8kw3plm	0		TOUKI_API_KEY
+ZENRIN_JUTAKU	gated		impossible=zqxjv8kw3plm	0		ZENRIN_API_KEY
+WHATSMYNAME	FILTERS	username	impossible=zqxjv8kw3plm; username=torvalds	0	username:torvalds=111	torvalds -> 111 site hits; impossible -> 0 (704 requests each)
+EGOV_PUBLIC_COMMENT	FAILED		impossible=zqxjv8kw3plm; identifier=個人情報; company=総務省	0	identifier:個人情報=0; company:総務省=0	HTTP 403 for every value
+ADVISORY_COUNCILS	FAILED		impossible=zqxjv8kw3plm; identifier=経済; company=内閣府	0	identifier:経済=0; company:内閣府=0	HTTP 404 (cao.go.jp/council/index.html) for every value
+BUSINESS_LICENSES	FAILED		impossible=zqxjv8kw3plm; company=日本マクドナルド; address=東京都新宿区; retry=日本マクドナルド	0	company:日本マクドナルド=0; address:東京都新宿区=0; retry:日本マクドナルド=0	HTTP status 0 (no answer) from ifeats.mhlw.go.jp, retried
+WASTE_HAULERS	FAILED		impossible=zqxjv8kw3plm; company=大栄環境; address=東京都	0	company:大栄環境=0; address:東京都=0	HTTP 403 for every value
+PMDA_APPROVALS	IGNORES_ENTITY		impossible=zqxjv8kw3plm; company=武田薬品工業; identifier=オプジーボ; empty=	0	company:武田薬品工業=0; identifier:オプジーボ=0; empty:=30	fixed page: company/drug names -> 0; empty entity -> 30 anchors which are fiscal-year links (2004年度 ...); entity only substring-filters link text
+MHLW_LABOR_VIOLATIONS	IGNORES_ENTITY		impossible=zqxjv8kw3plm; company=株式会社; address=東京都; empty=	0	company:株式会社=0; address:東京都=0; empty:=30	fixed page: values -> 0; empty entity -> 30 of 916 anchors which are PDF page-range links (1～15ページ ...), no company names in link text
+MLIT_NEGATIVE_INFO	IGNORES_ENTITY		impossible=zqxjv8kw3plm; company=大林組; company=株式会社; empty=	0	company:大林組=0; company:株式会社=0; empty:=23	fixed page: company names -> 0; empty entity -> 23 anchors which are licence categories (一級建築士, 不動産鑑定業者 ...)
+CAA_ENFORCEMENT	FAILED		impossible=zqxjv8kw3plm; company=株式会社; identifier=景品表示法	0	company:株式会社=0; identifier:景品表示法=0	HTTP 403 for every value
+FSA_ENFORCEMENT	IGNORES_ENTITY		impossible=zqxjv8kw3plm; company=株式会社; company=三菱UFJ銀行; empty=	0	company:株式会社=0; company:三菱UFJ銀行=0; empty:=26	fixed page: company names -> 0; empty entity -> 26 anchors which are report titles/categories
+JFTC_ENFORCEMENT	FAILED		impossible=zqxjv8kw3plm; company=株式会社; company=アマゾンジャパン	0	company:株式会社=0; company:アマゾンジャパン=0	HTTP 403 for every value
+POLITICAL_FUNDS	IGNORES_ENTITY		impossible=zqxjv8kw3plm; person=岸田文雄; company=自由民主党; empty=	0	person:岸田文雄=0; company:自由民主党=0; empty:=30	fixed page: person/party names -> 0; empty entity -> 30 of 117 anchors, the first of them site chrome (language selector: English, 中文 ...)
+ASSET_DISCLOSURE	FAILED		impossible=zqxjv8kw3plm; person=岸田文雄; person=石破茂; empty=; retry=岸田文雄	0	person:岸田文雄=0; person:石破茂=0; empty:=0; retry:岸田文雄=0	HTTP 404 for every value incl. empty entity, and the run reports rc=0 records=0 stored=0 with NO fetch-failure notice (rule 1 defect)
+CUSTOMS_TRADE	IGNORES_ENTITY		impossible=zqxjv8kw3plm; identifier=8703; country=China	30	identifier:8703=30; country:China=30	identical 30 anchors (大阪, 報道発表資料, 統計表一覧 ...) for impossible, HS code and country
+HASH_LOOKUP	gated		impossible=zqxjv8kw3plm; hash=275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f; hash=44d88612fea8a8f36de82e1278abb02f	0	hash:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f=0; hash:44d88612fea8a8f36de82e1278abb02f=0	VIRUSTOTAL_API_KEY and ABUSE_CH_AUTH_KEY; impossible rejected before the gate, sha256/md5 reach it (accepts hash by shape)
+RADIO_STATIONS	FAILED		impossible=zqxjv8kw3plm; company=日本放送協会; company=NTTドコモ	0	company:日本放送協会=0; company:NTTドコモ=0	HTTP 403 for every value
+DRONE_REGISTRY	IGNORES_ENTITY		impossible=zqxjv8kw3plm; company=株式会社; identifier=JU0000000000; empty=	0	company:株式会社=0; identifier:JU0000000000=0; empty:=30	fixed page: values -> 0; empty entity -> 30 of 35 anchors, site chrome (English, ログイン, よくある質問 ...)
+HAZMAT_FACILITIES	FAILED		impossible=zqxjv8kw3plm; address=東京都; company=株式会社	0	address:東京都=0; company:株式会社=0	HTTP 404 for every value
+LICENSE_PLATE_LOOKUP	gated		impossible=zqxjv8kw3plm	0		PLATE_LOOKUP_URL; no real plate tried (would target a private individual)
+MAC_VENDOR_LOOKUP	FILTERS	mac	impossible=zqxjv8kw3plm; mac=00:03:93:00:00:01; mac=3C:5A:B4:00:00:01	0	mac:00:03:93:00:00:01=1; mac:3C:5A:B4:00:00:01=1	Apple OUIs 00:03:93 and 3C:5A:B4 -> "Apple, Inc."; impossible -> 0
+HYBRIDANALYSIS_HASH	gated		impossible=zqxjv8kw3plm	0		HYBRIDANALYSIS_API_KEY
+AISSTREAM	gated		impossible=zqxjv8kw3plm	0		AISSTREAM_KEY / AIS_API_KEY
+EQUASIS	gated		impossible=zqxjv8kw3plm	0		EQUASIS_USER / EQUASIS_PASS
+FRANKFURTER_FX	FILTERS	identifier	impossible=zqxjv8kw3plm; identifier=USD; identifier=JPY; country=Japan	0	identifier:USD=1; identifier:JPY=1; country:Japan=0	ISO-4217 currency code USD/JPY -> 1 rate record; country name and impossible -> HTTP 404
+REDHAT_CVE	FILTERS	cve	impossible=zqxjv8kw3plm; cve=CVE-2021-44228	0	cve:CVE-2021-44228=1	impossible rejected before any request
+CANADA_CHARITIES	gated		impossible=zqxjv8kw3plm	0		CANADA_CHARITY_KEY
+HN_USER	FILTERS	username	impossible=zqxjv8kw3plm; username=pg	0	username:pg=1	pg -> karma record; impossible -> HTTP 500 from hn.algolia.com (fetch-failure notice, rc -1): an unknown user reads as a failure, not an empty
+PYPI_PROJECT	FILTERS	package	impossible=zqxjv8kw3plm; package=requests	0	package:requests=1	requests -> 1; impossible -> 0
+PASSWORD_CHECKER	FILTERS		impossible=zqxjv8kw3plm; identifier=password123	1	identifier:password123=1	value-dependent but no router type: rates the entity as a password (password123 VERY_WEAK, impossible GOOD); one record for any input
+TDB_TSR	gated		impossible=zqxjv8kw3plm	0		TDB_TSR_API_KEY
+GITLAB_USER	FILTERS	username	impossible=zqxjv8kw3plm; username=sytses; username=gitlab	0	username:sytses=1; username:gitlab=1	sytses, gitlab -> 1 each; impossible -> 0
+KEYBASE	FILTERS	username	impossible=zqxjv8kw3plm; username=chris; domain=keybase.io	0	username:chris=1; domain:keybase.io=0	chris -> Chris Coyne; domain keybase.io -> 0; impossible -> 0
+COURT_CANLII	FAILED		impossible=zqxjv8kw3plm; company=Google; person=Justin Trudeau	0	company:Google=0; person:Justin Trudeau=0	HTTP 403 for every value; note the URL puts the entity after "#" (canlii.org/en/#search/text=...), a fragment is never sent, so even an answering server would not see the entity
+BLUESKY_ACTOR_SEARCH	FILTERS	username	impossible=zqxjv8kw3plm; person=Jay Graber; username=jay.bsky.team	0	person:Jay Graber=0; username:jay.bsky.team=4	handle jay.bsky.team -> 4 stored (UID-COLLISION 1 of 5); a person name with a space is rejected with no request (looks_like_handle); impossible -> 0
+BLUESKY_AUTHOR_FEED	FILTERS	username	impossible=zqxjv8kw3plm; username=jay.bsky.team; username=bsky.app	0	username:jay.bsky.team=25; username:bsky.app=25	jay.bsky.team and bsky.app -> 25 posts each; impossible -> 0
+DEPSDEV_PACKAGE	FILTERS	package	impossible=zqxjv8kw3plm; package=lodash; package=npm/lodash	0	package:lodash=25; package:npm/lodash=0	lodash -> 25; "npm/lodash" -> 0; impossible -> 0
+NPM_DOWNLOADS	FILTERS	package	impossible=zqxjv8kw3plm; package=lodash	0	package:lodash=1	lodash -> 1; impossible -> 0
+ECOSYSTEMS_PACKAGE	FILTERS	package	impossible=zqxjv8kw3plm; package=lodash; url=https://github.com/lodash/lodash	0	package:lodash=3; url:https://github.com/lodash/lodash=0	lodash -> 3; repository URL -> 0; impossible -> 0
+ECOSYSTEMS_REPO	FILTERS	url,identifier	impossible=zqxjv8kw3plm; url=https://github.com/lodash/lodash; identifier=lodash/lodash	0	url:https://github.com/lodash/lodash=1; identifier:lodash/lodash=1	github URL and owner/repo -> 1; impossible rejected locally
+SOCIAL_USERNAME	FILTERS	username	impossible=zqxjv8kw3plm; username=torvalds	2	username:torvalds=75	torvalds -> 75 stored (UID-COLLISION 3 of 78); impossible -> 2 FALSE POSITIVES (keybase found:true, Facebook) - rule 1 issue
+CELESTRAK_TLE	FAILED		impossible=zqxjv8kw3plm; identifier=25544; identifier=ISS; retry=25544	0	identifier:25544=0; identifier:ISS=0; retry:25544=0	connect timeout to celestrak.org on 3 runs + 1 retry
+SATNOGS	FILTERS	identifier	impossible=zqxjv8kw3plm; identifier=25544; identifier=ISS	0	identifier:25544=1; identifier:ISS=15	NORAD id 25544 -> ISS; name "ISS" -> 15 (substring: AISSat-1 ...); impossible -> 0
+SPACETRACK	gated		impossible=zqxjv8kw3plm	0		SPACETRACK_USER / SPACETRACK_PASS
+N2YO	gated		impossible=zqxjv8kw3plm	0		N2YO_KEY
+PSKREPORTER_CALLSIGN	EMPTY_ALL		impossible=zqxjv8kw3plm; identifier=W1AW	0	identifier:W1AW=0	15-minute spot window; W1AW and impossible both 0 (150-byte empty reply); needs a callsign on air at probe time
+SOTA_SUMMIT	FILTERS	identifier	impossible=zqxjv8kw3plm; identifier=G/LD-001	0	identifier:G/LD-001=1	summit reference G/LD-001 -> Scafell Pike; impossible rejected locally
+VEHICLE_LOOKUP	FILTERS	vehicle	impossible=zqxjv8kw3plm; vehicle=1HGCM82633A004352	0	vehicle:1HGCM82633A004352=2038	VIN -> decoded 2003 Honda Accord + its recalls/complaints (2038); impossible rejected locally
+NHTSA_RECALLS_VEHICLE	FILTERS	vehicle	impossible=zqxjv8kw3plm; vehicle=toyota camry 2020; vehicle=1HGCM82633A004352	0	vehicle:toyota camry 2020=3; vehicle:1HGCM82633A004352=24	"toyota camry 2020" -> 3; VIN -> 24 recalls of the decoded 2003 Honda Accord; impossible rejected locally
+NHTSA_COMPLAINTS	FILTERS	vehicle	impossible=zqxjv8kw3plm; vehicle=toyota camry 2020; vehicle=1HGCM82633A004352	0	vehicle:toyota camry 2020=281; vehicle:1HGCM82633A004352=2013	"toyota camry 2020" -> 281; VIN -> 2013 complaints for the decoded model; impossible rejected locally
+NHTSA_VIN	FILTERS	vehicle	impossible=zqxjv8kw3plm; vehicle=1HGCM82633A004352	0	vehicle:1HGCM82633A004352=1	VIN -> 1 decode; impossible -> 0
+CISA_KEV_GLOBAL	FILTERS	cve	impossible=zqxjv8kw3plm; cve=CVE-2021-44228	0	cve:CVE-2021-44228=2	CVE-2021-44228 -> 2; impossible -> 0 (catalogue filtered)
+EXPLOITDB	FILTERS		impossible=zqxjv8kw3plm; cve=CVE-2021-44228; identifier=log4j	0	cve:CVE-2021-44228=0; identifier:log4j=2	keyword filter on titles only: "log4j" -> 2, but CVE-2021-44228 -> 0 although Log4Shell is in the file (CVE column not matched); no router type fits a free-text keyword
+EPSS_SCORES	FILTERS	cve	impossible=zqxjv8kw3plm; cve=CVE-2021-44228	0	cve:CVE-2021-44228=1	CVE-2021-44228 -> 1; impossible rejected locally
+AVIATION_METAR	FILTERS	identifier	impossible=zqxjv8kw3plm; identifier=RJTT; identifier=KJFK	0	identifier:RJTT=1; identifier:KJFK=1	ICAO airport RJTT/KJFK -> 1 each; impossible -> HTTP 400
+WHALE_ALERT	FILTERS	crypto	impossible=zqxjv8kw3plm; crypto=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045	0	crypto:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045=1	ETH address -> balance record (CRYPTO_TRACKER path) + needs-credential notice for the ETHERSCAN_API_KEY transaction leg; impossible rejected locally
+WIFI_LOOKUP	EMPTY_ALL		impossible=zqxjv8kw3plm; mac=00:03:93:00:00:01; identifier=eduroam	0	mac:00:03:93:00:00:01=0; identifier:eduroam=0	test BSSID (Apple OUI) -> mylnikov answered, no location; impossible rejected locally; no public BSSID tried (WiGLE leg keyless-skipped)
+APRS_FI_LOC	gated		impossible=zqxjv8kw3plm	0		APRS_FI_KEY
+OPENCELLID_CELL	gated		impossible=zqxjv8kw3plm	0		OPENCELLID_KEY
