@@ -14,7 +14,8 @@ whether a row's behaviour changed.
 Per row:
   SAME        every field equal
   DESC_ONLY   only name/name_ja/description differ (prose)
-  ANNOTATED   only an annotation the C gained later (lang) differs
+  ANNOTATED   only an annotation the C gained later (lang) or the collector
+              group a row is filed under differs
   DRIFTED     a behavioural field differs (url, keys, paths, paging, …)
   HAND_WRITTEN  the id is registered, but by a hand-written source_def
               (`static const source_def x = { .id = "ID", … }` or `.id = SID`
@@ -45,7 +46,10 @@ PROSE = {"name", "name_ja", "description"}
 # Fields a later sweep ADDED to the C that the generator does not emit: an
 # annotation of the row, not a change to how it fetches. `lang` was set on
 # ~15k rows after their beats shipped.
-ANNOT = {"lang"}
+# `collector` is the group a row is filed under: main re-grouped ~24k rows
+# into themed collectors (2026-12-09) without changing how any of them
+# fetches, and counted as a behaviour change it buried the real drift.
+ANNOT = {"lang", "collector"}
 STR = r'"(?:[^"\\]|\\.)*"'
 ROW = re.compile(r'\{\s*\.id\s*=\s*(' + STR + r')(.*?)\}\s*,?\s*(?=\{\s*\.id|\};|\Z)', re.S)
 FIELD = re.compile(r'\.(\w+)\s*=\s*((?:' + STR + r'\s*)+|[^,\n]+)')
