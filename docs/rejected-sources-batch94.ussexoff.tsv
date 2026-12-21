@@ -1,0 +1,2 @@
+id	url	reason
+JO94_USSEXOFF_IOWA_COUNTY	https://www.iowasexoffender.gov/api/search/results.json?countyname={q}&per_page=100&page=1	FILTER_IGNORED under --check-filter: an unknown county name returns the whole registry (100 of 7,253 on page 1), so the countyname parameter is not a filter for an arbitrary entity

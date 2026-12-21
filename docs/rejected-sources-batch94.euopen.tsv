@@ -1,0 +1,20 @@
+id	url	reason
+JO94_EUOPEN_RIIGIKOGU_DOCUMENTS	https://api.riigikogu.ee/api/documents?title={q}&size=100	probe HTTP_ERR 404 on the real entity on a serial re-probe (the same URL answered 200 by curl seconds later): the host flips between 429 and 404 under any repetition; not provable today
+JO94_EUOPEN_RIIGIKOGU_MEMBERS	https://api.riigikogu.ee/api/plenary-members?name={q}	FILTER_UNCHECKED: name= rejects any value containing a digit with 400 'Sisend ei vasta valideerimisreeglitele', so the impossible-entity comparison cannot be made (a letters-only nonsense name answers [])
+JO94_EUOPEN_RIKSDAGEN_PERSON_BY_SURNAME	https://data.riksdagen.se/personlista/?enamn={q}&utformat=json	FILTER_UNCHECKED PATH_UNRESOLVED: an empty answer drops personlista.person altogether (@hits 0), so array_path does not resolve on an honest empty and the engine would read it as a shape failure
+JO94_EUOPEN_PXWEB_ENERGIMYNDIGHETEN	https://pxexternal.energimyndigheten.se/api/v1/sv/Energimyndighetens_statistikdatabas?query={q}	NET_ERR CERTIFICATE_VERIFY_FAILED: the server omits its intermediate; adding one to native/data/tls is outside this beat's files
+JO94_EUOPEN_PXWEB_HAGSTOVA_FO	https://statbank.hagstova.fo/api/v1/en/	403 Forbidden (nginx) to the API root from this vantage point
+JO94_EUOPEN_PXWEB_BFS_CH	https://www.pxweb.bfs.admin.ch/api/v1/en/	connect timeout to port 443 (21 s)
+JO94_EUOPEN_PXWEB_ARMSTAT	https://armstatbank.am/pxweb/api/v1/en/	TLS name mismatch on https; http answers 404 for the API path
+JO94_EUOPEN_PXWEB_INSTAT_AL	https://databaza.instat.gov.al/pxweb/api/v1/en/	connect timeout to port 443
+JO94_EUOPEN_PXWEB_ETK_FI	https://tilastot.etk.fi/pxweb/api/v1/fi/	API root answers an ASP.NET errcode=500 HTML page
+JO94_EUOPEN_PXWEB_NIJZ_SI	https://pxweb.nijz.si/api/v1/sl/	DNS: host does not resolve
+JO94_EUOPEN_PXWEB_SKOGSSTYRELSEN_D	https://pxweb.skogsstyrelsen.se/api/v1/sv/Skogsstyrelsens%20statistikdatabas%20D?query={q}	database D answered [] for avverkning, the agency's core word: no proof of life for the search
+JO94_EUOPEN_PXWEB_GBG_UTSATTA	https://statistikdatabas.goteborg.se/api/v1/sv/3.%20Utsatta%20omr%C3%A5den%20enligt%20polisens%20definition?query={q}	search answers 400 Bad Request on database 3
+JO94_EUOPEN_PXWEB_SCB_SEARCH	https://api.scb.se/OV0104/v1/doris/en/ssd?query={q}	SCB v1 answers 400 Bad Request to ?query= at database level (search disabled on api.scb.se)
+JO94_EUOPEN_SEJM_PRINTS_SEARCH	https://api.sejm.gov.pl/sejm/term10/prints?title={q}	not authored: title=energ returned prints whose titles do not contain the word (first item: wicemarszalkow), filter looks ignored
+JO94_EUOPEN_GUGIK_UUG_ADDRESS	https://services.gugik.gov.pl/uug/?request=GetAddress&address={q}	FILTER_UNCHECKED: a non-matching address answers 200 with a plain-text 'Blad zapytania' error instead of an empty result set, so an honest empty cannot be told from a failure
+JO94_EUOPEN_GEONORGE_KOMMUNEINFO	https://ws.geonorge.no/kommuneinfo/v1/sok?knavn={q}	FILTER_UNCHECKED: a non-matching name answers 404 Not Found with the entity in the query string, so an empty answer reads as a failed fetch
+JO94_EUOPEN_GEONORGE_STEDSNAVN_SOK	https://ws.geonorge.no/stedsnavn/v1/sok?sok={q}	404: the /sok path does not exist (the place-name API is /navn, already registered)
+JO94_EUOPEN_DATAFORSYNINGEN_STEDNAVNE	https://api.dataforsyningen.dk/stednavne2?q={q}	401 Unauthorized: Dataforsyningen now requires a token for this endpoint
+JO94_EUOPEN_ESMA_SANCTIONS_LEI	https://registers.esma.europa.eu/solr/esma_registers_sanctions/select?q=sn_entityLEI:{q}	not authored: the whole sanctions core (1359 docs) is already registered as a daily feed, a per-LEI pivot adds nothing

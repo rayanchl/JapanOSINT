@@ -1,0 +1,7 @@
+id	url	reason
+JO94_CNLEGAL_RMFYGG_NOTICES	https://rmfygg.court.gov.cn/web/rmfyportal/noticeinfo?p_p_id=noticelist_WAR_rmfynoticeListportlet&p_p_resource_id=initNoticeList	Tencent WAF (Web应用防护) answers the notice-list POST with its 403 block page (您的请求已中断); not worked around (anti-bot challenge, hard limit)
+JO94_CNLEGAL_ZXGK_SHIXIN	https://zxgk.court.gov.cn/shixin/	403 to a plain GET; the 失信被执行人 query is behind a captcha (hard limit)
+JO94_CNLEGAL_CREDITCHINA	https://www.creditchina.gov.cn/	412 JS anti-bot challenge (Ruishu), as in batch 40 (hard limit)
+JO94_CNLEGAL_CUSTOMS_CREDIT	https://credit.customs.gov.cn/	412 JS anti-bot challenge (hard limit)
+JO94_CNLEGAL_MPS	https://www.mps.gov.cn/	521 JS cookie challenge on the Ministry of Public Security site, so its 悬赏通告 columns cannot be read (hard limit)
+JO94_CNLEGAL_GSXT	https://www.gsxt.gov.cn/	521 JS cookie challenge (hard limit)

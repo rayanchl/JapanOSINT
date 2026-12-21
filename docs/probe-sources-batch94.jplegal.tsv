@@ -1,0 +1,305 @@
+id	url	verdict	kind	items	http	bytes	note
+JO94_JPLEGAL_POL_NARA_WANTED	https://www.police.pref.nara.jp/0000000302.html	PASS	html-anchors	2	200	12109	
+JO94_JPLEGAL_POL_SAITAMA_UNSOLVED	https://www.police.pref.saitama.lg.jp/kurashi/sosa/mikaiketsu/index.html	PASS	html-anchors	17	200	12979	
+JO94_JPLEGAL_POL_IBARAKI_UNSOLVED	https://www.pref.ibaraki.jp/kenkei/a04_jiken/index.html	PASS	html-anchors	14	200	11959	
+JO94_JPLEGAL_POL_KAGOSHIMA_UNSOLVED	http://www.pref.kagoshima.jp/ja07/police/onegai/simeitehai/index.html	PASS	html-anchors	2	200	14220	
+JO94_JPLEGAL_POL_SHIGA_WANTED	https://www.pref.shiga.lg.jp/police/menu/20089.html	PASS	html-anchors	2	200	10741	
+JO94_JPLEGAL_POL_TOKYO_KOUKAI_SOUSA	https://www.keishicho.metro.tokyo.lg.jp/jiken_jiko/ichiran/index.html	PASS	html-anchors	90	200	24200	
+JO94_JPLEGAL_POL_KANAGAWA_UNSOLVED	https://www.police.pref.kanagawa.jp/sodan/jiko_tehai/list/	PASS	html-anchors	10	200	20757	
+JO94_JPLEGAL_POL_KOCHI_WANTED	https://www.police.pref.kochi.lg.jp/category/bumon/keiji/kikaku/more@docs_1.html	PASS	html-anchors	15	200	43567	
+JO94_JPLEGAL_POL_IWATE_UNSOLVED	https://www.pref.iwate.jp/kenkei/anzen/joho/sousa/index.html	PASS	html-anchors	4	200	10737	
+JO94_JPLEGAL_POL_AOMORI_WANTED	https://www.police.pref.aomori.jp/keijibu/keiji_kikaku/tehai_kyoujo.html	PASS	html-anchors	2	200	7188	
+JO94_JPLEGAL_POL_MIYAGI_WANTED	https://www.police.pref.miyagi.jp/keiso/tehai/index.html	PASS	html-anchors	2	200	15625	
+JO94_JPLEGAL_POL_WAKAYAMA_WANTED	https://www.police.pref.wakayama.lg.jp/01_anzen/index.html	PASS	html-anchors	2	200	27077	
+JO94_JPLEGAL_POL_FUKUI_WANTED	https://www.pref.fukui.lg.jp/kenkei/doc/kenkei/naka50.html	PASS	html-anchors	5	200	37559	
+JO94_JPLEGAL_POL_NIIGATA_WANTED	https://www.pref.niigata.lg.jp/site/kenkei/onegai-hyousi1-tehai.html	PASS	html-anchors	2	200	19279	
+JO94_JPLEGAL_POL_OITA_WANTED	https://www.pref.oita.jp/site/keisatu/tehaichu.html	PASS	html-anchors	2	200	19970	
+JO94_JPLEGAL_POL_NAGANO_UNSOLVED	https://www.pref.nagano.lg.jp/police/sousa/index.html	PASS	html-anchors	6	200	9553	
+JO94_JPLEGAL_POL_YAMANASHI_JIKEN	https://www.pref.yamanashi.jp/police/jiken/index.html	PASS	html-anchors	35	200	38249	
+JO94_JPLEGAL_POL_ISHIKAWA_UNSOLVED	https://www.pref.ishikawa.lg.jp/kenkei/p004/sonota/johoteikyo/jiken/index.html	PASS	html-anchors	3	200	11657	
+JO94_JPLEGAL_POL_TOYAMA_UNSOLVED	https://police.pref.toyama.jp/6125/anzen/seikatsuanzen/sousa/simeitehaigekkann.html	PASS	html-anchors	2	200	15288	
+JO94_JPLEGAL_POL_AOMORI_MIMOTO	http://www.police.pref.aomori.jp/keijibu/kansiki/mimotto.html	PASS	html-anchors	39	200	25263	
+JO94_JPLEGAL_POL_CHIBA_MIMOTO	https://www.police.pref.chiba.jp/kanshikika/window_find_missing.html	PASS	html-anchors	2	200	36441	
+JO94_JPLEGAL_POL_EHIME_MIMOTO	http://www.police.pref.ehime.jp/kansiki/mimoto/026-03-1.htm	PASS	html-anchors	25	200	17881	
+JO94_JPLEGAL_POL_FUKUOKA_MIMOTO	http://www.police.pref.fukuoka.jp/johoteikyo/02.html	PASS	html-anchors	21	200	25813	
+JO94_JPLEGAL_POL_FUKUSHIMA_MIMOTO	https://www.police.pref.fukushima.jp/10.jyouhou/-keiji/-mimotohumei/yukuefumei.html	PASS	html-anchors	2	200	2990	
+JO94_JPLEGAL_POL_HOKKAIDO_MIMOTO	https://www.police.pref.hokkaido.lg.jp/incident/mimoto_fumei/mimoto_fumei.html	PASS	html-anchors	40	200	244391	
+JO94_JPLEGAL_POL_OSAKA_MIMOTO	https://www.police.pref.osaka.lg.jp/sodan/mimotofumei/index.html	PASS	html-anchors	32	200	53961	
+JO94_JPLEGAL_POL_SAGA_MIMOTO	https://www.police.pref.saga.jp/mimotofumei.html	PASS	html-anchors	61	200	34854	
+JO94_JPLEGAL_POL_SAITAMA_MIMOTO	https://www.police.pref.saitama.lg.jp/kurashi/mimotofume/index.html	PASS	html-anchors	5	200	12618	
+JO94_JPLEGAL_POL_TOKUSHIMA_MIMOTO	https://www.police.pref.tokushima.jp/03jyouho/p9988/index.html	PASS	html-anchors	19	200	11899	
+JO94_JPLEGAL_POL_WAKAYAMA_MIMOTO	https://www.police.pref.wakayama.lg.jp/01_anzen/mimotofumei/list/index.html	PASS	html-anchors	2	200	10297	
+JO94_JPLEGAL_POL_KAGAWA_MIMOTO	https://www.pref.kagawa.lg.jp/police/kskanshiki/otazune/keiji.html	PASS	html-anchors	17	200	15950	
+JO94_JPLEGAL_POL_KAGOSHIMA_MIMOTO	http://www.pref.kagoshima.jp/ja07/police/soudan/humei/index.html	PASS	html-anchors	8	200	14602	
+JO94_JPLEGAL_POL_MIYAZAKI_MIMOTO	http://www.pref.miyazaki.lg.jp/police/invest/mimotohumei.html	PASS	html-anchors	70	200	48463	
+JO94_JPLEGAL_POL_NAGANO_MIMOTO	https://www.pref.nagano.lg.jp/police/oshirase/fumei/mimoto/index.html	PASS	html-anchors	115	200	57987	
+JO94_JPLEGAL_POL_OKAYAMA_MIMOTO	https://www.pref.okayama.lg.jp/page/detail-95289.html	PASS	html-anchors	4	200	22089	
+JO94_JPLEGAL_POL_SHIGA_MIMOTO	https://www.pref.shiga.lg.jp/police/menu/20091.html	PASS	html-anchors	19	200	11598	
+JO94_JPLEGAL_POL_SHIMANE_MIMOTO	https://www.pref.shimane.lg.jp/police/04_consultation_and_inquiry/unidentified_dead/	PASS	html-anchors	26	200	37193	
+JO94_JPLEGAL_POL_SHIZUOKA_MIMOTO	http://www.pref.shizuoka.jp/police/sodan/mimoto/index.html	PASS	html-anchors	47	200	21208	
+JO94_JPLEGAL_POL_TOCHIGI_MIMOTO	https://www.pref.tochigi.lg.jp/keisatu/n24/hanzaisousa/fumei.html	PASS	html-anchors	7	200	15006	
+JO94_JPLEGAL_POL_YAMAGATA_MIMOTO	https://www.pref.yamagata.jp/800013/kensei/police/anzenjouhou/yukuefumeisha/mimoto-fumei-sousaku/index.html	PASS	html-anchors	44	200	50132	
+JO94_JPLEGAL_POL_YAMANASHI_MIMOTO	https://www.pref.yamanashi.jp/police/p_kansiki/fumei.html	PASS	html-anchors	27	200	16428	
+JO94_JPLEGAL_POL_TOYAMA_MIMOTO	https://police.pref.toyama.jp/6109/anzen/seikatsuanzen/sousa/mimoto/01-0.html	PASS	html-anchors	5	200	15274	
+JO94_JPLEGAL_POL_AKITA_MIMOTO	https://www.police.pref.akita.lg.jp/kenkei/inform/portrait	PASS	html-anchors	101	200	71756	
+JO94_JPLEGAL_POL_HYOGO_MIMOTO	https://www.police.pref.hyogo.lg.jp/sodan/fumei/index.htm	PASS	html-anchors	362	200	205314	
+JO94_JPLEGAL_POL_KANAGAWA_MIMOTO	https://www.police.pref.kanagawa.jp/sodan/sodan_kujo_joho/mesc5002.html	PASS	html-anchors	2	200	25830	
+JO94_JPLEGAL_POL_KOCHI_MIMOTO	https://www.police.pref.kochi.lg.jp/docs/2023120800013/	PASS	html-anchors	62	200	80708	
+JO94_JPLEGAL_POL_ISHIKAWA_MIMOTO	https://www.pref.ishikawa.lg.jp/kenkei/p023/sonota/johoteikyo/mimotofumei/security01.html	PASS	html-anchors	38	200	21416	
+JO94_JPLEGAL_POL_NIIGATA_MIMOTO	https://www.pref.niigata.lg.jp/site/kenkei/sonota-mimoto-sousa-mimoto-sousa.html	PASS	html-anchors	169	200	250648	
+JO94_JPLEGAL_POL_EHIME_MISSING	http://www.police.pref.ehime.jp/seiki/yukuefumei/fumei.htm	PASS	html-anchors	16	200	21826	
+JO94_JPLEGAL_POL_FUKUOKA_MISSING	http://www.police.pref.fukuoka.jp/seian/kotai/yukuefumeitehai/fumeitehaiindex.html	PASS	html-anchors	8	200	20785	
+JO94_JPLEGAL_POL_NARA_MISSING	https://www.police.pref.nara.jp/0000000285.html	PASS	html-anchors	15	200	15986	
+JO94_JPLEGAL_POL_OKINAWA_MISSING	http://www.police.pref.okinawa.jp/docs/2015030300028/	PASS	html-anchors	4	200	51740	
+JO94_JPLEGAL_POL_IBARAKI_MISSING	https://www.pref.ibaraki.jp/kenkei/a07_toiawase/yukuefumei/index.html	PASS	html-anchors	5	200	15230	
+JO94_JPLEGAL_POL_KYOTO_MISSING	https://www.pref.kyoto.jp/fukei/anzen/yukuefumei/index.html	PASS	html-anchors	7	200	12526	
+JO94_JPLEGAL_POL_NIIGATA_MISSING	https://www.pref.niigata.lg.jp/site/kenkei/sonota-missing-person-index.html	PASS	html-anchors	19	200	37361	
+JO94_JPLEGAL_POL_OITA_MISSING	https://www.pref.oita.jp/site/keisatu/yukuefumei.html	PASS	html-anchors	3	200	21045	
+JO94_JPLEGAL_POL_SHIMANE_MISSING	https://www.pref.shimane.lg.jp/police/04_consultation_and_inquiry/missing_person/	PASS	html-anchors	5	200	27203	
+JO94_JPLEGAL_POL_TOYAMA_MISSING	https://police.pref.toyama.jp/6123/anzen/seikatsuanzen/sousa/kj00014801.html	PASS	html-anchors	9	200	15095	
+JO94_JPLEGAL_POL_AKITA_MISSING	https://www.police.pref.akita.lg.jp/kenkei/inform/missing	PASS	html-anchors	5	200	19655	
+JO94_JPLEGAL_POL_AOMORI_MISSING	https://www.police.pref.aomori.jp/seianbu/jinan/hogo_humeitop.html	PASS	html-anchors	7	200	12150	
+JO94_JPLEGAL_POL_FUKUSHIMA_MISSING	https://www.police.pref.fukushima.jp/03_07_01yukue.html	PASS	html-anchors	3	200	10292	
+JO94_JPLEGAL_POL_GUNMA_MISSING	https://www.police.pref.gunma.jp/28802.html	PASS	html-anchors	10	200	21802	
+JO94_JPLEGAL_POL_KANAGAWA_MISSING	https://www.police.pref.kanagawa.jp/sodan/sodan_kujo_joho/mesd0001.html	PASS	html-anchors	24	200	29507	
+JO94_JPLEGAL_POL_MIYAGI_MISSING	https://www.police.pref.miyagi.jp/kentai/yukuehumei/yukuehumei.html	PASS	html-anchors	19	200	27352	
+JO94_JPLEGAL_POL_OSAKA_MISSING	https://www.police.pref.osaka.lg.jp/seikatsu/yukuefumeisya/index.html	PASS	html-anchors	21	200	57570	
+JO94_JPLEGAL_POL_SAITAMA_MISSING	https://www.police.pref.saitama.lg.jp/c0020/kurashi/2018yukuefumeiindex.html	PASS	html-anchors	7	200	19126	
+JO94_JPLEGAL_POL_IWATE_MISSING	https://www.pref.iwate.jp/kenkei/anzen/joho/yukuefumei/index.html	PASS	html-anchors	11	200	11401	
+JO94_JPLEGAL_POL_KAGAWA_MISSING	https://www.pref.kagawa.lg.jp/police/jinsyo/otazune/yukuefumei/kfvn.html	PASS	html-anchors	3	200	13950	
+JO94_JPLEGAL_POL_SHIZUOKA_MISSING	https://www.pref.shizuoka.jp/police/kurashi/bohan/yukuehumei.html	PASS	html-anchors	17	200	22310	
+JO94_JPLEGAL_POL_YAMAGUCHI_MISSING	https://www.pref.yamaguchi.lg.jp/site/police/10531.html	PASS	html-anchors	12	200	19695	
+JO94_JPLEGAL_POL_HIROSHIMA_MISSING	https://www.pref.hiroshima.lg.jp/site/police12/list1440-5496.html	PASS	html-anchors	25	200	16783	
+JO94_JPLEGAL_COURTS_SUPREME_RECENT	https://www.courts.go.jp/hanrei/search2/index.html?courtCaseType=1&filter%5Brecent%5D=1	PASS	html-anchors	24	200	425912	
+JO94_JPLEGAL_COURTS_LOWER_RECENT	https://www.courts.go.jp/hanrei/search4/index.html?courtCaseType=3&filter%5Brecent%5D=1	PASS	html-anchors	30	200	405312	
+JO94_JPLEGAL_COURTS_IP_RECENT	https://www.courts.go.jp/hanrei/search7/index.html?courtCaseType=6%207&filter%5Brecent%5D=1&view=main	PASS	html-anchors	30	200	632718	
+JO94_JPLEGAL_COURTS_IP_SHINKETSU_RECENT	https://www.courts.go.jp/hanrei/search7/index.html?courtCaseType=7&filter%5Brecent%5D=1&filter%5BchizaiCaseType%5D%5B%5D=1&view=chizai	PASS	html-anchors	21	200	622924	
+JO94_JPLEGAL_COURTS_IP_SHINGAI_RECENT	https://www.courts.go.jp/hanrei/search7/index.html?courtCaseType=7&filter%5Brecent%5D=1&filter%5BchizaiCaseType%5D%5B%5D=2&view=chizai	PASS	html-anchors	15	200	616533	
+JO94_JPLEGAL_POL_MIE_UNSOLVED	https://www.police.pref.mie.jp/provide_info/	PASS	html-anchors	11	200	17514	
+JO94_JPLEGAL_MHLW_LABOUR_LAW_VIOLATIONS	https://www.mhlw.go.jp/kinkyu/151106.html	PASS	html-anchors	3	200	52842	
+JO94_JPLEGAL_SESC_ENFORCEMENT_CASEBOOKS	https://www.fsa.go.jp/sesc/jirei/index.html	PASS	html-anchors	26	200	17370	
+JO94_JPLEGAL_ENV_PROCUREMENT_SUSPENSIONS	https://www.env.go.jp/kanbo/chotatsu/post_26.html	PASS	html-anchors	13	200	43020	
+JO94_JPLEGAL_QSR_PROCUREMENT_SUSPENSIONS	https://www.qsr.mlit.go.jp/nyusatu_joho/shimeiteishi/index.html	PASS	html-anchors	7	200	32909	
+JO94_JPLEGAL_HKD_PROCUREMENT_SUSPENSIONS	https://www.hkd.mlit.go.jp/ky/ki/kaikei/ud49g7000000knqr.html	PASS	html-anchors	8	200	12756	
+JO94_JPLEGAL_SENKAN_HIROSHIMA_FUNDING	https://www.pref.hiroshima.lg.jp/site/sennkyokannriiinkai/shushihoukokusho.html	PASS	html-anchors	6	200	20875	
+JO94_JPLEGAL_SENKAN_HOKKAIDO_FUNDING	https://www.pref.hokkaido.lg.jp/hs/seijishikinkouhyou/122132.html	PASS	html-anchors	8	200	21796	
+JO94_JPLEGAL_SENKAN_IBARAKI_FUNDING	https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/syushi_kohyo.html	PASS	html-anchors	7	200	12223	
+JO94_JPLEGAL_SENKAN_IWATE_FUNDING	https://www.pref.iwate.jp/iinkai/senkyo/houkoku/1061581/index.html	PASS	html-anchors	12	200	37212	
+JO94_JPLEGAL_SENKAN_KANAGAWA_FUNDING	http://www.pref.kanagawa.jp/docs/em7/cnt/f5/p2.html	PASS	html-anchors	22	200	11992	
+JO94_JPLEGAL_SENKAN_KYOTO_FUNDING	https://www.pref.kyoto.jp/senkan/shushihoukokukouhyo.html	PASS	html-anchors	18	200	15642	
+JO94_JPLEGAL_SENKAN_MIYAGI_FUNDING	https://www.pref.miyagi.jp/soshiki/senkyo/syusi-houkoku-kohyo.html	PASS	html-anchors	41	200	36916	
+JO94_JPLEGAL_SENKAN_MIYAZAKI_FUNDING	http://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public.html	PASS	html-anchors	24	200	16504	
+JO94_JPLEGAL_SENKAN_NARA_FUNDING	https://www.pref.nara.lg.jp/n173/36642.html	PASS	html-anchors	31	200	20661	
+JO94_JPLEGAL_SENKAN_NIIGATA_FUNDING	https://www.pref.niigata.lg.jp/site/senkyo/seizishikin.html	PASS	html-anchors	16	200	63358	
+JO94_JPLEGAL_SENKAN_OKINAWA_FUNDING	https://www.pref.okinawa.lg.jp/kensei/senkyo/1004929/1004936.html	PASS	html-anchors	40	200	60280	
+JO94_JPLEGAL_SENKAN_SHIGA_FUNDING	https://www.pref.shiga.lg.jp/senkyo/14352.html	PASS	html-anchors	47	200	18341	
+JO94_JPLEGAL_SENKAN_SHIMANE_FUNDING	https://www.pref.shimane.lg.jp/admin/commission/senkyo/shimane_senkyo/sikin/seijishikinshuushihoukokushonokouhyou.html	PASS	html-anchors	7	200	206480	
+JO94_JPLEGAL_SENKAN_EHIME_FUNDING	https://www.pref.ehime.jp/page/12120.html	PASS	html-anchors	102	200	39039	
+JO94_JPLEGAL_SENKAN_KAGAWA_FUNDING	https://www.pref.kagawa.lg.jp/senkyoi/seijishikin/syushi_kouhyou.html	PASS	html-anchors	27	200	22654	
+JO94_JPLEGAL_SENKAN_KUMAMOTO_FUNDING	https://www.pref.kumamoto.jp/soshiki/147/181488.html	PASS	html-anchors	10	200	24148	
+JO94_JPLEGAL_SENKAN_OKAYAMA_FUNDING	https://www.pref.okayama.lg.jp/page/350095.html	PASS	html-anchors	6	200	30150	
+JO94_JPLEGAL_SENKAN_TOKYO_FUNDING	https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-kouhou	PASS	html-anchors	20	200	493488	
+JO94_JPLEGAL_SENKAN_CHIBA_FUNDING	http://www.pref.chiba.lg.jp/senkan/seijidantai/kouhyou/mokuji/index.html	PASS	html-anchors	21	200	28291	
+JO94_JPLEGAL_SENKAN_FUKUOKA_FUNDING	https://www.pref.fukuoka.lg.jp/contents/seizishikinkouhyou.html	PASS	html-anchors	12	200	68100	
+JO94_JPLEGAL_SHIHOSHOSHI_MEMBER_SEARCH	https://www.shiho-shoshi.or.jp/search/member.php?search_name=%E7%94%B0%E4%B8%AD	PASS	html-table	20	200	291586	header=No|氏名|司法書士会名|簡裁訴訟 代理認定|事務所所在地|法人名／事務所名
+JO94_JPLEGAL_SHIHOSHOSHI_CORP_SEARCH	https://www.shiho-shoshi.or.jp/search/company.php?search_name=%E6%9D%B1%E4%BA%AC	PASS	html-table	14	200	284734	header=法人名|司法書士会名|事務所所在地|主／従
+JO94_JPLEGAL_CHUROI_ORDERS_INDEX	https://www.mhlw.go.jp/churoi/meirei_db/m_index.html	PASS	html-anchors	6559	200	3215811	
+JO94_JPLEGAL_CHUROI_JUDGMENTS_INDEX	https://www.mhlw.go.jp/churoi/meirei_db/h_index.html	PASS	html-anchors	2030	200	954670	
+JO94_JPLEGAL_MOD_CHUSHI_SUSPENSIONS	https://www.mod.go.jp/rdb/chushi/contract/stoppage/index.html	PASS	html-table	18	200	64077	header=No|業者名(法人番号)|本店所在地|処分根拠|指名停止期間|col5
+JO94_JPLEGAL_MOD_KUMAMOTO_SUSPENSIONS	https://www.mod.go.jp/rdb/kyushu/contract/construction/kumamoto/teisi/index.html	PASS	html-table	3	200	23703	header=No.|業者名（法人番号）|処分根拠|指名停止期間|col4
+JO94_JPLEGAL_MOD_KINCHU_SUSPENSIONS	https://www.mod.go.jp/rdb/kinchu/contract/simeiteisi/	PASS	html-table	14	200	75226	header=指名停止日|法人番号|対象社名
+JO94_JPLEGAL_POL_IWATE_WANTED_POSTER	https://www.pref.iwate.jp/kenkei/anzen/joho/sousa/3000346.html	PASS	html-anchors	1	200	12568	
+JO94_JPLEGAL_POL_AKITA_WANTED	https://www.police.pref.akita.lg.jp/kenkei/inform	PASS	html-anchors	2	200	20588	
+JO94_JPLEGAL_POL_GIFU_UNSOLVED_FOOTAGE	https://www.pref.gifu.lg.jp/site/police/4058.html	PASS	html-anchors	3	200	25652	
+JO94_JPLEGAL_POL_IWATE_MIMOTO	https://www.pref.iwate.jp/kenkei/anzen/joho/mimoto/index.html	PASS	html-anchors	32	200	14650	
+JO94_JPLEGAL_POL_TOKYO_MIMOTO_MALE	https://www.keishicho.metro.tokyo.lg.jp/sodan/madoguchi/fumei/fumei_list/male/index.html	PASS	html-anchors	25	200	14375	
+JO94_JPLEGAL_POL_TOKYO_MIMOTO_FEMALE	https://www.keishicho.metro.tokyo.lg.jp/sodan/madoguchi/fumei/fumei_list/female/index.html	PASS	html-anchors	17	200	13757	
+JO94_JPLEGAL_POL_HOKKAIDO_MISSING_MINORS	http://www.police.pref.hokkaido.lg.jp/incident/incident.html	PASS	html-anchors	4	200	17473	
+JO94_JPLEGAL_POL_TOKYO_MISSING	https://www.keishicho.metro.tokyo.lg.jp/sodan/madoguchi/missing/list/index.html	PASS	html-anchors	1	200	12251	
+JO94_JPLEGAL_POL_CHIBA_MISSING	http://www.police.pref.chiba.jp/kojyoka/safe-life_protect-missing.html	PASS	html-anchors	6	200	36186	
+JO94_JPLEGAL_POL_NAGANO_MISSING	http://www.pref.nagano.lg.jp/police/oshirase/seian/fumei/index.html	PASS	html-anchors	2	200	11857	
+JO94_JPLEGAL_POL_MIE_MISSING	https://www.police.pref.mie.jp/provide_info/yukue_humei.html	PASS	html-anchors	7	200	15987	
+JO94_JPLEGAL_POL_TOKUSHIMA_MISSING	http://www.police.pref.tokushima.jp/03jyouho/p8433/index.html	PASS	html-anchors	1	200	7821	
+JO94_JPLEGAL_POL_KOCHI_MISSING	https://www.police.pref.kochi.lg.jp/docs/2023103000485/	PASS	html-anchors	1	200	45273	
+JO94_JPLEGAL_POL_KUMAMOTO_MISSING	https://www.pref.kumamoto.jp/site/police/180945.html	PASS	html-anchors	1	200	19931	
+JO94_JPLEGAL_POL_MIYAZAKI_MISSING	http://www.pref.miyazaki.lg.jp/police/yukuefumeisha/index.html	PASS	html-anchors	2	200	8313	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA01	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/01.html	PASS	html-anchors	25	200	10248	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA02	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/02.html	PASS	html-anchors	27	200	10550	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA03	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/03.html	PASS	html-anchors	6	200	6864	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA04	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/04.html	PASS	html-anchors	9	200	7340	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA05	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/05.html	PASS	html-anchors	19	200	9148	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA06	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/06.html	PASS	html-anchors	20	200	9338	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA07	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/07.html	PASS	html-anchors	15	200	8374	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA08	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/08.html	PASS	html-anchors	9	200	7398	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA09	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/09.html	PASS	html-anchors	13	200	8046	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA10	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/10.html	PASS	html-anchors	29	200	10832	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA11	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/11.html	PASS	html-anchors	19	200	9214	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA12	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/12.html	PASS	html-anchors	63	200	16702	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA13	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/13.html	PASS	html-anchors	3	200	6312	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA14	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/14.html	PASS	html-anchors	24	200	9920	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA15	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/15.html	PASS	html-anchors	8	200	7132	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA16	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/16.html	PASS	html-anchors	32	200	11286	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA17	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/17.html	PASS	html-anchors	8	200	7188	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA18	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/18.html	PASS	html-anchors	6	200	6967	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA19	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/19.html	PASS	html-anchors	6	200	6852	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA20	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/20.html	PASS	html-anchors	21	200	9400	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA21	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/21.html	PASS	html-anchors	8	200	7180	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA22	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/22.html	PASS	html-anchors	29	200	11070	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA23	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/23.html	PASS	html-anchors	1	200	5954	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA24	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/24.html	PASS	html-anchors	2	200	6122	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA25	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/25.html	PASS	html-anchors	1	200	5960	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA26	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/26.html	PASS	html-anchors	15	200	8412	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA27	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/27.html	PASS	html-anchors	15	200	8404	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA28	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/28.html	PASS	html-anchors	12	200	7878	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA29	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/29.html	PASS	html-anchors	1	200	5946	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA30	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/30.html	PASS	html-anchors	7	200	7119	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA31	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/31.html	PASS	html-anchors	10	200	7548	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA32	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/32.html	PASS	html-anchors	16	200	8570	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA33	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/33.html	PASS	html-anchors	5	200	6664	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA34	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/34.html	PASS	html-anchors	1	200	5984	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA35	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/35.html	PASS	html-anchors	4	200	6476	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA36	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/36.html	PASS	html-anchors	14	200	8272	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA37	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/37.html	PASS	html-anchors	6	200	6897	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA38	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/38.html	PASS	html-anchors	12	200	7882	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA39	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/39.html	PASS	html-anchors	1	200	5958	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA40	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/40.html	PASS	html-anchors	6	200	6808	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA42	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/42.html	PASS	html-anchors	4	200	6468	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA43	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/43.html	PASS	html-anchors	1	200	5954	
+JO94_JPLEGAL_MIC_FUNDING_R07_KANA44	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/44.html	PASS	html-anchors	7	200	6992	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20261127	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20261127.html	PASS	html-anchors	63	200	15618	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20261113	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20261113.html	PASS	html-anchors	23	200	9856	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20260930	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20260930.html	PASS	html-anchors	55	200	14444	
+JO94_JPLEGAL_MIC_FUNDING_ADDED_20260930	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SA20260930.html	PASS	html-anchors	69	200	16620	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20260731	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20260731.html	PASS	html-anchors	92	200	20383	
+JO94_JPLEGAL_MIC_FUNDING_ADDED_20260731	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SA20260731.html	PASS	html-anchors	36	200	11644	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20260529	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20260529.html	PASS	html-anchors	16	200	8893	
+JO94_JPLEGAL_MIC_FUNDING_ADDED_20260529	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SA20260529.html	PASS	html-anchors	33	200	11507	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20260227	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20260227.html	PASS	html-anchors	35	200	11420	
+JO94_JPLEGAL_MIC_FUNDING_ADDED_20260227	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SA20260227.html	PASS	html-anchors	41	200	12811	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20251128	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20251128.html	PASS	html-anchors	45	200	13019	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20251114	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20251114.html	PASS	html-anchors	52	200	14343	
+JO94_JPLEGAL_MIC_FUNDING_ADDED_20251114	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SA20251114.html	PASS	html-anchors	26	200	10822	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20250829	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20250829.html	PASS	html-anchors	32	200	11411	
+JO94_JPLEGAL_MIC_FUNDING_ADDED_20250829	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SA20250829.html	PASS	html-anchors	47	200	13831	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20250530	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20250530.html	PASS	html-anchors	14	200	8894	
+JO94_JPLEGAL_MIC_FUNDING_ADDED_20250530	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SA20250530.html	PASS	html-anchors	44	200	13347	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20250228	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20250228.html	PASS	html-anchors	18	200	9471	
+JO94_JPLEGAL_MIC_FUNDING_ADDED_20250228	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SA20250228.html	PASS	html-anchors	45	200	13515	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20241129	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20241129.html	PASS	html-anchors	72	200	17307	
+JO94_JPLEGAL_MIC_FUNDING_ADDED_20241129	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SA20241129.html	PASS	html-anchors	7	200	7609	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20241108	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20241108.html	PASS	html-anchors	16	200	8868	
+JO94_JPLEGAL_MIC_FUNDING_ADDED_20241108	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SA20241108.html	PASS	html-anchors	27	200	11097	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20240830	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20240830.html	PASS	html-anchors	38	200	21428	
+JO94_JPLEGAL_MIC_FUNDING_ADDED_20240830	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SA20240830.html	PASS	html-anchors	48	200	24501	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20240531	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20240531.html	PASS	html-anchors	23	200	10250	
+JO94_JPLEGAL_MIC_FUNDING_ADDED_20240531	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SA20240531.html	PASS	html-anchors	23	200	10423	
+JO94_JPLEGAL_MIC_FUNDING_DISSOLVED_20240229	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20240229.html	PASS	html-anchors	56	200	15040	
+JO94_JPLEGAL_MIC_FUNDING_ADDED_20240229	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SA20240229.html	PASS	html-anchors	67	200	16611	
+JO94_JPLEGAL_MIC_SUBSIDY_BRANCHES_P03	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SK20260925/TK/SS03.html	PASS	html-anchors	112	200	23447	
+JO94_JPLEGAL_MIC_SUBSIDY_BRANCHES_P05	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SK20260925/TK/SS05.html	PASS	html-anchors	52	200	16012	
+JO94_JPLEGAL_MIC_SUBSIDY_BRANCHES_P06	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SK20260925/TK/SS06.html	PASS	html-anchors	453	200	64842	
+JO94_JPLEGAL_MIC_SUBSIDY_BRANCHES_P08	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SK20260925/TK/SS08.html	PASS	html-anchors	137	200	26381	
+JO94_JPLEGAL_MIC_SUBSIDY_BRANCHES_P11	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SK20260925/TK/SS11.html	PASS	html-anchors	277	200	43076	
+JO94_JPLEGAL_MIC_SUBSIDY_BRANCHES_P12	https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SK20260925/TK/SS12.html	PASS	html-anchors	16	200	9830	
+JO94_JPLEGAL_COURT_KOZI_SAPPORO	https://www.courts.go.jp/sapporo/saiban/kozisotatu/index.html	PASS	html-table	95	200	76338	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_HAKODATE	https://www.courts.go.jp/hakodate/saiban/kozisotatu/index.html	PASS	html-table	4	200	16878	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_ASAHIKAWA	https://www.courts.go.jp/asahikawa/saiban/kozisotatu/index.html	PASS	html-table	4	200	16837	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_KUSHIRO	https://www.courts.go.jp/kushiro/saiban/kozisotatu/index.html	PASS	html-table	8	200	19436	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_SENDAI	https://www.courts.go.jp/sendai/saiban/kozisotatu/index.html	PASS	html-table	34	200	36033	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_FUKUSHIMA	https://www.courts.go.jp/fukushima/saiban/kozisotatu/index.html	PASS	html-table	8	200	19438	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_YAMAGATA	https://www.courts.go.jp/yamagata/saiban/kozisotatu/index.html	PASS	html-table	1	200	14972	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_AKITA	https://www.courts.go.jp/akita/saiban/kozisotatu/index.html	PASS	html-table	3	200	16191	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_TOKYO	https://www.courts.go.jp/tokyo/saiban/kozisotatu/index.html	PASS	html-table	265	200	185132	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_TOKYO_S	https://www.courts.go.jp/tokyo-s/saiban/kozisotatu/index.html	PASS	html-table	132	200	98111	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_YOKOHAMA	https://www.courts.go.jp/yokohama/saiban/kozisotatu/index.html	PASS	html-table	151	200	111252	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_SAITAMA	https://www.courts.go.jp/saitama/saiban/kozisotatu/index.html	PASS	html-table	64	200	56314	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_CHIBA	https://www.courts.go.jp/chiba/saiban/kozisotatu/index.html	PASS	html-table	80	200	65651	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_MITO	https://www.courts.go.jp/mito/saiban/kozisotatu/index.html	PASS	html-table	29	200	33117	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_UTSUNOMIYA	https://www.courts.go.jp/utsunomiya/saiban/kozisotatu/index.html	PASS	html-table	14	200	23525	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_MAEBASHI	https://www.courts.go.jp/maebashi/saiban/kozisotatu/index.html	PASS	html-table	25	200	30739	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_SHIZUOKA	https://www.courts.go.jp/shizuoka/saiban/kozisotatu/index.html	PASS	html-table	42	200	41250	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_KOUFU	https://www.courts.go.jp/koufu/saiban/kozisotatu/index.html	PASS	html-table	11	200	21437	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_NIIGATA	https://www.courts.go.jp/niigata/saiban/kozisotatu/index.html	PASS	html-table	6	200	18143	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_NAGOYA	https://www.courts.go.jp/nagoya/saiban/kozisotatu/index.html	PASS	html-table	181	200	131176	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_TSU	https://www.courts.go.jp/tsu/saiban/kozisotatu/index.html	PASS	html-table	19	200	26446	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_GIFU	https://www.courts.go.jp/gifu/saiban/kozisotatu/index.html	PASS	html-table	20	200	27295	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_FUKUI	https://www.courts.go.jp/fukui/saiban/kozisotatu/index.html	PASS	html-table	22	200	28570	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_KANAZAWA	https://www.courts.go.jp/kanazawa/saiban/kozisotatu/index.html	PASS	html-table	1	200	14945	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_TOYAMA	https://www.courts.go.jp/toyama/saiban/kozisotatu/index.html	PASS	html-table	3	200	16250	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_OSAKA	https://www.courts.go.jp/osaka/saiban/kozisotatu/index.html	PASS	html-table	318	200	214606	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_KYOTO	https://www.courts.go.jp/kyoto/saiban/kozisotatu/index.html	PASS	html-table	52	200	47844	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_KOBE	https://www.courts.go.jp/kobe/saiban/kozisotatu/index.html	PASS	html-table	65	200	56405	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_NARA	https://www.courts.go.jp/nara/saiban/kozisotatu/index.html	PASS	html-table	9	200	20094	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_OTSU	https://www.courts.go.jp/otsu/saiban/kozisotatu/index.html	PASS	html-table	15	200	23894	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_WAKAYAMA	https://www.courts.go.jp/wakayama/saiban/kozisotatu/index.html	PASS	html-table	7	200	18793	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_HIROSHIMA	https://www.courts.go.jp/hiroshima/saiban/kozisotatu/index.html	PASS	html-table	34	200	36254	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_YAMAGUCHI	https://www.courts.go.jp/yamaguchi/saiban/kozisotatu/index.html	PASS	html-table	13	200	22683	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_OKAYAMA	https://www.courts.go.jp/okayama/saiban/kozisotatu/index.html	PASS	html-table	24	200	29658	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_TOTTORI	https://www.courts.go.jp/tottori/saiban/kozisotatu/index.html	PASS	html-table	1	200	14946	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_MATSUE	https://www.courts.go.jp/matsue/saiban/kozisotatu/index.html	PASS	html-table	2	200	15607	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_TAKAMATSU	https://www.courts.go.jp/takamatsu/saiban/kozisotatu/index.html	PASS	html-table	4	200	17002	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_TOKUSHIMA	https://www.courts.go.jp/tokushima/saiban/kozisotatu/index.html	PASS	html-table	6	200	18095	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_KOUCHI	https://www.courts.go.jp/kouchi/saiban/kozisotatu/index.html	PASS	html-table	7	200	18656	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_MATSUYAMA	https://www.courts.go.jp/matsuyama/saiban/kozisotatu/index.html	PASS	html-table	10	200	20725	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_FUKUOKA	https://www.courts.go.jp/fukuoka/saiban/kozisotatu/index.html	PASS	html-table	86	200	70758	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_SAGA	https://www.courts.go.jp/saga/saiban/kozisotatu/index.html	PASS	html-table	7	200	18753	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_NAGASAKI	https://www.courts.go.jp/nagasaki/saiban/kozisotatu/index.html	PASS	html-table	4	200	16899	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_OITA	https://www.courts.go.jp/oita/saiban/kozisotatu/index.html	PASS	html-table	17	200	25037	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_KUMAMOTO	https://www.courts.go.jp/kumamoto/saiban/kozisotatu/index.html	PASS	html-table	9	200	19949	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_KAGOSHIMA	https://www.courts.go.jp/kagoshima/saiban/kozisotatu/index.html	PASS	html-table	9	200	20151	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_MIYAZAKI	https://www.courts.go.jp/miyazaki/saiban/kozisotatu/index.html	PASS	html-table	14	200	23219	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_NAHA	https://www.courts.go.jp/naha/saiban/kozisotatu/index.html	PASS	html-table	17	200	25244	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_COURT_KOZI_NAGANO	https://www.courts.go.jp/nagano/saiban/kozisotatu/index.html	PASS	html-table	12	200	21900	header=掲載年月日|公示・公告事項名|掲載終了年月日
+JO94_JPLEGAL_MLIT_NEGA_IKKYUU_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=ikkyuu&EID=search	PASS	html-table	10	200	15798	header=処分等年月日|被処分者名|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_IKKYUU_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=ikkyuu&EID=search&jigyousya=%E4%BD%90%E8%97%A4	PASS	html-table	2	200	11167	header=処分等年月日|被処分者名|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_SITEIKAKUNIN_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=siteikakunin&EID=search	PASS	html-table	10	200	17661	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_SITEIKAKUNIN_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=siteikakunin&EID=search&jigyousya=%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%EF%BC%A3%EF%BC%A9%E6%9D%B1%E6%B5%B7	PASS	html-table	4	200	14077	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_KENTIKUKIJUN_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=kentikukijun&EID=search	PASS	html-table	10	200	14853	header=処分等年月日|被処分者名|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_KENTIKUKIJUN_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=kentikukijun&EID=search&jigyousya=%E4%BD%90%E8%97%A4	PASS	html-table	2	200	10962	header=処分等年月日|被処分者名|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_KENCHIKUCHOSAKENSA_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=kenchikuchosakensa&EID=search	PASS	html-table	2	200	10216	header=処分等年月日|資格者証交付番号|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_TOUROKUJUUTAKU_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=tourokujuutaku&EID=search	PASS	html-table	2	200	13312	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_TOUROKUJUUTAKU_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=tourokujuutaku&EID=search&jigyousya=%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE	PASS	html-table	2	200	13324	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_KENSETUGYOUSYA_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=kensetugyousya&EID=search	PASS	html-table	10	200	25510	header=商号又は名称|主たる営業所の所在地|処分年月日|処分を行った者|処分の内容|処分詳細
+JO94_JPLEGAL_MLIT_NEGA_KENSETUGYOUSYA_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=kensetugyousya&EID=search&disposal_name1=%E5%BB%BA%E8%A8%AD	PASS	html-table	10	200	25551	header=商号又は名称|主たる営業所の所在地|処分年月日|処分を行った者|処分の内容|処分詳細
+JO94_JPLEGAL_MLIT_NEGA_SOKURYOU_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=sokuryou&EID=search	PASS	html-table	4	200	14420	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_SOKURYOU_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=sokuryou&EID=search&jigyousya=%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE	PASS	html-table	2	200	13626	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_KENSETUKONSARU_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=kensetukonsaru&EID=search	PASS	html-table	5	200	15224	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_KENSETUKONSARU_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=kensetukonsaru&EID=search&jigyousya=%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%AB%E3%82%BF%E3%83%B3%E3%83%88	PASS	html-table	2	200	13776	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_TISITU_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=tisitu&EID=search	PASS	html-table	10	200	17965	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_TISITU_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=tisitu&EID=search&jigyousya=%E5%B7%A5%E6%A5%AD	PASS	html-table	2	200	13638	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_SHIMEITEISHI_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=shimeiteishi&EID=search	PASS	html-table	10	200	23458	header=処分等年月日|処分等を行った者|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_SHIMEITEISHI_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=shimeiteishi&EID=search&jigyousya=%E5%BB%BA%E8%A8%AD	PASS	html-table	10	200	22899	header=処分等年月日|処分等を行った者|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_TAKUTI_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=takuti&EID=search	PASS	html-table	10	200	21141	header=処分等年月日|処分等を行った者|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_TAKUTI_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=takuti&EID=search&jigyousya=%E4%B8%8D%E5%8B%95%E7%94%A3	PASS	html-table	10	200	21484	header=処分等年月日|処分等を行った者|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_MANSYON_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=mansyon&EID=search	PASS	html-table	10	200	18199	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_MANSYON_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=mansyon&EID=search&jigyousya=%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE	PASS	html-table	10	200	18499	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_TINTAI_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=tintai&EID=search	PASS	html-table	6	200	15313	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_TINTAI_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=tintai&EID=search&jigyousya=%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE	PASS	html-table	6	200	15325	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_TETUDOU_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=tetudou&EID=search	PASS	html-table	10	200	17862	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_TETUDOU_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=tetudou&EID=search&jigyousya=%E9%89%84%E9%81%93	PASS	html-table	10	200	18081	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_SENPAKU_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=senpaku&EID=search	PASS	html-table	10	200	18972	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_SENPAKU_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=senpaku&EID=search&jigyousya=%E6%B1%BD%E8%88%B9	PASS	html-table	10	200	18834	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_KOUKUU_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=koukuu&EID=search	PASS	html-table	10	200	18449	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_KOUKUU_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=koukuu&EID=search&jigyousya=%E8%88%AA%E7%A9%BA	PASS	html-table	10	200	17120	header=処分等年月日|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_JIDOUSYASEIBI_ALL	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=jidousyaseibi&EID=search	PASS	html-table	10	200	19659	header=処分等年月日|処分等を行った者|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_MLIT_NEGA_JIDOUSYASEIBI_SEARCH	https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=jidousyaseibi&EID=search&jigyousya=%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88	PASS	html-table	3	200	14992	header=処分等年月日|処分等を行った者|事業者名|本社住所|処分等の種類|処分内容
+JO94_JPLEGAL_LFB_KANTO_SANCTIONS	https://lfb.mof.go.jp/kantou/kinyuu/kinyu/mokuji_b.htm	PASS	html-table	45	200	37785	header=業者名|日付・行政処分の内容|備考
+JO94_JPLEGAL_LFB_HOKKAIDO_SANCTIONS	https://lfb.mof.go.jp/hokkaido/kinyu/gyouseisyobun/index.html	PASS	html-table	22	200	26276	header=業者名|日付・行政処分の内容|備考
+JO94_JPLEGAL_LFB_TOHOKU_SANCTIONS	https://lfb.mof.go.jp/tohoku/soumu/pagethkhp02400014.html	PASS	html-table	17	200	23670	header=業者名|日付・行政処分の内容|備考
+JO94_JPLEGAL_LFB_KYUSHU_SANCTIONS	https://lfb.mof.go.jp/kyusyu/kinyu/happyou_02.html	PASS	html-table	15	200	23487	header=業者名|日付・行政処分の内容|備考
+JO94_JPLEGAL_LFB_FUKUOKA_SANCTIONS	https://lfb.mof.go.jp/fukuoka/rizai/pagefkhp00200008.html	PASS	html-table	8	200	20514	header=業者名|日付・行政処分の内容|備考
+JO94_JPLEGAL_KANAGAWA_KENSETSU_SHOBUN	https://www.pref.kanagawa.jp/docs/u2h/cnt/f531856/p870268.html	PASS	html-table	59	200	23357	header=処分年月日|名称|代表者|処分内容|理由
+JO94_JPLEGAL_KANAGAWA_RECYCLE_SHOBUN	https://www.pref.kanagawa.jp/docs/u2h/cnt/f531856/p870268.html	PASS	html-table	2	200	23357	header=処分年月日|名称|代表者|処分内容|理由
+JO94_JPLEGAL_GUNMA_TAKKEN_SHOBUN	https://www.pref.gunma.jp/06/h0100142.html	PASS	html-table	29	200	30207	header=処分年月日|商号又は名称|免許番号|処分内容
+JO94_JPLEGAL_KANAGAWA_TAKKEN_SHOBUN_R7	https://www.pref.kanagawa.jp/docs/u2h/cnt/f531871/reiwa7nendosyobun.html	PASS	html-table	6	200	28265	header=処分年月日|商号又は名称|主たる事務所の所在地|代表者氏名|免許証番号|処分の種類
+JO94_JPLEGAL_HIROSHIMA_TAKKEN_SHOBUN	https://www.pref.hiroshima.lg.jp/soshiki/107/kantoku0304.html	PASS	html-table	4	200	25830	header=処分年月日|商号又は名称|主たる事務所の所在地|処分内容
+JO94_JPLEGAL_NAGANO_KENSETSU_SHOBUN	https://www.pref.nagano.lg.jp/kensetsu/infra/kensetsu/kyoka/shobun.html	PASS	html-table	20	200	25935	header=処分年月日|商号又は名称|主たる営業所の所在地|処分の内容
+JO94_JPLEGAL_FUKUSHIMA_KENSETSU_TORIKESHI	https://www.pref.fukushima.lg.jp/sec/41025c/kyokasyobun.html	PASS	html-table	14	200	74559	header=建設業者名 許可番号|所在地|処分 年月日|処分内容|備考
+JO94_JPLEGAL_FUKUSHIMA_KENSETSU_TEISHI	https://www.pref.fukushima.lg.jp/sec/41025c/kyokasyobun.html	PASS	html-table	24	200	74559	header=建設業者名 許可番号|所在地|処分 年月日|処分内容|備考
+JO94_JPLEGAL_FUKUSHIMA_KENSETSU_SHIJI	https://www.pref.fukushima.lg.jp/sec/41025c/kyokasyobun.html	PASS	html-table	37	200	74559	header=建設業者名 許可番号|所在地|処分 年月日|処分内容|備考
+JO94_JPLEGAL_QSR_SUSPENSIONS_R8	https://www.qsr.mlit.go.jp/nyusatu_joho/shimeiteishi/shimeiteishi_r8_00002.html	PASS	html-table	16	200	44080	header=番号|業者名称|住所|措置 期間|開始日|終了日|適用条項|工事
+JO94_JPLEGAL_MOJ_SUSPENSIONS_R8	https://www.moj.go.jp/shisetsu/keiri/shisetsu01_00675.html	PASS	html-table	65	200	42900	header=番号|日付|件名
+JO94_JPLEGAL_KTR_SUSPENSIONS_R8	https://www.ktr.mlit.go.jp/nyuusatu/nyuusatu00005570.html	PASS	html-table	20	200	24643	header=日付|件名
+JO94_JPLEGAL_KTR_SUSPENSIONS_R7	https://www.ktr.mlit.go.jp/nyuusatu/nyuusatu00003743.html	PASS	html-table	49	200	33200	header=日付|件名
+JO94_JPLEGAL_KTR_SUSPENSIONS_R6	https://www.ktr.mlit.go.jp/nyuusatu/nyuusatu00003742.html	PASS	html-table	27	200	26670	header=日付|件名
+JO94_JPLEGAL_MAFF_SUSPENSIONS	https://www.maff.go.jp/j/kanbo/keiri/eizen/st.html	PASS	html-anchors	41	200	43865	

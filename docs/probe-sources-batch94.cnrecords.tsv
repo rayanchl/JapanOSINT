@@ -1,0 +1,44 @@
+id	url	verdict	kind	items	http	bytes	note
+JO94_CNRECORDS_PCCZ_CASES	https://pccz.court.gov.cn/pcajxxw/gkaj/gkajlb	PASS	html-anchors	10	200	27515	
+JO94_CNRECORDS_PCCZ_DOCUMENTS	https://pccz.court.gov.cn/pcajxxw/pcws/wslb	PASS	html-anchors	10	200	18441	
+JO94_CNRECORDS_PCCZ_NOTICES	https://pccz.court.gov.cn/pcajxxw/pcgg/gglb	PASS	html-anchors	10	200	17041	
+JO94_CNRECORDS_GKML_GD	https://www.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=2	PASS	json:articles	100	200	112448	
+JO94_CNRECORDS_GKMLS_GD	https://search.gd.gov.cn/jsonp/site/2?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	217303	
+JO94_CNRECORDS_GKML_GZ	https://www.gz.gov.cn/gkmlpt/api/all/0?page=1&sid=200001	PASS	json:articles	100	200	102483	
+JO94_CNRECORDS_GKMLS_GZ	https://search.gd.gov.cn/jsonp/site/200001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	277389	
+JO94_CNRECORDS_GKML_ZHUHAI	https://www.zhuhai.gov.cn/gkmlpt/api/all/0?page=1&sid=756001	PASS	json:articles	100	200	114116	
+JO94_CNRECORDS_GKMLS_ZHUHAI	https://search.gd.gov.cn/jsonp/site/756001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_IGNORED	json:results	100	200	310119	filter ignored: an impossible entity returned 100 records vs 100 for the real one
+JO94_CNRECORDS_GKML_SHANTOU	https://www.shantou.gov.cn/gkmlpt/api/all/0?page=1&sid=754001	PASS	json:articles	100	200	103453	
+JO94_CNRECORDS_GKMLS_SHANTOU	https://search.gd.gov.cn/jsonp/site/754001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	192137	
+JO94_CNRECORDS_GKML_FOSHAN	https://www.foshan.gov.cn/gkmlpt/api/all/0?page=1&sid=757001	PASS	json:articles	100	200	106840	
+JO94_CNRECORDS_GKMLS_FOSHAN	https://search.gd.gov.cn/jsonp/site/757001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	195510	
+JO94_CNRECORDS_GKML_SG	https://www.sg.gov.cn/gkmlpt/api/all/0?page=1&sid=751001	PASS	json:articles	100	200	115204	
+JO94_CNRECORDS_GKMLS_SG	https://search.gd.gov.cn/jsonp/site/751001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	186866	
+JO94_CNRECORDS_GKML_HEYUAN	https://www.heyuan.gov.cn/gkmlpt/api/all/0?page=1&sid=762001	PASS	json:articles	100	200	95110	
+JO94_CNRECORDS_GKMLS_HEYUAN	https://search.gd.gov.cn/jsonp/site/762001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	176929	
+JO94_CNRECORDS_GKML_HUIZHOU	https://www.huizhou.gov.cn/gkmlpt/api/all/0?page=1&sid=752001	PASS	json:articles	100	200	106611	
+JO94_CNRECORDS_GKMLS_HUIZHOU	https://search.gd.gov.cn/jsonp/site/752001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	194270	
+JO94_CNRECORDS_GKML_SHANWEI	https://www.shanwei.gov.cn/gkmlpt/api/all/0?page=1&sid=660001	PASS	json:articles	100	200	109255	
+JO94_CNRECORDS_GKMLS_SHANWEI	https://search.gd.gov.cn/jsonp/site/660001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	185154	
+JO94_CNRECORDS_GKML_DG	https://www.dg.gov.cn/gkmlpt/api/all/0?page=1&sid=769001	PASS	json:articles	100	200	112442	
+JO94_CNRECORDS_GKMLS_DG	https://search.gd.gov.cn/jsonp/site/769001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	186610	
+JO94_CNRECORDS_GKML_ZS	https://www.zs.gov.cn/gkmlpt/api/all/0?page=1&sid=760001	PASS	json:articles	100	200	116459	
+JO94_CNRECORDS_GKMLS_ZS	https://search.gd.gov.cn/jsonp/site/760001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	196914	
+JO94_CNRECORDS_GKML_JIANGMEN	http://www.jiangmen.gov.cn/gkmlpt/api/all/0?page=1&sid=750001	PASS	json:articles	100	200	112642	
+JO94_CNRECORDS_GKMLS_JIANGMEN	https://search.gd.gov.cn/jsonp/site/750001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	282124	
+JO94_CNRECORDS_GKML_ZHANJIANG	https://www.zhanjiang.gov.cn/gkmlpt/api/all/0?page=1&sid=759001	PASS	json:articles	100	200	101424	
+JO94_CNRECORDS_GKMLS_ZHANJIANG	https://search.gd.gov.cn/jsonp/site/759001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	186030	
+JO94_CNRECORDS_GKML_CHAOZHOU	https://www.chaozhou.gov.cn/gkmlpt/api/all/0?page=1&sid=768001	PASS	json:articles	100	200	110731	
+JO94_CNRECORDS_GKMLS_CHAOZHOU	https://search.gd.gov.cn/jsonp/site/768001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_IGNORED	json:results	100	200	196966	filter ignored: an impossible entity returned 100 records vs 100 for the real one
+JO94_CNRECORDS_GKML_SZ	http://www.sz.gov.cn/gkmlpt/api/all/0?page=1&sid=755001	PASS	json:articles	100	200	108214	
+JO94_CNRECORDS_GKMLS_SZ	https://search.gd.gov.cn/jsonp/site/755001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	1179663	
+JO94_CNRECORDS_GKML_YUNFU	https://www.yunfu.gov.cn/gkmlpt/api/all/0?page=1&sid=766001	PASS	json:articles	100	200	107881	
+JO94_CNRECORDS_GKMLS_YUNFU	https://search.gd.gov.cn/jsonp/site/766001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	175705	
+JO94_CNRECORDS_GKML_DRC_GD	https://drc.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=135	PASS	json:articles	100	200	117230	
+JO94_CNRECORDS_GKMLS_DRC_GD	https://search.gd.gov.cn/jsonp/site/135?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	167900	
+JO94_CNRECORDS_GKML_GDSTC_GD	http://gdstc.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=172	PASS	json:articles	100	200	115707	
+JO94_CNRECORDS_GKMLS_GDSTC_GD	https://search.gd.gov.cn/jsonp/site/172?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	185786	
+JO94_CNRECORDS_GKML_GDGA_GD	http://gdga.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=145	PASS	json:articles	84	200	96109	
+JO94_CNRECORDS_GKMLS_GDGA_GD	https://search.gd.gov.cn/jsonp/site/145?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	95	200	195356	
+JO94_CNRECORDS_GKML_SMZT_GD	http://smzt.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=178	PASS	json:articles	100	200	102789	
+JO94_CNRECORDS_GKMLS_SMZT_GD	https://search.gd.gov.cn/jsonp/site/178?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	175138	

@@ -1,0 +1,181 @@
+id	url	verdict	kind	items	http	bytes	note
+JO94_INFRA_MIC_MUSEN_NEW_FX	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=FX&DF=20261121	PASS	json:musen	6	200	5780	
+JO94_INFRA_MIC_MUSEN_NEW_BC	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=BC&DF=20261121	PASS	json:musen	1	200	1754	
+JO94_INFRA_MIC_MUSEN_NEW_BG	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=BG&DF=20261121	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_MIC_MUSEN_NEW_FC	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=FC&DF=20261121	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_MIC_MUSEN_NEW_FA	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=FA&DF=20251221	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_MIC_MUSEN_NEW_FB	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=FB&DF=20261214	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_MIC_MUSEN_NEW_FP	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=FP&DF=20261121	PASS	json:musen	6	200	5771	
+JO94_INFRA_MIC_MUSEN_NEW_RP	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=RP&DF=20261121	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_MIC_MUSEN_NEW_FBR	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=FBR&DF=20261214	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_MIC_MUSEN_NEW_MS	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=MS&DF=20261214	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_MIC_MUSEN_NEW_MSS	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=MSS&DF=20261214	PASS	json:musen	48	200	77713	
+JO94_INFRA_MIC_MUSEN_NEW_DS	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=DS&DF=20261121	PASS	json:musen	21	200	17863	
+JO94_INFRA_MIC_MUSEN_NEW_MB	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=MB&DF=20251221	PASS	json:musen	100	200	97002	
+JO94_INFRA_MIC_MUSEN_NEW_MA	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=MA&DF=20261214	PASS	json:musen	1	200	2327	
+JO94_INFRA_MIC_MUSEN_NEW_ML	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=ML&DF=20261214	PASS	json:musen	44	200	44465	
+JO94_INFRA_MIC_MUSEN_NEW_MP	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=MP&DF=20261214	PASS	json:musen	11	200	11980	
+JO94_INFRA_MIC_MUSEN_NEW_RL	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=RL&DF=20251221	PASS	json:musen	14	200	13409	
+JO94_INFRA_MIC_MUSEN_NEW_RO	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=RO&DF=20261214	PASS	json:musen	8	200	6289	
+JO94_INFRA_MIC_MUSEN_NEW_LR	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=LR&DF=20251221	PASS	json:musen	4	200	3788	
+JO94_INFRA_MIC_MUSEN_NEW_MR	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=MR&DF=20261214	PASS	json:musen	1	200	993	
+JO94_INFRA_MIC_MUSEN_NEW_TC	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=TC&DF=20261121	PASS	json:musen	80	200	123384	
+JO94_INFRA_MIC_MUSEN_NEW_TB	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=TB&DF=20251221	PASS	json:musen	1	200	1100	
+JO94_INFRA_MIC_MUSEN_NEW_TYP	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=TYP&DF=20261121	PASS	json:musen	9	200	13988	
+JO94_INFRA_MIC_MUSEN_NEW_TG	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=TG&DF=20261214	PASS	json:musen	1	200	1516	
+JO94_INFRA_MIC_MUSEN_NEW_TJ	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=TJ&DF=20261121	PASS	json:musen	100	200	198074	
+JO94_INFRA_MIC_MUSEN_NEW_TUP	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=TUP&DF=20261121	PASS	json:musen	54	200	61635	
+JO94_INFRA_MIC_MUSEN_NEW_EX	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=EX&DF=20261214	PASS	json:musen	48	200	86855	
+JO94_INFRA_MIC_MUSEN_NEW_EXT	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=EXT&DF=20261121	PASS	json:musen	1	200	1184	
+JO94_INFRA_MIC_MUSEN_NEW_DVT	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=DVT&DF=20251221	PASS	json:musen	100	200	221174	
+JO94_INFRA_MIC_MUSEN_NEW_CR	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=CR&DF=20261214	PASS	json:musen	100	200	109336	
+JO94_INFRA_MIC_MUSEN_NEW_LO	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=LO&DF=20261214	PASS	json:musen	2	200	1956	
+JO94_INFRA_MIC_MUSEN_NEW_SM	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=SM&DF=20251221	PASS	json:musen	41	200	38514	
+JO94_INFRA_MIC_MUSEN_NEW_SP	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=SP&DF=20261121	PASS	json:musen	6	200	7775	
+JO94_INFRA_MIC_MUSEN_NEW_ML_H	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=ML_H&DF=20261214	PASS	json:musen	1	200	1654	
+JO94_INFRA_MIC_MUSEN_NEW_TC_H	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=TC_H&DF=20261121	PASS	json:musen	1	200	1162	
+JO94_INFRA_MIC_MUSEN_NEW_TUP_H	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=TUP_H&DF=20261214	PASS	json:musen	1	200	2485	
+JO94_INFRA_MIC_MUSEN_NEW_FB_H	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=FB_H&DF=20261214	PASS	json:musen	5	200	4795	
+JO94_INFRA_MIC_MUSEN_NEW_FBR_H	https://www.tele.soumu.go.jp/musen/list?ST=1&OF=2&DA=1&SC=1&DC=1&SK=4&OW=FBR_H&DF=20251221	PASS	json:musen	10	200	45257	
+JO94_INFRA_GCAT_AUXCAT	https://planet4589.org/space/gcat/tsv/cat/auxcat.tsv	PASS	text-lines	12100	200	3443260	
+JO94_INFRA_GCAT_CSOCAT	https://planet4589.org/space/gcat/tsv/cat/csocat.tsv	PASS	text-lines	819	200	200100	
+JO94_INFRA_GCAT_DEEPCAT	https://planet4589.org/space/gcat/tsv/cat/deepcat.tsv	PASS	text-lines	1244	200	352230	
+JO94_INFRA_GCAT_ECAT	https://planet4589.org/space/gcat/tsv/cat/ecat.tsv	PASS	text-lines	7527	200	2195611	
+JO94_INFRA_GCAT_FTOCAT	https://planet4589.org/space/gcat/tsv/cat/ftocat.tsv	PASS	text-lines	1845	200	523866	
+JO94_INFRA_GCAT_HCOCAT	https://planet4589.org/space/gcat/tsv/cat/hcocat.tsv	PASS	text-lines	999	200	272768	
+JO94_INFRA_GCAT_LANDERCAT	https://planet4589.org/space/gcat/tsv/cat/landercat.tsv	PASS	text-lines	469	200	72527	
+JO94_INFRA_GCAT_LCAT	https://planet4589.org/space/gcat/tsv/cat/lcat.tsv	PASS	text-lines	81775	200	20319063	
+JO94_INFRA_GCAT_LPRCAT	https://planet4589.org/space/gcat/tsv/cat/lprcat.tsv	PASS	text-lines	2680	200	750298	
+JO94_INFRA_GCAT_PAUXCAT	https://planet4589.org/space/gcat/tsv/cat/pauxcat.tsv	PASS	text-lines	2569	200	415763	
+JO94_INFRA_GCAT_PDEEPCAT	https://planet4589.org/space/gcat/tsv/cat/pdeepcat.tsv	PASS	text-lines	11	200	2145	
+JO94_INFRA_GCAT_PFTOCAT	https://planet4589.org/space/gcat/tsv/cat/pftocat.tsv	PASS	text-lines	942	200	145949	
+JO94_INFRA_GCAT_PLCAT	https://planet4589.org/space/gcat/tsv/cat/plcat.tsv	PASS	text-lines	62	200	9584	
+JO94_INFRA_GCAT_PRCAT	https://planet4589.org/space/gcat/tsv/cat/prcat.tsv	PASS	text-lines	170	200	26805	
+JO94_INFRA_GCAT_PSATCAT	https://planet4589.org/space/gcat/tsv/cat/psatcat.tsv	PASS	text-lines	27940	200	5238428	
+JO94_INFRA_GCAT_PTMPCAT	https://planet4589.org/space/gcat/tsv/cat/ptmpcat.tsv	PASS	text-lines	20	200	2886	
+JO94_INFRA_GCAT_RCAT	https://planet4589.org/space/gcat/tsv/cat/rcat.tsv	PASS	text-lines	87127	200	22204694	
+JO94_INFRA_GCAT_TMPCAT	https://planet4589.org/space/gcat/tsv/cat/tmpcat.tsv	PASS	text-lines	51	200	8684	
+JO94_INFRA_GCAT_USATCAT	https://planet4589.org/space/gcat/tsv/cat/usatcat.tsv	PASS	text-lines	7870	200	248369	
+JO94_INFRA_GCAT_VIMCAT	https://planet4589.org/space/gcat/tsv/cat/vimcat.tsv	PASS	text-lines	19514	200	4335961	
+JO94_INFRA_GCAT_XTLCAT	https://planet4589.org/space/gcat/tsv/cat/xtlcat.tsv	PASS	text-lines	26	200	7623	
+JO94_INFRA_GCAT_ACTIVE	https://planet4589.org/space/gcat/tsv/derived/active.tsv	PASS	text-lines	17485	200	2644785	
+JO94_INFRA_GCAT_GEOTAB	https://planet4589.org/space/gcat/tsv/derived/geotab.tsv	PASS	text-lines	1969	200	317827	
+JO94_INFRA_GCAT_LAUNCHLOG	https://planet4589.org/space/gcat/tsv/derived/launchlog.tsv	PASS	text-lines	32513	200	5363196	
+JO94_INFRA_GCAT_LAUNCH	https://planet4589.org/space/gcat/tsv/launch/launch.tsv	PASS	text-lines	76076	200	13826560	
+JO94_INFRA_GCAT_ENGINES	https://planet4589.org/space/gcat/tsv/tables/engines.tsv	PASS	text-lines	1492	200	149728	
+JO94_INFRA_GCAT_LP	https://planet4589.org/space/gcat/tsv/tables/lp.tsv	PASS	text-lines	2809	200	368140	
+JO94_INFRA_GCAT_LV	https://planet4589.org/space/gcat/tsv/tables/lv.tsv	PASS	text-lines	1844	200	220584	
+JO94_INFRA_GCAT_LVS	https://planet4589.org/space/gcat/tsv/tables/lvs.tsv	PASS	text-lines	4762	200	295459	
+JO94_INFRA_GCAT_PLATFORMS	https://planet4589.org/space/gcat/tsv/tables/platforms.tsv	PASS	text-lines	384	200	51662	
+JO94_INFRA_GCAT_REFS	https://planet4589.org/space/gcat/tsv/tables/refs.tsv	PASS	text-lines	3060	200	95715	
+JO94_INFRA_GCAT_SITES	https://planet4589.org/space/gcat/tsv/tables/sites.tsv	PASS	text-lines	715	200	126380	
+JO94_INFRA_GCAT_STAGES	https://planet4589.org/space/gcat/tsv/tables/stages.tsv	PASS	text-lines	1633	200	172616	
+JO94_INFRA_GCAT_WORLDS	https://planet4589.org/space/gcat/tsv/worlds/worlds.tsv	PASS	text-lines	291	200	42573	
+JO94_INFRA_ELEXON_FUELHH	https://data.elexon.co.uk/bmrs/api/v1/datasets/FUELHH?settlementDateFrom=2026-12-20&settlementDateTo=2026-12-20	PASS	json:data	960	200	173975	
+JO94_INFRA_ELEXON_UOU2T14D	https://data.elexon.co.uk/bmrs/api/v1/datasets/UOU2T14D	PASS	json:data	7553	200	1326651	
+JO94_INFRA_ELEXON_UOU2T3YW	https://data.elexon.co.uk/bmrs/api/v1/datasets/UOU2T3YW	PASS	json:data	90055	200	15255567	
+JO94_INFRA_ELEXON_FOU2T14D	https://data.elexon.co.uk/bmrs/api/v1/datasets/FOU2T14D	PASS	json:data	247	200	65010	
+JO94_INFRA_ELEXON_FOU2T3YW	https://data.elexon.co.uk/bmrs/api/v1/datasets/FOU2T3YW	PASS	json:data	2945	200	683055	
+JO94_INFRA_ELEXON_NOU2T14D	https://data.elexon.co.uk/bmrs/api/v1/datasets/NOU2T14D	PASS	json:data	13	200	2168	
+JO94_INFRA_ELEXON_NOU2T3YW	https://data.elexon.co.uk/bmrs/api/v1/datasets/NOU2T3YW	PASS	json:data	155	200	20908	
+JO94_INFRA_ELEXON_WINDFOR	https://data.elexon.co.uk/bmrs/api/v1/datasets/WINDFOR?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	584	200	65762	
+JO94_INFRA_ELEXON_INDO	https://data.elexon.co.uk/bmrs/api/v1/datasets/INDO?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	49	200	7743	
+JO94_INFRA_ELEXON_INDOD	https://data.elexon.co.uk/bmrs/api/v1/datasets/INDOD?publishDateTimeFrom=2026-12-14T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_ELEXON_ITSDO	https://data.elexon.co.uk/bmrs/api/v1/datasets/ITSDO?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	49	200	7792	
+JO94_INFRA_ELEXON_NDFD	https://data.elexon.co.uk/bmrs/api/v1/datasets/NDFD?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	13	200	1297	
+JO94_INFRA_ELEXON_TSDFD	https://data.elexon.co.uk/bmrs/api/v1/datasets/TSDFD?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	13	200	1310	
+JO94_INFRA_ELEXON_NDFW	https://data.elexon.co.uk/bmrs/api/v1/datasets/NDFW?publishDateTimeFrom=2026-12-13T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	NET_ERR		0	0	0	timed out
+JO94_INFRA_ELEXON_TSDFW	https://data.elexon.co.uk/bmrs/api/v1/datasets/TSDFW?publishDateTimeFrom=2026-12-13T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	51	200	4795	
+JO94_INFRA_ELEXON_OCNMFD	https://data.elexon.co.uk/bmrs/api/v1/datasets/OCNMFD?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	312	200	31834	
+JO94_INFRA_ELEXON_OCNMFD2	https://data.elexon.co.uk/bmrs/api/v1/datasets/OCNMFD2?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_ELEXON_OCNMF3Y	https://data.elexon.co.uk/bmrs/api/v1/datasets/OCNMF3Y?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_ELEXON_OCNMF3Y2	https://data.elexon.co.uk/bmrs/api/v1/datasets/OCNMF3Y2?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	3875	200	375210	
+JO94_INFRA_ELEXON_SOSO	https://data.elexon.co.uk/bmrs/api/v1/datasets/SOSO?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	2304	200	953056	
+JO94_INFRA_ELEXON_REMIT	https://data.elexon.co.uk/bmrs/api/v1/datasets/REMIT?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_ELEXON_AGWS	https://data.elexon.co.uk/bmrs/api/v1/datasets/AGWS?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	144	200	41401	
+JO94_INFRA_ELEXON_DGWS	https://data.elexon.co.uk/bmrs/api/v1/datasets/DGWS?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	324	200	103442	
+JO94_INFRA_ELEXON_AGPT	https://data.elexon.co.uk/bmrs/api/v1/datasets/AGPT?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	528	200	150786	
+JO94_INFRA_ELEXON_ATL	https://data.elexon.co.uk/bmrs/api/v1/datasets/ATL?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	28	200	6418	
+JO94_INFRA_ELEXON_DATL	https://data.elexon.co.uk/bmrs/api/v1/datasets/DATL?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_ELEXON_WATL	https://data.elexon.co.uk/bmrs/api/v1/datasets/WATL?publishDateTimeFrom=2026-12-13T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	7	200	1592	
+JO94_INFRA_ELEXON_MATL	https://data.elexon.co.uk/bmrs/api/v1/datasets/MATL?publishDateTimeFrom=2026-11-16T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	5	200	1330	
+JO94_INFRA_ELEXON_YATL	https://data.elexon.co.uk/bmrs/api/v1/datasets/YATL?publishDateTimeFrom=2025-12-26T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_ELEXON_DAG	https://data.elexon.co.uk/bmrs/api/v1/datasets/DAG?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	48	200	10992	
+JO94_INFRA_ELEXON_AOBE	https://data.elexon.co.uk/bmrs/api/v1/datasets/AOBE?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	288	200	92762	
+JO94_INFRA_ELEXON_CBS	https://data.elexon.co.uk/bmrs/api/v1/datasets/CBS?publishDateTimeFrom=2026-12-20T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	1440	200	401490	
+JO94_INFRA_ELEXON_MID	https://data.elexon.co.uk/bmrs/api/v1/datasets/MID?from=2026-12-20T00:00Z&to=2026-12-21T00:00Z	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_ELEXON_NETBSAD	https://data.elexon.co.uk/bmrs/api/v1/datasets/NETBSAD?from=2026-12-20T00:00Z&to=2026-12-21T00:00Z	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_ELEXON_BOALF	https://data.elexon.co.uk/bmrs/api/v1/datasets/BOALF?from=2026-12-20T00:00Z&to=2026-12-21T00:00Z	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_ELEXON_RZDF	https://data.elexon.co.uk/bmrs/api/v1/datasets/RZDF?submissionDateTimeFrom=2026-12-14T00:00Z&submissionDateTimeTo=2026-12-21T00:00Z	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_ELEXON_IGCPU	https://data.elexon.co.uk/bmrs/api/v1/datasets/IGCPU?publishDateTimeFrom=2025-11-16T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_INFRA_ELEXON_ABUC	https://data.elexon.co.uk/bmrs/api/v1/datasets/ABUC?publishDateTimeFrom=2025-11-16T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	261	200	73356	
+JO94_INFRA_ELEXON_PPBR	https://data.elexon.co.uk/bmrs/api/v1/datasets/PPBR?publishDateTimeFrom=2025-11-16T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	244	200	58573	
+JO94_INFRA_ELEXON_CCM	https://data.elexon.co.uk/bmrs/api/v1/datasets/CCM?publishDateTimeFrom=2026-11-21T00:00Z&publishDateTimeTo=2026-12-21T00:00Z	PASS	json:data	3	200	608	
+JO94_INFRA_ELEXON_SYSPRICES	https://data.elexon.co.uk/bmrs/api/v1/balancing/settlement/system-prices/2026-12-20	PASS	json:data	48	200	42584	
+JO94_INFRA_ELEXON_MARKETDEPTH	https://data.elexon.co.uk/bmrs/api/v1/balancing/settlement/market-depth/2026-12-20	PASS	json:data	48	200	16089	
+JO94_INFRA_ELEXON_DEFAULTNOTICES	https://data.elexon.co.uk/bmrs/api/v1/balancing/settlement/default-notices	PASS	json:data	6	200	1890	
+JO94_INFRA_ELEXON_TRIAD	https://data.elexon.co.uk/bmrs/api/v1/demand/peak/triad?data=operational	PASS	json:data	3	200	383	
+JO94_INFRA_ELEXON_MARGINDAILY	https://data.elexon.co.uk/bmrs/api/v1/forecast/margin/daily	PASS	json:data	13	200	1112	
+JO94_INFRA_ELEXON_MARGINWEEKLY	https://data.elexon.co.uk/bmrs/api/v1/forecast/margin/weekly	PASS	json:data	155	200	16295	
+JO94_INFRA_ELEXON_DEMANDDAILY	https://data.elexon.co.uk/bmrs/api/v1/forecast/demand/daily	PASS	json:data	13	200	1650	
+JO94_INFRA_ELEXON_DEMANDWEEKLY	https://data.elexon.co.uk/bmrs/api/v1/forecast/demand/weekly	PASS	json:data	51	200	8304	
+JO94_INFRA_ELEXON_INDICATED	https://data.elexon.co.uk/bmrs/api/v1/forecast/indicated/day-ahead	PASS	json:data	41	200	10074	
+JO94_INFRA_ELEXON_PERTYPE	https://data.elexon.co.uk/bmrs/api/v1/generation/actual/per-type/wind-and-solar?from=2026-12-20T00:00Z&to=2026-12-21T00:00Z	PASS	json:data	147	200	29650	
+JO94_INFRA_ELEXON_ICOUTTURN	https://data.elexon.co.uk/bmrs/api/v1/generation/outturn/interconnectors?settlementDateFrom=2026-12-20&settlementDateTo=2026-12-20	PASS	json:data	480	200	118845	
+JO94_INFRA_ELEXON_ACCEPTLATEST	https://data.elexon.co.uk/bmrs/api/v1/balancing/acceptances/all/latest	PASS	json:data	100	200	36205	
+JO94_INFRA_ELEXON_WEEKAHEADTOTAL	https://data.elexon.co.uk/bmrs/api/v1/forecast/demand/total/week-ahead/latest	PASS	json:data	7	200	1037	
+JO94_INFRA_ELEXON_REMITPARTICIPANTS	https://data.elexon.co.uk/bmrs/api/v1/reference/remit/participants/all	PASS	json:.	170	200	1599	
+JO94_INFRA_ELEXON_REMITASSETS	https://data.elexon.co.uk/bmrs/api/v1/reference/remit/assets/all	PASS	json:.	527	200	6182	
+JO94_INFRA_ELEXON_BMU_PHYSICAL	https://data.elexon.co.uk/bmrs/api/v1/balancing/physical?bmUnit=T_DRAXX-1&from=2026-12-20&to=2026-12-21	PASS	json:data	200	200	43271	
+JO94_INFRA_ELEXON_BMU_BIDOFFER	https://data.elexon.co.uk/bmrs/api/v1/balancing/bid-offer?bmUnit=T_DRAXX-1&from=2026-12-20T00:00Z&to=2026-12-21T00:00Z	PASS	json:data	150	200	36306	
+JO94_INFRA_ELEXON_BMU_ACCEPTANCES	https://data.elexon.co.uk/bmrs/api/v1/balancing/acceptances?bmUnit=T_DRAXX-1&from=2026-12-14T00:00Z&to=2026-12-21T00:00Z	PASS	json:data	6	200	2228	
+JO94_INFRA_ELEXON_BMU_DYNAMIC	https://data.elexon.co.uk/bmrs/api/v1/balancing/dynamic?bmUnit=T_DRAXX-1&snapshotAt=2026-12-14T00:00Z&until=2026-12-21T00:00Z	PASS	json:data	6	200	1070	
+JO94_INFRA_ELEXON_BMU_DYNRATES	https://data.elexon.co.uk/bmrs/api/v1/balancing/dynamic/rates?bmUnit=T_DRAXX-1&snapshotAt=2026-12-14T00:00Z&until=2026-12-21T00:00Z	PASS	json:data	2	200	509	
+JO94_INFRA_ELEXON_BMU_UOU14D	https://data.elexon.co.uk/bmrs/api/v1/datasets/UOU2T14D?bmUnit=T_DRAXX-1	PASS	json:data	13	200	2342	
+JO94_INFRA_ELEXON_BMU_UOU3YW	https://data.elexon.co.uk/bmrs/api/v1/datasets/UOU2T3YW?bmUnit=T_DRAXX-1	PASS	json:data	155	200	26949	
+JO94_INFRA_ELEXON_BMU_B1610	https://data.elexon.co.uk/bmrs/api/v1/datasets/B1610/stream?bmUnit=T_DRAXX-1&settlementDateFrom=2026-12-09&settlementDateTo=2026-12-15	PASS	json:.	240	200	64756	
+JO94_INFRA_ELEXON_BMU_AVAILDAILY	https://data.elexon.co.uk/bmrs/api/v1/forecast/availability/daily?level=bmUnit&bmUnit=T_DRAXX-1	PASS	json:data	13	200	2262	
+JO94_INFRA_ELEXON_BMU_AVAILWEEKLY	https://data.elexon.co.uk/bmrs/api/v1/forecast/availability/weekly?level=bmUnit&bmUnit=T_DRAXX-1	PASS	json:data	155	200	27761	
+JO94_INFRA_ELEXON_BMU_REMITASSET	https://data.elexon.co.uk/bmrs/api/v1/remit/list/by-publish?from=2026-12-14T00:00Z&to=2026-12-21T00:00Z&assetId=T_DRAXX-1	PASS	json:data	18	200	3824	
+JO94_INFRA_NYISO_OUTAGESCHED	https://mis.nyiso.com/public/csv/os/outage-schedule.csv	PASS	csv	2840	200	325869	
+JO94_INFRA_NYISO_GENMAINT	https://mis.nyiso.com/public/csv/genmaint/gen_maint_report.csv	PASS	csv	31	200	643	
+JO94_INFRA_NYISO_GENERATORS	https://mis.nyiso.com/public/csv/generator/generator.csv	PASS	csv	838	200	56346	
+JO94_INFRA_NYISO_LOADS	https://mis.nyiso.com/public/csv/load/load.csv	PASS	csv	18938	200	1041029	
+JO94_INFRA_NYISO_TOS	https://mis.nyiso.com/public/csv/tp/tp.csv	PASS	csv	23	200	1749	
+JO94_INFRA_NYISO_TXNODES	https://mis.nyiso.com/public/csv/activetransmissionnodes/activetransmissionnodes.csv	PASS	csv	133	200	7501	
+JO94_INFRA_NYISO_RTZONE	https://mis.nyiso.com/public/csv/realtime/20261220realtime_zone.csv	PASS	csv	4320	200	231329	
+JO94_INFRA_NYISO_RTGEN	https://mis.nyiso.com/public/csv/realtime/20261220realtime_gen.csv	PASS	csv	217152	200	13955615	
+JO94_INFRA_NYISO_OPERMSG	https://mis.nyiso.com/public/csv/OperMessages/20261220OperMessages.csv	PASS	csv	3	200	460	
+JO94_INFRA_NYISO_OPINCOMMIT	https://mis.nyiso.com/public/csv/OpInCommit/20261220OpInCommit.csv	PASS	csv	4	200	738	
+JO94_INFRA_NYISO_DAMZONE	https://mis.nyiso.com/public/csv/damlbmp/20261220damlbmp_zone.csv	PASS	csv	360	200	16880	
+JO94_INFRA_NYISO_DAMGEN	https://mis.nyiso.com/public/csv/damlbmp/20261220damlbmp_gen.csv	PASS	csv	18096	200	1056183	
+JO94_INFRA_NYISO_DAMENERGY	https://mis.nyiso.com/public/csv/damenergy/20261220DAM_energy_rep.csv	PASS	text-lines	26	200	12988	
+JO94_INFRA_NYISO_HAMENERGY	https://mis.nyiso.com/public/csv/hamenergy/20261220HAM_energy_rep.csv	PASS	text-lines	26	200	10341	
+JO94_INFRA_NYISO_EXTLIMITS	https://mis.nyiso.com/public/csv/ExternalLimitsFlows/20261220ExternalLimitsFlows.csv	PASS	csv	5472	200	296478	
+JO94_INFRA_NYISO_LIMITING	https://mis.nyiso.com/public/csv/LimitingConstraints/20261220LimitingConstraints.csv	PASS	csv	384	200	33402	
+JO94_INFRA_NYISO_ERIERT	https://mis.nyiso.com/public/csv/eriecirculationrt/20261220ErieCirculationRT.csv	PASS	csv	288	200	8454	
+JO94_INFRA_NYISO_PARFLOWS	https://mis.nyiso.com/public/csv/ParFlows/20261220ParFlows.csv	PASS	csv	20448	200	699003	
+JO94_INFRA_NYISO_RTEVENTS	https://mis.nyiso.com/public/csv/RealTimeEvents/20261220RealTimeEvents.csv	PASS	csv	1	200	74	
+JO94_INFRA_NYISO_CTSPRICE	https://mis.nyiso.com/public/csv/extrtoctsprice/20261220ext_rto_cts_price.csv	PASS	csv	4800	200	356742	
+JO94_INFRA_NYISO_RTLBMPZONE	https://mis.nyiso.com/public/csv/rtlbmp/20261220rtlbmp_zone.csv	PASS	csv	360	200	18360	
+JO94_INFRA_NYISO_RTLBMPGEN	https://mis.nyiso.com/public/csv/rtlbmp/20261220rtlbmp_gen.csv	PASS	csv	18096	200	1129942	
+JO94_INFRA_NYISO_DAMLIMITING	https://mis.nyiso.com/public/csv/DAMLimitingConstraints/20261220DAMLimitingConstraints.csv	PASS	csv	98	200	7603	
+JO94_INFRA_NYISO_ERIEDA	https://mis.nyiso.com/public/csv/eriecirculationda/20261220ErieCirculationDA.csv	PASS	csv	24	200	811	
+JO94_INFRA_NYISO_SCLINEOUT	https://mis.nyiso.com/public/csv/schedlineoutages/20261220SCLineOutages.csv	PASS	csv	56807	200	5194695	
+JO94_INFRA_NYISO_RTLINEOUT	https://mis.nyiso.com/public/csv/realtimelineoutages/20261220RTLineOutages.csv	PASS	csv	60190	200	4374346	
+JO94_INFRA_NYISO_OUTSCHED	https://mis.nyiso.com/public/csv/outSched/20261220outSched.csv	PASS	csv	136	200	12552	
+JO94_INFRA_NYISO_PAL	https://mis.nyiso.com/public/csv/pal/20261220pal.csv	PASS	csv	3168	200	168441	
+JO94_INFRA_NYISO_PALINT	https://mis.nyiso.com/public/csv/palIntegrated/20261220palIntegrated.csv	PASS	csv	264	200	14120	
+JO94_INFRA_NYISO_ZONALBIDLOAD	https://mis.nyiso.com/public/csv/zonalBidLoad/20261220zonalBidLoad.csv	PASS	csv	264	200	16581	
+JO94_INFRA_NYISO_DAMASP	https://mis.nyiso.com/public/csv/damasp/20261220damasp.csv	PASS	csv	264	200	14775	
+JO94_INFRA_NYISO_RTFUELMIX	https://mis.nyiso.com/public/csv/rtfuelmix/20261220rtfuelmix.csv	PASS	csv	2016	200	85503	
+JO94_INFRA_NYISO_RTASP	https://mis.nyiso.com/public/csv/rtasp/20261220rtasp.csv	PASS	csv	3168	200	199905	
+JO94_INFRA_NYISO_BTMACTUAL	https://mis.nyiso.com/public/csv/btmactualforecast/20261219BTMEstimatedActual.csv	PASS	csv	288	200	11132	
+JO94_INFRA_NYISO_BTMDA	https://mis.nyiso.com/public/csv/btmdaforecast/20261220btmdaforecast.csv	PASS	csv	288	200	11140	
+JO94_INFRA_NYISO_BTMCAP	https://mis.nyiso.com/public/csv/btminstalledcapacitytracking/20261219btminstalledcapacitytracking.csv	PASS	csv	12	200	552	
+JO94_INFRA_NYISO_DAMIMER	https://mis.nyiso.com/public/csv/damimer/20261220dam_imer.csv	PASS	csv	264	200	18091	
+JO94_INFRA_NYISO_RTIMER	https://mis.nyiso.com/public/csv/rtimer/20261220rt_imer.csv	PASS	csv	3157	200	229916	
+JO94_INFRA_NYISO_LFWEATHER	https://mis.nyiso.com/public/csv/lfweather/20261220lfweather.csv	PASS	csv	125	200	6955	
+JO94_INFRA_NYISO_ISOLF	https://mis.nyiso.com/public/csv/isolf/20261220isolf.csv	PASS	csv	144	200	10942	
+JO94_INFRA_NYISO_PRESCHEDATC	https://mis.nyiso.com/public/csv/preSchedAtcTtc/20261220presched_atc_ttc.csv	PASS	csv	4320	200	225341	
+JO94_INFRA_NYISO_ATCTTC	https://mis.nyiso.com/public/csv/atc_ttc/20261220atc_ttc.csv	PASS	csv	648	200	48148	

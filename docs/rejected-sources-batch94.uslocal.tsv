@@ -1,0 +1,386 @@
+JO94_USLOCAL_AG_IA_PRESS	https://www.iowaattorneygeneral.gov/newsroom/rss	HTTP_ERR 403 Forbidden to the probe (urllib) while curl gets 10 items: bot gate on the client fingerprint; not bypassed, needs an engine run on a host with a built binary
+JO94_USLOCAL_BOS_OPEN311_SERVICES	https://311.boston.gov/open311/v2/services.json	PASS but only 2 service types are published (Street Outreach, Other); the request rows already carry service_name/service_code, so a catalogue row adds nothing
+JO94_USLOCAL_LEGISTAR_*	https://webapi.legistar.com/v1/<client>/bodies	Akamai Access Denied (HTTP 403 HTML) for every client tried (28 cities incl. seattle, which the tree already reads) with any User-Agent from this vantage; could not probe, not bypassed
+JO94_USLOCAL_SEECLICKFIX_*	https://seeclickfix.com/api/v2/issues?place_url=new-haven	HTTP 403 Forbidden page for the public v2 API from this vantage; could not probe
+JO94_USLOCAL_BLOOMINGTON_OPEN311	https://bloomington.in.gov/crm/open311/v2/requests.json	HTTP 403
+JO94_USLOCAL_BALTIMORE_OPEN311	https://311api.baltimorecity.gov/open311/v2/requests.json	host does not resolve
+JO94_USLOCAL_COLUMBUS_OPEN311	https://311.columbus.gov/open311/v2/requests.json	301 to an HTML page, no GeoReport endpoint
+JO94_USLOCAL_GOV_WA_PRESS	https://governor.wa.gov/rss/news.xml	feed answers but its newest item is 2025-01-12: stale channel, the office publishes elsewhere
+JO94_USLOCAL_GOV_AK_PRESS	https://gov.alaska.gov/feed/	home answers 405 and the feed carries 1 item (a person page), not a press channel
+JO94_USLOCAL_OH_LEGISLATURE	https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/	connect timeout from this vantage (also www.legislature.ohio.gov)
+JO94_USLOCAL_OPENSTATES	https://v3.openstates.org/bills	free key required (X-API-KEY) and none was issued to this run, so it cannot be probed
+JO94_USLOCAL_AG_NM_PRESS	https://nmdoj.gov/comments/feed/	the only feed found is the comments feed; WordPress posts endpoint answers X-WP-Total 0
+JO94_USLOCAL_WP_HESPERIAPARKS_SEARCH	https://hesperiaparks.gov/wp-json/wp/v2/posts?search={q}&per_page=100	FILTER_IGNORED 200: filter ignored: an impossible entity returned 10 records vs 4 for the real one
+JO94_USLOCAL_WP_JUSTICE_UTAH_SEARCH	https://justice.utah.gov/wp-json/wp/v2/posts?search={q}&per_page=100	FILTER_IGNORED 200: filter ignored: an impossible entity returned 10 records vs 4 for the real one
+JO94_USLOCAL_WP_DPS_UTAH_SEARCH	https://dps.utah.gov/wp-json/wp/v2/posts?search={q}&per_page=100	FILTER_UNCHECKED 200: real entity returned 1 record(s) and an impossible one 10 — too small to tell a filter from a coincidence
+JO94_USLOCAL_WP_COAG	https://coag.gov/wp-json/wp/v2/posts?per_page=100&orderby=id&order=asc	UNPARSEABLE 202 (a bot-challenge body to the probe, while curl got JSON; not bypassed): declared array_path but body is not JSON
+JO94_USLOCAL_WP_COAG_SEARCH	https://coag.gov/wp-json/wp/v2/posts?search={q}&per_page=100	UNPARSEABLE 202 (a bot-challenge body to the probe, while curl got JSON; not bypassed): declared array_path but body is not JSON
+JO94_USLOCAL_WP_ALGERCOUNTY	https://algercounty.gov/wp-json/wp/v2/posts?per_page=100&orderby=id&order=asc	HTTP_ERR 403: Forbidden
+JO94_USLOCAL_WP_ALGERCOUNTY_SEARCH	https://algercounty.gov/wp-json/wp/v2/posts?search={q}&per_page=100	HTTP_ERR 403: Forbidden
+JO94_USLOCAL_WP_211DUPAGE	https://211dupage.gov/wp-json/wp/v2/posts	not authored: only 6 posts
+JO94_USLOCAL_WP_22NDCIRCUITIL	https://www.22ndcircuitil.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_911LUCASCOUNTYOH	https://911lucascountyoh.gov/wp-json/wp/v2/posts	not authored: only 15 posts
+JO94_USLOCAL_WP_AACOG	https://aacog.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_ADAIRCOMO	https://adaircomo.gov/wp-json/wp/v2/posts	not authored: inactive: newest post 2025-02-17
+JO94_USLOCAL_WP_ADDISONTOWNSHIPMI	https://addisontownshipmi.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_AGRICULTURE_ARKANSAS	https://agriculture.arkansas.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_AKRONHOUSING	https://akronhousing.gov/wp-json/wp/v2/posts	not authored: only 11 posts
+JO94_USLOCAL_WP_ALABAMASOILANDWATER	https://alabamasoilandwater.gov/wp-json/wp/v2/posts	not authored: only 10 posts
+JO94_USLOCAL_WP_ALAMOTOWNSHIPMI	https://alamotownshipmi.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_ALBIONIDAHO	https://albionidaho.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_ALLEGHANYCOUNTY_NC	https://alleghanycounty-nc.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_ALLENDALEMI	https://allendalemi.gov/wp-json/wp/v2/posts	not authored: only 17 posts
+JO94_USLOCAL_WP_ALMAARKANSAS	https://www.almaarkansas.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_ALMIRATOWNSHIPMI	https://almiratownshipmi.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_ALMIRAWA	https://almirawa.gov/wp-json/wp/v2/posts	not authored: only 6 posts
+JO94_USLOCAL_WP_AMBERTWPMI	https://ambertwpmi.gov/wp-json/wp/v2/posts	not authored: only 8 posts
+JO94_USLOCAL_WP_AMERICANFALLSID	https://americanfallsid.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_ANGELINACOUNTY	https://angelinacounty.gov/wp-json/wp/v2/posts	not authored: only 9 posts
+JO94_USLOCAL_WP_ANTRIMTOWNSHIPMI	https://antrimtownshipmi.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_APPLEVALLEYCA	https://www.applevalleyca.gov/wp-json/wp/v2/posts	not authored: only 16 posts
+JO94_USLOCAL_WP_ARCADAMI	https://arcadami.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_ARGYLEWI	https://www.argylewi.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_ARMADATWP	https://armadatwp.gov/wp-json/wp/v2/posts	not authored: only 7 posts
+JO94_USLOCAL_WP_ASSYRIATWPMI	https://assyriatwpmi.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_ATTICA_IN	https://attica-in.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_AUGLIBVA	https://www.auglibva.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_AURORANC	https://auroranc.gov/wp-json/wp/v2/posts	not authored: only 18 posts
+JO94_USLOCAL_WP_AURORANE	https://aurorane.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_AZCAPITOLMUSEUM	https://azcapitolmuseum.gov/wp-json/wp/v2/posts	not authored: only 12 posts
+JO94_USLOCAL_WP_BAGLEYTOWNSHIPMI	https://bagleytownshipmi.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_BARRYTOWNSHIPMN	https://barrytownshipmn.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_BATESCOUNTYSHERIFF	https://batescountysheriff.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_BAYVILLENY	https://bayvilleny.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_BEACHHAVEN_NJ	https://beachhaven-nj.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_BEAUGRANDTWPMI	https://beaugrandtwpmi.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_BEAVERCREEKTWPMI	https://beavercreektwpmi.gov/wp-json/wp/v2/posts	not authored: only 7 posts
+JO94_USLOCAL_WP_BEAVERHEADCOUNTYMT	https://beaverheadcountymt.gov/wp-json/wp/v2/posts	not authored: only 10 posts
+JO94_USLOCAL_WP_BELLEFONTE_NET	https://bellefonte.net/wp-json/wp/v2/posts	not authored: only 17 posts
+JO94_USLOCAL_WP_BELPRETOWNSHIPOHIO	https://belpretownshipohio.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_BELVIDEREIL	https://www.belvidereil.gov/wp-json/wp/v2/posts	not authored: only 16 posts
+JO94_USLOCAL_WP_BELVIDERETOWNSHIPMI	https://belvideretownshipmi.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_BENSALEMPA	https://bensalempa.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_BENTONCOUNTYOR	https://bentoncountyor.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_BENTONTOWNSHIPOTTAWAOH	https://bentontownshipottawaoh.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_BENWOODWV	https://benwoodwv.gov/wp-json/wp/v2/posts	not authored: only 15 posts
+JO94_USLOCAL_WP_BENZONIATOWNSHIP	https://benzoniatownship.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_BEREADY_UTAH	https://beready.utah.gov/wp-json/wp/v2/posts	not authored: only 16 posts
+JO94_USLOCAL_WP_BERKSHIRERTA	https://berkshirerta.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_BERLINTWPSTCLAIRMI	https://berlintwpstclairmi.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_BERNENY	https://berneny.gov/wp-json/wp/v2/posts	not authored: only 7 posts
+JO94_USLOCAL_WP_BERRYVILLEAR	https://berryvillear.gov/wp-json/wp/v2/posts	not authored: only 10 posts
+JO94_USLOCAL_WP_BETHANYTOWNSHIPMI	https://bethanytownshipmi.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_BETHLEHEMNJ	https://bethlehemnj.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 503
+JO94_USLOCAL_WP_BETHLEHEMWV	https://bethlehemwv.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_BEVERLYOH	https://beverlyoh.gov/wp-json/wp/v2/posts	not authored: only 10 posts
+JO94_USLOCAL_WP_BIGRAPIDSTOWNSHIPMI	https://bigrapidstownshipmi.gov/wp-json/wp/v2/posts	not authored: only 12 posts
+JO94_USLOCAL_WP_BIWABIKTOWNSHIP	https://biwabiktownship.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_BLAINETN	https://blainetn.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_BLANCHARDVILLEWI	https://blanchardvillewi.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_BLENDONTOWNSHIP_MI	https://blendontownship-mi.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_BLISSFIELDMICHIGAN	https://blissfieldmichigan.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_BLOOMINGBURGOH	https://bloomingburgoh.gov/wp-json/wp/v2/posts	not authored: only 17 posts
+JO94_USLOCAL_WP_BLUERIDGEMANORKY	https://blueridgemanorky.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_BOGUENC	https://www.boguenc.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 507
+JO94_USLOCAL_WP_BONDCOUNTYIL	https://bondcountyil.gov/wp-json/wp/v2/posts	not authored: only 8 posts
+JO94_USLOCAL_WP_BOONECOUNTYNE	https://boonecountyne.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_BOROUGHOFNEWTOWNCT	https://boroughofnewtownct.gov/wp-json/wp/v2/posts	not authored: only 8 posts
+JO94_USLOCAL_WP_BOULDERCOUNTY	https://bouldercounty.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_BOURRETTOWNSHIP	https://bourrettownship.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_BOXBUTTECOUNTYNE	https://boxbuttecountyne.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_BOYNEVALLEYMI	https://boynevalleymi.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_BRILEYTOWNSHIPMI	https://brileytownshipmi.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_BROOKHAVEN_MS	https://brookhaven-ms.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_BROOKSTOWNSHIPMI	https://brookstownshipmi.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_BROWNTOWNSHIPDELAWAREOH	https://browntownshipdelawareoh.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_BRUCETWPCHIPPEWAMI	https://brucetwpchippewami.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_BRUNSWICKOHIO	https://brunswickohio.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_BRYCECANYONCITYUT	https://brycecanyoncityut.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_BUCHANANCOUNTYVIRGINIA	https://buchanancountyvirginia.gov/wp-json/wp/v2/posts	not authored: only 9 posts
+JO94_USLOCAL_WP_BUREAUCOUNTY_IL	https://bureaucounty-il.gov/wp-json/wp/v2/posts	not authored: only 7 posts
+JO94_USLOCAL_WP_BURLINGTONKANSAS	https://burlingtonkansas.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_BURNSPAIUTE_NSN	https://burnspaiute-nsn.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_BURNSTWPMI	https://burnstwpmi.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_BURTCHEBOYGANMI	https://burtcheboyganmi.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_BURTCOUNTYNE	https://burtcountyne.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_BUSINESS_CA	https://business.ca.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_BUTLERCOUNTYNE	https://butlercountyne.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_CADDO_MIDWAYFIRE	https://caddo-midwayfire.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_CALEDONIATWPSCMI	https://caledoniatwpscmi.gov/wp-json/wp/v2/posts	not authored: only 9 posts
+JO94_USLOCAL_WP_CALHOUNCOUNTYIL	https://calhouncountyil.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CALLOWAYCOUNTYKY	https://callowaycountyky.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_CALVERTCITYKY	https://calvertcityky.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_CAMILLUSPOLICE	https://camilluspolice.gov/wp-json/wp/v2/posts	not authored: only 7 posts
+JO94_USLOCAL_WP_CANBYMN	https://canbymn.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_CARDINGTONTOWNSHIPOHIO	https://cardingtontownshipohio.gov/wp-json/wp/v2/posts	not authored: only 11 posts
+JO94_USLOCAL_WP_CARMELTOWNSHIP_MI	https://carmeltownship-mi.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_CARNATIONWA	https://www.carnationwa.gov/wp-json/wp/v2/posts	not authored: only 8 posts
+JO94_USLOCAL_WP_CARROLLCOUNTYMO	https://carrollcountymo.gov/wp-json/wp/v2/posts	not authored: inactive: newest post 2026-05-13
+JO94_USLOCAL_WP_CARTERLAKE_IA	https://carterlake-ia.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CASSCOROADMI	https://casscoroadmi.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_CDFR_OR	https://cdfr-or.gov/wp-json/wp/v2/posts	not authored: only 8 posts
+JO94_USLOCAL_WP_CEDARCOUNTYNE	https://cedarcountyne.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CEDARLAKEIN	https://cedarlakein.gov/wp-json/wp/v2/posts	not authored: only 23 posts
+JO94_USLOCAL_WP_CENTRALBOXELDERFIREUTAH	https://centralboxelderfireutah.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_CENTRALLAKETOWNSHIPMI	https://centrallaketownshipmi.gov/wp-json/wp/v2/posts	not authored: only 23 posts
+JO94_USLOCAL_WP_CENTRALOREGONCOASTFIRE	https://centraloregoncoastfire.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_CENTRALUTAH911	https://centralutah911.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CENTRALUTAHHEALTH	https://centralutahhealth.gov/wp-json/wp/v2/posts	not authored: only 21 posts
+JO94_USLOCAL_WP_CHARDONTOWNSHIP	https://chardontownship.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_CHARLESTOWNTWPOH	https://charlestowntwpoh.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_CHARLEVOIXTOWNSHIP	https://charlevoixtownship.gov/wp-json/wp/v2/posts	not authored: only 12 posts
+JO94_USLOCAL_WP_CHERRYCOUNTYNE	https://cherrycountyne.gov/wp-json/wp/v2/posts	not authored: only 9 posts
+JO94_USLOCAL_WP_CHESAPEAKECITY_MD	https://chesapeakecity-md.gov/wp-json/wp/v2/posts	not authored: only 10 posts
+JO94_USLOCAL_WP_CHESTERCOUNTYSC	https://chestercountysc.gov/wp-json/wp/v2/posts	not authored: only 8 posts
+JO94_USLOCAL_WP_CHESTEROTTAWAMI	https://chesterottawami.gov/wp-json/wp/v2/posts	not authored: only 23 posts
+JO94_USLOCAL_WP_CHESTER_NY	https://chester-ny.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CHILKAT_NSN	https://chilkat-nsn.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_CHOCOLAY	https://chocolay.gov/wp-json/wp/v2/posts	not authored: only 21 posts
+JO94_USLOCAL_WP_CHUKCHANSI_NSN	https://chukchansi-nsn.gov/wp-json/wp/v2/posts	not authored: only 6 posts
+JO94_USLOCAL_WP_CIRCLEVILLEOH	https://circlevilleoh.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_CITYOFALTONIL	https://cityofaltonil.gov/wp-json/wp/v2/posts	not authored: only 16 posts
+JO94_USLOCAL_WP_CITYOFBLYTHEGA_COM	https://cityofblythega.com/wp-json/wp/v2/posts	not authored: only 6 posts
+JO94_USLOCAL_WP_CITYOFBONO	https://cityofbono.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CITYOFCASA	https://cityofcasa.gov/wp-json/wp/v2/posts	not authored: only 23 posts
+JO94_USLOCAL_WP_CITYOFFERGUSONKY	https://cityoffergusonky.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_CITYOFGIRARDOH	https://cityofgirardoh.gov/wp-json/wp/v2/posts	not authored: only 10 posts
+JO94_USLOCAL_WP_CITYOFHAMPTONMN	https://cityofhamptonmn.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_CITYOFHIGHLANDAR	https://cityofhighlandar.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_CITYOFHORSESHOEBENDAR	https://cityofhorseshoebendar.gov/wp-json/wp/v2/posts	not authored: only 16 posts
+JO94_USLOCAL_WP_CITYOFLORETTOTN	https://cityoflorettotn.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CITYOFMADISONMN	https://cityofmadisonmn.gov/wp-json/wp/v2/posts	not authored: only 10 posts
+JO94_USLOCAL_WP_CITYOFMEDFORDMN	https://cityofmedfordmn.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_CITYOFMTVERNON_IA	https://cityofmtvernon-ia.gov/wp-json/wp/v2/posts	not authored: only 13 posts
+JO94_USLOCAL_WP_CITYOFORRICK	https://cityoforrick.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CITYOFWINDYHILLSKY	https://cityofwindyhillsky.gov/wp-json/wp/v2/posts	not authored: inactive: newest post 2021-12-28
+JO94_USLOCAL_WP_CITYOFWYKOFF	https://cityofwykoff.gov/wp-json/wp/v2/posts	not authored: only 13 posts
+JO94_USLOCAL_WP_CI_FOLEY_MN_US	https://ci.foley.mn.us/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CI_NEWTONFALLS_OH_US	https://ci.newtonfalls.oh.us/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_CLAIBORNECOUNTYTN	https://claibornecountytn.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CLARKSVILLE_MO	https://clarksville-mo.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_CLARKTWPMI	https://clarktwpmi.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CLEELUM	https://cleelum.gov/wp-json/wp/v2/posts	not authored: only 9 posts
+JO94_USLOCAL_WP_CLEVELANDWI	https://clevelandwi.gov/wp-json/wp/v2/posts	not authored: only 6 posts
+JO94_USLOCAL_WP_CODA23	https://coda23.gov/wp-json/wp/v2/posts	not authored: only 9 posts
+JO94_USLOCAL_WP_COLDSPRINGKY	https://coldspringky.gov/wp-json/wp/v2/posts	not authored: only 22 posts
+JO94_USLOCAL_WP_COLFAXCOUNTYNE	https://colfaxcountyne.gov/wp-json/wp/v2/posts	not authored: only 14 posts
+JO94_USLOCAL_WP_COLFAXIA	https://colfaxia.gov/wp-json/wp/v2/posts	not authored: only 9 posts
+JO94_USLOCAL_WP_COLONIEVILLAGE	https://colonievillage.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_CONSTABLEWARD2WESTBATONROUGE	https://constableward2westbatonrouge.gov/wp-json/wp/v2/posts	not authored: only 6 posts
+JO94_USLOCAL_WP_COOPERATIVECOGOHIO	https://cooperativecogohio.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CORNINGAR	https://corningar.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_COSMETOLOGYCOMPACT	https://cosmetologycompact.gov/wp-json/wp/v2/posts	not authored: only 13 posts
+JO94_USLOCAL_WP_COTTRELLVILLETWP	https://cottrellvilletwp.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_COUNTYOFELKPA	https://countyofelkpa.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_COVINACA	https://covinaca.gov/wp-json/wp/v2/posts	not authored: only 21 posts
+JO94_USLOCAL_WP_CPPDMASS	https://cppdmass.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_CRANSTONPOLICERI	https://cranstonpoliceri.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_CRAWFORDCOUNTYOHIOBOE	https://crawfordcountyohioboe.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_CRESTWOODKY	https://crestwoodky.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CRONOMERFIRE	https://cronomerfire.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_CROSBYTOWNSHIPOHIO	https://crosbytownshipohio.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CROSSVILLETN	https://crossvilletn.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_CROSWELLMI	https://croswellmi.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_CSSBMB	https://cssbmb.gov/wp-json/wp/v2/posts	not authored: only 8 posts
+JO94_USLOCAL_WP_CUMBERLANDCOUNTYTN	https://cumberlandcountytn.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_CUMINGCOUNTYNE	https://cumingcountyne.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_CUSTERCOUNTYNE	https://custercountyne.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_CUSTERCOUNTY_CO	https://custercounty-co.gov/wp-json/wp/v2/posts	not authored: only 8 posts
+JO94_USLOCAL_WP_CUTCHOGUENEWSUFFOLKPARKSNY	https://cutchoguenewsuffolkparksny.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CVMT_NSN	https://cvmt-nsn.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_CVWRFUT	https://cvwrfut.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_DANAIA	https://danaia.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_DANBURYNH	https://danburynh.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_DANDRIDGETN	https://dandridgetn.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_DARS_VIRGINIA	https://dars.virginia.gov/wp-json/wp/v2/posts	not authored: only 23 posts
+JO94_USLOCAL_WP_DAVIESSCOUNTYMO	https://daviesscountymo.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_DAVISONTWP_MI	https://davisontwp-mi.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_DCRADIO	https://dcradio.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_DELAWARETWPMI	https://delawaretwpmi.gov/wp-json/wp/v2/posts	not authored: only 7 posts
+JO94_USLOCAL_WP_DELTAMVCD	https://deltamvcd.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_DENMARKTOWNSHIPMI	https://denmarktownshipmi.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_DERUYTER	https://deruyter.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_DESOTOMSDA	https://desotomsda.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_DETOURMI	https://detourmi.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_DETROITOREGON_US	https://detroitoregon.us/wp-json/wp/v2/posts	not authored: only 24 posts
+JO94_USLOCAL_WP_DEVELOPNORTHPORTFL	https://developnorthportfl.gov/wp-json/wp/v2/posts	not authored: only 6 posts
+JO94_USLOCAL_WP_DEV_CITYOFCHUBBUCK	https://dev.cityofchubbuck.gov/wp-json/wp/v2/posts	not authored: only 7 posts
+JO94_USLOCAL_WP_DEWITTMI	https://dewittmi.gov/wp-json/wp/v2/posts	not authored: only 9 posts
+JO94_USLOCAL_WP_DIAMONDCITYAR	https://diamondcityar.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_DIVERNONIL	https://divernonil.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_DIXONCOUNTYNE	https://dixoncountyne.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_DOC_ARKANSAS	https://doc.arkansas.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_DRUIDHILLSKY	https://druidhillsky.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_DUNCANSVILLEPA	https://duncansvillepa.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_DUNKIRKIN	https://dunkirkin.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_DUNLAPTN	https://dunlaptn.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_DUPONTPA	https://dupontpa.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_EAGLELAKEMN	https://eaglelakemn.gov/wp-json/wp/v2/posts	not authored: only 11 posts
+JO94_USLOCAL_WP_EASTFISHKILLNY	https://eastfishkillny.gov/wp-json/wp/v2/posts	not authored: only 22 posts
+JO94_USLOCAL_WP_EASTPENNTOWNSHIP	https://eastpenntownship.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_EASTPROVIDENCEFIRERI	https://eastprovidencefireri.gov/wp-json/wp/v2/posts	not authored: only 9 posts
+JO94_USLOCAL_WP_EASTSPENCER	https://eastspencer.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_EATONAREAJPCMI	https://eatonareajpcmi.gov/wp-json/wp/v2/posts	not authored: only 6 posts
+JO94_USLOCAL_WP_ECHOFIREOREGON	https://echofireoregon.gov/wp-json/wp/v2/posts	not authored: newest list empty
+JO94_USLOCAL_WP_EDGEWOOD_NM	https://edgewood-nm.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_EDON_OHIO	https://edon-ohio.gov/wp-json/wp/v2/posts	not authored: only 17 posts
+JO94_USLOCAL_WP_EKLUTNA_NSN	https://eklutna-nsn.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_ELLIJAY_GA	https://ellijay-ga.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_ELMERBOROUGHNJ	https://elmerboroughnj.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_ELOCKPORT	https://elockport.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_EMMETTTWPSTCLAIRMI	https://emmetttwpstclairmi.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_ENERGY_UTAH	https://energy.utah.gov/wp-json/wp/v2/posts	not authored: only 13 posts
+JO94_USLOCAL_WP_ENTERPRISEUTAH	https://enterpriseutah.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_ERIETOWNSHIPMI	https://erietownshipmi.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_ESCANABATOWNSHIPMI	https://escanabatownshipmi.gov/wp-json/wp/v2/posts	not authored: only 19 posts
+JO94_USLOCAL_WP_ESSEXCOUNTYVERMONT	https://essexcountyvermont.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_EUREKAMN	https://eurekamn.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_EUREKATOWNSHIPMI	https://eurekatownshipmi.gov/wp-json/wp/v2/posts	not authored: only 6 posts
+JO94_USLOCAL_WP_EUTAWAL	https://eutawal.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_FAIRCHILDSTX	https://fairchildstx.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_FASAB	https://fasab.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_FAYETTECORECORDERPA	https://fayettecorecorderpa.gov/wp-json/wp/v2/posts	not authored: only 10 posts
+JO94_USLOCAL_WP_FCAGWY	https://fcagwy.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_FILERTWPMI	https://filertwpmi.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_FILLMORECOUNTYNE	https://fillmorecountyne.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_FINNEYCOUNTYSHERIFFKS	https://finneycountysheriffks.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_FIRELANDSEMS	https://firelandsems.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_FLORENCETWPERIEOH	https://florencetwperieoh.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_FLOYDCOFIREIN	https://floydcofirein.gov/wp-json/wp/v2/posts	not authored: inactive: newest post 2025-11-03
+JO94_USLOCAL_WP_FLPD6	https://flpd6.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_FORRESTCITYLIBRARY	https://forrestcitylibrary.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_FORTSILLAPACHE_NSN	https://fortsillapache-nsn.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_FOXCROSSINGWI	https://foxcrossingwi.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_FRANKLINALABAMA	https://franklinalabama.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_FRANKLINCOUNTYIL	https://franklincountyil.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_FRANKLINCOUNTYNE	https://franklincountyne.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_FRAZEYSBURG	https://frazeysburg.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_GAGECOUNTYNE	https://gagecountyne.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_GALLIACOHEALTH	https://galliacohealth.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_GALLIACOUNTYOH	https://galliacountyoh.gov/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 0
+JO94_USLOCAL_WP_GLENECHO	https://glenecho.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_GOSHENTWPBELMONTOH	https://goshentwpbelmontoh.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_GOSHEN_OH	https://goshen-oh.gov/wp-json/wp/v2/posts	not authored: only 20 posts
+JO94_USLOCAL_WP_GOSPERCOUNTYNE	https://gospercountyne.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_GRANITEQUARRYNC	https://granitequarrync.gov/wp-json/wp/v2/posts	not authored: only 16 posts
+JO94_USLOCAL_WP_GRANTCOUNTYNE	https://grantcountyne.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_GRANTTWPSTCLAIRMI	https://granttwpstclairmi.gov/wp-json/wp/v2/posts	not authored: only 7 posts
+JO94_USLOCAL_WP_GRASSLAKEDOWNTOWNMI	https://grasslakedowntownmi.gov/wp-json/wp/v2/posts	not authored: inactive: newest post 2025-03-06
+JO94_USLOCAL_WP_GRAYGA_US	https://grayga.us/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_GREENHILLSOHPD	https://greenhillsohpd.gov/wp-json/wp/v2/posts	not authored: only 11 posts
+JO94_USLOCAL_WP_GREENWOODNE	https://greenwoodne.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_GREENWOODTOWNSHIPIL	https://greenwoodtownshipil.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_GROVELANDMI	https://grovelandmi.gov/wp-json/wp/v2/posts	not authored: only 13 posts
+JO94_USLOCAL_WP_GUNLAKETRIBE_NSN	https://gunlaketribe-nsn.gov/wp-json/wp/v2/posts	not authored: only 22 posts
+JO94_USLOCAL_WP_HAMLINEATONMI	https://hamlineatonmi.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_HAMPTONTOWNSHIPMI	https://hamptontownshipmi.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_HANDCOUNTYSD	https://handcountysd.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_HANNIBALVILLAGENY	https://hannibalvillageny.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_HANSONFIREMA	https://hansonfirema.gov/wp-json/wp/v2/posts	not authored: only 9 posts
+JO94_USLOCAL_WP_HARDINCOESD6TX	https://hardincoesd6tx.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_HARINGTWPMI	https://haringtwpmi.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_HARMONYTWP_NJ	https://harmonytwp-nj.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_HARRINGTONDELAWARE	https://harringtondelaware.gov/wp-json/wp/v2/posts	not authored: only 16 posts
+JO94_USLOCAL_WP_HARRISBURGOHIO	https://harrisburgohio.gov/wp-json/wp/v2/posts	not authored: only 9 posts
+JO94_USLOCAL_WP_HARRISTOWNSHIPMI	https://harristownshipmi.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_HARRISVILLEBOROUGHPA	https://harrisvilleboroughpa.gov/wp-json/wp/v2/posts	not authored: only 6 posts
+JO94_USLOCAL_WP_HARTLEYIOWA	https://hartleyiowa.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_HARTWICKNY	https://hartwickny.gov/wp-json/wp/v2/posts	not authored: only 23 posts
+JO94_USLOCAL_WP_HASTINGSNY	https://hastingsny.gov/wp-json/wp/v2/posts	not authored: only 16 posts
+JO94_USLOCAL_WP_HAYESTWPCLAREMI	https://hayestwpclaremi.gov/wp-json/wp/v2/posts	not authored: only 10 posts
+JO94_USLOCAL_WP_HEBRONWI	https://hebronwi.gov/wp-json/wp/v2/posts	not authored: only 15 posts
+JO94_USLOCAL_WP_HELENATOWNSHIPMN	https://helenatownshipmn.gov/wp-json/wp/v2/posts	not authored: inactive: newest post 2023-05-30
+JO94_USLOCAL_WP_HENDERSONTWPMI	https://hendersontwpmi.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_HENRIETTATOWNSHIPMI	https://henriettatownshipmi.gov/wp-json/wp/v2/posts	not authored: only 6 posts
+JO94_USLOCAL_WP_HERMANSVILLEHOUSINGMI	https://hermansvillehousingmi.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_HERRINGPONDWAMPANOAGTRIBE	https://herringpondwampanoagtribe.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_HEWLETTHARBOR	https://hewlettharbor.gov/wp-json/wp/v2/posts	not authored: only 8 posts
+JO94_USLOCAL_WP_HFSCTX	https://hfsctx.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_HIGHSPIRE	https://highspire.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_HINTONTOWNSHIP	https://hintontownship.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_HOLBROOKAZ	https://holbrookaz.gov/wp-json/wp/v2/posts	not authored: only 7 posts
+JO94_USLOCAL_WP_HOLLYSPRINGSMS	https://hollyspringsms.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_HOLLYWOODPARK_TX	https://hollywoodpark-tx.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_HOMERTOWNSHIPCALHOUNCOUNTY	https://homertownshipcalhouncounty.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_HOOKERCOUNTYNE	https://hookercountyne.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_HOUSTONLAKE	https://houstonlake.gov/wp-json/wp/v2/posts	not authored: only 17 posts
+JO94_USLOCAL_WP_HUNTINGDONSMITHFIELDPA	https://huntingdonsmithfieldpa.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_HUTCHINSONMN	https://hutchinsonmn.gov/wp-json/wp/v2/posts	not authored: only 16 posts
+JO94_USLOCAL_WP_HUTTOFIRE	https://huttofire.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_ICAS_NSN	https://icas-nsn.gov/wp-json/wp/v2/posts	not authored: only 22 posts
+JO94_USLOCAL_WP_IDATOWNSHIPMI	https://idatownshipmi.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_INGERSOLLTWPMI	https://ingersolltwpmi.gov/wp-json/wp/v2/posts	not authored: only 21 posts
+JO94_USLOCAL_WP_IONIATOWNSHIPMI	https://ioniatownshipmi.gov/wp-json/wp/v2/posts	not authored: inactive: newest post 2025-08-11
+JO94_USLOCAL_WP_ISLANDHEIGHTSBOROUGH	https://islandheightsborough.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_ISLELAMOTTE_US	https://islelamotte.us/wp-json/wp/v2/posts	not authored: asc order list answered HTTP 410
+JO94_USLOCAL_WP_JACKWCID1TX	https://jackwcid1tx.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_JAMESTWPMI	https://jamestwpmi.gov/wp-json/wp/v2/posts	not authored: only 12 posts
+JO94_USLOCAL_WP_JEFFERSONCOUNTYTN	https://jeffersoncountytn.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_JEFFERSONCOUNTY_MT	https://jeffersoncounty-mt.gov/wp-json/wp/v2/posts	not authored: only 7 posts
+JO94_USLOCAL_WP_JEFFERSONTWPHCMI	https://jeffersontwphcmi.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_JEFFERSONTWPLACKAWANNA	https://jeffersontwplackawanna.gov/wp-json/wp/v2/posts	not authored: only 13 posts
+JO94_USLOCAL_WP_JESSAMINEKY	https://jessamineky.gov/wp-json/wp/v2/posts	not authored: only 23 posts
+JO94_USLOCAL_WP_JOHNSONCITYNY	https://johnsoncityny.gov/wp-json/wp/v2/posts	not authored: only 8 posts
+JO94_USLOCAL_WP_JOHNSTOWNTWPMI	https://johnstowntwpmi.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_JOSEPHTOWNUTAH	https://josephtownutah.gov/wp-json/wp/v2/posts	not authored: only 20 posts
+JO94_USLOCAL_WP_JOYFIELDTOWNSHIPMI	https://joyfieldtownshipmi.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_KANARRAVILLE	https://kanarraville.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_KANSAS911	https://kansas911.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_KANSASBLIND	https://kansasblind.gov/wp-json/wp/v2/posts	not authored: inactive: newest post 2024-09-05
+JO94_USLOCAL_WP_KANSASDRIVETOZERO	https://kansasdrivetozero.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_KEANSBURGNJ	https://keansburgnj.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_KEELERTOWNSHIPMI	https://keelertownshipmi.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_KEYAPAHACOUNTYNE	https://keyapahacountyne.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_KISKITOWNSHIP_PA	https://kiskitownship-pa.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_KLACKINGTOWNSHIPMI	https://klackingtownshipmi.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_KNOXCOUNTYNE	https://knoxcountyne.gov/wp-json/wp/v2/posts	not authored: only 10 posts
+JO94_USLOCAL_WP_KNOXKY	https://knoxky.gov/wp-json/wp/v2/posts	not authored: only 2 posts
+JO94_USLOCAL_WP_KNOXTWPJEFFERSONOH	https://knoxtwpjeffersonoh.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_KSCHILDRENSCABINET	https://kschildrenscabinet.gov/wp-json/wp/v2/posts	not authored: only 22 posts
+JO94_USLOCAL_WP_KSCPOST	https://kscpost.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_KSLAWYERWELLBEING	https://kslawyerwellbeing.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_LACAHSA	https://lacahsa.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_LAJOLLA_NSN	https://lajolla-nsn.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_LAKECOUNTYMI	https://lakecountymi.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_LAKELAFAYETTEMO	https://lakelafayettemo.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_LAKELANDGA	https://lakelandga.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_LAKEPOINT	https://lakepoint.gov/wp-json/wp/v2/posts	not authored: only 8 posts
+JO94_USLOCAL_WP_LAKETOWNSHIPLCMI	https://laketownshiplcmi.gov/wp-json/wp/v2/posts	not authored: only 6 posts
+JO94_USLOCAL_WP_LAKEVILLAGEAR	https://lakevillagear.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_LAMIRADATHEATRE	https://lamiradatheatre.gov/wp-json/wp/v2/posts	not authored: inactive: newest post 2026-05-11
+JO94_USLOCAL_WP_LANSINGTWPMI	https://lansingtwpmi.gov/wp-json/wp/v2/posts	not authored: only 6 posts
+JO94_USLOCAL_WP_LANSINGVOTES	https://lansingvotes.gov/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_LAUDERHILLCRA_FL	https://lauderhillcra-fl.gov/wp-json/wp/v2/posts	not authored: only 20 posts
+JO94_USLOCAL_WP_LAVONTX	https://lavontx.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_LAWRENCECOUNTYKY	https://lawrencecountyky.gov/wp-json/wp/v2/posts	not authored: only 15 posts
+JO94_USLOCAL_WP_LCEMSAMI	https://lcemsami.gov/wp-json/wp/v2/posts	not authored: only 10 posts
+JO94_USLOCAL_WP_LEECOUNTYTX	https://leecountytx.gov/wp-json/wp/v2/posts	not authored: only 7 posts
+JO94_USLOCAL_WP_LEELANAUTOWNSHIPMI	https://leelanautownshipmi.gov/wp-json/wp/v2/posts	not authored: only 1 posts
+JO94_USLOCAL_WP_LEROYTWP_CALHOUNMI	https://leroytwp-calhounmi.gov/wp-json/wp/v2/posts	not authored: only 13 posts
+JO94_USLOCAL_WP_LIMESTONECOUNTYEMA_AL	https://limestonecountyema-al.gov/wp-json/wp/v2/posts	not authored: inactive: newest post 2025-07-31
+JO94_USLOCAL_WP_LINCOLNADAMSCOUNTYWI	https://lincolnadamscountywi.gov/wp-json/wp/v2/posts	not authored: only 10 posts
+JO94_USLOCAL_WP_LONDONTWPMI	https://londontwpmi.gov/wp-json/wp/v2/posts	not authored: only 3 posts
+JO94_USLOCAL_WP_LOSTCREEKTOWNSHIPOH	https://lostcreektownshipoh.gov/wp-json/wp/v2/posts	not authored: only 4 posts
+JO94_USLOCAL_WP_LOWDEN	https://lowden.gov/wp-json/wp/v2/posts	not authored: only 10 posts
+JO94_USLOCAL_WP_LPCHPD	https://lpchpd.gov/wp-json/wp/v2/posts	not authored: only 8 posts
+JO94_USLOCAL_WP_LSLBC	https://lslbc.gov/wp-json/wp/v2/posts	not authored: only 12 posts
+JO94_USLOCAL_WP_LYONSTOWNSHIPMI	https://lyonstownshipmi.gov/wp-json/wp/v2/posts	not authored: only 8 posts
+JO94_USLOCAL_WP_MACOUPINCOUNTYIL	https://macoupincountyil.gov/wp-json/wp/v2/posts	not authored: only 17 posts
+JO94_USLOCAL_WP_MANCHESTERBOROUGH	https://manchesterborough.gov/wp-json/wp/v2/posts	not authored: only 24 posts
+JO94_USLOCAL_WP_VILLAGEOFCENTRALSQUARE_ORG	https://www.villageofcentralsquare.org/wp-json/wp/v2/posts	not authored: only 5 posts
+JO94_USLOCAL_WP_ADAMSCOUNTYCO_SEARCH	https://adamscountyco.gov/wp-json/wp/v2/posts?search=Commissioners&per_page=100	FILTER_IGNORED 200: filter ignored: an impossible entity returned 10 records vs 10 for the real one (the site search returns the same posts for any word)
+JO94_USLOCAL_WP_ANDOVERMAINE	https://andovermaine.gov/wp-json/wp/v2/posts?per_page=10&orderby=id&order=asc	HTTP_ERR 403: Forbidden (probe 2026-12-21: 403 to the probe after the sweep had read the API; a gate on this client, not bypassed)
+JO94_USLOCAL_WP_ANDOVERMAINE_SEARCH	https://andovermaine.gov/wp-json/wp/v2/posts?search=Scheduled&per_page=100	HTTP_ERR 403: Forbidden (probe 2026-12-21: 403 to the probe after the sweep had read the API; a gate on this client, not bypassed)
+JO94_USLOCAL_WP_ATKINSAR	https://atkinsar.gov/wp-json/wp/v2/posts?per_page=10&orderby=id&order=asc	HTTP_ERR 403: Forbidden (probe 2026-12-21: 403 to the probe after the sweep had read the API; a gate on this client, not bypassed)
+JO94_USLOCAL_WP_BELLINGHAMWA	https://bellinghamwa.gov/wp-json/wp/v2/posts?per_page=10&orderby=id&order=asc	HTTP_ERR 403: Forbidden (probe 2026-12-21: 403 to the probe after the sweep had read the API; a gate on this client, not bypassed)
+JO94_USLOCAL_WP_BENSONVERMONT	https://bensonvermont.gov/wp-json/wp/v2/posts?per_page=10&orderby=id&order=asc	HTTP_ERR 500: Internal Server Error (probe 2026-12-21)
+JO94_USLOCAL_WP_BERNCOCLERK	https://berncoclerk.gov/wp-json/wp/v2/posts?per_page=10&orderby=id&order=asc	HTTP_ERR 403: Forbidden (probe 2026-12-21: 403 to the probe after the sweep had read the API; a gate on this client, not bypassed)
+JO94_USLOCAL_WP_BERNCOCLERK_SEARCH	https://berncoclerk.gov/wp-json/wp/v2/posts?search=Certifies&per_page=100	HTTP_ERR 403: Forbidden (probe 2026-12-21: 403 to the probe after the sweep had read the API; a gate on this client, not bypassed)
+JO94_USLOCAL_WP_CAMERONCOUNTYTX	https://cameroncountytx.gov/wp-json/wp/v2/posts?per_page=10&orderby=id&order=asc	HTTP_ERR 403: Forbidden (probe 2026-12-21: 403 to the probe after the sweep had read the API; a gate on this client, not bypassed)
+JO94_USLOCAL_WP_CAMERONCOUNTYTX_SEARCH	https://cameroncountytx.gov/wp-json/wp/v2/posts?search=COMMISSIONER&per_page=100	HTTP_ERR 403: Forbidden (probe 2026-12-21: 403 to the probe after the sweep had read the API; a gate on this client, not bypassed)
+JO94_USLOCAL_WP_CECILTONMD	https://ceciltonmd.gov/wp-json/wp/v2/posts?per_page=10&orderby=id&order=asc	HTTP_ERR 403: Forbidden (probe 2026-12-21: 403 to the probe after the sweep had read the API; a gate on this client, not bypassed)
+JO94_USLOCAL_WP_CECILTONMD_SEARCH	https://ceciltonmd.gov/wp-json/wp/v2/posts?search=Respiratory&per_page=100	HTTP_ERR 403: Forbidden (probe 2026-12-21: 403 to the probe after the sweep had read the API; a gate on this client, not bypassed)
+JO94_USLOCAL_WP_FFSL_UTAH_SEARCH	https://ffsl.utah.gov/wp-json/wp/v2/posts?search=Municipalities&per_page=100	FILTER_IGNORED 200: filter ignored: an impossible entity returned 10 records vs 10 for the real one (the site search returns the same posts for any word)
+JO94_USLOCAL_WP_BERNCO	https://www.bernco.gov/wp-json/wp/v2/posts?per_page=10&orderby=id&order=asc	HTTP_ERR 403: Forbidden (probe 2026-12-21: 403 to the probe after the sweep had read the API; a gate on this client, not bypassed)
+JO94_USLOCAL_WP_BERNCO_SEARCH	https://www.bernco.gov/wp-json/wp/v2/posts?search=Recognition&per_page=100	HTTP_ERR 403: Forbidden (probe 2026-12-21: 403 to the probe after the sweep had read the API; a gate on this client, not bypassed)
+JO94_USLOCAL_DAL_WIRE_PAYMENTS_FISCAL_YEAR_2025	https://www.dallasopendata.com/resource/7ajb-6vrw.json?$select=:*,*&$order=:id&$limit=10000	reviewer: WRONG DATA - dataset 7ajb-6vrw titled FY2025 holds the same 953 rows as FY2024 epv3-kxz7 (all fy=2024 by $group, first records identical), measured 2026-12-21; the FY2024 row covers them

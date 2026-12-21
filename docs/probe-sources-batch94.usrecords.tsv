@@ -1,0 +1,6 @@
+id	url	verdict	kind	items	http	bytes	note
+JO94_USRECORDS_CALBAR_LICENSEE_SEARCH	https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch?FreeText=smith&SoundsLike=false	FILTER_UNCHECKED	html-table	500	200	788790	impossible-entity request came back PATH_UNRESOLVED (200 no <table> containing 'Admission Date' (index 0)); the comparison was not made
+JO94_USRECORDS_HOUSE_FINANCIAL_DISCLOSURE	https://disclosures-clerk.house.gov/FinancialDisclosure/ViewMemberSearchResult	PASS	html-table	207	200	98909	header=Name|Office|Filing Year|Filing
+JO94_USRECORDS_PA_PALS_PERSON	https://www.pals.pa.gov/api/Search/SearchForPersonOrFacilty	PASS	json:.	50	200	59178	
+JO94_USRECORDS_PA_PALS_FACILITY	https://www.pals.pa.gov/api/Search/SearchForPersonOrFacilty	PASS	json:.	50	200	59706	
+JO94_USRECORDS_NC_VOTERS_HOKE	https://s3.amazonaws.com/dl.ncsbe.gov/data/ncvoter47.zip	PASS	text-lines	41782	200	18545791	

@@ -1,0 +1,43 @@
+JO94_UKOPEN_MG_BELFAST_MEETINGS	https://minutes.belfastcity.gov.uk/mgWebService.asmx/GetMeetings?lCommitteeId=-1&sFromDate=22/10/2026&sToDate=19/02/2027	UNPARSEABLE (http 200, items 0): <html><head><title>Request Rejected</title></head><body>The requested URL was re
+JO94_UKOPEN_MG_BOLSOVER_COUNCILLORS	https://committees.bolsover.gov.uk/mgWebService.asmx/GetCouncillorsByWard	NET_ERR (http 0, items 0): [Errno -3] Temporary failure in name resolution; host resolves AAAA-only from the WSL probe vantage, Windows curl answered 200 — re-probe from an IPv6 vantage
+JO94_UKOPEN_MG_BOLSOVER_COMMITTEES	https://committees.bolsover.gov.uk/mgWebService.asmx/GetCommittees	NET_ERR (http 0, items 0): [Errno -3] Temporary failure in name resolution; host resolves AAAA-only from the WSL probe vantage, Windows curl answered 200 — re-probe from an IPv6 vantage
+JO94_UKOPEN_MG_BOLSOVER_MEETINGS	https://committees.bolsover.gov.uk/mgWebService.asmx/GetMeetings?lCommitteeId=-1&sFromDate=22/10/2026&sToDate=19/02/2027	NET_ERR (http 0, items 0): [Errno -3] Temporary failure in name resolution; host resolves AAAA-only from the WSL probe vantage, Windows curl answered 200 — re-probe from an IPv6 vantage
+JO94_UKOPEN_POLICE_AVON_AND_SOMERSET_SENIOR_OFFICERS	https://data.police.uk/api/forces/avon-and-somerset/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_BEDFORDSHIRE_SENIOR_OFFICERS	https://data.police.uk/api/forces/bedfordshire/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_CAMBRIDGESHIRE_SENIOR_OFFICERS	https://data.police.uk/api/forces/cambridgeshire/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_CHESHIRE_SENIOR_OFFICERS	https://data.police.uk/api/forces/cheshire/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_CITY_OF_LONDON_SENIOR_OFFICERS	https://data.police.uk/api/forces/city-of-london/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_CLEVELAND_SENIOR_OFFICERS	https://data.police.uk/api/forces/cleveland/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_CUMBRIA_SENIOR_OFFICERS	https://data.police.uk/api/forces/cumbria/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_DERBYSHIRE_SENIOR_OFFICERS	https://data.police.uk/api/forces/derbyshire/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_DEVON_AND_CORNWALL_SENIOR_OFFICERS	https://data.police.uk/api/forces/devon-and-cornwall/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_DORSET_SENIOR_OFFICERS	https://data.police.uk/api/forces/dorset/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_GREATER_MANCHESTER_SENIOR_OFFICERS	https://data.police.uk/api/forces/greater-manchester/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_GWENT_SENIOR_OFFICERS	https://data.police.uk/api/forces/gwent/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_HAMPSHIRE_SENIOR_OFFICERS	https://data.police.uk/api/forces/hampshire/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_DYFED_POWYS_SENIOR_OFFICERS	https://data.police.uk/api/forces/dyfed-powys/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_HERTFORDSHIRE_SENIOR_OFFICERS	https://data.police.uk/api/forces/hertfordshire/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_HUMBERSIDE_SENIOR_OFFICERS	https://data.police.uk/api/forces/humberside/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_KENT_SENIOR_OFFICERS	https://data.police.uk/api/forces/kent/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_LANCASHIRE_SENIOR_OFFICERS	https://data.police.uk/api/forces/lancashire/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_LINCOLNSHIRE_SENIOR_OFFICERS	https://data.police.uk/api/forces/lincolnshire/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_MERSEYSIDE_SENIOR_OFFICERS	https://data.police.uk/api/forces/merseyside/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_METROPOLITAN_SENIOR_OFFICERS	https://data.police.uk/api/forces/metropolitan/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_NORTH_WALES_SENIOR_OFFICERS	https://data.police.uk/api/forces/north-wales/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_NORTH_YORKSHIRE_SENIOR_OFFICERS	https://data.police.uk/api/forces/north-yorkshire/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_NORTHAMPTONSHIRE_SENIOR_OFFICERS	https://data.police.uk/api/forces/northamptonshire/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_NORTHUMBRIA_SENIOR_OFFICERS	https://data.police.uk/api/forces/northumbria/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_NORTHERN_IRELAND_SENIOR_OFFICERS	https://data.police.uk/api/forces/northern-ireland/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_SOUTH_WALES_SENIOR_OFFICERS	https://data.police.uk/api/forces/south-wales/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_SOUTH_YORKSHIRE_SENIOR_OFFICERS	https://data.police.uk/api/forces/south-yorkshire/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_STAFFORDSHIRE_SENIOR_OFFICERS	https://data.police.uk/api/forces/staffordshire/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_SUFFOLK_SENIOR_OFFICERS	https://data.police.uk/api/forces/suffolk/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_SURREY_SENIOR_OFFICERS	https://data.police.uk/api/forces/surrey/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_SUSSEX_SENIOR_OFFICERS	https://data.police.uk/api/forces/sussex/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_THAMES_VALLEY_SENIOR_OFFICERS	https://data.police.uk/api/forces/thames-valley/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_WARWICKSHIRE_SENIOR_OFFICERS	https://data.police.uk/api/forces/warwickshire/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_WEST_MERCIA_SENIOR_OFFICERS	https://data.police.uk/api/forces/west-mercia/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_WEST_MIDLANDS_SENIOR_OFFICERS	https://data.police.uk/api/forces/west-midlands/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_WEST_YORKSHIRE_SENIOR_OFFICERS	https://data.police.uk/api/forces/west-yorkshire/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_POLICE_WILTSHIRE_SENIOR_OFFICERS	https://data.police.uk/api/forces/wiltshire/people	EMPTY_RESULTSET (http 200, items 0): declared array_path resolved to an empty array
+JO94_UKOPEN_FCDO_TA_TUVALU	https://www.gov.uk/foreign-travel-advice/tuvalu.atom	NET_ERR (http 0, items 0): [Errno -3] Temporary failure in name resolution
