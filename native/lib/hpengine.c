@@ -3090,7 +3090,10 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
    * that table is read in 15 pages of 32,000, and a per-page count would give
    * a repeat on page 2 the same "#2" as one on page 1, merging them again. The
    * count is "the first n whose content#n is not yet taken", in the order the
-   * upstream publishes, so a stream-parsed page and a tree page number alike. */
+   * upstream publishes, so a stream-parsed page and a tree page number alike.
+   * With `$record-A` the hash still covers A: two rows that differ only in
+   * the left-out field stay one record, as that key declares; only rows
+   * identical in EVERY field are numbered apart. */
   int record_keyed = s->id_keys &&
                      (!strcmp(s->id_keys, "$record") || !strncmp(s->id_keys, "$record-", 8)) &&
                      !strchr(s->id_keys, ',') && !strncmp(kpart, "r:", 2);
