@@ -99,10 +99,13 @@ Live checks (scratch DB): WEKO3 for a nonsense name → index total 0, 0 of
 * **Phase 1 is not filtered by entity type** — entity types are not known
   until the analysis that also picks phase-1 services. Families fix the
   phase-1 clutter; the type filter applies from round 2.
-* **89 hand-written pivots stay unlabelled** by choice: crypto addresses,
-  hashes, usernames, package names, CVE/CWE ids, satellites, callsigns,
-  runs that ignore the entity, and fixed pages that only filter their own
-  links by it (the 11 Japanese regulator pages among them).
+* **45 hand-written pivots stay unlabelled** (counted 2026-12-14): those
+  whose 2026-12-13 reading was gated, refused, unanswered or empty, runs
+  that ignore the entity, fixed pages that only filter their own links by
+  it (the 11 Japanese regulator pages among them), PASSWORD_CHECKER and
+  CWE ids. The measurement labelled 43; 36 already carried a hand-table
+  label, 7 were added to `core/source_accepts.c`, and 3 hand-table labels
+  were corrected (`core/route_labels.def`).
 * **Synonym table omissions** — research, education, science, registry,
   repository, technology, humanitarian … have no single home among the 31
   and stay with the vote.
