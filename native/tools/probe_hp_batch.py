@@ -993,7 +993,75 @@ def verify(r):
     return res
 
 
+_XML_ENT = {"amp": "&", "lt": "<", "gt": ">", "quot": '"', "apos": "'"}
+_XML_REF = re.compile(r"&(amp|lt|gt|quot|apos);|&#([0-9]{1,10});|&#[xX]([0-9a-fA-F]{1,9});")
+
+
+def _xml_decode(s):
+    """lib/hpengine.c hp_xml_decode: CDATA unwrapped verbatim, the five
+    predefined entities and numeric references decoded, anything else (an
+    unknown entity, a NUL, a surrogate, past U+10FFFF) left literal."""
+    def ref(m):
+        if m.group(1):
+            return _XML_ENT[m.group(1)]
+        cp = int(m.group(2), 10) if m.group(2) else int(m.group(3), 16)
+        if cp <= 0 or cp > 0x10FFFF or 0xD800 <= cp <= 0xDFFF:
+            return m.group(0)
+        return chr(cp)
+    out, pos = [], 0
+    while True:
+        i = s.find("<![CDATA[", pos)
+        if i < 0:
+            out.append(_XML_REF.sub(ref, s[pos:]))
+            break
+        out.append(_XML_REF.sub(ref, s[pos:i]))
+        j = s.find("]]>", i + 9)
+        if j < 0:
+            out.append(s[i + 9:])
+            break
+        out.append(s[i + 9:j])
+        pos = j + 3
+    return "".join(out)
+
+
+def empty_when_said(r, text):
+    """The alternative of the row's `empty_when` that `text` carries, or None
+    — lib/hpengine.c hp_body_says_empty, read the same way: `,` separates
+    alternatives, ASCII spaces around each are trimmed, an empty one is
+    ignored, the match is a case-sensitive substring of the decoded body, tried
+    again after entity/CDATA decoding."""
+    spec = opt(r, "empty_when")
+    if not spec or not text:
+        return None
+    alts = [a.strip(" ") for a in spec.split(",")]
+    alts = [a for a in alts if a]
+    for t in (text, _xml_decode(text) if ("&" in text or "<" in text) else None):
+        for a in (alts if t else ()):
+            if a in t:
+                return a
+    return None
+
+
 def _judge(r, url, shift=0, entity=None):
+    """_judge_once(), then the row's `empty_when` (hpengine.h): an answer that
+    counted no record and whose body carries the upstream's own "nothing
+    matched" text is EMPTY_RESULTSET, exactly as the engine reads it as an
+    honest empty. So --check-filter's impossible entity, which comes back as
+    the site's no-results page with no record anchors, compares ("ok") instead
+    of being UNPARSEABLE, and a real-entity probe that lands on that page is
+    EMPTY_RESULTSET, never a pass. An answer with records is untouched."""
+    seen = {}
+    res = _judge_once(r, url, shift, entity, seen)
+    if res[2] == "PASS" and isinstance(res[4], int) and res[4] > 0:
+        return res
+    hit = empty_when_said(r, seen.get("text"))
+    if hit is None:
+        return res
+    return (res[0], res[1], "EMPTY_RESULTSET", "empty_when", 0, res[5], res[6],
+            "the upstream's own no-results text: %r" % hit[:40])
+
+
+def _judge_once(r, url, shift=0, entity=None, seen=None):
     """Fetch `url` with row `r`'s headers -- and its POST body, date tokens
     stepped back `shift` times -- and judge the body in the row's own mode.
     Used for the probe URL AND the impossible-entity URL (`entity` fills the
@@ -1034,6 +1102,8 @@ def _judge(r, url, shift=0, entity=None):
                                         e.headers.get("Content-Encoding") if e.headers else "")
         except Exception:
             eb = b""
+        if seen is not None and e.code in (404, 410):
+            seen["text"] = decode_body(eb, r, url)   # empty_when on a 404 (hp_run)
         wk = jo_http.wall_kind(eb.decode("utf-8", "replace"), e.code)
         if wk:
             return (sid, url, wk, "", 0, e.code, len(eb), _wall_note(wk))
@@ -1068,6 +1138,8 @@ def _judge(r, url, shift=0, entity=None):
     text = decode_body(raw, r, url)
     if r["mode"] == "json":
         text = jsonp_inner(text) or text     # hp_jsonp_inner, before any JSON read
+    if seen is not None:
+        seen["text"] = text                  # for empty_when, read in _judge()
 
     if is_enveloped_error(text):
         return (sid, url, "ERROR_BODY", "", 0, status, nbytes,
@@ -1288,6 +1360,15 @@ def self_test():
         "/cf403": (403, "text/html",
                    b'<html>403 Forbidden<script src="/cdn-cgi/challenge-platform/h/b/s.js"></script>'),
         "/gz": (200, "application/json", __import__("gzip").compress(b'[{"id":1},{"id":2}]')),
+        # empty_when: a search page's own "nothing matched" answer, the same
+        # page carrying records, and a 404 that says it.
+        "/s?q=zzqx9nonexistent7q": (200, "text/html",
+            '<html><a href="/about">About</a><p>該当するデータはありません</p></html>'.encode()),
+        "/s?q=real": (200, "text/html",
+            b'<html><a href="/rec/1">One</a><a href="/rec/2">Two</a>'
+            b'<a href="/rec/3">Three</a><p>No results found? Try again.</p></html>'),
+        "/jnr": (200, "application/json", b'{"message":"No results &amp; nothing"}'),
+        "/nr404": (404, "text/html", b"<html><p>No results found</p></html>"),
     }
 
     class H(http.server.BaseHTTPRequestHandler):
@@ -1332,6 +1413,32 @@ def self_test():
         check("an ordinary CF 403 (challenge-platform script) stays HTTP_ERR",
               verify(row("/cf403"))[2], "HTTP_ERR")
         check("a gzip body is decoded", verify(row("/gz"))[4], 2)
+        # empty_when (hpengine.h): the impossible entity's no-results page is
+        # EMPTY_RESULTSET, so the filter check compares instead of giving up.
+        ew = "href_must=/rec/;empty_when=No results found, 該当するデータはありません"
+        tmpl = dict(row("/s?q={q}", "html", ew), probe=base + "/s?q=real")
+        check("empty_when: the real entity's records still PASS",
+              verify(tmpl)[2:5:2], ("PASS", 3))
+        check("empty_when: the impossible entity's no-results page compares",
+              filter_is_honoured(tmpl, 3), ("ok", ""))
+        check("empty_when: a probe landing on the no-results page is EMPTY_RESULTSET",
+              verify(dict(tmpl, probe=base + "/s?q=zzqx9nonexistent7q"))[2:4],
+              ("EMPTY_RESULTSET", "empty_when"))
+        check("control: without empty_when that page is UNPARSEABLE",
+              verify(dict(tmpl, opts="href_must=/rec/",
+                          probe=base + "/s?q=zzqx9nonexistent7q"))[2], "UNPARSEABLE")
+        check("control: without empty_when the filter check is unchecked",
+              filter_is_honoured(dict(tmpl, opts="href_must=/rec/"), 3)[0], "unchecked")
+        check("empty_when after entity decoding, on a JSON envelope",
+              verify(row("/jnr", "json", "array_path=results;empty_when=No results & nothing"))[2],
+              "EMPTY_RESULTSET")
+        check("control: the JSON envelope without empty_when is PATH_UNRESOLVED",
+              verify(row("/jnr", "json", "array_path=results"))[2], "PATH_UNRESOLVED")
+        check("empty_when on a 404 body",
+              verify(row("/nr404", "html", "href_must=/rec/;empty_when=No results found"))[2],
+              "EMPTY_RESULTSET")
+        check("control: the same 404 without empty_when is HTTP_ERR",
+              verify(row("/nr404", "html", "href_must=/rec/"))[2], "HTTP_ERR")
     finally:
         HOST_GAP_MS = gap
         srv.shutdown()

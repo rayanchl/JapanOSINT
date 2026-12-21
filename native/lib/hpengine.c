@@ -3612,6 +3612,79 @@ static void hp_body_refusal_at(hp_run_state *st, const char *body,
 /* A body the engine chose to parse: the five mode drivers' case. */
 #define hp_body_refusal(st, body) hp_body_refusal_at((st), (body), 200)
 
+/* ── empty_when: the upstream's OWN "nothing matched" page ────────────────
+ *
+ * hp_body_refusal's mirror image: the body's words say the request was
+ * SERVED and held nothing. Measured 2026-12-21 (hptest 101): today an HTML
+ * row handed its site's no-results page is already the honest empty (no
+ * anchor matched, nothing filed), but the same page on a JSON, XML or CSV row
+ * files a collector-fetch-failure ("the body is an HTML document"), and a
+ * JSON `{"message":"No results found"}` files array-path-missing whose remedy
+ * is RE-POINT THE PATH — the drift reading of an answer that is correct.
+ *
+ * ONE test, applied in hp_run after whichever mode driver read the page, so
+ * it reaches every driver at once (the defect hp_body_refusal's history
+ * records: a fix that went into one driver of five). The drivers stay as they
+ * are; what a page's parse filed is snapshotted before it and put back when
+ * the page emitted nothing and its body says empty_when. */
+static int hp_empty_when_in(const char *spec, const char *body) {
+  for (const char *p = spec; p && *p; ) {
+    const char *e = strchr(p, ',');
+    size_t n = e ? (size_t)(e - p) : strlen(p);
+    const char *a = p;
+    while (n && *a == ' ') { a++; n--; }
+    while (n && a[n - 1] == ' ') n--;
+    if (n && jo_memmem(body, strlen(body), a, n)) return 1;
+    if (!e) break;
+    p = e + 1;
+  }
+  return 0;
+}
+
+/* 1 when `body` carries any alternative of `spec` (see hp_source.empty_when),
+ * as served or after hp_xml_decode (entities, numeric references, CDATA). */
+static int hp_body_says_empty(const char *spec, const char *body) {
+  if (!spec || !*spec || !body) return 0;
+  if (hp_empty_when_in(spec, body)) return 1;
+  if (!strpbrk(body, "&<")) return 0;          /* nothing to decode */
+  char *d = strdup(body);
+  if (!d) return 0;
+  hp_xml_decode(d);
+  int hit = hp_empty_when_in(spec, d);
+  free(d);
+  return hit;
+}
+
+/* What ONE page's parse may file, so an empty_when page can take it back. */
+typedef struct {
+  int  path_missing, unlabelled, upstream_error;
+  int  ratelimit, botwall, maintenance, ipblock, challenge;
+  long err_code;
+  char path_kind[96], err_msg[256];
+} hp_empty_snap;
+
+static void hp_empty_snap_take(const hp_run_state *st, hp_empty_snap *k) {
+  k->path_missing = st->sh_path_missing;  k->unlabelled = st->sh_unlabelled;
+  k->upstream_error = st->upstream_error; k->err_code = st->err_code;
+  k->ratelimit = st->unreadable_ratelimit; k->botwall = st->unreadable_botwall;
+  k->maintenance = st->unreadable_maintenance;
+  k->ipblock = st->unreadable_ipblock;   k->challenge = st->unreadable_challenge;
+  memcpy(k->path_kind, st->sh_path_kind, sizeof k->path_kind);
+  memcpy(k->err_msg, st->err_msg, sizeof k->err_msg);
+}
+
+static void hp_empty_snap_put(hp_run_state *st, const hp_empty_snap *k) {
+  st->sh_path_missing = k->path_missing;  st->sh_unlabelled = k->unlabelled;
+  st->upstream_error = k->upstream_error; st->err_code = k->err_code;
+  st->unreadable_ratelimit = k->ratelimit; st->unreadable_botwall = k->botwall;
+  st->unreadable_maintenance = k->maintenance;
+  st->unreadable_ipblock = k->ipblock;   st->unreadable_challenge = k->challenge;
+  memcpy(st->sh_path_kind, k->path_kind, sizeof k->path_kind);
+  memcpy(st->err_msg, k->err_msg, sizeof k->err_msg);
+  st->unreadable = 0;
+  st->page_records = 0;
+}
+
 /* Is this body an HTML DOCUMENT? For every mode whose data is not HTML — JSON,
  * XML, CSV, NDJSON — a body that is one is a redirect to a notice, a wall, or
  * an endpoint that has stopped serving data, and never an empty result set.
@@ -7548,6 +7621,14 @@ dated_restart:;
         /* hp_status_is_declared_empty(): the upstream said "nothing matched"
          * in its own words. The request WAS served; it held no records. */
         first_nodata = hp_status_is_declared_empty(fst, hr.body);
+        /* The row's own no-results text on a "not found" status (empty_when:
+         * some search pages answer "no results" with a 404). */
+        if (!first_nodata && s->empty_when && (fst == 404 || fst == 410) &&
+            hr.body) {
+          char *u8 = hp_body_to_utf8(s, page_url, hr.body, hr.body_len);
+          first_nodata = hp_body_says_empty(s->empty_when, u8 ? u8 : hr.body);
+          free(u8);
+        }
         if (first_nodata)
           fprintf(stderr, "[hp:%s] the upstream answered HTTP %ld with its own "
                   "no-data wording: an EMPTY result, not a refusal\n", s->id, fst);
@@ -7787,6 +7868,10 @@ dated_restart:;
      * row parsed archive bytes and a JSON row filed a shape notice about a
      * document that was never a document. */
     int zip_bad = zip_body && !unz;
+    /* What this page's parse files, so empty_when can take it back below. */
+    hp_empty_snap ew_snap;
+    hp_empty_snap_take(&st, &ew_snap);
+    int ew_before = st.emitted;
     char *utf8 = s->mode == HP_XLSX || zip_bad ? NULL
                : hp_body_to_utf8(s, page_url, rawb, rawlen);
     const char *pbody = utf8 ? utf8 : rawb;
@@ -7884,6 +7969,16 @@ dated_restart:;
       }
       case HP_JSON:
       default:      out = hp_run_json(&st, pbody); break;
+    }
+    /* empty_when: a page that emitted nothing and says, in the row's declared
+     * words, that nothing matched is an honest empty — whatever its parse
+     * filed is put back (hp_body_says_empty). */
+    if (s->empty_when && s->mode != HP_XLSX && !zip_bad &&
+        st.emitted == ew_before && hp_body_says_empty(s->empty_when, pbody)) {
+      hp_empty_snap_put(&st, &ew_snap);
+      fprintf(stderr, "[hp:%s] page %d carries the upstream's own no-results "
+              "text (empty_when): an EMPTY result, not drift or a refusal\n",
+              s->id, page + 1);
     }
     free(xcsv);
     free(utf8);
@@ -9155,6 +9250,7 @@ char *hp_describe_json(const char *id) {
   hp_desc_str(pa, "id_keys", s->id_keys);
   hp_desc_str(pa, "require_keys", s->require_keys);
   hp_desc_str(pa, "outcome_when", s->outcome_when);
+  hp_desc_str(pa, "empty_when", s->empty_when);
   hp_desc_str(pa, "link_keys", s->link_keys);
   hp_desc_str(pa, "link_tmpl", s->link_tmpl);
   hp_desc_str(pa, "date_keys", s->date_keys);
