@@ -2350,6 +2350,10 @@ static const hp_source HP3B94_PARTIES[] = {
     .tags = "\"politics\",\"party\",\"rss\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://kplo.ru/index2.php?option=com_rss&no_html=1",
+    /* the feed is windows-1251 (its XML declaration; not valid UTF-8), and
+     * without this its titles stored as raw cp1251 bytes that sqlite3 cannot
+     * read back as text (spot run 2026-12-21) */
+    .charset = "windows-1251",
     .adaptive_interval = 1,
     .array_path = "channel.item",
     .date_keys = "pubDate,dc:date",
