@@ -1383,6 +1383,37 @@ def check_page_size_on_page_number():
 
 
 
+def check_form_without_form_url():
+    """An hp row that uses `{form…}` or `form_fields` must declare `form_url`.
+
+    The engine expands {form} and {form:NAME} only from the page `form_url`
+    names (lib/hpengine.h, 2026-12-21). Without it the tokens are not
+    expanded at all, and the upstream is sent a body carrying a literal
+    `{form:__VIEWSTATE}` — a search that cannot succeed, reported as the
+    upstream's refusal. Caught here, before it ships."""
+    out = []
+    for path in source_files():
+        text = read(path)
+        if "hp_source" not in text or ("{form" not in text and "form_fields" not in text):
+            continue
+        for m in _HP_TBL_RE.finditer(text):
+            block = _brace_block(text, m.end() - 1)
+            if not block:
+                continue
+            for row in _hp_rows(block):
+                uses = "{form}" in row or "{form:" in row or \
+                    re.search(r"\.form_fields\s*=", row)
+                if not uses or re.search(r"\.form_url\s*=", row):
+                    continue
+                idm = re.search(r"\.id\s*=", row)
+                sid = _read_string_concat(row, idm.end()) if idm else "?"
+                ln = text.count("\n", 0, text.find(row)) + 1
+                out.append("%s:%d: %s uses {form…}/form_fields with no form_url "
+                           "-- the tokens would be sent literally"
+                           % (os.path.relpath(path, REPO), ln, sid))
+    return out
+
+
 def check_csv_delim_name():
     """An hp row's `csv_delim` must NAME something the engine knows.
 
@@ -2031,6 +2062,7 @@ CHECKS = [
     ("ago-tail", check_ago_tail),
     ("page-size-on-page-number", check_page_size_on_page_number),
     ("csv-delim-name", check_csv_delim_name),
+    ("form-without-form-url", check_form_without_form_url),
     ("page-param-spelling", check_page_param_spelling),
     ("detail-self-hop", check_detail_self_hop),
     ("feed-format-twin", check_feed_format_twin),

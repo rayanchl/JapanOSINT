@@ -169,13 +169,19 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when
             # .layer (the map layer the records feed): both are fields of the
             # struct, both were rejected here as unknown opts (2026-11-07), and
             # self_test() now fails on the next field that misses this table.
-            "lang", "layer"}
+            "lang", "layer",
+            # SESSIONS AND FORMS (hpengine.h, 2026-12-21): the search form page
+            # GOT first, its inputs read into {form} / {form:NAME}, and the
+            # input names that must be on it
+            "form_url", "form_fields"}
 # page_walk (an INT opt below): CLAUDE.md tells authors to use it ("page_walk=1
 # (HP_JSON only) walks it the way a VJSON collector is walked"), and this set
 # used to reject it as an unknown opt, so the documented way to page a row could
 # not be written in a manifest at all.
 INT_OPTS = {"detail_max", "page_start", "page_size", "page_max", "max_items",
             "timeout_ms",
+            # one in-memory cookie jar for the whole run (hpengine.h session)
+            "session",
             "page_zero_based", "csv_skip_lines", "xlsx_sheet_index",
             "xlsx_sheet_all", "zip_all_entries",
             "filter_query", "csv_no_header", "free_tier", "interval",

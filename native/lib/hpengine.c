@@ -348,6 +348,36 @@ static void hp_pair_of(const char *e, char **a, char **b) {
   if (!*a || !*b) { free(*a); free(*b); *a = *b = NULL; }
 }
 
+/* What a run's form_url page offered (hpengine.h `form_url`): every named
+ * <input>, its value already URL-encoded, and {form} assembled once. */
+typedef struct {
+  html_input *in;    /* lib/htmlparse.h html_inputs(), page order          */
+  char **enc;        /* enc[i]: in[i].value URL-encoded                    */
+  char **hv;         /* hv[i]: in[i].value for a HEADER: control chars out */
+  int n;
+  char *all;         /* {form}: name=value&… as hpengine.h describes       */
+} hp_form;
+
+static void hp_form_free(hp_form *f) {
+  if (!f) return;
+  for (int i = 0; i < f->n; i++) {
+    free(f->enc ? f->enc[i] : NULL);
+    free(f->hv ? f->hv[i] : NULL);
+  }
+  free(f->enc);
+  free(f->hv);
+  html_inputs_free(f->in, f->n);
+  free(f->all);
+  free(f);
+}
+
+/* The first input named exactly `name` (length `nl`), or -1. */
+static int hp_form_find(const hp_form *f, const char *name, size_t nl) {
+  for (int i = 0; f && i < f->n; i++)
+    if (strlen(f->in[i].name) == nl && !strncmp(f->in[i].name, name, nl)) return i;
+  return -1;
+}
+
 /* Derived forms of the pivot entity. Every pointer member is malloc'd or NULL.
  * The scalars below them drive the {date…} and {page}/{offset…} tokens. */
 typedef struct {
@@ -374,6 +404,7 @@ typedef struct {
   long   pg_page, pg_offset, pg_size;
   int    win_set;    /* {wstart}/{wend} render only once this is set         */
   time_t win_start, win_end;   /* this run's date window (hpengine.h)        */
+  hp_form *form;     /* {form…}: the run's form_url page; NULL until read     */
 } hp_vars;
 
 /* ── date tokens: lib/datetok.c is the one implementation ────────────── *
@@ -466,6 +497,7 @@ static void hp_vars_free(hp_vars *v) {
   free(v->key1); free(v->key2); free(v->keybasic); free(v->token);
   free(v->idx); free(v->sqls); free(v->jsons);
   free(v->pa); free(v->pb);
+  hp_form_free(v->form);
   memset(v, 0, sizeof *v);
 }
 
@@ -856,6 +888,24 @@ static char *hp_expand_ctx(const char *tmpl, const hp_vars *v,
           hp_render_window(p + 1, (size_t)(close - p - 1), v, dbuf, sizeof dbuf)) {
         sub = dbuf;
         skip = (size_t)(close - p) + 1;
+      }
+    } else if (*p == '{' && v->form && !strncmp(p + 1, "form", 4) &&
+               (p[5] == '}' || p[5] == ':')) {
+      /* {form} and {form:NAME}: the run's form page (hpengine.h form_url).
+       * A name the page does not carry stays verbatim — hp_form_check()
+       * refuses the run before any such template is sent. */
+      if (p[5] == '}') {
+        sub = v->form->all;
+        skip = 6;
+      } else {
+        const char *close = strchr(p + 6, '}');
+        if (close && close > p + 6 && !memchr(p + 6, '{', (size_t)(close - p - 6))) {
+          int i = hp_form_find(v->form, p + 6, (size_t)(close - p - 6));
+          if (i >= 0) {
+            sub = ctx == HP_CTX_HDR ? v->form->hv[i] : v->form->enc[i];
+            skip = (size_t)(close - p) + 1;
+          }
+        }
       }
     } else if (*p == '{' && v->pg_set) {
       const char *close = strchr(p, '}');
@@ -6769,7 +6819,292 @@ static int hp_run_sliced(const hp_source *s, const source_ctx *ctx, intel_sink *
 static __thread const char *g_not_asked;
 const char *hp_last_not_asked(void) { return g_not_asked; }
 
+/* ── SESSIONS AND FORMS (hpengine.h `session`, `form_url`, `form_fields`) ── */
+
+/* The input names `t` asks for through {form:NAME}, added to `names` once
+ * each; *all set when `t` uses {form}. */
+static void hp_form_need_scan(const char *t, char ***names, int *n, int *cap,
+                              int *all) {
+  for (const char *p = t ? strstr(t, "{form") : NULL; p; p = strstr(p + 5, "{form")) {
+    if (p[5] == '}') { *all = 1; continue; }
+    if (p[5] != ':') continue;
+    const char *close = strchr(p + 6, '}');
+    if (!close || close == p + 6 || memchr(p + 6, '{', (size_t)(close - p - 6))) continue;
+    size_t nl = (size_t)(close - p - 6);
+    int dup = 0;
+    for (int i = 0; i < *n && !dup; i++)
+      dup = strlen((*names)[i]) == nl && !strncmp((*names)[i], p + 6, nl);
+    if (dup) continue;
+    if (*n == *cap) {
+      int nc = *cap ? *cap * 2 : 8;
+      char **g = realloc(*names, (size_t)nc * sizeof *g);
+      if (!g) return;
+      *names = g; *cap = nc;
+    }
+    char *nm = malloc(nl + 1);
+    if (!nm) return;
+    memcpy(nm, p + 6, nl);
+    nm[nl] = 0;
+    (*names)[(*n)++] = nm;
+  }
+}
+
+/* A form hop that did not give the row what it needs: stored as the run's
+ * collector-fetch-failure (the same record type and key as the walk's own, so
+ * a permanently refused form is ONE row that updates), never an empty run. */
+static void hp_form_notice(const hp_source *s, intel_sink *sink, const hp_vars *v,
+                           const char *form_url, long status, int transport,
+                           const char *const *missing, int nmissing,
+                           int inputs_found, const char *body) {
+  cJSON *p = cJSON_CreateObject();
+  if (!p) return;
+  cJSON_AddStringToObject(p, "source_id", s->id);
+  cJSON_AddStringToObject(p, "query", v->raw ? v->raw : "");
+  cJSON_AddStringToObject(p, "stage", "form_url");
+  { char *ru = hp_url_redact(form_url ? form_url : "", v);
+    cJSON_AddStringToObject(p, "url", ru ? ru : "");
+    free(ru); }
+  cJSON_AddNumberToObject(p, "http_status", transport ? -1 : (double)status);
+  if (!transport && status >= 200 && status < 300) {
+    cJSON_AddNumberToObject(p, "inputs_found", inputs_found);
+    cJSON *m = cJSON_AddArrayToObject(p, "missing_fields");
+    for (int i = 0; m && i < nmissing; i++)
+      cJSON_AddItemToArray(m, cJSON_CreateString(missing[i]));
+  }
+  const int ok2xx = !transport && status >= 200 && status < 300;
+  const int chal = body && hp_body_is_challenge(body);
+  const int rate = body && !chal && hp_body_is_ratelimit(body);
+  const int wall = body && !chal && !rate && hp_body_is_botwall(body);
+  cJSON_AddStringToObject(p, "outcome",
+    transport ? "the form page could not be fetched: the request failed at the "
+                "transport level, so the search was never submitted"
+    : !ok2xx  ? "the form page was refused (see http_status), so the search was "
+                "never submitted"
+    : chal    ? "the form page is a JavaScript CHALLENGE, not the form: the "
+                "declared fields are not on it and the search was never submitted"
+    : rate    ? "the form page is a RATE-LIMIT page, not the form: the search was "
+                "never submitted"
+    : wall    ? "the form page is a BOT-WALL interstitial, not the form: the "
+                "search was never submitted"
+              : "the form page answered but does not carry the input(s) named in "
+                "missing_fields, so the search body could not be built and was "
+                "never submitted");
+  cJSON_AddStringToObject(p, "note",
+    "NOTHING was stored for this run. A form whose state cannot be read is a "
+    "failed fetch, not a search that found nothing.");
+  cJSON_AddStringToObject(p, "remedy",
+    transport || !ok2xx
+      ? "re-run; if it persists, open form_url by hand — the portal may have "
+        "moved or be in maintenance (then WAIT, do not re-point the row)"
+    : chal || wall
+      ? "the portal refuses automated clients at the form itself; nothing in "
+        "this engine passes a challenge. Look for a documented API or bulk "
+        "file, or record the row as unmeasurable from here"
+    : rate
+      ? "rate limited at the form: give the host a per-host gap in core/hostgate.c"
+      : "open form_url by hand and read its <input> names: the portal was "
+        "redesigned (rename the fields in form_fields / the {form:NAME} tokens) "
+        "or form_url now lands on another page");
+  char *pj = cJSON_PrintUnformatted(p);
+  cJSON_Delete(p);
+  char key[320], title[256];
+  snprintf(key, sizeof key, "%.150s|fetch-failure:%.120s", s->id, v->raw ? v->raw : "");
+  if (transport)
+    snprintf(title, sizeof title, "%s stored nothing: its search form could not be "
+             "fetched (transport failure)", s->id);
+  else if (!ok2xx)
+    snprintf(title, sizeof title, "%s stored nothing: its search form answered HTTP %ld",
+             s->id, status);
+  else
+    snprintf(title, sizeof title, "%s stored nothing: its search form lacks %d declared "
+             "field(s)%s%.80s", s->id, nmissing, nmissing ? ", first " : "",
+             nmissing ? missing[0] : "");
+  intel_item note = {0};
+  note.remote_key      = key;
+  note.title           = title;
+  note.lang            = "en";
+  note.record_type     = "collector-fetch-failure";
+  note.properties_json = pj ? pj : "{}";
+  note.tags_json       = "[\"osint-search\",\"fetch-failure\"]";
+  sink->emit(sink, &note);
+  free(pj);
+}
+
+/* GET the row's form_url through the run's (session) client, read its inputs
+ * and put them in v->form. 0 on success; -1 after filing hp_form_notice().
+ * `hdrs` are the row's request headers: the form page gets them minus any
+ * Accept and Content-Type (it is an HTML page fetched with a GET). */
+static int hp_form_hop(const hp_source *s, const source_ctx *ctx, intel_sink *sink,
+                       hp_vars *v, const char *const *hdrs) {
+  char *fu = hp_expand(s->form_url, v, NULL, NULL);
+  if (!fu) return -1;
+  const char *fh[12];                 /* hdrs holds at most 8 (hp_run_body) */
+  int nf = 0;
+  for (int i = 0; hdrs && hdrs[i] && i < 8; i++) {
+    if (!strncasecmp(hdrs[i], "Accept:", 7) || !strncasecmp(hdrs[i], "Content-Type:", 13))
+      continue;
+    fh[nf++] = hdrs[i];
+  }
+  fh[nf++] = "Accept: text/html,application/xhtml+xml;q=0.9,*/*;q=0.8";
+  fh[nf] = NULL;
+  http_response hr = {0};
+  int rc = http_request(ctx->http, "GET", fu, fh, NULL, 0,
+                        s->timeout_ms > 0 ? s->timeout_ms : HP_HTTP_TIMEOUT, 1, &hr);
+  if (rc != 0 || hr.status < 200 || hr.status >= 300 || !hr.body) {
+    fprintf(stderr, "[hp:%s] form %.*s%s: rc=%d status=%ld — search not submitted\n",
+            s->id, HP_LOGURL(fu), rc, hr.status);
+    hp_form_notice(s, sink, v, fu, hr.status, rc != 0 || hr.status == 0, NULL, 0, 0,
+                   hr.body);
+    http_response_free(&hr);
+    free(fu);
+    return -1;
+  }
+  hp_form *f = calloc(1, sizeof *f);
+  int n = f ? html_inputs(hr.body, &f->in) : -1;
+  if (n < 0) {
+    free(f);
+    http_response_free(&hr);
+    free(fu);
+    return -1;
+  }
+  f->n = n;
+  f->enc = n ? calloc((size_t)n, sizeof *f->enc) : NULL;
+  f->hv = n ? calloc((size_t)n, sizeof *f->hv) : NULL;
+  int oom = n && (!f->enc || !f->hv);
+  for (int i = 0; i < n && !oom; i++) {
+    oom = !(f->enc[i] = hp_urlenc(f->in[i].value)) || !(f->hv[i] = strdup(f->in[i].value));
+    if (!oom) {                      /* no CR/LF (or any control) into a header */
+      char *w = f->hv[i];
+      for (const unsigned char *r = (const unsigned char *)f->hv[i]; *r; r++)
+        if (*r >= 0x20 && *r != 0x7f) *w++ = (char)*r;
+      *w = 0;
+    }
+  }
+  if (oom) {
+    hp_form_free(f);
+    http_response_free(&hr);
+    free(fu);
+    return -1;
+  }
+
+  /* What must be on the page: form_fields, every {form:NAME}, and for {form}
+   * with no form_fields at least one hidden input. */
+  char **need = NULL;
+  int nneed = 0, cneed = 0, uses_all = 0;
+  if (s->form_fields && s->form_fields[0]) {
+    for (const char *p = s->form_fields; *p; ) {
+      while (*p == ',' || *p == ' ') p++;
+      size_t l = strcspn(p, ",");
+      size_t t = l;
+      while (t && p[t - 1] == ' ') t--;
+      if (t) {
+        char tok[300];
+        snprintf(tok, sizeof tok, "{form:%.*s}", (int)(t > 280 ? 280 : t), p);
+        hp_form_need_scan(tok, &need, &nneed, &cneed, &uses_all);
+      }
+      p += l;
+    }
+  }
+  const int nff = nneed;            /* need[0..nff) are form_fields, in order */
+  int ff_all = 0;
+  hp_form_need_scan(s->url, &need, &nneed, &cneed, &ff_all);
+  hp_form_need_scan(s->post_body, &need, &nneed, &cneed, &ff_all);
+  hp_form_need_scan(s->next_body, &need, &nneed, &cneed, &ff_all);
+  hp_form_need_scan(s->next_tmpl, &need, &nneed, &cneed, &ff_all);
+  hp_form_need_scan(s->detail_url, &need, &nneed, &cneed, &ff_all);
+  for (int i = 0; i < 5 && s->headers[i]; i++)
+    hp_form_need_scan(s->headers[i], &need, &nneed, &cneed, &ff_all);
+  const char **missing = malloc((size_t)(nneed + 1) * sizeof *missing);
+  if (!missing) {
+    for (int i = 0; i < nneed; i++) free(need[i]);
+    free(need);
+    hp_form_free(f);
+    http_response_free(&hr);
+    free(fu);
+    return -1;
+  }
+  int nmiss = 0;
+  for (int i = 0; i < nneed; i++)
+    if (hp_form_find(f, need[i], strlen(need[i])) < 0) missing[nmiss++] = need[i];
+  int hidden = 0;
+  for (int i = 0; i < n; i++) hidden += f->in[i].hidden;
+  const int have_ff = s->form_fields && s->form_fields[0];
+  if (ff_all && !have_ff && !hidden)
+    missing[nmiss++] = "(any <input type=\"hidden\">, for {form})";
+  if (nmiss) {
+    fprintf(stderr, "[hp:%s] form %.*s%s: %d input(s) on the page, %d declared "
+                    "field(s) missing (first \"%s\") — search not submitted\n",
+            s->id, HP_LOGURL(fu), n, nmiss, missing[0]);
+    hp_form_notice(s, sink, v, fu, hr.status, 0, missing, nmiss, n, hr.body);
+    free(missing);
+    for (int i = 0; i < nneed; i++) free(need[i]);
+    free(need);
+    hp_form_free(f);
+    http_response_free(&hr);
+    free(fu);
+    return -1;
+  }
+
+  /* {form}: the form_fields in their order, else every hidden input. */
+  size_t cap = 1;
+  for (int i = 0; i < n; i++)
+    cap += strlen(f->in[i].name) * 3 + strlen(f->enc[i]) + 2;
+  f->all = malloc(cap);
+  if (f->all) {
+    f->all[0] = 0;
+    size_t len = 0;
+    for (int k = 0; k < (have_ff ? nff : n); k++) {
+      int i = have_ff ? hp_form_find(f, need[k], strlen(need[k])) : k;
+      if (i < 0 || (!have_ff && !f->in[i].hidden)) continue;
+      char *en = hp_urlenc(f->in[i].name);
+      if (!en) continue;
+      len += (size_t)snprintf(f->all + len, cap - len, "%s%s=%s", len ? "&" : "",
+                              en, f->enc[i]);
+      free(en);
+    }
+  }
+  free(missing);
+  fprintf(stderr, "[hp:%s] form %.*s%s: %d input(s) read, %d hidden\n",
+          s->id, HP_LOGURL(fu), n, hidden);
+  for (int i = 0; i < nneed; i++) free(need[i]);
+  free(need);
+  http_response_free(&hr);
+  free(fu);
+  hp_form_free(v->form);
+  v->form = f;
+  return 0;
+}
+
+/* THE SESSION WRAPPER: a row declaring session=1 (or form_url) runs on a
+ * client of its own whose cookie jar is born here and dies here
+ * (core/httpclient.h http_client_new_session) — so no cookie reaches another
+ * row, another run, or the caller's client. What the run spent is folded
+ * into the caller's client afterwards, so the run line, fetch_log and the
+ * fetch-failure disclosure see every request. A date-sliced run re-enters
+ * hp_run per slice: one jar for the whole run, not one per slice. */
+static __thread int g_in_session;
+static int hp_run_body(const source_ctx *ctx, intel_sink *sink);
 static int hp_run(const source_ctx *ctx, intel_sink *sink) {
+  const hp_source *s = ctx ? hp_lookup(ctx->source_id) : NULL;
+  if (!s || g_in_session || !(s->session || (s->form_url && s->form_url[0])))
+    return hp_run_body(ctx, sink);
+  http_client *sc = http_client_new_session();
+  if (!sc) {
+    fprintf(stderr, "[hp:%s] session=1 but no cookie jar could be made (libcurl "
+                    "without cookies, or out of memory) — not run\n", s->id);
+    return -1;
+  }
+  source_ctx sx = *ctx;
+  sx.http = sc;
+  g_in_session = 1;
+  int rc = hp_run_body(&sx, sink);
+  g_in_session = 0;
+  http_client_absorb(ctx->http, sc);
+  http_client_free(sc);
+  return rc;
+}
+
+static int hp_run_body(const source_ctx *ctx, intel_sink *sink) {
   g_not_asked = NULL;
   const hp_source *s = hp_lookup(ctx->source_id);
   if (!s) return -1;
@@ -7098,8 +7433,39 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
   if (s->mode == HP_JSON && !has_accept && nh < 7)
     hdrs[nh++] = "Accept: application/json";
   if (body && !has_ctype && nh < 7)
-    hdrs[nh++] = s->content_type ? s->content_type : "Content-Type: application/json";
+    /* A form row submits what the form does (hpengine.h form_url). */
+    hdrs[nh++] = s->content_type ? s->content_type
+               : (s->form_url && s->form_url[0])
+                 ? "Content-Type: application/x-www-form-urlencoded"
+                 : "Content-Type: application/json";
   hdrs[nh] = NULL;
+
+  /* ── the search FORM, read before the search is sent ────────────────────
+   * hpengine.h `form_url`: GET the form page on this run's session client,
+   * read its inputs into {form…}, then expand url and body again — they were
+   * expanded above with no form, so their {form…} tokens are still literal.
+   * A form that cannot be read has filed its own fetch failure. */
+  if (s->form_url && s->form_url[0]) {
+    if (hp_form_hop(s, ctx, sink, &vars, hdrs) != 0) {
+      for (int i = 0; i < nh; i++) free(hdr_store[i]);
+      free(url);
+      free(body);
+      hp_vars_free(&vars);
+      return -1;
+    }
+    char *u2 = hp_expand(s->url, &vars, NULL, NULL);
+    if (u2) { free(url); url = u2; }
+    if (s->post_body) {
+      char *b2 = hp_expand_ctx(s->post_body, &vars, NULL, NULL, HP_CTX_BODY);
+      if (b2) { free(body); body = b2; }
+    }
+    /* A header naming {form:…} (an anti-forgery token sent as a header). */
+    for (int i = 0; i < 5 && s->headers[i] && i < nh; i++) {
+      if (!strstr(s->headers[i], "{form") || !hdr_store[i]) continue;
+      char *h2 = hp_expand_ctx(s->headers[i], &vars, NULL, NULL, HP_CTX_HDR);
+      if (h2) { free(hdr_store[i]); hdr_store[i] = h2; hdrs[i] = h2; }
+    }
+  }
 
   /* ── the data URL may be PUBLISHED, not fixed ───────────────────────────
    *
@@ -9138,6 +9504,9 @@ char *hp_describe_json(const char *id) {
   hp_desc_str(req, "index_url", s->index_url);
   hp_desc_str(req, "index_href_must", s->index_href_must);
   hp_desc_str(req, "index_capture", s->index_capture);
+  hp_desc_int(req, "session", s->session);
+  hp_desc_str(req, "form_url", s->form_url);
+  hp_desc_str(req, "form_fields", s->form_fields);
   hp_desc_str(req, "charset", s->charset);
   hp_desc_int(req, "timeout_ms", s->timeout_ms);
   hp_desc_int(req, "tz_minutes", s->tz_minutes);

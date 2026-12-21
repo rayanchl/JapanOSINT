@@ -38,6 +38,7 @@ shell out (curl's `--compressed` sends exactly libcurl's Accept-Encoding).
     python3 tools/jo_http.py --self-test
 """
 import gzip
+import http.cookiejar
 import os
 import re
 import sys
@@ -133,6 +134,59 @@ def host_of(url):
 def host_agent(url):
     """(agent, extra_headers) when core/host_agents.def lists the host."""
     return HOST_AGENTS.get(host_of(url))
+
+
+def load_host_cookies():
+    """core/host_cookies.def as {host: [(name, value), …]} — the engine's
+    per-host consent-cookie table (core/httpclient.c host_cookies_apply)."""
+    src = re.sub(r"/\*.*?\*/", "", _read("core/host_cookies.def"), flags=re.S)
+    out = {}
+    for h, n, v in re.findall(
+            r'HOST_COOKIE\(\s*"([^"]+)"\s*,\s*"([^"]*)"\s*,\s*"([^"]*)"\s*\)', src):
+        out.setdefault(h.lower(), []).append((n, v))
+    return out
+
+
+HOST_COOKIES = load_host_cookies()
+
+
+# ── sessions: the engine's in-memory cookie jar ─────────────────────────
+# lib/hpengine.h `session=1` (and `form_url`, which implies it): one cookie jar
+# for every request of one run, made at its start and dropped at its end —
+# core/httpclient.h http_client_new_session(). A tool mirrors it with one
+# Session per probed row. Cookies follow libcurl's rules as closely as
+# http.cookiejar allows: a cookie with no Domain attribute is HOST-ONLY
+# (DomainStrictNonDomain; the default policy would also send it to any host
+# whose name merely ends in it), and it rides redirects hop by hop.
+def _cookie_policy():
+    return http.cookiejar.DefaultCookiePolicy(
+        strict_ns_domain=http.cookiejar.DefaultCookiePolicy.DomainStrictNonDomain)
+
+
+class Session:
+    """One run's cookie jar (memory only, never saved)."""
+
+    def __init__(self):
+        self.jar = http.cookiejar.CookieJar(policy=_cookie_policy())
+
+
+def _host_cookie(host, name, value):
+    """A host-only, path-/ session cookie — what the engine writes into the
+    transfer's cookie engine for a core/host_cookies.def entry."""
+    return http.cookiejar.Cookie(
+        0, name, value, None, False, host, False, False, "/", True, False,
+        None, True, None, None, {})
+
+
+def host_cookies(url):
+    """[(name, value)] core/host_cookies.def gives `url`'s host."""
+    return HOST_COOKIES.get(host_of(url), [])
+
+
+def _opener(jar):
+    return urllib.request.build_opener(
+        urllib.request.HTTPSHandler(context=jo_tls.context()),
+        urllib.request.HTTPCookieProcessor(jar))
 
 
 def _decoders():
@@ -306,12 +360,15 @@ def _encode_url(url):
 
 
 def request(url, headers=None, timeout=25, body=None, max_bytes=None,
-            pacer=PACER, method=None, mode=None, engine=True):
+            pacer=PACER, method=None, mode=None, engine=True, session=None):
     """GET/POST `url` -> (status, content_type, body_bytes, response_headers).
 
     With `engine` (the default) `headers` are the ROW's and the engine's
     resolution is applied (engine_headers); with engine=False they are sent
-    as given. Raises urllib.error.HTTPError for >= 400 like urlopen does — its
+    as given. `session` (a Session) carries one run's cookies across calls,
+    as a `session=1` row's run does. A core/host_cookies.def host gets its
+    cookie either way (in the session's jar, else in a jar for this request
+    alone). Raises urllib.error.HTTPError for >= 400 like urlopen does — its
     body is still readable — and URLError / socket.timeout on transport."""
     host = pacer.wait(url) if pacer else ""
     hdrs = engine_headers(url, headers, mode) if engine else dict(headers or {})
@@ -319,8 +376,16 @@ def request(url, headers=None, timeout=25, body=None, max_bytes=None,
     data = body.encode("utf-8") if isinstance(body, str) else body
     req = urllib.request.Request(_encode_url(url), headers=hdrs, data=data,
                                  method=method or ("POST" if data is not None else "GET"))
+    hc = host_cookies(url) if engine else []
+    jar = session.jar if session is not None else \
+        (http.cookiejar.CookieJar(policy=_cookie_policy()) if hc else None)
+    for n, v in hc:
+        jar.set_cookie(_host_cookie(host_of(url), n, v))
     try:
-        cm = urllib.request.urlopen(req, timeout=timeout, context=jo_tls.context())
+        if jar is not None:
+            cm = _opener(jar).open(req, timeout=timeout)
+        else:
+            cm = urllib.request.urlopen(req, timeout=timeout, context=jo_tls.context())
     except urllib.error.HTTPError as e:
         if pacer and (e.code == 429 or e.headers.get("Retry-After")):
             pacer.throttled(host, e.code, e.headers.get("Retry-After"))
@@ -335,13 +400,13 @@ def request(url, headers=None, timeout=25, body=None, max_bytes=None,
 
 
 def fetch_any(url, headers=None, timeout=25, body=None, max_bytes=None,
-              pacer=PACER, mode=None, engine=True):
+              pacer=PACER, mode=None, engine=True, session=None):
     """Like request(), but never raises: -> (status, content_type, body, err).
     An HTTP error carries its status and (decoded) body; a transport failure
     is status -1 with the error text in `err`."""
     try:
         st, ct, raw, _h = request(url, headers, timeout, body, max_bytes, pacer,
-                                  mode=mode, engine=engine)
+                                  mode=mode, engine=engine, session=session)
         return st, ct, raw, ""
     except urllib.error.HTTPError as e:
         try:
@@ -352,6 +417,179 @@ def fetch_any(url, headers=None, timeout=25, body=None, max_bytes=None,
         return e.code, e.headers.get("Content-Type", "") if e.headers else "", raw, str(e.reason)
     except Exception as e:
         return -1, "", b"", "%s: %s" % (type(e).__name__, e)
+
+
+# ── forms: lib/hpengine.h `form_url` / `form_fields`, lib/htmlparse.c ──────
+# The form page is read in BYTES (latin-1 keeps every byte as one character),
+# as the engine reads it, so a value goes back byte for byte; a numeric
+# character reference becomes its UTF-8 bytes, as ht_utf8() writes it.
+FORM_ACCEPT = "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8"
+_FORM_ENT = {"amp": 0x26, "lt": 0x3C, "gt": 0x3E, "quot": 0x22, "apos": 0x27,
+             "nbsp": 0xA0}
+_SP = " \t\n\r\f"
+
+
+def _cp_bytes(cp):
+    if cp > 0x10FFFF or 0xD800 <= cp <= 0xDFFF:
+        cp = 0xFFFD
+    return "".join(chr(b) for b in chr(cp).encode("utf-8", "surrogatepass"))
+
+
+def _attr_decode(s):
+    """in_attr_decode(): character references only, nothing collapsed."""
+    out, i, n = [], 0, len(s)
+    while i < n:
+        if s[i] == "&":
+            semi = s.find(";", i, i + 12 if n - i > 12 else n)
+            if semi > 0:
+                e = s[i + 1:semi]
+                cp = None
+                if len(e) > 1 and e[0] == "#":
+                    hx = e[1] in "xX"
+                    d = e[2:] if hx else e[1:]
+                    if d and all(c in ("0123456789abcdefABCDEF" if hx else "0123456789") for c in d):
+                        v = int(d, 16 if hx else 10)
+                        if v > 0:
+                            cp = v
+                elif e in _FORM_ENT:
+                    cp = _FORM_ENT[e]
+                if cp is not None:
+                    out.append(_cp_bytes(cp))
+                    i = semi + 1
+                    continue
+        out.append(s[i])
+        i += 1
+    return "".join(out)
+
+
+def form_inputs(page):
+    """html_inputs() in lib/htmlparse.c: [(name, value, hidden)] for every
+    <input> with a non-empty name, page order, duplicates kept. `page` is the
+    body as bytes, or a str of latin-1 code points."""
+    s = page.decode("latin-1") if isinstance(page, (bytes, bytearray)) else page
+    out, p, n = [], 0, len(s)
+    while True:
+        p = s.find("<", p)
+        if p < 0:
+            break
+        if s.startswith("<!--", p):
+            e = s.find("-->", p + 4)
+            if e < 0:
+                break
+            p = e + 3
+            continue
+        if s[p + 1:p + 6].lower() != "input" or not (p + 6 < n and (s[p + 6] in _SP or s[p + 6] in "/>")):
+            p += 1
+            continue
+        a = p + 6
+        nm = vl = ty = None
+        while True:
+            while a < n and (s[a] in _SP or s[a] == "/"):
+                a += 1
+            if a >= n or s[a] == ">":
+                break
+            an = a
+            while a < n and s[a] not in _SP and s[a] not in "=>/":
+                a += 1
+            aname = s[an:a].lower()
+            while a < n and s[a] in _SP:
+                a += 1
+            av = None
+            if a < n and s[a] == "=":
+                a += 1
+                while a < n and s[a] in _SP:
+                    a += 1
+                if a < n and s[a] in "\"'":
+                    q = s[a]
+                    e = s.find(q, a + 1)
+                    if e < 0:
+                        a = n
+                        break
+                    av = s[a + 1:e]
+                    a = e + 1
+                else:
+                    v0 = a
+                    while a < n and s[a] not in _SP and s[a] != ">":
+                        a += 1
+                    av = s[v0:a]
+            if not aname:
+                if a < n and s[a] != ">":
+                    a += 1
+                continue
+            if aname == "name" and nm is None and av is not None:
+                nm = av
+            elif aname == "value" and vl is None:
+                vl = av if av is not None else ""
+            elif aname == "type" and ty is None and av is not None:
+                ty = av
+        p = a + 1 if a < n else a
+        if nm:
+            out.append((_attr_decode(nm), _attr_decode(vl or ""),
+                        (ty or "").lower() == "hidden"))
+        if p >= n:
+            break
+    return out
+
+
+def _form_enc(v):
+    """hp_urlenc(): every byte but [A-Za-z0-9-_.~] as %XX."""
+    return urllib.parse.quote(v.encode("latin-1", "replace"), safe="")
+
+
+_FORM_TOK = re.compile(r"\{form(?::([^{}]+))?\}")
+
+
+def form_needed(form_fields, templates):
+    """(names that must be on the page, in order; does a template use {form}?)
+    — hp_form_hop(): form_fields first, then every {form:NAME}."""
+    need = []
+    for n in (form_fields or "").split(","):
+        n = n.strip(" ")
+        if n and n not in need:
+            need.append(n)
+    uses_all = False
+    for t in templates:
+        for m in _FORM_TOK.finditer(t or ""):
+            if m.group(1) is None:
+                uses_all = True
+            elif m.group(1) not in need:
+                need.append(m.group(1))
+    return need, uses_all
+
+
+def form_missing(inputs, form_fields, templates):
+    """The required names the page lacks ([] = the form is usable)."""
+    need, uses_all = form_needed(form_fields, templates)
+    names = {n for n, _v, _h in inputs}
+    miss = [n for n in need if n not in names]
+    if uses_all and not (form_fields or "").strip(" ,") and not any(h for _n, _v, h in inputs):
+        miss.append('(any <input type="hidden">, for {form})')
+    return miss
+
+
+def form_expand(s, inputs, form_fields, header=False):
+    """`s` with {form} and {form:NAME} expanded as hp_expand_ctx() does. In a
+    header (`header`) {form:NAME} is the value as written, control
+    characters removed, not URL-encoded."""
+    if not s or "{form" not in s:
+        return s
+    first = {}
+    for n, v, _h in inputs:
+        first.setdefault(n, v)
+    ff, _u = form_needed(form_fields, [])
+    if ff:
+        allv = "&".join("%s=%s" % (_form_enc(n), _form_enc(first[n])) for n in ff if n in first)
+    else:
+        allv = "&".join("%s=%s" % (_form_enc(n), _form_enc(v)) for n, v, h in inputs if h)
+
+    def sub(m):
+        if m.group(1) is None:
+            return allv
+        if m.group(1) not in first:
+            return m.group(0)
+        v = first[m.group(1)]
+        return "".join(c for c in v if " " <= c != "\x7f") if header else _form_enc(v)
+    return _FORM_TOK.sub(sub, s)
 
 
 # ── the wall vocabulary, read from lib/hpengine.c ─────────────────────────
@@ -475,6 +713,76 @@ def self_test():
     check("gzip decoded", decode_content(gzip.compress(b"abc"), "gzip"), b"abc")
     ca = curl_header_args("https://x.example/", None, "json")
     check("curl args carry the agent", ca[ca.index("-A") + 1] if "-A" in ca else None, DEFAULT_UA)
+    # forms: lib/htmlparse.c html_inputs() and hp_expand_ctx()'s {form…}
+    page = (b'<!-- <input type="hidden" name="old" value="x"> -->'
+            b'<input type="hidden" name="__VIEWSTATE" value="a&amp;b+c/=&#x3042;">'
+            b"<INPUT TYPE='HIDDEN' NAME=__EVENTVALIDATION VALUE=ev>"
+            b'<input name="q"><input type="submit" name="go" value="Search">'
+            b'<input value="noname"><inputx name="no">')
+    fi = form_inputs(page)
+    check("form: commented input skipped, nameless dropped, order kept",
+          [n for n, _v, _h in fi], ["__VIEWSTATE", "__EVENTVALIDATION", "q", "go"])
+    check("form: entities decoded, U+3042 as UTF-8 bytes", fi[0][1],
+          "a&b+c/=" + "あ".encode("utf-8").decode("latin-1"))
+    check("form: unquoted upper-case attributes, hidden", fi[1], ("__EVENTVALIDATION", "ev", True))
+    check("form: no value attribute is the empty string", fi[2], ("q", "", False))
+    check("form: {form:NAME} URL-encoded",
+          form_expand("v={form:__VIEWSTATE}&x={form:nope}", fi, None),
+          "v=a%26b%2Bc%2F%3D%E3%81%82&x={form:nope}")
+    check("form: {form} is every hidden input",
+          form_expand("{form}", fi, None), "__VIEWSTATE=a%26b%2Bc%2F%3D%E3%81%82&__EVENTVALIDATION=ev")
+    check("form: {form} is form_fields in their order",
+          form_expand("{form}", fi, "go, __EVENTVALIDATION"), "go=Search&__EVENTVALIDATION=ev")
+    check("form: a declared field the page lacks is missing",
+          form_missing(fi, "__VIEWSTATE,__PREVIOUSPAGE", ["{form:q}"]), ["__PREVIOUSPAGE"])
+    check("form: {form} with no hidden input is missing",
+          len(form_missing([("q", "", False)], None, ["{form}"])), 1)
+    # cookies: host-only, and core/host_cookies.def on the wire
+    import http.server
+    import threading
+    got = {}
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            got[self.path] = self.headers.get("Cookie")
+            self.send_response(200)
+            if self.path == "/set":
+                self.send_header("Set-Cookie", "SID=abc; Path=/")
+            self.send_header("Content-Length", "2")
+            self.end_headers()
+            self.wfile.write(b"ok")
+
+        def log_message(self, *a):
+            pass
+
+    os.environ["no_proxy"] = os.environ["NO_PROXY"] = "127.0.0.1,localhost"
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = "http://127.0.0.1:%d" % srv.server_address[1]
+    try:
+        s1, s2 = Session(), Session()
+        request(base + "/set", pacer=None, session=s1)
+        request(base + "/a", pacer=None, session=s1)
+        check("session: the cookie request 1 set goes on request 2", got.get("/a"), "SID=abc")
+        request(base + "/b", pacer=None, session=s2)
+        check("session: another session does not see it", got.get("/b"), None)
+        request(base + "/c", pacer=None)
+        check("no session: no cookie kept", got.get("/c"), None)
+        HOST_COOKIES["127.0.0.1"] = [("consent", "refuse")]
+        request(base + "/d", pacer=None)
+        check("host_cookies: the listed host gets its cookie", got.get("/d"), "consent=refuse")
+        request(base + "/e", pacer=None, session=s1)
+        check("host_cookies: beside the session's own",
+              sorted((got.get("/e") or "").split("; ")), ["SID=abc", "consent=refuse"])
+    finally:
+        HOST_COOKIES.pop("127.0.0.1", None)
+        srv.shutdown()
+    j = http.cookiejar.CookieJar(policy=_cookie_policy())
+    j.set_cookie(_host_cookie("x.example", "c", "1"))
+    rq = urllib.request.Request("https://evilx.example/")
+    j.add_cookie_header(rq)
+    check("host cookie is host-only (no suffix match)", rq.get_header("Cookie"), None)
+    check("core/host_cookies.def parses (empty is a dict)", isinstance(load_host_cookies(), dict), True)
     for b in bad:
         print("jo_http SELF-TEST FAIL  " + b)
     return not bad
