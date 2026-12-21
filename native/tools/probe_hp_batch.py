@@ -312,6 +312,29 @@ def row_body(r, entity=None, shift=0):
 # jo_http.Pacer, the same pacing every tool here now shares.
 HOST_GAP_MS = 1000
 
+# A TEMPORARY name-resolution failure (EAI_AGAIN) is the local resolver's
+# answer, not the upstream's. Measured 2026-12-21: WSL's DNS proxy
+# (10.255.255.254) resolves one name at a time cleanly and drops lookups when
+# ~38 probe runs each send 8 at once; rows failed NET_ERR "Temporary failure in
+# name resolution" on one run and passed on the next, a different set each
+# time, so a busy resolver read as dead sources. Retried with a backoff; a
+# name that does NOT exist (EAI_NONAME) and every other error are not retried.
+DNS_RETRY_WAITS = (2, 5, 12)
+
+
+def _fetch_dns_retry(url, extra, timeout, body, mode):
+    import time
+    for wait in DNS_RETRY_WAITS + (None,):
+        try:
+            return fetch(url, extra, timeout, body, mode=mode)
+        except urllib.error.URLError as e:
+            if isinstance(e, urllib.error.HTTPError) or wait is None:
+                raise
+            reason = getattr(e, "reason", None)
+            if not (isinstance(reason, socket.gaierror) and reason.errno == socket.EAI_AGAIN):
+                raise
+            time.sleep(wait)
+
 
 def fetch(url, extra, timeout=None, body=None, mode=None):
     """This row's request as the ENGINE makes it (jo_http.engine_headers):
@@ -1024,7 +1047,7 @@ def _judge(r, url, shift=0, entity=None):
     for k, v in bh.items():
         hdrs.setdefault(k, v)            # a declared header wins, as in hp_run
     try:
-        status, ctype, raw = fetch(url, hdrs, row_timeout(r), body, mode=r["mode"])
+        status, ctype, raw = _fetch_dns_retry(url, hdrs, row_timeout(r), body, r["mode"])
     except urllib.error.HTTPError as e:
         # A 401/403 whose body is a JS CHALLENGE (or a rate-limit page) is
         # named as one, as lib/hpengine.c names it: the remedy is not a
