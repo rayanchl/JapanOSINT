@@ -173,3 +173,7 @@ The anchors for POLITICAL_FUNDS and DRONE_REGISTRY are page chrome stored as rec
 
 - 18 FAILED and 4 EMPTY_ALL rows still need a reading while their publisher answers. The candidate types the code suggests are in the TSV values column.
 - 25 gated rows need keys to measure.
+
+## Re-measured 2026-12-21
+
+- **CISA_KEV_GLOBAL**: the 2026-12-13 reading tried a CVE id only. `vuln_world.c:184-186` also matches `vendorProject`, `product`, `vulnerabilityName` and `shortDescription`, so the row was run again (fresh scratch DB each): `Microsoft` (a vendor) `records=459 stored=459`, `Exchange Server` (a product) `records=21 stored=21`, `zqxjv8kw3plm` `records=0 stored=0`, one request each to the full catalog (2,001,245 bytes). Its label is `cve,company,package` (`core/source_accepts.c`).
