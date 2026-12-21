@@ -388,6 +388,29 @@ int  vecindex_fts_arm(db_handle *db, const char *fts_table, const char *key_col,
                       const char *match_expr, int k, vecindex_fused *f);
 /* Score desc, then vector rank (absent last), then key — deterministic. */
 void vecindex_fused_sort(vecindex_fused *f);
+
+/* ---- what a retrieval call reports about its arms ------------------------
+ * ONE shape for every surface that fuses (or could fuse) a vector arm and a
+ * keyword arm, so a client and an operator read the same keys wherever they
+ * look: meta.arms = { mode, fusion, rrf_k, window, fused, fts{used,hits,total,
+ * expr}, vector{used,hits,index,error} }. An arm that did not run says
+ * used=false (and its error, when it failed): never an absent key that reads
+ * as "ran, found nothing". */
+typedef struct {
+  const char *mode;        /* "hybrid" | "vector" */
+  int         window;      /* each arm's top-k window */
+  int         fts_used;    /* the keyword arm ran */
+  long        fts_hits;
+  long        fts_total;   /* every FTS match, or -1 when not counted */
+  const char *fts_expr;    /* the MATCH expression, or NULL */
+  int         vec_used;    /* the vector arm ran */
+  long        vec_hits;
+  const char *vec_index;   /* the vector table, or NULL */
+  const char *vec_error;   /* why it did not run, or NULL */
+  long        fused;       /* the union both arms produced */
+} vecindex_arms;
+/* A new cJSON object the caller owns (and adds its own keys to). */
+cJSON *vecindex_arms_json(const vecindex_arms *a);
 void vecindex_fused_free(vecindex_fused *f);
 
 #endif

@@ -151,6 +151,8 @@ int main(void) {
     cJSON *arms = cJSON_GetObjectItem(cJSON_GetObjectItem(o, "meta"), "arms");
     assert(!strcmp(cJSON_GetObjectItem(arms, "mode")->valuestring, "hybrid"));
     assert(cJSON_IsTrue(cJSON_GetObjectItem(cJSON_GetObjectItem(arms, "vector"), "used")));
+    assert(!strcmp(cJSON_GetObjectItem(arms, "fusion")->valuestring, "rrf"));
+    assert(cJSON_GetObjectItem(arms, "fused") && cJSON_GetObjectItem(arms, "rrf_k"));
     int saw_ja = 0;
     cJSON *r;
     cJSON_ArrayForEach(r, cJSON_GetObjectItem(o, "results")) {

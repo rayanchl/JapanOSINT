@@ -545,10 +545,12 @@ char *semsearchapi_query_ex(db_handle *db, const char *tenant, const char *q,
    * same way /api/intel/items does; a NULL means it yielded no usable token,
    * which is "this arm has nothing to say", not an error. */
   char *matchq = NULL;
+  int fts_ran = 0;
   if (hybrid) {
     matchq = fts_query_expr(q);
     if (matchq) {
       int f = fts_arm(db, tenant, matchq, k, &rf, &L);
+      if (f >= 0) fts_ran = 1;
       if (f > 0) fts_hits = f;
     }
   }
@@ -593,6 +595,12 @@ char *semsearchapi_query_ex(db_handle *db, const char *tenant, const char *q,
     cJSON_AddNumberToObject(meta, "rrf_k", RRF_K);
   }
   cJSON_AddNumberToObject(meta, "fused", L.n);
+  /* The one arms shape every fusing surface reports (lib/vecindex.h). */
+  { vecindex_arms ar = { .mode = hybrid ? "hybrid" : "vector", .window = k,
+                         .fts_used = fts_ran, .fts_hits = fts_hits, .fts_total = -1,
+                         .fts_expr = matchq, .vec_used = 1, .vec_hits = vector_hits,
+                         .vec_index = vs ? vs->table : NULL, .fused = L.n };
+    cJSON_AddItemToObject(meta, "arms", vecindex_arms_json(&ar)); }
   /* Whether the tenant filter ran INSIDE the KNN (false with no tenant, or
    * while a migration of the pre-metadata index is pending). */
   cJSON_AddBoolToObject(meta, "knn_partitioned", partitioned);
@@ -837,6 +845,17 @@ char *semsearchapi_items_hybrid(db_handle *db, const char *tenant,
   cJSON_AddNumberToObject(hy, "fts_hits", fts_hits);
   cJSON_AddNumberToObject(hy, "vector_hits", vector_hits);
   cJSON_AddNumberToObject(hy, "fused", L.n);
+  /* The one arms shape every fusing surface reports (lib/vecindex.h). The
+   * FTS arm here is the feed's own BM25 list; its total is the list itself. */
+  { const cJSON *ee = varm_err ? cJSON_GetObjectItem(varm_err, "error") : NULL;
+    const vecindex_spec *avs = embed_query_spec(db);
+    vecindex_arms ar = { .mode = "hybrid", .window = k,
+                         .fts_used = nf >= 0, .fts_hits = fts_hits, .fts_total = -1,
+                         .vec_used = varm_err == NULL, .vec_hits = vector_hits,
+                         .vec_index = avs ? avs->table : NULL,
+                         .vec_error = cJSON_IsString(ee) ? ee->valuestring : (varm_err ? "unavailable" : NULL),
+                         .fused = L.n };
+    cJSON_AddItemToObject(meta, "arms", vecindex_arms_json(&ar)); }
   cJSON_AddStringToObject(hy, "vector_arm", varm_err ? "unavailable" : "ok");
   if (varm_err) cJSON_AddItemToObject(hy, "vector_arm_error", varm_err);
   cJSON_AddBoolToObject(hy, "vector_filters_in_knn", in_knn);
