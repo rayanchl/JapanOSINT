@@ -775,3 +775,111 @@ HOST_AGENT_KIND(HA_SEC,         "JapanOSINT/1.0 research (%CONTACT%)")
    *     1,779 bytes). The cheapest that passes is HA_CONTACT. */
   HOST_AGENT("dfpi.ca.gov", HA_NOCOLLECTOR)
   HOST_AGENT("www.viaggiatreno.it", HA_CONTACT)
+
+  /* ── batch 94: the 403 hosts of docs/rejected-sources-batch94.*.tsv ──
+   * Bisected 2026-12-21 (crawler-access plan Tier 1 #1): 159 hosts behind
+   * the rows whose reason reads 403, each asked one of its own rejected URLs
+   * under every rung, cheapest first, stopping at the first real content (Git
+   * Bash curl 8.14 / Schannel, -L --compressed, the engine's Accept, >= 2.5 s
+   * between requests to a host; HA_BROWSER with BROWSER_EXTRA_HEADERS). Each
+   * line below then had the passing rung AND the rung beneath it read a
+   * second time: same statuses both times. Body checked by eye for every
+   * line (the JSON, the feed, the page, the xlsx — not a wall).
+   * Status/bytes per rung, "-" = not reached (an earlier rung passed):
+   *                                   engine    nocoll    contact   compat    browser
+   *   andovermaine.gov  (wp-json)     403       200 40810  -
+   *   algercounty.gov   (wp-json)     403       200 21866  -
+   *   atkinsar.gov      (wp-json)     403       200 1716   -
+   *   cameroncountytx.gov (Sucuri)    403       200 9478   -
+   *   ceciltonmd.gov    (wp-json)     403       200 6274   -
+   *   www.dwd.de        (CAP RSS)     403       200 2358   -
+   *   www.iowaattorneygeneral.gov     403       200 2074   -        (RSS)
+   *   actu.fr           (RSS, CF)     403       403       200 6383
+   *   repository.si.edu (DSpace, CF)  403 chl   403 chl   200 34768   nocollector
+   *                                   passed 1 of 3 readings; contact 2 of 2
+   *   7 Blockscout explorers (CF challenge to every agent but compat; search
+   *     JSON under compat): arbitrum./eth./polygon./robinhoodchain.blockscout.com,
+   *     explorer.immutable.com, explorer.arc.io, gnosisscan.io
+   *                                   403 chl   403 chl   403 chl   200
+   *   CloudFront/ELB/S3 fronts refusing every non-Mozilla agent:
+   *     berncoclerk.gov, www.bernco.gov (wp-json), hcpf.colorado.gov,
+   *     shareok.org, ttu-ir.tdl.org (DSpace), sos.tn.gov, www.state.gov,
+   *     www.marianne.net (RSS), dadun.unav.edu (DSpace; its contact rung
+   *     timed out once on the re-read, then 403 twice),
+   *     research-data.urosario.edu.co (Dataverse), www.chusho.meti.go.jp
+   *     (RSS), the seven METI regional bureaus
+   *                                   403       403       403       200
+   *   jscholarship.library.jhu.edu (DSpace, CF)
+   *                                   403 chl   403 chl   403 chl   200 54026
+   *   HA_BROWSER only: every agent naming us refused (Akamai "Access Denied"
+   *     unless noted), the browser profile 200 with the real page:
+   *     www.justice.gov (RSS), www.usmarshals.gov, www.atf.gov, www.dea.gov,
+   *     www.michigan.gov (the MI sanctioned-provider xlsx), snk.jftc.go.jp,
+   *     the regional French titles www.lavoixdunord.fr, www.lest-eclair.fr,
+   *     www.lunion.fr, www.nordlittoral.fr and www.paris-normandie.fr (RSS),
+   *     www.dhhs.nh.gov (plain 403), archive.data.jhu.edu (CF challenge,
+   *     Dataverse JSON), maps.hillingdon.gov.uk (Azure App Gateway, ArcGIS)
+   *                                   403       403       403       403       200
+   *   www.cid.army.mil, www.ncis.navy.mil, www.osi.af.mil (DoD Akamai): the
+   *     same, measured on the host ROOT (200, the real home page, twice); the
+   *     rows' Most-Wanted paths answer 404 to the browser profile, so those
+   *     rows need a new path as well as this line.
+   * CAVEAT: measured with Schannel curl, not through the engine (OpenSSL
+   * libcurl); Akamai fronts have judged the client's TLS and Accept headers
+   * here before (rakuten-bank, CISA/FEMA/ICE above). Run each re-probed row
+   * through the engine before shipping it; a line the engine contradicts
+   * comes out. Not listed: bellinghamwa.gov (engine 403 challenge once, then
+   * 200 three times: the host flaps), and the hosts that refused every rung or
+   * walled every rung (Cloudflare / Akamai / Imperva / AWS WAF / CN WAF). */
+  HOST_AGENT("andovermaine.gov", HA_NOCOLLECTOR)
+  HOST_AGENT("algercounty.gov", HA_NOCOLLECTOR)
+  HOST_AGENT("atkinsar.gov", HA_NOCOLLECTOR)
+  HOST_AGENT("cameroncountytx.gov", HA_NOCOLLECTOR)
+  HOST_AGENT("ceciltonmd.gov", HA_NOCOLLECTOR)
+  HOST_AGENT("www.dwd.de", HA_NOCOLLECTOR)
+  HOST_AGENT("www.iowaattorneygeneral.gov", HA_NOCOLLECTOR)
+  HOST_AGENT("actu.fr", HA_CONTACT)
+  HOST_AGENT("repository.si.edu", HA_CONTACT)
+  HOST_AGENT("arbitrum.blockscout.com", HA_COMPAT)
+  HOST_AGENT("eth.blockscout.com", HA_COMPAT)
+  HOST_AGENT("polygon.blockscout.com", HA_COMPAT)
+  HOST_AGENT("robinhoodchain.blockscout.com", HA_COMPAT)
+  HOST_AGENT("explorer.immutable.com", HA_COMPAT)
+  HOST_AGENT("explorer.arc.io", HA_COMPAT)
+  HOST_AGENT("gnosisscan.io", HA_COMPAT)
+  HOST_AGENT("berncoclerk.gov", HA_COMPAT)
+  HOST_AGENT("www.bernco.gov", HA_COMPAT)
+  HOST_AGENT("hcpf.colorado.gov", HA_COMPAT)
+  HOST_AGENT("shareok.org", HA_COMPAT)
+  HOST_AGENT("ttu-ir.tdl.org", HA_COMPAT)
+  HOST_AGENT("sos.tn.gov", HA_COMPAT)
+  HOST_AGENT("www.state.gov", HA_COMPAT)
+  HOST_AGENT("www.marianne.net", HA_COMPAT)
+  HOST_AGENT("dadun.unav.edu", HA_COMPAT)
+  HOST_AGENT("research-data.urosario.edu.co", HA_COMPAT)
+  HOST_AGENT("jscholarship.library.jhu.edu", HA_COMPAT)
+  HOST_AGENT("www.chusho.meti.go.jp", HA_COMPAT)
+  HOST_AGENT("www.tohoku.meti.go.jp", HA_COMPAT)
+  HOST_AGENT("www.kanto.meti.go.jp", HA_COMPAT)
+  HOST_AGENT("www.chubu.meti.go.jp", HA_COMPAT)
+  HOST_AGENT("www.kansai.meti.go.jp", HA_COMPAT)
+  HOST_AGENT("www.chugoku.meti.go.jp", HA_COMPAT)
+  HOST_AGENT("www.shikoku.meti.go.jp", HA_COMPAT)
+  HOST_AGENT("www.kyushu.meti.go.jp", HA_COMPAT)
+  HOST_AGENT("www.justice.gov", HA_BROWSER)
+  HOST_AGENT("www.usmarshals.gov", HA_BROWSER)
+  HOST_AGENT("www.atf.gov", HA_BROWSER)
+  HOST_AGENT("www.dea.gov", HA_BROWSER)
+  HOST_AGENT("www.michigan.gov", HA_BROWSER)
+  HOST_AGENT("www.dhhs.nh.gov", HA_BROWSER)
+  HOST_AGENT("snk.jftc.go.jp", HA_BROWSER)
+  HOST_AGENT("www.lavoixdunord.fr", HA_BROWSER)
+  HOST_AGENT("www.lest-eclair.fr", HA_BROWSER)
+  HOST_AGENT("www.lunion.fr", HA_BROWSER)
+  HOST_AGENT("www.nordlittoral.fr", HA_BROWSER)
+  HOST_AGENT("www.paris-normandie.fr", HA_BROWSER)
+  HOST_AGENT("archive.data.jhu.edu", HA_BROWSER)
+  HOST_AGENT("maps.hillingdon.gov.uk", HA_BROWSER)
+  HOST_AGENT("www.cid.army.mil", HA_BROWSER)
+  HOST_AGENT("www.ncis.navy.mil", HA_BROWSER)
+  HOST_AGENT("www.osi.af.mil", HA_BROWSER)
