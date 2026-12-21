@@ -99,12 +99,17 @@ Live checks (scratch DB): WEKO3 for a nonsense name → index total 0, 0 of
 * **Phase 1 is not filtered by entity type** — entity types are not known
   until the analysis that also picks phase-1 services. Families fix the
   phase-1 clutter; the type filter applies from round 2.
-* **45 hand-written pivots stay unlabelled** (counted 2026-12-14): those
-  whose 2026-12-13 reading was gated, refused, unanswered or empty, runs
-  that ignore the entity, fixed pages that only filter their own links by
-  it (the 11 Japanese regulator pages among them), PASSWORD_CHECKER and
-  CWE ids. The measurement labelled 43; 36 already carried a hand-table
-  label, 7 were added to `core/source_accepts.c`, and 3 hand-table labels
+* **36 hand-written pivots stay unlabelled** (counted 2026-12-21 on the
+  merge of PR #145 with main 8fdde9b6: `--list-pivots` rows with engine
+  `native` and an empty `route_types`; 45 on 2026-12-14): those whose
+  2026-12-13 reading was gated, refused, unanswered or empty, fixed pages
+  that only filter their own links by it (CAA and JFTC among them),
+  PASSWORD_CHECKER and CWE ids. The 10 listing pages that ignored the
+  entity (EARTHQUAKE_MONITOR, CUSTOMS_TRADE, JPX_SHORT_SELLING, ROSENKA,
+  PMDA_APPROVALS, MHLW_LABOR_VIOLATIONS, MLIT_NEGATIVE_INFO,
+  FSA_ENFORCEMENT, POLITICAL_FUNDS, DRONE_REGISTRY) are scheduled feeds
+  since PR #145 and are no longer pivots. The 2026-12-14 measurement
+  labelled 43; 36 already carried a hand-table label, 7 were added to `core/source_accepts.c`, and 3 hand-table labels
   were corrected (`core/route_labels.def`).
 * **Synonym table omissions** — research, education, science, registry,
   repository, technology, humanitarian … have no single home among the 31
