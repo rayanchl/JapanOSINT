@@ -1,44 +1,118 @@
 id	url	verdict	kind	items	http	bytes	note
-JO94_CNRECORDS_PCCZ_CASES	https://pccz.court.gov.cn/pcajxxw/gkaj/gkajlb	PASS	html-anchors	10	200	27515	
-JO94_CNRECORDS_PCCZ_DOCUMENTS	https://pccz.court.gov.cn/pcajxxw/pcws/wslb	PASS	html-anchors	10	200	18441	
-JO94_CNRECORDS_PCCZ_NOTICES	https://pccz.court.gov.cn/pcajxxw/pcgg/gglb	PASS	html-anchors	10	200	17041	
-JO94_CNRECORDS_GKML_GD	https://www.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=2	PASS	json:articles	100	200	112448	
-JO94_CNRECORDS_GKMLS_GD	https://search.gd.gov.cn/jsonp/site/2?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	217303	
-JO94_CNRECORDS_GKML_GZ	https://www.gz.gov.cn/gkmlpt/api/all/0?page=1&sid=200001	PASS	json:articles	100	200	102483	
-JO94_CNRECORDS_GKMLS_GZ	https://search.gd.gov.cn/jsonp/site/200001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	277389	
+JO94_CNRECORDS_PCCZ_CASES	https://pccz.court.gov.cn/pcajxxw/gkaj/gkajlb	PASS	html-anchors	10	200	26906	
+JO94_CNRECORDS_PCCZ_DOCUMENTS	https://pccz.court.gov.cn/pcajxxw/pcws/wslb	PASS	html-anchors	10	200	18435	
+JO94_CNRECORDS_PCCZ_NOTICES	https://pccz.court.gov.cn/pcajxxw/pcgg/gglb	PASS	html-anchors	10	200	17016	
+JO94_CNRECORDS_GKML_GD	https://www.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=2	PASS	json:articles	100	200	112467	
+JO94_CNRECORDS_GKMLS_GD	https://search.gd.gov.cn/jsonp/site/2?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	217298	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_GZ	https://www.gz.gov.cn/gkmlpt/api/all/0?page=1&sid=200001	PASS	json:articles	100	200	102955	
+JO94_CNRECORDS_GKMLS_GZ	https://search.gd.gov.cn/jsonp/site/200001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	277230	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
 JO94_CNRECORDS_GKML_ZHUHAI	https://www.zhuhai.gov.cn/gkmlpt/api/all/0?page=1&sid=756001	PASS	json:articles	100	200	114116	
-JO94_CNRECORDS_GKMLS_ZHUHAI	https://search.gd.gov.cn/jsonp/site/756001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_IGNORED	json:results	100	200	310119	filter ignored: an impossible entity returned 100 records vs 100 for the real one
-JO94_CNRECORDS_GKML_SHANTOU	https://www.shantou.gov.cn/gkmlpt/api/all/0?page=1&sid=754001	PASS	json:articles	100	200	103453	
-JO94_CNRECORDS_GKMLS_SHANTOU	https://search.gd.gov.cn/jsonp/site/754001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	192137	
-JO94_CNRECORDS_GKML_FOSHAN	https://www.foshan.gov.cn/gkmlpt/api/all/0?page=1&sid=757001	PASS	json:articles	100	200	106840	
-JO94_CNRECORDS_GKMLS_FOSHAN	https://search.gd.gov.cn/jsonp/site/757001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	195510	
+JO94_CNRECORDS_GKML_SHANTOU	https://www.shantou.gov.cn/gkmlpt/api/all/0?page=1&sid=754001	PASS	json:articles	100	200	103349	
+JO94_CNRECORDS_GKMLS_SHANTOU	https://search.gd.gov.cn/jsonp/site/754001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	192142	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_FOSHAN	https://www.foshan.gov.cn/gkmlpt/api/all/0?page=1&sid=757001	PASS	json:articles	100	200	107345	
+JO94_CNRECORDS_GKMLS_FOSHAN	https://search.gd.gov.cn/jsonp/site/757001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	195518	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
 JO94_CNRECORDS_GKML_SG	https://www.sg.gov.cn/gkmlpt/api/all/0?page=1&sid=751001	PASS	json:articles	100	200	115204	
-JO94_CNRECORDS_GKMLS_SG	https://search.gd.gov.cn/jsonp/site/751001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	186866	
-JO94_CNRECORDS_GKML_HEYUAN	https://www.heyuan.gov.cn/gkmlpt/api/all/0?page=1&sid=762001	PASS	json:articles	100	200	95110	
-JO94_CNRECORDS_GKMLS_HEYUAN	https://search.gd.gov.cn/jsonp/site/762001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	176929	
+JO94_CNRECORDS_GKMLS_SG	https://search.gd.gov.cn/jsonp/site/751001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	186860	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_HEYUAN	https://www.heyuan.gov.cn/gkmlpt/api/all/0?page=1&sid=762001	PASS	json:articles	100	200	95152	
+JO94_CNRECORDS_GKMLS_HEYUAN	https://search.gd.gov.cn/jsonp/site/762001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	177036	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
 JO94_CNRECORDS_GKML_HUIZHOU	https://www.huizhou.gov.cn/gkmlpt/api/all/0?page=1&sid=752001	PASS	json:articles	100	200	106611	
-JO94_CNRECORDS_GKMLS_HUIZHOU	https://search.gd.gov.cn/jsonp/site/752001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	194270	
-JO94_CNRECORDS_GKML_SHANWEI	https://www.shanwei.gov.cn/gkmlpt/api/all/0?page=1&sid=660001	PASS	json:articles	100	200	109255	
-JO94_CNRECORDS_GKMLS_SHANWEI	https://search.gd.gov.cn/jsonp/site/660001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	185154	
+JO94_CNRECORDS_GKMLS_HUIZHOU	https://search.gd.gov.cn/jsonp/site/752001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	194274	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_SHANWEI	https://www.shanwei.gov.cn/gkmlpt/api/all/0?page=1&sid=660001	PASS	json:articles	100	200	109167	
+JO94_CNRECORDS_GKMLS_SHANWEI	https://search.gd.gov.cn/jsonp/site/660001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	185154	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
 JO94_CNRECORDS_GKML_DG	https://www.dg.gov.cn/gkmlpt/api/all/0?page=1&sid=769001	PASS	json:articles	100	200	112442	
-JO94_CNRECORDS_GKMLS_DG	https://search.gd.gov.cn/jsonp/site/769001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	186610	
-JO94_CNRECORDS_GKML_ZS	https://www.zs.gov.cn/gkmlpt/api/all/0?page=1&sid=760001	PASS	json:articles	100	200	116459	
-JO94_CNRECORDS_GKMLS_ZS	https://search.gd.gov.cn/jsonp/site/760001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	196914	
-JO94_CNRECORDS_GKML_JIANGMEN	http://www.jiangmen.gov.cn/gkmlpt/api/all/0?page=1&sid=750001	PASS	json:articles	100	200	112642	
-JO94_CNRECORDS_GKMLS_JIANGMEN	https://search.gd.gov.cn/jsonp/site/750001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	282124	
-JO94_CNRECORDS_GKML_ZHANJIANG	https://www.zhanjiang.gov.cn/gkmlpt/api/all/0?page=1&sid=759001	PASS	json:articles	100	200	101424	
-JO94_CNRECORDS_GKMLS_ZHANJIANG	https://search.gd.gov.cn/jsonp/site/759001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	186030	
-JO94_CNRECORDS_GKML_CHAOZHOU	https://www.chaozhou.gov.cn/gkmlpt/api/all/0?page=1&sid=768001	PASS	json:articles	100	200	110731	
-JO94_CNRECORDS_GKMLS_CHAOZHOU	https://search.gd.gov.cn/jsonp/site/768001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_IGNORED	json:results	100	200	196966	filter ignored: an impossible entity returned 100 records vs 100 for the real one
+JO94_CNRECORDS_GKMLS_DG	https://search.gd.gov.cn/jsonp/site/769001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	186608	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_ZS	https://www.zs.gov.cn/gkmlpt/api/all/0?page=1&sid=760001	NET_ERR		0	0	0	timed out
+JO94_CNRECORDS_GKMLS_ZS	https://search.gd.gov.cn/jsonp/site/760001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	196917	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_JIANGMEN	http://www.jiangmen.gov.cn/gkmlpt/api/all/0?page=1&sid=750001	PASS	json:articles	100	200	112620	
+JO94_CNRECORDS_GKMLS_JIANGMEN	https://search.gd.gov.cn/jsonp/site/750001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	282139	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_ZHANJIANG	https://www.zhanjiang.gov.cn/gkmlpt/api/all/0?page=1&sid=759001	PASS	json:articles	100	200	101611	
+JO94_CNRECORDS_GKMLS_ZHANJIANG	https://search.gd.gov.cn/jsonp/site/759001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	186033	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_CHAOZHOU	https://www.chaozhou.gov.cn/gkmlpt/api/all/0?page=1&sid=768001	PASS	json:articles	100	200	110728	
 JO94_CNRECORDS_GKML_SZ	http://www.sz.gov.cn/gkmlpt/api/all/0?page=1&sid=755001	PASS	json:articles	100	200	108214	
-JO94_CNRECORDS_GKMLS_SZ	https://search.gd.gov.cn/jsonp/site/755001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	1179663	
+JO94_CNRECORDS_GKMLS_SZ	https://search.gd.gov.cn/jsonp/site/755001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	1224725	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
 JO94_CNRECORDS_GKML_YUNFU	https://www.yunfu.gov.cn/gkmlpt/api/all/0?page=1&sid=766001	PASS	json:articles	100	200	107881	
-JO94_CNRECORDS_GKMLS_YUNFU	https://search.gd.gov.cn/jsonp/site/766001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	175705	
-JO94_CNRECORDS_GKML_DRC_GD	https://drc.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=135	PASS	json:articles	100	200	117230	
-JO94_CNRECORDS_GKMLS_DRC_GD	https://search.gd.gov.cn/jsonp/site/135?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	167900	
-JO94_CNRECORDS_GKML_GDSTC_GD	http://gdstc.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=172	PASS	json:articles	100	200	115707	
-JO94_CNRECORDS_GKMLS_GDSTC_GD	https://search.gd.gov.cn/jsonp/site/172?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	185786	
+JO94_CNRECORDS_GKMLS_YUNFU	https://search.gd.gov.cn/jsonp/site/766001?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	175698	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_DRC_GD	https://drc.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=135	PASS	json:articles	100	200	117523	
+JO94_CNRECORDS_GKMLS_DRC_GD	https://search.gd.gov.cn/jsonp/site/135?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	167894	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_GDSTC_GD	http://gdstc.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=172	PASS	json:articles	100	200	115617	
+JO94_CNRECORDS_GKMLS_GDSTC_GD	https://search.gd.gov.cn/jsonp/site/172?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	185788	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
 JO94_CNRECORDS_GKML_GDGA_GD	http://gdga.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=145	PASS	json:articles	84	200	96109	
-JO94_CNRECORDS_GKMLS_GDGA_GD	https://search.gd.gov.cn/jsonp/site/145?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	95	200	195356	
-JO94_CNRECORDS_GKML_SMZT_GD	http://smzt.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=178	PASS	json:articles	100	200	102789	
-JO94_CNRECORDS_GKMLS_SMZT_GD	https://search.gd.gov.cn/jsonp/site/178?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	PASS	json:results	100	200	175138	
+JO94_CNRECORDS_GKMLS_GDGA_GD	https://search.gd.gov.cn/jsonp/site/145?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	95	200	195364	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_SMZT_GD	http://smzt.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=178	PASS	json:articles	100	200	102608	
+JO94_CNRECORDS_GKMLS_SMZT_GD	https://search.gd.gov.cn/jsonp/site/178?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	175135	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_COM_GD	https://com.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=201	PASS	json:articles	100	200	104156	
+JO94_CNRECORDS_GKMLS_COM_GD	https://search.gd.gov.cn/jsonp/site/201?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	176297	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_COOP_GD	https://coop.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=150	PASS	json:articles	100	200	102963	
+JO94_CNRECORDS_GKMLS_COOP_GD	https://search.gd.gov.cn/jsonp/site/150?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	70	200	124578	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_CZT_GD	https://czt.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=125	PASS	json:articles	100	200	115572	
+JO94_CNRECORDS_GKMLS_CZT_GD	https://search.gd.gov.cn/jsonp/site/125?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	176570	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_DARA_GD	https://dara.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=182	PASS	json:articles	100	200	111052	
+JO94_CNRECORDS_GKML_DFZ_GD	https://dfz.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=191	PASS	json:articles	100	200	103502	
+JO94_CNRECORDS_GKMLS_DFZ_GD	https://search.gd.gov.cn/jsonp/site/191?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	175382	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_DVA_GD	https://dva.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=243	PASS	json:articles	100	200	104841	
+JO94_CNRECORDS_GKMLS_DVA_GD	https://search.gd.gov.cn/jsonp/site/243?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	180403	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_DZJ_GD	http://dzj.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=132	PASS	json:articles	100	200	100860	
+JO94_CNRECORDS_GKMLS_DZJ_GD	https://search.gd.gov.cn/jsonp/site/132?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	147066	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_EDU_GD	https://edu.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=168	PASS	json:articles	100	200	101756	
+JO94_CNRECORDS_GKMLS_EDU_GD	https://search.gd.gov.cn/jsonp/site/168?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	171247	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_EEA_GD	https://www.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=166	PASS	json:articles	100	200	111265	
+JO94_CNRECORDS_GKMLS_EEA_GD	https://search.gd.gov.cn/jsonp/site/166?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	179531	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_GBDSJ_GD	https://gbdsj.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=223	PASS	json:articles	100	200	107079	
+JO94_CNRECORDS_GKMLS_GBDSJ_GD	https://search.gd.gov.cn/jsonp/site/223?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	175891	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_GDAUDIT_GD	https://gdaudit.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=1	PASS	json:articles	100	200	102943	
+JO94_CNRECORDS_GKMLS_GDAUDIT_GD	https://search.gd.gov.cn/jsonp/site/1?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	92	200	161564	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_GDCSS_GD	https://gdcss.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=190	PASS	json:articles	100	200	111602	
+JO94_CNRECORDS_GKMLS_GDCSS_GD	https://search.gd.gov.cn/jsonp/site/190?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	21	200	40928	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_GDEE_GD	https://gdee.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=160	PASS	json:articles	100	200	113923	
+JO94_CNRECORDS_GKML_GDGRAIN_GD	https://gdgrain.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=136	PASS	json:articles	100	200	108126	
+JO94_CNRECORDS_GKML_GDII_GD	https://gdii.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=171	PASS	json:articles	100	200	112924	
+JO94_CNRECORDS_GKMLS_GDII_GD	https://search.gd.gov.cn/jsonp/site/171?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	228412	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_GDJDJ_GD	http://gdjdj.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=170	PASS	json:articles	100	200	101114	
+JO94_CNRECORDS_GKMLS_GDJDJ_GD	https://search.gd.gov.cn/jsonp/site/170?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	179100	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_GDSHYZF_GD	https://gdshyzhzfzd.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=258	PASS	json:articles	100	200	108050	
+JO94_CNRECORDS_GKMLS_GDSHYZF_GD	https://search.gd.gov.cn/jsonp/site/258?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	90	200	166411	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_GDWSXF_GD	https://gdwsxf.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=248	PASS	json:articles	100	200	101548	
+JO94_CNRECORDS_GKMLS_GDWSXF_GD	https://search.gd.gov.cn/jsonp/site/248?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	26	200	47645	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_GDYJZX_GD	https://gdyjzx.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=192	PASS	json:articles	100	200	110285	
+JO94_CNRECORDS_GKMLS_GDYJZX_GD	https://search.gd.gov.cn/jsonp/site/192?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	56	200	100675	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_GZW_GD	https://gzw.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=195	PASS	json:articles	100	200	111251	
+JO94_CNRECORDS_GKMLS_GZW_GD	https://search.gd.gov.cn/jsonp/site/195?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	201733	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_HENGQIN_GD	https://hengqin.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=277	PASS	json:articles	100	200	111889	
+JO94_CNRECORDS_GKMLS_HENGQIN_GD	https://search.gd.gov.cn/jsonp/site/277?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	184315	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_HRSS_GD	https://hrss.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=186	PASS	json:articles	100	200	111969	
+JO94_CNRECORDS_GKMLS_HRSS_GD	https://search.gd.gov.cn/jsonp/site/186?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	181751	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_HSA_GD	https://hsa.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=245	PASS	json:articles	100	200	106471	
+JO94_CNRECORDS_GKMLS_HSA_GD	https://search.gd.gov.cn/jsonp/site/245?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	178228	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_JGSW_GD	https://jgsw.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=289	PASS	json:articles	100	200	104053	
+JO94_CNRECORDS_GKMLS_JGSW_GD	https://search.gd.gov.cn/jsonp/site/289?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	207768	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_LYJ_GD	https://lyj.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=174	PASS	json:articles	100	200	96202	
+JO94_CNRECORDS_GKMLS_LYJ_GD	https://search.gd.gov.cn/jsonp/site/174?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	178259	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_MPA_GD	https://mpa.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=206	PASS	json:articles	100	200	115667	
+JO94_CNRECORDS_GKML_MZZJW_GD	https://mzzjw.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=180	PASS	json:articles	100	200	109541	
+JO94_CNRECORDS_GKMLS_MZZJW_GD	https://search.gd.gov.cn/jsonp/site/180?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	191860	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_NR_GD	https://nr.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=153	PASS	json:articles	100	200	106874	
+JO94_CNRECORDS_GKML_SFT_GD	http://sft.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=211	PASS	json:articles	100	200	103734	
+JO94_CNRECORDS_GKMLS_SFT_GD	https://search.gd.gov.cn/jsonp/site/211?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	181783	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_SLT_GD	http://slt.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=209	PASS	json:articles	100	200	105514	
+JO94_CNRECORDS_GKMLS_SLT_GD	https://search.gd.gov.cn/jsonp/site/209?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	179184	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_SZYYJ_GD	https://szyyj.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=232	PASS	json:articles	100	200	104383	
+JO94_CNRECORDS_GKMLS_SZYYJ_GD	https://search.gd.gov.cn/jsonp/site/232?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	74	200	138737	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_TD_GD	https://td.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=165	PASS	json:articles	100	200	107180	
+JO94_CNRECORDS_GKML_TYJ_GD	https://tyj.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=213	PASS	json:articles	100	200	106354	
+JO94_CNRECORDS_GKMLS_TYJ_GD	https://search.gd.gov.cn/jsonp/site/213?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	176799	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_WHLY_GD	https://whly.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=175	PASS	json:articles	100	200	110024	
+JO94_CNRECORDS_GKMLS_WHLY_GD	https://search.gd.gov.cn/jsonp/site/175?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	179129	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_WSJKW_GD	https://wsjkw.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=216	PASS	json:articles	100	200	112658	
+JO94_CNRECORDS_GKML_YJGL_GD	https://yjgl.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=122	PASS	json:articles	100	200	107112	
+JO94_CNRECORDS_GKMLS_YJGL_GD	https://search.gd.gov.cn/jsonp/site/122?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	146388	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_ZFCXJST_GD	https://zfcxjst.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=233	PASS	json:articles	100	200	116772	
+JO94_CNRECORDS_GKMLS_ZFCXJST_GD	https://search.gd.gov.cn/jsonp/site/233?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	226743	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_ZFSG_GD	https://zfsg.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=246	PASS	json:articles	100	200	109699	
+JO94_CNRECORDS_GKMLS_ZFSG_GD	https://search.gd.gov.cn/jsonp/site/246?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	181068	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_NYJ_GD	https://drc.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=257	PASS	json:articles	100	200	116855	
+JO94_CNRECORDS_GKMLS_NYJ_GD	https://search.gd.gov.cn/jsonp/site/257?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	188905	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_AMR_GD	https://www.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=144	PASS	json:articles	100	200	109078	
+JO94_CNRECORDS_GKML_GDJYJ_GD	https://www.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=163	PASS	json:articles	100	200	103210	
+JO94_CNRECORDS_GKMLS_GDJYJ_GD	https://search.gd.gov.cn/jsonp/site/163?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	100	200	150866	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made
+JO94_CNRECORDS_GKML_HMO_GD	https://www.gd.gov.cn/gkmlpt/api/all/0?page=1&sid=7	PASS	json:articles	100	200	108598	
+JO94_CNRECORDS_GKMLS_HMO_GD	https://search.gd.gov.cn/jsonp/site/7?callback=cb&page=1&pagesize=100&isgkml=1&text=%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8	FILTER_UNCHECKED	json:results	9	200	16027	impossible-entity request came back ERR (0 RemoteDisconnected: Remote end closed connection without res); the comparison was not made

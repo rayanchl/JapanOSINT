@@ -134,6 +134,9 @@ JSON behind a rendered page.
 
 ## Tier 3: not built, because these fail the "legal" condition
 
+Owner's decision 2026-12-21: no paywall stripping and no posing as Googlebot
+(or any other crawler's agent or referer).
+
 - **CAPTCHA-solving services or models.** A CAPTCHA is an explicit human
   check, and bypassing it is an access-control circumvention.
   - In China this exact act has led to criminal prosecutions (破坏计算机信息系统 /
