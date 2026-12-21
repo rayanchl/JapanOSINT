@@ -12,6 +12,7 @@
 #include <netinet/tcp.h>
 #include <poll.h>
 #include <pthread.h>
+#include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -53,8 +54,8 @@ struct hs_mgr {
   size_t max_body;
   long read_ms, head_ms, idle_ms, body_ms;
   int max_conns;
-  int max_per_peer;              /* open connections one non-loopback address may hold */
-  int cap_loopback;              /* apply max_per_peer to loopback peers too */
+  _Atomic int max_per_peer;            /* open connections one non-loopback address may hold */
+  _Atomic int cap_loopback;            /* apply max_per_peer to loopback peers too */
   long long accept_pause_until;  /* EMFILE/ENFILE: listeners left out of poll until then */
   /* the wakeup queue: the only state another thread touches */
   pthread_mutex_t wmu;

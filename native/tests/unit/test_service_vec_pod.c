@@ -8,6 +8,23 @@
 #include "../../core/service_vec_pod.c"
 #include "embed_stub.h"
 #include <assert.h>
+#include <pthread.h>
+#include <time.h>
+
+/* Raises ctx.cancel once the stub has seen `want` more POSTs than at `base`:
+ * the pod checks it between passes, so the tick ends after the first pass
+ * that crosses the line, however long a pass takes (a wall-clock budget made
+ * this test fail under ThreadSanitizer, where one pass alone outlasts it). */
+typedef struct { volatile int cancel; volatile int done; int base, want; } watch_t;
+static void *watch_main(void *p) {
+  watch_t *w = p;
+  while (!w->done) {
+    if (estub_posts() - w->base > w->want) { w->cancel = 1; break; }
+    struct timespec ts = { 0, 20 * 1000 * 1000 };
+    nanosleep(&ts, NULL);
+  }
+  return NULL;
+}
 
 static int g_fail = 0;
 static void ok(int c, const char *w) {
@@ -60,19 +77,27 @@ int main(void) {
   } else {
     estub_use();
     /* One pass per tick (JO_SVEC_RUN_SEC=0) of at most 256 cards, then the
-     * same with passes back to back for 3 s: the second tick must run more
-     * than one pass, i.e. send more than one pass's worth of requests. */
+     * same with passes back to back: the second tick must run more than one
+     * pass, i.e. send more than twice one pass's worth of requests. It is
+     * ended by a watcher counting requests, not by the clock. */
     setenv("JO_SVEC_MAX_PER_RUN", "256", 1);
     setenv("JO_SVEC_RUN_SEC", "0", 1);
     int posts = estub_posts();
     ok(run(&ctx, &sink) == 0, "tick against a live embedding server returns 0");
     int one = estub_posts() - posts;
     ok(one > 0, "and it embedded the service catalogue (requests were sent)");
-    setenv("JO_SVEC_RUN_SEC", "3", 1);
+    setenv("JO_SVEC_RUN_SEC", "3600", 1);
     posts = estub_posts();
+    watch_t w = { 0, 0, posts, 2 * one };
+    ctx.cancel = &w.cancel;
+    pthread_t th;
+    assert(pthread_create(&th, NULL, watch_main, &w) == 0);
     ok(run(&ctx, &sink) == 0, "a tick on an incomplete index returns 0");
+    w.done = 1;
+    pthread_join(th, NULL);
+    ctx.cancel = NULL;
     int many = estub_posts() - posts;
-    printf("    requests: one pass %d, a 3 s tick %d\n", one, many);
+    printf("    requests: one pass %d, a tick of back-to-back passes %d\n", one, many);
     ok(many > 2 * one, "an incomplete index is built in passes back to back, not one per tick");
     unsetenv("JO_SVEC_MAX_PER_RUN");
     setenv("JO_SVEC_RUN_SEC", "0", 1);

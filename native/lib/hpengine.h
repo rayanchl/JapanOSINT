@@ -117,6 +117,25 @@ typedef enum {
  *   {qa}/{qb}  the halves of a "system:name" or "system/name" entity, split at
  *            the first ':' or '/' ({qa} lower-cased); same no-fire rule
  *   {key}    credential from key_env        {keyb64}  base64("<key>:")
+ *   {key1}/{key2}  a key stored "first:second", split at the first ':'
+ *            (client id and secret, e-mail and password); the row does not
+ *            fire when the key holds no ':'
+ *   {keybasic} base64 of the key as stored, for a basic-auth pair kept whole
+ *   {token}  the access token token_url exchanged the key for (headers only)
+ *   {qptr}   reverse-DNS name of an IP entity (d.c.b.a.in-addr.arpa, or the
+ *            ip6.arpa nibbles); the row does not fire for a non-address
+ *   {qbin}   at most the first 8 digits of the entity (a card BIN/IIN); a
+ *            row using it does not fire for fewer than 6 digits, and never
+ *            sends more than 8
+ *   {qaddr}  one PUBLIC address the host entity resolves to (IPv4 first);
+ *            resolved only for a row that names it, and never a loopback,
+ *            private, link-local or CGNAT address — the row does not fire
+ *   {qjson}  the entity inside a quoted JSON string in a POST body: '"' and
+ *            '\\' backslash-escaped, a control character as \u00XX; not
+ *            URL-encoded. Use it where {Q} would end the string
+ *   {qsql}   the entity inside a quoted SQL string literal, then URL-encoded
+ *   {qpath}  the entity as PATH segments, each encoded and '/' kept
+ *            ("gb/00102498"); never fires for an empty, "." or ".." segment
  *   {ago:<seconds>}  RFC 3339 UTC of (now - seconds). NOT entity-derived: it
  *            is for an upstream whose only ordering is "everything at or
  *            after this instant" and which offers no reverse order and no
@@ -155,6 +174,27 @@ typedef struct hp_source {
   const char *content_type;   /* NULL → "application/json" when posting    */
   const char *headers[5];     /* extra header templates, NULL-terminated   */
   const char *key_env;        /* required credential env var; NULL = free  */
+  /* A SECOND credential variable, for a service whose credential is two values
+   * (a client id and its secret, an account and its password). When set,
+   * {key1} is key_env's value and {key2} this one's, and {keybasic} is
+   * base64("<key1>:<key2>"); the run is gated until BOTH are set. Without it a
+   * row can still take two values from one variable stored "first:second".
+   * Two variables match how the tree already names them (flight_adsb.c reads
+   * OPENSKY_CLIENT_ID and OPENSKY_CLIENT_SECRET). */
+  const char *key_env2;
+  /* OAuth: an upstream that refuses the credential itself and wants a token
+   * minted from it. Once a run the engine POSTs `token_body` (entity and key
+   * tokens expanded; JSON when it starts with '{', else a form) to
+   * `token_url`, reads the string at `token_path` (default "access_token")
+   * and offers it as {token}, which belongs in a header:
+   *   key_env=OPENSKY_CLIENT   (stored "client_id:client_secret")
+   *   token_url=https://auth.opensky-network.org/…/openid-connect/token
+   *   token_body=grant_type=client_credentials&client_id={key1}&client_secret={key2}
+   *   header1=Authorization: Bearer {token}
+   * A refused token request is rc=-1 and the run makes no data request. */
+  const char *token_url;
+  const char *token_body;
+  const char *token_path;
 
   /* JSON shaping. All optional: with no array_path the engine finds the
    * densest array of objects itself, and with no *_keys it falls back to a

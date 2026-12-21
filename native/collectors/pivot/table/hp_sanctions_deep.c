@@ -34,7 +34,7 @@ static const hp_source HP_SANCTIONS[] = {
     .tags = "\"sanctions\",\"screening\"", .key_env = OS_KEY, .headers = OS_AUTH,
     .free_tier = 1, .url = OS_BASE "/match/default?algorithm=best",
     .post_body = "{\"queries\":{\"q1\":{\"schema\":\"Thing\",\"properties\":"
-                 "{\"name\":[\"{Q}\"]}}}}",
+                 "{\"name\":[\"{qjson}\"]}}}}",
     .array_path = "responses.q1.results", .title_keys = "caption", .id_keys = "id",
     .description = "Fuzzy screening with match scores rather than substring hits — "
       "each candidate carries its score, features and the datasets it comes from, "

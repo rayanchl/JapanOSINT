@@ -1,6 +1,6 @@
 id	beat	origin	probe	probe_shape	probe_records	filter_check	emit	emitted	available	entity	measured
-SSLLABS_ANALYZE_CACHED	catalogue	OSINTsaas catalogue row 443	PASS	json:.	1	FILTER_UNCHECKED: real entity returned 1 record(s) and an impossible one 1 — too small to tell a filter from a coincidence	OK	1	1	www.ssllabs.com	2026-12-05
-BINLIST_BIN_LOOKUP	catalogue	OSINTsaas catalogue row 898	PASS	json:.	1	FILTER_UNCHECKED: impossible-entity request came back HTTP_ERR (400 Bad Request); the comparison was not made	OK	1	1	45717360	2026-12-05
+SSLLABS_ANALYZE_CACHED	catalogue	OSINTsaas catalogue row 443; re-pointed 2026-12-06 to getEndpointData?fromCache=on (stored report only, never starts a scan): www.ssllabs.com 1 record, github.com no stored report, no record	PASS	json:.	1	FILTER_UNCHECKED: real entity returned 1 record(s) and an impossible one 1 — too small to tell a filter from a coincidence	OK	1	1	www.ssllabs.com	2026-12-05
+BINLIST_BIN_LOOKUP	catalogue	OSINTsaas catalogue row 898; 2026-12-06 sends {qbin} (at most 8 digits): 4571736000000000 asked as 45717360, 1 record	PASS	json:.	1	FILTER_UNCHECKED: impossible-entity request came back HTTP_ERR (400 Bad Request); the comparison was not made	OK	1	1	45717360	2026-12-05
 OPENIBAN_VALIDATE	catalogue	OSINTsaas catalogue row 900	PASS	json:.	1	FILTER_UNCHECKED: real entity returned 1 record(s) and an impossible one 1 — too small to tell a filter from a coincidence	OK	1	1	DE89370400440532013000	2026-12-05
 PROXYCHECK_IP	catalogue	OSINTsaas catalogue row 1126	PASS	json:.	1	FILTER_UNCHECKED: real entity returned 1 record(s) and an impossible one 1 — too small to tell a filter from a coincidence	OK	1	1	8.8.8.8	2026-12-05
 LOCALCALLINGGUIDE_NPA_PREFIXES	catalogue	OSINTsaas catalogue row 1607	PASS	xml:prefixdata	2149	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 <?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE root [ <!EN); the comparison was not made	OK	2149	2149	907	2026-12-05
@@ -106,15 +106,125 @@ JO70_REF_UKDATA_COM_BE454	reffeeds	OSINTsaas catalogue reference row (second pas
 JO70_REF_WEBZ_IO_EA5D4	reffeeds	OSINTsaas catalogue reference row (second pass)	CHALLENGE (python probe; the engine client is not challenged)			n/a (scheduled feed, no entity)	OK	7	7		2026-12-06
 JO70_REF_WINDWARD_AI_0B99B	reffeeds	OSINTsaas catalogue reference row (second pass)	CHALLENGE (python probe; the engine client is not challenged)			n/a (scheduled feed, no entity)	OK	12	12		2026-12-06
 JO70_REF_POLITIFACT_COM_4F01A	reffeeds	OSINTsaas catalogue reference row (second pass)	CHALLENGE (python probe; the engine client is not challenged)			n/a (scheduled feed, no entity)	OK	10	10		2026-12-06
-GHOSTARCHIVE_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	20	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 ); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	20	20	example.com	2026-12-06
-ONION_LIVE_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	12	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 <!DOCTYPE html> <html lang=""en"">     <head>         <meta ch); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	12	12	market	2026-12-06
+GHOSTARCHIVE_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	20	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 ); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	220	220	example.com	2026-12-06
+ONION_LIVE_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	12	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 <!DOCTYPE html> <html lang=""en"">     <head>         <meta ch); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	92	92	market	2026-12-06
 UK_COMPANIESINTHEUK_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	50	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 <!doctype html> <html lang=""en""> <head>   <meta charset=""utf); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	50	50	data	2026-12-06
 EMAIL_FORMAT_DOMAIN_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	5926	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 <!DOCTYPE HTML PUBLIC ""-//W3C//DTD HTML 4.01 Transitional//E); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	5926	5926	data	2026-12-06
-UCI_ML_DATASET_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	10	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 <!DOCTYPE html> <html lang=""en"" data-theme=""light"">   <head>); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	10	10	data	2026-12-06
+UCI_ML_DATASET_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	10	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 <!DOCTYPE html> <html lang=""en"" data-theme=""light"">   <head>); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	461	461	data	2026-12-06
 NEWSNOW_UK_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	95	FILTER_UNCHECKED: impossible-entity request came back HTTP_ERR (404 Not Found); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	95	95	data	2026-12-06
-VIRTUALBOX_TRAC_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	10	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200   <!DOCTYPE html> <html lang=""en"">   <head>     <!-- # block); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	10	10	data	2026-12-06
+VIRTUALBOX_TRAC_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	10	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200   <!DOCTYPE html> <html lang=""en"">   <head>     <!-- # block); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	167	167	data	2026-12-06
 BISHOPFOX_SITE_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	15	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200     <!DOCTYPE html> <html lang=""en-US""> <head>     <meta cha); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	15	15	bank	2026-12-06
 TEAM_CYMRU_SITE_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	17	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 <!DOCTYPE html><!-- Last Published: Thu Dec 03 2026 19:55:02); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	17	17	data	2026-12-06
 MAGNET_FORENSICS_SITE_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	6	FILTER_UNCHECKED: impossible-entity request came back RATE_LIMITED (200 rate-limit page: measure the budget, then core/hostgate.c); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	6	6	data	2026-12-06
 IPLOCATION_NET_SITE_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	8	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 <!DOCTYPE html> <html lang=""en"">     <head>         <meta ch); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	8	8	data	2026-12-06
 JO70_REF_DBPEDIA_ORG_FEED	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	rss	10	n/a (scheduled feed, no entity)	OK	10	10		2026-12-06
+JO70_REFWP_BIPA_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	11	n/a (scheduled, no entity)	OK	11	11		2026-12-06
+JO70_REFWP_CAA_NEWS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	1098	1098		2026-12-06
+JO70_REFWP_CRYSTALINTELLIGENCE_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	503	503		2026-12-06
+JO70_REFWP_CONSTELLAINTELLIGENCE_NEWS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	15	n/a (scheduled, no entity)	OK	15	15		2026-12-06
+JO70_REFWP_CONSTELLAINTELLIGENCE_REPORTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFWP_DMARCIAN_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	272	272		2026-12-06
+JO70_REFWP_FLASHPOINT_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	718	718		2026-12-06
+JO70_REFWP_FLASHPOINT_NEWS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	284	284		2026-12-06
+JO70_REFWP_FLASHPOINT_REPORT	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	27	n/a (scheduled, no entity)	OK	27	27		2026-12-06
+JO70_REFWP_FLASHPOINT_RESEARCH	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	32	n/a (scheduled, no entity)	OK	32	32		2026-12-06
+JO70_REFWP_KE_LA_RESEARCH	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	39	n/a (scheduled, no entity)	OK	39	39		2026-12-06
+JO70_REFWP_KE_LA_PRESS_RELEASE	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	16	n/a (scheduled, no entity)	OK	16	16		2026-12-06
+JO70_REFWP_KE_LA_NEWSROOM	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	237	237		2026-12-06
+JO70_REFWP_OPENSTATES_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	288	288		2026-12-06
+JO70_REFWP_OPENSTATES_NEWS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	29	n/a (scheduled, no entity)	OK	29	29		2026-12-06
+JO70_REFWP_POLITICALMONEYLINE_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	87	n/a (scheduled, no entity)	OK	87	87		2026-12-06
+JO70_REFWP_SA_NEWS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	93	n/a (scheduled, no entity)	OK	93	93		2026-12-06
+JO70_REFWP_SA_GUIDES	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	184	184		2026-12-06
+JO70_REFWP_SENSITY_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	39	n/a (scheduled, no entity)	OK	39	39		2026-12-06
+JO70_REFWP_VFSC_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	3	n/a (scheduled, no entity)	OK	3	3		2026-12-06
+DNS_GOOGLE_PTR	recovered	OSINTsaas handler subdomain_osint.c (two PTR lookups)	PASS	json:Answer	1	PASS	OK	1	1	8.8.8.8	2026-12-06
+KAKEN_GRANT_SEARCH	recovered	OSINTsaas handler academic_search.c	FILTER_UNCHECKED	html-anchors	215	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 <!DOCTYPE html> <html>   <head>        <!-- Google Tag Manag); the comparison was not made	OK	694	694	機械学習	2026-12-06
+JO70_REFAPI_LU_DAC_NEWS	refapi	OSINTsaas catalogue reference row 117 (Luxembourg Aircraft Register)	PASS	rss	50	n/a (scheduled, no entity)	OK	50	50		2026-12-06
+JO70_REFAPI_NCEI_NEWS	refapi	OSINTsaas catalogue reference row 994 (NEXRAD Data Inventory Search	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFAPI_IATA_PRESS	refapi	OSINTsaas catalogue reference row 1320 (IATA ONE Record / Cargo)	PASS	rss	50	n/a (scheduled, no entity)	OK	50	50		2026-12-06
+JO70_REFAPI_FR_CNOM_NEWS	refapi	OSINTsaas catalogue reference row 1633	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFAPI_EE_MAARUUM_NEWS	refapi	OSINTsaas catalogue reference row 1657 (Estonia Land Board	PASS	rss	100	n/a (scheduled, no entity)	OK	100	100		2026-12-06
+JO70_REFAPI_EE_TRANSPORDIAMET_NEWS	refapi	OSINTsaas catalogue reference row 2160	PASS	rss	100	n/a (scheduled, no entity)	OK	100	100		2026-12-06
+JO70_REFAPI_US_HOUSE_MEMBERS	refapi	OSINTsaas catalogue reference row 1614 (US House Financial Disclosures)	PASS	xml:member	441	n/a (scheduled, no entity)	OK	441	441		2026-12-06
+OPENARCH_RECORDS_SEARCH	refapi	OSINTsaas catalogue reference row 972 (Netherlands Open Archieven)	FILTER_UNCHECKED	json:response.docs	9	FILTER_UNCHECKED: impossible-entity request came back PATH_UNRESOLVED (200 array_path 'response.docs' not present in the response); the comparison was not made	OK	9	9	Rembrandt van Rijn	2026-12-06
+TONAPI_ACCOUNT	refapi	OSINTsaas catalogue reference row 577 (TON API)	FILTER_UNCHECKED	json:.	1	FILTER_UNCHECKED: impossible-entity request came back HTTP_ERR (400 Bad Request); the comparison was not made	OK	1	1	EQCD39VS5jcptHL8vMjEXrzGaRcCVYto7HUn4bpAOg8xqB2N	2026-12-06
+WEBSITE_INFORMER_DOMAIN_SEARCH	refapi	OSINTsaas catalogue reference row 803 (Website Informer)	FILTER_UNCHECKED	html-anchors	15	FILTER_UNCHECKED: "impossible-entity request came back UNPARSEABLE (200 <!DOCTYPE html> <html lang=""en""> 	OK	15	15	google	2026-12-06
+JO70_REFHTML_CZ_NSOUD_DECISIONS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	261	n/a (scheduled, no entity)	OK	261	261		2026-12-06
+JO70_REFHTML_CZ_NSOUD_SCHEDULE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	62	n/a (scheduled, no entity)	OK	62	62		2026-12-06
+JO70_REFHTML_FORTIGUARD_OUTBREAKALERT	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	20	n/a (scheduled, no entity)	OK	20	20		2026-12-06
+JO70_REFHTML_FORTIGUARD_THREATSIGNAL	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_APPCONTROL	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_ASCHECKSUM	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_ASURI	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_ASIP	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_ANTIVIRUSDATABASE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_IPSDATABASE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_WEBFILTERING	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_WEBSECURITY	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_MOBILE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_EPVULN	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_IRDB	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	7	n/a (scheduled, no entity)	OK	7	7		2026-12-06
+JO70_REFHTML_FORTIGUARD_BOTNETDOM	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_ISDB	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_INDSEC	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_IOTAPP	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_OTAPP	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_OTIPS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_FMWP	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FORTIGUARD_FORTIDAST	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	4	n/a (scheduled, no entity)	OK	4	4		2026-12-06
+JO70_REFHTML_FORTIGUARD_FIRMWARE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	87	n/a (scheduled, no entity)	OK	87	87		2026-12-06
+JO70_REFHTML_RIPE_NCC_NEWS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	20	n/a (scheduled, no entity)	OK	20	20		2026-12-06
+JO70_REFHTML_RIPE_NCC_EVENTS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	20	n/a (scheduled, no entity)	OK	20	20		2026-12-06
+JO70_REFHTML_RIPE_NCC_MEMBER_UPDATES	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	20	n/a (scheduled, no entity)	OK	20	20		2026-12-06
+JO70_REFHTML_RIPE_NCC_NOG_EVENTS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	6	n/a (scheduled, no entity)	OK	6	6		2026-12-06
+JO70_REFHTML_RIPE_NCC_STATUS_HISTORY	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	25	n/a (scheduled, no entity)	OK	25	25		2026-12-06
+JO70_REFHTML_IT_INPS_NEWS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	50	n/a (scheduled, no entity)	OK	50	50		2026-12-06
+JO70_REFHTML_IT_INPS_COMUNICATI	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	50	n/a (scheduled, no entity)	OK	50	50		2026-12-06
+JO70_REFHTML_IT_INPS_CIRCOLARI	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	50	n/a (scheduled, no entity)	OK	50	50		2026-12-06
+JO70_REFHTML_IT_INPS_MESSAGGI	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	50	n/a (scheduled, no entity)	OK	50	50		2026-12-06
+JO70_REFHTML_IT_INPS_GARE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	50	n/a (scheduled, no entity)	OK	50	50		2026-12-06
+JO70_REFHTML_IT_INPS_SENTENZE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_ES_AEAT_SEDE_TODAS_NOTICIAS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	25	n/a (scheduled, no entity)	OK	25	25		2026-12-06
+JO70_REFHTML_ES_AEAT_ADUANAS_NOVEDADES	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	25	n/a (scheduled, no entity)	OK	25	25		2026-12-06
+JO70_REFHTML_ES_AEAT_IMPUESTOS_ESPECIALES_MEDIOAMBIENTALE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	22	n/a (scheduled, no entity)	OK	22	22		2026-12-06
+JO70_REFHTML_ES_AEAT_AVISO_SEGURIDAD_NOVEDADES	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	17	n/a (scheduled, no entity)	OK	17	17		2026-12-06
+JO70_REFHTML_ES_AEAT_COLABORACION_ADMINISTRACIONES_PUBLIC	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	12	n/a (scheduled, no entity)	OK	12	12		2026-12-06
+JO70_REFHTML_ES_AEAT_ESTADISTICAS_ACTUALIDAD_TODAS_ESTADI	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	25	n/a (scheduled, no entity)	OK	25	25		2026-12-06
+JO70_REFHTML_ES_AEAT_PUEDE_INTERESAR_ANALISIS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	25	n/a (scheduled, no entity)	OK	25	25		2026-12-06
+JO70_REFHTML_ES_AEAT_SALA_PRENSA_NOTAS_PRENSA	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	25	n/a (scheduled, no entity)	OK	25	25		2026-12-06
+JO70_REFHTML_ES_AEAT_PUEDE_INTERESAR_SOBRE_AGENCIA_TRIBUT	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	25	n/a (scheduled, no entity)	OK	25	25		2026-12-06
+JO70_REFHTML_FR_ARCEP_AVIS_ET_DECISIONS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	100	n/a (scheduled, no entity)	OK	100	100		2026-12-06
+JO70_REFHTML_FR_ARCEP_PRISES_DE_PAROLE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	100	n/a (scheduled, no entity)	OK	100	100		2026-12-06
+JO70_REFHTML_FR_ARCEP_COMMUNIQUES_DE_PRESSE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	100	n/a (scheduled, no entity)	OK	100	100		2026-12-06
+JO70_REFHTML_FR_ARCEP_PUBLICATIONS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	15	n/a (scheduled, no entity)	OK	15	15		2026-12-06
+JO70_REFHTML_FR_ARCEP_FIL_DINFOS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FR_ARCEP_GUICHET_DATTRIBUTION_DES_FREQUENCE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	18	n/a (scheduled, no entity)	OK	18	18		2026-12-06
+JO70_REFHTML_FR_ARCEP_MARCHES_PUBLICS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	1	n/a (scheduled, no entity)	OK	1	1		2026-12-06
+JO70_REFHTML_FR_ARCEP_GRAND_DOSSIER_RESEAUX_FIXES	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	8	n/a (scheduled, no entity)	OK	8	8		2026-12-06
+JO70_REFHTML_FR_ARCEP_GRAND_DOSSIER_RESEAUX_MOBILES	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FR_ARCEP_GRAND_DOSSIER_INTERNET_ET_NUMERIQU	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_FR_ARCEP_GRAND_DOSSIER_POSTAL_ET_COLIS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	2	n/a (scheduled, no entity)	OK	2	2		2026-12-06
+JO70_REFHTML_FR_ARCEP_GRAND_DOSSIER_AUTRES_DOSSIERS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFHTML_US_NIST_EVENTS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	29	n/a (scheduled, no entity)	OK	29	29		2026-12-06
+JO70_REFHTML_US_NIST_TAKING_MEASURE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	40	n/a (scheduled, no entity)	OK	40	40		2026-12-06
+JO70_REFHTML_US_NIST_BLOGRIGE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	40	n/a (scheduled, no entity)	OK	40	40		2026-12-06
+JO70_REFHTML_US_NIST_MANUFACTURING_INNOVATION_BLOG	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	rss	40	n/a (scheduled, no entity)	OK	40	40		2026-12-06
+JO70_REFHTML_17TRACK_CARRIERS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	json:.	3631	n/a (scheduled, no entity)	OK	3631	3631		2026-12-06
+JO70_REFHTML_US_CENSUS_API_CATALOG	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	json:dataset	1806	n/a (scheduled, no entity)	OK	1806	1806		2026-12-06
+JO70_REFHTML_US_GSA_DATA_CATALOG	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	json:dataset	344	n/a (scheduled, no entity)	OK	344	344		2026-12-06
+JO70_REFHTML_US_PACER_CMECF_COURTS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	json:data	210	n/a (scheduled, no entity)	OK	210	210		2026-12-06
+JO70_REFHTML_WHOISXML_NRD_SAMPLE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	csv	1000	n/a (scheduled, no entity)	OK	1000	1000		2026-12-06
+JO70_REFHTML_WHOISXML_TYPOSQUAT_SAMPLE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	csv	1000	n/a (scheduled, no entity)	OK	1000	1000		2026-12-06
+JO70_REFHTML_WHOISXML_EWPF_SAMPLE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	csv	1000	n/a (scheduled, no entity)	OK	1000	1000		2026-12-06
+JO70_REFHTML_WHOISXML_DGA_SAMPLE	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	csv	1000	n/a (scheduled, no entity)	OK	1000	1000		2026-12-06
+JO70_REFHTML_OURAIRPORTS_COMMENTS	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	csv	17945	n/a (scheduled, no entity)	OK	16460	16460		2026-12-06
+JO70_REFHTML_TRANCO_TOP_1M	refhtml	OSINTsaas reference-row homepage link, HTML page read (third pass)	PASS	text-lines	1000000	n/a (scheduled, no entity)	OK	1000000	1000000		2026-12-06
+JO70_REFHTML_IMF_WEO_COUNTRIES	refhtml	OSINTsaas reference-row homepage link, HTML page read (fourth pass, index_url)	PASS	xlsx:Countries	8668	n/a (scheduled, no entity)	OK	8668	8668		2026-12-06
+JO70_REFHTML_IMF_WEO_COUNTRY_GROUPS	refhtml	OSINTsaas reference-row homepage link, HTML page read (fourth pass, index_url)	PASS	xlsx:Country Groups	689	n/a (scheduled, no entity)	OK	689	689		2026-12-06
+JO70_REFHTML_IMF_WEO_COMMODITY_PRICES	refhtml	OSINTsaas reference-row homepage link, HTML page read (fourth pass, index_url)	PASS	xlsx:Commodity Prices	75	n/a (scheduled, no entity)	OK	75	75		2026-12-06
+JO70_REFHTML_IMF_WEO_GROUP_COMPOSITION	refhtml	OSINTsaas reference-row homepage link, HTML page read (fourth pass, index_url)	PASS	xlsx:Country Group Composition	626	n/a (scheduled, no entity)	OK	626	626		2026-12-06
+JO70_REFHTML_IMF_WEO_HIST_NGDP_RPCH	refhtml	OSINTsaas reference-row homepage link, HTML page read (fourth pass, index_url)	PASS	xlsx:ngdp_rpch	8844	n/a (scheduled, no entity)	OK	8844	8844		2026-12-06
+JO70_REFHTML_IMF_WEO_HIST_PCPI_PCH	refhtml	OSINTsaas reference-row homepage link, HTML page read (fourth pass, index_url)	PASS	xlsx:pcpi_pch	8844	n/a (scheduled, no entity)	OK	8844	8844		2026-12-06
+JO70_REFHTML_IMF_WEO_HIST_BCA_GDP_BP6	refhtml	OSINTsaas reference-row homepage link, HTML page read (fourth pass, index_url)	PASS	xlsx:bca_gdp_bp6	8844	n/a (scheduled, no entity)	OK	8844	8844		2026-12-06
+JO70_REFHTML_TR_SHGM_HELIPORTS	refhtml	OSINTsaas reference-row homepage link, HTML page read (fourth pass, index_url)	PASS	xlsx:Sayfa1	86	n/a (scheduled, no entity)	OK	86	86		2026-12-06

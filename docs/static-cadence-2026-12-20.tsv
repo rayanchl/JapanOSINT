@@ -36239,6 +36239,9 @@ JO69_WP_YTMOCA_USERS	wordpress-static	2592000	86400	url shape	ytmoca.jp — auth
 JO69_WP_YUBUJIMA_USERS	wordpress-static	2592000	86400	url shape	由布島  /  亜熱帯植物楽園 — author/staff register (WordPress REST)
 JO69_WP_YUINOZOMIHOSPITAL_USERS	wordpress-static	2592000	86400	url shape	結のぞみ病院 — author/staff register (WordPress REST)
 JO69_WP_ZENJINKAIGROUP_USERS	wordpress-static	2592000	86400	url shape	善仁会グループ — author/staff register (WordPress REST)
+JO70_REFHTML_US_CENSUS_API_CATALOG	dataset-catalogue	604800	604800	url shape	U.S. Census Bureau - API dataset catalogue
+JO70_REFHTML_US_GSA_DATA_CATALOG	dataset-catalogue	604800	604800	url shape	U.S. General Services Administration - data catalogue
+JO70_REFHTML_US_PACER_CMECF_COURTS	dataset-catalogue	604800	604800	url shape	PACER - federal court CM/ECF directory
 JO71_SOCRATA_0006A37AF1	declared-static	604800	604800	declared 604800 s, no volatile word	data.kcmo.org - Illegal Dumping Statistics
 JO71_SOCRATA_00368B42FF	declared-static	604800	604800	declared 604800 s, no volatile word	data.kingcounty.gov - King County Metro - Water Taxi Routes 773/775
 JO71_SOCRATA_0048F09BEE	declared-static	604800	604800	declared 604800 s, no volatile word	data.bts.gov - Containerized Exports' Value and Weight by Port in 2023
@@ -155107,25 +155110,6 @@ JO90_WFS_F91FD2D0EB	gis-layer	2592000	604800	url shape	City of Tampere — Jätt
 JO90_WFS_FCB55D4326	gis-layer	2592000	604800	url shape	National Land Survey of Iceland — PowerTransmissionPoint [ERM:PowerTransmissionPoint]
 JO90_WFS_FE0625029E	gis-layer	2592000	604800	url shape	Regione Sardegna — Carta del pericolo incendio boschivo e di interfaccia 2017 [dbu:pericoloincendioboschivo_2017]
 JO90_WFS_FF906BAB22	gis-layer	2592000	604800	url shape	VoGIS (Vorarlberg, Austria) — alpen_vorsaess_maisaess [vogis:alpen_vorsaess_maisaess]
-JO93_OSINTASIA_IN_CONSTITUENT_ASSEMBLY_DEBATES	declared-static	2592000	2592000	declared 2592000 s, no volatile word	Constituent Assembly of India debates 1946-1950 (Sansad API)
-JO93_OSINTASIA_IN_LS_SECRETARIAT_OFFICERS	declared-static	604800	604800	declared 604800 s, no volatile word	Lok Sabha Secretariat senior officers directory (Sansad API)
-JO93_OSINTASIA_IN_PARLIAMENT_COMMITTEES	declared-static	604800	604800	declared 604800 s, no volatile word	Parliamentary committees list (Sansad API)
-JO93_OSINTASIA_IN_RSDOC_COMMITTEES	declared-static	604800	604800	declared 604800 s, no volatile word	Parliamentary committees with category and house (rsdoc)
-JO93_OSINTASIA_IN_RS_SPECIAL_MENTIONS	declared-static	604800	604800	declared 604800 s, no volatile word	Rajya Sabha special mentions, every session (Sansad API)
-JO93_OSINTASIA_PK_NA_MEMBERS	declared-static	604800	604800	declared 604800 s, no volatile word	National Assembly of Pakistan - members with father's name, addresses and phone
-JO93_OSINTCN_HKMA_BANK_BRANCHES	declared-static	604800	604800	declared 604800 s, no volatile word	HKMA - every retail bank branch in Hong Kong with address, hours and coordinates
-JO93_OSINTCN_HKMA_SVF_LICENSEES	declared-static	604800	604800	declared 604800 s, no volatile word	HKMA - register of licensed stored-value facility (e-wallet) operators
-JO93_OSINTCN_MACAU_GOV_ENTITIES	declared-static	604800	604800	declared 604800 s, no volatile word	Macau SAR government portal - directory of public administration entities
-JO93_OSINTCN_TW_MOJ_LAWS	declared-static	604800	604800	declared 604800 s, no volatile word	Taiwan Laws and Regulations Database - every statute in force with its full article text
-JO93_OSINTFR_AMF_BDIF_CODELISTS	declared-static	2592000	2592000	declared 2592000 s, no volatile word	AMF BDIF - reference codelists (regulator roles, document and information types)
-JO93_OSINTFR_GEORISQUES_PPRN_PLANS	declared-static	604800	604800	declared 604800 s, no volatile word	Georisques - natural-risk prevention plans (PPRN), national list
-JO93_OSINTFR_SENAT_COMMITTEES	declared-static	604800	604800	declared 604800 s, no volatile word	Senat - committee memberships since 1958
-JO93_OSINTFR_SENAT_EXTERNAL_BODIES	declared-static	604800	604800	declared 604800 s, no volatile word	Senat - senators' seats on extra-parliamentary bodies
-JO93_OSINTFR_SENAT_FRIENDSHIP_GROUPS	declared-static	604800	604800	declared 604800 s, no volatile word	Senat - membership of interparliamentary friendship groups, per country
-JO93_OSINTFR_SENAT_GROUP_HISTORY	declared-static	604800	604800	declared 604800 s, no volatile word	Senat - political group membership history
-JO93_OSINTFR_SENAT_OFFICES_DELEGATIONS	declared-static	604800	604800	declared 604800 s, no volatile word	Senat - office and delegation memberships (OPECST, delegations)
-JO93_OSINTFR_SENAT_SENATORS	reference-dataset	2592000	604800	reference word: register	Senat - every senator since 1958 (identity, group, profession, birth, constituency)
-JO93_OSINTFR_SENAT_STUDY_GROUPS	declared-static	604800	604800	declared 604800 s, no volatile word	Senat - membership of study groups (sector interest groups)
 JORDAN_OPENDATA_ORGS	dataset-catalogue	604800	86400	url shape	Jordan Open Government Data Portal — publishing organisations
 JP25_JPBIZ_GIFU_HOSPITAL	reference-dataset	2592000	86400	reference word: facilit	Gifu prefecture-wide medical facility list
 JP25_JPBIZ_GIFU_KAIGO	reference-dataset	2592000	86400	reference word: address	Gifu prefecture-wide care-service establishments

@@ -16,7 +16,7 @@ static const hp_source HP2_NORTHAM_STATES[] = {
     .portal = "https://bizfileonline.sos.ca.gov", .record_type = "us-ca-entity",
     .tags = "\"us\",\"california\",\"registry\"", .free_tier = 1,
     .url = "https://bizfileonline.sos.ca.gov/api/Records/businessSearch",
-    .post_body = "{\"SEARCH_VALUE\":\"{Q}\",\"SEARCH_FILTER_TYPE_ID\":\"0\","
+    .post_body = "{\"SEARCH_VALUE\":\"{qjson}\",\"SEARCH_FILTER_TYPE_ID\":\"0\","
       "\"SEARCH_TYPE_ID\":\"1\",\"FILING_TYPE_ID\":\"\",\"STATUS_ID\":\"\"}",
     .content_type = "application/json",
     .array_path = "rows", .title_keys = "TITLE,title",
@@ -248,7 +248,7 @@ static const hp_source HP2_NORTHAM_STATES[] = {
     .portal = "https://bizfileonline.sos.ca.gov", .record_type = "us-ucc-lien",
     .tags = "\"us\",\"lien\",\"finance\"", .free_tier = 1,
     .url = "https://bizfileonline.sos.ca.gov/api/Records/uccsearch",
-    .post_body = "{\"SEARCH_VALUE\":\"{Q}\",\"SEARCH_TYPE_ID\":\"1\","
+    .post_body = "{\"SEARCH_VALUE\":\"{qjson}\",\"SEARCH_TYPE_ID\":\"1\","
       "\"FILING_TYPE_ID\":\"\",\"STATUS_ID\":\"\"}",
     .content_type = "application/json",
     .array_path = "rows", .title_keys = "TITLE,title",
