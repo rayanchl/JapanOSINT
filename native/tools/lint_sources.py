@@ -2121,7 +2121,7 @@ def write_baseline(results):
         "checks": {name: _baseline_value(f) for name, f in results},
     }
     with open(BASELINE_PATH, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, indent=2, sort_keys=True)
+        json.dump(doc, fh, indent=2, sort_keys=True, ensure_ascii=False)
         fh.write("\n")
 
 

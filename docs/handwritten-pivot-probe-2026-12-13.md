@@ -1,0 +1,179 @@
+# Hand-written pivots without an entity-type label: measured, 2026-12-13
+
+Evidence only; no code changes. The per-row data is in `handwritten-pivot-probe-2026-12-13.tsv`.
+
+## What was measured
+
+The set is every row of `japanosint --list-pivots` with `engine == native` and an empty `entity_types` column, on origin/main at `defc5052`: **102 rows**. The header of `core/source_accepts.c` (2026-12-06) gives 89; the 13 extra rows are pivots added since then. The pivots it leaves out on purpose are the ones "the code does not speak for": crypto addresses, hashes, usernames, package names, CVE ids, satellite and callsign codes, runs that ignore the entity, and fixed pages that only filter their own links by it. Each of these was measured here instead of read.
+
+Each row was run with `JO_DB=<scratch> ./bin/japanosint --run <ID> "<value>"`, with a fresh database for every run. Each row got the impossible value `zqxjv8kw3plm` first, then one to three well-known public values of each type its description or URL suggests (router vocabulary). A row whose first run wrote a `needs_credential` notice is `gated`, and no real value was sent to it. The counts in the TSV are data items stored in the scratch `intel_items`, with `collector-*` notice rows not counted. The notes say whether the stored items match the value. They are based on the titles and `properties` that were read, not only on the counts. Timeouts and failures were retried once. Hosts were asked at most once every 3 to 5 seconds, with at most two rows running at once.
+
+Values used: CVE-2021-44228; the BTC genesis address; vitalik.eth and its address; the OFAC-listed Lazarus Ronin address; the USDT-TRC20 contract; the SPL Token program; lodash and requests; torvalds, octocat and pg; jay.bsky.team; Apple OUIs; the NHTSA sample VIN 1HGCM82633A004352; NORAD 25544; RJTT and KJFK; G/LD-001; indicator and dataset codes; listed Japanese companies; and public politicians. No private individual was used, and no real licence plate was tried.
+
+## Counts per verdict
+
+| verdict | rows |
+|---|---|
+| FILTERS | 45 (43 with a router type, plus PASSWORD_CHECKER and EXPLOITDB, which filter on something outside the vocabulary) |
+| gated | 25 |
+| FAILED | 18 |
+| IGNORES_ENTITY | 10 |
+| EMPTY_ALL | 4 |
+
+- **gated**: SHIKIHO, DEFI_TRACKER, EXCHANGE_FLOW, ETHERSCAN_BALANCE, BSCSCAN/POLYGONSCAN/ARBISCAN/OPTIMISM/BASE/GNOSIS_BALANCE, UN_COMTRADE, FRED_SERIES, REALPROPERTY_REGISTRY, ZENRIN_JUTAKU, HASH_LOOKUP, LICENSE_PLATE_LOOKUP, HYBRIDANALYSIS_HASH, AISSTREAM, EQUASIS, CANADA_CHARITIES, TDB_TSR, SPACETRACK, N2YO, APRS_FI_LOC, OPENCELLID_CELL. DEFI_TRACKER, EXCHANGE_FLOW, ETHERSCAN_BALANCE and HASH_LOOKUP refuse the impossible value *before* the gate, and an ETH address or a sha256/md5 reaches the gate. That says what shape they accept (crypto and hash), but not that they return data, so no entry is proposed for them.
+- **FAILED** (not evidence for anything, rule 1b):
+  - HTTP 403: FSA_FINBIZ_REGISTRY, EGOV_PUBLIC_COMMENT, WASTE_HAULERS, CAA_ENFORCEMENT, JFTC_ENFORCEMENT, RADIO_STATIONS, COURT_CANLII.
+  - HTTP 404: STOOQ_QUOTES, CADASTRAL_PARCELS, ADVISORY_COUNCILS, HAZMAT_FACILITIES, ASSET_DISCLOSURE.
+  - HTTP 430: BLOCKCHAIR.
+  - No answer or timeout: mitre-cwe-weakness-api, CHIKAMAP, GSI_HISTORICAL, BUSINESS_LICENSES, CELESTRAK_TLE.
+- **EMPTY_ALL**:
+  - BREACH_INDEX_USERNAME and BREACH_INDEX_PASSWORD: no local index is loaded.
+  - PSKREPORTER_CALLSIGN: 15-minute spot window, and W1AW was not on air.
+  - WIFI_LOOKUP: the test BSSID had no location, and no public BSSID was tried.
+
+## Proposed `core/source_accepts.c` entries (router vocabulary)
+
+These are for the unify-entity-types branch to fold in. The evidence line is the measured run, in the style of the existing comments.
+
+```c
+  /* measured 2026-12-13 (--run): RJTT -> stored=1; KJFK -> stored=1; zqxjv8kw3plm -> 0 */
+  { "AVIATION_METAR", "identifier" },
+  /* measured 2026-12-13 (--run): 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa -> stored=1; zqxjv8kw3plm -> 0 */
+  { "BLOCKCHAIN_INFO", "crypto" },
+  /* measured 2026-12-13 (--run): 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa -> stored=1; zqxjv8kw3plm -> 0 */
+  { "BLOCKCYPHER_ADDR", "crypto" },
+  /* measured 2026-12-13 (--run): jay.bsky.team -> stored=4; zqxjv8kw3plm -> 0 */
+  { "BLUESKY_ACTOR_SEARCH", "username" },
+  /* measured 2026-12-13 (--run): jay.bsky.team -> stored=25; bsky.app -> stored=25; zqxjv8kw3plm -> 0 */
+  { "BLUESKY_AUTHOR_FEED", "username" },
+  /* measured 2026-12-13 (--run): 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa -> stored=1; zqxjv8kw3plm -> 0 */
+  { "BTC_MEMPOOL", "crypto" },
+  /* measured 2026-12-13 (--run): CVE-2021-44228 -> stored=2; zqxjv8kw3plm -> 0 */
+  { "CISA_KEV_GLOBAL", "cve" },
+  /* measured 2026-12-13 (--run): 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa -> stored=51; 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 -> stored=1; zqxjv8kw3plm -> 0 */
+  { "CRYPTO_TRACKER", "crypto" },
+  /* measured 2026-12-13 (--run): uniswap -> stored=8; Lido -> stored=5; zqxjv8kw3plm -> 0 */
+  { "DEFILLAMA_TVL", "company,identifier" },
+  /* measured 2026-12-13 (--run): lodash -> stored=25; zqxjv8kw3plm -> 0 */
+  { "DEPSDEV_PACKAGE", "package" },
+  /* measured 2026-12-13 (--run): lodash -> stored=3; zqxjv8kw3plm -> 0 */
+  { "ECOSYSTEMS_PACKAGE", "package" },
+  /* measured 2026-12-13 (--run): https://github.com/lodash/lodash -> stored=1; lodash/lodash -> stored=1; zqxjv8kw3plm -> 0 */
+  { "ECOSYSTEMS_REPO", "url,identifier" },
+  /* measured 2026-12-13 (--run): vitalik.eth -> stored=1; 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 -> stored=1; zqxjv8kw3plm -> 0 */
+  { "ENS_RESOLVE", "crypto,domain" },
+  /* measured 2026-12-13 (--run): CVE-2021-44228 -> stored=1; zqxjv8kw3plm -> 0 */
+  { "EPSS_SCORES", "cve" },
+  /* measured 2026-12-13 (--run): 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 -> stored=1; zqxjv8kw3plm -> 0 */
+  { "ETHPLORER_ADDR", "crypto" },
+  /* measured 2026-12-13 (--run): 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 -> stored=1; zqxjv8kw3plm -> 0 */
+  { "ETH_BLOCKSCOUT", "crypto" },
+  /* measured 2026-12-13 (--run): tps00001 -> stored=581; zqxjv8kw3plm -> 0 */
+  { "EUROSTAT", "identifier" },
+  /* measured 2026-12-13 (--run): USD -> stored=1; JPY -> stored=1; zqxjv8kw3plm -> 0 */
+  { "FRANKFURTER_FX", "identifier" },
+  /* measured 2026-12-13 (--run): octocat -> stored=8; zqxjv8kw3plm -> 0 */
+  { "GITHUB_GISTS", "username" },
+  /* measured 2026-12-13 (--run): sytses -> stored=1; gitlab -> stored=1; zqxjv8kw3plm -> 0 */
+  { "GITLAB_USER", "username" },
+  /* measured 2026-12-13 (--run): pg -> stored=1; zqxjv8kw3plm -> 0 */
+  { "HN_USER", "username" },
+  /* measured 2026-12-13 (--run): NGDP_RPCH -> stored=229; zqxjv8kw3plm -> 0 */
+  { "IMF_DATA", "identifier" },
+  /* measured 2026-12-13 (--run): chris -> stored=1; zqxjv8kw3plm -> 0 */
+  { "KEYBASE", "username" },
+  /* measured 2026-12-13 (--run): 00:03:93:00:00:01 -> stored=1; 3C:5A:B4:00:00:01 -> stored=1; zqxjv8kw3plm -> 0 */
+  { "MAC_VENDOR_LOOKUP", "mac" },
+  /* measured 2026-12-13 (--run): 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa -> stored=1; zqxjv8kw3plm -> 0 */
+  { "MEMPOOL_ADDR", "crypto" },
+  /* measured 2026-12-13 (--run): toyota camry 2020 -> stored=281; 1HGCM82633A004352 -> stored=2013; zqxjv8kw3plm -> 0 */
+  { "NHTSA_COMPLAINTS", "vehicle" },
+  /* measured 2026-12-13 (--run): toyota camry 2020 -> stored=3; 1HGCM82633A004352 -> stored=24; zqxjv8kw3plm -> 0 */
+  { "NHTSA_RECALLS_VEHICLE", "vehicle" },
+  /* measured 2026-12-13 (--run): 1HGCM82633A004352 -> stored=1; zqxjv8kw3plm -> 0 */
+  { "NHTSA_VIN", "vehicle" },
+  /* measured 2026-12-13 (--run): lodash -> stored=1; zqxjv8kw3plm -> 0 */
+  { "NPM_DOWNLOADS", "package" },
+  /* measured 2026-12-13 (--run): Carcharodon carcharias -> stored=30; zqxjv8kw3plm -> 0 */
+  { "OBIS_MARINE", "identifier" },
+  /* measured 2026-12-13 (--run): 0x098B716B8Aaf21512996dC57EB0615e2383E2f96 -> stored=1; zqxjv8kw3plm -> 0 */
+  { "OFAC_CRYPTO", "crypto" },
+  /* measured 2026-12-13 (--run): requests -> stored=1; zqxjv8kw3plm -> 0 */
+  { "PYPI_PROJECT", "package" },
+  /* measured 2026-12-13 (--run): CVE-2021-44228 -> stored=1; zqxjv8kw3plm -> 0 */
+  { "REDHAT_CVE", "cve" },
+  /* measured 2026-12-13 (--run): 25544 -> stored=1; ISS -> stored=15; zqxjv8kw3plm -> 0 */
+  { "SATNOGS", "identifier" },
+  /* measured 2026-12-13 (--run): torvalds -> stored=75; zqxjv8kw3plm -> 2 */
+  { "SOCIAL_USERNAME", "username" },
+  /* measured 2026-12-13 (--run): TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA -> stored=1; zqxjv8kw3plm -> 0 */
+  { "SOLANA_RPC", "crypto" },
+  /* measured 2026-12-13 (--run): G/LD-001 -> stored=1; zqxjv8kw3plm -> 0 */
+  { "SOTA_SUMMIT", "identifier" },
+  /* measured 2026-12-13 (--run): TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t -> stored=1; zqxjv8kw3plm -> 0 */
+  { "TRON_SCAN", "crypto" },
+  /* measured 2026-12-13 (--run): 1HGCM82633A004352 -> stored=2038; zqxjv8kw3plm -> 0 */
+  { "VEHICLE_LOOKUP", "vehicle" },
+  /* measured 2026-12-13 (--run): 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 -> stored=1; zqxjv8kw3plm -> 0 */
+  { "WHALE_ALERT", "crypto" },
+  /* measured 2026-12-13 (--run): torvalds -> stored=111; zqxjv8kw3plm -> 0 */
+  { "WHATSMYNAME", "username" },
+  /* measured 2026-12-13 (--run): NY.GDP.MKTP.CD -> stored=262; zqxjv8kw3plm -> 0 */
+  { "WORLDBANK_INDICATORS", "identifier" },
+  /* measured 2026-12-13 (--run): CVE-2021-44228 -> stored=1; zqxjv8kw3plm -> 0 */
+  { "cve-program-record-api", "cve" },
+```
+
+Notes on the proposals:
+- `identifier` covers a code the vocabulary has no specific type for:
+  - OBIS_MARINE: species scientific name.
+  - WORLDBANK_INDICATORS and IMF_DATA: indicator code.
+  - EUROSTAT: dataset code.
+  - FRANKFURTER_FX: ISO-4217 currency code.
+  - SATNOGS: NORAD id.
+  - SOTA_SUMMIT: summit reference.
+  - AVIATION_METAR: ICAO airport.
+  - ECOSYSTEMS_REPO: owner/repo.
+  - DEFILLAMA_TVL: protocol slug.
+
+  A country (name or ISO code) gave 0 on all four statistics rows, so `country` is **not** proposed for them.
+- Not proposed:
+  - PASSWORD_CHECKER rates any input as a password. The result depends on the value, but no router type fits.
+  - EXPLOITDB filters titles by keyword: `log4j` gives 2, but `CVE-2021-44228` gives 0 even though Log4Shell is in the file. It does not accept `cve` today. In the existing table's vocabulary it would be `text`.
+
+## Proposed reclassifications (IGNORES_ENTITY, rule 3)
+
+Three rows return byte-identical results whatever the value: impossible, code, country or coordinates. Each is a fixed feed posing as a pivot. Candidates for `SOURCE_KIND_FEED` with an interval:
+- CUSTOMS_TRADE: the same 30 anchors (大阪, 報道発表資料, 統計表一覧 ...).
+- EARTHQUAKE_MONITOR: the same 20 USGS events, mostly in Alaska, for a Tokyo coordinate.
+- JPX_SHORT_SELLING: the same 25 anchors, which are site navigation (先物・オプション ...). Its truncation notice reads 25 of 45.
+
+Seven rows are fixed pages whose entity only substring-filters the page's own link text (`jo_emit_anchors(..., q, 30, ...)`). Every company, person, address and drug value tried gave 0. An empty entity gives the page's anchors, and those anchors are categories, years, page ranges or site chrome, never the names a pivot would be asked about. As pivots they cannot answer a company or person, so they are candidates for feeds over their listing pages:
+- ROSENKA
+- PMDA_APPROVALS: fiscal-year links (2004年度 ...).
+- MHLW_LABOR_VIOLATIONS: PDF page-range links (1～15ページ ...), 30 of 916.
+- MLIT_NEGATIVE_INFO: licence categories (一級建築士 ...).
+- FSA_ENFORCEMENT: report titles.
+- POLITICAL_FUNDS: 30 of 117, starting with the language selector (English, 中文 ...).
+- DRONE_REGISTRY: 30 of 35, all site chrome (English, ログイン, よくある質問 ...).
+
+The anchors for POLITICAL_FUNDS and DRONE_REGISTRY are page chrome stored as records. That is the problem `gov_enforcement.c` fixed with `href_must` for its six rows, and these two need the same fix whatever their kind ends up being.
+
+## Defects seen in passing (not fixed here)
+
+- **ASSET_DISCLOSURE**: HTTP 404 for every value, including an empty entity. The run line reads `rc=0 records=0 stored=0` and no fetch-failure notice is written. That is a refused fetch that looks like an empty source (rule 1).
+- **SOCIAL_USERNAME**: the impossible username gives 2 "found" results (keybase `found:true`, Facebook). Those are false positives (rule 1, "a bot wall is not a profile"). torvalds gives 75 stored out of 78 emitted (UID-COLLISION).
+- **BLUESKY_ACTOR_SEARCH**: UID-COLLISION, 1 of 5 for a handle. A person's name with a space is refused with no request (`looks_like_handle`), so the row is username-only even though its upstream is a search.
+- **COURT_CANLII**: the entity goes after `#` (`canlii.org/en/#search/text=...`). A fragment is never sent to the server, so even if the 403 lifted, the server would not see the entity.
+- **HN_USER**: an unknown user gives HTTP 500 from hn.algolia.com and is reported as a fetch failure (rc -1) rather than an honest empty.
+- **EXPLOITDB**: the CVE id is not matched (see above).
+- **Gated legs with no notice:** WHALE_ALERT gates its Etherscan transaction leg with a notice. WIFI_LOOKUP's WiGLE leg is skipped silently when its key is missing (from code, `wifi_lookup.c:202`).
+
+## Unresolved
+
+- 18 FAILED and 4 EMPTY_ALL rows still need a reading while their publisher answers. The candidate types the code suggests are in the TSV values column.
+- 25 gated rows need keys to measure.
+
+## Re-measured 2026-12-21
+
+- **CISA_KEV_GLOBAL**: the 2026-12-13 reading tried a CVE id only. `vuln_world.c:184-186` also matches `vendorProject`, `product`, `vulnerabilityName` and `shortDescription`, so the row was run again (fresh scratch DB each): `Microsoft` (a vendor) `records=459 stored=459`, `Exchange Server` (a product) `records=21 stored=21`, `zqxjv8kw3plm` `records=0 stored=0`, one request each to the full catalog (2,001,245 bytes). Its label is `cve,company,package` (`core/source_accepts.c`).
