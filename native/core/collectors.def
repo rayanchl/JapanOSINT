@@ -67,7 +67,7 @@ COLLECTOR("grp_unassigned", "Unassigned — add to core/collectors.def", "未分
           "Collectors the registry carries that collectors.def does not list yet. Should be empty.", NULL)
 
 /* ── collectors (parent = group) ─────────────────────────────────────── */
-/* Government & public administration: 178 collector(s), 26613 sources */
+/* Government & public administration: 178 collector(s), 26610 sources */
 COLLECTOR("frgov_mairies", "France — mairies (municipal councils)", "フランス — 市町村役場", "Town halls (mairies, mairies déléguées) from the service-public.fr local directory; municipal news feeds.", "grp_government")  /* 6185 src; local-gov 6185 */
 COLLECTOR("hp3b44_ukgov", "United Kingdom — councils, parish & town councils (batch 44)", NULL, NULL, "grp_government")  /* 1714 src; government 1714 */
 COLLECTOR("usgov_cities", "United States — cities & towns (.gov)", "米国 — 市・町", "City and town sites from the .gov registry.", "grp_government")  /* 1167 src; government 1167 */
@@ -110,8 +110,8 @@ COLLECTOR("osint_government", "OSINT pivots — government", "OSINTピボット 
 COLLECTOR("uk_gov_regulators", "UK — regulators & commissions", "英国 — 規制当局", NULL, "grp_government")  /* 140 src; government 134, regulator 6 */
 COLLECTOR("wdgov_ministries", "World — ministries & departments", "世界 — 省庁", NULL, "grp_government")  /* 139 src; government 139 */
 COLLECTOR("hp3b66_socrata_government", "Socrata (b66): government, elections & councils datasets", "Socrata (b66): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 138 src; open-data 138 */
-COLLECTOR("hp3b94_parties", "World — more feeds political parties declare on their own homepages (batch 94)", NULL, NULL, "grp_government")  /* 136 src; politics 136 */
 COLLECTOR("hp3b30_jpprefcity2", "Japan — prefecture & city facility data and BODIK catalogues (batch 30)", NULL, NULL, "grp_government")  /* 133 src; government 53, disaster 26, health 8 */
+COLLECTOR("hp3b94_parties", "World — more feeds political parties declare on their own homepages (batch 94)", NULL, NULL, "grp_government")  /* 133 src; politics 133 */
 COLLECTOR("uk_gov_inquiries_reviews", "UK — inquiries, reviews & commissioners (mostly closed)", "英国 — 調査委員会・レビュー", NULL, "grp_government")  /* 133 src; government 133 */
 COLLECTOR("government", "Government feeds", "政府・自治体フィード", "Scheduled feeds from national and municipal government sites.", "grp_government")  /* 131 src; government 102,  11, environment 8 */
 COLLECTOR("hp3b23_jpnational", "Japan — national bodies: NDL, PMDA, ministries (batch 23)", NULL, NULL, "grp_government")  /* 127 src; government 58, archive 39, health 19 */
