@@ -117,7 +117,8 @@ NOISE_HOST = re.compile(
     r"omtrdc|demdex|userway|tiktok|linkedin|pinterest|qualtrics)", re.I)
 NOISE_PATH = re.compile(
     r"(/assets/i18n/|/i18n/|/locale[s]?/|manifest\.json$|/config\.json|"
-    r"\.map$|/translations?/|/sockjs|/hot-update|/env\.json)", re.I)
+    r"\.map$|/translations?/|/sockjs|/__sockjs__/|/hot-update|/env\.json|"
+    r"/flagd/|/feature-?flags?)", re.I)
 SCRIPT_RE = re.compile(r"<script\b[^>]*>.*?</script\s*>|<script\b[^>]*/>", re.I | re.S)
 DATA_CT = re.compile(r"(json|xml|csv|javascript\+json|ld\+json)", re.I)
 
