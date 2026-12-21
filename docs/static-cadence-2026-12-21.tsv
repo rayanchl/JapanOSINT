@@ -155110,6 +155110,402 @@ JO90_WFS_F91FD2D0EB	gis-layer	2592000	604800	url shape	City of Tampere — Jätt
 JO90_WFS_FCB55D4326	gis-layer	2592000	604800	url shape	National Land Survey of Iceland — PowerTransmissionPoint [ERM:PowerTransmissionPoint]
 JO90_WFS_FE0625029E	gis-layer	2592000	604800	url shape	Regione Sardegna — Carta del pericolo incendio boschivo e di interfaccia 2017 [dbu:pericoloincendioboschivo_2017]
 JO90_WFS_FF906BAB22	gis-layer	2592000	604800	url shape	VoGIS (Vorarlberg, Austria) — alpen_vorsaess_maisaess [vogis:alpen_vorsaess_maisaess]
+JO92_CKAN_00AA8101D0	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 南種子町 公衆無線LANアクセスポイント - 公衆無線LANアクセスポイント
+JO92_CKAN_00D7D0607D	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_01C3AA93A6	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - オープンデータ一覧 - 令和7年度 オープンデータ一覧
+JO92_CKAN_01F75B8FA9	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 交通取締情報 - 85_12 交通取締情報（R5.8.14～R5.8.20）.xlsx
+JO92_CKAN_020655FAAF	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 指定緊急避難場所一覧 - 272086_evacuation_space.csv
+JO92_CKAN_02DD7026DF	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 医療機関一覧
+JO92_CKAN_03F937C89C	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_0411D5360F	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口 - 473502_population_20151231.csv
+JO92_CKAN_04FC5B57F3	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 【舞鶴市】AED設置箇所一覧
+JO92_CKAN_0634CAA948	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_08DAAD0EFF	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 002_地域・年齢別人口_御坊市 - 302058_population_20201031.csv
+JO92_CKAN_0A04AB455B	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 【亀岡市】AED設置箇所一覧 - 262064_亀岡市AED設置箇所一覧.csv
+JO92_CKAN_0A842F1658	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 益城町地域・年齢別人口 - 434434_population.csv
+JO92_CKAN_0B29467E5E	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_0B520424CA	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 【向日市】投票所一覧 - 自治体標準オープンデータセット_投票所一覧
+JO92_CKAN_0B55930C33	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_0B654291C1	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 公共施設一覧
+JO92_CKAN_0B9D9E1BB0	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 環境・衛生・保健 統計（長浜市統計書 第11章） - 環境・衛生・保健 統計（平成29年度長浜市統計書 第11章）
+JO92_CKAN_0CA8B6D140	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 福岡市繁華街の人流データ - 【2023年6月】福岡市繁華街の人流データ
+JO92_CKAN_0CDB879E31	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 京田辺市の行政区別人口及び世帯数（月報） - 平成30年5月1日
+JO92_CKAN_0D0704D275	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - アクセス状況 - 2025年05月の閲覧数とダウンロード数
+JO92_CKAN_0D64748382	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口（長与町） - 地域・年齢別人口（長与町）起算日：R6.12.31
+JO92_CKAN_0E64B5F46D	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【京都府】主要団体別組合数と組合員数 - 主要団体別組合数と組合員数
+JO92_CKAN_0ECD309951	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 公衆無線LANアクセスポイント - kitanakagusuku_public_wireless_lan.csv
+JO92_CKAN_0F06DE5249	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_0F4FA4270F	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 南九州市 公共施設一覧 - 公共施設一覧.csv
+JO92_CKAN_1053DD0430	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_1192B6D9FB	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 指定緊急避難場所一覧
+JO92_CKAN_11C55B97B3	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 医療機関一覧
+JO92_CKAN_1336C83CA0	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 男女別人口総数及び世帯総数（平成27年国勢調査）
+JO92_CKAN_13CBD50E79	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 久山町 人口統計（公称町・大字等別）（福岡都市圏共通フォーマット） - 登録人口（2021年8月分）
+JO92_CKAN_14489BEE3D	reference-dataset	2592000	604800	reference word: 文化財	data.bodik.jp - 文化財一覧 - kitanakagusuku_cultural_property.csv
+JO92_CKAN_144CF1B000	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_1460A1D318	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 医療機関一覧（東彼杵町）
+JO92_CKAN_170ECD8576	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 公衆無線LANアクセスポイント一覧 - 273015_public_wireless_lan.csv
+JO92_CKAN_1760A868B9	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【笠置町】AED設置場所 - AED設置場所
+JO92_CKAN_17A4FD144D	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_180B55D9E1	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口（町字ごと） - 2024年10月1日
+JO92_CKAN_18860CE892	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_19EADCAEFD	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_1A38B6E6F7	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 市道の状況
+JO92_CKAN_1AA73F1666	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 福智町 指定避難場所一覧 - 福智町の指定避難場所
+JO92_CKAN_1B3BAF6C18	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_1B643FD54D	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_1C5EEF5B86	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 年齢別人口 - 年齢別人口（令和5年9月末）
+JO92_CKAN_1D223F86DC	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - QURUWA地区の人流データ - 232025_peopleflow202501.csv
+JO92_CKAN_1D6304506D	reference-dataset	2592000	604800	reference word: 文化財	data.bodik.jp - 和水町_文化財一覧
+JO92_CKAN_1E816D5BB2	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 選挙ポスター掲示場位置情報（松浦市） - 422088senkyoposter.csv
+JO92_CKAN_201F4B7632	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_205B0ECEBD	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口
+JO92_CKAN_208621CFBB	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 佐賀市保育施設等一覧 - R5_佐賀市_地域型保育施設一覧.xlsx
+JO92_CKAN_20B3F5DAFC	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【和歌山県】和歌山県立図書館（本館・紀南分館）の年間貸出ランキング - 令和3年度和歌山県立紀南図書館貸出ランキング（一般）
+JO92_CKAN_20C7C1CE6F	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 【向日市】オープンデータ一覧 - 自治体標準オープンデータセット_オープンデータ一覧
+JO92_CKAN_20E566A173	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_21AC61046B	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_226C633735	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - その他 - 街区別人口データ
+JO92_CKAN_241EFD510F	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_251DCF40FF	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 垂水市 子育て施設一覧
+JO92_CKAN_253E2DACCE	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 宇美町の避難施設 - 避難施設一覧
+JO92_CKAN_254E2BCF3B	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【名古屋市】令和6年度大気環境調査報告書（令和7年11月） - 表3-6-2 非メタン炭化水素濃度(6～9時)月平均値の推移
+JO92_CKAN_26F34B2B9F	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 多良木町子育て施設一覧 - 済：435058_preschool.csv
+JO92_CKAN_27AFD9CA70	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - T14040_熊本市道：橋りょう概況（橋りょうの構造別橋りょう長別橋数,橋長,橋面積等） - T14041_熊本市道：橋りょう概況（橋りょうの構造別橋りょう長別橋数,橋長,橋面積）.csv
+JO92_CKAN_2B5BFEEFF2	reference-dataset	2592000	604800	reference word: 避難所	data.bodik.jp - 避難場所・避難所データ
+JO92_CKAN_2B7A75050A	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_2BA1C2D216	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口 - 473758_population_20221231.csv
+JO92_CKAN_2C3282165B	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 筑前町 指定緊急避難場所一覧 - 筑前町の避難施設
+JO92_CKAN_2D128BD7E0	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【精華町】身体障害者手帳 - 身体障害者手帳.xlsx
+JO92_CKAN_2D32CC06D7	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_2D57C25DED	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 杵築市内の保育園・こども園・幼稚園一覧 - 杵築市子育て施設一覧.csv
+JO92_CKAN_2E1EAD0CE5	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 町別人口・世帯数 - 20220901_cyobetsuzinkosetaisu.csv
+JO92_CKAN_2E87198547	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【和束町】AED設置場所 - AED設置場所
+JO92_CKAN_2E8851E934	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 市営住宅一覧
+JO92_CKAN_2F0CCE2DF7	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 緊急避難場所施設 - 緊急避難場所【小値賀町】
+JO92_CKAN_2F9C534AE8	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - オープンデータ一覧 - オープンデータ一覧（csv）
+JO92_CKAN_2FD8648A59	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 指定避難所一覧 - 甲賀市指定避難所一覧
+JO92_CKAN_32427C22B6	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_326A5F180C	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 和水町_食品等営業許可・届出一覧 - data_food business licence.csv
+JO92_CKAN_329FB2E955	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_32B08D40E7	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 串間市の医療機関一覧 - 串間市介護施設情報
+JO92_CKAN_339592ED66	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 医療機関（南島原市） - 医療機関一覧
+JO92_CKAN_3450BF3A14	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 氷見市統計 - 【氷見市】人口及び世帯数（大字等の別）
+JO92_CKAN_363D550CF5	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 新宮市公共施設一覧表 - 新宮市公共施設一覧
+JO92_CKAN_36E4C4FFC3	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 別府市 令和７年度末 地域・年齢別人口
+JO92_CKAN_377828062A	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_379FB12030	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 三重県亀山市_国勢調査結果世帯数 - jinko004.csv
+JO92_CKAN_37EC288957	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_3A3778BC36	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_3ADE788DDF	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 【城陽市】公共施設一覧 - 公共施設一覧_自治体標準オープンデータセット
+JO92_CKAN_3AE4AAEFA1	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 草津市長選挙および滋賀県議会議員草津市選挙区補欠選挙 - 草津市長選挙および滋賀県議会議員草津市選挙区補欠選挙_ポスター掲示場.csv
+JO92_CKAN_3C0DF70038	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - オープンデータ一覧 - オープンデータ一覧（令和4年6月更新）
+JO92_CKAN_3CC25F07DD	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口 - 473502_population_20191231.csv
+JO92_CKAN_3CE79DA4AB	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【与謝野町】AED設置場所 - AED設置場所
+JO92_CKAN_3D1B9CB5A6	reference-dataset	2592000	604800	reference word: 学校	data.bodik.jp - 献立表（小学校） - 小学校献立表2017年5月
+JO92_CKAN_3D375B308C	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - ごみ収集日（大川市） - 2020年度（令和2年度）ごみ収集日
+JO92_CKAN_3FB43D39EB	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 01 堺市_令和2年国勢調査（人口等基本集計） - 【第9-3表】世帯員の年齢，世帯の家族類型別一般世帯人員
+JO92_CKAN_3FC7FF2791	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 001_公共施設一覧_古座川町 - 公共施設一覧_古座川町
+JO92_CKAN_4077E7B994	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 香春町_指定緊急避難所一覧 - 香春町_指定緊急避難所一覧XLSX
+JO92_CKAN_408BB78BC0	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 大宜味村観光施設一覧 - 473022_tourism.csv
+JO92_CKAN_428F7E7EDC	reference-dataset	2592000	604800	reference word: 学校	data.bodik.jp - 市町立学校一覧 - 市町立学校一覧（久留米広域連携集約分）
+JO92_CKAN_42B88DBC83	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 指定緊急避難場所一覧 - 桂川町の「指定緊急避難場所」
+JO92_CKAN_42D7D2E443	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 公衆無線LANアクセスポイント一覧 - test4（削除予定）
+JO92_CKAN_4412AAA5D5	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 令和5年（2023年）行政区別・年齢別人口 - 令和5年（2023年）2月末行政区別・年齢別人口
+JO92_CKAN_45BDDD2552	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 建築物衛生事業登録施設 - 建築物清掃業
+JO92_CKAN_46D68E9ACB	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 久山町 人口統計（公称町・大字等別）（福岡都市圏共通フォーマット） - 登録人口（2026年10月分）
+JO92_CKAN_4756DFDEE2	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 朝来市_地域・年齢別人口 - 282251_population_2024-07-31.csv
+JO92_CKAN_47C0E94315	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 多久市 指定緊急避難場所一覧
+JO92_CKAN_493E2FC2C7	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 岸和田駅前観光案内所の利用者数 - 駅前案内所の利用者数
+JO92_CKAN_4A8FF7379E	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - AED設置個所一覧
+JO92_CKAN_4A9C5C5252	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - みやま市指定緊急避難場所データ - みやま市指定緊急避難場所
+JO92_CKAN_4A9D10DAF8	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 歴代市議会副議長
+JO92_CKAN_4AAF5A3E15	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 【綾部市】公衆無線LANアクセスポイント一覧 - 262030_public_wireless_lan.csv
+JO92_CKAN_4B83391EBA	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - AED設置箇所一覧
+JO92_CKAN_4D258A72CE	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 平成３０年 統計書 - 第１１章 治安・災害
+JO92_CKAN_4EA2220025	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 河川水質調査結果 - 平成28年度調査結果
+JO92_CKAN_4EBEE88EC5	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【名古屋市】名古屋市健康福祉年報<事業編> - 第28章 医育研究
+JO92_CKAN_4EE5A33F13	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_4FDF8D7075	reference-dataset	2592000	604800	reference word: 文化財	data.bodik.jp - 多良木町文化財 - 済：435058_cultural_property.csv
+JO92_CKAN_512CA9371E	reference-dataset	2592000	604800	reference word: 文化財	data.bodik.jp - 文化財一覧(自治体標準オープンデータセット) - 文化財一覧
+JO92_CKAN_51577F7432	reference-dataset	2592000	604800	reference word: 区域	data.bodik.jp - 令和３年度大分県統計年鑑 付表 - 263 機関別等の管轄区域一覧表
+JO92_CKAN_51B0EA432C	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 鹿屋市 地域・年齢別人口 - 462039_population_20210630
+JO92_CKAN_5290FF503D	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 大宜味村公共施設一覧 - 473022_public_facility.csv
+JO92_CKAN_532BC54A71	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 観光施設一覧 - 11.観光施設一覧（CSV）.csv
+JO92_CKAN_536A2C6331	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 京田辺市の行政区別人口及び世帯数（月報） - 令和4年8月1日
+JO92_CKAN_5380FC5B67	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 年齢別人口（うきは市） - 2018（平成30）年 年齢別人口
+JO92_CKAN_53905D056B	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - オープンデータ一覧
+JO92_CKAN_53C008E29B	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 環境センサーデータ - 環境センサー佐賀玉屋前(202309).csv
+JO92_CKAN_53C13DCD64	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 男女別人口総数及び世帯総数（平成27年国勢調査）
+JO92_CKAN_54A669D7FF	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 公共施設一覧（南島原市） - 公共施設
+JO92_CKAN_55A2A317FB	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 男女別人口総数及び世帯総数（平成27年国勢調査）
+JO92_CKAN_55AD2BEFC9	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 児童入所（給付費支出） - 2..csv
+JO92_CKAN_55CBCE94A2	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_56152EDF31	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_56C9576262	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 国勢調査（平成27年） - 総人口・世帯数の推移_年齢3区分別人口構成比の推移（平成27年）
+JO92_CKAN_5804DE4259	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 地区市民センター施設利用実績 - 地区市民センター施設利用実績（2023-03-31）
+JO92_CKAN_5845C73A59	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 与那原町緊急指定避難場所 - 473481_evacuation_space.csv
+JO92_CKAN_58A0E2B23D	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 【宇治田原町】公共施設一覧 - Pablic Facilities.xlsx
+JO92_CKAN_593B52C60C	reference-dataset	2592000	604800	reference word: 公園	data.bodik.jp - 三重県亀山市_亀山公園各施設別利用者数 - shisetsu002.csv
+JO92_CKAN_5ABA4176A3	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_5AE2EDC240	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 後期高齢者医療制度_保険料収納状況
+JO92_CKAN_5B94F2D8AB	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_5C819D45FE	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 曽於市の避難施設
+JO92_CKAN_5E340EE5C1	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 【三重県津市】指定緊急避難場所・指定避難所 - 【三重県津市】指定緊急避難場所.csv
+JO92_CKAN_5E5F64641D	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 教育機関一覧 - {44209}_educational_institution.csv
+JO92_CKAN_5FA60BC2E6	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_5FBE9074B8	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口 - 473146_population.csv
+JO92_CKAN_6155A12B32	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 指定避難場所一覧 - 434337_evacuation_space.csv
+JO92_CKAN_61D4885E99	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 教育機関一覧 - 442135_educational_institution.csv
+JO92_CKAN_61EC29E6E8	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 美容所検査確認済施設一覧 - 久留米市美容所検査確認済施設一覧（令和3年6月分）
+JO92_CKAN_624CCBC655	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 橿原市_投票所一覧 - 令和８年２月８日執行 衆議院議員総選挙・最高裁判所裁判官国民審査 橿原市投票所
+JO92_CKAN_62B33D69F6	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 男女別人口総数及び世帯総数（平成27年国勢調査）
+JO92_CKAN_634C5DE106	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_6431B703B4	reference-dataset	2592000	604800	reference word: 文化財	data.bodik.jp - 海士町の文化財一覧
+JO92_CKAN_64DCCB7C88	reference-dataset	2592000	604800	reference word: 学校	data.bodik.jp - 福津市 公立小中学校児童生徒数（学校別）（福岡都市圏共通フォーマット） - 福津市 公立小学校生徒数 2023.05.01
+JO92_CKAN_64FBC7D8B6	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【井手町】AED設置場所 - AED設置場所
+JO92_CKAN_6692366971	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 人口統計（行政区別）（福岡都市圏共通フォーマット） - 【行政区別】人口統計_2023年4月
+JO92_CKAN_66EE37306F	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 伊平屋村避難施設一覧 - 473596_evacuation_space.csv
+JO92_CKAN_676869A173	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 渡名喜村 指定緊急避難場所一覧 - 473561_evacuation_space.csv
+JO92_CKAN_67EC45BEE4	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 食品営業許可一覧 - 県内食品営業許可一覧
+JO92_CKAN_6847C71548	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【京都府】登記事項証明書 - 登記簿謄抄本等
+JO92_CKAN_685C40D262	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 【京丹後市】教育機関一覧 - 教育機関一覧
+JO92_CKAN_6914E96E2D	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 第18表 男女、曜日別、平均出勤時刻の平均時刻
+JO92_CKAN_6A49A2DDB2	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_6AC368B6BF	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_6BD193F635	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 漁業センサス結果 - 出荷先別漁業経営体数
+JO92_CKAN_6C2C86096C	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_6D2536879C	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口（字ごと） - 2023年7月1日
+JO92_CKAN_6D82A90011	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_6F4E4E012A	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 和歌山県紀の川市_介護サービス事業所一覧 - 介護サービス事業所一覧
+JO92_CKAN_7044D40973	reference-dataset	2592000	604800	reference word: 学校	data.bodik.jp - 【三重県東員町】学校給食献立情報 - R7.4（幼稚園）東員町学校給食献立情報.xlsx
+JO92_CKAN_70683B649A	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_710275C4EE	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 【大紀町】指定緊急避難場所 - 02-1_公開用データ様式（指定緊急避難場所＋カナ英字）大紀町.csv
+JO92_CKAN_71A948193F	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【長岡京市】人口と世帯数 - 行政区別人口及び世帯数
+JO92_CKAN_726583AE0D	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 幼稚園一覧 - youchien.csv
+JO92_CKAN_7278511C91	reference-dataset	2592000	604800	reference word: 学校	data.bodik.jp - 山鹿市立中学校生徒数・学級数 - 中学校生徒数・学級数_R04
+JO92_CKAN_737887F0CB	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 公共施設一覧 - 令和7年度 公共施設一覧
+JO92_CKAN_743BEFE40C	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 守山市 公共施設一覧 - 守山市 公共施設一覧（.xlsx）
+JO92_CKAN_749B33A1F6	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 公共施設一覧４（公園） - 公共施設一覧（公園）
+JO92_CKAN_74C52561CC	reference-dataset	2592000	604800	reference word: 学校	data.bodik.jp - 佐賀県の学校（R1） - （８）国立幼稚園 教職員数・園児数・学級数 （９）国立小・中学校 （１０）国立特別支援学校
+JO92_CKAN_75897E72D3	reference-dataset	2592000	604800	reference word: 名簿	data.bodik.jp - 投票区別選挙人名簿登録者数（柳川市） - 投票区別選挙人名簿登録者数（令和3年12月1日）
+JO92_CKAN_75B992A47F	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - AED設置場所 - AED設置場所.csv
+JO92_CKAN_763AD25BCA	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_767F27D8EC	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_76B6AF9402	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_76C361A953	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 宇佐市 医療機関一覧 - 宇佐市の医療機関一覧
+JO92_CKAN_77EC8FBEAE	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 新富町大字別人口（csv版） - 大字別人口：令和4年10月1日.csv
+JO92_CKAN_788EF97188	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 小城市消火栓・防火水槽一覧
+JO92_CKAN_78E30661CB	reference-dataset	2592000	604800	reference word: 台帳	data.bodik.jp - 【人口】住民基本台帳 - 住基第１表 住民基本台帳人口の推移
+JO92_CKAN_795F085DA3	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_79F0A4B7CD	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 002_指定緊急避難場所一覧_古座川町 - 指定緊急避難場所一覧_古座川町
+JO92_CKAN_7B20718D56	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_7CA1ED0DDD	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 河川水質調査結果 - 令和元年（平成31年）度調査結果
+JO92_CKAN_7CC41A2900	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 白石町 公共施設一覧 - 白石町公共施設一覧
+JO92_CKAN_7D74060A50	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_7E006CCE94	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 市長交際費（小郡市）（共通フォーマット） - 市長交際費（令和4年度）
+JO92_CKAN_7E4B16BEE3	reference-dataset	2592000	604800	reference word: 学校	data.bodik.jp - 中学校卒業者の卒業後の概要 - 中学校卒業者の卒業後の概況
+JO92_CKAN_7E5D9B9E51	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 人吉市子育て施設一覧
+JO92_CKAN_7EDFBA5050	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 玖珠町医療機関一覧
+JO92_CKAN_7F1D0BA4F6	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 栗東市 指定緊急避難場所一覧 - 栗東市 指定緊急避難所一覧
+JO92_CKAN_7F4E2D0E50	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 緊急指定避難所一覧 - 指定緊急避難所一覧.xlsx
+JO92_CKAN_7FD90CFFE3	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 観光施設一覧
+JO92_CKAN_81C260CC00	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 西原町地域・年齢別人口 - 473294_population_20250630.csv
+JO92_CKAN_8407DBBB63	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_8690E75D7B	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_87336926C6	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_884C80A595	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_897B27DD65	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 天草市観光施設一覧
+JO92_CKAN_8A46FF2D8B	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 令和7年_米原市統計書 - 第13章_議会・行政・選挙.xlsx
+JO92_CKAN_8BFE37834E	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 中間市 指定緊急避難場所一覧 - 中間市の指定緊急避難場所一覧
+JO92_CKAN_8C4915A9C5	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【京丹後市】5374アプリ用データセット - ごみ区分の対象となるごみ種類
+JO92_CKAN_8CE3F136E9	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 養父市＿指定緊急避難場所一覧 - 養父市指定緊急避難場所
+JO92_CKAN_8E9E3DB9F7	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 芦北町_観光施設一覧
+JO92_CKAN_8F4231F74D	reference-dataset	2592000	604800	reference word: 避難所	data.bodik.jp - 避難所情報（大刀洗町）
+JO92_CKAN_9065F16D7D	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 保育所情報（大川市） - 認可保育所一覧
+JO92_CKAN_9107402DCE	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 指定管理者制度導入施設一覧 - siteikanrisisetu.xlsx
+JO92_CKAN_91ADC69043	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 【篠栗町】指定避難所・指定緊急避難所(福岡都市圏共通フォーマット) - 篠栗町の指定避難所・指定緊急避難所
+JO92_CKAN_91F12B4CED	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域別・年代別人口 - オープンデータ（地域・年齢別人口）.csv
+JO92_CKAN_927801370A	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - GeoJSONテスト - usuisyussuisoutei.csv
+JO92_CKAN_931B3291B0	reference-dataset	2592000	604800	reference word: 名簿	data.bodik.jp - 【福知山市】統計書 18ｰ6．在外選挙人名簿登録者数 - 18 行政 18ー6在外選挙人名簿登録者数
+JO92_CKAN_93A8A68473	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 男女別人口総数及ひ世帯総数（街区別）
+JO92_CKAN_954AE6C7AC	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_957000C818	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_976AD71A7B	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 大阪府救急搬送支援・情報収集・集計分析システム（ＯＲＩＯＮ）オープンデータ - 搬送機関：設立別件数
+JO92_CKAN_979CA8FC01	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_97DA597293	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 国保・介護納付金課税の被保険者数等 - 3_介護納付金課税の税額（年代別）_20261014143719.xlsx
+JO92_CKAN_9875CAB2CF	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_98E82EFA0A	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口 - 令和8年1月31日地域・年齢別人口
+JO92_CKAN_9969A66948	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - AED設置場所
+JO92_CKAN_9A37292F46	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_9A4A9F5BEA	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【大山崎町】AED設置場所 - AED設置場所
+JO92_CKAN_9A728CDE47	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_9AA5131FAB	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 子育て施設一覧 - 嘉麻市_子育て施設一覧
+JO92_CKAN_9BC7077217	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_9BE6E8D3C8	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ（令和2年国勢調査）
+JO92_CKAN_9DAD093888	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 遠賀町 指定緊急避難場所一覧 - 遠賀町の避難施設
+JO92_CKAN_9E86310DC3	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 市政パートナー事業一覧 - 令和8年度 市政パートナー事業一覧
+JO92_CKAN_9EADA07B9A	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_9F33692065	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 転入（複数世帯員） - 世帯員2以上の転入世帯数（年代別）
+JO92_CKAN_9F80225A2F	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【糸満市】地域別・年齢別人口 - 472107_population_20241231.csv
+JO92_CKAN_9F8EC53A65	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_A02419EFF9	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 緊急指定避難場所 - 473600_evacuation_space.csv
+JO92_CKAN_A2E2FEC9D4	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 医療機関一覧 - 452092_hospital.xlsx
+JO92_CKAN_A320FCB800	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【三重県】オープンデータのアクセス状況 - 2026年08月の閲覧数とダウンロード数
+JO92_CKAN_A34CAC4B30	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 人口（行政区別・年齢別） - 人口（令和8年6月30日）
+JO92_CKAN_A3A3EE8D32	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_A3BC9B022E	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 18歳未満がいる世帯数 - 18歳未満が2人以上の世帯数（世帯主の年代別）
+JO92_CKAN_A3F3A369E5	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 熊野市地域・年齢別人口 - 熊野市地域・年齢別人口（20201001）
+JO92_CKAN_A521EB85FF	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 【亀岡市】公営駐車場一覧 - 262064_亀岡市公営駐車場一覧.xlsx
+JO92_CKAN_A60C189842	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_A65EE1C18D	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - AED設置場所
+JO92_CKAN_A675A540AC	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 004_地域・年齢別人口_岩出市 - 302091_population_20250930.csv
+JO92_CKAN_A70CAE8927	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【木津川市】AED設置箇所_自治体標準オープンデータセット - AED設置箇所_様式自治体標準オープンデータセット.xlsx
+JO92_CKAN_A7B982FDBE	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_A833419F8E	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_A8E55BEAE4	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【京都府八幡市】AED設置箇所_自治体標準オープンデータセット - AED設置箇所_自治体標準オープンデータセット
+JO92_CKAN_A937D8C61E	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ（令和２年）
+JO92_CKAN_A9908DDCAE	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 野洲市指定緊急避難場所一覧 - 野洲市 指定緊急避難場所一覧
+JO92_CKAN_AA2BD0CFF5	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 【京丹波町】公共施設一覧 - 自治体標準オープンデータセット_公共施設一覧
+JO92_CKAN_AC22BBA6B1	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 介護予防・日常生活支援総合事業のサービス単価表（令和8年6月） - 【20260601】単位数表マスタ.xlsx
+JO92_CKAN_ACDC48701E	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 12_地域・年齢別データ(熊本県玉名市) - 12_地域・年齢別データ_R05_12月末(熊本県玉名市).xlsx
+JO92_CKAN_ADB5A4C680	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【三重県松阪市】町別人口 - 【三重県松阪市】20260201_町別人口.xlsx
+JO92_CKAN_ADDE48E267	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 年齢別人口（うきは市） - 2017（平成29）年 年齢別人口
+JO92_CKAN_AE33A2AD03	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_AE5B19F995	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 教育機関一覧 - 教育機関一覧（CSV UTF-8形式）
+JO92_CKAN_AE7DE6E8C6	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 男女別人口総数及び世帯総数（平成27年国勢調査）
+JO92_CKAN_AF3F1B3AB8	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 令和３年度滋賀県統計書 - 第１４章 物価・家計.xlsx
+JO92_CKAN_AFF848B2FA	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - AED設置個所一覧 - 08AED設置場所一覧.xlsx
+JO92_CKAN_AFFB75FBA8	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 用途別ガス使用状況（大津市統計年鑑 平成29年版） - 用途別ガス使用状況
+JO92_CKAN_B10EA16CFD	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_B24FA096EB	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 子育て施設一覧 - 嘉麻市_子育て施設一覧
+JO92_CKAN_B2DE73EC67	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 介護サービス事業所一覧 - 462187_care_service_20251208.xlsx
+JO92_CKAN_B304DE41F9	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - アクセス状況 - 2024年12月の閲覧数とダウンロード数
+JO92_CKAN_B349BAE46C	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_B46076D394	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 子育て施設一覧 - 253839_preschool.xlsx
+JO92_CKAN_B4BE8409FA	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - H27街区別人口データ
+JO92_CKAN_B4F3F46534	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - S04_介護サービス事業所一覧 - s04_介護サービス事業所一覧.xlsx
+JO92_CKAN_B5FB36EC0F	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_B658065F24	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【人流データ活用実証事業】国籍別の来訪者推移 - 富士山静岡空港 (4)_csv
+JO92_CKAN_B76B8FA564	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 大津町指定文化財一覧
+JO92_CKAN_B80AEC1C61	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 【京都市】オープンデータ一覧 - 261009_open_data_list.csv
+JO92_CKAN_B821F9E9C7	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_B85846105B	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 男女別人口総数及び世帯総数（平成27年国勢調査）
+JO92_CKAN_B8F0BA2208	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_B8F2720C7C	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_B96EF5660B	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 行政区別人口情報（大刀洗町） - 令和３年 行政区別人口情報
+JO92_CKAN_B9D5189895	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 南種子町 観光施設 - 観光施設
+JO92_CKAN_BAA66555B5	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 鞍手町公共施設一覧 - 公共施設一覧
+JO92_CKAN_BB46F1284D	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【大紀町】子どものお出かけ先 - 01-1_公開用データ様式（子どものお出かけ先）大紀町.csv
+JO92_CKAN_BBA711D8DA	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_BC274A0B7E	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 宮若市 市の概要 - 地目別土地状況.csv
+JO92_CKAN_BCD45A2583	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_BED5851EBE	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 滋賀県療育手帳制度による手帳交付状況（大津市統計年鑑 平成29年版） - 滋賀県療育手帳制度による手帳交付状況
+JO92_CKAN_BF0CD03CAB	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 医療機関一覧（波佐見町）
+JO92_CKAN_C01064340C	reference-dataset	2592000	604800	reference word: 避難所	data.bodik.jp - 大江町 避難所一覧 - 063240_evacuation_space.csv
+JO92_CKAN_C1913045EE	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - オープンデータ一覧 - 272205_open_data_list.xlsx
+JO92_CKAN_C1B63B2CC2	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口（R7.4.1） - 地域年齢別人口.csv
+JO92_CKAN_C333E4BDBE	reference-dataset	2592000	604800	reference word: 学校	data.bodik.jp - 小中学校通学区域情報メタデータ - 小中学校通学区域情報メタデータ.csv
+JO92_CKAN_C425C9BF83	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 人口（行政区別・年齢別） - 人口（令和6年10月31日）
+JO92_CKAN_C48031B77B	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 【壱岐市】指定緊急避難場所一覧 - 422100_evacuation_space.xlsx
+JO92_CKAN_C544EDF95C	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - EVステーション設置場所 - EVステーション設置場所（CSV UTF-8形式）
+JO92_CKAN_C60DEA704C	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - ごみ・資源物処理の推移と内訳 - 3. 廃棄物処理等施設一覧（位置情報含む）（宮崎市廃棄物白書（令和7年度版）から引用）.xlsx
+JO92_CKAN_C60F643FC0	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 古賀市_公共施設一覧（福岡都市圏共通フォーマット） - 公共施設一覧（図書館広域利用対象）
+JO92_CKAN_C66C3E6B48	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_C6F679C1F6	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 太宰府市 公共施設一覧（自治体標準オープンデータセット形式） - 公共施設一覧.csv
+JO92_CKAN_C8163F5E89	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_C821BE697A	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 人口 - 人口データ
+JO92_CKAN_C965882705	reference-dataset	2592000	604800	reference word: 名簿	data.bodik.jp - 投票区別選挙人名簿登録者数 - 投票区別選挙人名簿登録者数（令和5年9月1日）
+JO92_CKAN_C9A9A0C747	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 宇土市公共施設一覧 - 432113_public_facility.csv
+JO92_CKAN_CA8753F783	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 指定緊急避難所一覧 - 473081_evacuation_space.csv
+JO92_CKAN_CAC020D852	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 錦町 地域・年齢別人口
+JO92_CKAN_CB900C17E5	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_CC730D7693	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 須恵町 公共施設一覧（福岡都市圏共通フォーマット） - 公共施設一覧（美術館等）
+JO92_CKAN_CC8B84327A	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口 - 人口（令和5年1月31日）
+JO92_CKAN_CCF3BAF6AF	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口 - 令和4年6月30日地域・年齢別人口
+JO92_CKAN_CD968EA6EE	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 収益的収支予算執行状況表
+JO92_CKAN_CEEFD22265	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 子育て施設一覧 - 422070_preschool.csv
+JO92_CKAN_D0372DF1EA	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地区別階層別人口 - 地区別階層別人口（2024-07-01）
+JO92_CKAN_D0BEA6C518	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 【京都府八幡市】指定緊急避難場所一覧_自治体標準オープンデータセット - 指定緊急避難場所一覧_自治体標準オープンデータセット
+JO92_CKAN_D0F0D5BD63	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 姫島村 公共施設一覧 - 姫島村公共施設一覧
+JO92_CKAN_D136C786DA	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 天草市資料館一覧
+JO92_CKAN_D1B3B76970	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【伊根町】AED設置場所 - AED設置場所
+JO92_CKAN_D238248127	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 子育て施設一覧 - 423912_preschool.csv
+JO92_CKAN_D293E49A7D	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 与那原町AED一覧 - 473481_aed.csv
+JO92_CKAN_D2B1F3B4DE	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 男女別人口総数及び世帯総数（平成27年国勢調査）
+JO92_CKAN_D369CEB654	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 選挙ポスター掲示板位置情報（雲仙市）
+JO92_CKAN_D3FC3FC2F6	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 川崎町指定緊急避難場所一覧 - 川崎町指定緊急避難場所
+JO92_CKAN_D4233D1408	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 観光地一覧
+JO92_CKAN_D512DCBF60	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 姫島村 地域・年齢別人口 - 443221_population_20250401.csv
+JO92_CKAN_D6C1214D92	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 久万高原町長選挙期日前投票状況 - 久万高原町長選挙期日前投票者数（令和2年8月）
+JO92_CKAN_D8C91799E4	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 教育機関一覧
+JO92_CKAN_D92C2DF16E	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_D93202E8FE	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_D93F429E28	reference-dataset	2592000	604800	reference word: 学校	data.bodik.jp - 令和2年版統計書 - 学校施設状況
+JO92_CKAN_D9C7280BAF	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 令和６年 読谷村 地域・年齢別人口 - 読谷村 地域・1歳別人口（2024年8月末）.csv
+JO92_CKAN_D9D9C025C1	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 徳之島町の避難施設 - 徳之島町 指定緊急避難場所一覧
+JO92_CKAN_D9E95925B9	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【南山城村】AED設置場所 - AED設置場所
+JO92_CKAN_DAE68C7F5D	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 近江八幡市 AED設置箇所一覧 - AED設置箇所一覧
+JO92_CKAN_DBE0D70FAF	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 食品等営業許可一覧（豊中市） - 新規許可一覧（令和8年6月）（csv）
+JO92_CKAN_DC133FED70	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 水巻町行政区別人口・世帯数 平成17年度 - 水巻町行政区別人口・世帯数 平成17年10月
+JO92_CKAN_DC26AC5071	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 熊本県美里町オープンデータ一覧 - 熊本県美里町 オープンデータ一覧
+JO92_CKAN_DCDB580930	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 愛荘町 公共施設一覧 - 愛荘町 公共施設一覧.csv
+JO92_CKAN_DE404447BE	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 苅田町指定緊急避難場所一覧
+JO92_CKAN_DE63A7B91C	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 教育機関一覧 - 別府市 教育機関一覧
+JO92_CKAN_DE9B82B53F	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 指定福祉避難所
+JO92_CKAN_DEA344A1BB	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 地域コミュニティ組織一覧 - コミュニティセンター一覧
+JO92_CKAN_DF3E972DC5	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 高島市 地域・年齢別人口一覧（平成３０年分） - 252123_population_20181130.csv
+JO92_CKAN_DF76EFD4E1	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - オープンデータ一覧 - オープンデータ一覧（csv）
+JO92_CKAN_DF7720EB9A	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 四條畷市_グリーンホール田原利用状況
+JO92_CKAN_DF7D3AE65B	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 観光施設一覧 - 05 観光施設一覧 .csv
+JO92_CKAN_DF9908E1AF	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 所属別歳入・歳出累計データ一覧 - sainyusyozokubeturuikeide-ta
+JO92_CKAN_DFFF901538	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 介護保険事業特別会計 - 2024年度介護保険事業特別会計歳出予算
+JO92_CKAN_E03A221B49	reference-dataset	2592000	604800	reference word: 指定	data.bodik.jp - 中津市指定緊急避難場所一覧 - 中津市指定緊急避難場所
+JO92_CKAN_E095F4C47A	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【座間味村】地域・年齢別人口 - 473545_population_20230131.csv
+JO92_CKAN_E16A0BD0FD	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 子育て施設一覧 - 甲佐町子育て施設一覧
+JO92_CKAN_E16B8B7363	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 香美町_公衆便所一覧
+JO92_CKAN_E1D7158175	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 津奈木町_消火栓一覧
+JO92_CKAN_E2B89BAB6D	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 羽曳野市公衆無線LAN設置場所 - 羽曳野市公衆無線LAN設置場所 .xlsx
+JO92_CKAN_E4B51F1FFA	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 沖縄市統計書_分野2_人口 6．年齢・配偶関係（4区分）・男女別15歳以上人口 - 6．年齢・配偶関係（4区分）・男女別15歳以上人口_R5年度_2024-04-01
+JO92_CKAN_E5204A00E7	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_E605C0AA06	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口 - 人口（令和5年2月28日）
+JO92_CKAN_E694028047	reference-dataset	2592000	604800	reference word: 避難所	data.bodik.jp - 避難所一覧 - 避難所一覧（久留米広域連携集約分）
+JO92_CKAN_E6A3E4680E	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_E6B77A2D38	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 年齢別人口 - 473618_population.csv
+JO92_CKAN_E8919FD5E2	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - AED設置箇所一覧 - 272329_aed_20230101.csv
+JO92_CKAN_E8F3BC2101	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_E9504ECE27	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_EAEEAA0DDC	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_EBE3724AB5	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_EC1411ECC7	reference-dataset	2592000	604800	reference word: 文化財	data.bodik.jp - 多久市 文化財一覧
+JO92_CKAN_ECA5204ADD	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_ED0127DA8F	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 統計要覧（平成29年版） - 民生
+JO92_CKAN_EE010EE414	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 壱岐市公共施設一覧 - 422100_public_facility.csv
+JO92_CKAN_EEA53C8DCF	reference-dataset	2592000	604800	reference word: 一覧	data.bodik.jp - 八女市の避難場所一覧 - 八女市の避難場所
+JO92_CKAN_EF29BF0C10	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 岡垣町 公共施設一覧
+JO92_CKAN_EF90C02067	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 令和7年（2025年）行政区別・年齢別人口 - 令和7年（2025年）3月末行政区別・年齢別人口
+JO92_CKAN_EF9E7E8DF3	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット（市町村別） - 市町村別人口
+JO92_CKAN_F00D5AFF96	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 005_公共施設一覧_和歌山市 - 公共施設一覧_和歌山市
+JO92_CKAN_F03343C7D6	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 公共施設一覧（西海市の体育施設）
+JO92_CKAN_F061191072	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【三重県】オープンデータのアクセス状況 - 2026年03月の閲覧数とダウンロード数
+JO92_CKAN_F20681947B	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口（町字ごと） - 2026年1月1日
+JO92_CKAN_F29C84A8AD	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_F4CCE52929	reference-dataset	2592000	604800	reference word: 文化財	data.bodik.jp - 文化財一覧 - 20210311_od_bunkazai.csv
+JO92_CKAN_F52C671136	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 【船橋市統計書より】P教育及び文化 - P-4-2 幼保連携型認定こども園の園数、学級数、教員数、職員数、幼児数及び本年度入園者数
+JO92_CKAN_F60F3D7F7F	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 男女別人口総数及び世帯総数（平成27年国勢調査）
+JO92_CKAN_F6D5BD0BFB	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 公共施設一覧 - 01 公共施設一覧.csv
+JO92_CKAN_F7429A9FCA	reference-dataset	2592000	604800	reference word: 文化財	data.bodik.jp - 文化財一覧 - 令和８年度 文化財一覧.csv
+JO92_CKAN_F762C40BB9	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 男女別人口総数及び世帯総数（平成27年国勢調査）
+JO92_CKAN_F7C09BE4DE	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 人吉市地域・年齢別人口
+JO92_CKAN_F8967A45B4	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_F8AC93A582	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口 - 上砂川町 地域・年齢別人口
+JO92_CKAN_FA196E7B0A	reference-dataset	2592000	604800	reference word: 施設	data.bodik.jp - 国東市公共施設一覧 - 442143_public_facility.csv
+JO92_CKAN_FAD087DD25	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - オープンデータマップ用データセット - 街区別人口データ
+JO92_CKAN_FB5D24901F	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 地域・年齢別人口 - 422096_population.csv
+JO92_CKAN_FB891F5FAC	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 042_和歌山オープンデータ・デイ2026成果品 - B030_印刷量可視化ダッシュボード.xlsx
+JO92_CKAN_FE3A71B288	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 栃木県の人口（月報） - 栃木県の人口（月報）2020年6月
+JO92_CKAN_FE99F8B636	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - 老人福祉センター - 老人福祉センター.csv
+JO92_CKAN_FE9C5460E8	reference-dataset	2592000	604800	reference word: 学校	data.bodik.jp - 高等学校の学年別生徒数（本科）
 JORDAN_OPENDATA_ORGS	dataset-catalogue	604800	86400	url shape	Jordan Open Government Data Portal — publishing organisations
 JP25_JPBIZ_GIFU_HOSPITAL	reference-dataset	2592000	86400	reference word: facilit	Gifu prefecture-wide medical facility list
 JP25_JPBIZ_GIFU_KAIGO	reference-dataset	2592000	86400	reference word: address	Gifu prefecture-wide care-service establishments
