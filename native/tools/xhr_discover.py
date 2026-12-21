@@ -287,11 +287,13 @@ def load_page(pw_browser, url, term, timeout, idle, keep_all):
     ctx = pw_browser.new_context(user_agent=ua, extra_http_headers=extra,
                                  ignore_https_errors=False)
     page = ctx.new_page()
-    eps, pending = [], []
-
-    def on_response(resp):
-        pending.append(resp)
-    page.on("response", on_response)
+    # Read only requests that FINISHED: Response.body() on a long-poll or a
+    # streaming XHR (Shiny's sockjs, cartofriches.cerema.fr 2026-12-21)
+    # waits for an end that never comes. One still open is counted instead.
+    eps, finished, started = [], [], []
+    page.on("requestfinished", lambda req: finished.append(req))
+    page.on("request", lambda req: started.append(req)
+            if req.resource_type in ("xhr", "fetch") else None)
     sockets = []
     page.on("websocket", lambda ws: sockets.append(ws.url))
     res = {"url": url, "verdict": "", "note": "", "doc_status": 0, "ua": ua}
@@ -344,9 +346,16 @@ def load_page(pw_browser, url, term, timeout, idle, keep_all):
         if dom_wall:
             res["note"] = (res["note"] + "; " if res["note"] else "") + \
                 "the RENDERED page matches the %s vocabulary (a form may need a captcha)" % dom_wall
-    for resp in list(pending):
+    done = set(id(q) for q in finished)
+    open_xhr = [q for q in started if id(q) not in done and not q.failure]
+    if open_xhr:
+        res["note"] = (res["note"] + "; " if res["note"] else "") + \
+            "%d XHR still open at the end (long-poll/stream): not read" % len(open_xhr)
+    for req in list(finished):
         try:
-            req = resp.request
+            resp = req.response()
+            if resp is None:
+                continue
             ctype = resp.headers.get("content-type", "")
             rtype = req.resource_type
             if rtype in ("image", "media", "font", "stylesheet"):
