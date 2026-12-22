@@ -3,6 +3,7 @@
  * source.c stays tiny by leaning on this. */
 #ifndef JO_FEEDLIB_H
 #define JO_FEEDLIB_H
+#include <string.h>
 #include "../third_party/cJSON.h"
 #include "../core/httpclient.h"
 
@@ -80,8 +81,33 @@ static inline int feed_ci_contains(const char *hay, const char *needle) {
  * white space) and name html in its first 2 KB — "contains <html somewhere" read
  * a CSV cell as a page (hptest 58f). THE one definition: lib/jocore.h's
  * jo_body_is_html and lib/hpengine.c's hp_body_is_html both delegate here,
- * because jocore.h includes this header and not the other way round. */
+ * because jocore.h includes this header and not the other way round.
+ *
+ * THE ROOT ELEMENT DECIDES WHEN IT CAN BE READ (2026-12-22). An XML document
+ * whose root is not <html> is not a page, whatever its content carries: the
+ * Scripps local-TV feeds (www.wxyz.com/news/local-news.rss and 31 sister
+ * stations, batch 94) open `<?xml …?><rss …><channel>` and put each item's
+ * Facebook Instant Articles markup, `<![CDATA[<html lang="en"> <head> …`, in
+ * <content:encoded> — 17 lines into the body, inside the first 2 KB. The
+ * substring test read that as an HTML page and the engine refused 30 real
+ * items as "the body is an HTML document, not a XML feed", while curl and the
+ * probe (which wants <body> too) read the RSS. So the prolog — XML
+ * declaration, processing instructions, comments, a doctype — is walked
+ * first: an html doctype or an <html> root is a page; an XML declaration
+ * followed by another root, or an rss / feed / rdf:RDF root, is not (hptest
+ * 58h). Anything else (a page opening with <meta> or <script> before its
+ * <html>, a prolog longer than the sniff) keeps the substring test. */
 #define FEED_HTML_SNIFF 2048
+static inline int feed_name_is(const char *p, const char *name) {
+  size_t i = 0;
+  for (; name[i]; i++) {
+    char a = p[i];
+    if (a >= 'A' && a <= 'Z') a = (char)(a - 'A' + 'a');
+    if (a != name[i]) return 0;
+  }
+  char e = p[i];          /* the name must END here: <htmlx> is not <html> */
+  return e == 0 || e == '>' || e == '/' || e == ' ' || e == '\t' || e == '\r' || e == '\n';
+}
 static inline int feed_body_is_html(const char *body) {
   if (!body) return 0;
   const unsigned char *p = (const unsigned char *)body;
@@ -92,6 +118,39 @@ static inline int feed_body_is_html(const char *body) {
   size_t n = 0;
   while (n < FEED_HTML_SNIFF && p[n]) { head[n] = (char)p[n]; n++; }
   head[n] = 0;
+  /* Walk the prolog to the root element (see above). */
+  const char *q = head;
+  int xml_decl = 0;
+  for (;;) {
+    while (*q == ' ' || *q == '\t' || *q == '\r' || *q == '\n' || *q == '\f' || *q == '\v') q++;
+    if (q[0] != '<') break;
+    if (q[1] == '?') {                                  /* <?xml …?>, a PI */
+      if (!strncmp(q, "<?xml", 5) && (q[5] == ' ' || q[5] == '?' || q[5] == '\t' ||
+                                      q[5] == '\r' || q[5] == '\n')) xml_decl = 1;
+      const char *e = strstr(q + 2, "?>");
+      if (!e) { q = NULL; break; }
+      q = e + 2;
+    } else if (!strncmp(q, "<!--", 4)) {               /* a comment */
+      const char *e = strstr(q + 4, "-->");
+      if (!e) { q = NULL; break; }
+      q = e + 3;
+    } else if (q[1] == '!') {                           /* <!DOCTYPE …> */
+      if (feed_name_is(q + 2, "doctype")) {
+        const char *d = q + 9;
+        while (*d == ' ' || *d == '\t' || *d == '\r' || *d == '\n') d++;
+        if (feed_name_is(d, "html")) return 1;
+      }
+      const char *e = strchr(q + 2, '>');
+      if (!e) { q = NULL; break; }
+      q = e + 1;
+    } else {                                            /* the root element */
+      if (feed_name_is(q + 1, "html")) return 1;
+      if (xml_decl || feed_name_is(q + 1, "rss") || feed_name_is(q + 1, "feed") ||
+          feed_name_is(q + 1, "rdf:rdf"))
+        return 0;
+      break;
+    }
+  }
   return feed_ci_contains(head, "<!doctype html") || feed_ci_contains(head, "<html");
 }
 static inline int feed_status_body_is_declared_empty(long status, const char *body) {

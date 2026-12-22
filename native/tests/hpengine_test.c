@@ -6400,6 +6400,42 @@ int main(void) {
      g_ncap == 1 && strstr(g_cap[0].props, "\"ward\":\"Ogaki\"") != NULL,
      "58f: a CSV whose cells contain markup still stores its records");
 
+  /* 58h. The XML control, measured 2026-12-22 on www.wxyz.com/news/local-
+   *      news.rss and its 31 Scripps sister feeds: an RSS document whose first
+   *      item carries an Instant Articles page, `<![CDATA[<html lang="en">`,
+   *      in <content:encoded> within the first 2 KB. The root is <rss>, so it
+   *      is a feed and its items are stored; the test used to read the CDATA's
+   *      <html> and refuse the feed as a page. */
+  fx_reset();
+  fx_add("/rss.xml", 200,
+         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+         "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" "
+         "version=\"2.0\"><channel><title>Metro News</title>"
+         "<item><title>A</title><link>https://x.test/a</link>"
+         "<content:encoded><![CDATA[<html lang=\"en\"><head><meta charset=\"utf-8\">"
+         "</head><p>a</p></html>]]></content:encoded></item>"
+         "<item><title>B</title><link>https://x.test/b</link></item>"
+         "</channel></rss>");
+  g_ncap = 0;
+  rc = run_source("T_XML_DOTTED", NULL);
+  ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0 && g_ncap == 2,
+     "58h: an RSS whose item content embeds an <html> page is a feed, and both "
+     "items are stored");
+  /* 58h-bis: the same test still knows a page: an XHTML document with an XML
+   *      declaration, and a page with a comment ahead of its <html> root. */
+  ok(feed_body_is_html("<?xml version=\"1.0\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD "
+                     "XHTML 1.0//EN\" \"x\"><html><body>Just a moment</body></html>") &&
+     feed_body_is_html("<!-- cache --><html><head><title>t</title></head></html>") &&
+     feed_body_is_html("<?xml version=\"1.0\"?><HTML><body>x</body></HTML>") &&
+     !feed_body_is_html("<?xml version=\"1.0\"?><feed xmlns=\"http://www.w3.org/2005/Atom\">"
+                      "<entry><content type=\"html\"><![CDATA[<html>x</html>]]>"
+                      "</content></entry></feed>") &&
+     !feed_body_is_html("<rss version=\"2.0\"><channel><item><description>"
+                      "<![CDATA[<!DOCTYPE html><html></html>]]></description>"
+                      "</item></channel></rss>"),
+     "58h-bis: the root element decides — an html doctype or <html> root is a "
+     "page, an rss/feed root or an XML declaration before another root is not");
+
   /* 58g. HTML mode, where hp_body_is_html cannot discriminate because the data
    *      IS a page — so only the refusal's own WORDS can, and `unreadable` is
    *      set only when one of them fires. A listing that simply matched no
