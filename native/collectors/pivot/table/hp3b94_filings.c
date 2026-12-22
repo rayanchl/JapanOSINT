@@ -2478,35 +2478,6 @@ static const hp_source HP3B94_FILINGS[] = {
       "cannot spend, so a broad term is cut at 50 and says so in "
       "pagination_ok." },
 
-  { .id = "JO94_FILINGS_BLOCKSCOUT_BLOXBERG", .name = "Bloxberg — Blockscout explorer search (tokens, addresses, "
-      "contracts, transactions)",
-    .name_ja = "Bloxberg ブロックエクスプローラー検索（Blockscout）",
-    .category = "finance", .portal = "https://blockexplorer.bloxberg.org",
-    .record_type = "chain-search-hit",
-    .tags = "\"crypto\",\"blockchain\",\"evm\",\"blockscout\",\"explorer\",\"token\",\"address\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://blockexplorer.bloxberg.org/api/v2/search?q={q}",
-    .array_path = "items",
-    .date_keys = "timestamp",
-    .id_keys = "type+address_hash+name+transaction_hash+block_hash",
-    .timeout_ms = 45000,
-    .title_keys = "name,ens_info.name,address_hash,transaction_hash,block_hash",
-    .description = "Entity pivot into the Bloxberg block explorer (chain id 8995, "
-      "https://blockexplorer.bloxberg.org), which runs Blockscout: its "
-      "/api/v2/search answers a token name or symbol, an address, an "
-      "ENS-style name, a contract label, a transaction or block hash "
-      "with the matching tokens (contract address, symbol, type, "
-      "holders, market cap), addresses and verified contracts (name, "
-      "verification flag, reputation), named domains, transactions and "
-      "blocks on that chain. Keyless public API of the explorer itself; "
-      "the same search the explorer's own search box sends. Measured "
-      "2026-12-21 (batch 94): 'USDT' answered 7 item(s), the impossible "
-      "entity zzqx9nonexistent7q answered 0. Bounded: one call returns "
-      "the explorer's best 50 matches (its own page size); the "
-      "continuation is an object cursor (next_page_params) the engine "
-      "cannot spend, so a broad term is cut at 50 and says so in "
-      "pagination_ok." },
-
   { .id = "JO94_FILINGS_BLOCKSCOUT_SHIDO", .name = "Shido Network — Blockscout explorer search (tokens, addresses, "
       "contracts, transactions)",
     .name_ja = "Shido Network ブロックエクスプローラー検索（Blockscout）",
@@ -17322,7 +17293,7 @@ static const hp_source HP3B94_FILINGS[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://api.btcturk.com/api/v2/server/exchangeinfo",
     .array_path = "data.symbols+data.currencies+data.currencyOperationBlocks",
-    .id_keys = "name,currencySymbol",
+    .id_keys = "$record",
     .interval = 86400,
     .timeout_ms = 90000,
     .title_keys = "name,symbol,currencySymbol",
@@ -17825,7 +17796,7 @@ static const hp_source HP3B94_FILINGS[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.cninfo.com.cn/new/fulltextSearch/full?searchkey={q}&sdate=&edate=&isfulltext=false&sortName=pubdate&sortType=desc&pageNum=1&pageSize=100",
     .date_keys = "announcementTime",
-    .id_keys = "announcementId",
+    .id_keys = "$record",
     .page_max = 20,
     .page_param = "pageNum",
     .timeout_ms = 45000,
@@ -17992,7 +17963,7 @@ static const hp_source HP3B94_FILINGS[] = {
     .array_path = "_embedded.records",
     .base = "https://api.stellar.expert",
     .date_keys = "created",
-    .id_keys = "asset",
+    .id_keys = "$record",
     .next_path = "_links.next.href",
     .page_max = 10,
     .timeout_ms = 30000,
@@ -18625,7 +18596,7 @@ static const hp_source HP3B94_FILINGS[] = {
     .charset = "windows-1252",
     .csv_delim = "semi",
     .date_keys = "Transactie",
-    .id_keys = "Transactie+Uitgevende instelling+Meldingsplichtige",
+    .id_keys = "$record",
     .interval = 86400,
     .timeout_ms = 120000,
     .title_keys = "Uitgevende instelling,Meldingsplichtige",
@@ -18707,7 +18678,7 @@ static const hp_source HP3B94_FILINGS[] = {
     .charset = "windows-1252",
     .csv_delim = "semi",
     .date_keys = "Datum meldingsplicht",
-    .id_keys = "Datum meldingsplicht+Uitgevende onderneming+Totaal geplaatst kapitaal+Totaal aantal stemmen",
+    .id_keys = "$record",
     .interval = 86400,
     .timeout_ms = 120000,
     .title_keys = "Uitgevende onderneming",
@@ -18851,7 +18822,7 @@ static const hp_source HP3B94_FILINGS[] = {
     .charset = "windows-1252",
     .csv_delim = "semi",
     .date_keys = "Datum ontvangst notificatie",
-    .id_keys = "Datum ontvangst notificatie+Naam van de instelling+Omschrijving",
+    .id_keys = "$record",
     .interval = 86400,
     .timeout_ms = 120000,
     .title_keys = "Naam van de instelling,Omschrijving",

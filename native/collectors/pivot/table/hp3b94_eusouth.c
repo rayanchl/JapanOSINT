@@ -3228,7 +3228,7 @@ static const hp_source HP3B94_EUSOUTH[] = {
     .url = "https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832?ReadViewEntries&OutputFormat=JSON&Start=1&Count=100",
     .array_path = "viewentry",
     .date_keys = "entrydata.0.datetime.0",
-    .id_keys = "@unid",
+    .id_keys = "$record",
     .interval = 86400,
     .page_max = 5,
     .page_param = "Start",
@@ -4309,52 +4309,6 @@ static const hp_source HP3B94_EUSOUTH[] = {
       "the text; rolling window of the latest 100 items of the section; "
       "read daily. Measured 2026-12-21." },
 
-  { .id = "JO94_EUSOUTH_BOCYL_ALL", .name = "Boletín Oficial de Castilla y León (BOCYL) - the whole bulletin "
-      "- RSS",
-    .category = "legal", .portal = "https://bocyl.jcyl.es/",
-    .record_type = "gazette-notice",
-    .tags = "\"spain\",\"gazette\",\"official-journal\",\"regional\",\"castilla-y-leon\",\"bocyl\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://bocyl.jcyl.es/rss.do?seccion=",
-    .array_path = "item",
-    .body_keys = "description",
-    .date_keys = "pubDate,dc:date",
-    .id_keys = "link,guid",
-    .interval = 43200,
-    .link_keys = "link",
-    .title_keys = "title",
-    .description = "The Boletín Oficial de Castilla y León (BOCYL)'s own RSS channel "
-      "for the whole bulletin: one item per edition whose description "
-      "lists every disposition of the section with its issuing body, "
-      "title and PDF link. Each item carries the title of the "
-      "disposition or notice (naming the persons, companies or bodies "
-      "concerned), its date and a link to the text; the channel carries "
-      "the latest edition, so one request is exhaustive; read twice a "
-      "day. Measured 2026-12-21." },
-
-  { .id = "JO94_EUSOUTH_BOCYL_I", .name = "Boletín Oficial de Castilla y León (BOCYL) - I. Community of "
-      "Castilla y León - RSS",
-    .category = "legal", .portal = "https://bocyl.jcyl.es/",
-    .record_type = "gazette-notice",
-    .tags = "\"spain\",\"gazette\",\"official-journal\",\"regional\",\"castilla-y-leon\",\"bocyl\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://bocyl.jcyl.es/rss.do?seccion=I",
-    .array_path = "item",
-    .body_keys = "description",
-    .date_keys = "pubDate,dc:date",
-    .id_keys = "link,guid",
-    .interval = 43200,
-    .link_keys = "link",
-    .title_keys = "title",
-    .description = "The Boletín Oficial de Castilla y León (BOCYL)'s own RSS channel "
-      "for I. Community of Castilla y León: one item per edition whose "
-      "description lists every disposition of the section with its "
-      "issuing body, title and PDF link. Each item carries the title of "
-      "the disposition or notice (naming the persons, companies or "
-      "bodies concerned), its date and a link to the text; the channel "
-      "carries the latest edition, so one request is exhaustive; read "
-      "twice a day. Measured 2026-12-21." },
-
   { .id = "JO94_EUSOUTH_BOCYL_II", .name = "Boletín Oficial de Castilla y León (BOCYL) - II. State "
       "administration - RSS",
     .category = "legal", .portal = "https://bocyl.jcyl.es/",
@@ -5423,7 +5377,7 @@ static const hp_source HP3B94_EUSOUTH[] = {
     .array_path = "item",
     .body_keys = "description",
     .date_keys = "pubDate,dc:date",
-    .id_keys = "link,guid",
+    .id_keys = "$record",
     .interval = 21600,
     .link_keys = "link",
     .title_keys = "title",

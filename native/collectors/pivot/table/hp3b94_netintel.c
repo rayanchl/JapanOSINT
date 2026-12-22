@@ -7318,60 +7318,6 @@ static const hp_source HP3B94_NETINTEL[] = {
       "fields, so it answers where a WHOIS aggregator is stale; a name "
       "under another TLD answers 404 here. Probed with nic.fairwinds." },
 
-  { .id = "JO94_NETINTEL_RDAP_FAST", .name = "RDAP rdap.nominet.uk — .fast domain registration record",
-    .name_ja = ".fast RDAP ドメイン登録記録",
-    .category = "infrastructure", .portal = "https://rdap.nominet.uk/",
-    .record_type = "rdap-domain",
-    .tags = "\"rdap\",\"domain\",\"whois\",\"registry\",\"generic\",\"fast\"",
-    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
-    .url = "https://rdap.nominet.uk/fast/domain/{qh}",
-    .headers = { "Accept: application/rdap+json, application/json" },
-    .array_path = ".",
-    .date_keys = "events.eventDate",
-    .id_keys = "handle,ldhName",
-    .require_keys = "ldhName",
-    .timeout_ms = 30000,
-    .title_keys = "ldhName,unicodeName",
-    .description = "The authoritative RDAP domain object for a name under .fast, "
-      "served by Nominet's RDAP server at https://rdap.nominet.uk/fast/ "
-      "as listed for it in the IANA RDAP bootstrap registry "
-      "(data.iana.org/rdap/dns.json, read 2026-12-21): the domain "
-      "handle, LDH and Unicode name, status codes, the sponsoring "
-      "registrar entity with its IANA id and abuse contact, the "
-      "registration, expiration and last-changed events, the delegated "
-      "nameservers and the DNSSEC delegation (secureDNS). Contact "
-      "entities are as the registry publishes them (often redacted). "
-      "The registry is the source of record for these fields, so it "
-      "answers where a WHOIS aggregator is stale; a name under another "
-      "TLD answers 404 here. Probed with nic.fast." },
-
-  { .id = "JO94_NETINTEL_RDAP_FIRE", .name = "RDAP rdap.nominet.uk — .fire domain registration record",
-    .name_ja = ".fire RDAP ドメイン登録記録",
-    .category = "infrastructure", .portal = "https://rdap.nominet.uk/",
-    .record_type = "rdap-domain",
-    .tags = "\"rdap\",\"domain\",\"whois\",\"registry\",\"generic\",\"fire\"",
-    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
-    .url = "https://rdap.nominet.uk/fire/domain/{qh}",
-    .headers = { "Accept: application/rdap+json, application/json" },
-    .array_path = ".",
-    .date_keys = "events.eventDate",
-    .id_keys = "handle,ldhName",
-    .require_keys = "ldhName",
-    .timeout_ms = 30000,
-    .title_keys = "ldhName,unicodeName",
-    .description = "The authoritative RDAP domain object for a name under .fire, "
-      "served by Nominet's RDAP server at https://rdap.nominet.uk/fire/ "
-      "as listed for it in the IANA RDAP bootstrap registry "
-      "(data.iana.org/rdap/dns.json, read 2026-12-21): the domain "
-      "handle, LDH and Unicode name, status codes, the sponsoring "
-      "registrar entity with its IANA id and abuse contact, the "
-      "registration, expiration and last-changed events, the delegated "
-      "nameservers and the DNSSEC delegation (secureDNS). Contact "
-      "entities are as the registry publishes them (often redacted). "
-      "The registry is the source of record for these fields, so it "
-      "answers where a WHOIS aggregator is stale; a name under another "
-      "TLD answers 404 here. Probed with nic.fire." },
-
   { .id = "JO94_NETINTEL_RDAP_FREE", .name = "RDAP rdap.nominet.uk — .free domain registration record",
     .name_ja = ".free RDAP ドメイン登録記録",
     .category = "infrastructure", .portal = "https://rdap.nominet.uk/",
@@ -7912,33 +7858,6 @@ static const hp_source HP3B94_NETINTEL[] = {
       "fields, so it answers where a WHOIS aggregator is stale; a name "
       "under another TLD answers 404 here. Probed with nic.omega." },
 
-  { .id = "JO94_NETINTEL_RDAP_PARS", .name = "RDAP rdap.nominet.uk — .pars domain registration record",
-    .name_ja = ".pars RDAP ドメイン登録記録",
-    .category = "infrastructure", .portal = "https://rdap.nominet.uk/",
-    .record_type = "rdap-domain",
-    .tags = "\"rdap\",\"domain\",\"whois\",\"registry\",\"generic\",\"pars\"",
-    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
-    .url = "https://rdap.nominet.uk/pars/domain/{qh}",
-    .headers = { "Accept: application/rdap+json, application/json" },
-    .array_path = ".",
-    .date_keys = "events.eventDate",
-    .id_keys = "handle,ldhName",
-    .require_keys = "ldhName",
-    .timeout_ms = 30000,
-    .title_keys = "ldhName,unicodeName",
-    .description = "The authoritative RDAP domain object for a name under .pars, "
-      "served by Nominet's RDAP server at https://rdap.nominet.uk/pars/ "
-      "as listed for it in the IANA RDAP bootstrap registry "
-      "(data.iana.org/rdap/dns.json, read 2026-12-21): the domain "
-      "handle, LDH and Unicode name, status codes, the sponsoring "
-      "registrar entity with its IANA id and abuse contact, the "
-      "registration, expiration and last-changed events, the delegated "
-      "nameservers and the DNSSEC delegation (secureDNS). Contact "
-      "entities are as the registry publishes them (often redacted). "
-      "The registry is the source of record for these fields, so it "
-      "answers where a WHOIS aggregator is stale; a name under another "
-      "TLD answers 404 here. Probed with nic.pars." },
-
   { .id = "JO94_NETINTEL_RDAP_PAY", .name = "RDAP rdap.nominet.uk — .pay domain registration record",
     .name_ja = ".pay RDAP ドメイン登録記録",
     .category = "infrastructure", .portal = "https://rdap.nominet.uk/",
@@ -8127,114 +8046,6 @@ static const hp_source HP3B94_NETINTEL[] = {
       "The registry is the source of record for these fields, so it "
       "answers where a WHOIS aggregator is stale; a name under another "
       "TLD answers 404 here. Probed with nic.read." },
-
-  { .id = "JO94_NETINTEL_RDAP_REALESTATE", .name = "RDAP rdap.nominet.uk — .realestate domain registration record",
-    .name_ja = ".realestate RDAP ドメイン登録記録",
-    .category = "infrastructure", .portal = "https://rdap.nominet.uk/",
-    .record_type = "rdap-domain",
-    .tags = "\"rdap\",\"domain\",\"whois\",\"registry\",\"generic\",\"realestate\"",
-    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
-    .url = "https://rdap.nominet.uk/realestate/domain/{qh}",
-    .headers = { "Accept: application/rdap+json, application/json" },
-    .array_path = ".",
-    .date_keys = "events.eventDate",
-    .id_keys = "handle,ldhName",
-    .require_keys = "ldhName",
-    .timeout_ms = 30000,
-    .title_keys = "ldhName,unicodeName",
-    .description = "The authoritative RDAP domain object for a name under "
-      ".realestate, served by Nominet's RDAP server at "
-      "https://rdap.nominet.uk/realestate/ as listed for it in the IANA "
-      "RDAP bootstrap registry (data.iana.org/rdap/dns.json, read "
-      "2026-12-21): the domain handle, LDH and Unicode name, status "
-      "codes, the sponsoring registrar entity with its IANA id and "
-      "abuse contact, the registration, expiration and last-changed "
-      "events, the delegated nameservers and the DNSSEC delegation "
-      "(secureDNS). Contact entities are as the registry publishes them "
-      "(often redacted). The registry is the source of record for these "
-      "fields, so it answers where a WHOIS aggregator is stale; a name "
-      "under another TLD answers 404 here. Probed with nic.realestate." },
-
-  { .id = "JO94_NETINTEL_RDAP_REALTOR", .name = "RDAP rdap.nominet.uk — .realtor domain registration record",
-    .name_ja = ".realtor RDAP ドメイン登録記録",
-    .category = "infrastructure", .portal = "https://rdap.nominet.uk/",
-    .record_type = "rdap-domain",
-    .tags = "\"rdap\",\"domain\",\"whois\",\"registry\",\"generic\",\"realtor\"",
-    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
-    .url = "https://rdap.nominet.uk/realtor/domain/{qh}",
-    .headers = { "Accept: application/rdap+json, application/json" },
-    .array_path = ".",
-    .date_keys = "events.eventDate",
-    .id_keys = "handle,ldhName",
-    .require_keys = "ldhName",
-    .timeout_ms = 30000,
-    .title_keys = "ldhName,unicodeName",
-    .description = "The authoritative RDAP domain object for a name under .realtor, "
-      "served by Nominet's RDAP server at "
-      "https://rdap.nominet.uk/realtor/ as listed for it in the IANA "
-      "RDAP bootstrap registry (data.iana.org/rdap/dns.json, read "
-      "2026-12-21): the domain handle, LDH and Unicode name, status "
-      "codes, the sponsoring registrar entity with its IANA id and "
-      "abuse contact, the registration, expiration and last-changed "
-      "events, the delegated nameservers and the DNSSEC delegation "
-      "(secureDNS). Contact entities are as the registry publishes them "
-      "(often redacted). The registry is the source of record for these "
-      "fields, so it answers where a WHOIS aggregator is stale; a name "
-      "under another TLD answers 404 here. Probed with nic.realtor." },
-
-  { .id = "JO94_NETINTEL_RDAP_ROOM", .name = "RDAP rdap.nominet.uk — .room domain registration record",
-    .name_ja = ".room RDAP ドメイン登録記録",
-    .category = "infrastructure", .portal = "https://rdap.nominet.uk/",
-    .record_type = "rdap-domain",
-    .tags = "\"rdap\",\"domain\",\"whois\",\"registry\",\"generic\",\"room\"",
-    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
-    .url = "https://rdap.nominet.uk/room/domain/{qh}",
-    .headers = { "Accept: application/rdap+json, application/json" },
-    .array_path = ".",
-    .date_keys = "events.eventDate",
-    .id_keys = "handle,ldhName",
-    .require_keys = "ldhName",
-    .timeout_ms = 30000,
-    .title_keys = "ldhName,unicodeName",
-    .description = "The authoritative RDAP domain object for a name under .room, "
-      "served by Nominet's RDAP server at https://rdap.nominet.uk/room/ "
-      "as listed for it in the IANA RDAP bootstrap registry "
-      "(data.iana.org/rdap/dns.json, read 2026-12-21): the domain "
-      "handle, LDH and Unicode name, status codes, the sponsoring "
-      "registrar entity with its IANA id and abuse contact, the "
-      "registration, expiration and last-changed events, the delegated "
-      "nameservers and the DNSSEC delegation (secureDNS). Contact "
-      "entities are as the registry publishes them (often redacted). "
-      "The registry is the source of record for these fields, so it "
-      "answers where a WHOIS aggregator is stale; a name under another "
-      "TLD answers 404 here. Probed with nic.room." },
-
-  { .id = "JO94_NETINTEL_RDAP_SAFE", .name = "RDAP rdap.nominet.uk — .safe domain registration record",
-    .name_ja = ".safe RDAP ドメイン登録記録",
-    .category = "infrastructure", .portal = "https://rdap.nominet.uk/",
-    .record_type = "rdap-domain",
-    .tags = "\"rdap\",\"domain\",\"whois\",\"registry\",\"generic\",\"safe\"",
-    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
-    .url = "https://rdap.nominet.uk/safe/domain/{qh}",
-    .headers = { "Accept: application/rdap+json, application/json" },
-    .array_path = ".",
-    .date_keys = "events.eventDate",
-    .id_keys = "handle,ldhName",
-    .require_keys = "ldhName",
-    .timeout_ms = 30000,
-    .title_keys = "ldhName,unicodeName",
-    .description = "The authoritative RDAP domain object for a name under .safe, "
-      "served by Nominet's RDAP server at https://rdap.nominet.uk/safe/ "
-      "as listed for it in the IANA RDAP bootstrap registry "
-      "(data.iana.org/rdap/dns.json, read 2026-12-21): the domain "
-      "handle, LDH and Unicode name, status codes, the sponsoring "
-      "registrar entity with its IANA id and abuse contact, the "
-      "registration, expiration and last-changed events, the delegated "
-      "nameservers and the DNSSEC delegation (secureDNS). Contact "
-      "entities are as the registry publishes them (often redacted). "
-      "The registry is the source of record for these fields, so it "
-      "answers where a WHOIS aggregator is stale; a name under another "
-      "TLD answers 404 here. Probed with nic.safe." },
 
   { .id = "JO94_NETINTEL_RDAP_SAVE", .name = "RDAP rdap.nominet.uk — .save domain registration record",
     .name_ja = ".save RDAP ドメイン登録記録",
@@ -8614,33 +8425,6 @@ static const hp_source HP3B94_NETINTEL[] = {
       "fields, so it answers where a WHOIS aggregator is stale; a name "
       "under another TLD answers 404 here. Probed with nic.tushu." },
 
-  { .id = "JO94_NETINTEL_RDAP_UK", .name = "RDAP rdap.nominet.uk — .uk domain registration record",
-    .name_ja = ".uk RDAP ドメイン登録記録",
-    .category = "infrastructure", .portal = "https://rdap.nominet.uk/",
-    .record_type = "rdap-domain",
-    .tags = "\"rdap\",\"domain\",\"whois\",\"registry\",\"countrycode\",\"uk\"",
-    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
-    .url = "https://rdap.nominet.uk/uk/domain/{qh}",
-    .headers = { "Accept: application/rdap+json, application/json" },
-    .array_path = ".",
-    .date_keys = "events.eventDate",
-    .id_keys = "handle,ldhName",
-    .require_keys = "ldhName",
-    .timeout_ms = 30000,
-    .title_keys = "ldhName,unicodeName",
-    .description = "The authoritative RDAP domain object for a name under .uk, "
-      "served by Nominet's RDAP server at https://rdap.nominet.uk/uk/ "
-      "as listed for it in the IANA RDAP bootstrap registry "
-      "(data.iana.org/rdap/dns.json, read 2026-12-21): the domain "
-      "handle, LDH and Unicode name, status codes, the sponsoring "
-      "registrar entity with its IANA id and abuse contact, the "
-      "registration, expiration and last-changed events, the delegated "
-      "nameservers and the DNSSEC delegation (secureDNS). Contact "
-      "entities are as the registry publishes them (often redacted). "
-      "The registry is the source of record for these fields, so it "
-      "answers where a WHOIS aggregator is stale; a name under another "
-      "TLD answers 404 here. Probed with nominet.uk." },
-
   { .id = "JO94_NETINTEL_RDAP_VIRGIN", .name = "RDAP rdap.nominet.uk — .virgin domain registration record",
     .name_ja = ".virgin RDAP ドメイン登録記録",
     .category = "infrastructure", .portal = "https://rdap.nominet.uk/",
@@ -8667,60 +8451,6 @@ static const hp_source HP3B94_NETINTEL[] = {
       "(often redacted). The registry is the source of record for these "
       "fields, so it answers where a WHOIS aggregator is stale; a name "
       "under another TLD answers 404 here. Probed with nic.virgin." },
-
-  { .id = "JO94_NETINTEL_RDAP_WALES", .name = "RDAP rdap.nominet.uk — .wales domain registration record",
-    .name_ja = ".wales RDAP ドメイン登録記録",
-    .category = "infrastructure", .portal = "https://rdap.nominet.uk/",
-    .record_type = "rdap-domain",
-    .tags = "\"rdap\",\"domain\",\"whois\",\"registry\",\"generic\",\"wales\"",
-    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
-    .url = "https://rdap.nominet.uk/wales/domain/{qh}",
-    .headers = { "Accept: application/rdap+json, application/json" },
-    .array_path = ".",
-    .date_keys = "events.eventDate",
-    .id_keys = "handle,ldhName",
-    .require_keys = "ldhName",
-    .timeout_ms = 30000,
-    .title_keys = "ldhName,unicodeName",
-    .description = "The authoritative RDAP domain object for a name under .wales, "
-      "served by Nominet's RDAP server at "
-      "https://rdap.nominet.uk/wales/ as listed for it in the IANA RDAP "
-      "bootstrap registry (data.iana.org/rdap/dns.json, read "
-      "2026-12-21): the domain handle, LDH and Unicode name, status "
-      "codes, the sponsoring registrar entity with its IANA id and "
-      "abuse contact, the registration, expiration and last-changed "
-      "events, the delegated nameservers and the DNSSEC delegation "
-      "(secureDNS). Contact entities are as the registry publishes them "
-      "(often redacted). The registry is the source of record for these "
-      "fields, so it answers where a WHOIS aggregator is stale; a name "
-      "under another TLD answers 404 here. Probed with nic.wales." },
-
-  { .id = "JO94_NETINTEL_RDAP_WANGGOU", .name = "RDAP rdap.nominet.uk — .wanggou domain registration record",
-    .name_ja = ".wanggou RDAP ドメイン登録記録",
-    .category = "infrastructure", .portal = "https://rdap.nominet.uk/",
-    .record_type = "rdap-domain",
-    .tags = "\"rdap\",\"domain\",\"whois\",\"registry\",\"generic\",\"wanggou\"",
-    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
-    .url = "https://rdap.nominet.uk/wanggou/domain/{qh}",
-    .headers = { "Accept: application/rdap+json, application/json" },
-    .array_path = ".",
-    .date_keys = "events.eventDate",
-    .id_keys = "handle,ldhName",
-    .require_keys = "ldhName",
-    .timeout_ms = 30000,
-    .title_keys = "ldhName,unicodeName",
-    .description = "The authoritative RDAP domain object for a name under .wanggou, "
-      "served by Nominet's RDAP server at "
-      "https://rdap.nominet.uk/wanggou/ as listed for it in the IANA "
-      "RDAP bootstrap registry (data.iana.org/rdap/dns.json, read "
-      "2026-12-21): the domain handle, LDH and Unicode name, status "
-      "codes, the sponsoring registrar entity with its IANA id and "
-      "abuse contact, the registration, expiration and last-changed "
-      "events, the delegated nameservers and the DNSSEC delegation "
-      "(secureDNS). Contact entities are as the registry publishes them "
-      "(often redacted). The registry is the source of record for these "
-      "fields, so it answers where a WHOIS aggregator is stale; a name "
-      "under another TLD answers 404 here. Probed with nic.wanggou." },
 
   { .id = "JO94_NETINTEL_RDAP_WED", .name = "RDAP rdap.nominet.uk — .wed domain registration record",
     .name_ja = ".wed RDAP ドメイン登録記録",
@@ -8914,33 +8644,6 @@ static const hp_source HP3B94_NETINTEL[] = {
       "fields, so it answers where a WHOIS aggregator is stale; a name "
       "under another TLD answers 404 here. Probed with "
       "nic.xn--mgbt3dhd." },
-
-  { .id = "JO94_NETINTEL_RDAP_YAMAXUN", .name = "RDAP rdap.nominet.uk — .yamaxun domain registration record",
-    .name_ja = ".yamaxun RDAP ドメイン登録記録",
-    .category = "infrastructure", .portal = "https://rdap.nominet.uk/",
-    .record_type = "rdap-domain",
-    .tags = "\"rdap\",\"domain\",\"whois\",\"registry\",\"generic\",\"yamaxun\"",
-    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
-    .url = "https://rdap.nominet.uk/yamaxun/domain/{qh}",
-    .headers = { "Accept: application/rdap+json, application/json" },
-    .array_path = ".",
-    .date_keys = "events.eventDate",
-    .id_keys = "handle,ldhName",
-    .require_keys = "ldhName",
-    .timeout_ms = 30000,
-    .title_keys = "ldhName,unicodeName",
-    .description = "The authoritative RDAP domain object for a name under .yamaxun, "
-      "served by Nominet's RDAP server at "
-      "https://rdap.nominet.uk/yamaxun/ as listed for it in the IANA "
-      "RDAP bootstrap registry (data.iana.org/rdap/dns.json, read "
-      "2026-12-21): the domain handle, LDH and Unicode name, status "
-      "codes, the sponsoring registrar entity with its IANA id and "
-      "abuse contact, the registration, expiration and last-changed "
-      "events, the delegated nameservers and the DNSSEC delegation "
-      "(secureDNS). Contact entities are as the registry publishes them "
-      "(often redacted). The registry is the source of record for these "
-      "fields, so it answers where a WHOIS aggregator is stale; a name "
-      "under another TLD answers 404 here. Probed with nic.yamaxun." },
 
   { .id = "JO94_NETINTEL_RDAP_YOU", .name = "RDAP rdap.nominet.uk — .you domain registration record",
     .name_ja = ".you RDAP ドメイン登録記録",

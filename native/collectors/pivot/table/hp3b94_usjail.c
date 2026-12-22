@@ -5133,6 +5133,7 @@ static const hp_source HP3B94_USJAIL[] = {
     .array_path = "features",
     .id_keys = "attributes.ESRI_OID",
     .interval = 86400,
+    .page_max = 1,
     .page_param = "resultOffset",
     .page_resume = 1,
     .page_size = 2000,

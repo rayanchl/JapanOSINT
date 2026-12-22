@@ -3036,33 +3036,6 @@ static const hp_source HP3B94_RESEARCH[] = {
       "an impossible term 0. Joins the DSPACE_REPOSITORIES family by "
       "URL pattern; this host was absent from the tree." },
 
-  { .id = "JO94_RESEARCH_DSPACE_MSPACE_LIB_UMANITOBA_CA", .name = "MSpace - University of Manitoba - institutional repository "
-      "search",
-    .name_ja = "機関リポジトリ検索（DSpace）",
-    .category = "research", .portal = "https://mspace.lib.umanitoba.ca",
-    .record_type = "research-output",
-    .tags = "\"repository\",\"dspace\",\"academic\",\"thesis\",\"canada\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mspace.lib.umanitoba.ca/server/api/discover/search/objects?query={q}&size=50",
-    .array_path = "_embedded.searchResult._embedded.objects",
-    .date_keys = "_embedded.indexableObject.lastModified",
-    .detail_key = "_embedded.indexableObject.uuid",
-    .detail_url = "https://mspace.lib.umanitoba.ca/server/api/core/items/{v}",
-    .id_keys = "_embedded.indexableObject.handle,_embedded.indexableObject.uuid",
-    .page_param = "page",
-    .page_start = 0,
-    .timeout_ms = 45000,
-    .title_keys = "_embedded.indexableObject.name",
-    .description = "MSpace - University of Manitoba, an institutional repository on "
-      "DSpace 7+ (DSpace 7.6.5), searched through the DSpace REST "
-      "discovery endpoint: each hit gives the item uuid and handle, the "
-      "title and the full Dublin Core metadata block (authors and "
-      "advisors, department, dates, abstract, subjects, type, "
-      "identifiers), and the detail hop returns the item record. "
-      "Measured 2026-12-21: query=water answered totalElements 15494, "
-      "an impossible term 0. Joins the DSPACE_REPOSITORIES family by "
-      "URL pattern; this host was absent from the tree." },
-
   { .id = "JO94_RESEARCH_DSPACE_NEMERTES_LIBRARY_UPATRAS_GR", .name = "DSpace @univ of Patras Greece - institutional repository search",
     .name_ja = "機関リポジトリ検索（DSpace）",
     .category = "research", .portal = "https://nemertes.library.upatras.gr",
@@ -11237,7 +11210,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "https://catalog.library.cornell.edu/catalog.json?q={q}&per_page=100",
     .array_path = "response.document",
     .date_keys = "pub_date_display.0",
-    .id_keys = "id",
+    .id_keys = "$record",
     .page_max = 20,
     .page_param = "page",
     .page_start = 1,
@@ -14667,7 +14640,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "https://www.economics-journal.com/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=ej",
     .array_path = "record",
     .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
+    .id_keys = "$record",
     .interval = 604800,
     .link_keys = "dc:identifier",
     .next_path = "resumptionToken",
@@ -18083,7 +18056,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "http://openaccessscience.ru/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=ijcse",
     .array_path = "record",
     .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
+    .id_keys = "$record",
     .interval = 604800,
     .link_keys = "dc:identifier",
     .next_path = "resumptionToken",
@@ -21367,7 +21340,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "https://www.lsma.ro/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=lsma",
     .array_path = "record",
     .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
+    .id_keys = "$record",
     .interval = 604800,
     .link_keys = "dc:identifier",
     .next_path = "resumptionToken",
@@ -23462,7 +23435,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "https://www.cogitatiopress.com/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=socialinclusion",
     .array_path = "record",
     .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
+    .id_keys = "$record",
     .interval = 604800,
     .link_keys = "dc:identifier",
     .next_path = "resumptionToken",
@@ -32082,7 +32055,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.ebi.ac.uk/ebisearch/ws/rest/taxonomy?query={q}&format=json&size=100&fields=name,description,acc,acronym,anamorph,blast_name,common_name,doc_file,domain_source,equivalent_name,genbank_acronym,genbank_anamorph,genbank_common_name,genbank_synonym,id",
     .array_path = "entries",
-    .id_keys = "id,acc",
+    .id_keys = "$record",
     .page_max = 20,
     .page_param = "start",
     .page_size = 100,
@@ -32674,7 +32647,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "https://www.ebi.ac.uk/ebisearch/ws/rest/covid-nl?query={q}&format=json&size=100&fields=name,title,description,last_modification_date,access_rights,contact_point,creator,domain_source,end_date,id,landing_page,license,start_date",
     .array_path = "entries",
     .date_keys = "fields.last_modification_date.0",
-    .id_keys = "id,acc",
+    .id_keys = "$record",
     .page_max = 20,
     .page_param = "start",
     .page_size = 100,
@@ -32905,7 +32878,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "https://api.crossref.org/works?query.author={q}&rows=100",
     .array_path = "message.items",
     .date_keys = "created.date-time,issued.date-parts.0.0",
-    .id_keys = "DOI",
+    .id_keys = "$record",
     .link_keys = "URL",
     .page_max = 20,
     .page_param = "offset",
@@ -33076,7 +33049,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "https://api.ror.org/v2/organizations?query={q}",
     .array_path = "items",
     .date_keys = "admin.last_modified.date",
-    .id_keys = "id",
+    .id_keys = "$record",
     .page_max = 20,
     .page_param = "page",
     .page_start = 1,
@@ -36267,7 +36240,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "https://ijmmu.com/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=ijmmu",
     .array_path = "record",
     .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
+    .id_keys = "$record",
     .interval = 604800,
     .link_keys = "dc:identifier",
     .next_path = "resumptionToken",
@@ -36913,39 +36886,6 @@ static const hp_source HP3B94_RESEARCH[] = {
       "(house rule 5: one family, platform ojs); this journal's "
       "endpoint was absent from the tree." },
 
-  { .id = "JO94_RESEARCH_OJS_JOURNALS_KSAUNIV_KS_UA_TECH", .name = "Таврійський науковий вісник. Серія: Технічні науки - OJS journal "
-      "articles (OAI-PMH)",
-    .name_ja = "学術誌論文（OJS OAI-PMH）",
-    .category = "research", .portal = "https://journals.ksauniv.ks.ua/index.php/tech",
-    .record_type = "journal-article",
-    .tags = "\"ojs\",\"oai-pmh\",\"journal\",\"academic\",\"ukraine\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://journals.ksauniv.ks.ua/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=tech",
-    .array_path = "record",
-    .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
-    .interval = 604800,
-    .link_keys = "dc:identifier",
-    .next_path = "resumptionToken",
-    .next_tmpl = "https://journals.ksauniv.ks.ua/index.php/index/oai?verb=ListRecords&resumptionToken={v}",
-    .page_max = 19,
-    .timeout_ms = 90000,
-    .title_keys = "dc:title",
-    .description = "Every article record of Таврійський науковий вісник. Серія: "
-      "Технічні науки (Ukraine, ISSN 2786-4588 / 2786-4596), a journal "
-      "published on Open Journal Systems, harvested over OAI-PMH "
-      "ListRecords on its set 'tech': Dublin Core title, every creator, "
-      "subjects, abstract, publisher, publication date, type, "
-      "identifiers (landing page, DOI, full-text galley), source "
-      "citation, language and rights. PKP Beacon (Harvard Dataverse "
-      "doi:10.7910/DVN/OCZNVY, file beacon.tab) counted 1068 records in "
-      "total and 374 in 2025, with an OAI answer in 2026. The engine "
-      "follows resumptionToken continuations until the token is empty; "
-      "page_max covers the beacon total at 100 records a page with "
-      "headroom. OJS is one platform tens of thousands of journals run "
-      "(house rule 5: one family, platform ojs); this journal's "
-      "endpoint was absent from the tree." },
-
   { .id = "JO94_RESEARCH_OJS_ECOBIO_NAU_EDU_UA_CONGRESS", .name = "Всесвітній конгрес “Авіація в XXI столітті” – “Безпека в авіації "
       "та космічні технології” - OJS journal articles (OAI-PMH)",
     .name_ja = "学術誌論文（OJS OAI-PMH）",
@@ -37414,7 +37354,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "https://en.front-sci.com/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=memf",
     .array_path = "record",
     .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
+    .id_keys = "$record",
     .interval = 604800,
     .link_keys = "dc:identifier",
     .next_path = "resumptionToken",
@@ -38390,39 +38330,6 @@ static const hp_source HP3B94_RESEARCH[] = {
       "headroom. OJS is one platform tens of thousands of journals run "
       "(house rule 5: one family, platform ojs); this journal's "
       "endpoint was absent from the tree." },
-
-  { .id = "JO94_RESEARCH_OJS_VJN_VIETNAMHOINHAP_VN_PLQL", .name = "Tạp chí Khoa học điện tử Việt Nam Hội Nhập - OJS journal "
-      "articles (OAI-PMH)",
-    .name_ja = "学術誌論文（OJS OAI-PMH）",
-    .category = "research", .portal = "https://vjn.vietnamhoinhap.vn/plql",
-    .record_type = "journal-article",
-    .tags = "\"ojs\",\"oai-pmh\",\"journal\",\"academic\",\"vietnam\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://vjn.vietnamhoinhap.vn/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=plql",
-    .array_path = "record",
-    .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
-    .interval = 604800,
-    .link_keys = "dc:identifier",
-    .next_path = "resumptionToken",
-    .next_tmpl = "https://vjn.vietnamhoinhap.vn/index/oai?verb=ListRecords&resumptionToken={v}",
-    .page_max = 9,
-    .timeout_ms = 90000,
-    .title_keys = "dc:title",
-    .description = "Every article record of Tạp chí Khoa học điện tử Việt Nam Hội "
-      "Nhập (Vietnam, ISSN 2815-6315), a journal published on Open "
-      "Journal Systems, harvested over OAI-PMH ListRecords on its set "
-      "'plql': Dublin Core title, every creator, subjects, abstract, "
-      "publisher, publication date, type, identifiers (landing page, "
-      "DOI, full-text galley), source citation, language and rights. "
-      "PKP Beacon (Harvard Dataverse doi:10.7910/DVN/OCZNVY, file "
-      "beacon.tab) counted 274 records in total and 217 in 2025, with "
-      "an OAI answer in 2026. The engine follows resumptionToken "
-      "continuations until the token is empty; page_max covers the "
-      "beacon total at 100 records a page with headroom. OJS is one "
-      "platform tens of thousands of journals run (house rule 5: one "
-      "family, platform ojs); this journal's endpoint was absent from "
-      "the tree." },
 
   { .id = "JO94_RESEARCH_OJS_JOURNALS_UNIOSUN_EDU_NG_UJEES", .name = "Uniosun Journal of Engineering and Environmental Sciences - OJS "
       "journal articles (OAI-PMH)",
@@ -54356,39 +54263,6 @@ static const hp_source HP3B94_RESEARCH[] = {
       "(house rule 5: one family, platform ojs); this journal's "
       "endpoint was absent from the tree." },
 
-  { .id = "JO94_RESEARCH_OJS_LOCUS_RIVIERAPUBLISHING_ID_JL", .name = "Jurnal Locus Penelitian dan Pengabdian - OJS journal articles "
-      "(OAI-PMH)",
-    .name_ja = "学術誌論文（OJS OAI-PMH）",
-    .category = "research", .portal = "https://locus.rivierapublishing.id/index.php/jl",
-    .record_type = "journal-article",
-    .tags = "\"ojs\",\"oai-pmh\",\"journal\",\"academic\",\"indonesia\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://locus.rivierapublishing.id/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=jl",
-    .array_path = "record",
-    .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
-    .interval = 604800,
-    .link_keys = "dc:identifier",
-    .next_path = "resumptionToken",
-    .next_tmpl = "https://locus.rivierapublishing.id/index.php/index/oai?verb=ListRecords&resumptionToken={v}",
-    .page_max = 23,
-    .timeout_ms = 90000,
-    .title_keys = "dc:title",
-    .description = "Every article record of Jurnal Locus Penelitian dan Pengabdian "
-      "(Indonesia, ISSN 2829-5439 / 2829-7334), a journal published on "
-      "Open Journal Systems, harvested over OAI-PMH ListRecords on its "
-      "set 'jl': Dublin Core title, every creator, subjects, abstract, "
-      "publisher, publication date, type, identifiers (landing page, "
-      "DOI, full-text galley), source citation, language and rights. "
-      "PKP Beacon (Harvard Dataverse doi:10.7910/DVN/OCZNVY, file "
-      "beacon.tab) counted 1310 records in total and 612 in 2025, with "
-      "an OAI answer in 2026. The engine follows resumptionToken "
-      "continuations until the token is empty; page_max covers the "
-      "beacon total at 100 records a page with headroom. OJS is one "
-      "platform tens of thousands of journals run (house rule 5: one "
-      "family, platform ojs); this journal's endpoint was absent from "
-      "the tree." },
-
   { .id = "JO94_RESEARCH_OJS_JOURNALS_NASSG_ORG_ERI_CN", .name = "教育研究与创新 - OJS journal articles (OAI-PMH)",
     .name_ja = "学術誌論文（OJS OAI-PMH）",
     .category = "research", .portal = "https://journals.nassg.org/index.php/eri-cn",
@@ -54398,7 +54272,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "https://journals.nassg.org/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=eri-cn",
     .array_path = "record",
     .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
+    .id_keys = "$record",
     .interval = 604800,
     .link_keys = "dc:identifier",
     .next_path = "resumptionToken",
@@ -57487,7 +57361,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "https://systems.enpress-publisher.com/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=jipd",
     .array_path = "record",
     .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
+    .id_keys = "$record",
     .interval = 604800,
     .link_keys = "dc:identifier",
     .next_path = "resumptionToken",
@@ -57575,39 +57449,6 @@ static const hp_source HP3B94_RESEARCH[] = {
       "platform tens of thousands of journals run (house rule 5: one "
       "family, platform ojs); this journal's endpoint was absent from "
       "the tree." },
-
-  { .id = "JO94_RESEARCH_OJS_IJMS_INFO_IJMS", .name = "International Journal of Medical Students - OJS journal articles "
-      "(OAI-PMH)",
-    .name_ja = "学術誌論文（OJS OAI-PMH）",
-    .category = "research", .portal = "https://ijms.info/IJMS",
-    .record_type = "journal-article",
-    .tags = "\"ojs\",\"oai-pmh\",\"journal\",\"academic\",\"united-states\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ijms.info/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=IJMS",
-    .array_path = "record",
-    .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
-    .interval = 604800,
-    .link_keys = "dc:identifier",
-    .next_path = "resumptionToken",
-    .next_tmpl = "https://ijms.info/index/oai?verb=ListRecords&resumptionToken={v}",
-    .page_max = 19,
-    .timeout_ms = 90000,
-    .title_keys = "dc:title",
-    .description = "Every article record of International Journal of Medical "
-      "Students (United States, ISSN 2076-6327), a journal published on "
-      "Open Journal Systems, harvested over OAI-PMH ListRecords on its "
-      "set 'IJMS': Dublin Core title, every creator, subjects, "
-      "abstract, publisher, publication date, type, identifiers "
-      "(landing page, DOI, full-text galley), source citation, language "
-      "and rights. PKP Beacon (Harvard Dataverse "
-      "doi:10.7910/DVN/OCZNVY, file beacon.tab) counted 1070 records in "
-      "total and 263 in 2025, with an OAI answer in 2026. The engine "
-      "follows resumptionToken continuations until the token is empty; "
-      "page_max covers the beacon total at 100 records a page with "
-      "headroom. OJS is one platform tens of thousands of journals run "
-      "(house rule 5: one family, platform ojs); this journal's "
-      "endpoint was absent from the tree." },
 
   { .id = "JO94_RESEARCH_OJS_MYSCIENCE_UZ_NUU", .name = "«MODERN PHILOLOGICAL PARADIGMS: INTERACTION OF TRADITIONS AND "
       "INNOVATIONS» - OJS journal articles (OAI-PMH)",
@@ -59485,7 +59326,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "http://www.energetik.energy-journals.ru/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=EN",
     .array_path = "record",
     .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
+    .id_keys = "$record",
     .interval = 604800,
     .link_keys = "dc:identifier",
     .next_path = "resumptionToken",
@@ -61119,7 +60960,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "http://sfjesgs.com/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=SFJESGS",
     .array_path = "record",
     .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
+    .id_keys = "$record",
     .interval = 604800,
     .link_keys = "dc:identifier",
     .next_path = "resumptionToken",
@@ -61578,7 +61419,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "http://www.gts.energy-journals.ru/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=GTS",
     .array_path = "record",
     .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
+    .id_keys = "$record",
     .interval = 604800,
     .link_keys = "dc:identifier",
     .next_path = "resumptionToken",
@@ -62295,7 +62136,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "https://fh.mdp.edu.ar/revistas/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=r_educ",
     .array_path = "record",
     .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
+    .id_keys = "$record",
     .interval = 604800,
     .link_keys = "dc:identifier",
     .next_path = "resumptionToken",
@@ -62875,39 +62716,6 @@ static const hp_source HP3B94_RESEARCH[] = {
       "family, platform ojs); this journal's endpoint was absent from "
       "the tree." },
 
-  { .id = "JO94_RESEARCH_OJS_JCA_EDU_VN_JCA", .name = "Vietnam Journal of Catalysis and Adsorption - OJS journal "
-      "articles (OAI-PMH)",
-    .name_ja = "学術誌論文（OJS OAI-PMH）",
-    .category = "research", .portal = "https://jca.edu.vn/index.php/jca",
-    .record_type = "journal-article",
-    .tags = "\"ojs\",\"oai-pmh\",\"journal\",\"academic\",\"vietnam\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://jca.edu.vn/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=jca",
-    .array_path = "record",
-    .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
-    .interval = 604800,
-    .link_keys = "dc:identifier",
-    .next_path = "resumptionToken",
-    .next_tmpl = "https://jca.edu.vn/index.php/index/oai?verb=ListRecords&resumptionToken={v}",
-    .page_max = 15,
-    .timeout_ms = 90000,
-    .title_keys = "dc:title",
-    .description = "Every article record of Vietnam Journal of Catalysis and "
-      "Adsorption (Vietnam, ISSN 0866-7411), a journal published on "
-      "Open Journal Systems, harvested over OAI-PMH ListRecords on its "
-      "set 'jca': Dublin Core title, every creator, subjects, abstract, "
-      "publisher, publication date, type, identifiers (landing page, "
-      "DOI, full-text galley), source citation, language and rights. "
-      "PKP Beacon (Harvard Dataverse doi:10.7910/DVN/OCZNVY, file "
-      "beacon.tab) counted 707 records in total and 95 in 2025, with an "
-      "OAI answer in 2026. The engine follows resumptionToken "
-      "continuations until the token is empty; page_max covers the "
-      "beacon total at 100 records a page with headroom. OJS is one "
-      "platform tens of thousands of journals run (house rule 5: one "
-      "family, platform ojs); this journal's endpoint was absent from "
-      "the tree." },
-
   { .id = "JO94_RESEARCH_OJS_BIUZ_DE_BIUZ", .name = "Biologie in unserer Zeit - BiuZ - OJS journal articles (OAI-PMH)",
     .name_ja = "学術誌論文（OJS OAI-PMH）",
     .category = "research", .portal = "https://www.biuz.de/index.php/biuz",
@@ -63147,7 +62955,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "https://journals.mosgu.ru/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=zpu",
     .array_path = "record",
     .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
+    .id_keys = "$record",
     .interval = 604800,
     .link_keys = "dc:identifier",
     .next_path = "resumptionToken",
@@ -64899,7 +64707,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "https://journal.zhetysu.edu.kz/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=home",
     .array_path = "record",
     .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
+    .id_keys = "$record",
     .interval = 604800,
     .link_keys = "dc:identifier",
     .next_path = "resumptionToken",
@@ -75386,7 +75194,7 @@ static const hp_source HP3B94_RESEARCH[] = {
     .url = "https://www.chungara.cl/ojs/prod/index.php/index/oai?verb=ListRecords&metadataPrefix=oai_dc&set=chungara",
     .array_path = "record",
     .date_keys = "datestamp,dc:date",
-    .id_keys = "header.identifier,identifier",
+    .id_keys = "$record",
     .interval = 604800,
     .link_keys = "dc:identifier",
     .next_path = "resumptionToken",

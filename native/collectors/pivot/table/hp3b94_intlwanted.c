@@ -12470,25 +12470,6 @@ static const hp_source HP3B94_INTLWANTED[] = {
       "surname+first-name+birth-date triples are in both and 11,146 "
       "appear only here." },
 
-  { .id = "JO94_INTLWANTED_FINDAGRAVE_SURNAME", .name = "Find a Grave — memorials by surname",
-    .name_ja = "Find a Grave 墓碑検索（姓）",
-    .category = "reference", .portal = "https://www.findagrave.com",
-    .record_type = "grave-memorial",
-    .tags = "\"genealogy\",\"obituary\",\"grave\",\"memorial\",\"people-search\",\"findagrave\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.findagrave.com/memorial/search?firstname=&lastname={q}",
-    .href_must = "/memorial/",
-    .page_max = 20,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .description = "Grave memorials on Find a Grave (over 250 million, worldwide, "
-      "contributed and public) whose surname matches: one record per "
-      "memorial page link carrying the memorial id and the name slug; "
-      "the page itself carries birth and death dates, burial place, "
-      "family links and photographs. Open search, no login. Measured "
-      "2026-12-21: Einstein answered 20 memorials a page over several "
-      "pages; a nonsense surname answered none. Paged 20 a page." },
-
   { .id = "JO94_INTLWANTED_WIKITREE_SURNAME", .name = "WikiTree — genealogy profiles by surname (API)",
     .name_ja = "WikiTree 家系図プロフィール検索（姓）",
     .category = "reference", .portal = "https://www.wikitree.com",

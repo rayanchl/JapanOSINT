@@ -18415,29 +18415,6 @@ static const hp_source HP3B94_JPOPEN[] = {
       "newest dated 2026-10-10. The CMS publishes its current window in "
       "one document with no paging parameter." },
 
-  { .id = "JO94_JPOPEN_MUNI_TOWN_BIHORO_HOKKAIDO_RSS_10_LIST4", .name = "Bihoro Town (Hokkaido) — 美幌町役場RSS（サブサイトの新着情報） (feed)",
-    .name_ja = "美幌町 美幌町役場RSS（サブサイトの新着情報）",
-    .category = "government", .portal = "https://www.town.bihoro.hokkaido.jp/",
-    .record_type = "government-notice",
-    .tags = "\"jpmuni\",\"japan\",\"municipal\",\"notice\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.town.bihoro.hokkaido.jp/rss/10/list4.xml",
-    .array_path = "item",
-    .date_keys = "pubDate,dc:date",
-    .id_keys = "guid,link+title",
-    .interval = 10800,
-    .link_keys = "link",
-    .timeout_ms = 30000,
-    .title_keys = "title",
-    .description = "New-items feed of the official website of 美幌町 (Bihoro Town "
-      "(Hokkaido)): \"美幌町役場RSS（サブサイトの新着情報）\". RSS 1.0 (RDF) published "
-      "by CMS-8341 (feed path /rss/10/listN.xml); each item carries the "
-      "notice title, its page link and a date. Found by requesting the "
-      "CMS's standard feed path on the site (the same path the CMS "
-      "serves on its other tenants). Measured 2026-12-22: 100 item(s), "
-      "newest dated 2026-12-18. The CMS publishes its current window in "
-      "one document with no paging parameter." },
-
   { .id = "JO94_JPOPEN_MUNI_TOWN_DAIGO_IBARAKI_RSS_TYPE_4", .name = "Daigo Town (Ibaraki) — 大子町公式ホームページお知らせ (feed)",
     .name_ja = "大子町 大子町公式ホームページお知らせ",
     .category = "government", .portal = "https://www.town.daigo.ibaraki.jp/",
@@ -25453,7 +25430,7 @@ static const hp_source HP3B94_JPOPEN[] = {
     .url = "https://www.kppuc.ac.jp/rss/rss.xml",
     .array_path = "item",
     .date_keys = "pubDate,dc:date",
-    .id_keys = "guid,link+title",
+    .id_keys = "$record",
     .interval = 10800,
     .link_keys = "link",
     .timeout_ms = 30000,

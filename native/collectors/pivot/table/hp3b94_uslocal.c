@@ -28296,68 +28296,6 @@ static const hp_source HP3B94_USLOCAL[] = {
       "body). Measured 2026-12-21: probe word Basketball answered 8 of "
       "the site's 345 posts. Paged by offset at 100 a page." },
 
-  { .id = "JO94_USLOCAL_WP_BELLEVUEIDAHO", .name = "City of Bellevue, Idaho (City of Bellevue) — posts and notices "
-      "(WordPress REST)",
-    .name_ja = "City of Bellevue, Idaho (City of Bellevue) お知らせ(米国 ID)",
-    .category = "local-gov", .portal = "https://bellevueidaho.gov/",
-    .record_type = "gov-notice",
-    .tags = "\"usa\",\"id\",\"wordpress\",\"gov-notice\",\"local-government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://bellevueidaho.gov/wp-json/wp/v2/posts?per_page=100&orderby=id&order=asc",
-    .array_path = ".",
-    .body_keys = "content.rendered",
-    .collector = "us_local",
-    .date_keys = "date_gmt,date",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "en",
-    .link_keys = "link",
-    .page_max = 20,
-    .page_param = "offset",
-    .page_resume = 1,
-    .page_size = 100,
-    .timeout_ms = 90000,
-    .title_keys = "title.rendered",
-    .description = "Every post City of Bellevue, Idaho (City of Bellevue) (Bellevue, "
-      "ID) publishes on its own WordPress site bellevueidaho.gov, read "
-      "from the site's REST API rather than its rendered pages: news "
-      "releases, public notices, meeting and hearing notices, "
-      "ordinances and resolutions, bids and RFPs, road closures and "
-      "emergency alerts, each with title, publication and modification "
-      "time, link, author id, categories, tags, excerpt and the full "
-      "HTML body. 117 posts when measured 2026-12-21 (X-WP-Total), "
-      "newest 2026-11-24. Read in ascending id order by offset at 100 a "
-      "page, 20 pages a run, and resumed across runs, so the whole "
-      "archive is mirrored and new posts land at the tail." },
-
-  { .id = "JO94_USLOCAL_WP_BELLEVUEIDAHO_SEARCH", .name = "City of Bellevue, Idaho (City of Bellevue) — post search "
-      "(WordPress REST)",
-    .name_ja = "City of Bellevue, Idaho (City of Bellevue) お知らせ 検索",
-    .category = "local-gov", .portal = "https://bellevueidaho.gov/",
-    .record_type = "gov-notice",
-    .tags = "\"usa\",\"id\",\"wordpress\",\"gov-notice\",\"local-government\",\"search\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://bellevueidaho.gov/wp-json/wp/v2/posts?search={q}&per_page=100",
-    .array_path = ".",
-    .body_keys = "content.rendered",
-    .collector = "us_local",
-    .date_keys = "date_gmt,date",
-    .id_keys = "id",
-    .lang = "en",
-    .link_keys = "link",
-    .page_max = 10,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 90000,
-    .title_keys = "title.rendered",
-    .description = "WordPress full-text search (?search=) over every post City of "
-      "Bellevue, Idaho (City of Bellevue) (Bellevue, ID) has published "
-      "on bellevueidaho.gov, for a name, address, company or word: each "
-      "hit is the whole post (title, dates, link, categories, tags, "
-      "full HTML body). Measured 2026-12-21: probe word Maintenance "
-      "answered 8 of the site's 117 posts. Paged by offset at 100 a "
-      "page." },
-
   { .id = "JO94_USLOCAL_WP_BELLPORTVILLAGENY", .name = "Village of Bellport NY (Village of Bellport) — posts and notices "
       "(WordPress REST)",
     .name_ja = "Village of Bellport NY (Village of Bellport) お知らせ(米国 NY)",
@@ -33106,7 +33044,7 @@ static const hp_source HP3B94_USLOCAL[] = {
     .record_type = "licence",
     .tags = "\"usa\",\"ny\",\"licence\",\"register\",\"search\"",
     .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
-    .url = "https://data.cityofnewyork.us/resource/9cw8-7heb.json?domain_name={qd}&$select=:*,*&$order=:id",
+    .url = "https://data.cityofnewyork.us/resource/9cw8-7heb.json?domain_name={q}&$select=:*,*&$order=:id",
     .array_path = ".",
     .collector = "us_local",
     .date_keys = "domain_registration_date",

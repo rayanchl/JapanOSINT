@@ -97,7 +97,7 @@ static const hp_source HP3B94_CNOPEN[] = {
     .array_path = ".",
     .body_keys = "SUB_TITLE",
     .date_keys = "DOCRELPUBTIME",
-    .id_keys = "URL",
+    .id_keys = "$record",
     .interval = 21600,
     .link_keys = "URL",
     .title_keys = "TITLE",
@@ -11255,24 +11255,6 @@ static const hp_source HP3B94_CNOPEN[] = {
       "polled every 6 hours); older pages are not walked. The "
       "registered row(s) for www.nxcity.gov.cn read its homepage, not "
       "this section list." },
-
-  { .id = "JO94_CNOPEN_NXCITY_HEADLINES", .name = "欢迎光临宁乡市人民政府网站 (www.nxcity.gov.cn) - headline news list",
-    .name_ja = "政务要闻 - 宁乡市政府门户网站（一覧）",
-    .category = "government", .portal = "http://www.nxcity.gov.cn/szf/zwyw/",
-    .record_type = "government-news",
-    .tags = "\"china\",\"government\",\"news\",\"nxcity\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "http://www.nxcity.gov.cn/szf/zwyw/",
-    .href_must = "/t20",
-    .interval = 21600,
-    .timeout_ms = 30000,
-    .description = "The 政务要闻 (headline news) list page of 欢迎光临宁乡市人民政府网站 "
-      "(www.nxcity.gov.cn): each listed item is a dated TRS WCM article "
-      "(.../YYYYMM/tYYYYMMDD_N.html). Read 2026-12-21: 15 distinct "
-      "anchors matching '/t20', newest dated 2026-12-19. One request "
-      "reads the first page of the list (its newest items, polled every "
-      "6 hours); older pages are not walked. The registered row(s) for "
-      "www.nxcity.gov.cn read its homepage, not this section list." },
 
   { .id = "JO94_CNOPEN_NXGY_NOTICES", .name = "固原市人民政府门户网站 (www.nxgy.gov.cn) - notices and announcements list",
     .name_ja = "通知公告-固原市人民政府（一覧）",

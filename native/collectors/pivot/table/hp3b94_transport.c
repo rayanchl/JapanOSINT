@@ -17786,7 +17786,7 @@ static const hp_source HP3B94_TRANSPORT[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
     .array_path = "entity",
-    .id_keys = "id",
+    .id_keys = "$record",
     .interval = 300,
     .title_keys = "vehicle.vehicle.label,id",
     .description = "Every long-distance and medium-distance (AVE, Alvia, Intercity, "

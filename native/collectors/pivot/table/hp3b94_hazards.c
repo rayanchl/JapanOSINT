@@ -3073,35 +3073,6 @@ static const hp_source HP3B94_HAZARDS[] = {
       "CAP XML is not merged: the engine's detail hop reads JSON only, "
       "so area polygons and geocodes stay behind the link." },
 
-  { .id = "JO94_HAZARDS_CAP_CO_IDEAM_XX", .name = "Colombia — IDEAM CAP alert feed",
-    .name_ja = "Colombia IDEAM CAP警報フィード",
-    .category = "disaster", .portal = "https://alertascap.ideam.gov.co",
-    .record_type = "cap-alert",
-    .tags = "\"cap\",\"warning\",\"alert\",\"wmo-alert-hub\",\"co\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://alertascap.ideam.gov.co/ospa/xml",
-    .array_path = "entry",
-    .body_keys = "summary,content",
-    .date_keys = "updated,published",
-    .id_keys = "id,link.@href,title",
-    .interval = 1800,
-    .link_keys = "link.@href,link",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .description = "The public Common Alerting Protocol feed of IDEAM (Colombia), "
-      "registered with the WMO Register of Alerting Authorities and "
-      "harvested by the WMO Alert Hub: feed title \"Current Watches, "
-      "Warnings and Advisories Issued by Institute of Hydrology, "
-      "Meteorology and Environmental Studies (Ideam)\". Each Atom entry "
-      "is one alert the authority issued (warning, watch, advisory, "
-      "update or cancellation) with its headline, the summary text the "
-      "feed carries, issue time and the link to the full CAP 1.2 "
-      "message. The feed is the authority's whole retained set in one "
-      "document (measured 2026-12-21: 11 entries); it takes no page "
-      "parameter. The linked CAP XML is not merged: the engine's detail "
-      "hop reads JSON only, so area polygons and geocodes stay behind "
-      "the link." },
-
   { .id = "JO94_HAZARDS_CAP_KM_ANACM_FR", .name = "Comoros — ANACM CAP alert feed (fr)",
     .name_ja = "Comoros ANACM CAP警報フィード（fr）",
     .category = "disaster", .portal = "https://meteocomores.km",
@@ -11727,7 +11698,7 @@ static const hp_source HP3B94_HAZARDS[] = {
     .headers = { "Accept: application/geo+json" },
     .array_path = "features",
     .date_keys = "properties.issueTime",
-    .id_keys = "properties.id+properties.fir+properties.sequence",
+    .id_keys = "$record",
     .interval = 1800,
     .timeout_ms = 90000,
     .title_keys = "properties.phenomenon,properties.fir,properties.atsu",

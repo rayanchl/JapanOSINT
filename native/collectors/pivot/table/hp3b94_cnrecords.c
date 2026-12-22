@@ -77604,40 +77604,6 @@ static const hp_source HP3B94_CNRECORDS[] = {
       "page, newest first, so 5 pages read it whole; page_max leaves "
       "headroom and the declared total is read from `total`." },
 
-  { .id = "JO94_CNRECORDS_GKML_GDNX", .name = "Shaoguan civil affairs department (南雄市人民政府) — government "
-      "information disclosure directory (Guangdong gkmlpt)",
-    .name_ja = "南雄市人民政府 政府情報公開目録",
-    .category = "government", .portal = "https://www.gdnx.gov.cn/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.gdnx.gov.cn/gkmlpt/api/all/0?page=1&sid=751003",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 4,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 南雄市人民政府 (www.gdnx.gov.cn, site id "
-      "751003): each record carries the title, the index number (索引号), "
-      "the document number (文号), the issuing body, the subject and "
-      "genre classification, the written and published dates, "
-      "validity/abolition flags and the document URL. For this body "
-      "that means administrative licences, penalty decisions, "
-      "appointments and notices that name companies and persons. "
-      "Measured 2026-12-22: the list API answered total 2, 100 a page, "
-      "newest first, so 1 page read it whole; page_max leaves headroom "
-      "and the declared total is read from `total`." },
-
   { .id = "JO94_CNRECORDS_GKML_SGNXBGS_GDNX", .name = "Shaoguan civil affairs department (韶关市南雄市人民政府办公室) — government "
       "information disclosure directory (Guangdong gkmlpt)",
     .name_ja = "韶关市南雄市人民政府办公室 政府情報公開目録",
@@ -80164,41 +80130,6 @@ static const hp_source HP3B94_CNRECORDS[] = {
       "Measured 2026-12-22: the list API answered total 65, 100 a page, "
       "newest first, so 1 page read it whole; page_max leaves headroom "
       "and the declared total is read from `total`." },
-
-  { .id = "JO94_CNRECORDS_GKML_SGQJFGJ_QUJIANG", .name = "Shaoguan development and reform commission (韶关市曲江区发展和改革局) — "
-      "government information disclosure directory (Guangdong gkmlpt)",
-    .name_ja = "韶关市曲江区发展和改革局 政府情報公開目録",
-    .category = "government", .portal = "https://www.qujiang.gov.cn/sgqjfgj/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.qujiang.gov.cn/sgqjfgj/gkmlpt/api/all/0?page=1&sid=751062",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 6,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 韶关市曲江区发展和改革局 "
-      "(www.qujiang.gov.cn/sgqjfgj, site id 751062): each record "
-      "carries the title, the index number (索引号), the document number "
-      "(文号), the issuing body, the subject and genre classification, "
-      "the written and published dates, validity/abolition flags and "
-      "the document URL. For this body that means administrative "
-      "licences, penalty decisions, appointments and notices that name "
-      "companies and persons. Measured 2026-12-22: the list API "
-      "answered total 242, 100 a page, newest first, so 3 pages read it "
-      "whole; page_max leaves headroom and the declared total is read "
-      "from `total`." },
 
   { .id = "JO94_CNRECORDS_GKML_SGQJJJKFQ_QUJIANG", .name = "Shaoguan government body (广东韶关曲江经济开发区管理委员会) — government "
       "information disclosure directory (Guangdong gkmlpt)",
@@ -84867,41 +84798,6 @@ static const hp_source HP3B94_CNRECORDS[] = {
       "Measured 2026-12-22: the list API answered total 147, 100 a "
       "page, newest first, so 2 pages read it whole; page_max leaves "
       "headroom and the declared total is read from `total`." },
-
-  { .id = "JO94_CNRECORDS_GKML_SGXFMINZJ_XINFENG", .name = "Shaoguan civil affairs department (韶关市新丰县民政局) — government "
-      "information disclosure directory (Guangdong gkmlpt)",
-    .name_ja = "韶关市新丰县民政局 政府情報公開目録",
-    .category = "government", .portal = "https://www.xinfeng.gov.cn/sgxfminzj/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.xinfeng.gov.cn/sgxfminzj/gkmlpt/api/all/0?page=1&sid=751254",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 5,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 韶关市新丰县民政局 "
-      "(www.xinfeng.gov.cn/sgxfminzj, site id 751254): each record "
-      "carries the title, the index number (索引号), the document number "
-      "(文号), the issuing body, the subject and genre classification, "
-      "the written and published dates, validity/abolition flags and "
-      "the document URL. For this body that means administrative "
-      "licences, penalty decisions, appointments and notices that name "
-      "companies and persons. Measured 2026-12-22: the list API "
-      "answered total 141, 100 a page, newest first, so 2 pages read it "
-      "whole; page_max leaves headroom and the declared total is read "
-      "from `total`." },
 
   { .id = "JO94_CNRECORDS_GKML_SGXFMKZ_XINFENG", .name = "Shaoguan government body (韶关市新丰县梅坑镇) — government information "
       "disclosure directory (Guangdong gkmlpt)",
@@ -128207,77 +128103,6 @@ static const hp_source HP3B94_CNRECORDS[] = {
       "whole; page_max leaves headroom and the declared total is read "
       "from `total`." },
 
-  { .id = "JO94_CNRECORDS_GKML_SGQJSXZ_QUJIANG", .name = "Shaoguan civil affairs department (韶关市曲江区沙溪镇人民政府) — government "
-      "information disclosure directory (Guangdong gkmlpt)",
-    .name_ja = "韶关市曲江区沙溪镇人民政府 政府情報公開目録",
-    .category = "government", .portal = "https://www.qujiang.gov.cn/sgqjsxz/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.qujiang.gov.cn/sgqjsxz/gkmlpt/api/all/0?page=1&sid=751080",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 6,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 韶关市曲江区沙溪镇人民政府 "
-      "(www.qujiang.gov.cn/sgqjsxz, site id 751080): each record "
-      "carries the title, the index number (索引号), the document number "
-      "(文号), the issuing body, the subject and genre classification, "
-      "the written and published dates, validity/abolition flags and "
-      "the document URL. For this body that means administrative "
-      "licences, penalty decisions, appointments and notices that name "
-      "companies and persons. Measured 2026-12-22: the list API "
-      "answered total 299, 100 a page, newest first, so 3 pages read it "
-      "whole; page_max leaves headroom and the declared total is read "
-      "from `total`." },
-
-  { .id = "JO94_CNRECORDS_GKML_SGQJSZJDJ_QUJIANG", .name = "Shaoguan market supervision bureau (韶关市曲江区市场监督管理局) — government "
-      "information disclosure directory (Guangdong gkmlpt)",
-    .name_ja = "韶关市曲江区市场监督管理局 政府情報公開目録",
-    .category = "government", .portal = "https://www.qujiang.gov.cn/sgqjszjdj/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"market-supervision\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.qujiang.gov.cn/sgqjszjdj/gkmlpt/api/all/0?page=1&sid=751049",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 7,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 韶关市曲江区市场监督管理局 "
-      "(www.qujiang.gov.cn/sgqjszjdj, site id 751049): each record "
-      "carries the title, the index number (索引号), the document number "
-      "(文号), the issuing body, the subject and genre classification, "
-      "the written and published dates, validity/abolition flags and "
-      "the document URL. For this body that means administrative "
-      "penalty decisions against named businesses, food and product "
-      "sampling results naming producers, licence grants and "
-      "revocations. Measured 2026-12-22: the list API answered total "
-      "314, 100 a page, newest first, so 4 pages read it whole; "
-      "page_max leaves headroom and the declared total is read from "
-      "`total`." },
-
   { .id = "JO94_CNRECORDS_GKML_SGQJXKZR_QUJIANG", .name = "Shaoguan civil affairs department (韶关市曲江区小坑镇人民政府) — government "
       "information disclosure directory (Guangdong gkmlpt)",
     .name_ja = "韶关市曲江区小坑镇人民政府 政府情報公開目録",
@@ -128310,41 +128135,6 @@ static const hp_source HP3B94_CNRECORDS[] = {
       "licences, penalty decisions, appointments and notices that name "
       "companies and persons. Measured 2026-12-22: the list API "
       "answered total 29, 100 a page, newest first, so 1 page read it "
-      "whole; page_max leaves headroom and the declared total is read "
-      "from `total`." },
-
-  { .id = "JO94_CNRECORDS_GKML_SGQJYBJ_QUJIANG", .name = "Shaoguan healthcare security bureau (韶关市曲江区医疗保障局) — government "
-      "information disclosure directory (Guangdong gkmlpt)",
-    .name_ja = "韶关市曲江区医疗保障局 政府情報公開目録",
-    .category = "government", .portal = "https://www.qujiang.gov.cn/sgqjybj/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"health-insurance\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.qujiang.gov.cn/sgqjybj/gkmlpt/api/all/0?page=1&sid=751493",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 5,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 韶关市曲江区医疗保障局 "
-      "(www.qujiang.gov.cn/sgqjybj, site id 751493): each record "
-      "carries the title, the index number (索引号), the document number "
-      "(文号), the issuing body, the subject and genre classification, "
-      "the written and published dates, validity/abolition flags and "
-      "the document URL. For this body that means medical-insurance "
-      "fraud penalty decisions and designated-provider agreements "
-      "naming the institution. Measured 2026-12-22: the list API "
-      "answered total 163, 100 a page, newest first, so 2 pages read it "
       "whole; page_max leaves headroom and the declared total is read "
       "from `total`." },
 
@@ -128455,41 +128245,6 @@ static const hp_source HP3B94_CNRECORDS[] = {
       "whole; page_max leaves headroom and the declared total is read "
       "from `total`." },
 
-  { .id = "JO94_CNRECORDS_GKML_SGQJZSZ_QUJIANG", .name = "Shaoguan civil affairs department (韶关市曲江区樟市镇人民政府) — government "
-      "information disclosure directory (Guangdong gkmlpt)",
-    .name_ja = "韶关市曲江区樟市镇人民政府 政府情報公開目録",
-    .category = "government", .portal = "https://www.qujiang.gov.cn/sgqjzsz/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.qujiang.gov.cn/sgqjzsz/gkmlpt/api/all/0?page=1&sid=751083",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 6,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 韶关市曲江区樟市镇人民政府 "
-      "(www.qujiang.gov.cn/sgqjzsz, site id 751083): each record "
-      "carries the title, the index number (索引号), the document number "
-      "(文号), the issuing body, the subject and genre classification, "
-      "the written and published dates, validity/abolition flags and "
-      "the document URL. For this body that means administrative "
-      "licences, penalty decisions, appointments and notices that name "
-      "companies and persons. Measured 2026-12-22: the list API "
-      "answered total 225, 100 a page, newest first, so 3 pages read it "
-      "whole; page_max leaves headroom and the declared total is read "
-      "from `total`." },
-
   { .id = "JO94_CNRECORDS_GKML_SGRYDAJ_RUYUAN", .name = "Shaoguan archives bureau (韶关市乳源瑶族自治县档案局) — government "
       "information disclosure directory (Guangdong gkmlpt)",
     .name_ja = "韶关市乳源瑶族自治县档案局 政府情報公開目録",
@@ -128521,179 +128276,6 @@ static const hp_source HP3B94_CNRECORDS[] = {
       "URL. For this body that means administrative licences, penalty "
       "decisions, appointments and notices that name companies and "
       "persons. Measured 2026-12-22: the list API answered total 20, "
-      "100 a page, newest first, so 1 page read it whole; page_max "
-      "leaves headroom and the declared total is read from `total`." },
-
-  { .id = "JO94_CNRECORDS_GKML_SGRYGAJ_RUYUAN", .name = "Shaoguan public security bureau (韶关市乳源瑶族自治县公安局) — government "
-      "information disclosure directory (Guangdong gkmlpt)",
-    .name_ja = "韶关市乳源瑶族自治县公安局 政府情報公開目録",
-    .category = "government", .portal = "https://www.ruyuan.gov.cn/sgrygaj/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"police\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.ruyuan.gov.cn/sgrygaj/gkmlpt/api/all/0?page=1&sid=751326",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 4,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 韶关市乳源瑶族自治县公安局 "
-      "(www.ruyuan.gov.cn/sgrygaj, site id 751326): each record carries "
-      "the title, the index number (索引号), the document number (文号), the "
-      "issuing body, the subject and genre classification, the written "
-      "and published dates, validity/abolition flags and the document "
-      "URL. For this body that means public-security notices, "
-      "administrative licences (security services, special trades) and "
-      "penalty disclosures. Measured 2026-12-22: the list API answered "
-      "total 71, 100 a page, newest first, so 1 page read it whole; "
-      "page_max leaves headroom and the declared total is read from "
-      "`total`." },
-
-  { .id = "JO94_CNRECORDS_GKML_SGRYLYJ_RUYUAN", .name = "Shaoguan forestry bureau (韶关市乳源瑶族自治县林业局) — government "
-      "information disclosure directory (Guangdong gkmlpt)",
-    .name_ja = "韶关市乳源瑶族自治县林业局 政府情報公開目録",
-    .category = "government", .portal = "https://www.ruyuan.gov.cn/sgrylyj/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.ruyuan.gov.cn/sgrylyj/gkmlpt/api/all/0?page=1&sid=751337",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 4,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 韶关市乳源瑶族自治县林业局 "
-      "(www.ruyuan.gov.cn/sgrylyj, site id 751337): each record carries "
-      "the title, the index number (索引号), the document number (文号), the "
-      "issuing body, the subject and genre classification, the written "
-      "and published dates, validity/abolition flags and the document "
-      "URL. For this body that means administrative licences, penalty "
-      "decisions, appointments and notices that name companies and "
-      "persons. Measured 2026-12-22: the list API answered total 36, "
-      "100 a page, newest first, so 1 page read it whole; page_max "
-      "leaves headroom and the declared total is read from `total`." },
-
-  { .id = "JO94_CNRECORDS_GKML_SGRYNYJ_RUYUAN", .name = "Shaoguan agriculture and rural affairs department "
-      "(韶关市乳源瑶族自治县农业农村局) — government information disclosure directory "
-      "(Guangdong gkmlpt)",
-    .name_ja = "韶关市乳源瑶族自治县农业农村局 政府情報公開目録",
-    .category = "government", .portal = "https://www.ruyuan.gov.cn/sgrynyj/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.ruyuan.gov.cn/sgrynyj/gkmlpt/api/all/0?page=1&sid=751336",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 5,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 韶关市乳源瑶族自治县农业农村局 "
-      "(www.ruyuan.gov.cn/sgrynyj, site id 751336): each record carries "
-      "the title, the index number (索引号), the document number (文号), the "
-      "issuing body, the subject and genre classification, the written "
-      "and published dates, validity/abolition flags and the document "
-      "URL. For this body that means administrative licences, penalty "
-      "decisions, appointments and notices that name companies and "
-      "persons. Measured 2026-12-22: the list API answered total 187, "
-      "100 a page, newest first, so 2 pages read it whole; page_max "
-      "leaves headroom and the declared total is read from `total`." },
-
-  { .id = "JO94_CNRECORDS_GKML_SGRYSFJ_RUYUAN", .name = "Shaoguan justice bureau (韶关市乳源瑶族自治县司法局) — government information "
-      "disclosure directory (Guangdong gkmlpt)",
-    .name_ja = "韶关市乳源瑶族自治县司法局 政府情報公開目録",
-    .category = "government", .portal = "https://www.ruyuan.gov.cn/sgrysfj/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"justice\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.ruyuan.gov.cn/sgrysfj/gkmlpt/api/all/0?page=1&sid=751328",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 4,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 韶关市乳源瑶族自治县司法局 "
-      "(www.ruyuan.gov.cn/sgrysfj, site id 751328): each record carries "
-      "the title, the index number (索引号), the document number (文号), the "
-      "issuing body, the subject and genre classification, the written "
-      "and published dates, validity/abolition flags and the document "
-      "URL. For this body that means lawyer and law-firm practice "
-      "licence decisions, notary and legal-service appointments and "
-      "disciplinary decisions naming the practitioner. Measured "
-      "2026-12-22: the list API answered total 70, 100 a page, newest "
-      "first, so 1 page read it whole; page_max leaves headroom and the "
-      "declared total is read from `total`." },
-
-  { .id = "JO94_CNRECORDS_GKML_SGRYWGJ_RUYUAN", .name = "Shaoguan sports bureau (韶关市乳源瑶族自治县文化广电旅游体育局) — government "
-      "information disclosure directory (Guangdong gkmlpt)",
-    .name_ja = "韶关市乳源瑶族自治县文化广电旅游体育局 政府情報公開目録",
-    .category = "government", .portal = "https://www.ruyuan.gov.cn/sgrywgj/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.ruyuan.gov.cn/sgrywgj/gkmlpt/api/all/0?page=1&sid=751338",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 4,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 韶关市乳源瑶族自治县文化广电旅游体育局 "
-      "(www.ruyuan.gov.cn/sgrywgj, site id 751338): each record carries "
-      "the title, the index number (索引号), the document number (文号), the "
-      "issuing body, the subject and genre classification, the written "
-      "and published dates, validity/abolition flags and the document "
-      "URL. For this body that means administrative licences, penalty "
-      "decisions, appointments and notices that name companies and "
-      "persons. Measured 2026-12-22: the list API answered total 38, "
       "100 a page, newest first, so 1 page read it whole; page_max "
       "leaves headroom and the declared total is read from `total`." },
 
@@ -158515,41 +158097,6 @@ static const hp_source HP3B94_CNRECORDS[] = {
       "whole; page_max leaves headroom and the declared total is read "
       "from `total`." },
 
-  { .id = "JO94_CNRECORDS_GKML_SGQJBTZ_QUJIANG", .name = "Shaoguan civil affairs department (韶关市曲江区白土镇人民政府) — government "
-      "information disclosure directory (Guangdong gkmlpt)",
-    .name_ja = "韶关市曲江区白土镇人民政府 政府情報公開目録",
-    .category = "government", .portal = "https://www.qujiang.gov.cn/sgqjbtz/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.qujiang.gov.cn/sgqjbtz/gkmlpt/api/all/0?page=1&sid=751084",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 11,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 韶关市曲江区白土镇人民政府 "
-      "(www.qujiang.gov.cn/sgqjbtz, site id 751084): each record "
-      "carries the title, the index number (索引号), the document number "
-      "(文号), the issuing body, the subject and genre classification, "
-      "the written and published dates, validity/abolition flags and "
-      "the document URL. For this body that means administrative "
-      "licences, penalty decisions, appointments and notices that name "
-      "companies and persons. Measured 2026-12-22: the list API "
-      "answered total 747, 100 a page, newest first, so 8 pages read it "
-      "whole; page_max leaves headroom and the declared total is read "
-      "from `total`." },
-
   { .id = "JO94_CNRECORDS_GKML_SGQJWSZ_QUJIANG", .name = "Shaoguan civil affairs department (韶关市曲江区乌石镇人民政府) — government "
       "information disclosure directory (Guangdong gkmlpt)",
     .name_ja = "韶关市曲江区乌石镇人民政府 政府情報公開目録",
@@ -160736,74 +160283,6 @@ static const hp_source HP3B94_CNRECORDS[] = {
       "page, newest first, so 2 pages read it whole; page_max leaves "
       "headroom and the declared total is read from `total`." },
 
-  { .id = "JO94_CNRECORDS_GKML_LECHANG", .name = "Shaoguan civil affairs department (乐昌市人民政府办公室) — government "
-      "information disclosure directory (Guangdong gkmlpt)",
-    .name_ja = "乐昌市人民政府办公室 政府情報公開目録",
-    .category = "government", .portal = "https://www.lechang.gov.cn/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.lechang.gov.cn/gkmlpt/api/all/0?page=1&sid=751007",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 4,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 乐昌市人民政府办公室 (www.lechang.gov.cn, site id "
-      "751007): each record carries the title, the index number (索引号), "
-      "the document number (文号), the issuing body, the subject and "
-      "genre classification, the written and published dates, "
-      "validity/abolition flags and the document URL. For this body "
-      "that means administrative licences, penalty decisions, "
-      "appointments and notices that name companies and persons. "
-      "Measured 2026-12-22: the list API answered total 2, 100 a page, "
-      "newest first, so 1 page read it whole; page_max leaves headroom "
-      "and the declared total is read from `total`." },
-
-  { .id = "JO94_CNRECORDS_GKML_SGRYCZJ_RUYUAN", .name = "Shaoguan finance department (韶关市乳源瑶族自治县财政局) — government "
-      "information disclosure directory (Guangdong gkmlpt)",
-    .name_ja = "韶关市乳源瑶族自治县财政局 政府情報公開目録",
-    .category = "government", .portal = "https://www.ruyuan.gov.cn/sgryczj/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.ruyuan.gov.cn/sgryczj/gkmlpt/api/all/0?page=1&sid=751329",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 5,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 韶关市乳源瑶族自治县财政局 "
-      "(www.ruyuan.gov.cn/sgryczj, site id 751329): each record carries "
-      "the title, the index number (索引号), the document number (文号), the "
-      "issuing body, the subject and genre classification, the written "
-      "and published dates, validity/abolition flags and the document "
-      "URL. For this body that means administrative licences, penalty "
-      "decisions, appointments and notices that name companies and "
-      "persons. Measured 2026-12-22: the list API answered total 139, "
-      "100 a page, newest first, so 2 pages read it whole; page_max "
-      "leaves headroom and the declared total is read from `total`." },
-
   { .id = "JO94_CNRECORDS_GKML_SGRYSJJ_RUYUAN", .name = "Shaoguan audit office (韶关市乳源瑶族自治县审计局) — government information "
       "disclosure directory (Guangdong gkmlpt)",
     .name_ja = "韶关市乳源瑶族自治县审计局 政府情報公開目録",
@@ -160872,40 +160351,6 @@ static const hp_source HP3B94_CNRECORDS[] = {
       "answered total 24, 100 a page, newest first, so 1 page read it "
       "whole; page_max leaves headroom and the declared total is read "
       "from `total`." },
-
-  { .id = "JO94_CNRECORDS_GKML_SGRYYBJ_RUYUAN", .name = "Shaoguan healthcare security bureau (韶关市乳源瑶族自治县医疗保障局) — "
-      "government information disclosure directory (Guangdong gkmlpt)",
-    .name_ja = "韶关市乳源瑶族自治县医疗保障局 政府情報公開目録",
-    .category = "government", .portal = "https://www.ruyuan.gov.cn/sgryybj/gkmlpt/index",
-    .record_type = "gov-disclosure",
-    .tags = "\"china\",\"guangdong\",\"shaoguan\",\"government-disclosure\",\"gkmlpt\",\"health-insurance\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.ruyuan.gov.cn/sgryybj/gkmlpt/api/all/0?page=1&sid=751479",
-    .array_path = "articles",
-    .body_keys = "document_number,publisher,classify_main_name",
-    .date_keys = "created_at",
-    .id_keys = "id",
-    .interval = 86400,
-    .lang = "zh",
-    .link_keys = "url",
-    .page_delay_ms = 500,
-    .page_max = 4,
-    .page_param = "page",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Every document in the government information disclosure "
-      "directory (政府信息公开目录, the gkmlpt platform that all Guangdong "
-      "government sites run) of 韶关市乳源瑶族自治县医疗保障局 "
-      "(www.ruyuan.gov.cn/sgryybj, site id 751479): each record carries "
-      "the title, the index number (索引号), the document number (文号), the "
-      "issuing body, the subject and genre classification, the written "
-      "and published dates, validity/abolition flags and the document "
-      "URL. For this body that means medical-insurance fraud penalty "
-      "decisions and designated-provider agreements naming the "
-      "institution. Measured 2026-12-22: the list API answered total "
-      "69, 100 a page, newest first, so 1 page read it whole; page_max "
-      "leaves headroom and the declared total is read from `total`." },
 };
 
 HP_REGISTER_TABLE(HP3B94_CNRECORDS)

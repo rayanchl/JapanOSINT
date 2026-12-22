@@ -830,7 +830,17 @@ HOST_AGENT_KIND(HA_SEC,         "JapanOSINT/1.0 research (%CONTACT%)")
    * through the engine before shipping it; a line the engine contradicts
    * comes out. Not listed: bellinghamwa.gov (engine 403 challenge once, then
    * 200 three times: the host flaps), and the hosts that refused every rung or
-   * walled every rung (Cloudflare / Akamai / Imperva / AWS WAF / CN WAF). */
+   * walled every rung (Cloudflare / Akamai / Imperva / AWS WAF / CN WAF).
+   * ENGINE READING 2026-12-22: one rejected URL of each host (each METI
+   * regional bureau's root) run through the engine (`--run`, OpenSSL libcurl,
+   * this table) from a temporary hpengine row: 47 of the 52 hosts answered 200 with
+   * records. repository.si.edu (HA_CONTACT) and archive.data.jhu.edu
+   * (HA_BROWSER) answered 403 to the engine, so their lines came out. The
+   * three DoD hosts answered their own 404 page (38-90 KB) on the rows' Most-
+   * Wanted paths, not a wall: the line holds, the paths are wrong. Only one
+   * shipped batch-94 row sits on these hosts (www.justice.gov, EOIR
+   * disciplined practitioners); the rows that were refused stay rejected
+   * until re-probed. */
   HOST_AGENT("andovermaine.gov", HA_NOCOLLECTOR)
   HOST_AGENT("algercounty.gov", HA_NOCOLLECTOR)
   HOST_AGENT("atkinsar.gov", HA_NOCOLLECTOR)
@@ -839,7 +849,6 @@ HOST_AGENT_KIND(HA_SEC,         "JapanOSINT/1.0 research (%CONTACT%)")
   HOST_AGENT("www.dwd.de", HA_NOCOLLECTOR)
   HOST_AGENT("www.iowaattorneygeneral.gov", HA_NOCOLLECTOR)
   HOST_AGENT("actu.fr", HA_CONTACT)
-  HOST_AGENT("repository.si.edu", HA_CONTACT)
   HOST_AGENT("arbitrum.blockscout.com", HA_COMPAT)
   HOST_AGENT("eth.blockscout.com", HA_COMPAT)
   HOST_AGENT("polygon.blockscout.com", HA_COMPAT)
@@ -878,7 +887,6 @@ HOST_AGENT_KIND(HA_SEC,         "JapanOSINT/1.0 research (%CONTACT%)")
   HOST_AGENT("www.lunion.fr", HA_BROWSER)
   HOST_AGENT("www.nordlittoral.fr", HA_BROWSER)
   HOST_AGENT("www.paris-normandie.fr", HA_BROWSER)
-  HOST_AGENT("archive.data.jhu.edu", HA_BROWSER)
   HOST_AGENT("maps.hillingdon.gov.uk", HA_BROWSER)
   HOST_AGENT("www.cid.army.mil", HA_BROWSER)
   HOST_AGENT("www.ncis.navy.mil", HA_BROWSER)

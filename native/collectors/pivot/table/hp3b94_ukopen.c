@@ -471,46 +471,6 @@ static const hp_source HP3B94_UKOPEN[] = {
       "department and date. The registered written-statement row is a "
       "keyword pivot." },
 
-  { .id = "JO94_UKOPEN_MG_BELFAST_COUNCILLORS", .name = "Belfast City Council — councillors by ward (ModernGov)",
-    .name_ja = "Belfast City Council 議員一覧（区別）",
-    .category = "local-gov", .portal = "https://minutes.belfastcity.gov.uk",
-    .record_type = "councillor",
-    .tags = "\"uk\",\"local-government\",\"council\",\"democracy\",\"moderngov\",\"belfast\",\"councillor\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://minutes.belfastcity.gov.uk/mgWebService.asmx/GetCouncillorsByWard",
-    .array_path = "councillor",
-    .id_keys = "councillorid",
-    .interval = 604800,
-    .timeout_ms = 60000,
-    .title_keys = "fullusername",
-    .description = "Every elected councillor of Belfast City Council as published by "
-      "the council's own ModernGov democracy system "
-      "(minutes.belfastcity.gov.uk): full name, ward represented, "
-      "political party and group, key posts held, the council's "
-      "published contact details and photo URLs. One call returns the "
-      "whole council; the web service takes no paging. Measured "
-      "2026-12-21: 60 councillor entries." },
-
-  { .id = "JO94_UKOPEN_MG_BELFAST_COMMITTEES", .name = "Belfast City Council — committees register (ModernGov)",
-    .name_ja = "Belfast City Council 委員会一覧",
-    .category = "local-gov", .portal = "https://minutes.belfastcity.gov.uk",
-    .record_type = "committee",
-    .tags = "\"uk\",\"local-government\",\"council\",\"democracy\",\"moderngov\",\"belfast\",\"committee\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://minutes.belfastcity.gov.uk/mgWebService.asmx/GetCommittees",
-    .array_path = "committee",
-    .id_keys = "committeeid",
-    .interval = 604800,
-    .timeout_ms = 60000,
-    .title_keys = "committeetitle",
-    .description = "Every committee, board, panel and sub-committee of Belfast City "
-      "Council in its ModernGov democracy system "
-      "(minutes.belfastcity.gov.uk), current and expired, with id, "
-      "title, category and whether it is expired or deleted. The "
-      "committee id is what the council's meetings, agendas and "
-      "decisions hang on. One call returns the whole register. Measured "
-      "2026-12-21: 50 committees." },
-
   { .id = "JO94_UKOPEN_MG_BRENT_COUNCILLORS", .name = "London Borough of Brent — councillors by ward (ModernGov)",
     .name_ja = "London Borough of Brent 議員一覧（区別）",
     .category = "local-gov", .portal = "https://democracy.brent.gov.uk",
@@ -12643,33 +12603,6 @@ static const hp_source HP3B94_UKOPEN[] = {
       "member list the district holds for it. One call returns the "
       "whole list. Measured 2026-12-21: 153 parish councils." },
 
-  { .id = "JO94_UKOPEN_MG_BELFAST_WHATSNEW", .name = "Belfast City Council — what's new: decisions, agendas and "
-      "minutes published, past 60 days (ModernGov RSS)",
-    .name_ja = "Belfast City Council 新着（決定・議事録・議題）",
-    .category = "local-gov", .portal = "https://minutes.belfastcity.gov.uk",
-    .record_type = "council-publication",
-    .tags = "\"uk\",\"local-government\",\"council\",\"democracy\",\"moderngov\",\"belfast\",\"decision\",\"minutes\",\"agenda\",\"rss\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://minutes.belfastcity.gov.uk/mgRss.aspx?XXR=0&DR={date-60d:%d/%m/%Y}-{date:%d/%m/%Y}",
-    .array_path = "item",
-    .body_keys = "description",
-    .date_keys = "pubDate",
-    .id_keys = "link+title",
-    .interval = 86400,
-    .link_keys = "link",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .description = "The 'what's new' RSS feed of Belfast City Council's ModernGov "
-      "democracy system (minutes.belfastcity.gov.uk) over the past "
-      "sixty days: one item per event the democratic services team "
-      "published — an executive or delegated decision (with its "
-      "reference, title and decision maker), an agenda, agenda "
-      "supplement or minutes for a named meeting, a meeting held, "
-      "cancelled or moved — each with the link to the decision or "
-      "meeting documents and the time it was published. The feed is the "
-      "whole window; it takes no paging. Measured 2026-12-21: 47 items "
-      "in the past 30 days." },
-
   { .id = "JO94_UKOPEN_MG_BRENT_WHATSNEW", .name = "London Borough of Brent — what's new: decisions, agendas and "
       "minutes published, past 60 days (ModernGov RSS)",
     .name_ja = "London Borough of Brent 新着（決定・議事録・議題）",
@@ -14142,32 +14075,6 @@ static const hp_source HP3B94_UKOPEN[] = {
       "democracy system (democracy.cambridge.gov.uk) over the past "
       "sixty days: one item per event the democratic services team "
       "published — an executive or delegated decision (with its "
-      "reference, title and decision maker), an agenda, agenda "
-      "supplement or minutes for a named meeting, a meeting held, "
-      "cancelled or moved — each with the link to the decision or "
-      "meeting documents and the time it was published. The feed is the "
-      "whole window; it takes no paging." },
-
-  { .id = "JO94_UKOPEN_MG_BRIGHTON_AND_HOVE_WHATSNEW", .name = "Brighton and Hove City Council — what's new: decisions, agendas "
-      "and minutes published, past 60 days (ModernGov RSS)",
-    .name_ja = "Brighton and Hove City Council 新着（決定・議事録・議題）",
-    .category = "local-gov", .portal = "https://democracy.brighton-hove.gov.uk",
-    .record_type = "council-publication",
-    .tags = "\"uk\",\"local-government\",\"council\",\"democracy\",\"moderngov\",\"brighton-and-hove\",\"decision\",\"minutes\",\"agenda\",\"rss\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://democracy.brighton-hove.gov.uk/mgRss.aspx?XXR=0&DR={date-60d:%d/%m/%Y}-{date:%d/%m/%Y}",
-    .array_path = "item",
-    .body_keys = "description",
-    .date_keys = "pubDate",
-    .id_keys = "link+title",
-    .interval = 86400,
-    .link_keys = "link",
-    .timeout_ms = 60000,
-    .title_keys = "title",
-    .description = "The 'what's new' RSS feed of Brighton and Hove City Council's "
-      "ModernGov democracy system (democracy.brighton-hove.gov.uk) over "
-      "the past sixty days: one item per event the democratic services "
-      "team published — an executive or delegated decision (with its "
       "reference, title and decision maker), an agenda, agenda "
       "supplement or minutes for a named meeting, a meeting held, "
       "cancelled or moved — each with the link to the decision or "
@@ -18578,66 +18485,6 @@ static const hp_source HP3B94_UKOPEN[] = {
       "statistical publication that matches, with id, title, summary "
       "and last-published time. One call returns every match (40 a page "
       "against a catalogue that holds fewer)." },
-
-  { .id = "JO94_UKOPEN_MG_STEVENAGE_COUNCILLORS", .name = "Stevenage Borough Council — councillors by ward (ModernGov)",
-    .name_ja = "Stevenage Borough Council 議員一覧（区別）",
-    .category = "local-gov", .portal = "https://moderngov.stevenage.gov.uk",
-    .record_type = "councillor",
-    .tags = "\"uk\",\"local-government\",\"council\",\"democracy\",\"moderngov\",\"stevenage\",\"councillor\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://moderngov.stevenage.gov.uk/mgWebService.asmx/GetCouncillorsByWard",
-    .array_path = "councillor",
-    .id_keys = "councillorid",
-    .interval = 604800,
-    .timeout_ms = 60000,
-    .title_keys = "fullusername",
-    .description = "Every elected councillor of Stevenage Borough Council as "
-      "published by the council's own ModernGov democracy system "
-      "(moderngov.stevenage.gov.uk): full name, ward represented, "
-      "political party and group, key posts held, the council's "
-      "published contact details and photo URLs. One call returns the "
-      "whole council; the web service takes no paging." },
-
-  { .id = "JO94_UKOPEN_MG_STEVENAGE_COMMITTEES", .name = "Stevenage Borough Council — committees register (ModernGov)",
-    .name_ja = "Stevenage Borough Council 委員会一覧",
-    .category = "local-gov", .portal = "https://moderngov.stevenage.gov.uk",
-    .record_type = "committee",
-    .tags = "\"uk\",\"local-government\",\"council\",\"democracy\",\"moderngov\",\"stevenage\",\"committee\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://moderngov.stevenage.gov.uk/mgWebService.asmx/GetCommittees",
-    .array_path = "committee",
-    .id_keys = "committeeid",
-    .interval = 604800,
-    .timeout_ms = 60000,
-    .title_keys = "committeetitle",
-    .description = "Every committee, board, panel and sub-committee of Stevenage "
-      "Borough Council in its ModernGov democracy system "
-      "(moderngov.stevenage.gov.uk), current and expired, with id, "
-      "title, category and whether it is expired or deleted. The "
-      "committee id is what the council's meetings, agendas and "
-      "decisions hang on. One call returns the whole register. Measured "
-      "2026-12-21: 189 committees." },
-
-  { .id = "JO94_UKOPEN_MG_STEVENAGE_MEETINGS", .name = "Stevenage Borough Council — committee meetings, past 60 and next "
-      "60 days (ModernGov)",
-    .name_ja = "Stevenage Borough Council 会議日程",
-    .category = "local-gov", .portal = "https://moderngov.stevenage.gov.uk",
-    .record_type = "council-meeting",
-    .tags = "\"uk\",\"local-government\",\"council\",\"democracy\",\"moderngov\",\"stevenage\",\"meeting\",\"agenda\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://moderngov.stevenage.gov.uk/mgWebService.asmx/GetMeetings?lCommitteeId=-1&sFromDate={date-60d:%d/%m/%Y}&sToDate={date+60d:%d/%m/%Y}",
-    .array_path = "committee",
-    .id_keys = "committeeid",
-    .interval = 86400,
-    .timeout_ms = 60000,
-    .title_keys = "committeetitle",
-    .description = "Every council, executive, scrutiny, planning, licensing and "
-      "other committee meeting of Stevenage Borough Council held in the "
-      "past sixty days or scheduled in the next sixty, from its "
-      "ModernGov system: one record per committee with each meeting's "
-      "id, date, time, status and webcast flag; the meeting id opens "
-      "the agenda, minutes and decisions at /ieListDocuments.aspx?MId=. "
-      "One call returns the whole window." },
 
   { .id = "JO94_UKOPEN_MG_STEVENAGE_WHATSNEW", .name = "Stevenage Borough Council — what's new: decisions, agendas and "
       "minutes published, past 60 days (ModernGov RSS)",

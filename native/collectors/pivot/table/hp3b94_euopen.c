@@ -1252,7 +1252,7 @@ static const hp_source HP3B94_EUOPEN[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://psm-api.bvl.bund.de/ords/psm/api-v1/awg_wartezeit/?limit=10000",
     .array_path = "items",
-    .id_keys = "awg_wartezeit_nr",
+    .id_keys = "$record",
     .interval = 604800,
     .next_path = "links.rel=next.href",
     .page_max = 60,
@@ -9935,65 +9935,6 @@ static const hp_source HP3B94_EUOPEN[] = {
       "term: session id (the key of the sittings service), number, "
       "name, start and end date. One call is the whole list." },
 
-  { .id = "JO94_EUOPEN_ALTHINGI_THINGMENN", .name = "Althingi (Iceland) — every member of parliament since 1845",
-    .name_ja = "アイスランド議会 — 歴代議員",
-    .category = "government", .portal = "https://www.althingi.is",
-    .record_type = "parliament-member",
-    .tags = "\"iceland\",\"althingi\",\"parliament\",\"member\",\"open-data\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.althingi.is/altext/xml/thingmenn/",
-    .array_path = "þingmaður",
-    .date_keys = "fæðingardagur",
-    .id_keys = "@id",
-    .interval = 604800,
-    .lang = "is",
-    .timeout_ms = 60000,
-    .title_keys = "nafn,@id",
-    .description = "The Althingi's XML open data service (no key): every person who "
-      "has sat in the Althingi, with member id, name, date of birth, "
-      "abbreviation and the URLs of the member's detail, career "
-      "(lífshlaup), declared interests (hagsmunir) and seat history "
-      "services. One call is the whole list." },
-
-  { .id = "JO94_EUOPEN_ALTHINGI_ATKVAEDAGREIDSLUR", .name = "Althingi — votes of the last 7 days",
-    .name_ja = "アイスランド議会 — 直近7日の採決",
-    .category = "government", .portal = "https://www.althingi.is",
-    .record_type = "parliament-vote",
-    .tags = "\"iceland\",\"althingi\",\"parliament\",\"vote\",\"division\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.althingi.is/altext/xml/atkvaedagreidslur/?dagar=7",
-    .array_path = "atkvæðagreiðsla",
-    .date_keys = "tími",
-    .id_keys = "@atkvæðagreiðslunúmer",
-    .interval = 21600,
-    .lang = "is",
-    .timeout_ms = 60000,
-    .title_keys = "mál.málsheiti,@atkvæðagreiðslunúmer",
-    .description = "Every recorded vote (atkvæðagreiðsla) in the Althingi in the "
-      "last 7 days: vote number, session, matter, document, time, kind "
-      "of vote and the result tallies, with the URL of the per-member "
-      "breakdown. Runs every 6 hours over a 7-day window. An empty "
-      "window answers an element with no votes (recess)." },
-
-  { .id = "JO94_EUOPEN_ALTHINGI_RAEDULISTI", .name = "Althingi — speeches of the last 7 days",
-    .name_ja = "アイスランド議会 — 直近7日の発言",
-    .category = "government", .portal = "https://www.althingi.is",
-    .record_type = "parliament-speech",
-    .tags = "\"iceland\",\"althingi\",\"parliament\",\"speech\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.althingi.is/altext/xml/raedulisti/?dagar=7",
-    .array_path = "ræða",
-    .date_keys = "ræðahófst",
-    .id_keys = "ræðahófst+ræðumaður.@id",
-    .interval = 21600,
-    .lang = "is",
-    .timeout_ms = 60000,
-    .title_keys = "ræðumaður.nafn,ræðahófst",
-    .description = "Every speech (ræða) in the Althingi chamber in the last 7 days: "
-      "speaker id and name, role, start and end time, matter, kind of "
-      "speech and the URLs of its text and audio/video. Runs every 6 "
-      "hours over a 7-day window." },
-
   { .id = "JO94_EUOPEN_ALTHINGI_THINGFUNDIR", .name = "Althingi — plenary sittings of the current session",
     .name_ja = "アイスランド議会 — 当会期の本会議",
     .category = "government", .portal = "https://www.althingi.is",
@@ -10012,24 +9953,6 @@ static const hp_source HP3B94_EUOPEN[] = {
       "sitting number, title, scheduled start, actual opening and "
       "closing time, and the URLs of its agenda and record. One call is "
       "the whole session." },
-
-  { .id = "JO94_EUOPEN_ALTHINGI_NEFNDARFUNDIR", .name = "Althingi — committee meetings of the current session",
-    .name_ja = "アイスランド議会 — 当会期の委員会会議",
-    .category = "government", .portal = "https://www.althingi.is",
-    .record_type = "parliament-session",
-    .tags = "\"iceland\",\"althingi\",\"parliament\",\"committee\",\"meeting\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.althingi.is/altext/xml/nefndarfundir/",
-    .array_path = "nefndarfundur",
-    .date_keys = "hefst.dagur",
-    .id_keys = "@númer",
-    .interval = 21600,
-    .lang = "is",
-    .timeout_ms = 60000,
-    .title_keys = "nefnd,@númer",
-    .description = "Every committee meeting of the current session: meeting number, "
-      "committee id and name, kind of meeting, room, start time and the "
-      "URL of its agenda and minutes. One call is the whole session." },
 
   { .id = "JO94_EUOPEN_ALTHINGI_NEFNDIR", .name = "Althingi — standing and former committees",
     .name_ja = "アイスランド議会 — 委員会一覧",
@@ -10295,65 +10218,6 @@ static const hp_source HP3B94_EUOPEN[] = {
       "whose label starts with or contains the text, with its concept "
       "id (the id Platsbanken ads carry) and type. An impossible text "
       "answers []. One call with limit=1000 returns every match." },
-
-  { .id = "JO94_EUOPEN_VLPAR_VV_HUIDIGE", .name = "Flemish Parliament — current members",
-    .name_ja = "フランダース議会 — 現職議員",
-    .category = "government", .portal = "https://www.vlaamsparlement.be",
-    .record_type = "parliament-member",
-    .tags = "\"belgium\",\"flanders\",\"vlaams-parlement\",\"parliament\",\"member\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ws.vlpar.be/e/opendata/vv/huidige",
-    .headers = { "Accept: application/json" },
-    .array_path = "items",
-    .id_keys = "volksvertegenwoordiger.id",
-    .interval = 86400,
-    .lang = "nl",
-    .timeout_ms = 60000,
-    .title_keys = "volksvertegenwoordiger.voornaam+volksvertegenwoordiger.naam",
-    .description = "The Flemish Parliament's open data web service (no key): every "
-      "sitting member with id (the key of /vv/{id}, which carries the "
-      "full biography, mandates and functions), first and last name, "
-      "political group with its seat count, constituency, seat number, "
-      "whether a community senator, photo URL and self link. 124 "
-      "members on 2026-12-21. One call is the whole list." },
-
-  { .id = "JO94_EUOPEN_VLPAR_VV_GEWEZEN", .name = "Flemish Parliament — former members",
-    .name_ja = "フランダース議会 — 元議員",
-    .category = "government", .portal = "https://www.vlaamsparlement.be",
-    .record_type = "parliament-member",
-    .tags = "\"belgium\",\"flanders\",\"vlaams-parlement\",\"parliament\",\"former-member\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ws.vlpar.be/e/opendata/vv/gewezen",
-    .headers = { "Accept: application/json" },
-    .array_path = "items",
-    .id_keys = "volksvertegenwoordiger.id",
-    .interval = 604800,
-    .lang = "nl",
-    .timeout_ms = 60000,
-    .title_keys = "volksvertegenwoordiger.voornaam+volksvertegenwoordiger.naam",
-    .description = "Every former member of the Flemish Parliament (and of the "
-      "Flemish Council before it) from the open data web service: id, "
-      "first and last name, constituency and self link to the full "
-      "record. 940 people on 2026-12-21. One call is the whole list." },
-
-  { .id = "JO94_EUOPEN_VLPAR_COMMISSIES", .name = "Flemish Parliament — current committees",
-    .name_ja = "フランダース議会 — 現行委員会",
-    .category = "government", .portal = "https://www.vlaamsparlement.be",
-    .record_type = "parliament-body",
-    .tags = "\"belgium\",\"flanders\",\"vlaams-parlement\",\"parliament\",\"committee\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ws.vlpar.be/e/opendata/comm/huidige",
-    .headers = { "Accept: application/json" },
-    .array_path = "items",
-    .date_keys = "commissie.datumvan",
-    .id_keys = "commissie.id",
-    .interval = 604800,
-    .lang = "nl",
-    .timeout_ms = 60000,
-    .title_keys = "commissie.titel",
-    .description = "Every current committee of the Flemish Parliament: id (the key "
-      "of /comm/{id} with its members and meetings), abbreviation, full "
-      "title and start date. One call is the whole list." },
 
   { .id = "JO94_EUOPEN_REE_BALANCE_ELECTRICO", .name = "Red Eléctrica (REE) REData — daily electricity balance, last 7 "
       "days",
@@ -11875,7 +11739,7 @@ static const hp_source HP3B94_EUOPEN[] = {
     .url = "https://api.data.amsterdam.nl/v1/benkagg/bagpandbevatverblijfsobjecten/?_pageSize=5000&_count=true&page=1",
     .headers = { "Accept: application/hal+json" },
     .array_path = "_embedded.bagpandbevatverblijfsobjecten",
-    .id_keys = "_links.self.href",
+    .id_keys = "$record",
     .interval = 2592000,
     .lang = "nl",
     .page_max = 100,

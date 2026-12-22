@@ -2925,31 +2925,6 @@ static const hp_source HP3B94_FROPEN[] = {
       "Measured 2026-12-21: 33063 (Bordeaux) answered count 2; an "
       "unknown code answers count 0." },
 
-  { .id = "JO94_FROPEN_HUBEAU_RIVER_QUALITY_ANALYSES", .name = "Hub'Eau — river physico-chemical analyses in a commune",
-    .name_ja = "仏コミューン河川水質分析結果",
-    .category = "environment", .portal = "https://hubeau.eaufrance.fr/page/api-qualite-cours-deau",
-    .record_type = "water-quality-analysis",
-    .tags = "\"france\",\"water\",\"quality\",\"river\",\"analysis\",\"pollution\",\"hubeau\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hubeau.eaufrance.fr/api/v2/qualite_rivieres/analyse_pc?code_commune={q}&size=1000&sort=desc",
-    .array_path = "data",
-    .date_keys = "date_prelevement",
-    .id_keys = "code_analyse+code_banque_reference,code_operation+code_parametre",
-    .lat_key = "latitude",
-    .lon_key = "longitude",
-    .next_path = "next",
-    .page_max = 20,
-    .timeout_ms = 90000,
-    .title_keys = "libelle_parametre",
-    .total_path = "count",
-    .description = "Every physico-chemical laboratory result (parameter, value, "
-      "unit, sample date, station, laboratory, producer, qualification) "
-      "for the river stations of one commune, newest first, given its "
-      "INSEE code. Measured 2026-12-21: 31555 (Toulouse) answered count "
-      "192133; an unknown code answers count 0. Hub'Eau refuses depth "
-      "beyond 20,000 records, so page_max=20 is the upstream's own "
-      "ceiling and the engine states it in-band." },
-
   { .id = "JO94_FROPEN_HUBEAU_PRELEVEMENT_POINTS", .name = "Hub'Eau — water abstraction points of a commune (BNPE)",
     .name_ja = "仏コミューン取水地点",
     .category = "environment", .portal = "https://hubeau.eaufrance.fr/page/api-prelevements-eau",
@@ -3012,30 +2987,6 @@ static const hp_source HP3B94_FROPEN[] = {
       "served, start of supply. Measured 2026-12-21: 33063 (Bordeaux) "
       "answered count 66; an unknown code answers count 0." },
 
-  { .id = "JO94_FROPEN_HUBEAU_EAU_POTABLE_RESULTATS", .name = "Hub'Eau — drinking-water sanitary control results in a commune",
-    .name_ja = "仏コミューン水道水質検査結果",
-    .category = "environment", .portal = "https://hubeau.eaufrance.fr/page/api-qualite-eau-potable",
-    .record_type = "drinking-water-analysis",
-    .tags = "\"france\",\"water\",\"drinking-water\",\"quality\",\"conformity\",\"hubeau\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hubeau.eaufrance.fr/api/v1/qualite_eau_potable/resultats_dis?code_commune={q}&size=1000",
-    .array_path = "data",
-    .date_keys = "date_prelevement",
-    .id_keys = "code_prelevement+code_parametre+code_lieu_analyse",
-    .next_path = "next",
-    .page_max = 20,
-    .timeout_ms = 90000,
-    .title_keys = "libelle_parametre",
-    .total_path = "count",
-    .description = "The ARS sanitary-control results of the tap water distributed in "
-      "one commune (INSEE code): sample code and date, parameter, "
-      "result, quality limit and reference, conformity conclusion, "
-      "distributor and owner (nom_distributeur, nom_moa), upstream "
-      "installation. Measured 2026-12-21: 33063 (Bordeaux) answered "
-      "count 107469; an unknown code answers count 0. Hub'Eau refuses "
-      "depth beyond 20,000 records, so page_max=20 is the upstream's "
-      "own ceiling and the engine states it in-band." },
-
   { .id = "JO94_FROPEN_HUBEAU_PISCICOLE_STATIONS", .name = "Hub'Eau — fish-survey stations of a commune (ASPE)",
     .name_ja = "仏コミューン魚類調査地点",
     .category = "environment", .portal = "https://hubeau.eaufrance.fr/page/api-poisson",
@@ -3057,29 +3008,6 @@ static const hp_source HP3B94_FROPEN[] = {
       "monitoring networks, distance to sea and source, slope, "
       "catchment area. Measured 2026-12-21: 31555 (Toulouse) answered "
       "count 2; an unknown code answers count 0." },
-
-  { .id = "JO94_FROPEN_HUBEAU_PISCICOLE_OBSERVATIONS", .name = "Hub'Eau — fish-survey observations in a commune (ASPE)",
-    .name_ja = "仏コミューン魚類調査結果",
-    .category = "environment", .portal = "https://hubeau.eaufrance.fr/page/api-poisson",
-    .record_type = "fish-survey-observation",
-    .tags = "\"france\",\"water\",\"fish\",\"biodiversity\",\"aspe\",\"hubeau\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hubeau.eaufrance.fr/api/v1/etat_piscicole/observations?code_commune={q}&size=1000",
-    .array_path = "data",
-    .date_keys = "date_operation",
-    .id_keys = "code_individu,code_lot",
-    .lat_key = "latitude",
-    .lon_key = "longitude",
-    .next_path = "next",
-    .page_max = 20,
-    .timeout_ms = 90000,
-    .title_keys = "nom_commun_taxon,nom_latin_taxon",
-    .total_path = "count",
-    .description = "Every fish caught and measured in OFB electrofishing operations "
-      "in one commune (INSEE code): operation and date, station, "
-      "protocol, species (common and Latin name), lot and individual "
-      "size and weight, pathologies. Measured 2026-12-21: 31555 "
-      "(Toulouse) answered count 7070; an unknown code answers count 0." },
 
   { .id = "JO94_FROPEN_HUBEAU_HYDROBIO_STATIONS", .name = "Hub'Eau — hydrobiology stations of a commune",
     .name_ja = "仏コミューン水生生物調査地点",
@@ -6863,7 +6791,7 @@ static const hp_source HP3B94_FROPEN[] = {
     .url = "https://api.archives-ouvertes.fr/ref/journal/?q={q}&wt=json&rows=100&fl=*",
     .array_path = "response.docs",
     .date_keys = "updateDate_tdate",
-    .id_keys = "docid",
+    .id_keys = "$record",
     .page_max = 100,
     .page_param = "start",
     .page_size = 100,
@@ -7579,52 +7507,6 @@ static const hp_source HP3B94_FROPEN[] = {
       "2026-12-21: commune 33063 answered count 296; an impossible code "
       "answers count 0. Paged with the body's next link." },
 
-  { .id = "JO94_FROPEN_HUBEAU_RIVER_QUALITY_CONDITIONS", .name = "Hub'Eau — river sampling environmental conditions of a commune",
-    .name_ja = "仏河川採水環境条件",
-    .category = "environment", .portal = "https://hubeau.eaufrance.fr/page/api-qualite-cours-deau",
-    .record_type = "water-sampling-condition",
-    .tags = "\"france\",\"hubeau\",\"water\",\"river\",\"quality\",\"commune\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hubeau.eaufrance.fr/api/v2/qualite_rivieres/condition_environnementale_pc?code_commune={q}&size=1000",
-    .array_path = "data",
-    .date_keys = "date_prelevement",
-    .id_keys = "code_station+date_prelevement+heure_mesure+code_parametre",
-    .next_path = "next",
-    .page_max = 20,
-    .title_keys = "libelle_parametre",
-    .total_path = "count",
-    .description = "Hub'Eau river quality API, environmental conditions recorded "
-      "with each sampling (weather, flow, colour, odour, sampling type) "
-      "at a commune's stations, with the producer and sampler. Measured "
-      "2026-12-21: commune 33063 answered count 4109; an impossible "
-      "code answers count 0. Paged with the body's next link (20 pages "
-      "of 1000; a larger answer is disclosed by its count)." },
-
-  { .id = "JO94_FROPEN_HUBEAU_HYDRO_OBS_ELAB", .name = "Hub'Eau — elaborated daily/monthly flow series of a hydrometric "
-      "station",
-    .name_ja = "仏水位観測所流量統計",
-    .category = "environment", .portal = "https://hubeau.eaufrance.fr/page/api-hydrometrie",
-    .record_type = "river-flow-statistic",
-    .tags = "\"france\",\"hubeau\",\"water\",\"hydrometry\",\"flow\",\"station\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab?code_entite={q}&size=1000",
-    .array_path = "data",
-    .date_keys = "date_obs_elab",
-    .id_keys = "code_station+grandeur_hydro_elab+date_obs_elab,code_site+grandeur_hydro_elab+date_obs_elab",
-    .lat_key = "latitude",
-    .lon_key = "longitude",
-    .next_path = "next",
-    .page_max = 20,
-    .title_keys = "grandeur_hydro_elab",
-    .total_path = "count",
-    .description = "Hub'Eau hydrometry API, elaborated observations: mean daily flow "
-      "(QmnJ), monthly mean flow (QmM) and instantaneous monthly maxima "
-      "of a hydrometric station or site given its code (e.g. "
-      "O972001001, the Garonne at Bordeaux), with status and "
-      "qualification. Measured 2026-12-21: O972001001 answered count "
-      "4926; an impossible code answers count 0. Cursor-paged with the "
-      "body's next link." },
-
   { .id = "JO94_FROPEN_HUBEAU_TEMPERATURE_STATIONS_DEPT", .name = "Hub'Eau — river water-temperature stations of a département",
     .name_ja = "仏河川水温観測所",
     .category = "environment", .portal = "https://hubeau.eaufrance.fr/page/api-temperature-continu",
@@ -7666,29 +7548,6 @@ static const hp_source HP3B94_FROPEN[] = {
       "to record whether water flows, with commune, river, state and "
       "coordinates. Measured 2026-12-21: département 21 answered count "
       "30; an impossible code answers count 0." },
-
-  { .id = "JO94_FROPEN_HUBEAU_ECOULEMENT_OBS_DEPT", .name = "Hub'Eau — ONDE stream-flow observations of a département",
-    .name_ja = "仏河川流況観測ONDE",
-    .category = "environment", .portal = "https://hubeau.eaufrance.fr/page/api-ecoulement",
-    .record_type = "stream-flow-observation",
-    .tags = "\"france\",\"hubeau\",\"water\",\"onde\",\"drought\",\"departement\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hubeau.eaufrance.fr/api/v1/ecoulement/observations?code_departement={q}&size=1000&sort=desc",
-    .array_path = "data",
-    .date_keys = "date_observation",
-    .id_keys = "code_station+date_observation+code_campagne",
-    .lat_key = "latitude",
-    .lon_key = "longitude",
-    .next_path = "next",
-    .page_max = 20,
-    .title_keys = "libelle_station",
-    .total_path = "count",
-    .description = "Hub'Eau stream-flow (ONDE network) API, observations of a "
-      "département, newest first: for each station visit the flow class "
-      "(visible flow, weak flow, no visible flow, dry), date and "
-      "campaign — the field evidence behind drought restrictions. Paged "
-      "with the body's next link (20 pages of 1000; a larger answer is "
-      "disclosed by its count)." },
 
   { .id = "JO94_FROPEN_TAB_ARBRES_SUR_LESPACE_PUBLIC_SUR_RENNES_METRO", .name = "data.gouv.fr tabular — Arbres sur l'espace public sur Rennes "
       "Métropole",
@@ -21881,7 +21740,7 @@ static const hp_source HP3B94_FROPEN[] = {
     .url = "https://www.sudoc.abes.fr/cbs/sru/?operation=searchRetrieve&version=1.1&query=msu%3D{q}&recordSchema=dc&maximumRecords=100",
     .array_path = "srw:record",
     .date_keys = "srw:recordData.dc:dc.dc:date",
-    .id_keys = "srw:recordData.dc:dc.dc:title+srw:recordData.dc:dc.dc:date+srw:recordData.dc:dc.dc:publisher+srw:recordData.dc:dc.dc:identifier",
+    .id_keys = "$record",
     .page_max = 20,
     .page_param = "startRecord",
     .page_size = 100,

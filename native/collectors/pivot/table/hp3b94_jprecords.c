@@ -24819,7 +24819,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://akitashigikai.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://akitashigikai.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -24856,7 +24856,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://fujioka.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://fujioka.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -24893,7 +24893,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://fukagawa.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://fukagawa.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -24930,7 +24930,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://funabashi.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://funabashi.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -24967,7 +24967,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://himeji.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://himeji.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25004,7 +25004,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hiroshima.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://hiroshima.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25041,7 +25041,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://inashiki.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://inashiki.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25078,7 +25078,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://inazawa.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://inazawa.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25115,7 +25115,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://itabashi.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://itabashi.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25152,7 +25152,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://kumamoto.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://kumamoto.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25189,7 +25189,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://moriya.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://moriya.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25226,7 +25226,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://nishi.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://nishi.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25263,7 +25263,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://obu.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://obu.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25300,7 +25300,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://pref-hokkaido.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://pref-hokkaido.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25337,7 +25337,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://pref-ishikawa.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://pref-ishikawa.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25374,7 +25374,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://pref-tochigi.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://pref-tochigi.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25411,7 +25411,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://sagashi-gikai.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://sagashi-gikai.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25448,7 +25448,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://sakurashigikai.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://sakurashigikai.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25485,7 +25485,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://sapporo.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://sapporo.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25522,7 +25522,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://sayama.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://sayama.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25559,7 +25559,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://shimada.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://shimada.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25596,7 +25596,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://taito.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://taito.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25633,7 +25633,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://toyonakaitamiclean.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://toyonakaitamiclean.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25670,7 +25670,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://tsukuba.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://tsukuba.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25707,7 +25707,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www07.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://www07.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25744,7 +25744,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www13.gijiroku.com/kawasaki_council/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://www13.gijiroku.com/kawasaki_council/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25781,7 +25781,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www03.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://www03.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25818,7 +25818,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www08.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://www08.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25855,7 +25855,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www09.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://www09.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25892,7 +25892,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www12.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://www12.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25929,7 +25929,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hayama-gikai.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://hayama-gikai.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -25966,7 +25966,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://fuji.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://fuji.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -26003,7 +26003,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://fujimi.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://fujimi.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -26040,7 +26040,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hitachinaka.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://hitachinaka.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -26077,7 +26077,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://kakegawa.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://kakegawa.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -26114,7 +26114,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://matsukawa.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://matsukawa.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -26151,7 +26151,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://nagano.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://nagano.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -26188,7 +26188,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://niiza.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://niiza.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -26225,7 +26225,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://onga.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://onga.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -26262,7 +26262,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ota.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://ota.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -26299,7 +26299,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://shimosuwa.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://shimosuwa.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -26336,7 +26336,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://takasaki.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://takasaki.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -26373,7 +26373,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://toda.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://toda.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -26412,7 +26412,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://yamato.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://yamato.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -26449,7 +26449,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://yao.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://yao.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",
@@ -26486,7 +26486,7 @@ static const hp_source HP3B94_JPRECORDS[] = {
     .record_type = "assembly-minutes",
     .tags = "\"japan\",\"assembly\",\"council\",\"minutes\",\"kaigiroku\",\"voices\",\"local-government\",\"politics\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://chofucity.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",
+    .url = "https://chofucity.gijiroku.com/voices2/cgi/VoiJson.exe?ACT=100&SFIELD1=HTGN&SKEY1={q}&KTYP=0,1,2,3&KGTP=1,2,3&STYPE=1&FIGET=1&SORT=0&PCNT=10000&PAGE=1&CHARSET=UTF8",  /* exhaustive-ok: PCNT=10000 returns every matching session in one request (later PAGEs omit the sittings); searchlist.hitcount is the declared total, so a larger answer files a truncation notice */
     .accepts = "text",
     .array_path = "searchlist.data+searchlist",
     .id_keys = "KGNO",

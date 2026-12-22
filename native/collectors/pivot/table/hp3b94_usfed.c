@@ -5285,7 +5285,7 @@ static const hp_source HP3B94_USFED[] = {
     .accepts = "person",
     .array_path = "results",
     .date_keys = "dt_posted",
-    .id_keys = "filing_uuid",
+    .id_keys = "$record",
     .next_path = "next",
     .page_max = 20,
     .title_keys = "registrant.name",
@@ -5304,7 +5304,7 @@ static const hp_source HP3B94_USFED[] = {
     .accepts = "company",
     .array_path = "results",
     .date_keys = "dt_posted",
-    .id_keys = "filing_uuid",
+    .id_keys = "$record",
     .next_path = "next",
     .page_max = 20,
     .title_keys = "registrant.name",
@@ -10391,35 +10391,6 @@ static const hp_source HP3B94_USFED[] = {
       "of the molecule. One record per CID with the whole AID list; an "
       "unknown name is a 404." },
 
-  { .id = "JO94_USFED_PUBCHEM_SUBSTANCE_SIDS", .name = "PubChem - substance records deposited under a name",
-    .category = "health", .portal = "https://pubchem.ncbi.nlm.nih.gov",
-    .record_type = "substance-list",
-    .tags = "\"usa\",\"federal\",\"nih\",\"pubchem\",\"chemicals\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/{q}/sids/JSON",
-    .accepts = "text",
-    .array_path = "IdentifierList.SID",
-    .id_keys = "value",
-    .title_keys = "value",
-    .description = "Every PubChem Substance id (SID) a depositor filed under the "
-      "name, before standardisation into compounds: each SID is one "
-      "depositor's record (supplier catalogue entry, government list "
-      "row, patent extraction). An unknown name is a 404." },
-
-  { .id = "JO94_USFED_PUBCHEM_ASSAYS_TARGET_GENE", .name = "PubChem - bioassays targeting a gene (by symbol)",
-    .category = "health", .portal = "https://pubchem.ncbi.nlm.nih.gov",
-    .record_type = "bioassay-list",
-    .tags = "\"usa\",\"federal\",\"nih\",\"pubchem\",\"genomics\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/target/genesymbol/{qU}/aids/JSON",
-    .accepts = "text",
-    .array_path = "IdentifierList.AID",
-    .id_keys = "value",
-    .title_keys = "value",
-    .description = "Every PubChem BioAssay id whose target is the product of the "
-      "gene symbol: the screening campaigns run against a protein. An "
-      "unknown symbol is a 404." },
-
   { .id = "JO94_USFED_COPYRIGHT_NAME", .name = "US Copyright Office public records - records naming a party",
     .category = "government", .portal = "https://publicrecords.copyright.gov",
     .record_type = "copyright-record",
@@ -10474,7 +10445,7 @@ static const hp_source HP3B94_USFED[] = {
     .accepts = "text",
     .array_path = "data",
     .date_keys = "hit.representative_date",
-    .id_keys = "hit.public_records_id",
+    .id_keys = "$record",
     .page_max = 50,
     .page_param = "page_number",
     .title_keys = "hit.title_concatenated",
@@ -11030,7 +11001,7 @@ static const hp_source HP3B94_USFED[] = {
     .url = "https://cwms-data.usace.army.mil/cwms-data/catalog/LOCATIONS?office={qU}&page-size=1000",
     .accepts = "identifier",
     .array_path = "entries",
-    .id_keys = "office+name",
+    .id_keys = "$record",
     .next_path = "next-page",
     .next_tmpl = "https://cwms-data.usace.army.mil/cwms-data/catalog/LOCATIONS?office={qU}&page-size=1000&page={v}",
     .page_max = 40,
@@ -11276,25 +11247,6 @@ static const hp_source HP3B94_USFED[] = {
       "image URLs. Paged 100 at a time through m (1-based start index); "
       "a common term holds tens of thousands of hits, so the walk stops "
       "at page_max and states it." },
-
-  { .id = "JO94_USFED_OPENI_HMD", .name = "NLM Open-i - History of Medicine image search",
-    .category = "research", .portal = "https://openi.nlm.nih.gov",
-    .record_type = "historical-image",
-    .tags = "\"usa\",\"federal\",\"nih\",\"nlm\",\"history-of-medicine\",\"images\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://openi.nlm.nih.gov/api/search?query={q}&coll=hmd&m=1",
-    .accepts = "text",
-    .array_path = "list",
-    .id_keys = "uid+imgLarge",
-    .page_max = 20,
-    .page_param = "m",
-    .page_size = 100,
-    .title_keys = "title",
-    .total_path = "total",
-    .description = "Open-i restricted to the NLM History of Medicine Division "
-      "collection: posters, prints, photographs and ephemera with "
-      "title, date, description and image URLs (58 hits for cholera on "
-      "2026-12-22). Paged 100 at a time through m." },
 
   { .id = "JO94_USFED_JPL_SB_SAT", .name = "NASA/JPL Small-Body Satellites API - every known asteroid and "
       "TNO moon",

@@ -619,26 +619,6 @@ static const hp_source HP3B94_JPLEGAL[] = {
       "2026-12-21: 2 notices or year lists. It is the counterpart of a "
       "missing-person notice and the only public trace of many cases." },
 
-  { .id = "JO94_JPLEGAL_POL_KAGAWA_MIMOTO", .name = "Kagawa Prefectural Police — unidentified deceased persons "
-      "(identification appeals)",
-    .name_ja = "香川県警察 身元不明死者 情報",
-    .category = "police", .portal = "https://www.pref.kagawa.lg.jp",
-    .record_type = "unidentified-deceased-notice",
-    .tags = "\"japan\",\"police\",\"unidentified-deceased\",\"identification\",\"public-appeal\",\"kagawa\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.pref.kagawa.lg.jp/police/kskanshiki/otazune/keiji.html",
-    .href_must = "/documents/15737/",
-    .interval = 86400,
-    .lang = "ja",
-    .description = "The Kagawa Prefectural Police listing of bodies found in the "
-      "prefecture whose identity is not yet known, published so "
-      "relatives can recognise them: each anchor is a notice or yearly "
-      "list giving the date and place of discovery, estimated age, sex, "
-      "height, clothing and belongings, and often a likeness. The list "
-      "is the force's complete published set in one page; measured "
-      "2026-12-21: 17 notices or year lists. It is the counterpart of a "
-      "missing-person notice and the only public trace of many cases." },
-
   { .id = "JO94_JPLEGAL_POL_KAGOSHIMA_MIMOTO", .name = "Kagoshima Prefectural Police — unidentified deceased persons "
       "(identification appeals)",
     .name_ja = "鹿児島県警察 身元不明死者 情報",
@@ -1339,25 +1319,6 @@ static const hp_source HP3B94_JPLEGAL[] = {
       "missing, the handling police station, physical description and "
       "photographs. The page lists every current published case in one "
       "read; measured 2026-12-21: 11 notices." },
-
-  { .id = "JO94_JPLEGAL_POL_KAGAWA_MISSING", .name = "Kagawa Prefectural Police — missing persons published for public "
-      "information",
-    .name_ja = "香川県警察 行方不明者 公開情報",
-    .category = "police", .portal = "https://www.pref.kagawa.lg.jp",
-    .record_type = "missing-person-notice",
-    .tags = "\"japan\",\"police\",\"missing-person\",\"public-appeal\",\"kagawa\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.pref.kagawa.lg.jp/police/jinsyo/otazune/yukuefumei/kfvn.html",
-    .href_must = "/otazune/yukuefumei/yukuefumei",
-    .interval = 86400,
-    .lang = "ja",
-    .description = "The Kagawa Prefectural Police page of missing persons whose "
-      "details it has published, with the family's consent, to ask for "
-      "sightings: each anchor is a notice giving the person's name "
-      "(where published), age, sex, the date and place they went "
-      "missing, the handling police station, physical description and "
-      "photographs. The page lists every current published case in one "
-      "read; measured 2026-12-21: 3 notices." },
 
   { .id = "JO94_JPLEGAL_POL_SHIZUOKA_MISSING", .name = "Shizuoka Prefectural Police — missing persons published for "
       "public information",

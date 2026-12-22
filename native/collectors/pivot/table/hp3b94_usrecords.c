@@ -969,7 +969,7 @@ static const hp_source HP3B94_USRECORDS[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.pals.pa.gov/api/Search/SearchForPersonOrFacilty",
     .array_path = ".",
-    .id_keys = "PersonId+LicenseNumber",
+    .id_keys = "$record",
     .page_max = 12,
     .page_start = 1,
     .post_body = "{\"OptPersonFacility\":\"Facility\",\"ProfessionID\":null,\"LicenseTypeId\":null,\"LicenseNumber\":\"\",\"State\":\"\",\"Country\":\"ALL\",\"County\":null,\"IsFacility\":1,\"PersonId\":null,\"PageNo\":{page},\"FacilityName\":\"{qjson}\",\"LastName\":\"\",\"FirstName\":\"\"}",
