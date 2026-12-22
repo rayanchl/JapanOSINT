@@ -37,6 +37,10 @@ const char *http_tls_cause_remedy(int cause) { (void)cause; return ""; }
 const char *http_tls_cause_name(int cause) { (void)cause; return ""; }
 http_client *http_client_new(void) { return NULL; }
 void http_client_free(http_client *c) { (void)c; }
+/* lib/hpengine.c's `session=1` / `form_url` rows (core/httpclient.h); no
+ * row here declares one, so these are never reached. */
+http_client *http_client_new_session(void) { return NULL; }
+void http_client_absorb(http_client *dst, const http_client *src) { (void)dst; (void)src; }
 const char *url_override_apply(const char *url) { return url; }
 const char *http_ua_override(const char *url) { (void)url; return NULL; }
 void registry_add(const source_def *d) { (void)d; }
