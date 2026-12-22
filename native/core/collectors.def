@@ -67,7 +67,7 @@ COLLECTOR("grp_unassigned", "Unassigned — add to core/collectors.def", "未分
           "Collectors the registry carries that collectors.def does not list yet. Should be empty.", NULL)
 
 /* ── collectors (parent = group) ─────────────────────────────────────── */
-/* Government & public administration: 176 collector(s), 26407 sources */
+/* Government & public administration: 178 collector(s), 26610 sources */
 COLLECTOR("frgov_mairies", "France — mairies (municipal councils)", "フランス — 市町村役場", "Town halls (mairies, mairies déléguées) from the service-public.fr local directory; municipal news feeds.", "grp_government")  /* 6185 src; local-gov 6185 */
 COLLECTOR("hp3b44_ukgov", "United Kingdom — councils, parish & town councils (batch 44)", NULL, NULL, "grp_government")  /* 1714 src; government 1714 */
 COLLECTOR("usgov_cities", "United States — cities & towns (.gov)", "米国 — 市・町", "City and town sites from the .gov registry.", "grp_government")  /* 1167 src; government 1167 */
@@ -111,6 +111,7 @@ COLLECTOR("uk_gov_regulators", "UK — regulators & commissions", "英国 — �
 COLLECTOR("wdgov_ministries", "World — ministries & departments", "世界 — 省庁", NULL, "grp_government")  /* 139 src; government 139 */
 COLLECTOR("hp3b66_socrata_government", "Socrata (b66): government, elections & councils datasets", "Socrata (b66): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 138 src; open-data 138 */
 COLLECTOR("hp3b30_jpprefcity2", "Japan — prefecture & city facility data and BODIK catalogues (batch 30)", NULL, NULL, "grp_government")  /* 133 src; government 53, disaster 26, health 8 */
+COLLECTOR("hp3b94_parties", "World — more feeds political parties declare on their own homepages (batch 94)", NULL, NULL, "grp_government")  /* 133 src; politics 133 */
 COLLECTOR("uk_gov_inquiries_reviews", "UK — inquiries, reviews & commissioners (mostly closed)", "英国 — 調査委員会・レビュー", NULL, "grp_government")  /* 133 src; government 133 */
 COLLECTOR("government", "Government feeds", "政府・自治体フィード", "Scheduled feeds from national and municipal government sites.", "grp_government")  /* 131 src; government 102,  11, environment 8 */
 COLLECTOR("hp3b23_jpnational", "Japan — national bodies: NDL, PMDA, ministries (batch 23)", NULL, NULL, "grp_government")  /* 127 src; government 58, archive 39, health 19 */
@@ -134,6 +135,7 @@ COLLECTOR("igo_intergovernmental", "Intergovernmental organisations", "政府間
 COLLECTOR("hp3b19_apac", "Asia-Pacific — environment portals & city monitors (batch 19)", NULL, NULL, "grp_government")  /* 79 src; environment 22, corporate 18, government 12 */
 COLLECTOR("hp3b25_jpmunireserve", "Japan — municipal update feeds, reserve set (batch 25)", NULL, NULL, "grp_government")  /* 74 src; government 74 */
 COLLECTOR("hp3b28_jpindustry", "Japan — labour bureaus, statistics pages & subsidies (batch 28)", NULL, NULL, "grp_government")  /* 73 src; labor 47, commerce 18, procurement 5 */
+COLLECTOR("hp3b94_unions", "World — more feeds labour unions declare on their own homepages (batch 94)", NULL, NULL, "grp_government")  /* 70 src; labour 70 */
 COLLECTOR("wdgov_local_regional", "World — local & regional governments", "世界 — 地方政府", NULL, "grp_government")  /* 61 src; government 61 */
 COLLECTOR("hp3b64_ckands_government", "CKAN datastore (b64): government, elections & councils datasets", "CKAN datastore (b64): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 60 src; open-data 60 */
 COLLECTOR("hp3b69_wwgovwp", "World — government bodies, WordPress collections on hosts already read (batch 69)", NULL, NULL, "grp_government")  /* 58 src; government 58 */
