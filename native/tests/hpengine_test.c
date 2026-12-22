@@ -8136,6 +8136,68 @@ int main(void) {
     fx_reset(); fx_add("/ewj?q=", 503, NR_PAGE); g_ncap = 0;
     rc = run_source("T_EW_JSON", "zzqx");
     ok(rc == -1, "101c: a 503 carrying the text is still a hard error");
+    fx_reset(); fx_add("/ewj?q=", 429, NR_PAGE); g_ncap = 0;
+    rc = run_source("T_EW_JSON", "zzqx");
+    ok(!(rc == 0 && g_ncap == 0),
+       "101c: a 429 carrying the text is never an honest empty");
+
+    /* 101d. A REFUSAL wins over the text. A site's search template can print
+     * its no-results line on the very page that says the site is down, is
+     * rate-limiting, or is a bot wall: that fetch did not happen, and reading
+     * it as an honest empty would be fabrication by omission (rule 1). Each
+     * body below carries the declared text AND a refusal's own words; each
+     * must file its fetch failure exactly as it would without empty_when. */
+    {
+      static const char *MAINT_NR =
+        "<!DOCTYPE html><html><head><title>Site Maintenance</title></head>"
+        "<body><a href=\"/about\">About us</a><p>No results found</p></body></html>";
+      static const char *MAINT_JA_NR =
+        "<!DOCTYPE html><html><head>"
+        "<title>\xe3\x83\xa1\xe3\x83\xb3\xe3\x83\x86\xe3\x83\x8a\xe3\x83\xb3"
+        "\xe3\x82\xb9\xe4\xb8\xad</title></head><body><p>"
+        "\xe8\xa9\xb2\xe5\xbd\x93\xe3\x81\x99\xe3\x82\x8b"
+        "\xe3\x83\x87\xe3\x83\xbc\xe3\x82\xbf\xe3\x81\xaf\xe3\x81\x82"
+        "\xe3\x82\x8a\xe3\x81\xbe\xe3\x81\x9b\xe3\x82\x93</p></body></html>";
+      static const char *WALL_NR =
+        "<!DOCTYPE html><html><head><title>Just a moment...</title></head>"
+        "<body><p>No results found</p></body></html>";
+      static const char *RL_NR =
+        "<!DOCTYPE html><html><head><title>Search</title></head>"
+        "<body><p>Too Many Requests</p><p>No results found</p></body></html>";
+      const char *bodies[] = { MAINT_NR, WALL_NR, RL_NR };
+      const char *bname[]  = { "maintenance", "bot wall", "rate limit" };
+      for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+          char what[256];
+          fx_reset(); fx_add(pats[j], 200, bodies[i]); g_ncap = 0;
+          rc = run_source(ids[j], "zzqx");
+          snprintf(what, sizeof what, "101d: %s: a %s page carrying the text "
+                   "still files its fetch failure", ids[j], bname[i]);
+          ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 1, what);
+        }
+      }
+      /* The HTML row, where a no-anchor page used to be the honest empty: a
+       * maintenance page in Japanese with the Japanese no-results text. */
+      fx_reset(); fx_add("/ewh?q=", 200, MAINT_JA_NR); g_ncap = 0;
+      rc = run_source("T_EW_HTML", "zzqx");
+      { const cap *nt = NULL;
+        ok(rc == 0 && cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+           strstr(nt->props, "SITE IS IN MAINTENANCE") != NULL,
+           "101d: HTML: a maintenance page carrying the no-results text is "
+           "disclosed as maintenance, not an honest empty"); }
+      /* A JSON envelope: the API's own rate-limit message beside the text. */
+      fx_reset();
+      fx_add("/ewj?q=", 200,
+             "{\"message\":\"No results found\",\"error\":\"rate limit exceeded\"}");
+      g_ncap = 0; rc = run_source("T_EW_JSON", "zzqx");
+      ok(!(rc == 0 && g_ncap == 0),
+         "101d: a JSON envelope saying rate limit beside the text is not an honest empty");
+      /* A 404 whose body is a maintenance notice that also prints the text. */
+      fx_reset(); fx_add("/ewj?q=", 404, MAINT_NR); g_ncap = 0;
+      rc = run_source("T_EW_JSON", "zzqx");
+      ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 1,
+         "101d: a 404 maintenance page carrying the text still files its fetch failure");
+    }
 
     /* The row's declaration is listed by the source detail API. */
     { char *dj = hp_describe_json("T_EW_JSON");

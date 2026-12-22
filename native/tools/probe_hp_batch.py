@@ -1042,6 +1042,29 @@ def empty_when_said(r, text):
     return None
 
 
+_REFUSAL_VERDICTS = ("RATE_LIMITED", "CHALLENGE", "BOT_WALL", "HTML_CHALLENGE")
+_MAINT_TITLE = ("メンテナンス中", "under maintenance", "maintenance mode",
+                "site maintenance", "scheduled maintenance",
+                "temporarily unavailable")
+_TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title", re.I | re.S)
+
+
+def _refusal_words(text):
+    """True when `text` wears a refusal's own words, as the engine's
+    hp_body_refusal_kind reads them: jo_http.wall_kind's lists (read out of
+    the C), the <title> maintenance list of lib/jocore.h
+    jo_title_says_maintenance, and the Cloudflare 1005 ASN block."""
+    if not text:
+        return False
+    if jo_http.wall_kind(text):
+        return True
+    m = _TITLE_RE.search(text)
+    if m and any(w in m.group(1)[:511].lower() for w in _MAINT_TITLE):
+        return True
+    low = text.lower()
+    return "error code: 1005" in low or "error 1005" in low
+
+
 def _judge(r, url, shift=0, entity=None):
     """_judge_once(), then the row's `empty_when` (hpengine.h): an answer that
     counted no record and whose body carries the upstream's own "nothing
@@ -1053,6 +1076,11 @@ def _judge(r, url, shift=0, entity=None):
     seen = {}
     res = _judge_once(r, url, shift, entity, seen)
     if res[2] == "PASS" and isinstance(res[4], int) and res[4] > 0:
+        return res
+    # A refusal wins over the text, as in the engine (hp_body_says_empty_ok):
+    # a wall, rate-limit, maintenance or ASN-block page that also prints the
+    # template's no-results line is a fetch that did not happen.
+    if res[2] in _REFUSAL_VERDICTS or _refusal_words(seen.get("text")):
         return res
     hit = empty_when_said(r, seen.get("text"))
     if hit is None:
@@ -1369,6 +1397,10 @@ def self_test():
             b'<a href="/rec/3">Three</a><p>No results found? Try again.</p></html>'),
         "/jnr": (200, "application/json", b'{"message":"No results &amp; nothing"}'),
         "/nr404": (404, "text/html", b"<html><p>No results found</p></html>"),
+        "/nrmaint": (200, "text/html", b"<html><head><title>Site Maintenance</title></head>"
+                     b"<body><a href=\"/about\">About</a><p>No results found</p></body></html>"),
+        "/nrwall": (200, "text/html", b"<html><head><title>Pardon Our Interruption</title></head>"
+                    b"<body><p>No results found</p></body></html>"),
     }
 
     class H(http.server.BaseHTTPRequestHandler):
@@ -1437,6 +1469,12 @@ def self_test():
         check("empty_when on a 404 body",
               verify(row("/nr404", "html", "href_must=/rec/;empty_when=No results found"))[2],
               "EMPTY_RESULTSET")
+        check("empty_when never over a maintenance <title>",
+              verify(row("/nrmaint", "html", "href_must=/rec/;empty_when=No results found"))[2]
+              != "EMPTY_RESULTSET", True)
+        check("empty_when never over a bot wall",
+              verify(row("/nrwall", "json", "array_path=results;empty_when=No results found"))[2],
+              "BOT_WALL")
         check("control: the same 404 without empty_when is HTTP_ERR",
               verify(row("/nr404", "html", "href_must=/rec/"))[2], "HTTP_ERR")
     finally:

@@ -818,9 +818,11 @@ typedef struct hp_source {
    * footer or a template changes nothing), and a page with neither records
    * nor the text is reported exactly as before. Every mode driver but xlsx;
    * on page 1, an HTTP 404/410 body carrying the text counts too (some
-   * search pages answer "no results" with a 404). The text wins over a wall
-   * reading: it is the row's own measured phrase, which no vendor
-   * interstitial prints.
+   * search pages answer "no results" with a 404); a 403/429/5xx never does.
+   * A REFUSAL wins over the text: a body hp_body_refusal_at reads as a rate
+   * limit, bot wall or challenge, maintenance notice or ASN block is a fetch
+   * that did not happen even when the site's template also prints its
+   * no-results line, so it is filed as before (hptest 101d).
    *
    * `,` separates alternatives (as in outcome_when and id_keys, where `,`
    * CHOOSES); ASCII spaces around each are trimmed, an empty one is ignored,

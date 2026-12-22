@@ -3569,20 +3569,24 @@ static int hp_body_is_challenge(const char *body) {
  * `hp_body_refusal` macro below and pass 200; the refusing-status arm in
  * hp_run passes what the server said. See jo_body_says_maintenance for why
  * that distinction is the whole safety argument for reading the body there. */
-static void hp_body_refusal_at(hp_run_state *st, const char *body,
-                               long status) {
-  if (!body) return;
+enum { HPR_NONE = 0, HPR_RATELIMIT, HPR_CHALLENGE, HPR_BOTWALL,
+       HPR_MAINT_TITLE, HPR_MAINT_BODY, HPR_IPBLOCK };
+
+/* Which refusal shape `body` wears, or HPR_NONE: the classification alone, so
+ * a caller can ask without filing anything (empty_when asks before it lets a
+ * page's own "nothing matched" words stand: hp_body_says_empty_ok). */
+static int hp_body_refusal_kind(const char *body, long status) {
+  if (!body) return HPR_NONE;
   if (hp_body_is_ratelimit(body))
-    st->unreadable_ratelimit = 1;
+    return HPR_RATELIMIT;
   /* A CHALLENGE is a bot wall whose remedy is NOT the agent ladder: see
    * hp_body_is_challenge for the marker and the measurement behind it. */
-  else if (hp_body_is_challenge(body)) {
-    st->unreadable_botwall = 1; st->unreadable_challenge = 1;
-  }
-  else if (hp_body_is_botwall(body))
-    st->unreadable_botwall = 1;
-  else if (hp_title_says_maintenance(body))
-    st->unreadable_maintenance = 1;
+  if (hp_body_is_challenge(body))
+    return HPR_CHALLENGE;
+  if (hp_body_is_botwall(body))
+    return HPR_BOTWALL;
+  if (hp_title_says_maintenance(body))
+    return HPR_MAINT_TITLE;
   /* The SAME finding by its second route: a maintenance notice with no
    * <title> at all, read only because the caller already has a refusing
    * status. jo_body_says_maintenance's comment carries the measurement (164
@@ -3591,8 +3595,8 @@ static void hp_body_refusal_at(hp_run_state *st, const char *body,
    * than 1 so every notice below can say which route found it: a record that
    * claimed "the page's own <title> says" of a body with no title would be
    * this disclosure inventing its own evidence. */
-  else if (status >= 400 && jo_body_says_maintenance(body))
-    st->unreadable_maintenance = 2;
+  if (status >= 400 && jo_body_says_maintenance(body))
+    return HPR_MAINT_BODY;
   /* A FIFTH shape, and it is the one case here with NO remedy at all, which is
    * why it is named apart from the bot wall it otherwise resembles.
    * Cloudflare's `error code: 1005` is an ASN block — the whole datacenter
@@ -3604,9 +3608,24 @@ static void hp_body_refusal_at(hp_run_state *st, const char *body,
    * SEVENTEEN-BYTE body, `error code: 1005`, under all four agent rungs.
    * Telling it apart from a challenge matters because the challenge's remedy
    * is an agent to try and this one's is "record it as unmeasurable". */
-  else if (jo_strcasestr(body, "error code: 1005") ||
-           jo_strcasestr(body, "error 1005"))
-    st->unreadable_ipblock = 1;
+  if (jo_strcasestr(body, "error code: 1005") ||
+      jo_strcasestr(body, "error 1005"))
+    return HPR_IPBLOCK;
+  return HPR_NONE;
+}
+
+static void hp_body_refusal_at(hp_run_state *st, const char *body,
+                               long status) {
+  switch (hp_body_refusal_kind(body, status)) {
+    case HPR_RATELIMIT:   st->unreadable_ratelimit = 1; break;
+    case HPR_CHALLENGE:   st->unreadable_botwall = 1;
+                          st->unreadable_challenge = 1; break;
+    case HPR_BOTWALL:     st->unreadable_botwall = 1; break;
+    case HPR_MAINT_TITLE: st->unreadable_maintenance = 1; break;
+    case HPR_MAINT_BODY:  st->unreadable_maintenance = 2; break;
+    case HPR_IPBLOCK:     st->unreadable_ipblock = 1; break;
+    default: break;
+  }
 }
 
 /* A body the engine chose to parse: the five mode drivers' case. */
@@ -3653,6 +3672,21 @@ static int hp_body_says_empty(const char *spec, const char *body) {
   int hit = hp_empty_when_in(spec, d);
   free(d);
   return hit;
+}
+
+/* hp_body_says_empty, but never over a REFUSAL. A rate-limit page, a bot wall
+ * or challenge, a maintenance notice or an ASN block is a fetch that did not
+ * happen, whatever else it prints: a site's search template can carry its
+ * "No results found" line on the very page that says the site is down for
+ * maintenance, and reading that as an honest empty would be fabrication by
+ * omission (rule 1: never decide a row's fate on a reading taken while its
+ * publisher is down). So the refusal test every driver files from,
+ * hp_body_refusal_kind, runs first and wins; `status` is what the server said
+ * (200 for a page the engine parsed). hptest 101d. */
+static int hp_body_says_empty_ok(const char *spec, const char *body,
+                                 long status) {
+  if (!hp_body_says_empty(spec, body)) return 0;
+  return hp_body_refusal_kind(body, status) == HPR_NONE;
 }
 
 /* What ONE page's parse may file, so an empty_when page can take it back. */
@@ -7626,7 +7660,8 @@ dated_restart:;
         if (!first_nodata && s->empty_when && (fst == 404 || fst == 410) &&
             hr.body) {
           char *u8 = hp_body_to_utf8(s, page_url, hr.body, hr.body_len);
-          first_nodata = hp_body_says_empty(s->empty_when, u8 ? u8 : hr.body);
+          first_nodata = hp_body_says_empty_ok(s->empty_when,
+                                              u8 ? u8 : hr.body, fst);
           free(u8);
         }
         if (first_nodata)
@@ -7974,7 +8009,8 @@ dated_restart:;
      * words, that nothing matched is an honest empty — whatever its parse
      * filed is put back (hp_body_says_empty). */
     if (s->empty_when && s->mode != HP_XLSX && !zip_bad &&
-        st.emitted == ew_before && hp_body_says_empty(s->empty_when, pbody)) {
+        st.emitted == ew_before &&
+        hp_body_says_empty_ok(s->empty_when, pbody, 200)) {
       hp_empty_snap_put(&st, &ew_snap);
       fprintf(stderr, "[hp:%s] page %d carries the upstream's own no-results "
               "text (empty_when): an EMPTY result, not drift or a refusal\n",
