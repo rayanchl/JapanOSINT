@@ -1447,11 +1447,15 @@ cJSON *vecindex_arms_json(const vecindex_arms *a) {
   cJSON_AddStringToObject(o, "mode", a->mode ? a->mode : "vector");
   cJSON_AddStringToObject(o, "fusion", hybrid ? "rrf" : "none");
   if (hybrid) cJSON_AddNumberToObject(o, "rrf_k", VECINDEX_RRF_K);
-  cJSON_AddNumberToObject(o, "window", a->window);
-  cJSON_AddNumberToObject(o, "fused", (double)a->fused);
+  /* a count nobody took is null, never a 0 that reads as "found nothing" */
+  if (a->window > 0) cJSON_AddNumberToObject(o, "window", a->window);
+  else cJSON_AddNullToObject(o, "window");
+  if (a->fused >= 0) cJSON_AddNumberToObject(o, "fused", (double)a->fused);
+  else cJSON_AddNullToObject(o, "fused");
   cJSON *fa = cJSON_AddObjectToObject(o, "fts");
   cJSON_AddBoolToObject(fa, "used", a->fts_used ? 1 : 0);
-  cJSON_AddNumberToObject(fa, "hits", (double)(a->fts_hits > 0 ? a->fts_hits : 0));
+  if (a->fts_hits >= 0) cJSON_AddNumberToObject(fa, "hits", (double)a->fts_hits);
+  else cJSON_AddNullToObject(fa, "hits");
   if (a->fts_total >= 0) cJSON_AddNumberToObject(fa, "total", (double)a->fts_total);
   else cJSON_AddNullToObject(fa, "total");
   if (a->fts_expr) cJSON_AddStringToObject(fa, "expr", a->fts_expr);

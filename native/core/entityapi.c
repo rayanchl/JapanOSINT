@@ -597,13 +597,16 @@ char *entityapi_search_hybrid(db_handle *db, const char *q, const char *type,
     free(plain);
     if (!o) return NULL;
     cJSON *meta = cJSON_GetObjectItem(o, "meta");
-    cJSON *arms = cJSON_CreateObject();
-    cJSON *fa = cJSON_AddObjectToObject(arms, "fts");
-    cJSON_AddBoolToObject(fa, "used", 1);
-    cJSON *va = cJSON_AddObjectToObject(arms, "vector");
-    cJSON_AddBoolToObject(va, "used", 0);
-    cJSON_AddStringToObject(va, "reason", why);
-    cJSON_AddStringToObject(arms, "mode", "fts");
+    /* The one arms shape (lib/vecindex.h). No fusion ran, so window, fused
+     * and the FTS hit count are null (the plain answer's page meta carries
+     * its own total); vector.error is the reason. vector.reason is the key
+     * the client read before the shape was unified, kept beside it. */
+    vecindex_arms ar = { .mode = "fts", .window = 0, .fts_used = 1,
+                         .fts_hits = -1, .fts_total = -1, .vec_used = 0,
+                         .vec_hits = 0, .vec_index = entity_vec_spec.table,
+                         .vec_error = why, .fused = -1 };
+    cJSON *arms = vecindex_arms_json(&ar);
+    cJSON_AddStringToObject(cJSON_GetObjectItem(arms, "vector"), "reason", why);
     if (meta) cJSON_AddItemToObject(meta, "arms", arms);
     else cJSON_Delete(arms);
     char *js = cJSON_PrintUnformatted(o);

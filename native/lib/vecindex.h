@@ -397,17 +397,17 @@ void vecindex_fused_sort(vecindex_fused *f);
  * used=false (and its error, when it failed): never an absent key that reads
  * as "ran, found nothing". */
 typedef struct {
-  const char *mode;        /* "hybrid" | "vector" */
-  int         window;      /* each arm's top-k window */
+  const char *mode;        /* "hybrid" | "vector" | "fts" (no vector arm) */
+  int         window;      /* each arm's top-k window; <= 0: none (null) */
   int         fts_used;    /* the keyword arm ran */
-  long        fts_hits;
+  long        fts_hits;    /* or -1 when not counted (null) */
   long        fts_total;   /* every FTS match, or -1 when not counted */
   const char *fts_expr;    /* the MATCH expression, or NULL */
   int         vec_used;    /* the vector arm ran */
   long        vec_hits;
   const char *vec_index;   /* the vector table, or NULL */
   const char *vec_error;   /* why it did not run, or NULL */
-  long        fused;       /* the union both arms produced */
+  long        fused;       /* the union both arms produced; -1: no fusion (null) */
 } vecindex_arms;
 /* A new cJSON object the caller owns (and adds its own keys to). */
 cJSON *vecindex_arms_json(const vecindex_arms *a);

@@ -597,7 +597,7 @@ char *semsearchapi_query_ex(db_handle *db, const char *tenant, const char *q,
   cJSON_AddNumberToObject(meta, "fused", L.n);
   /* The one arms shape every fusing surface reports (lib/vecindex.h). */
   { vecindex_arms ar = { .mode = hybrid ? "hybrid" : "vector", .window = k,
-                         .fts_used = fts_ran, .fts_hits = fts_hits, .fts_total = -1,
+                         .fts_used = fts_ran, .fts_hits = fts_ran ? fts_hits : -1, .fts_total = -1,
                          .fts_expr = matchq, .vec_used = 1, .vec_hits = vector_hits,
                          .vec_index = vs ? vs->table : NULL, .fused = L.n };
     cJSON_AddItemToObject(meta, "arms", vecindex_arms_json(&ar)); }
@@ -769,7 +769,15 @@ char *semsearchapi_items_hybrid(db_handle *db, const char *tenant,
   cJSON *varm_err = NULL;
   float *qv = NULL; int dim = 0, est = 0;
   char *eb = rf_ok ? semsearch_embed(db, Q.q, &qv, &dim, &embed_ms, &est) : NULL;
-  if (eb) { varm_err = cJSON_Parse(eb); free(eb); }
+  if (!rf_ok) {
+    /* A filter the index cannot read (too_many_sources, ...) means the
+     * vector arm never ran: say so, never "ok" with 0 hits. */
+    varm_err = cJSON_CreateObject();
+    cJSON_AddStringToObject(varm_err, "error", ferr);
+    cJSON_AddStringToObject(varm_err, "detail", "a feed filter could not be "
+                            "applied inside the vector index; the list is the "
+                            "full-text arm alone");
+  } else if (eb) { varm_err = cJSON_Parse(eb); free(eb); }
   else if (qv) {
     vecindex_hit *h = NULL;
     char err[256];
@@ -850,7 +858,7 @@ char *semsearchapi_items_hybrid(db_handle *db, const char *tenant,
   { const cJSON *ee = varm_err ? cJSON_GetObjectItem(varm_err, "error") : NULL;
     const vecindex_spec *avs = embed_query_spec(db);
     vecindex_arms ar = { .mode = "hybrid", .window = k,
-                         .fts_used = nf >= 0, .fts_hits = fts_hits, .fts_total = -1,
+                         .fts_used = nf >= 0, .fts_hits = nf >= 0 ? fts_hits : -1, .fts_total = -1,
                          .vec_used = varm_err == NULL, .vec_hits = vector_hits,
                          .vec_index = avs ? avs->table : NULL,
                          .vec_error = cJSON_IsString(ee) ? ee->valuestring : (varm_err ? "unavailable" : NULL),

@@ -73,6 +73,10 @@ int main(void) {
                                                         "arms"), "vector");
     assert(va && cJSON_IsFalse(cJSON_GetObjectItem(va, "used")));
     assert(cJSON_IsString(cJSON_GetObjectItem(va, "reason")));
+    assert(cJSON_IsString(cJSON_GetObjectItem(va, "error")));  /* the one shape */
+    cJSON *ia = cJSON_GetObjectItem(cJSON_GetObjectItem(o, "meta"), "arms");
+    assert(!strcmp(cJSON_GetObjectItem(ia, "mode")->valuestring, "fts"));
+    assert(cJSON_IsNull(cJSON_GetObjectItem(ia, "fused")));
     assert(cJSON_GetArraySize(cJSON_GetObjectItem(o, "results")) >= 1);
     cJSON_Delete(o); free(js);
   }
