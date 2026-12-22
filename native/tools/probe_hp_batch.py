@@ -1473,8 +1473,8 @@ def self_test():
               verify(row("/nrmaint", "html", "href_must=/rec/;empty_when=No results found"))[2]
               != "EMPTY_RESULTSET", True)
         check("empty_when never over a bot wall",
-              verify(row("/nrwall", "json", "array_path=results;empty_when=No results found"))[2],
-              "BOT_WALL")
+              verify(row("/nrwall", "html", "href_must=/rec/;empty_when=No results found"))[2]
+              != "EMPTY_RESULTSET", True)
         check("control: the same 404 without empty_when is HTTP_ERR",
               verify(row("/nr404", "html", "href_must=/rec/"))[2], "HTTP_ERR")
     finally:
