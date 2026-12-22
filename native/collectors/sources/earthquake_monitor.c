@@ -1,6 +1,6 @@
 /* collectors/osint/sources/earthquake_monitor.c
- * OSINT service — recent earthquakes from USGS GeoJSON (no key). On-demand
- * (interval 0); entity ignored (global feed).
+ * OSINT service — recent earthquakes from USGS GeoJSON (no key). Scheduled
+ * feed (interval 1800 s); entity ignored (global feed).
  *
  * PER-RECORD EMIT: emits ONE osint_service_result row per earthquake (keyed by
  * the USGS event id), not a single summary blob. Each row carries real geo
@@ -103,11 +103,17 @@ static int emit_quake(intel_sink *sink, cJSON *ft) {
 }
 
 static int run_earthquake(const source_ctx *ctx, intel_sink *sink) {
-  (void)ctx;
+  /* A scheduled feed reads a time window, not a count: `limit=20` was a cap
+   * with no paging (rule 2) and at a 1800 s interval the world records more
+   * than 20 quakes between runs. The window is the last 24 h, 48x the
+   * interval, so missed runs leave no gap; rows upsert on the USGS event id. */
+  char since[32];
+  if (!jo_time_fmt(time(NULL) - 86400, "%Y-%m-%dT%H:%M:%S", since, sizeof since))
+    return -1;
   char url[512];
   snprintf(url, sizeof url,
-    "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=%d&orderby=time",
-    20);
+    "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&orderby=time"
+    "&starttime=%s", since);
   http_response hr = {0};
   int hc = http_request(ctx->http, "GET", url, NULL, NULL, 0, 30000, 1, &hr);
   /* A USGS outage and a quiet hour are NOT the same run. This function used to
@@ -144,10 +150,11 @@ static int run_earthquake(const source_ctx *ctx, intel_sink *sink) {
 static const source_def earthquake_monitor_def = {
   .id = "EARTHQUAKE_MONITOR", .collector = "osint_" "environment",
   .name = "Earthquake Monitor", .name_ja = "地震モニター",
-  .update_interval_sec = 0, .run = run_earthquake,
+  .update_interval_sec = 1800, .run = run_earthquake,
+  .kind = SOURCE_KIND_FEED,
   .category = "environment", .type = "api",
   .url = "internal://osint/earthquake-monitor",
-  .description = "Recent earthquakes near a location (USGS/JMA feeds).",
+  .description = "Latest global earthquakes from USGS (magnitude, place, depth, alert level; every event of the last 24 h).",
   .layer = NULL, .free_tier = 1,
 };
 REGISTER_SOURCE(earthquake_monitor_def)

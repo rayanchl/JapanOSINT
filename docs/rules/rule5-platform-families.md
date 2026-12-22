@@ -29,6 +29,6 @@
 ### Deliberate limits (current)
 
 - Phase 1 is not filtered by entity type (types are not known until the analysis that also picks phase-1 services); the type filter applies from round 2.
-- Some hand-written pivots stay unlabelled by choice (crypto addresses, hashes, usernames, package names, CVE/CWE ids, satellites, callsigns, runs that ignore the entity, fixed pages that only filter their own links). The list and the reasons are in `docs/catalogue-audit-2026-12-06.md`.
+- Some hand-written pivots stay unlabelled: those whose 2026-12-13 reading was gated, refused, unanswered or empty, fixed pages that only filter their own links, PASSWORD_CHECKER (a password is not a vocabulary type) and CWE ids. The list and the reasons are in `docs/catalogue-audit-2026-12-06.md`.
 
 Open items and measurements: `docs/catalogue-audit-2026-12-06.md` ("Open").

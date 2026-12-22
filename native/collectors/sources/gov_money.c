@@ -205,10 +205,14 @@ static int gm_emit_anchors(const source_ctx *ctx, intel_sink *sink,
 }
 
 static int run_polifunds(const source_ctx *ctx, intel_sink *sink) {
+  /* Scheduled feed: only the report pages themselves — the site header and
+   * language selector links on this page are chrome, never records. A failed
+   * fetch returns -1 (rule 1). */
   return gm_emit_anchors(ctx, sink,
-    "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/", NULL,
+    "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/",
+    "/senkyo/seiji_s/seijishikin/reports/",
     "Political Funds", "political-funds-report", "https://www.soumu.go.jp",
-    (ctx->entity && *ctx->entity) ? ctx->entity : NULL, 30, "polifunds") < 0 ? -1 : 0;
+    NULL, 0, "polifunds") < 0 ? -1 : 0;
 }
 
 static int run_assets(const source_ctx *ctx, intel_sink *sink) {
@@ -251,7 +255,7 @@ static int run_customs(const source_ctx *ctx, intel_sink *sink) {
   return gm_emit_anchors(ctx, sink,
     "https://www.customs.go.jp/toukei/info/index.htm", "/toukei/",
     "Customs Trade Statistics", "trade-statistics", "https://www.customs.go.jp",
-    NULL, 30, "customs") < 0 ? -1 : 0;
+    NULL, 0, "customs") < 0 ? -1 : 0;
 }
 
 #define DEF(SYM, ID, NAME, NAMEJA, RUN, CAT, TYPE, URL, DESC, FREE) \
@@ -260,12 +264,21 @@ static int run_customs(const source_ctx *ctx, intel_sink *sink) {
     .type = TYPE, .url = URL, .description = DESC, .layer = NULL, .free_tier = FREE }; \
   REGISTER_SOURCE(SYM)
 
+/* Scheduled feeds (2026-12-13 measurement, rule 3): these listing pages do
+ * not answer an entity; they are run on an interval with no entity. */
+#define FEDEF(SYM, ID, NAME, NAMEJA, RUN, CAT, TYPE, URL, DESC, FREE) \
+  static const source_def SYM = { .id = ID, .collector = "osint_" CAT, .name = NAME, \
+    .name_ja = NAMEJA, .update_interval_sec = 86400, .run = RUN, \
+    .kind = SOURCE_KIND_FEED, .category = CAT, \
+    .type = TYPE, .url = URL, .description = DESC, .layer = NULL, .free_tier = FREE }; \
+  REGISTER_SOURCE(SYM)
+
 DEF(jgrants_def, "JGRANTS", "jGrants Subsidies", "jGrants 補助金", run_jgrants,
     "government", "api", "https://www.jgrants-portal.go.jp/",
     "Government subsidy programs & recipients (keyword pivot, LIVE API)", 1);
-DEF(polifunds_def, "POLITICAL_FUNDS", "Political Funds Reports", "政治資金収支報告書",
+FEDEF(polifunds_def, "POLITICAL_FUNDS", "Political Funds Reports", "政治資金収支報告書",
     run_polifunds, "government", "scraped", "https://www.soumu.go.jp/",
-    "Political donations, expenditures & donor names (report index)", 1);
+    "Political funds and party-funding report pages (publication index feed)", 1);
 DEF(assets_def, "ASSET_DISCLOSURE", "Diet Asset Disclosures", "国会議員 資産公開",
     run_assets, "government", "scraped", "https://www.shugiin.go.jp/",
     "House of Representatives asset-report viewing guidance (資産等報告書等の閲覧案内; in-person viewing, no online records)", 1);
@@ -275,6 +288,6 @@ DEF(geps_def, "GEPS_PROCUREMENT", "GEPS Procurement", "政府電子調達 調達
 DEF(tenders_def, "LOCAL_TENDERS", "Local Government Tenders", "自治体 入札・契約結果",
     run_tenders, "government", "scraped", "https://www.geps.go.jp/",
     "Local-government tenders & awarded vendors (keyword pivot)", 1);
-DEF(customs_def, "CUSTOMS_TRADE", "Customs Trade Statistics", "税関 貿易統計",
+FEDEF(customs_def, "CUSTOMS_TRADE", "Customs Trade Statistics", "税関 貿易統計",
     run_customs, "economy", "scraped", "https://www.customs.go.jp/",
-    "Import/export statistics by HS code, partner country & port", 1);
+    "Japan Customs trade-statistics section index: search, statistical tables and press releases (link feed)", 1);

@@ -14,9 +14,15 @@ whether a row's behaviour changed.
 Per row:
   SAME        every field equal
   DESC_ONLY   only name/name_ja/description differ (prose)
-  ANNOTATED   only an annotation the C gained later (lang) differs
+  ANNOTATED   only an annotation the C gained later (lang) or the collector
+              group a row is filed under differs
   DRIFTED     a behavioural field differs (url, keys, paths, paging, …)
-  NOT_IN_C    the id is in no C table (rejected at a gate, renamed, or retired)
+  HAND_WRITTEN  the id is registered, but by a hand-written source_def
+              (`static const source_def x = { .id = "ID", … }` or `.id = SID`
+              with `#define SID "ID"`), not an hpengine table row: still
+              registered, nothing to compare field by field
+  NOT_IN_C    the id is in no C table and no source_def (rejected at a gate,
+              renamed, or retired)
   UNRENDERED  emit_row() refused the manifest row
 
 Usage:
@@ -40,7 +46,10 @@ PROSE = {"name", "name_ja", "description"}
 # Fields a later sweep ADDED to the C that the generator does not emit: an
 # annotation of the row, not a change to how it fetches. `lang` was set on
 # ~15k rows after their beats shipped.
-ANNOT = {"lang"}
+# `collector` is the group a row is filed under: main re-grouped ~24k rows
+# into themed collectors (2026-12-09) without changing how any of them
+# fetches, and counted as a behaviour change it buried the real drift.
+ANNOT = {"lang", "collector"}
 STR = r'"(?:[^"\\]|\\.)*"'
 ROW = re.compile(r'\{\s*\.id\s*=\s*(' + STR + r')(.*?)\}\s*,?\s*(?=\{\s*\.id|\};|\Z)', re.S)
 FIELD = re.compile(r'\.(\w+)\s*=\s*((?:' + STR + r'\s*)+|[^,\n]+)')
@@ -98,6 +107,32 @@ def c_rows():
     return rows
 
 
+SDEF = re.compile(r'\bsource_def\s+\w+(?:\s*\[\s*\])?\s*=\s*\{(.*?)\};', re.S)
+SDEF_ID = re.compile(r'\.id\s*=\s*(' + STR + r'(?:\s*' + STR + r')*|[A-Za-z_]\w*)')
+DEFINE = re.compile(r'^\s*#\s*define\s+([A-Za-z_]\w*)\s+(' + STR + r')', re.M)
+
+
+def hand_written_ids():
+    """Ids a hand-written `source_def name = { .id = … };` registers, with the
+    file. An `.id` that is a macro resolves through that file's own #define;
+    an id built any other way is not read (and stays NOT_IN_C)."""
+    ids = {}
+    for path in glob.glob(os.path.join(NATIVE, "collectors", "**", "*.c"),
+                          recursive=True):
+        src = open(path, encoding="utf-8", errors="replace").read()
+        if "source_def" not in src:
+            continue
+        src = strip_comments(src)
+        defs = {m.group(1): unq(m.group(2)) for m in DEFINE.finditer(src)}
+        for m in SDEF.finditer(src):
+            for im in SDEF_ID.finditer(m.group(1)):
+                v = im.group(1)
+                rid = unq(v) if v.startswith('"') else defs.get(v)
+                if rid:
+                    ids.setdefault(rid, os.path.relpath(path, NATIVE))
+    return ids
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("manifests", nargs="*")
@@ -106,6 +141,7 @@ def main():
     paths = a.manifests or sorted(glob.glob(os.path.join(
         NATIVE, "..", "docs", "candidate-sources-batch*.txt")))
     shipped = c_rows()
+    hand = hand_written_ids()
 
     per = collections.OrderedDict()
     fhist = collections.Counter()
@@ -125,6 +161,10 @@ def main():
             except (Exception, SystemExit) as e:
                 c["UNRENDERED"] += 1
                 out.append((os.path.basename(p), rid, "UNRENDERED", str(e)[:120]))
+                continue
+            if rid not in shipped and rid in hand:
+                c["HAND_WRITTEN"] += 1
+                out.append((os.path.basename(p), rid, "HAND_WRITTEN", hand[rid]))
                 continue
             if rid not in shipped:
                 c["NOT_IN_C"] += 1
@@ -150,7 +190,7 @@ def main():
         if c["DRIFTED"]:
             drifted_beats += 1
     print("manifests: %d   beats with a behavioural drift: %d" % (len(per), drifted_beats))
-    for k in ("SAME", "DESC_ONLY", "ANNOTATED", "DRIFTED", "NOT_IN_C", "UNRENDERED",
+    for k in ("SAME", "DESC_ONLY", "ANNOTATED", "DRIFTED", "HAND_WRITTEN", "NOT_IN_C", "UNRENDERED",
               "UNPARSEABLE_MANIFEST"):
         print("  %-22s %6d" % (k, tot[k]))
     print("fields that drifted (rows):")

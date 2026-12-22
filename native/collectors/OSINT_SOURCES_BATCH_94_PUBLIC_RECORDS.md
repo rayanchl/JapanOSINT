@@ -68,8 +68,9 @@ name. Every key has a group and an English and Japanese label.
 | uswanted | 309 | 309 | 309 | 305 | 4 | 0 | 0 |
 | **total** | **35,816** | **35,810** | **35,553** | **35,003** | **346** | **143** | **61** |
 
-Registry after the batch: 292,077 (256,496 + 35,553 rows + 28 family rows);
-`make source-count` 292,031.
+Registry after the batch: 292,077 on the branch (256,496 + 35,553 rows + 28
+family rows; `make source-count` 292,031), and 292,533 after merging main
+50191452 (256,952 + 35,553 + 28; `make source-count` 292,487).
 
 ## Engine reading (rule 4)
 
