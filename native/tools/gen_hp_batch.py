@@ -435,7 +435,8 @@ def emit_row(r):
                  % ", ".join('"%s"' % h.replace('"', '\\"') for h in hdrs))
     for k in sorted(o):
         if k in STR_OPTS:
-            L.append('    .%s = "%s",' % (k, o[k].replace('"', '\\"')))
+            # backslash first: a JSON post_body carries \" inside its strings (batch 94 Mass511)
+            L.append('    .%s = "%s",' % (k, o[k].replace("\\", "\\\\").replace('"', '\\"')))
         else:
             L.append('    .%s = %s,' % (k, o[k]))
     L.append('    .description = %s },' % cstr(r["description"]))
