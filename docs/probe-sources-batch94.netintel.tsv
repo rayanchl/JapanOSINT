@@ -52,9 +52,9 @@ JO94_NETINTEL_RDAP_ALLY	https://rdap.nic.ally/domain/nic.ally	PASS	json:.	1	200	
 JO94_NETINTEL_RDAP_ALSACE	https://rdap.nic.alsace/domain/nic.alsace	PASS	json:.	1	200	13366	
 JO94_NETINTEL_RDAP_ALSTOM	https://rdap.nic.alstom/domain/nic.alstom	PASS	json:.	1	200	10556	
 JO94_NETINTEL_RDAP_AMERICANEXPRESS	https://rdap.nic.americanexpress/domain/nic.americanexpress	PASS	json:.	1	200	9792	
-JO94_NETINTEL_RDAP_AMERICANFAMILY	https://rdap.nic.americanfamily/domain/nic.americanfamily	FILTER_UNCHECKED	json:.	1	200	8161	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
+JO94_NETINTEL_RDAP_AMERICANFAMILY	https://rdap.nic.americanfamily/domain/nic.americanfamily	PASS	json:.	1	200	8161	
 JO94_NETINTEL_RDAP_AMEX	https://rdap.nic.amex/domain/nic.amex	PASS	json:.	1	200	9290	
-JO94_NETINTEL_RDAP_AMFAM	https://rdap.nic.amfam/domain/nic.amfam	FILTER_UNCHECKED	json:.	1	200	7557	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
+JO94_NETINTEL_RDAP_AMFAM	https://rdap.nic.amfam/domain/nic.amfam	PASS	json:.	1	200	7557	
 JO94_NETINTEL_RDAP_AMICA	https://rdap.nic.amica/domain/nic.amica	PASS	json:.	1	200	9312	
 JO94_NETINTEL_RDAP_AMSTERDAM	https://rdap.nic.amsterdam/domain/nic.amsterdam	PASS	json:.	1	200	12874	
 JO94_NETINTEL_RDAP_ANALYTICS	https://rdap.nic.analytics/domain/nic.analytics	PASS	json:.	1	200	13411	
@@ -69,10 +69,10 @@ JO94_NETINTEL_RDAP_AUSPOST	https://rdap.nic.auspost/domain/nic.auspost	PASS	json
 JO94_NETINTEL_RDAP_AXA	https://rdap.nic.axa/domain/nic.axa	PASS	json:.	1	200	12608	
 JO94_NETINTEL_RDAP_BANAMEX	https://rdap.nic.banamex/domain/nic.banamex	PASS	json:.	1	200	9193	
 JO94_NETINTEL_RDAP_BANK	https://rdap.nic.bank/domain/nic.bank	PASS	json:.	1	200	12417	
-JO94_NETINTEL_RDAP_BARCELONA	https://rdap.nic.barcelona/domain/nic.barcelona	PASS	json:.	1	200	10817	
+JO94_NETINTEL_RDAP_BARCELONA	https://rdap.nic.barcelona/domain/nic.barcelona	PASS	json:.	1	200	10818	
 JO94_NETINTEL_RDAP_BASEBALL	https://rdap.nic.baseball/domain/nic.baseball	PASS	json:.	1	200	9345	
 JO94_NETINTEL_RDAP_BASKETBALL	https://rdap.nic.basketball/domain/nic.basketball	PASS	json:.	1	200	11556	
-JO94_NETINTEL_RDAP_BAUHAUS	https://rdap.nic.bauhaus/domain/nic.bauhaus	PASS	json:.	1	200	10797	
+JO94_NETINTEL_RDAP_BAUHAUS	https://rdap.nic.bauhaus/domain/nic.bauhaus	PASS	json:.	1	200	10796	
 JO94_NETINTEL_RDAP_BAYERN	https://rdap.nic.bayern/domain/nic.bayern	PASS	json:.	1	200	13838	
 JO94_NETINTEL_RDAP_BCN	https://rdap.nic.bcn/domain/nic.bcn	PASS	json:.	1	200	10310	
 JO94_NETINTEL_RDAP_BEER	https://rdap.nic.beer/domain/nic.beer	PASS	json:.	1	200	11281	
@@ -96,28 +96,28 @@ JO94_NETINTEL_RDAP_CASA	https://rdap.nic.casa/domain/nic.casa	PASS	json:.	1	200	
 JO94_NETINTEL_RDAP_CAT	https://rdap.nic.cat/domain/nic.cat	PASS	json:.	1	200	9978	
 JO94_NETINTEL_RDAP_CATHOLIC	https://rdap.nic.catholic/domain/nic.catholic	PASS	json:.	1	200	12105	
 JO94_NETINTEL_RDAP_CBA	https://rdap.nic.cba/domain/nic.cba	PASS	json:.	1	200	7983	
-JO94_NETINTEL_RDAP_CBN	https://rdap.nic.cbn/domain/nic.cbn	FILTER_UNCHECKED	json:.	1	200	9229	impossible-entity request came back HTTP_ERR (403 Forbidden); the comparison was not made
+JO94_NETINTEL_RDAP_CBN	https://rdap.nic.cbn/domain/nic.cbn	PASS	json:.	1	200	9229	
 JO94_NETINTEL_RDAP_CBRE	https://rdap.nic.cbre/domain/nic.cbre	PASS	json:.	1	200	9034	
 JO94_NETINTEL_RDAP_CHASE	https://rdap.nic.chase/domain/nic.chase	PASS	json:.	1	200	12443	
 JO94_NETINTEL_RDAP_CHINTAI	https://rdap.nic.chintai/domain/nic.chintai	PASS	json:.	1	200	9366	
 JO94_NETINTEL_RDAP_CITI	https://rdap.nic.citi/domain/nic.citi	PASS	json:.	1	200	9048	
 JO94_NETINTEL_RDAP_CLUB	https://rdap.nic.club/domain/nic.club	PASS	json:.	1	200	12669	
-JO94_NETINTEL_RDAP_CM	https://rdap.nic.cm/domain/nic.cm	FILTER_UNCHECKED	json:.	1	200	4954	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_CORSICA	https://rdap.nic.corsica/domain/nic.corsica	FILTER_UNCHECKED	json:.	1	200	13409	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
+JO94_NETINTEL_RDAP_CM	https://rdap.nic.cm/domain/nic.cm	PASS	json:.	1	200	4954	
+JO94_NETINTEL_RDAP_CORSICA	https://rdap.nic.corsica/domain/nic.corsica	PASS	json:.	1	200	13409	
 JO94_NETINTEL_RDAP_CV	https://rdap.nic.cv/domain/nic.cv	PASS	json:.	1	200	3701	
 JO94_NETINTEL_RDAP_CX	https://rdap.nic.cx/domain/nic.cx	PASS	json:.	1	200	4956	
 JO94_NETINTEL_RDAP_CZ	https://rdap.nic.cz/domain/nic.cz	PASS	json:.	1	200	5287	
-JO94_NETINTEL_RDAP_DUBAI	https://rdap.nic.dubai/domain/nic.dubai	FILTER_UNCHECKED	json:.	1	200	11832	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
+JO94_NETINTEL_RDAP_DUBAI	https://rdap.nic.dubai/domain/nic.dubai	PASS	json:.	1	200	11832	
 JO94_NETINTEL_RDAP_DURBAN	https://rdap.nic.durban/rdap/domain/nic.durban	PASS	json:.	1	200	12695	
-JO94_NETINTEL_RDAP_ERNI	https://rdap.nic.erni/domain/nic.erni	PASS	json:.	1	200	10639	
-JO94_NETINTEL_RDAP_EUROVISION	https://rdap.nic.eurovision/domain/nic.eurovision	PASS	json:.	1	200	8241	
+JO94_NETINTEL_RDAP_ERNI	https://rdap.nic.erni/domain/nic.erni	PASS	json:.	1	200	10638	
+JO94_NETINTEL_RDAP_EUROVISION	https://rdap.nic.eurovision/domain/nic.eurovision	PASS	json:.	1	200	8242	
 JO94_NETINTEL_RDAP_EUS	https://rdap.nic.eus/domain/nic.eus	PASS	json:.	1	200	10524	
 JO94_NETINTEL_RDAP_FIRMDALE	https://rdap.nic.firmdale/domain/nic.firmdale	PASS	json:.	1	200	5484	
 JO94_NETINTEL_RDAP_FR	https://rdap.nic.fr/domain/nic.fr	PASS	json:.	1	200	11445	
-JO94_NETINTEL_RDAP_GAL	https://rdap.nic.gal/domain/nic.gal	PASS	json:.	1	200	10535	
+JO94_NETINTEL_RDAP_GAL	https://rdap.nic.gal/domain/nic.gal	PASS	json:.	1	200	10534	
 JO94_NETINTEL_RDAP_GDN	https://rdap.nic.gdn/domain/nic.gdn	PASS	json:.	1	200	4411	
 JO94_NETINTEL_RDAP_GEA	https://rdap.nic.gea/domain/nic.gea	PASS	json:.	1	200	40340	
-JO94_NETINTEL_RDAP_GF	https://rdap.nic.gf/domain/nic.gf	PASS	json:.	1	200	8674	
+JO94_NETINTEL_RDAP_GF	https://rdap.nic.gf/domain/nic.gf	PASS	json:.	1	200	8675	
 JO94_NETINTEL_RDAP_GMX	https://rdap.nic.gmx/domain/nic.gmx	PASS	json:.	1	200	9717	
 JO94_NETINTEL_RDAP_GS	https://rdap.nic.gs/domain/nic.gs	PASS	json:.	1	200	3218	
 JO94_NETINTEL_RDAP_HAMBURG	https://rdap.nic.hamburg/v1/domain/nic.hamburg	PASS	json:.	1	200	7557	
@@ -135,7 +135,7 @@ JO94_NETINTEL_RDAP_MADRID	https://rdap.nic.madrid/domain/nic.madrid	PASS	json:.	
 JO94_NETINTEL_RDAP_MAN	https://rdap.nic.man/domain/nic.man	PASS	json:.	1	200	19124	
 JO94_NETINTEL_RDAP_MANGO	https://rdap.nic.mango/domain/nic.mango	PASS	json:.	1	200	10646	
 JO94_NETINTEL_RDAP_ML	https://rdap.nic.ml/domain/nic.ml	PASS	json:.	1	200	3204	
-JO94_NETINTEL_RDAP_MMA	https://rdap.nic.mma/domain/nic.mma	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_NETINTEL_RDAP_MMA	https://rdap.nic.mma/domain/nic.mma	PASS	json:.	1	200	15617	
 JO94_NETINTEL_RDAP_MQ	https://rdap.nic.mq/domain/nic.mq	PASS	json:.	1	200	8678	
 JO94_NETINTEL_RDAP_MS	https://rdap.nic.ms/domain/nic.ms	PASS	json:.	1	200	7034	
 JO94_NETINTEL_RDAP_MUSEUM	https://rdap.nic.museum/domain/nic.museum	PASS	json:.	1	200	13475	
@@ -154,7 +154,7 @@ JO94_NETINTEL_RDAP_SAKURA	https://rdap.nic.sakura/rdap/domain/nic.sakura	PASS	js
 JO94_NETINTEL_RDAP_SAP	https://rdap.nic.sap/domain/nic.sap	PASS	json:.	1	200	10233	
 JO94_NETINTEL_RDAP_SCB	https://rdap.nic.scb/domain/nic.scb	PASS	json:.	1	200	6866	
 JO94_NETINTEL_RDAP_SCHAEFFLER	https://rdap.nic.schaeffler/domain/nic.schaeffler	PASS	json:.	1	200	44021	
-JO94_NETINTEL_RDAP_SCOT	https://rdap.nic.scot/domain/nic.scot	PASS	json:.	1	200	10654	
+JO94_NETINTEL_RDAP_SCOT	https://rdap.nic.scot/domain/nic.scot	PASS	json:.	1	200	10655	
 JO94_NETINTEL_RDAP_SD	https://rdap.nic.sd/domain/nic.sd	PASS	json:.	1	200	2904	
 JO94_NETINTEL_RDAP_SEAT	https://rdap.nic.seat/domain/nic.seat	PASS	json:.	1	200	10707	
 JO94_NETINTEL_RDAP_SNCF	https://rdap.nic.sncf/domain/nic.sncf	PASS	json:.	1	200	12977	
@@ -162,28 +162,28 @@ JO94_NETINTEL_RDAP_SPORT	https://rdap.nic.sport/domain/nic.sport	PASS	json:.	1	2
 JO94_NETINTEL_RDAP_SS	https://rdap.nic.ss/domain/nic.ss	PASS	json:.	1	200	4725	
 JO94_NETINTEL_RDAP_SWISS	https://rdap.nic.swiss/domain/nic.swiss	PASS	json:.	1	200	14489	
 JO94_NETINTEL_RDAP_TEL	https://rdap.nic.tel/domain/nic.tel	PASS	json:.	1	200	14602	
-JO94_NETINTEL_RDAP_TF	https://rdap.nic.tf/domain/nic.tf	PASS	json:.	1	200	8755	
+JO94_NETINTEL_RDAP_TF	https://rdap.nic.tf/domain/nic.tf	PASS	json:.	1	200	8756	
 JO94_NETINTEL_RDAP_TOTAL	https://rdap.nic.total/domain/nic.total	PASS	json:.	1	200	18826	
 JO94_NETINTEL_RDAP_TUBE	https://rdap.nic.tube/domain/nic.tube	PASS	json:.	1	200	11418	
 JO94_NETINTEL_RDAP_VERSICHERUNG	https://rdap.nic.versicherung/v1/domain/nic.versicherung	PASS	json:.	1	200	5609	
 JO94_NETINTEL_RDAP_VI	https://rdap.nic.vi/domain/nic.vi	PASS	json:.	1	200	2852	
 JO94_NETINTEL_RDAP_VLAANDEREN	https://rdap.nic.vlaanderen/domain/nic.vlaanderen	PASS	json:.	1	200	4840	
-JO94_NETINTEL_RDAP_WF	https://rdap.nic.wf/domain/nic.wf	PASS	json:.	1	200	8756	
+JO94_NETINTEL_RDAP_WF	https://rdap.nic.wf/domain/nic.wf	PASS	json:.	1	200	8755	
 JO94_NETINTEL_RDAP_WHOSWHO	https://rdap.nic.whoswho/domain/nic.whoswho	PASS	json:.	1	200	9840	
-JO94_NETINTEL_RDAP_XN__80ASEHDB	https://rdap.nic.xn--80asehdb/domain/nic.xn--80asehdb	PASS	json:.	1	200	10657	
-JO94_NETINTEL_RDAP_XN__80ASWG	https://rdap.nic.xn--80aswg/domain/nic.xn--80aswg	PASS	json:.	1	200	10614	
+JO94_NETINTEL_RDAP_XN__80ASEHDB	https://rdap.nic.xn--80asehdb/domain/nic.xn--80asehdb	PASS	json:.	1	200	10658	
+JO94_NETINTEL_RDAP_XN__80ASWG	https://rdap.nic.xn--80aswg/domain/nic.xn--80aswg	PASS	json:.	1	200	10613	
 JO94_NETINTEL_RDAP_XN__MGBAB2BD	https://rdap.nic.xn--mgbab2bd/domain/nic.xn--mgbab2bd	PASS	json:.	1	200	10876	
 JO94_NETINTEL_RDAP_XN__NGBRX	https://rdap.nic.xn--ngbrx/domain/nic.xn--ngbrx	PASS	json:.	1	200	12126	
 JO94_NETINTEL_RDAP_XN__P1ACF	https://rdap.nic.xn--p1acf/domain/nic.xn--p1acf	PASS	json:.	1	200	3832	
 JO94_NETINTEL_RDAP_YANDEX	https://rdap.nic.yandex/rdap/domain/nic.yandex	PASS	json:.	1	200	7856	
 JO94_NETINTEL_RDAP_YT	https://rdap.nic.yt/domain/nic.yt	PASS	json:.	1	200	8757	
-JO94_NETINTEL_RDAP_ZM	https://rdap.nic.zm/domain/nic.zm	FILTER_UNCHECKED	json:.	1	200	2991	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
+JO94_NETINTEL_RDAP_ZM	https://rdap.nic.zm/domain/nic.zm	PASS	json:.	1	200	2991	
 JO94_NETINTEL_RDAP_IN	https://rdap.nixiregistry.in/rdap/domain/nic.in	PASS	json:.	1	200	16707	
 JO94_NETINTEL_RDAP_ABBVIE	https://rdap.nominet.uk/abbvie/domain/nic.abbvie	PASS	json:.	1	200	11643	
 JO94_NETINTEL_RDAP_AMAZON	https://rdap.nominet.uk/amazon/domain/nic.amazon	PASS	json:.	1	200	8674	
 JO94_NETINTEL_RDAP_NO	https://rdap.norid.no/domain/nic.no	PASS	json:.	1	200	3356	
-JO94_NETINTEL_RDAP_ID	https://rdap.pandi.id/rdap/domain/nic.id	FILTER_UNCHECKED	json:.	1	200	2263	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_CHARITY	https://rdap.publicinterestregistry.org/rdap/domain/nic.charity	FILTER_UNCHECKED	json:.	1	200	9022	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
+JO94_NETINTEL_RDAP_ID	https://rdap.pandi.id/rdap/domain/nic.id	PASS	json:.	1	200	2263	
+JO94_NETINTEL_RDAP_CHARITY	https://rdap.publicinterestregistry.org/rdap/domain/nic.charity	PASS	json:.	1	200	9022	
 JO94_NETINTEL_RDAP_FUN	https://rdap.radix.host/rdap/domain/nic.fun	PASS	json:.	1	200	4825	
 JO94_NETINTEL_RDAP_SI	https://rdap.register.si/domain/nic.si	PASS	json:.	1	200	3714	
 JO94_NETINTEL_RDAP_BR	https://rdap.registro.br/domain/nic.br	PASS	json:.	1	200	4358	
@@ -191,7 +191,7 @@ JO94_NETINTEL_RDAP_BAR	https://rdap.registry.bar/rdap/domain/nic.bar	PASS	json:.
 JO94_NETINTEL_RDAP_CLICK	https://rdap.registry.click/rdap/domain/nic.click	PASS	json:.	1	200	4990	
 JO94_NETINTEL_RDAP_CLOUD	https://rdap.registry.cloud/rdap/domain/nic.cloud	PASS	json:.	1	200	5035	
 JO94_NETINTEL_RDAP_COOP	https://rdap.registry.coop/rdap/domain/nic.coop	PASS	json:.	1	200	7812	
-JO94_NETINTEL_RDAP_EC	https://rdap.registry.ec/domain/nic.ec	PASS	json:.	1	200	5180	
+JO94_NETINTEL_RDAP_EC	https://rdap.registry.ec/domain/nic.ec	PASS	json:.	1	200	5364	
 JO94_NETINTEL_RDAP_GIFT	https://rdap.registry.gift/rdap/domain/nic.gift	PASS	json:.	1	200	4957	
 JO94_NETINTEL_RDAP_GY	https://rdap.registry.gy/domain/nic.gy	PASS	json:.	1	200	3606	
 JO94_NETINTEL_RDAP_HIPHOP	https://rdap.registry.hiphop/rdap/domain/nic.hiphop	PASS	json:.	1	200	5045	
@@ -201,7 +201,7 @@ JO94_NETINTEL_RDAP_MUSIC	https://rdap.registryservices.music/rdap/domain/nic.mus
 JO94_NETINTEL_RDAP_RW	https://rdap.ricta.org.rw/domain/nic.rw	PASS	json:.	1	200	3988	
 JO94_NETINTEL_RDAP_COLOGNE	https://rdap.ryce-rsp.com/rdap/domain/nic.cologne	PASS	json:.	1	200	12266	
 JO94_NETINTEL_RDAP_SG	https://rdap.sgnic.sg/rdap/domain/nic.sg	PASS	json:.	1	200	5425	
-JO94_NETINTEL_RDAP_NL	https://rdap.sidn.nl/domain/nic.nl	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_NETINTEL_RDAP_NL	https://rdap.sidn.nl/domain/nic.nl	PASS	json:.	1	200	8128	
 JO94_NETINTEL_RDAP_ANQUAN	https://rdap.teleinfo.cn/domain/nic.anquan	PASS	json:.	1	200	4868	
 JO94_NETINTEL_RDAP_TH	https://rdap.thains.co.th/domain/google.th	PASS	json:.	1	200	6064	
 JO94_NETINTEL_RDAP_TO	https://rdap.tonicregistry.to/rdap/domain/nic.to	PASS	json:.	1	200	4983	
@@ -210,7 +210,7 @@ JO94_NETINTEL_RDAP_TZ	https://rdap.tznic.or.tz/domain/nic.tz	PASS	json:.	1	200	2
 JO94_NETINTEL_RDAP_LINK	https://rdap.uniregistry.net/rdap/domain/nic.link	PASS	json:.	1	200	4980	
 JO94_NETINTEL_RDAP_COM	https://rdap.verisign.com/com/v1/domain/nic.com	PASS	json:.	1	200	2565	
 JO94_NETINTEL_RDAP_NET	https://rdap.verisign.com/net/v1/domain/nic.net	PASS	json:.	1	200	2609	
-JO94_NETINTEL_RDAP_YE	https://rdap.y.net.ye/domain/nic.ye	FILTER_UNCHECKED	json:.	1	200	5214	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
+JO94_NETINTEL_RDAP_YE	https://rdap.y.net.ye/domain/nic.ye	PASS	json:.	1	200	5214	
 JO94_NETINTEL_RDAP_XN__45Q11C	https://rdap.zdnsgtld.com/XN--45Q11C/domain/nic.xn--45q11c	PASS	json:.	1	200	10481	
 JO94_NETINTEL_RDAP_XN__EFVY88H	https://rdap.zdnsgtld.com/XN--EFVY88H/domain/nic.xn--efvy88h	PASS	json:.	1	200	10278	
 JO94_NETINTEL_RDAP_BAIDU	https://rdap.zdnsgtld.com/baidu/domain/nic.baidu	PASS	json:.	1	200	10077	
@@ -226,7 +226,6 @@ JO94_NETINTEL_RDAP_XN__6QQ986B3XL	https://rdap.zdnsgtld.com/xn--6qq986b3xl/domai
 JO94_NETINTEL_RDAP_XN__8Y0A063A	https://rdap.zdnsgtld.com/xn--8y0a063a/domain/nic.xn--8y0a063a	PASS	json:.	1	200	11339	
 JO94_NETINTEL_RDAP_XN__CZR694B	https://rdap.zdnsgtld.com/xn--czr694b/domain/nic.xn--czr694b	PASS	json:.	1	200	11910	
 JO94_NETINTEL_RDAP_XN__CZRU2D	https://rdap.zdnsgtld.com/xn--czru2d/domain/nic.xn--czru2d	PASS	json:.	1	200	10400	
-JO94_NETINTEL_RDAP_XN__FIQ64B	https://rdap.zdnsgtld.com/xn--fiq64b/domain/nic.xn--fiq64b	PASS	json:.	1	200	12134	
 JO94_NETINTEL_RDAP_XN__HXT814E	https://rdap.zdnsgtld.com/xn--hxt814e/domain/nic.xn--hxt814e	PASS	json:.	1	200	10543	
 JO94_NETINTEL_RDAP_XN__OTU796D	https://rdap.zdnsgtld.com/xn--otu796d/domain/nic.xn--otu796d	PASS	json:.	1	200	10303	
 JO94_NETINTEL_RDAP_XN__1QQW23A	https://restwhois.ngtld.cn/domain/nic.xn--1qqw23a	PASS	json:.	1	200	3932	
@@ -247,184 +246,16 @@ JO94_NETINTEL_RDAP_XN__PSSY2U	https://tld-rdap.verisign.com/xn--pssy2u/v1/domain
 JO94_NETINTEL_RDAP_XN__T60B56A	https://tld-rdap.verisign.com/xn--t60b56a/v1/domain/nic.xn--t60b56a	PASS	json:.	1	200	2785	
 JO94_NETINTEL_RDAP_XN__TCKWE	https://tld-rdap.verisign.com/xn--tckwe/v1/domain/nic.xn--tckwe	PASS	json:.	1	200	2755	
 JO94_NETINTEL_RDAP_KY	https://whois.kyregistry.ky/rdap/domain/nic.ky	PASS	json:.	1	200	13198	
-JO94_NETINTEL_RDAP_TATAR	https://whois.nic.tatar/rdap/domain/nic.tatar	PASS	json:.	1	200	6592	
-JO94_NETINTEL_RDAP_XN__D1ACJ3B	https://whois.nic.xn--d1acj3b/rdap/domain/nic.xn--d1acj3b	PASS	json:.	1	200	6638	
-JO94_NETINTEL_RDAP_NA	https://keetmans.omadhina.co.na/domain/omadhina.na	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_UZ	https://rdap.cctld.uz/domain/cctld.uz	NET_ERR		0	0	0	timed out
-JO94_NETINTEL_RDAP_PL	https://rdap.dns.pl/domain/nask.pl	FILTER_UNCHECKED	json:.	1	200	3858	impossible-entity request came back HTTP_ERR (403 Forbidden); the comparison was not made
-JO94_NETINTEL_RDAP_BRIDGESTONE	https://rdap.gmoregistry.net/rdap/domain/nic.bridgestone	RATE_LIMITED		0	429	204	rate-limit page: measure the budget, then core/hostgate.c
-JO94_NETINTEL_RDAP_UA	https://rdap.hostmaster.ua/domain/hostmaster.ua	FILTER_UNCHECKED	json:.	1	200	3391	impossible-entity request came back HTTP_ERR (400 Bad Request); the comparison was not made
-JO94_NETINTEL_RDAP_INT	https://rdap.iana.org/domain/who.int	FILTER_UNCHECKED	json:.	1	200	2878	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_IS	https://rdap.isnic.is/rdap/domain/isnic.is	FILTER_UNCHECKED	json:.	1	200	3255	real entity returned 1 record(s) and an impossible one 1 — too small to tell a filter from a coincidence
-JO94_NETINTEL_RDAP_ABUDHABI	https://rdap.nic.abudhabi/domain/nic.abudhabi	NET_ERR		0	0	0	[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: 
-JO94_NETINTEL_RDAP_CISCO	https://rdap.nic.cisco/domain/nic.cisco	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_COMMBANK	https://rdap.nic.commbank/domain/nic.commbank	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_COMPARE	https://rdap.nic.compare/domain/nic.compare	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_COOKING	https://rdap.nic.cooking/domain/nic.cooking	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_COURSES	https://rdap.nic.courses/domain/nic.courses	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_CPA	https://rdap.nic.cpa/domain/nic.cpa	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_CR	https://rdap.nic.cr/domain/nic.cr	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_CRICKET	https://rdap.nic.cricket/domain/nic.cricket	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_CUISINELLA	https://rdap.nic.cuisinella/domain/nic.cuisinella	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_DATE	https://rdap.nic.date/domain/nic.date	FILTER_UNCHECKED	json:.	1	200	12661	impossible-entity request came back HTTP_ERR (403 Forbidden); the comparison was not made
-JO94_NETINTEL_RDAP_DDS	https://rdap.nic.dds/domain/nic.dds	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_DELL	https://rdap.nic.dell/domain/nic.dell	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_DESIGN	https://rdap.nic.design/domain/nic.design	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_DOWNLOAD	https://rdap.nic.download/domain/nic.download	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_DUPONT	https://rdap.nic.dupont/domain/nic.dupont	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_EARTH	https://rdap.nic.earth/domain/nic.earth	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_FAITH	https://rdap.nic.faith/domain/nic.faith	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_FARMERS	https://rdap.nic.farmers/domain/nic.farmers	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_FASHION	https://rdap.nic.fashion/domain/nic.fashion	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_FERRERO	https://rdap.nic.ferrero/domain/nic.ferrero	PASS	json:.	1	200	9313	
-JO94_NETINTEL_RDAP_FILM	https://rdap.nic.film/domain/nic.film	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_FISHING	https://rdap.nic.fishing/domain/nic.fishing	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_FIT	https://rdap.nic.fit/domain/nic.fit	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_FLICKR	https://rdap.nic.flickr/domain/nic.flickr	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_FLIR	https://rdap.nic.flir/domain/nic.flir	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_FORD	https://rdap.nic.ford/domain/nic.ford	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_FOX	https://rdap.nic.fox/domain/nic.fox	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_FRONTIER	https://rdap.nic.frontier/domain/nic.frontier	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_FTR	https://rdap.nic.ftr/domain/nic.ftr	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_GAP	https://rdap.nic.gap/domain/nic.gap	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_GARDEN	https://rdap.nic.garden/domain/nic.garden	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_GAY	https://rdap.nic.gay/domain/nic.gay	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_GEORGE	https://rdap.nic.george/domain/nic.george	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_GODADDY	https://rdap.nic.godaddy/domain/nic.godaddy	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_GOV	https://rdap.nic.gov/rdap/domain/usa.gov	FILTER_UNCHECKED	json:.	1	200	9230	impossible-entity request came back HTTP_ERR (400 Bad Request); the comparison was not made
-JO94_NETINTEL_RDAP_GRAINGER	https://rdap.nic.grainger/domain/nic.grainger	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_GROCERY	https://rdap.nic.grocery/domain/nic.grocery	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_HBO	https://rdap.nic.hbo/domain/nic.hbo	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_HEALTH	https://rdap.nic.health/domain/nic.health	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_HOMEGOODS	https://rdap.nic.homegoods/domain/nic.homegoods	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_HOMESENSE	https://rdap.nic.homesense/domain/nic.homesense	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_HORSE	https://rdap.nic.horse/domain/nic.horse	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_HOTELS	https://rdap.nic.hotels/domain/nic.hotels	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_HSBC	https://rdap.nic.hsbc/domain/nic.hsbc	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_HYATT	https://rdap.nic.hyatt/domain/nic.hyatt	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_IBM	https://rdap.nic.ibm/domain/nic.ibm	FILTER_UNCHECKED	json:.	1	200	7911	impossible-entity request came back HTTP_ERR (403 Forbidden); the comparison was not made
-JO94_NETINTEL_RDAP_INK	https://rdap.nic.ink/domain/nic.ink	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_INSURANCE	https://rdap.nic.insurance/domain/nic.insurance	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_INTUIT	https://rdap.nic.intuit/domain/nic.intuit	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_IPIRANGA	https://rdap.nic.ipiranga/domain/nic.ipiranga	PASS	json:.	1	200	8830	
-JO94_NETINTEL_RDAP_ITAU	https://rdap.nic.itau/domain/nic.itau	PASS	json:.	1	200	8861	
-JO94_NETINTEL_RDAP_JMP	https://rdap.nic.jmp/domain/nic.jmp	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_JPMORGAN	https://rdap.nic.jpmorgan/domain/nic.jpmorgan	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_KPMG	https://rdap.nic.kpmg/domain/nic.kpmg	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_KRD	https://rdap.nic.krd/domain/nic.krd	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_LANXESS	https://rdap.nic.lanxess/domain/nic.lanxess	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_LATROBE	https://rdap.nic.latrobe/domain/nic.latrobe	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_LAW	https://rdap.nic.law/domain/nic.law	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_LIFEINSURANCE	https://rdap.nic.lifeinsurance/domain/nic.lifeinsurance	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_LILLY	https://rdap.nic.lilly/domain/nic.lilly	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_LINCOLN	https://rdap.nic.lincoln/domain/nic.lincoln	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_LOAN	https://rdap.nic.loan/domain/nic.loan	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_LUXE	https://rdap.nic.luxe/domain/nic.luxe	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_MARSHALLS	https://rdap.nic.marshalls/domain/nic.marshalls	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_MATTEL	https://rdap.nic.mattel/domain/nic.mattel	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_MELBOURNE	https://rdap.nic.melbourne/domain/nic.melbourne	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_MEN	https://rdap.nic.men/domain/nic.men	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_MENU	https://rdap.nic.menu/domain/nic.menu	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_MERCKMSD	https://rdap.nic.merckmsd/domain/nic.merckmsd	FILTER_UNCHECKED	json:.	1	200	8964	impossible-entity request came back HTTP_ERR (403 Forbidden); the comparison was not made
-JO94_NETINTEL_RDAP_MIAMI	https://rdap.nic.miami/domain/nic.miami	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_MINT	https://rdap.nic.mint/domain/nic.mint	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_MLB	https://rdap.nic.mlb/domain/nic.mlb	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_MOE	https://rdap.nic.moe/domain/nic.moe	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_MONASH	https://rdap.nic.monash/domain/nic.monash	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_MOTO	https://rdap.nic.moto/domain/nic.moto	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_MSD	https://rdap.nic.msd/domain/nic.msd	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_NBA	https://rdap.nic.nba/domain/nic.nba	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_NG	https://rdap.nic.net.ng/domain/nira.org.ng	TIMEOUT		0	0	0	timeout
-JO94_NETINTEL_RDAP_NETBANK	https://rdap.nic.netbank/domain/nic.netbank	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_NETFLIX	https://rdap.nic.netflix/domain/nic.netflix	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_NEUSTAR	https://rdap.nic.neustar/domain/nic.neustar	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_NFL	https://rdap.nic.nfl/domain/nic.nfl	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_NIKE	https://rdap.nic.nike/domain/nic.nike	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_NORTON	https://rdap.nic.norton/domain/nic.norton	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_NYC	https://rdap.nic.nyc/domain/nic.nyc	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_OLAYAN	https://rdap.nic.olayan/domain/nic.olayan	PASS	json:.	1	200	12556	
-JO94_NETINTEL_RDAP_OLAYANGROUP	https://rdap.nic.olayangroup/domain/nic.olayangroup	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_ONE	https://rdap.nic.one/domain/nic.one	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_OPEN	https://rdap.nic.open/domain/nic.open	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_OSAKA	https://rdap.nic.osaka/domain/nic.osaka	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_PARTY	https://rdap.nic.party/domain/nic.party	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_PFIZER	https://rdap.nic.pfizer/domain/nic.pfizer	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_PHILIPS	https://rdap.nic.philips/domain/nic.philips	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_PHOTO	https://rdap.nic.photo/domain/nic.photo	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_PHYSIO	https://rdap.nic.physio/domain/nic.physio	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_PING	https://rdap.nic.ping/domain/nic.ping	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_PORN	https://rdap.nic.porn/domain/nic.porn	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_PRAXI	https://rdap.nic.praxi/domain/nic.praxi	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_PRU	https://rdap.nic.pru/domain/nic.pru	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_PRUDENTIAL	https://rdap.nic.prudential/domain/nic.prudential	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_RACING	https://rdap.nic.racing/domain/nic.racing	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_REVIEW	https://rdap.nic.review/domain/nic.review	FILTER_UNCHECKED	json:.	1	200	12773	impossible-entity request came back HTTP_ERR (403 Forbidden); the comparison was not made
-JO94_NETINTEL_RDAP_RODEO	https://rdap.nic.rodeo/domain/nic.rodeo	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_RUGBY	https://rdap.nic.rugby/domain/nic.rugby	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_SAMSCLUB	https://rdap.nic.samsclub/domain/nic.samsclub	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_SANDVIK	https://rdap.nic.sandvik/domain/nic.sandvik	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_SANDVIKCOROMANT	https://rdap.nic.sandvikcoromant/domain/nic.sandvikcoromant	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_SAS	https://rdap.nic.sas/domain/nic.sas	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_SCHMIDT	https://rdap.nic.schmidt/domain/nic.schmidt	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_SCIENCE	https://rdap.nic.science/domain/nic.science	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_SEEK	https://rdap.nic.seek/domain/nic.seek	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_SELECT	https://rdap.nic.select/domain/nic.select	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_SEVEN	https://rdap.nic.seven/domain/nic.seven	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_SEX	https://rdap.nic.sex/domain/nic.sex	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_SN	https://rdap.nic.sn/whois43/domain/nic.sn	FILTER_UNCHECKED	json:.	1	200	3824	real entity returned 1 record(s) and an impossible one 1 — too small to tell a filter from a coincidence
-JO94_NETINTEL_RDAP_STAPLES	https://rdap.nic.staples/domain/nic.staples	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_STATEFARM	https://rdap.nic.statefarm/domain/nic.statefarm	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_STREAM	https://rdap.nic.stream/domain/nic.stream	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_STUDY	https://rdap.nic.study/domain/nic.study	FILTER_UNCHECKED	json:.	1	200	11598	impossible-entity request came back HTTP_ERR (403 Forbidden); the comparison was not made
-JO94_NETINTEL_RDAP_SUCKS	https://rdap.nic.sucks/domain/nic.sucks	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_SURF	https://rdap.nic.surf/domain/nic.surf	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_SYDNEY	https://rdap.nic.sydney/domain/nic.sydney	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_TAB	https://rdap.nic.tab/domain/nic.tab	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_TAIPEI	https://rdap.nic.taipei/domain/nic.taipei	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_TARGET	https://rdap.nic.target/domain/nic.target	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_TATTOO	https://rdap.nic.tattoo/domain/nic.tattoo	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_TDK	https://rdap.nic.tdk/domain/nic.tdk	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_TEVA	https://rdap.nic.teva/domain/nic.teva	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_TJMAXX	https://rdap.nic.tjmaxx/domain/nic.tjmaxx	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_TJX	https://rdap.nic.tjx/domain/nic.tjx	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_TKMAXX	https://rdap.nic.tkmaxx/domain/nic.tkmaxx	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_TRADE	https://rdap.nic.trade/domain/nic.trade	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_TV	https://rdap.nic.tv/domain/nic.tv	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_VIP	https://rdap.nic.vip/domain/nic.vip	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_VIVO	https://rdap.nic.vivo/domain/nic.vivo	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_VODKA	https://rdap.nic.vodka/domain/nic.vodka	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_VOTING	https://rdap.nic.voting/domain/nic.voting	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_WALMART	https://rdap.nic.walmart/domain/nic.walmart	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_WALTER	https://rdap.nic.walter/domain/nic.walter	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_WEATHER	https://rdap.nic.weather/domain/nic.weather	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_WEATHERCHANNEL	https://rdap.nic.weatherchannel/domain/nic.weatherchannel	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_WEBCAM	https://rdap.nic.webcam/domain/nic.webcam	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_WEDDING	https://rdap.nic.wedding/domain/nic.wedding	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_WIKI	https://rdap.nic.wiki/domain/nic.wiki	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_WILLIAMHILL	https://rdap.nic.williamhill/domain/nic.williamhill	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_WIN	https://rdap.nic.win/domain/nic.win	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_WINNERS	https://rdap.nic.winners/domain/nic.winners	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_WOODSIDE	https://rdap.nic.woodside/domain/nic.woodside	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_WORK	https://rdap.nic.work/domain/nic.work	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_WTC	https://rdap.nic.wtc/domain/nic.wtc	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_XEROX	https://rdap.nic.xerox/domain/nic.xerox	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_XN__80AQECDR1A	https://rdap.nic.xn--80aqecdr1a/domain/nic.xn--80aqecdr1a	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_XN__G2XX48C	https://rdap.nic.xn--g2xx48c/domain/nic.xn--g2xx48c	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_XN__KCRX77D1X4A	https://rdap.nic.xn--kcrx77d1x4a/domain/nic.xn--kcrx77d1x4a	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_XN__MGBA3A3EJT	https://rdap.nic.xn--mgba3a3ejt/domain/nic.xn--mgba3a3ejt	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_XN__MGBA7C0BBN0A	https://rdap.nic.xn--mgba7c0bbn0a/domain/nic.xn--mgba7c0bbn0a	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_XN__MGBCA7DZDO	https://rdap.nic.xn--mgbca7dzdo/domain/nic.xn--mgbca7dzdo	NET_ERR		0	0	0	[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: 
-JO94_NETINTEL_RDAP_XN__MGBI4ECEXP	https://rdap.nic.xn--mgbi4ecexp/domain/nic.xn--mgbi4ecexp	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_XN__NGBC5AZD	https://rdap.nic.xn--ngbc5azd/domain/nic.xn--ngbc5azd	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_XN__TIQ49XQYJ	https://rdap.nic.xn--tiq49xqyj/domain/nic.xn--tiq49xqyj	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_XXX	https://rdap.nic.xxx/domain/nic.xxx	HTTP_ERR		0	403	0	Forbidden
-JO94_NETINTEL_RDAP_YOGA	https://rdap.nic.yoga/domain/nic.yoga	HTTP_ERR		0	403	0	Forbidden
+JO94_NETINTEL_RDAP_TATAR	https://whois.nic.tatar/rdap/domain/nic.tatar	PASS	json:.	1	200	6368	
+JO94_NETINTEL_RDAP_XN__D1ACJ3B	https://whois.nic.xn--d1acj3b/rdap/domain/nic.xn--d1acj3b	PASS	json:.	1	200	6414	
+JO94_NETINTEL_RDAP_INT	https://rdap.iana.org/domain/who.int	PASS	json:.	1	200	2878	
+JO94_NETINTEL_RDAP_CISCO	https://rdap.nic.cisco/domain/nic.cisco	PASS	json:.	1	200	9161	
 JO94_NETINTEL_RDAP_AUDIBLE	https://rdap.nominet.uk/audible/domain/nic.audible	PASS	json:.	1	200	8796	
 JO94_NETINTEL_RDAP_AUTHOR	https://rdap.nominet.uk/author/domain/nic.author	PASS	json:.	1	200	11801	
 JO94_NETINTEL_RDAP_AWS	https://rdap.nominet.uk/aws/domain/nic.aws	PASS	json:.	1	200	8447	
 JO94_NETINTEL_RDAP_AZURE	https://rdap.nominet.uk/azure/domain/nic.azure	PASS	json:.	1	200	11640	
-JO94_NETINTEL_RDAP_BBC	https://rdap.nominet.uk/bbc/domain/nic.bbc	PASS	json:.	1	200	9848	
-JO94_NETINTEL_RDAP_BBVA	https://rdap.nominet.uk/bbva/domain/nic.bbva	PASS	json:.	1	200	11687	
+JO94_NETINTEL_RDAP_BBC	https://rdap.nominet.uk/bbc/domain/nic.bbc	PASS	json:.	1	200	9849	
+JO94_NETINTEL_RDAP_BBVA	https://rdap.nominet.uk/bbva/domain/nic.bbva	PASS	json:.	1	200	11686	
 JO94_NETINTEL_RDAP_BING	https://rdap.nominet.uk/bing/domain/nic.bing	PASS	json:.	1	200	11568	
 JO94_NETINTEL_RDAP_BOOK	https://rdap.nominet.uk/book/domain/nic.book	PASS	json:.	1	200	11638	
 JO94_NETINTEL_RDAP_BOT	https://rdap.nominet.uk/bot/domain/nic.bot	PASS	json:.	1	200	8471	
@@ -432,83 +263,253 @@ JO94_NETINTEL_RDAP_BROADWAY	https://rdap.nominet.uk/broadway/domain/nic.broadway
 JO94_NETINTEL_RDAP_BUY	https://rdap.nominet.uk/buy/domain/nic.buy	PASS	json:.	1	200	11558	
 JO94_NETINTEL_RDAP_CALL	https://rdap.nominet.uk/call/domain/nic.call	PASS	json:.	1	200	11639	
 JO94_NETINTEL_RDAP_CAREER	https://rdap.nominet.uk/career/domain/nic.career	PASS	json:.	1	200	11721	
-JO94_NETINTEL_RDAP_CYMRU	https://rdap.nominet.uk/cymru/domain/nic.cymru	PASS	json:.	1	200	11861	
+JO94_NETINTEL_RDAP_CYMRU	https://rdap.nominet.uk/cymru/domain/nic.cymru	PASS	json:.	1	200	11860	
 JO94_NETINTEL_RDAP_DEAL	https://rdap.nominet.uk/deal/domain/nic.deal	PASS	json:.	1	200	8553	
 JO94_NETINTEL_RDAP_DESI	https://rdap.nominet.uk/desi/domain/nic.desi	PASS	json:.	1	200	15743	
 JO94_NETINTEL_RDAP_FAIRWINDS	https://rdap.nominet.uk/fairwinds/domain/nic.fairwinds	PASS	json:.	1	200	11919	
-JO94_NETINTEL_RDAP_FAST	https://rdap.nominet.uk/fast/domain/nic.fast	PASS	json:.	1	200	11638	
+JO94_NETINTEL_RDAP_FAST	https://rdap.nominet.uk/fast/domain/nic.fast	PASS	json:.	1	200	11639	
 JO94_NETINTEL_RDAP_FIRE	https://rdap.nominet.uk/fire/domain/nic.fire	PASS	json:.	1	200	11639	
 JO94_NETINTEL_RDAP_FREE	https://rdap.nominet.uk/free/domain/nic.free	PASS	json:.	1	200	8553	
-JO94_NETINTEL_RDAP_GOP	https://rdap.nominet.uk/gop/domain/nic.gop	FILTER_UNCHECKED	json:.	1	200	18751	impossible-entity request came back NET_ERR (0 [Errno 104] Connection reset by peer); the comparison was not made
-JO94_NETINTEL_RDAP_GUCCI	https://rdap.nominet.uk/gucci/domain/nic.gucci	FILTER_UNCHECKED	json:.	1	200	11710	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_HOT	https://rdap.nominet.uk/hot/domain/nic.hot	FILTER_UNCHECKED	json:.	1	200	8472	impossible-entity request came back NET_ERR (0 [Errno 104] Connection reset by peer); the comparison was not made
-JO94_NETINTEL_RDAP_HOTMAIL	https://rdap.nominet.uk/hotmail/domain/nic.hotmail	FILTER_UNCHECKED	json:.	1	200	11783	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_IEEE	https://rdap.nominet.uk/ieee/domain/nic.ieee	FILTER_UNCHECKED	json:.	1	200	11510	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
+JO94_NETINTEL_RDAP_GOP	https://rdap.nominet.uk/gop/domain/nic.gop	PASS	json:.	1	200	18751	
+JO94_NETINTEL_RDAP_GUCCI	https://rdap.nominet.uk/gucci/domain/nic.gucci	PASS	json:.	1	200	11710	
+JO94_NETINTEL_RDAP_HOT	https://rdap.nominet.uk/hot/domain/nic.hot	PASS	json:.	1	200	8472	
+JO94_NETINTEL_RDAP_HOTMAIL	https://rdap.nominet.uk/hotmail/domain/nic.hotmail	PASS	json:.	1	200	11783	
+JO94_NETINTEL_RDAP_IEEE	https://rdap.nominet.uk/ieee/domain/nic.ieee	PASS	json:.	1	200	11510	
 JO94_NETINTEL_RDAP_IMDB	https://rdap.nominet.uk/imdb/domain/nic.imdb	PASS	json:.	1	200	8553	
-JO94_NETINTEL_RDAP_JOBS	https://rdap.nominet.uk/jobs/domain/nic.jobs	NET_ERR		0	0	0	[Errno 104] Connection reset by peer
+JO94_NETINTEL_RDAP_JOBS	https://rdap.nominet.uk/jobs/domain/nic.jobs	PASS	json:.	1	200	11591	
 JO94_NETINTEL_RDAP_JOY	https://rdap.nominet.uk/joy/domain/nic.joy	PASS	json:.	1	200	11558	
-JO94_NETINTEL_RDAP_KINDLE	https://rdap.nominet.uk/kindle/domain/nic.kindle	FILTER_UNCHECKED	json:.	1	200	11801	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_LIKE	https://rdap.nominet.uk/like/domain/nic.like	FILTER_UNCHECKED	json:.	1	200	11637	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_LOCUS	https://rdap.nominet.uk/locus/domain/nic.locus	FILTER_UNCHECKED	json:.	1	200	9984	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_MED	https://rdap.nominet.uk/med/domain/nic.med	FILTER_UNCHECKED	json:.	1	200	11505	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
+JO94_NETINTEL_RDAP_KINDLE	https://rdap.nominet.uk/kindle/domain/nic.kindle	PASS	json:.	1	200	11800	
+JO94_NETINTEL_RDAP_LIKE	https://rdap.nominet.uk/like/domain/nic.like	PASS	json:.	1	200	11637	
+JO94_NETINTEL_RDAP_LOCUS	https://rdap.nominet.uk/locus/domain/nic.locus	PASS	json:.	1	200	9985	
+JO94_NETINTEL_RDAP_MED	https://rdap.nominet.uk/med/domain/nic.med	PASS	json:.	1	200	11505	
 JO94_NETINTEL_RDAP_MICROSOFT	https://rdap.nominet.uk/microsoft/domain/nic.microsoft	PASS	json:.	1	200	11876	
 JO94_NETINTEL_RDAP_MOI	https://rdap.nominet.uk/moi/domain/nic.moi	PASS	json:.	1	200	8472	
 JO94_NETINTEL_RDAP_MTN	https://rdap.nominet.uk/mtn/domain/nic.mtn	PASS	json:.	1	200	11477	
 JO94_NETINTEL_RDAP_NOW	https://rdap.nominet.uk/now/domain/nic.now	PASS	json:.	1	200	8472	
 JO94_NETINTEL_RDAP_NOWRUZ	https://rdap.nominet.uk/nowruz/domain/nic.nowruz	PASS	json:.	1	200	15899	
-JO94_NETINTEL_RDAP_OFFICE	https://rdap.nominet.uk/office/domain/nic.office	FILTER_UNCHECKED	json:.	1	200	9168	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
+JO94_NETINTEL_RDAP_OFFICE	https://rdap.nominet.uk/office/domain/nic.office	PASS	json:.	1	200	9168	
 JO94_NETINTEL_RDAP_OMEGA	https://rdap.nominet.uk/omega/domain/nic.omega	PASS	json:.	1	200	8577	
 JO94_NETINTEL_RDAP_PARS	https://rdap.nominet.uk/pars/domain/nic.pars	PASS	json:.	1	200	15636	
-JO94_NETINTEL_RDAP_PAY	https://rdap.nominet.uk/pay/domain/nic.pay	FILTER_UNCHECKED	json:.	1	200	11558	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_PHARMACY	https://rdap.nominet.uk/pharmacy/domain/nic.pharmacy	FILTER_UNCHECKED	json:.	1	200	10302	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_PIN	https://rdap.nominet.uk/pin/domain/nic.pin	FILTER_UNCHECKED	json:.	1	200	11555	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_PIONEER	https://rdap.nominet.uk/pioneer/domain/nic.pioneer	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_PN	https://rdap.nominet.uk/pn/domain/nic.pn	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_PRIME	https://rdap.nominet.uk/prime/domain/nic.prime	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_READ	https://rdap.nominet.uk/read/domain/nic.read	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_REALESTATE	https://rdap.nominet.uk/realestate/domain/nic.realestate	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_REALTOR	https://rdap.nominet.uk/realtor/domain/nic.realtor	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_ROOM	https://rdap.nominet.uk/room/domain/nic.room	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_SAFE	https://rdap.nominet.uk/safe/domain/nic.safe	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_SAVE	https://rdap.nominet.uk/save/domain/nic.save	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_SECURE	https://rdap.nominet.uk/secure/domain/nic.secure	PASS	json:.	1	200	11800	
-JO94_NETINTEL_RDAP_SHELL	https://rdap.nominet.uk/shell/domain/nic.shell	PASS	json:.	1	200	11595	
-JO94_NETINTEL_RDAP_SHIA	https://rdap.nominet.uk/shia/domain/nic.shia	FILTER_UNCHECKED	json:.	1	200	15637	impossible-entity request came back NET_ERR (0 [Errno 104] Connection reset by peer); the comparison was not made
-JO94_NETINTEL_RDAP_SILK	https://rdap.nominet.uk/silk/domain/nic.silk	FILTER_UNCHECKED	json:.	1	200	11639	impossible-entity request came back NET_ERR (0 [Errno 104] Connection reset by peer); the comparison was not made
+JO94_NETINTEL_RDAP_PAY	https://rdap.nominet.uk/pay/domain/nic.pay	PASS	json:.	1	200	11557	
+JO94_NETINTEL_RDAP_PHARMACY	https://rdap.nominet.uk/pharmacy/domain/nic.pharmacy	PASS	json:.	1	200	10300	
+JO94_NETINTEL_RDAP_PIN	https://rdap.nominet.uk/pin/domain/nic.pin	PASS	json:.	1	200	11556	
+JO94_NETINTEL_RDAP_PIONEER	https://rdap.nominet.uk/pioneer/domain/nic.pioneer	PASS	json:.	1	200	18261	
+JO94_NETINTEL_RDAP_PN	https://rdap.nominet.uk/pn/domain/nic.pn	PASS	json:.	1	200	11776	
+JO94_NETINTEL_RDAP_PRIME	https://rdap.nominet.uk/prime/domain/nic.prime	PASS	json:.	1	200	8633	
+JO94_NETINTEL_RDAP_READ	https://rdap.nominet.uk/read/domain/nic.read	PASS	json:.	1	200	11637	
+JO94_NETINTEL_RDAP_REALESTATE	https://rdap.nominet.uk/realestate/domain/nic.realestate	PASS	json:.	1	200	11984	
+JO94_NETINTEL_RDAP_REALTOR	https://rdap.nominet.uk/realtor/domain/nic.realtor	PASS	json:.	1	200	11806	
+JO94_NETINTEL_RDAP_ROOM	https://rdap.nominet.uk/room/domain/nic.room	PASS	json:.	1	200	11638	
+JO94_NETINTEL_RDAP_SAFE	https://rdap.nominet.uk/safe/domain/nic.safe	PASS	json:.	1	200	11639	
+JO94_NETINTEL_RDAP_SAVE	https://rdap.nominet.uk/save/domain/nic.save	PASS	json:.	1	200	11639	
+JO94_NETINTEL_RDAP_SECURE	https://rdap.nominet.uk/secure/domain/nic.secure	PASS	json:.	1	200	11801	
+JO94_NETINTEL_RDAP_SHELL	https://rdap.nominet.uk/shell/domain/nic.shell	PASS	json:.	1	200	11594	
+JO94_NETINTEL_RDAP_SHIA	https://rdap.nominet.uk/shia/domain/nic.shia	PASS	json:.	1	200	15637	
+JO94_NETINTEL_RDAP_SILK	https://rdap.nominet.uk/silk/domain/nic.silk	PASS	json:.	1	200	11638	
 JO94_NETINTEL_RDAP_SKY	https://rdap.nominet.uk/sky/domain/nic.sky	PASS	json:.	1	200	11530	
-JO94_NETINTEL_RDAP_SKYPE	https://rdap.nominet.uk/skype/domain/nic.skype	FILTER_UNCHECKED	json:.	1	200	9096	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_SMILE	https://rdap.nominet.uk/smile/domain/nic.smile	FILTER_UNCHECKED	json:.	1	200	11720	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_SPOT	https://rdap.nominet.uk/spot/domain/nic.spot	FILTER_UNCHECKED	json:.	1	200	8553	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_SWATCH	https://rdap.nominet.uk/swatch/domain/nic.swatch	NET_ERR		0	0	0	_ssl.c:1063: The handshake operation timed out
-JO94_NETINTEL_RDAP_TALK	https://rdap.nominet.uk/talk/domain/nic.talk	NET_ERR		0	0	0	[Errno 104] Connection reset by peer
-JO94_NETINTEL_RDAP_TCI	https://rdap.nominet.uk/tci/domain/nic.tci	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_TUNES	https://rdap.nominet.uk/tunes/domain/nic.tunes	PASS	json:.	1	200	11719	
-JO94_NETINTEL_RDAP_TUSHU	https://rdap.nominet.uk/tushu/domain/nic.tushu	FILTER_UNCHECKED	json:.	1	200	11720	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_UK	https://rdap.nominet.uk/uk/domain/nominet.uk	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_VIRGIN	https://rdap.nominet.uk/virgin/domain/nic.virgin	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_NETINTEL_RDAP_SKYPE	https://rdap.nominet.uk/skype/domain/nic.skype	PASS	json:.	1	200	9096	
+JO94_NETINTEL_RDAP_SMILE	https://rdap.nominet.uk/smile/domain/nic.smile	PASS	json:.	1	200	11720	
+JO94_NETINTEL_RDAP_SPOT	https://rdap.nominet.uk/spot/domain/nic.spot	PASS	json:.	1	200	8552	
+JO94_NETINTEL_RDAP_SWATCH	https://rdap.nominet.uk/swatch/domain/nic.swatch	PASS	json:.	1	200	8649	
+JO94_NETINTEL_RDAP_TALK	https://rdap.nominet.uk/talk/domain/nic.talk	PASS	json:.	1	200	11637	
+JO94_NETINTEL_RDAP_TCI	https://rdap.nominet.uk/tci/domain/nic.tci	PASS	json:.	1	200	15597	
+JO94_NETINTEL_RDAP_TUNES	https://rdap.nominet.uk/tunes/domain/nic.tunes	PASS	json:.	1	200	11720	
+JO94_NETINTEL_RDAP_TUSHU	https://rdap.nominet.uk/tushu/domain/nic.tushu	PASS	json:.	1	200	11720	
+JO94_NETINTEL_RDAP_UK	https://rdap.nominet.uk/uk/domain/nominet.uk	PASS	json:.	1	200	10428	
+JO94_NETINTEL_RDAP_VIRGIN	https://rdap.nominet.uk/virgin/domain/nic.virgin	PASS	json:.	1	200	11811	
 JO94_NETINTEL_RDAP_WALES	https://rdap.nominet.uk/wales/domain/nic.wales	PASS	json:.	1	200	11861	
 JO94_NETINTEL_RDAP_WANGGOU	https://rdap.nominet.uk/wanggou/domain/nic.wanggou	PASS	json:.	1	200	11881	
 JO94_NETINTEL_RDAP_WED	https://rdap.nominet.uk/wed/domain/nic.wed	PASS	json:.	1	200	15577	
 JO94_NETINTEL_RDAP_WINDOWS	https://rdap.nominet.uk/windows/domain/nic.windows	PASS	json:.	1	200	11781	
 JO94_NETINTEL_RDAP_WOW	https://rdap.nominet.uk/wow/domain/nic.wow	PASS	json:.	1	200	11558	
 JO94_NETINTEL_RDAP_XBOX	https://rdap.nominet.uk/xbox/domain/nic.xbox	PASS	json:.	1	200	11567	
-JO94_NETINTEL_RDAP_XN__CCKWCXETD	https://rdap.nominet.uk/xn--cckwcxetd/domain/nic.xn--cckwcxetd	PASS	json:.	1	200	12220	
+JO94_NETINTEL_RDAP_XN__CCKWCXETD	https://rdap.nominet.uk/xn--cckwcxetd/domain/nic.xn--cckwcxetd	PASS	json:.	1	200	12221	
 JO94_NETINTEL_RDAP_XN__JLQ480N2RG	https://rdap.nominet.uk/xn--jlq480n2rg/domain/nic.xn--jlq480n2rg	PASS	json:.	1	200	12247	
 JO94_NETINTEL_RDAP_XN__MGBT3DHD	https://rdap.nominet.uk/xn--mgbt3dhd/domain/nic.xn--mgbt3dhd	PASS	json:.	1	200	15915	
 JO94_NETINTEL_RDAP_YAMAXUN	https://rdap.nominet.uk/yamaxun/domain/nic.yamaxun	PASS	json:.	1	200	11882	
 JO94_NETINTEL_RDAP_YOU	https://rdap.nominet.uk/you/domain/nic.you	PASS	json:.	1	200	11558	
-JO94_NETINTEL_RDAP_ZAPPOS	https://rdap.nominet.uk/zappos/domain/nic.zappos	PASS	json:.	1	200	8714	
-JO94_NETINTEL_RDAP_XN__CLCHC0EA0B2G2A9GCD	https://rdap.ta.sgnic.sg/rdap/domain/nic.xn--clchc0ea0b2g2a9gcd	HTTP_ERR		0	404	0	
-JO94_NETINTEL_RDAP_XN__3DS443G	https://rdap.teleinfo.cn/xn--3ds443g/domain/nic.xn--3ds443g	FILTER_UNCHECKED	json:.	1	200	4756	impossible-entity request came back HTTP_ERR (400 ); the comparison was not made
-JO94_NETINTEL_RDAP_XN__FIQ228C5HS	https://rdap.teleinfo.cn/xn--fiq228c5hs/domain/nic.xn--fiq228c5hs	FILTER_UNCHECKED	json:.	1	200	4804	impossible-entity request came back HTTP_ERR (400 ); the comparison was not made
-JO94_NETINTEL_RDAP_XN__KPUT3I	https://rdap.teleinfo.cn/xn--kput3i/domain/nic.xn--kput3i	FILTER_UNCHECKED	json:.	1	200	4806	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_NETINTEL_RDAP_XN__NYQY26A	https://rdap.teleinfo.cn/xn--nyqy26a/domain/nic.xn--nyqy26a	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_NETINTEL_RDAP_XN__RHQV96G	https://rdap.teleinfo.cn/xn--rhqv96g/domain/nic.xn--rhqv96g	FILTER_UNCHECKED	json:.	1	200	4756	impossible-entity request came back HTTP_ERR (400 ); the comparison was not made
+JO94_NETINTEL_RDAP_ZAPPOS	https://rdap.nominet.uk/zappos/domain/nic.zappos	PASS	json:.	1	200	8713	
 JO94_NETINTEL_RDAP_TOP	https://rdap.zdnsgtld.com/top/domain/nic.top	PASS	json:.	1	200	10773	
 JO94_NETINTEL_RDAP_XN__9ET52U	https://rdap.zdnsgtld.com/xn--9et52u/domain/nic.xn--9et52u	PASS	json:.	1	200	9545	
 JO94_NETINTEL_RDAP_XN__IMR513N	https://rdap.zdnsgtld.com/xn--imr513n/domain/nic.xn--imr513n	PASS	json:.	1	200	10303	
 JO94_NETINTEL_RDAP_XN__SES554G	https://rdap.zdnsgtld.com/xn--ses554g/domain/nic.xn--ses554g	PASS	json:.	1	200	5787	
-JO94_NETINTEL_RDAP_XN__YFRO4I67O	https://rdap.zh.sgnic.sg/rdap/domain/nic.xn--yfro4i67o	HTTP_ERR		0	404	0	
-JO94_NETINTEL_RDAP_MTR	https://whois.nic.mtr/rdap/domain/nic.mtr	NET_ERR		0	0	0	[Errno 104] Connection reset by peer
-JO94_NETINTEL_RDAP_SR	https://whois.sr/rdap/domain/sr.net	HTTP_ERR		0	400	0	BAD REQUEST
 JO94_NETINTEL_RDAP_FJ	https://www.rdap.fj/domain/usp.ac.fj	PASS	json:.	1	200	2840	
+JO94_NETINTEL_CVEDB_CVE	https://cvedb.shodan.io/cve/CVE-2021-44228	PASS	json:.	1	200	103643	
+JO94_NETINTEL_CVEDB_LATEST	https://cvedb.shodan.io/cves?start_date=2026-12-14&end_date=2026-12-21&limit=1000	PASS	json:cves	1000	200	1465824	
+JO94_NETINTEL_CVEDB_KEV	https://cvedb.shodan.io/cves?is_kev=true&sort_by_epss=true&limit=1000	PASS	json:cves	1000	200	28354626	
+JO94_NETINTEL_COUNTRYIS	https://api.country.is/8.8.8.8	PASS	json:.	1	200	31	
+JO94_NETINTEL_GEOJS_GEO	https://get.geojs.io/v1/ip/geo/8.8.8.8.json	PASS	json:.	1	200	292	
+JO94_NETINTEL_RDAP_LACNIC_AUTNUM	https://rdap.lacnic.net/rdap/autnum/28000	PASS	json:.	1	200	5390	
+JO94_NETINTEL_ARIN_RWS_ASNS	https://whois.arin.net/rest/asns;name=CLOUDFLARE*	PASS	json:asns.asnRef	7	200	1238	
+JO94_NETINTEL_ARIN_RWS_NETS	https://whois.arin.net/rest/nets;name=CLOUDFLARE*	PASS	json:nets.netRef	10	200	2380	
+JO94_NETINTEL_ARIN_RWS_POCS_DOMAIN	https://whois.arin.net/rest/pocs;domain=cloudflare.com	PASS	json:pocs.pocRef	10	200	1594	
+JO94_NETINTEL_ARIN_RWS_CUSTOMERS	https://whois.arin.net/rest/customers;name=Cloudflare*	PASS	json:customers.customerRef	155	200	17983	
+JO94_NETINTEL_DSHIELD_BLOCK	https://feeds.dshield.org/block.txt	PASS	text-lines	20	200	2121	
+JO94_NETINTEL_ETDA_TGC_ACTORS	https://apt.etda.or.th/cgi-bin/getmisp.cgi?o=g	PASS	json:values	514	200	2110311	
+JO94_NETINTEL_ETDA_TGC_TOOLS	https://apt.etda.or.th/cgi-bin/getmisp.cgi?o=t	PASS	json:values	2198	200	3714696	
+JO94_NETINTEL_FIREHOL_LEVEL3	https://iplists.firehol.org/files/firehol_level3.netset	PASS	text-lines	15127	200	218416	
+JO94_NETINTEL_FIREHOL_LEVEL4	https://iplists.firehol.org/files/firehol_level4.netset	PASS	text-lines	173591	200	2502732	
+JO94_NETINTEL_FIREHOL_WEBCLIENT	https://iplists.firehol.org/files/firehol_webclient.netset	PASS	text-lines	571	200	8977	
+JO94_NETINTEL_FIREHOL_WEBSERVER	https://iplists.firehol.org/files/firehol_webserver.netset	PASS	text-lines	976	200	14910	
+JO94_NETINTEL_FIREHOL_ABUSERS_1D	https://iplists.firehol.org/files/firehol_abusers_1d.netset	PASS	text-lines	4008	200	58098	
+JO94_NETINTEL_FIREHOL_ABUSERS_30D	https://iplists.firehol.org/files/firehol_abusers_30d.netset	PASS	text-lines	173856	200	2495230	
+JO94_NETINTEL_FIREHOL_ABUSEIPDB_1D	https://iplists.firehol.org/files/abuseipdb_1d.ipset	PASS	text-lines	101202	200	1445034	
+JO94_NETINTEL_FIREHOL_ABUSEIPDB_30D	https://iplists.firehol.org/files/abuseipdb_30d.ipset	PASS	text-lines	191706	200	2739354	
+JO94_NETINTEL_FIREHOL_BLOCKLIST_NET_UA	https://iplists.firehol.org/files/blocklist_net_ua.ipset	PASS	text-lines	205604	200	2931511	
+JO94_NETINTEL_FIREHOL_BOTSCOUT	https://iplists.firehol.org/files/botscout.ipset	PASS	text-lines	11	200	1345	
+JO94_NETINTEL_FIREHOL_BOTSCOUT_1D	https://iplists.firehol.org/files/botscout_1d.ipset	PASS	text-lines	101	200	2645	
+JO94_NETINTEL_FIREHOL_BOTSCOUT_7D	https://iplists.firehol.org/files/botscout_7d.ipset	PASS	text-lines	557	200	9152	
+JO94_NETINTEL_FIREHOL_BOTSCOUT_30D	https://iplists.firehol.org/files/botscout_30d.ipset	PASS	text-lines	2762	200	40939	
+JO94_NETINTEL_FIREHOL_BRUTEFORCEBLOCKER	https://iplists.firehol.org/files/bruteforceblocker.ipset	PASS	text-lines	1858	200	27622	
+JO94_NETINTEL_FIREHOL_CYBERCRIME	https://iplists.firehol.org/files/cybercrime.ipset	PASS	text-lines	572	200	8927	
+JO94_NETINTEL_FIREHOL_DSHIELD_1D	https://iplists.firehol.org/files/dshield_1d.netset	PASS	text-lines	20	200	1113	
+JO94_NETINTEL_FIREHOL_DSHIELD_7D	https://iplists.firehol.org/files/dshield_7d.netset	PASS	text-lines	45	200	1508	
+JO94_NETINTEL_FIREHOL_DSHIELD_30D	https://iplists.firehol.org/files/dshield_30d.netset	PASS	text-lines	73	200	1949	
+JO94_NETINTEL_FIREHOL_GPF_COMICS	https://iplists.firehol.org/files/gpf_comics.ipset	PASS	text-lines	975	200	14921	
+JO94_NETINTEL_FIREHOL_SBLAM	https://iplists.firehol.org/files/sblam.ipset	PASS	text-lines	1192	200	17728	
+JO94_NETINTEL_FIREHOL_VXVAULT	https://iplists.firehol.org/files/vxvault.ipset	PASS	text-lines	68	200	1703	
+JO94_NETINTEL_FIREHOL_YOYO_ADSERVERS	https://iplists.firehol.org/files/yoyo_adservers.ipset	PASS	text-lines	8664	200	122459	
+JO94_NETINTEL_FIREHOL_STOPFORUMSPAM	https://iplists.firehol.org/files/stopforumspam.ipset	PASS	text-lines	163625	200	2337652	
+JO94_NETINTEL_FIREHOL_PHP_COMMENTERS	https://iplists.firehol.org/files/php_commenters.ipset	PASS	text-lines	50	200	1566	
+JO94_NETINTEL_FIREHOL_PHP_COMMENTERS_1D	https://iplists.firehol.org/files/php_commenters_1d.ipset	PASS	text-lines	93	200	2177	
+JO94_NETINTEL_FIREHOL_PHP_COMMENTERS_7D	https://iplists.firehol.org/files/php_commenters_7d.ipset	PASS	text-lines	143	200	2910	
+JO94_NETINTEL_FIREHOL_PHP_COMMENTERS_30D	https://iplists.firehol.org/files/php_commenters_30d.ipset	PASS	text-lines	372	200	6113	
+JO94_NETINTEL_FIREHOL_PHP_DICTIONARY	https://iplists.firehol.org/files/php_dictionary.ipset	PASS	text-lines	49	200	1559	
+JO94_NETINTEL_FIREHOL_PHP_DICTIONARY_1D	https://iplists.firehol.org/files/php_dictionary_1d.ipset	PASS	text-lines	84	200	2061	
+JO94_NETINTEL_FIREHOL_PHP_DICTIONARY_7D	https://iplists.firehol.org/files/php_dictionary_7d.ipset	PASS	text-lines	129	200	2701	
+JO94_NETINTEL_FIREHOL_PHP_DICTIONARY_30D	https://iplists.firehol.org/files/php_dictionary_30d.ipset	PASS	text-lines	279	200	4836	
+JO94_NETINTEL_FIREHOL_PHP_HARVESTERS	https://iplists.firehol.org/files/php_harvesters.ipset	PASS	text-lines	50	200	1637	
+JO94_NETINTEL_FIREHOL_PHP_HARVESTERS_1D	https://iplists.firehol.org/files/php_harvesters_1d.ipset	PASS	text-lines	49	200	1637	
+JO94_NETINTEL_FIREHOL_PHP_HARVESTERS_7D	https://iplists.firehol.org/files/php_harvesters_7d.ipset	PASS	text-lines	92	200	2255	
+JO94_NETINTEL_FIREHOL_PHP_HARVESTERS_30D	https://iplists.firehol.org/files/php_harvesters_30d.ipset	PASS	text-lines	133	200	2856	
+JO94_NETINTEL_FIREHOL_PHP_SPAMMERS	https://iplists.firehol.org/files/php_spammers.ipset	PASS	text-lines	47	200	1556	
+JO94_NETINTEL_FIREHOL_PHP_SPAMMERS_1D	https://iplists.firehol.org/files/php_spammers_1d.ipset	PASS	text-lines	87	200	2126	
+JO94_NETINTEL_FIREHOL_PHP_SPAMMERS_7D	https://iplists.firehol.org/files/php_spammers_7d.ipset	PASS	text-lines	136	200	2810	
+JO94_NETINTEL_FIREHOL_PHP_SPAMMERS_30D	https://iplists.firehol.org/files/php_spammers_30d.ipset	PASS	text-lines	306	200	5203	
+JO94_NETINTEL_FIREHOL_SOCKS_PROXY	https://iplists.firehol.org/files/socks_proxy.ipset	PASS	text-lines	302	200	5059	
+JO94_NETINTEL_FIREHOL_SOCKS_PROXY_1D	https://iplists.firehol.org/files/socks_proxy_1d.ipset	PASS	text-lines	1618	200	23892	
+JO94_NETINTEL_FIREHOL_SOCKS_PROXY_7D	https://iplists.firehol.org/files/socks_proxy_7d.ipset	PASS	text-lines	3248	200	47480	
+JO94_NETINTEL_FIREHOL_SOCKS_PROXY_30D	https://iplists.firehol.org/files/socks_proxy_30d.ipset	PASS	text-lines	4492	200	65365	
+JO94_NETINTEL_FIREHOL_SSLPROXIES	https://iplists.firehol.org/files/sslproxies.ipset	PASS	text-lines	102	200	2177	
+JO94_NETINTEL_FIREHOL_SSLPROXIES_1D	https://iplists.firehol.org/files/sslproxies_1d.ipset	PASS	text-lines	432	200	6911	
+JO94_NETINTEL_FIREHOL_SSLPROXIES_7D	https://iplists.firehol.org/files/sslproxies_7d.ipset	PASS	text-lines	1241	200	18535	
+JO94_NETINTEL_FIREHOL_SSLPROXIES_30D	https://iplists.firehol.org/files/sslproxies_30d.ipset	PASS	text-lines	2703	200	39542	
+JO94_NETINTEL_FIREHOL_STOPFORUMSPAM_1D	https://iplists.firehol.org/files/stopforumspam_1d.ipset	PASS	text-lines	3074	200	44762	
+JO94_NETINTEL_FIREHOL_STOPFORUMSPAM_7D	https://iplists.firehol.org/files/stopforumspam_7d.ipset	PASS	text-lines	12025	200	172641	
+JO94_NETINTEL_FIREHOL_STOPFORUMSPAM_30D	https://iplists.firehol.org/files/stopforumspam_30d.ipset	PASS	text-lines	47399	200	677555	
+JO94_NETINTEL_FIREHOL_STOPFORUMSPAM_90D	https://iplists.firehol.org/files/stopforumspam_90d.ipset	PASS	text-lines	164477	200	2349781	
+JO94_NETINTEL_FIREHOL_STOPFORUMSPAM_180D	https://iplists.firehol.org/files/stopforumspam_180d.ipset	PASS	text-lines	279893	200	3997002	
+JO94_NETINTEL_FIREHOL_STOPFORUMSPAM_365D	https://iplists.firehol.org/files/stopforumspam_365d.ipset	PASS	text-lines	495913	200	7078439	
+JO94_NETINTEL_FIREHOL_TOR_EXITS_1D	https://iplists.firehol.org/files/tor_exits_1d.ipset	PASS	text-lines	746	200	11735	
+JO94_NETINTEL_FIREHOL_TOR_EXITS_7D	https://iplists.firehol.org/files/tor_exits_7d.ipset	PASS	text-lines	805	200	12630	
+JO94_NETINTEL_FIREHOL_TOR_EXITS_30D	https://iplists.firehol.org/files/tor_exits_30d.ipset	PASS	text-lines	935	200	14550	
+JO94_NETINTEL_BLOCKLISTDE_APACHE	https://lists.blocklist.de/lists/apache.txt	PASS	text-lines	13416	200	195580	
+JO94_NETINTEL_BLOCKLISTDE_BOTS	https://lists.blocklist.de/lists/bots.txt	PASS	text-lines	3636	200	54962	
+JO94_NETINTEL_BLOCKLISTDE_BRUTEFORCELOGIN	https://lists.blocklist.de/lists/bruteforcelogin.txt	PASS	text-lines	1313	200	19743	
+JO94_NETINTEL_BLOCKLISTDE_FTP	https://lists.blocklist.de/lists/ftp.txt	PASS	text-lines	351	200	4967	
+JO94_NETINTEL_BLOCKLISTDE_IMAP	https://lists.blocklist.de/lists/imap.txt	PASS	text-lines	4462	200	64094	
+JO94_NETINTEL_BLOCKLISTDE_MAIL	https://lists.blocklist.de/lists/mail.txt	PASS	text-lines	13505	200	192437	
+JO94_NETINTEL_BLOCKLISTDE_SIP	https://lists.blocklist.de/lists/sip.txt	PASS	text-lines	168	200	2365	
+JO94_NETINTEL_BLOCKLISTDE_STRONGIPS	https://lists.blocklist.de/lists/strongips.txt	PASS	text-lines	277	200	3960	
+JO94_NETINTEL_CSAF_ROLIE_ABB	https://psirt.abb.com/csaf/abb-csaf-feed-tlp-white.json	PASS	json:feed.entry	104	200	111243	
+JO94_NETINTEL_CSAF_ROLIE_BSI_WHITE	https://wid.cert-bund.de/.well-known/csaf/white/bsi-white.json	PASS	json:feed.entry	15643	200	52876723	
+JO94_NETINTEL_CSAF_ROLIE_BSI_WID_WHITE	https://wid.cert-bund.de/.well-known/csaf/white/bsi-wid-white.json	PASS	json:feed.entry	15635	200	52847642	
+JO94_NETINTEL_CSAF_ROLIE_BSI_CVD_WHITE	https://wid.cert-bund.de/.well-known/csaf/white/bsi-cvd-white.json	PASS	json:feed.entry	8	200	29630	
+JO94_NETINTEL_CSAF_ROLIE_SICK	https://www.sick.com/.well-known/csaf/white/csaf-feed-tlp-white.json	PASS	json:feed.entry	84	200	145530	
+JO94_NETINTEL_CSAF_ROLIE_CISA_OT	https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/cisa-csaf-ot-feed-tlp-white.json	PASS	json:feed.entry	4066	200	4513652	
+JO94_NETINTEL_CSAF_ROLIE_CISA_IT	https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/cisa-csaf-it-feed-tlp-white.json	PASS	json:feed.entry	121	200	133154	
+JO94_NETINTEL_CSAF_ROLIE_CISA_VA	https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/VA/white/cisa-csaf-va-feed-tlp-white.json	PASS	json:feed.entry	8	200	9280	
+JO94_NETINTEL_CSAF_ROLIE_KUNBUS	https://psirt.kunbus.com/.well-known/csaf/white/csaf-feed-tlp-white.json	PASS	json:feed.entry	11	200	13526	
+JO94_NETINTEL_CSAF_ROLIE_NOZOMI	https://security.nozominetworks.com/csaf/feed-tlp-white.json	PASS	json:feed.entry	83	200	114573	
+JO94_NETINTEL_CSAF_ROLIE_INTEVATION	https://intevation.de/.well-known/csaf/white/csaf-feed-tlp-white.json	PASS	json:feed.entry	6	200	7728	
+JO94_NETINTEL_CSAF_DIR_REDHAT_ADVISORIES	https://security.access.redhat.com/data/csaf/v2/advisories/changes.csv	PASS	csv	34481	200	1910610	
+JO94_NETINTEL_CSAF_DIR_REDHAT_VEX	https://security.access.redhat.com/data/csaf/v2/vex/changes.csv	PASS	csv	83072	200	4551986	
+JO94_NETINTEL_CSAF_DIR_SUSE_ADVISORIES	https://ftp.suse.com/pub/projects/security/csaf/changes.csv	PASS	csv	48074	200	2681805	
+JO94_NETINTEL_CSAF_DIR_SUSE_VEX	https://ftp.suse.com/pub/projects/security/csaf-vex/changes.csv	PASS	csv	81492	200	4057267	
+JO94_NETINTEL_CSAF_DIR_MSRC_ADVISORIES	https://msrc.microsoft.com/csaf/advisories/changes.csv	PASS	csv	11504	200	635077	
+JO94_NETINTEL_CSAF_DIR_MSRC_VEX	https://msrc.microsoft.com/csaf/vex/changes.csv	PASS	csv	33983	200	1874200	
+JO94_NETINTEL_CSAF_DIR_NCSC_NL	https://advisories.ncsc.nl/csaf/v2/changes.csv	PASS	csv	1280	200	79421	
+JO94_NETINTEL_CSAF_DIR_PALOALTO	https://security.paloaltonetworks.com/.well-known/csaf/changes.csv	PASS	csv	569	200	30564	
+JO94_NETINTEL_CSAF_DIR_TRENDMICRO	https://www.trendmicro.com/.well-known/csaf/changes.csv	PASS	csv	9	200	565	
+JO94_NETINTEL_CSAF_DIR_OX_APPSUITE	https://documentation.open-xchange.com/appsuite/security/advisories/csaf/changes.csv	PASS	csv	16	200	1003	
+JO94_NETINTEL_CSAF_DIR_OX_DOVECOT	https://documentation.open-xchange.com/dovecot/security/advisories/csaf/changes.csv	PASS	csv	6	200	413	
+JO94_NETINTEL_CSAF_DIR_STACKABLE	https://advisories.stackable.tech/csaf/v2/advisories/changes.csv	PASS	csv	26	200	1416	
+JO94_NETINTEL_LOLBAS	https://lolbas-project.github.io/api/lolbas.json	PASS	json:.	251	200	457217	
+JO94_NETINTEL_LOLDRIVERS	https://www.loldrivers.io/api/drivers.json	PASS	json:.	720	200	36034243	
+JO94_NETINTEL_HIJACKLIBS	https://hijacklibs.net/api/hijacklibs.json	PASS	json:.	629	200	984838	
+JO94_NETINTEL_LOOBINS	https://www.loobins.io/loobins.json	PASS	json:.	82	200	291009	
+JO94_NETINTEL_BOOTLOADERS	https://www.bootloaders.io/api/bootloaders.json	PASS	json:.	520	200	2069592	
+JO94_NETINTEL_LOLAPPS	https://lolapps-project.github.io/api/lolapps.json	PASS	json:.	15	200	7479	
+JO94_NETINTEL_IPRANGES_GITHUB_META	https://api.github.com/meta	PASS	json:hooks+web+shared_ingress+api+git+github_enterprise_importer+packages+pages+importer+actions+actions_macos+codespaces+copilot	8249	200	181699	
+JO94_NETINTEL_IPRANGES_ATLASSIAN	https://ip-ranges.atlassian.com/	PASS	json:items	175	200	91957	
+JO94_NETINTEL_IPRANGES_MICROSOFT365	https://endpoints.office.com/endpoints/worldwide?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7	PASS	json:.	62	200	27197	
+JO94_NETINTEL_IPRANGES_ORACLE_OCI	https://docs.oracle.com/en-us/iaas/tools/public_ip_ranges.json	PASS	json:regions	57	200	237283	
+JO94_NETINTEL_GEOFEED_DIGITALOCEAN	https://digitalocean.com/geo/google.csv	PASS	csv	1245	200	53563	
+JO94_NETINTEL_GEOFEED_STARLINK	https://geoip.starlinkisp.net/feed.csv	PASS	csv	14007	200	553974	
+JO94_NETINTEL_GEOFEED_LINODE	https://geoip.linode.com/	PASS	text-lines	5513	200	193018	
+JO94_NETINTEL_IPRANGES_VULTR	https://geofeed.constant.com/?text	PASS	text-lines	498	200	8031	
+JO94_NETINTEL_IPRANGES_ICLOUD_PRIVATE_RELAY	https://mask-api.icloud.com/egress-ip-ranges.csv	PASS	csv	285228	200	12052300	
+JO94_NETINTEL_IPRANGES_TELEGRAM	https://core.telegram.org/resources/cidr.txt	PASS	text-lines	14	200	227	
+JO94_NETINTEL_IPRANGES_GOOGLE_GOOG	https://www.gstatic.com/ipranges/goog.json	PASS	json:prefixes	148	200	6315	
+JO94_NETINTEL_CRAWLER_GOOGLEBOT	https://developers.google.com/static/crawling/ipranges/common-crawlers.json	PASS	json:prefixes	317	200	21768	
+JO94_NETINTEL_CRAWLER_GOOGLE_SPECIAL	https://developers.google.com/static/crawling/ipranges/special-crawlers.json	PASS	json:prefixes	272	200	19109	
+JO94_NETINTEL_CRAWLER_GOOGLE_USER_FETCHERS	https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json	PASS	json:prefixes	1096	200	74421	
+JO94_NETINTEL_CRAWLER_GOOGLE_USER_AGENTS	https://developers.google.com/static/search/apis/ipranges/user-triggered-agents.json	PASS	json:prefixes	4	200	306	
+JO94_NETINTEL_CRAWLER_BINGBOT	https://www.bing.com/toolbox/bingbot.json	PASS	json:prefixes	29	200	1636	
+JO94_NETINTEL_CRAWLER_OPENAI_GPTBOT	https://openai.com/gptbot.json	PASS	json:prefixes	18	200	977	
+JO94_NETINTEL_CRAWLER_OPENAI_SEARCHBOT	https://openai.com/searchbot.json	PASS	json:prefixes	39	200	2080	
+JO94_NETINTEL_CRAWLER_OPENAI_CHATGPT_USER	https://openai.com/chatgpt-user.json	PASS	json:prefixes	364	200	13119	
+JO94_NETINTEL_CRAWLER_PERPLEXITYBOT	https://www.perplexity.com/perplexitybot.json	PASS	json:prefixes	21	200	741	
+JO94_NETINTEL_CRAWLER_APPLEBOT	https://search.developer.apple.com/applebot.json	PASS	json:prefixes	24	200	1640	
+JO94_NETINTEL_CRAWLER_DUCKDUCKBOT	https://duckduckgo.com/duckduckbot.json	PASS	json:prefixes	486	200	32101	
+JO94_NETINTEL_CRAWLER_AHREFSBOT	https://api.ahrefs.com/v3/public/crawler-ip-ranges	PASS	json:prefixes	81	200	3350	
+JO94_NETINTEL_CRAWLER_MISTRAL_USER	https://mistral.ai/mistralai-user-ips.json	PASS	json:prefixes	4	200	279	
+JO94_NETINTEL_IPRANGES_STRIPE_WEBHOOKS	https://stripe.com/files/ips/ips_webhooks.json	PASS	json:WEBHOOKS	15	200	302	
+JO94_NETINTEL_MONITOR_UPTIMEROBOT_V4	https://uptimerobot.com/inc/files/ips/IPv4.txt	PASS	text-lines	103	200	1447	
+JO94_NETINTEL_MONITOR_UPTIMEROBOT_V6	https://uptimerobot.com/inc/files/ips/IPv6.txt	PASS	text-lines	103	200	2862	
+JO94_NETINTEL_MONITOR_PINGDOM_V4	https://my.pingdom.com/probes/ipv4	PASS	text-lines	165	200	2286	
+JO94_NETINTEL_MONITOR_PINGDOM_V6	https://my.pingdom.com/probes/ipv6	PASS	text-lines	57	200	1318	
+JO94_NETINTEL_MONITOR_BETTERSTACK	https://uptime.betterstack.com/ips.txt	PASS	text-lines	46	200	885	
+JO94_NETINTEL_X4B_DATACENTER_V4	https://raw.githubusercontent.com/X4BNet/lists_vpn/main/output/datacenter/ipv4.txt	PASS	text-lines	46217	200	724227	
+JO94_NETINTEL_CYMRU_FULLBOGONS_V6	https://www.team-cymru.org/Services/Bogons/fullbogons-ipv6.txt	PASS	text-lines	159361	200	2650200	
+JO94_NETINTEL_VPN_NORDVPN_SERVERS	https://api.nordvpn.com/v1/servers?limit=1000	PASS	json:.	1000	200	3605166	
+JO94_NETINTEL_VPN_SURFSHARK_CLUSTERS	https://api.surfshark.com/v4/server/clusters	PASS	json:.	142	200	100705	
+JO94_NETINTEL_VPN_IVPN_SERVERS	https://api.ivpn.net/v5/servers.json	PASS	json:wireguard.hosts+openvpn.hosts	176	200	74412	
+JO94_NETINTEL_VPN_AIRVPN_SERVERS	https://airvpn.org/api/status/	PASS	json:servers	251	200	215844	
+JO94_NETINTEL_THC_CNAMES	https://ip.thc.org/api/v1/lookup/cnames	PASS	json:domains	175	200	3829	
+JO94_NETINTEL_TRANCO_RANKS	https://tranco-list.eu/api/ranks/domain/tesla.com	PASS	json:ranks	36	200	1402	
+JO94_NETINTEL_IPGUIDE_ASN	https://ip.guide/AS15169	PASS	json:.	1	200	37171	
+JO94_NETINTEL_IRREXPLORER_ASN_PREFIXES	https://irrexplorer.nlnog.net/api/prefixes/asn/AS15169	PASS	json:directOrigin+overlaps	5167	200	8255592	
+JO94_NETINTEL_IRREXPLORER_ASSET_EXPAND	https://irrexplorer.nlnog.net/api/sets/expand/AS-GOOGLE	PASS	json:.	9	200	1417	
+JO94_NETINTEL_D3FEND_ATTACK_TECHNIQUE	https://d3fend.mitre.org/api/offensive-technique/attack/T1110.json	PASS	json:off_to_def.results.bindings	30	200	67068	
+JO94_NETINTEL_CERTBE_ADVISORIES	https://cert.be/en/rss	PASS	rss	10	200	7131	
+JO94_NETINTEL_NCSCFI_VULNS	https://www.kyberturvallisuuskeskus.fi/sites/default/files/rss/vulns.xml	PASS	rss	4	200	16535	
+JO94_NETINTEL_CISA_CYBERSECURITY_ADVISORIES	https://www.cisa.gov/cybersecurity-advisories/cybersecurity-advisories.xml	PASS	rss	10	200	1370400	
+JO94_NETINTEL_CISA_ANALYSIS_REPORTS	https://www.cisa.gov/cybersecurity-advisories/analysis-reports.xml	PASS	rss	10	200	729600	
+JO94_NETINTEL_CERTFR_DUR	https://www.cert.ssi.gouv.fr/dur/feed/	PASS	rss	6	200	4156	
+JO94_NETINTEL_CERTLV_ALL	https://cert.lv/en/feed/rss/all	PASS	rss	20	200	11766	
+JO94_NETINTEL_PHISHINGDB_IPS_ACTIVE	https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-IPs-ACTIVE/phishing-IPs-ACTIVE1.txt	PASS	text-lines	7129	200	100594	
+JO94_NETINTEL_TURRIS_GREYLIST	https://view.sentinel.turris.cz/greylist-data/greylist-latest.csv	PASS	text-lines	13460	200	334821	
+JO94_NETINTEL_ET_BLOCK_IPS	https://rules.emergingthreats.net/fwrules/emerging-Block-IPs.txt	PASS	text-lines	1788	200	30183	
+JO94_NETINTEL_FEODO_AGGRESSIVE	https://feodotracker.abuse.ch/downloads/ipblocklist_aggressive.csv	PASS	csv	7989	200	623072	
+JO94_NETINTEL_BLP_ABUSE	https://blocklistproject.github.io/Lists/alt-version/abuse-nl.txt	PASS	text-lines	435119	200	9424966	
+JO94_NETINTEL_BLP_CRYPTO	https://blocklistproject.github.io/Lists/alt-version/crypto-nl.txt	PASS	text-lines	1272	200	17812	
+JO94_NETINTEL_BLP_FRAUD	https://blocklistproject.github.io/Lists/alt-version/fraud-nl.txt	PASS	text-lines	256268	200	5657997	
+JO94_NETINTEL_BLP_PHISHING	https://blocklistproject.github.io/Lists/alt-version/phishing-nl.txt	PASS	text-lines	190215	200	4164418	
+JO94_NETINTEL_BLP_RANSOMWARE	https://blocklistproject.github.io/Lists/alt-version/ransomware-nl.txt	PASS	text-lines	1904	200	51534	
+JO94_NETINTEL_BLP_REDIRECT	https://blocklistproject.github.io/Lists/alt-version/redirect-nl.txt	PASS	text-lines	108685	200	1759263	
+JO94_NETINTEL_BLP_SCAM	https://blocklistproject.github.io/Lists/alt-version/scam-nl.txt	PASS	text-lines	8527	200	155461	
+JO94_NETINTEL_BLP_MALWARE	https://blocklistproject.github.io/Lists/alt-version/malware-nl.txt	PASS	text-lines	2656393	200	50910539	
+JO94_NETINTEL_RDAP_ARIN_ENTITY	https://rdap.arin.net/registry/entity/GOGL	PASS	json:.	1	200	95097	
+JO94_NETINTEL_RDAP_RIPE_ENTITY	https://rdap.db.ripe.net/entity/GOOG1-RIPE	PASS	json:.	1	200	5550	
+JO94_NETINTEL_RDAP_APNIC_ENTITY	https://rdap.apnic.net/entity/IRT-APNIC-AP	PASS	json:.	1	200	3347	
+JO94_NETINTEL_RDAP_LACNIC_ENTITY	https://rdap.lacnic.net/rdap/entity/BR-NICB-LACNIC	PASS	json:.	1	200	6263	
+JO94_NETINTEL_RDAP_REGISTROBR_AUTNUM	https://rdap.registro.br/autnum/22548	PASS	json:.	1	200	3626	
+JO94_NETINTEL_RDAP_NS_COM	https://rdap.verisign.com/com/v1/nameserver/ns1.google.com	PASS	json:.	1	200	882	
+JO94_NETINTEL_RDAP_NS_NET	https://rdap.verisign.com/net/v1/nameserver/a.gtld-servers.net	PASS	json:.	1	200	894	
+JO94_NETINTEL_RDAP_NS_ORG	https://rdap.publicinterestregistry.org/rdap/nameserver/ns1.wikimedia.org	PASS	json:.	1	200	4257	
+JO94_NETINTEL_RDAP_NS_UK	https://rdap.nominet.uk/uk/nameserver/nsa.nic.uk	PASS	json:.	1	200	2884	
+JO94_NETINTEL_RDAP_NS_FR	https://rdap.nic.fr/nameserver/d.nic.fr	PASS	json:.	1	200	1725	
+JO94_NETINTEL_RDAP_NS_NL	https://rdap.sidn.nl/nameserver/ns1.sidn.nl	PASS	json:.	1	200	1235	
+JO94_NETINTEL_RDAP_NS_CZ	https://rdap.nic.cz/nameserver/a.ns.nic.cz	PASS	json:.	1	200	859	
+JO94_NETINTEL_SPAMHAUS_DROP_V6	https://www.spamhaus.org/drop/drop_v6.json	PASS	ndjson	92	200	5901	

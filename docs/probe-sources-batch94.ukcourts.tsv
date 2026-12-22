@@ -3,53 +3,53 @@ JO94_UKCOURTS_FCL_COURT_UKSC	https://caselaw.nationalarchives.gov.uk/atom.xml?co
 JO94_UKCOURTS_FCL_PARTY_UKSC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=uksc&party=Ireland&order=-date&per_page=50	PASS	atom	43	200	47587	
 JO94_UKCOURTS_FCL_COURT_UKPC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukpc&order=-date&per_page=50	PASS	atom	50	200	59746	
 JO94_UKCOURTS_FCL_PARTY_UKPC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukpc&party=Trinidad&order=-date&per_page=50	PASS	atom	50	200	57866	
-JO94_UKCOURTS_FCL_COURT_EWCA_CIV	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewca/civ&order=-date&per_page=50	PASS	atom	50	200	60595	
+JO94_UKCOURTS_FCL_COURT_EWCA_CIV	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewca/civ&order=-date&per_page=50	PASS	atom	50	200	60684	
 JO94_UKCOURTS_FCL_PARTY_EWCA_CIV	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewca/civ&party=Borough&order=-date&per_page=50	PASS	atom	50	200	58767	
-JO94_UKCOURTS_FCL_COURT_EWCA_CRIM	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewca/crim&order=-date&per_page=50	PASS	atom	50	200	59316	
+JO94_UKCOURTS_FCL_COURT_EWCA_CRIM	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewca/crim&order=-date&per_page=50	PASS	atom	50	200	59304	
 JO94_UKCOURTS_FCL_PARTY_EWCA_CRIM	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewca/crim&party=Christopher&order=-date&per_page=50	PASS	atom	50	200	55888	
-JO94_UKCOURTS_FCL_COURT_EWHC_ADMIN	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/admin&order=-date&per_page=50	PASS	atom	50	200	61967	
+JO94_UKCOURTS_FCL_COURT_EWHC_ADMIN	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/admin&order=-date&per_page=50	PASS	atom	50	200	61986	
 JO94_UKCOURTS_FCL_PARTY_EWHC_ADMIN	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/admin&party=Council&order=-date&per_page=50	PASS	atom	50	200	61729	
 JO94_UKCOURTS_FCL_COURT_EWHC_ADMLTY	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/admlty&order=-date&per_page=50	PASS	atom	50	200	57503	
 JO94_UKCOURTS_FCL_PARTY_EWHC_ADMLTY	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/admlty&party=Owners&order=-date&per_page=50	PASS	atom	36	200	42570	
-JO94_UKCOURTS_FCL_COURT_EWHC_BP	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/bp&order=-date&per_page=50	PASS	atom	50	200	60868	
+JO94_UKCOURTS_FCL_COURT_EWHC_BP	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/bp&order=-date&per_page=50	PASS	atom	50	200	60879	
 JO94_UKCOURTS_FCL_PARTY_EWHC_BP	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/bp&party=Andrew&order=-date&per_page=50	PASS	atom	1	200	2721	
 JO94_UKCOURTS_FCL_COURT_EWHC_CH	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/ch&order=-date&per_page=50	PASS	atom	50	200	60821	
 JO94_UKCOURTS_FCL_PARTY_EWHC_CH	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/ch&party=Estate&order=-date&per_page=50	PASS	atom	50	200	58080	
 JO94_UKCOURTS_FCL_COURT_EWHC_COMM	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/comm&order=-date&per_page=50	PASS	atom	50	200	60995	
 JO94_UKCOURTS_FCL_PARTY_EWHC_COMM	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/comm&party=Company&order=-date&per_page=50	PASS	atom	50	200	59875	
-JO94_UKCOURTS_FCL_COURT_EWHC_FAM	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/fam&order=-date&per_page=50	PASS	atom	50	200	60087	
+JO94_UKCOURTS_FCL_COURT_EWHC_FAM	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/fam&order=-date&per_page=50	PASS	atom	50	200	60076	
 JO94_UKCOURTS_FCL_PARTY_EWHC_FAM	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/fam&party=Child&order=-date&per_page=50	PASS	atom	50	200	60547	
 JO94_UKCOURTS_FCL_COURT_EWHC_IPEC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/ipec&order=-date&per_page=50	PASS	atom	50	200	60708	
 JO94_UKCOURTS_FCL_PARTY_EWHC_IPEC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/ipec&party=easyGroup&order=-date&per_page=50	PASS	atom	2	200	3953	
-JO94_UKCOURTS_FCL_COURT_EWHC_KB	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/kb&order=-date&per_page=50	PASS	atom	50	200	60277	
+JO94_UKCOURTS_FCL_COURT_EWHC_KB	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/kb&order=-date&per_page=50	PASS	atom	50	200	60241	
 JO94_UKCOURTS_FCL_PARTY_EWHC_KB	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/kb&party=Council&order=-date&per_page=50	PASS	atom	50	200	60023	
 JO94_UKCOURTS_FCL_COURT_EWHC_MERCANTILE	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/mercantile&order=-date&per_page=50	PASS	atom	4	200	5990	
 JO94_UKCOURTS_FCL_PARTY_EWHC_MERCANTILE	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/mercantile&party=SISU&order=-date&per_page=50	PASS	atom	2	200	3833	
 JO94_UKCOURTS_FCL_COURT_EWHC_PAT	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/pat&order=-date&per_page=50	PASS	atom	50	200	60732	
 JO94_UKCOURTS_FCL_PARTY_EWHC_PAT	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/pat&party=Technologies&order=-date&per_page=50	PASS	atom	45	200	51573	
-JO94_UKCOURTS_FCL_COURT_EWHC_SCCO	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/scco&order=-date&per_page=50	PASS	atom	50	200	59525	
+JO94_UKCOURTS_FCL_COURT_EWHC_SCCO	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/scco&order=-date&per_page=50	PASS	atom	50	200	59515	
 JO94_UKCOURTS_FCL_PARTY_EWHC_SCCO	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/scco&party=Legal&order=-date&per_page=50	PASS	atom	5	200	7379	
 JO94_UKCOURTS_FCL_COURT_EWHC_TCC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/tcc&order=-date&per_page=50	PASS	atom	50	200	61721	
 JO94_UKCOURTS_FCL_PARTY_EWHC_TCC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewhc/tcc&party=Services&order=-date&per_page=50	PASS	atom	50	200	57925	
-JO94_UKCOURTS_FCL_COURT_EWCOP	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewcop&order=-date&per_page=50	PASS	atom	50	200	60494	
+JO94_UKCOURTS_FCL_COURT_EWCOP	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewcop&order=-date&per_page=50	PASS	atom	50	200	60482	
 JO94_UKCOURTS_FCL_PARTY_EWCOP	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewcop&party=Trust&order=-date&per_page=50	PASS	atom	50	200	58893	
-JO94_UKCOURTS_FCL_COURT_EWCOP_T3	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewcop/t3&order=-date&per_page=50	PASS	atom	50	200	60873	
+JO94_UKCOURTS_FCL_COURT_EWCOP_T3	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewcop/t3&order=-date&per_page=50	PASS	atom	50	200	60888	
 JO94_UKCOURTS_FCL_PARTY_EWCOP_T3	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewcop/t3&party=Trust&order=-date&per_page=50	PASS	atom	37	200	44905	
 JO94_UKCOURTS_FCL_COURT_EWFC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewfc&order=-date&per_page=50	PASS	atom	50	200	59217	
 JO94_UKCOURTS_FCL_PARTY_EWFC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewfc&party=Mother&order=-date&per_page=50	PASS	atom	50	200	59607	
-JO94_UKCOURTS_FCL_COURT_EAT	https://caselaw.nationalarchives.gov.uk/atom.xml?court=eat&order=-date&per_page=50	PASS	atom	50	200	58622	
+JO94_UKCOURTS_FCL_COURT_EAT	https://caselaw.nationalarchives.gov.uk/atom.xml?court=eat&order=-date&per_page=50	PASS	atom	50	200	58587	
 JO94_UKCOURTS_FCL_PARTY_EAT	https://caselaw.nationalarchives.gov.uk/atom.xml?court=eat&party=London&order=-date&per_page=50	PASS	atom	44	200	48875	
 JO94_UKCOURTS_FCL_COURT_UKIPTRIB	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukiptrib&order=-date&per_page=50	PASS	atom	8	200	9719	
 JO94_UKCOURTS_FCL_PARTY_UKIPTRIB	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukiptrib&party=Security&order=-date&per_page=50	PASS	atom	6	200	7744	
-JO94_UKCOURTS_FCL_COURT_UKUT_AAC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukut/aac&order=-date&per_page=50	PASS	atom	50	200	57997	
-JO94_UKCOURTS_FCL_PARTY_UKUT_AAC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukut/aac&party=Pensions&order=-date&per_page=50	PASS	atom	50	200	57005	
+JO94_UKCOURTS_FCL_COURT_UKUT_AAC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukut/aac&order=-date&per_page=50	PASS	atom	50	200	57815	
+JO94_UKCOURTS_FCL_PARTY_UKUT_AAC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukut/aac&party=Pensions&order=-date&per_page=50	PASS	atom	50	200	56910	
 JO94_UKCOURTS_FCL_COURT_UKUT_IAC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukut/iac&order=-date&per_page=50	PASS	atom	50	200	61025	
 JO94_UKCOURTS_FCL_PARTY_UKUT_IAC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukut/iac&party=Officer&order=-date&per_page=50	PASS	atom	50	200	56411	
-JO94_UKCOURTS_FCL_COURT_UKUT_LC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukut/lc&order=-date&per_page=50	PASS	atom	50	200	60173	
+JO94_UKCOURTS_FCL_COURT_UKUT_LC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukut/lc&order=-date&per_page=50	PASS	atom	50	200	60176	
 JO94_UKCOURTS_FCL_PARTY_UKUT_LC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukut/lc&party=Borough&order=-date&per_page=50	PASS	atom	50	200	57516	
 JO94_UKCOURTS_FCL_COURT_UKUT_TCC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukut/tcc&order=-date&per_page=50	PASS	atom	50	200	60838	
 JO94_UKCOURTS_FCL_PARTY_UKUT_TCC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukut/tcc&party=HMRC&order=-date&per_page=50	PASS	atom	50	200	60890	
-JO94_UKCOURTS_FCL_COURT_EWCC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewcc&order=-date&per_page=50	PASS	atom	50	200	58246	
+JO94_UKCOURTS_FCL_COURT_EWCC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewcc&order=-date&per_page=50	PASS	atom	50	200	58240	
 JO94_UKCOURTS_FCL_PARTY_EWCC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewcc&party=Council&order=-date&per_page=50	PASS	atom	17	200	20395	
 JO94_UKCOURTS_FCL_COURT_EWCOP_T1	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewcop/t1&order=-date&per_page=50	PASS	atom	14	200	17069	
 JO94_UKCOURTS_FCL_PARTY_EWCOP_T1	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewcop/t1&party=Council&order=-date&per_page=50	PASS	atom	6	200	7939	
@@ -63,7 +63,7 @@ JO94_UKCOURTS_FCL_COURT_UKFTT_HESC	https://caselaw.nationalarchives.gov.uk/atom.
 JO94_UKCOURTS_FCL_PARTY_UKFTT_HESC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukftt/hesc&party=Care&order=-date&per_page=50	PASS	atom	50	200	60005	
 JO94_UKCOURTS_FCL_COURT_UKFTT_GRC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukftt/grc&order=-date&per_page=50	PASS	atom	50	200	62666	
 JO94_UKCOURTS_FCL_PARTY_UKFTT_GRC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukftt/grc&party=Information&order=-date&per_page=50	PASS	atom	50	200	62686	
-JO94_UKCOURTS_FCL_COURT_UKFTT_IAC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukftt/iac&order=-date&per_page=50	PASS	atom	50	200	56412	
+JO94_UKCOURTS_FCL_COURT_UKFTT_IAC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukftt/iac&order=-date&per_page=50	PASS	atom	50	200	56408	
 JO94_UKCOURTS_FCL_PARTY_UKFTT_IAC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukftt/iac&party=Iran&order=-date&per_page=50	PASS	atom	6	200	8144	
 JO94_UKCOURTS_FCL_COURT_FTT_PC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ftt/pc&order=-date&per_page=50	PASS	atom	50	200	61173	
 JO94_UKCOURTS_FCL_PARTY_FTT_PC	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ftt/pc&party=Jones&order=-date&per_page=50	PASS	atom	4	200	6292	
@@ -80,7 +80,7 @@ JO94_UKCOURTS_FCL_PARTY_FTT_TRANSPORT	https://caselaw.nationalarchives.gov.uk/at
 JO94_UKCOURTS_FCL_COURT_UKVAT	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukvat&order=-date&per_page=50	PASS	atom	50	200	55300	
 JO94_UKCOURTS_FCL_PARTY_UKVAT	https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukvat&party=Singh&order=-date&per_page=50	PASS	atom	16	200	18849	
 JO94_UKCOURTS_FCL_PARTY_ALL	https://caselaw.nationalarchives.gov.uk/atom.xml?party=Smith&order=-date&per_page=50	PASS	atom	50	200	60078	
-JO94_UKCOURTS_FCL_JUDGE_ALL	https://caselaw.nationalarchives.gov.uk/atom.xml?judge=Fraser&order=-date&per_page=50	PASS	atom	50	200	59247	
+JO94_UKCOURTS_FCL_JUDGE_ALL	https://caselaw.nationalarchives.gov.uk/atom.xml?judge=Fraser&order=-date&per_page=50	PASS	atom	50	200	59250	
 JO94_UKCOURTS_GAZETTE_CAT_G405000001_FEED	https://www.thegazette.co.uk/all-notices/notice/data.json?categorycode=G405000001&results-page-size=100	PASS	json:entry	100	200	210281	
 JO94_UKCOURTS_GAZETTE_CAT_G405000002_FEED	https://www.thegazette.co.uk/all-notices/notice/data.json?categorycode=G405000002&results-page-size=100	PASS	json:entry	100	200	200994	
 JO94_UKCOURTS_GAZETTE_CAT_G405000003_FEED	https://www.thegazette.co.uk/all-notices/notice/data.json?categorycode=G405000003&results-page-size=100	PASS	json:entry	100	200	208618	
@@ -102,7 +102,7 @@ JO94_UKCOURTS_GAZETTE_CAT_G405010003_FEED	https://www.thegazette.co.uk/all-notic
 JO94_UKCOURTS_GAZETTE_CAT_G405010004_FEED	https://www.thegazette.co.uk/all-notices/notice/data.json?categorycode=G405010004&results-page-size=100	PASS	json:entry	100	200	191650	
 JO94_UKCOURTS_GAZETTE_CAT_G405010005_FEED	https://www.thegazette.co.uk/all-notices/notice/data.json?categorycode=G405010005&results-page-size=100	PASS	json:entry	100	200	199385	
 JO94_UKCOURTS_GAZETTE_CAT_G405010007_FEED	https://www.thegazette.co.uk/all-notices/notice/data.json?categorycode=G405010007&results-page-size=100	PASS	json:entry	100	200	188385	
-JO94_UKCOURTS_GAZETTE_CAT_G405010006_FEED	https://www.thegazette.co.uk/all-notices/notice/data.json?categorycode=G405010006&results-page-size=100	UNPARSEABLE		0	200	200335	declared array_path but body is not JSON
+JO94_UKCOURTS_GAZETTE_CAT_G405010006_FEED	https://www.thegazette.co.uk/all-notices/notice/data.feed?categorycode=G405010006&results-page-size=100	PASS	atom	100	200	215154	
 JO94_UKCOURTS_GAZETTE_CAT_G305010500_FEED	https://www.thegazette.co.uk/all-notices/notice/data.json?categorycode=G305010500&results-page-size=100	PASS	json:entry	100	200	199344	
 JO94_UKCOURTS_GAZETTE_CAT_G405020001_FEED	https://www.thegazette.co.uk/all-notices/notice/data.json?categorycode=G405020001&results-page-size=100	PASS	json:entry	100	200	214935	
 JO94_UKCOURTS_GAZETTE_CAT_G405020004_FEED	https://www.thegazette.co.uk/all-notices/notice/data.json?categorycode=G405020004&results-page-size=100	PASS	json:entry	100	200	205044	
@@ -179,104 +179,104 @@ JO94_UKCOURTS_GAZETTE_CAT_G405010003_SEARCH	https://www.thegazette.co.uk/all-not
 JO94_UKCOURTS_GAZETTE_LONDON_SEARCH	https://www.thegazette.co.uk/all-notices/notice/data.feed?text=smith&edition=london&results-page-size=100	PASS	atom	100	200	89717	
 JO94_UKCOURTS_GAZETTE_EDINBURGH_SEARCH	https://www.thegazette.co.uk/all-notices/notice/data.feed?text=smith&edition=edinburgh&results-page-size=100	PASS	atom	100	200	94411	
 JO94_UKCOURTS_GAZETTE_BELFAST_SEARCH	https://www.thegazette.co.uk/all-notices/notice/data.feed?text=limited&edition=belfast&results-page-size=100	PASS	atom	100	200	84591	
-JO94_UKCOURTS_GOVUK_FMT_EMPLOYMENT_TRIBUNAL_DECISION	https://www.gov.uk/api/search.json?q=smith&filter_format=employment_tribunal_decision&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	615186	
+JO94_UKCOURTS_GOVUK_FMT_EMPLOYMENT_TRIBUNAL_DECISION	https://www.gov.uk/api/search.json?q=smith&filter_format=employment_tribunal_decision&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	615099	
 JO94_UKCOURTS_GOVUK_FMT_EMPLOYMENT_APPEAL_TRIBUNAL_DECISION	https://www.gov.uk/api/search.json?q=smith&filter_format=employment_appeal_tribunal_decision&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	628175	
-JO94_UKCOURTS_GOVUK_FMT_RESIDENTIAL_PROPERTY_TRIBUNAL_DECISION	https://www.gov.uk/api/search.json?q=london&filter_format=residential_property_tribunal_decision&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	645644	
+JO94_UKCOURTS_GOVUK_FMT_RESIDENTIAL_PROPERTY_TRIBUNAL_DECISION	https://www.gov.uk/api/search.json?q=london&filter_format=residential_property_tribunal_decision&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	645342	
 JO94_UKCOURTS_GOVUK_FMT_UTAAC_DECISION	https://www.gov.uk/api/search.json?q=council&filter_format=utaac_decision&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	642848	
 JO94_UKCOURTS_GOVUK_FMT_TAX_TRIBUNAL_DECISION	https://www.gov.uk/api/search.json?q=limited&filter_format=tax_tribunal_decision&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	648084	
 JO94_UKCOURTS_GOVUK_FMT_ASYLUM_SUPPORT_DECISION	https://www.gov.uk/api/search.json?q=support&filter_format=asylum_support_decision&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	630071	
 JO94_UKCOURTS_GOVUK_FMT_CMA_CASE	https://www.gov.uk/api/search.json?q=limited&filter_format=cma_case&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	245835	
 JO94_UKCOURTS_GOVUK_FMT_TRAFFIC_COMMISSIONER_REGULATORY_DECISION	https://www.gov.uk/api/search.json?q=limited&filter_format=traffic_commissioner_regulatory_decision&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	216500	
 JO94_UKCOURTS_GOVUK_FMT_SFO_CASE	https://www.gov.uk/api/search.json?q=fraud&filter_format=sfo_case&count=100&start=0&order=-public_timestamp	PASS	json:results	20	200	39789	
-JO94_UKCOURTS_GOVUK_FMT_PRESS_RELEASE	https://www.gov.uk/api/search.json?q=fraud&filter_format=press_release&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	326172	
-JO94_UKCOURTS_GOVUK_FMT_NEWS_STORY	https://www.gov.uk/api/search.json?q=fraud&filter_format=news_story&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	423156	
-JO94_UKCOURTS_GOVUK_FMT_DECISION	https://www.gov.uk/api/search.json?q=appeal&filter_format=decision&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	209166	
-JO94_UKCOURTS_GOVUK_FMT_NOTICE	https://www.gov.uk/api/search.json?q=licence&filter_format=notice&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	321371	
+JO94_UKCOURTS_GOVUK_FMT_PRESS_RELEASE	https://www.gov.uk/api/search.json?q=fraud&filter_format=press_release&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	326251	
+JO94_UKCOURTS_GOVUK_FMT_NEWS_STORY	https://www.gov.uk/api/search.json?q=fraud&filter_format=news_story&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	423556	
+JO94_UKCOURTS_GOVUK_FMT_DECISION	https://www.gov.uk/api/search.json?q=appeal&filter_format=decision&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	208901	
+JO94_UKCOURTS_GOVUK_FMT_NOTICE	https://www.gov.uk/api/search.json?q=licence&filter_format=notice&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	321451	
 JO94_UKCOURTS_GOVUK_FMT_FATALITY_NOTICE	https://www.gov.uk/api/search.json?q=afghanistan&filter_format=fatality_notice&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	605561	
 JO94_UKCOURTS_GOVUK_FMT_PERSON	https://www.gov.uk/api/search.json?q=smith&filter_format=person&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	125258	
-JO94_UKCOURTS_GOVUK_ORG_INSOLVENCY_SERVICE	https://www.gov.uk/api/search.json?q=director&filter_organisations=insolvency-service&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	202229	
+JO94_UKCOURTS_GOVUK_ORG_INSOLVENCY_SERVICE	https://www.gov.uk/api/search.json?q=director&filter_organisations=insolvency-service&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	202009	
 JO94_UKCOURTS_GOVUK_ORG_SERIOUS_FRAUD_OFFICE	https://www.gov.uk/api/search.json?q=fraud&filter_organisations=serious-fraud-office&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	248774	
 JO94_UKCOURTS_GOVUK_ORG_HM_REVENUE_CUSTOMS	https://www.gov.uk/api/search.json?q=jailed&filter_organisations=hm-revenue-customs&count=100&start=0&order=-public_timestamp	PASS	json:results	17	200	47256	
 JO94_UKCOURTS_GOVUK_ORG_HEALTH_AND_SAFETY_EXECUTIVE	https://www.gov.uk/api/search.json?q=fined&filter_organisations=health-and-safety-executive&count=100&start=0&order=-public_timestamp	PASS	json:results	8	200	50369	
-JO94_UKCOURTS_GOVUK_ORG_ENVIRONMENT_AGENCY	https://www.gov.uk/api/search.json?q=fined&filter_organisations=environment-agency&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	328602	
+JO94_UKCOURTS_GOVUK_ORG_ENVIRONMENT_AGENCY	https://www.gov.uk/api/search.json?q=fined&filter_organisations=environment-agency&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	328700	
 JO94_UKCOURTS_GOVUK_ORG_NATIONAL_CRIME_AGENCY	https://www.gov.uk/api/search.json?q=jailed&filter_organisations=national-crime-agency&count=100&start=0&order=-public_timestamp	PASS	json:results	4	200	33303	
 JO94_UKCOURTS_GOVUK_ORG_COMPETITION_AND_MARKETS_AUTHORITY	https://www.gov.uk/api/search.json?q=limited&filter_organisations=competition-and-markets-authority&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	257306	
 JO94_UKCOURTS_GOVUK_ORG_THE_PENSIONS_REGULATOR	https://www.gov.uk/api/search.json?q=fined&filter_organisations=the-pensions-regulator&count=100&start=0&order=-public_timestamp	PASS	json:results	2	200	11395	
 JO94_UKCOURTS_GOVUK_ORG_OFFICE_OF_FINANCIAL_SANCTIONS_IMPLEMENTATION	https://www.gov.uk/api/search.json?q=penalty&filter_organisations=office-of-financial-sanctions-implementation&count=100&start=0&order=-public_timestamp	PASS	json:results	94	200	477912	
-JO94_UKCOURTS_GOVUK_ORG_HM_COURTS_AND_TRIBUNALS_SERVICE	https://www.gov.uk/api/search.json?q=court&filter_organisations=hm-courts-and-tribunals-service&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	619532	
+JO94_UKCOURTS_GOVUK_ORG_HM_COURTS_AND_TRIBUNALS_SERVICE	https://www.gov.uk/api/search.json?q=court&filter_organisations=hm-courts-and-tribunals-service&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	618952	
 JO94_UKCOURTS_GOVUK_ORG_MINISTRY_OF_JUSTICE	https://www.gov.uk/api/search.json?q=prison&filter_organisations=ministry-of-justice&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	625135	
-JO94_UKCOURTS_GOVUK_ORG_CROWN_PROSECUTION_SERVICE	https://www.gov.uk/api/search.json?q=prosecution&filter_organisations=crown-prosecution-service&count=100&start=0&order=-public_timestamp	PASS	json:results	63	200	260894	
+JO94_UKCOURTS_GOVUK_ORG_CROWN_PROSECUTION_SERVICE	https://www.gov.uk/api/search.json?q=prosecution&filter_organisations=crown-prosecution-service&count=100&start=0&order=-public_timestamp	PASS	json:results	63	200	260974	
 JO94_UKCOURTS_GOVUK_ORG_ATTORNEY_GENERALS_OFFICE	https://www.gov.uk/api/search.json?q=sentence&filter_organisations=attorney-generals-office&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	231761	
-JO94_UKCOURTS_GOVUK_ORG_HM_PRISON_AND_PROBATION_SERVICE	https://www.gov.uk/api/search.json?q=prison&filter_organisations=hm-prison-and-probation-service&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	564789	
-JO94_UKCOURTS_GOVUK_ORG_LEGAL_AID_AGENCY	https://www.gov.uk/api/search.json?q=contract&filter_organisations=legal-aid-agency&count=100&start=0&order=-public_timestamp	FILTER_UNCHECKED	json:results	100	200	221938	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
+JO94_UKCOURTS_GOVUK_ORG_HM_PRISON_AND_PROBATION_SERVICE	https://www.gov.uk/api/search.json?q=prison&filter_organisations=hm-prison-and-probation-service&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	561937	
+JO94_UKCOURTS_GOVUK_ORG_LEGAL_AID_AGENCY	https://www.gov.uk/api/search.json?q=contract&filter_organisations=legal-aid-agency&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	221928	
 JO94_UKCOURTS_GOVUK_ORG_OFFICE_OF_THE_PUBLIC_GUARDIAN	https://www.gov.uk/api/search.json?q=deputy&filter_organisations=office-of-the-public-guardian&count=100&start=0&order=-public_timestamp	PASS	json:results	94	200	220391	
-JO94_UKCOURTS_GOVUK_ORG_CHARITY_COMMISSION	https://www.gov.uk/api/search.json?q=trustee&filter_organisations=charity-commission&count=100&start=0&order=-public_timestamp	FILTER_UNCHECKED	json:results	100	200	208879	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
+JO94_UKCOURTS_GOVUK_ORG_CHARITY_COMMISSION	https://www.gov.uk/api/search.json?q=trustee&filter_organisations=charity-commission&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	208879	
 JO94_UKCOURTS_GOVUK_ORG_COMPANIES_HOUSE	https://www.gov.uk/api/search.json?q=director&filter_organisations=companies-house&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	220734	
 JO94_UKCOURTS_GOVUK_ORG_DRIVER_AND_VEHICLE_STANDARDS_AGENCY	https://www.gov.uk/api/search.json?q=prosecuted&filter_organisations=driver-and-vehicle-standards-agency&count=100&start=0&order=-public_timestamp	PASS	json:results	75	200	200058	
 JO94_UKCOURTS_GOVUK_ORG_MARITIME_AND_COASTGUARD_AGENCY	https://www.gov.uk/api/search.json?q=fined&filter_organisations=maritime-and-coastguard-agency&count=100&start=0&order=-public_timestamp	PASS	json:results	72	200	171397	
-JO94_UKCOURTS_GOVUK_ORG_MEDICINES_AND_HEALTHCARE_PRODUCTS_REGULATORY_AGENCY	https://www.gov.uk/api/search.json?q=sentenced&filter_organisations=medicines-and-healthcare-products-regulatory-agency&count=100&start=0&order=-public_timestamp	FILTER_UNCHECKED	json:results	67	200	153878	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_UKCOURTS_GOVUK_ORG_FOOD_STANDARDS_AGENCY	https://www.gov.uk/api/search.json?q=prosecution&filter_organisations=food-standards-agency&count=100&start=0&order=-public_timestamp	FILTER_UNCHECKED	json:results	53	200	175602	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
+JO94_UKCOURTS_GOVUK_ORG_MEDICINES_AND_HEALTHCARE_PRODUCTS_REGULATORY_AGENCY	https://www.gov.uk/api/search.json?q=sentenced&filter_organisations=medicines-and-healthcare-products-regulatory-agency&count=100&start=0&order=-public_timestamp	PASS	json:results	67	200	153878	
+JO94_UKCOURTS_GOVUK_ORG_FOOD_STANDARDS_AGENCY	https://www.gov.uk/api/search.json?q=prosecution&filter_organisations=food-standards-agency&count=100&start=0&order=-public_timestamp	PASS	json:results	53	200	175602	
 JO94_UKCOURTS_GOVUK_ORG_GANGMASTERS_AND_LABOUR_ABUSE_AUTHORITY	https://www.gov.uk/api/search.json?q=licence&filter_organisations=gangmasters-and-labour-abuse-authority&count=100&start=0&order=-public_timestamp	PASS	json:results	7	200	62834	
-JO94_UKCOURTS_GOVUK_ORG_INTELLECTUAL_PROPERTY_OFFICE	https://www.gov.uk/api/search.json?q=counterfeit&filter_organisations=intellectual-property-office&count=100&start=0&order=-public_timestamp	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_UKCOURTS_GOVUK_ORG_LAND_REGISTRY	https://www.gov.uk/api/search.json?q=fraud&filter_organisations=land-registry&count=100&start=0&order=-public_timestamp	FILTER_UNCHECKED	json:results	89	200	197471	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
+JO94_UKCOURTS_GOVUK_ORG_INTELLECTUAL_PROPERTY_OFFICE	https://www.gov.uk/api/search.json?q=counterfeit&filter_organisations=intellectual-property-office&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	255844	
+JO94_UKCOURTS_GOVUK_ORG_LAND_REGISTRY	https://www.gov.uk/api/search.json?q=fraud&filter_organisations=land-registry&count=100&start=0&order=-public_timestamp	PASS	json:results	89	200	197471	
 JO94_UKCOURTS_GOVUK_ORG_SECURITY_INDUSTRY_AUTHORITY	https://www.gov.uk/api/search.json?q=prosecution&filter_organisations=security-industry-authority&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	219080	
-JO94_UKCOURTS_GOVUK_ORG_DISCLOSURE_AND_BARRING_SERVICE	https://www.gov.uk/api/search.json?q=barred&filter_organisations=disclosure-and-barring-service&count=100&start=0&order=-public_timestamp	FILTER_UNCHECKED	json:results	100	200	204182	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_UKCOURTS_GOVUK_ORG_CRIMINAL_CASES_REVIEW_COMMISSION	https://www.gov.uk/api/search.json?q=conviction&filter_organisations=criminal-cases-review-commission&count=100&start=0&order=-public_timestamp	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_UKCOURTS_GOVUK_ORG_PAROLE_BOARD	https://www.gov.uk/api/search.json?q=parole&filter_organisations=parole-board&count=100&start=0&order=-public_timestamp	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_UKCOURTS_GOVUK_ORG_DISCLOSURE_AND_BARRING_SERVICE	https://www.gov.uk/api/search.json?q=barred&filter_organisations=disclosure-and-barring-service&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	204082	
+JO94_UKCOURTS_GOVUK_ORG_CRIMINAL_CASES_REVIEW_COMMISSION	https://www.gov.uk/api/search.json?q=conviction&filter_organisations=criminal-cases-review-commission&count=100&start=0&order=-public_timestamp	PASS	json:results	7	200	41441	
+JO94_UKCOURTS_GOVUK_ORG_PAROLE_BOARD	https://www.gov.uk/api/search.json?q=parole&filter_organisations=parole-board&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	248949	
 JO94_UKCOURTS_GOVUK_ORG_OFFICE_OF_THE_IMMIGRATION_SERVICES_COMMISSIONER	https://www.gov.uk/api/search.json?q=adviser&filter_organisations=office-of-the-immigration-services-commissioner&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	298029	
-JO94_UKCOURTS_GOVUK_ORG_HOME_OFFICE	https://www.gov.uk/api/search.json?q=sanctions&filter_organisations=home-office&count=100&start=0&order=-public_timestamp	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_UKCOURTS_GOVUK_ORG_HOME_OFFICE	https://www.gov.uk/api/search.json?q=sanctions&filter_organisations=home-office&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	755925	
 JO94_UKCOURTS_GOVUK_ORG_IMMIGRATION_ENFORCEMENT	https://www.gov.uk/api/search.json?q=jailed&filter_organisations=immigration-enforcement&count=100&start=0&order=-public_timestamp	PASS	json:results	17	200	99074	
 JO94_UKCOURTS_GOVUK_ORG_UK_VISAS_AND_IMMIGRATION	https://www.gov.uk/api/search.json?q=sponsor&filter_organisations=uk-visas-and-immigration&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	310299	
-JO94_UKCOURTS_GOVUK_ORG_GOVERNMENT_LEGAL_DEPARTMENT	https://www.gov.uk/api/search.json?q=litigation&filter_organisations=government-legal-department&count=100&start=0&order=-public_timestamp	PASS	json:results	68	200	178165	
+JO94_UKCOURTS_GOVUK_ORG_GOVERNMENT_LEGAL_DEPARTMENT	https://www.gov.uk/api/search.json?q=litigation&filter_organisations=government-legal-department&count=100&start=0&order=-public_timestamp	PASS	json:results	68	200	178405	
 JO94_UKCOURTS_GOVUK_ORG_OFSTED	https://www.gov.uk/api/search.json?q=inspection&filter_organisations=ofsted&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	228839	
 JO94_UKCOURTS_GOVUK_ORG_CARE_QUALITY_COMMISSION	https://www.gov.uk/api/search.json?q=prosecution&filter_organisations=care-quality-commission&count=100&start=0&order=-public_timestamp	PASS	json:results	6	200	36580	
 JO94_UKCOURTS_GOVUK_ORG_FINANCIAL_CONDUCT_AUTHORITY	https://www.gov.uk/api/search.json?q=fine&filter_organisations=financial-conduct-authority&count=100&start=0&order=-public_timestamp	PASS	json:results	1	200	6770	
 JO94_UKCOURTS_GOVUK_ORG_OFFICE_OF_THE_REGULATOR_OF_COMMUNITY_INTEREST_COMPANIES	https://www.gov.uk/api/search.json?q=company&filter_organisations=office-of-the-regulator-of-community-interest-companies&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	286792	
 JO94_UKCOURTS_GOVUK_ORG_JUDICIAL_APPOINTMENTS_COMMISSION	https://www.gov.uk/api/search.json?q=judge&filter_organisations=judicial-appointments-commission&count=100&start=0&order=-public_timestamp	PASS	json:results	13	200	78145	
 JO94_UKCOURTS_GOVUK_ORG_OFFICIAL_SOLICITOR_AND_PUBLIC_TRUSTEE	https://www.gov.uk/api/search.json?q=trust&filter_organisations=official-solicitor-and-public-trustee&count=100&start=0&order=-public_timestamp	PASS	json:results	2	200	4212	
-JO94_UKCOURTS_GOVUK_ORG_HM_TREASURY	https://www.gov.uk/api/search.json?q=sanctions&filter_organisations=hm-treasury&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	499833	
-JO94_UKCOURTS_GOVUK_ORG_FOREIGN_COMMONWEALTH_DEVELOPMENT_OFFICE	https://www.gov.uk/api/search.json?q=sanctions&filter_organisations=foreign-commonwealth-development-office&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	369605	
+JO94_UKCOURTS_GOVUK_ORG_HM_TREASURY	https://www.gov.uk/api/search.json?q=sanctions&filter_organisations=hm-treasury&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	499913	
+JO94_UKCOURTS_GOVUK_ORG_FOREIGN_COMMONWEALTH_DEVELOPMENT_OFFICE	https://www.gov.uk/api/search.json?q=sanctions&filter_organisations=foreign-commonwealth-development-office&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	370127	
 JO94_UKCOURTS_GOVUK_ORG_OFFICE_OF_TRADE_SANCTIONS_IMPLEMENTATION	https://www.gov.uk/api/search.json?q=penalty&filter_organisations=office-of-trade-sanctions-implementation&count=100&start=0&order=-public_timestamp	PASS	json:results	26	200	231389	
 JO94_UKCOURTS_GOVUK_ORG_EXPORT_CONTROL_JOINT_UNIT	https://www.gov.uk/api/search.json?q=compound&filter_organisations=export-control-joint-unit&count=100&start=0&order=-public_timestamp	PASS	json:results	27	200	173762	
 JO94_UKCOURTS_GOVUK_ORG_INDEPENDENT_OFFICE_FOR_POLICE_CONDUCT	https://www.gov.uk/api/search.json?q=officer&filter_organisations=independent-office-for-police-conduct&count=100&start=0&order=-public_timestamp	PASS	json:results	14	200	64121	
-JO94_UKCOURTS_GOVUK_ORG_VICTIMS_COMMISSIONER	https://www.gov.uk/api/search.json?q=victims&filter_organisations=victims-commissioner&count=100&start=0&order=-public_timestamp	FILTER_UNCHECKED	json:results	4	200	22205	impossible-entity request came back NET_ERR (0 [Errno -3] Temporary failure in name resolution); the comparison was not made
-JO94_UKCOURTS_GOVUK_ORG_YOUTH_JUSTICE_BOARD_FOR_ENGLAND_AND_WALES	https://www.gov.uk/api/search.json?q=youth&filter_organisations=youth-justice-board-for-england-and-wales&count=100&start=0&order=-public_timestamp	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_UKCOURTS_GOVUK_ORG_VICTIMS_COMMISSIONER	https://www.gov.uk/api/search.json?q=victims&filter_organisations=victims-commissioner&count=100&start=0&order=-public_timestamp	PASS	json:results	4	200	22205	
+JO94_UKCOURTS_GOVUK_ORG_YOUTH_JUSTICE_BOARD_FOR_ENGLAND_AND_WALES	https://www.gov.uk/api/search.json?q=youth&filter_organisations=youth-justice-board-for-england-and-wales&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	261620	
 JO94_UKCOURTS_GOVUK_ORG_TRAFFIC_COMMISSIONERS	https://www.gov.uk/api/search.json?q=operator&filter_organisations=traffic-commissioners&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	214282	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_FEED	https://www.judiciary.uk/wp-json/wp/v2/judgment?per_page=100	PASS	json:.	100	200	1213569	
+JO94_UKCOURTS_JUDICIARY_JUDGMENT_FEED	https://www.judiciary.uk/wp-json/wp/v2/judgment?per_page=100	PASS	json:.	100	200	1213720	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_SEARCH	https://www.judiciary.uk/wp-json/wp/v2/judgment?search=smith&per_page=100	PASS	json:.	100	200	1497217	
 JO94_UKCOURTS_JUDICIARY_PFD_FEED	https://www.judiciary.uk/wp-json/wp/v2/pfd?per_page=100	PASS	json:.	100	200	2245397	
 JO94_UKCOURTS_JUDICIARY_PFD_SEARCH	https://www.judiciary.uk/wp-json/wp/v2/pfd?search=smith&per_page=100	PASS	json:.	100	200	1800059	
-JO94_UKCOURTS_JUDICIARY_APPOINTMENT_FEED	https://www.judiciary.uk/wp-json/wp/v2/appointment?per_page=100	PASS	json:.	100	200	1218053	
+JO94_UKCOURTS_JUDICIARY_APPOINTMENT_FEED	https://www.judiciary.uk/wp-json/wp/v2/appointment?per_page=100	PASS	json:.	100	200	1215779	
 JO94_UKCOURTS_JUDICIARY_APPOINTMENT_SEARCH	https://www.judiciary.uk/wp-json/wp/v2/appointment?search=smith&per_page=100	PASS	json:.	43	200	639531	
 JO94_UKCOURTS_JUDICIARY_LIVE_HEARING_FEED	https://www.judiciary.uk/wp-json/wp/v2/live_hearing?per_page=100	PASS	json:.	100	200	1278357	
 JO94_UKCOURTS_JUDICIARY_LIVE_HEARING_SEARCH	https://www.judiciary.uk/wp-json/wp/v2/live_hearing?search=smith&per_page=100	PASS	json:.	58	200	738481	
-JO94_UKCOURTS_JUDICIARY_POSTS_FEED	https://www.judiciary.uk/wp-json/wp/v2/posts?per_page=100	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_UKCOURTS_JUDICIARY_POSTS_SEARCH	https://www.judiciary.uk/wp-json/wp/v2/posts?search=court&per_page=100	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_UKCOURTS_JUDICIARY_GUIDANCE_FEED	https://www.judiciary.uk/wp-json/wp/v2/guidance?per_page=100	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
+JO94_UKCOURTS_JUDICIARY_POSTS_FEED	https://www.judiciary.uk/wp-json/wp/v2/posts?per_page=100	PASS	json:.	100	200	2462442	
+JO94_UKCOURTS_JUDICIARY_POSTS_SEARCH	https://www.judiciary.uk/wp-json/wp/v2/posts?search=court&per_page=100	PASS	json:.	100	200	2670288	
+JO94_UKCOURTS_JUDICIARY_GUIDANCE_FEED	https://www.judiciary.uk/wp-json/wp/v2/guidance?per_page=100	PASS	json:.	100	200	2026313	
 JO94_UKCOURTS_JUDICIARY_GUIDANCE_SEARCH	https://www.judiciary.uk/wp-json/wp/v2/guidance?search=family&per_page=100	PASS	json:.	100	200	2888783	
 JO94_UKCOURTS_JUDICIARY_PFD_TYPE_272	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=272&per_page=100	PASS	json:.	87	200	1139225	
 JO94_UKCOURTS_JUDICIARY_PFD_TYPE_262	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=262&per_page=100	PASS	json:.	100	200	2184171	
 JO94_UKCOURTS_JUDICIARY_PFD_TYPE_265	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=265&per_page=100	PASS	json:.	100	200	1966883	
 JO94_UKCOURTS_JUDICIARY_PFD_TYPE_275	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=275&per_page=100	PASS	json:.	100	200	2233172	
-JO94_UKCOURTS_JUDICIARY_PFD_TYPE_263	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=263&per_page=100	PASS	json:.	100	200	1834864	
+JO94_UKCOURTS_JUDICIARY_PFD_TYPE_263	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=263&per_page=100	PASS	json:.	100	200	1834863	
 JO94_UKCOURTS_JUDICIARY_PFD_TYPE_278	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=278&per_page=100	PASS	json:.	100	200	2113897	
 JO94_UKCOURTS_JUDICIARY_PFD_TYPE_264	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=264&per_page=100	PASS	json:.	100	200	2153335	
 JO94_UKCOURTS_JUDICIARY_PFD_TYPE_266	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=266&per_page=100	PASS	json:.	100	200	2286543	
 JO94_UKCOURTS_JUDICIARY_PFD_TYPE_267	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=267&per_page=100	PASS	json:.	100	200	2089070	
 JO94_UKCOURTS_JUDICIARY_PFD_TYPE_274	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=274&per_page=100	PASS	json:.	100	200	1490632	
-JO94_UKCOURTS_JUDICIARY_PFD_TYPE_268	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=268&per_page=100	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_UKCOURTS_JUDICIARY_PFD_TYPE_269	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=269&per_page=100	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_UKCOURTS_JUDICIARY_PFD_TYPE_270	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=270&per_page=100	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_UKCOURTS_JUDICIARY_PFD_TYPE_273	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=273&per_page=100	NET_ERR		0	0	0	[Errno -3] Temporary failure in name resolution
-JO94_UKCOURTS_JUDICIARY_PFD_TYPE_271	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=271&per_page=100	PASS	json:.	100	200	2317509	
-JO94_UKCOURTS_JUDICIARY_PFD_TYPE_276	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=276&per_page=100	PASS	json:.	100	200	2146106	
+JO94_UKCOURTS_JUDICIARY_PFD_TYPE_268	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=268&per_page=100	PASS	json:.	100	200	1383788	
+JO94_UKCOURTS_JUDICIARY_PFD_TYPE_269	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=269&per_page=100	PASS	json:.	100	200	1261844	
+JO94_UKCOURTS_JUDICIARY_PFD_TYPE_270	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=270&per_page=100	PASS	json:.	100	200	1967618	
+JO94_UKCOURTS_JUDICIARY_PFD_TYPE_273	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=273&per_page=100	PASS	json:.	32	200	370695	
+JO94_UKCOURTS_JUDICIARY_PFD_TYPE_271	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=271&per_page=100	PASS	json:.	100	200	2317508	
+JO94_UKCOURTS_JUDICIARY_PFD_TYPE_276	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=276&per_page=100	PASS	json:.	100	200	2146105	
 JO94_UKCOURTS_JUDICIARY_PFD_TYPE_277	https://www.judiciary.uk/wp-json/wp/v2/pfd?pfd_report_type=277&per_page=100	PASS	json:.	100	200	2005692	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_TYPE_35	https://www.judiciary.uk/wp-json/wp/v2/judgment?judgment_type=35&per_page=100	PASS	json:.	100	200	1712020	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_TYPE_33	https://www.judiciary.uk/wp-json/wp/v2/judgment?judgment_type=33&per_page=100	PASS	json:.	100	200	1565357	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_TYPE_29	https://www.judiciary.uk/wp-json/wp/v2/judgment?judgment_type=29&per_page=100	PASS	json:.	100	200	1179544	
+JO94_UKCOURTS_JUDICIARY_JUDGMENT_TYPE_29	https://www.judiciary.uk/wp-json/wp/v2/judgment?judgment_type=29&per_page=100	PASS	json:.	100	200	1177932	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_TYPE_587	https://www.judiciary.uk/wp-json/wp/v2/judgment?judgment_type=587&per_page=100	PASS	json:.	100	200	1678589	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_TYPE_39	https://www.judiciary.uk/wp-json/wp/v2/judgment?judgment_type=39&per_page=100	PASS	json:.	37	200	553829	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_TYPE_31	https://www.judiciary.uk/wp-json/wp/v2/judgment?judgment_type=31&per_page=100	PASS	json:.	100	200	979852	
+JO94_UKCOURTS_JUDICIARY_JUDGMENT_TYPE_31	https://www.judiciary.uk/wp-json/wp/v2/judgment?judgment_type=31&per_page=100	PASS	json:.	100	200	979884	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_TYPE_573	https://www.judiciary.uk/wp-json/wp/v2/judgment?judgment_type=573&per_page=100	PASS	json:.	71	200	1119909	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_TYPE_572	https://www.judiciary.uk/wp-json/wp/v2/judgment?judgment_type=572&per_page=100	PASS	json:.	3	200	32171	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_TYPE_37	https://www.judiciary.uk/wp-json/wp/v2/judgment?judgment_type=37&per_page=100	PASS	json:.	18	200	195542	
@@ -288,44 +288,38 @@ JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_248	https://www.judiciary.uk/wp-json/wp/v2/
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_581	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=581&per_page=100	PASS	json:.	100	200	1011412	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_289	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=289&per_page=100	PASS	json:.	8	200	98955	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_139	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=139&per_page=100	PASS	json:.	54	200	658841	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_288	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=288&per_page=100	EMPTY_RESULTSET	json:.	0	200	2	declared array_path resolved to an empty array
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_28	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=28&per_page=100	PASS	json:.	100	200	1222637	
+JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_28	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=28&per_page=100	PASS	json:.	100	200	1217993	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_61	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=61&per_page=100	PASS	json:.	100	200	1365853	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_595	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=595&per_page=100	PASS	json:.	55	200	823598	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_74	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=74&per_page=100	PASS	json:.	1	200	11878	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_52	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=52&per_page=100	PASS	json:.	100	200	1490064	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_44	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=44&per_page=100	PASS	json:.	100	200	1218980	
+JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_44	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=44&per_page=100	PASS	json:.	100	200	1218431	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_59	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=59&per_page=100	PASS	json:.	100	200	1096377	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_66	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=66&per_page=100	PASS	json:.	36	200	497981	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_30	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=30&per_page=100	PASS	json:.	100	200	1004347	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_281	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=281&per_page=100	EMPTY_RESULTSET	json:.	0	200	2	declared array_path resolved to an empty array
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_57	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=57&per_page=100	PASS	json:.	100	200	1018722	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_256	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=256&per_page=100	EMPTY_RESULTSET	json:.	0	200	2	declared array_path resolved to an empty array
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_257	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=257&per_page=100	EMPTY_RESULTSET	json:.	0	200	2	declared array_path resolved to an empty array
+JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_66	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=66&per_page=100	PASS	json:.	37	200	509808	
+JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_30	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=30&per_page=100	PASS	json:.	100	200	1004892	
+JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_57	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=57&per_page=100	PASS	json:.	100	200	1019245	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_58	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=58&per_page=100	PASS	json:.	13	200	145581	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_110	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=110&per_page=100	PASS	json:.	17	200	186931	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_32	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=32&per_page=100	PASS	json:.	100	200	1140927	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_53	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=53&per_page=100	PASS	json:.	100	200	1279804	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_250	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=250&per_page=100	PASS	json:.	100	200	1216360	
+JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_250	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=250&per_page=100	PASS	json:.	100	200	1216165	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_247	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=247&per_page=100	PASS	json:.	19	200	227637	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_92	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=92&per_page=100	PASS	json:.	1	200	22531	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_107	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=107&per_page=100	EMPTY_RESULTSET	json:.	0	200	2	declared array_path resolved to an empty array
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_62	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=62&per_page=100	PASS	json:.	100	200	1394513	
+JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_62	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=62&per_page=100	PASS	json:.	100	200	1386433	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_97	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=97&per_page=100	PASS	json:.	2	200	22256	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_45	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=45&per_page=100	PASS	json:.	41	200	606360	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_63	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=63&per_page=100	PASS	json:.	31	200	387759	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_68	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=68&per_page=100	PASS	json:.	48	200	572135	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_560	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=560&per_page=100	PASS	json:.	100	200	1568868	
+JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_560	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=560&per_page=100	PASS	json:.	100	200	1545071	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_584	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=584&per_page=100	PASS	json:.	7	200	91844	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_105	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=105&per_page=100	PASS	json:.	11	200	119061	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_298	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=298&per_page=100	EMPTY_RESULTSET	json:.	0	200	2	declared array_path resolved to an empty array
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_285	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=285&per_page=100	PASS	json:.	1	200	10817	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_60	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=60&per_page=100	PASS	json:.	64	200	835472	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_291	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=291&per_page=100	PASS	json:.	5	200	59890	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_48	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=48&per_page=100	PASS	json:.	100	200	1468275	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_280	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=280&per_page=100	PASS	json:.	14	200	169360	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_69	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=69&per_page=100	PASS	json:.	38	200	501359	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_287	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=287&per_page=100	PASS	json:.	10	200	110838	
+JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_69	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=69&per_page=100	PASS	json:.	39	200	513644	
+JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_287	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=287&per_page=100	PASS	json:.	11	200	122665	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_119	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=119&per_page=100	PASS	json:.	4	200	46133	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_249	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=249&per_page=100	PASS	json:.	32	200	451472	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_42	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=42&per_page=100	PASS	json:.	100	200	1595385	
@@ -333,7 +327,6 @@ JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_576	https://www.judiciary.uk/wp-json/wp/v2/
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_286	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=286&per_page=100	PASS	json:.	1	200	12826	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_296	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=296&per_page=100	PASS	json:.	3	200	33893	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_294	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=294&per_page=100	PASS	json:.	4	200	48647	
-JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_297	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=297&per_page=100	EMPTY_RESULTSET	json:.	0	200	2	declared array_path resolved to an empty array
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_106	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=106&per_page=100	PASS	json:.	2	200	31015	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_51	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=51&per_page=100	PASS	json:.	100	200	1412294	
 JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_95	https://www.judiciary.uk/wp-json/wp/v2/judgment?jurisdiction=95&per_page=100	PASS	json:.	9	200	102542	
@@ -343,7 +336,244 @@ JO94_UKCOURTS_JUDICIARY_JUDGMENT_JUR_83	https://www.judiciary.uk/wp-json/wp/v2/j
 JO94_UKCOURTS_JUDICIARY_SCOT_SENTENCES_AND_OPINIONS	https://www.judiciary.scot/home/sentences-judgments/sentences-and-opinions/1	PASS	html-anchors	20	200	43818	
 JO94_UKCOURTS_JUDICIARY_SCOT_JUDGMENTS	https://www.judiciary.scot/home/sentences-judgments/judgments/1	PASS	html-anchors	20	200	40464	
 JO94_UKCOURTS_JUDICIARY_SCOT_FAI_DETERMINATION_SUMMARIES	https://www.judiciary.scot/home/sentences-judgments/fai-determination-summaries/1	PASS	html-anchors	20	200	40650	
-JO94_UKCOURTS_UTIAC_FEED	https://tribunalsdecisions.service.gov.uk/utiac	PASS	html-anchors	30	200	75656	
-JO94_UKCOURTS_UTIAC_QUERY	https://tribunalsdecisions.service.gov.uk/utiac?search%5Bquery%5D=smith	FILTER_UNCHECKED	html-anchors	30	200	84593	impossible-entity request came back UNPARSEABLE (200 <!DOCTYPE html> <html> <head> <title>Tribunal decisions</tit); the comparison was not made
-JO94_UKCOURTS_UTIAC_CLAIMANT	https://tribunalsdecisions.service.gov.uk/utiac?search%5Bclaimant%5D=MA	FILTER_UNCHECKED	html-anchors	30	200	79835	impossible-entity request came back UNPARSEABLE (200 <!DOCTYPE html> <html> <head> <title>Tribunal decisions</tit); the comparison was not made
-JO94_UKCOURTS_UTIAC_COUNTRY	https://tribunalsdecisions.service.gov.uk/utiac?search%5Bcountry%5D=Afghanistan	FILTER_UNCHECKED	html-anchors	30	200	79164	impossible-entity request came back UNPARSEABLE (200 <!DOCTYPE html> <html> <head> <title>Tribunal decisions</tit); the comparison was not made
+JO94_UKCOURTS_UTIAC_FEED	https://tribunalsdecisions.service.gov.uk/utiac	PASS	html-anchors	30	200	75704	
+JO94_UKCOURTS_GOVUK_ORG_COMPANY_NAMES_TRIBUNAL	https://www.gov.uk/api/search.json?q=court&filter_organisations=company-names-tribunal&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	192783	
+JO94_UKCOURTS_GOVUK_ORG_TEACHING_REGULATION_AGENCY	https://www.gov.uk/api/search.json?q=court&filter_organisations=teaching-regulation-agency&count=100&start=0&order=-public_timestamp	PASS	json:results	5	200	10199	
+JO94_UKCOURTS_GOVUK_ORG_OFFICE_OF_THE_SCHOOLS_ADJUDICATOR	https://www.gov.uk/api/search.json?q=court&filter_organisations=office-of-the-schools-adjudicator&count=100&start=0&order=-public_timestamp	PASS	json:results	11	200	21343	
+JO94_UKCOURTS_GOVUK_ORG_OFFICE_FOR_PRODUCT_SAFETY_AND_STANDARDS	https://www.gov.uk/api/search.json?q=court&filter_organisations=office-for-product-safety-and-standards&count=100&start=0&order=-public_timestamp	PASS	json:results	33	200	81708	
+JO94_UKCOURTS_GOVUK_ORG_REGULATOR_OF_SOCIAL_HOUSING	https://www.gov.uk/api/search.json?q=court&filter_organisations=regulator-of-social-housing&count=100&start=0&order=-public_timestamp	PASS	json:results	62	200	130397	
+JO94_UKCOURTS_GOVUK_ORG_PLANNING_INSPECTORATE	https://www.gov.uk/api/search.json?q=court&filter_organisations=planning-inspectorate&count=100&start=0&order=-public_timestamp	PASS	json:results	96	200	200651	
+JO94_UKCOURTS_GOVUK_ORG_POLICE_SERVICE_OF_NORTHERN_IRELAND	https://www.gov.uk/api/search.json?q=report&filter_organisations=police-service-of-northern-ireland&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	356887	
+JO94_UKCOURTS_GOVUK_ORG_DEPARTMENT_OF_JUSTICE_NORTHERN_IRELAND	https://www.gov.uk/api/search.json?q=court&filter_organisations=department-of-justice-northern-ireland&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	543233	
+JO94_UKCOURTS_GOVUK_ORG_NORTHERN_IRELAND_COURT_SERVICE	https://www.gov.uk/api/search.json?q=court&filter_organisations=northern-ireland-court-service&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	549000	
+JO94_UKCOURTS_GOVUK_ORG_PUBLIC_PROSECUTION_SERVICE_FOR_NORTHERN_IRELAND	https://www.gov.uk/api/search.json?q=court&filter_organisations=public-prosecution-service-for-northern-ireland&count=100&start=0&order=-public_timestamp	PASS	json:results	11	200	37847	
+JO94_UKCOURTS_GOVUK_ORG_OFFICE_OF_THE_POLICE_OMBUDSMAN_FOR_NORTHERN_IRELAND	https://www.gov.uk/api/search.json?q=report&filter_organisations=office-of-the-police-ombudsman-for-northern-ireland&count=100&start=0&order=-public_timestamp	PASS	json:results	33	200	116754	
+JO94_UKCOURTS_GOVUK_ORG_PROBATION_SERVICE	https://www.gov.uk/api/search.json?q=court&filter_organisations=probation-service&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	779707	
+JO94_UKCOURTS_GOVUK_ORG_HM_PRISON_SERVICE	https://www.gov.uk/api/search.json?q=court&filter_organisations=hm-prison-service&count=100&start=0&order=-public_timestamp	PASS	json:results	15	200	77734	
+JO94_UKCOURTS_GOVUK_ORG_BORDER_FORCE	https://www.gov.uk/api/search.json?q=court&filter_organisations=border-force&count=100&start=0&order=-public_timestamp	PASS	json:results	80	200	374406	
+JO94_UKCOURTS_GOVUK_ORG_HM_CROWN_PROSECUTION_SERVICE_INSPECTORATE	https://www.gov.uk/api/search.json?q=report&filter_organisations=hm-crown-prosecution-service-inspectorate&count=100&start=0&order=-public_timestamp	PASS	json:results	24	200	99479	
+JO94_UKCOURTS_GOVUK_ORG_OFFICE_FOR_RESPONSIBLE_BUSINESS_CONDUCT	https://www.gov.uk/api/search.json?q=court&filter_organisations=office-for-responsible-business-conduct&count=100&start=0&order=-public_timestamp	PASS	json:results	23	200	84942	
+JO94_UKCOURTS_GOVUK_ORG_PUBLIC_SECTOR_FRAUD_AUTHORITY	https://www.gov.uk/api/search.json?q=court&filter_organisations=public-sector-fraud-authority&count=100&start=0&order=-public_timestamp	PASS	json:results	18	200	71668	
+JO94_UKCOURTS_GOVUK_ORG_INDEPENDENT_ADVISER_ON_MINISTERS_INTERESTS	https://www.gov.uk/api/search.json?q=court&filter_organisations=independent-adviser-on-ministers-interests&count=100&start=0&order=-public_timestamp	PASS	json:results	5	200	10458	
+JO94_UKCOURTS_GOVUK_ORG_GAMBLING_COMMISSION	https://www.gov.uk/api/search.json?q=report&filter_organisations=gambling-commission&count=100&start=0&order=-public_timestamp	PASS	json:results	62	200	138685	
+JO94_UKCOURTS_GOVUK_ORG_OFCOM	https://www.gov.uk/api/search.json?q=court&filter_organisations=ofcom&count=100&start=0&order=-public_timestamp	PASS	json:results	7	200	27235	
+JO94_UKCOURTS_GOVUK_ORG_OFGEM	https://www.gov.uk/api/search.json?q=court&filter_organisations=ofgem&count=100&start=0&order=-public_timestamp	PASS	json:results	5	200	26568	
+JO94_UKCOURTS_GOVUK_ORG_THE_WATER_SERVICES_REGULATION_AUTHORITY	https://www.gov.uk/api/search.json?q=report&filter_organisations=the-water-services-regulation-authority&count=100&start=0&order=-public_timestamp	PASS	json:results	78	200	269543	
+JO94_UKCOURTS_GOVUK_ORG_CIVIL_AVIATION_AUTHORITY	https://www.gov.uk/api/search.json?q=court&filter_organisations=civil-aviation-authority&count=100&start=0&order=-public_timestamp	PASS	json:results	10	200	60844	
+JO94_UKCOURTS_GOVUK_ORG_EQUALITY_AND_HUMAN_RIGHTS_COMMISSION	https://www.gov.uk/api/search.json?q=court&filter_organisations=equality-and-human-rights-commission&count=100&start=0&order=-public_timestamp	PASS	json:results	5	200	19711	
+JO94_UKCOURTS_GOVUK_ORG_HM_INSPECTORATE_OF_PRISONS	https://www.gov.uk/api/search.json?q=court&filter_organisations=hm-inspectorate-of-prisons&count=100&start=0&order=-public_timestamp	PASS	json:results	22	200	75110	
+JO94_UKCOURTS_GOVUK_ORG_HM_INSPECTORATE_OF_PROBATION	https://www.gov.uk/api/search.json?q=court&filter_organisations=hm-inspectorate-of-probation&count=100&start=0&order=-public_timestamp	PASS	json:results	10	200	62602	
+JO94_UKCOURTS_GOVUK_ORG_HM_INSPECTORATE_OF_CONSTABULARY_AND_FIRE_RESCUE_SERVICES	https://www.gov.uk/api/search.json?q=court&filter_organisations=hm-inspectorate-of-constabulary-and-fire-rescue-services&count=100&start=0&order=-public_timestamp	PASS	json:results	10	200	53822	
+JO94_UKCOURTS_GOVUK_ORG_JUDICIAL_APPOINTMENTS_AND_CONDUCT_OMBUDSMAN	https://www.gov.uk/api/search.json?q=report&filter_organisations=judicial-appointments-and-conduct-ombudsman&count=100&start=0&order=-public_timestamp	PASS	json:results	19	200	49071	
+JO94_UKCOURTS_GOVUK_ORG_THE_ADJUDICATOR_S_OFFICE	https://www.gov.uk/api/search.json?q=court&filter_organisations=the-adjudicator-s-office&count=100&start=0&order=-public_timestamp	PASS	json:results	7	200	15173	
+JO94_UKCOURTS_GOVUK_ORG_LEGAL_SERVICES_BOARD	https://www.gov.uk/api/search.json?q=court&filter_organisations=legal-services-board&count=100&start=0&order=-public_timestamp	PASS	json:results	6	200	38570	
+JO94_UKCOURTS_GOVUK_ORG_PENSIONS_OMBUDSMAN	https://www.gov.uk/api/search.json?q=report&filter_organisations=pensions-ombudsman&count=100&start=0&order=-public_timestamp	PASS	json:results	24	200	104139	
+JO94_UKCOURTS_GOVUK_ORG_LOCAL_GOVERNMENT_OMBUDSMAN	https://www.gov.uk/api/search.json?q=report&filter_organisations=local-government-ombudsman&count=100&start=0&order=-public_timestamp	PASS	json:results	23	200	61679	
+JO94_UKCOURTS_GOVUK_ORG_PRISONS_AND_PROBATION_OMBUDSMAN	https://www.gov.uk/api/search.json?q=report&filter_organisations=prisons-and-probation-ombudsman&count=100&start=0&order=-public_timestamp	PASS	json:results	19	200	46690	
+JO94_UKCOURTS_GOVUK_ORG_PROFESSIONAL_STANDARDS_AUTHORITY_FOR_HEALTH_AND_SOCIAL_CARE	https://www.gov.uk/api/search.json?q=report&filter_organisations=professional-standards-authority-for-health-and-social-care&count=100&start=0&order=-public_timestamp	PASS	json:results	13	200	28507	
+JO94_UKCOURTS_GOVUK_ORG_CHILDREN_AND_FAMILY_COURT_ADVISORY_AND_SUPPORT_SERVICE	https://www.gov.uk/api/search.json?q=court&filter_organisations=children-and-family-court-advisory-and-support-service&count=100&start=0&order=-public_timestamp	PASS	json:results	36	200	197688	
+JO94_UKCOURTS_GOVUK_ORG_GROCERIES_CODE_ADJUDICATOR	https://www.gov.uk/api/search.json?q=court&filter_organisations=groceries-code-adjudicator&count=100&start=0&order=-public_timestamp	PASS	json:results	7	200	22281	
+JO94_UKCOURTS_GOVUK_ORG_PUBS_CODE_ADJUDICATOR	https://www.gov.uk/api/search.json?q=report&filter_organisations=pubs-code-adjudicator&count=100&start=0&order=-public_timestamp	PASS	json:results	35	200	77125	
+JO94_UKCOURTS_GOVUK_ORG_FORENSIC_SCIENCE_REGULATOR	https://www.gov.uk/api/search.json?q=court&filter_organisations=forensic-science-regulator&count=100&start=0&order=-public_timestamp	PASS	json:results	53	200	122781	
+JO94_UKCOURTS_GOVUK_ORG_INDEPENDENT_CHIEF_INSPECTOR_OF_BORDERS_AND_IMMIGRATION	https://www.gov.uk/api/search.json?q=court&filter_organisations=independent-chief-inspector-of-borders-and-immigration&count=100&start=0&order=-public_timestamp	PASS	json:results	7	200	17110	
+JO94_UKCOURTS_GOVUK_ORG_BRITISH_TRANSPORT_POLICE_AUTHORITY	https://www.gov.uk/api/search.json?q=report&filter_organisations=british-transport-police-authority&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	1375370	
+JO94_UKCOURTS_GOVUK_ORG_CIVIL_NUCLEAR_POLICE_AUTHORITY	https://www.gov.uk/api/search.json?q=report&filter_organisations=civil-nuclear-police-authority&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	342558	
+JO94_UKCOURTS_GOVUK_ORG_BIOMETRICS_AND_SURVEILLANCE_CAMERA_COMMISSIONER	https://www.gov.uk/api/search.json?q=court&filter_organisations=biometrics-and-surveillance-camera-commissioner&count=100&start=0&order=-public_timestamp	PASS	json:results	22	200	49406	
+JO94_UKCOURTS_GOVUK_ORG_LAW_COMMISSION	https://www.gov.uk/api/search.json?q=court&filter_organisations=law-commission&count=100&start=0&order=-public_timestamp	PASS	json:results	18	200	59579	
+JO94_UKCOURTS_GOVUK_ORG_DRIVER_AND_VEHICLE_LICENSING_AGENCY	https://www.gov.uk/api/search.json?q=court&filter_organisations=driver-and-vehicle-licensing-agency&count=100&start=0&order=-public_timestamp	PASS	json:results	43	200	151788	
+JO94_UKCOURTS_GOVUK_ORG_BUILDING_SAFETY_REGULATOR	https://www.gov.uk/api/search.json?q=court&filter_organisations=building-safety-regulator&count=100&start=0&order=-public_timestamp	PASS	json:results	15	200	53858	
+JO94_UKCOURTS_GOVUK_ORG_OFFICE_FOR_NUCLEAR_REGULATION	https://www.gov.uk/api/search.json?q=report&filter_organisations=office-for-nuclear-regulation&count=100&start=0&order=-public_timestamp	PASS	json:results	54	200	263234	
+JO94_UKCOURTS_GOVUK_ORG_THE_PARLIAMENTARY_AND_HEALTH_SERVICE_OMBUDSMAN	https://www.gov.uk/api/search.json?q=report&filter_organisations=the-parliamentary-and-health-service-ombudsman&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	255017	
+JO94_UKCOURTS_GOVUK_ORG_INFORMATION_COMMISSIONER_S_OFFICE	https://www.gov.uk/api/search.json?q=report&filter_organisations=information-commissioner-s-office&count=100&start=0&order=-public_timestamp	PASS	json:results	34	200	164073	
+JO94_UKCOURTS_GOVUK_ORG_NATIONAL_FRAUD_AUTHORITY	https://www.gov.uk/api/search.json?q=report&filter_organisations=national-fraud-authority&count=100&start=0&order=-public_timestamp	PASS	json:results	27	200	100693	
+JO94_UKCOURTS_GOVUK_ORG_VALUATION_OFFICE_AGENCY	https://www.gov.uk/api/search.json?q=court&filter_organisations=valuation-office-agency&count=100&start=0&order=-public_timestamp	PASS	json:results	49	200	117692	
+JO94_UKCOURTS_GOVUK_ORG_OFFICE_OF_RAIL_AND_ROAD	https://www.gov.uk/api/search.json?q=report&filter_organisations=office-of-rail-and-road&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	229593	
+JO94_UKCOURTS_GOVUK_ORG_EMPLOYMENT_AGENCY_STANDARDS_INSPECTORATE	https://www.gov.uk/api/search.json?q=court&filter_organisations=employment-agency-standards-inspectorate&count=100&start=0&order=-public_timestamp	PASS	json:results	14	200	111017	
+JO94_UKCOURTS_GOVUK_FMT_FOI_RELEASE	https://www.gov.uk/api/search.json?q=court&filter_format=foi_release&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	291354	
+JO94_UKCOURTS_GOVUK_FMT_TRANSPARENCY	https://www.gov.uk/api/search.json?q=court&filter_format=transparency&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	458012	
+JO94_UKCOURTS_GOVUK_FMT_INDEPENDENT_REPORT	https://www.gov.uk/api/search.json?q=court&filter_format=independent_report&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	500898	
+JO94_UKCOURTS_GOVUK_FMT_PRODUCT_SAFETY_ALERT_REPORT_RECALL	https://www.gov.uk/api/search.json?q=report&filter_format=product_safety_alert_report_recall&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	221618	
+JO94_UKCOURTS_GOVUK_FMT_CORPORATE_REPORT	https://www.gov.uk/api/search.json?q=court&filter_format=corporate_report&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	313809	
+JO94_UKCOURTS_GOVUK_FMT_CORRESPONDENCE	https://www.gov.uk/api/search.json?q=court&filter_format=correspondence&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	485212	
+JO94_UKCOURTS_GOVUK_FMT_STATUTORY_INSTRUMENT	https://www.gov.uk/api/search.json?q=court&filter_format=statutory_instrument&count=100&start=0&order=-public_timestamp	PASS	json:results	7	200	35357	
+JO94_UKCOURTS_GOVUK_FMT_WRITTEN_STATEMENT	https://www.gov.uk/api/search.json?q=court&filter_format=written_statement&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	486080	
+JO94_UKCOURTS_GOVUK_FMT_ORAL_STATEMENT	https://www.gov.uk/api/search.json?q=court&filter_format=oral_statement&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	395767	
+JO94_UKCOURTS_GOVUK_FMT_MAIB_REPORT	https://www.gov.uk/api/search.json?q=report&filter_format=maib_report&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	214180	
+JO94_UKCOURTS_GOVUK_FMT_RAIB_REPORT	https://www.gov.uk/api/search.json?q=report&filter_format=raib_report&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	215412	
+JO94_UKCOURTS_GOVUK_FMT_AAIB_REPORT	https://www.gov.uk/api/search.json?q=court&filter_format=aaib_report&count=100&start=0&order=-public_timestamp	PASS	json:results	9	200	19660	
+JO94_UKCOURTS_GOVUK_FMT_MEDICAL_SAFETY_ALERT	https://www.gov.uk/api/search.json?q=report&filter_format=medical_safety_alert&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	244092	
+JO94_UKCOURTS_GOVUK_FMT_SPEECH	https://www.gov.uk/api/search.json?q=court&filter_format=speech&count=100&start=0&order=-public_timestamp	PASS	json:results	100	200	348466	
+JO94_UKCOURTS_NI_DECISIONS_FEED	https://www.judiciaryni.uk/judicial-decisions?page=0	PASS	html-anchors	259	200	151261	
+JO94_UKCOURTS_NI_TYPE_106	https://www.judiciaryni.uk/judicial-decisions/type/care-tribunal-decisions-106?page=0	PASS	html-anchors	42	200	54200	
+JO94_UKCOURTS_NI_TYPE_117	https://www.judiciaryni.uk/judicial-decisions/type/charity-tribunal-decisions-117?page=0	PASS	html-anchors	38	200	53533	
+JO94_UKCOURTS_NI_TYPE_118	https://www.judiciaryni.uk/judicial-decisions/type/judgments-118?page=0	PASS	html-anchors	214	200	135654	
+JO94_UKCOURTS_NI_TYPE_109	https://www.judiciaryni.uk/judicial-decisions/type/lands-tribunal-decisions-109?page=0	PASS	html-anchors	70	200	68056	
+JO94_UKCOURTS_NI_TYPE_110	https://www.judiciaryni.uk/judicial-decisions/type/lcj-directions-110?page=0	PASS	html-anchors	32	200	51650	
+JO94_UKCOURTS_NI_TYPE_116	https://www.judiciaryni.uk/judicial-decisions/type/ni-health-and-safety-tribunal-116?page=0	PASS	html-anchors	5	200	38379	
+JO94_UKCOURTS_NI_TYPE_112	https://www.judiciaryni.uk/judicial-decisions/type/ni-valuation-tribunal-decisions-112?page=0	PASS	html-anchors	48	200	59129	
+JO94_UKCOURTS_NI_TYPE_131	https://www.judiciaryni.uk/judicial-decisions/type/office-social-security-commissioners-and-child-support-commissioners-131?page=0	PASS	html-anchors	5	200	38856	
+JO94_UKCOURTS_NI_TYPE_113	https://www.judiciaryni.uk/judicial-decisions/type/practice-directions-113?page=0	PASS	html-anchors	76	200	73681	
+JO94_UKCOURTS_NI_TYPE_114	https://www.judiciaryni.uk/judicial-decisions/type/summary-judgment-114?page=0	PASS	html-anchors	65	200	67175	
+JO94_UKCOURTS_NI_JUDGE_1041	https://www.judiciaryni.uk/judicial-decisions/judiciary/1041?page=0	PASS	html-anchors	36	200	52013	
+JO94_UKCOURTS_NI_JUDGE_1048	https://www.judiciaryni.uk/judicial-decisions/judiciary/1048?page=0	PASS	html-anchors	33	200	51184	
+JO94_UKCOURTS_NI_JUDGE_1053	https://www.judiciaryni.uk/judicial-decisions/judiciary/1053?page=0	PASS	html-anchors	34	200	51849	
+JO94_UKCOURTS_NI_JUDGE_1134	https://www.judiciaryni.uk/judicial-decisions/judiciary/1134?page=0	PASS	html-anchors	32	200	49891	
+JO94_UKCOURTS_NI_JUDGE_130	https://www.judiciaryni.uk/judicial-decisions/judiciary/130?page=0	PASS	html-anchors	16	200	42638	
+JO94_UKCOURTS_NI_JUDGE_136	https://www.judiciaryni.uk/judicial-decisions/judiciary/136?page=0	PASS	html-anchors	42	200	56347	
+JO94_UKCOURTS_NI_JUDGE_194	https://www.judiciaryni.uk/judicial-decisions/judiciary/194?page=0	PASS	html-anchors	31	200	49025	
+JO94_UKCOURTS_NI_JUDGE_195	https://www.judiciaryni.uk/judicial-decisions/judiciary/195?page=0	PASS	html-anchors	28	200	48466	
+JO94_UKCOURTS_NI_JUDGE_196	https://www.judiciaryni.uk/judicial-decisions/judiciary/196?page=0	PASS	html-anchors	37	200	52935	
+JO94_UKCOURTS_NI_JUDGE_197	https://www.judiciaryni.uk/judicial-decisions/judiciary/197?page=0	PASS	html-anchors	31	200	49628	
+JO94_UKCOURTS_NI_JUDGE_198	https://www.judiciaryni.uk/judicial-decisions/judiciary/198?page=0	PASS	html-anchors	30	200	48904	
+JO94_UKCOURTS_NI_JUDGE_200	https://www.judiciaryni.uk/judicial-decisions/judiciary/200?page=0	PASS	html-anchors	31	200	49219	
+JO94_UKCOURTS_NI_JUDGE_201	https://www.judiciaryni.uk/judicial-decisions/judiciary/201?page=0	PASS	html-anchors	27	200	47628	
+JO94_UKCOURTS_NI_JUDGE_202	https://www.judiciaryni.uk/judicial-decisions/judiciary/202?page=0	PASS	html-anchors	18	200	43204	
+JO94_UKCOURTS_NI_JUDGE_203	https://www.judiciaryni.uk/judicial-decisions/judiciary/203?page=0	PASS	html-anchors	34	200	50822	
+JO94_UKCOURTS_NI_JUDGE_205	https://www.judiciaryni.uk/judicial-decisions/judiciary/205?page=0	PASS	html-anchors	8	200	39157	
+JO94_UKCOURTS_NI_JUDGE_206	https://www.judiciaryni.uk/judicial-decisions/judiciary/206?page=0	PASS	html-anchors	16	200	42236	
+JO94_UKCOURTS_NI_JUDGE_207	https://www.judiciaryni.uk/judicial-decisions/judiciary/207?page=0	PASS	html-anchors	18	200	42890	
+JO94_UKCOURTS_NI_JUDGE_208	https://www.judiciaryni.uk/judicial-decisions/judiciary/208?page=0	PASS	html-anchors	14	200	41680	
+JO94_UKCOURTS_NI_JUDGE_212	https://www.judiciaryni.uk/judicial-decisions/judiciary/212?page=0	PASS	html-anchors	36	200	52639	
+JO94_UKCOURTS_NI_JUDGE_213	https://www.judiciaryni.uk/judicial-decisions/judiciary/213?page=0	PASS	html-anchors	8	200	39148	
+JO94_UKCOURTS_NI_JUDGE_2222	https://www.judiciaryni.uk/judicial-decisions/judiciary/2222?page=0	PASS	html-anchors	45	200	55654	
+JO94_UKCOURTS_NI_JUDGE_2284	https://www.judiciaryni.uk/judicial-decisions/judiciary/2284?page=0	PASS	html-anchors	19	200	43031	
+JO94_UKCOURTS_NI_JUDGE_2285	https://www.judiciaryni.uk/judicial-decisions/judiciary/2285?page=0	PASS	html-anchors	16	200	41999	
+JO94_UKCOURTS_NI_JUDGE_2286	https://www.judiciaryni.uk/judicial-decisions/judiciary/2286?page=0	PASS	html-anchors	28	200	47469	
+JO94_UKCOURTS_NI_JUDGE_2287	https://www.judiciaryni.uk/judicial-decisions/judiciary/2287?page=0	PASS	html-anchors	33	200	49684	
+JO94_UKCOURTS_NI_JUDGE_2288	https://www.judiciaryni.uk/judicial-decisions/judiciary/2288?page=0	PASS	html-anchors	5	200	38059	
+JO94_UKCOURTS_NI_JUDGE_2289	https://www.judiciaryni.uk/judicial-decisions/judiciary/2289?page=0	PASS	html-anchors	35	200	52264	
+JO94_UKCOURTS_NI_JUDGE_2290	https://www.judiciaryni.uk/judicial-decisions/judiciary/2290?page=0	PASS	html-anchors	10	200	40008	
+JO94_UKCOURTS_NI_JUDGE_2292	https://www.judiciaryni.uk/judicial-decisions/judiciary/2292?page=0	PASS	html-anchors	30	200	49177	
+JO94_UKCOURTS_NI_JUDGE_2295	https://www.judiciaryni.uk/judicial-decisions/judiciary/2295?page=0	PASS	html-anchors	32	200	50265	
+JO94_UKCOURTS_NI_JUDGE_2298	https://www.judiciaryni.uk/judicial-decisions/judiciary/2298?page=0	PASS	html-anchors	31	200	49595	
+JO94_UKCOURTS_NI_JUDGE_2301	https://www.judiciaryni.uk/judicial-decisions/judiciary/2301?page=0	PASS	html-anchors	20	200	43868	
+JO94_UKCOURTS_NI_JUDGE_2305	https://www.judiciaryni.uk/judicial-decisions/judiciary/2305?page=0	PASS	html-anchors	8	200	39353	
+JO94_UKCOURTS_NI_JUDGE_2306	https://www.judiciaryni.uk/judicial-decisions/judiciary/2306?page=0	PASS	html-anchors	6	200	38651	
+JO94_UKCOURTS_NI_JUDGE_2307	https://www.judiciaryni.uk/judicial-decisions/judiciary/2307?page=0	PASS	html-anchors	32	200	50565	
+JO94_UKCOURTS_NI_JUDGE_2309	https://www.judiciaryni.uk/judicial-decisions/judiciary/2309?page=0	PASS	html-anchors	28	200	46852	
+JO94_UKCOURTS_NI_JUDGE_2310	https://www.judiciaryni.uk/judicial-decisions/judiciary/2310?page=0	PASS	html-anchors	29	200	48698	
+JO94_UKCOURTS_NI_JUDGE_2311	https://www.judiciaryni.uk/judicial-decisions/judiciary/2311?page=0	PASS	html-anchors	25	200	46963	
+JO94_UKCOURTS_NI_JUDGE_2397	https://www.judiciaryni.uk/judicial-decisions/judiciary/2397?page=0	PASS	html-anchors	9	200	39759	
+JO94_UKCOURTS_NI_JUDGE_2618	https://www.judiciaryni.uk/judicial-decisions/judiciary/2618?page=0	PASS	html-anchors	6	200	38560	
+JO94_UKCOURTS_NI_JUDGE_2619	https://www.judiciaryni.uk/judicial-decisions/judiciary/2619?page=0	PASS	html-anchors	9	200	39555	
+JO94_UKCOURTS_NI_JUDGE_2620	https://www.judiciaryni.uk/judicial-decisions/judiciary/2620?page=0	PASS	html-anchors	10	200	40149	
+JO94_UKCOURTS_NI_JUDGE_2748	https://www.judiciaryni.uk/judicial-decisions/judiciary/2748?page=0	PASS	html-anchors	31	200	48509	
+JO94_UKCOURTS_NI_JUDGE_3600	https://www.judiciaryni.uk/judicial-decisions/judiciary/3600?page=0	PASS	html-anchors	27	200	46810	
+JO94_UKCOURTS_NI_JUDGE_4681	https://www.judiciaryni.uk/judicial-decisions/judiciary/4681?page=0	PASS	html-anchors	13	200	41352	
+JO94_UKCOURTS_NI_JUDGE_4682	https://www.judiciaryni.uk/judicial-decisions/judiciary/4682?page=0	PASS	html-anchors	9	200	39598	
+JO94_UKCOURTS_NI_JUDGE_4683	https://www.judiciaryni.uk/judicial-decisions/judiciary/4683?page=0	PASS	html-anchors	9	200	39461	
+JO94_UKCOURTS_NI_JUDGE_496	https://www.judiciaryni.uk/judicial-decisions/judiciary/496?page=0	PASS	html-anchors	7	200	38983	
+JO94_UKCOURTS_NI_JUDGE_499	https://www.judiciaryni.uk/judicial-decisions/judiciary/499?page=0	PASS	html-anchors	33	200	50307	
+JO94_UKCOURTS_NI_JUDGE_500	https://www.judiciaryni.uk/judicial-decisions/judiciary/500?page=0	PASS	html-anchors	14	200	41551	
+JO94_UKCOURTS_NI_JUDGE_506	https://www.judiciaryni.uk/judicial-decisions/judiciary/506?page=0	PASS	html-anchors	9	200	39886	
+JO94_UKCOURTS_NI_JUDGE_5203	https://www.judiciaryni.uk/judicial-decisions/judiciary/5203?page=0	PASS	html-anchors	13	200	41451	
+JO94_UKCOURTS_NI_JUDGE_5621	https://www.judiciaryni.uk/judicial-decisions/judiciary/5621?page=0	PASS	html-anchors	35	200	52179	
+JO94_UKCOURTS_NI_JUDGE_5624	https://www.judiciaryni.uk/judicial-decisions/judiciary/5624?page=0	PASS	html-anchors	22	200	44991	
+JO94_UKCOURTS_NI_JUDGE_5855	https://www.judiciaryni.uk/judicial-decisions/judiciary/5855?page=0	PASS	html-anchors	11	200	40350	
+JO94_UKCOURTS_NI_JUDGE_5856	https://www.judiciaryni.uk/judicial-decisions/judiciary/5856?page=0	PASS	html-anchors	8	200	39225	
+JO94_UKCOURTS_NI_JUDGE_5858	https://www.judiciaryni.uk/judicial-decisions/judiciary/5858?page=0	PASS	html-anchors	28	200	48872	
+JO94_UKCOURTS_NI_JUDGE_5859	https://www.judiciaryni.uk/judicial-decisions/judiciary/5859?page=0	PASS	html-anchors	10	200	40279	
+JO94_UKCOURTS_NI_JUDGE_5860	https://www.judiciaryni.uk/judicial-decisions/judiciary/5860?page=0	PASS	html-anchors	14	200	41808	
+JO94_UKCOURTS_NI_JUDGE_6022	https://www.judiciaryni.uk/judicial-decisions/judiciary/6022?page=0	PASS	html-anchors	13	200	41346	
+JO94_UKCOURTS_NI_JUDGE_6040	https://www.judiciaryni.uk/judicial-decisions/judiciary/6040?page=0	PASS	html-anchors	32	200	50201	
+JO94_UKCOURTS_NI_JUDGE_6063	https://www.judiciaryni.uk/judicial-decisions/judiciary/6063?page=0	PASS	html-anchors	29	200	50019	
+JO94_UKCOURTS_NI_JUDGE_6064	https://www.judiciaryni.uk/judicial-decisions/judiciary/6064?page=0	PASS	html-anchors	28	200	49140	
+JO94_UKCOURTS_NI_JUDGE_610	https://www.judiciaryni.uk/judicial-decisions/judiciary/610?page=0	PASS	html-anchors	32	200	49923	
+JO94_UKCOURTS_NI_JUDGE_6156	https://www.judiciaryni.uk/judicial-decisions/judiciary/6156?page=0	PASS	html-anchors	11	200	40124	
+JO94_UKCOURTS_NI_JUDGE_6192	https://www.judiciaryni.uk/judicial-decisions/judiciary/6192?page=0	PASS	html-anchors	29	200	50111	
+JO94_UKCOURTS_NI_JUDGE_6208	https://www.judiciaryni.uk/judicial-decisions/judiciary/6208?page=0	PASS	html-anchors	27	200	49115	
+JO94_UKCOURTS_NI_JUDGE_6244	https://www.judiciaryni.uk/judicial-decisions/judiciary/6244?page=0	PASS	html-anchors	8	200	39124	
+JO94_UKCOURTS_NI_JUDGE_6256	https://www.judiciaryni.uk/judicial-decisions/judiciary/6256?page=0	PASS	html-anchors	20	200	43701	
+JO94_UKCOURTS_NI_JUDGE_6257	https://www.judiciaryni.uk/judicial-decisions/judiciary/6257?page=0	PASS	html-anchors	15	200	41931	
+JO94_UKCOURTS_NI_JUDGE_6301	https://www.judiciaryni.uk/judicial-decisions/judiciary/6301?page=0	PASS	html-anchors	20	200	43734	
+JO94_UKCOURTS_NI_JUDGE_6313	https://www.judiciaryni.uk/judicial-decisions/judiciary/6313?page=0	PASS	html-anchors	8	200	39268	
+JO94_UKCOURTS_NI_JUDGE_6446	https://www.judiciaryni.uk/judicial-decisions/judiciary/6446?page=0	PASS	html-anchors	12	200	41323	
+JO94_UKCOURTS_NI_JUDGE_6450	https://www.judiciaryni.uk/judicial-decisions/judiciary/6450?page=0	PASS	html-anchors	7	200	38807	
+JO94_UKCOURTS_NI_JUDGE_6494	https://www.judiciaryni.uk/judicial-decisions/judiciary/6494?page=0	PASS	html-anchors	30	200	48416	
+JO94_UKCOURTS_NI_JUDGE_6545	https://www.judiciaryni.uk/judicial-decisions/judiciary/6545?page=0	PASS	html-anchors	31	200	49906	
+JO94_UKCOURTS_NI_JUDGE_6800	https://www.judiciaryni.uk/judicial-decisions/judiciary/6800?page=0	PASS	html-anchors	12	200	40855	
+JO94_UKCOURTS_NI_JUDGE_7092	https://www.judiciaryni.uk/judicial-decisions/judiciary/7092?page=0	PASS	html-anchors	32	200	49527	
+JO94_UKCOURTS_NI_JUDGE_7176	https://www.judiciaryni.uk/judicial-decisions/judiciary/7176?page=0	PASS	html-anchors	17	200	42664	
+JO94_UKCOURTS_NI_JUDGE_7198	https://www.judiciaryni.uk/judicial-decisions/judiciary/7198?page=0	PASS	html-anchors	27	200	48042	
+JO94_UKCOURTS_NI_JUDGE_7327	https://www.judiciaryni.uk/judicial-decisions/judiciary/7327?page=0	PASS	html-anchors	26	200	47082	
+JO94_UKCOURTS_NI_JUDGE_7329	https://www.judiciaryni.uk/judicial-decisions/judiciary/7329?page=0	PASS	html-anchors	6	200	38611	
+JO94_UKCOURTS_NI_JUDGE_8033	https://www.judiciaryni.uk/judicial-decisions/judiciary/8033?page=0	PASS	html-anchors	7	200	38805	
+JO94_UKCOURTS_NI_JUDGE_8174	https://www.judiciaryni.uk/judicial-decisions/judiciary/8174?page=0	PASS	html-anchors	5	200	38003	
+JO94_UKCOURTS_NI_JUDGE_8489	https://www.judiciaryni.uk/judicial-decisions/judiciary/8489?page=0	PASS	html-anchors	23	200	45842	
+JO94_UKCOURTS_NI_JUDGE_8621	https://www.judiciaryni.uk/judicial-decisions/judiciary/8621?page=0	PASS	html-anchors	15	200	41711	
+JO94_UKCOURTS_NI_JUDGE_8688	https://www.judiciaryni.uk/judicial-decisions/judiciary/8688?page=0	PASS	html-anchors	10	200	39992	
+JO94_UKCOURTS_SCTS_JUDG_COURT_OF_SESSION	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	41077	
+JO94_UKCOURTS_SCTS_JUDG_COURT_OF_SESSION_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	38931	
+JO94_UKCOURTS_SCTS_JUDG_HIGH_COURT_OF_JUSTICIARY	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	43873	
+JO94_UKCOURTS_SCTS_JUDG_HIGH_COURT_OF_JUSTICIARY_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	38286	
+JO94_UKCOURTS_SCTS_JUDG_NATIONAL_PERSONAL_INJURY_COURT	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	36487	
+JO94_UKCOURTS_SCTS_JUDG_NATIONAL_PERSONAL_INJURY_COURT_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	28	200	9900	
+JO94_UKCOURTS_SCTS_JUDG_SHERIFF_APPEAL_COURT	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	1	200	456	
+JO94_UKCOURTS_SCTS_JUDG_SHERIFF_APPEAL_COURT_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	1	200	456	
+JO94_UKCOURTS_SCTS_JUDG_SHERIFF_APPEAL_COURT_CIVIL	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	39875	
+JO94_UKCOURTS_SCTS_JUDG_SHERIFF_APPEAL_COURT_CIVIL_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	61	200	26167	
+JO94_UKCOURTS_SCTS_JUDG_SHERIFF_APPEAL_COURT_CRIMINAL	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	43862	
+JO94_UKCOURTS_SCTS_JUDG_SHERIFF_APPEAL_COURT_CRIMINAL_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	20	200	9093	
+JO94_UKCOURTS_SCTS_JUDG_SHERIFF_COURT_CIVIL	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	33768	
+JO94_UKCOURTS_SCTS_JUDG_SHERIFF_COURT_CIVIL_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	37405	
+JO94_UKCOURTS_SCTS_JUDG_SHERIFF_COURT_CRIMINAL	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	3	200	1210	
+JO94_UKCOURTS_SCTS_JUDG_SHERIFF_COURT_CRIMINAL_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	1	200	482	
+JO94_UKCOURTS_SCTS_JUDG_UT_GENERAL_REGULATORY_CHAMBER	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	42	200	15248	
+JO94_UKCOURTS_SCTS_JUDG_UT_GENERAL_REGULATORY_CHAMBER_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	1	200	467	
+JO94_UKCOURTS_SCTS_JUDG_UT_HEALTH_AND_EDUCATION_CHAMBER	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	23	200	7896	
+JO94_UKCOURTS_SCTS_JUDG_UT_HEALTH_AND_EDUCATION_CHAMBER_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	1	200	464	
+JO94_UKCOURTS_SCTS_JUDG_UT_HOUSING_AND_PROPERTY_CHAMBER	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	36584	
+JO94_UKCOURTS_SCTS_JUDG_UT_HOUSING_AND_PROPERTY_CHAMBER_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	12	200	4479	
+JO94_UKCOURTS_SCTS_JUDG_UT_LOCAL_TAXATION_CHAMBER	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	49	200	18751	
+JO94_UKCOURTS_SCTS_JUDG_UT_LOCAL_TAXATION_CHAMBER_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	1	200	463	
+JO94_UKCOURTS_SCTS_JUDG_UT_SOCIAL_SECURITY_CHAMBER	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	32596	
+JO94_UKCOURTS_SCTS_JUDG_UT_SOCIAL_SECURITY_CHAMBER_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	1	200	436	
+JO94_UKCOURTS_SCTS_JUDG_UT_TAX_CHAMBER	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	6	200	2178	
+JO94_UKCOURTS_SCTS_JUDG_UT_TAX_CHAMBER_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	2	200	710	
+JO94_UKCOURTS_SCTS_JUDG_ALL_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	35377	
+JO94_UKCOURTS_SCTS_ROLL_HIGH_COURT	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	20266	
+JO94_UKCOURTS_SCTS_ROLL_HIGH_COURT_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	11	200	2283	
+JO94_UKCOURTS_SCTS_ROLL_SHERIFF_COURT_CRIMINAL	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	20939	
+JO94_UKCOURTS_SCTS_ROLL_SHERIFF_COURT_CRIMINAL_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	70	200	14360	
+JO94_UKCOURTS_SCTS_ROLL_JUSTICE_OF_THE_PEACE_COURT	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	22195	
+JO94_UKCOURTS_SCTS_ROLL_JUSTICE_OF_THE_PEACE_COURT_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	12	200	2742	
+JO94_UKCOURTS_SCTS_ROLL_SHERIFF_COURT_CIVIL	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	100	200	28568	
+JO94_UKCOURTS_SCTS_ROLL_SHERIFF_COURT_CIVIL_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	23	200	7515	
+JO94_UKCOURTS_SCTS_ROLL_NATIONAL_PERSONAL_INJURY_COURT	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	29	200	8694	
+JO94_UKCOURTS_SCTS_ROLL_NATIONAL_PERSONAL_INJURY_COURT_SEARCH	https://api.pa.web.scotcourts.gov.uk/web/search	PASS	json:results	1	200	371	
+JO94_UKCOURTS_OLDBAILEY_TRIAL_TEXT	https://www.dhi.ac.uk/api/data/oldbailey_record?text=Smith	PASS	json:hits.hits	10	200	12287	
+JO94_UKCOURTS_OLDBAILEY_TRIAL_SURNAME	https://www.dhi.ac.uk/api/data/oldbailey_record?surname=Smith	PASS	json:hits.hits	10	200	13669	
+JO94_UKCOURTS_OLDBAILEY_PERSON_SURNAME	https://www.dhi.ac.uk/api/data/oldbailey_person?surname=Smith	PASS	json:hits.hits	10	200	25046	
+JO94_UKCOURTS_SRA_RECENT_DECISIONS	https://www.sra.org.uk/contact-centre/rss/recent-decisions/	PASS	rss	100	200	31991	
+JO94_UKCOURTS_BSB_DISCIPLINARY_FINDINGS	https://www.barstandardsboard.org.uk/for-the-public/search-a-barristers-record/past-disciplinary-findings.html?q=&page=1	PASS	html-anchors	20	200	79688	
+JO94_UKCOURTS_SWE_HEARINGS	https://www.socialworkengland.org.uk/concerns/hearings-and-decisions/hearings-decisions/?page=1	PASS	html-table	10	200	158724	header=Registered Name|Registration Number|Hearing type|Hearing date|Outcome
+JO94_UKCOURTS_OLDBAILEY_ORDINARY_TEXT	https://www.dhi.ac.uk/api/data/oldbailey_oa?text=Smith	PASS	json:hits.hits	10	200	123429	
+JO94_UKCOURTS_OLDBAILEY_ORDINARY_SURNAME	https://www.dhi.ac.uk/api/data/oldbailey_oa?surname=Smith	PASS	json:hits.hits	10	200	123428	
+JO94_UKCOURTS_FOS_DECISIONS	https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=&Sort=date	PASS	html-anchors	10	200	111936	
+JO94_UKCOURTS_FOS_DECISIONS_BANKING	https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=&IndustrySectorID%5B1%5D=1&Sort=date	PASS	html-anchors	10	200	112005	
+JO94_UKCOURTS_FOS_DECISIONS_INVESTMENT	https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=&IndustrySectorID%5B2%5D=2&Sort=date	PASS	html-anchors	10	200	112082	
+JO94_UKCOURTS_FOS_DECISIONS_INSURANCE	https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=&IndustrySectorID%5B3%5D=3&Sort=date	PASS	html-anchors	10	200	112037	
+JO94_UKCOURTS_FOS_DECISIONS_PPI	https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=&IndustrySectorID%5B4%5D=4&Sort=date	PASS	html-anchors	10	200	111955	
+JO94_UKCOURTS_FOS_DECISIONS_CMC	https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=&IndustrySectorID%5B5%5D=5&Sort=date	PASS	html-anchors	10	200	112018	
+JO94_UKCOURTS_FOS_DECISIONS_FUNERAL	https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=&IndustrySectorID%5B6%5D=6&Sort=date	PASS	html-anchors	10	200	112101	
+JO94_UKCOURTS_NMC_SUSPENSIONS_YEAR_MINUS_2	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/suspension-orders-index/suspension-orders-2024/	PASS	html-table	414	200	285269	header=Name|PIN|Part of register|Date Suspension imposed|Date last review|Suspension order review outcome
+JO94_UKCOURTS_NMC_SUSPENSIONS_YEAR_MINUS_3	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/suspension-orders-index/suspension-orders-2023/	PASS	html-table	257	200	233903	header=Name|PIN|Part of register|Date Suspension imposed|Date last review|Suspension order review outcome
+JO94_UKCOURTS_NMC_SUSPENSIONS_YEAR_MINUS_4	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/suspension-orders-index/suspension-orders-2022/	PASS	html-table	211	200	216037	header=Name|PIN|Part of register|Date Suspension imposed|Date last review|Suspension order review outcome
+JO94_UKCOURTS_NMC_SUSPENSIONS_YEAR_MINUS_5	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/suspension-orders-index/suspension-orders-2021/	PASS	html-table	30	200	158687	header=Name|PIN|Part of register|Date Suspension imposed|Date last review|Suspension order review outcome
+JO94_UKCOURTS_NMC_SUSPENSIONS_YEAR_MINUS_6	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/suspension-orders-index/suspension-orders-2020/	PASS	html-table	7	200	152353	header=Name|PIN|Part of register|Date Suspension imposed|Date last review|Suspension order review outcome
+JO94_UKCOURTS_NMC_SUSPENSIONS_YEAR_MINUS_7	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/suspension-orders-index/suspension-orders-2019/	PASS	html-table	6	200	151963	header=Name|PIN|Part of register|Date Suspension imposed|Date last review|Suspension order review outcome
+JO94_UKCOURTS_NMC_CONDITIONS_YEAR_MINUS_2	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/conditions-of-practice-index/conditions-of-practice-orders-2024/	PASS	html-table	104	200	188659	header=Name|PIN|Part of register|Date Conditions of practice imposed|Date last reviewed|Conditions of pract
+JO94_UKCOURTS_NMC_CONDITIONS_YEAR_MINUS_3	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/conditions-of-practice-index/conditions-of-practice-orders-2023/	PASS	html-table	43	200	167147	header=Name|PIN|Part of register|Date Conditions of practice imposed|Date last reviewed|Conditions of pract
+JO94_UKCOURTS_NMC_CONDITIONS_YEAR_MINUS_4	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/conditions-of-practice-index/conditions-of-practice-orders-2022/	PASS	html-table	17	200	156778	header=Name|PIN|Part of register|Date Conditions of practice imposed|Date last reviewed|Conditions of pract
+JO94_UKCOURTS_NMC_CONDITIONS_YEAR_MINUS_5	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/conditions-of-practice-index/conditions-of-practice-orders-2021/	PASS	html-table	12	200	155541	header=Name|PIN|Part of register|Date Conditions of practice imposed|Date last reviewed|Conditions of pract
+JO94_UKCOURTS_NMC_CONDITIONS_YEAR_MINUS_6	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/conditions-of-practice-index/conditions-of-practice-orders-2020/	PASS	html-table	2	200	153215	header=Name|PIN|Part of register|Date Conditions of practice imposed|Date last reviewed|Conditions of pract
+JO94_UKCOURTS_NMC_CONDITIONS_YEAR_MINUS_7	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/conditions-of-practice-index/conditions-of-practice-orders-2019/	PASS	html-table	2	200	153224	header=Name|PIN|Part of register|Date Conditions of practice imposed|Date last reviewed|Conditions of pract
+JO94_UKCOURTS_NMC_CONDITIONS_YEAR_MINUS_8	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/conditions-of-practice-index/conditions-of-practice-orders-2018/	PASS	html-table	4	200	153605	header=Name|PIN|Part of register|Date Conditions of practice imposed|Date last reviewed|Conditions of pract
+JO94_UKCOURTS_NMC_CONDITIONS_YEAR_MINUS_9	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/conditions-of-practice-index/conditions-of-practice-orders-2017/	PASS	html-table	2	200	153181	header=Name|PIN|Part of register|Date Conditions of practice imposed|Date last reviewed|Conditions of pract
+JO94_UKCOURTS_NMC_HEARINGS_THIS_MONTH	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/hearings-December-2026/	PASS	html-table	96	200	179602	header=Name & PIN|Part of register|Venue & dates of hearing|County where allegation took place|Committee–He
+JO94_UKCOURTS_NMC_HEARINGS_PREV_MONTH	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/hearings-November-2026/	PASS	html-table	132	200	195905	header=Name & PIN|Part of register|Venue & dates of hearing|County where allegation took place|Committee–He
+JO94_UKCOURTS_NMC_HEARINGS_NEXT_MONTH	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/hearings-January-2027/	PASS	html-table	43	200	158523	header=Name & PIN|Part of register|Venue & dates of hearing|County where allegation took place|Committee–He
+JO94_UKCOURTS_NMC_SUSPENSIONS_THIS_YEAR	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/suspension-orders-index/suspension-orders-2026/	PASS	html-table	576	200	337391	header=Name|PIN|Part of register|Date Suspension imposed|Date last review|Suspension order review outcome
+JO94_UKCOURTS_NMC_SUSPENSIONS_PREV_YEAR	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/suspension-orders-index/suspension-orders-2025/	PASS	html-table	518	200	320640	header=Name|PIN|Part of register|Date Suspension imposed|Date last review|Suspension order review outcome
+JO94_UKCOURTS_NMC_CONDITIONS_THIS_YEAR	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/conditions-of-practice-index/conditions-of-practice-orders-2026/	PASS	html-table	317	200	259903	header=Name|PIN|Part of register|Date Conditions of practice imposed|Date last reviewed|Conditions of pract
+JO94_UKCOURTS_NMC_CONDITIONS_PREV_YEAR	https://www.nmc.org.uk/concerns-nurses-midwives/hearings/hearings-sanctions/conditions-of-practice-index/conditions-of-practice-orders-2025/	PASS	html-table	232	200	234468	header=Name|PIN|Part of register|Date Conditions of practice imposed|Date last reviewed|Conditions of pract

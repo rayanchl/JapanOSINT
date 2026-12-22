@@ -1,2 +1,96 @@
 id	url	reason
 JO94_USSEXOFF_IOWA_COUNTY	https://www.iowasexoffender.gov/api/search/results.json?countyname={q}&per_page=100&page=1	FILTER_IGNORED under --check-filter: an unknown county name returns the whole registry (100 of 7,253 on page 1), so the countyname parameter is not a filter for an arbitrary entity
+JO94_USSEXOFF_NSOPW	https://www.nsopw.gov/search-public-sex-offender-registries	TERMS: the Dru Sjodin NSOPW Conditions of Use (nsopw.gov/conditions-use, read 2026-12-21) bind the user "to not perform any actions on this Website, such as automated searching"; the public search also sits behind a Continue/accept gate. Not automated. The jurisdiction configuration endpoint was read once only to enumerate state/tribal registry sites
+JO94_USSEXOFF_TTSORS_TRIBAL	https://<tribe>.nsopw.gov/Search/Name	CAPTCHA: the SMART Office Tribe and Territory Sex Offender Registry System public sites (126 tribal *.nsopw.gov tenants plus americansamoa, cnmi, usvi .nsopw.gov, per nsopw-api.ojp.gov jurisdictions/configuration) post every name/location search with a Google reCAPTCHA response (CaptchaResponse required). Platform rejected as a whole; no tenant probed further
+JO94_USSEXOFF_USVI	https://usvi.nsopw.gov/Search/Name	CAPTCHA: TTSORS tenant, reCAPTCHA on search (see JO94_USSEXOFF_TTSORS_TRIBAL)
+JO94_USSEXOFF_OFFENDERWATCH	https://www.icrimewatch.net/index.php?AgencyID=55149	ANTI-BOT: Watch Systems OffenderWatch public portals (icrimewatch.net, sheriffalerts.com, communitynotification.com; the state registries of AL, CT, IN, LA, NM, OH, RI, UT, WA, WY and hundreds of sheriff tenants) answer 403 "Attention Required! | Cloudflare" challenge to a plain client. Not bypassed. Platform rejected as a whole
+JO94_USSEXOFF_AZ_ICRIMEWATCH_CSV	http://icrimewatch.net/az_offenders.csv	ANTI-BOT: the Arizona DPS-linked full offender CSV on icrimewatch.net answers 403 Cloudflare challenge
+JO94_USSEXOFF_TX_DPS_EXPORT	https://sor.dps.texas.gov/PublicSite/Home/Export/Download	LOGIN: the free Texas DPS registry download redirects to /PublicSite/Profile/Security/Login; the name search is a POST bound to an ASP.NET __RequestVerificationToken session. Not reachable without an account/session token
+JO94_USSEXOFF_TX_DPS_MOSTWANTED_SO	https://www.dps.texas.gov/Texas10MostWanted/MostWanted/SexOffenders	NET_ERR: connect timeout from this vantage (2026-12-21); re-probe from a US vantage
+JO94_USSEXOFF_MN_DOC	https://coms.doc.state.mn.us/PublicRegistrantSearch/results/index?Group=10	ANTI-BOT: Radware/perfdrive bot manager (stormcaster.js, validate.perfdrive.com) fronts the Minnesota DOC public registrant search
+JO94_USSEXOFF_MN_BCA_POR	https://por.state.mn.us/OffenderSearch.html	NET_ERR: connect timeout from this vantage
+JO94_USSEXOFF_HI	https://sexoffenders.ehawaii.gov/coveredoffender/search	CAPTCHA: the Hawaii covered offender search form carries a CAPTCHA and a _csrf token
+JO94_USSEXOFF_ND	https://sexoffender.nd.gov/offender/name-search	TOKEN: name/location searches are POSTs requiring an ASP.NET __RequestVerificationToken from a session; no GET or API listing found
+JO94_USSEXOFF_GA_GBI	https://state.sor.gbi.ga.gov/sort_public	TERMS GATE: ASP.NET ConditionsOfUse.Aspx click-through (viewstate POST) before any search; not automated
+JO94_USSEXOFF_MS_DPS	https://state.sor.dps.ms.gov/	TERMS GATE: ConditionsOfUse.Aspx click-through (same vendor layout as GA/KS)
+JO94_USSEXOFF_KS_KBI	https://www.kbi.ks.gov/registeredoffender/	TERMS GATE: ConditionsOfUse.Aspx btnAgree viewstate click-through
+JO94_USSEXOFF_ME	https://apps.web.maine.gov/cgi-bin/sor/index.pl	TERMS GATE: every search form requires ticking an "Accept Agreement" box binding the user to the registry's terms
+JO94_USSEXOFF_WV	https://apps.wv.gov/StatePolice/SexOffender/	TERMS GATE: redirects to Disclaimer/AcceptOrDeclineDisclaimer POST
+JO94_USSEXOFF_PA	https://www.meganslaw.psp.pa.gov/Search/NameSearch	TERMS GATE + TOKEN: Home/AcceptTerms POST with an AJAX anti-forgery token
+JO94_USSEXOFF_CA	https://www.meganslaw.ca.gov/	TERMS GATE: redirects to /Disclaimer before any search
+JO94_USSEXOFF_CO_CBI	https://apps.colorado.gov/apps/dps/sor/search/search-advanced.jsf	TERMS GATE: search-agreement.jsf before the JSF (viewstate) search; detail pages are GET but there is no list or search reachable without the agreement
+JO94_USSEXOFF_AR	https://www.ark.org/offender-search/index.php	CAPTCHA on the search page
+JO94_USSEXOFF_DE	https://sexoffender.dsp.delaware.gov/	CAPTCHA on the search page
+JO94_USSEXOFF_SD	https://sor.sd.gov	CAPTCHA on the search page
+JO94_USSEXOFF_VA	https://www.vspsor.com/	CAPTCHA on the search page
+JO94_USSEXOFF_MI	https://mspsor.com/	CAPTCHA on the search page
+JO94_USSEXOFF_FL_FDLE	https://offender.fdle.state.fl.us/offender/sops/home.jsf	NET_ERR: connect timeout from this vantage (2026-12-21); re-probe from a US vantage
+JO94_USSEXOFF_ID_ISP	https://apps.isp.idaho.gov/sor_id/	NET_ERR: connect timeout from this vantage
+JO94_USSEXOFF_KY_KSP	http://kspsor.state.ky.us/	NET_ERR: connect timeout from this vantage
+JO94_USSEXOFF_MO_MSHP	https://www.mshp.dps.missouri.gov/CJ38/search.jsp	NET_ERR: connect timeout from this vantage
+JO94_USSEXOFF_NE	https://sor.nebraska.gov/	NET_ERR: connect timeout from this vantage
+JO94_USSEXOFF_NV	https://sexoffenders.nv.gov/	NET_ERR: connect timeout from this vantage
+JO94_USSEXOFF_NC_SBI	https://sexoffender.ncsbi.gov/	NET_ERR: connect timeout from this vantage
+JO94_USSEXOFF_OR	https://sexoffenders.oregon.gov/	NET_ERR: connect timeout from this vantage
+JO94_USSEXOFF_PR	https://sor.cjis.pr.gov/	NET_ERR: connect timeout from this vantage
+JO94_USSEXOFF_TN_TBI	https://sor.tbi.tn.gov/home	NET_ERR: connect timeout from this vantage
+JO94_USSEXOFF_TN_METH	https://apps.tn.gov/methor/	NET_ERR: connect timeout from this vantage (TBI methamphetamine offender registry)
+JO94_USSEXOFF_WI_DOC	https://appsdoc.wi.gov/public	NET_ERR: connect timeout from this vantage
+JO94_USSEXOFF_MD_DPSCS	https://www.dpscs.state.md.us/sorSearch/search.do	NET_ERR: host does not resolve from this vantage (the dpscs.maryland.gov landing page links here after a disclaimer popup)
+JO94_USSEXOFF_NJ	https://www.njsp.njoag.gov/sex-offender-registry/	NET_ERR: host does not resolve from this vantage
+JO94_USSEXOFF_NH	https://business.nh.gov/NSOR/search.aspx	HTTP 403 from this vantage
+JO94_USSEXOFF_OK_DOC	https://sors.doc.ok.gov/	HTTP 403 from this vantage
+JO94_USSEXOFF_SC_SLED	https://scor.sled.sc.gov	HTTP 403 from this vantage
+JO94_USSEXOFF_MT_SVOW	https://app.doj.mt.gov/apps/svow/	HTTP 500 on the landing page; Montana's registry is already read through its published ArcGIS layers (JO94_USSEXOFF_MT_SVOR_*)
+JO94_USSEXOFF_HILLSBOROUGH_FL_ANIMAL_ABUSER	https://app.hillsboroughcounty.org/caar.api/api/public-registry	NET_ERR: connect timeout from this vantage (the JSON API behind hcfl.gov's animal abuser registry app); re-probe from a US vantage
+JO94_USSEXOFF_TN_ANIMAL_ABUSER	https://www.tn.gov/tbi/divisions/cjis-division/animal-abuser-registry.html	HTTP 403 from this vantage
+JO94_USSEXOFF_SUFFOLK_NY_ANIMAL_ABUSE	https://www.suffolkcountyny.gov/Departments/Police-Department/Animal-Abuse-Registry	HTTP 403 from this vantage
+JO94_USSEXOFF_IOWA_OCI	https://www.iowasexoffender.gov/api/search/results.json?isor={q}&per_page=100&page=1	FILTER_UNCHECKED: the API answers 400 to a non-numeric impossible entity, so --check-filter could not compare; not proven
+JO94_USSEXOFF_IOWA_POSTALCODE	https://www.iowasexoffender.gov/api/search/results.json?postalcode={q}&per_page=100&page=1	FILTER_IGNORED (curl, 2026-12-21): postalcode=00000 returns the whole registry (7,256)
+JO94_USSEXOFF_IOWA_UPDATED_WEEK	https://www.iowasexoffender.gov/api/search/results.json?updated=week&per_page=100&page=1	FILTER_IGNORED: updated=week returns the whole registry; only updated=today is honoured
+JO94_USSEXOFF_AGOL_MKATTA_2019	https://services6.arcgis.com/LIvKKeLD11lMmJuJ/arcgis/rest/services/Sex_Offender_Restriction/FeatureServer/1	WRONG DATA: layer named Sex_Offender_Locations 2019 holds schools and parks (restriction sites), not offenders
+JO94_USSEXOFF_AGOL_SHERMAN_TX	https://services7.arcgis.com/iMHDvyzuG2Q2tuit/arcgis/rest/services/Sex_Offender_Restricted_Living_Area_(View)/FeatureServer/1	WRONG DATA: layer "Sex Offender (Portal)" holds parks/restricted sites, not offenders
+JO94_USSEXOFF_AGOL_MOCITY	https://services2.arcgis.com/6vRbgYSxztFGZwla/arcgis/rest/services/OffenderResidence/FeatureServer/0	PLACEHOLDER DATA: records read "FirstName LastName" / "1234 Pkwy" template values
+JO94_USSEXOFF_AGOL_CSULB	https://services3.arcgis.com/vq5vGR4r1YX7ueLg/arcgis/rest/services/JW_Sex_Offenders_List/FeatureServer/0	FABRICATED: student layer whose names are sitcom characters (Joey, Ross, Chandler, Tribbiani); not registry data
+JO94_USSEXOFF_AGOL_NAPERVILLE_DEMO	https://services1.arcgis.com/Ezk9fcjSUkeadg6u/arcgis/rest/services/Naperville2Harrison_WFL1/FeatureServer/1	FABRICATED: Esri Naperville demo dataset (sex offenders, probationers, parolees; LASTEDITOR Esri, synthetic names) re-published by a student; layers 1, 2, 3 all rejected
+JO94_USSEXOFF_AGOL_WYLIE_TX_POOLS	https://services7.arcgis.com/6qzfxgiNv7oGnzvU/arcgis/rest/services/Sex_Offender_Restriction_Zones_WFL1/FeatureServer/0	WRONG DATA: geocoded sheet of public pools (restriction sites), not offenders
+JO94_USSEXOFF_AGOL_WYLIE_TX_GEOCODE	https://services7.arcgis.com/6qzfxgiNv7oGnzvU/arcgis/rest/services/Sex_Offenders/FeatureServer/0	NO PERSON FIELDS: geocoder output (addresses only, no name or registrant field)
+JO94_USSEXOFF_AGOL_TRUMBULL_ADTOTTEN	https://services9.arcgis.com/QHwoM7KzeMggLpDm/arcgis/rest/services/Sex_Offender_Map_WFL1/FeatureServer/1	DUPLICATE: a third-party copy of the Trumbull County, Ohio registrants the county's own layer (JO94_USSEXOFF_TRUMBULL_OH) already serves
+JO94_USSEXOFF_AGOL_MADISON_SD_CSV	https://services7.arcgis.com/xhAvLANSTpewDYGe/arcgis/rest/services/Sex_Offender_Locations_WFL1/FeatureServer/32	DUPLICATE: the CSV table behind layer 0 (JO94_USSEXOFF_MADISON_SD), same records
+JO94_USSEXOFF_AGOL_MOLINE_COPY	https://services.arcgis.com/lqsw3Y2lFZx0ifEV/arcgis/rest/services/Sex_Offenders_ArcGISOnline/FeatureServer/0	DUPLICATE: an older copy of the Moline PD registrants JO94_USSEXOFF_MOLINE_IL_PD serves
+JO94_USSEXOFF_AGOL_ROCHESTER_COPIES	https://services2.arcgis.com/OMXKx0risTcnqvni/arcgis/rest/services/Sex_Offenders/FeatureServer/0	DUPLICATE: OMXKx0risTcnqvni Sex_Offenders, Sex_Offenders_1023, Sex_Offenders_(1) and CQb3HPZZHBLORNXf Sex_Offenders are student copies of the same Rochester NY list JO94_USSEXOFF_ROC_NY_RIT serves
+JO94_USSEXOFF_AGOL_DC_COPIES	https://services1.arcgis.com/HmwnYiJTBZ4UkySc/arcgis/rest/services/RegisteredSexOffendersDC_WFL1/FeatureServer/0	DUPLICATE: copies of the DC registry (also the -Home and LivingNearSchools services, and xnOV358bj0tLwxji connecting lines) that JO94_USSEXOFF_DC_DATAGATE_ALL reads live
+JO94_USSEXOFF_AGOL_BALTIMORE_COPIES	https://services2.arcgis.com/OZRBqOnoJCmszN2T/arcgis/rest/services/Baltimore_Gun_Offenders_Registry/FeatureServer/0	DUPLICATE: OZRBqOnoJCmszN2T (two services), igNkUJZ7SGoMjDNi Gun_Offenders and the baltegis MapServer twin all repeat the Baltimore gun offender registry JO94_USSEXOFF_BALTIMORE_GUN reads
+JO94_USSEXOFF_AGOL_WTCQ_COPY	https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/Sex_Offender/FeatureServer/11	DUPLICATE: same publisher's twin of Sex_Offender_Map_WFL1/11 already in hp3b61_us.c
+JO94_USSEXOFF_AGOL_MIAMI_DAYCARE	https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/SexPred_Prop2/FeatureServer/0	WRONG DATA: day-care/school properties for predator buffers, not offenders
+JO94_USSEXOFF_AGOL_LUBBOCK_FREE	https://services2.arcgis.com/eYXun6c1pgy8Qpta/arcgis/rest/services/Offender_Free0109/FeatureServer/0	WRONG DATA: offender-free zones (premises), not offenders
+JO94_USSEXOFF_AGOL_KD1J	https://services.arcgis.com/kd1jFI4TM5bZHeP8/arcgis/rest/services/SexOffender_WFL1/FeatureServer/0	WRONG DATA: geocoded provider locations with no offender fields
+JO94_USSEXOFF_GUAM_ALL	https://soregistry.guamcourts.gov/directory/map_data.json	AGENT (bisected 2026-12-22): the Judiciary of Guam registry answers 403 to the engine agent, HA_NOCOLLECTOR and HA_CONTACT and 200 to HA_COMPAT; the probe (2026-12-22) read HTTP_ERR Forbidden. Needs a `soregistry.guamcourts.gov HA_COMPAT` line in core/host_agents.def (outside this beat's files); restore the three GUAM rows (863 registrants, last_name and failed-to-register filters) once it is added
+JO94_USSEXOFF_GUAM_LASTNAME	https://soregistry.guamcourts.gov/directory/map_data.json?last_name={q}	AGENT: same host as JO94_USSEXOFF_GUAM_ALL; needs the HA_COMPAT host_agents.def entry
+JO94_USSEXOFF_GUAM_FAILED_TO_REGISTER	https://soregistry.guamcourts.gov/directory/map_data.json?keyword=&is_failed_to_register=1	AGENT: same host as JO94_USSEXOFF_GUAM_ALL; needs the HA_COMPAT host_agents.def entry
+JO94_USSEXOFF_NY_DCJS	https://sor.criminaljustice.ny.gov/SomsPUB/api/filter/searchOffender	CAPTCHA: the New York DCJS public registry app (SomsPUB) sends g-recaptcha-response with its searchOffender and getOffenderDetails API calls (read from /SomsPUB/assets/index.js, 2026-12-22)
+JO94_USSEXOFF_VT	https://secure.vermont.gov/DPS/sor/	VENDOR ANTI-BOT: the Vermont registry page redirects to communitynotification.com (OffenderWatch), 403 from here; see JO94_USSEXOFF_OFFENDERWATCH
+JO94_USSEXOFF_NM	https://www.nmsexoffender.com/	BLOCKED: "Error. Page cannot be displayed. Please contact your service provider" to any request from this vantage (2026-12-22)
+JO94_USSEXOFF_MA_SORB	https://sorb.chs.state.ma.us/	NO SEARCH REACHABLE: the host serves a DCJIS logo page only; mass.gov answers 403 from this vantage
+JO94_USSEXOFF_WV_OPENFOX	https://apps.wv.gov/StatePolice/SexOffender/	TERMS GATE: redirects to /Disclaimer?continueToUrl= (the West Virginia State Police registry, a CPI OpenFox client); the CPI sorpublic /sor-server/public API does not exist on this host (404)
+JO94_USSEXOFF_MO_MSHP_NSOR_GIS	https://www.mshp.dps.mo.gov/arcgis/rest/services/NSOR/MapServer	NET_ERR: connect timeout from this vantage (Missouri State Highway Patrol registry map service); re-probe from a US vantage
+JO94_USSEXOFF_TN_TBI_SOR_GIS	https://tnmap.tn.gov/arcgis/rest/services/PUBLIC_SAFETY/TBI_SEX_OFFENDER_REGISTRY/MapServer	NET_ERR: TLS handshake timeout from this vantage (TBI registry points, nightly); re-probe from a US vantage
+JO94_USSEXOFF_CONWAY_AR_GIS	https://data.conwayarkansas.gov/arcgis/rest/services/conwaypd/SexOffenderLocations/MapServer	NET_ERR: connect timeout (data.conwayarkansas.gov) and maps.conwayarkansas.gov does not resolve from this vantage
+JO94_USSEXOFF_FREDERICK_MD_GIS	https://maps.frederickcountymd.gov/arcgis/rest/services/PublicSafety/Law_Enforcement/MapServer	NET_ERR: connect timeout from this vantage (layer list names a Registered Sex Offenders layer)
+JO94_USSEXOFF_ST_CHARLES_MO_GIS	https://gis.sccmo.org/scc_gis/rest/services/appservices/sexoffender_tracker/MapServer	HTTP 403 from this vantage (gis.sccmo.org and gis-dev.sccmo.org)
+JO94_USSEXOFF_JOHNSON_IA_GIS	https://gis.johnsoncountyiowa.gov/arcgis/rest/services	HTTP 403 from this vantage; the services found by search are restriction zones, not registrants
+JO94_USSEXOFF_CLERMONT_OH_SHERIFF_GIS	https://maps.clermontcountyohio.gov/server/rest/services/WMAS/Sheriff/MapServer	WRONG DATA: the sheriff's residency service holds schools, day-care centres and 1000 ft buffers only, no registrants
+JO94_USSEXOFF_ROWLETT_TX_PROHIBITED	https://emap.rowlett.com/arcgis/rest/services/OnlineServices/SexOffenderProhibitedZones/MapServer/0	WRONG DATA: prohibited properties (schools, parks), not registrants; the registrant layer is JO94_USSEXOFF_ROWLETT_TX
+JO94_USSEXOFF_AGOL_PONCA_CITY_OK	https://services6.arcgis.com/Dosymvda4OueTcnj/arcgis/rest/services/SexoffenderOnlineMap/FeatureServer	WRONG DATA: playgrounds, day cares, parcels and 2000 ft buffers only; no registrant layer
+JO94_USSEXOFF_AGOL_FULTON_GA_RELOCATING	https://services1.arcgis.com/AQDHTHDrZzfsFsB5/arcgis/rest/services/SexOffenderRelocatingMapViewerAGOL/FeatureServer	WRONG DATA: schools, colleges, day cares, religious places, parks, libraries and address labels; no registrant layer
+JO94_USSEXOFF_AGOL_DEKALB_GA_ZONES	https://dcgis.dekalbcountyga.gov/hosted/rest/services/Sex_Offender_Exclusion_Zones/FeatureServer	WRONG DATA: exclusion zones and facility sites, not registrants (also IxVN2oUE9EYLSnPE Sex_Offender_Registry_Data: libraries)
+JO94_USSEXOFF_AGOL_FORT_LAUDERDALE_AREAS	https://gis.fortlauderdale.gov/server/rest/services/SexOffenderArea/FeatureServer	WRONG DATA: permissible living areas (polygons), not registrants
+JO94_USSEXOFF_AGOL_HPGREEN_RSO	https://services3.arcgis.com/gtOFGDNHdftP2Pps/arcgis/rest/services/RSO/FeatureServer/0	UNKNOWN PROVENANCE: 11 parcel polygons with a registrant name ("RSO with 500 buffer", owner hpgreen); the item names no jurisdiction or source, so the record cannot be described truthfully
+JO94_USSEXOFF_AGOL_SCOTTH_DEMO	https://services2.arcgis.com/x7KBHxmNSSlSDovo/arcgis/rest/services/OffenderData_GIS_Project_ScottH/FeatureServer/0	FABRICATED: student project with invented names ("Banjo Dis", "Crazy Craig")
+JO94_USSEXOFF_AGOL_GCASH_OFFENDERS	https://services1.arcgis.com/GWbDzXVIBphv2Dgx/arcgis/rest/services/offenders/FeatureServer	FABRICATED: fall-2026 student layer with sitcom names (Carl Carlson)
+JO94_USSEXOFF_AGOL_ESRI_PSVT_DEMO	https://services1.arcgis.com/TTAKhneQUzcgqBHm/arcgis/rest/services/Situational_Awareness_New_Entry_Offender_All_Addresses/FeatureServer	DEMO DATA: Esri Canada public-safety solution template (owner shildebrand_esrica_psvt), not a registry
+JO94_USSEXOFF_AGOL_DC_STUDENT_COPIES	https://services1.arcgis.com/HmwnYiJTBZ4UkySc/arcgis/rest/services/SexOffendersLivingNearSchools_WFL1/FeatureServer	DUPLICATE: 2018 student copies (three services) of the DC registry that JO94_USSEXOFF_DC_DATAGATE_ALL reads live
+JO94_USSEXOFF_TULSA_ODS_SEARCH	https://codefortulsa.opendatasoft.com/api/explore/v2.1/catalog/datasets/registered-sex-offenders/records	NO ENTITY: the Code for Tulsa dataset (already a feed in hp3b65_ods.c) carries no name or street field, so no person or address pivot can be built on it
+JO94_USSEXOFF_DC_DATAGATE_OTHER_PARAMS	https://datagate.dc.gov/sexoffender/open/api/v1.0/sexoffenders?zip={q}	FILTER_IGNORED (curl, 2026-12-22): zip, address, ward, q and name all return the whole registry (1,044); only lastname and firstname filter
+JO94_USSEXOFF_CPI_DOB	https://sor.isp.illinois.gov/sor-server/public/offender/search	NOT AUTHORED: the CPI API's dob filter works on Illinois (1978-10-06 answered 7) but not Alaska, and the router has no birth-date entity type to route it; left for a later beat
+JO94_USSEXOFF_NY_ANIMAL_ABUSE_HERKIMER	https://herkimercountyny.gov/programs/animal-abuse-registry/	NET_ERR: connect timeout from this vantage; about 30 New York counties keep animal-abuser registries (Suffolk 403, Herkimer timeout here); re-probe from a US vantage

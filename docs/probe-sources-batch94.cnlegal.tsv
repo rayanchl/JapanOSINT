@@ -8,7 +8,7 @@ JO94_CNLEGAL_CSRC_HEBEI_PENALTIES	https://www.csrc.gov.cn/searchList/e838879760e
 JO94_CNLEGAL_CSRC_SHANXI_PENALTIES	https://www.csrc.gov.cn/searchList/085ed9d1e1dc437cb9945e961fb2f5a0?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	550574	
 JO94_CNLEGAL_CSRC_SHANXI_MEASURES	https://www.csrc.gov.cn/searchList/7de444553c114e0f9dd0b5de7733cf5f?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	236367	
 JO94_CNLEGAL_CSRC_INNERMONGOLIA_MEASURES	https://www.csrc.gov.cn/searchList/4c96602a020c4398adfc7123a48f2ee1?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	235008	
-JO94_CNLEGAL_CSRC_INNERMONGOLIA_PENALTIES	https://www.csrc.gov.cn/searchList/e4f2dbcdd85c4bac9a9e9a6f2d093d19?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	NET_ERR		0	0	0	_ssl.c:1063: The handshake operation timed out
+JO94_CNLEGAL_CSRC_INNERMONGOLIA_PENALTIES	https://www.csrc.gov.cn/searchList/e4f2dbcdd85c4bac9a9e9a6f2d093d19?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	690434	
 JO94_CNLEGAL_CSRC_LIAONING_MEASURES	https://www.csrc.gov.cn/searchList/58df751f822a42a0acb1abd7471c71f8?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	384167	
 JO94_CNLEGAL_CSRC_LIAONING_PENALTIES	https://www.csrc.gov.cn/searchList/94cc260b27d2430b8c39c21e4627cf2e?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	824361	
 JO94_CNLEGAL_CSRC_HEILONGJIANG_PENALTIES	https://www.csrc.gov.cn/searchList/370916bda2524acdb187191fbba13f44?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	608556	
@@ -20,11 +20,11 @@ JO94_CNLEGAL_CSRC_SHANGHAI_PENALTIES	https://www.csrc.gov.cn/searchList/c8318fc2
 JO94_CNLEGAL_CSRC_JIANGSU_MEASURES	https://www.csrc.gov.cn/searchList/9d6dfc15aa6144c8aea00f9878bdb1ce?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	192760	
 JO94_CNLEGAL_CSRC_JIANGSU_PENALTIES	https://www.csrc.gov.cn/searchList/b335834574a34e43874ef3dba68d5be5?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	411268	
 JO94_CNLEGAL_CSRC_ZHEJIANG_PENALTIES	https://www.csrc.gov.cn/searchList/441d2ae10ef240cbbcfca758a73356f2?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	397318	
-JO94_CNLEGAL_CSRC_ZHEJIANG_MEASURES	https://www.csrc.gov.cn/searchList/83e130eb74f74d458c81027715955391?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	NET_ERR		0	0	0	_ssl.c:1063: The handshake operation timed out
-JO94_CNLEGAL_CSRC_ANHUI_MEASURES	https://www.csrc.gov.cn/searchList/5efe954d7f8049128e04a5141fc23da6?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	468491	
+JO94_CNLEGAL_CSRC_ZHEJIANG_MEASURES	https://www.csrc.gov.cn/searchList/83e130eb74f74d458c81027715955391?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	182725	
+JO94_CNLEGAL_CSRC_ANHUI_MEASURES	https://www.csrc.gov.cn/searchList/5efe954d7f8049128e04a5141fc23da6?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	465140	
 JO94_CNLEGAL_CSRC_ANHUI_PENALTIES	https://www.csrc.gov.cn/searchList/83fb5344bde849ea8973f3715a680a15?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	735251	
 JO94_CNLEGAL_CSRC_FUJIAN_PENALTIES	https://www.csrc.gov.cn/searchList/3df69151384a46cf8c8d11584cff5e94?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	584144	
-JO94_CNLEGAL_CSRC_FUJIAN_MEASURES	https://www.csrc.gov.cn/searchList/e0d6aa56b3564735930b1cc078646d49?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	NET_ERR		0	0	0	_ssl.c:1063: The handshake operation timed out
+JO94_CNLEGAL_CSRC_FUJIAN_MEASURES	https://www.csrc.gov.cn/searchList/e0d6aa56b3564735930b1cc078646d49?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	227734	
 JO94_CNLEGAL_CSRC_JIANGXI_MEASURES	https://www.csrc.gov.cn/searchList/9520f36bb312424bbeffb08c4542d83c?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	209038	
 JO94_CNLEGAL_CSRC_JIANGXI_PENALTIES	https://www.csrc.gov.cn/searchList/97691c60bc9a4b96af8b79df53b13b74?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	99392	
 JO94_CNLEGAL_CSRC_SHANDONG_PENALTIES	https://www.csrc.gov.cn/searchList/3a1acab4996548faa7532b957ebf4f8e?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	731656	
@@ -37,7 +37,7 @@ JO94_CNLEGAL_CSRC_HUBEI_PENALTIES	https://www.csrc.gov.cn/searchList/f0a7388893f
 JO94_CNLEGAL_CSRC_HUNAN_MEASURES	https://www.csrc.gov.cn/searchList/2f087f7010fb43788a9015f21448447a?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	258568	
 JO94_CNLEGAL_CSRC_HUNAN_PENALTIES	https://www.csrc.gov.cn/searchList/9182876b7fe841d3a2990998f5b756f3?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	626977	
 JO94_CNLEGAL_CSRC_GUANGDONG_PENALTIES	https://www.csrc.gov.cn/searchList/02a93424320e46dea2631da827f96174?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	74848	
-JO94_CNLEGAL_CSRC_GUANGDONG_MEASURES	https://www.csrc.gov.cn/searchList/29a1328dc824498b89eae8e63c38837f?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	NET_ERR		0	0	0	_ssl.c:1063: The handshake operation timed out
+JO94_CNLEGAL_CSRC_GUANGDONG_MEASURES	https://www.csrc.gov.cn/searchList/29a1328dc824498b89eae8e63c38837f?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	76014	
 JO94_CNLEGAL_CSRC_GUANGXI_MEASURES	https://www.csrc.gov.cn/searchList/9b57abde8c1541239b97224e26ba1da3?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	150358	
 JO94_CNLEGAL_CSRC_GUANGXI_PENALTIES	https://www.csrc.gov.cn/searchList/f12807ebb0f948afaf7070627fadad7e?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	563911	
 JO94_CNLEGAL_CSRC_HAINAN_PENALTIES	https://www.csrc.gov.cn/searchList/6d27bb42929c46ae8487a14f41fab43b?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	808869	
@@ -48,7 +48,7 @@ JO94_CNLEGAL_CSRC_SICHUAN_PENALTIES	https://www.csrc.gov.cn/searchList/6cd6f0ccb
 JO94_CNLEGAL_CSRC_SICHUAN_MEASURES	https://www.csrc.gov.cn/searchList/c8ec4969173148c19b6d52afc6500b49?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	239812	
 JO94_CNLEGAL_CSRC_GUIZHOU_MEASURES	https://www.csrc.gov.cn/searchList/7f610f00f3b6435f9e7b730f125db5e6?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	156299	
 JO94_CNLEGAL_CSRC_GUIZHOU_PENALTIES	https://www.csrc.gov.cn/searchList/8bcfadbce6b74f178c37e6eafa9438b0?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	346393	
-JO94_CNLEGAL_CSRC_YUNNAN_PENALTIES	https://www.csrc.gov.cn/searchList/99481e931fc94d13b8592449acb386a4?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	NET_ERR		0	0	0	_ssl.c:1063: The handshake operation timed out
+JO94_CNLEGAL_CSRC_YUNNAN_PENALTIES	https://www.csrc.gov.cn/searchList/99481e931fc94d13b8592449acb386a4?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	11	200	423218	
 JO94_CNLEGAL_CSRC_YUNNAN_MEASURES	https://www.csrc.gov.cn/searchList/ebb6ce034bb84594a0f0c06fccecde9b?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	272506	
 JO94_CNLEGAL_CSRC_TIBET_PENALTIES	https://www.csrc.gov.cn/searchList/10f9fd2824c444ffafeaed5192682d55?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	16	200	653563	
 JO94_CNLEGAL_CSRC_TIBET_MEASURES	https://www.csrc.gov.cn/searchList/5860856427aa48a98445caad530c723d?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	272996	
@@ -58,7 +58,7 @@ JO94_CNLEGAL_CSRC_GANSU_PENALTIES	https://www.csrc.gov.cn/searchList/8e13b6a2963
 JO94_CNLEGAL_CSRC_GANSU_MEASURES	https://www.csrc.gov.cn/searchList/ab8c66c4e8b24a169ad3b8f93d6d7fab?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	183253	
 JO94_CNLEGAL_CSRC_QINGHAI_PENALTIES	https://www.csrc.gov.cn/searchList/439a663f89484376be17d4dcae953254?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	17	200	481608	
 JO94_CNLEGAL_CSRC_QINGHAI_MEASURES	https://www.csrc.gov.cn/searchList/989b26dfc95a4188b64b3f9d4895ddd9?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	217675	
-JO94_CNLEGAL_CSRC_NINGXIA_PENALTIES	https://www.csrc.gov.cn/searchList/45da89683b9d4a4c9657ebc12da2a73c?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	NET_ERR		0	0	0	_ssl.c:1063: The handshake operation timed out
+JO94_CNLEGAL_CSRC_NINGXIA_PENALTIES	https://www.csrc.gov.cn/searchList/45da89683b9d4a4c9657ebc12da2a73c?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	378858	
 JO94_CNLEGAL_CSRC_NINGXIA_MEASURES	https://www.csrc.gov.cn/searchList/90ada2ec65a44e3797cbb858e62ba748?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	230568	
 JO94_CNLEGAL_CSRC_XINJIANG_PENALTIES	https://www.csrc.gov.cn/searchList/3d0077b1d74e4965ade6bdf997d3fce3?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	577917	
 JO94_CNLEGAL_CSRC_XINJIANG_MEASURES	https://www.csrc.gov.cn/searchList/95e320eada3b4b2a8a0b319f991d392c?_isAgg=true&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1	PASS	json:data.results	20	200	254873	
@@ -79,7 +79,7 @@ JO94_CNLEGAL_NFRA_NINGBO_BUREAU	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectD
 JO94_CNLEGAL_NFRA_ZHEJIANG_BUREAU	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1195&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	10600	
 JO94_CNLEGAL_NFRA_ZHEJIANG_SUBBUREAUS	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1196&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	10725	
 JO94_CNLEGAL_NFRA_ANHUI_BUREAU	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1228&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11203	
-JO94_CNLEGAL_NFRA_ANHUI_SUBBUREAUS	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1229&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	10753	
+JO94_CNLEGAL_NFRA_ANHUI_SUBBUREAUS	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1229&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	10755	
 JO94_CNLEGAL_NFRA_JIANGSU_BUREAU	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1261&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	10750	
 JO94_CNLEGAL_NFRA_JIANGSU_SUBBUREAUS	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1262&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	10090	
 JO94_CNLEGAL_NFRA_SHANDONG_BUREAU	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1294&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12291	
@@ -128,14 +128,13 @@ JO94_CNLEGAL_NFRA_SICHUAN_SUBBUREAUS	https://www.nfra.gov.cn/cbircweb/DocInfo/Se
 JO94_CNLEGAL_NFRA_QINGHAI_BUREAU	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2078&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	10782	
 JO94_CNLEGAL_NFRA_QINGHAI_SUBBUREAUS	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2079&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	10720	
 JO94_CNLEGAL_NFRA_GANSU_BUREAU	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2111&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	13088	
-JO94_CNLEGAL_NFRA_GANSU_SUBBUREAUS	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2112&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12490	
+JO94_CNLEGAL_NFRA_GANSU_SUBBUREAUS	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2112&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12502	
 JO94_CNLEGAL_NFRA_XINJIANG_BUREAU	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2144&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	9778	
-JO94_CNLEGAL_NFRA_XINJIANG_SUBBUREAUS	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2145&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	9977	
+JO94_CNLEGAL_NFRA_XINJIANG_SUBBUREAUS	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2145&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	9971	
 JO94_CNLEGAL_NFRA_XIZANG_BUREAU	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2177&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12419	
 JO94_CNLEGAL_NFRA_XIZANG_SUBBUREAUS	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2178&pageSize=20&pageIndex=1	PASS	json:data.rows	16	200	9461	
 JO94_CNLEGAL_NFRA_NINGXIA_BUREAU	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2210&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12076	
 JO94_CNLEGAL_NFRA_NINGXIA_SUBBUREAUS	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2211&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12134	
-JO94_CNLEGAL_NFRA_HQ	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=4113&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	10280	
 JO94_CNLEGAL_SAFE_BEIJING_PENALTIES	https://www.safe.gov.cn/www/illegal/index?page=1&siteid=beijing	PASS	html-table	20	200	17696	header=序号|名称|发文日期|文号
 JO94_CNLEGAL_SAFE_TIANJIN_PENALTIES	https://www.safe.gov.cn/www/illegal/index?page=1&siteid=tianjin	PASS	html-table	15	200	16674	header=序号|名称|发文日期|文号
 JO94_CNLEGAL_SAFE_HEBEI_PENALTIES	https://www.safe.gov.cn/www/illegal/index?page=1&siteid=hebei	PASS	html-table	20	200	17849	header=序号|名称|发文日期|文号
@@ -158,7 +157,7 @@ JO94_CNLEGAL_SAFE_QINGDAO_PENALTIES	https://www.safe.gov.cn/www/illegal/index?pa
 JO94_CNLEGAL_SAFE_HENAN_PENALTIES	https://www.safe.gov.cn/www/illegal/index?page=1&siteid=henan	PASS	html-table	20	200	18023	header=序号|名称|发文日期|文号
 JO94_CNLEGAL_SAFE_HUBEI_PENALTIES	https://www.safe.gov.cn/www/illegal/index?page=1&siteid=hubei	PASS	html-table	20	200	17718	header=序号|名称|发文日期|文号
 JO94_CNLEGAL_SAFE_HUNAN_PENALTIES	https://www.safe.gov.cn/www/illegal/index?page=1&siteid=hunan	PASS	html-table	16	200	16806	header=序号|名称|发文日期|文号
-JO94_CNLEGAL_SAFE_GUANGDONG_PENALTIES	https://www.safe.gov.cn/www/illegal/index?page=1&siteid=guangdong	PASS	html-table	20	200	17679	header=序号|名称|发文日期|文号
+JO94_CNLEGAL_SAFE_GUANGDONG_PENALTIES	https://www.safe.gov.cn/www/illegal/index?page=1&siteid=guangdong	PASS	html-table	20	200	17627	header=序号|名称|发文日期|文号
 JO94_CNLEGAL_SAFE_SHENZHEN_PENALTIES	https://www.safe.gov.cn/www/illegal/index?page=1&siteid=shenzhen	PASS	html-table	20	200	17762	header=序号|名称|发文日期|文号
 JO94_CNLEGAL_SAFE_GUANGXI_PENALTIES	https://www.safe.gov.cn/www/illegal/index?page=1&siteid=guangxi	PASS	html-table	20	200	18260	header=序号|名称|发文日期|文号
 JO94_CNLEGAL_SAFE_HAINAN_PENALTIES	https://www.safe.gov.cn/www/illegal/index?page=1&siteid=hainan	PASS	html-table	16	200	16920	header=序号|名称|发文日期|文号
@@ -172,6 +171,163 @@ JO94_CNLEGAL_SAFE_GANSU_PENALTIES	https://www.safe.gov.cn/www/illegal/index?page
 JO94_CNLEGAL_SAFE_QINGHAI_PENALTIES	https://www.safe.gov.cn/www/illegal/index?page=1&siteid=qinghai	PASS	html-table	4	200	13634	header=序号|名称|发文日期|文号
 JO94_CNLEGAL_SAFE_NINGXIA_PENALTIES	https://www.safe.gov.cn/www/illegal/index?page=1&siteid=ningxia	PASS	html-table	3	200	13402	header=序号|名称|发文日期|文号
 JO94_CNLEGAL_SAFE_XINJIANG_PENALTIES	https://www.safe.gov.cn/www/illegal/index?page=1&siteid=xinjiang	PASS	html-table	14	200	16435	header=序号|名称|发文日期|文号
-JO94_CNLEGAL_CCGP_BLACKLIST	http://www.ccgp.gov.cn/cr/list?gp=1	PASS	html-table	100	200	223569	header=序号|企业名称|统一社会信用代码 （或组织机构代码）|企业地址|严重违法失信行为 的具体情形|处罚结果|处罚依据|处罚日期
-JO94_CNLEGAL_CCGP_BLACKLIST_BY_NAME	http://www.ccgp.gov.cn/cr/list?orgName=%E6%B5%B7%E5%8D%97%E4%B8%AD%E5%A4%A9%E7%89%A9%E4%B8%9A&gp=1	FILTER_UNCHECKED	html-table	1	200	21841	impossible-entity request came back HTTP_ERR (502 Bad Gateway); the comparison was not made
-JO94_CNLEGAL_CCGP_BLACKLIST_BY_CREDITCODE	http://www.ccgp.gov.cn/cr/list?orgCode=91520191MAAJL7XX6E&gp=1	EMPTY_RESULTSET	html-table	0	200	20324	header ['序号', '企业名称', '统一社会信用代码 （或组织机构代码）', '企业地址', '严重违法失信行为 的具体情形', '处罚结果'] but no data rows
+JO94_CNLEGAL_CCGP_BLACKLIST	http://www.ccgp.gov.cn/cr/list?gp=1	PASS	html-table	100	200	222239	header=序号|企业名称|统一社会信用代码 （或组织机构代码）|企业地址|严重违法失信行为 的具体情形|处罚结果|处罚依据|处罚日期
+JO94_CNLEGAL_CCGP_BLACKLIST_BY_NAME	http://www.ccgp.gov.cn/cr/list?gp=1	PASS	html-table	1	200	21835	header=序号|企业名称|统一社会信用代码 （或组织机构代码）|企业地址|严重违法失信行为 的具体情形|处罚结果|处罚依据|处罚日期
+JO94_CNLEGAL_CCGP_BLACKLIST_BY_CREDITCODE	http://www.ccgp.gov.cn/cr/list?gp=1	PASS	html-table	1	200	21550	header=序号|企业名称|统一社会信用代码 （或组织机构代码）|企业地址|严重违法失信行为 的具体情形|处罚结果|处罚依据|处罚日期
+JO94_CNLEGAL_NFRA_HQ_PENALTIES	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=4113&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	10280	
+JO94_CNLEGAL_PBC_JILIN_PENALTIES	https://changchun.pbc.gov.cn/changchun/124680/124698/124705/8e7ee956-1.html	PASS	html-anchors	13	200	35759	
+JO94_CNLEGAL_PBC_HUNAN_PENALTIES	https://changsha.pbc.gov.cn/changsha/130011/130029/130036/7deae701-1.html	PASS	html-anchors	21	200	40697	
+JO94_CNLEGAL_PBC_SICHUAN_PENALTIES	https://chengdu.pbc.gov.cn/chengdu/129320/129341/129350/c368223c-1.html	PASS	html-anchors	21	200	40410	
+JO94_CNLEGAL_PBC_CHONGQING_PENALTIES	https://chongqing.pbc.gov.cn/chongqing/107680/107897/107909/0f42a2da-1.html	PASS	html-anchors	21	200	39580	
+JO94_CNLEGAL_PBC_DALIAN_PENALTIES	https://dalian.pbc.gov.cn/dalian/123812/123830/123837/index.html	PASS	html-anchors	6	200	32910	
+JO94_CNLEGAL_PBC_FUJIAN_PENALTIES	https://fuzhou.pbc.gov.cn/fuzhou/126805/126823/126830/17179-1.html	PASS	html-anchors	23	200	39508	
+JO94_CNLEGAL_PBC_GUANGDONG_PENALTIES	https://guangzhou.pbc.gov.cn/guangzhou/129142/129159/129166/318c1324-1.html	PASS	html-anchors	21	200	39558	
+JO94_CNLEGAL_PBC_GUIZHOU_PENALTIES	https://guiyang.pbc.gov.cn/guiyang/113288/113306/113313/6cf9f205-1.html	PASS	html-anchors	21	200	37882	
+JO94_CNLEGAL_PBC_HEILONGJIANG_PENALTIES	https://haerbin.pbc.gov.cn/haerbin/112693/112776/112783/b29ed43f-1.html	PASS	html-anchors	21	200	40377	
+JO94_CNLEGAL_PBC_HAINAN_PENALTIES	https://haikou.pbc.gov.cn/haikou/132982/133000/133007/1b7d8dcd-1.html	PASS	html-anchors	13	200	34861	
+JO94_CNLEGAL_PBC_ZHEJIANG_PENALTIES	https://hangzhou.pbc.gov.cn/hangzhou/125268/125286/125293/16331-1.html	PASS	html-anchors	21	200	38994	
+JO94_CNLEGAL_PBC_ANHUI_PENALTIES	https://hefei.pbc.gov.cn/hefei/122364/122382/122389/f6609bab-1.html	PASS	html-anchors	21	200	40685	
+JO94_CNLEGAL_PBC_INNERMONGOLIA_PENALTIES	https://huhehaote.pbc.gov.cn/huhehaote/129797/129815/129822/a99e0bab-1.html	PASS	html-anchors	21	200	39715	
+JO94_CNLEGAL_PBC_SHANDONG_PENALTIES	https://jinan.pbc.gov.cn/jinan/120967/120985/120994/ab9bf3ed-1.html	PASS	html-anchors	21	200	38859	
+JO94_CNLEGAL_PBC_YUNNAN_PENALTIES	https://kunming.pbc.gov.cn/kunming/133736/133760/133767/cebe846a-1.html	PASS	html-anchors	21	200	39160	
+JO94_CNLEGAL_PBC_GANSU_PENALTIES	https://lanzhou.pbc.gov.cn/lanzhou/117067/117091/117098/9dda93d5-1.html	PASS	html-anchors	21	200	38236	
+JO94_CNLEGAL_PBC_XIZANG_PENALTIES	https://lasa.pbc.gov.cn/lasa/120480/120504/120511/index.html	PASS	html-anchors	6	200	31443	
+JO94_CNLEGAL_PBC_JIANGXI_PENALTIES	https://nanchang.pbc.gov.cn/nanchang/132372/132390/132397/c2687893-1.html	PASS	html-anchors	21	200	39448	
+JO94_CNLEGAL_PBC_JIANGSU_PENALTIES	https://nanjing.pbc.gov.cn/nanjing/117542/117560/117567/12561-1.html	PASS	html-anchors	21	200	38723	
+JO94_CNLEGAL_PBC_GUANGXI_PENALTIES	https://nanning.pbc.gov.cn/nanning/133346/133364/133371/19833-1.html	PASS	html-anchors	21	200	40485	
+JO94_CNLEGAL_PBC_LIAONING_PENALTIES	https://shenyang.pbc.gov.cn/shenyfh/108074/108127/108208/9b97ac7e-1.html	PASS	html-anchors	21	200	37888	
+JO94_CNLEGAL_PBC_HEBEI_PENALTIES	https://shijiazhuang.pbc.gov.cn/shijiazhuang/131442/131463/131472/d9009acd-1.html	PASS	html-anchors	21	200	39091	
+JO94_CNLEGAL_PBC_SHANXI_PENALTIES	https://taiyuan.pbc.gov.cn/taiyuan/133960/133981/133988/069899fb-1.html	PASS	html-anchors	21	200	38756	
+JO94_CNLEGAL_PBC_HUBEI_PENALTIES	https://wuhan.pbc.gov.cn/wuhan/123472/123493/123502/16682-1.html	PASS	html-anchors	21	200	38018	
+JO94_CNLEGAL_PBC_XINJIANG_PENALTIES	https://wulumuqi.pbc.gov.cn/wulumuqi/121755/121777/121784/14752-1.html	PASS	html-anchors	21	200	39321	
+JO94_CNLEGAL_PBC_SHAANXI_PENALTIES	https://xian.pbc.gov.cn/xian/129428/129449/129458/23967-1.html	PASS	html-anchors	21	200	37695	
+JO94_CNLEGAL_PBC_QINGHAI_PENALTIES	https://xining.pbc.gov.cn/xining/118239/118263/118270/31bd370b-1.html	PASS	html-anchors	21	200	37343	
+JO94_CNLEGAL_PBC_NINGXIA_PENALTIES	https://yinchuan.pbc.gov.cn/yinchuan/119983/120001/120008/index.html	PASS	html-anchors	14	200	34273	
+JO94_CNLEGAL_PBC_HENAN_PENALTIES	https://zhengzhou.pbc.gov.cn/zhengzhou/124182/124200/124207/d2e80a7e-1.html	PASS	html-anchors	21	200	40498	
+JO94_CNLEGAL_AMAC_MANAGER_SEARCH	https://gs.amac.org.cn/amac-infodisc/api/pof/manager/query?rand=0.1&page=0&size=100	PASS	json:content	1	200	1198	
+JO94_CNLEGAL_AMAC_MEMBER_SEARCH	https://gs.amac.org.cn/amac-infodisc/api/pof/pofMember?rand=0.1&page=0&size=20	PASS	json:content	20	200	5452	
+JO94_CNLEGAL_AMAC_FUND_SEARCH	https://gs.amac.org.cn/amac-infodisc/api/pof/fund?rand=0.1&page=0&size=100	PASS	json:content	100	200	64490	
+JO94_CNLEGAL_AMAC_ABS_SEARCH	https://gs.amac.org.cn/amac-infodisc/api/fund/abs?rand=0.1&page=0&size=20	PASS	json:content	20	200	7454	
+JO94_CNLEGAL_AMAC_CANCELLED_MANAGER_SEARCH	https://gs.amac.org.cn/amac-infodisc/api/cancelled/manager?rand=0.1&page=0&size=20	PASS	json:content	11	200	2756	
+JO94_CNLEGAL_AMAC_REGISTER_FLOW_SEARCH	https://gs.amac.org.cn/amac-infodisc/api/pof/manager/register-flow?rand=0.1&page=0&size=20	PASS	json:content	1	200	1120	
+JO94_CNLEGAL_AMAC_SECURITIES_PRODUCTS_BY_MANAGER	https://gs.amac.org.cn/amac-infodisc/api/pof/securities?rand=0.1&page=0&size=20	PASS	json:content	20	200	6599	
+JO94_CNLEGAL_AMAC_SUBFUND_PRODUCTS_BY_MANAGER	https://gs.amac.org.cn/amac-infodisc/api/pof/subfund?rand=0.1&page=0&size=20	PASS	json:content	20	200	10137	
+JO94_CNLEGAL_AMAC_PUBFUND_PRIVATE_PRODUCTS_BY_MANAGER	https://gs.amac.org.cn/amac-infodisc/api/pof/pubfund?rand=0.1&page=0&size=20	PASS	json:content	20	200	6121	
+JO94_CNLEGAL_AMAC_FUTURES_PRODUCTS_BY_MANAGER	https://gs.amac.org.cn/amac-infodisc/api/pof/futures?rand=0.1&page=0&size=20	PASS	json:content	20	200	7405	
+JO94_CNLEGAL_AMAC_FUND_ACCOUNT_PRODUCTS_BY_MANAGER	https://gs.amac.org.cn/amac-infodisc/api/fund/account?rand=0.1&page=0&size=20	PASS	json:content	20	200	4513	
+JO94_CNLEGAL_CFA_PRACTITIONER_BY_NAME	https://www.cfachina.org/orc-report/api/practitioners/baseInfo?pageNo=1&pageSize=100	PASS	json:data.dataList	54	200	14064	
+JO94_CNLEGAL_CFA_PRACTITIONER_BY_CERTNO	https://www.cfachina.org/orc-report/api/practitioners/baseInfo?pageNo=1&pageSize=100	PASS	json:data.dataList	1	200	365	
+JO94_CNLEGAL_CFA_FUTURES_FIRMS	https://www.cfachina.org/orc-report/api/basic/companyBaseInfo?pageNo=1&pageSize=100	PASS	json:data.dataList	100	200	7651	
+JO94_CNLEGAL_CFA_DISCIPLINE	https://www.cfachina.org/qx-search/api/wcmSearch/searchDocsByProgram?pageNo=1&pageSize=100&keyword=&programName=%E7%BA%AA%E5%BE%8B%E5%A4%84%E5%88%86	PASS	json:data.dataList	100	200	228224	
+JO94_CNLEGAL_CFA_DISCIPLINE_SEARCH	https://www.cfachina.org/qx-search/api/wcmSearch/searchDocsByProgram?pageNo=1&pageSize=100&keyword=%E8%94%A1%E5%8B%87%E7%8E%B2&programName=%E7%BA%AA%E5%BE%8B%E5%A4%84%E5%88%86	PASS	json:data.dataList	2	200	3190	
+JO94_CNLEGAL_NFRA_SHANGHAI_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1028&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12058	
+JO94_CNLEGAL_NFRA_SHENZHEN_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1061&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12005	
+JO94_CNLEGAL_NFRA_XIAMEN_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1094&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	13281	
+JO94_CNLEGAL_NFRA_FUJIAN_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1127&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11724	
+JO94_CNLEGAL_NFRA_FUJIAN_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1128&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11783	
+JO94_CNLEGAL_NFRA_NINGBO_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1160&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12083	
+JO94_CNLEGAL_NFRA_ZHEJIANG_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1193&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	13006	
+JO94_CNLEGAL_NFRA_ZHEJIANG_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1194&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12808	
+JO94_CNLEGAL_NFRA_ANHUI_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1226&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12608	
+JO94_CNLEGAL_NFRA_ANHUI_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1227&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12798	
+JO94_CNLEGAL_NFRA_JIANGSU_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1259&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11772	
+JO94_CNLEGAL_NFRA_JIANGSU_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1260&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12178	
+JO94_CNLEGAL_NFRA_SHANDONG_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1292&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11822	
+JO94_CNLEGAL_NFRA_SHANDONG_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1293&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12756	
+JO94_CNLEGAL_NFRA_HEILONGJIANG_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1325&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	13320	
+JO94_CNLEGAL_NFRA_HEILONGJIANG_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1326&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	13373	
+JO94_CNLEGAL_NFRA_SHANXI_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1368&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	13098	
+JO94_CNLEGAL_NFRA_SHANXI_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1369&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	13049	
+JO94_CNLEGAL_NFRA_HENAN_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1401&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12268	
+JO94_CNLEGAL_NFRA_HENAN_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1402&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12728	
+JO94_CNLEGAL_NFRA_HUBEI_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1434&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	13328	
+JO94_CNLEGAL_NFRA_HUBEI_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1435&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	13526	
+JO94_CNLEGAL_NFRA_JILIN_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1467&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11846	
+JO94_CNLEGAL_NFRA_JILIN_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1468&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12823	
+JO94_CNLEGAL_NFRA_HUNAN_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1500&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12394	
+JO94_CNLEGAL_NFRA_HUNAN_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1501&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12690	
+JO94_CNLEGAL_NFRA_JIANGXI_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1533&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11613	
+JO94_CNLEGAL_NFRA_JIANGXI_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1534&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12342	
+JO94_CNLEGAL_NFRA_GUANGDONG_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1566&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12000	
+JO94_CNLEGAL_NFRA_GUANGDONG_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1567&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12326	
+JO94_CNLEGAL_NFRA_HAINAN_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1599&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12673	
+JO94_CNLEGAL_NFRA_HAINAN_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1600&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	13004	
+JO94_CNLEGAL_NFRA_GUANGXI_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1632&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11352	
+JO94_CNLEGAL_NFRA_GUANGXI_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1633&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12796	
+JO94_CNLEGAL_NFRA_SHAANXI_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1665&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12198	
+JO94_CNLEGAL_NFRA_SHAANXI_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1666&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12147	
+JO94_CNLEGAL_NFRA_LIAONING_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1708&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11826	
+JO94_CNLEGAL_NFRA_LIAONING_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1709&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12761	
+JO94_CNLEGAL_NFRA_DALIAN_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1741&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12156	
+JO94_CNLEGAL_NFRA_QINGDAO_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1774&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12839	
+JO94_CNLEGAL_NFRA_TIANJIN_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1807&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11982	
+JO94_CNLEGAL_NFRA_TIANJIN_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1808&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11172	
+JO94_CNLEGAL_NFRA_HEBEI_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1840&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12208	
+JO94_CNLEGAL_NFRA_HEBEI_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1841&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12612	
+JO94_CNLEGAL_NFRA_BEIJING_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1873&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11902	
+JO94_CNLEGAL_NFRA_NEIMENGGU_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1906&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11872	
+JO94_CNLEGAL_NFRA_NEIMENGGU_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1907&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	15350	
+JO94_CNLEGAL_NFRA_GUIZHOU_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1939&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12755	
+JO94_CNLEGAL_NFRA_GUIZHOU_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1940&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12111	
+JO94_CNLEGAL_NFRA_YUNNAN_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1972&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11886	
+JO94_CNLEGAL_NFRA_YUNNAN_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1973&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12258	
+JO94_CNLEGAL_NFRA_CHONGQING_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2005&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12101	
+JO94_CNLEGAL_NFRA_CHONGQING_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2006&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	13495	
+JO94_CNLEGAL_NFRA_SICHUAN_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2043&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11952	
+JO94_CNLEGAL_NFRA_SICHUAN_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2044&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	13718	
+JO94_CNLEGAL_NFRA_QINGHAI_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2076&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12345	
+JO94_CNLEGAL_NFRA_QINGHAI_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2077&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12433	
+JO94_CNLEGAL_NFRA_GANSU_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2109&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	13051	
+JO94_CNLEGAL_NFRA_GANSU_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2110&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	13337	
+JO94_CNLEGAL_NFRA_XINJIANG_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2142&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12263	
+JO94_CNLEGAL_NFRA_XINJIANG_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2143&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12411	
+JO94_CNLEGAL_NFRA_XIZANG_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2175&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	11997	
+JO94_CNLEGAL_NFRA_XIZANG_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2176&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12208	
+JO94_CNLEGAL_NFRA_NINGXIA_BUREAU_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2208&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12269	
+JO94_CNLEGAL_NFRA_NINGXIA_SUBBUREAUS_LICENSING	https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2209&pageSize=20&pageIndex=1	PASS	json:data.rows	20	200	12131	
+JO94_CNLEGAL_CDI_HUNAN_INVESTIGATIONS	https://www.sxfj.gov.cn/shen_cha_diao_cha/zhi_ji_shen_cha/index_1.shtml	PASS	html-anchors	21	200	16712	
+JO94_CNLEGAL_CDI_HUNAN_SANCTIONS	https://www.sxfj.gov.cn/shen_cha_diao_cha/dang_ji_zheng_wu_chu_fen/index_1.shtml	PASS	html-anchors	21	200	17149	
+JO94_CNLEGAL_CDI_XIZANG_INVESTIGATIONS	https://www.xzjjw.gov.cn/scdc_1.jhtml	PASS	html-anchors	20	200	22170	
+JO94_CNLEGAL_CDI_XIZANG_SANCTIONS	https://www.xzjjw.gov.cn/djzwcf_1.jhtml	PASS	html-anchors	20	200	22639	
+JO94_CNLEGAL_SPC_HEARINGS	https://www.court.gov.cn/fabu/gengduo/14.html	PASS	html-anchors	20	200	15023	
+JO94_CNLEGAL_SPC_HEARINGS_ARCHIVE	https://www.court.gov.cn/fabu/gengduo/14_2.html	PASS	html-anchors	20	200	14975	
+JO94_CNLEGAL_SPC_MAJOR_CASES	https://www.court.gov.cn/fabu/gengduo/15.html	PASS	html-anchors	20	200	16212	
+JO94_CNLEGAL_SPC_MAJOR_CASES_ARCHIVE	https://www.court.gov.cn/fabu/gengduo/15_2.html	PASS	html-anchors	20	200	15944	
+JO94_CNLEGAL_SPC_JUDICIAL_INTERPRETATIONS	https://www.court.gov.cn/fabu/gengduo/16.html	PASS	html-anchors	20	200	17090	
+JO94_CNLEGAL_SPC_JUDICIAL_INTERPRETATIONS_ARCHIVE	https://www.court.gov.cn/fabu/gengduo/16_2.html	PASS	html-anchors	20	200	16205	
+JO94_CNLEGAL_SPC_JUDICIAL_DOCUMENTS	https://www.court.gov.cn/fabu/gengduo/17.html	PASS	html-anchors	17	200	15583	
+JO94_CNLEGAL_SPC_JUDICIAL_DOCUMENTS_ARCHIVE	https://www.court.gov.cn/fabu/gengduo/17_2.html	PASS	html-anchors	16	200	15228	
+JO94_CNLEGAL_SPC_TYPICAL_CASES	https://www.court.gov.cn/zixun/gengduo/104.html	PASS	html-anchors	20	200	15978	
+JO94_CNLEGAL_SPC_TYPICAL_CASES_ARCHIVE	https://www.court.gov.cn/zixun/gengduo/104_2.html	PASS	html-anchors	20	200	15510	
+JO94_CNLEGAL_SPC_GUIDING_CASES	https://www.court.gov.cn/shenpan/gengduo/77.html	PASS	html-anchors	20	200	16582	
+JO94_CNLEGAL_SPC_GUIDING_CASES_ARCHIVE	https://www.court.gov.cn/shenpan/gengduo/77_2.html	PASS	html-anchors	20	200	16892	
+JO94_CNLEGAL_CDI_BEIJING_INVESTIGATIONS	https://www.bjsupervision.gov.cn/gzzc/zjsc/index.html	PASS	html-anchors	15	200	11120	
+JO94_CNLEGAL_CDI_BEIJING_INVESTIGATIONS_ARCHIVE	https://www.bjsupervision.gov.cn/gzzc/zjsc/index_1.html	PASS	html-anchors	15	200	11072	
+JO94_CNLEGAL_MEE_ENFORCEMENT_PENALTIES	https://www.mee.gov.cn/ywgz/sthjzf/zfzdyxzcf/index.shtml	PASS	html-anchors	15	200	45736	
+JO94_CNLEGAL_MEE_ENFORCEMENT_PENALTIES_ARCHIVE	https://www.mee.gov.cn/ywgz/sthjzf/zfzdyxzcf/index_1.shtml	PASS	html-anchors	15	200	45500	
+JO94_CNLEGAL_MEE_ENFORCEMENT_NEWS	https://www.mee.gov.cn/ywdt/bgt/zfxx/index.shtml	PASS	html-anchors	15	200	45657	
+JO94_CNLEGAL_MEE_ENFORCEMENT_NEWS_ARCHIVE	https://www.mee.gov.cn/ywdt/bgt/zfxx/index_1.shtml	PASS	html-anchors	15	200	45474	
+JO94_CNLEGAL_MEE_ENFORCEMENT_BULLETINS	https://www.mee.gov.cn/ywdt/bgt/tb/index.shtml	PASS	html-anchors	15	200	44970	
+JO94_CNLEGAL_MEE_ENFORCEMENT_BULLETINS_ARCHIVE	https://www.mee.gov.cn/ywdt/bgt/tb/index_1.shtml	PASS	html-anchors	15	200	45105	
+JO94_CNLEGAL_MEM_ACCIDENT_REPORTS	https://www.mem.gov.cn/gk/sgcc/tbzdsgdcbg/index.shtml	PASS	html-anchors	16	200	33989	
+JO94_CNLEGAL_MEM_ACCIDENT_REPORTS_ARCHIVE	https://www.mem.gov.cn/gk/sgcc/tbzdsgdcbg/index_1.shtml	PASS	html-anchors	8	200	33760	
+JO94_CNLEGAL_NMPA_DRUG_INSPECTIONS	https://www.nmpa.gov.cn/xxgk/fxjzh/ypfxjch/index.html	PASS	html-anchors	21	200	23548	
+JO94_CNLEGAL_NMPA_DRUG_INSPECTIONS_ARCHIVE	https://www.nmpa.gov.cn/xxgk/fxjzh/ypfxjch/index_1.html	PASS	html-anchors	21	200	23560	
+JO94_CNLEGAL_NMPA_DEVICE_INSPECTIONS	https://www.nmpa.gov.cn/xxgk/fxjzh/ylqxfxjch/index.html	PASS	html-anchors	21	200	26097	
+JO94_CNLEGAL_NMPA_DEVICE_INSPECTIONS_ARCHIVE	https://www.nmpa.gov.cn/xxgk/fxjzh/ylqxfxjch/index_1.html	PASS	html-anchors	21	200	25445	
+JO94_CNLEGAL_NMPA_COSMETICS_INSPECTIONS	https://www.nmpa.gov.cn/xxgk/fxjzh/hzhpfxjch/index.html	PASS	html-anchors	21	200	25908	
+JO94_CNLEGAL_NMPA_COSMETICS_INSPECTIONS_ARCHIVE	https://www.nmpa.gov.cn/xxgk/fxjzh/hzhpfxjch/index_1.html	PASS	html-anchors	21	200	25488	
+JO94_CNLEGAL_CDI_JIANGSU_INVESTIGATIONS	https://www.jssjw.gov.cn/module/web/jpage/dataproxy.jsp?startrecord=1&endrecord=299&perpage=100&col=1&appid=1&webid=5&path=/&columnid=235&sourceContentType=1&unitid=833&permissiontype=0	PASS	xml:record	301	200	123606	
+JO94_CNLEGAL_CDI_JIANGSU_SANCTIONS	https://www.jssjw.gov.cn/module/web/jpage/dataproxy.jsp?startrecord=1&endrecord=299&perpage=100&col=1&appid=1&webid=5&path=/&columnid=236&sourceContentType=1&unitid=833&permissiontype=0	PASS	xml:record	301	200	122396	
+JO94_CNLEGAL_AMAC_SANCTIONED_PERSONS	https://www.amac.org.cn/zlgl/jlcf/scfry/index.html	PASS	html-anchors	18	200	323986	
+JO94_CNLEGAL_AMAC_SANCTIONED_PERSONS_ARCHIVE	https://www.amac.org.cn/zlgl/jlcf/scfry/index_1.html	PASS	html-anchors	21	200	323986	
+JO94_CNLEGAL_AMAC_SANCTIONED_INSTITUTIONS	https://www.amac.org.cn/zlgl/jlcf/scfjg/index.html	PASS	html-anchors	18	200	324612	
+JO94_CNLEGAL_AMAC_SANCTIONED_INSTITUTIONS_ARCHIVE	https://www.amac.org.cn/zlgl/jlcf/scfjg/index_1.html	PASS	html-anchors	22	200	324643	
+JO94_CNLEGAL_AMAC_LOST_CONTACT_MANAGERS	https://www.amac.org.cn/zlgl/sljg/sljgclgg/index.html	PASS	html-anchors	18	200	324812	
+JO94_CNLEGAL_AMAC_LOST_CONTACT_MANAGERS_ARCHIVE	https://www.amac.org.cn/zlgl/sljg/sljgclgg/index_1.html	PASS	html-anchors	25	200	325037	
+JO94_CNLEGAL_NAFMII_DISCIPLINE	https://www.nafmii.org.cn/zlgl/zlcf/zlcfgl/index.html	PASS	html-anchors	10	200	169388	
+JO94_CNLEGAL_NAFMII_DISCIPLINE_ARCHIVE	https://www.nafmii.org.cn/zlgl/zlcf/zlcfgl/index_1.html	PASS	html-anchors	20	200	169337	
+JO94_CNLEGAL_NMPA_PRODUCT_RECALLS	https://www.nmpa.gov.cn/xxgk/chpzhh/index.html	PASS	html-anchors	21	200	26527	
+JO94_CNLEGAL_NMPA_PRODUCT_RECALLS_ARCHIVE	https://www.nmpa.gov.cn/xxgk/chpzhh/index_1.html	PASS	html-anchors	21	200	25847	
+JO94_CNLEGAL_NHSA_EXPOSURE_NATIONAL	https://www.nhsa.gov.cn/module/web/jpage/dataproxy.jsp?startrecord=1&endrecord=299&perpage=100	PASS	xml:record	36	200	11962	
+JO94_CNLEGAL_NHSA_EXPOSURE_LOCAL	https://www.nhsa.gov.cn/module/web/jpage/dataproxy.jsp?startrecord=1&endrecord=299&perpage=100	PASS	xml:record	163	200	58157	
