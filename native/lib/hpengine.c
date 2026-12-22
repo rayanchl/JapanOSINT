@@ -7411,11 +7411,13 @@ static int hp_run_body(const source_ctx *ctx, intel_sink *sink) {
    * content type. Bounded, NULL-terminated for http_request. */
   char *hdr_store[8] = {0};
   const char *hdrs[9];
+  int hdr_src[8];                     /* hdr_store[k] came from s->headers[hdr_src[k]] */
   int nh = 0;
   for (int i = 0; i < 5 && s->headers[i] && nh < 7; i++) {
     hdr_store[nh] = hp_expand_ctx(s->headers[i], &vars, NULL, NULL, HP_CTX_HDR);
-    if (hdr_store[nh]) { hdrs[nh] = hdr_store[nh]; nh++; }
+    if (hdr_store[nh]) { hdrs[nh] = hdr_store[nh]; hdr_src[nh] = i; nh++; }
   }
+  const int nh_row = nh;              /* hdr_store[0..nh_row) are the row's own */
   /* The forced Accept / Content-Type are DEFAULTS, not overrides: only add
    * one when the row has not already declared that header itself. This used
    * to append unconditionally, so a row that declared its own
@@ -7460,10 +7462,11 @@ static int hp_run_body(const source_ctx *ctx, intel_sink *sink) {
       if (b2) { free(body); body = b2; }
     }
     /* A header naming {form:…} (an anti-forgery token sent as a header). */
-    for (int i = 0; i < 5 && s->headers[i] && i < nh; i++) {
-      if (!strstr(s->headers[i], "{form") || !hdr_store[i]) continue;
-      char *h2 = hp_expand_ctx(s->headers[i], &vars, NULL, NULL, HP_CTX_HDR);
-      if (h2) { free(hdr_store[i]); hdr_store[i] = h2; hdrs[i] = h2; }
+    for (int k = 0; k < nh_row; k++) {
+      const char *ht = s->headers[hdr_src[k]];
+      if (!strstr(ht, "{form") || !hdr_store[k]) continue;
+      char *h2 = hp_expand_ctx(ht, &vars, NULL, NULL, HP_CTX_HDR);
+      if (h2) { free(hdr_store[k]); hdr_store[k] = h2; hdrs[k] = h2; }
     }
   }
 
