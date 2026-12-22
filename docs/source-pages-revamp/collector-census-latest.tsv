@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 257047 sources)
+# collector census - ./bin/japanosint --collector-census (registry 257503 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	4	enrichment:4
@@ -681,6 +681,7 @@ hp3b90_wfsintl	19	geospatial:11;safety:4;government:3
 hp3b90_wfslatam	60	geospatial:32;government:8;transport:6
 hp3b90_wfsnamerica	10	education:3;geospatial:3;infrastructure:2
 hp3b91_jpweko	72	research:72
+hp3b92_ckan	456	open-data:456
 hp3b93_camasia	18	infrastructure:16;webcam:2
 hp3b93_camfr	14	infrastructure:14
 hp3b93_camjpimg	30	infrastructure:30

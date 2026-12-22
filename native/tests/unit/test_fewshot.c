@@ -51,7 +51,7 @@ int main(void) {
     off += 2;
   }
   assert(off == strlen(blk));
-  assert(strlen(blk) == 30238);          /* measured; 27163 while the file held what prompts.c had */
+  assert(strlen(blk) == 30180);          /* measured; 30238 before EARTHQUAKE_MONITOR left the coordinates example (a feed, #145); 27163 while the file held what prompts.c had */
   char *a = prompt_analysis("who owns example.com", "X: y");
   char *b = prompt_analysis_with("who owns example.com", "X: y", NULL);
   assert(strlen(a) == strlen(b) && strstr(a, blk));

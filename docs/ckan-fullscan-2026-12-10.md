@@ -55,3 +55,5 @@ choice stands. The count is unchanged.
 
 Not marked: transparenz.karlsruhe.de's 87 tables. The whole host refused connections on
 2026-12-10, and a row's fate is not decided on a reading taken while its publisher is down.
+Re-read on 2026-12-11 once the host answered again: the engine audit (`JO_PAGE_MAX=1`) gave
+all 87 OK, 40,855 records emitted and 40,855 stored, none lost to a uid collision. Nothing to mark.

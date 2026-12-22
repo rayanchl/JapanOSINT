@@ -852,6 +852,13 @@ static const hp_source T[] = {
   { .id = "T_RECKEY", .name = "record-hash key", .url = "https://x.test/rk", .interval = 3600,
     .array_path = ".", .id_keys = "$record", .title_keys = "name",
     .record_type = "t-reckey", .free_tier = 1, .description = "d" },
+  /* `$record` + occurrence_rows, PAGED: a CKAN datastore table that hides _id
+   * and holds rows identical in every field, read a page at a time. */
+  { .id = "T_RECKEY_OCC", .name = "record-hash key, repeats are rows, paged",
+    .url = "https://x.test/rko?x=1", .interval = 3600,
+    .array_path = ".", .id_keys = "$record", .title_keys = "name", .occurrence_rows = 1,
+    .page_param = "offset", .page_size = 2,
+    .record_type = "t-reckey", .free_tier = 1, .description = "d" },
   { .id = "T_RECKEY_OFF", .name = "same body keyed on the row id", .url = "https://x.test/rk",
     .interval = 3600, .array_path = ".", .id_keys = ":id", .title_keys = "name",
     .record_type = "t-reckey", .free_tier = 1, .description = "d" },
@@ -1190,6 +1197,15 @@ static const hp_source T[] = {
     .mode = HP_XML, .array_path = "SearchResult", .interval = 86400,
     .title_keys = "ProjectName", .id_keys = "Key",
     .record_type = "t-xmltotal", .free_tier = 1, .description = "d" },
+  /* The same upstream read in DATE SLICES (hpengine.h slice_from, test 42s):
+   * an entity pivot whose Count stops at the cap and whose date filter
+   * partitions the corpus. */
+  { .id = "T_SLICE", .name = "xml entity pivot read in date slices",
+    .url = "https://x.test/sl?Query={q}&Count=2&CFT_Issue_Date={wstart}/{wend}",
+    .slice_from = "2026-01-01",
+    .mode = HP_XML, .array_path = "SearchResult",
+    .title_keys = "ProjectName", .id_keys = "Key",
+    .record_type = "t-slice", .free_tier = 1, .description = "d" },
 
   /* ── engine fixes of 2026-10-02 (tests 27-33) ── */
   /* A page-numbered page_walk row whose URL states a page size and NO page.
@@ -5140,6 +5156,73 @@ int main(void) {
     ok(g_res_set && strcmp(g_res_out, "w=2020-01-08") == 0,
        "41h-ii: and the cycle still advances past it"); }
 
+  /* 42s. DATE SLICING. The whole span declares 3 against a cap of 2, so it is
+   *      halved; each half fits and is read once: every record, no offset.
+   *      Then the same walk against a host that stops answering after the
+   *      first count: it must stop, return a failure, and name both unread
+   *      halves in-band, not spend a timeout on every range left. */
+  { long fl = datetok_day_from_iso("2026-01-01");
+    long last = datetok_day_of(time(NULL), 0) + 366, mid = fl + (last - fl) / 2;
+    char d0[16], dm[16], dm1[16], dl[16];
+    datetok_iso_from_day(fl, d0, sizeof d0);  datetok_iso_from_day(mid, dm, sizeof dm);
+    datetok_iso_from_day(mid + 1, dm1, sizeof dm1); datetok_iso_from_day(last, dl, sizeof dl);
+    char cw[80], cn[80], co[80], rn[80], ro[80];
+    snprintf(cw, sizeof cw, "Count=1&CFT_Issue_Date=%s/%s", d0, dl);
+    snprintf(cn, sizeof cn, "Count=1&CFT_Issue_Date=%s/%s", dm1, dl);
+    snprintf(co, sizeof co, "Count=1&CFT_Issue_Date=%s/%s", d0, dm);
+    snprintf(rn, sizeof rn, "Count=2&CFT_Issue_Date=%s/%s", dm1, dl);
+    snprintf(ro, sizeof ro, "Count=2&CFT_Issue_Date=%s/%s", d0, dm);
+#define SL_ENV(h, recs) "<Results><SearchResults><SearchHits>" h "</SearchHits>" recs \
+                        "</SearchResults></Results>"
+#define SL_REC(k) "<SearchResult><Key>" k "</Key><ProjectName>p" k "</ProjectName></SearchResult>"
+    fx_reset();
+    fx_add(cw, 200, SL_ENV("3", SL_REC("1")));
+    fx_add(cn, 200, SL_ENV("2", SL_REC("2")));
+    fx_add(co, 200, SL_ENV("1", SL_REC("1")));
+    fx_add(rn, 200, SL_ENV("2", SL_REC("2") SL_REC("3")));
+    fx_add(ro, 200, SL_ENV("1", SL_REC("1")));
+    rc = run_source("T_SLICE", "x");
+    ok(rc == 0 && cap_count("t-slice", NULL) == 3 &&
+       cap_count("collector-truncation-notice", NULL) == 0,
+       "42s: a span over the cap is halved and every slice read: 3 of 3, no notice");
+    fx_reset();
+    fx_add(cw, 200, SL_ENV("3", SL_REC("1")));
+    fx_add("x.test/sl", FX_TRANSPORT_FAIL, NULL);
+    rc = run_source("T_SLICE", "x");
+    { const cap *nt = NULL;
+      ok(rc < 0 && cap_count("t-slice", NULL) == 0 &&
+         cap_count("collector-truncation-notice", &nt) == 1 && nt &&
+         strstr(nt->props, dm1) && strstr(nt->props, d0) &&
+         strstr(nt->props, "\"records_available\":3") &&
+         strstr(nt->props, "stopped answering"),
+         "42s-ii: a host that stops answering ends the walk, fails the run, "
+         "and names the unread ranges"); }
+    /* 42s-iii. Every range over the cap, down to single days: each day is read
+     *      as the upstream serves it and files its OWN notice. Keyed on the
+     *      entity alone, the second day's notice overwrote the first's.
+     *      Cancelled after three days so the capture buffer holds the run. */
+    fx_reset();
+    fx_add("Count=1&", 200, SL_ENV("3", SL_REC("1")));
+    fx_add("Count=2&", 200, SL_ENV("3", SL_REC("1")));
+    g_cancel_after = 7;
+    rc = run_source_resume("T_SLICE", "x", NULL);
+    g_cancel_after = 0;
+    { int nn = 0, distinct = 1, sliced = 1;
+      for (int i = 0; i < g_ncap; i++) {
+        if (strcmp(g_cap[i].rtype, "collector-truncation-notice")) continue;
+        if (!strstr(g_cap[i].props, "date_slice")) continue;
+        nn++;
+        for (int j = i + 1; j < g_ncap; j++)
+          if (!strcmp(g_cap[j].rtype, "collector-truncation-notice") &&
+              !strcmp(g_cap[i].key, g_cap[j].key)) distinct = 0;
+        if (!strstr(g_cap[i].key, "x [")) sliced = 0;
+      }
+      ok(nn >= 2 && distinct && sliced,
+         "42s-iii: each single day over the cap files its own notice, keyed by its date range"); }
+#undef SL_ENV
+#undef SL_REC
+  }
+
   /* 42. AN XML ROW'S DECLARED TOTAL. hp_run_json has read one since the
    *     truncation notice needed a remainder to state; the XML path never did,
    *     so no XML row in the tree could disclose one. And the trigger itself
@@ -7227,6 +7310,20 @@ int main(void) {
     if (g_ncap) snprintf(c2, sizeof c2, "%s", g_cap[0].key);
     ok(*c1 && *c2 && strcmp(c1, c2) != 0,
        "63d: keyed on :id the unchanged record is re-keyed (the control)");
+    /* 63g. $record + occurrence_rows over PAGES: the same row twice on page 1
+     *      and once more on page 2 is three rows. Numbered per page, page 2's
+     *      copy was "occurrence 1" again and merged with page 1's first. */
+    fx_reset();
+    fx_add("offset=4", 200, "[]");
+    fx_add("offset=2", 200, "[{\"name\":\"Acme\",\"amount\":10},{\"name\":\"Brix\",\"amount\":20}]");
+    fx_add("x.test/rko", 200, "[{\"name\":\"Acme\",\"amount\":10},{\"name\":\"Acme\",\"amount\":10}]");
+    g_ncap = 0; rc = run_source("T_RECKEY_OCC", NULL);
+    { int distinct = 1, n = cap_count("t-reckey", NULL);
+      for (int i = 0; i < g_ncap; i++) for (int j = i + 1; j < g_ncap; j++)
+        if (!strcmp(g_cap[i].rtype, "t-reckey") && !strcmp(g_cap[j].rtype, "t-reckey") &&
+            !strcmp(g_cap[i].key, g_cap[j].key)) distinct = 0;
+      ok(rc == 0 && n == 4 && distinct,
+         "63g: identical rows across pages are numbered over the run (4 records, 4 uids)"); }
   }
 
   /* 64. {qlat}/{qlon}: a reverse geocoder takes two parameters and an entity

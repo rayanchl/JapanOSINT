@@ -95,7 +95,6 @@ sentence	legal entity identifier for Sony Group	LEI_SEARCH
 sentence	find accounts using the username torvalds	SOCIAL_USERNAME
 sentence	track the vessel EVER GIVEN	VESSEL_TRACKER
 sentence	weather in Osaka	WEATHER_SERVICE
-sentence	recent earthquakes near Sendai	EARTHQUAKE_MONITOR
 sentence	court cases mentioning Elon Musk	COURT_RECORDS
 sentence	news about SoftBank	NEWS_AGGREGATOR
 sentence	papers by Shinya Yamanaka	ACADEMIC_SEARCH

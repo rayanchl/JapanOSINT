@@ -553,17 +553,21 @@ def cmd_manifest(a):
         print("%s: %d rows -> %s" % (beat, len(rs), path))
     rp = os.path.join(a.docs, "rejected-sources-batch%s.tsv" % a.batch)
     with open(rp, "w", encoding="utf-8") as f:
-        f.write("root\ttype\ttitle\tverdict\tdetail\n")
+        # `id`: the id the type would have had (the same hash as the manifest
+        # rows above), so id-keyed tools can join a rejected type; a whole
+        # server refused below has no type and so no id.
+        f.write("root\ttype\ttitle\tverdict\tdetail\tid\n")
         for r, v, d in rej:
-            f.write("\t".join([r["root"], r["name"], clean(r.get("title", "")), v, clean(d)[:300]]) + "\n")
+            rid = "JO%s_WFS_%s" % (a.batch, hashlib.sha1((r["root"] + "|" + r["name"]).encode()).hexdigest()[:10].upper())
+            f.write("\t".join([r["root"], r["name"], clean(r.get("title", "")), v, clean(d)[:300], rid]) + "\n")
         caps_path = os.path.join(a.out, "caps.jsonl")
         if os.path.exists(caps_path):
             for l in open(caps_path, encoding="utf-8"):
                 c = json.loads(l)
                 if not c.get("types"):
-                    f.write("\t".join([c["root"], "", "", "NO_CAPABILITIES", clean("%s %s" % (c.get("status"), c.get("err", "")))[:300]]) + "\n")
+                    f.write("\t".join([c["root"], "", "", "NO_CAPABILITIES", clean("%s %s" % (c.get("status"), c.get("err", "")))[:300], ""]) + "\n")
                 elif c.get("version", "") < "2.0.0":
-                    f.write("\t".join([c["root"], "", "", "NOT_WFS_2", "the server answered version %s; count/startIndex are WFS 2.0" % c.get("version")]) + "\n")
+                    f.write("\t".join([c["root"], "", "", "NOT_WFS_2", "the server answered version %s; count/startIndex are WFS 2.0" % c.get("version"), ""]) + "\n")
     print("rejected: %d -> %s" % (len(rej), rp))
 
 

@@ -933,6 +933,20 @@ typedef struct hp_source {
    *
    * Not streamed. Appended last. */
   const char *string_path;
+  /* DATE SLICING for an entity pivot whose upstream caps one read and honours
+   * no offset (2026-12-13, the owner's rule: a source that reaches its limit
+   * pages). "YYYY-MM-DD", the earliest issue date worth asking for; the URL
+   * carries {wstart}/{wend} (the window tokens) and a page-size parameter the
+   * engine reads as its cap (`Count=1000`). An entity run first asks the
+   * upstream's declared total for [slice_from, today] with that size set to 1;
+   * when the total exceeds the cap the range is halved, each half counted the
+   * same way, until every range fits one read, and each range is then read
+   * once. A range of ONE day that still exceeds the cap is read as the upstream
+   * serves it (its newest), and the run's own truncation notice says how many
+   * of how many. Cost: about three requests per cap's worth of results. Rows
+   * with a key, a header or a POST body are read unsliced (not supported).
+   * Off when NULL. Appended last. */
+  const char *slice_from;
 } hp_source;
 
 /* Register `n` rows. `defs` must be static storage of at least n entries owned
