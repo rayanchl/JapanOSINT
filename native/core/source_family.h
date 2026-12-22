@@ -55,6 +55,9 @@ typedef struct {
   /* fnmatch(3) pattern (flags 0) over the member URL template with its scheme
    * removed: "host/path?query". `?` is written `[?]`. */
   const char *pattern;
+  /* Optional fnmatch pattern over the same string: a URL it matches is NOT a
+   * member even when `pattern` matches (a shape another platform shares). */
+  const char *exclude;
   const char *description;
   const char *accepts;          /* entity types, as source_def.accepts        */
   sf_index index;

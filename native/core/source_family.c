@@ -47,14 +47,15 @@ static const source_family FAMILIES[] = {
       "repository only those are asked; otherwise every repository is." },
 
   { .id = "DSPACE_REPOSITORIES", .platform = "dspace7",
-    .name = "University repositories on DSpace 7 (mostly African universities)",
+    .name = "University and research repositories on DSpace 7",
     .category = "culture",
-    .pattern = "*/api/discover/search/objects[?]query={q}*",    /* 23 */
+    .pattern = "*/api/discover/search/objects[?]query={q}*",    /* 23; +83 batch 94 */
     .accepts = "person,company,text",
     .description = "Searches university and research repositories that run "
-      "DSpace 7 — most of them in Kenya, South Africa, Ghana and other "
-      "African countries — by a person's name or any term: theses, articles "
-      "and reports with title, authors, date and handle." },
+      "DSpace 7 — in Kenya, South Africa, Ghana and other African countries, "
+      "and (batch 94) in Europe, North America and Asia, Cambridge, Utrecht, "
+      "KU Leuven, NTU and CGIAR among them — by a person's name or any term: "
+      "theses, articles and reports with title, authors, date and handle." },
 
   { .id = "CKAN_PORTALS", .platform = "ckan",
     .name = "Open-data portals on CKAN (dataset search)",
@@ -86,22 +87,27 @@ static const source_family FAMILIES[] = {
       "per channel for the last days." },
 
   { .id = "MASTODON_TAG_TIMELINES", .platform = "mastodon",
-    .name = "Hashtag timelines on Japanese Mastodon instances",
+    .name = "Hashtag timelines on Mastodon servers",
     .category = "social",
-    .pattern = "*/api/v1/timelines/tag/{q}*",                  /* 6 */
+    /* `{q*}`: batch 94's rows bind the tag as {qn} (spaces removed) */
+    .pattern = "*/api/v1/timelines/tag/{q*}*",                 /* 6; +146 batch 94 */
     .accepts = "text",
-    .description = "Reads the public hashtag timeline for a tag on the "
-      "Japanese Mastodon instances (mstdn.jp, pawoo.net, fedibird.com and "
-      "others): each post with author, time, text and link." },
+    .description = "Reads the public hashtag timeline for a tag on Mastodon "
+      "servers — the Japanese instances (mstdn.jp, pawoo.net, fedibird.com "
+      "and others) and, since batch 94, the large general and regional "
+      "servers worldwide (mastodon.social among them): each post with "
+      "author, time, text, media and link, local and federated." },
 
   { .id = "WIKIMEDIA_JA_SEARCH", .platform = "mediawiki",
-    .name = "Full-text search across Japanese Wikimedia projects",
+    .name = "Full-text search across Wikimedia projects (Wikipedia editions, Japanese projects)",
     .category = "culture",
-    .pattern = "*/api.php[?]action=query&list=search&srsearch={q}*",  /* 6 */
+    .pattern = "*/api.php[?]action=query&list=search&srsearch={q}*",  /* 6; +93 batch 94 */
     .accepts = "person,company,place,text",
-    .description = "Full-text search of the Japanese Wikisource, Wikinews, "
-      "Wiktionary, Wikivoyage and Wikiquote by any term: each matching page "
-      "with title, snippet and timestamp." },
+    .description = "Full-text search by any term of the Japanese Wikisource, "
+      "Wikinews, Wiktionary, Wikivoyage and Wikiquote and, since batch 94, "
+      "of the Wikipedia language editions (French, German, Spanish, Chinese, "
+      "Korean, Russian, Arabic and some ninety more): each matching page "
+      "with title, snippet, size and timestamp." },
 
   { .id = "AT_RIS_SEARCH", .platform = "ris",
     .name = "Austrian legal information system (RIS) search",
@@ -150,6 +156,298 @@ static const source_family FAMILIES[] = {
       "open API by any term across administrative rules, their annexes, "
       "legal terms and old/new comparison tables. Needs the law.go.kr OC "
       "key the members declare." },
+
+  /* ── batch 94 (2026-12-22): multi-tenant platforms the batch added one row
+   * per tenant. Patterns measured against the batch 94 manifests and the
+   * base tree's `--list-pivots`; member counts are batch 94 + tree. A
+   * platform whose rows a family does NOT gather, and why, is listed in
+   * native/collectors/OSINT_SOURCES_BATCH_94_PUBLIC_RECORDS.md. ── */
+  { .id = "WORDPRESS_SITE_SEARCH", .platform = "wordpress",
+    .name = "Site search on WordPress sites (local governments, police, legal bodies)",
+    .category = "government",
+    .pattern = "*/wp-json/wp/v2/posts[?]search={q}*",            /* 262 */
+    .accepts = "text",
+    .description = "Searches the posts of WordPress sites with the sites' "
+      "own REST search (search=, title and content) — US city, county and "
+      "sheriff sites, Canada's Bolo most-wanted programme, Southern European "
+      "and UK legal bodies: each matching post with id, date, link, title, "
+      "excerpt and full content." },
+
+  { .id = "MEDIAWIKI_USER_CONTRIBS", .platform = "mediawiki",
+    .name = "Edit history of a wiki account (Wikimedia and other MediaWiki wikis)",
+    .category = "social",
+    .pattern = "*api.php[?]action=query&list=usercontribs&ucuser={q}*",  /* 206 */
+    .accepts = "text",
+    .description = "Every edit a named account made on a MediaWiki wiki — "
+      "Wikipedia editions, Commons, Wikidata and the other Wikimedia "
+      "projects, and independent wikis — newest first: page title, revision "
+      "id, timestamp, edit summary and size change. The entity is a wiki "
+      "user name." },
+
+  { .id = "MASTODON_ACCOUNTS", .platform = "mastodon",
+    .name = "Account search on Mastodon servers",
+    .category = "social",
+    .pattern = "*/api/v2/search[?]q={q}&type=accounts*",         /* 163 + 1 */
+    .accepts = "person,text",
+    .description = "Accounts a Mastodon server knows (its own users and "
+      "remote accounts it has seen) whose name or handle matches the entity: "
+      "acct, display name, bio, profile fields, creation date and counts. "
+      "Unauthenticated search, one page of up to 40 a server." },
+
+  { .id = "MASTODON_USER_FEEDS", .platform = "mastodon",
+    .name = "Public RSS of a local account on Mastodon servers",
+    .category = "social",
+    .pattern = "*/@{qn}.rss",                                    /* 154 */
+    .accepts = "text",
+    .description = "The public RSS feed a Mastodon server publishes for the "
+      "local account whose username is the entity: its newest public posts "
+      "with text, media, date and permalink. A username the server does not "
+      "hold answers 404, so a hit is also proof the account exists there." },
+
+  { .id = "PIXELFED_USER_FEEDS", .platform = "pixelfed",
+    .name = "Public Atom feed of a local account on Pixelfed servers",
+    .category = "social",
+    .pattern = "*/users/{qn}.atom",                              /* 8 */
+    .accepts = "text",
+    .description = "The public Atom feed a Pixelfed server publishes for the "
+      "local account whose username is the entity: its newest public posts "
+      "with text, media, date and permalink; an unknown username answers "
+      "404." },
+
+  { .id = "MISSKEY_USER_SEARCH", .platform = "misskey",
+    .name = "User search on Misskey servers (and Sharkey, Iceshrimp forks)",
+    .category = "social",
+    .pattern = "*/api/users/search",                             /* 127 */
+    .accepts = "person,text",
+    .description = "Accounts a Misskey-family server knows (local and "
+      "remote) whose username or display name matches the entity: id, "
+      "username, host, name, avatar and badges." },
+
+  { .id = "MISSKEY_NOTE_SEARCH", .platform = "misskey",
+    .name = "Note search on Misskey servers",
+    .category = "social",
+    .pattern = "*/api/notes/search",                             /* 47 */
+    .accepts = "text",
+    .description = "Full-text search of the notes a Misskey-family server "
+      "holds (its own and federated ones) for the entity: text, date, author "
+      "and counts, newest first. Answered only where the server lets "
+      "anonymous visitors search." },
+
+  { .id = "DISCOURSE_FORUM_SEARCH", .platform = "discourse",
+    .name = "Post search on Discourse forums",
+    .category = "social",
+    .pattern = "*/search.json[?]q={q}",                          /* 72 */
+    /* a forum at a host's root: ProPublica's .../api/v2/search.json?q={q}
+     * has the same tail and is not Discourse */
+    .exclude = "*/*/search.json*",
+    .accepts = "text",
+    .description = "Posts on Discourse forums (OpenStreetMap, privacy, "
+      "open-source and technical communities) matching the entity: post id, "
+      "username, date, blurb, likes and the topic it belongs to." },
+
+  { .id = "DISCOURSE_USER_PROFILES", .platform = "discourse",
+    .name = "Account profile on Discourse forums",
+    .category = "social",
+    .pattern = "*/u/{qn}.json",                                  /* 64 */
+    .accepts = "text",
+    .description = "Whether a Discourse forum has an account with the given "
+      "username, and its public profile: name, title, trust level, creation "
+      "and last-seen dates, badges, website, location and bio where filled "
+      "in. An unknown username answers 404." },
+
+  { .id = "GITLAB_INSTANCE_USERS", .platform = "gitlab",
+    .name = "Exact-username lookup on GitLab instances",
+    .category = "social",
+    .pattern = "*/api/v4/users[?]username={qn}*",                /* 67 + 1 */
+    .accepts = "text",
+    .description = "Exact-username lookup on gitlab.com and self-hosted "
+      "GitLab instances (Debian Salsa, GNOME, freedesktop, KDE and others): "
+      "numeric id, username, display name, state, avatar, profile link and "
+      "the public e-mail where the holder published one." },
+
+  { .id = "GITEA_FORGE_USERS", .platform = "gitea",
+    .name = "User search on Gitea and Forgejo forges",
+    .category = "social",
+    .pattern = "*/api/v1/users/search[?]q={q}*",                 /* 31 + 1 */
+    .accepts = "person,text",
+    .description = "User search on public Gitea and Forgejo code forges "
+      "(Codeberg, gitea.com and others), matched against login and full "
+      "name: login, full name, profile link, avatar, location, website, "
+      "description, creation date and follower counts." },
+
+  { .id = "PEERTUBE_VIDEO_SEARCH", .platform = "peertube",
+    .name = "Video search on PeerTube servers",
+    .category = "social",
+    .pattern = "*/api/v1/search/videos[?]search={q}*",           /* 50 */
+    .accepts = "text",
+    .description = "Videos on a PeerTube server whose name, description or "
+      "tags match the entity, with channel, account, date and view counts." },
+
+  { .id = "LEMMY_POST_SEARCH", .platform = "lemmy",
+    .name = "Post search on Lemmy servers",
+    .category = "social",
+    .pattern = "*/api/v3/search[?]q={q}&type_=Posts*",           /* 42 */
+    .accepts = "text",
+    .description = "Posts a Lemmy server holds (its own and federated) whose "
+      "title or body matches the entity, newest first, with community, "
+      "creator and counts." },
+
+  { .id = "LEMMY_USERS", .platform = "lemmy",
+    .name = "Account search on Lemmy servers",
+    .category = "social",
+    .pattern = "*/api/v3/search[?]q={q}&type_=Users*",           /* 39 + 1 */
+    .accepts = "person,text",
+    .description = "Accounts a Lemmy server knows whose name matches the "
+      "entity: name, display name, actor id, bio, date, ban state and "
+      "post/comment counts." },
+
+  { .id = "PIEFED_POST_SEARCH", .platform = "piefed",
+    .name = "Post search on PieFed servers",
+    .category = "social",
+    .pattern = "*/api/alpha/search[?]q={q}&type_=Posts*",        /* 27 */
+    .accepts = "text",
+    .description = "Posts a PieFed server holds (its own and federated) "
+      "whose title or body matches the entity, newest first, with community, "
+      "creator and counts." },
+
+  { .id = "PIEFED_USERS", .platform = "piefed",
+    .name = "Account search on PieFed servers",
+    .category = "social",
+    .pattern = "*/api/alpha/search[?]q={q}&type_=Users*",        /* 29 */
+    .accepts = "person,text",
+    .description = "Accounts a PieFed server knows (local and federated) "
+      "whose name matches the entity: user name, actor id, creation date, "
+      "ban state and post/comment counts." },
+
+  { .id = "DATAVERSE_REPOSITORIES", .platform = "dataverse",
+    .name = "Dataset search on Dataverse installations",
+    .category = "culture",
+    .pattern = "*/api/search[?]q={q}&type=dataset*",             /* 89 + 1 */
+    .accepts = "person,company,text",
+    .description = "Datasets deposited in Dataverse installations run by "
+      "universities and research bodies (Harvard and some ninety others) "
+      "matching a query: DOI or handle, title, description, authors, "
+      "subjects, keywords, publisher and publication date." },
+
+  { .id = "INDICO_EVENT_SEARCH", .platform = "indico",
+    .name = "Event search on Indico servers (conferences, workshops, seminars)",
+    .category = "culture",
+    .pattern = "*/search/api/search[?]q={q}&type=event*",        /* 46 */
+    .accepts = "person,text",
+    .description = "Events on Indico event-management servers of physics "
+      "laboratories, universities and agencies matching a query: title, "
+      "type, category, dates, venue, the chairpersons and speakers with "
+      "affiliations, and the event link." },
+
+  { .id = "INVENIO_RDM_REPOSITORIES", .platform = "inveniordm",
+    .name = "Record search on InvenioRDM repositories",
+    .category = "culture",
+    .pattern = "*/api/records[?]q={q}&*",                        /* 12 + 1 */
+    .accepts = "person,company,text",
+    .description = "Records in InvenioRDM repositories (Zenodo, CaltechDATA "
+      "and others) matching a query: id and DOI, title, creators with "
+      "affiliations, resource type, date, description, subjects, rights, "
+      "files and the landing page." },
+
+  { .id = "DATAONE_METACAT_SEARCH", .platform = "metacat",
+    .name = "Dataset metadata search on DataONE member nodes (Metacat)",
+    .category = "culture",
+    .pattern = "*/metacat/d1/mn/v2/query/solr/[?]q={q}*",        /* 11 */
+    .accepts = "person,text",
+    .description = "Public dataset metadata records on DataONE member nodes "
+      "that run Metacat (Arctic Data Center and others), through the "
+      "DataONE Solr query API: identifier, title, authors, abstract, "
+      "keywords, dates, temporal coverage and site." },
+
+  { .id = "BLACKLIGHT_CATALOGUES", .platform = "blacklight",
+    .name = "Library and archive catalogues on Blacklight",
+    .category = "culture",
+    .pattern = "*/catalog.json[?]q={q}*",                        /* 8 */
+    .accepts = "person,text",
+    .description = "Library and archive catalogues that run Blacklight "
+      "(Princeton University Library and others) searched through their JSON "
+      "API: each holding with record id, format, title, author, publication "
+      "statement, language, subjects and call numbers." },
+
+  { .id = "NODEBB_FORUM_SEARCH", .platform = "nodebb",
+    .name = "Post search on NodeBB forums",
+    .category = "social",
+    .pattern = "*/api/search[?]term={q}&in=titlesposts*",        /* 11 */
+    .accepts = "text",
+    .description = "Posts on NodeBB forums whose title or body matches the "
+      "entity, with content, author, topic, category and timestamp." },
+
+  { .id = "BLOCKSCOUT_EXPLORERS", .platform = "blockscout",
+    .name = "Blockscout block explorers (EVM chains): token, address and name search",
+    .category = "economy",
+    .pattern = "*/api/v2/search[?]q={q}",                        /* 148 */
+    .accepts = "company,text",
+    .description = "The search of block explorers that run Blockscout, one "
+      "per EVM chain (OP Mainnet, Flare, Songbird and some 145 more): a "
+      "token name or symbol, an address, a name, a contract label or a "
+      "transaction or block hash answers the matching tokens (contract, "
+      "symbol, holders), addresses and verified contracts, domains, "
+      "transactions and blocks on that chain." },
+
+  { .id = "ZUERCHER_JAIL_ROSTERS", .platform = "zuercher",
+    .name = "US county jail rosters on Zuercher portals: search by name",
+    .category = "crime",
+    .pattern = "*zuercherportal.com/api/portal/inmates/load",    /* 48 */
+    .accepts = "person",
+    .description = "People in US county jails whose name matches the "
+      "entity, through each jail's public Zuercher (CentralSquare) portal "
+      "name filter: name, race, sex, date of birth, arrest date, holding "
+      "agency, hold reasons (charges, warrants, bonds) and mugshot. A "
+      "matching name can take a portal about two minutes to answer." },
+
+  { .id = "VOICES_ASSEMBLY_MINUTES", .platform = "voices",
+    .name = "Japanese assembly minutes on VOICES/Web (gijiroku.com)",
+    .name_ja = "地方議会会議録検索（VOICES/Web）",
+    .category = "government",
+    .pattern = "*/cgi/VoiJson.exe[?]*{q}*",                      /* 46 */
+    .accepts = "person,text",
+    .description = "Searches the verbatim minutes of the Japanese "
+      "prefectural and municipal assemblies that host VOICES/Web at "
+      "gijiroku.com by a member's or official's name or any term: every "
+      "session (定例会, 臨時会, 委員会) whose minutes contain it, its type, "
+      "and each sitting and date where the term is spoken." },
+
+  { .id = "DISCUSSNET_ASSEMBLY_MINUTES", .platform = "discussnet",
+    .name = "Japanese assembly minutes on DiscussNet Premium (kaigiroku.net)",
+    .name_ja = "地方議会会議録検索（DiscussNet Premium）",
+    .category = "government",
+    .pattern = "*/dnp/search/minute_searches/search[?]tenant_id=*",  /* 549 */
+    .accepts = "person,text",
+    .description = "Searches the verbatim minutes of the Japanese "
+      "assemblies that run DiscussNet Premium (one tenant per assembly at "
+      "ssp.kaigiroku.net) by a name or term: every meeting day whose minutes "
+      "mention it across every published year, with the council, sitting "
+      "and the speaker (member, mayor or official by name and post) of each "
+      "hit." },
+
+  { .id = "DISCUSSVISION_ASSEMBLY_VIDEO", .platform = "discussvision",
+    .name = "Japanese assembly video index on DiscussVision Smart",
+    .name_ja = "地方議会映像検索（DiscussVision Smart）",
+    .category = "government",
+    .pattern = "*/dvsapi/councilrd/search[?]tenant_id=*",        /* 196 */
+    .accepts = "person,text",
+    .description = "Searches the assembly-broadcast index of the Japanese "
+      "assemblies on DiscussVision Smart (one tenant per assembly at "
+      "smart.discussvision.net) by a member's name or a term: every recorded "
+      "session whose indexed speeches match, each speech's speaker by name "
+      "and post, and the question outline the member filed." },
+
+  { .id = "IBI511_CAMERA_SEARCH", .platform = "ibi511",
+    .name = "Canadian 511 traffic-camera tables (IBI 511 platform): search by place or road",
+    .category = "transport",
+    .pattern = "*/List/GetData/Cameras[?]*",                     /* 9 */
+    .accepts = "place,text",
+    .description = "Searches the camera tables of the Canadian provincial "
+      "and territorial 511 sites that run the IBI 511 platform (Ontario, "
+      "Alberta, New Brunswick, Newfoundland and Labrador, Manitoba, "
+      "Saskatchewan, Yukon, Nova Scotia, Prince Edward Island) by a word in "
+      "a camera's location or roadway: each camera site with agency, "
+      "roadway, direction, location, point and image URLs." },
 
   { .id = "RIPESTAT_WHOIS_LOOKUP", .platform = "ripestat",
     .name = "RIPEstat whois (fused)", .category = "cyber",
@@ -216,6 +514,7 @@ int source_family_url_matches(const source_family *f, const char *url) {
   if (!f || !f->pattern || !url) return 0;
   const char *p = strstr(url, "://");
   const char *rest = p ? p + 3 : url;
+  if (f->exclude && fnmatch(f->exclude, rest, 0) == 0) return 0;
   return fnmatch(f->pattern, rest, 0) == 0;
 }
 

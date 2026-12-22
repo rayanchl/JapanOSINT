@@ -637,7 +637,7 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
 /* ── registration ───────────────────────────────────────────────────────── */
 
 /* One source_def per family, filled from the table at load time. */
-#define FAM_MAX 32
+#define FAM_MAX 64
 static source_def g_defs[FAM_MAX];
 
 __attribute__((constructor)) static void reg_platform_families(void) {
