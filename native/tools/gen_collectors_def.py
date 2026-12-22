@@ -648,6 +648,8 @@ LABELS_AUDIT = {
     "hp3b89_airports": "World — feeds airports and airfields declare on their own homepages (batch 89)",
     "hp3b89_ports": "World — feeds ports and port authorities declare on their own homepages (batch 89)",
     "hp3b89_exchanges": "World — feeds stock and commodity exchanges declare on their own homepages (batch 89)",
+    "hp3b94_parties": "World — more feeds political parties declare on their own homepages (batch 94)",
+    "hp3b94_unions": "World — more feeds labour unions declare on their own homepages (batch 94)",
     "hp3b63_euods": "Europe — OpenDataSoft open-data datasets (batch 63)",
     "hp3b32_jparcgis": "Japan — local-government GIS: hydrants, permits, sensors (batch 32)",
     # government websites and feeds
