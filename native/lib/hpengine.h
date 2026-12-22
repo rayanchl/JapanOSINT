@@ -802,7 +802,21 @@ typedef struct hp_source {
    * with a key, a header or a POST body are read unsliced (not supported).
    * Off when NULL. Appended last. */
   const char *slice_from;
+  /* THE ENTITY'S SUFFIX (2026-12-22, batch 94's RDAP servers). A row that only
+   * answers for names under one suffix — a TLD registry's RDAP server answers
+   * for ".kg" and nothing else — says so here (".kg", leading dot). The entity
+   * is reduced to its host (scheme, path, port, trailing dot and case dropped)
+   * and must equal the suffix without its dot or end with it; anything else is
+   * not asked, like a `want` mismatch. Platform families read the same field
+   * to send a domain only to the member that serves it
+   * (core/source_family.h, SF_SELECT_SUFFIX). Off when NULL. Appended last. */
+  const char *entity_suffix;
 } hp_source;
+
+/* Does `entity` (reduced to its host) fall under `suffix` (".kg")? 1/0; a
+ * NULL or empty suffix accepts everything. The gate hp_run applies for
+ * hp_source.entity_suffix, exported so a family selects members the same way. */
+int hp_entity_has_suffix(const char *entity, const char *suffix);
 
 /* Register `n` rows. `defs` must be static storage of at least n entries owned
  * by the caller (source_def pointers live for the process lifetime). */

@@ -24,7 +24,9 @@
 #include "../../core/source_card.h"
 #include "../../core/source_category.h"
 
+#include "../../lib/hpengine.h"
 #include <assert.h>
+#include <stdlib.h>
 
 /* Members each family had when written (2026-12-06, `--list-pivots`) — a
  * floor, not an equality: batches add tenants. Halving is the alarm. */
@@ -56,6 +58,7 @@ static const struct { const char *id; int floor; } FLOORS[] = {
   { "BLOCKSCOUT_EXPLORERS", 74 }, { "ZUERCHER_JAIL_ROSTERS", 24 },
   { "VOICES_ASSEMBLY_MINUTES", 23 }, { "DISCUSSNET_ASSEMBLY_MINUTES", 270 },
   { "DISCUSSVISION_ASSEMBLY_VIDEO", 98 }, { "IBI511_CAMERA_SEARCH", 4 },
+  { "GOVUK_SEARCH_BY_PUBLISHER", 290 }, { "RDAP_DOMAIN_BY_TLD", 160 },
 };
 
 static void test_registered(void) {
@@ -139,11 +142,60 @@ static void test_vocabularies(void) {
   assert(source_category_synonym("research") == NULL);  /* deliberately absent */
 }
 
+/* SF_SELECT_SUFFIX (batch 94's RDAP servers): a domain reaches only the member
+ * that serves its TLD, never all of them; a TLD no member serves reaches none;
+ * and the suffix test itself reduces the entity to its host first. */
+static void test_suffix_select(void) {
+  assert(hp_entity_has_suffix("nic.kg", ".kg"));
+  assert(hp_entity_has_suffix("https://Sub.Example.KG/path?x=1", ".kg"));
+  assert(hp_entity_has_suffix("example.kg.", ".kg"));
+  assert(hp_entity_has_suffix("kg", ".kg"));
+  assert(hp_entity_has_suffix("admin@example.kg", ".kg"));
+  assert(!hp_entity_has_suffix("examplekg", ".kg"));
+  assert(!hp_entity_has_suffix("example.kg.com", ".kg"));
+  assert(!hp_entity_has_suffix("example.com", ".kg"));
+  assert(hp_entity_has_suffix("anything", NULL));
+
+  const source_family *f = source_family_get("RDAP_DOMAIN_BY_TLD");
+  assert(f && f->select == SF_SELECT_SUFFIX);
+  const char *const *ids = NULL;
+  int n = source_family_members(f, &ids);
+  assert(n > 1);
+  const char **out = malloc((size_t)n * sizeof *out);
+  assert(out);
+  /* every member declares a suffix, and the members' own suffix selects it
+   * and it alone */
+  int checked = 0;
+  for (int i = 0; i < n; i++) {
+    const hp_source *h = hp_spec_get(ids[i]);
+    assert(h && h->entity_suffix && h->entity_suffix[0] == '.');
+    char dom[160];
+    snprintf(dom, sizeof dom, "nic%s", h->entity_suffix);
+    int k = source_family_select(f, dom, out, n);
+    if (k != 1 || strcmp(out[0], ids[i]) != 0) {
+      fprintf(stderr, "%s: %d member(s) selected for %s\n", ids[i], k, dom);
+      assert(0);
+    }
+    checked++;
+  }
+  assert(checked == n);
+  assert(source_family_select(f, "example.no-such-tld-zz", out, n) == 0);
+  /* an ALL family selects every member */
+  const source_family *w = source_family_get("WORDPRESS_SITE_SEARCH");
+  const char *const *wi = NULL;
+  int wn = source_family_members(w, &wi);
+  const char **wo = malloc((size_t)(wn ? wn : 1) * sizeof *wo);
+  assert(wo && source_family_select(w, "anything", wo, wn) == wn);
+  free(wo);
+  free(out);
+}
+
 int main(void) {
   test_registered();
   test_members();
   test_patterns();
   test_vocabularies();
+  test_suffix_select();
   printf("test_source_family: OK\n");
   return 0;
 }

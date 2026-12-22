@@ -554,6 +554,26 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
     }
     free(sel);
   }
+  /* 1b. the suffix selector: a domain goes only to the members that serve
+   * its suffix (the RDAP registry of its TLD); none is a clean no_data. */
+  if (!run_ids && f->select == SF_SELECT_SUFFIX) {
+    index_name = "the entity's suffix";
+    run_ids = malloc((size_t)n * sizeof *run_ids);
+    if (!run_ids) return -1;
+    nrun = source_family_select(f, ctx->entity, run_ids, n);
+    if (nrun == 0) {
+      free(run_ids);
+      snprintf(why, sizeof why, "no member serves the suffix of %s, so none "
+               "was asked", ctx->entity);
+      fprintf(stderr, "[family:%s] %s: no member serves its suffix, 0 of %d "
+                      "members asked\n", f->id, ctx->entity, n);
+      family_notice(sink, f, "no_data", index_name, why, n, NULL);
+      return 0;
+    }
+    snprintf(why, sizeof why, "%d of %d members serve the suffix of %s, so "
+             "only %s asked", nrun, n, ctx->entity, nrun == 1 ? "it was" :
+             "those were");
+  }
   if (!run_ids) { run_ids = (const char **)ids; nrun = n; }
 
   /* 2. the fan-out */

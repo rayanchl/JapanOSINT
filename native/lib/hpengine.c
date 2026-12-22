@@ -6849,6 +6849,11 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
     fprintf(stderr, "[hp:%s] entity shape mismatch — skipped\n", s->id);
     g_not_asked = "the entity is not of the shape this row accepts";
     return 0;
+  } else if (!hp_entity_has_suffix(e, s->entity_suffix)) {
+    fprintf(stderr, "[hp:%s] entity shape mismatch — not under %s, skipped\n",
+            s->id, s->entity_suffix);
+    g_not_asked = "the entity is not under the suffix this row serves";
+    return 0;
   }
   const char *key = NULL;
   if (s->key_env) {
@@ -9059,6 +9064,29 @@ static const char *hp_want_name(hp_want w) {
  * whether a row would fire (core/route_types.c): the same hp_matches() hp_run
  * applies, so the answer cannot drift from what the engine then does. */
 int hp_want_matches(hp_want w, const char *entity) { return hp_matches(w, entity); }
+
+int hp_entity_has_suffix(const char *entity, const char *suffix) {
+  if (!suffix || !*suffix) return 1;
+  if (!entity) return 0;
+  const char *p = strstr(entity, "://");
+  p = p ? p + 3 : entity;
+  const char *at = strchr(p, '@');            /* an e-mail: its domain */
+  if (at) p = at + 1;
+  char host[256];
+  size_t n = 0;
+  while (p[n] && p[n] != '/' && p[n] != ':' && p[n] != '?' && p[n] != '#' &&
+         n < sizeof host - 1) {
+    host[n] = (char)tolower((unsigned char)p[n]);
+    n++;
+  }
+  host[n] = '\0';
+  while (n && host[n - 1] == '.') host[--n] = '\0';
+  const char *sfx = suffix[0] == '.' ? suffix + 1 : suffix;
+  size_t m = strlen(sfx);
+  if (!m || n < m) return 0;
+  if (strcasecmp(host + n - m, sfx) != 0) return 0;
+  return n == m || host[n - m - 1] == '.';
+}
 const char *hp_want_label(hp_want w) { return hp_want_name(w); }
 
 static void hp_desc_str(cJSON *o, const char *k, const char *v) {

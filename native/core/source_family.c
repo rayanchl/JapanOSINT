@@ -449,6 +449,35 @@ static const source_family FAMILIES[] = {
       "a camera's location or roadway: each camera site with agency, "
       "roadway, direction, location, point and image URLs." },
 
+  { .id = "GOVUK_SEARCH_BY_PUBLISHER", .platform = "govuk-search",
+    .name = "GOV.UK search, per organisation and per document format",
+    .category = "government",
+    .pattern = "www.gov.uk/api/search.json[?]q={q}&filter_*",  /* 517 + 75 */
+    .accepts = "text",
+    .workers = 4,                      /* one host: GOV.UK's search API */
+    .description = "Searches GOV.UK's publications for a name or words, "
+      "one request per publishing organisation (departments, agencies, "
+      "regulators, tribunals, enforcement bodies — some 500) and per "
+      "document format (tribunal decisions, enforcement notices, "
+      "consultations and others), newest first: each result's title, "
+      "description, link, format, organisation and public timestamp. Where "
+      "a body announces prosecutions, disqualifications, penalties or "
+      "decisions naming a person or company, this is where they are." },
+
+  { .id = "RDAP_DOMAIN_BY_TLD", .platform = "rdap",
+    .name = "Domain registration record from the TLD registry's own RDAP server",
+    .category = "cyber",
+    .pattern = "*/domain/{qh}",                                /* 335 */
+    .select = SF_SELECT_SUFFIX,       /* only the server of the domain's TLD */
+    .accepts = "domain_ip",
+    .description = "Reads the authoritative RDAP domain object for a domain "
+      "from the RDAP server of its own top-level domain, as the IANA RDAP "
+      "bootstrap registry lists it (country-code and generic registries): "
+      "handle, name, status, the sponsoring registrar with its IANA id and "
+      "abuse contact, registration, expiry and last-change dates, the "
+      "nameservers and the DNSSEC delegation. Only the one server that holds "
+      "the domain's TLD is asked." },
+
   { .id = "RIPESTAT_WHOIS_LOOKUP", .platform = "ripestat",
     .name = "RIPEstat whois (fused)", .category = "cyber",
     .accepts = "domain_ip",
@@ -562,6 +591,10 @@ static void build_once(void) {
     for (int f = 0; f < NFAM; f++) {
       if (FAMILIES[f].member_ids) continue;     /* named members only */
       if (!source_family_url_matches(&FAMILIES[f], h->url)) continue;
+      /* a SUFFIX family routes on the member's declared suffix: a row with
+       * none (a ranking or reputation API on the same URL shape) is not one */
+      if (FAMILIES[f].select == SF_SELECT_SUFFIX &&
+          (!h->entity_suffix || !*h->entity_suffix)) continue;
       g_of[i] = (signed char)f;
       if (g_nids[f] >= cap[f]) {
         int nc = cap[f] ? cap[f] * 2 : 32;
@@ -591,4 +624,18 @@ int source_family_members(const source_family *f, const char *const **ids) {
   if (k < 0 || k >= NFAM) return 0;
   if (ids) *ids = (const char *const *)g_ids[k];
   return g_nids[k];
+}
+
+int source_family_select(const source_family *f, const char *entity,
+                         const char **out, int cap) {
+  const char *const *ids = NULL;
+  int n = source_family_members(f, &ids), k = 0;
+  for (int i = 0; i < n && k < cap; i++) {
+    if (f->select == SF_SELECT_SUFFIX) {
+      const hp_source *h = hp_spec_get(ids[i]);
+      if (!h || !hp_entity_has_suffix(entity, h->entity_suffix)) continue;
+    }
+    out[k++] = ids[i];
+  }
+  return k;
 }

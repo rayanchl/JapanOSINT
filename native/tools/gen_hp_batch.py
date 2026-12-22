@@ -165,6 +165,8 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when
             # (hp_source.slice_from: the earliest day; the URL carries
             # {wstart}/{wend} and a size parameter)
             "slice_from",
+            # the suffix a row serves (hpengine.h entity_suffix; the RDAP TLD servers)
+            "entity_suffix",
             # hp_source.lang (the language the records are written in) and
             # .layer (the map layer the records feed): both are fields of the
             # struct, both were rejected here as unknown opts (2026-11-07), and
