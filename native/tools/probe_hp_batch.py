@@ -365,14 +365,67 @@ def count_xml(text):
 
 
 _FEED_ROOT = re.compile(r"<(rss|rdf:RDF|feed)[\s>]", re.I)
+_FEED_ROOTS = ("rss", "rdf:rdf", "feed")
+
+
+def _xml_root(text):
+    """(root element name, declared) of a markup body, read the way
+    lib/feedlib.h's feed_body_is_html reads it: skip a BOM, white space, the
+    XML declaration and processing instructions, comments and a DOCTYPE, and
+    name the first element. `declared` is True when the body carries an
+    `<?xml` declaration or a DOCTYPE naming a root other than html. The name
+    is None when the prolog does not close inside the first 2 KB or the body
+    is not markup. A DOCTYPE naming html returns ("html", False)."""
+    q = text.lstrip("\ufeff \t\r\n\f\v")[:2048]
+    declared = False
+    while True:
+        q = q.lstrip(" \t\r\n\f\v")
+        if not q.startswith("<"):
+            return None, declared
+        if q.startswith("<?"):
+            if re.match(r"<\?xml[\s?]", q, re.I):
+                declared = True
+            e = q.find("?>")
+            if e < 0:
+                return None, declared
+            q = q[e + 2:]
+            continue
+        if q.startswith("<!--"):
+            e = q.find("-->", 4)
+            if e < 0:
+                return None, declared
+            q = q[e + 3:]
+            continue
+        if q.startswith("<!"):
+            m = re.match(r"<!doctype\s+([^\s>\[]+)", q, re.I)
+            if not m:
+                return None, declared
+            if m.group(1).lower() == "html":
+                return "html", False
+            declared = True
+            e = q.find(">")
+            if e < 0:
+                return None, declared
+            q = q[e + 1:]
+            continue
+        m = re.match(r"<([^\s>/]+)", q)
+        return (m.group(1) if m else None), declared
 
 
 def _is_empty_feed(text):
     """True for a feed document (RSS 2.0, RSS 1.0 rdf:RDF, Atom) whose root
     is present but which carries no <item>/<entry>. Regex, like count_feed,
-    for the same reason: real government feeds are often not strict XML."""
-    head = text.lstrip()[:2000]
-    if not _FEED_ROOT.search(head):
+    for the same reason: real government feeds are often not strict XML.
+
+    The feed element must be the ROOT when the root can be read: althingi.is's
+    `<málaskrá>` (batch 94, 2026-12-22) gives every <mál> an <rss> child (the
+    case's own feed link), and "an <rss> tag in the first 2 KB" read the
+    570-record register as an empty RSS feed (EMPTY_RESULTSET)."""
+    root, _ = _xml_root(text)
+    if root is not None:
+        if root.lower() not in _FEED_ROOTS:
+            return False
+    elif not _FEED_ROOT.search(text.lstrip()[:2000]):
         return False
     return not re.search(r"<(item|entry)[\s>]", text, re.I)
 
@@ -383,6 +436,14 @@ def _looks_like_html(text):
     Content-type is the primary signal, but some challenge pages send
     text/plain, so sniff the opening bytes too.
     """
+    root, declared = _xml_root(text)
+    if root is not None and root.lower() == "html":
+        return True
+    # The engine's rule (lib/feedlib.h, feed_body_is_html): a body that
+    # declared itself XML, or whose root no HTML element is named like, is not
+    # a page whatever its children are called (althingi.is, 2026-12-22).
+    if root is not None and (declared or ":" in root or not root.isascii()):
+        return False
     head = text[:400].lstrip().lower()
     return head.startswith(("<!doctype html", "<html", "<head")) or \
         ("<html" in head and "<body" in text[:2000].lower())
@@ -1339,6 +1400,22 @@ def self_test():
     check("array_path literal-dot key", resolve_array_path({"a.b": [{"x": 1}]}, "a.b"), [{"x": 1}])
     check("array_path crossing a list", resolve_array_path({"i": [{"i": [1]}, {"i": [2]}]}, "i.i"), [1, 2])
     check("array_path missing", resolve_array_path({"x": 1}, "results"), None)
+    # althingi.is (batch 94, 2026-12-22): <html> and <rss> CHILD elements in a
+    # declared XML register are fields, not a page and not a feed root.
+    ice = ('<?xml version="1.0" encoding="UTF-8"?>\n<m\u00e1laskr\u00e1><!-- x -->'
+           '<m\u00e1l n="1"><html>https://x/</html><rss>https://x/r</rss></m\u00e1l>'
+           '<m\u00e1l n="2"><html>https://y/</html><rss>https://y/r</rss></m\u00e1l>'
+           '</m\u00e1laskr\u00e1>')
+    check("xml root read past declaration and comment", _xml_root(ice)[0], "m\u00e1laskr\u00e1")
+    check("a declared XML register with <html> children is not a page", _looks_like_html(ice), False)
+    check("a register with <rss> children is not an empty feed", _is_empty_feed(ice), False)
+    check("the register counts as XML", count_xml(ice), ("xml:m\u00e1l", 2))
+    check("a real empty RSS feed is still an empty feed",
+          _is_empty_feed('<?xml version="1.0"?><rss version="2.0"><channel><title>t</title></channel></rss>'), True)
+    check("a page is still a page",
+          _looks_like_html("<!DOCTYPE html><html><body>Just a moment</body></html>"), True)
+    check("an XHTML page declaring itself XML is still a page",
+          _looks_like_html('<?xml version="1.0"?><!DOCTYPE html PUBLIC "x" "y"><html><body>x</body></html>'), True)
     for b in bad:
         print("probe SELF-TEST FAIL  " + b)
     return not bad

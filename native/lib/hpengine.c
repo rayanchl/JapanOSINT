@@ -4777,11 +4777,16 @@ static void hp_xml_put_text(hp_xml_ctx *x, const char *key, const char *vs, size
 static void hp_xml_attrs(const char *p, const char *gt, const char *prefix,
                          hp_xml_ctx *x) {
   char key[HP_XML_KEY];
+  /* A byte past ASCII is a name character: XML names are Unicode, and an
+   * ASCII-only class cut althingi.is's `númer='28762' þingnúmer='158'` into
+   * `@mer` twice (the `n`/`þingn` heads read as stray words) — measured
+   * 2026-12-22. The bytes are UTF-8 by now (hp_body_to_utf8). */
+#define HP_XML_NAME_START(c) (isalpha(c) || (c) == '_' || (c) == ':' || (c) >= 0x80)
+#define HP_XML_NAME_CHAR(c)  (HP_XML_NAME_START(c) || isdigit(c) || (c) == '-' || (c) == '.')
   while (p < gt) {
-    while (p < gt && !(isalpha((unsigned char)*p) || *p == '_' || *p == ':')) p++;
+    while (p < gt && !HP_XML_NAME_START((unsigned char)*p)) p++;
     const char *ns = p;
-    while (p < gt && (isalnum((unsigned char)*p) || *p == '_' || *p == ':' ||
-                      *p == '-' || *p == '.')) p++;
+    while (p < gt && HP_XML_NAME_CHAR((unsigned char)*p)) p++;
     size_t nl = (size_t)(p - ns);
     if (!nl) return;
     while (p < gt && isspace((unsigned char)*p)) p++;

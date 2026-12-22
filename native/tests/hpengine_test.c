@@ -1144,6 +1144,16 @@ static const hp_source T[] = {
   { .id = "T_XML_STR", .name = "xml text-only records", .url = "https://x.test/str.xml",
     .mode = HP_XML, .array_path = "string", .interval = 3600,
     .record_type = "t-xmlstr", .free_tier = 1, .description = "d" },
+  /* althingi.is's shape: non-ASCII element and attribute names, and a child
+   * element literally named <html> in every record (test 58h). The record
+   * element is `þingmaður`, spelled in UTF-8 bytes. */
+  { .id = "T_XML_ICE", .name = "xml non-ascii names", .url = "https://x.test/ice.xml",
+    .mode = HP_XML, .array_path = "\xc3\xbeingma\xc3\xb0ur", .interval = 3600,
+    .title_keys = "nafn", .id_keys = "@id",
+    .record_type = "t-xmlice", .free_tier = 1, .description = "d" },
+  { .id = "T_XML_ICE_AUTO", .name = "xml non-ascii autodetect", .url = "https://x.test/icea.xml",
+    .mode = HP_XML, .interval = 3600, .title_keys = "nafn", .id_keys = "@id",
+    .record_type = "t-xmlicea", .free_tier = 1, .description = "d" },
   /* A page-NUMBER row whose page size lives in its URL, because `page_size`
    * on a page number would make the parameter an offset (test 43). The engine
    * could not see that size at all, so "was the previous page short?" was
@@ -6399,6 +6409,94 @@ int main(void) {
   ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0 &&
      g_ncap == 1 && strstr(g_cap[0].props, "\"ward\":\"Ogaki\"") != NULL,
      "58f: a CSV whose cells contain markup still stores its records");
+
+  /* 58h. AN XML DOCUMENT WHOSE RECORDS HAVE AN <html> CHILD IS NOT A PAGE.
+   *      Batch 94 (2026-12-22): althingi.is's XML API answers text/xml,
+   *      `<?xml …?><þingmannalisti>`, and every <þingmaður> carries an
+   *      element named <html> (links to the member's web pages) 423-959 bytes
+   *      in. "Names html in its first 2 KB" read four such documents as HTML
+   *      pages and the rows filed fetch-failures. The root decides now
+   *      (lib/feedlib.h, feed_body_is_html). The same body also carries
+   *      non-ASCII ATTRIBUTE names (`númer`), which an ASCII-only name class
+   *      cut to `@mer`. */
+  {
+    static const char ice[] =
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+      "<\xc3\xbeingmannalisti><!-- tilgreina m\xc3\xa1 \xc3\xbeingn\xc3\xbamer -->\n"
+      "<\xc3\xbeingma\xc3\xb0ur id='1347' n\xc3\xbamer='5'>"
+        "<nafn>Adda Mar\xc3\xad" "a</nafn>"
+        "<xml><n\xc3\xa1nar>https://x.test/x/?nr=1347</n\xc3\xa1nar></xml>"
+        "<html><l\xc3\xad" "fshlaup>https://x.test/cv/?nr=1347</l\xc3\xad" "fshlaup></html>"
+      "</\xc3\xbeingma\xc3\xb0ur>\n"
+      "<\xc3\xbeingma\xc3\xb0ur id='739' n\xc3\xbamer='6'>"
+        "<nafn>Adda B\xc3\xa1ra</nafn>"
+        "<html><l\xc3\xad" "fshlaup>https://x.test/cv/?nr=739</l\xc3\xad" "fshlaup></html>"
+      "</\xc3\xbeingma\xc3\xb0ur>\n"
+      "</\xc3\xbeingmannalisti>\n";
+    ok(!feed_body_is_html(ice),
+       "58h: a declared XML document with a non-html root is not an HTML page, "
+       "whatever its children are called");
+    fx_reset();
+    fx_add("/ice.xml", 200, ice);
+    g_ncap = 0;
+    rc = run_source("T_XML_ICE", NULL);
+    ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0 &&
+       cap_count("t-xmlice", NULL) == 2 && !strcmp(g_cap[0].title, "Adda Mar\xc3\xad" "a") &&
+       strstr(g_full[0], "\"html.l\xc3\xad" "fshlaup\":\"https://x.test/cv/?nr=1347\"") &&
+       strstr(g_full[0], "\"xml.n\xc3\xa1nar\":") &&
+       strstr(g_full[0], "\"@id\":\"1347\""),
+       "58h-bis: the non-ASCII array_path resolves and both records emit, "
+       "their <html> child stored as a field");
+    ok(g_ncap >= 1 && strstr(g_full[0], "\"@n\xc3\xbamer\":\"5\"") &&
+       !strstr(g_full[0], "\"@mer\""),
+       "58h-ter: a non-ASCII attribute name is kept whole, not cut at its "
+       "first non-ASCII byte");
+    fx_reset();
+    fx_add("/icea.xml", 200, ice);
+    g_ncap = 0;
+    rc = run_source("T_XML_ICE_AUTO", NULL);
+    ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0 &&
+       cap_count("t-xmlicea", NULL) == 2,
+       "58h-quater: with no array_path the non-ASCII record element is "
+       "auto-detected");
+
+    /* 58i. The controls: a real page is still a page on an XML row — tag
+     *      soup with no declaration, an XHTML page that DOES declare itself
+     *      XML, and a page that opens with a comment. */
+    static const char *pages[] = {
+      "<!DOCTYPE html><html><head><title>Just a moment...</title></head>"
+      "<body>Checking your browser before you continue.</body></html>",
+      "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC "
+      "\"-//W3C//DTD XHTML 1.0 Strict//EN\" \"x\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\">"
+      "<head><title>Not found</title></head><body>gone</body></html>",
+      "<?xml version=\"1.0\"?><html><body>Down</body></html>",
+      "<!-- served by nginx --><HTML><BODY>Access denied</BODY></HTML>",
+      "<head><meta charset=\"utf-8\"></head><html><body>x</body></html>",
+    };
+    for (size_t i = 0; i < sizeof pages / sizeof *pages; i++) {
+      char lbl[96];
+      snprintf(lbl, sizeof lbl, "58i: page %zu is still an HTML document", i);
+      ok(feed_body_is_html(pages[i]), lbl);
+    }
+    fx_reset();
+    fx_add("/ice.xml", 200, pages[1]);
+    g_ncap = 0;
+    rc = run_source("T_XML_ICE", NULL);
+    ok(cap_count("collector-fetch-failure", NULL) == 1 && cap_count("t-xmlice", NULL) == 0,
+       "58i-bis: an XHTML page served to an XML row is a fetch failure, not "
+       "records");
+    /* And the ASCII form of the 58h shape: a declared XML register whose
+     * records carry an <html> link element is data. RSS with a DOCTYPE
+     * naming its own root is too. */
+    ok(!feed_body_is_html("<?xml version=\"1.0\"?><members><m><html>https://x/</html></m>"
+                        "<m><html>https://y/</html></m></members>"),
+       "58i-ter: a declared XML register with <html> children is not a page");
+    ok(!feed_body_is_html("<!DOCTYPE rss PUBLIC \"-//Netscape\" \"x\"><rss><channel>"
+                        "<item><html>a</html></item></channel></rss>"),
+       "58i-quater: a DOCTYPE naming another root is not a page");
+    ok(!feed_body_is_html("<rdf:RDF><item><html>a</html></item></rdf:RDF>"),
+       "58i-quinquies: a namespace-prefixed root is not a page");
+  }
 
   /* 58g. HTML mode, where hp_body_is_html cannot discriminate because the data
    *      IS a page — so only the refusal's own WORDS can, and `unreadable` is
