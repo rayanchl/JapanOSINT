@@ -742,9 +742,9 @@
     "use-after-delete": 0
   },
   "registered_sources": {
-    "direct": 1252,
-    "macro_expanded": 255682,
-    "total": 256934,
+    "direct": 1253,
+    "macro_expanded": 255884,
+    "total": 257137,
     "unresolved": 0
   }
 }
