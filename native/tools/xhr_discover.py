@@ -531,15 +531,18 @@ def run(args):
     if os.path.isdir(USER_LIBS):
         env["LD_LIBRARY_PATH"] = USER_LIBS + (":" + env["LD_LIBRARY_PATH"]
                                               if env.get("LD_LIBRARY_PATH") else "")
-    tsv = open(args.tsv, "w", encoding="utf-8", newline="") if args.tsv else None
-    if tsv:
-        tsv.write("\t".join(COLS) + "\n")
     last_seen = {}
+    tsv = None
     with sync_playwright() as p:
         try:
             browser = p.chromium.launch(env=env)
         except Exception as e:
             die_no_playwright(str(e).splitlines()[0])
+        # Opened once Chromium runs, so the exit above leaves no file open
+        # (and no header-only TSV that reads like "nothing found").
+        tsv = open(args.tsv, "w", encoding="utf-8", newline="") if args.tsv else None
+        if tsv:
+            tsv.write("\t".join(COLS) + "\n")
         for rid, url in tg:
             host = jo_http.host_of(url)
             wait = last_seen.get(host, 0) + args.gap - time.monotonic()
@@ -547,25 +550,30 @@ def run(args):
                 time.sleep(wait)
             print("== %s%s" % (url, "  [%s]" % rid if rid else ""), flush=True)
             res, eps = load_page(browser, url, args.query, args.timeout, args.idle, args.all)
-            last_seen[host] = time.monotonic()
+            now = time.monotonic()
+            last_seen[host] = now
+            for ep in eps:                  # the page called these hosts too
+                last_seen[jo_http.host_of(ep["url"])] = now
             print("   page: %s http=%s agent=%s%s" % (
                 res["verdict"], res.get("doc_status", ""), res.get("ua", "")[:60],
                 ("  (%s)" % res["note"]) if res["note"] else ""))
             if res["verdict"] in ("CHALLENGE", "BOT_WALL", "RATE_LIMITED", "GATED"):
                 eps = []                                   # reported, skipped
-            vhost = {}
             for i, ep in enumerate(eps):
                 ep["rank"] = i + 1
                 ep.update({"cv": "", "ch": "", "cn": "", "cnote": ""})
                 if args.verify and i < args.verify_top and ep["records"] > 0 \
                         and not ep["noise"]:
+                    # One clock per host for page loads AND replays: the
+                    # browser has just called this API, so the replay waits
+                    # its --gap like any other request to that host.
                     h = jo_http.host_of(ep["url"])
-                    w = vhost.get(h, 0) + args.gap - time.monotonic()
+                    w = last_seen.get(h, 0) + args.gap - time.monotonic()
                     if w > 0:
                         time.sleep(w)
                     ep["cv"], ep["ch"], ep["cn"], ep["cnote"] = curl_verify(
                         ep, args.query, args.verify_timeout)
-                    vhost[h] = time.monotonic()
+                    last_seen[h] = time.monotonic()
             for ep in eps[:args.top]:
                 print("   #%d score=%-5s %s %s  %s %s %dB  records=%d at %s%s" % (
                     ep["rank"], ep["score"], ep["status"], ep["method"], ep["rtype"],
