@@ -194,6 +194,12 @@ INT_OPTS = {"detail_max", "page_start", "page_size", "page_max", "max_items",
             # HP_JSON: the object at array_path is a MAP whose members are the
             # records, each with its name as `_key` (hpengine.h object_map)
             "object_map",
+            # link_tmpl {v} = the value's digits, zero-padded to N
+            # (hpengine.h link_digits)
+            "link_digits",
+            # HP_HTML table mode: the list continues in the page's later
+            # tables (hpengine.h table_follow)
+            "table_follow",
             "xlsx_sheet_all", "zip_all_entries",
             "filter_query", "csv_no_header", "free_tier", "interval",
             # this file is a register of EVENTS, so two byte-identical rows are

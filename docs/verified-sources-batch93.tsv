@@ -1,6 +1,6 @@
 # batch 93: every row of docs/candidate-sources-batch93.*.txt run through the engine by
 # tools/audit_batch_emit.py on 2026-12-13/14 (each run in a fresh warm DB; `stored` is checked by the tool).
-# Verdicts: OK=546, EMPTY_UPSTREAM=4 (523 on 2026-12-14, 9 on 2026-12-19, 18 Hong Kong court lists on 2026-12-20: 14 OK and 4 courts with no hearing that day).
+# Verdicts: OK=550, EMPTY_UPSTREAM=4 (523 on 2026-12-14, 9 on 2026-12-19, 18 Hong Kong court lists on 2026-12-20: 14 OK and 4 courts with no hearing that day; 4 more Hong Kong lists on 2026-12-23 with hpengine table_follow, all OK).
 # Pivots are run with the entity their probe URL carries, decoded (audit_batch_emit.entity_of fix of
 # 2026-12-14); before that fix 13 pivots read EMPTY_UPSTREAM/UNPARSEABLE because the entity was
 # encoded twice. Identity fixes made after the first pass: MIC giteki rows key on
@@ -558,3 +558,7 @@ hkcourts	JO93_HKCOURTS_DCL_LT_T07	OK	3	3			2026-12-20, run with the date pinned 
 hkcourts	JO93_HKCOURTS_DCL_LT_T08	OK	1	1			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
 hkcourts	JO93_HKCOURTS_DCL_LT_T09	OK	4	4			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
 hkcourts	JO93_HKCOURTS_DCL_LT_T10	OK	3	3			2026-12-20, run with the date pinned to 21 Dec 2026 (the rows read today's list; today was a Sunday, when the site answers 404)
+hkcourts	JO93_HKCOURTS_DCL_CACFI	OK	62	62			2026-12-23, japanosint --run on the follow-up branch (hpengine table_follow); 62 stored, no UID collision; 62 distinct case numbers
+hkcourts	JO93_HKCOURTS_DCL_HCMC	OK	35	35			2026-12-23, japanosint --run on the follow-up branch (hpengine table_follow); 35 stored, no UID collision; 21 distinct case numbers: the repeats are listing slots ('─') for the 3-minute chambers list, practice master and winding-up petitions at different times
+hkcourts	JO93_HKCOURTS_DCL_LANDS	OK	13	13			2026-12-23, japanosint --run on the follow-up branch (hpengine table_follow); 13 stored, no UID collision; 9 distinct case numbers: 4 hearings print a second line (the respondent's representation) under the same case; 5 rowspan continuation rows recognised as such
+hkcourts	JO93_HKCOURTS_DCL_SMT	OK	259	259			2026-12-23, japanosint --run on the follow-up branch (hpengine table_follow); 259 stored, no UID collision; 259 hearings, 259 distinct SCTC claim numbers, as on the page

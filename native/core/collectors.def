@@ -255,7 +255,7 @@ COLLECTOR("pk_politics", "Pakistan — politics", NULL, NULL, "grp_government") 
 COLLECTOR("usgov_other", "United States — other .gov (untyped)", "米国 — その他 .gov", NULL, "grp_government")  /* 1 src; government 1 */
 COLLECTOR("world_gis_elections_admin", "World / publisher not attributable GIS — elections, precincts & wards", "世界・提供者不明 GIS — 選挙・投票区", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_government")  /* 1 src; government 1 */
 
-/* Law, courts, legislation & IP: 37 collector(s), 2143 sources */
+/* Law, courts, legislation & IP: 37 collector(s), 2147 sources */
 COLLECTOR("itgov_ordini", "Italy — professional orders & colleges", "イタリア — 職業団体", "Ordini and collegi of physicians, engineers, architects, accountants, nurses; notarial councils.", "grp_legal")  /* 746 src; legal 746 */
 COLLECTOR("hp3b49_jpwpprof", "Japan — professional bodies: tax, legal, labour, architects, realtors (batch 49)", "日本 士業団体", NULL, "grp_legal")  /* 431 src; legal 431 */
 COLLECTOR("us_legal", "United States — legal", NULL, NULL, "grp_legal")  /* 190 src; legal 190 */
@@ -267,8 +267,8 @@ COLLECTOR("hp3b19_legalip", "Legal & IP — IETF IPR disclosures, land-registry 
 COLLECTOR("hp3b29b_deepweb", "US state licensing, discipline & contract registers (batch 29)", NULL, NULL, "grp_legal")  /* 54 src; legal 20, licensing 12, procurement 8 */
 COLLECTOR("hp3b28_jpcourt", "Japan — dispute-resolution, arbitration & recall cases (batch 28)", NULL, NULL, "grp_legal")  /* 41 src; disciplinary 18, legal-record 14, dispute-resolution 7 */
 COLLECTOR("hp3b45_jpwporg", "Japan — associations & professional bodies, WordPress collections (batch 45)", "日本 団体・士業 WordPress", NULL, "grp_legal")  /* 24 src; organization 11, disciplinary 6, directory 3 */
+COLLECTOR("hk_courts", "hk courts", NULL, NULL, "grp_legal")  /* 22 src; legal 22 */
 COLLECTOR("fr_legal", "France — legal", NULL, NULL, "grp_legal")  /* 19 src; legal 19 */
-COLLECTOR("hk_courts", "hk courts", NULL, NULL, "grp_legal")  /* 18 src; legal 18 */
 COLLECTOR("hp3b20_parliament", "UK Parliament — linked-data resources (batch 20)", NULL, NULL, "grp_legal")  /* 18 src; government 18 */
 COLLECTOR("hp3b21_austrialaw", "Austria — RIS legislation (batch 21)", NULL, NULL, "grp_legal")  /* 15 src; legal 13, government 2 */
 COLLECTOR("hp3b54_jpwporg", "Japan — associations & co-ops: the information and event collections batch 49 missed (batch 54)", "日本 団体 お知らせ・行事", NULL, "grp_legal")  /* 15 src; organization 15 */
@@ -681,13 +681,13 @@ COLLECTOR("mg_health", "Madagascar — health", NULL, NULL, "grp_health")  /* 1 
 COLLECTOR("ml_health", "Mali — health", NULL, NULL, "grp_health")  /* 1 src; health 1 */
 COLLECTOR("sn_health", "Senegal — health", NULL, NULL, "grp_health")  /* 1 src; health 1 */
 
-/* Environment, climate & hazards: 58 collector(s), 12580 sources */
+/* Environment, climate & hazards: 58 collector(s), 12581 sources */
 COLLECTOR("hp3b68_jpdisaster", "Japan — disaster data: flood depth, damage and shelters (ISUT / NIED) (batch 68)", NULL, NULL, "grp_environment")  /* 4199 src; safety 1707, environment 1648, infrastructure 803 */
 COLLECTOR("eu_gis_environment_hazards", "Europe GIS — environment, water bodies, habitats & hazards", "欧州 GIS — 環境・水域・生物・ハザード", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_environment")  /* 2223 src; environment 942, geospatial 923, infrastructure 203 */
 COLLECTOR("us_gis_environment_hazards", "United States GIS — environment, water bodies, habitats & hazards", "米国 GIS — 環境・水域・生物・ハザード", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_environment")  /* 1766 src; geospatial 856, safety 408, infrastructure 233 */
 COLLECTOR("jp_gis_environment_hazards", "Japan GIS — environment, water bodies, habitats & hazards", "日本 GIS — 環境・水域・生物・ハザード", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_environment")  /* 618 src; geospatial 290, safety 231, environment 70 */
 COLLECTOR("hp3b74_socrata_environment", "Socrata (b74): environment & climate datasets", "Socrata (b74): 環境・気候データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_environment")  /* 506 src; open-data 506 */
-COLLECTOR("environment", "Environment", "環境", NULL, "grp_environment")  /* 259 src; environment 96, weather 46,  26 */
+COLLECTOR("environment", "Environment", "環境", NULL, "grp_environment")  /* 260 src; environment 97, weather 46,  26 */
 COLLECTOR("hp3b67_ckands_environment", "CKAN datastore (b67): environment & climate datasets", "CKAN datastore (b67): 環境・気候データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_environment")  /* 258 src; open-data 258 */
 COLLECTOR("disaster", "Disaster and hazard", "災害・ハザード", NULL, "grp_environment")  /* 253 src; weather 69, wildfire 66, seismic 46 */
 COLLECTOR("hp3b64_ods_environment", "OpenDataSoft (b64): environment & climate datasets", "OpenDataSoft (b64): 環境・気候データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_environment")  /* 250 src; open-data 250 */

@@ -3081,6 +3081,24 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
   const char *lnk   = hp_pick_s(flat, s->link_keys,  LINK_FALLBACK,  sc_l, sizeof sc_l, HP_PICK_DISPLAY);
 
   char linkbuf[1024] = {0};
+  /* hp_source.link_digits: {v} is the value's first run of digits, padded. */
+  char digbuf[64];
+  int no_number = 0;
+  if (s->link_tmpl && lnk && s->link_digits > 0) {
+    const char *d = lnk;
+    while (*d && !isdigit((unsigned char)*d)) d++;
+    size_t dl = 0;
+    while (isdigit((unsigned char)d[dl])) dl++;
+    int pad = s->link_digits < (int)sizeof digbuf - 1 ? s->link_digits : (int)sizeof digbuf - 1;
+    if (dl == 0 || dl >= sizeof digbuf) { lnk = NULL; no_number = 1; }   /* no link */
+    else {
+      size_t z = (size_t)pad > dl ? (size_t)pad - dl : 0;
+      memset(digbuf, '0', z);
+      memcpy(digbuf + z, d, dl);
+      digbuf[z + dl] = 0;
+      lnk = digbuf;
+    }
+  }
   if (s->link_tmpl && lnk) {
     /* {v} in the path keeps the value's own `/`; in a query it is one
      * parameter and is fully encoded (see hp_urlenc_path). */
@@ -3091,7 +3109,7 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
     char *l = hp_expand(s->link_tmpl, st->vars, "v", enc ? enc : lnk);
     free(enc);
     if (l) { snprintf(linkbuf, sizeof linkbuf, "%s", l); free(l); }
-  } else if (s->link_tmpl) {
+  } else if (s->link_tmpl && !no_number) {
     char *l = hp_expand(s->link_tmpl, st->vars, "v", "");
     if (l) { snprintf(linkbuf, sizeof linkbuf, "%s", l); free(l); }
   } else if (lnk && !strncmp(lnk, "http", 4)) {
@@ -6265,6 +6283,128 @@ static size_t hp_anchor_context_label(const char *tag, size_t taglen, const char
 /* Real anchors out of a real listing page. JS-rendered or anti-bot pages
  * simply yield nothing. */
 /* HTML table mode — see `table_must` in hpengine.h. */
+/* hp_source.table_follow helpers. */
+static const char *hp_cell_txt(const html_row *r, int k) {
+  return (k < r->ncells && r->cells[k].text) ? r->cells[k].text : "";
+}
+static int hp_row_same(const html_row *a, const html_row *b) {
+  int n = a->ncells > b->ncells ? a->ncells : b->ncells;
+  for (int k = 0; k < n; k++)
+    if (strcmp(hp_cell_txt(a, k), hp_cell_txt(b, k))) return 0;
+  return 1;
+}
+/* Every `a+b` part of require_keys names a column whose cell is non-empty. */
+static int hp_row_has_required(const char *req, char **names, int width,
+                               const html_row *r) {
+  if (!req || !*req) return 1;
+  const char *p = req;
+  while (*p) {
+    size_t l = strcspn(p, "+");
+    int found = 0;
+    for (int k = 0; k < width; k++)
+      if (names[k] && strlen(names[k]) == l && !strncmp(names[k], p, l)) {
+        found = *hp_cell_txt(r, k) != 0;
+        break;
+      }
+    if (!found) return 0;
+    p += l;
+    if (*p == '+') p++;
+  }
+  return 1;
+}
+
+typedef struct {
+  char  *section;       /* the current banner block, " / "-joined */
+  size_t len, cap;
+  int    after_record;  /* a record was read since the block began */
+  int    banner_rows, trailing;
+  char **prev;          /* the last record's cells, `width` of them */
+  int    prev_w, carried;
+} hp_follow;
+
+static void hp_follow_banner(hp_follow *f, const html_row *r) {
+  if (f->after_record) { f->len = 0; if (f->section) f->section[0] = 0; f->after_record = 0; }
+  for (int k = 0; k < r->ncells; k++) {
+    const char *t = hp_cell_txt(r, k);
+    if (!*t) continue;
+    size_t tl = strlen(t), need = f->len + tl + 4;
+    if (need > f->cap) {
+      size_t nc = f->cap ? f->cap * 2 : 256;
+      while (nc < need) nc *= 2;
+      char *nb = realloc(f->section, nc);
+      if (!nb) return;
+      f->section = nb; f->cap = nc;
+    }
+    if (f->len) { memcpy(f->section + f->len, " / ", 3); f->len += 3; }
+    memcpy(f->section + f->len, t, tl); f->len += tl;
+    f->section[f->len] = 0;
+  }
+  f->banner_rows++;
+  f->trailing++;
+}
+
+/* One row of a followed table: 1 = a record was added to `rows`. */
+static int hp_follow_row(hp_run_state *st, hp_follow *f, const html_table *hdr_tb,
+                         int hdr, char **names, int width, int has_link,
+                         const html_table *tb, int r, cJSON *rows) {
+  const hp_source *s = st->s;
+  const html_row *row = &tb->rows[r];
+  int nonempty = 0, past_width = 0;
+  for (int k = 0; k < row->ncells; k++)
+    if (*hp_cell_txt(row, k)) { nonempty = 1; if (k >= width) past_width = 1; }
+  if (!nonempty) { st->empty++; return 0; }
+  for (int h = 0; h <= hdr && h < hdr_tb->nrows; h++)
+    if (hp_row_same(row, &hdr_tb->rows[h])) return 0;     /* the header again */
+  if (tb->width < width || past_width ||
+      !hp_row_has_required(s->require_keys, names, width, row)) {
+    hp_follow_banner(f, row);
+    return 0;
+  }
+  /* A rowspan carries a cell down into the rows it spans (html_table_parse),
+   * so a row whose every non-empty cell is the previous record's own cell
+   * adds nothing: it is that record's continuation, not another record. */
+  if (f->prev && f->prev_w == width) {
+    int same = 1;
+    for (int k = 0; k < width && same; k++) {
+      const char *c = hp_cell_txt(row, k);
+      if (*c && strcmp(c, f->prev[k] ? f->prev[k] : "")) same = 0;
+    }
+    if (same) { f->carried++; return 0; }
+  }
+  if (!f->prev || f->prev_w != width) {
+    if (f->prev) for (int k = 0; k < f->prev_w; k++) free(f->prev[k]);
+    free(f->prev);
+    f->prev = calloc((size_t)width, sizeof *f->prev);
+    f->prev_w = f->prev ? width : 0;
+  }
+  for (int k = 0; k < f->prev_w; k++) { free(f->prev[k]); f->prev[k] = strdup(hp_cell_txt(row, k)); }
+  cJSON *o = cJSON_CreateObject();
+  const char *first_href = NULL;
+  for (int k = 0; k < width; k++) {
+    cJSON_AddStringToObject(o, names[k], hp_cell_txt(row, k));
+    if (!first_href && k < row->ncells && row->cells[k].href) first_href = row->cells[k].href;
+  }
+  if (f->len && !cJSON_GetObjectItemCaseSensitive(o, "section"))
+    cJSON_AddStringToObject(o, "section", f->section);
+  if (first_href && !has_link) {
+    char abs[2048];
+    hp_url_resolve(s->base && *s->base ? s->base : st->url, first_href, abs, sizeof abs);
+    cJSON_AddStringToObject(o, "link", abs);
+  }
+  cJSON_AddItemToArray(rows, o);
+  f->after_record = 1;
+  f->trailing = 0;
+  return 1;
+}
+
+/* The chosen table again, met while walking every table of the page. */
+static int hp_table_same(const html_table *a, const html_table *b) {
+  if (a->nrows != b->nrows || a->width != b->width) return 0;
+  for (int r = 0; r < a->nrows; r++)
+    if (!hp_row_same(&a->rows[r], &b->rows[r])) return 0;
+  return 1;
+}
+
 static int hp_run_table(hp_run_state *st, const char *body) {
   const hp_source *s = st->s;
   html_table tb;
@@ -6306,6 +6446,49 @@ static int hp_run_table(hp_run_state *st, const char *body) {
     if (dup > 1) { char d[320]; snprintf(d, sizeof d, "%s_%d", nb, dup); names[k] = strdup(d); }
     else names[k] = strdup(nb);
     if (names[k] && !strcmp(names[k], "link")) has_link = 1;
+  }
+  if (names && s->table_follow) {
+    /* hp_source.table_follow: this table's rows, then every later table's. */
+    /* Every table in page order: those BEFORE the chosen one are banner text
+     * only (the first courtroom's heading precedes the column header), the
+     * chosen one is read past its header, later ones row by row. */
+    hp_follow f = {0};
+    int nrec = 0, ntab = 0, passed = 0;
+    for (int i = 0;; i++) {
+      html_table t2;
+      if (!html_table_parse(body, NULL, i, &t2)) break;
+      if (!passed) {
+        if (hp_table_same(&t2, &tb)) {
+          passed = 1;
+          for (int r = hdr + 1; r < tb.nrows; r++)
+            nrec += hp_follow_row(st, &f, &tb, hdr, names, tb.width, has_link, &tb, r, rows);
+        } else {
+          for (int r = 0; r < t2.nrows; r++) {
+            int ne = 0;
+            for (int k = 0; k < t2.rows[r].ncells; k++) if (*hp_cell_txt(&t2.rows[r], k)) ne = 1;
+            if (ne) hp_follow_banner(&f, &t2.rows[r]);
+          }
+        }
+        html_table_free(&t2);
+        continue;
+      }
+      ntab++;
+      st->sh_table_capped |= (t2.capped_rows ? 1 : 0) | (t2.capped_width ? 2 : 0);
+      for (int r = 0; r < t2.nrows; r++)
+        nrec += hp_follow_row(st, &f, &tb, hdr, names, tb.width, has_link, &t2, r, rows);
+      html_table_free(&t2);
+    }
+    fprintf(stderr, "[hp:%s] table_follow: %d record(s) over %d later table(s); "
+            "%d banner row(s) carried as `section`; %d trailing row(s) after the "
+            "last record not stored; %d rowspan continuation row(s)\n",
+            s->id, nrec, ntab, f.banner_rows, f.trailing, f.carried);
+    free(f.section);
+    for (int k = 0; k < f.prev_w; k++) free(f.prev[k]);
+    free(f.prev);
+    for (int k = 0; k < tb.width; k++) free(names[k]);
+    free(names);
+    html_table_free(&tb);
+    return hp_emit_rows(st, rows);
   }
   for (int r = hdr + 1; names && r < tb.nrows; r++) {
     html_row *row = &tb.rows[r];
@@ -9817,6 +10000,8 @@ char *hp_describe_json(const char *id) {
   hp_desc_str(pa, "img_must", s->img_must);
   hp_desc_int(pa, "img_id_basename", s->img_id_basename);
   hp_desc_int(pa, "object_map", s->object_map);
+  hp_desc_int(pa, "link_digits", s->link_digits);
+  hp_desc_int(pa, "table_follow", s->table_follow);
   hp_desc_str(pa, "json_attr", s->json_attr);
   hp_desc_str(pa, "string_path", s->string_path);
   hp_desc_str(pa, "xlsx_sheet", s->xlsx_sheet);

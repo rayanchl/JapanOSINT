@@ -35,6 +35,10 @@ static const hp_source HP3B93_CAMJPVENDOR2[] = {
     .interval = 3600,
     .lat_key = "lat",
     .layer = "cameras",
+    .link_digits = 3,
+    .link_keys = "_key",
+    .link_prop = "image_url",
+    .link_tmpl = "http://www.kasen.pref.ibaraki.jp/camData/now_{v}.jpg",
     .lon_key = "lng",
     .object_map = 1,
     .title_keys = "an",
@@ -50,9 +54,9 @@ static const hp_source HP3B93_CAMJPVENDOR2[] = {
       "http://www.kasen.pref.ibaraki.jp/camData/now_<number zero-padded "
       "to three digits>.jpg (now_001, now_026, now_101, now_105, "
       "now_109 and now_201 answered image/jpeg; now_1 and now_26 "
-      "answered 404). link_tmpl cannot pad a number, so the 33 cameras "
-      "numbered below 100 would get a dead link, and the row declares "
-      "no still link rather than build wrong ones." },
+      "answered 404; now_026 again on 2026-12-22), so the still is "
+      "built from the member name zero-padded to three digits "
+      "(link_digits=3) and stored as the record's link and image_url." },
 
   { .id = "JO93_CAMJPVENDOR_TOYAMA_DOURO_CAMS", .name = "Toyama Prefecture road information - road camera master",
     .name_ja = "富山県道路情報 道路カメラ一覧",
@@ -66,6 +70,10 @@ static const hp_source HP3B93_CAMJPVENDOR2[] = {
     .interval = 86400,
     .lat_key = "lat",
     .layer = "cameras",
+    .link_digits = 1,
+    .link_keys = "_key",
+    .link_prop = "image_url",
+    .link_tmpl = "https://www.toyama-douro.toyama.toyama.jp/kl/camimg/camimg{v}.jpg",
     .lon_key = "lng",
     .object_map = 1,
     .title_keys = "name",
@@ -81,8 +89,10 @@ static const hp_source HP3B93_CAMJPVENDOR2[] = {
       "https://www.toyama-douro.toyama.toyama.jp/kl/camimg/camimg<NNN>.jpg, "
       "NNN being the digits of the member name (camimg272.jpg answered "
       "image/jpeg, and json/camera.json names camimg<NNN>.jpg for all "
-      "183 of its members). link_tmpl substitutes the whole member name "
-      "and cannot take its digits, so the row declares no still link." },
+      "183 of its members; camimg052.jpg answered and camimg52.jpg "
+      "404 on 2026-12-22, so the digits are kept as written). The still "
+      "is built from the member name's digits (link_digits=1) and stored "
+      "as the record's link and image_url." },
 
   { .id = "JO93_CAMJPVENDOR_TOYAMA_SNOW", .name = "Toyama Prefecture road information - snow gauge master",
     .name_ja = "富山県道路情報 積雪観測地点一覧",
