@@ -442,7 +442,8 @@ def _looks_like_html(text):
     # The engine's rule (lib/feedlib.h, feed_body_is_html): a body that
     # declared itself XML, or whose root no HTML element is named like, is not
     # a page whatever its children are called (althingi.is, 2026-12-22).
-    if root is not None and (declared or ":" in root or not root.isascii()):
+    if root is not None and (declared or ":" in root or not root.isascii()
+                             or root.lower() in ("rss", "feed")):
         return False
     head = text[:400].lstrip().lower()
     return head.startswith(("<!doctype html", "<html", "<head")) or \
@@ -1414,6 +1415,10 @@ def self_test():
           _is_empty_feed('<?xml version="1.0"?><rss version="2.0"><channel><title>t</title></channel></rss>'), True)
     check("a page is still a page",
           _looks_like_html("<!DOCTYPE html><html><body>Just a moment</body></html>"), True)
+    check("an undeclared RSS embedding a CDATA page is not a page (Scripps, PR #167)",
+          _looks_like_html('<rss version="2.0"><channel><item><description>'
+                           '<![CDATA[<html lang="en"><body>x</body></html>]]>'
+                           '</description></item></channel></rss>'), False)
     check("an XHTML page declaring itself XML is still a page",
           _looks_like_html('<?xml version="1.0"?><!DOCTYPE html PUBLIC "x" "y"><html><body>x</body></html>'), True)
     for b in bad:

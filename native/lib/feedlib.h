@@ -108,6 +108,8 @@ static inline int feed_markup_name_is(const char *p, const char *name) {
  *     root, or the first element's name is one no HTML element has (a byte
  *     past ASCII, or a namespace prefix `x:`): its root is not html, so it is
  *     not an HTML document, whatever its children are called;
+ *   - a root named rss or feed (rdf:RDF is prefixed): a feed, whatever its
+ *     CDATA embeds — the Scripps feeds' `<![CDATA[<html lang="en">`;
  *   - otherwise (tag soup that opens with `<head>`, `<meta>`, `<script>` …
  *     and no declaration): the old reading, html named in the first 2 KB —
  *     the real pages of hptest 58e/58g and the walls are unchanged. */
@@ -154,6 +156,14 @@ static inline int feed_body_is_html(const char *body) {
     /* The first element: the root. */
     if (feed_markup_name_is(q + 1, "html")) return 1;
     if (declared) return 0;
+    /* A feed root is not a page even with no declaration (PR #167, merged
+     * here): the Scripps local-TV feeds (www.wxyz.com/news/local-news.rss,
+     * www.wcpo.com's JO48_NEWS_Q56236576 and their sister stations) put each
+     * item's Instant Articles page, `<![CDATA[<html lang="en">`, in
+     * <content:encoded> inside the first 2 KB. They are served with
+     * `<?xml …?>` today (measured 2026-12-23), but a feed is a feed at `<rss`. */
+    if (feed_markup_name_is(q + 1, "rss") || feed_markup_name_is(q + 1, "feed"))
+      return 0;
     for (const unsigned char *r = (const unsigned char *)q + 1;
          *r && *r != '>' && *r != '/' && *r != ' ' && *r != '\t' && *r != '\r' && *r != '\n';
          r++)
