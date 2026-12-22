@@ -2236,7 +2236,7 @@ static void hp_deepen(hp_run_state *st, cJSON *flat) {
   int rc = http_request(st->ctx->http, "GET", url, dhdrs, NULL, 0,
                         s->timeout_ms > 0 ? s->timeout_ms : HP_HTTP_TIMEOUT,
                         0, &hr);
-  if (rc == 0 && hr.status == 200 && hr.body) {
+  if (rc == 0 && http_status_complete(&hr) && hr.body) {
     /* Same gate as the page fetch: a detail endpoint on a .jp host serving
      * Shift_JIS would otherwise merge mojibake into the record it enriches. */
     char *dutf8 = hp_body_to_utf8(s, url, hr.body, hr.body_len);
@@ -6627,7 +6627,7 @@ static long hp_slice_count(const hp_source *s, const source_ctx *ctx,
   long total = -2;
   int rc = http_request(ctx->http, "GET", cu, hdrs, NULL, 0,
                         s->timeout_ms > 0 ? s->timeout_ms : HP_HTTP_TIMEOUT, 2, &hr);
-  if (rc == 0 && hr.status == 200 && hr.body) {
+  if (rc == 0 && http_status_complete(&hr) && hr.body) {
     total = -1;
     if (s->mode == HP_XML) {
       const char *tag = s->array_path ? s->array_path : "";
@@ -7116,7 +7116,7 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
                            s->timeout_ms > 0 ? s->timeout_ms : HP_HTTP_TIMEOUT,
                            1, &ir);
     char *found = NULL;
-    if (irc == 0 && ir.status == 200 && ir.body) {
+    if (irc == 0 && http_status_complete(&ir) && ir.body) {
       html_anchor a;
       for (const char *p = html_anchor_next(ir.body, &a); p;
            p = html_anchor_next(p, &a)) {
@@ -7525,7 +7525,11 @@ dated_restart:;
         snprintf(st.sh_redirect_host, sizeof st.sh_redirect_host, "%s", eff);
       free(want);
     }
-    if (rc != 0 || hr.status != 200 || !hr.body) {
+    /* 200, or a 206 that is not a byte-range slice: Hub'Eau answers every
+     * page of a multi-page result 206 to a GET that sent no Range (measured
+     * 2026-12-22, http_status_complete() in core/httpclient.h). The body is
+     * still judged below — a 206 that is not the feed is a failed fetch. */
+    if (rc != 0 || !http_status_complete(&hr) || !hr.body) {
       long fst = rc != 0 ? -1 : hr.status;
       if (rc != 0) fprintf(stderr, "[hp:%s] transport failure %.*s%s\n", s->id, HP_LOGURL(page_url));
       else         fprintf(stderr, "[hp:%s] status=%ld %.*s%s\n", s->id, hr.status, HP_LOGURL(page_url));

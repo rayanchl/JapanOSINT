@@ -399,12 +399,39 @@ def wall_kind(text, status=200):
     return ""
 
 
+def status_complete(status, resp_headers=None, sent_headers=None):
+    """The engine's http_status_complete() (core/httpclient.h): is this a
+    complete answer the engine reads as the resource? 200, or a 206 that is
+    not a byte-range slice: the request sent no Range and the response carried
+    no Content-Range. Hub'Eau answers every page of a multi-page result 206 to
+    a plain GET (measured 2026-12-22); any other 2xx/3xx urllib hands back
+    (203, 204, a byte-range 206) the engine does NOT read, so a probe that
+    passed it would pass a row the engine reads nothing from. Says nothing
+    about the body (rule 1: the body is judged on its own)."""
+    if status == 200:
+        return True
+    if status != 206:
+        return False
+    if any(k.lower() == "range" for k in (sent_headers or {})):
+        return False
+    return not (resp_headers is not None and resp_headers.get("Content-Range"))
+
+
 def self_test():
     bad = []
 
     def check(label, got, want):
         if got != want:
             bad.append("%-52s got=%r want=%r" % (label, got, want))
+
+    # http_status_complete() parity.
+    check("200 is complete", status_complete(200, {}), True)
+    check("Hub'Eau 206 (no Range, no Content-Range) is complete",
+          status_complete(206, {"Link": '<x?page=2>; rel="next"'}, {"Accept": "application/json"}), True)
+    check("206 with Content-Range is a slice", status_complete(206, {"Content-Range": "bytes 0-9/99"}), False)
+    check("206 to a Range request is a slice", status_complete(206, {}, {"Range": "bytes=0-9"}), False)
+    check("204 is not read", status_complete(204, {}), False)
+    check("203 is not read", status_complete(203, {}), False)
 
     # The engine's lists were found at all (a parse that finds nothing reads
     # as "no wall ever", which is the remedy pointing the wrong way).
