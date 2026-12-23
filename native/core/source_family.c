@@ -187,7 +187,9 @@ static const source_family FAMILIES[] = {
   { .id = "MASTODON_ACCOUNTS", .platform = "mastodon",
     .name = "Account search on Mastodon servers",
     .category = "social",
-    .pattern = "*/api/v2/search[?]q={q}&type=accounts*",         /* 163 + 1 */
+    /* 163; the +1, MASTODON_ACCOUNT_SEARCH (mastodon.social), is a named
+     * member of the hosted SOCIAL_USERNAME since 2026-12-23 */
+    .pattern = "*/api/v2/search[?]q={q}&type=accounts*",
     .accepts = "person,text",
     .description = "Accounts a Mastodon server knows (its own users and "
       "remote accounts it has seen) whose name or handle matches the entity: "
@@ -525,6 +527,27 @@ static const source_family FAMILIES[] = {
       "cvrapi.dk and reads every part of the answer: the company record, "
       "its participants (owners and officers) and its production units. "
       "Needs the cvrapi.dk token the members declare." },
+
+  /* ── hosted (2026-12-23) ───────────────────────────────────────────────
+   * The owner's request: Bluesky and Mastodon account search belong in
+   * SOCIAL_USERNAME, not beside it on the menu. SOCIAL_USERNAME stays the
+   * hand-written collector it is (collectors/sources/social_username.c
+   * registers it); this entry only names the two account searches it now
+   * fans out to as one of its legs, so they are hidden from the router like
+   * any family member and a vector hit on either routes to SOCIAL_USERNAME.
+   * Both stay registered and runnable by id. MASTODON_ACCOUNT_SEARCH
+   * (mastodon.social, resolve=true) matched MASTODON_ACCOUNTS' pattern before;
+   * a named member is claimed first, so it now runs inside SOCIAL_USERNAME
+   * and MASTODON_ACCOUNTS keeps the batch 95 servers. */
+  { .id = "SOCIAL_USERNAME", .platform = "social-username",
+    .name = "Bluesky and Mastodon account search (within Username OSINT)",
+    .category = "social", .accepts = "person,text", .hosted = 1,
+    .member_ids = TWINS("BLUESKY_ACTOR_SEARCH", "MASTODON_ACCOUNT_SEARCH"),
+    .description = "The account searches SOCIAL_USERNAME runs beside its "
+      "site-presence checks: Bluesky's public actor search (and the profile "
+      "view for an exact handle or DID) and mastodon.social's account search, "
+      "which resolves remote fediverse accounts: handle, display name, bio, "
+      "creation date and counts." },
 };
 #define NFAM ((int)(sizeof FAMILIES / sizeof FAMILIES[0]))
 
@@ -568,8 +591,11 @@ static void build_once(void) {
       int i = registry_index(*m);
       if (i < 0 || i >= g_nreg || g_of[i] >= 0) continue;
       const source_def *d = all[i];
-      if (!d || !d->engine || strcmp(d->engine, "hpengine") != 0 ||
-          !registry_is_entity_pivot(d)) continue;
+      /* a hosted family's members may be hand-written: they run through
+       * their own registered run(), never through hp_spec_get */
+      if (!d || !registry_is_entity_pivot(d)) continue;
+      if (!FAMILIES[f].hosted &&
+          (!d->engine || strcmp(d->engine, "hpengine") != 0)) continue;
       if (g_nids[f] >= cap[f]) {
         int nc = cap[f] ? cap[f] * 2 : 8;
         const char **ni = realloc(g_ids[f], (size_t)nc * sizeof *ni);

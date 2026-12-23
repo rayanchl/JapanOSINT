@@ -59,7 +59,24 @@ static const struct { const char *id; int floor; } FLOORS[] = {
   { "VOICES_ASSEMBLY_MINUTES", 23 }, { "DISCUSSNET_ASSEMBLY_MINUTES", 270 },
   { "DISCUSSVISION_ASSEMBLY_VIDEO", 98 }, { "IBI511_CAMERA_SEARCH", 4 },
   { "GOVUK_SEARCH_BY_PUBLISHER", 290 }, { "RDAP_DOMAIN_BY_TLD", 160 },
+  /* hosted (2026-12-23): both named members, Bluesky and Mastodon account
+   * search, must still be registered entity pivots */
+  { "SOCIAL_USERNAME", 2 },
 };
+
+/* The owner's fusion of 2026-12-23: the two account searches are hidden from
+ * the menu as SOCIAL_USERNAME's members and still runnable by id. */
+static void test_hosted_social(void) {
+  const source_family *f = source_family_get("SOCIAL_USERNAME");
+  assert(f && f->hosted);
+  assert(source_family_of("BLUESKY_ACTOR_SEARCH") == f);
+  assert(source_family_of("MASTODON_ACCOUNT_SEARCH") == f);
+  assert(registry_get("BLUESKY_ACTOR_SEARCH")->run);
+  assert(registry_get("MASTODON_ACCOUNT_SEARCH")->run);
+  /* the host is the hand-written collector, not a family row */
+  const source_def *d = registry_get("SOCIAL_USERNAME");
+  assert(d && d->collector && !strcmp(d->collector, "osint_social"));
+}
 
 static void test_registered(void) {
   for (int i = 0; i < source_family_count(); i++) {
@@ -73,6 +90,13 @@ static void test_registered(void) {
     assert(source_family_of(f->id) == NULL);          /* not its own member */
     const source_card *c = source_card_get(f->id);
     assert(c && c->entity_types);
+    if (f->hosted) {
+      /* registered by its own hand-written collector, which keeps its own
+       * label; platform_families.c must not register a second row */
+      assert(f->member_ids);
+      assert(!d->engine || strcmp(d->engine, "family") != 0);
+      continue;
+    }
     assert(c->entity_provenance && strstr(c->entity_provenance, "declared:"));
   }
   assert((int)(sizeof FLOORS / sizeof *FLOORS) == source_family_count());
@@ -91,10 +115,12 @@ static void test_members(void) {
     }
     for (int i = 0; i < n; i++) {
       const source_def *d = registry_get(ids[i]);
-      assert(d && d->engine && !strcmp(d->engine, "hpengine"));
+      assert(d && d->run);
       assert(registry_is_entity_pivot(d));
       assert(source_family_of(ids[i]) == f);           /* one family each */
       assert(!source_family_get(ids[i]));               /* not a family */
+      if (f->hosted) continue;          /* named; may be hand-written */
+      assert(d->engine && !strcmp(d->engine, "hpengine"));
       const hp_source *h = hp_spec_get(ids[i]);
       assert(h);
       if (!f->member_ids) assert(source_family_url_matches(f, h->url));
@@ -196,6 +222,7 @@ int main(void) {
   test_patterns();
   test_vocabularies();
   test_suffix_select();
+  test_hosted_social();
   printf("test_source_family: OK\n");
   return 0;
 }

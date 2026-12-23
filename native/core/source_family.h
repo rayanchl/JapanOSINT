@@ -82,6 +82,16 @@ typedef struct {
    * two rows, not a platform shape a future row could share. An id that is
    * not a registered hpengine pivot is skipped and fails the unit test. */
   const char *const *member_ids;
+  /* HOSTED: the family's id is NOT registered by platform_families.c but by a
+   * hand-written collector that runs legs of its own and, as one of them,
+   * fans out to the listed `member_ids` through platform_family_fanout()
+   * (the same fan-out, labelling and member-count notice a family row gets).
+   * Owner's request of 2026-12-23: Bluesky and Mastodon account search are
+   * part of SOCIAL_USERNAME's run, not services of their own. A hosted
+   * family's named members may be hand-written entity pivots (any engine),
+   * since the fan-out runs each through its own registered run(). Members
+   * are hidden from the menu exactly as every other family's are. */
+  int hosted;
 } source_family;
 
 /* The members of `f` a run with `entity` asks, into out[0..cap): every
@@ -104,5 +114,15 @@ int source_family_members(const source_family *f, const char *const **ids);
 /* 1 when `url` (a member URL template, scheme included) matches f's pattern.
  * Exposed for the test and for tools. */
 int source_family_url_matches(const source_family *f, const char *url);
+
+/* Run family `family_id`'s fan-out for ctx->entity into `sink` (defined in
+ * collectors/sources/platform_families.c): every selected member through its
+ * own run(), records labelled sub_source_id = member, one family notice with
+ * the member counts. Returns what a family row's run() returns (0, or -1 when
+ * nothing was stored and nothing answered); *records_out, when given, gets the
+ * number of non-notice records the members stored. For a HOSTED family's host
+ * collector; a registered family row runs the same code. */
+int platform_family_fanout(const source_ctx *ctx, intel_sink *sink,
+                           const char *family_id, int *records_out);
 
 #endif

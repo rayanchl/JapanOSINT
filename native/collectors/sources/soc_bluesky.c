@@ -35,6 +35,8 @@
 #include "lib/feedlib.h"
 #include "lib/seenset.h"
 #include "third_party/cJSON.h"
+#include "core/httpclient.h"
+#include "_partial_failure.inc"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -100,42 +102,115 @@ static int emit_actor(intel_sink *sink, const cJSON *a, const char *entity,
                   did, title, summary, link, jo_sv(a, "createdAt"), NULL);
 }
 
+/* searchActors pages by cursor, at most 100 actors a page. Measured
+ * 2026-12-23: "torvalds" is one page of 19; "john" was still handing out
+ * cursors after 12 pages (1,183 actors). A run reads up to BSKY_ACTOR_PAGES
+ * pages and, when a cursor is still pending, says so in-band. */
+#define BSKY_ACTOR_PAGE_SIZE 100
+#define BSKY_ACTOR_PAGES     10  /* exhaustive-ok: a common name pages on for thousands of accounts; the cut is disclosed by a collector-truncation-notice */
+
+/* getProfile's own "no such actor": HTTP 400 whose body says so. Measured
+ * 2026-12-23: an unknown handle, an unknown DID and a domain with no account
+ * all answer {"error":"InvalidRequest","message":"Profile not found"}; a
+ * string that is not an AT identifier answers "Invalid AT identifier". Both
+ * are the upstream's answer about the entity, not a refusal. Any other
+ * status or body is a failed fetch. */
+static int bsky_profile_absent(long status, const char *body) {
+  return status == 400 && body &&
+         (strstr(body, "Profile not found") ||
+          strstr(body, "Invalid AT identifier"));
+}
+
 static int run_actor_search(const source_ctx *ctx, intel_sink *sink) {
   const char *q = ctx->entity;
   if (!looks_like_handle(q)) return 0;          /* wrong shape → no-op (R3) */
   char *enc = soc_urlenc(q);
   if (!enc) return 0;
-  char url[512];
+  const char *sid = ctx->source_id ? ctx->source_id : "BLUESKY_ACTOR_SEARCH";
+  char url[1024];
   int n = 0;
   seen_set seen = {0};
+  jo_failset fs;
+  jo_failset_init(&fs);
 
   /* If the pivot was a full handle or a DID, the profile view carries the
    * follower/post counts that search results omit; fetch it first so its
-   * richer row is the one kept for that DID. 400 = no such actor, which is
-   * a clean empty, not a failure. */
+   * richer row is the one kept for that DID. */
   if (strchr(q, '.') || strncmp(q, "did:", 4) == 0) {
     snprintf(url, sizeof url,
              BSKY_HOST "app.bsky.actor.getProfile?actor=%s", enc);
-    cJSON *prof = feed_get_json_h(ctx->http, url, SOC_UA, 20000);
-    if (prof) {
+    http_response r = {0};
+    int hc = http_request(ctx->http, "GET", url, SOC_UA, NULL, 0, 20000, 1, &r);
+    cJSON *prof = (hc == 0 && r.status == 200 && r.body) ? cJSON_Parse(r.body) : NULL;
+    if (prof && jo_sv(prof, "did")) {
+      jo_failset_note(&fs, url, 1, 200, NULL);
       n += emit_actor(sink, prof, q, "app.bsky.actor.getProfile", &seen);
-      cJSON_Delete(prof);
+    } else if (hc == 0 && bsky_profile_absent(r.status, r.body)) {
+      jo_failset_note(&fs, url, 1, r.status, NULL);   /* honest: no such actor */
+    } else {
+      jo_failset_note(&fs, url, 0,
+                      hc != 0 ? FEED_ST_TRANSPORT
+                              : r.status == 200 ? FEED_ST_UNPARSED : r.status,
+                      NULL);
     }
+    cJSON_Delete(prof);
+    http_response_free(&r);
   }
 
-  snprintf(url, sizeof url,
-           BSKY_HOST "app.bsky.actor.searchActors?q=%s&limit=25", enc);
-  cJSON *doc = feed_get_json_h(ctx->http, url, SOC_UA, 20000);
-  if (doc) {
-    const cJSON *arr = cJSON_GetObjectItem(doc, "actors"), *a;
-    if (cJSON_IsArray(arr)) cJSON_ArrayForEach(a, arr)
+  /* Every page of the search, by cursor. A page that fails ends the walk and
+   * is recorded; the actors already read are kept. */
+  char *cursor = NULL;
+  int pages = 0;
+  for (; pages < BSKY_ACTOR_PAGES; pages++) {
+    char *cenc = cursor ? soc_urlenc(cursor) : NULL;
+    snprintf(url, sizeof url,
+             BSKY_HOST "app.bsky.actor.searchActors?q=%s&limit=%d%s%s", enc,
+             BSKY_ACTOR_PAGE_SIZE, cenc ? "&cursor=" : "", cenc ? cenc : "");
+    free(cenc);
+    feed_last_json_status_reset();
+    cJSON *doc = feed_get_json_h(ctx->http, url, SOC_UA, 20000);
+    const cJSON *arr = doc ? cJSON_GetObjectItem(doc, "actors") : NULL;
+    if (!cJSON_IsArray(arr)) {
+      long st = feed_last_json_status();
+      jo_failset_note(&fs, url, 0, doc ? FEED_ST_UNPARSED : st,
+                      doc ? "HTTP 200 whose body has no actors array" : NULL);
+      cJSON_Delete(doc);
+      free(cursor); cursor = NULL;
+      break;
+    }
+    jo_failset_note(&fs, url, 1, 200, NULL);
+    const cJSON *a;
+    cJSON_ArrayForEach(a, arr)
       n += emit_actor(sink, a, q, "app.bsky.actor.searchActors", &seen);
+    const char *next = jo_sv(doc, "cursor");
+    int more = next && *next && cJSON_GetArraySize(arr) > 0;
+    free(cursor);
+    cursor = more ? strdup(next) : NULL;
     cJSON_Delete(doc);
+    if (!cursor) { pages++; break; }
+  }
+  if (cursor) {                 /* the page bound stopped a walk with more */
+    char why[200];
+    snprintf(why, sizeof why, "read %d pages of %d actors and searchActors "
+             "still returned a cursor", pages, BSKY_ACTOR_PAGE_SIZE);
+    jo_truncation_notice_ex(sink, sid, q, n, -1, why,
+      "narrow the query (a full handle or a DID) or raise BSKY_ACTOR_PAGES",
+      NULL);
+    free(cursor);
   }
   seen_free(&seen);
   free(enc);
-  fprintf(stderr, "[BLUESKY_ACTOR_SEARCH] emitted %d for %s\n", n, q);
-  return 0;
+  fprintf(stderr, "[BLUESKY_ACTOR_SEARCH] emitted %d for %s (%d page(s), "
+                  "%d of %d fetches failed)\n", n, q, pages, fs.failed,
+          fs.attempted);
+  /* a refused leg is never "no accounts": -1 when something failed and
+   * nothing was emitted, else 0 with the failed fetches stated in-band */
+  int rc = jo_failset_rc(&fs, n);
+  /* Filed also when nothing was emitted (records_stored null): run inside
+   * SOCIAL_USERNAME, whose other legs store rows, no dispatcher-level
+   * disclosure would name this leg's refused requests. */
+  jo_failset_flush(&fs, sink, sid, q, n ? n : -1);
+  return rc;
 }
 
 static const source_def soc_bsky_actor_def = {

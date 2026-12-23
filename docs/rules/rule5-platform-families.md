@@ -10,6 +10,7 @@
 - A new platform with several tenants gets a family row, not N menu entries. `native/tests/unit/test_source_family.c` holds a member floor per family, so a pattern that stops matching fails the build.
 - A family's description says what the PLATFORM answers, in the members' own terms; it names no member it does not fan out to.
 - Fused twins (the same endpoint authored twice) run one after another through one per-run response memo (`http_memo_new`, `core/httpclient.h`), so the endpoint is fetched once.
+- Hosted families (`.hosted = 1`, owner's request of 2026-12-23): the family's id is a hand-written collector that registers itself and calls `platform_family_fanout()` as one of its legs; `platform_families.c` does not register it. Its `member_ids` may be hand-written entity pivots. Members are hidden from the menu like any family's, and the fan-out files the same member-count notice, but the dispatcher does not let that notice decide the host's status (it speaks for one leg). The one today: `SOCIAL_USERNAME`, whose members are `BLUESKY_ACTOR_SEARCH` and `MASTODON_ACCOUNT_SEARCH` (the latter claimed from `MASTODON_ACCOUNTS`, since a named member is claimed first).
 
 ### What a family run reports
 

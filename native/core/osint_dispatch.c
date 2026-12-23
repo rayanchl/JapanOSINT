@@ -803,6 +803,15 @@ typedef struct {
   int         fam_quarantined, fam_not_run, fam_not_asked;
 } dual_sink;
 
+/* `id` when it is a family ROW (registered by platform_families.c), else NULL.
+ * A HOSTED family's id is a hand-written collector whose fan-out is one leg
+ * among others (SOCIAL_USERNAME): the fan-out's notice speaks for that leg
+ * only, so it neither decides the run's status nor supplies its counts. */
+static const char *dispatch_family_id(const char *id) {
+  const source_family *f = id ? source_family_get(id) : NULL;
+  return (f && !f->hosted) ? id : NULL;
+}
+
 /* The family notice's status, made deterministic. Records decide nothing here
  * (any data means data: rj_verdict reads the records first). With no record,
  * a failed member means the platform was NOT fully read: "members_failed"
@@ -1068,7 +1077,7 @@ cJSON *osint_rejudge(const cJSON *rec) {
   { const cJSON *rid = cJSON_GetObjectItem(rec, "id");
     const char *sid = cJSON_IsString(rid) ? rid->valuestring : NULL;
     ds.outcome_when = row_outcome_when(sid);
-    ds.family_id = (sid && source_family_get(sid)) ? sid : NULL; }
+    ds.family_id = dispatch_family_id(sid); }
   relev_sample lex = {0};
   const cJSON *row;
   cJSON_ArrayForEach(row, items) {
@@ -1405,7 +1414,7 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   ds.base.emit = dual_emit;
   ds.entity = entity;
   ds.outcome_when = row_outcome_when(def->id);
-  ds.family_id = source_family_get(def->id) ? def->id : NULL;
+  ds.family_id = dispatch_family_id(def->id);
   ds.real = lazy ? &route.base
           : (tkey && own_ok) ? &wsu.base : own_ok ? &own : persist;
 
