@@ -88,6 +88,15 @@ import {
   MdExplore,
   MdHealthAndSafety,
   MdFireExtinguisher,
+  MdHeartBroken,
+  MdChildCare,
+  MdLocalLibrary,
+  MdSportsSoccer,
+  MdSupportAgent,
+  MdSensors,
+  MdDirectionsWalk,
+  MdTour,
+  MdWbSunny,
 } from 'react-icons/md';
 
 import { FaShip, FaBridge, FaTowerBroadcast, FaFish, FaPlaneUp } from 'react-icons/fa6';
@@ -342,6 +351,18 @@ export const LAYER_ICONS = {
   'business-registrations': MdBusinessCenter, // business-registration
   defense: MdShield,                          // defense-data
   'government-data': MdAccountBalance,        // open-dataset
+  'health-facilities':            MdLocalHospital,  // health-facility
+  'mortality-cases':              MdHeartBroken,    // mortality-case
+  'childcare-facilities':         MdChildCare,      // childcare-facility
+  'public-facilities':            MdLocalLibrary,   // public-facility
+  'sports-recreation-facilities': MdSportsSoccer,   // sports-facility
+  'service-requests':             MdSupportAgent,   // service-request
+  'traffic-counts':               MdSensors,        // traffic-count
+  'footfall-counts':              MdDirectionsWalk, // people-count
+  'cultural-heritage':            MdMuseum,         // cultural-heritage-site
+  'points-of-interest':           MdTour,           // point-of-interest
+  'resource-extraction':          MdOilBarrel,      // extraction-site
+  'space-weather':                MdWbSunny,        // space-weather-data
 };
 
 export function getLayerIcon(layerId) {
