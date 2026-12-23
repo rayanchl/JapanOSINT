@@ -56,7 +56,14 @@ struct http_client { CURLSH *share; host_log *hosts; int n_hosts, cap_hosts;
                      /* One client may be handed to several threads (each
                       * uses its own curl share): the counters and the host
                       * log are written by all of them. */
-                     pthread_mutex_t stat_mu; };
+                     pthread_mutex_t stat_mu;
+                     /* A SESSION client's cookie jar (http_client_new_session):
+                      * a share of its own holding cookies, DNS and TLS
+                      * sessions, locked because the client may cross threads.
+                      * NULL on every other client. In memory only, freed with
+                      * the client. */
+                     CURLSH *jar;
+                     pthread_mutex_t jar_mu[CURL_LOCK_DATA_LAST]; };
 
 /* Record one request's host (parsed from the effective URL) + outcome. */
 static void log_host_locked(http_client *c, const char *url, long status, int hard) {
@@ -417,8 +424,58 @@ http_client *http_client_new(void) {
   return c;
 }
 
+/* ── SESSION CLIENTS: one in-memory cookie jar for one run ────────────────
+ * See http_client_new_session() in httpclient.h. The jar is a curl share
+ * with CURL_LOCK_DATA_COOKIE: every transfer made through this client reads
+ * and writes the same cookie store, across redirects and across requests,
+ * and nothing else can reach it. No CURLOPT_COOKIEJAR is ever set, so the
+ * store is never written to disk; curl_share_cleanup() discards it.
+ *
+ * Connections are NOT shared here: libcurl does not support one connection
+ * cache used by concurrent threads, and a session client may be handed to
+ * several. DNS and TLS sessions are, under the locks below. */
+static void jar_lock(CURL *h, curl_lock_data d, curl_lock_access a, void *u) {
+  (void)h; (void)a;
+  http_client *c = u;
+  if ((int)d >= 0 && d < CURL_LOCK_DATA_LAST) pthread_mutex_lock(&c->jar_mu[d]);
+}
+static void jar_unlock(CURL *h, curl_lock_data d, void *u) {
+  (void)h;
+  http_client *c = u;
+  if ((int)d >= 0 && d < CURL_LOCK_DATA_LAST) pthread_mutex_unlock(&c->jar_mu[d]);
+}
+
+http_client *http_client_new_session(void) {
+  http_client *c = http_client_new();
+  if (!c) return NULL;
+  for (int i = 0; i < CURL_LOCK_DATA_LAST; i++) pthread_mutex_init(&c->jar_mu[i], NULL);
+  CURLSH *s = curl_share_init();
+  if (!s) { http_client_free(c); return NULL; }
+  curl_share_setopt(s, CURLSHOPT_LOCKFUNC, jar_lock);
+  curl_share_setopt(s, CURLSHOPT_UNLOCKFUNC, jar_unlock);
+  curl_share_setopt(s, CURLSHOPT_USERDATA, c);
+  if (curl_share_setopt(s, CURLSHOPT_SHARE, CURL_LOCK_DATA_COOKIE) != CURLSHE_OK) {
+    /* A libcurl built without cookie support: a session client that cannot
+     * hold a cookie must not pretend to be one. */
+    curl_share_cleanup(s);
+    http_client_free(c);
+    return NULL;
+  }
+  curl_share_setopt(s, CURLSHOPT_SHARE, CURL_LOCK_DATA_DNS);
+  curl_share_setopt(s, CURLSHOPT_SHARE, CURL_LOCK_DATA_SSL_SESSION);
+  c->jar = s;
+  return c;
+}
+
+int http_client_is_session(const http_client *c) { return c && c->jar; }
+
 void http_client_free(http_client *c) {
   if (!c) return;
+  if (c->jar) {
+    curl_share_cleanup(c->jar);           /* the cookies go with it */
+    c->jar = NULL;
+    for (int i = 0; i < CURL_LOCK_DATA_LAST; i++) pthread_mutex_destroy(&c->jar_mu[i]);
+  }
   if (c->share) curl_share_cleanup(c->share);
   for (int i = 0; i < c->n_hosts; i++) free(c->hosts[i].host);
   free(c->hosts);
@@ -498,6 +555,20 @@ static const struct { const char *host; host_agent_kind kind; } HOST_AGENTS[] = 
 #undef HOST_AGENT_KIND
 };
 
+/* THE per-host consent-cookie table: core/host_cookies.def, also read by
+ * tools/jo_http.py. The terminating { NULL } keeps an empty table legal C.
+ * JO_TEST_HOST_COOKIES lets a unit test that #includes this file add rows
+ * (tests/unit/test_http_session.c), because the shipped table may be empty. */
+static const struct { const char *host, *name, *value; } HOST_COOKIES[] = {
+#define HOST_COOKIE(h, n, v) { h, n, v },
+#include "core/host_cookies.def"
+#ifdef JO_TEST_HOST_COOKIES
+  JO_TEST_HOST_COOKIES
+#endif
+#undef HOST_COOKIE
+  { NULL, NULL, NULL }
+};
+
 /* Sent beside HA_BROWSER's agent: www.bls.gov needs the Sec-Fetch-* headers,
  * not just the agent. The caller's own Accept is kept — the NOAA hosts answer
  * an HTML Accept with a 202 challenge page. */
@@ -524,6 +595,45 @@ static int host_agent_index(const char *url) {
     if (strlen(HOST_AGENTS[i].host) == n && strncasecmp(h, HOST_AGENTS[i].host, n) == 0)
       return (int)i;
   return -1;
+}
+
+/* The next core/host_cookies.def entry for `url`'s host at or after `from`,
+ * or -1. The same exact-host match as host_agent_index(). */
+static int host_cookie_next(const char *url, int from) {
+  if (!url || from < 0) return -1;
+  const char *h = strstr(url, "://");
+  if (!h) return -1;
+  h += 3;
+  size_t n = strcspn(h, "/?#");
+  const char *colon = memchr(h, ':', n);
+  if (colon) n = (size_t)(colon - h);
+  for (int i = from; HOST_COOKIES[i].host; i++)
+    if (strlen(HOST_COOKIES[i].host) == n && strncasecmp(h, HOST_COOKIES[i].host, n) == 0)
+      return i;
+  return -1;
+}
+
+/* Put `url`'s host cookies (core/host_cookies.def) into this transfer's
+ * cookie engine — host-only, path "/", no expiry — so they go to that host
+ * and, after a redirect, to no other. Enabling the engine (CURLOPT_COOKIEFILE
+ * "", which reads no file) is per handle, or the session's jar when the
+ * handle has one. Returns how many were set. */
+static int host_cookies_apply(CURL *e, const char *url) {
+  int n = 0;
+  for (int i = host_cookie_next(url, 0); i >= 0; i = host_cookie_next(url, i + 1)) {
+    const char *h = HOST_COOKIES[i].host, *nm = HOST_COOKIES[i].name,
+               *val = HOST_COOKIES[i].value;
+    if (!h || !nm || !val) break;
+    if (!n) curl_easy_setopt(e, CURLOPT_COOKIEFILE, "");
+    char line[1024];
+    /* Netscape format: domain, include-subdomains, path, secure, expiry,
+     * name, value. */
+    int w = snprintf(line, sizeof line, "%s\tFALSE\t/\tFALSE\t0\t%s\t%s", h, nm, val);
+    if (w <= 0 || (size_t)w >= sizeof line) continue;
+    curl_easy_setopt(e, CURLOPT_COOKIELIST, line);
+    n++;
+  }
+  return n;
 }
 
 /* ── SEC_CONTACT: a credential the User-Agent is built from ──────────────────
@@ -696,14 +806,19 @@ static long retry_after_decision(long status, long ra_ms, int timeout_ms) {
   return ra_ms > bound ? -1 : ra_ms;
 }
 
-typedef struct { long retry_after_ms; } hdr_state;
+typedef struct { long retry_after_ms; int content_range; } hdr_state;
 
 /* Sees every header of every hop. A status line starts a new response, so a
  * Retry-After from a redirect hop cannot leak onto the final one. */
 static size_t on_header(char *buf, size_t sz, size_t nm, void *ud) {
   size_t n = sz * nm;
   hdr_state *h = (hdr_state *)ud;
-  if (n >= 5 && strncmp(buf, "HTTP/", 5) == 0) { h->retry_after_ms = -1; return n; }
+  if (n >= 5 && strncmp(buf, "HTTP/", 5) == 0) {
+    h->retry_after_ms = -1; h->content_range = 0; return n;
+  }
+  /* A Content-Range makes a 206 a byte slice (http_status_complete()). */
+  static const char CR[] = "content-range:";
+  if (n >= sizeof CR - 1 && strncasecmp(buf, CR, sizeof CR - 1) == 0) h->content_range = 1;
   static const char K[] = "retry-after:";
   if (n > sizeof K - 1 && n < 256 && strncasecmp(buf, K, sizeof K - 1) == 0) {
     char v[256];
@@ -1009,7 +1124,9 @@ static int do_once(http_client *c, const char *method, const char *url,
    * table's agent whatever User-Agent the caller set; any other host keeps a
    * caller's header, else JO_USER_AGENT. */
   int ha = host_agent_index(url);
+  int sent_range = 0;          /* a caller's own byte Range: see range_slice */
   for (const char *const *h = headers; h && *h; ++h) {
+    if (!strncasecmp(*h, "Range:", 6)) sent_range = 1;
     if (ha >= 0 && !strncasecmp(*h, "User-Agent:", 11)) continue;
     hl = curl_slist_append(hl, *h);
   }
@@ -1024,7 +1141,7 @@ static int do_once(http_client *c, const char *method, const char *url,
   free(keyed);
   curl_easy_setopt(e, CURLOPT_WRITEFUNCTION, on_data);
   curl_easy_setopt(e, CURLOPT_WRITEDATA, &b);
-  hdr_state hs = { -1 };
+  hdr_state hs = { -1, 0 };
   curl_easy_setopt(e, CURLOPT_HEADERFUNCTION, on_header);
   curl_easy_setopt(e, CURLOPT_HEADERDATA, &hs);
   /* curl_easy_strerror() gives the CLASS ("SSL peer certificate or SSH remote
@@ -1062,8 +1179,17 @@ static int do_once(http_client *c, const char *method, const char *url,
   curl_easy_setopt(e, CURLOPT_NOSIGNAL, 1L);
   curl_easy_setopt(e, CURLOPT_XFERINFOFUNCTION, on_xfer_cancel);
   curl_easy_setopt(e, CURLOPT_NOPROGRESS, 0L);
-  { CURLSH *sh = c->share ? c->share : thread_share();
-    if (sh) curl_easy_setopt(e, CURLOPT_SHARE, sh); }
+  if (c->jar) {
+    /* A session client: its own share, which holds the run's cookies, and
+     * the cookie engine on (COOKIEFILE "" reads no file; no COOKIEJAR is
+     * ever set, so nothing is written). */
+    curl_easy_setopt(e, CURLOPT_SHARE, c->jar);
+    curl_easy_setopt(e, CURLOPT_COOKIEFILE, "");
+  } else {
+    CURLSH *sh = c->share ? c->share : thread_share();
+    if (sh) curl_easy_setopt(e, CURLOPT_SHARE, sh);
+  }
+  host_cookies_apply(e, url);   /* core/host_cookies.def; after the share */
   if (hl) curl_easy_setopt(e, CURLOPT_HTTPHEADER, hl);
   if (strcmp(method, "GET") != 0)
     curl_easy_setopt(e, CURLOPT_CUSTOMREQUEST, method);
@@ -1159,6 +1285,7 @@ static int do_once(http_client *c, const char *method, const char *url,
   out->status = code;
   out->body = b.buf ? b.buf : calloc(1, 1);
   out->body_len = b.len;
+  out->range_slice = sent_range || hs.content_range;
   return 0;
 }
 
@@ -1250,7 +1377,7 @@ static int do_follow(http_client *c, const char *method, const char *url,
  * See http_memo_new() in httpclient.h. One mutex, a list, a byte budget. */
 typedef struct memo_ent {
   char *key; size_t key_len;
-  long status; char *body; size_t body_len;
+  long status; int range_slice; char *body; size_t body_len;
   struct memo_ent *next;
 } memo_ent;
 struct http_memo {
@@ -1314,6 +1441,7 @@ static int memo_get(http_memo *m, const char *method, const char *url,
       if (e->body_len) memcpy(b, e->body, e->body_len);
       b[e->body_len] = 0;
       out->status = e->status; out->body = b; out->body_len = e->body_len;
+      out->range_slice = e->range_slice;
       m->hits++;
       hit = 1;
     }
@@ -1344,7 +1472,7 @@ static void memo_put(http_memo *m, const char *method, const char *url,
   if (!e || !b) { free(e); free(b); free(k); pthread_mutex_unlock(&m->mu); return; }
   if (r->body_len) memcpy(b, r->body, r->body_len);
   b[r->body_len] = 0;
-  e->key = k; e->key_len = kl; e->status = r->status;
+  e->key = k; e->key_len = kl; e->status = r->status; e->range_slice = r->range_slice;
   e->body = b; e->body_len = r->body_len;
   e->next = m->head; m->head = e;
   m->bytes += r->body_len + kl;
@@ -1355,7 +1483,7 @@ static void memo_put(http_memo *m, const char *method, const char *url,
 int http_request(http_client *c, const char *method, const char *url,
                   const char *const *headers, const char *body, size_t body_len,
                   int timeout_ms, int retries, http_response *out) {
-  out->status = 0; out->body = NULL; out->body_len = 0;
+  out->status = 0; out->body = NULL; out->body_len = 0; out->range_slice = 0;
   /* Single choke point for the maintenance pod's verified URL-swap repairs:
    * a stored override transparently rewrites this outbound URL for every
    * collector with no per-collector edits. No-op unless an override matches. */
@@ -1426,8 +1554,11 @@ int http_request(http_client *c, const char *method, const char *url,
   headers = eff_headers;
   /* A request this run has already had answered is answered again from the
    * memo — no transfer, no request counted, no host logged: nothing was
-   * sent. Keyed AFTER the override, on what would really have gone out. */
-  if (c && c->memo && memo_get(c->memo, method, url, headers, body, body_len, out)) {
+   * sent. Keyed AFTER the override, on what would really have gone out.
+   * Never on a SESSION client: its answers depend on cookies the key does
+   * not see, and a remembered answer would set none. */
+  if (c && c->memo && !c->jar &&
+      memo_get(c->memo, method, url, headers, body, body_len, out)) {
     free(stripped);
     return 0;
   }
@@ -1451,6 +1582,9 @@ int http_request(http_client *c, const char *method, const char *url,
     int dangling_3xx = !hard && r.status >= 300 && r.status <= 399 && r.status != 304;
     int retryable = hard || (r.status >= 500 && r.status <= 599) || r.status == 429 ||
                     dangling_3xx;
+    /* A 429 drops the host to one request in flight for a while, for every
+     * caller (core/hostgate.h): the burst that drew it does not keep firing. */
+    if (!hard && r.status == 429) hostgate_throttle(url);
     long ra_wait = hard ? -2 : retry_after_decision(r.status, ra_ms, timeout_ms);
     if (ra_wait != -2) {
       /* Every other fetch to this host honours the server's delay too. */
@@ -1464,7 +1598,7 @@ int http_request(http_client *c, const char *method, const char *url,
     }
     if (!retryable || attempt >= retries) {
       *out = r;
-      if (c && c->memo && !hard)
+      if (c && c->memo && !c->jar && !hard)
         memo_put(c->memo, method, url, headers, body, body_len, &r);
       log_host(c, url, r.status, hard);   /* attribute to the real upstream host */
       /* Chain of custody (roadmap 17). No-op unless the calling thread has an
@@ -1537,8 +1671,17 @@ int http_client_request_count(const http_client *c) { return c ? c->requests : 0
 
 /* See httpclient.h. Each host of `src` is merged into `dst` the way log_host
  * records one: requests summed, `ok` if either side ever answered. */
+static void http_client_absorb_locked(http_client *dst, const http_client *src);
 void http_client_absorb(http_client *dst, const http_client *src) {
   if (!dst || !src || dst == src) return;
+  /* dst may be the run's client while other threads still use it (a family
+   * fan-out; hpengine folding a session client back): its own lock. */
+  pthread_mutex_lock(&dst->stat_mu);
+  http_client_absorb_locked(dst, src);
+  pthread_mutex_unlock(&dst->stat_mu);
+}
+
+static void http_client_absorb_locked(http_client *dst, const http_client *src) {
   dst->bytes_in += src->bytes_in;
   dst->requests += src->requests;
   for (int i = 0; i < src->n_hosts; i++) {

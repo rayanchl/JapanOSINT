@@ -78,8 +78,15 @@ export function PageHeader({ title, subtitle, badge, actions, back, meta, tabs, 
 }
 
 /** Page scaffold. `wide` is accepted for older call sites; every page now
- *  shares one measure. */
-export function Page({ title, subtitle, actions, children, wide, fill = false, back, badge, meta, tabs, className, bodyClassName }) {
+ *  shares one measure.
+ *
+ *   backdrop  a full-bleed layer painted behind the body (the Search aura). It
+ *             is a direct child of the scroll container, OUTSIDE the spaced
+ *             body: inside it, `space-y-4` gave it a 16 px top margin and a
+ *             grey strip showed above the fade.
+ *   skin      sets `data-skin` on the scroll container (index.css scopes).
+ *   centered  centres the body column (`mx-auto`). */
+export function Page({ title, subtitle, actions, children, wide, fill = false, back, badge, meta, tabs, className, bodyClassName, backdrop, skin, centered = false }) {
   const hub = React.useContext(SegmentContext);
   const header = <PageHeader title={title} subtitle={subtitle} actions={actions} back={back} badge={badge} meta={meta} tabs={tabs} />;
   if (fill) {
@@ -92,8 +99,13 @@ export function Page({ title, subtitle, actions, children, wide, fill = false, b
     );
   }
   return (
-    <div className={cx('h-full overflow-auto', className)}>
-      <div className={cx('max-w-page p-4 md:p-6 space-y-4', bodyClassName)}>
+    <div data-skin={skin} data-testid={backdrop ? 'page-scroll' : undefined} className={cx('h-full overflow-auto', backdrop && 'relative isolate', className)}>
+      {backdrop && (
+        <div aria-hidden="true" data-testid="page-backdrop" className="pointer-events-none absolute inset-x-0 top-0 h-full -z-10">
+          {backdrop}
+        </div>
+      )}
+      <div className={cx('max-w-page p-4 md:p-6 space-y-4', centered && 'mx-auto', bodyClassName)}>
         {header}
         {children}
       </div>
@@ -157,7 +169,7 @@ export function Card({ children, className, padded = true, onClick, as: Tag = 'd
     <Tag
       onClick={onClick}
       className={cx(
-        'rounded-card border border-osint-border bg-osint-surface',
+        'rounded-card border border-osint-border bg-osint-surface jo-card',
         padded && 'p-3 md:p-4',
         onClick && 'cursor-pointer hover:border-accent/50 transition-colors text-left w-full',
         className,
@@ -307,6 +319,18 @@ export function LinkButton({ to, href, variant = 'secondary', size = 'md', class
     BTN_SIZE[size] || BTN_SIZE.md, BTN[variant] || BTN.secondary, className);
   if (href) return <a href={href} target="_blank" rel="noreferrer" className={cls} {...rest}>{children}</a>;
   return <Link to={to} className={cls} {...rest}>{children}</Link>;
+}
+
+/** Content that opens and closes by growing its own height, so the card around
+ *  it resizes with a transition instead of jumping. `open` toggles it; the
+ *  children stay mounted while it closes, so the close is smooth too.
+ *  Timings and the reduced-motion rule live in styles/index.css (.jo-collapse). */
+export function Collapse({ open, children, className }) {
+  return (
+    <div className={cx('jo-collapse', className)} data-open={open ? 'true' : 'false'} aria-hidden={open ? undefined : true}>
+      <div className="jo-collapse-inner">{children}</div>
+    </div>
+  );
 }
 
 export function Spinner({ size = 16, className }) {
@@ -846,7 +870,7 @@ export function CopyButton({ text, label = 'Copy', size = 'sm' }) {
 
 /** Key/value grid for detail views. `pairs`: [[k, v], …]; nullish v skipped. */
 export function KV({ pairs, className }) {
-  const rows = (pairs || []).filter(([, v]) => v !== null && v !== undefined && v !== '');
+  const rows = (pairs || []).filter(Boolean).filter(([, v]) => v !== null && v !== undefined && v !== '');
   if (!rows.length) return null;
   return (
     <dl className={cx('grid grid-cols-[auto,1fr] gap-x-3 gap-y-1 text-xs', className)}>
