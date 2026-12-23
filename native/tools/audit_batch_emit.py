@@ -221,6 +221,13 @@ def entity_of(r):
     m2 = TOKEN.search(suf)
     if m2:
         suf = suf[:m2.start()]
+    # ...and at any other runtime token ({offset}, {size}, {page}, {date}):
+    # the probe holds its value, not its name, so a suffix that still carried
+    # `{offset}` was never found and the whole tail became the "entity"
+    # (batch 95: 93 CKAN datastore_search_sql rows read HTTP 409, asked for
+    # `Crete%' ORDER BY "_id" LIMIT 1000 OFFSET 0`).
+    if "{" in suf:
+        suf = suf[:suf.index("{")]
     if not probe.startswith(pre):
         return None
     rest = probe[len(pre):]
@@ -233,7 +240,11 @@ def entity_of(r):
     # wire form to `--run` encoded it a second time: batch 93 measured 13
     # pivots EMPTY_UPSTREAM or UNPARSEABLE with entities like %E3%82%BD... that
     # emitted 13 to 5,206 records each when run with the decoded entity
-    # (ソニー, 黃國昌, "secours populaire"), 2026-12-14.
+    # (ソニー, 黃國昌, "secours populaire"), 2026-12-14; batch 95 measured 33
+    # MediaWiki rows NO_RUN_LINE (an error document) and the MLIT
+    # negative-information and address pivots NO_RECORDS / EMPTY_UPSTREAM that
+    # answer records for the decoded entity. A recovered entity with no `%` is
+    # unchanged by the decode.
     if rest and m.group(0) != "{Q}":
         rest = urllib.parse.unquote(rest)
     return rest or None
@@ -249,7 +260,7 @@ def partial_of(blob):
     return (int(last.group(2)), int(last.group(3))) if last else (0, 0)
 
 
-def run_one(args):
+def _run_one(args):
     binpath, r, timeout, tmpl, workdir, slot, file_limit_kb = args
     ent = entity_of(r)
     cmd = [binpath, "--run", r["id"]] + ([ent] if ent else [])
@@ -285,7 +296,7 @@ def run_one(args):
         def s(x):
             return x.decode("utf-8", "replace") if isinstance(x, bytes) else (x or "")
         em, av = partial_of(s(e.stdout) + s(e.stderr))
-        return (r["id"], "SLOW", em, av, ent or "")
+        return (r["id"], "SLOW", em, av, ent or ""), s(e.stdout) + s(e.stderr)
     finally:
         unlink_db(db)
     blob = (p.stdout or "") + (p.stderr or "")
@@ -299,9 +310,9 @@ def run_one(args):
         # this pass is about. Unmeasured, named by cause, and not fatal; the
         # partial counts the engine printed before the kill are kept.
         em, av = partial_of(blob)
-        return (r["id"], "SIZE_CAPPED", em, av, ent or "")
+        return (r["id"], "SIZE_CAPPED", em, av, ent or ""), blob
     if "unknown source" in blob:
-        return (r["id"], "UNREGISTERED", 0, 0, ent or "")
+        return (r["id"], "UNREGISTERED", 0, 0, ent or ""), blob
     m = EMITTED.search(blob)
     if not m:
         for pat, label in REASONS:
@@ -309,7 +320,7 @@ def run_one(args):
             if hit:
                 return (r["id"],
                         label % hit.group(1) if "%s" in label else label,
-                        0, 0, ent or "")
+                        0, 0, ent or ""), blob
         s = SCHED_ZERO.search(blob)
         if s and s.group(2) == "0":
             # No [hp:] line at all. Either the engine never fetched (0ms — an
@@ -317,9 +328,9 @@ def run_one(args):
             # fetched and the upstream had nothing (the emitted line is
             # suppressed when both counts are zero), which is an honest empty.
             if s.group(3) == "0":
-                return (r["id"], "NO_ENTITY_RECOVERED", 0, 0, ent or "")
-            return (r["id"], "EMPTY_UPSTREAM", 0, 0, ent or "")
-        return (r["id"], "NO_RUN_LINE", 0, 0, ent or "")
+                return (r["id"], "NO_ENTITY_RECOVERED", 0, 0, ent or ""), blob
+            return (r["id"], "EMPTY_UPSTREAM", 0, 0, ent or ""), blob
+        return (r["id"], "NO_RUN_LINE", 0, 0, ent or ""), blob
     emitted, avail = int(m.group(2)), int(m.group(3))
     if avail == 0:
         verdict = "NO_RECORDS"          # fetched nothing this run
@@ -329,7 +340,22 @@ def run_one(args):
         verdict = "PARTIAL"
     else:
         verdict = "OK"
-    return (r["id"], verdict, emitted, avail, ent or "")
+    return (r["id"], verdict, emitted, avail, ent or ""), blob
+
+
+# Rule 4b: `records=` counts emit() calls, `stored=` the distinct uids they
+# left. The run line carries both and flags UID-COLLISION; this tool used to
+# read only the `emitted N of M` line, so a row whose identity collapsed its
+# records read OK. Appended as two trailing columns (stored, uid_collision),
+# -1 / 0 when the process printed no run line.
+STORED = re.compile(r"\[sched\] \S+ run rc=-?\d+ records=-?\d+ \d+ms stored=>?=?(\d+)")
+
+
+def run_one(args):
+    res, blob = _run_one(args)
+    m = STORED.search(blob or "")
+    return res + (int(m.group(1)) if m else -1,
+                  1 if "UID-COLLISION" in (blob or "") else 0)
 
 
 def self_test_rows():
@@ -365,6 +391,15 @@ def self_test_rows():
                         'interval=900;post_body={"limit":100}')), None)
     check("no token anywhere (control)",
           entity_of(row("https://h/bulk.csv", "https://h/bulk.csv")), None)
+    check("the suffix stops at a non-entity runtime token",
+          entity_of(row("https://h/s?sql=A%27{qsql}%27%20OFFSET%20{offset}",
+                        "https://h/s?sql=A%27Crete%27%20OFFSET%200")), "Crete")
+    check("a percent-encoded probe entity is decoded",
+          entity_of(row("https://h/s?u={q}&n=5",
+                        "https://h/s?u=Mighty%20Wire&n=5")), "Mighty Wire")
+    check("a UTF-8 percent-encoded probe entity is decoded",
+          entity_of(row("https://h/s?u={q}", "https://h/s?u=%E7%94%B0%E4%B8%AD")),
+          "\u7530\u4e2d")
 
     d = tempfile.mkdtemp(prefix="jo-batch-selftest-")
     try:
@@ -445,9 +480,9 @@ def main():
 
     if a.out:
         with io.open(a.out, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("id\tverdict\temitted\tavailable\tentity\n")
+            fh.write("id\tverdict\temitted\tavailable\tentity\tstored\tuid_collision\n")
             for x in res:
-                fh.write("%s\t%s\t%d\t%d\t%s\n" % x)
+                fh.write("%s\t%s\t%d\t%d\t%s\t%d\t%d\n" % x)
 
     tally = {}
     for x in res:
@@ -460,6 +495,12 @@ def main():
         print("\nfetched records but emitted none — needs title_keys/id_keys:")
         for x in sorted(bad, key=lambda y: -y[3])[:40]:
             print("  %-34s %7d available" % (x[0], x[3]))
+    coll = [x for x in res if x[6]]
+    if coll:
+        print("\nUID-COLLISION — emitted records collapsed onto fewer stored "
+              "uids (rule 4b; identity or walk):")
+        for x in sorted(coll, key=lambda y: y[5] - y[2]):
+            print("  %-34s emitted %d stored %d" % (x[0], x[2], x[5]))
     slow = [x for x in res if x[1] == "SLOW"]
     if slow:
         print("\nUNMEASURED — killed at --timeout %ds, NOT judged (re-run "

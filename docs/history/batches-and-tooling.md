@@ -1384,13 +1384,13 @@ A multi-agent audit of the pasted health, disaster, environment, crime,
 geospatial, transport, IoT, social, statistics, finance, security and
 international source lists separated already-covered portals from real-data
 gaps and ineligible sources (paid, restricted, classified, PDF-only, dead or
-no machine-readable endpoint). Batch 100 registered 120 verified rows from the
-eligible gaps: 17 `hp3b100_jpgeo` (keyless ODPT endpoints, WorldPop JPN, JAXA
+no machine-readable endpoint). Batch 100 registered 117 verified rows from the
+eligible gaps: 14 `hp3b100_jpgeo` (keyless ODPT endpoints, WorldPop JPN, JAXA
 CMR STAC, CDDIS CMR STAC, e-Stat dashboard indicators, XRAIN master levels and
 GSI elevation/reverse-geocoder pivots), 11 `hp3b100_jpstats` (JCG accident
 CSVs, JPX historical xlsx and NPA 2025 crime tables), and 92 `hp3b100_jpmlit`
-(MLIT 2021 road traffic census city and prefecture tables). All 120 probes
-passed, emit audits stored 502,361 distinct rows, and the registry floor moved
+(MLIT 2021 road traffic census city and prefecture tables). All 117 probes
+passed, emit audits stored 502,254 distinct rows, and the registry floor moved
 to 257,826 (257,808 static). Detail:
 `native/collectors/OSINT_SOURCES_BATCH_100_JP_OPEN_DATA.md`.
 
@@ -1423,9 +1423,9 @@ static 257,854. Detail: `native/collectors/OSINT_SOURCES_BATCH_101_JP_DISASTER_W
 
 ## 2026-12-23: batch 102, Japanese entity-level corporate/legal/property/licensing/procurement sweep
 
-555 rows across `hp3b102_jpcorp` (91), `hp3b102_jplegal2` (277), `hp3b102_jpprop`
-(41), `hp3b102_jplic` (86) and `hp3b102_jpproc` (60), covering 493 distinct live
-endpoints; 555/555 probe PASS and 555 OK in emit audit with 619,152 records
+554 rows across `hp3b102_jpcorp` (91), `hp3b102_jplegal2` (277), `hp3b102_jpprop`
+(41), `hp3b102_jplic` (85) and `hp3b102_jpproc` (60), covering 492 distinct live
+endpoints; 554/554 probe PASS and 554 OK in emit audit with 618,895 records
 (the duplicate MIC political-funding index row was dropped at final lint).
-Registry 258,427 / static 258,409. Detail:
+On the branch before merge, registry 258,427 / static 258,409. Detail:
 `native/collectors/OSINT_SOURCES_BATCH_102_JP_ENTITY_RECORDS.md`.

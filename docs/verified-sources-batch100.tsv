@@ -6,11 +6,8 @@ JO100_GSI_ELEVATION	jpgeo	PASS	1	200	OK	1	1	1	https://cyberjapandata2.gsi.go.jp/
 JO100_GSI_REVERSE_GEOCODER	jpgeo	PASS	1	200	OK	1	1	1	https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=35.681&lon=139.767
 JO100_ODPT_BUSROUTEPATTERN	jpgeo	PASS	782	200	OK	782	782	782	https://api-public.odpt.org/api/v4/odpt:BusroutePattern?odpt:operator=odpt.Operator:Toei
 JO100_ODPT_BUSSTOPPOLE	jpgeo	PASS	3692	200	OK	3692	3692	3692	https://api-public.odpt.org/api/v4/odpt:BusstopPole?odpt:operator=odpt.Operator:Toei
-JO100_ODPT_CALENDAR	jpgeo	PASS	95	200	OK	95	95	95	https://api-public.odpt.org/api/v4/odpt:Calendar
 JO100_ODPT_OPERATOR	jpgeo	PASS	1	200	OK	1	1	1	https://api-public.odpt.org/api/v4/odpt:Operator
-JO100_ODPT_RAILWAY	jpgeo	PASS	6	200	OK	6	6	6	https://api-public.odpt.org/api/v4/odpt:Railway
 JO100_ODPT_STATION	jpgeo	PASS	149	200	OK	149	149	149	https://api-public.odpt.org/api/v4/odpt:Station?odpt:operator=odpt.Operator:Toei
-JO100_ODPT_TRAININFORMATION	jpgeo	PASS	6	200	OK	6	6	6	https://api-public.odpt.org/api/v4/odpt:TrainInformation
 JO100_WORLDPOP_JPN	jpgeo	PASS	21	200	OK	21	21	21	https://hub.worldpop.org/rest/data/pop/wpgp?iso3=JPN
 JO100_XRAIN_MASTER_L1	jpgeo	PASS	70	200	OK	70	70	70	https://www.river.go.jp/kawabou/file/files/master/radar/xrd/1.json
 JO100_XRAIN_MASTER_L2	jpgeo	PASS	127	200	OK	127	127	127	https://www.river.go.jp/kawabou/file/files/master/radar/xrd/2.json

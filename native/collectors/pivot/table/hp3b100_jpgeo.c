@@ -94,48 +94,6 @@ static const hp_source HP3B100_JPGEO[] = {
       "properties; the row declares no lat/lon because hpengine "
       "geometry capture reads only a top-level geometry object." },
 
-  { .id = "JO100_ODPT_TRAININFORMATION", .name = "ODPT Public API — Toei train operating status",
-    .name_ja = "ODPT 公共交通オープンデータ — 都営 運行情報",
-    .category = "transport", .portal = "https://www.odpt.org/",
-    .record_type = "train-status",
-    .tags = "\"japan\",\"transport\",\"odpt\",\"toei\",\"train\",\"status\",\"live\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api-public.odpt.org/api/v4/odpt:TrainInformation",
-    .array_path = ".",
-    .date_keys = "dc:date,dct:valid",
-    .id_keys = "owl:sameAs,@id",
-    .interval = 300,
-    .lang = "ja",
-    .timeout_ms = 30000,
-    .title_keys = "odpt:trainInformationText.ja,odpt:railway",
-    .description = "6 live Toei line status records on 2026-12-23 (one per line: "
-      "Asakusa, Mita, Shinjuku, Oedo, Arakawa, Nippori-Toneri; "
-      "owl:sameAs unique 6). Each carries owl:sameAs (e.g. "
-      "odpt.TrainInformation:Toei.Asakusa), odpt:railway, dc:date, "
-      "dct:valid, odpt:timeOfOrigin, odpt:railDirection, "
-      "odpt:trainInformationText ja (sample 浅草線 disruption notice), "
-      "cause and status. Polled every 300 s." },
-
-  { .id = "JO100_ODPT_RAILWAY", .name = "ODPT Public API — Toei railway lines",
-    .name_ja = "ODPT 公共交通オープンデータ — 都営 路線一覧",
-    .category = "transport", .portal = "https://www.odpt.org/",
-    .record_type = "rail-line",
-    .tags = "\"japan\",\"transport\",\"odpt\",\"toei\",\"railway\",\"line\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api-public.odpt.org/api/v4/odpt:Railway",
-    .array_path = ".",
-    .date_keys = "dc:date",
-    .id_keys = "owl:sameAs,@id",
-    .interval = 86400,
-    .lang = "ja",
-    .timeout_ms = 30000,
-    .title_keys = "dc:title,odpt:railwayTitle.en",
-    .description = "6 Toei railway lines on 2026-12-23 (owl:sameAs unique 6). Each "
-      "record carries @id, owl:sameAs (e.g. odpt.Railway:Toei.Arakawa), "
-      "dc:title 東京さくらトラム（都電荒川線）, odpt:railwayTitle en/ja, odpt:lineCode "
-      "SA, operator, ascending/descending rail direction and the "
-      "ordered odpt:stationOrder list with station titles." },
-
   { .id = "JO100_ODPT_OPERATOR", .name = "ODPT Public API — Toei transport operator",
     .name_ja = "ODPT 公共交通オープンデータ — 都営 事業者",
     .category = "transport", .portal = "https://www.odpt.org/",
@@ -154,26 +112,6 @@ static const hp_source HP3B100_JPGEO[] = {
       "Bureau of Transportation (owl:sameAs odpt.Operator:Toei), with "
       "dc:title, odpt:operatorTitle en/ja and dc:date. 347-byte "
       "response." },
-
-  { .id = "JO100_ODPT_CALENDAR", .name = "ODPT Public API — service-day calendars",
-    .name_ja = "ODPT 公共交通オープンデータ — カレンダー定義",
-    .category = "transport", .portal = "https://www.odpt.org/",
-    .record_type = "service-calendar",
-    .tags = "\"japan\",\"transport\",\"odpt\",\"calendar\",\"service-day\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api-public.odpt.org/api/v4/odpt:Calendar",
-    .array_path = ".",
-    .date_keys = "dc:date",
-    .id_keys = "owl:sameAs,@id",
-    .interval = 86400,
-    .lang = "ja",
-    .timeout_ms = 30000,
-    .title_keys = "dc:title,odpt:calendarTitle.en",
-    .description = "95 calendar definitions on 2026-12-23 (owl:sameAs unique 95; 13 "
-      "distinct dc:title; 11 carry dc:date). Each record carries @id, "
-      "owl:sameAs (e.g. odpt.Calendar:Everyday), dc:title 平日・土曜・休日, "
-      "odpt:calendarTitle en/ja and sometimes "
-      "odpt:day/duration/operator. 118,912-byte response." },
 
   { .id = "JO100_WORLDPOP_JPN", .name = "WorldPop — Japan population grid datasets 2000-2020",
     .name_ja = "WorldPop 日本 人口分布グリッドデータ",

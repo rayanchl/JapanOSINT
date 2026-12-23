@@ -5,6 +5,7 @@
 #define JO_FEEDLIB_H
 #include "../third_party/cJSON.h"
 #include "../core/httpclient.h"
+#include <string.h>
 
 /* GET url, parse JSON. Returns cJSON* (caller cJSON_Delete) or NULL. */
 cJSON *feed_get_json(http_client *http, const char *url, int timeout_ms);
@@ -82,6 +83,36 @@ static inline int feed_ci_contains(const char *hay, const char *needle) {
  * jo_body_is_html and lib/hpengine.c's hp_body_is_html both delegate here,
  * because jocore.h includes this header and not the other way round. */
 #define FEED_HTML_SNIFF 2048
+/* Does the markup name at `p` equal `name` (ASCII, case-insensitive) and end
+ * there? A name ends at white space, '>', '/' or the end of the buffer, so
+ * `<htmlx>` is not `<html>` and `<html:x>` is not either. */
+static inline int feed_markup_name_is(const char *p, const char *name) {
+  for (; *name; p++, name++) {
+    char a = *p;
+    if (a >= 'A' && a <= 'Z') a = (char)(a - 'A' + 'a');
+    if (a != *name) return 0;
+  }
+  return !*p || *p == ' ' || *p == '\t' || *p == '\r' || *p == '\n' ||
+         *p == '\f' || *p == '>' || *p == '/';
+}
+/* The ROOT decides, when the body says what its root is (2026-12-22).
+ * althingi.is's XML API (batch 95) serves `<?xml …?><þingmannalisti>` whose
+ * records each carry a child element literally named `<html>` (the links to
+ * the member's web pages), 423-959 bytes in: "names html in its first 2 KB"
+ * filed four valid documents (thingmenn, atkvaedagreidslur, raedulisti,
+ * nefndarfundir) as HTML pages. So the prolog is walked first — XML
+ * declaration, processing instructions, comments, DOCTYPE — and:
+ *   - a DOCTYPE naming html, or a first element named html: an HTML document
+ *     (`<?xml …?><!DOCTYPE html …><html xmlns=…>` XHTML included);
+ *   - the body DECLARED itself XML (`<?xml`), or a DOCTYPE named another
+ *     root, or the first element's name is one no HTML element has (a byte
+ *     past ASCII, or a namespace prefix `x:`): its root is not html, so it is
+ *     not an HTML document, whatever its children are called;
+ *   - a root named rss or feed (rdf:RDF is prefixed): a feed, whatever its
+ *     CDATA embeds — the Scripps feeds' `<![CDATA[<html lang="en">`;
+ *   - otherwise (tag soup that opens with `<head>`, `<meta>`, `<script>` …
+ *     and no declaration): the old reading, html named in the first 2 KB —
+ *     the real pages of hptest 58e/58g and the walls are unchanged. */
 static inline int feed_body_is_html(const char *body) {
   if (!body) return 0;
   const unsigned char *p = (const unsigned char *)body;
@@ -92,6 +123,53 @@ static inline int feed_body_is_html(const char *body) {
   size_t n = 0;
   while (n < FEED_HTML_SNIFF && p[n]) { head[n] = (char)p[n]; n++; }
   head[n] = 0;
+  int declared = 0;               /* an <?xml declaration or a non-html DOCTYPE */
+  const char *q = head;
+  for (;;) {
+    while (*q == ' ' || *q == '\t' || *q == '\r' || *q == '\n' || *q == '\f' || *q == '\v') q++;
+    if (*q != '<') break;
+    if (q[1] == '?') {                                   /* declaration / PI */
+      if (feed_markup_name_is(q + 2, "xml")) declared = 1;
+      const char *e = strstr(q + 2, "?>");
+      if (!e) break;
+      q = e + 2;
+      continue;
+    }
+    if (!strncmp(q, "<!--", 4)) {                        /* comment */
+      const char *e = strstr(q + 4, "-->");
+      if (!e) break;
+      q = e + 3;
+      continue;
+    }
+    if (q[1] == '!') {                                   /* DOCTYPE */
+      const char *d = q + 2;
+      if (!feed_markup_name_is(d, "doctype")) break;
+      d += 7;
+      while (*d == ' ' || *d == '\t' || *d == '\r' || *d == '\n') d++;
+      if (feed_markup_name_is(d, "html")) return 1;
+      if (*d && *d != '>') declared = 1;                /* names another root */
+      const char *e = strchr(d, '>');
+      if (!e) break;
+      q = e + 1;
+      continue;
+    }
+    /* The first element: the root. */
+    if (feed_markup_name_is(q + 1, "html")) return 1;
+    if (declared) return 0;
+    /* A feed root is not a page even with no declaration (PR #167, merged
+     * here): the Scripps local-TV feeds (www.wxyz.com/news/local-news.rss,
+     * www.wcpo.com's JO48_NEWS_Q56236576 and their sister stations) put each
+     * item's Instant Articles page, `<![CDATA[<html lang="en">`, in
+     * <content:encoded> inside the first 2 KB. They are served with
+     * `<?xml …?>` today (measured 2026-12-23), but a feed is a feed at `<rss`. */
+    if (feed_markup_name_is(q + 1, "rss") || feed_markup_name_is(q + 1, "feed"))
+      return 0;
+    for (const unsigned char *r = (const unsigned char *)q + 1;
+         *r && *r != '>' && *r != '/' && *r != ' ' && *r != '\t' && *r != '\r' && *r != '\n';
+         r++)
+      if (*r >= 0x80 || *r == ':') return 0;     /* no HTML element is named so */
+    break;
+  }
   return feed_ci_contains(head, "<!doctype html") || feed_ci_contains(head, "<html");
 }
 static inline int feed_status_body_is_declared_empty(long status, const char *body) {

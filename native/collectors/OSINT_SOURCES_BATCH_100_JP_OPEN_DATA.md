@@ -1,22 +1,23 @@
 # Batch 100: Japanese open catalogues, public-safety microdata and traffic census (2026-12-23)
 
-120 rows across three hpengine tables, each probed live and run through the
+117 rows across three hpengine tables, each probed live and run through the
 engine:
 
 | Beat | Table | Rows | Category focus |
 |---|---|---|---|
-| Open catalogues | `hp3b100_jpgeo.c` | 17 | transport, geospatial, population, satellites, statistics, radar |
+| Open catalogues | `hp3b100_jpgeo.c` | 14 | transport, geospatial, population, satellites, statistics, radar |
 | Public-safety & market statistics | `hp3b100_jpstats.c` | 11 | coast-guard accidents, NPA traffic, JPX historical |
 | MLIT road traffic census | `hp3b100_jpmlit.c` | 92 | 2021 national road & street traffic census |
 
 ## What the rows are
 
-**`jpgeo` (17 rows)**
+**`jpgeo` (14 rows)**
 - ODPT keyless public API (`api-public.odpt.org/api/v4/`): Toei `odpt:Station`
-  (149), `odpt:BusstopPole` (3,692), `odpt:BusroutePattern` (782),
-  `odpt:TrainInformation` (6, live status), `odpt:Railway` (6), `odpt:Operator`
-  (1), `odpt:Calendar` (95). The keyed `api.odpt.org` rows already registered
-  stay separate; these are the keyless Toei dataset.
+  (149), `odpt:BusstopPole` (3,692), `odpt:BusroutePattern` (782), `odpt:Operator`
+  (1). The exact `TrainInformation`, `Railway` and `Calendar` rows were dropped
+  at merge because upstream batch 95 already registers those endpoints. The
+  keyed `api.odpt.org` rows already registered stay separate; these are the
+  keyless Toei dataset.
 - WorldPop country data API `/rest/data/pop/wpgp?iso3=JPN` (21 datasets,
   2000–2020).
 - NASA CMR STAC provider collections: `JAXA` (1,024 collections) and `CDDIS`
@@ -53,11 +54,11 @@ engine:
 
 ## Gates
 
-- `probe_hp_batch.py` (engine request conditions): **120/120 PASS**.
-- `audit_batch_emit.py --bin ./bin/japanosint --jobs 6`: **120 OK**, 502,361
+- `probe_hp_batch.py` (engine request conditions): **117/117 PASS**.
+- `audit_batch_emit.py --bin ./bin/japanosint --jobs 6`: **117 OK**, 502,254
   records emitted, 0 drops.
-- `audit_registry_emit.py --match '^JO100_' --entities ...`: **120 OK**,
-  `emitted=stored=db_rows=502,361`, **0 UID collisions**.
+- `audit_registry_emit.py --match '^JO100_' --entities ...`: **117 OK**,
+  `emitted=stored=db_rows=502,254`, **0 UID collisions**.
 - Per row: `docs/verified-sources-batch100.tsv`; manifests:
   `docs/candidate-sources-batch100.{jpgeo,jpstats,jpmlit}.txt`.
 

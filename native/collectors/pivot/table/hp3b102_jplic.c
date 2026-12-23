@@ -127,33 +127,6 @@ static const hp_source HP3B102_JPLIC[] = {
       "query for 田中 returned 50 rows on page 1 (451 total); an "
       "impossible name answers the 0-result page with no table." },
 
-  { .id = "JO102_JPLIC_SHIHO_SHOSHI_SEARCH", .name = "Japan Federation of Judicial Scriveners - judicial scrivener "
-      "search (by name)",
-    .name_ja = "日本司法書士会連合会 司法書士検索",
-    .category = "legal", .portal = "https://www.shiho-shoshi.or.jp/",
-    .record_type = "jp-judicial-scrivener",
-    .tags = "\"japan\",\"legal\",\"judicial-scrivener\",\"professional\",\"register\",\"person\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.shiho-shoshi.or.jp/search/member.php?search_name={q}",
-    .accepts = "person",
-    .id_keys = "氏名+事務所所在地",
-    .interval = 604800,
-    .lang = "ja",
-    .page_max = 30,
-    .page_param = "page",
-    .table_must = "司法書士会名",
-    .timeout_ms = 60000,
-    .title_keys = "氏名",
-    .description = "Entity pivot over the Japan Federation of Judicial Scriveners' "
-      "public register: a name search returns matching judicial "
-      "scriveners in a server-rendered HTML table with name and kana, "
-      "bar association, summary-court representation certification, "
-      "office postcode and address, telephone and firm or office name. "
-      "20 rows per page; the page parameter walks the result set. A "
-      "nonsense name returns zero rows. Read live 2026-12-23: a name "
-      "query for 田中 returned 20 rows on page 1 (239 total); an "
-      "impossible name returns zero rows." },
-
   { .id = "JO102_JPLIC_BENRISHI_NAVI_PATENT", .name = "Japan Patent Attorneys Association - Benrishi Navi search by "
       "patent attorney name",
     .name_ja = "日本弁理士会 弁理士ナビ 弁理士検索",
