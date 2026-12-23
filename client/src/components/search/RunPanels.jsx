@@ -372,13 +372,15 @@ function ServiceCard({ svc, snap, since = 0 }) {
         hasCall && 'cursor-pointer')}
     >
       <div className="flex items-center gap-2 px-2 py-1.5 min-w-0">
+        {/* One running clue: the leading spinner. The trailing status pill
+            only appears once the service is no longer running. */}
+        {view.live && <ClaudeSpinner className="text-[13px] flex-shrink-0" label="running" />}
         <span className="text-xs font-mono text-osint-text truncate">{name}</span>
-        {view.live && <ClaudeSpinner className="text-[13px]" />}
         {svc.is_followup && <Pill tone="purple">follow-up</Pill>}
         <span className="ml-auto flex items-center gap-1.5 flex-shrink-0">
           {view.note && <span className={cx('text-[10px] font-mono truncate max-w-[140px]', view.live ? 'text-neon-cyan/80' : 'text-osint-muted')}>{view.note}</span>}
           <TimingNote svc={svc} since={since} className={cx('max-w-[200px]', view.live ? 'text-neon-cyan/80' : 'text-osint-muted')} />
-          <LiveStatusBadge status={svc.status} title={view.note || undefined} />
+          {!view.live && <LiveStatusBadge status={svc.status} title={view.note || undefined} />}
         </span>
       </div>
       {hasReveal && (

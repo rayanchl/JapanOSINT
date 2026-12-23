@@ -104,7 +104,7 @@ describe('SearchCard degradation reporting', () => {
     expect(screen.getByText(/analysis · service_catalogue_bounded/)).toBeTruthy();
   });
 
-  it('folds notices behind a counted tag; a degraded run starts open', () => {
+  it('folds notices and a degraded run behind counted tags; both start folded', () => {
     const notice = (code) => ({ stage: 'analysis', code, severity: 'notice', detail: 'd' });
     const { unmount } = render(
       <SearchCard query="q" snapshot={snap({ degraded: false, stage_errors: [notice('a'), notice('b')] })} />,
@@ -120,9 +120,37 @@ describe('SearchCard degradation reporting', () => {
       <SearchCard query="q" snapshot={snap({ degraded: true, stage_errors: [{ stage: 'analysis', code: 'x', severity: 'error' }] })} />,
     );
     const red = screen.getByRole('button', { name: /Degraded investigation/i });
-    expect(red.getAttribute('aria-expanded')).toBe('true');
-    fireEvent.click(red);
     expect(red.getAttribute('aria-expanded')).toBe('false');
+    // folded, the tag still says the run is degraded: red, with its count
+    expect(red.className).toMatch(/text-neon-red/);
+    expect(red.textContent).toMatch(/1/);
+    fireEvent.click(red);
+    expect(red.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('calls a run degraded from its failed stages even without the flag, with no outline', () => {
+    render(
+      <SearchCard query="q" snapshot={snap({ degraded: false, stage_errors: [{ stage: 'analysis', code: 'llm_unreachable', severity: 'error' }] })} />,
+    );
+    const red = screen.getByRole('button', { name: /Degraded investigation/i });
+    expect(red.className).not.toMatch(/\bborder\b/);
+    // the human wording the pipeline view used to repeat lives here now
+    expect(screen.getByText(/Analysis: The analysis model was unreachable/)).toBeTruthy();
+    expect(screen.getByText(/analysis · llm_unreachable/)).toBeTruthy();
+    const box = document.getElementById('run-notices-r1').firstElementChild;
+    expect(box.className).not.toMatch(/\bborder\b/);
+  });
+
+  it('lists stage failures once: the expanded pipeline view does not repeat them', () => {
+    render(
+      <SearchCard
+        query="q"
+        defaultExpanded
+        snapshot={snap({ degraded: true, stage_errors: [{ stage: 'synthesis', code: 'llm_timeout', severity: 'error' }] })}
+      />,
+    );
+    expect(screen.queryByText('Degraded run')).toBeNull();
+    expect(screen.getAllByText(/Synthesis: The analysis model timed out/)).toHaveLength(1);
   });
 
   it('renders a structured service payload as JSON, never "[object Object]"', () => {

@@ -118,6 +118,27 @@ describe('SearchCard entity <-> service hover', () => {
     expect(within(running).getAllByRole('status').length).toBeGreaterThan(0);
   });
 
+  it('a running service shows one running clue: the spinner before its name, no trailing pill', () => {
+    render(<SearchCard query="q" snapshot={snap} defaultExpanded />);
+    const running = screen.getAllByText('PERSON_SEARCH').map((n) => n.closest('.group\\/svc')).find(Boolean);
+    const spinners = within(running).getAllByRole('status');
+    expect(spinners).toHaveLength(1);
+    const name = within(running).getByText('PERSON_SEARCH');
+    expect(spinners[0].compareDocumentPosition(name) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(running).queryByText('running')).toBeNull();
+    // a finished one still carries its status pill
+    const done = screen.getAllByText('DOMAIN_WHOIS').map((n) => n.closest('.group\\/svc')).find(Boolean);
+    expect(within(done).getByText('done')).toBeTruthy();
+  });
+
+  it('the running pipeline stage reads in the primary text colour, pulsing, never cyan', () => {
+    render(<SearchCard query="q" snapshot={snap} defaultExpanded />);
+    const stage = screen.getAllByText('Running services').find((n) => n.parentElement.className.includes('items-baseline'));
+    expect(stage.className).toContain('animate-pulse');
+    expect(stage.parentElement.className).toContain('text-osint-text');
+    expect(stage.parentElement.className).not.toMatch(/cyan|blue|accent-alt/);
+  });
+
   it('renders a raw result as a code block with a copy control', () => {
     render(<SearchCard query="q" snapshot={snap} />);
     expect(screen.getByLabelText('Copy payload')).toBeTruthy();
