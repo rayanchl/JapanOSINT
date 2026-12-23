@@ -385,7 +385,31 @@ static void fetch_one(const source_ctx *ctx, grt_src *s) {
   http_response_free(&r);
 }
 
-/* ── scheduled seconds for (org, feed, trip, seq) from the static table ── */
+/* ── scheduled seconds for (org, feed, trip, seq) from the static table ──
+ *
+ * BOTH LOOKUPS RESET THEIR STATEMENT BEFORE RETURNING. They are prepared once
+ * per run (prep) and live until unprep, and they used to return with the
+ * statement still stepped to SQLITE_ROW. A SELECT left on a row keeps its
+ * connection's read transaction, and so its WAL snapshot, open: through the
+ * COMMIT in commit_org (SQLite only downgrades the transaction to a read while
+ * a statement is active), through the sink's flush of that operator's records,
+ * and through fetch_one() of the next operator's URLs over the network.
+ *
+ * Measured on the live server's whole run, 2026-12-12 23:52 to 2026-12-13
+ * ~19:30 (native/.run/server.log): this statement was listed in 745 of the 912
+ * "[wal] statements open for 5 s or more" lines, up to 708 s old, and was the
+ * oldest open statement in 689 of the 986 skipped TRUNCATEs. The PASSIVE pass
+ * stayed stuck on the frame it pinned (e.g. 393,059 for five passes while its
+ * age went 47 s -> 339 s). 0 of 986 wal-checkpoint TRUNCATEs completed, so the
+ * log was never restarted: the -wal grew from 156 MB to 178.9 GB (~46 M
+ * 4 KB frames) beside a 338 GB database, C: filled, and every later COMMIT
+ * failed with "disk I/O error" (records not stored). The same stale snapshot
+ * made this run's own sink fail 1,708 times with BEGIN IMMEDIATE ->
+ * SQLITE_BUSY_SNAPSHOT (extended code 517; no other source had one) and
+ * commit_org() 372 times: retried as BUSY, never able to succeed while the
+ * statement stayed on its row, until the run was CANCELLED.
+ * tests/unit/test_gtfs_rt_snapshot.c pins it (the old code: state 1 after
+ * COMMIT, BEGIN IMMEDIATE -> 517, TRUNCATE -> SQLITE_BUSY). */
 static int sched_secs(grt_stmts *st, const char *org, const char *feed,
                       const char *trip, uint32_t seq, long long *arr, int *has_arr,
                       long long *dep, int *has_dep) {
@@ -394,13 +418,14 @@ static int sched_secs(grt_stmts *st, const char *org, const char *feed,
   sqlite3_reset(st->sched); sqlite3_clear_bindings(st->sched);
   bind_txt(st->sched, 1, org); bind_txt(st->sched, 2, feed);
   bind_txt(st->sched, 3, trip); sqlite3_bind_int64(st->sched, 4, seq);
-  if (sqlite3_step(st->sched) != SQLITE_ROW) return 0;
+  if (sqlite3_step(st->sched) != SQLITE_ROW) { sqlite3_reset(st->sched); return 0; }
   if (sqlite3_column_type(st->sched, 0) != SQLITE_NULL) {
     *arr = sqlite3_column_int64(st->sched, 0); *has_arr = 1;
   }
   if (sqlite3_column_type(st->sched, 1) != SQLITE_NULL) {
     *dep = sqlite3_column_int64(st->sched, 1); *has_dep = 1;
   }
+  sqlite3_reset(st->sched);              /* ends the read; see above */
   return 1;
 }
 
@@ -419,6 +444,7 @@ static int seq_for_stop(grt_stmts *st, const char *org, const char *feed,
     v = sqlite3_column_int64(st->seq_by_stop, 0);
     if (++n > 1) break;   /* exhaustive-ok: an ambiguity test on a local table (2 rows = ambiguous), not records */
   }
+  sqlite3_reset(st->seq_by_stop);   /* the break leaves it on a row: see sched_secs */
   if (n != 1 || v < 0) return 0;
   *seq = (uint32_t)v;
   return 1;

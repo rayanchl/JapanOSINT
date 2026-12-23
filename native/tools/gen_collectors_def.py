@@ -279,6 +279,16 @@ OVERRIDES = {
     #   bh_statistics, qa_statistics: one row each, air-quality / coastal environmental
     #     monitoring stations, not statistics offices.
     "hp3b68_webcams": "grp_surveillance", "hp3b68_jpdisaster": "grp_environment",
+    # hp3b93_jpcam: operator-published Japanese cameras read from image walls and
+    #   JavaScript-literal point files (batch 93), beside hp3b30_jpcam.
+    "hp3b93_jpcam": "grp_surveillance",
+    "hp3b93_camjpvendor": "grp_surveillance",
+    "hp3b93_camjpvendor2": "grp_surveillance",
+    "hp3b93_camjpimg": "grp_surveillance",
+    "hp3b93_camjpops": "grp_surveillance",
+    "hp3b93_camasia": "grp_surveillance",
+    "hp3b93_camus": "grp_surveillance",
+    "hp3b93_camfr": "grp_surveillance",
     "hp3b57_jpinfra": "grp_media", "korea_gov": "grp_media", "taiwan_gov": "grp_corporate",
     "ua_legal": "grp_safety", "hp3b52_statsgov": "grp_opendata",
     "bh_statistics": "grp_environment", "qa_statistics": "grp_environment",
@@ -655,6 +665,14 @@ LABELS_AUDIT = {
     "hp3b57_jppolice": "Japan — prefectural police websites (batch 57)",
     "hp3b57_jpinfra": "Japan — community radio, airports, railways & tourism offices (batch 57)",
     "hp3b68_webcams": "Webcams — river, road and municipal public cameras (batch 68)",
+    "hp3b93_jpcam": "Japan — prefectural and expressway cameras read from image walls and point files (batch 93)",
+    "hp3b93_camjpvendor": "Japan — prefectural river and road camera systems (batch 93)",
+    "hp3b93_camjpvendor2": "Japan — prefectural camera and road-sensor lists read as object maps and page attributes (batch 93)",
+    "hp3b93_camjpimg": "Japan — MLIT office and expressway camera pages (batch 93)",
+    "hp3b93_camjpops": "Japan — operator cameras and official live-camera channels (batch 93)",
+    "hp3b93_camasia": "Asia — operator-published traffic and river cameras (batch 93)",
+    "hp3b93_camus": "United States — DOT and operator camera lists (batch 93)",
+    "hp3b93_camfr": "France — road operator and departement cameras (batch 93)",
     "hp3b68_jpdisaster": "Japan — disaster data: flood depth, damage and shelters (ISUT / NIED) (batch 68)",
     "hp3b48_igo": "International organisations, associations & institutions (batch 48)",
     # Japan institutions

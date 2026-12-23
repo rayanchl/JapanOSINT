@@ -289,7 +289,25 @@ typedef struct hp_source {
    * files ONE collector-truncation-notice counting fetched vs pending — an
    * un-fetched detail is reported, not quietly treated as absent. Every mode
    * deepens (JSON, XML, CSV/XLSX columns, HTML anchors' title/url/id), the hop
-   * carries the row's own headers ({key} expanded) and is parsed as JSON. */
+   * carries the row's own headers ({key} expanded) and is parsed as JSON.
+   *
+   * THE BUDGET ROTATES (2026-12-13). A scheduled run's hops start where the
+   * previous run's budget stopped, not at record 0: the position is stored as
+   * `d=<record index>` through source_ctx resume_in / resume_out, and when the
+   * hops reach the end of the list the next run starts again at 0. Every run
+   * used to start at 0, so a row whose budget ran out part-way deepened the
+   * same head for ever and never the tail (vn-admin-districts: 290 of 696
+   * every run). Records ahead of a run's start are still emitted, pending, and
+   * the sink keeps the detail fields an earlier run stored for them
+   * (core/intel.c, DETAIL CARRIED OVER: `_detail_carried_from` names when).
+   * The truncation notice's `detail_window` says which records this run's
+   * hops read and where the next run starts. It does not rotate on an entity
+   * run, nor on a page_resume or window_days row, which own the position and
+   * read a different slice every run. A collection whose ORDER changes between
+   * runs is still covered, only less evenly. While a `d=` position is stored
+   * the scheduler sees a cycle in progress (core/scheduler.c, sched_row_base),
+   * as for page_resume: a static-cadence row runs daily until its hops reach
+   * the end of the list, then returns to its own cadence. */
   const char *detail_url;     /* template, {v} from detail_key              */
   const char *detail_key;     /* field in the list record holding the id    */
   const char *detail_path;    /* array_path for the detail doc (or NULL)    */
@@ -788,6 +806,133 @@ typedef struct hp_source {
    * a PATH segment (t.me/s/{qn}). Adds to the derived label, never replaces
    * it. Appended last so no existing initializer moves. */
   const char *accepts;
+  /* ── the body is a JavaScript literal, not JSON (lib/json5.h) ─────────────
+   * 1 = rewrite the body to strict JSON before it is parsed: unquoted keys,
+   * single-quoted strings, trailing commas, comments, a `var x =` in front.
+   * Shimane's road cameras are `/data/point.json5` in that spelling and were
+   * rejected as UNPARSEABLE_JSON5. The rewrite changes spelling only, so a
+   * body that is not a literal (a bot wall, an error page) still fails the
+   * parse and is reported as it always was. HP_JSON only. Appended last. */
+  int         json_lenient;
+  /* ── HP_HTML: the records are the page's IMAGES, not its links ────────────
+   * A camera wall is a page of `<img>` stills with no anchor per camera:
+   * Yamaguchi's river cameras (58 stills), NEXCO East's motorway cameras.
+   * HTML mode reads anchors, so those pages emitted nothing (IMG_ONLY in
+   * docs/rejected-sources-batch30.jpcam.tsv).
+   *
+   * With `img_must` set, every `<img>` whose src (as written, or resolved)
+   * contains it is ONE record: `image_url` (resolved src), `alt`, `title_attr`
+   * and `context` — the page's own text between this image and the next
+   * matching one, which is where such pages put the camera's name. The title
+   * is the alt text, else the title attribute, else the context, else the
+   * image's file name: an unnamed still is still a record. Anchors are not
+   * read in this mode; declare a second row for them if a page has both.
+   *
+   * `img_id_basename = 1` keys the record on the file name alone. Yamaguchi
+   * writes the capture time into the path (`…/20261211/0910/1335…01_M.jpg`),
+   * so the resolved URL names a different record every ten minutes while the
+   * file name is the camera. Leave it 0 where the whole URL is the identity.
+   * Appended last. */
+  const char *img_must;
+  int         img_id_basename;
+  /* ── the built link is also a FIELD of the record ─────────────────────────
+   * `link_tmpl` builds the record's link from one of its fields and stores it
+   * in the item's link column only. Consumers that read the record itself —
+   * core/camera_feed.c resolving a camera's still from its properties — never
+   * see it: Shimane's camera points store 121 records whose still is
+   * `data/snapshot/<point_id>.jpg`, a URL that exists nowhere in the record.
+   * With `link_prop = "snapshot_url"` the built link is stamped into the
+   * properties under that name. The name is the row's to choose because it
+   * says what the link IS; an upstream field of the same name is never
+   * overwritten. Appended last. */
+  const char *link_prop;
+  /* ── HP_JSON: the records are the MEMBERS of an object, not an array ──────
+   * Some publishers key their records by id instead of listing them:
+   *
+   *   Ibaraki river cameras  http://www.kasen.pref.ibaraki.jp/pc/ajax/itv.json
+   *                          {"26":{"an":"高橋","lat":…,"lng":…},"27":{…},…}
+   *                          143 cameras, Shift_JIS (measured 2026-12-19)
+   *   Toyama road sensors    …/json/camera_master.json {"camera_272":{…},…}
+   *                          176 cameras; snow_master 32, freeze_master 26
+   *
+   * `array_path` names an object (array_path="." alone made the whole map ONE
+   * record; no path mined anything, because there is no array), so all of
+   * them were rejected as ENGINE_GAP (docs/rejected-sources-batch93.
+   * camjpvendor.tsv). And the member's NAME is often the only identity there
+   * is: Ibaraki's 143 cameras and Toyama's 176 are keyed by member name only.
+   *
+   * With `object_map = 1`, the object at `array_path` ("." or unset = the
+   * root) is read as a list: ONE record per member, in the upstream's order,
+   * each carrying the member's name as the field `_key` — so `id_keys=_key`
+   * works. (A still built from the key needs the key verbatim: Toyama's key
+   * is `camera_272` but its still is `camimg272.jpg`, and Ibaraki's still
+   * zero-pads the number, so link_tmpl cannot build either.) A member that
+   * already has a `_key` of its own keeps it, and the name goes into
+   * `_member_key` instead (an upstream field is never overwritten). A member
+   * that is a scalar or an array beside object members is still a member the
+   * upstream sent: it becomes {"_key":<name>,"value":<it>} rather than being
+   * dropped (rule 2), and stderr counts them.
+   *
+   * Rule 1: an object NONE of whose members is an object is not a map of
+   * records — `{"status":"ng","message":"…"}` would otherwise become two
+   * "records" — so it is filed as the declared path not resolving (shape
+   * notice, no records), and a root that is an error or refusal envelope is
+   * judged as one before anything is converted. An EMPTY object is the
+   * upstream's own empty. A path that resolves to an array is read as the
+   * array it is. Not streamed (lib JSON stream reader): the map is converted
+   * in the tree. Appended last. */
+  int         object_map;
+  /* ── HP_JSON: the JSON is inside an HTML ATTRIBUTE of the page ────────────
+   * A page can carry its whole dataset as HTML-escaped JSON in one attribute
+   * of one element, for a script to read. Hyogo's river monitoring root page
+   * (https://hyogo.kasenkanshi.info/, 870,699 bytes, measured 2026-12-19)
+   * holds its 375 river cameras in `data-river-cameras="[{&quot;id&quot;:1,…`
+   * and its 42 dam cameras in `data-dam-cameras`, each with WGS84, still URL
+   * and detail page; there is no standalone JSON endpoint. HTML mode reads
+   * anchors, images or tables, and JSON mode cannot parse a page, so both
+   * were ENGINE_GAP.
+   *
+   * `json_attr = "data-river-cameras"` takes the value of every attribute of
+   * that name (case-insensitive, on a boundary: `x-data-river-cameras` does
+   * not answer), decodes its character references (&quot; &amp; &lt; &gt;
+   * &apos; and numeric — hp_xml_decode), and hands the result to the JSON path
+   * unchanged: array_path, keys, paging and every notice apply as to any JSON
+   * row. Several elements carrying the attribute are ALL read: their arrays
+   * are concatenated, or, when they are not all arrays, each value becomes
+   * one element of a list. A page with no such attribute is a FAILED fetch
+   * (the wall tests run on it, `unreadable body:` names the attribute) — a
+   * redesigned or walled page must never read as an empty dataset. The page
+   * is requested WITHOUT the `Accept: application/json` every other HP_JSON
+   * row sends: Hyogo answers that header with HTTP 500 (836 bytes, no
+   * attribute). HP_JSON only. Appended last. */
+  const char *json_attr;
+  /* ── the records arrive as a STRING inside the JSON ───────────────────────
+   * Two shapes, one field: the dotted path of a string member whose CONTENT
+   * is the payload.
+   *
+   *   HP_JSON: the string holds JSON. HKEX's titleSearchServlet answers
+   *     {"result":"[{\"NEWS_ID\":\"12460388\",…}]","recordCnt":2252,…} —
+   *     the 100 filings of a page serialised into "result" (measured
+   *     2026-12-19). The string is parsed and put IN PLACE of itself, so
+   *     `string_path=result` + `array_path=result` read the records, and the
+   *     envelope beside it (recordCnt for total_path, next_path) is still
+   *     there. A string that does not parse is a FAILED fetch (`non-JSON
+   *     body`), never an empty one; "" is read as null (the path-missing /
+   *     end-of-data rules then decide).
+   *   HP_HTML: the string holds an HTML fragment. The jpaas CMS that runs
+   *     MOFCOM and SAMR's recall centre renders every column list server-side
+   *     into {"success":true,"data":{"html":"<ul><li><a href=…"}} from
+   *     /api-gateway/jpaas-publish-server/front/page/build/unit; the column
+   *     page itself holds no record link. `string_path=data.html` reads that
+   *     fragment with the HTML machinery the row would use on a page —
+   *     anchors (href_must), `table_must` tables or `img_must` images —
+   *     relative hrefs resolving against `base`, else the API URL. A body that
+   *     is not JSON, or whose path is not a string, is a FAILED fetch (an
+   *     error/refusal envelope is reported as one); a later page whose path
+   *     is null after records were read is the end of data.
+   *
+   * Not streamed. Appended last. */
+  const char *string_path;
   /* DATE SLICING for an entity pivot whose upstream caps one read and honours
    * no offset (2026-12-13, the owner's rule: a source that reaches its limit
    * pages). "YYYY-MM-DD", the earliest issue date worth asking for; the URL
