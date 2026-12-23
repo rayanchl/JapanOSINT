@@ -39,14 +39,16 @@ export default {
           load: 'rgb(var(--search-load-fg) / <alpha-value>)',
           'load-2': 'rgb(var(--search-load-fg2) / <alpha-value>)',
           subtitle: 'rgb(var(--search-subtitle) / <alpha-value>)',
-          // The accent as a mark (edges, bars, rings, dots): the same hex in
-          // both themes. White text never sits on it: a filled control with
-          // a white label uses `fill` (#b85a3a, 4.6:1 with white).
-          accent: '#da7756',
-          deep: '#bd5d3a',
+          // The site's one orange (--accent: #ffb347 dark, #c47000 light);
+          // Search never defines an orange of its own.
+          accent: 'rgb(var(--accent) / <alpha-value>)',
+          deep: 'rgb(var(--accent) / <alpha-value>)',
         },
-        'search-fill': '#b85a3a',
-        'search-fill-hover': '#a54f31',
+        // A filled control: the accent with dark text (white on amber is
+        // under 2:1; #1a1207 is 6:1 on #c47000 and 12:1 on #ffb347).
+        'search-fill': 'rgb(var(--accent) / <alpha-value>)',
+        'search-fill-hover': 'rgb(var(--accent) / 0.85)',
+        'search-on-fill': '#1a1207',
         status: {
           online: 'rgb(var(--neon-green-rgb) / <alpha-value>)',
           degraded: '#ffb74d',

@@ -286,24 +286,26 @@ struct SearchLinkGraph {
     }
 
     func state(of item: LinkFocus, under focus: LinkFocus?) -> LinkFocusState {
+        // Only the focused item itself lights (the web's linkState): an
+        // entity never lights its services, a service never lights its
+        // entities, and nothing else dims, so there is one highlight at a time.
         guard let focus else { return .none }
         switch (focus, item) {
-        case let (.entity(a), .entity(b)): return a == b ? .focused : .dimmed
-        case let (.service(a), .service(b)): return a == b ? .focused : .dimmed
-        case let (.entity(v), .service(s)): return byEntity[v]?[s] != nil ? .linked : .dimmed
-        case let (.service(s), .entity(v)): return byService[s]?[v] != nil ? .linked : .dimmed
+        case let (.entity(a), .entity(b)): return a == b ? .focused : .none
+        case let (.service(a), .service(b)): return a == b ? .focused : .none
+        default: return .none
         }
     }
 }
 
 extension View {
-    /// Focused: accent stroke. Linked: cyan stroke. Dimmed: faded.
+    /// Focused and linked: the site accent stroke (one orange for every
+    /// link highlight, never the blue accentAlt). Dimmed: faded.
     func linkFocusStyle(_ state: LinkFocusState, theme: ThemePalette) -> some View {
         self
             .overlay(
                 RoundedRectangle(cornerRadius: Radius.md)
-                    .strokeBorder(state == .linked ? theme.accentAlt
-                                  : state == .focused ? theme.accent : Color.clear,
+                    .strokeBorder(state == .linked || state == .focused ? theme.accent : Color.clear,
                                   lineWidth: 1)
             )
             .opacity(state == .dimmed ? 0.4 : 1)

@@ -13,7 +13,7 @@ function esc(s) {
 }
 
 /** One highlighted mention: tinted span; hover opens a small card (type,
- *  value, pivot, profile) and lights the services linked to the entity.
+ *  value, pivot, profile) and rings the entity's tags in the site accent.
  *  A green dot marks an entity some service was already called for. */
 function Mention({ text, entity, searched, onPivot }) {
   const navigate = useNavigate();
@@ -26,7 +26,7 @@ function Mention({ text, entity, searched, onPivot }) {
         type="button"
         title={`${v.label}: ${entity.value}${searched ? ' (searched)' : ''}`}
         onClick={() => navigate(entityProfilePath(entity))}
-        className={cx('inline-flex items-center gap-1 px-1 rounded border transition-all hover:brightness-125', v.color, linkClass(state))}
+        className={cx('inline-flex items-center gap-1 px-1 rounded border transition-all', v.color, linkClass(state))}
       >
         {text}
         {searched && <span className="w-1.5 h-1.5 rounded-full bg-neon-green" aria-label="already searched" />}

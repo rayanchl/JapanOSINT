@@ -7,7 +7,7 @@ import SwiftUI
 /// Two layers (spec §2.8):
 ///   - a warm band: peach → apricot → clear in light mode, umber → brown-black
 ///     → clear in dark mode;
-///   - over it, a terra-cotta glow (#da7756) whose strength G is low at idle
+///   - over it, a glow in the app accent (#FFB347 dark, #C47000 light) whose strength G is low at idle
 ///     and rises while a run is in flight (light 0.06 → 0.20, dark 0.14 →
 ///     0.40).
 /// The idle and running glows are two stacked layers whose OPACITY cross-fades
@@ -26,7 +26,8 @@ struct SearchAuraBackground: View {
     /// small. `@State` so a parent rebuild doesn't reset the phase.
     @State private var epoch = Date()
 
-    private static let glowColor = Color(red: 218 / 255, green: 119 / 255, blue: 86 / 255)
+    /// The app's one orange (the web client's --accent).
+    private var glowColor: Color { colorScheme == .dark ? Color(hex: "FFB347") : Color(hex: "C47000") }
 
     var body: some View {
         let dark = colorScheme == .dark
@@ -58,10 +59,10 @@ struct SearchAuraBackground: View {
     ]
 
     private static let lightBand: [Gradient.Stop] = [
-        Gradient.Stop(color: Color(hex: "FED7AA"), location: 0.00),
-        Gradient.Stop(color: Color(hex: "FFEDD5"), location: 0.24),
-        Gradient.Stop(color: Color(hex: "FFF7ED"), location: 0.44),
-        Gradient.Stop(color: Color(hex: "FFF7ED").opacity(0), location: 0.64),
+        Gradient.Stop(color: Color(hex: "C47000").opacity(0.22), location: 0.00),
+        Gradient.Stop(color: Color(hex: "C47000").opacity(0.12), location: 0.24),
+        Gradient.Stop(color: Color(hex: "C47000").opacity(0.05), location: 0.44),
+        Gradient.Stop(color: Color(hex: "C47000").opacity(0), location: 0.64),
     ]
 
     private func band(dark: Bool) -> some View {
@@ -72,9 +73,9 @@ struct SearchAuraBackground: View {
     private func glow(_ g: Double) -> some View {
         LinearGradient(
             stops: [
-                .init(color: Self.glowColor.opacity(g), location: 0.00),
-                .init(color: Self.glowColor.opacity(g * 0.35), location: 0.30),
-                .init(color: Self.glowColor.opacity(0), location: 0.62),
+                .init(color: glowColor.opacity(g), location: 0.00),
+                .init(color: glowColor.opacity(g * 0.35), location: 0.30),
+                .init(color: glowColor.opacity(0), location: 0.62),
             ],
             startPoint: .top,
             endPoint: .bottom

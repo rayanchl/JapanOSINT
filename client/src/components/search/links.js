@@ -126,26 +126,21 @@ export function entitiesForService(index, service) {
 
 /**
  * How `item` should render while `hover` is active.
- *   hover/item: { kind: 'entity', key } | { kind: 'service', name }
- * -> null (nothing hovered) | 'self' | 'linked' | 'dim'
- * Entities never light up other entities and services never light up other
- * services: the link shown is the entity <-> service one.
+ *   hover/item: { kind: 'entity', key, id? } | { kind: 'service', name, id? }
+ * -> null (not highlighted) | 'self'
+ * One highlight, on tags only, in the site accent (owner, 2026-12-23):
+ *   - an entity lights every tag of that same entity (its counterpart in
+ *     the other panel is the same thing), never the services linked to it;
+ *   - a service lights only the tag under the pointer (`id`, one per
+ *     rendered tag), never the entities it was called for.
+ * The entity <-> service links stay readable in the cross-link lists.
  */
-export function linkState(hover, item, index) {
-  if (!hover || !item) return null;
-  if (hover.kind === item.kind) {
-    const same = hover.kind === 'entity' ? hover.key === item.key : hover.name === item.name;
-    return same ? 'self' : 'dim';
-  }
-  if (hover.kind === 'entity') return index?.byEntity.get(hover.key)?.has(item.name) ? 'linked' : 'dim';
-  return index?.byService.get(hover.name)?.has(item.key) ? 'linked' : 'dim';
-}
-
-/** The relations behind a 'linked' state, for the tooltip/label. */
-export function linkRelations(hover, item, index) {
-  if (!hover || !item || hover.kind === item.kind) return [];
-  const [svc, key] = hover.kind === 'entity' ? [item.name, hover.key] : [hover.name, item.key];
-  return [...(index?.byService.get(svc)?.get(key) || [])];
+export function linkState(hover, item) {
+  if (!hover || !item || hover.kind !== item.kind) return null;
+  if (hover.kind === 'entity') return hover.key === item.key ? 'self' : null;
+  if (hover.name !== item.name) return null;
+  if (hover.id != null && item.id != null && hover.id !== item.id) return null;
+  return 'self';
 }
 
 export const REL_LABEL = { called: 'called for', discovered: 'discovered', mentioned: 'seen in payload' };

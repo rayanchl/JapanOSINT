@@ -8,15 +8,17 @@ import SwiftUI
 // values.
 
 struct SearchSkin: Equatable {
-    /// Accent: rings, icons, running edge, the glow.
-    let fill = Color(hex: "DA7756")
-    /// Fill under WHITE text or glyphs (Investigate, a switched-on square):
-    /// the deeper tone, so a white label stays legible (owner's decision).
-    let fillStrong = Color(hex: "B85A3A")
-    let fillStrongPressed = Color(hex: "A54F31")
-    let deep = Color(hex: "BD5D3A")
-    /// Focus ring: orange-500 at 20 %, drawn 4 pt outside the bar.
-    let ring = Color(red: 249 / 255, green: 115 / 255, blue: 22 / 255).opacity(0.20)
+    /// The app's one orange, the same as the web client's --accent: amber
+    /// #FFB347 on dark, #C47000 on light. Search defines no orange of its own.
+    var fill: Color { isDark ? Color(hex: "FFB347") : Color(hex: "C47000") }
+    /// A filled control (Investigate, a switched-on square) is the accent
+    /// with a DARK label: white on amber is under 2:1, #1A1207 is 6:1+.
+    var fillStrong: Color { fill }
+    var fillStrongPressed: Color { fill.opacity(0.85) }
+    let onFill = Color(hex: "1A1207")
+    var deep: Color { fill }
+    /// Focus ring: the accent at 20 %, drawn 4 pt outside the bar.
+    var ring: Color { fill.opacity(0.20) }
 
     let bg: Color
     let card: Color
@@ -46,21 +48,19 @@ struct SearchSkin: Equatable {
 
     static func resolve(_ s: ColorScheme) -> SearchSkin { s == .dark ? .dark : .light }
 
-    /// Accent used AS TEXT: #da7756 on the dark surfaces, the deeper #b85a3a
-    /// on white (4.6:1).
-    var textAccent: Color { isDark ? fill : fillStrong }
+    /// Accent used AS TEXT: the accent itself (#C47000 is 4.5:1+ on white).
+    var textAccent: Color { fill }
 
     static let dark = SearchSkin(
         bg: Color(hex: "151210"), card: Color(hex: "151210"), strip: Color(hex: "171310"),
         elevated: Color(hex: "1F1B18"), panel: Color(hex: "2A231E"), border: Color(hex: "3D332A"),
         text: Color(hex: "F4F2F1"), textMuted: Color(hex: "B9B3AC"),
-        codeBg: Color(hex: "1F1F1F"), codeFg: Color(hex: "DA7756"), ringBorder: Color(hex: "FB923C"),
+        codeBg: Color(hex: "1F1F1F"), codeFg: Color(hex: "FFB347"), ringBorder: Color(hex: "FFB347"),
         resultBg: Color(hex: "1A1A1A"),
-        selectedRow: Color(red: 124 / 255, green: 45 / 255, blue: 18 / 255).opacity(0.30),
+        selectedRow: Color(hex: "FFB347").opacity(0.16),
         thinkingFrame: [Color(hex: "5D5048"), Color(hex: "7A6858")],
-        thinkingBanner: [Color(red: 124 / 255, green: 45 / 255, blue: 18 / 255).opacity(0.20),
-                         Color(red: 120 / 255, green: 53 / 255, blue: 15 / 255).opacity(0.20)],
-        thinkingText: Color(hex: "FDBA74"), thinkingTextSoft: Color(hex: "FB923C"),
+        thinkingBanner: [Color(hex: "FFB347").opacity(0.14), Color(hex: "FFB347").opacity(0.08)],
+        thinkingText: Color(hex: "FFB347"), thinkingTextSoft: Color(hex: "FFB347").opacity(0.8),
         disabledFill: Color(hex: "2A231E"), disabledText: Color(hex: "6B5D52"),
         isDark: true)
 
@@ -68,12 +68,12 @@ struct SearchSkin: Equatable {
         bg: Color(hex: "FDFDFB"), card: .white, strip: Color(hex: "F9FAFB"),
         elevated: .white, panel: Color(hex: "F9FAFB"), border: Color(hex: "E5E7EB"),
         text: Color(hex: "3D3929"), textMuted: Color(hex: "847A62"),
-        codeBg: Color(hex: "F8F3EF"), codeFg: Color(hex: "B85A3A"), ringBorder: Color(hex: "F97316"),
+        codeBg: Color(hex: "F8F3EF"), codeFg: Color(hex: "C47000"), ringBorder: Color(hex: "C47000"),
         resultBg: .white,
-        selectedRow: Color(hex: "FFF7ED"),
+        selectedRow: Color(hex: "C47000").opacity(0.10),
         thinkingFrame: [Color(hex: "F0EBE8"), Color(hex: "F5F0ED")],
-        thinkingBanner: [Color(hex: "FFF7ED"), Color(hex: "FFFBEB")],
-        thinkingText: Color(hex: "C2410C"), thinkingTextSoft: Color(hex: "EA580C"),
+        thinkingBanner: [Color(hex: "C47000").opacity(0.10), Color(hex: "C47000").opacity(0.05)],
+        thinkingText: Color(hex: "C47000"), thinkingTextSoft: Color(hex: "C47000").opacity(0.8),
         disabledFill: Color(hex: "E5E7EB"), disabledText: Color(hex: "9CA3AF"),
         isDark: false)
 
