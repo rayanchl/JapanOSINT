@@ -52,6 +52,9 @@ typedef struct {
   long long last_start_ms;       /* monotonic ms of the most recent grant     */
   long long penalty_until_ms;    /* the server asked us to stay away until    */
   int       gap_ms;              /* min gap for THIS host (override or global)*/
+  int       conc;                /* in-flight cap for THIS host, 0 = none     */
+  int       conc_strict;         /* conc came from host_limits.def / env      */
+  long long throttle_until_ms;   /* a 429 holds the host to 1 in flight until */
   int       next;                /* hash chain: slot index + 1, 0 = end       */
 } hg_slot;
 
@@ -64,6 +67,7 @@ static pthread_mutex_t g_mu  = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t  g_cv  = PTHREAD_COND_INITIALIZER;
 static long            g_waits, g_timeouts, g_inflight;
 static long            g_table_full, g_evictions, g_penalties, g_hosts;
+static long            g_throttles;
 
 static int g_max_conc, g_min_gap_ms;
 
@@ -210,13 +214,84 @@ static int gap_for_host(const char *host) {
   return best;
 }
 
+/* ── per-host in-flight limits (core/host_limits.def) ─────────────────────
+ * Same shape as the gap overrides: built-ins copied into g_conc[] at boot,
+ * then JO_HOST_MAX_CONC_OVERRIDES="host=n,host=n" adds or replaces. A host
+ * matches itself and its subdomains; the longest match wins. Immutable after
+ * cfg_once(), so it is read without g_mu. */
+typedef struct { char host[HG_HOSTLEN]; int conc; } hg_conc;
+static const hg_conc g_conc_builtin[] = {
+#define HOST_LIMIT(h, n) { h, n },
+#include "host_limits.def"
+#undef HOST_LIMIT
+};
+#define HG_N_CONC_BUILTIN ((int)(sizeof g_conc_builtin / sizeof g_conc_builtin[0]))
+static hg_conc g_conc[HG_MAX_OVERRIDES];
+static int g_nconc;
+
+static void conc_set(const char *host, int n) {
+  for (int i = 0; i < g_nconc; i++)
+    if (strcmp(g_conc[i].host, host) == 0) { g_conc[i].conc = n; return; }
+  if (g_nconc < HG_MAX_OVERRIDES) {
+    snprintf(g_conc[g_nconc].host, HG_HOSTLEN, "%s", host);
+    g_conc[g_nconc].conc = n;
+    g_nconc++;
+  }
+}
+
+static void conc_init(void) {
+  for (int i = 0; i < HG_N_CONC_BUILTIN; i++)
+    conc_set(g_conc_builtin[i].host, g_conc_builtin[i].conc);
+  const char *e = getenv("JO_HOST_MAX_CONC_OVERRIDES");
+  if (!e || !*e) return;
+  char buf[2048];
+  snprintf(buf, sizeof buf, "%s", e);
+  char *save = NULL;
+  for (char *tok = strtok_r(buf, ",", &save); tok; tok = strtok_r(NULL, ",", &save)) {
+    char *eq = strchr(tok, '=');
+    if (!eq) continue;
+    *eq = 0;
+    while (isspace((unsigned char)*tok)) tok++;
+    for (char *e2 = eq; e2 > tok && isspace((unsigned char)e2[-1]); ) *--e2 = 0;
+    for (char *c = tok; *c; c++) *c = (char)tolower((unsigned char)*c);
+    int n = atoi(eq + 1);
+    if (*tok && n >= 1) conc_set(tok, n);    /* a limit of 0 would never fetch */
+  }
+}
+
+/* In-flight cap for `host` (lowercase): the longest matching limit, else the
+ * global cap (0 = none). *strict, when given, says whether a limit matched. */
+static int conc_for_host(const char *host, int *strict) {
+  int best = g_max_conc; size_t bestlen = 0;
+  size_t hl = strlen(host);
+  if (strict) *strict = 0;
+  for (int i = 0; i < g_nconc; i++) {
+    size_t ol = strlen(g_conc[i].host);
+    if (ol > hl || ol <= bestlen) continue;
+    if (strcmp(host + (hl - ol), g_conc[i].host) != 0) continue;
+    if (ol < hl && host[hl - ol - 1] != '.') continue;
+    best = g_conc[i].conc; bestlen = ol;
+    if (strict) *strict = 1;
+  }
+  return best;
+}
+
+/* A 429 says the host is over ITS limit right now, whatever the table says.
+ * For this long after one, the host gets one request in flight at a time and
+ * its waiters wait for that slot rather than fail open (as for a listed host).
+ * Every further 429 restarts the window. Ten minutes: long enough for a family
+ * of rows fired together to drain one at a time, short enough that a host
+ * that 429'd once is not serialised for the day. A variable only so the unit
+ * test can read it; nothing writes it. */
+static long long g_throttle_ms = 600000;
+
 /* An override host is NOT allowed to fail open on its gap: proceeding into a
  * known per-IP rate limit is a guaranteed 429, which is worse than waiting.
  * The wait is still bounded — a queue deeper than this fails open, and the
  * source retries on its own interval, now de-clustered by the wait. */
 #define HG_OVERRIDE_MAX_WAIT_MS 300000
 
-static void cfg_init_all(void) { cfg_init(); overrides_init(); }
+static void cfg_init_all(void) { cfg_init(); overrides_init(); conc_init(); }
 static void cfg_once(void) { pthread_once(&g_cfg_once, cfg_init_all); }
 
 /* Always 0 in the product; the unit test advances it to age slots without
@@ -274,6 +349,19 @@ static long long slot_ready_at(const hg_slot *s) {
   return s->penalty_until_ms > r ? s->penalty_until_ms : r;
 }
 
+/* The in-flight cap in force for this slot now (0 = none): its configured cap,
+ * or 1 while a 429's throttle runs. */
+static int slot_cap(const hg_slot *s, long long now) {
+  if (now < s->throttle_until_ms) return 1;
+  return s->conc;
+}
+
+/* A slot whose waiters wait for their turn instead of failing open: a listed
+ * host (host_limits.def) or one inside a 429's throttle window. */
+static int slot_strict(const hg_slot *s, long long now) {
+  return s->conc_strict || now < s->throttle_until_ms;
+}
+
 /* Existing slot for `host`, or NULL. Never claims. Caller holds g_mu. */
 static hg_slot *slot_lookup(const char *host) {
   for (int i = g_bucket[hg_hash(host) & (HG_BUCKETS - 1)]; i; i = g_slots[i - 1].next)
@@ -285,8 +373,9 @@ static hg_slot *slot_lookup(const char *host) {
  * across its cond waits — reclaiming under a waiter would hand that thread
  * another host's slot), and idle well past its gap and any penalty. */
 static int slot_evictable(const hg_slot *s, long long now) {
-  return s->in_flight == 0 && s->waiters == 0 &&
-         now >= slot_ready_at(s) + g_idle_ttl_ms;
+  long long quiet = slot_ready_at(s);
+  if (s->throttle_until_ms > quiet) quiet = s->throttle_until_ms;
+  return s->in_flight == 0 && s->waiters == 0 && now >= quiet + g_idle_ttl_ms;
 }
 
 static void slot_unlink(int idx) {
@@ -325,6 +414,7 @@ static hg_slot *slot_for(const char *host) {
   memset(s, 0, sizeof *s);
   snprintf(s->host, sizeof s->host, "%s", host);
   s->gap_ms = gap_for_host(host);
+  s->conc = conc_for_host(host, &s->conc_strict);
   /* A gap separates two starts; a fresh slot has had none. Left at 0, the
    * first request to a 30 s host waited until UPTIME reached 30 s — the
    * monotonic clock starts near zero in a fresh VM or container. */
@@ -376,15 +466,21 @@ int hostgate_acquire(const char *url, int max_wait_ms) {
    * gap is: going in early is a guaranteed 429. hostgate_penalize() caps it at
    * HG_PENALTY_MAX_MS, so this wait is bounded too. */
   if (s->penalty_until_ms > deadline) deadline = s->penalty_until_ms;
+  /* A listed host, or one a 429 has throttled, waits for its slot, bounded as
+   * an override gap is: failing open there is the 429 the limit exists to
+   * avoid. Re-checked every pass, since a 429 can land while we wait. */
+  const long long strict_deadline = mono_ms() + HG_OVERRIDE_MAX_WAIT_MS;
 
-  s->waiters++;                            /* pins `s`: see slot_evictable()  */
+  s->waiters++;                           /* pins `s`: see slot_evictable()  */
   for (;;) {
     long long now = mono_ms();
     /* Re-read every pass: a 429 that lands while we are parked here set its
      * penalty AFTER the deadline above was computed, and failing open inside
      * it is walking into the wall the server just named. */
     if (s->penalty_until_ms > deadline) deadline = s->penalty_until_ms;
-    int conc_ok = (g_max_conc == 0) || (s->in_flight < g_max_conc);
+    if (slot_strict(s, now) && strict_deadline > deadline) deadline = strict_deadline;
+    int cap = slot_cap(s, now);
+    int conc_ok = (cap == 0) || (s->in_flight < cap);
     long long ready_at = slot_ready_at(s);
     int gap_ok  = (now >= ready_at);
 
@@ -456,7 +552,10 @@ long hostgate_peek_ready_ms(const char *host) {
     long long now = mono_ms();
     long long ready = slot_ready_at(s);
     if (ready > now) ms = (long)(ready - now);
-    else if (g_max_conc > 0 && s->in_flight >= g_max_conc) ms = HG_PEEK_BUSY_MS;
+    else {
+      int cap = slot_cap(s, now);
+      if (cap > 0 && s->in_flight >= cap) ms = HG_PEEK_BUSY_MS;
+    }
   }
   pthread_mutex_unlock(&g_mu);
   return ms;
@@ -489,6 +588,30 @@ void hostgate_penalize(const char *url, long ms) {
   pthread_mutex_unlock(&g_mu);
 }
 
+void hostgate_throttle(const char *url) {
+  char host[HG_HOSTLEN];
+  if (!url_host(url, host, sizeof host)) return;
+  cfg_once();
+  pthread_mutex_lock(&g_mu);
+  hg_slot *s = slot_for(host);
+  if (s) {
+    long long until = mono_ms() + g_throttle_ms;
+    if (until > s->throttle_until_ms) s->throttle_until_ms = until;
+    g_throttles++;
+  }
+  pthread_mutex_unlock(&g_mu);
+}
+
+int hostgate_host_conc(const char *host) {
+  if (!host || !*host) return 0;
+  cfg_once();
+  char lc[HG_HOSTLEN];
+  size_t n = strlen(host);
+  if (n >= sizeof lc) return g_max_conc;
+  for (size_t i = 0; i <= n; i++) lc[i] = (char)tolower((unsigned char)host[i]);
+  return conc_for_host(lc, NULL);          /* g_conc[] is immutable after cfg_once */
+}
+
 /* `over_budget` on the scheduler heartbeat is every fail-open, whatever the
  * cause: a wait that ran out of budget AND a host the table had no room for.
  * The second used to be invisible, which is how ~5,000 hosts went ungated
@@ -512,6 +635,7 @@ void hostgate_stats(hostgate_stats_t *out) {
   out->capacity   = HG_SLOTS;
   out->evictions  = g_evictions;
   out->penalties  = g_penalties;
+  out->throttles  = g_throttles;
   pthread_mutex_unlock(&g_mu);
 }
 
