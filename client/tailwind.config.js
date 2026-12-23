@@ -26,6 +26,27 @@ export default {
           yellow: '#ffd600',
           pink: '#f06292',
         },
+        // Search skin channels (index.css [data-skin='search']).
+        search: {
+          card: 'rgb(var(--search-card) / <alpha-value>)',
+          strip: 'rgb(var(--search-strip) / <alpha-value>)',
+          hover: 'rgb(var(--search-hover) / <alpha-value>)',
+          block: 'rgb(var(--search-block) / <alpha-value>)',
+          'code-bg': 'rgb(var(--search-code-bg) / <alpha-value>)',
+          'code-fg': 'rgb(var(--search-code-fg) / <alpha-value>)',
+          ring: 'rgb(var(--search-ring) / <alpha-value>)',
+          'tile-hover': 'rgb(var(--search-tile-hover) / <alpha-value>)',
+          load: 'rgb(var(--search-load-fg) / <alpha-value>)',
+          'load-2': 'rgb(var(--search-load-fg2) / <alpha-value>)',
+          subtitle: 'rgb(var(--search-subtitle) / <alpha-value>)',
+          // The accent as a mark (edges, bars, rings, dots): the same hex in
+          // both themes. White text never sits on it: a filled control with
+          // a white label uses `fill` (#b85a3a, 4.6:1 with white).
+          accent: '#da7756',
+          deep: '#bd5d3a',
+        },
+        'search-fill': '#b85a3a',
+        'search-fill-hover': '#a54f31',
         status: {
           online: 'rgb(var(--neon-green-rgb) / <alpha-value>)',
           degraded: '#ffb74d',
@@ -71,8 +92,13 @@ export default {
       fontFamily: {
         mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
         sans: ['"Inter"', 'system-ui', 'sans-serif'],
+        serif: ['var(--search-serif)', 'ui-serif', 'Georgia', 'serif'],
       },
       boxShadow: {
+        'search-card': 'var(--search-card-shadow)',
+        'search-pop': '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+        'search-popover': '0 10px 25px rgba(0, 0, 0, 0.15)',
+        'search-ring': '0 0 0 4px rgba(249, 115, 22, 0.20)',
         'neon-cyan': '0 0 8px rgba(0, 240, 255, 0.4), 0 0 20px rgba(0, 240, 255, 0.1)',
         'neon-green': '0 0 8px rgba(0, 255, 136, 0.4), 0 0 20px rgba(0, 255, 136, 0.1)',
         'neon-red': '0 0 8px rgba(255, 68, 68, 0.4), 0 0 20px rgba(255, 68, 68, 0.1)',

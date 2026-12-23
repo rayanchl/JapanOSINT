@@ -1,0 +1,59 @@
+id	url	reason
+JO95_CNOPEN_CNINFO_FULLTEXT_Q	https://www.cninfo.com.cn/new/fulltextSearch/full?searchkey={q}&sdate=&edate=&isfulltext=false&sortName=pubdate&sortType=desc&pageNum=1&pageSize=50	FILTER_UNCHECKED: the filter is honoured (an impossible searchkey answers totalAnnouncement 0) but that answer carries announcements:null, no array, so probe_hp_batch cannot make the comparison; the hisAnnouncement/query POST form has the same null shape
+JO95_CNOPEN_CMA_STATION_NOW_Q	https://weather.cma.cn/api/now/{q}	FILTER_UNCHECKED: an unknown station answers data:"" (a string), so the impossible-entity comparison cannot be made; the observation is one object per station
+JO95_CNOPEN_MCA_NEWS	https://www.mca.gov.cn/n152/n164/index.html	host does not resolve from this network (www.mca.gov.cn answers 127.0.0.1 in WSL, NXDOMAIN in Windows); cannot be probed
+JO95_CNOPEN_MNR_NEWS	https://www.mnr.gov.cn/dt/ywbb/	host does not resolve from this network (127.0.0.1 / NXDOMAIN); cannot be probed
+JO95_CNOPEN_MOHURD_NEWS	https://www.mohurd.gov.cn/xinwen/jsyw/index.html	host does not resolve from this network (127.0.0.1 / NXDOMAIN); cannot be probed
+JO95_CNOPEN_NHC_NEWS	https://www.nhc.gov.cn/wjw/xwdt/list.shtml	HTTP 412 JavaScript challenge page (anti-bot); not bypassed
+JO95_CNOPEN_MPS_NEWS	https://www.mps.gov.cn/n2254098/n4904352/index.html	HTTP 521 JavaScript challenge (anti-bot); not bypassed
+JO95_CNOPEN_MVA_NEWS	https://www.mva.gov.cn/xinwen/	HTTP 403 to the engine agent
+JO95_CNOPEN_SPP_NEWS	https://www.spp.gov.cn/spp/zdgz/index.shtml	HTTP 403 (WAF page)
+JO95_CNOPEN_CEA_NEWS	https://www.cea.gov.cn/cea/xwzx/fzjzyw/index.html	HTTP 403 (WAF page)
+JO95_CNOPEN_MSA_NAV_WARNINGS	https://www.msa.gov.cn/page/outter/weather.jsp	HTTP 403 on every msa.gov.cn page tried (navigation warnings not reachable)
+JO95_CNOPEN_CHINATAX_NEWS	https://www.chinatax.gov.cn/chinatax/n810219/n810724/index.html	stale: the 税务要闻 list page answers 200 but its newest item is from 2021; the live list is elsewhere and was not found
+JO95_CNOPEN_STATS_DATA_SEARCH	https://data.stats.gov.cn/search.htm?s={q}&m=searchdata&db=&p=0	HTTP 403 UrlACL from data.stats.gov.cn
+JO95_CNOPEN_CEIC_SPEEDSEARCH	https://www.ceic.ac.cn/ajax/speedsearch?num=6&&page=1	302 to an OSS NoSuchKey error: endpoint retired (www.ceic.ac.cn/data/data.json is already registered)
+JO95_CNOPEN_CENC_NEWS_GOOGLE	https://news.ceic.ac.cn/ajax/google?rand=1	TLS certificate expired on news.ceic.ac.cn
+JO95_CNOPEN_CHINAMONEY_SHIBOR	https://www.chinamoney.com.cn/ags/ms/cm-u-bk-shibor/ShiborHis?lang=CN	connection timed out (20 s) twice
+JO95_CNOPEN_SZSE_ANN_SEARCH	https://www.szse.cn/api/disc/announcement/annList	POST JSON searchKey answered announceCount 0 for a company that has thousands of notices; filter not usable as written
+JO95_CNOPEN_SSE_BULLETIN_BY_CODE	https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do?SECURITY_CODE={q}	pageHelp.data is an array of arrays (one inner array per bulletin, one element per attachment); not expressible as one record per bulletin
+JO95_CNOPEN_MOJ_NEWS	https://www.moj.gov.cn/pub/sfbgw/gwxw/xwyw/	redirect loop (50 redirects)
+JO95_CNOPEN_MOHRSS_NEWS	https://www.mohrss.gov.cn/SYrlzyhshbzb/dongtaixinwen/buneiyaowen/	200 with a 989-byte shell (JavaScript challenge), no list
+JO95_CNOPEN_CAAC_NEWS	http://www.caac.gov.cn/XWZX/MHYW/	HTTP 404
+JO95_CNOPEN_SASAC_NEWS	http://www.sasac.gov.cn/n2588025/n2588119/index.html	list is rendered by script (+url+ placeholders), no article anchors in the HTML
+JO95_CNOPEN_SPORT_NEWS	https://www.sport.gov.cn/n20001280/n20745751/index.html	no dated article anchors in the HTML (navigation only)
+JO95_CNOPEN_MOFCOM_SPOKESMAN	https://www.mofcom.gov.cn/xwfb/xwfyrth/index.html	list rendered by script; only one article anchor in the HTML
+JO95_CNOPEN_GOVCN_OTHER_LISTS	https://www.gov.cn/{zhengce/jiedu,lianbo/difang,lianbo/bumen,yaowen/tupian,...}/TONGYONGLIEBIAODRQ.json	HTTP 404: of 25 gov.cn sections tried only the five registered rows publish a list JSON
+JO95_CNOPEN_NMC_FINDALARM	http://www.nmc.cn/rest/findAlarm?pageNo=1&pageSize=20	duplicate of the registered CMA alarm layer (batch 40 rejected it for the same reason)
+JO95_CNOPEN_LSWZ_NEWS	http://www.lswz.gov.cn/html/xinwen/index.shtml	connection refused/timed out on port 80 and 443
+JO95_CNOPEN_NATCM_NEWS	http://www.natcm.gov.cn/xinxifabu/gongzuodongtai/	HTTP 404
+JO95_CNOPEN_NDCPA_NEWS	https://www.ndcpa.gov.cn/jbkzzx/c100008/common/list.html	list rendered by script: no article anchors in the HTML
+JO95_CNOPEN_119_NEWS	https://www.119.gov.cn/qmxfxw/xfyw/index.shtml	HTTP 405 (WAF)
+JO95_CNOPEN_CIDCA_NEWS	http://www.cidca.gov.cn/xwzx.htm	HTTP 404
+JO95_CNOPEN_TOBACCO_NEWS	https://www.tobacco.gov.cn/gjyc/xwzx/xwzx.shtml	host does not resolve from this network
+JO95_CNOPEN_CAEA_NEWS	https://www.caea.gov.cn/n6758881/n6758890/index.html	HTTP 404
+JO95_CNOPEN_CUSTOMS_NEWS	http://www.customs.gov.cn/customs/xwfb34/302425/index.html	200 but article anchors are injected by script (none in the HTML)
+JO95_CNOPEN_NRA_NEWS	https://www.nra.gov.cn/xwzx/xwxx/xwlb/	only 1-3 dated anchors in the HTML; the list is script-rendered
+JO95_CNOPEN_HN_CMA_PERSONNEL	http://hn.cma.gov.cn/zfxxgk_85233/zwgk_85194/rsxx/rsrm/	TIMEOUT (HTTP 0) on two probes 2026-12-21: timeout
+JO95_CNOPEN_HN_CMA_ANNOUNCE	http://hn.cma.gov.cn/zfxxgk_85233/zwgk_85194/tzgg/	TIMEOUT (HTTP 0) on two probes 2026-12-21: timeout
+JO95_CNOPEN_JS_CMA_NOTICES	http://js.cma.gov.cn/xwzx/tzgg1009/index.html	TIMEOUT (HTTP 0) on two probes 2026-12-21: timeout
+JO95_CNOPEN_LN_CMA_NOTICES	http://ln.cma.gov.cn/xxgk/tzgg/	TIMEOUT (HTTP 0) on two probes 2026-12-21: timeout
+JO95_CNOPEN_SD_CMA_NOTICES	http://sd.cma.gov.cn/xxgk_3518/tzgg/	TIMEOUT (HTTP 0) on two probes 2026-12-21: timeout
+JO95_CNOPEN_GONGZHULING_GOVNEWS	http://www.gongzhuling.gov.cn/zw/dzxx/zwdt/	HTTP_ERR (HTTP 403) on two probes 2026-12-21: Forbidden
+JO95_CNOPEN_NCHA_HEADLINES	http://www.ncha.gov.cn/col/col2664/index.html	UNPARSEABLE (HTTP 200) on two probes 2026-12-21: "<!DOCTYPE html PUBLIC ""-//W3C//DTD XHTML 1.0 Transitional//EN"" ""http://www.w3.or"
+JO95_CNOPEN_SJZ_NOTICES	https://www.sjz.gov.cn/columns/cc9885b6-c241-4241-a121-91dcdea2185a/index.html	NET_ERR (HTTP 0) on two probes 2026-12-21: [Errno 104] Connection reset by peer
+JO95_CNOPEN_NCHA_INTERP	http://www.ncha.gov.cn/col/col1961/index.html	UNPARSEABLE (HTTP 200) on two probes 2026-12-21: "<!DOCTYPE html PUBLIC ""-//W3C//DTD XHTML 1.0 Transitional//EN"" ""http://www.w3.or"
+JO95_CNOPEN_NCHA_NEWS	http://www.ncha.gov.cn/col/col722/index.html	UNPARSEABLE (HTTP 200) on two probes 2026-12-21: "<!DOCTYPE html PUBLIC ""-//W3C//DTD XHTML 1.0 Transitional//EN"" ""http://www.w3.or"
+JO95_CNOPEN_NCHA_INFO	http://www.ncha.gov.cn/col/col723/index.html	UNPARSEABLE (HTTP 200) on two probes 2026-12-21: "<!DOCTYPE html PUBLIC ""-//W3C//DTD XHTML 1.0 Transitional//EN"" ""http://www.w3.or"
+JO95_CNOPEN_LASA_NOTICES	https://www.lasa.gov.cn/lasa/tggs/common_list.shtml	only 1 anchors match '/lasa/tggs/20' (list rendered by script or wrong pattern)
+JO95_CNOPEN_LN_DEPTDOCS	https://www.ln.gov.cn/web/zwgkx/zfwj/bmwj/index.shtml	only 1 anchors match '/web/zwgkx/zfwj/bmwj/' (list rendered by script or wrong pattern)
+JO95_CNOPEN_SHANGHAI_NEWS	https://www.shanghai.gov.cn/nw2315/index.html	the 要闻动态 page mixes several nw channels and gov.cn reposts; no href substring isolates the Shanghai articles (only 4 match /nw15343/20)
+JO95_CNOPEN_STHJT_FUJIAN_HEADLINES	https://sthjt.fujian.gov.cn/gnlm/szyw/	HTTP 403 to the engine agent on two probes 2026-12-21 (200 to a browser-style agent): needs a core/host_agents.def entry before it can be registered
+JO95_CNOPEN_GONGZHULING_NOTICES	http://www.gongzhuling.gov.cn/zw/jcxxgk/tzgg/	HTTP 403 to the engine agent on three probes 2026-12-21 (200 to a browser-style agent): needs a core/host_agents.def entry
+JO95_CNOPEN_WANGCHENG_HEADLINES	http://www.wangcheng.gov.cn/xxgk_343/qzfxxgkml/qtzfxxgk_131516/gkmlgzdt/ywzz/	HTTP 418 bot wall (also to curl) on 2026-12-21; not bypassed
+JO95_CNOPEN_CNINFO_COMPANY_LOOKUP_Q	https://www.cninfo.com.cn/new/information/topSearch/query	duplicate in batch 95: the same endpoint is JO95_FILINGS_CNINFO_SECURITY_SEARCH in candidate-sources-batch95.filings.txt; kept there
+JO95_CNOPEN_SC_NORMDOCS	https://www.sc.gov.cn/10462/c102914/gfxwj.shtml	RemoteDisconnected on the full probe and on a gentle re-probe 2026-12-22 (jobs 2, 3 s host gap); curl gets an empty reply (52) from every www.sc.gov.cn page incl. the root, with the engine and a browser agent: host refusing this client, re-probe later before registering
+JO95_CNOPEN_SC_INFO	https://www.sc.gov.cn/10462/13241/list.shtml	RemoteDisconnected on the full probe and on a gentle re-probe 2026-12-22 (jobs 2, 3 s host gap); curl gets an empty reply (52) from every www.sc.gov.cn page incl. the root, with the engine and a browser agent: host refusing this client, re-probe later before registering
+JO95_CNOPEN_KAIFU_INTERP	http://www.kaifu.gov.cn/jdhy/zcjd/	HTTP 418 CloudWAF '访问被拦截' bot wall on the full probe and on a gentle re-probe 2026-12-22 (also to curl); not bypassed. Sibling rows on the same host passed and are kept
+JO95_CNOPEN_TIANXIN_NOTICES	http://www.tianxin.gov.cn/zwgk8/xxgkml9/qtfdxx/tzgg97/	HTTP 418 CloudWAF '访问被拦截' bot wall on the full probe and on a gentle re-probe 2026-12-22 (also to curl); not bypassed. Sibling rows on the same host passed and are kept
+JO95_CNOPEN_NXCITY_HEADLINES	http://www.nxcity.gov.cn/szf/zwyw/	ENGINE_HTTP_418 on 2 engine readings 2026-12-22 (HTTP_418, HTTP_418); the probe of 2026-12-21 had passed, so this is a re-probe candidate

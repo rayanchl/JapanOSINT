@@ -44,6 +44,11 @@ int main(void) {
   /* The outbound floor refuses loopback by default (2026-11-12); this test's
    * stub servers are on 127.0.0.1, so it opts out before any request. */
   setenv("JO_HTTP_BLOCK_PRIVATE", "0", 1);
+  /* One build must embed every entity pivot (the test source is one, and
+   * it registers last): batch 95 took the pivots past the 4,096 cards a
+   * build tick embeds by default (core/service_vec.c), so the cap is
+   * raised here rather than the test asking for several ticks. */
+  setenv("JO_SVEC_MAX_PER_RUN", "16384", 1);
   unsetenv("JO_EMBED_URL"); unsetenv("JO_EMBED_QUERY_URL"); unsetenv("JO_EMBED_MODEL");
   unsetenv("JO_EMBED_QUERY_PREFIX"); unsetenv("JO_EMBED_DOC_PREFIX");
   unsetenv("JO_ROUTE_SEMANTIC");

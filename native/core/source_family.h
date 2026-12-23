@@ -47,6 +47,17 @@ typedef enum {
   SF_INDEX_CINII_IRDB,          /* CiNii Research OpenSearch, dataSourceType=IRDB */
 } sf_index;
 
+/* Which members a run asks. ALL: every member (after the index gate).
+ * SUFFIX: only the members whose hp_source.entity_suffix covers the entity
+ * (hp_entity_has_suffix) — a TLD registry's RDAP server answers for its own
+ * TLD and nothing else, so a domain goes to the one server that holds it, not
+ * to every registry. A SUFFIX family's members must declare a suffix: a row
+ * matching the pattern without one is not a member. */
+typedef enum {
+  SF_SELECT_ALL = 0,
+  SF_SELECT_SUFFIX,
+} sf_select;
+
 typedef struct {
   const char *id;               /* the family's own registered source id      */
   const char *platform;         /* short platform word: "weko3", "ckan", …    */
@@ -55,9 +66,13 @@ typedef struct {
   /* fnmatch(3) pattern (flags 0) over the member URL template with its scheme
    * removed: "host/path?query". `?` is written `[?]`. */
   const char *pattern;
+  /* Optional fnmatch pattern over the same string: a URL it matches is NOT a
+   * member even when `pattern` matches (a shape another platform shares). */
+  const char *exclude;
   const char *description;
   const char *accepts;          /* entity types, as source_def.accepts        */
   sf_index index;
+  sf_select select;
   int workers;                  /* fan-out concurrency; 0 → 6                 */
   /* FUSED TWINS: an explicit, NULL-terminated list of member ids, used
    * instead of `pattern`. For rows that call the SAME endpoint (same method,
@@ -68,6 +83,12 @@ typedef struct {
    * not a registered hpengine pivot is skipped and fails the unit test. */
   const char *const *member_ids;
 } source_family;
+
+/* The members of `f` a run with `entity` asks, into out[0..cap): every
+ * member for SF_SELECT_ALL, the members whose entity_suffix covers the entity
+ * for SF_SELECT_SUFFIX. Returns the count (0: none serves the entity). */
+int source_family_select(const source_family *f, const char *entity,
+                         const char **out, int cap);
 
 /* Every family, in declaration order. */
 int                  source_family_count(void);
