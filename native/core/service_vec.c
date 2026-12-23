@@ -150,13 +150,8 @@ static long svec_max_per_run(void) {
  * weighted. JO_SVEC_FTS_WEIGHT overrides it (0.05 to 1). */
 #define SVEC_FTS_WEIGHT_DEFAULT 0.5
 static double svec_fts_weight(void) {
-  const char *e = getenv("JO_SVEC_FTS_WEIGHT");
-  if (e && *e) {
-    char *end = NULL;
-    double w = strtod(e, &end);
-    if (end != e && *end == 0 && w >= 0.05 && w <= 1.0) return w;
-  }
-  return SVEC_FTS_WEIGHT_DEFAULT;
+  /* out of range or unparseable: the measured default, not a clamp */
+  return jo_env_double_strict("JO_SVEC_FTS_WEIGHT", SVEC_FTS_WEIGHT_DEFAULT, 0.05, 1.0);
 }
 
 static const char *svec_query_prefix(void) {
