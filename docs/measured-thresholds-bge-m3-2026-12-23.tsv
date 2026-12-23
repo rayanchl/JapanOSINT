@@ -1,0 +1,27 @@
+# measured 2026-12-23 against model /mnt/c/Users/rayan/source/repos/JapanOSINT/models/bge-m3-Q8_0.gguf
+# Nothing here is written back to any threshold. A key with no label
+# set reads UNLABELLED and carries a distribution only.
+key	metric	in_force	source	label_source	n_pos	n_neg	pos_deciles	neg_deciles	best_cutoff	best_prec	best_rec	best_f1	prec_at_in_force	rec_at_in_force	verdict
+entity_vec_cos_floor	cosine	0.8000	default (ENTITY_VEC_COS_FLOOR)	entities.norm_key + aliases	0	0								UNLABELLED
+story_tau	cosine	0.8500	default (STORY_TAU_DEFAULT)	intel_items.cluster_id (simhash)	0	0								UNLABELLED
+alert_sem_threshold	cosine	0.8200	default (ALERT_SEM_THRESHOLD_DEFAULT)	NONE	0	0								UNLABELLED
+relevance_sim_min	cosine	0.4000	default (RELEV_SIM_MIN)	NONE	0	0								UNLABELLED
+suggest_min_cos	cosine	0.5000	default (SUGGEST_MIN_COS)	NONE	0	0								UNLABELLED
+resolve_emb_min_cos	cosine	0.6000	default (RESOLVE_EMB_MIN_COS_DEFAULT)	NONE	0	0								UNLABELLED
+resolve_emb_margin	cosine_margin	0.1000	default (RESOLVE_EMB_MARGIN_DEFAULT)	NONE (needs a triple, not a pair)	0	0								UNMEASURABLE FROM PAIRS
+camera_dup_cosine_min	cosine	0.9700	default (CAM_DUP_COSINE_MIN)	camera_stills.sha256	0	0								UNLABELLED
+repair_sem_cos_floor	cosine	0.7000	default (REPAIR_SEM_COS_FLOOR_DEFAULT)	NONE	0	0								UNLABELLED
+corpus_vec_max_distance	l2_distance	1.4142	default (CORPUS_VEC_MAX_DISTANCE_DEFAULT)	NONE	0	0								UNLABELLED
+route_min_cos	cosine	0.5500	default (ROUTE_MIN_COS_DEFAULT)	NONE	0	0								UNLABELLED
+entity_merge_verdict_min	llm_confidence	0.7000	default (ENTITY_MERGE_VERDICT_MIN_DEFAULT)	NONE (not an embedding threshold)	0	0								NOT AN EMBEDDING THRESHOLD
+# embedding requests: 0, dimension: None
+# --- constructive unrelated-band measurement (same model, same backup; not labels) ---
+# 725 question<->unrelated-record pairs (29 routing-eval sentence queries x 25 sources):
+#   cosine min=0.1148 p05=0.1968 p25=0.2555 p50=0.2980 p75=0.3445 p95=0.4399 p99=0.5111 max=0.5311
+#   L2     min=0.9684 p05=1.0584 p25=1.1450 p50=1.1849 p75=1.2203 p95=1.2674 p99=1.2914 max=1.3306
+#   admitted: relevance_sim_min=8.1% suggest_min_cos=1.7% resolve_emb_min_cos=0% repair_sem_cos_floor=0%
+#   entity_vec_cos_floor=0% alert_sem_threshold=0% story_tau=0% corpus_vec_max_distance=100%
+# 725 question<->unrelated-source-card pairs (29 queries x 25 scheduled cards):
+#   cosine min=0.1355 p05=0.2230 p25=0.2916 p50=0.3247 p75=0.3634 p95=0.4175 p99=0.4488 max=0.4636
+#   admitted: route_min_cos=0.0%
+# see docs/measured-thresholds-bge-m3-2026-12-23.md
