@@ -17,6 +17,10 @@
  *     `href="`, so upper-case `<A HREF=…>`, single-quoted and unquoted hrefs
  *     were never read. It now uses html_anchor_next(), and a relative href
  *     resolves against the page URL.
+ *   - GEPS_PROCUREMENT and LOCAL_TENDERS serve no listing (an empty search
+ *     form; a portal-merged notice): a 200 that is not a listing is -1.
+ *   - CUSTOMS_TRADE stored its global and side menus: now div#contentsArea
+ *     up to div#sideNavi only, and href_must reads the resolved link.
  *   - POLITICAL_FUNDS kept the language selector until href_must limited it
  *     to /senkyo/seiji_s/seijishikin/reports/.
  * The bodies below are trimmed from the live pages (UTF-8; the live pages are
@@ -88,6 +92,23 @@ static const char LEGACY[] =
   "<a\nhref=\"latest/index.htm\">最近の輸出入動向</a>"
   "<a href=\"#top\">ページトップへ</a>"
   "</BODY></HTML>";
+
+/* customs.go.jp/toukei/info/index.htm, trimmed: global navigation, the
+ * content area (新着情報 with a page-relative link, 報道発表, a statistics
+ * link, an external related site), the side menu and the footer. */
+static const char CUSTOMS[] =
+  "<div id=\"container\"><div id=\"head\" class=\"headTop\">"
+  "<a href=\"/toukei/info/index_e.htm\">English</a></div>"
+  "<div id=\"gNavi\"><ul><li><a href=\"/toukei/sankou/howto/faq.htm\">よくある質問</a></li></ul></div>"
+  "<div id=\"contentsArea\" class=\"clearfix\"><div id=\"topMain\">"
+  "<h2><span class=\"cmnRss\">新着情報</span></h2>"
+  "<dl><dd><a href=\"../latest/index.htm\">令和8年11月分速報発表</a></dd></dl>"
+  "<a href=\"/toukei/info/news.htm\">過去の新着情報一覧へ</a>"
+  "<a href=\"/toukei/search/futsu1.htm\">普通貿易統計</a>"
+  "<a href=\"http://www.stat.go.jp/\" target=\"_blank\">統計局〔各種統計〕</a>"
+  "</div><div id=\"sideNavi\">"
+  "<a href=\"/toukei/info/contac.htm\">お問合せについて</a></div></div>"
+  "<div id=\"footer\"><a href=\"/toukei/sitemap.htm\">サイトマップ</a></div></div>";
 
 /* python3 stub: every path answers 404 with an HTML error page. */
 static const char *STUB_PY =
@@ -171,32 +192,50 @@ int main(void) {
   reset();
   r = gm_scan_anchors(&sink, POLIFUNDS, "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/",
                       "/senkyo/seiji_s/seijishikin/reports/", "Political Funds",
-                      "political-funds-report", "https://www.soumu.go.jp", NULL, 0,
-                      "polifunds");
+                      "political-funds-report", "https://www.soumu.go.jp", "polifunds",
+                      NULL, NULL);
   ok(r == 2 && g_records == 2 && !strstr(g_titles, "English") &&
      !strstr(g_titles, "中文") && !strstr(g_titles, "サイトマップ"),
      "political funds: 2 report links, no language selector, menu or footer");
   ok(strstr(g_links, "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20261127.html|") != NULL,
      "a root-relative href resolves to the link it always had (uid unchanged)");
 
-  /* 3. Upper-case and unquoted anchors are read; relative hrefs resolve. */
+  /* 3. Upper-case and unquoted anchors are read; relative hrefs resolve, and
+   *    href_must is tested on the resolved link. */
   reset();
   r = gm_scan_anchors(&sink, LEGACY, "https://www.customs.go.jp/toukei/info/index.htm",
                       "/toukei/", "Customs Trade Statistics", "trade-statistics",
-                      "https://www.customs.go.jp", NULL, 0, "customs");
-  ok(r == 3 && g_records == 3, "legacy markup: the 3 /toukei/ anchors read (the old scanner read 0)");
+                      "https://www.customs.go.jp", "customs", NULL, NULL);
+  ok(r == 4 && g_records == 4, "legacy markup: all 4 /toukei/ anchors read (the old scanner read 0)");
   ok(strstr(g_titles, "普通貿易統計検索") && strstr(g_titles, "統計品目表") &&
-     strstr(g_titles, "報道発表") && !strstr(g_titles, "ページトップへ"),
-     "legacy markup: <A HREF>, unquoted, single-quoted; no #top");
+     strstr(g_titles, "報道発表") && strstr(g_titles, "最近の輸出入動向") &&
+     !strstr(g_titles, "ページトップへ"),
+     "legacy markup: <A HREF>, unquoted, single-quoted, <a\\nhref>; no #top");
+  ok(strstr(g_links, "https://www.customs.go.jp/toukei/info/latest/index.htm|") != NULL,
+     "a page-relative href resolves against the page URL and passes href_must");
+
+  /* 4. CUSTOMS_TRADE: only div#contentsArea .. div#sideNavi is read. */
+  reset();
+  r = gm_scan_anchors(&sink, CUSTOMS, "https://www.customs.go.jp/toukei/info/index.htm",
+                      "/toukei/", "Customs Trade Statistics", "trade-statistics",
+                      "https://www.customs.go.jp", "customs", "id=\"contentsArea\"",
+                      "id=\"sideNavi\"");
+  ok(r == 3 && g_records == 3, "customs: the 3 content links under /toukei/");
+  ok(strstr(g_titles, "令和8年11月分速報発表") && strstr(g_titles, "過去の新着情報一覧へ") &&
+     strstr(g_titles, "普通貿易統計"),
+     "customs: newest release (../latest), news archive, statistics kept");
+  ok(!strstr(g_titles, "English") && !strstr(g_titles, "よくある質問") &&
+     !strstr(g_titles, "お問合せについて") && !strstr(g_titles, "サイトマップ"),
+     "customs: no global menu, side menu or footer");
   reset();
   r = gm_scan_anchors(&sink, LEGACY, "https://www.customs.go.jp/toukei/info/index.htm",
-                      NULL, "Customs Trade Statistics", "trade-statistics",
-                      "https://www.customs.go.jp", NULL, 0, "customs");
-  ok(r == 4 && strstr(g_titles, "最近の輸出入動向") &&
-     strstr(g_links, "https://www.customs.go.jp/toukei/info/latest/index.htm|") != NULL,
-     "an anchor split over lines is read, and a page-relative href resolves against the page URL");
+                      "/toukei/", "Customs Trade Statistics", "trade-statistics",
+                      "https://www.customs.go.jp", "customs", "id=\"contentsArea\"",
+                      "id=\"sideNavi\"");
+  ok(r == -1 && g_records == 0, "customs: a page without div#contentsArea is -1");
 
-  /* 4. A 404 is a failure (-1), never an empty source. */
+  /* 5. A 404 is a failure (-1), never an empty source; so is a 200 that is
+   *    not a listing (GEPS_PROCUREMENT, LOCAL_TENDERS). */
   setenv("JO_HTTP_BLOCK_PRIVATE", "0", 1);
   http_client_global_init();
   int port = jo_free_port();
@@ -214,8 +253,12 @@ int main(void) {
   reset();
   r = gm_emit_anchors(&ctx, &sink, url, "/senkyo/seiji_s/seijishikin/reports/",
                       "Political Funds", "political-funds-report",
-                      "https://www.soumu.go.jp", NULL, 0, "polifunds");
+                      "https://www.soumu.go.jp", "polifunds", NULL, NULL);
   ok(r == -1 && g_records == 0, "HTTP 404 on an index page: -1, no record");
+  snprintf(url, sizeof url, "http://127.0.0.1:%d/ready", port);
+  reset();
+  r = gm_no_listing(&ctx, url, "geps", "tri_WAA0101FM01", "search form");
+  ok(r == -1 && g_records == 0, "a 200 that is not a tender listing: -1, no record");
   http_client_free(ctx.http);
   stub_stop();
 

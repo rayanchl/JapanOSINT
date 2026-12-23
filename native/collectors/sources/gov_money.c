@@ -104,57 +104,66 @@ static char *gm_fetch_utf8(const source_ctx *ctx, const char *url, const char *t
 }
 
 /* Anchor scan over an already-decoded page.
- *  href_must : if set, keep only hrefs containing this substring.
- *  query     : if set, keep only anchors whose text or href contains it.
- * Skips in-page nav anchors (href starting '#') — those produced rows titled
- * "skip to main content" in GEPS / LOCAL_TENDERS / CUSTOMS_TRADE.
+ *  href_must  : if set, keep only links (resolved against the page URL)
+ *               containing this substring.
+ *  scope_from : if set, read only from this marker (the page's content
+ *               container) so the header, global menu and breadcrumb are
+ *               never read as records; a page without it is not the page this
+ *               source reads and returns -1 (rule 1: a 2xx that is not the
+ *               listing is a failed fetch).
+ *  scope_to   : if set (with scope_from), stop at this marker (side menu or
+ *               footer); absent, read to the end.
+ * Skips in-page nav anchors (href starting '#').
  *
  * 2026-12-23: anchors are found by lib/htmlparse's html_anchor_next(), the
  * tree's one anchor scanner. This file had its own copy that matched only the
- * literal `<a ` and `href="`, so an upper-case `<A HREF=…>` (the House of
- * Representatives' and customs.go.jp's Domino/legacy markup), a single-quoted
+ * literal `<a ` and `href="`, so an upper-case `<A HREF=…>`, a single-quoted
  * or unquoted href, an anchor written `<a\nhref=` and any href over 800 bytes
- * were never seen: records discarded with no notice (rule 2). A relative href
- * is resolved against the page's own URL (pw_resolve_url); the old
- * `base + href` concatenation turned `index.htm` into `https://hostindex.htm`.
- * An absolute or root-relative href resolves to exactly the link it always
- * had, so those rows keep their uid. */
+ * were never seen (rule 2). A relative href is resolved against the page's
+ * own URL (pw_resolve_url), and href_must is tested on that resolved link:
+ * the old `base + href` turned customs.go.jp's `../latest/index.htm` (its
+ * newest release, 令和8年11月分速報発表) into a link without "/toukei/", so
+ * href_must dropped it. An absolute or root-relative href resolves to exactly
+ * the link it always had, so those rows keep their uid.
+ *
+ * The per-service `max` bound and its truncation notice went with the entity
+ * pivots that used it (GEPS_PROCUREMENT, LOCAL_TENDERS, ASSET_DISCLOSURE): the
+ * two feeds left read every matching link. */
 static int gm_scan_anchors(intel_sink *sink, const char *html, const char *url,
                            const char *href_must, const char *service,
                            const char *record_type, const char *base,
-                           const char *query, int max, const char *tag) {
-  int emitted = 0, matched = 0;
-  /* The dedupe table used to be `char *seen[64]` with `if (nseen < 64)`
-   * guarding the insert, so on a listing with more than 64 distinct hrefs the
-   * table stopped recording: every later href compared against a stale window
-   * and a link that repeated in a sidebar came back through as a second row.
-   * lib/seenset.h is the tree's one growable seen-set and it costs nothing to
-   * use (docs/SOURCE_EXHAUSTIVENESS.md — fixed rings are a recurring
-   * violation).
-   *
-   * The scan also no longer STOPS at `max`. It keeps walking so `matched`
-   * counts every anchor that passed the filters, which is what makes the
-   * bound below disclosable instead of silent. */
+                           const char *tag, const char *scope_from,
+                           const char *scope_to) {
+  const char *from = html;
+  size_t len = strlen(html);
+  if (scope_from) {
+    from = strstr(html, scope_from);
+    if (!from) {
+      fprintf(stderr, "[%s] content container %s not on the page\n", tag,
+              scope_from);
+      return -1;
+    }
+    const char *to = scope_to ? strstr(from, scope_to) : NULL;
+    len = to ? (size_t)(to - from) : strlen(from);
+  }
+  char *page = malloc(len + 1);
+  if (!page) return -1;
+  memcpy(page, from, len);
+  page[len] = 0;
+
+  int emitted = 0;
+  /* lib/seenset.h, the tree's one growable seen-set: the fixed 64-slot ring
+   * it replaced let a repeated sidebar link back in as a second row. */
   seen_set seen = {0};
   html_anchor a;
-  const char *p = html;
+  const char *p = page;
   while ((p = html_anchor_next(p, &a)) != NULL) {
     if (a.text_len < 3) continue;
     char *href = malloc(a.href_len + 1);
     if (!href) break;
     memcpy(href, a.href, a.href_len);
     href[a.href_len] = 0;
-    const char *text = a.text;
-    if (href[0] == '#' ||                                  /* in-page nav */
-        (href_must && !strstr(href, href_must)) ||
-        (query && *query && !strstr(text, query) && !strstr(href, query)) ||
-        !seen_add(&seen, href)) {                   /* already emitted this href */
-      free(href);
-      continue;
-    }
-    matched++;
-    if (max > 0 && emitted >= max) { free(href); continue; } /* counted, not emitted */
-
+    if (href[0] == '#') { free(href); continue; }          /* in-page nav */
     char *link = pw_resolve_url(url, href, PW_RESOLVE_PATHS);
     if (!link) {
       size_t ll = strlen(base ? base : "") + strlen(href) + 1;
@@ -163,10 +172,15 @@ static int gm_scan_anchors(intel_sink *sink, const char *html, const char *url,
       if (!strncmp(href, "http", 4)) snprintf(link, ll, "%s", href);
       else snprintf(link, ll, "%s%s", base ? base : "", href);
     }
+    free(href);
+    if ((href_must && !strstr(link, href_must)) ||
+        !seen_add(&seen, link)) {                  /* already emitted this link */
+      free(link);
+      continue;
+    }
 
     cJSON *props = cJSON_CreateObject();
     cJSON_AddStringToObject(props, "service", service);
-    if (query) cJSON_AddStringToObject(props, "query", query);
     cJSON_AddStringToObject(props, "href", link);
     cJSON_AddBoolToObject(props, "success", 1);
     char *pj = cJSON_PrintUnformatted(props);
@@ -174,7 +188,7 @@ static int gm_scan_anchors(intel_sink *sink, const char *html, const char *url,
 
     intel_item it = {0};
     it.remote_key      = link;
-    it.title           = text;
+    it.title           = a.text;
     it.link            = link;
     it.lang            = "ja";
     it.record_type     = record_type;
@@ -183,21 +197,10 @@ static int gm_scan_anchors(intel_sink *sink, const char *html, const char *url,
     if (sink->emit(sink, &it) >= 0) emitted++;
     free(pj);
     free(link);
-    free(href);
   }
   seen_free(&seen);
-  fprintf(stderr, "[%s] emitted %d of %d matching link(s)\n", tag, emitted,
-          matched);
-  /* These portals are index pages, so the per-service `max` is a bound on a
-   * view of them. A bound is allowed; an invisible one is not — say how many
-   * links the page actually offered. */
-  if (max > 0 && matched > emitted)
-    jo_trunc_notice_scoped(sink, service, tag, url, emitted, matched,
-                           "the per-service link bound stopped this scrape "
-                           "before every matching link on the index page was "
-                           "emitted",
-                           "raise the max argument for this service in "
-                           "gov_money.c");
+  free(page);
+  fprintf(stderr, "[%s] emitted %d link(s)\n", tag, emitted);
   return emitted;
 }
 
@@ -207,12 +210,12 @@ static int gm_scan_anchors(intel_sink *sink, const char *html, const char *url,
 static int gm_emit_anchors(const source_ctx *ctx, intel_sink *sink,
                            const char *url, const char *href_must,
                            const char *service, const char *record_type,
-                           const char *base, const char *query,
-                           int max, const char *tag) {
+                           const char *base, const char *tag,
+                           const char *scope_from, const char *scope_to) {
   char *html = gm_fetch_utf8(ctx, url, tag);
   if (!html) return -1;
   int r = gm_scan_anchors(sink, html, url, href_must, service, record_type,
-                          base, query, max, tag);
+                          base, tag, scope_from, scope_to);
   free(html);
   return r;
 }
@@ -225,9 +228,8 @@ static int run_polifunds(const source_ctx *ctx, intel_sink *sink) {
     "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/",
     "/senkyo/seiji_s/seijishikin/reports/",
     "Political Funds", "political-funds-report", "https://www.soumu.go.jp",
-    NULL, 0, "polifunds") < 0 ? -1 : 0;
+    "polifunds", NULL, NULL) < 0 ? -1 : 0;
 }
-
 /* ---- ASSET_DISCLOSURE: the viewing procedure (scheduled feed) -------------
  * 2026-12-17: the old /statics/shiryo/sisan.htm returns 404; the page is
  * /statics/tetuzuki/sisan.htm ("衆議院議員の資産等報告書等の閲覧(資産公開)案内").
@@ -306,38 +308,69 @@ static int run_assets(const source_ctx *ctx, intel_sink *sink) {
   return 0;
 }
 
+/* ---- GEPS_PROCUREMENT and LOCAL_TENDERS: no listing behind the URL ---------
+ * Measured 2026-12-23. Both scraped a page's anchors and filtered them by the
+ * entity, and every anchor they stored was the portal's own chrome:
+ *   - GEPS_PROCUREMENT (p-portal.go.jp .../UAA01/OAA0101?keyword=…): the page
+ *     is the EMPTY search form (調達情報の検索, form tri_WAA0101FM01, posting
+ *     to /UAA01/OAA0100). `keyword` is not one of its fields and is ignored;
+ *     the results come back only from a POSTed search. The 38 anchors (30
+ *     stored, a truncation notice for the rest) were all menu and footer:
+ *     ポータルトップへ, 操作マニュアル, ログイン, 調達情報検索, サイトマップ …
+ *     and any entity matched none of them (工事 -> 0).
+ *   - LOCAL_TENDERS (www.geps.go.jp/bizportal/searchKoukoku?keyword=…):
+ *     redirects to geps.go.jp's notice that the GEPS portal was merged into
+ *     調達ポータル (p-portal.go.jp), dropping the keyword. Its one record was
+ *     that notice's header link "調達ポータル".
+ * Neither URL serves a single tender. Scoping to the content container leaves
+ * nothing, and an empty would tell a user "no tenders" for any company. So a
+ * run reads the page, says what it got, and returns -1: the scheduler and the
+ * dispatcher file the fetch failure (rule 1). They stay registered (rule 1b)
+ * and are listed in docs/down-sources.tsv with what would bring them back
+ * (a POSTed search of the p-portal form, e.g. an hpengine `form_url` row). */
+static int gm_no_listing(const source_ctx *ctx, const char *url,
+                         const char *tag, const char *form_marker,
+                         const char *why_form) {
+  char *html = gm_fetch_utf8(ctx, url, tag);
+  if (!html) return -1;
+  if (form_marker && strstr(html, form_marker))
+    fprintf(stderr, "[%s] %s\n", tag, why_form);
+  else
+    fprintf(stderr, "[%s] the page is not a tender listing\n", tag);
+  free(html);
+  return -1;
+}
+
 static int run_geps(const source_ctx *ctx, intel_sink *sink) {
-  char *q = (ctx->entity && *ctx->entity) ? jo_urlencode(ctx->entity) : NULL;
-  char url[640];
-  if (q) { snprintf(url, sizeof url, "https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101?keyword=%s", q); free(q); }
-  else snprintf(url, sizeof url, "https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101");
-  return gm_emit_anchors(ctx, sink, url, NULL, "GEPS Procurement", "gov-tender",
-                  "https://www.p-portal.go.jp",
-                  (ctx->entity && *ctx->entity) ? ctx->entity : NULL, 30, "geps") < 0 ? -1 : 0;
+  (void)sink;
+  return gm_no_listing(ctx, "https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101",
+    "geps", "tri_WAA0101FM01",
+    "the page is the empty search form; results need a POSTed search, which "
+    "this collector does not send");
 }
 
 static int run_tenders(const source_ctx *ctx, intel_sink *sink) {
-  /* Aggregated local-government tender notices via the open-data CKAN catalog
-   * (real listing of bid/award datasets). Entity filters by keyword. */
-  char *q = (ctx->entity && *ctx->entity) ? jo_urlencode(ctx->entity) : jo_urlencode("入札");
-  if (!q) return 0;
-  char url[640];
-  snprintf(url, sizeof url, "https://www.geps.go.jp/bizportal/searchKoukoku?keyword=%s", q);
-  free(q);
-  return gm_emit_anchors(ctx, sink, url, NULL, "Local Tenders", "local-tender",
-                  "https://www.geps.go.jp",
-                  (ctx->entity && *ctx->entity) ? ctx->entity : NULL, 30, "tenders") < 0 ? -1 : 0;
+  (void)sink;
+  return gm_no_listing(ctx, "https://www.geps.go.jp/bizportal/searchKoukoku",
+    "tenders", "調達ポータルに統合されました",
+    "geps.go.jp answers with its notice that the portal was merged into "
+    "p-portal.go.jp; there is no listing here");
 }
 
 /* Index-page anchor scrape of the trade-statistics section. customs.go.jp
- * serves Shift_JIS with no charset header - gm_emit_anchors() sniffs and
+ * serves Shift_JIS with no charset header - gm_fetch_utf8() sniffs and
  * transcodes. NOTE: these rows are the section's link labels, NOT import/
- * export statistics; the real numbers sit behind the e-Stat query forms. */
+ * export statistics; the real numbers sit behind the e-Stat query forms.
+ *
+ * 2026-12-23: only div#contentsArea up to div#sideNavi is read (新着情報,
+ * 報道発表, ピックアップ). The global navigation, the head logo links, the
+ * side menu (code tables, how-to, contact) and the footer are chrome: they
+ * gave "English", "よくある質問", "お問合せについて" as records. */
 static int run_customs(const source_ctx *ctx, intel_sink *sink) {
   return gm_emit_anchors(ctx, sink,
     "https://www.customs.go.jp/toukei/info/index.htm", "/toukei/",
     "Customs Trade Statistics", "trade-statistics", "https://www.customs.go.jp",
-    NULL, 0, "customs") < 0 ? -1 : 0;
+    "customs", "id=\"contentsArea\"", "id=\"sideNavi\"") < 0 ? -1 : 0;
 }
 
 #define DEF(SYM, ID, NAME, NAMEJA, RUN, CAT, TYPE, URL, DESC, FREE) \
