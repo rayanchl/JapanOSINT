@@ -41,7 +41,7 @@ name. Every key has a group and an English and Japanese label.
 | eusouth | 273 | 273 | 271 | 266 | 5 | 0 | 0 |
 | filings | 653 | 653 | 652 | 639 | 12 | 0 | 1 |
 | frlegal | 532 | 532 | 532 | 532 | 0 | 0 | 0 |
-| fropen | 922 | 917 | 911 | 902 | 9 | 0 | 0 |
+| fropen | 917 | 917 | 911 | 902 | 9 | 0 | 0 |
 | hazards | 607 | 607 | 606 | 592 | 8 | 4 | 2 |
 | infra | 1,173 | 1,173 | 1,173 | 1,160 | 4 | 0 | 9 |
 | intlwanted | 481 | 481 | 480 | 478 | 0 | 0 | 2 |
@@ -66,7 +66,7 @@ name. Every key has a group and an English and Japanese label.
 | usrecords | 1,692 | 1,692 | 1,692 | 1,668 | 2 | 0 | 22 |
 | ussexoff | 252 | 252 | 252 | 251 | 0 | 1 | 0 |
 | uswanted | 309 | 309 | 309 | 305 | 4 | 0 | 0 |
-| **total** | **35,816** | **35,810** | **35,693** | **35,143** | **346** | **143** | **61** |
+| **total** | **35,811** | **35,810** | **35,693** | **35,143** | **346** | **143** | **61** |
 
 Registry: 292,077 on the branch first (256,496 + 35,553 rows + 28 family
 rows), 292,533 after merging main 50191452 (256,952 + 35,553 + 28), and
@@ -190,7 +190,7 @@ rejected until re-probed.
 | Scripps local TV feeds (news) | 32 | the engine receives a 133 KB HTML page where curl receives the RSS from the same address |
 | Hub'Eau (fropen) | 6 | 206 Partial Content on every page of a multi-page answer; hpengine accepts only 200 |
 | Althingi XML (euopen) | 4 | the engine's HTML sniffer misreads a valid XML document |
-| probe non-PASS | 6 | never generated (5 Atmo France HTTP errors, 1 empty PACER feed) |
+| probe non-PASS | 6 | never generated (1 empty PACER feed; the 5 Atmo France rows with HTTP errors have since left the fropen manifest for its rejected list) |
 | feed twins (jpopen) | 3 | one feed under two spellings |
 | moved / placeholder / scalar | 6 | two Kagawa police pages moved, two gkmlpt placeholder directories, two PubChem ID arrays the engine reads as empty records |
 | Find a Grave | 1 | 403 to this client |
