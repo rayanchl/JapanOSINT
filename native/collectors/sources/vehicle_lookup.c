@@ -229,11 +229,15 @@ static int emit_nhtsa_list(const source_ctx *ctx, intel_sink *sink, const char *
 static int parse_ymm(const char *q, char *year, size_t ycap,
                      char words[][64], int *nwords) {
   char buf[256];
-  snprintf(buf, sizeof buf, "%s", q);
   *nwords = 0; year[0] = 0;
+  /* A query or a word too long for its buffer is not cut to fit: a cut make or
+   * model is a name nobody typed. Neither is a year/make/model shape. */
+  if (strlen(q) >= sizeof buf) return 0;
+  snprintf(buf, sizeof buf, "%s", q);
   char *save = NULL;
   for (char *t = strtok_r(buf, " \t,/", &save); t; t = strtok_r(NULL, " \t,/", &save)) {
     size_t n = strlen(t);
+    if (n >= 64) return 0;
     if (n == 4 && isdigit((unsigned char)t[0]) && isdigit((unsigned char)t[1]) &&
         isdigit((unsigned char)t[2]) && isdigit((unsigned char)t[3]) && !year[0]) {
       int y = atoi(t);
@@ -245,17 +249,24 @@ static int parse_ymm(const char *q, char *year, size_t ycap,
   return year[0] && *nwords >= 2;
 }
 
-/* Join words[a..b) with single spaces. Returns 1 when everything fitted, 0
- * when `out` was too small (it then holds a clipped string the caller must not
- * ask an upstream about). A buffer of VEH_MAX_WORDS * 64 always fits. */
+/* Join words[a..b) with single spaces. The words are strtok pieces of
+ * parse_ymm's 256-byte copy of the query, each separated there by at least
+ * one byte, so their join is at most 255 bytes: an `out` of VEH_JOIN_CAP holds
+ * every join whole. (It used to be 200, and a long model was cut, so vPIC was
+ * asked about a model nobody typed and answered "no such model".) The `%.63s`
+ * is the 64-byte word slot itself and never cuts; it tells
+ * -Wformat-truncation the bound the 2-D array hides. Returns -1 if a join
+ * would not fit, so a cut name is never sent. */
+#define VEH_JOIN_CAP 256
 static int join_words(char words[][64], int a, int b, char *out, size_t cap) {
   out[0] = 0;
+  size_t u = 0;
   for (int i = a; i < b; i++) {
-    size_t u = strlen(out);
-    int w = snprintf(out + u, cap - u, "%s%s", i > a ? " " : "", words[i]);
-    if (w < 0 || (size_t)w >= cap - u) return 0;
+    int w = snprintf(out + u, cap - u, "%s%.63s", i > a ? " " : "", words[i]);
+    if (w < 0 || (size_t)w >= cap - u) return -1;
+    u += (size_t)w;
   }
-  return 1;
+  return 0;
 }
 
 /* Step 1-2: ask vPIC which models `make` had in `year`, and find `model`
@@ -265,7 +276,10 @@ static int vpic_match_model(const source_ctx *ctx, const char *svc, const char *
                             const char *model, const char *year,
                             char *mk_out, size_t mkcap, char *md_out, size_t mdcap,
                             cJSON **match_out) {
-  char em[200], url[400];
+  /* `make` is a VEH_JOIN_CAP join; each byte encodes to at most three, so the
+   * encoded make and the URL around it fit whole (em[200] used to cut a long
+   * make and ask vPIC about another one). */
+  char em[3 * VEH_JOIN_CAP + 1], url[3 * VEH_JOIN_CAP + 160];
   jo_uri_encode_buf(make, em, sizeof em);
   snprintf(url, sizeof url,
     "https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/%s/modelyear/%s?format=json",
@@ -339,16 +353,14 @@ static int run_ymm_mask(const source_ctx *ctx, intel_sink *sink, const char *svc
   char year[8], words[VEH_MAX_WORDS][64];
   int nw = 0;
   if (!parse_ymm(q, year, sizeof year, words, &nw)) return 0;   /* not this shape */
-  /* make and model hold up to VEH_MAX_WORDS words of 63 bytes: at 200 a long
-   * model name was clipped and vPIC was asked about a model nobody typed. */
-  char make[VEH_MAX_WORDS * 64], model[VEH_MAX_WORDS * 64], mk[128], md[128];
+  char make[VEH_JOIN_CAP], model[VEH_JOIN_CAP], mk[128], md[128];
   int vpic_failed = 0;
   cJSON *match = NULL;
   int hit = 0;
   /* the make is the first one or two words ("Land Rover", "Alfa Romeo") */
   for (int k = 1; k <= 2 && k < nw && !hit; k++) {
-    if (!join_words(words, 0, k, make, sizeof make) ||
-        !join_words(words, k, nw, model, sizeof model)) return 0;   /* cannot happen at this size */
+    if (join_words(words, 0, k, make, sizeof make) < 0 ||
+        join_words(words, k, nw, model, sizeof model) < 0) continue;
     int r = vpic_match_model(ctx, svc, make, model, year, mk, sizeof mk, md, sizeof md, &match);
     if (r < 0) vpic_failed = 1;
     else if (r > 0) hit = 1;

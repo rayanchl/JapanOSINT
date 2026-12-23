@@ -153,7 +153,7 @@ export function ThinkingSection({ snap }) {
       <button type="button" onClick={() => setOpen((v) => !v)} className="w-full" aria-expanded={open}>
         <SectionLabel right={open ? <LuChevronUp size={12} className="text-osint-muted" /> : <LuChevronDown size={12} className="text-osint-muted" />}>{t('pipeline.reasoning')}</SectionLabel>
       </button>
-      <Fold open={open}><div className="text-xs text-osint-muted italic whitespace-pre-wrap leading-relaxed">{text}</div></Fold>
+      <Fold open={open} speed="inner"><div className="text-xs text-osint-muted italic whitespace-pre-wrap leading-relaxed">{text}</div></Fold>
     </section>
   );
 }
@@ -176,10 +176,10 @@ export default function PipelineView({ run, onPivot }) {
           <SectionLabel right={collapsed ? <LuChevronDown size={12} className="text-osint-muted" /> : <LuChevronUp size={12} className="text-osint-muted" />}>{t('pipeline.pipeline')}</SectionLabel>
         </button>
         {/* The diagram folds to its current stage with a height tween. */}
-        <Fold open={collapsed}>
+        <Fold open={collapsed} speed="inner">
           <StageRow stage={cur} state={animator.errored ? 'error' : (finished && animator.shown >= LAST_STAGE ? 'done' : 'current')} isLast connectorDone={false} suffix={cur.key === 'followup_analyzing' ? roundSuffix(snap) : ''} />
         </Fold>
-        <Fold open={!collapsed}>
+        <Fold open={!collapsed} speed="inner">
           <StageDiagram snap={snap} finished={finished} animator={animator} />
         </Fold>
       </section>

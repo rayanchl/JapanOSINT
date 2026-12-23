@@ -127,6 +127,9 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when
             # where a JSON envelope states the upstream's total (CKAN
             # datastore_search: result.total); hpengine.h total_path
             "total_path",
+            # the upstream's own "nothing matched" text, `a,b` alternatives
+            # (hpengine.h empty_when; probe_hp_batch reads it the same way)
+            "empty_when",
             "charset", "next_tmpl", "next_body",
             # OAuth token exchange (2026-12-06): the token_* fields mint {token}.
             "token_url", "token_body", "token_path", "key_env2",
@@ -139,6 +142,17 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when
             # as an unknown opt because of it.
             "row_header_path",
             "csv_delim", "csv_comment", "xlsx_sheet",
+            # HP_HTML: the records are the page's <img> stills (hpengine.h img_must)
+            "img_must",
+            # the link built by link_tmpl, stamped into the record (hpengine.h link_prop)
+            "link_prop",
+            # HP_JSON whose JSON is HTML-escaped in this attribute of the page
+            # (Hyogo's data-river-cameras); hpengine.h json_attr
+            "json_attr",
+            # the records are a STRING at this path holding JSON (HP_JSON:
+            # HKEX "result") or an HTML fragment (HP_HTML: jpaas data.html);
+            # hpengine.h string_path
+            "string_path",
             "date_keys", "body_keys", "lat_key", "lon_key",
             "latlon_key", "lonlat_key", "href_must",
             "base", "detail_url", "detail_key", "detail_path", "next_path",
@@ -165,18 +179,32 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when
             # (hp_source.slice_from: the earliest day; the URL carries
             # {wstart}/{wend} and a size parameter)
             "slice_from",
+            # the suffix a row serves (hpengine.h entity_suffix; the RDAP TLD servers)
+            "entity_suffix",
             # hp_source.lang (the language the records are written in) and
             # .layer (the map layer the records feed): both are fields of the
             # struct, both were rejected here as unknown opts (2026-11-07), and
             # self_test() now fails on the next field that misses this table.
-            "lang", "layer"}
+            "lang", "layer",
+            # SESSIONS AND FORMS (hpengine.h, 2026-12-21): the search form page
+            # GOT first, its inputs read into {form} / {form:NAME}, and the
+            # input names that must be on it
+            "form_url", "form_fields"}
 # page_walk (an INT opt below): CLAUDE.md tells authors to use it ("page_walk=1
 # (HP_JSON only) walks it the way a VJSON collector is walked"), and this set
 # used to reject it as an unknown opt, so the documented way to page a row could
 # not be written in a manifest at all.
 INT_OPTS = {"detail_max", "page_start", "page_size", "page_max", "max_items",
             "timeout_ms",
+            # one in-memory cookie jar for the whole run (hpengine.h session)
+            "session",
             "page_zero_based", "csv_skip_lines", "xlsx_sheet_index",
+            # a JavaScript-literal body re-spelled as JSON (lib/json5.h); the
+            # img record keyed on its file name (hpengine.h img_id_basename)
+            "json_lenient", "img_id_basename",
+            # HP_JSON: the object at array_path is a MAP whose members are the
+            # records, each with its name as `_key` (hpengine.h object_map)
+            "object_map",
             "xlsx_sheet_all", "zip_all_entries",
             "filter_query", "csv_no_header", "free_tier", "interval",
             # this file is a register of EVENTS, so two byte-identical rows are
@@ -319,6 +347,18 @@ def validate_opts(r):
                              "walks only HP_JSON rows, so this would make ONE "
                              "request; declare page_param / next_path / {page}"
                              % (r["_src"], r["id"], r["mode"]))
+    # object_map and json_attr are read only by the HP_JSON path, string_path
+    # by the HP_JSON and HP_HTML paths: on another mode each would generate,
+    # compile and be ignored -- a row that reads as declared and is not.
+    for k, modes in (("object_map", ("json",)), ("json_attr", ("json",)),
+                     ("string_path", ("json", "html"))):
+        if k in parsed and r["mode"] not in modes:
+            raise SystemExit("%s: %s: %s on a %s row -- the engine reads it on "
+                             "%s rows only" % (r["_src"], r["id"], k, r["mode"],
+                                               "/".join(modes)))
+    if parsed.get("object_map") not in (None, "0", "1"):
+        raise SystemExit("%s: %s: object_map=%r -- it is a flag, 0 or 1"
+                         % (r["_src"], r["id"], parsed.get("object_map")))
     for k, v in parsed.items():
         m = SWALLOWED.search(v) if k != "post_body" else None
         # `Content-Type: application/json;charset=utf-8` is a header written
@@ -439,7 +479,8 @@ def emit_row(r):
                  % ", ".join('"%s"' % h.replace('"', '\\"') for h in hdrs))
     for k in sorted(o):
         if k in STR_OPTS:
-            L.append('    .%s = "%s",' % (k, o[k].replace('"', '\\"')))
+            # backslash first: a JSON post_body carries \" inside its strings (batch 95 Mass511)
+            L.append('    .%s = "%s",' % (k, o[k].replace("\\", "\\\\").replace('"', '\\"')))
         else:
             L.append('    .%s = %s,' % (k, o[k]))
     L.append('    .description = %s },' % cstr(r["description"]))

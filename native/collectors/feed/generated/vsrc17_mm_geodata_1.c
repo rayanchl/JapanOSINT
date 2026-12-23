@@ -14,13 +14,6 @@ VJSON(mm_mimu_geonode_documents, "mm-mimu-geonode-documents", "Myanmar MIMU GeoN
   "en", "[\"mm\",\"geodata\",\"batch17\",\"high-penetrancy\"]", 86400,
   "Documents attached to Myanmar datasets (licences, methodology notes). Fields: id, title, abstract, category__gn_description, date, detail_url, owner__username, uuid.");
 
-VJSON(mm_mimu_geonode_layers, "mm-mimu-geonode-layers", "Myanmar MIMU GeoNode - Spatial Layers", "Myanmar MIMU GeoNode - Spatial Layers",
-  "mm_geodata", "geodata",
-  "https://geonode.themimu.info/api/layers/",
-  "objects",
-  "en", "[\"mm\",\"geodata\",\"batch17\",\"high-penetrancy\",\"detail-hop\"]", 86400,
-  "77 Myanmar geospatial layers (village points by region, admin boundaries, forest cover). Fields: id, title, abstract, category__gn_description, date, detail_url, distribution_url, owner__username, csw_wkt_geometry bounding polygon, uuid. Detail fetch on id 804 returned the full metadata record (typename, workspace, store, keywords, regions, temporal extent, owner) - verified.  A per-record detail endpoint was verified for this source; see the batch's detail-hops side-car. This collector fetches the list endpoint only.");
-
 VJSON(mm_mimu_geonode_maps, "mm-mimu-geonode-maps", "Myanmar MIMU GeoNode - Maps", "Myanmar MIMU GeoNode - Maps",
   "mm_geodata", "geodata",
   "https://geonode.themimu.info/api/maps/",

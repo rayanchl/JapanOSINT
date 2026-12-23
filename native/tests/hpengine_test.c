@@ -74,7 +74,7 @@ static const source_def *find_def(const char *id) {
 /* ── stub HTTP: fixtures keyed by URL substring ──────────────────────────── */
 /* `len` is 0 for a text body (strlen) and the byte count for a binary one —
  * a ZIP holds NULs, which strdup would cut at the first. */
-typedef struct { const char *match, *body; long status; size_t len; } fixture;
+typedef struct { const char *match, *body; long status; size_t len; const char *set_cookie; } fixture;
 static fixture g_fx[16];
 static int g_nfx = 0;
 static char g_last_url[2048];
@@ -84,6 +84,17 @@ static int  g_ncalls = 0;
 /* The headers of EACH call, in order — a later page's request must be checked
  * on its own, and g_last_hdrs only ever holds the final one. */
 static char g_call_hdrs[16][512];
+/* SESSIONS (hpengine.h `session`, `form_url`). core/httpclient.c is not
+ * linked, so a session client is this stub: ONE cookie, which a fixture with
+ * `set_cookie` sets and every later request through the same client carries
+ * (recorded per call in g_call_cookie). A request on no client (ctx.http is
+ * NULL here) carries none — exactly what a non-session run's requests share. */
+struct http_client { char cookie[128]; };
+static char g_call_cookie[16][128];
+static int  g_sess_new, g_sess_free, g_sess_absorb;
+http_client *http_client_new_session(void) { g_sess_new++; return calloc(1, sizeof(http_client)); }
+void http_client_free(http_client *c) { if (c) g_sess_free++; free(c); }
+void http_client_absorb(http_client *dst, const http_client *src) { (void)dst; if (src) g_sess_absorb++; }
 /* A fixture status that answers 304 Not Modified (no body) unless the request
  * carries `Cache-Control: no-cache`, and then 200 with the fixture's body: a
  * cache on the path answering for a page it never fetched, and the one retry
@@ -94,6 +105,10 @@ static char g_call_hdrs[16][512];
  * fst = -1, and it is the only way to reach the TLS branch of the
  * fetch-failure record (test 53). */
 #define FX_TRANSPORT_FAIL     1999
+/* A fixture status that answers 206 as a BYTE-RANGE SLICE (range_slice = 1:
+ * what httpclient.c sets when the request sent Range: or the response carried
+ * Content-Range). A plain 206 fixture is a paging server's whole page. */
+#define FX_206_SLICE          1206
 /* What http_last_tls_cause() reports. The real one is thread-local state in
  * core/httpclient.c, which this harness does not link. */
 static int g_fx_tls = HTTP_TLS_NONE;
@@ -104,19 +119,25 @@ static int  g_fx_delay_ms = 0;
 static void fx_reset(void) { g_nfx = 0; g_ncalls = 0; g_last_url[0] = 0;
                              g_last_body[0] = 0; g_last_hdrs[0] = 0;
                              g_fx_tls = HTTP_TLS_NONE;
-                             memset(g_call_hdrs, 0, sizeof g_call_hdrs); }
+                             memset(g_call_hdrs, 0, sizeof g_call_hdrs);
+                             memset(g_call_cookie, 0, sizeof g_call_cookie); }
 static void fx_add(const char *match, long status, const char *body) {
-  if (g_nfx < 16) g_fx[g_nfx++] = (fixture){ match, body, status, 0 };
+  if (g_nfx < 16) g_fx[g_nfx++] = (fixture){ match, body, status, 0, NULL };
+}
+static void fx_add_cookie(const char *match, long status, const char *body, const char *cookie) {
+  if (g_nfx < 16) g_fx[g_nfx++] = (fixture){ match, body, status, 0, cookie };
 }
 static void fx_add_bin(const char *match, long status, const char *body, size_t len) {
-  if (g_nfx < 16) g_fx[g_nfx++] = (fixture){ match, body, status, len };
+  if (g_nfx < 16) g_fx[g_nfx++] = (fixture){ match, body, status, len, NULL };
 }
 
 int http_request(http_client *c, const char *method, const char *url,
                  const char *const *headers, const char *body, size_t body_len,
                  int timeout_ms, int retries, http_response *out) {
-  (void)c; (void)method; (void)timeout_ms; (void)retries;
+  (void)method; (void)timeout_ms; (void)retries;
   g_ncalls++;
+  if (g_ncalls <= 16)
+    snprintf(g_call_cookie[g_ncalls - 1], sizeof g_call_cookie[0], "%s", c ? c->cookie : "");
   if (g_fx_delay_ms > 0) {
     struct timespec d = { g_fx_delay_ms / 1000, (long)(g_fx_delay_ms % 1000) * 1000000L };
     nanosleep(&d, NULL);
@@ -130,7 +151,7 @@ int http_request(http_client *c, const char *method, const char *url,
   }
   if (g_ncalls <= 16)
     snprintf(g_call_hdrs[g_ncalls - 1], sizeof g_call_hdrs[0], "%s", g_last_hdrs);
-  out->status = 404; out->body = NULL; out->body_len = 0;
+  out->status = 404; out->body = NULL; out->body_len = 0; out->range_slice = 0;
   for (int i = 0; i < g_nfx; i++) {
     /* "BODY:<s>" matches the POST body instead of the url (body paging). */
     int hit = !strncmp(g_fx[i].match, "BODY:", 5)
@@ -138,6 +159,8 @@ int http_request(http_client *c, const char *method, const char *url,
               : strstr(url, g_fx[i].match) != NULL;
     if (hit) {
       out->status = g_fx[i].status;
+      if (c && g_fx[i].set_cookie)
+        snprintf(c->cookie, sizeof c->cookie, "%s", g_fx[i].set_cookie);
       /* No status, no body: the exchange never completed. */
       if (out->status == FX_TRANSPORT_FAIL) {
         out->status = 0; out->body = NULL; out->body_len = 0; return 1;
@@ -146,6 +169,7 @@ int http_request(http_client *c, const char *method, const char *url,
         if (!strstr(g_last_hdrs, "Cache-Control: no-cache")) { out->status = 304; return 0; }
         out->status = 200;
       }
+      if (out->status == FX_206_SLICE) { out->status = 206; out->range_slice = 1; }
       if (g_fx[i].body && g_fx[i].len) {
         out->body = malloc(g_fx[i].len + 1);
         if (out->body) {
@@ -362,6 +386,27 @@ static const hp_source T[] = {
     .url = "https://x.test/cal.html", .interval = 3600,
     .mode = HP_HTML, .href_must = "/day/", .base = "https://x.test",
     .record_type = "t-cal", .free_tier = 1, .description = "d" },
+
+  /* empty_when: the upstream's own "nothing matched" text, one row per mode
+   * driver that can come back empty (test 101). */
+  { .id = "T_EW_HTML", .name = "ew html", .url = "https://x.test/ewh?q={q}",
+    .mode = HP_HTML, .href_must = "/rec/", .base = "https://x.test",
+    .empty_when = "No results found, \xe8\xa9\xb2\xe5\xbd\x93\xe3\x81\x99\xe3\x82\x8b"
+                  "\xe3\x83\x87\xe3\x83\xbc\xe3\x82\xbf\xe3\x81\xaf\xe3\x81\x82"
+                  "\xe3\x82\x8a\xe3\x81\xbe\xe3\x81\x9b\xe3\x82\x93",
+    .record_type = "t-html", .free_tier = 1, .description = "d" },
+  { .id = "T_EW_JSON", .name = "ew json", .url = "https://x.test/ewj?q={q}",
+    .array_path = "results", .title_keys = "name", .id_keys = "id",
+    .empty_when = "No results found,No matching companies",
+    .record_type = "t-ew", .free_tier = 1, .description = "d" },
+  { .id = "T_EW_XML", .name = "ew xml", .url = "https://x.test/ewx?q={q}",
+    .mode = HP_XML, .array_path = "target", .title_keys = "name", .id_keys = "ref",
+    .empty_when = "No results found",
+    .record_type = "t-xml", .free_tier = 1, .description = "d" },
+  { .id = "T_EW_CSV", .name = "ew csv", .url = "https://x.test/ewc.csv?q={q}",
+    .mode = HP_CSV, .title_keys = "name", .id_keys = "id",
+    .empty_when = "No results found",
+    .record_type = "t-csv", .free_tier = 1, .description = "d" },
 
   /* The data URL is PUBLISHED on an index page, not fixed (hpengine.h
    * index_url). Kawasaki city stamps its licence CSVs with the month and
@@ -1043,6 +1088,34 @@ static const hp_source T[] = {
     .mode = HP_CSV, .csv_skip_lines = 1, .interval = 3600,
     .title_keys = "name", .id_keys = "code",
     .record_type = "t-skip", .free_tier = 1, .description = "d" },
+  /* ── tests 67-68: a JavaScript-literal body, and a page whose records are
+   * its images (docs/rejected-sources-batch30.jpcam.tsv: UNPARSEABLE_JSON5 and
+   * IMG_ONLY) ── */
+  /* 75: a link template's {v} in the path keeps the value's `/`; in a query
+   * it stays fully encoded (hp_urlenc_path, 2026-12-19). */
+  { .id = "T_LINKPATH", .name = "path value after a host", .url = "https://x.test/lp.json",
+    .array_path = "items", .id_keys = "id", .title_keys = "name", .interval = 3600,
+    .link_keys = "path", .link_tmpl = "https://static.x.test/{v}",
+    .record_type = "t-linkpath", .free_tier = 1, .description = "d" },
+  { .id = "T_LINKQ", .name = "query value", .url = "https://x.test/lq.json",
+    .array_path = "items", .id_keys = "id", .title_keys = "name", .interval = 3600,
+    .link_keys = "path", .link_tmpl = "https://x.test/view?f={v}",
+    .record_type = "t-linkq", .free_tier = 1, .description = "d" },
+  { .id = "T_JSON5", .name = "javascript literal", .url = "https://x.test/point.json5",
+    .json_lenient = 1, .array_path = ".", .title_keys = "name", .id_keys = "point_id",
+    .lat_key = "lat", .lon_key = "lng", .interval = 3600,
+    .link_keys = "point_id", .link_tmpl = "https://x.test/snapshot/{v}.jpg",
+    .link_prop = "snapshot_url",
+    .record_type = "t-json5", .free_tier = 1, .description = "d" },
+  { .id = "T_JSON5_OFF", .name = "the same body, not declared lenient", .url = "https://x.test/strict.json5",
+    .array_path = ".", .title_keys = "name", .id_keys = "point_id", .interval = 3600,
+    .record_type = "t-json5-off", .free_tier = 1, .description = "d" },
+  { .id = "T_IMG", .name = "image wall", .url = "https://x.test/cam/list/wall.aspx",
+    .mode = HP_HTML, .img_must = "/cameraImage/", .img_id_basename = 1, .interval = 3600,
+    .record_type = "t-img", .free_tier = 1, .description = "d" },
+  { .id = "T_IMG_URL", .name = "image wall keyed on the url", .url = "https://x.test/traffic/camera.html",
+    .mode = HP_HTML, .img_must = "cdn-pic.x.test/l/", .interval = 3600,
+    .record_type = "t-imgurl", .free_tier = 1, .description = "d" },
   /* Every relative-reference form, resolved against the page URL. */
   { .id = "T_HTML_REL", .name = "relative hrefs", .url = "https://x.test/a/b/list.htm?q={q}",
     .mode = HP_HTML, .record_type = "t-rel", .free_tier = 1, .description = "d" },
@@ -1144,6 +1217,16 @@ static const hp_source T[] = {
   { .id = "T_XML_STR", .name = "xml text-only records", .url = "https://x.test/str.xml",
     .mode = HP_XML, .array_path = "string", .interval = 3600,
     .record_type = "t-xmlstr", .free_tier = 1, .description = "d" },
+  /* althingi.is's shape: non-ASCII element and attribute names, and a child
+   * element literally named <html> in every record (test 58h). The record
+   * element is `þingmaður`, spelled in UTF-8 bytes. */
+  { .id = "T_XML_ICE", .name = "xml non-ascii names", .url = "https://x.test/ice.xml",
+    .mode = HP_XML, .array_path = "\xc3\xbeingma\xc3\xb0ur", .interval = 3600,
+    .title_keys = "nafn", .id_keys = "@id",
+    .record_type = "t-xmlice", .free_tier = 1, .description = "d" },
+  { .id = "T_XML_ICE_AUTO", .name = "xml non-ascii autodetect", .url = "https://x.test/icea.xml",
+    .mode = HP_XML, .interval = 3600, .title_keys = "nafn", .id_keys = "@id",
+    .record_type = "t-xmlicea", .free_tier = 1, .description = "d" },
   /* A page-NUMBER row whose page size lives in its URL, because `page_size`
    * on a page number would make the parameter an offset (test 43). The engine
    * could not see that size at all, so "was the previous page short?" was
@@ -1292,6 +1375,19 @@ static const hp_source T[] = {
     .array_path = "items", .title_keys = "name", .id_keys = "num",
     .detail_url = "https://x.test/td/{v}", .detail_key = "num",
     .interval = 3600, .record_type = "t-deeptime", .free_tier = 1, .description = "d" },
+  /* The detail budget ROTATES across runs (test 70): two hops a run over a
+   * list of five, a scheduled row with no entity token. */
+  { .id = "T_DEEP_ROT", .name = "rotating detail budget", .url = "https://x.test/rlist",
+    .array_path = "items", .title_keys = "name", .id_keys = "num",
+    .detail_url = "https://x.test/rdet/{v}", .detail_key = "num", .detail_max = 2,
+    .interval = 3600, .record_type = "t-rot", .free_tier = 1, .description = "d" },
+  /* The same over a page_param walk that cycles (page_resume): the position
+   * belongs to the page cycle, and the hops do not rotate. */
+  { .id = "T_DEEP_ROT_PR", .name = "detail budget on a page cycle",
+    .url = "https://x.test/rpr?x=1", .array_path = "items", .title_keys = "name",
+    .id_keys = "num", .page_param = "page", .page_max = 1, .page_resume = 1,
+    .detail_url = "https://x.test/rdet/{v}", .detail_key = "num", .detail_max = 1,
+    .interval = 3600, .record_type = "t-rotpr", .free_tier = 1, .description = "d" },
 };
 HP_REGISTER_TABLE(T)
 
@@ -1433,6 +1529,213 @@ static const hp_source TZIPALL[] = {
     .interval = 3600, .record_type = "t-zipall", .free_tier = 1, .description = "d" },
 };
 HP_REGISTER_TABLE(TZIPALL)
+
+/* SESSIONS AND FORMS (hpengine.h `session`, `form_url`, `form_fields`). */
+static const hp_source TSESS[] = {
+  { .id = "TS_FORM", .name = "webforms search", .url = "https://x.test/ssearch",
+    .form_url = "https://x.test/sform",
+    .post_body = "__VIEWSTATE={form:__VIEWSTATE}&__EVENTVALIDATION={form:__EVENTVALIDATION}&q={q}",
+    .headers = { "X-Token: {form:__RequestVerificationToken}", NULL },
+    .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .record_type = "t-sform", .free_tier = 1, .description = "d" },
+  { .id = "TS_FORMFF", .name = "webforms {form} by form_fields", .url = "https://x.test/ssearch",
+    .form_url = "https://x.test/sform", .form_fields = "__EVENTVALIDATION, __VIEWSTATE",
+    .post_body = "{form}&q={q}",
+    .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .record_type = "t-sform", .free_tier = 1, .description = "d" },
+  { .id = "TS_FORMHID", .name = "webforms {form} every hidden", .url = "https://x.test/ssearch",
+    .form_url = "https://x.test/sform", .post_body = "{form}&q={q}",
+    .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .record_type = "t-sform", .free_tier = 1, .description = "d" },
+  { .id = "TS_SESS", .name = "session list + detail", .url = "https://x.test/sa?q={q}",
+    .session = 1, .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .detail_url = "https://x.test/sd/{v}", .detail_key = "id",
+    .record_type = "t-sess", .free_tier = 1, .description = "d" },
+  { .id = "TS_PLAIN", .name = "same endpoint, no session", .url = "https://x.test/sa?q={q}",
+    .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .detail_url = "https://x.test/sd/{v}", .detail_key = "id",
+    .record_type = "t-sess", .free_tier = 1, .description = "d" },
+};
+HP_REGISTER_TABLE(TSESS)
+/* Tests 72-74 (2026-12-19): three record shapes the engine could not read,
+ * each measured on a live upstream and rejected as ENGINE_GAP in batch 93 (first numbered 89)
+ * (docs/rejected-sources-batch93.camjpvendor.tsv / .osintcn.tsv).
+ *   72 object_map   records are the MEMBERS of an object (Ibaraki, Toyama)
+ *   73 json_attr    the JSON is HTML-escaped in an attribute (Hyogo)
+ *   74 string_path  the records are a STRING holding JSON (HKEX) or an HTML
+ *                   fragment (MOFCOM / SAMR jpaas data.html)
+ * The TM_LIVE_* rows carry the real URLs: with $HPT_LIVE_DIR pointing at
+ * bodies saved from them with curl, 72L/73L/74L read those bodies through the
+ * same stub (no network) and report what the engine made of them. */
+static const hp_source TMAP[] = {
+  { .id = "TM_OBJMAP", .name = "object map at the root", .url = "https://x.test/itv.json",
+    .object_map = 1, .array_path = ".", .title_keys = "an", .id_keys = "_key",
+    .lat_key = "lat", .lon_key = "lng",
+    .interval = 600, .record_type = "t-objmap", .free_tier = 1, .description = "d" },
+  { .id = "TM_OBJMAP_NOPATH", .name = "object map, no array_path (= the root)",
+    .url = "https://x.test/itv.json", .object_map = 1, .title_keys = "an", .id_keys = "_key",
+    .interval = 600, .record_type = "t-objmap", .free_tier = 1, .description = "d" },
+  { .id = "TM_OBJMAP_NESTED", .name = "object map under an envelope", .url = "https://x.test/omn",
+    .object_map = 1, .array_path = "data.cams", .title_keys = "name", .id_keys = "_key",
+    .link_keys = "_key", .link_tmpl = "https://x.test/kl/camimg/{v}.jpg", .link_prop = "snapshot_url",
+    .interval = 600, .record_type = "t-objmapn", .free_tier = 1, .description = "d" },
+  { .id = "TM_OBJMAP_OFF", .name = "the same map without object_map", .url = "https://x.test/itv.json",
+    .array_path = ".", .title_keys = "an", .id_keys = "_key",
+    .interval = 600, .record_type = "t-objmapoff", .free_tier = 1, .description = "d" },
+  { .id = "TM_ATTR", .name = "json in an html attribute", .url = "https://x.test/hyogo/",
+    .json_attr = "data-river-cameras", .array_path = ".", .title_keys = "camera_name",
+    .id_keys = "id", .lat_key = "latitude", .lon_key = "longitude",
+    .interval = 600, .record_type = "t-attr", .free_tier = 1, .description = "d" },
+  { .id = "TM_STRJSON", .name = "json inside a json string", .url = "https://x.test/tss.do?rowRange=2",
+    .string_path = "result", .array_path = "result", .title_keys = "TITLE", .id_keys = "NEWS_ID",
+    .total_path = "recordCnt",
+    .interval = 600, .record_type = "t-strjson", .free_tier = 1, .description = "d" },
+  { .id = "TM_STRJSON_OFF", .name = "the same without string_path", .url = "https://x.test/tss.do?rowRange=2",
+    .array_path = "result", .title_keys = "TITLE", .id_keys = "NEWS_ID",
+    .interval = 600, .record_type = "t-strjsonoff", .free_tier = 1, .description = "d" },
+  { .id = "TM_STRHTML", .name = "html anchors inside a json string",
+    .url = "https://x.test/api-gateway/jpaas-publish-server/front/page/build/unit?pageId=a",
+    .mode = HP_HTML, .string_path = "data.html", .href_must = "/art/",
+    .interval = 600, .record_type = "t-strhtml", .free_tier = 1, .description = "d" },
+  { .id = "TM_STRTABLE", .name = "an html table inside a json string",
+    .url = "https://x.test/api-gateway/jpaas-publish-server/front/page/build/unit?pageId=t",
+    .mode = HP_HTML, .string_path = "data.html", .table_must = "<th>", .title_keys = "名称",
+    .id_keys = "名称", .interval = 600, .record_type = "t-strtable", .free_tier = 1, .description = "d" },
+
+  /* The live upstreams (bodies saved 2026-12-19; see the note above). */
+  { .id = "TM_LIVE_IBARAKI", .name = "Ibaraki river cameras",
+    .url = "http://www.kasen.pref.ibaraki.jp/pc/ajax/itv.json",
+    .object_map = 1, .array_path = ".", .title_keys = "an", .id_keys = "_key",
+    .lat_key = "lat", .lon_key = "lng",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_TOYAMA_CAM", .name = "Toyama road cameras",
+    .url = "https://www.toyama-douro.toyama.toyama.jp/json/camera_master.json",
+    .object_map = 1, .array_path = ".", .title_keys = "name", .id_keys = "_key",
+    .lat_key = "lat", .lon_key = "lng",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_TOYAMA_SNOW", .name = "Toyama snow gauges",
+    .url = "https://www.toyama-douro.toyama.toyama.jp/json/snow_master.json",
+    .object_map = 1, .array_path = ".", .title_keys = "name", .id_keys = "_key",
+    .lat_key = "lat", .lon_key = "lng",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_TOYAMA_FREEZE", .name = "Toyama freeze sensors",
+    .url = "https://www.toyama-douro.toyama.toyama.jp/json/freeze_master.json",
+    .object_map = 1, .array_path = ".", .title_keys = "name", .id_keys = "_key",
+    .lat_key = "lat", .lon_key = "lng",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_HYOGO_RIVER", .name = "Hyogo river cameras", .url = "https://hyogo.kasenkanshi.info/",
+    .json_attr = "data-river-cameras", .array_path = ".", .title_keys = "camera_name",
+    .id_keys = "id", .lat_key = "latitude", .lon_key = "longitude",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_HYOGO_DAM", .name = "Hyogo dam cameras", .url = "https://hyogo.kasenkanshi.info/",
+    .json_attr = "data-dam-cameras", .array_path = ".", .title_keys = "camera_name",
+    .id_keys = "id", .lat_key = "latitude", .lon_key = "longitude",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_HKEX", .name = "HKEX title search",
+    .url = "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime"
+           "&category=0&market=SEHK&stockId=-1&documentType=-1&fromDate=20261216&toDate=20261218"
+           "&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=100&lang=E",
+    .string_path = "result", .array_path = "result", .title_keys = "TITLE", .id_keys = "NEWS_ID",
+    .total_path = "recordCnt",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_MOFCOM", .name = "MOFCOM announcements (jpaas data.html)",
+    .url = "https://www.mofcom.gov.cn/api-gateway/jpaas-publish-server/front/page/build/unit"
+           "?parseType=bulidstatic&webId=8f43c7ad3afc411fb56f281724b73708"
+           "&tplSetId=52551ea0e2c14bca8c84792f7aa37ead&pageType=column"
+           "&tagId=%E5%88%86%E9%A1%B5%E5%88%97%E8%A1%A8&editType=null"
+           "&pageId=e17b35bcd44d43908368d7e92c7bef00",
+    .mode = HP_HTML, .string_path = "data.html", .href_must = "/art/",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_SAMR", .name = "SAMR consumer-goods recalls (jpaas data.html)",
+    .url = "https://www.samrdprc.org.cn/api-gateway/jpaas-publish-server/front/page/build/unit"
+           "?parseType=bulidstatic&webId=VCswhVy4jx8aJOSwL9vnk&tplSetId=EUiBCTIffX3miw82HR5TP"
+           "&pageType=column&tagId=%E5%88%86%E9%A1%B5%E5%88%97%E8%A1%A8&editType=null"
+           "&pageId=WECv6bGROQomXvG1juqWU",
+    .mode = HP_HTML, .string_path = "data.html", .href_must = "/art/",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+};
+HP_REGISTER_TABLE(TMAP)
+
+/* A sink that COUNTS, for the live bodies (the capture above holds 64): data
+ * records, their distinct remote keys (rule 4 — emitted must be storable),
+ * and the notices beside them. */
+static int g_lc_n, g_lc_notices, g_lc_geo, g_lc_cap;
+static char **g_lc_keys;
+static char g_lc_first[512], g_lc_notice_types[256];
+static int lc_emit(struct intel_sink *s, const intel_item *it) {
+  (void)s;
+  const char *rt = it->record_type ? it->record_type : "";
+  if (!strncmp(rt, "collector-", 10)) {
+    g_lc_notices++;
+    size_t w = strlen(g_lc_notice_types);
+    snprintf(g_lc_notice_types + w, sizeof g_lc_notice_types - w, "%s%s", w ? "," : "", rt);
+    return 1;
+  }
+  if (g_lc_n == g_lc_cap) {
+    g_lc_cap = g_lc_cap ? g_lc_cap * 2 : 256;
+    g_lc_keys = realloc(g_lc_keys, (size_t)g_lc_cap * sizeof *g_lc_keys);
+  }
+  g_lc_keys[g_lc_n++] = strdup(it->remote_key ? it->remote_key : "");
+  if (it->has_geo) g_lc_geo++;
+  if (g_lc_n == 1)
+    snprintf(g_lc_first, sizeof g_lc_first, "%s | %s | %s", it->remote_key ? it->remote_key : "",
+             it->title ? it->title : "", it->link ? it->link : "");
+  return 1;
+}
+static int lc_strcmp(const void *a, const void *b) {
+  return strcmp(*(char *const *)a, *(char *const *)b);
+}
+/* -> records emitted; *distinct = distinct remote keys among them. */
+static int run_source_count(const char *id, int *distinct) {
+  for (int i = 0; i < g_lc_n; i++) free(g_lc_keys[i]);
+  g_lc_n = g_lc_notices = g_lc_geo = 0;
+  g_lc_first[0] = g_lc_notice_types[0] = 0;
+  const source_def *d = find_def(id);
+  if (!d) { printf("FAIL  no such source %s\n", id); g_fail++; return -1; }
+  intel_sink sink = { .ctx = NULL, .emit = lc_emit };
+  source_ctx ctx = { .source_id = id, .entity = NULL };
+  d->run(&ctx, &sink);
+  qsort(g_lc_keys, (size_t)g_lc_n, sizeof *g_lc_keys, lc_strcmp);
+  int dn = 0;
+  for (int i = 0; i < g_lc_n; i++) if (!i || strcmp(g_lc_keys[i], g_lc_keys[i - 1])) dn++;
+  *distinct = dn;
+  return g_lc_n;
+}
+/* A saved live body, whole (binary-safe), or NULL. Caller frees. */
+static char *live_body(const char *name, size_t *len) {
+  const char *dir = getenv("HPT_LIVE_DIR");
+  if (!dir || !*dir) return NULL;
+  char path[1024];
+  snprintf(path, sizeof path, "%s/%s", dir, name);
+  FILE *f = fopen(path, "rb");
+  if (!f) return NULL;
+  fseek(f, 0, SEEK_END);
+  long n = ftell(f);
+  fseek(f, 0, SEEK_SET);
+  char *b = n > 0 ? malloc((size_t)n + 1) : NULL;
+  if (b && fread(b, 1, (size_t)n, f) != (size_t)n) { free(b); b = NULL; }
+  fclose(f);
+  if (b) { b[n] = 0; *len = (size_t)n; }
+  return b;
+}
+/* Run one live row over its saved body; print and check what came out. A
+ * missing body is a skip, said so — the offline cases above are the gate. */
+static void live_case(const char *tag, const char *id, const char *file, const char *match) {
+  size_t len = 0;
+  char *b = live_body(file, &len);
+  if (!b) { printf("  skip  %s: %s (no $HPT_LIVE_DIR/%s)\n", tag, id, file); return; }
+  fx_reset();
+  fx_add_bin(match, 200, b, len);
+  int distinct = 0;
+  int n = run_source_count(id, &distinct);
+  printf("        %s: %s body=%zu bytes -> records=%d distinct_keys=%d geo=%d notices=%d [%s]\n"
+         "          first: %s\n", tag, id, len, n, distinct, g_lc_geo, g_lc_notices,
+         g_lc_notice_types, g_lc_first);
+  char what[160];
+  snprintf(what, sizeof what, "%s: %s reads the live body, every record a distinct key", tag, id);
+  ok(n > 0 && distinct == n && !strstr(g_lc_notice_types, "fetch-failure"), what);
+  free(b);
+}
 
 /* A ZIP of `n` STORED entries (no compression, so the test needs no zlib and
  * the payload bytes appear in the archive verbatim), with a central directory
@@ -1875,6 +2178,53 @@ int main(void) {
   rc = run_source("T_PAGE_NEXT", "x");
   ok(rc == 0 && g_ncap == 3 && g_ncalls == 2,
      "next_path pagination reads page 2 instead of discarding it");
+
+  /* 9e-206. HTTP 206 Partial Content to a request that sent no Range is the
+   *   server's own paging signal, and its body is the whole page. Measured
+   *   2026-12-22 on hubeau.eaufrance.fr: every page of a multi-page result
+   *   answers 206 (the LAST page too), with a "next" URL in the body and no
+   *   Content-Range; a one-page result answers 200. The engine accepted only
+   *   200, so six batch-95 Hub'Eau rows read nothing. */
+  {
+    fx_reset();
+    fx_add("/pn?q=", 206,
+      "{\"items\":[{\"name\":\"p1a\",\"id\":\"1\"},{\"name\":\"p1b\",\"id\":\"2\"}],"
+      "\"next\":\"https://x.test/pn2\"}");
+    fx_add("/pn2", 206,
+      "{\"items\":[{\"name\":\"p2a\",\"id\":\"3\"}],\"next\":null}");
+    rc = run_source("T_PAGE_NEXT", "x");
+    ok(rc == 0 && g_ncap == 3 && g_ncalls == 2 && cap_count("t-page", NULL) == 3,
+       "9e-206a: a 206 JSON page (no Range sent) is read, and its next link is walked");
+
+    /* Rule 1: the status does not make the body a feed. A 206 whose body is
+     * not the feed fails exactly as the same body on a 200 does. */
+    static const char *const NOTFEED =
+      "<!DOCTYPE html><html><head><title>Maintenance</title></head>"
+      "<body><p>Service temporarily unavailable</p></body></html>";
+    fx_reset();
+    fx_add("/pn?q=", 200, NOTFEED);
+    int rc200 = run_source("T_PAGE_NEXT", "x");
+    int n200 = g_ncap, f200 = cap_count("collector-fetch-failure", NULL);
+    fx_reset();
+    fx_add("/pn?q=", 206, NOTFEED);
+    int rc206 = run_source("T_PAGE_NEXT", "x");
+    if (!(rc206 == rc200 && g_ncap == n200 && f200 == 1 &&
+          cap_count("collector-fetch-failure", NULL) == 1 && cap_count("t-page", NULL) == 0))
+      printf("      200: rc=%d ncap=%d fail=%d  206: rc=%d ncap=%d fail=%d\n",
+             rc200, n200, f200, rc206, g_ncap, cap_count("collector-fetch-failure", NULL));
+    ok(rc206 == rc200 && g_ncap == n200 && f200 == 1 &&
+       cap_count("collector-fetch-failure", NULL) == 1 && cap_count("t-page", NULL) == 0,
+       "9e-206b: a 206 whose body is not the feed is a failed fetch, as on a 200 (rule 1)");
+
+    /* A 206 that IS a byte-range slice (Range sent / Content-Range back) is a
+     * piece of a document, never read as the answer, and not a silent empty. */
+    fx_reset();
+    fx_add("/pn?q=", FX_206_SLICE,
+      "{\"items\":[{\"name\":\"p1a\",\"id\":\"1\"}],\"next\":null}");
+    rc = run_source("T_PAGE_NEXT", "x");
+    ok(cap_count("t-page", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 1,
+       "9e-206c: a byte-range 206 slice is not read as the answer, and the run says so");
+  }
 
   /* 9d-bis. XML records reach the sink with their fields intact.
    * Before HP_XML existed, hp_run's switch fell through to hp_run_json, cJSON
@@ -6400,6 +6750,149 @@ int main(void) {
      g_ncap == 1 && strstr(g_cap[0].props, "\"ward\":\"Ogaki\"") != NULL,
      "58f: a CSV whose cells contain markup still stores its records");
 
+  /* 58h. AN XML DOCUMENT WHOSE RECORDS HAVE AN <html> CHILD IS NOT A PAGE.
+   *      Batch 95 (2026-12-22): althingi.is's XML API answers text/xml,
+   *      `<?xml …?><þingmannalisti>`, and every <þingmaður> carries an
+   *      element named <html> (links to the member's web pages) 423-959 bytes
+   *      in. "Names html in its first 2 KB" read four such documents as HTML
+   *      pages and the rows filed fetch-failures. The root decides now
+   *      (lib/feedlib.h, feed_body_is_html). The same body also carries
+   *      non-ASCII ATTRIBUTE names (`númer`), which an ASCII-only name class
+   *      cut to `@mer`. */
+  {
+    static const char ice[] =
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+      "<\xc3\xbeingmannalisti><!-- tilgreina m\xc3\xa1 \xc3\xbeingn\xc3\xbamer -->\n"
+      "<\xc3\xbeingma\xc3\xb0ur id='1347' n\xc3\xbamer='5'>"
+        "<nafn>Adda Mar\xc3\xad" "a</nafn>"
+        "<xml><n\xc3\xa1nar>https://x.test/x/?nr=1347</n\xc3\xa1nar></xml>"
+        "<html><l\xc3\xad" "fshlaup>https://x.test/cv/?nr=1347</l\xc3\xad" "fshlaup></html>"
+      "</\xc3\xbeingma\xc3\xb0ur>\n"
+      "<\xc3\xbeingma\xc3\xb0ur id='739' n\xc3\xbamer='6'>"
+        "<nafn>Adda B\xc3\xa1ra</nafn>"
+        "<html><l\xc3\xad" "fshlaup>https://x.test/cv/?nr=739</l\xc3\xad" "fshlaup></html>"
+      "</\xc3\xbeingma\xc3\xb0ur>\n"
+      "</\xc3\xbeingmannalisti>\n";
+    ok(!feed_body_is_html(ice),
+       "58h: a declared XML document with a non-html root is not an HTML page, "
+       "whatever its children are called");
+    fx_reset();
+    fx_add("/ice.xml", 200, ice);
+    g_ncap = 0;
+    rc = run_source("T_XML_ICE", NULL);
+    ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0 &&
+       cap_count("t-xmlice", NULL) == 2 && !strcmp(g_cap[0].title, "Adda Mar\xc3\xad" "a") &&
+       strstr(g_full[0], "\"html.l\xc3\xad" "fshlaup\":\"https://x.test/cv/?nr=1347\"") &&
+       strstr(g_full[0], "\"xml.n\xc3\xa1nar\":") &&
+       strstr(g_full[0], "\"@id\":\"1347\""),
+       "58h-bis: the non-ASCII array_path resolves and both records emit, "
+       "their <html> child stored as a field");
+    ok(g_ncap >= 1 && strstr(g_full[0], "\"@n\xc3\xbamer\":\"5\"") &&
+       !strstr(g_full[0], "\"@mer\""),
+       "58h-ter: a non-ASCII attribute name is kept whole, not cut at its "
+       "first non-ASCII byte");
+    fx_reset();
+    fx_add("/icea.xml", 200, ice);
+    g_ncap = 0;
+    rc = run_source("T_XML_ICE_AUTO", NULL);
+    ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0 &&
+       cap_count("t-xmlicea", NULL) == 2,
+       "58h-quater: with no array_path the non-ASCII record element is "
+       "auto-detected");
+
+    /* 58i. The controls: a real page is still a page on an XML row — tag
+     *      soup with no declaration, an XHTML page that DOES declare itself
+     *      XML, and a page that opens with a comment. */
+    static const char *pages[] = {
+      "<!DOCTYPE html><html><head><title>Just a moment...</title></head>"
+      "<body>Checking your browser before you continue.</body></html>",
+      "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC "
+      "\"-//W3C//DTD XHTML 1.0 Strict//EN\" \"x\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\">"
+      "<head><title>Not found</title></head><body>gone</body></html>",
+      "<?xml version=\"1.0\"?><html><body>Down</body></html>",
+      "<!-- served by nginx --><HTML><BODY>Access denied</BODY></HTML>",
+      "<head><meta charset=\"utf-8\"></head><html><body>x</body></html>",
+    };
+    for (size_t i = 0; i < sizeof pages / sizeof *pages; i++) {
+      char lbl[96];
+      snprintf(lbl, sizeof lbl, "58i: page %zu is still an HTML document", i);
+      ok(feed_body_is_html(pages[i]), lbl);
+    }
+    fx_reset();
+    fx_add("/ice.xml", 200, pages[1]);
+    g_ncap = 0;
+    rc = run_source("T_XML_ICE", NULL);
+    ok(cap_count("collector-fetch-failure", NULL) == 1 && cap_count("t-xmlice", NULL) == 0,
+       "58i-bis: an XHTML page served to an XML row is a fetch failure, not "
+       "records");
+    /* And the ASCII form of the 58h shape: a declared XML register whose
+     * records carry an <html> link element is data. RSS with a DOCTYPE
+     * naming its own root is too. */
+    ok(!feed_body_is_html("<?xml version=\"1.0\"?><members><m><html>https://x/</html></m>"
+                        "<m><html>https://y/</html></m></members>"),
+       "58i-ter: a declared XML register with <html> children is not a page");
+    ok(!feed_body_is_html("<!DOCTYPE rss PUBLIC \"-//Netscape\" \"x\"><rss><channel>"
+                        "<item><html>a</html></item></channel></rss>"),
+       "58i-quater: a DOCTYPE naming another root is not a page");
+    ok(!feed_body_is_html("<rdf:RDF><item><html>a</html></item></rdf:RDF>"),
+       "58i-quinquies: a namespace-prefixed root is not a page");
+  }
+
+  /* 58j. (PR #167, folded in.) The RSS control, measured 2026-12-22 on
+   *      www.wxyz.com/news/local-news.rss and its Scripps sister feeds (and the
+   *      registered JO48_NEWS_Q56236576, www.wcpo.com): an RSS document whose
+   *      first item carries an Instant Articles page, `<![CDATA[<html
+   *      lang="en">`, in <content:encoded> within the first 2 KB. The root is
+   *      <rss>, so it is a feed and both items are stored; the 2 KB substring
+   *      test used to read the CDATA's <html> and refuse the feed as a page.
+   *      58j-bis is the same feed with no XML declaration: an rss root is a
+   *      feed on its own. */
+  {
+    static const char scripps_body[] =
+      "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" "
+      "version=\"2.0\"><channel><title>Metro News</title>"
+      "<item><title>A</title><link>https://x.test/a</link>"
+      "<content:encoded><![CDATA[<html lang=\"en\"><head><meta charset=\"utf-8\">"
+      "</head><p>a</p></html>]]></content:encoded></item>"
+      "<item><title>B</title><link>https://x.test/b</link></item>"
+      "</channel></rss>";
+    char scripps_decl[sizeof scripps_body + 64];
+    snprintf(scripps_decl, sizeof scripps_decl,
+             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n%s", scripps_body);
+    fx_reset();
+    fx_add("/rss.xml", 200, scripps_decl);
+    g_ncap = 0;
+    rc = run_source("T_XML_DOTTED", NULL);
+    ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0 && g_ncap == 2,
+       "58j: an RSS whose item content embeds an <html> page is a feed, and both "
+       "items are stored");
+    fx_reset();
+    fx_add("/rss.xml", 200, scripps_body);
+    g_ncap = 0;
+    rc = run_source("T_XML_DOTTED", NULL);
+    ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0 && g_ncap == 2,
+       "58j-bis: the same feed with no XML declaration (root <rss>) is still a "
+       "feed, both items stored");
+  }
+  /* 58j-ter: the same test still knows a page — an XHTML document with an XML
+   *      declaration, a page with a comment ahead of its <html> root, an
+   *      uppercase <HTML> root — and an Atom feed or an undeclared RSS whose
+   *      CDATA embeds a page is not one. */
+  ok(feed_body_is_html("<?xml version=\"1.0\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD "
+                       "XHTML 1.0//EN\" \"x\"><html><body>Just a moment</body></html>") &&
+     feed_body_is_html("<!-- cache --><html><head><title>t</title></head></html>") &&
+     feed_body_is_html("<?xml version=\"1.0\"?><HTML><body>x</body></HTML>") &&
+     !feed_body_is_html("<?xml version=\"1.0\"?><feed xmlns=\"http://www.w3.org/2005/Atom\">"
+                        "<entry><content type=\"html\"><![CDATA[<html>x</html>]]>"
+                        "</content></entry></feed>") &&
+     !feed_body_is_html("<feed xmlns=\"http://www.w3.org/2005/Atom\"><entry><content>"
+                        "<![CDATA[<html>x</html>]]></content></entry></feed>") &&
+     !feed_body_is_html("<rss version=\"2.0\"><channel><item><description>"
+                        "<![CDATA[<!DOCTYPE html><html></html>]]></description>"
+                        "</item></channel></rss>"),
+     "58j-ter: the root element decides — an html doctype or <html> root is a "
+     "page, an rss/feed root or an XML declaration before another root is not");
+
   /* 58g. HTML mode, where hp_body_is_html cannot discriminate because the data
    *      IS a page — so only the refusal's own WORDS can, and `unreadable` is
    *      set only when one of them fires. A listing that simply matched no
@@ -7831,6 +8324,259 @@ int main(void) {
   rc = run_source("TELEGRAM_CHANNEL_PREVIEW", "durov");
   ok(rc == 0 && g_ncap == 2, "69b: a channel keeps its own link and its post, not telegram.org's chrome");
 
+
+  /* 67. A JavaScript literal (hp_source.json_lenient, lib/json5.c). */
+  fx_reset();
+  fx_add("/point.json5", 200,
+    "// road cameras\n"
+    "var points = [{point_id:'0101',office_id:'matsue',name:'\xE5\xA4\xA7\xE5\xB7\x9D\xE7\xAB\xAF',"
+    "note:'he said \"hi\" it\\'s',lat:35.378334,lng:133.031665,camera_stat:0,},\n"
+    " /* second */ {point_id:'0102', name:'B', \"quoted\": \"a: b, c\", lat:+35.5, lng:.5,"
+    " hex:0x1F, n:NaN, tags:['x','y',],},\n];\n");
+  g_ncap = 0; rc = run_source("T_JSON5", NULL);
+  ok(rc == 0 && cap_count("t-json5", NULL) == 2,
+     "67a: unquoted keys, single quotes, comments, a trailing comma and `var x =` read as two records");
+  ok(g_ncap >= 1 && !strcmp(g_cap[0].title, "\xE5\xA4\xA7\xE5\xB7\x9D\xE7\xAB\xAF") &&
+     strstr(g_cap[0].key, "T_JSON5|0101") != NULL &&
+     strstr(g_cap[0].props, "\"office_id\":\"matsue\"") != NULL,
+     "67a: the record keeps its name, its id and every other field");
+  ok(g_ncap >= 1 && strstr(g_cap[0].props, "\"snapshot_url\":\"https://x.test/snapshot/0101.jpg\"") != NULL,
+     "67a: link_prop stamps the link the row built into the record");
+  ok(g_ncap >= 1 && strstr(g_cap[0].props, "he said \\\"hi\\\" it's") != NULL,
+     "67b: a double quote inside a single-quoted string is escaped, an escaped apostrophe is not");
+  ok(g_ncap >= 2 && strstr(g_cap[1].props, "\"quoted\":\"a: b, c\"") != NULL &&
+     strstr(g_cap[1].props, "\"hex\":31") != NULL && strstr(g_cap[1].props, "\"tags.1\":\"y\"") != NULL,
+     "67c: text inside a JSON string is left alone; hex is re-spelled; a nested trailing comma is dropped");
+  /* JSON has no NaN: it is stored as null, which the flatten keeps since
+   * #143 (a null is a value the upstream sent), and never as a number. */
+  ok(g_ncap >= 2 && strstr(g_cap[1].props, "\"n\":null") != NULL,
+     "67c: NaN reads as null, not as a number");
+  /* 67d. THE CONTROL: the same body on a row that did not declare it is not
+   * read, so a strict row cannot start accepting what is not JSON. */
+  fx_reset();
+  fx_add("/strict.json5", 200, "[{point_id:'0101',name:'A'}]");
+  g_ncap = 0; rc = run_source("T_JSON5_OFF", NULL);
+  ok(cap_count("t-json5-off", NULL) == 0, "67d: a row that is not declared lenient still refuses a literal");
+  /* 67e. A page that is not a literal stays unread on a lenient row too. */
+  fx_reset();
+  fx_add("/point.json5", 200, "<html><body>Access Denied</body></html>");
+  g_ncap = 0; rc = run_source("T_JSON5", NULL);
+  ok(cap_count("t-json5", NULL) == 0, "67e: an HTML page served for a lenient row is not data");
+
+  /* 68. A page whose records are its images (hp_source.img_must). */
+  fx_reset();
+  fx_add("/cam/list/wall.aspx", 200,
+    "<html><body><img src=\"/logo.png\" alt=\"site logo\">"
+    "<table><tr><td><a href=\"javascript:open('001')\">"
+    "<img class=\"Image\" src=\"../../img/cameraImage/20261211/0910/133500000001_M.jpg\" alt=\"\" /></a>"
+    "<table><tr><th>\xE5\xB1\x80</th><td>Station One</td></tr><tr><th>river</th><td>Nishiki</td></tr></table></td>"
+    "<td><img class=\"Image\" src=\"../../img/cameraImage/20261211/0910/133500000002_M.jpg\" alt=\"\" />"
+    "<script>var x = '<b>not text</b>';</script><div>Station Two</div></td>"
+    "<td><img src=\"../../img/cameraImage/20261211/0920/133500000001_M.jpg\" alt=\"\" /><div>Station One again</div></td>"
+    "</tr></table></body></html>");
+  g_ncap = 0; rc = run_source("T_IMG", NULL);
+  ok(rc == 0 && cap_count("t-img", NULL) == 2,
+     "68a: one record per matching <img>; the logo is not one; a camera seen twice is one record");
+  ok(g_ncap >= 1 && strstr(g_cap[0].key, "T_IMG|133500000001_M.jpg") != NULL &&
+     strstr(g_cap[0].props, "\"image_url\":\"https://x.test/img/cameraImage/20261211/0910/133500000001_M.jpg\"") != NULL,
+     "68a: img_id_basename keys on the file name; the src is resolved against the page");
+  ok(g_ncap >= 1 && strstr(g_cap[0].title, "Station One") != NULL && strstr(g_cap[0].title, "Nishiki") != NULL &&
+     strstr(g_cap[0].title, "Station Two") == NULL,
+     "68b: an image with no alt is titled by the page text that follows it, up to the next camera");
+  ok(g_ncap >= 2 && strstr(g_cap[1].props, "Station Two") != NULL && strstr(g_cap[1].props, "not text") == NULL,
+     "68b: a script between two images is not the camera's text");
+  fx_reset();
+  fx_add("/traffic/camera.html", 200,
+    "<h2>E5A</h2><figure><img src=\"https://cdn-pic.x.test/l/HN009.jpg\" alt=\"Asari IC - Zenibako IC\"></figure>"
+    "<div><h3>Asari IC - Zenibako IC</h3><p>camera: Hariusu</p></div>"
+    "<figure><img data-src=\"https://cdn-pic.x.test/l/HN001.jpg\" src=\"data:image/gif;base64,R0lG\"></figure>"
+    "<p>camera: Shinkawa</p><a href=\"/other.html\">elsewhere</a>");
+  g_ncap = 0; rc = run_source("T_IMG_URL", NULL);
+  ok(rc == 0 && cap_count("t-imgurl", NULL) == 2,
+     "68c: two stills are two records, and the page's anchor is not a third");
+  ok(g_ncap >= 1 && !strcmp(g_cap[0].title, "Asari IC - Zenibako IC") &&
+     strstr(g_cap[0].key, "T_IMG_URL|https://cdn-pic.x.test/l/HN009.jpg") != NULL &&
+     strstr(g_cap[0].props, "camera: Hariusu") != NULL,
+     "68c: the alt text is the title, the url is the identity, the text beside it is kept as context");
+  ok(g_ncap >= 2 && strstr(g_cap[1].props, "\"image_url\":\"https://cdn-pic.x.test/l/HN001.jpg\"") != NULL &&
+     strstr(g_cap[1].title, "Shinkawa") != NULL,
+     "68d: a lazy-loaded image is read from data-src, not from its placeholder");
+
+  /* 71. THE DETAIL BUDGET ROTATES ACROSS RUNS (2026-12-13). Every run used to
+   * start its hops at record 0, so a row whose budget ran out part-way
+   * deepened the same head for ever: vn-admin-districts 290 of 696 every run.
+   * Two hops a run over five records: run 1 reads 1-2, run 2 reads 3-4, run 3
+   * reads 5 and wraps, and every record has been deepened once. */
+  {
+    static const char *rlist =
+      "{\"items\":[{\"name\":\"a\",\"num\":\"1\"},{\"name\":\"b\",\"num\":\"2\"},"
+      "{\"name\":\"c\",\"num\":\"3\"},{\"name\":\"d\",\"num\":\"4\"},"
+      "{\"name\":\"e\",\"num\":\"5\"}]}";
+    #define ROT_FX() do { fx_reset(); \
+      fx_add("/rdet/1", 200, "{\"who\":\"one\"}");   fx_add("/rdet/2", 200, "{\"who\":\"two\"}"); \
+      fx_add("/rdet/3", 200, "{\"who\":\"three\"}"); fx_add("/rdet/4", 200, "{\"who\":\"four\"}"); \
+      fx_add("/rdet/5", 200, "{\"who\":\"five\"}");  fx_add("/rlist", 200, rlist); } while (0)
+    /* Which of the five records this run deepened, as a 5-char map ("DDPPP"). */
+    char map[8];
+    #define ROT_MAP() do { memset(map, 0, sizeof map); int mi_ = 0; \
+      for (int i = 0; i < g_ncap && mi_ < 5; i++) { \
+        if (strcmp(g_cap[i].rtype, "t-rot")) continue; \
+        map[mi_++] = strstr(g_cap[i].props, "\"_detail_pending\":true") ? 'P' \
+                   : strstr(g_cap[i].props, "\"detail.who\"") ? 'D' : '?'; } } while (0)
+    const cap *tn = NULL;
+
+    /* 71a. No stored position: hops 1-2, the rest pending, and the stop is
+     * stored as the next run's start. */
+    ROT_FX();
+    rc = run_source_resume("T_DEEP_ROT", NULL, NULL);
+    ROT_MAP();
+    tn = NULL;
+    cap_count("collector-truncation-notice", &tn);
+    ok(rc == 0 && cap_count("t-rot", NULL) == 5 && g_ncalls == 3 && !strcmp(map, "DDPPP"),
+       "71a: run 1 deepens records 1-2 and emits 3-5 pending");
+    ok(g_res_set && !strcmp(g_res_out, "d=2"),
+       "71a: the budget's stopping point is stored as the next run's start (d=2)");
+    ok(tn && strstr(tn->props, "\"window_start\":0") && strstr(tn->props, "\"window_end\":2") &&
+       strstr(tn->props, "\"next_run_starts_at\":2") &&
+       strstr(tn->props, "\"pending_after_window\":3") &&
+       strstr(tn->props, "\"detail_budget_hit\":\"count\"") &&
+       strstr(tn->title, "deepened 2 of 5 records (3 pending): hops read records 1-2 of 5") &&
+       strstr(tn->props, "this run's detail hops read records 1-2 of 5; the per-run "
+                         "detail request budget ran out"),
+       "71a: the notice names the window it read (records 1-2 of 5) and where the next run starts");
+
+    /* 71b. Resumed at d=2: records 1-2 are emitted pending WITHOUT a request,
+     * the hops read 3-4, and 4 is stored. */
+    ROT_FX();
+    rc = run_source_resume("T_DEEP_ROT", NULL, "d=2");
+    ROT_MAP();
+    tn = NULL;
+    cap_count("collector-truncation-notice", &tn);
+    ok(rc == 0 && g_ncalls == 3 && !strcmp(map, "PPDDP") &&
+       g_ncap >= 4 && strstr(g_cap[2].props, "\"detail.who\":\"three\"") &&
+       strstr(g_cap[3].props, "\"detail.who\":\"four\"") && strstr(g_last_url, "/rdet/4"),
+       "71b: run 2 starts its hops at record 3 (no request for 1 or 2) and deepens 3-4");
+    ok(g_res_set && !strcmp(g_res_out, "d=4"), "71b: and stores d=4");
+    ok(tn && strstr(tn->props, "\"window_start\":2") && strstr(tn->props, "\"window_end\":4") &&
+       strstr(tn->props, "\"pending_before_window\":2") &&
+       strstr(tn->props, "\"pending_after_window\":1") &&
+       strstr(tn->props, "\"detail_pending\":3") &&
+       strstr(tn->title, "hops read records 3-4 of 5") &&
+       strstr(tn->props, "records 3-4 of 5, starting where the previous run's budget stopped"),
+       "71b: the notice counts the 2 records before the window and the 1 after it");
+
+    /* 71c. Resumed at d=4: record 5 is deepened, the list ends with budget
+     * left, and the position is CLEARED so run 4 starts again at record 1.
+     * The budget did not run out, and the notice says so. */
+    ROT_FX();
+    rc = run_source_resume("T_DEEP_ROT", NULL, "d=4");
+    ROT_MAP();
+    tn = NULL;
+    cap_count("collector-truncation-notice", &tn);
+    ok(rc == 0 && g_ncalls == 2 && !strcmp(map, "PPPPD"),
+       "71c: run 3 deepens record 5 only");
+    ok(g_res_set && g_res_out[0] == 0,
+       "71c: the hops reached the end, so the position is cleared (the rotation starts over)");
+    ok(tn && strstr(tn->props, "\"detail_budget_hit\":\"none\"") &&
+       strstr(tn->props, "\"next_run_starts_at\":0") &&
+       strstr(tn->props, "\"pending_before_window\":4") &&
+       strstr(tn->props, "\"pending_after_window\":0") &&
+       strstr(tn->props, "the next run's hops start again at the first record"),
+       "71c: the notice says the window reached the end and the next run starts at 0");
+
+    /* 71d. A position that is not ours (a page URL, a date window, garbage, a
+     * negative) is treated as absent: the hops start at record 1. */
+    static const char *foreign[] = { "https://x.test/rlist?page=3", "w=2026-01-01",
+                                     "d=abc", "d=-3", "d=2x" };
+    int all_from_zero = 1;
+    for (size_t f = 0; f < sizeof foreign / sizeof *foreign; f++) {
+      ROT_FX();
+      rc = run_source_resume("T_DEEP_ROT", NULL, foreign[f]);
+      ROT_MAP();
+      if (rc != 0 || strcmp(map, "DDPPP") || strcmp(g_res_out, "d=2")) {
+        all_from_zero = 0;
+        printf("        (token \"%s\": map %s, stored \"%s\")\n", foreign[f], map, g_res_out);
+      }
+    }
+    ok(all_from_zero, "71d: a token of another shape reads as no position (hops start at record 1)");
+
+    /* 71e. A position past the end of a list that SHRANK: no hop this run, and
+     * the rotation starts over rather than staying past the end for ever. */
+    ROT_FX();
+    rc = run_source_resume("T_DEEP_ROT", NULL, "d=40");
+    ROT_MAP();
+    ok(rc == 0 && g_ncalls == 1 && !strcmp(map, "PPPPP") && g_res_set && g_res_out[0] == 0,
+       "71e: a stored start past the end deepens nothing and clears the position");
+    tn = NULL;
+    cap_count("collector-truncation-notice", &tn);
+    ok(tn && strstr(tn->title, "hops read no record (the stored start, record 41, is past "
+                               "the end of 5)") &&
+       strstr(tn->props, "\"window_start\":5") && strstr(tn->props, "\"window_end\":5") &&
+       strstr(tn->props, "\"stored_start\":40") &&
+       strstr(tn->props, "\"pending_before_window\":5"),
+       "71e: the notice says no record was read and names the stored start past the end");
+
+    /* 71f. Page 1 refused: no record reached the hop, so the run says nothing
+     * about the rotation and the stored position is left as it was. */
+    fx_reset();
+    fx_add("/rlist", 500, "{\"error\":\"down\"}");
+    rc = run_source_resume("T_DEEP_ROT", NULL, "d=2");
+    ok(!g_res_set, "71f: a run that read no record leaves the stored position untouched");
+
+    /* 71g. A budget that covers the whole list stores nothing, as before. */
+    fx_reset();
+    fx_add("/rdet/", 200, "{\"who\":\"x\"}");
+    fx_add("/rlist", 200, "{\"items\":[{\"name\":\"a\",\"num\":\"1\"},{\"name\":\"b\",\"num\":\"2\"}]}");
+    rc = run_source_resume("T_DEEP_ROT", NULL, NULL);
+    ok(rc == 0 && g_ncalls == 3 && !g_res_set &&
+       cap_count("collector-truncation-notice", NULL) == 0,
+       "71g: every record deepened in one run -> no position written, no notice");
+
+    /* 71h. An entity run does not rotate, whatever it is handed. */
+    fx_reset();
+    fx_add("/detail/1", 200, "{\"role\":\"first\"}");
+    fx_add("/detail/", 200, "{\"role\":\"x\"}");
+    fx_add("/list?q=", 200, "{\"items\":[{\"name\":\"A\",\"num\":\"1\"},"
+                            "{\"name\":\"B\",\"num\":\"2\"},{\"name\":\"C\",\"num\":\"3\"}]}");
+    rc = run_source_resume("T_DEEP", "acme", "d=1");
+    ok(rc == 0 && g_ncap >= 1 && strstr(g_cap[0].props, "\"detail.role\":\"first\"") &&
+       !(g_res_set && !strncmp(g_res_out, "d=", 2)),
+       "71h: an entity run starts its hops at record 1 and stores no rotation");
+
+    /* 71i. A page_resume row owns its position: a d= token is not read as a
+     * rotation, and none is written. */
+    fx_reset();
+    fx_add("/rdet/", 200, "{\"who\":\"x\"}");
+    fx_add("/rpr", 200, "{\"items\":[{\"name\":\"a\",\"num\":\"1\"},{\"name\":\"b\",\"num\":\"2\"}]}");
+    rc = run_source_resume("T_DEEP_ROT_PR", NULL, "d=1");
+    {
+      int first_deep = g_ncap >= 1 && !strcmp(g_cap[0].rtype, "t-rotpr") &&
+                       strstr(g_cap[0].props, "\"detail.who\"") != NULL;
+      ok(rc == 0 && first_deep && !(g_res_set && !strncmp(g_res_out, "d=", 2)),
+         "71i: on a page_resume row the hops start at record 1 and no d= position is stored");
+    }
+
+    /* 71j. The CLOCK, not the count, stops the hops (test 38's fixture): the
+     * first record the clock refused is where the next run starts. */
+    setenv("JO_HP_DETAIL_SEC", "1", 1);
+    fx_reset();
+    fx_add("/td/", 200, "{\"ok\":1}");
+    fx_add("/tl", 200, "{\"items\":[{\"name\":\"a\",\"num\":\"1\"},"
+           "{\"name\":\"b\",\"num\":\"2\"},{\"name\":\"c\",\"num\":\"3\"}]}");
+    g_fx_delay_ms = 600;
+    rc = run_source_resume("T_DEEP_TIME", NULL, NULL);
+    g_fx_delay_ms = 0;
+    unsetenv("JO_HP_DETAIL_SEC");
+    tn = NULL;
+    cap_count("collector-truncation-notice", &tn);
+    ok(rc == 0 && g_ncalls == 3 && g_res_set && !strcmp(g_res_out, "d=2") &&
+       tn && strstr(tn->props, "\"detail_budget_hit\":\"time\"") &&
+       strstr(tn->title, "hops read records 1-2 of 3"),
+       "71j: a run the clock stopped stores the first record it refused (d=2) as the next start");
+    #undef ROT_FX
+    #undef ROT_MAP
+  }
+
   /* 70. Review 2026-12-13 (engine3). */
   /* 70a. The expanded {key} never reaches a stored record: "endpoint" and
    *      "detail_url" carry the literal {key}; the request still sends it. */
@@ -7998,6 +8744,543 @@ int main(void) {
     ok(n1 == -1 && n2 == -1 && n3 == 0,
        "70h: VJSON object-with-no-array page 1 is -1; \"*\" over an empty array is an honest 0");
   }
+
+  /* 71. SESSIONS AND FORMS (hpengine.h `session`, `form_url`). */
+  {
+    static const char FORM[] =
+      "<html><!-- <input type=\"hidden\" name=\"__VIEWSTATE\" value=\"OLD\"> -->"
+      "<form method=\"post\"><input type=\"hidden\" name=\"__VIEWSTATE\" "
+      "value=\"dDw+a/b==&amp;\"><INPUT TYPE=HIDDEN NAME=__EVENTVALIDATION VALUE=ev1>"
+      "<input type='hidden' name='__RequestVerificationToken' value='rvt 9'>"
+      "<input type=\"text\" name=\"q\"></form></html>";
+    static const char ITEMS[] = "{\"items\":[{\"id\":\"1\",\"name\":\"A\"}]}";
+
+    /* 71a. the form's GET starts the session; the search POST carries the
+     *      cookie, the lifted state URL-encoded, and the form's content type */
+    fx_reset();
+    int s0 = g_sess_new, f0 = g_sess_free;
+    fx_add_cookie("/sform", 200, FORM, "ASP.NET_SessionId=s1");
+    fx_add("/ssearch", 200, ITEMS);
+    rc = run_source("TS_FORM", "smith");
+    ok(rc == 0 && g_ncap == 1 && g_ncalls == 2, "71a: form GET then search POST, one record");
+    ok(!g_call_cookie[0][0] && !strcmp(g_call_cookie[1], "ASP.NET_SessionId=s1"),
+       "71a: the cookie the form's GET set rides the search POST");
+    ok(!strcmp(g_last_body, "__VIEWSTATE=dDw%2Ba%2Fb%3D%3D%26&__EVENTVALIDATION=ev1&q=smith"),
+       "71a: {form:NAME} lifted (comment skipped, entities decoded) and URL-encoded");
+    ok(strstr(g_last_hdrs, "X-Token: rvt 9\n") != NULL,
+       "71a: {form:NAME} expands in a header too, as written (not URL-encoded)");
+    ok(strstr(g_last_hdrs, "Content-Type: application/x-www-form-urlencoded") != NULL,
+       "71a: a form row posts as the form does, not as JSON");
+    ok(strstr(g_call_hdrs[0], "Accept: text/html") && !strstr(g_call_hdrs[0], "Content-Type"),
+       "71a: the form page is asked for as HTML, with no body type");
+    ok(g_sess_new == s0 + 1 && g_sess_free == f0 + 1,
+       "71a: one jar for the run, discarded when the run ends");
+
+    /* 71b. {form} = form_fields, in their order */
+    fx_reset();
+    fx_add_cookie("/sform", 200, FORM, "S=1");
+    fx_add("/ssearch", 200, ITEMS);
+    rc = run_source("TS_FORMFF", "x");
+    ok(rc == 0 && !strcmp(g_last_body, "__EVENTVALIDATION=ev1&__VIEWSTATE=dDw%2Ba%2Fb%3D%3D%26&q=x"),
+       "71b: {form} sends form_fields, in form_fields order");
+    /* 71c. {form} with no form_fields = every hidden input, page order */
+    fx_reset();
+    fx_add("/sform", 200, FORM);
+    fx_add("/ssearch", 200, ITEMS);
+    rc = run_source("TS_FORMHID", "x");
+    ok(rc == 0 && !strcmp(g_last_body, "__VIEWSTATE=dDw%2Ba%2Fb%3D%3D%26&__EVENTVALIDATION=ev1"
+                                       "&__RequestVerificationToken=rvt%209&q=x"),
+       "71c: {form} alone sends every hidden input, in page order");
+
+    /* 71d. a form page lacking a declared field: a disclosed failure, the
+     *      search never sent */
+    fx_reset();
+    fx_add("/sform", 200, "<form><input type=hidden name=__VIEWSTATE value=v>"
+                          "<input type=hidden name=__RequestVerificationToken value=t></form>");
+    fx_add("/ssearch", 200, ITEMS);
+    rc = run_source("TS_FORM", "smith");
+    const cap *ff = NULL;
+    ok(rc < 0 && g_ncalls == 1, "71d: missing __EVENTVALIDATION -> rc<0, search not sent");
+    ok(cap_count("collector-fetch-failure", &ff) == 1 && ff &&
+       strstr(ff->props, "\"missing_fields\":[\"__EVENTVALIDATION\"]") &&
+       strstr(ff->props, "\"stage\":\"form_url\"") &&
+       strstr(ff->props, "\"url\":\"https://x.test/sform\""),
+       "71d: the notice names the form, the stage and the missing field");
+    ok(g_ncap == 1, "71d: nothing but the notice is stored");
+    /* 71e. {form} alone on a page with no hidden input */
+    fx_reset();
+    fx_add("/sform", 200, "<form><input name=q></form>");
+    rc = run_source("TS_FORMHID", "x");
+    ok(rc < 0 && g_ncalls == 1 && cap_count("collector-fetch-failure", NULL) == 1,
+       "71e: {form} with no hidden input on the page is a disclosed failure");
+    /* 71f. the form page refused */
+    fx_reset();
+    fx_add("/sform", 503, "<html>busy</html>");
+    rc = run_source("TS_FORM", "smith");
+    ff = NULL;
+    ok(rc < 0 && g_ncalls == 1 && cap_count("collector-fetch-failure", &ff) == 1 && ff &&
+       strstr(ff->props, "\"http_status\":503") && !strstr(ff->props, "missing_fields"),
+       "71f: a refused form page is a disclosed failure with its status");
+
+    /* 71g. session=1: the cookie the list set rides the detail hop */
+    fx_reset();
+    fx_add_cookie("/sa?q=", 200, ITEMS, "SID=s1");
+    fx_add("/sd/1", 200, "{\"x\":1}");
+    rc = run_source("TS_SESS", "a");
+    ok(rc == 0 && g_ncalls == 2 && !g_call_cookie[0][0] && !strcmp(g_call_cookie[1], "SID=s1"),
+       "71g: session=1 carries request 1's cookie to request 2 (the detail hop)");
+    /* 71h. no leakage: another row, and the same row's next run, start empty */
+    fx_reset();
+    fx_add_cookie("/sa?q=", 200, ITEMS, "SID=s2");
+    fx_add("/sd/1", 200, "{\"x\":1}");
+    rc = run_source("TS_PLAIN", "a");
+    ok(rc == 0 && g_ncalls == 2 && !g_call_cookie[0][0] && !g_call_cookie[1][0],
+       "71h: a row without session keeps no cookie, and sees none of TS_SESS's");
+    fx_reset();
+    fx_add("/sa?q=", 200, ITEMS);
+    fx_add("/sd/1", 200, "{\"x\":1}");
+    rc = run_source("TS_SESS", "a");
+    ok(rc == 0 && !g_call_cookie[0][0] && !g_call_cookie[1][0],
+       "71h: the next run of the session row starts with an empty jar");
+    ok(g_sess_new == g_sess_free && g_sess_absorb == g_sess_new,
+       "71h: every jar was freed and its run folded into the caller's client");
+    char *dj = hp_describe_json("TS_FORMFF");
+    ok(dj && strstr(dj, "\"form_url\":\"https://x.test/sform\"") &&
+       strstr(dj, "\"form_fields\":\"__EVENTVALIDATION, __VIEWSTATE\""),
+       "71i: hp_describe_json lists form_url and form_fields");
+    free(dj);
+  }
+
+  /* 101. empty_when (hpengine.h): the upstream's OWN "nothing matched" page.
+   *
+   * THE GAP, measured on this engine before the field existed (2026-12-21,
+   * the batch-95 FILTER_UNCHECKED rows): the site's no-results page — an
+   * HTML document with no record anchor and the words "No results found" —
+   * was the honest empty on an HTML row (rc 0, nothing filed), but on a JSON,
+   * XML and CSV row it filed a collector-fetch-failure ("the body is an HTML
+   * document"), and a JSON `{"message":"No results found","count":0}` filed
+   * array-path-missing, whose remedy is to re-point a path that is fine. The
+   * (c) cases below are those readings, kept as the controls: a body with
+   * neither records nor the declared text is reported exactly as before. */
+  {
+    static const char *NR_PAGE =
+      "<!DOCTYPE html><html><head><title>Search</title></head><body>"
+      "<a href=\"/about\">About us</a><p>No results found</p></body></html>";
+    static const char *OTHER_PAGE =
+      "<!DOCTYPE html><html><head><title>Search</title></head><body>"
+      "<a href=\"/about\">About us</a><p>Please refine your query</p></body></html>";
+    const char *ids[]  = { "T_EW_JSON", "T_EW_XML", "T_EW_CSV" };
+    const char *pats[] = { "/ewj?q=", "/ewx?q=", "/ewc.csv?q=" };
+    for (int i = 0; i < 3; i++) {
+      char what[256];
+      /* (a) the declared text, no records: an honest empty, nothing filed. */
+      fx_reset(); fx_add(pats[i], 200, NR_PAGE); g_ncap = 0;
+      rc = run_source(ids[i], "zzqx");
+      snprintf(what, sizeof what, "101a: %s: the upstream's no-results page is "
+               "rc 0, no record, no fetch-failure or shape notice", ids[i]);
+      ok(rc == 0 && g_ncap == 0, what);
+      /* (c) the control: the same page without the text files as before. */
+      fx_reset(); fx_add(pats[i], 200, OTHER_PAGE); g_ncap = 0;
+      rc = run_source(ids[i], "zzqx");
+      snprintf(what, sizeof what, "101c: %s: an HTML page WITHOUT the text is "
+               "still a fetch failure", ids[i]);
+      ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 1, what);
+    }
+
+    /* JSON envelope: the message the API answers instead of an array. */
+    fx_reset();
+    fx_add("/ewj?q=", 200, "{\"message\":\"No matching companies\",\"count\":0}");
+    g_ncap = 0; rc = run_source("T_EW_JSON", "zzqx");
+    ok(rc == 0 && g_ncap == 0,
+       "101a: a JSON {\"message\":<declared text>} is an honest empty, no array-path-missing");
+    fx_reset();
+    fx_add("/ewj?q=", 200, "{\"message\":\"Index rebuilt\",\"count\":0}");
+    g_ncap = 0; rc = run_source("T_EW_JSON", "zzqx");
+    { const cap *nt = NULL;
+      ok(rc == 0 && cap_count(NOTICE, &nt) == 1 && nt &&
+         strstr(nt->key, "shape:array-path-missing:") != NULL,
+         "101c: a JSON envelope without the text still files array-path-missing"); }
+
+    /* (b) records AND the text: the field changes nothing. */
+    fx_reset();
+    fx_add("/ewj?q=", 200, "{\"results\":[{\"id\":\"1\",\"name\":\"Alpha KK\"},"
+           "{\"id\":\"2\",\"name\":\"Beta KK\"}],\"hint\":\"No results found? Try kana\"}");
+    g_ncap = 0; rc = run_source("T_EW_JSON", "Alpha");
+    ok(rc == 0 && cap_count("t-ew", NULL) == 2 && g_ncap == 2,
+       "101b: JSON records beside the text are emitted normally");
+    fx_reset();
+    fx_add("/ewx?q=", 200, "<?xml version=\"1.0\"?><r><note>No results found</note>"
+           "<target><ref>1</ref><name>Alpha</name></target>"
+           "<target><ref>2</ref><name>Beta</name></target></r>");
+    g_ncap = 0; rc = run_source("T_EW_XML", "Alpha");
+    ok(rc == 0 && cap_count("t-xml", NULL) == 2,
+       "101b: XML records beside the text are emitted normally");
+    fx_reset();
+    fx_add("/ewc.csv?q=", 200, "id,name\n1,No results found\n2,Beta\n");
+    g_ncap = 0; rc = run_source("T_EW_CSV", "Alpha");
+    ok(rc == 0 && cap_count("t-csv", NULL) == 2,
+       "101b: CSV rows carrying the text are records, emitted normally");
+
+    /* HTML: the no-results page in Japanese, with the first character as a
+     * numeric reference (matched after hp_xml_decode). */
+    fx_reset();
+    fx_add("/ewh?q=", 200,
+           "<html><body><a href=\"/about\">About us</a>"
+           "<p>&#x8a72;当するデータはありません</p></body></html>");
+    g_ncap = 0; rc = run_source("T_EW_HTML", "zzqx");
+    ok(rc == 0 && g_ncap == 0,
+       "101a: HTML: the Japanese no-results text, entity-encoded, is an honest empty");
+    /* HTML whose only /rec/ anchors carry no usable label: anchors-unlabelled
+     * without the text (c), taken back with it (a). The text sits in the
+     * <title>: in the body the context-label fallback would borrow it as the
+     * anchors' label and emit them as records, which (b) leaves alone. */
+    fx_reset();
+    fx_add("/ewh?q=", 200, "<html><head><title>Search</title></head><body><ul>"
+           "<li><a href=\"/rec/1\">1</a></li><li><a href=\"/rec/2\">2</a></li></ul></body></html>");
+    g_ncap = 0; rc = run_source("T_EW_HTML", "zzqx");
+    { const cap *nt = NULL;
+      ok(rc == 0 && cap_count(NOTICE, &nt) == 1 && nt &&
+         strstr(nt->key, "anchors-unlabelled") != NULL,
+         "101c: HTML without the text still files anchors-unlabelled"); }
+    fx_reset();
+    fx_add("/ewh?q=", 200, "<html><head><title>No results found</title></head><body><ul>"
+           "<li><a href=\"/rec/1\">1</a></li><li><a href=\"/rec/2\">2</a></li></ul></body></html>");
+    g_ncap = 0; rc = run_source("T_EW_HTML", "zzqx");
+    ok(rc == 0 && g_ncap == 0,
+       "101a: HTML with the text: the pager's digit anchors file no notice");
+    fx_reset();
+    fx_add("/ewh?q=", 200, "<html><a href=\"/rec/1\">Alpha record</a>"
+           "<a href=\"/rec/2\">Beta record</a><p>No results found for Gamma</p></html>");
+    g_ncap = 0; rc = run_source("T_EW_HTML", "Alpha");
+    ok(rc == 0 && cap_count("t-html", NULL) == 2,
+       "101b: HTML records beside the text are emitted normally");
+
+    /* A "not found" status carrying the text (some search pages 404 it). */
+    fx_reset(); fx_add("/ewj?q=", 404, NR_PAGE); g_ncap = 0;
+    rc = run_source("T_EW_JSON", "zzqx");
+    ok(rc == 0 && g_ncap == 0, "101a: a 404 carrying the text is an honest empty");
+    fx_reset(); fx_add("/ewj?q=", 404, OTHER_PAGE); g_ncap = 0;
+    rc = run_source("T_EW_JSON", "zzqx");
+    ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 1,
+       "101c: a 404 without the text still files its fetch failure");
+    /* A 5xx is a failure whatever it says. */
+    fx_reset(); fx_add("/ewj?q=", 503, NR_PAGE); g_ncap = 0;
+    rc = run_source("T_EW_JSON", "zzqx");
+    ok(rc == -1, "101c: a 503 carrying the text is still a hard error");
+    fx_reset(); fx_add("/ewj?q=", 429, NR_PAGE); g_ncap = 0;
+    rc = run_source("T_EW_JSON", "zzqx");
+    ok(!(rc == 0 && g_ncap == 0),
+       "101c: a 429 carrying the text is never an honest empty");
+
+    /* 101d. A REFUSAL wins over the text. A site's search template can print
+     * its no-results line on the very page that says the site is down, is
+     * rate-limiting, or is a bot wall: that fetch did not happen, and reading
+     * it as an honest empty would be fabrication by omission (rule 1). Each
+     * body below carries the declared text AND a refusal's own words; each
+     * must file its fetch failure exactly as it would without empty_when. */
+    {
+      static const char *MAINT_NR =
+        "<!DOCTYPE html><html><head><title>Site Maintenance</title></head>"
+        "<body><a href=\"/about\">About us</a><p>No results found</p></body></html>";
+      static const char *MAINT_JA_NR =
+        "<!DOCTYPE html><html><head>"
+        "<title>\xe3\x83\xa1\xe3\x83\xb3\xe3\x83\x86\xe3\x83\x8a\xe3\x83\xb3"
+        "\xe3\x82\xb9\xe4\xb8\xad</title></head><body><p>"
+        "\xe8\xa9\xb2\xe5\xbd\x93\xe3\x81\x99\xe3\x82\x8b"
+        "\xe3\x83\x87\xe3\x83\xbc\xe3\x82\xbf\xe3\x81\xaf\xe3\x81\x82"
+        "\xe3\x82\x8a\xe3\x81\xbe\xe3\x81\x9b\xe3\x82\x93</p></body></html>";
+      static const char *WALL_NR =
+        "<!DOCTYPE html><html><head><title>Just a moment...</title></head>"
+        "<body><p>No results found</p></body></html>";
+      static const char *RL_NR =
+        "<!DOCTYPE html><html><head><title>Search</title></head>"
+        "<body><p>Too Many Requests</p><p>No results found</p></body></html>";
+      const char *bodies[] = { MAINT_NR, WALL_NR, RL_NR };
+      const char *bname[]  = { "maintenance", "bot wall", "rate limit" };
+      for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+          char what[256];
+          fx_reset(); fx_add(pats[j], 200, bodies[i]); g_ncap = 0;
+          rc = run_source(ids[j], "zzqx");
+          snprintf(what, sizeof what, "101d: %s: a %s page carrying the text "
+                   "still files its fetch failure", ids[j], bname[i]);
+          ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 1, what);
+        }
+      }
+      /* The HTML row, where a no-anchor page used to be the honest empty: a
+       * maintenance page in Japanese with the Japanese no-results text. */
+      fx_reset(); fx_add("/ewh?q=", 200, MAINT_JA_NR); g_ncap = 0;
+      rc = run_source("T_EW_HTML", "zzqx");
+      { const cap *nt = NULL;
+        ok(rc == 0 && cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+           strstr(nt->props, "SITE IS IN MAINTENANCE") != NULL,
+           "101d: HTML: a maintenance page carrying the no-results text is "
+           "disclosed as maintenance, not an honest empty"); }
+      /* A JSON envelope: the API's own rate-limit message beside the text. */
+      fx_reset();
+      fx_add("/ewj?q=", 200,
+             "{\"message\":\"No results found\",\"error\":\"rate limit exceeded\"}");
+      g_ncap = 0; rc = run_source("T_EW_JSON", "zzqx");
+      ok(!(rc == 0 && g_ncap == 0),
+         "101d: a JSON envelope saying rate limit beside the text is not an honest empty");
+      /* A 404 whose body is a maintenance notice that also prints the text. */
+      fx_reset(); fx_add("/ewj?q=", 404, MAINT_NR); g_ncap = 0;
+      rc = run_source("T_EW_JSON", "zzqx");
+      ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 1,
+         "101d: a 404 maintenance page carrying the text still files its fetch failure");
+    }
+
+    /* The row's declaration is listed by the source detail API. */
+    { char *dj = hp_describe_json("T_EW_JSON");
+      ok(dj && strstr(dj, "\"empty_when\":\"No results found,No matching companies\"") != NULL,
+         "101: hp_describe_json lists empty_when");
+      free(dj); }
+  }
+
+  /* 72. OBJECT MAP (hp_source.object_map). Ibaraki's itv.json is an object
+   *     keyed by camera number, and its key is the only identity a camera
+   *     has; array_path="." made the whole map one record. */
+  {
+    const char *MAP =
+      "{\"26\":{\"an\":\"高橋\",\"lat\":\"36.290277\",\"lng\":\"140.421944\",\"rn\":\"涸沼川\"},"
+      "\"27\":{\"an\":\"下石崎\",\"lat\":\"36.294999\",\"lng\":\"140.528611\",\"rn\":\"涸沼川\"},"
+      "\"101\":{\"an\":\"水戸\",\"lat\":\"36.37\",\"lng\":\"140.47\",\"rn\":\"那珂川\"}}";
+    fx_reset();
+    fx_add("/itv.json", 200, MAP);
+    rc = run_source("TM_OBJMAP", NULL);
+    const cap *c0 = NULL;
+    int n72 = cap_count("t-objmap", &c0);
+    ok(rc == 0 && n72 == 3 && g_cap_ids_has("26") && g_cap_ids_has("27") && g_cap_ids_has("101"),
+       "72: every member of the map is one record, keyed on its member name");
+    ok(c0 && !strcmp(c0->title, "高橋") && strstr(c0->props, "\"_key\":\"26\"") &&
+       strstr(c0->props, "\"rn\":\"涸沼川\"") && c0->has_geo && fabs(c0->lat - 36.290277) < 1e-6,
+       "72: the member's fields, its name as _key, and its coordinates are the record's");
+    ok(!strcmp(g_cap[0].key + strlen(g_cap[0].key) - 3, "|26") &&
+       !strcmp(g_cap[2].key + strlen(g_cap[2].key) - 4, "|101"),
+       "72: records come in the upstream's member order");
+    /* 72b. No array_path means the root. */
+    rc = run_source("TM_OBJMAP_NOPATH", NULL);
+    ok(rc == 0 && cap_count("t-objmap", NULL) == 3,
+       "72b: object_map with no array_path reads the root's members");
+    /* 72c. THE CONTROL: the same body without object_map is ONE record — the
+     *      gap this field closes. */
+    rc = run_source("TM_OBJMAP_OFF", NULL);
+    ok(rc == 0 && cap_count("t-objmapoff", NULL) == 1,
+       "72c: control — without object_map the whole map is one record");
+    /* 72d. Under an envelope (Toyama's still is built from the key): a member
+     *      with its own _key keeps it (the name goes to _member_key), and a
+     *      scalar member is kept as {_key, value}, never dropped. */
+    fx_reset();
+    fx_add("/omn", 200,
+      "{\"updated\":\"2026-12-19T10:00\",\"data\":{\"cams\":{"
+      "\"camera_272\":{\"name\":\"魚津市観音堂\",\"lat\":\"36.78506\",\"lng\":\"137.41971\"},"
+      "\"camera_273\":{\"name\":\"滑川\",\"_key\":\"own\"},"
+      "\"note\":\"maintenance window 02:00\"}}}");
+    rc = run_source("TM_OBJMAP_NESTED", NULL);
+    int n72d = cap_count("t-objmapn", NULL);
+    int has_snap = 0, has_member = 0, has_wrapped = 0;
+    for (int i = 0; i < g_ncap; i++) {
+      if (strstr(g_cap[i].props, "\"snapshot_url\":\"https://x.test/kl/camimg/camera_272.jpg\"")) has_snap = 1;
+      if (strstr(g_cap[i].props, "\"_key\":\"own\"") &&
+          strstr(g_cap[i].props, "\"_member_key\":\"camera_273\"")) has_member = 1;
+      if (strstr(g_cap[i].props, "\"_key\":\"note\"") &&
+          strstr(g_cap[i].props, "\"value\":\"maintenance window 02:00\"")) has_wrapped = 1;
+    }
+    ok(rc == 0 && n72d == 3 && has_snap && has_member && has_wrapped,
+       "72d: nested map — link built from _key, an upstream _key kept, a scalar member kept as {_key, value}");
+    /* 72e. RULE 1: a root refusal envelope is a failed fetch, not two records
+     *      named "status" and "message". */
+    fx_reset();
+    fx_add("/itv.json", 200, "{\"status\":\"ng\",\"message\":\"system maintenance\"}");
+    rc = run_source("TM_OBJMAP", NULL);
+    ok(cap_count("t-objmap", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 1,
+       "72e: a refusal envelope where a map was declared is a fetch failure");
+    /* 72f. RULE 1: an object of scalars that is not an envelope is not a map of
+     *      records either — a shape notice, no records. */
+    fx_reset();
+    fx_add("/itv.json", 200, "{\"updated\":\"2026-12-19\",\"cameras\":143}");
+    rc = run_source("TM_OBJMAP", NULL);
+    const cap *n72f = NULL;
+    ok(cap_count("t-objmap", NULL) == 0 && cap_count(NOTICE, &n72f) == 1 && n72f &&
+       strstr(n72f->props, "none of whose members is an object"),
+       "72f: an object with no object member is the declared shape not resolving, disclosed");
+    /* 72g. An empty map is the upstream's own empty: no record, no failure. */
+    fx_reset();
+    fx_add("/itv.json", 200, "{}");
+    rc = run_source("TM_OBJMAP", NULL);
+    ok(rc == 0 && cap_count("t-objmap", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 0,
+       "72g: an empty object is an honest empty");
+    /* 72h. Never streamed: the tree is rewritten first, at any body size. */
+    fx_reset();
+    fx_add("/itv.json", 200, MAP);
+    setenv("JO_HP_STREAM_MIN_BYTES", "0", 1);
+    long s72 = hp_json_streamed_pages();
+    rc = run_source("TM_OBJMAP", NULL);
+    unsetenv("JO_HP_STREAM_MIN_BYTES");
+    ok(rc == 0 && cap_count("t-objmap", NULL) == 3 && hp_json_streamed_pages() == s72,
+       "72h: an object_map row reads its map whatever the stream threshold");
+  }
+
+  /* 73. JSON IN AN HTML ATTRIBUTE (hp_source.json_attr). Hyogo's root page
+   *     carries 375 river cameras as data-river-cameras="[{&quot;id&quot;…". */
+  {
+    const char *PAGE =
+      "<!DOCTYPE html><html><head><title>兵庫県河川監視</title></head><body>"
+      "<div x-data-river-cameras=\"[{&quot;id&quot;:99,&quot;camera_name&quot;:&quot;decoy&quot;}]\"></div>"
+      "<div id=\"map\"\n   data-river-cameras=\"[{&quot;id&quot;:1,&quot;camera_name&quot;:"
+      "&quot;姫路カメラ1&quot;,&quot;latitude&quot;:&quot;34.819634&quot;,&quot;longitude&quot;:"
+      "&quot;134.740319&quot;,&quot;note&quot;:&quot;A &amp; B &lt;5m&gt;&quot;},{&quot;id&quot;:2,"
+      "&quot;camera_name&quot;:&quot;加古川&#12459;&#x30E1;&#x30E9;&quot;,&quot;latitude&quot;:null}]\""
+      " data-dam-cameras=\"[{&quot;id&quot;:7,&quot;camera_name&quot;:&quot;dam&quot;}]\"></div>"
+      "<script>var s = el.getAttribute(\"data-river-cameras\");</script></body></html>";
+    fx_reset();
+    fx_add("/hyogo/", 200, PAGE);
+    rc = run_source("TM_ATTR", NULL);
+    const cap *a0 = NULL;
+    int n73 = cap_count("t-attr", &a0);
+    ok(rc == 0 && n73 == 2 && g_cap_ids_has("1") && g_cap_ids_has("2") && !g_cap_ids_has("99") &&
+       !g_cap_ids_has("7"),
+       "73: the named attribute's JSON array is the records (not a look-alike name, not the sibling attribute)");
+    /* The page is asked for as a page: Hyogo answers `Accept: application/json`
+     * with HTTP 500 and no attribute (measured 2026-12-19). */
+    ok(g_ncalls == 1 && !strstr(g_last_hdrs, "application/json"),
+       "73: a json_attr row does not ask the page for JSON");
+    ok(a0 && !strcmp(a0->title, "姫路カメラ1") && strstr(a0->props, "\"note\":\"A & B <5m>\"") &&
+       a0->has_geo && fabs(a0->lon - 134.740319) < 1e-6 &&
+       !strcmp(g_cap[1].title, "加古川カメラ"),
+       "73: entities and numeric references are decoded before the JSON is read");
+    /* 73b. Several elements carry it: every one is read, arrays concatenated. */
+    fx_reset();
+    fx_add("/hyogo/", 200,
+      "<html><body><div data-river-cameras='[{\"id\":7,\"camera_name\":\"north\"}]'></div>"
+      "<div DATA-RIVER-CAMERAS=\"[{&quot;id&quot;:8,&quot;camera_name&quot;:&quot;south&quot;},"
+      "{&quot;id&quot;:9,&quot;camera_name&quot;:&quot;east&quot;}]\"></div></body></html>");
+    rc = run_source("TM_ATTR", NULL);
+    ok(rc == 0 && cap_count("t-attr", NULL) == 3 && g_cap_ids_has("7") && g_cap_ids_has("8") &&
+       g_cap_ids_has("9"),
+       "73b: two elements carrying the attribute (single-quoted, upper-case) are both read");
+    /* 73c. RULE 1: a page without the attribute (redesigned, or a wall) is a
+     *      failed fetch, never an empty camera list. */
+    fx_reset();
+    fx_add("/hyogo/", 200, "<!DOCTYPE html><html><head><title>兵庫県</title></head>"
+                           "<body><p>サイトをリニューアルしました</p></body></html>");
+    rc = run_source("TM_ATTR", NULL);
+    ok(cap_count("t-attr", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 1,
+       "73c: a page with no such attribute is a fetch failure");
+    /* 73d. An attribute that holds something other than JSON is too. */
+    fx_reset();
+    fx_add("/hyogo/", 200, "<html><body><div data-river-cameras=\"loading…\"></div></body></html>");
+    rc = run_source("TM_ATTR", NULL);
+    ok(cap_count("t-attr", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 1,
+       "73d: an attribute whose value is not JSON is a fetch failure");
+  }
+
+  /* 74. RECORDS INSIDE A JSON STRING (hp_source.string_path). */
+  {
+    /* 74. HKEX: the page's filings serialised into "result". The envelope
+     *     beside it still declares the total, so the bound is disclosed. */
+    const char *HK =
+      "{\"result\":\"[{\\\"NEWS_ID\\\":\\\"12460388\\\",\\\"TITLE\\\":\\\"ANNOUNCEMENT\\\\nEGM\\\","
+      "\\\"STOCK_CODE\\\":\\\"01831\\\"},{\\\"NEWS_ID\\\":\\\"12460386\\\",\\\"TITLE\\\":\\\"CCT\\\","
+      "\\\"STOCK_CODE\\\":\\\"00005\\\"}]\",\"hasNextRow\":true,\"rowRange\":2,\"recordCnt\":5}";
+    fx_reset();
+    fx_add("/tss.do", 200, HK);
+    rc = run_source("TM_STRJSON", NULL);
+    const cap *h0 = NULL;
+    ok(rc == 0 && cap_count("t-strjson", &h0) == 2 && g_cap_ids_has("12460388") &&
+       g_cap_ids_has("12460386") && h0 && strstr(h0->props, "\"STOCK_CODE\":\"01831\""),
+       "74: the JSON array inside the string field is the records");
+    ok(cap_count("collector-truncation-notice", NULL) == 1,
+       "74: the envelope's recordCnt still reads, so 2 of 5 is disclosed");
+    /* 74b. THE CONTROL: without string_path the path holds a string. */
+    rc = run_source("TM_STRJSON_OFF", NULL);
+    const cap *h1 = NULL;
+    ok(cap_count("t-strjsonoff", NULL) == 0 && cap_count(NOTICE, &h1) == 1 && h1 &&
+       strstr(h1->props, "a string"),
+       "74b: control — without string_path the records are unreachable (path is a string)");
+    /* 74c. RULE 1: a string that is not JSON is a failed fetch. */
+    fx_reset();
+    fx_add("/tss.do", 200, "{\"result\":\"<html><title>Service Unavailable</title></html>\",\"recordCnt\":0}");
+    rc = run_source("TM_STRJSON", NULL);
+    ok(cap_count("t-strjson", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 1,
+       "74c: a string_path that does not hold JSON is a fetch failure");
+    /* 74d. jpaas (MOFCOM, SAMR): the column's list is HTML in data.html. */
+    fx_reset();
+    fx_add("pageId=a", 200,
+      "{\"success\":true,\"message\":\"生成成功\",\"code\":\"200\",\"data\":{\"html\":"
+      "\"<style>.x{}</style><ul><li><a href=\\\"/zcfb/blgg/art/2026/art_1.html\\\" "
+      "title=\\\"商务部公告2026年第1号\\\">商务部公告2026年第1号</a><span>2026-12-18</span></li>"
+      "<li><a href=\\\"/zcfb/blgg/art/2026/art_2.html\\\">商务部公告2026年第2号</a></li>"
+      "<li><a href=\\\"/about.html\\\">关于我们</a></li></ul>\"}}");
+    rc = run_source("TM_STRHTML", NULL);
+    const cap *m0 = NULL;
+    ok(rc == 0 && cap_count("t-strhtml", &m0) == 2 && m0 &&
+       !strcmp(m0->link, "https://x.test/zcfb/blgg/art/2026/art_1.html") &&
+       !strcmp(m0->title, "商务部公告2026年第1号"),
+       "74d: the anchors of the HTML string are the records, resolved against the API URL");
+    /* 74e. The same fragment holding a table reads through table_must. */
+    fx_reset();
+    fx_add("pageId=t", 200,
+      "{\"success\":true,\"data\":{\"html\":\"<table><tr><th>名称</th><th>日期</th></tr>"
+      "<tr><td><a href=\\\"/xfpzh/art/2026/a1.html\\\">召回A</a></td><td>2026-12-01</td></tr>"
+      "<tr><td>召回B</td><td>2026-12-02</td></tr></table>\"}}");
+    rc = run_source("TM_STRTABLE", NULL);
+    const cap *t0 = NULL;
+    ok(rc == 0 && cap_count("t-strtable", &t0) == 2 && t0 && !strcmp(t0->title, "召回A") &&
+       strstr(t0->props, "\"日期\":\"2026-12-01\""),
+       "74e: an HTML table inside the string reads through table_must");
+    /* 74f. RULE 1 for the HTML form: a refusal envelope, and a body that is
+     *      not JSON, are failed fetches; a success envelope with no payload is
+     *      the upstream's own empty. */
+    fx_reset();
+    fx_add("pageId=a", 200, "{\"success\":false,\"message\":\"系统错误\",\"data\":null}");
+    rc = run_source("TM_STRHTML", NULL);
+    int f1 = cap_count("collector-fetch-failure", NULL);
+    fx_reset();
+    fx_add("pageId=a", 200, "<!DOCTYPE html><html><head><title>403 Forbidden</title></head></html>");
+    rc = run_source("TM_STRHTML", NULL);
+    int f2 = cap_count("collector-fetch-failure", NULL);
+    fx_reset();
+    fx_add("pageId=a", 200, "{\"success\":true,\"data\":null}");
+    rc = run_source("TM_STRHTML", NULL);
+    int f3 = cap_count("collector-fetch-failure", NULL) + cap_count("t-strhtml", NULL);
+    fx_reset();
+    fx_add("pageId=a", 200, "{\"success\":true,\"code\":\"200\",\"data\":{\"other\":1}}");
+    rc = run_source("TM_STRHTML", NULL);
+    int f4 = cap_count("collector-fetch-failure", NULL);
+    ok(f1 == 1 && f2 == 1 && f3 == 0 && f4 == 1,
+       "74f: refusal / non-JSON / no string at the path fail; an empty success envelope is empty");
+  }
+
+  /* 72L-74L. The live bodies (saved with curl on 2026-12-19) through the same
+   * rows. Skipped, and said so, when $HPT_LIVE_DIR is unset. */
+  live_case("72L", "TM_LIVE_IBARAKI", "ibaraki_itv.json", "kasen.pref.ibaraki.jp/pc/ajax/itv.json");
+  live_case("72L", "TM_LIVE_TOYAMA_CAM", "toyama_camera_master.json", "/json/camera_master.json");
+  live_case("72L", "TM_LIVE_TOYAMA_SNOW", "toyama_snow_master.json", "/json/snow_master.json");
+  live_case("72L", "TM_LIVE_TOYAMA_FREEZE", "toyama_freeze_master.json", "/json/freeze_master.json");
+  live_case("73L", "TM_LIVE_HYOGO_RIVER", "hyogo_root.html", "hyogo.kasenkanshi.info/");
+  live_case("73L", "TM_LIVE_HYOGO_DAM", "hyogo_root.html", "hyogo.kasenkanshi.info/");
+  live_case("74L", "TM_LIVE_HKEX", "hkex.json", "titleSearchServlet.do");
+  live_case("74L", "TM_LIVE_MOFCOM", "mofcom_unit.json", "pageId=e17b35bcd44d43908368d7e92c7bef00");
+  live_case("74L", "TM_LIVE_SAMR", "samr_unit.json", "pageId=WECv6bGROQomXvG1juqWU");
+
+
+  /* 75. link_tmpl: a path value keeps its `/`, a query value is encoded. */
+  fx_reset();
+  fx_add("/lp.json", 200,
+    "{\"items\":[{\"id\":\"1\",\"name\":\"A\",\"path\":\"finalpage/2025-12-01/1 2.PDF\"},"
+    "{\"id\":\"2\",\"name\":\"B\",\"path\":\"/api/v1/dl?n=x&y=1\"}]}");
+  g_ncap = 0; rc = run_source("T_LINKPATH", NULL);
+  ok(rc == 0 && g_ncap == 2 &&
+     !strcmp(g_cap[0].link, "https://static.x.test/finalpage/2025-12-01/1%202.PDF"),
+     "75a: a path value keeps its slashes; only the space is encoded");
+  ok(g_ncap >= 2 && !strcmp(g_cap[1].link, "https://static.x.test//api/v1/dl?n=x&y=1"),
+     "75a: a value carrying its own path and query keeps them");
+  fx_reset();
+  fx_add("/lq.json", 200, "{\"items\":[{\"id\":\"1\",\"name\":\"A\",\"path\":\"a/b&c=d\"}]}");
+  g_ncap = 0; rc = run_source("T_LINKQ", NULL);
+  ok(rc == 0 && g_ncap == 1 && !strcmp(g_cap[0].link, "https://x.test/view?f=a%2Fb%26c%3Dd"),
+     "75b: THE CONTROL: a query value is one parameter, fully encoded");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

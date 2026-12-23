@@ -1232,7 +1232,14 @@ def check_dup_endpoint():
     # with (a filter on what a fetched page links to), never itself requested.
     # The t.me/s/{qn} row's `.href_must = "https://t.me/"` read as the bare
     # endpoint "t.me", shared with world_telegram.c's handle-stripping prefix.
-    portal_re = re.compile(r'\.(?:portal|base|token_url|href_must)\s*=\s*"[^"]*"')
+    # `.index_url` is the same: the engine fetches it only to find the
+    # current data link (lib/hpengine.h index_url) and stores nothing
+    # from it; the row's records come from the page it resolves to, whose
+    # last-known address is the row's `.url`, still checked here. Batch
+    # 93's MIC political-funds row resolves the newest reports/SD page from
+    # the seijishikin index that gov_money.c reads as a list of links:
+    # two different record sets, one shared lookup page.
+    portal_re = re.compile(r'\.(?:portal|base|token_url|href_must|index_url)\s*=\s*"[^"]*"')
     # A `Referer:` / `Origin:` header VALUE names the site the request claims
     # to come from; it is never fetched. Batch 39 sends `Referer:
     # https://www.sse.com.cn/` from two tables (SSE's query API demands it),
@@ -1383,6 +1390,37 @@ def check_page_size_on_page_number():
 
 
 
+def check_form_without_form_url():
+    """An hp row that uses `{form…}` or `form_fields` must declare `form_url`.
+
+    The engine expands {form} and {form:NAME} only from the page `form_url`
+    names (lib/hpengine.h, 2026-12-21). Without it the tokens are not
+    expanded at all, and the upstream is sent a body carrying a literal
+    `{form:__VIEWSTATE}` — a search that cannot succeed, reported as the
+    upstream's refusal. Caught here, before it ships."""
+    out = []
+    for path in source_files():
+        text = read(path)
+        if "hp_source" not in text or ("{form" not in text and "form_fields" not in text):
+            continue
+        for m in _HP_TBL_RE.finditer(text):
+            block = _brace_block(text, m.end() - 1)
+            if not block:
+                continue
+            for row in _hp_rows(block):
+                uses = "{form}" in row or "{form:" in row or \
+                    re.search(r"\.form_fields\s*=", row)
+                if not uses or re.search(r"\.form_url\s*=", row):
+                    continue
+                idm = re.search(r"\.id\s*=", row)
+                sid = _read_string_concat(row, idm.end()) if idm else "?"
+                ln = text.count("\n", 0, text.find(row)) + 1
+                out.append("%s:%d: %s uses {form…}/form_fields with no form_url "
+                           "-- the tokens would be sent literally"
+                           % (os.path.relpath(path, REPO), ln, sid))
+    return out
+
+
 def check_csv_delim_name():
     """An hp row's `csv_delim` must NAME something the engine knows.
 
@@ -1422,6 +1460,63 @@ def check_csv_delim_name():
                            "lit:<token>, or one literal character"
                            % (os.path.relpath(path, REPO), ln, sid, val))
     return out
+
+def empty_when_findings(val):
+    """Why an `empty_when` value (lib/hpengine.h) cannot be trusted, or [].
+
+    The engine ignores an empty alternative and matches every other one as a
+    substring of the whole body, so `a,,b` or a trailing comma is a typo, and
+    an alternative under four characters ("No", "なし") is found in nearly
+    every page — it would read a page that DID fail, or a wall, as the
+    upstream's own "nothing matched" and silence its notice. A row on xlsx is
+    never read (the engine skips that mode)."""
+    out = []
+    alts = [a.strip(" ") for a in val.split(",")]
+    if any(not a for a in alts):
+        out.append("an empty alternative (a stray comma)")
+    short = [a for a in alts if a and len(a) < 4]
+    if short:
+        out.append("alternative(s) under 4 characters, found in nearly any "
+                   "page: %s" % ", ".join(repr(a) for a in short))
+    return out
+
+
+def check_empty_when_shape():
+    """An hp row's `empty_when` must be a list of specific phrases: see
+    empty_when_findings(). Self-tested on fixtures before the tree is read."""
+    fx = [("No results found,該当するデータはありません", 0), ("No results,", 1),
+          ("なし", 1), ("該当なし", 0), ("a,,b", 2)]
+    for i, (v, n) in enumerate(fx):
+        if len(empty_when_findings(v)) != n:
+            sys.stderr.write("lint-sources: empty-when fixture %d failed\n" % i)
+            sys.exit(2)
+    out = []
+    for path in source_files():
+        text = read(path)
+        if "empty_when" not in text:
+            continue
+        for m in _HP_TBL_RE.finditer(text):
+            block = _brace_block(text, m.end() - 1)
+            if not block:
+                continue
+            for row in _hp_rows(block):
+                em = re.search(r"\.empty_when\s*=", row)
+                if not em:
+                    continue
+                val = _read_string_concat(row, em.end()) or ""
+                why = empty_when_findings(val)
+                if re.search(r"\.mode\s*=\s*HP_XLSX\b", row):
+                    why.append("the row is HP_XLSX, which empty_when never reads")
+                if not why:
+                    continue
+                idm = re.search(r"\.id\s*=", row)
+                sid = _read_string_concat(row, idm.end()) if idm else "?"
+                ln = text.count("\n", 0, text.find(row)) + 1
+                out.append("%s:%d: %s empty_when `%s`: %s"
+                           % (os.path.relpath(path, REPO), ln, sid, val,
+                              "; ".join(why)))
+    return out
+
 
 _ETOK = re.compile(r"\{(?:q[a-zA-Z]?|Q|v|V)\}")
 
@@ -2031,6 +2126,8 @@ CHECKS = [
     ("ago-tail", check_ago_tail),
     ("page-size-on-page-number", check_page_size_on_page_number),
     ("csv-delim-name", check_csv_delim_name),
+    ("form-without-form-url", check_form_without_form_url),
+    ("empty-when-shape", check_empty_when_shape),
     ("page-param-spelling", check_page_param_spelling),
     ("detail-self-hop", check_detail_self_hop),
     ("feed-format-twin", check_feed_format_twin),

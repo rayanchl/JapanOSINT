@@ -109,10 +109,29 @@ export function SearchShareSheet({ open, onClose, query }) {
   );
 }
 
-/** Toolbar for a completed run: star, pin to case, save search, share. */
-export default function RunActions({ requestId, query, link }) {
+/** The Search card's header icon buttons (OSINTsaas action cluster). */
+export const ACTION_ICON_BTN = 'inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-osint-border text-osint-muted hover:bg-osint-panel hover:text-osint-text transition-colors duration-150';
+
+/** Toolbar for a completed run: star, pin to case, save search, share.
+ *  `compact`: icon buttons for the card header (OSINTsaas order: save search,
+ *  star, pin to case, share), each keeping its label as its accessible name. */
+export default function RunActions({ requestId, query, link, compact = false }) {
   const [saveOpen, setSaveOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  if (compact) {
+    return (
+      <>
+        <button type="button" onClick={() => setSaveOpen(true)} title="Save this search" aria-label="Save search" className={ACTION_ICON_BTN}><LuBookmark size={16} aria-hidden="true" /></button>
+        <SaveStarButton item={{ kind: 'search_run', refId: requestId, displayName: query, link }} className="!px-3 !py-1.5 !rounded-lg [&>svg]:w-4 [&>svg]:h-4" />
+        <PinToCaseButton refType="search_run" refId={requestId} label={query} className="!h-auto !px-3 !py-1.5 !rounded-lg !text-osint-muted hover:!bg-osint-panel">
+          <span className="sr-only">Pin to case</span>
+        </PinToCaseButton>
+        <button type="button" onClick={() => setShareOpen(true)} title="Share a link to this view" aria-label="Share view" className={ACTION_ICON_BTN}><LuLink size={16} aria-hidden="true" /></button>
+        <SaveSearchSheet open={saveOpen} onClose={() => setSaveOpen(false)} query={query} />
+        <SearchShareSheet open={shareOpen} onClose={() => setShareOpen(false)} query={query} />
+      </>
+    );
+  }
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       <SaveStarButton size="sm" item={{ kind: 'search_run', refId: requestId, displayName: query, link }} />
