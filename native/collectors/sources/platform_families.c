@@ -326,11 +326,17 @@ static void family_notice(intel_sink *sink, const source_family *f,
   if (index_name || index_why)
     snprintf(idx, sizeof idx, "%s%s%s. ", index_name ? index_name : "",
              index_name && index_why ? ": " : "", index_why ? index_why : "");
+  char what[160];
+  if (f->hosted)        /* a leg of a hand-written service, not a platform */
+    snprintf(what, sizeof what, "member services");
+  else
+    snprintf(what, sizeof what, "member services on the %s platform",
+             f->platform);
   snprintf(summary, sizeof summary,
-           "%s fans out to %d member services on the %s platform. %s"
+           "%s fans out to %d %s. %s"
            "%d %s asked: %d answered, %d failed, %d quarantined (not run), "
            "%d not run; %d %s not asked%s.",
-           f->name, members, f->platform, idx, c->asked,
+           f->name, members, what, idx, c->asked,
            c->asked == 1 ? "was" : "were", c->answered, c->failed,
            c->quarantined, c->not_run, members - c->asked,
            members - c->asked == 1 ? "was" : "were",
@@ -512,8 +518,9 @@ static int env_off(const char *name) {
   return v && v[0] == '0' && v[1] == 0;
 }
 
-static int family_run(const source_ctx *ctx, intel_sink *sink) {
-  const source_family *f = source_family_get(ctx->source_id);
+static int family_fanout(const source_family *f, const source_ctx *ctx,
+                         intel_sink *sink, int *records_out) {
+  if (records_out) *records_out = 0;
   if (!f) return -1;
   if (!ctx->entity || !*ctx->entity) {
     fprintf(stderr, "[family:%s] on-demand pivot and no entity was given — "
@@ -664,11 +671,22 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
   cJSON_Delete(w.quarantined_ids);
   cJSON_Delete(w.not_run_ids);
   if (run_ids != (const char **)ids) free(run_ids);
+  if (records_out) *records_out = w.records;
   /* Any data means data (owner, 2026-12-12): a run that stored records
    * returns 0 even when some members failed — the notice carries the counts.
    * Non-zero only when nothing was stored and nothing answered. */
   if (w.records > 0) return 0;
   return (w.ok == 0 && unread > 0) ? -1 : 0;
+}
+
+static int family_run(const source_ctx *ctx, intel_sink *sink) {
+  return family_fanout(source_family_get(ctx->source_id), ctx, sink, NULL);
+}
+
+/* core/source_family.h: the same fan-out for a HOSTED family's host. */
+int platform_family_fanout(const source_ctx *ctx, intel_sink *sink,
+                           const char *family_id, int *records_out) {
+  return family_fanout(source_family_get(family_id), ctx, sink, records_out);
 }
 
 /* ── registration ───────────────────────────────────────────────────────── */
@@ -686,6 +704,9 @@ __attribute__((constructor)) static void reg_platform_families(void) {
               f->id, FAM_MAX);
       continue;
     }
+    /* a HOSTED family's id is registered by its own hand-written collector,
+     * which calls platform_family_fanout() as one of its legs */
+    if (f->hosted) continue;
     g_defs[i] = (source_def){
       .id                  = f->id,
       .collector           = "osint_platform",
