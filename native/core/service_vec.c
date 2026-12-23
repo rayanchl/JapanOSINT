@@ -29,8 +29,9 @@
  * not counted). The whole registry was ~18,900 cards and was measured at about
  * 45 minutes of CPU embedding against multilingual-e5-large; one tick holding
  * the _maint lane that long would starve the intel backfill pod that shares
- * it. 4,096 is ~10 minutes, and covers every pivot (embedded FIRST, see the
- * build) in the first tick. JO_SVEC_MAX_PER_RUN overrides; 0 = no cap.
+ * it. 4,096 was ~10 minutes, and covered every pivot (embedded FIRST, see the
+ * build) in the first tick. JO_SVEC_MAX_PER_RUN overrides; 0 = no cap. (The
+ * default is 12,288 since 2026-12-22: see the last paragraph.)
  *
  * THOSE TWO FIGURES ARE A DATED READING, not today's: the registry is 57,921
  * as of 2026-10-25, about 3x the ~18,900 they were taken at, so a cold full
@@ -49,6 +50,7 @@
  * SETTLED 2026-10-25, same day: it is not re-embedding. `service_vec_meta`
  * (read directly, not inferred from duration) is the honest instrument:
  *   eligible_count=57921  embedded_count=27062  last_embedded=4096
+ *   (the cap was 4,096 then; it is 12,288 since 2026-12-22, see below)
  * `last_embedded` lands exactly on the cap every tick and `embedded_count`
  * climbs by exactly that each time — a pod re-embedding unchanged cards
  * would show `embedded_count` flat while duration stayed long, not this.
@@ -63,8 +65,28 @@
  * explains why neither is 10. **Check `select * from service_vec_meta`
  * before reading a tick's wall-clock as a verdict on anything** — duration
  * is confounded by whatever else is on :8082; `last_embedded` and
- * `embedded_count` are not. */
-#define SVEC_MAX_PER_RUN_DEF 4096
+ * `embedded_count` are not.
+ *
+ * RAISED TO 12,288 ON 2026-12-22 (owner's decision). Batch 94 takes the
+ * entity pivots from 2,388 to 11,561, which no longer fit in one 4,096-card
+ * pass: pivots are embedded first and the PIVOT kind answers only once all of
+ * its cards are settled, so at 4,096 a cold index needed three passes before
+ * any pivot could be ranked; 12,288 settles every pivot in one.
+ *
+ * WHAT IT COSTS: the cap sets how long one pass holds the _maint lane, which
+ * the intel backfill pod shares. At ~300 ms/card (the reading above)
+ * 12,288 cards is about 60 minutes on a cold start, ~3x the old ~20-minute
+ * pass. service_vec_build() does not look at the cancel flag, so a pass is
+ * not interruptible: a cancel or shutdown now waits up to that hour, not
+ * twenty minutes. Only a cold index (first start, a model or dimension
+ * change) or a mass change of card text pays it; a warm tick embeds only the
+ * cards whose text changed and costs a hash compare for the rest. The pod
+ * (service_vec_pod.c) already chains passes back to back for up to
+ * JO_SVEC_RUN_SEC (3600 s), so the lane time of a whole cold run is about
+ * the same as before — what changes is that it is one long pass instead of
+ * three shorter ones. JO_SVEC_MAX_PER_RUN=4096 restores the old behaviour;
+ * 0 = no cap. */
+#define SVEC_MAX_PER_RUN_DEF 12288
 
 /* How deep the similarity ranking is read when a sentence's typed candidates
  * have to be ordered by it. The typed lists are tens of pivots; 400 of 2,231
