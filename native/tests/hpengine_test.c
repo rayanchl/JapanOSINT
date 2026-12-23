@@ -105,6 +105,10 @@ void http_client_absorb(http_client *dst, const http_client *src) { (void)dst; i
  * fst = -1, and it is the only way to reach the TLS branch of the
  * fetch-failure record (test 53). */
 #define FX_TRANSPORT_FAIL     1999
+/* A fixture status that answers 206 as a BYTE-RANGE SLICE (range_slice = 1:
+ * what httpclient.c sets when the request sent Range: or the response carried
+ * Content-Range). A plain 206 fixture is a paging server's whole page. */
+#define FX_206_SLICE          1206
 /* What http_last_tls_cause() reports. The real one is thread-local state in
  * core/httpclient.c, which this harness does not link. */
 static int g_fx_tls = HTTP_TLS_NONE;
@@ -147,7 +151,7 @@ int http_request(http_client *c, const char *method, const char *url,
   }
   if (g_ncalls <= 16)
     snprintf(g_call_hdrs[g_ncalls - 1], sizeof g_call_hdrs[0], "%s", g_last_hdrs);
-  out->status = 404; out->body = NULL; out->body_len = 0;
+  out->status = 404; out->body = NULL; out->body_len = 0; out->range_slice = 0;
   for (int i = 0; i < g_nfx; i++) {
     /* "BODY:<s>" matches the POST body instead of the url (body paging). */
     int hit = !strncmp(g_fx[i].match, "BODY:", 5)
@@ -165,6 +169,7 @@ int http_request(http_client *c, const char *method, const char *url,
         if (!strstr(g_last_hdrs, "Cache-Control: no-cache")) { out->status = 304; return 0; }
         out->status = 200;
       }
+      if (out->status == FX_206_SLICE) { out->status = 206; out->range_slice = 1; }
       if (g_fx[i].body && g_fx[i].len) {
         out->body = malloc(g_fx[i].len + 1);
         if (out->body) {
@@ -2163,6 +2168,53 @@ int main(void) {
   rc = run_source("T_PAGE_NEXT", "x");
   ok(rc == 0 && g_ncap == 3 && g_ncalls == 2,
      "next_path pagination reads page 2 instead of discarding it");
+
+  /* 9e-206. HTTP 206 Partial Content to a request that sent no Range is the
+   *   server's own paging signal, and its body is the whole page. Measured
+   *   2026-12-22 on hubeau.eaufrance.fr: every page of a multi-page result
+   *   answers 206 (the LAST page too), with a "next" URL in the body and no
+   *   Content-Range; a one-page result answers 200. The engine accepted only
+   *   200, so six batch-94 Hub'Eau rows read nothing. */
+  {
+    fx_reset();
+    fx_add("/pn?q=", 206,
+      "{\"items\":[{\"name\":\"p1a\",\"id\":\"1\"},{\"name\":\"p1b\",\"id\":\"2\"}],"
+      "\"next\":\"https://x.test/pn2\"}");
+    fx_add("/pn2", 206,
+      "{\"items\":[{\"name\":\"p2a\",\"id\":\"3\"}],\"next\":null}");
+    rc = run_source("T_PAGE_NEXT", "x");
+    ok(rc == 0 && g_ncap == 3 && g_ncalls == 2 && cap_count("t-page", NULL) == 3,
+       "9e-206a: a 206 JSON page (no Range sent) is read, and its next link is walked");
+
+    /* Rule 1: the status does not make the body a feed. A 206 whose body is
+     * not the feed fails exactly as the same body on a 200 does. */
+    static const char *const NOTFEED =
+      "<!DOCTYPE html><html><head><title>Maintenance</title></head>"
+      "<body><p>Service temporarily unavailable</p></body></html>";
+    fx_reset();
+    fx_add("/pn?q=", 200, NOTFEED);
+    int rc200 = run_source("T_PAGE_NEXT", "x");
+    int n200 = g_ncap, f200 = cap_count("collector-fetch-failure", NULL);
+    fx_reset();
+    fx_add("/pn?q=", 206, NOTFEED);
+    int rc206 = run_source("T_PAGE_NEXT", "x");
+    if (!(rc206 == rc200 && g_ncap == n200 && f200 == 1 &&
+          cap_count("collector-fetch-failure", NULL) == 1 && cap_count("t-page", NULL) == 0))
+      printf("      200: rc=%d ncap=%d fail=%d  206: rc=%d ncap=%d fail=%d\n",
+             rc200, n200, f200, rc206, g_ncap, cap_count("collector-fetch-failure", NULL));
+    ok(rc206 == rc200 && g_ncap == n200 && f200 == 1 &&
+       cap_count("collector-fetch-failure", NULL) == 1 && cap_count("t-page", NULL) == 0,
+       "9e-206b: a 206 whose body is not the feed is a failed fetch, as on a 200 (rule 1)");
+
+    /* A 206 that IS a byte-range slice (Range sent / Content-Range back) is a
+     * piece of a document, never read as the answer, and not a silent empty. */
+    fx_reset();
+    fx_add("/pn?q=", FX_206_SLICE,
+      "{\"items\":[{\"name\":\"p1a\",\"id\":\"1\"}],\"next\":null}");
+    rc = run_source("T_PAGE_NEXT", "x");
+    ok(cap_count("t-page", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 1,
+       "9e-206c: a byte-range 206 slice is not read as the answer, and the run says so");
+  }
 
   /* 9d-bis. XML records reach the sink with their fields intact.
    * Before HP_XML existed, hp_run's switch fell through to hp_run_json, cJSON

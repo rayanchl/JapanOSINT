@@ -41,7 +41,30 @@ typedef struct {
   long  status;       /* HTTP status, 0 on transport failure */
   char *body;         /* malloc'd, NUL-terminated; caller frees */
   size_t body_len;
+  /* 1 when the exchange was about a BYTE RANGE: the request sent a `Range:`
+   * header or the response carried `Content-Range:`. A 206 then holds a slice
+   * of a representation, not the answer. 0 otherwise; see
+   * http_status_complete(). */
+  int   range_slice;
 } http_response;
+
+/* Is this a complete answer the caller may read as the resource? 200 always;
+ * 206 Partial Content only when it is NOT a byte-range slice (range_slice 0).
+ *
+ * Measured 2026-12-22 on hubeau.eaufrance.fr (France's water-data API):
+ * every page of a multi-page result answers `206 Partial Content` to a plain
+ * GET that sent no Range, with no Content-Range and no Accept-Ranges, a
+ * `Link: <…page=2…>; rel="next"` header and the same `"next"` URL in the JSON
+ * body; a result that fits one page answers 200. That 206 is the server's own
+ * "more pages exist" signal and its body is the whole page. A 206 to a Range
+ * request (or carrying Content-Range) is a slice and stays a refusal.
+ *
+ * It says nothing about the BODY: a 206 (or 200) whose body is not the feed is
+ * still a failed fetch, judged by whoever parses it (CLAUDE.md rule 1).
+ * Inline so the offline harnesses that stub http_request() get it too. */
+static inline int http_status_complete(const http_response *r) {
+  return r && (r->status == 200 || (r->status == 206 && !r->range_slice));
+}
 
 typedef struct http_client http_client; /* opaque (shared curl share/handle) */
 
