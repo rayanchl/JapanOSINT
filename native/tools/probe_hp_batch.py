@@ -314,6 +314,29 @@ def row_body(r, entity=None, shift=0):
 # jo_http.Pacer, the same pacing every tool here now shares.
 HOST_GAP_MS = 1000
 
+# A TEMPORARY name-resolution failure (EAI_AGAIN) is the local resolver's
+# answer, not the upstream's. Measured 2026-12-21: WSL's DNS proxy
+# (10.255.255.254) resolves one name at a time cleanly and drops lookups when
+# ~38 probe runs each send 8 at once; rows failed NET_ERR "Temporary failure in
+# name resolution" on one run and passed on the next, a different set each
+# time, so a busy resolver read as dead sources. Retried with a backoff; a
+# name that does NOT exist (EAI_NONAME) and every other error are not retried.
+DNS_RETRY_WAITS = (2, 5, 12)
+
+
+def _fetch_dns_retry(url, extra, timeout, body, mode, session=None):
+    import time
+    for wait in DNS_RETRY_WAITS + (None,):
+        try:
+            return fetch(url, extra, timeout, body, mode=mode, session=session)
+        except urllib.error.URLError as e:
+            if isinstance(e, urllib.error.HTTPError) or wait is None:
+                raise
+            reason = getattr(e, "reason", None)
+            if not (isinstance(reason, socket.gaierror) and reason.errno == socket.EAI_AGAIN):
+                raise
+            time.sleep(wait)
+
 
 def fetch(url, extra, timeout=None, body=None, mode=None, session=None):
     """This row's request as the ENGINE makes it (jo_http.engine_headers):
@@ -434,7 +457,7 @@ def _is_empty_feed(text):
     for the same reason: real government feeds are often not strict XML.
 
     The feed element must be the ROOT when the root can be read: althingi.is's
-    `<málaskrá>` (batch 94, 2026-12-22) gives every <mál> an <rss> child (the
+    `<málaskrá>` (batch 95, 2026-12-22) gives every <mál> an <rss> child (the
     case's own feed link), and "an <rss> tag in the first 2 KB" read the
     570-record register as an empty RSS feed (EMPTY_RESULTSET)."""
     root, _ = _xml_root(text)
@@ -1233,8 +1256,8 @@ def _judge_once(r, url, shift=0, entity=None, seen=None):
     for k, v in bh.items():
         hdrs.setdefault(k, v)            # a declared header wins, as in hp_run
     try:
-        status, ctype, raw = fetch(url, hdrs, row_timeout(r), body, mode=r["mode"],
-                                   session=sess)
+        status, ctype, raw = _fetch_dns_retry(url, hdrs, row_timeout(r), body, r["mode"],
+                                              session=sess)
     except urllib.error.HTTPError as e:
         # A 401/403 whose body is a JS CHALLENGE (or a rate-limit page) is
         # named as one, as lib/hpengine.c names it: the remedy is not a
@@ -1650,7 +1673,7 @@ def self_test():
     check("array_path literal-dot key", resolve_array_path({"a.b": [{"x": 1}]}, "a.b"), [{"x": 1}])
     check("array_path crossing a list", resolve_array_path({"i": [{"i": [1]}, {"i": [2]}]}, "i.i"), [1, 2])
     check("array_path missing", resolve_array_path({"x": 1}, "results"), None)
-    # althingi.is (batch 94, 2026-12-22): <html> and <rss> CHILD elements in a
+    # althingi.is (batch 95, 2026-12-22): <html> and <rss> CHILD elements in a
     # declared XML register are fields, not a page and not a feed root.
     ice = ('<?xml version="1.0" encoding="UTF-8"?>\n<m\u00e1laskr\u00e1><!-- x -->'
            '<m\u00e1l n="1"><html>https://x/</html><rss>https://x/r</rss></m\u00e1l>'

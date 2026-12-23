@@ -66,7 +66,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
    * service_vec.c records each kind's readiness as it completes).
    *
    * Since 2026-12-22 the default is 12,288 (owner's decision), so the 11,561
-   * pivots of batch 94 settle in ONE pass: about 45-75 minutes at the same
+   * pivots of batch 95 settle in ONE pass: about 45-75 minutes at the same
    * rate, ~3x the old pass, and uninterruptible, since the cancel check below
    * runs between passes. JO_SVEC_MAX_PER_RUN=4096 restores the old pass; see
    * service_vec.c. So while the index is incomplete the pod runs

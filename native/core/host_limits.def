@@ -19,9 +19,9 @@
  *
  * HOST_LIMIT(host, max_in_flight)  — max_in_flight >= 1. */
 
-/* CourtListener (Free Law Project). Batch 94 emit audit, 2026-12-22: four
+/* CourtListener (Free Law Project). Batch 95 emit audit, 2026-12-22: four
  * www.courtlistener.com rows run at once answered HTTP 429; every one of them,
  * re-run one at a time, answered 200 and emitted. Two at once was not measured,
- * so the limit is the one reading that passed. Batch 94 adds 957 rows on this
+ * so the limit is the one reading that passed. Batch 95 adds 957 rows on this
  * host. */
 HOST_LIMIT("courtlistener.com", 1)

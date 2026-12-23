@@ -96,7 +96,7 @@ static inline int feed_markup_name_is(const char *p, const char *name) {
          *p == '\f' || *p == '>' || *p == '/';
 }
 /* The ROOT decides, when the body says what its root is (2026-12-22).
- * althingi.is's XML API (batch 94) serves `<?xml …?><þingmannalisti>` whose
+ * althingi.is's XML API (batch 95) serves `<?xml …?><þingmannalisti>` whose
  * records each carry a child element literally named `<html>` (the links to
  * the member's web pages), 423-959 bytes in: "names html in its first 2 KB"
  * filed four valid documents (thingmenn, atkvaedagreidslur, raedulisti,
