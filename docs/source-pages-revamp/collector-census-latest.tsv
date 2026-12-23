@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 257155 sources)
+# collector census - ./bin/japanosint --collector-census (registry 257706 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	4	enrichment:4
@@ -67,9 +67,12 @@ cm_aid	2	aid:2
 cm_health	1	health:1
 cm_microdata	1	microdata:1
 cm_statistics	1	statistics:1
+cn_environment	1	environment:1
+cn_finance	8	finance:8
 cn_gov_hongkong	39	government:39
 cn_gov_macao	5	government:4;education:1
 cn_gov_other	12	government:10;education:2
+cn_government	4	government:4
 co_company-registry	1	company-registry:1
 co_health-regulator	1	health-regulator:1
 co_microdata	1	microdata:1
@@ -82,7 +85,7 @@ culture	20	heritage:12;:8
 cyber	215	cyber:165;:48;infrastructure:1
 cyber_advisory	27	cyber:27
 de_civilian	3	civilian:3
-de_environment	3	environment:3
+de_environment	4	environment:4
 de_infrastructure	1	infrastructure:1
 de_legal	4	legal:4
 de_opendata	121	opendata:121
@@ -143,13 +146,22 @@ finance	57	regulator:21;statistics:20;registry:12
 finance_press	16	economy:16
 finreg	42	finance:42
 food	4	:4
-fr_corporate	16	corporate:16
+fr_corporate	21	corporate:21
 fr_education	5	education:5
-fr_government	317	government:246;education:8;environment:6
+fr_environment	8	environment:8
+fr_finance	9	finance:9
+fr_geospatial	5	geospatial:5
+fr_government	318	government:247;education:8;environment:6
+fr_health	5	health:5
 fr_infrastructure	1	infrastructure:1
+fr_legal	19	legal:19
 fr_opendata	287	opendata:261;government:11;registry:6
+fr_politics	23	politics:23
 fr_prefectural	121	government:121
-fr_research	26	science:23;research:3
+fr_procurement	2	procurement:2
+fr_registry	2	registry:2
+fr_research	34	science:23;research:11
+fr_safety	2	safety:2
 frgov_culture	98	culture:98
 frgov_enseignement	123	research:123
 frgov_environnement	178	environment:178
@@ -177,6 +189,8 @@ government	131	government:102;:11;environment:8
 gr_government	2	government:2
 gr_procurement	1	procurement:1
 health	192	health:67;clinical:53;literature:25
+hk_courts	18	legal:18
+hk_finance	6	finance:6
 hp2_asia_central	15	government:14;safety:1
 hp2_asia_east	18	government:10;economy:3;legal:2
 hp2_asia_south_sea	20	government:11;economy:6;legal:2
@@ -668,6 +682,14 @@ hp3b90_wfslatam	60	geospatial:32;government:8;transport:6
 hp3b90_wfsnamerica	10	education:3;geospatial:3;infrastructure:2
 hp3b91_jpweko	72	research:72
 hp3b92_ckan	456	open-data:456
+hp3b93_camasia	18	infrastructure:16;webcam:2
+hp3b93_camfr	14	infrastructure:14
+hp3b93_camjpimg	30	infrastructure:30
+hp3b93_camjpops	117	infrastructure:116;maritime:1
+hp3b93_camjpvendor	12	infrastructure:12
+hp3b93_camjpvendor2	6	infrastructure:6
+hp3b93_camus	24	infrastructure:24
+hp3b93_jpcam	7	infrastructure:7
 hp3b94_parties	133	politics:133
 hp3b94_unions	70	labour:70
 hp_americas_deep	20	government:14;economy:3;health:2
@@ -707,7 +729,11 @@ il_legal	7	legal:7
 il_legislative	10	legislative:10
 il_procurement	1	procurement:1
 il_professional-register	6	professional-register:6
+in_finance	1	finance:1
+in_government	2	government:2
 in_markets	1	markets:1
+in_politics	18	politics:18
+in_procurement	1	procurement:1
 industry	15	:10;industry:5
 infrastructure	196	outage:56;utility:32;routing:30
 int_aid	7	aid:7
@@ -750,12 +776,12 @@ jp_gis_utilities_infrastructure	149	infrastructure:78;geospatial:49;safety:11
 jp_gov_cities	87	local-gov:83;procurement:4
 jp_gov_prefectures	40	local-gov:39;procurement:1
 jp_gov_tokyo	88	opendata:45;local-gov:43
-jp_government	9	government:9
+jp_government	36	government:36
 jp_infrastructure	1	infrastructure:1
 jp_local	182	opendata:59;weather:57;government:44
 jp_opendata	36	opendata:36
 jp_prefectural	185	disaster:76;opendata:12;transport:12
-jp_research	124	science:109;research:15
+jp_research	143	science:109;research:34
 jp_river	4	disaster:4
 jp_webmedia	544	media:219;technology:167;lifestyle:59
 ke_aid	2	aid:2
@@ -763,6 +789,7 @@ ke_company-registry	1	company-registry:1
 ke_statistics	4	statistics:4
 kh_government	1	government:1
 korea_gov	41	news:23;weather:16;cyber:1
+kr_corporate	1	corporate:1
 kr_courts	2	courts:2
 kr_legal	5	legal:5
 latam_data	169	opendata:82;economy:32;reference:25
@@ -773,8 +800,10 @@ legal	137	parliament:72;courts:45;gazette:7
 lk_customs	1	customs:1
 lk_disaster	1	disaster:1
 lk_energy	1	energy:1
+lk_finance	7	finance:7
 lk_geospatial	3	geospatial:3
 lk_labour	1	labour:1
+lk_politics	1	politics:1
 lk_procurement	1	procurement:1
 lk_reference	1	reference:1
 lk_regulator	2	regulator:2
@@ -794,6 +823,7 @@ ml_aid	2	aid:2
 ml_health	1	health:1
 ml_microdata	1	microdata:1
 mm_geodata	4	geodata:4
+mo_government	4	government:4
 mu_aid	2	aid:2
 mu_government	1	government:1
 mu_microdata	1	microdata:1
@@ -865,10 +895,14 @@ pa_payroll	19	payroll:19
 pa_procurement	2	procurement:2
 pa_public-finance	1	public-finance:1
 pa_travel-expenses	2	travel-expenses:2
+ph_corporate	2	corporate:2
+ph_finance	1	finance:1
 ph_geography	3	geography:3
+ph_legal	1	legal:1
 pk_anti-corruption	1	anti-corruption:1
 pk_business	1	business:1
 pk_disaster	1	disaster:1
+pk_politics	1	politics:1
 pk_statistics	1	statistics:1
 pl_corporate	2	corporate:2
 pl_legal	3	legal:3
@@ -890,6 +924,9 @@ seasia_gov	64	news:31;environment:9;opendata:8
 seasia_hazard	27	hazard:26;environment:1
 security	127	advisory:81;vulnerability:26;policy:13
 sg_company-registry	4	company-registry:4
+sg_corporate	1	corporate:1
+sg_finance	3	finance:3
+sg_registry	1	registry:1
 si_opendata	3	opendata:3
 sk_corporate	6	corporate:6
 sk_legal	1	legal:1
@@ -913,7 +950,10 @@ tr_government	2	government:2
 trade_press	20	news:20
 transparency	61	politics:45;corporate:8;procurement:6
 transport	194	transport:113;:39;transit:30
-tw_registry	3	registry:3
+tw_government	9	government:9
+tw_health	2	health:2
+tw_legal	2	legal:2
+tw_registry	5	registry:5
 tz_aid	2	aid:2
 tz_company-registry	1	company-registry:1
 tz_statistics	4	statistics:4
@@ -953,7 +993,7 @@ us_gov_agencies	2	government:2
 us_government	195	government:195
 us_health	30	health:24;regulator:6
 us_infrastructure	12	infrastructure:12
-us_legal	101	legal:101
+us_legal	190	legal:190
 us_local	598	government:501;opendata:29;transport:25
 us_opendata	131	opendata:131
 us_procurement	4	procurement:4
@@ -969,7 +1009,7 @@ usgov_special_districts	170	government:170
 usgov_states	121	government:121
 usgov_tribes	56	government:56
 vn_finance	1	finance:1
-vn_geography	3	geography:3
+vn_geography	4	geography:4
 wdgov_agencies	476	government:476
 wdgov_economy_infrastructure	168	government:168
 wdgov_health_education	172	government:172

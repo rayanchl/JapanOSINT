@@ -18,6 +18,8 @@
  *     road / traffic / highway / freeway / expressway / motorway, river /
  *     kasen, port / harbor, volcano, weather / weathercam / rwis, and the
  *     operators mlit, jma, nzta, digitraffic, dot, 511, gov / government.
+ *     and osm_webcam: an OpenStreetMap camera whose mapper published its
+ *     image or stream (osm_surveillance, a position with no feed, stays denied).
  *   everything else (tourism webcams, broadcasters, aggregators, unknown
  *     hp rows): NOT indexed. Unknown is no.
  *

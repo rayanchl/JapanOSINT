@@ -318,13 +318,19 @@ static char *civil_to_utc_iso(int year, int m, int day, int hh, int mi, int ss,
   unsigned m2 = mp + (mp < 10 ? 3 : -9);
   y2 += (m2 <= 2);
 
-  /* A date that does not fit is not a date: return NULL (the caller stores no
-   * published time) rather than a clipped string that still looks like one. */
+  /* The UTC shift can carry 31 Dec 9999 into year 10000, which has no
+   * four-digit form and, as TEXT, would sort before "2026": not a time we can
+   * write, so no published_at rather than a wrong one. (1 Jan 1000 shifted back
+   * is 0999, which %04d writes correctly.) Every field is now in range (month
+   * 1..12, day 1..31, hour 0..23, minute 0..59, second 0..60), so the stamp is
+   * exactly 20 bytes; the int casts and the range checks hand those bounds to
+   * -Wformat-truncation, which cannot follow the civil arithmetic above. */
+  if (y2 < 0 || y2 > 9999) return NULL;
+  int Y = (int)y2, MO = (int)m2, D = (int)d2, H = (int)(total / 60), MI = (int)(total % 60);
+  if (MO < 1 || MO > 12 || D < 1 || D > 31 || H < 0 || H > 23 || MI < 0 || MI > 59) return NULL;
   char *out = malloc(32);
   if (!out) return NULL;
-  int w = snprintf(out, 32, "%04ld-%02u-%02uT%02ld:%02ld:%02dZ",
-                   y2, m2, d2, total / 60, total % 60, ss);
-  if (w < 0 || w >= 32) { free(out); return NULL; }
+  snprintf(out, 32, "%04d-%02d-%02dT%02d:%02d:%02dZ", Y, MO, D, H, MI, ss);
   return out;
 }
 
