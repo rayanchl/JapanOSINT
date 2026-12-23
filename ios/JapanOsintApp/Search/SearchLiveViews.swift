@@ -1,4 +1,9 @@
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#else
+import AppKit
+#endif
 
 // OSINTsaas result-display mechanics, in SwiftUI idioms (the web
 // counterparts are client/src/components/ui/LiveStatus.jsx, ui/CodeBlock.jsx
@@ -337,8 +342,176 @@ struct EntityTypePill: View {
         }
         .padding(.horizontal, Space.sm).padding(.vertical, 3)
         .foregroundStyle(tint)
-        .background(tint.opacity(0.15), in: Capsule())
-        .overlay(Capsule().strokeBorder(tint.opacity(0.35), lineWidth: 0.5))
+        // A rounded square, never a capsule: the same corner as the web's
+        // entity tags and service cards (Radius.tag).
+        .background(tint.opacity(0.15), in: RoundedRectangle(cornerRadius: Radius.tag, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Radius.tag, style: .continuous)
+            .strokeBorder(tint.opacity(0.35), lineWidth: 0.5))
+    }
+}
+
+// MARK: - Sources, live (services[].sources_live)
+
+/// What one live source row draws: a status key `ServiceStatusMark` knows
+/// (running -> the spinner) and its words. Only what the engine observed: a
+/// source not yet contacted is "waiting", never empty; a host row says what
+/// the transport saw, never data or empty. Web twin: serviceStatus.js
+/// `liveSourceView`.
+func liveSourceInfo(_ s: LiveSource) -> (status: String, label: String) {
+    switch s.state {
+    case "waiting":     return ("pending", "waiting")
+    case "running":     return ("running", "running")
+    case "data":        return ("completed", "data")
+    case "empty":       return ("empty", "empty")
+    case "failed":      return ("failed", "failed")
+    case "gated":       return ("gated", "needs key")
+    case "skipped":     return ("skipped", "skipped")
+    case "not_run":     return ("skipped", "not run")
+    case "unreachable": return ("failed", "unreachable")
+    case "http_error":  return ("failed", s.http_status.map { "HTTP \($0)" } ?? "HTTP error")
+    case "answered":    return ("answered", "answered")
+    case "returned":    return ("returned", "returned")
+    case "":            return ("unknown", "status not reported")
+    default:            return (s.state, s.state.replacingOccurrences(of: "_", with: " "))
+    }
+}
+
+/// A source's own icon, fetched by OUR server (GET /api/search/icon?host=,
+/// core/favicon.h) — never from the host or a favicon service, which would
+/// tell an outsider what a search touched. Nothing is drawn until it loads,
+/// and nothing at all when the server has none (404).
+actor SourceIconCache {
+    static let shared = SourceIconCache()
+    private var done: [String: Data?] = [:]
+    private var inflight: [String: Task<Data?, Never>] = [:]
+
+    func icon(host: String, api: API) async -> Data? {
+        if let d = done[host] { return d }
+        if let t = inflight[host] { return await t.value }
+        let t = Task<Data?, Never> {
+            guard let url = try? api.makeURL("/api/search/icon",
+                                             query: [URLQueryItem(name: "host", value: host)]),
+                  let data = try? await api.request(url, timeout: 15) else { return nil }
+            return data.isEmpty ? nil : data
+        }
+        inflight[host] = t
+        let d = await t.value
+        inflight[host] = nil
+        done[host] = d
+        return d
+    }
+
+    /// The same shape check as the web's iconHost(): a plain DNS name only.
+    static func validHost(_ raw: String?) -> String? {
+        guard let h = raw?.trimmingCharacters(in: .whitespaces).lowercased(),
+              !h.isEmpty, h.count <= 253, h.contains("."),
+              !h.hasPrefix("."), !h.hasSuffix("."), !h.contains(".."),
+              h.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "." || $0 == "-") }),
+              !h.allSatisfy({ $0.isNumber || $0 == "." }) else { return nil }
+        return h
+    }
+}
+
+struct SourceHostIcon: View {
+    let host: String?
+    var size: CGFloat = 12
+    @EnvironmentObject private var apiClient: APIClient
+    @State private var image: Image?
+
+    var body: some View {
+        Group {
+            if let image {
+                image.resizable().scaledToFit()
+                    .frame(width: size, height: size)
+                    .clipShape(RoundedRectangle(cornerRadius: 2))
+                    .accessibilityHidden(true)
+            }
+        }
+        .task(id: host) {
+            image = nil
+            guard let h = SourceIconCache.validHost(host) else { return }
+            let api = apiClient.api
+            if let data = await SourceIconCache.shared.icon(host: h, api: api) {
+                image = Self.decode(data)
+            }
+        }
+    }
+
+    /// Only an image that decodes is drawn; anything else draws nothing.
+    private static func decode(_ d: Data) -> Image? {
+        #if canImport(UIKit)
+        return UIImage(data: d).map { Image(uiImage: $0) }
+        #else
+        return NSImage(data: d).map { Image(nsImage: $0) }
+        #endif
+    }
+}
+
+/// One live source row: mark, icon (only when the server has one), name and
+/// what was measured.
+struct LiveSourceRow: View {
+    let source: LiveSource
+    @Environment(\.theme) private var theme
+
+    var body: some View {
+        let info = liveSourceInfo(source)
+        HStack(spacing: Space.sm) {
+            if ["answered", "returned", "unknown"].contains(info.status) {
+                // An observation, not an outcome: a still ring, never a check.
+                Circle().strokeBorder(theme.textMuted, lineWidth: 1)
+                    .frame(width: 6, height: 6).frame(minWidth: 12)
+                    .accessibilityLabel(info.label)
+            } else {
+                ServiceStatusMark(status: info.status)
+            }
+            SourceHostIcon(host: source.iconHost, size: 12)
+            Text(source.name).font(Typography.body(11)).foregroundStyle(theme.text).lineLimit(1)
+            Spacer(minLength: 0)
+            Text(measured(info.label)).font(Typography.monoSmall).foregroundStyle(theme.textMuted)
+                .lineLimit(1)
+        }
+    }
+
+    private func measured(_ label: String) -> String {
+        var parts: [String] = []
+        if let r = source.records { parts.append("\(r) rec") }
+        else if let q = source.requests, q > 0 { parts.append("\(q) req") }
+        parts.append(label)
+        return parts.joined(separator: " · ")
+    }
+}
+
+/// Every live source of a running service; past `shown` rows behind a
+/// counted toggle, and the rows the engine did not keep counted (rule 2).
+struct LiveSourcesList: View {
+    let sources: [LiveSource]
+    let untracked: Int
+    @State private var all = false
+    @Environment(\.theme) private var theme
+    private let shown = 5
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Label("Sources (\(sources.count + untracked))\(summary.isEmpty ? "" : ", \(summary)")",
+                  systemImage: "globe")
+                .font(Typography.body(10, weight: .semibold)).foregroundStyle(theme.textMuted)
+            ForEach(all ? sources : Array(sources.prefix(shown))) { s in LiveSourceRow(source: s) }
+            if sources.count > shown {
+                Button(all ? "show less" : "\(sources.count - shown) more") { all.toggle() }
+                    .font(Typography.body(10)).buttonStyle(.plain).foregroundStyle(theme.accent)
+            }
+            if untracked > 0 {
+                Text("+\(untracked) more not listed by the engine")
+                    .font(Typography.body(10)).foregroundStyle(theme.textMuted)
+            }
+        }
+    }
+
+    private var summary: String {
+        let running = sources.filter { $0.state == "running" }.count
+        let waiting = sources.filter { $0.state == "waiting" }.count
+        return [running > 0 ? "\(running) running" : nil, waiting > 0 ? "\(waiting) waiting" : nil]
+            .compactMap { $0 }.joined(separator: " · ")
     }
 }
 

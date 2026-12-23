@@ -373,6 +373,8 @@ typedef struct {
   fan_t *w;
   const char *member;
   int fetch_failed;             /* the member disclosed a fetch failure     */
+  int gated;                    /* the member said it needs a credential    */
+  int records;                  /* records it emitted (notices excluded)    */
 } member_sink;
 
 /* Label a member's item and hand it to the run's sink, one at a time. */
@@ -390,11 +392,13 @@ static int member_emit(intel_sink *self, const intel_item *it) {
   }
   if (it->record_type && !strcmp(it->record_type, "collector-fetch-failure"))
     ms->fetch_failed = 1;
+  if (it->remote_key && !strcmp(it->remote_key, "collector-needs-credential"))
+    ms->gated = 1;                /* jo_needs_credential's own record      */
   if (!copy.sub_source_id || !*copy.sub_source_id) copy.sub_source_id = ms->member;
   int notice = it->record_type && !strncmp(it->record_type, "collector-", 10);
   pthread_mutex_lock(&ms->w->mu);
   int rc = ms->w->sink->emit(ms->w->sink, &copy);
-  if (!notice && rc >= 0) ms->w->records++;
+  if (!notice && rc >= 0) { ms->w->records++; ms->records++; }
   pthread_mutex_unlock(&ms->w->mu);
   return rc;
 }
@@ -438,6 +442,7 @@ static void *fan_worker(void *arg) {
       w->not_run++;
       if (w->not_run_ids) cJSON_AddItemToArray(w->not_run_ids, cJSON_CreateString(w->ids[i]));
       pthread_mutex_unlock(&w->mu);
+      progress_source_outcome(w->ids[i], "skipped", -1, "not runnable (no registered run)");
       continue;
     }
     /* A member the circuit breaker has benched is not run, as a direct
@@ -449,6 +454,7 @@ static void *fan_worker(void *arg) {
       if (w->quarantined_ids)
         cJSON_AddItemToArray(w->quarantined_ids, cJSON_CreateString(d->id));
       pthread_mutex_unlock(&w->mu);
+      progress_source_outcome(d->id, "skipped", -1, "benched by the circuit breaker");
       continue;
     }
     source_ctx sub = *w->ctx;
@@ -473,6 +479,7 @@ static void *fan_worker(void *arg) {
     /* A member that returned 0 but disclosed a fetch failure (a 403, a bot
      * wall) was not read: it counts as failed, not as an honest empty. */
     pthread_mutex_lock(&w->mu);
+    int mrecs = ms.records;
     if (rc < 0 || ms.fetch_failed) {
       w->failed++;
       if (w->failed_ids) cJSON_AddItemToArray(w->failed_ids, cJSON_CreateString(d->id));
@@ -480,6 +487,14 @@ static void *fan_worker(void *arg) {
       w->ok++;
     }
     pthread_mutex_unlock(&w->mu);
+    /* The search run view's row for this member: what it actually gave.
+     * Records first (any data is data, as for the family); a credential
+     * gate is "gated" (no request was made), never failed or empty. */
+    progress_source_outcome(d->id,
+      mrecs > 0 ? "data"
+      : ms.gated ? "gated"
+      : (rc < 0 || ms.fetch_failed) ? "failed" : "empty",
+      mrecs, ms.fetch_failed ? "disclosed a fetch failure" : NULL);
   }
 
   hp_run_key_set(NULL, NULL);
@@ -575,6 +590,8 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
              "those were");
   }
   if (!run_ids) { run_ids = (const char **)ids; nrun = n; }
+  /* The search run view lists every member about to be asked as waiting. */
+  progress_sources_plan(run_ids, nrun);
 
   /* 2. the fan-out */
   fan_t w = { .f = f, .ctx = ctx, .sink = sink, .ids = run_ids, .n = nrun };

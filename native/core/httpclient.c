@@ -4,6 +4,7 @@
 #include "evidence.h"
 #include "content_change.h"
 #include "hostgate.h"
+#include "progress.h"   /* progress_http_begin/_end: no-op outside a search */
 #include "../lib/jocore.h"   /* jo_strcasestr: strcasestr needs _GNU_SOURCE */
 #include <stdio.h>
 #include <curl/curl.h>
@@ -1563,6 +1564,10 @@ int http_request(http_client *c, const char *method, const char *url,
     return 0;
   }
   int attempt = 0;
+  /* The search run view's live per-host row (core/progress.h "SOURCES,
+   * LIVE"); returns at once outside a search. One begin, one end, however
+   * many retries the request takes. */
+  progress_http_begin(url);
   for (;;) {
     http_response r = {0};
     long ra_ms = -1;
@@ -1601,6 +1606,7 @@ int http_request(http_client *c, const char *method, const char *url,
       if (c && c->memo && !c->jar && !hard)
         memo_put(c->memo, method, url, headers, body, body_len, &r);
       log_host(c, url, r.status, hard);   /* attribute to the real upstream host */
+      progress_http_end(url, r.status, hard);
       /* Chain of custody (roadmap 17). No-op unless the calling thread has an
        * evidence scope bound AND the source opted in — this file has no
        * db_handle or source_id of its own, so the scope is thread-local and

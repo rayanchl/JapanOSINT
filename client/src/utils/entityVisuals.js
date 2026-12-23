@@ -137,6 +137,11 @@ export function canonicalEntityType(type) {
   return ENTITY_TYPE_ALIASES[t] || t;
 }
 
+/** The one corner radius of every entity tag on the web client, shared with
+ * the service cards of the run view's Services section so the two read as one
+ * family: rounded squares, never full pills. iOS: `Radius.tag`. */
+export const TAG_RADIUS = 'rounded-lg';
+
 /** { label, color, dot, icon, sf, known } for any type string. */
 export function entityVisual(type) {
   const d = DEFS[canonicalEntityType(type)];

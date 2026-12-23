@@ -115,6 +115,102 @@ int main(void) {
   assert(cJSON_GetObjectItem(svc_row(j, "SVC_A"), "elapsed_ms")->valuedouble == el);
   cJSON_Delete(j);
 
+  /* 2b. sources, live: planned members wait, run, then carry the outcome
+   * they gave; host rows say only what the transport saw; nothing bound,
+   * nothing reported; past the cap, counted. */
+  {
+    const char *more[] = { "SVC_B" };
+    progress_assign_services(r, more, 1);
+    progress_http_begin("https://unbound.example/");   /* unbound: ignored */
+    progress_service_status(r, "SVC_B", "running", "querying y", -1, "y");
+    progress_scope_bind(r, "SVC_B");
+    const char *plan[] = { "M_A", "M_B", "M_C", "M_D" };
+    progress_sources_plan(plan, 4);
+    cJSON *jj = snap("req-1");
+    cJSON *live = cJSON_GetObjectItem(svc_row(jj, "SVC_B"), "sources_live");
+    assert(cJSON_GetArraySize(live) == 4);
+    assert(!strcmp(cJSON_GetObjectItem(cJSON_GetArrayItem(live, 0), "state")->valuestring, "waiting"));
+    assert(!strcmp(cJSON_GetObjectItem(cJSON_GetArrayItem(live, 0), "kind")->valuestring, "source"));
+    assert(cJSON_IsNull(cJSON_GetObjectItem(cJSON_GetArrayItem(live, 0), "records")));
+    cJSON_Delete(jj);
+
+    progress_source_begin("M_A");
+    progress_http_begin("https://repo-a.example/api?q=secret");
+    jj = snap("req-1");
+    live = cJSON_GetObjectItem(svc_row(jj, "SVC_B"), "sources_live");
+    assert(cJSON_GetArraySize(live) == 4);          /* no separate host row */
+    cJSON *a = cJSON_GetArrayItem(live, 0);
+    assert(!strcmp(cJSON_GetObjectItem(a, "state")->valuestring, "running"));
+    assert(!strcmp(cJSON_GetObjectItem(a, "host")->valuestring, "repo-a.example"));
+    cJSON_Delete(jj);
+    progress_http_end("https://repo-a.example/api?q=secret", 200, 0);
+    progress_source_end("M_A");
+    progress_source_outcome("M_A", "data", 7, NULL);
+    progress_source_begin("M_B");
+    progress_source_end("M_B");
+    progress_source_outcome("M_B", "gated", 0, NULL);
+    progress_source_outcome("M_C", "made_up", 0, NULL);   /* not a state: ignored */
+    /* a direct host call (no member running on this thread) */
+    progress_http_begin("https://www.reddit.com/user/x");
+    jj = snap("req-1");
+    live = cJSON_GetObjectItem(svc_row(jj, "SVC_B"), "sources_live");
+    assert(cJSON_GetArraySize(live) == 5);
+    cJSON *h = cJSON_GetArrayItem(live, 4);
+    assert(!strcmp(cJSON_GetObjectItem(h, "kind")->valuestring, "host"));
+    assert(!strcmp(cJSON_GetObjectItem(h, "name")->valuestring, "www.reddit.com"));
+    assert(!strcmp(cJSON_GetObjectItem(h, "state")->valuestring, "running"));
+    a = cJSON_GetArrayItem(live, 0);
+    assert(!strcmp(cJSON_GetObjectItem(a, "state")->valuestring, "data"));
+    assert(cJSON_GetObjectItem(a, "records")->valueint == 7);
+    assert(cJSON_GetObjectItem(a, "requests")->valueint == 1);
+    assert(!strcmp(cJSON_GetObjectItem(cJSON_GetArrayItem(live, 1), "state")->valuestring, "gated"));
+    assert(!strcmp(cJSON_GetObjectItem(cJSON_GetArrayItem(live, 2), "state")->valuestring, "waiting"));
+    cJSON_Delete(jj);
+    progress_http_end("https://www.reddit.com/user/x", 404, 0);
+    progress_http_begin("https://www.reddit.com/user/x");
+    progress_http_end("https://www.reddit.com/user/x", 404, 0);
+    progress_http_begin("https://down.example/");
+    progress_http_end("https://down.example/", 0, 1);
+    jj = snap("req-1");
+    live = cJSON_GetObjectItem(svc_row(jj, "SVC_B"), "sources_live");
+    h = cJSON_GetArrayItem(live, 4);
+    assert(!strcmp(cJSON_GetObjectItem(h, "state")->valuestring, "http_error"));
+    assert(cJSON_GetObjectItem(h, "http_status")->valueint == 404);
+    assert(cJSON_GetObjectItem(h, "requests")->valueint == 2);
+    assert(cJSON_GetObjectItem(h, "failed_requests")->valueint == 2);
+    assert(cJSON_IsNull(cJSON_GetObjectItem(h, "records")));   /* never per host */
+    assert(!strcmp(cJSON_GetObjectItem(cJSON_GetArrayItem(live, 5), "state")->valuestring, "unreachable"));
+    assert(cJSON_GetObjectItem(svc_row(jj, "SVC_B"), "sources_live_untracked")->valueint == 0);
+    cJSON_Delete(jj);
+
+    /* the service ends: a member never asked is not_run, not an outcome */
+    progress_service_status(r, "SVC_B", "completed", "done", 7, "y");
+    jj = snap("req-1");
+    live = cJSON_GetObjectItem(svc_row(jj, "SVC_B"), "sources_live");
+    assert(!strcmp(cJSON_GetObjectItem(cJSON_GetArrayItem(live, 2), "state")->valuestring, "not_run"));
+    assert(!strcmp(cJSON_GetObjectItem(cJSON_GetArrayItem(live, 0), "state")->valuestring, "data"));
+    cJSON_Delete(jj);
+
+    /* past the cap: counted, said in the snapshot */
+    progress_service_status(r, "SVC_B", "running", "again", -1, "z");
+    jj = snap("req-1");                    /* a new dispatch starts empty */
+    assert(cJSON_GetArraySize(cJSON_GetObjectItem(svc_row(jj, "SVC_B"), "sources_live")) == 0);
+    cJSON_Delete(jj);
+    char hn[64];
+    for (int k = 0; k < PROGRESS_SOURCE_ROWS_MAX + 3; k++) {
+      snprintf(hn, sizeof hn, "https://h%d.example/", k);
+      progress_http_begin(hn);
+      progress_http_end(hn, 200, 0);
+    }
+    jj = snap("req-1");
+    cJSON *row2 = svc_row(jj, "SVC_B");
+    assert(cJSON_GetArraySize(cJSON_GetObjectItem(row2, "sources_live")) == PROGRESS_SOURCE_ROWS_MAX);
+    assert(cJSON_GetObjectItem(row2, "sources_live_untracked")->valueint == 3);
+    cJSON_Delete(jj);
+    progress_service_status(r, "SVC_B", "completed", "done", 0, "z");
+    progress_scope_bind(NULL, NULL);
+  }
+
   /* 3. review */
   progress_set_review(r, 1);
   assert(progress_review_enabled(r));

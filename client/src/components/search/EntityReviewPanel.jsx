@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { LuArrowRight, LuCheck, LuForward, LuX } from 'react-icons/lu';
 import { Button, Card, Pill, SectionLabel, cx } from '../ui/kit.jsx';
-import { entityVisual } from '../../utils/entityVisuals.js';
+import { entityVisual, TAG_RADIUS } from '../../utils/entityVisuals.js';
 import { submitReview } from '../../store/searchStore.js';
 import { formatElapsed } from './serviceTiming.js';
 import { useSinceSnapshot } from './RunPanels.jsx';
@@ -69,7 +69,7 @@ export default function EntityReviewPanel({ requestId, snap }) {
           return (
             <button key={ekey(e)} type="button" onClick={() => toggle(e)} aria-pressed={on}
               title={`${svcs.length ? `services: ${svcs.join(', ')}` : ''}${e.discovered_by ? ` · found by ${e.discovered_by}` : ''}`}
-              className={cx('inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-all',
+              className={cx('inline-flex items-center gap-1.5 border px-2 py-1 text-xs transition-all', TAG_RADIUS,
                 on ? v.color : 'border-osint-border text-osint-muted opacity-60 line-through')}>
               <Icon size={12} className="flex-shrink-0" />
               <span className="font-mono text-[10px] uppercase opacity-70">{v.label}</span>

@@ -125,6 +125,9 @@ enum Radius {
     static let md:   CGFloat = 10
     static let lg:   CGFloat = 14
     static let pill: CGFloat = 999
+    /// Every entity tag, rounded square like the web's service cards
+    /// (client utils/entityVisuals.js TAG_RADIUS = Tailwind rounded-lg, 8 px).
+    static let tag:  CGFloat = 8
 }
 
 /// Stroke weights. Hairlines for instrument rules, regular for emphasis.

@@ -11,6 +11,7 @@
 #include <pthread.h>
 #include <errno.h>
 #include "../lib/joclock.h"
+#include "hostgate.h"   /* hostgate_url_host: the one host parser */
 
 /* ---- PHASES (order/spelling identical to progressTracker.js) ----
  * plus "cancelled" (2026-12-11): the end of a run its owner stopped at an
@@ -46,6 +47,23 @@ typedef struct { char *value; char *type; } entity_t;            /* entities[], 
 typedef struct { char *value; char *type; char *discovered_by; } disc_t; /* discovered_entities[] */
 /* A source the service is querying right now (progress_source_begin). */
 typedef struct { char *id; long long wall_ms, mono_ms; } active_src_t;
+/* One row of what a service is asking, live (progress.h "SOURCES, LIVE"):
+ * a registered source it fanned out to (member) or an HTTP host it called. */
+typedef struct {
+  char *name;          /* member source id, or the upstream host            */
+  char *host;          /* member rows: the last host it called, or NULL     */
+  int   member;        /* 1 = fanned-out source, 0 = HTTP host              */
+  char  state[16];     /* progress.h lists the vocabulary                   */
+  int   inflight;      /* runs (member) / requests (host) outstanding now   */
+  long  requests, failed_requests;
+  long  records;       /* member rows once it returned; -1 = not measured   */
+  long  http_status;   /* last answer's status; 0 = none or transport fail  */
+  int   any_ok;        /* host rows: some request answered 2xx/3xx          */
+  char *detail;
+} src_row_t;
+/* Rows kept per service. A family of 230 members plus their hosts can pass
+ * it; what is past it is counted, and the count is in the snapshot. */
+#define PROGRESS_SOURCE_ROWS_MAX 400
 typedef struct {
   char *name; char *status; char *status_message; char *entities;
   long results_count; int is_followup;
@@ -57,7 +75,17 @@ typedef struct {
   long long started_mono_ms, finished_mono_ms;
   active_src_t *active; int nactive, active_cap; /* sources in flight now   */
   long sources_finished;              /* sources that returned, this dispatch */
+  src_row_t *rows; int nrows, rows_cap;  /* sources, live (this dispatch)   */
+  long rows_untracked;                /* rows past PROGRESS_SOURCE_ROWS_MAX  */
 } service_t;
+
+static void rows_clear(service_t *s) {
+  for (int k = 0; k < s->nrows; k++) {
+    free(s->rows[k].name); free(s->rows[k].host); free(s->rows[k].detail);
+  }
+  s->nrows = 0;
+  s->rows_untracked = 0;
+}
 typedef struct { char *phase; long timestamp; long progress; } phist_t;
 /* a stage between the service calls that failed or ran degraded — see
  * progress_stage_error() in progress.h for what this is for */
@@ -225,6 +253,8 @@ osint_request *progress_create_owned(const char *request_id, const char *query,
         for (int k = 0; k < oldest->services.p[i].nactive; k++)
           free(oldest->services.p[i].active[k].id);
         free(oldest->services.p[i].active);
+        rows_clear(&oldest->services.p[i]);
+        free(oldest->services.p[i].rows);
       }
       free(oldest->services.p);
       for (int i = 0; i < oldest->phase_history.n; i++)
@@ -400,11 +430,24 @@ void progress_service_status(osint_request *r, const char *name,
         s->started_mono_ms = jo_mono_ms();
         s->finished_wall_ms = s->finished_mono_ms = 0;
         s->sources_finished = 0;
+        rows_clear(s);                  /* a new dispatch: its own sources */
       } else if (!is_running && was_running && strcmp(status, "pending") != 0) {
         s->finished_wall_ms = jo_wall_ms();
         s->finished_mono_ms = jo_mono_ms();
         for (int k = 0; k < s->nactive; k++) free(s->active[k].id);
         s->nactive = 0;
+        /* A member still waiting when the service ended was never asked:
+         * "not_run", never an outcome it did not give. A member that ran
+         * but reported no outcome "returned". Nothing is in flight now. */
+        for (int k = 0; k < s->nrows; k++) {
+          src_row_t *w = &s->rows[k];
+          if (!strcmp(w->state, "waiting"))
+            snprintf(w->state, sizeof w->state, "not_run");
+          else if (!strcmp(w->state, "running"))
+            snprintf(w->state, sizeof w->state, "%s", w->member ? "returned"
+                     : w->any_ok ? "answered" : "http_error");
+          w->inflight = 0;
+        }
       }
     }
     if (status) replace_s(&s->status, status);
@@ -692,6 +735,27 @@ static char *to_json_locked(osint_request *r) {
       cJSON_AddItemToArray(qa, qo);
     }
     cJSON_AddNumberToObject(so, "sources_finished", (double)s->sources_finished);
+    cJSON *la = cJSON_AddArrayToObject(so, "sources_live");
+    for (int k = 0; la && k < s->nrows; k++) {
+      src_row_t *w = &s->rows[k];
+      cJSON *lo = cJSON_CreateObject();
+      if (!lo) continue;
+      cJSON_AddStringToObject(lo, "name", w->name ? w->name : "");
+      cJSON_AddStringToObject(lo, "kind", w->member ? "source" : "host");
+      cJSON_AddStringToObject(lo, "state", w->state);
+      cJSON_AddNumberToObject(lo, "requests", (double)w->requests);
+      cJSON_AddNumberToObject(lo, "failed_requests", (double)w->failed_requests);
+      if (w->member && w->records >= 0)
+        cJSON_AddNumberToObject(lo, "records", (double)w->records);
+      else
+        cJSON_AddNullToObject(lo, "records");
+      if (w->http_status > 0)
+        cJSON_AddNumberToObject(lo, "http_status", (double)w->http_status);
+      if (w->host) cJSON_AddStringToObject(lo, "host", w->host);
+      if (w->detail) cJSON_AddStringToObject(lo, "detail", w->detail);
+      cJSON_AddItemToArray(la, lo);
+    }
+    cJSON_AddNumberToObject(so, "sources_live_untracked", (double)s->rows_untracked);
     cJSON_AddItemToArray(sv, so);
   }
   cJSON_AddItemToObject(o, "services", sv);
@@ -851,6 +915,46 @@ static osint_request *alive_locked(osint_request *r) {
   return NULL;
 }
 
+/* The planned member this thread is running (sources, live): its requests
+ * are counted on its row rather than as host rows of their own. */
+static __thread char t_member[160];
+
+/* The bound (run, service) row, if still tracked (caller holds g_lock). */
+static service_t *scope_svc_locked(osint_request **out_r) {
+  osint_request *r = t_scope.rp ? alive_locked(t_scope.rp) : NULL;
+  if (out_r) *out_r = r;
+  return r ? svc_find_locked(r, t_scope.svc) : NULL;
+}
+
+static src_row_t *row_find(service_t *s, const char *name, int member) {
+  for (int k = 0; k < s->nrows; k++)
+    if (s->rows[k].member == member && s->rows[k].name &&
+        !strcmp(s->rows[k].name, name)) return &s->rows[k];
+  return NULL;
+}
+
+/* Find or add; NULL (and counted) once the service holds the maximum. */
+static src_row_t *row_get(service_t *s, const char *name, int member,
+                          const char *state) {
+  src_row_t *w = row_find(s, name, member);
+  if (w) return w;
+  if (s->nrows >= PROGRESS_SOURCE_ROWS_MAX ||
+      !vec_reserve((void **)&s->rows, &s->rows_cap, s->nrows + 1,
+                   sizeof(src_row_t))) {
+    s->rows_untracked++;
+    return NULL;
+  }
+  w = &s->rows[s->nrows];
+  memset(w, 0, sizeof *w);
+  w->name = dup_s(name);
+  if (!w->name) { s->rows_untracked++; return NULL; }
+  w->member = member;
+  w->records = -1;
+  snprintf(w->state, sizeof w->state, "%s", state);
+  s->nrows++;
+  return w;
+}
+
 void progress_scope_bind(osint_request *r, const char *service) {
   if (!r || !service) { memset(&t_scope, 0, sizeof t_scope); return; }
   t_scope.rp = r;
@@ -887,6 +991,13 @@ void progress_source_begin(const char *source_id) {
       touch_locked(r);
     }
   }
+  /* A planned member starts running and owns this thread's requests. */
+  src_row_t *w = s ? row_find(s, source_id, 1) : NULL;
+  if (w) {
+    w->inflight++;
+    snprintf(w->state, sizeof w->state, "running");
+    snprintf(t_member, sizeof t_member, "%s", source_id);
+  }
   pthread_mutex_unlock(&g_lock);
 }
 
@@ -907,6 +1018,98 @@ void progress_source_end(const char *source_id) {
       touch_locked(r);
       break;
     }
+    src_row_t *w = row_find(s, source_id, 1);
+    if (w && w->inflight > 0) w->inflight--;
+  }
+  if (!strcmp(t_member, source_id)) t_member[0] = 0;
+  pthread_mutex_unlock(&g_lock);
+}
+
+void progress_sources_plan(const char *const *ids, int n) {
+  if (!t_scope.rp || !ids || n <= 0) return;
+  pthread_mutex_lock(&g_lock);
+  osint_request *r = NULL;
+  service_t *s = scope_svc_locked(&r);
+  for (int i = 0; s && i < n; i++)
+    if (ids[i] && *ids[i]) row_get(s, ids[i], 1, "waiting");
+  if (s) touch_locked(r);
+  pthread_mutex_unlock(&g_lock);
+}
+
+static int outcome_known(const char *st) {
+  static const char *const K[] = { "data", "empty", "failed", "gated",
+                                   "skipped", NULL };
+  for (int i = 0; K[i]; i++) if (!strcmp(st, K[i])) return 1;
+  return 0;
+}
+
+void progress_source_outcome(const char *source_id, const char *state,
+                             long records, const char *detail) {
+  if (!t_scope.rp || !source_id || !*source_id || !state ||
+      !outcome_known(state))
+    return;
+  pthread_mutex_lock(&g_lock);
+  osint_request *r = NULL;
+  service_t *s = scope_svc_locked(&r);
+  src_row_t *w = s ? row_get(s, source_id, 1, state) : NULL;
+  if (w) {
+    snprintf(w->state, sizeof w->state, "%s", state);
+    w->records = records;
+    w->inflight = 0;
+    if (detail) replace_s(&w->detail, detail);
+    touch_locked(r);
+  }
+  pthread_mutex_unlock(&g_lock);
+}
+
+void progress_http_begin(const char *url) {
+  if (!t_scope.rp || !url) return;          /* not a search: nothing to say */
+  char host[256];
+  if (!hostgate_url_host(url, host, sizeof host) || !host[0]) return;
+  pthread_mutex_lock(&g_lock);
+  osint_request *r = NULL;
+  service_t *s = scope_svc_locked(&r);
+  if (s) {
+    src_row_t *m = t_member[0] ? row_find(s, t_member, 1) : NULL;
+    if (m) {
+      replace_s(&m->host, host);
+    } else {
+      src_row_t *w = row_get(s, host, 0, "running");
+      if (w) { w->inflight++; snprintf(w->state, sizeof w->state, "running"); }
+    }
+    touch_locked(r);
+  }
+  pthread_mutex_unlock(&g_lock);
+}
+
+void progress_http_end(const char *url, long status, int hard) {
+  if (!t_scope.rp || !url) return;
+  char host[256];
+  if (!hostgate_url_host(url, host, sizeof host) || !host[0]) return;
+  int ok = !hard && status >= 200 && status < 400;
+  pthread_mutex_lock(&g_lock);
+  osint_request *r = NULL;
+  service_t *s = scope_svc_locked(&r);
+  if (s) {
+    src_row_t *m = t_member[0] ? row_find(s, t_member, 1) : NULL;
+    src_row_t *w = m ? m : row_find(s, host, 0);
+    if (w) {
+      w->requests++;
+      if (!ok) w->failed_requests++;
+      w->http_status = hard ? 0 : status;
+      if (!m) {
+        if (ok) w->any_ok = 1;
+        if (w->inflight > 0) w->inflight--;
+        /* What the transport saw, nothing more: a host's answer is not the
+         * service's data or emptiness (records are not attributed per host). */
+        if (w->inflight > 0)
+          snprintf(w->state, sizeof w->state, "running");
+        else
+          snprintf(w->state, sizeof w->state, "%s",
+                   w->any_ok ? "answered" : hard ? "unreachable" : "http_error");
+      }
+    }
+    touch_locked(r);
   }
   pthread_mutex_unlock(&g_lock);
 }
