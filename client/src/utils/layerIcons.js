@@ -85,6 +85,7 @@ import {
   MdDirectionsWalk,
   MdTour,
   MdWbSunny,
+  MdGroups,
 } from 'react-icons/md';
 
 import { FaShip, FaBridge, FaFish, FaPlaneUp } from 'react-icons/fa6';
@@ -245,6 +246,7 @@ export const LAYER_ICONS = {
   'points-of-interest':           MdTour,           // point-of-interest
   'resource-extraction':          MdOilBarrel,      // extraction-site
   'space-weather':                MdWbSunny,        // space-weather-data
+  'association-registrations':    MdGroups,         // association-registration
 };
 
 export function getLayerIcon(layerId) {
