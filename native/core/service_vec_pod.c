@@ -57,13 +57,19 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   }
   /* A FRESH INDEX IS BUILT IN PASSES BACK TO BACK, not one pass per tick.
    *
-   * One pass embeds at most JO_SVEC_MAX_PER_RUN cards (4,096), pivots first;
-   * at the 9-15 s per 40 cards measured on 2026-12-12 that is 15-25 minutes,
-   * after which the pod used to sleep out its 900 s interval before the next
-   * pass. 259,121 cards need 64 passes, so the idle gaps added most of a day
-   * on top of the embedding time (the routing menu itself, the PIVOT kind,
-   * is ready after the first pass: service_vec.c records each kind's
-   * readiness as it completes). So while the index is incomplete the pod runs
+   * One pass embeds at most JO_SVEC_MAX_PER_RUN cards, pivots first. At the
+   * 9-15 s per 40 cards measured on 2026-12-12 a pass at the then default of
+   * 4,096 was 15-25 minutes, after which the pod used to sleep out its 900 s
+   * interval before the next pass. 259,121 cards needed 64 such passes, so
+   * the idle gaps added most of a day on top of the embedding time (the
+   * routing menu itself, the PIVOT kind, is ready once the pivots are, and
+   * service_vec.c records each kind's readiness as it completes).
+   *
+   * Since 2026-12-22 the default is 12,288 (owner's decision), so the 11,561
+   * pivots of batch 94 settle in ONE pass: about 45-75 minutes at the same
+   * rate, ~3x the old pass, and uninterruptible, since the cancel check below
+   * runs between passes. JO_SVEC_MAX_PER_RUN=4096 restores the old pass; see
+   * service_vec.c. So while the index is incomplete the pod runs
    * the next pass at once, for up to $JO_SVEC_RUN_SEC (default 3600; 0 = one
    * pass per tick, the old behaviour), and stops early on cancel, on a failed
    * pass, or on a pass that indexed nothing new. Each pass is the same
