@@ -21,6 +21,7 @@ import CadenceCard, { describePolicy } from '../CadenceCard.jsx';
 import { fmtInterval, fmtBytes, measured, kindLabel, splitTemplate, searchPath, policyLabel, NOT_MEASURED } from '../../../utils/sourceFormat.js';
 
 vi.mock('../../panels/SourcesPanel.jsx', () => ({ default: () => null }));
+vi.mock('../../../auth/AuthContext.jsx', () => ({ useAuthOptional: () => globalThis.__testAuth ?? { isPlatformAdmin: true, canManageWorkspace: true } }));
 
 const realFetch = globalThis.fetch;
 afterEach(() => { cleanup(); globalThis.fetch = realFetch; vi.restoreAllMocks(); });
@@ -154,6 +155,22 @@ describe('SourceDetailPage', () => {
     expect(screen.getByText(/this source has never run/i)).toBeTruthy();
     expect(screen.getAllByText(/never run|no runs in 30 days/).length).toBeGreaterThan(0);   // transfer rows say so for a source that never ran
   });
+  it('an ordinary user does not see scheduling, engine, probe or size internals', async () => {
+    globalThis.__testAuth = { isPlatformAdmin: false, canManageWorkspace: false };
+    mockFetch((url) => {
+      if (/\/detail$/.test(path(url))) return DETAIL;
+      if (/\/summary$/.test(path(url))) return { summary: 'A test row that yields companies.', result_type: 'company records', caveats: [], model: 'tiny.gguf' };
+      return {};
+    });
+    render(<MemoryRouter initialEntries={['/console/sources/T_JSON']}><Routes><Route path="/console/sources/:id" element={<SourceDetailPage />} /></Routes></MemoryRouter>);
+    await waitFor(() => expect(screen.getByText('A test row that yields companies.')).toBeTruthy());
+    for (const label of ['What it is', 'Address and location', 'Obtained data and its form', 'Status']) expect(screen.getByText(label)).toBeTruthy();
+    for (const label of ['Engine and mechanism', 'Parsing', 'Frequency', 'Testing', 'Settings']) expect(screen.queryByText(label)).toBeNull();
+    expect(screen.queryByText('DB text size')).toBeNull();
+    expect(screen.queryByText('schedule mode')).toBeNull();
+    delete globalThis.__testAuth;
+  });
+
   it('shows the llm status and the facts, never prose, when the model is unreachable', async () => {
     mockFetch((url) => {
       if (/\/detail$/.test(path(url))) return DETAIL;

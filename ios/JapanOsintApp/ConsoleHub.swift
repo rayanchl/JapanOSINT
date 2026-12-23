@@ -87,7 +87,7 @@ struct ConsoleHub: View {
                     Section {
                         row(.admin, icon: "lock.shield.fill",
                             title: "Admin panel",
-                            subtitle: "Database, scheduler, logs, server")
+                            subtitle: "Dashboard and operator tools")
                     } header: {
                         sectionLabel("Admin")
                     }
@@ -108,10 +108,7 @@ struct ConsoleHub: View {
     private func destinationView(for dest: ConsoleDestination) -> some View {
         switch dest {
         case .sources:    SourceDashboardTab()
-        case .database:   DatabaseTab()
-        case .scheduler:  SchedulerTab()
         case .cameras:    CameraDiscoveryTab()
-        case .followLog:  FollowLogTab()
         case .apiKeys:    ApiKeysTab()
         case .alerts:     AlertsHub(inbox: inbox)
         case .settings:   SettingsTab()

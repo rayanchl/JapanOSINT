@@ -46,7 +46,7 @@ struct SimilarityThresholdsView: View {
     private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.lg) {
-                Text("Every embedding cut-off the server judges a vector comparison against. Resolution is \(order ?? "db > env > default"); a saved value applies on the next comparison, with no restart, and is recorded in the audit log. The defaults were measured on the production embedding model on 2026-10-23 (the unrelated band starts near 0.69, so a cosine cut-off must sit above about 0.85 to reject anything); each is operator-tunable here.")
+                Text("Every embedding cut-off the server judges a vector comparison against. Resolution is \(order ?? "db > env > default"); a saved value applies on the next comparison, with no restart, and is recorded in the audit log. On the live bge-m3-Q8_0 model (measured 2026-12-23), unrelated question↔record pairs score cosine 0.1148–0.5311 (median 0.2980) and question↔source-card pairs 0.1355–0.4636: relevance 0.40 admits 8.1%, suggest 0.50 1.7%, resolve 0.60 / route 0.55 and above reject all observed, and the corpus L2 ceiling 1.4142 admits all (max 1.3306). No positive bge-m3 labels exist yet, so values are not positively calibrated — the per-key run read UNLABELLED and nothing was changed. Earlier e5 reading (2026-10-23): unrelated pairs 0.6874–0.8448 and story_tau 0.85 separated known-same completely.")
                     .font(.caption2)
                     .foregroundStyle(theme.textMuted)
                 if let errorText {
@@ -150,6 +150,13 @@ private struct SimilarityThresholdRow: View {
             if let d = t.description {
                 Text(d).font(.caption2).foregroundStyle(theme.textMuted)
                     .fixedSize(horizontal: false, vertical: true)
+            }
+            if let cal = t.calibration {
+                Text(cal == "uncalibrated-for-bge-m3"
+                     ? "Calibration: no bge-m3 positive labels (unrelated band measured 2026-12-23)"
+                     : "Calibration: \(cal)")
+                    .font(.caption2)
+                    .foregroundStyle(cal == "uncalibrated-for-bge-m3" ? theme.warning : theme.textMuted)
             }
             Text("default \(fmt(t.defaultValue)) · range [\(fmt(t.min)), \(fmt(t.max))] · \(t.env)\(t.envValue.map { "=\(fmt($0))" } ?? " unset")")
                 .font(.caption2.monospacedDigit())

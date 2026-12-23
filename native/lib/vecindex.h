@@ -374,7 +374,11 @@ typedef struct {
   double distance;                  /* vector arm's distance (vrank > 0)     */
   double score;
 } vecindex_cand;
-typedef struct { vecindex_cand *v; int n, cap; } vecindex_fused;
+/* `fts_weight` scales the keyword arm's share of the score: 0 (what `= {0}`
+ * gives) means 1.0, the plain reciprocal-rank fusion every caller had before.
+ * Only a caller that has MEASURED a different weight sets it (service_vec:
+ * docs/embed-eval-multilang-bge-m3.tsv). */
+typedef struct { vecindex_cand *v; int n, cap; double fts_weight; } vecindex_fused;
 
 /* Add (or credit) `key` with its rank in one arm; NULL on OOM. */
 vecindex_cand *vecindex_fused_add(vecindex_fused *f, const char *key,

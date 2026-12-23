@@ -23,6 +23,16 @@ const CATEGORY_COLORS = {
   agriculture: '#9ccc65', wildlife: '#8bc34a', social: '#42a5f5',
   marketplace: '#ff9800', classifieds: '#ff9800', commercial: '#ffb300',
   geospatial: '#5c6bc0', mapping: '#5c6bc0', intelligence: '#ab47bc',
+  // Every category core/layers.def uses has an entry (a missing one draws grey).
+  media: '#ffa000', space: '#3949ab', research: '#8e24aa', finance: '#43a047',
+  legal: '#6d4c41', police: '#1e88e5', threat: '#e53935', investigation: '#7cb342',
+  politics: '#5e35b1', disaster: '#f4511e', aviation: '#039be5', maritime: '#0277bd',
+  labour: '#a1887f', commerce: '#fb8c00', registry: '#546e7a', aid: '#d81b60',
+  demographics: '#4dd0e1', internet: '#00acc1', regulatory: '#8d6e63',
+  construction: '#fdd835', webcam: '#ba68c8', technology: '#26a69a',
+  archive: '#bcaaa4', library: '#a1887f', business: '#ffb300',
+  // Generated catch-alls (rt-*, unassigned-geocoded): deliberately neutral.
+  uncurated: '#b0bec5',
 };
 const DEFAULT_COLOR = '#9e9e9e';
 

@@ -429,37 +429,39 @@ export default function SourceDetailPage() {
         {!isOperator && <p className="text-[10px] text-osint-muted mt-1">Regenerating the summary is an operator action (read-only for you).</p>}
       </Section>
 
-      <Section label="Engine and mechanism" right={<span className="text-[10px] font-mono text-osint-muted">{kindLabel(reg.kind)}</span>}>
-        <Card>
-          <KV pairs={[
-            ['engine', engineLabel(reg.engine)],
-            ['kind', kindLabel(reg.kind)],
-            ['entity pivot', reg.is_entity_pivot ? 'yes — routable by the OSINT dispatcher' : 'no'],
-            isHp && ['mode', eng.mode],
-            isHp && ['entity shape wanted', eng.want],
-            isHp && ['entity tokens', (eng.entity_tokens || []).length ? eng.entity_tokens.join(' ') : 'none (fixed endpoint)'],
-            isHp && ['request', eng.request?.method],
-            isHp && ['url template', <Template key="v" value={eng.request?.url} />],
-            isHp && eng.request?.post_body && ['POST body', <Template key="v" value={eng.request.post_body} />],
-            isHp && eng.request?.content_type && ['content type', eng.request.content_type],
-            isHp && (eng.request?.headers || []).length > 0 && ['headers (templates)', eng.request.headers.join(' | ')],
-            isHp && ['credential', eng.request?.key_env ? `env ${eng.request.key_env}` : 'none required'],
-            isHp && eng.request?.index_url && ['index page followed each run', <Template key="v" value={eng.request.index_url} />],
-            isHp && eng.request?.index_href_must && ['index link must contain', eng.request.index_href_must],
-            isHp && eng.request?.charset && ['declared charset', eng.request.charset],
-            isHp && eng.request?.timeout_ms && ['timeout', `${eng.request.timeout_ms} ms`],
-            isHp && eng.uses_date_tokens && ['date tokens', `rendered each run (tz +${eng.request?.tz_minutes || 0} min${eng.request?.date_back ? `, steps back up to ${eng.request.date_back} ${eng.request.date_step || 'd'}` : ''})`],
-            isHp && eng.request?.page_delay_ms && ['pacing between pages', `${eng.request.page_delay_ms} ms`],
-            isHp && eng.request?.filter_query && ['keeps only records mentioning the query', 'yes'],
-            !isHp && ['registered url', reg.url || NOT_MEASURED],
-            !isHp && eng.note && ['note', eng.note],
-            ['host', reg.host || NOT_MEASURED],
-            ['host pacing', d.pacing?.min_gap_ms != null ? `≥ ${d.pacing.min_gap_ms} ms between requests` : NOT_MEASURED],
-          ].filter(Boolean)} />
-        </Card>
-      </Section>
+      {isOperator && (
+        <Section label="Engine and mechanism" right={<span className="text-[10px] font-mono text-osint-muted">{kindLabel(reg.kind)}</span>}>
+          <Card>
+            <KV pairs={[
+              ['engine', engineLabel(reg.engine)],
+              ['kind', kindLabel(reg.kind)],
+              ['entity pivot', reg.is_entity_pivot ? 'yes — routable by the OSINT dispatcher' : 'no'],
+              isHp && ['mode', eng.mode],
+              isHp && ['entity shape wanted', eng.want],
+              isHp && ['entity tokens', (eng.entity_tokens || []).length ? eng.entity_tokens.join(' ') : 'none (fixed endpoint)'],
+              isHp && ['request', eng.request?.method],
+              isHp && ['url template', <Template key="v" value={eng.request?.url} />],
+              isHp && eng.request?.post_body && ['POST body', <Template key="v" value={eng.request.post_body} />],
+              isHp && eng.request?.content_type && ['content type', eng.request.content_type],
+              isHp && (eng.request?.headers || []).length > 0 && ['headers (templates)', eng.request.headers.join(' | ')],
+              isHp && ['credential', eng.request?.key_env ? `env ${eng.request.key_env}` : 'none required'],
+              isHp && eng.request?.index_url && ['index page followed each run', <Template key="v" value={eng.request.index_url} />],
+              isHp && eng.request?.index_href_must && ['index link must contain', eng.request.index_href_must],
+              isHp && eng.request?.charset && ['declared charset', eng.request.charset],
+              isHp && eng.request?.timeout_ms && ['timeout', `${eng.request.timeout_ms} ms`],
+              isHp && eng.uses_date_tokens && ['date tokens', `rendered each run (tz +${eng.request?.tz_minutes || 0} min${eng.request?.date_back ? `, steps back up to ${eng.request.date_back} ${eng.request.date_step || 'd'}` : ''})`],
+              isHp && eng.request?.page_delay_ms && ['pacing between pages', `${eng.request.page_delay_ms} ms`],
+              isHp && eng.request?.filter_query && ['keeps only records mentioning the query', 'yes'],
+              !isHp && ['registered url', reg.url || NOT_MEASURED],
+              !isHp && eng.note && ['note', eng.note],
+              ['host', reg.host || NOT_MEASURED],
+              ['host pacing', d.pacing?.min_gap_ms != null ? `≥ ${d.pacing.min_gap_ms} ms between requests` : NOT_MEASURED],
+            ].filter(Boolean)} />
+          </Card>
+        </Section>
+      )}
 
-      {isHp && (
+      {isOperator && isHp && (
         <Section label="Parsing">
           <Card>
             <KV pairs={[
@@ -488,29 +490,31 @@ export default function SourceDetailPage() {
         </Section>
       )}
 
-      <Section label="Frequency">
-        <Card>
-          <KV pairs={[
-            ['declared interval', fmtInterval(sch.declaredInterval)],
-            ['measured interval', sch.adaptive ? (sch.measuredInterval != null ? `${fmtInterval(sch.measuredInterval)} (from the newest stored item)` : 'adaptive — no dated item yet') : 'not adaptive'],
-            ['policy interval', sch.policyInterval != null ? `${fmtInterval(sch.policyInterval)} (${policyLabel(sch.policy)})` : 'not reported'],
-            ['set for this source', sch.overrideInterval != null ? `${fmtInterval(sch.overrideInterval)} (outranks the policy)` : 'no'],
-            ['effective interval', describeEffective(sch)],
-            ['next due', sch.next_due ? `${when(sch.next_due)}${sch.overdue ? ' — overdue' : ''}` : (sch.declaredInterval > 0 ? 'not yet run' : 'on demand')],
-            ['schedule mode', sch.schedule_mode || 'default'],
-            ['backed off', sch.backedOff ? `until ${when(sch.backoffUntil)}` : 'no'],
-            ['quarantined (health)', sch.quarantined ? 'yes' : 'no'],
-            ['consecutive failures / empties', `${sch.consecutiveFailures} / ${sch.consecutiveEmpties}`],
-            ['runs in 30 days', sch.stats_30d ? `${fmtCount(sch.stats_30d.runs_30d)} (${fmtPct(sch.stats_30d.success_rate_30d)} ok)` : NOT_MEASURED],
-            /* The server writes avg_duration_ms_30d (sourceapi.c); this read
-             * avg_duration_ms and printed "not measured" for a measured
-             * value. The old spelling is still accepted. */
-            ['average duration (30 d)', (() => { const v = sch.stats_30d?.avg_duration_ms_30d ?? sch.stats_30d?.avg_duration_ms; return v != null ? `${Math.round(v)} ms` : NOT_MEASURED; })()],
-            ['last run', when(sch.stats_30d?.last_run_at)],
-          ]} />
-          {isOperator && <ScheduleModeControl sourceId={id} mode={sch.schedule_mode} onSaved={reloadDetailFresh} />}
-        </Card>
-      </Section>
+      {isOperator && (
+        <Section label="Frequency">
+          <Card>
+            <KV pairs={[
+              ['declared interval', fmtInterval(sch.declaredInterval)],
+              ['measured interval', sch.adaptive ? (sch.measuredInterval != null ? `${fmtInterval(sch.measuredInterval)} (from the newest stored item)` : 'adaptive — no dated item yet') : 'not adaptive'],
+              ['policy interval', sch.policyInterval != null ? `${fmtInterval(sch.policyInterval)} (${policyLabel(sch.policy)})` : 'not reported'],
+              ['set for this source', sch.overrideInterval != null ? `${fmtInterval(sch.overrideInterval)} (outranks the policy)` : 'no'],
+              ['effective interval', describeEffective(sch)],
+              ['next due', sch.next_due ? `${when(sch.next_due)}${sch.overdue ? ' — overdue' : ''}` : (sch.declaredInterval > 0 ? 'not yet run' : 'on demand')],
+              ['schedule mode', sch.schedule_mode || 'default'],
+              ['backed off', sch.backedOff ? `until ${when(sch.backoffUntil)}` : 'no'],
+              ['quarantined (health)', sch.quarantined ? 'yes' : 'no'],
+              ['consecutive failures / empties', `${sch.consecutiveFailures} / ${sch.consecutiveEmpties}`],
+              ['runs in 30 days', sch.stats_30d ? `${fmtCount(sch.stats_30d.runs_30d)} (${fmtPct(sch.stats_30d.success_rate_30d)} ok)` : NOT_MEASURED],
+              /* The server writes avg_duration_ms_30d (sourceapi.c); this read
+               * avg_duration_ms and printed "not measured" for a measured
+               * value. The old spelling is still accepted. */
+              ['average duration (30 d)', (() => { const v = sch.stats_30d?.avg_duration_ms_30d ?? sch.stats_30d?.avg_duration_ms; return v != null ? `${Math.round(v)} ms` : NOT_MEASURED; })()],
+              ['last run', when(sch.stats_30d?.last_run_at)],
+            ]} />
+            {isOperator && <ScheduleModeControl sourceId={id} mode={sch.schedule_mode} onSaved={reloadDetailFresh} />}
+          </Card>
+        </Section>
+      )}
 
       <Section label="Address and location">
         <Card>
@@ -535,7 +539,7 @@ export default function SourceDetailPage() {
               ['first / last fetched', `${when(data.first_fetched)} · ${when(data.last_fetched)}`],
               ['published range', data.first_published || data.last_published ? `${data.first_published || '?'} → ${data.last_published || '?'}` : NOT_MEASURED],
               ['languages', (data.languages || []).map((l) => `${l.language} (${fmtCount(l.count)})`).join(', ') || 'none stored'],
-              ['DB text size', `${fmtBytes(data.db_text_bytes)} (title + body + properties; not transfer size)`],
+              isOperator && ['DB text size', `${fmtBytes(data.db_text_bytes)} (title + body + properties; not transfer size)`],
               // Which rows the record types, languages and fields were read from
               // (sourceapi.c rows_scope): your workspace's searches can see rows
               // another workspace cannot, and an operator sees all of them.
@@ -572,44 +576,46 @@ export default function SourceDetailPage() {
         </div>
       </Section>
 
-      <Section label="Testing" right={!allRuns && <button type="button" className="text-[10px] text-accent hover:underline" onClick={() => setAllRuns(true)}>full run history →</button>}>
-        <Card>
-          <div className="text-[10px] uppercase tracking-wider text-osint-muted mb-1">recent runs</div>
-          {allRuns
-            ? <RunHistory sourceId={reg.id} />
-            : <>
-                <RunsTable runs={d.runs?.recent || []} />
-                <BoundNote shown={d.runs?.shown ?? 0} total={d.runs?.total} noun="runs" className="mt-1" />
-              </>}
-        </Card>
-        <Card className="mt-3">
-          <div className="text-[10px] uppercase tracking-wider text-osint-muted mb-1">engine notices (latest of each kind)</div>
-          {(d.notices?.latest || []).length === 0 ? <span className="text-xs text-osint-muted">no notices stored — no fetch failure, shape surprise or truncation has been recorded for this source</span> : (
-            <ul className="space-y-2">
-              {d.notices.latest.map((n) => (
-                <li key={n.uid || n.kind} className="text-[11px]">
-                  <Pill tone={noticeTone(n.kind)}>{n.kind}</Pill>
-                  <span className="ml-2 text-osint-text">{n.title}</span>
-                  <span className="ml-2 text-osint-muted font-mono">{relativeTime(n.fetched_at)}</span>
-                  {n.properties && <pre className="mt-1 text-[10px] font-mono text-osint-muted whitespace-pre-wrap break-all max-h-32 overflow-auto">{JSON.stringify(n.properties, null, 1)}</pre>}
-                </li>
+      {isOperator && (
+        <Section label="Testing" right={!allRuns && <button type="button" className="text-[10px] text-accent hover:underline" onClick={() => setAllRuns(true)}>full run history →</button>}>
+          <Card>
+            <div className="text-[10px] uppercase tracking-wider text-osint-muted mb-1">recent runs</div>
+            {allRuns
+              ? <RunHistory sourceId={reg.id} />
+              : <>
+                  <RunsTable runs={d.runs?.recent || []} />
+                  <BoundNote shown={d.runs?.shown ?? 0} total={d.runs?.total} noun="runs" className="mt-1" />
+                </>}
+          </Card>
+          <Card className="mt-3">
+            <div className="text-[10px] uppercase tracking-wider text-osint-muted mb-1">engine notices (latest of each kind)</div>
+            {(d.notices?.latest || []).length === 0 ? <span className="text-xs text-osint-muted">no notices stored — no fetch failure, shape surprise or truncation has been recorded for this source</span> : (
+              <ul className="space-y-2">
+                {d.notices.latest.map((n) => (
+                  <li key={n.uid || n.kind} className="text-[11px]">
+                    <Pill tone={noticeTone(n.kind)}>{n.kind}</Pill>
+                    <span className="ml-2 text-osint-text">{n.title}</span>
+                    <span className="ml-2 text-osint-muted font-mono">{relativeTime(n.fetched_at)}</span>
+                    {n.properties && <pre className="mt-1 text-[10px] font-mono text-osint-muted whitespace-pre-wrap break-all max-h-32 overflow-auto">{JSON.stringify(n.properties, null, 1)}</pre>}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {(d.notices?.counts || []).length > 0 && <div className="mt-2 text-[10px] font-mono text-osint-muted">{d.notices.counts.map((c) => `${c.kind}: ${fmtCount(c.count)}`).join(' · ')}</div>}
+          </Card>
+          <Card className="mt-3">
+            <div className="text-[10px] uppercase tracking-wider text-osint-muted mb-1">provenance — rows in docs/ naming this id</div>
+            {d.provenance?.note && <div className="text-xs text-osint-muted">{d.provenance.note}</div>}
+            {(d.provenance?.rows || []).length === 0 && !d.provenance?.note && <span className="text-xs text-osint-muted">none — this id does not appear in any manifest, probe or verification table ({fmtCount(d.provenance?.files_scanned)} files scanned)</span>}
+            <ul className="space-y-1">
+              {(d.provenance?.rows || []).map((r, i) => (
+                <li key={i} className="text-[10px] font-mono break-all"><span className="text-accent">{r.file}:{r.line}</span> <span className="text-osint-muted">{r.text}</span></li>
               ))}
             </ul>
-          )}
-          {(d.notices?.counts || []).length > 0 && <div className="mt-2 text-[10px] font-mono text-osint-muted">{d.notices.counts.map((c) => `${c.kind}: ${fmtCount(c.count)}`).join(' · ')}</div>}
-        </Card>
-        <Card className="mt-3">
-          <div className="text-[10px] uppercase tracking-wider text-osint-muted mb-1">provenance — rows in docs/ naming this id</div>
-          {d.provenance?.note && <div className="text-xs text-osint-muted">{d.provenance.note}</div>}
-          {(d.provenance?.rows || []).length === 0 && !d.provenance?.note && <span className="text-xs text-osint-muted">none — this id does not appear in any manifest, probe or verification table ({fmtCount(d.provenance?.files_scanned)} files scanned)</span>}
-          <ul className="space-y-1">
-            {(d.provenance?.rows || []).map((r, i) => (
-              <li key={i} className="text-[10px] font-mono break-all"><span className="text-accent">{r.file}:{r.line}</span> <span className="text-osint-muted">{r.text}</span></li>
-            ))}
-          </ul>
-          {d.provenance?.total > 0 && <BoundNote shown={d.provenance.shown} total={d.provenance.total} noun="rows" className="mt-1" />}
-        </Card>
-      </Section>
+            {d.provenance?.total > 0 && <BoundNote shown={d.provenance.shown} total={d.provenance.total} noun="rows" className="mt-1" />}
+          </Card>
+        </Section>
+      )}
 
       <Section label="Status">
         {/* WHY it is not working, and what to do — stated before the run
@@ -636,8 +642,8 @@ export default function SourceDetailPage() {
             ['last run', st.records_last_run != null ? `${fmtCount(st.records_last_run)} records in ${st.response_time_ms ?? '?'} ms` : NOT_MEASURED],
             st.error_message && ['last error', st.error_message],
             ['trust', st.trust?.rated ? `grade ${st.trust.grade} · reliability ${fmtPct(st.trust.reliability)} · success ${fmtPct(st.trust.success_rate)} · freshness ${fmtPct(st.trust.freshness)} · anomalies ${fmtCount(st.trust.anomalies_30d)} in 30 d` : 'unrated — no runs in the trust window'],
-            ['credential', d.credentials?.requiresKey == null ? 'no credential table entry' : d.credentials.requiresKey ? (d.credentials.configured ? `configured (${(d.credentials.envVars || []).map((v) => v.name).join(', ')})` : <span key="m">{`MISSING: ${(d.credentials.missingVars || []).join(', ')}`} · <KeysLink /></span>) : 'none required'],
-            ['quarantined', sch.quarantined ? 'yes (health)' : 'no'],
+            isOperator && ['credential', d.credentials?.requiresKey == null ? 'no credential table entry' : d.credentials.requiresKey ? (d.credentials.configured ? `configured (${(d.credentials.envVars || []).map((v) => v.name).join(', ')})` : <span key="m">{`MISSING: ${(d.credentials.missingVars || []).join(', ')}`} · <KeysLink /></span>) : 'none required'],
+            isOperator && ['quarantined', sch.quarantined ? 'yes (health)' : 'no'],
           ].filter(Boolean)} />
         </Card>
       </Section>
@@ -648,13 +654,13 @@ export default function SourceDetailPage() {
             ['records stored', fmtCount(data.item_count)],
             ['records last run (distinct uids)', measured(st.records_last_run, fmtCount)],
             ['records in 30 days of runs', measured(sch.stats_30d?.records_30d, fmtCount)],
-            ['DB text size', fmtBytes(data.db_text_bytes)],
-            ['transfer, last run', (() => { const r = (d.runs?.recent || [])[0]; return r ? (r.bytes_fetched == null ? `${NOT_MEASURED} (run predates byte accounting)` : `${fmtBytes(r.bytes_fetched)} received`) : 'never run'; })()],
-            ['transfer, 30 days', sch.stats_30d?.bytes_30d != null ? `${fmtBytes(sch.stats_30d.bytes_30d)} over ${fmtCount(sch.stats_30d.runs_with_bytes_30d)} run${sch.stats_30d.runs_with_bytes_30d === 1 ? '' : 's'}` : (sch.stats_30d?.runs_30d > 0 ? `${NOT_MEASURED} (runs predate byte accounting)` : 'no runs in 30 days')],
+            isOperator && ['DB text size', fmtBytes(data.db_text_bytes)],
+            isOperator && ['transfer, last run', (() => { const r = (d.runs?.recent || [])[0]; return r ? (r.bytes_fetched == null ? `${NOT_MEASURED} (run predates byte accounting)` : `${fmtBytes(r.bytes_fetched)} received`) : 'never run'; })()],
+            isOperator && ['transfer, 30 days', sch.stats_30d?.bytes_30d != null ? `${fmtBytes(sch.stats_30d.bytes_30d)} over ${fmtCount(sch.stats_30d.runs_with_bytes_30d)} run${sch.stats_30d.runs_with_bytes_30d === 1 ? '' : 's'}` : (sch.stats_30d?.runs_30d > 0 ? `${NOT_MEASURED} (runs predate byte accounting)` : 'no runs in 30 days')],
           ]} />
         </Card>
       </Section>
-      <SettingsSection sourceId={id} onSaved={reloadDetailFresh} />
+      {isOperator && <SettingsSection sourceId={id} onSaved={reloadDetailFresh} />}
 
       <div className="text-[10px] font-mono text-osint-muted">detail fetched {relativeTime(d.meta?.fetched_at)}</div>
     </Page>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import Fold from './Fold.jsx';
+import Fold, { SwapFold } from './Fold.jsx';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   LuChevronDown, LuChevronUp, LuClock, LuCpu, LuFlaskConical, LuRocket, LuCog, LuFileSearch,
@@ -17,7 +17,7 @@ import { RunLoader } from '../ui/LiveStatus.jsx';
 import { Button, cx } from '../ui/kit.jsx';
 import { useT } from '../../i18n/index.js';
 import { utcString } from '../../utils/time.js';
-import { PHASE_LABEL, roundSuffix, isTerminal } from './pipeline.js';
+import { PHASE_LABEL, roundSuffix, isTerminal, isDegraded, stageErrorHeadline, stageErrorStageLabel } from './pipeline.js';
 import {
   HEADER_SLIDE_PX, headerSlide, spinnerOut, phaseFade, progressFade, skeletonBar,
 } from './motionPresets.js';
@@ -147,6 +147,7 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
   const wide = useWide();
   const s = snapshot;
   const requestId = run?.request_id || s?.request_id;
+  const [notesOpen, setNotesOpen] = useState(false);
   const [expanded, setExpandedState] = useState(() => (requestId && expandedRuns.has(requestId) ? expandedRuns.get(requestId) : defaultExpanded));
   const setExpanded = (fn) => setExpandedState((v) => {
     const next = typeof fn === 'function' ? fn(v) : fn;
@@ -188,6 +189,10 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
   const link = `${typeof window !== 'undefined' ? window.location.origin : ''}/search?run=${encodeURIComponent(requestId)}`;
   const showActions = finished && requestId;
   const hasNotes = streamError || (Array.isArray(s.stage_errors) && s.stage_errors.length > 0);
+  // Both start folded; a degraded run's tag stays red so it reads at a glance.
+  const notesShown = notesOpen;
+  const degraded = isDegraded(s);
+  const notesId = `run-notices-${requestId || 'live'}`;
 
   return (
     <LinkHoverProvider snap={s}>
@@ -278,22 +283,43 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
                 the user sees it. `notice` rows are not failures: they are
                 bounded-view disclosures, e.g. the service catalogue being trimmed
                 to a prompt budget. */}
+            {/* Folded behind a counted tag: notices are on every run and
+                cluttered the card. Both start folded; a degraded run's tag
+                stays red, so a partial run never looks like a clean one. This
+                is the one place stage failures are listed (the pipeline view
+                no longer repeats them), so each row carries the human stage
+                label and headline as well as the raw stage · code. */}
             {Array.isArray(s.stage_errors) && s.stage_errors.length > 0 && (
-              <div className={cx('rounded-md border px-2 py-1.5 space-y-1', s.degraded ? 'border-neon-red/50 bg-neon-red/10' : 'border-osint-border bg-osint-bg/40')}>
-                <div className={cx('text-[11px] font-medium uppercase tracking-wide', s.degraded ? 'text-neon-red' : 'text-osint-muted')}>
-                  {s.degraded ? 'Degraded investigation' : 'Run notices'}
-                </div>
-                {s.degraded && (
-                  <div className="text-[11px] text-osint-text">
-                    Part of this run did not happen. What is shown below is what was actually collected, not a complete investigation.
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setNotesOpen(!notesShown)}
+                  aria-expanded={notesShown}
+                  aria-controls={notesId}
+                  className={cx('inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wide transition-colors duration-150',
+                    degraded ? 'bg-neon-red/15 text-neon-red hover:bg-neon-red/25' : 'bg-osint-bg/60 text-osint-muted hover:text-osint-text')}
+                >
+                  {degraded ? 'Degraded investigation' : 'Run notices'}
+                  <span className={cx('rounded-full px-1.5 tabular-nums normal-case', degraded ? 'bg-neon-red/20' : 'bg-osint-border')}>{s.stage_errors.length}</span>
+                  <LuChevronDown size={12} aria-hidden="true" className={cx('transition-transform duration-200', notesShown && 'rotate-180')} />
+                </button>
+                <Fold open={notesShown} keepMounted id={notesId}>
+                  <div className={cx('mt-2 rounded-md px-2.5 py-2 space-y-1.5', degraded ? 'bg-neon-red/10' : 'bg-osint-bg/60')}>
+                    {degraded && (
+                      <div className="text-[11px] text-osint-text">{t('pipeline.degradedMsg')}</div>
+                    )}
+                    {s.stage_errors.map((e, i) => {
+                      const notice = e.severity === 'notice';
+                      return (
+                        <div key={i} className="text-[11px] leading-snug" data-severity={notice ? 'notice' : 'error'}>
+                          <span className={notice ? 'text-osint-text' : 'text-neon-red'}>{stageErrorStageLabel(e.stage)}: {stageErrorHeadline(e.code)}</span>
+                          <span className={cx('ml-1.5 font-mono', notice ? 'text-osint-muted' : 'text-accent')}>{e.stage} · {e.code}</span>
+                          {e.detail && <div className="text-osint-muted font-mono break-words">{e.detail}</div>}
+                        </div>
+                      );
+                    })}
                   </div>
-                )}
-                {s.stage_errors.map((e, i) => (
-                  <div key={i} className="text-[11px] leading-snug">
-                    <span className={e.severity === 'notice' ? 'text-osint-muted' : 'text-accent'}>{e.stage} · {e.code}</span>
-                    {e.detail && <span className="text-osint-muted"> — {e.detail}</span>}
-                  </div>
-                ))}
+                </Fold>
               </div>
             )}
           </div>
@@ -303,25 +329,26 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
           <div className="px-4 sm:px-6 pb-6"><EntityReviewPanel requestId={requestId} snap={s} /></div>
         )}
 
-        {/* Folded summary and expanded detail swap with the slow section
-            unfold (Fold: height 0.5 s, opacity 0.7 s), so the card grows and
-            shrinks instead of jumping. */}
-        <Fold open={!expanded}>
-          <div className="border-t border-osint-border bg-search-strip px-4 sm:px-6 py-4 space-y-3">
-            {s.gpt_thinking && <div className="text-sm text-osint-muted italic line-clamp-2">{s.gpt_thinking}</div>}
-            <EntityChips entities={s.entities} discovered={s.discovered_entities} onPivot={onPivot} title={t('pipeline.entities')} />
-            <ServiceStrip snap={s} />
-            {s.results?.synthesis ? (
-              <SynthesisBand text={s.results.synthesis} snap={s} onPivot={onPivot} />
-            ) : (working && s.phase === 'aggregating' ? <SynthesisSkeleton /> : null)}
-          </div>
-        </Fold>
-
-        <Fold open={expanded}>
-          <div className="border-t border-osint-border bg-search-strip px-4 sm:px-6 py-4">
-            <PipelineView run={runObj} onPivot={onPivot} />
-          </div>
-        </Fold>
+        {/* Folded summary and expanded detail replace each other in one
+            height container (SwapFold): the card grows and shrinks in one
+            tween while the bodies crossfade, and settles without a jump.
+            The strip's border and tint stay put; only the bodies fade. */}
+        <SwapFold swapKey={expanded ? 'expanded' : 'folded'} className="border-t border-osint-border bg-search-strip">
+          {expanded ? (
+            <div className="px-4 sm:px-6 py-4">
+              <PipelineView run={runObj} onPivot={onPivot} />
+            </div>
+          ) : (
+            <div className="px-4 sm:px-6 py-4 space-y-3">
+              {s.gpt_thinking && <div className="text-sm text-osint-muted italic line-clamp-2">{s.gpt_thinking}</div>}
+              <EntityChips entities={s.entities} discovered={s.discovered_entities} onPivot={onPivot} title={t('pipeline.entities')} />
+              <ServiceStrip snap={s} />
+              {s.results?.synthesis ? (
+                <SynthesisBand text={s.results.synthesis} snap={s} onPivot={onPivot} />
+              ) : (working && s.phase === 'aggregating' ? <SynthesisSkeleton /> : null)}
+            </div>
+          )}
+        </SwapFold>
 
         <ResultsPanel snap={s} requestId={requestId} variant="strip" />
 
