@@ -101,6 +101,24 @@ records, all placed at a city or postcode centre. In one case
 (`JO77_CKAN_E09D01D7D8`, Pittsburgh bridges) latitude and longitude are swapped
 upstream, so the points land near -80° latitude.
 
+## 4b. On the merge with main (faa6ddae: batch 95 and others)
+
+Remeasured on the merged tree:
+- 293,312 registered sources;
+- 116,952 resolving to a layer;
+- 31,087 declaring coordinates;
+- 5 of those with no layer.
+
+The 4 new ones are batch 95 data-fair search rows that declare `latlon`:
+- Monuments historiques → `cultural-heritage`;
+- RPG 2025 agricultural parcels → `geodata`;
+- the RNA (Vienne) and associations reconnues d'utilité publique → a new
+  `association-registrations` row (point; not business-registrations, which
+  is companies).
+
+After: 116,956 resolve to a layer, and 1 source declaring coordinates has none
+(`JO32_ARC_SHIBUYA_GARBAGE`, above).
+
 ## 5. Open
 
 - Five datasets carry real polygons or lines in their properties while the map

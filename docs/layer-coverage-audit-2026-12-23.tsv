@@ -169,3 +169,7 @@ JO62_EUGIS_81209027A4	row-declaration	EXISTING	environment	tree-inventory	point	
 JO62_EUGIS_4E1261B2C9	row-declaration	NEW	cultural-heritage	cultural-heritage-site	polygon	Layer 'PATRIMONIO CULTURAL' of service 'PO_AGOL2'; 53 records; fields OBJECTID, CODE, CNS, MEIO, TIPO, PERIODOS, DESIGNACAO, DIST; Geometry: esriGeometryPolygon
 JO62_EUGIS_933CD63969	row-declaration	NEW	cultural-heritage	cultural-heritage-site	point	Layer 'Monuments historiques' of service 'Communes_quartiers'; 61 records; fields OBJECTID, Join_Count, TARGET_FID, nom, commune, t; Geometry: esriGeometryPoint
 JO62_EUGIS_471081C050	row-declaration	NEW	cultural-heritage	cultural-heritage-site	polygon	Layer 'rijksmonumentaal_clip' of service 'Groenerfgoed_Meierijstad'; 25 records; fields OBJECTID_1, objectid, monumentnr, complex; Geometry: esriGeometryPolygon
+JO95_FROPEN_KOUMOUL_MONUMENTS_HISTORIQUES	row-declaration	EXISTING	cultural-heritage	heritage-building	NULL	batch 95 data-fair search row declaring latlon; record_type heritage-building
+JO95_FROPEN_KOUMOUL_RPG2025	row-declaration	EXISTING	geodata	agricultural-parcel	NULL	batch 95 data-fair search row declaring latlon; record_type agricultural-parcel
+JO95_FROPEN_GPOITIERS_RNA_VIENNE	row-declaration	NEW	association-registrations	association	point	batch 95 data-fair search row declaring latlon; record_type association
+JO95_FROPEN_KOUMOUL_ARUP	row-declaration	NEW	association-registrations	association	point	batch 95 data-fair search row declaring latlon; record_type association

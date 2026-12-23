@@ -589,7 +589,8 @@ LAYER("geodata", "Geospatial Reference", "geospatial",
       "|id:JO53_AGS_SERVICES_NC_GRIDDED_SOIL_SUR"
       "|id:JO61_USGIS_530B8345CC"
       "|id:JO63_EUODS_122190E6E5"
-      "|id:JO71_SOCRATA_3B7BA146D1")
+      "|id:JO71_SOCRATA_3B7BA146D1"
+      "|id:JO95_FROPEN_KOUMOUL_RPG2025")
 
 /* ── Research / academia ────────────────────────────────────────────── */
 
@@ -1096,7 +1097,8 @@ LAYER("cultural-heritage", "Cultural Heritage Sites", "culture",
       "|id:JO62_EUGIS_2BFD379C3D|id:JO62_EUGIS_471081C050"
       "|id:JO62_EUGIS_4E1261B2C9|id:JO62_EUGIS_5D74150855"
       "|id:JO62_EUGIS_85D1CDDB1D|id:JO62_EUGIS_933CD63969"
-      "|id:JO62_EUGIS_98B9AB5117|id:JO62_EUGIS_BDB16A33A1")
+      "|id:JO62_EUGIS_98B9AB5117|id:JO62_EUGIS_BDB16A33A1"
+      "|id:JO95_FROPEN_KOUMOUL_MONUMENTS_HISTORIQUES")
 
 /* Tourist spots, landmarks, museums, recreation assets. Not world-places, which is
  * the GeoNames settlement gazetteer. (12 sources, classified from their rows and stored records,
@@ -1119,6 +1121,14 @@ LAYER("resource-extraction", "Resource Extraction Sites & Concessions", "infrast
       "|id:JO46_AGS_SERVICES1_AUTHORISATION_FOR"
       "|id:JO46_AGS_SERVICES1_EXPLOITATION_PERMI"
       "|id:JO53_AGS_GIS_ORPHAN_WELLS")
+
+/* Registered associations (France: Répertoire National des Associations,
+ * associations reconnues d'utilité publique), each at its registered seat.
+ * Not business-registrations, which is companies. Batch 95 search rows that
+ * declare latlon; added on the merge with main, 2026-12-23. */
+LAYER("association-registrations", "Registered Associations", "registry",
+      "association-registration", "point",
+      "id:JO95_FROPEN_GPOITIERS_RNA_VIENNE|id:JO95_FROPEN_KOUMOUL_ARUP")
 
 /* Space-weather products (SWPC indices and forecasts, Kp/Dst, the day/night
  * terminator): every registry category "spaceweather" source is one, so the
