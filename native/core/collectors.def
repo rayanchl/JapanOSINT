@@ -255,7 +255,7 @@ COLLECTOR("pk_politics", "Pakistan — politics", NULL, NULL, "grp_government") 
 COLLECTOR("usgov_other", "United States — other .gov (untyped)", "米国 — その他 .gov", NULL, "grp_government")  /* 1 src; government 1 */
 COLLECTOR("world_gis_elections_admin", "World / publisher not attributable GIS — elections, precincts & wards", "世界・提供者不明 GIS — 選挙・投票区", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_government")  /* 1 src; government 1 */
 
-/* Law, courts, legislation & IP: 37 collector(s), 2147 sources */
+/* Law, courts, legislation & IP: 37 collector(s), 2156 sources */
 COLLECTOR("itgov_ordini", "Italy — professional orders & colleges", "イタリア — 職業団体", "Ordini and collegi of physicians, engineers, architects, accountants, nurses; notarial councils.", "grp_legal")  /* 746 src; legal 746 */
 COLLECTOR("hp3b49_jpwpprof", "Japan — professional bodies: tax, legal, labour, architects, realtors (batch 49)", "日本 士業団体", NULL, "grp_legal")  /* 431 src; legal 431 */
 COLLECTOR("us_legal", "United States — legal", NULL, NULL, "grp_legal")  /* 190 src; legal 190 */
@@ -266,8 +266,8 @@ COLLECTOR("wdgov_legislatures_courts", "World — legislatures & courts", "世�
 COLLECTOR("hp3b19_legalip", "Legal & IP — IETF IPR disclosures, land-registry linked data (batch 19)", NULL, NULL, "grp_legal")  /* 63 src; legal 25, reference 20, telecom 14 */
 COLLECTOR("hp3b29b_deepweb", "US state licensing, discipline & contract registers (batch 29)", NULL, NULL, "grp_legal")  /* 54 src; legal 20, licensing 12, procurement 8 */
 COLLECTOR("hp3b28_jpcourt", "Japan — dispute-resolution, arbitration & recall cases (batch 28)", NULL, NULL, "grp_legal")  /* 41 src; disciplinary 18, legal-record 14, dispute-resolution 7 */
+COLLECTOR("hk_courts", "hk courts", NULL, NULL, "grp_legal")  /* 31 src; legal 31 */
 COLLECTOR("hp3b45_jpwporg", "Japan — associations & professional bodies, WordPress collections (batch 45)", "日本 団体・士業 WordPress", NULL, "grp_legal")  /* 24 src; organization 11, disciplinary 6, directory 3 */
-COLLECTOR("hk_courts", "hk courts", NULL, NULL, "grp_legal")  /* 22 src; legal 22 */
 COLLECTOR("fr_legal", "France — legal", NULL, NULL, "grp_legal")  /* 19 src; legal 19 */
 COLLECTOR("hp3b20_parliament", "UK Parliament — linked-data resources (batch 20)", NULL, NULL, "grp_legal")  /* 18 src; government 18 */
 COLLECTOR("hp3b21_austrialaw", "Austria — RIS legislation (batch 21)", NULL, NULL, "grp_legal")  /* 15 src; legal 13, government 2 */

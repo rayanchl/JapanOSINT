@@ -998,9 +998,44 @@ typedef struct hp_source {
    *     being dropped (rule 2). Text after the last record (the listing
    *     officer's signature, explanatory notes) heads no record and is not
    *     stored; stderr counts it.
+   * A table nested inside the last table read is part of that table's cell
+   * (its text is already there) and is not walked again.
    * The chosen table's own rows obey the same rules. 0 = off: table mode reads
    * the one table, exactly as before. Appended last. */
   int         table_follow;
+  /* ── three more table_follow rules, for report-layout grids ───────────────
+   * The Hong Kong Magistrates' lists (ETNMAG, KCMAG, KTMAG, WKMAG) are one
+   * layout grid of 18-23 columns per page, a JasperReports export: the
+   * courtroom and magistrate as banner rows, then a header row about 13 rows
+   * down, then the cases, each cell spanning several grid columns ("Case No"
+   * over three). The Family Court list is a plain table most days, but on
+   * 18 Dec every header cell spanned two columns and 22 of 50 rows started one
+   * column to the right of their header. And both print the time (the court,
+   * the judge) once and leave it blank on the rows below it.
+   *
+   * `table_header_must`: the header is the first row of the chosen table with
+   *   a cell containing this text, not row `table_skip_rows`. The chosen
+   *   table's rows above it are banner text, like the tables before it; only
+   *   that row counts as the header when it is printed again.
+   * `table_span_left = 1`: a cell in a column whose header is empty belongs
+   *   to the nearest column to its left that has a name (joined with a space
+   *   when that column has text of its own). A wide header cell leaves its
+   *   extra grid columns unnamed, and a row printed one column right still
+   *   lands under the header that spans it. Off: every column keeps its own
+   *   name (colN for an unnamed one), as before.
+   * `table_fill_down = "a+b"`: an empty cell in one of these columns takes the
+   *   value the same column had in the previous record, until a banner starts
+   *   a new block. The page prints a value once for the rows under it; the
+   *   record stores what the page means. Use it only for columns the page
+   *   really leaves blank that way (time, court, judge), never for an
+   *   ordinary optional field.
+   * Without table_follow they apply to the chosen table alone (its rows above
+   * the header are banner text; no other table is read): the Family Court's
+   * main list is one table, followed by attached lists in another format
+   * that a second row reads. Appended last. */
+  const char *table_header_must;
+  int         table_span_left;
+  const char *table_fill_down;
 } hp_source;
 
 /* Register `n` rows. `defs` must be static storage of at least n entries owned

@@ -509,6 +509,23 @@ fail:
   return NULL;
 }
 
+size_t html_table_spans(const char *html, size_t **opens, size_t **ends) {
+  *opens = NULL; *ends = NULL;
+  if (!html) return 0;
+  size_t n = 0;
+  ht_tbl *t = ht_scan_tables(html, &n);
+  if (!t || !n) { free(t); return 0; }
+  size_t *o = malloc(n * sizeof *o), *e = malloc(n * sizeof *e);
+  if (!o || !e) { free(o); free(e); free(t); return 0; }
+  for (size_t i = 0; i < n; i++) {
+    o[i] = (size_t)(t[i].open - html);
+    e[i] = (size_t)(t[i].end - html);
+  }
+  free(t);
+  *opens = o; *ends = e;
+  return n;
+}
+
 int html_table_parse(const char *html, const char *must, int table_index,
                      html_table *out) {
   memset(out, 0, sizeof *out);

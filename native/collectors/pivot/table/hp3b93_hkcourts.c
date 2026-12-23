@@ -843,6 +843,347 @@ static const hp_source HP3B93_HKCOURTS[] = {
       "lists are published so the public and court users know which "
       "court to attend, are not retained after the hearing day, and that "
       "personal data in them shall not be used for any unrelated purpose." },
+
+  { .id = "JO93_HKCOURTS_DCL_ETNMAG", .name = "Hong Kong Judiciary - Eastern Magistrates' Courts daily cause list",
+    .name_ja = "香港司法機構 東區裁判法院 審訊案件表",
+    .category = "legal", .portal = "https://e-services.judiciary.hk/dcl/index.jsp?lang=en",
+    .record_type = "court-hearing",
+    .tags = "\"hong-kong\",\"judiciary\",\"courts\",\"cause-list\",\"magistrates\",\"eastern\"",
+    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://e-services.judiciary.hk/dcl/view.jsp?lang=en&date={date:%d%m%Y}&court=ETNMAG",
+    .collector = "hk_courts",
+    .date_back = 1,
+    .date_field = "hearing_date",
+    .id_keys = "hearing_date+Case No 案件編號+Time 時間",
+    .interval = 21600,
+    .require_keys = "Case No 案件編號+Hearing 聆訊",
+    .table_fill_down = "Time 時間",
+    .table_follow = 1,
+    .table_header_must = "Case No",
+    .table_must = "Case No",
+    .table_span_left = 1,
+    .title_keys = "Case No 案件編號",
+    .tz_minutes = 480,
+    .description = "The Eastern Magistrates' Courts' cases for the day: time, "
+      "case number, defendant, offences and hearing type, under each "
+      "courtroom and magistrate. The page is a JasperReports layout grid "
+      "(one table of 18-23 grid columns, the header row about 13 rows down, "
+      "'Case No' spanning three grid columns, the time printed once per "
+      "block): table_header_must finds the header, table_span_left puts "
+      "each cell under the header that spans it, table_fill_down carries "
+      "the time down its block, and the courtroom and magistrate rows are "
+      "carried as `section`. A row with no case number or no hearing type "
+      "is banner text, not a case. First rejected on 2026-12-19 as an "
+      "engine gap; read on 2026-12-23. "
+      "Scheduled on today's list in Hong Kong time ({date:%d%m%Y}, tz 480); a "
+      "day with no list answers the no-hearing page, an honest empty, and "
+      "date_back=1 steps one day back. Each page states that cause lists are "
+      "published so the public and court users know which court to attend, "
+      "are not retained after the hearing day, and that personal data in "
+      "them shall not be used for any unrelated purpose." },
+
+  { .id = "JO93_HKCOURTS_DCL_KCMAG", .name = "Hong Kong Judiciary - Kowloon City Magistrates' Courts daily cause list",
+    .name_ja = "香港司法機構 九龍城裁判法院 審訊案件表",
+    .category = "legal", .portal = "https://e-services.judiciary.hk/dcl/index.jsp?lang=en",
+    .record_type = "court-hearing",
+    .tags = "\"hong-kong\",\"judiciary\",\"courts\",\"cause-list\",\"magistrates\",\"kowloon-city\"",
+    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://e-services.judiciary.hk/dcl/view.jsp?lang=en&date={date:%d%m%Y}&court=KCMAG",
+    .collector = "hk_courts",
+    .date_back = 1,
+    .date_field = "hearing_date",
+    .id_keys = "hearing_date+Case No 案件編號+Time 時間",
+    .interval = 21600,
+    .require_keys = "Case No 案件編號+Hearing 聆訊",
+    .table_fill_down = "Time 時間",
+    .table_follow = 1,
+    .table_header_must = "Case No",
+    .table_must = "Case No",
+    .table_span_left = 1,
+    .title_keys = "Case No 案件編號",
+    .tz_minutes = 480,
+    .description = "The Kowloon City Magistrates' Courts' cases for the day: time, "
+      "case number, defendant, offences and hearing type, under each "
+      "courtroom and magistrate. The page is a JasperReports layout grid "
+      "(one table of 18-23 grid columns, the header row about 13 rows down, "
+      "'Case No' spanning three grid columns, the time printed once per "
+      "block): table_header_must finds the header, table_span_left puts "
+      "each cell under the header that spans it, table_fill_down carries "
+      "the time down its block, and the courtroom and magistrate rows are "
+      "carried as `section`. A row with no case number or no hearing type "
+      "is banner text, not a case. First rejected on 2026-12-19 as an "
+      "engine gap; read on 2026-12-23. "
+      "Scheduled on today's list in Hong Kong time ({date:%d%m%Y}, tz 480); a "
+      "day with no list answers the no-hearing page, an honest empty, and "
+      "date_back=1 steps one day back. Each page states that cause lists are "
+      "published so the public and court users know which court to attend, "
+      "are not retained after the hearing day, and that personal data in "
+      "them shall not be used for any unrelated purpose." },
+
+  { .id = "JO93_HKCOURTS_DCL_KTMAG", .name = "Hong Kong Judiciary - Kwun Tong Magistrates' Courts daily cause list",
+    .name_ja = "香港司法機構 觀塘裁判法院 審訊案件表",
+    .category = "legal", .portal = "https://e-services.judiciary.hk/dcl/index.jsp?lang=en",
+    .record_type = "court-hearing",
+    .tags = "\"hong-kong\",\"judiciary\",\"courts\",\"cause-list\",\"magistrates\",\"kwun-tong\"",
+    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://e-services.judiciary.hk/dcl/view.jsp?lang=en&date={date:%d%m%Y}&court=KTMAG",
+    .collector = "hk_courts",
+    .date_back = 1,
+    .date_field = "hearing_date",
+    .id_keys = "hearing_date+Case No 案件編號+Time 時間",
+    .interval = 21600,
+    .require_keys = "Case No 案件編號+Hearing 聆訊",
+    .table_fill_down = "Time 時間",
+    .table_follow = 1,
+    .table_header_must = "Case No",
+    .table_must = "Case No",
+    .table_span_left = 1,
+    .title_keys = "Case No 案件編號",
+    .tz_minutes = 480,
+    .description = "The Kwun Tong Magistrates' Courts' cases for the day: time, "
+      "case number, defendant, offences and hearing type, under each "
+      "courtroom and magistrate. The page is a JasperReports layout grid "
+      "(one table of 18-23 grid columns, the header row about 13 rows down, "
+      "'Case No' spanning three grid columns, the time printed once per "
+      "block): table_header_must finds the header, table_span_left puts "
+      "each cell under the header that spans it, table_fill_down carries "
+      "the time down its block, and the courtroom and magistrate rows are "
+      "carried as `section`. A row with no case number or no hearing type "
+      "is banner text, not a case. First rejected on 2026-12-19 as an "
+      "engine gap; read on 2026-12-23. "
+      "Scheduled on today's list in Hong Kong time ({date:%d%m%Y}, tz 480); a "
+      "day with no list answers the no-hearing page, an honest empty, and "
+      "date_back=1 steps one day back. Each page states that cause lists are "
+      "published so the public and court users know which court to attend, "
+      "are not retained after the hearing day, and that personal data in "
+      "them shall not be used for any unrelated purpose." },
+
+  { .id = "JO93_HKCOURTS_DCL_WKMAG", .name = "Hong Kong Judiciary - West Kowloon Magistrates' Courts daily cause list",
+    .name_ja = "香港司法機構 西九龍裁判法院 審訊案件表",
+    .category = "legal", .portal = "https://e-services.judiciary.hk/dcl/index.jsp?lang=en",
+    .record_type = "court-hearing",
+    .tags = "\"hong-kong\",\"judiciary\",\"courts\",\"cause-list\",\"magistrates\",\"west-kowloon\"",
+    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://e-services.judiciary.hk/dcl/view.jsp?lang=en&date={date:%d%m%Y}&court=WKMAG",
+    .collector = "hk_courts",
+    .date_back = 1,
+    .date_field = "hearing_date",
+    .id_keys = "hearing_date+Case No 案件編號+Time 時間",
+    .interval = 21600,
+    .require_keys = "Case No 案件編號+Hearing 聆訊",
+    .table_fill_down = "Time 時間",
+    .table_follow = 1,
+    .table_header_must = "Case No",
+    .table_must = "Case No",
+    .table_span_left = 1,
+    .title_keys = "Case No 案件編號",
+    .tz_minutes = 480,
+    .description = "The West Kowloon Magistrates' Courts' cases for the day: time, "
+      "case number, defendant, offences and hearing type, under each "
+      "courtroom and magistrate. The page is a JasperReports layout grid "
+      "(one table of 18-23 grid columns, the header row about 13 rows down, "
+      "'Case No' spanning three grid columns, the time printed once per "
+      "block): table_header_must finds the header, table_span_left puts "
+      "each cell under the header that spans it, table_fill_down carries "
+      "the time down its block, and the courtroom and magistrate rows are "
+      "carried as `section`. A row with no case number or no hearing type "
+      "is banner text, not a case. First rejected on 2026-12-19 as an "
+      "engine gap; read on 2026-12-23. "
+      "Scheduled on today's list in Hong Kong time ({date:%d%m%Y}, tz 480); a "
+      "day with no list answers the no-hearing page, an honest empty, and "
+      "date_back=1 steps one day back. Each page states that cause lists are "
+      "published so the public and court users know which court to attend, "
+      "are not retained after the hearing day, and that personal data in "
+      "them shall not be used for any unrelated purpose." },
+
+  { .id = "JO93_HKCOURTS_DCL_STMAG", .name = "Hong Kong Judiciary - Sha Tin Magistrates' Courts daily cause list",
+    .name_ja = "香港司法機構 沙田裁判法院 審訊案件表",
+    .category = "legal", .portal = "https://e-services.judiciary.hk/dcl/index.jsp?lang=en",
+    .record_type = "court-hearing",
+    .tags = "\"hong-kong\",\"judiciary\",\"courts\",\"cause-list\",\"magistrates\",\"sha-tin\"",
+    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://e-services.judiciary.hk/dcl/view.jsp?lang=en&date={date:%d%m%Y}&court=STMAG",
+    .collector = "hk_courts",
+    .date_back = 1,
+    .date_field = "hearing_date",
+    .id_keys = "hearing_date+Case No 案件編號+Time 時間",
+    .interval = 21600,
+    .require_keys = "Case No 案件編號+Hearing 聆訊",
+    .table_fill_down = "Time 時間",
+    .table_follow = 1,
+    .table_header_must = "Case No",
+    .table_must = "Case No",
+    .table_span_left = 1,
+    .title_keys = "Case No 案件編號",
+    .tz_minutes = 480,
+    .description = "The Sha Tin Magistrates' Courts' cases for the day: time, "
+      "case number, defendant, offences and hearing type, under each "
+      "courtroom and magistrate. The page is a JasperReports layout grid "
+      "(one table of 18-23 grid columns, the header row about 13 rows down, "
+      "'Case No' spanning three grid columns, the time printed once per "
+      "block): table_header_must finds the header, table_span_left puts "
+      "each cell under the header that spans it, table_fill_down carries "
+      "the time down its block, and the courtroom and magistrate rows are "
+      "carried as `section`. A row with no case number or no hearing type "
+      "is banner text, not a case. First rejected on 2026-12-19 as an "
+      "engine gap; read on 2026-12-23. "
+      "Scheduled on today's list in Hong Kong time ({date:%d%m%Y}, tz 480); a "
+      "day with no list answers the no-hearing page, an honest empty, and "
+      "date_back=1 steps one day back. Each page states that cause lists are "
+      "published so the public and court users know which court to attend, "
+      "are not retained after the hearing day, and that personal data in "
+      "them shall not be used for any unrelated purpose." },
+
+  { .id = "JO93_HKCOURTS_DCL_FLMAG", .name = "Hong Kong Judiciary - Fanling Magistrates' Courts daily cause list",
+    .name_ja = "香港司法機構 粉嶺裁判法院 審訊案件表",
+    .category = "legal", .portal = "https://e-services.judiciary.hk/dcl/index.jsp?lang=en",
+    .record_type = "court-hearing",
+    .tags = "\"hong-kong\",\"judiciary\",\"courts\",\"cause-list\",\"magistrates\",\"fanling\"",
+    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://e-services.judiciary.hk/dcl/view.jsp?lang=en&date={date:%d%m%Y}&court=FLMAG",
+    .collector = "hk_courts",
+    .date_back = 1,
+    .date_field = "hearing_date",
+    .id_keys = "hearing_date+Case No 案件編號+Time 時間",
+    .interval = 21600,
+    .require_keys = "Case No 案件編號+Hearing 聆訊",
+    .table_fill_down = "Time 時間",
+    .table_follow = 1,
+    .table_header_must = "Case No",
+    .table_must = "Case No",
+    .table_span_left = 1,
+    .title_keys = "Case No 案件編號",
+    .tz_minutes = 480,
+    .description = "The Fanling Magistrates' Courts' cases for the day: time, "
+      "case number, defendant, offences and hearing type, under each "
+      "courtroom and magistrate. The page is a JasperReports layout grid "
+      "(one table of 18-23 grid columns, the header row about 13 rows down, "
+      "'Case No' spanning three grid columns, the time printed once per "
+      "block): table_header_must finds the header, table_span_left puts "
+      "each cell under the header that spans it, table_fill_down carries "
+      "the time down its block, and the courtroom and magistrate rows are "
+      "carried as `section`. A row with no case number or no hearing type "
+      "is banner text, not a case. First rejected on 2026-12-19 as an "
+      "engine gap; read on 2026-12-23. "
+      "Scheduled on today's list in Hong Kong time ({date:%d%m%Y}, tz 480); a "
+      "day with no list answers the no-hearing page, an honest empty, and "
+      "date_back=1 steps one day back. Each page states that cause lists are "
+      "published so the public and court users know which court to attend, "
+      "are not retained after the hearing day, and that personal data in "
+      "them shall not be used for any unrelated purpose." },
+
+  { .id = "JO93_HKCOURTS_DCL_TMMAG", .name = "Hong Kong Judiciary - Tuen Mun Magistrates' Courts daily cause list",
+    .name_ja = "香港司法機構 屯門裁判法院 審訊案件表",
+    .category = "legal", .portal = "https://e-services.judiciary.hk/dcl/index.jsp?lang=en",
+    .record_type = "court-hearing",
+    .tags = "\"hong-kong\",\"judiciary\",\"courts\",\"cause-list\",\"magistrates\",\"tuen-mun\"",
+    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://e-services.judiciary.hk/dcl/view.jsp?lang=en&date={date:%d%m%Y}&court=TMMAG",
+    .collector = "hk_courts",
+    .date_back = 1,
+    .date_field = "hearing_date",
+    .id_keys = "hearing_date+Case No 案件編號+Time 時間",
+    .interval = 21600,
+    .require_keys = "Case No 案件編號+Hearing 聆訊",
+    .table_fill_down = "Time 時間",
+    .table_follow = 1,
+    .table_header_must = "Case No",
+    .table_must = "Case No",
+    .table_span_left = 1,
+    .title_keys = "Case No 案件編號",
+    .tz_minutes = 480,
+    .description = "The Tuen Mun Magistrates' Courts' cases for the day: time, "
+      "case number, defendant, offences and hearing type, under each "
+      "courtroom and magistrate. The page is a JasperReports layout grid "
+      "(one table of 18-23 grid columns, the header row about 13 rows down, "
+      "'Case No' spanning three grid columns, the time printed once per "
+      "block): table_header_must finds the header, table_span_left puts "
+      "each cell under the header that spans it, table_fill_down carries "
+      "the time down its block, and the courtroom and magistrate rows are "
+      "carried as `section`. A row with no case number or no hearing type "
+      "is banner text, not a case. First rejected on 2026-12-19 as an "
+      "engine gap; read on 2026-12-23. "
+      "Scheduled on today's list in Hong Kong time ({date:%d%m%Y}, tz 480); a "
+      "day with no list answers the no-hearing page, an honest empty, and "
+      "date_back=1 steps one day back. Each page states that cause lists are "
+      "published so the public and court users know which court to attend, "
+      "are not retained after the hearing day, and that personal data in "
+      "them shall not be used for any unrelated purpose." },
+
+  { .id = "JO93_HKCOURTS_DCL_FMC", .name = "Hong Kong Judiciary - Family Court daily cause list",
+    .name_ja = "香港司法機構 家事法庭 審訊案件表",
+    .category = "legal", .portal = "https://e-services.judiciary.hk/dcl/index.jsp?lang=en",
+    .record_type = "court-hearing",
+    .tags = "\"hong-kong\",\"judiciary\",\"courts\",\"cause-list\",\"family-court\"",
+    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://e-services.judiciary.hk/dcl/view.jsp?lang=en&date={date:%d%m%Y}&court=FMC",
+    .collector = "hk_courts",
+    .date_back = 1,
+    .date_field = "hearing_date",
+    .id_keys = "hearing_date+Suit / Application No.+Court+Time",
+    .interval = 21600,
+    .table_fill_down = "Court+Judge(s)+Time",
+    .table_must = "Representation",
+    .table_skip_rows = 1,
+    .table_span_left = 1,
+    .title_keys = "Suit / Application No.",
+    .tz_minutes = 480,
+    .description = "The Family Court's hearings for the day: court, judge, "
+      "time, suit or application number (FCMC, FCMP, FCJA ...), nature and "
+      "representation, and the list entries with no number (special "
+      "procedure list, portfolio work, chambers lists 'see attached'). "
+      "Court, judge and time are printed once for the rows under them "
+      "(table_fill_down). On 18 Dec 2026 every header cell spanned two grid "
+      "columns and 22 of 50 rows started one column to the right of their "
+      "header; table_span_left puts each cell under the header that spans "
+      "it, so those rows read like the others. The list's own table only: "
+      "the attached lists (\'see attached list\') that follow it are a "
+      "different format, read by JO93_HKCOURTS_DCL_FMC_LISTS. First rejected "
+      "on 2026-12-19 as an engine gap; read on 2026-12-23 and on the saved "
+      "18 Dec page. "
+      "Scheduled on today's list in Hong Kong time ({date:%d%m%Y}, tz 480); a "
+      "day with no list answers the no-hearing page, an honest empty, and "
+      "date_back=1 steps one day back. Each page states that cause lists are "
+      "published so the public and court users know which court to attend, "
+      "are not retained after the hearing day, and that personal data in "
+      "them shall not be used for any unrelated purpose." },
+
+  { .id = "JO93_HKCOURTS_DCL_FMC_LISTS", .name = "Hong Kong Judiciary - Family Court attached lists (first appointments, special procedure)",
+    .name_ja = "香港司法機構 家事法庭 附頁 (首次約見・特別程序表)",
+    .category = "legal", .portal = "https://e-services.judiciary.hk/dcl/index.jsp?lang=en",
+    .record_type = "court-hearing",
+    .tags = "\"hong-kong\",\"judiciary\",\"courts\",\"cause-list\",\"family-court\"",
+    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://e-services.judiciary.hk/dcl/view.jsp?lang=en&date={date:%d%m%Y}&court=FMC",
+    .collector = "hk_courts",
+    .date_back = 1,
+    .date_field = "hearing_date",
+    .id_keys = "hearing_date+案件號碼 Suit / Application No.+section",
+    .interval = 21600,
+    .require_keys = "案件號碼 Suit / Application No.",
+    .table_fill_down = "時間 Time",
+    .table_follow = 1,
+    .table_header_must = "Suit / Application No.",
+    .table_index = 1,
+    .table_must = "Suit / Application No.",
+    .title_keys = "案件號碼 Suit / Application No.",
+    .tz_minutes = 480,
+    .description = "The Family Court's attached lists for the day: the first "
+      "appointments and special procedure lists that the main list "
+      "(JO93_HKCOURTS_DCL_FMC) shows as one line, 'see attached list'. Each "
+      "is a table of its own after the main list, headed by the list type, "
+      "the court and the date (carried as `section`), with the time, item "
+      "number, suit or application number and representation of every case "
+      "in it: 63 cases in 7 lists on 2026-12-23. The second table holding "
+      "'Suit / Application No.' (the main list is the first) names the "
+      "columns and every later list is read under them (table_follow); the "
+      "time is printed once per block (table_fill_down). A day with no "
+      "attached list has no second such table: an honest empty. "
+      "Scheduled on today's list in Hong Kong time ({date:%d%m%Y}, tz 480); "
+      "date_back=1 steps one day back. Each page states that cause lists "
+      "are published so the public and court users know which court to "
+      "attend, are not retained after the hearing day, and that personal "
+      "data in them shall not be used for any unrelated purpose." },
 };
 
 HP_REGISTER_TABLE(HP3B93_HKCOURTS)
