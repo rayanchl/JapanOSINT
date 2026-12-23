@@ -11,7 +11,10 @@
  * queried via their full JSON APIs (profile + stats + verified identities);
  * the rest of the original's platform list (a ">1000-byte body is a
  * profile" GET) is not run since 2026-12-07 — see jo_social_intel_run().
- * No API key. Invalid username → upstream returns NULL → here -1.
+ * No key needed; GitHub's call sends GITHUB_TOKEN (or GITHUB_API_TOKEN) when
+ * set, for its larger rate budget. A refused GitHub call (401/403/429, rate
+ * limit) is a failure named in a collector-fetch-failure row, never "no such
+ * user" (github_verdict). Invalid username → upstream returns NULL → here -1.
  *
  * PER-RECORD EMIT: emits ONE osint_service_result row per platform where a real
  * profile was actually fetched (remote_key="profile:<platform>:<username>",
@@ -23,8 +26,10 @@
 #include "lib/feedlib.h"
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
+#include "_partial_failure.inc"
 #include <ctype.h>
 #include <string.h>
+#include <strings.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -40,15 +45,70 @@ static int is_valid_username(const char *u) {
   return 1;
 }
 
-static cJSON *query_github(http_client *http, const char *username) {
+/* The verdict on one api.github.com/users/<u> answer, separate from the fetch
+ * so recorded answers can be judged offline (tests/unit/test_social_intel.c).
+ *    1  a user: 200 with an object whose `login` is the handle asked;
+ *    0  GitHub's own "no such user": 404 {"message":"Not Found",...};
+ *   -1  anything else: a 401 "Bad credentials", a 403 "API rate limit
+ *       exceeded" or "secondary rate limit", a 429, a 5xx, an HTML page, a
+ *       200 that is not a user. The port read ANY body carrying `message` as
+ *       "not found", so a rate-limited run said the user did not exist
+ *       (2026-12-23). `*out` gets the parsed 200 body on 1 (caller frees). */
+static int github_verdict(long status, const char *body, const char *username,
+                          cJSON **out) {
+  if (out) *out = NULL;
+  if (!body) return -1;
+  cJSON *j = cJSON_Parse(body);
+  if (!j || !cJSON_IsObject(j)) { cJSON_Delete(j); return -1; }
+  if (status == 404) {
+    const char *m = cJSON_GetStringValue(cJSON_GetObjectItem(j, "message"));
+    int nf = m && strcmp(m, "Not Found") == 0;
+    cJSON_Delete(j);
+    return nf ? 0 : -1;
+  }
+  if (status == 200) {
+    const char *login = cJSON_GetStringValue(cJSON_GetObjectItem(j, "login"));
+    if (login && username && strcasecmp(login, username) == 0) {
+      if (out) *out = j; else cJSON_Delete(j);
+      return 1;
+    }
+  }
+  cJSON_Delete(j);
+  return -1;
+}
+
+/* GitHub user API. Sends GITHUB_TOKEN (or GITHUB_API_TOKEN, the pair the
+ * other GitHub collectors read) when set: the unauthenticated budget is 60
+ * requests an hour per address. Unset, the call is still made: /users/<u>
+ * needs no key. A refusal is noted in `fs` and *rc = -1; never "no user". */
+static cJSON *query_github(http_client *http, const char *username,
+                           jo_failset *fs, int *rc) {
+  *rc = 0;
   char url[256];
   snprintf(url, sizeof url, "https://api.github.com/users/%s", username);
+  const char *tok = jo_getenv("GITHUB_TOKEN");
+  if (!tok || !*tok) tok = jo_getenv("GITHUB_API_TOKEN");
+  char auth[320] = {0};
+  if (tok && *tok) snprintf(auth, sizeof auth, "Authorization: Bearer %s", tok);
   const char *headers[] = {
     "Accept: application/vnd.github.v3+json",
+    auth[0] ? auth : NULL,
     NULL
   };
-  cJSON *json = feed_get_json_h(http, url, headers, 30000);
-  if (!json || cJSON_GetObjectItem(json, "message")) { if (json) cJSON_Delete(json); return NULL; }
+  http_response hr = {0};
+  int hc = http_request(http, "GET", url, headers, NULL, 0, 30000, 1, &hr);
+  cJSON *json = NULL;
+  int v = hc == 0 ? github_verdict(hr.status, hr.body, username, &json) : -1;
+  long st = hc == 0 ? hr.status : FEED_ST_TRANSPORT;
+  http_response_free(&hr);
+  if (v < 0) {
+    jo_failset_note(fs, url, 0, st,
+                    st == 200 ? "200 that is not this user's object" : NULL);
+    *rc = -1;
+    return NULL;
+  }
+  jo_failset_note(fs, url, 1, 0, NULL);
+  if (v == 0) return NULL;                     /* 404 "Not Found": no such user */
 
   cJSON *result = cJSON_CreateObject();
   cJSON_AddStringToObject(result, "platform", "github");
@@ -292,8 +352,10 @@ int jo_social_intel_run(const source_ctx *ctx, intel_sink *sink) {
 
   /* PER-RECORD EMIT: one row per platform where a real profile was found.
    * No aggregate / presence_level / assessment row. None found → emit nothing. */
-  int n = 0;
-  n += emit_profile(sink, username, query_github(ctx->http, username));
+  int n = 0, gh_rc = 0;
+  jo_failset fs;
+  jo_failset_init(&fs);
+  n += emit_profile(sink, username, query_github(ctx->http, username, &fs, &gh_rc));
   n += emit_profile(sink, username, query_reddit(ctx->http, username));
   n += emit_profile(sink, username, query_keybase(ctx->http, username));
 
@@ -308,6 +370,11 @@ int jo_social_intel_run(const source_ctx *ctx, intel_sink *sink) {
    * answers it differently. One reading per site, the better one: the shallow
    * loop and its table are gone. The three API lookups above are kept — they read the
    * platform's own user API, not a page size. */
+  /* A refused GitHub call is said in-band (collector-fetch-failure), whatever
+   * the other two stored; nothing stored and GitHub refused: -1, never "no
+   * profiles" (jo_acc in the hosts counts the failure). */
+  jo_failset_flush(&fs, sink, "SOCIAL_USERNAME", "github-user-api", n > 0 ? n : -1);
+  if (gh_rc < 0 && n == 0) return -1;
   return n;   /* emitted count: jo_acc in SOCIAL_USERNAME counts hits, not 0 */
 }
 
