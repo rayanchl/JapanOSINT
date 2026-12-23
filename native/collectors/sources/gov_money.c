@@ -2,7 +2,7 @@
  * OSINT services — flows of public money & political finance.
  *   • jGrants        — LIVE public API: subsidy programs (keyword pivot).
  *   • Political funds — 総務省 政治資金収支報告書 index (anchor scrape).
- *   • Asset disclosures — 国会議員 資産公開 (anchor scrape).
+ *   • Asset disclosures — 国会議員 資産公開 (viewing-procedure feed).
  *   • GEPS / 調達ポータル — central-gov procurement (anchor scrape).
  *   • Local tenders   — 入札情報 portals (anchor scrape).
  *   • Customs trade   — 税関 貿易統計 index (anchor scrape).
@@ -11,6 +11,7 @@
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
 #include "lib/csv.h"
+#include "lib/pagewalk.h"   /* pw_resolve_url: one URL resolver */
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -102,38 +103,27 @@ static char *gm_fetch_utf8(const source_ctx *ctx, const char *url, const char *t
   return conv;
 }
 
-/* Anchor scan over an already-decoded page (html is the caller's, and may be
- * written to: the scope end is cut with a NUL).
- *  href_must  : if set, keep only hrefs containing this substring.
- *  query      : if set, keep only anchors whose text or href contains it.
- *  scope_from : if set, scan only from this marker (the page's content
- *               container), so the header, breadcrumb and menus are never
- *               read as records; a page without it is not the page this
- *               source reads, and returns -1 (rule 1: a 2xx that is not the
- *               listing is a failed fetch).
- *  scope_to   : if set (with scope_from), stop at this marker (the footer).
+/* Anchor scan over an already-decoded page.
+ *  href_must : if set, keep only hrefs containing this substring.
+ *  query     : if set, keep only anchors whose text or href contains it.
  * Skips in-page nav anchors (href starting '#') — those produced rows titled
- * "skip to main content" in GEPS / LOCAL_TENDERS / CUSTOMS_TRADE. */
-static int gm_scan_anchors(intel_sink *sink, char *html, const char *url,
+ * "skip to main content" in GEPS / LOCAL_TENDERS / CUSTOMS_TRADE.
+ *
+ * 2026-12-23: anchors are found by lib/htmlparse's html_anchor_next(), the
+ * tree's one anchor scanner. This file had its own copy that matched only the
+ * literal `<a ` and `href="`, so an upper-case `<A HREF=…>` (the House of
+ * Representatives' and customs.go.jp's Domino/legacy markup), a single-quoted
+ * or unquoted href, an anchor written `<a\nhref=` and any href over 800 bytes
+ * were never seen: records discarded with no notice (rule 2). A relative href
+ * is resolved against the page's own URL (pw_resolve_url); the old
+ * `base + href` concatenation turned `index.htm` into `https://hostindex.htm`.
+ * An absolute or root-relative href resolves to exactly the link it always
+ * had, so those rows keep their uid. */
+static int gm_scan_anchors(intel_sink *sink, const char *html, const char *url,
                            const char *href_must, const char *service,
                            const char *record_type, const char *base,
-                           const char *query, int max, const char *tag,
-                           const char *scope_from, const char *scope_to) {
+                           const char *query, int max, const char *tag) {
   int emitted = 0, matched = 0;
-  const char *p = html;
-  if (scope_from) {
-    char *from = strstr(html, scope_from);
-    if (!from) {
-      fprintf(stderr, "[%s] content container %s not on the page\n", tag,
-              scope_from);
-      return -1;
-    }
-    if (scope_to) {
-      char *to = strstr(from, scope_to);
-      if (to) *to = 0;
-    }
-    p = from;
-  }
   /* The dedupe table used to be `char *seen[64]` with `if (nseen < 64)`
    * guarding the insert, so on a listing with more than 64 distinct hrefs the
    * table stopped recording: every later href compared against a stale window
@@ -146,42 +136,33 @@ static int gm_scan_anchors(intel_sink *sink, char *html, const char *url,
    * counts every anchor that passed the filters, which is what makes the
    * bound below disclosable instead of silent. */
   seen_set seen = {0};
-  while ((p = strstr(p, "<a ")) != NULL) {
-    const char *h = strstr(p, "href=\"");
-    const char *tagend = strchr(p, '>');
-    p += 3;
-    if (!h || !tagend || h > tagend) continue;
-    h += 6;
-    const char *he = strchr(h, '"');
-    if (!he) continue;
-    size_t hlen = (size_t)(he - h);
-    if (hlen == 0 || hlen > 800) continue;
-    const char *atext = strchr(he, '>');
-    const char *aclose = atext ? strstr(atext, "</a>") : NULL;
-    if (!atext || !aclose) continue;
-    atext += 1;
-    char text[512]; size_t tj = 0; int intag = 0;
-    for (const char *q2 = atext; q2 < aclose && tj < sizeof text - 1; q2++) {
-      if (*q2 == '<') intag = 1;
-      else if (*q2 == '>') intag = 0;
-      else if (!intag && *q2 != '\n' && *q2 != '\t') text[tj++] = *q2;
+  html_anchor a;
+  const char *p = html;
+  while ((p = html_anchor_next(p, &a)) != NULL) {
+    if (a.text_len < 3) continue;
+    char *href = malloc(a.href_len + 1);
+    if (!href) break;
+    memcpy(href, a.href, a.href_len);
+    href[a.href_len] = 0;
+    const char *text = a.text;
+    if (href[0] == '#' ||                                  /* in-page nav */
+        (href_must && !strstr(href, href_must)) ||
+        (query && *query && !strstr(text, query) && !strstr(href, query)) ||
+        !seen_add(&seen, href)) {                   /* already emitted this href */
+      free(href);
+      continue;
     }
-    while (tj && text[tj - 1] == ' ') tj--;
-    text[tj] = 0;
-    char href[820];
-    snprintf(href, sizeof href, "%.*s", (int)hlen, h);
-    p = aclose + 4;
-    if (tj < 3) continue;
-    if (href[0] == '#') continue;                  /* in-page nav */
-    if (href_must && !strstr(href, href_must)) continue;
-    if (query && *query && !strstr(text, query) && !strstr(href, query)) continue;
-    if (!seen_add(&seen, href)) continue;      /* already emitted this href */
     matched++;
-    if (max > 0 && emitted >= max) continue;   /* counted, not emitted — see below */
+    if (max > 0 && emitted >= max) { free(href); continue; } /* counted, not emitted */
 
-    char link[900];
-    if (!strncmp(href, "http", 4)) snprintf(link, sizeof link, "%s", href);
-    else snprintf(link, sizeof link, "%s%s", base ? base : "", href);
+    char *link = pw_resolve_url(url, href, PW_RESOLVE_PATHS);
+    if (!link) {
+      size_t ll = strlen(base ? base : "") + strlen(href) + 1;
+      link = malloc(ll);
+      if (!link) { free(href); break; }
+      if (!strncmp(href, "http", 4)) snprintf(link, ll, "%s", href);
+      else snprintf(link, ll, "%s%s", base ? base : "", href);
+    }
 
     cJSON *props = cJSON_CreateObject();
     cJSON_AddStringToObject(props, "service", service);
@@ -201,6 +182,8 @@ static int gm_scan_anchors(intel_sink *sink, char *html, const char *url,
     it.tags_json       = "[\"osint-search\",\"gov-money\"]";
     if (sink->emit(sink, &it) >= 0) emitted++;
     free(pj);
+    free(link);
+    free(href);
   }
   seen_free(&seen);
   fprintf(stderr, "[%s] emitted %d of %d matching link(s)\n", tag, emitted,
@@ -221,27 +204,17 @@ static int gm_scan_anchors(intel_sink *sink, char *html, const char *url,
 /* Fetch + scan. A refused or missing page is a failure, not an empty listing
  * (rule 1): the caller returns -1 and the scheduler files
  * collector-fetch-failure. */
-static int gm_emit_anchors_scoped(const source_ctx *ctx, intel_sink *sink,
-                                  const char *url, const char *href_must,
-                                  const char *service, const char *record_type,
-                                  const char *base, const char *query,
-                                  int max, const char *tag,
-                                  const char *scope_from, const char *scope_to) {
-  char *html = gm_fetch_utf8(ctx, url, tag);
-  if (!html) return -1;
-  int r = gm_scan_anchors(sink, html, url, href_must, service, record_type,
-                          base, query, max, tag, scope_from, scope_to);
-  free(html);
-  return r;
-}
-
 static int gm_emit_anchors(const source_ctx *ctx, intel_sink *sink,
                            const char *url, const char *href_must,
                            const char *service, const char *record_type,
                            const char *base, const char *query,
                            int max, const char *tag) {
-  return gm_emit_anchors_scoped(ctx, sink, url, href_must, service,
-                                record_type, base, query, max, tag, NULL, NULL);
+  char *html = gm_fetch_utf8(ctx, url, tag);
+  if (!html) return -1;
+  int r = gm_scan_anchors(sink, html, url, href_must, service, record_type,
+                          base, query, max, tag);
+  free(html);
+  return r;
 }
 
 static int run_polifunds(const source_ctx *ctx, intel_sink *sink) {
@@ -255,23 +228,82 @@ static int run_polifunds(const source_ctx *ctx, intel_sink *sink) {
     NULL, 0, "polifunds") < 0 ? -1 : 0;
 }
 
+/* ---- ASSET_DISCLOSURE: the viewing procedure (scheduled feed) -------------
+ * 2026-12-17: the old /statics/shiryo/sisan.htm returns 404; the page is
+ * /statics/tetuzuki/sisan.htm ("衆議院議員の資産等報告書等の閲覧(資産公開)案内").
+ *
+ * 2026-12-23: as an entity pivot this row scraped that page's anchors and
+ * filtered them by the entity. The only anchor it admitted was the breadcrumb
+ * "各種手続" (site chrome, stored as an asset-disclosure record), and for any
+ * member's name it answered empty. That empty was false in the way that
+ * matters: the reports exist, but only on paper, viewable in person in the
+ * 衆議院第一議員会館 reading room, and the page names no member at all. An
+ * empty for a person read as "no assets declared".
+ *
+ * So the row is a weekly feed of the procedure itself: ONE record, the page's
+ * own heading as title and its content text (what is viewable, where, when,
+ * how many years back, whom to ask) as summary, the page as link. Nothing is
+ * composed here: every word is the page's. A page without its content
+ * container (div#MainContentsArea2) is not this page: -1 (rule 1). */
+static const char ASSETS_URL[] =
+  "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/tetuzuki/sisan.htm";
+
+static int gm_emit_asset_procedure(intel_sink *sink, const char *html,
+                                   const char *url) {
+  const char *c = html ? strstr(html, "id=\"MainContentsArea2\"") : NULL;
+  if (!c) return -1;
+  const char *gt = strchr(c, '>');
+  if (!gt) return -1;
+  const char *end = strstr(gt, "<!-- フッターここから -->");
+  if (!end) end = strstr(gt, "id=FooterBlock");
+  if (!end) end = gt + strlen(gt);
+  size_t n = (size_t)(end - gt - 1);
+  char *raw = malloc(n + 1);
+  if (!raw) return -1;
+  memcpy(raw, gt + 1, n);
+  raw[n] = 0;
+  char h1[512] = "";
+  html_tag(raw, "h1", h1, sizeof h1);
+  char *title = html_strip(h1);
+  char *text = html_strip(raw);
+  free(raw);
+  int emitted = -1;
+  if (title && *title && text && *text) {
+    cJSON *props = cJSON_CreateObject();
+    cJSON_AddStringToObject(props, "service", "Diet Asset Disclosure");
+    cJSON_AddStringToObject(props, "endpoint", url);
+    cJSON_AddStringToObject(props, "text", text);
+    cJSON_AddBoolToObject(props, "success", 1);
+    char *pj = cJSON_PrintUnformatted(props);
+    cJSON_Delete(props);
+    intel_item it = {0};
+    it.remote_key      = url;
+    it.title           = title;
+    it.summary         = text;
+    it.link            = url;
+    it.lang            = "ja";
+    it.record_type     = "asset-disclosure-procedure";
+    it.properties_json = pj;
+    it.tags_json       = "[\"osint-search\",\"gov-money\",\"procedure\"]";
+    emitted = sink->emit(sink, &it) >= 0 ? 1 : 0;
+    free(pj);
+  }
+  free(title);
+  free(text);
+  return emitted;
+}
+
 static int run_assets(const source_ctx *ctx, intel_sink *sink) {
-  /* 2026-12-17: the old /statics/shiryo/sisan.htm returns 404; the page is
-   * /statics/tetuzuki/sisan.htm ("衆議院議員の資産等報告書等の閲覧案内").
-   *
-   * 2026-12-23: on that page the only anchor the scan admitted was the
-   * breadcrumb "各種手続" (-> tetsuzuki_top.htm), stored as an
-   * asset-disclosure record: site chrome, not a mention. The page's content
-   * (div#MainContentsArea2: where and when the reports can be viewed, in
-   * person) holds no link at all, so the scan is scoped to it and stops at the
-   * footer. The reports themselves are paper, viewable only in the 衆議院第一
-   * 議員会館 reading room; this pivot can only answer an honest empty for any
-   * member's name until the House publishes them online. */
-  return gm_emit_anchors_scoped(ctx, sink,
-    "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/tetuzuki/sisan.htm",
-    NULL, "Diet Asset Disclosure", "asset-disclosure", "https://www.shugiin.go.jp",
-    (ctx->entity && *ctx->entity) ? ctx->entity : NULL, 30, "assets",
-    "id=\"MainContentsArea2\"", "id=FooterBlock") < 0 ? -1 : 0;
+  char *html = gm_fetch_utf8(ctx, ASSETS_URL, "assets");
+  if (!html) return -1;
+  int r = gm_emit_asset_procedure(sink, html, ASSETS_URL);
+  free(html);
+  if (r < 0) {
+    fprintf(stderr, "[assets] the procedure's content container is not on the page\n");
+    return -1;
+  }
+  fprintf(stderr, "[assets] emitted %d procedure record\n", r);
+  return 0;
 }
 
 static int run_geps(const source_ctx *ctx, intel_sink *sink) {
@@ -329,9 +361,21 @@ DEF(jgrants_def, "JGRANTS", "jGrants Subsidies", "jGrants 補助金", run_jgrant
 FEDEF(polifunds_def, "POLITICAL_FUNDS", "Political Funds Reports", "政治資金収支報告書",
     run_polifunds, "government", "scraped", "https://www.soumu.go.jp/",
     "Political funds and party-funding report pages (publication index feed)", 1);
-DEF(assets_def, "ASSET_DISCLOSURE", "Diet Asset Disclosures", "国会議員 資産公開",
-    run_assets, "government", "scraped", "https://www.shugiin.go.jp/",
-    "House of Representatives asset-report viewing guidance (資産等報告書等の閲覧案内; in-person viewing, no online records)", 1);
+/* ASSET_DISCLOSURE (2026-12-23): a weekly feed of the viewing procedure, not
+ * an entity pivot. The reports are paper only, so no member's name can be
+ * answered here, and an empty for a person would read as "nothing declared";
+ * see run_assets(). The procedure page changes rarely: 7 days. */
+static const source_def assets_def = {
+  .id = "ASSET_DISCLOSURE", .collector = "osint_" "government",
+  .name = "Diet Asset Disclosures", .name_ja = "国会議員 資産公開",
+  .update_interval_sec = 604800, .run = run_assets,
+  .kind = SOURCE_KIND_FEED,
+  .category = "government", .type = "scraped",
+  .url = "https://www.shugiin.go.jp/",
+  .description = "House of Representatives asset-report viewing procedure (資産等報告書等の閲覧案内): the reports are on paper, viewable in person only; one procedure record (feed)",
+  .layer = NULL, .free_tier = 1,
+};
+REGISTER_SOURCE(assets_def)
 DEF(geps_def, "GEPS_PROCUREMENT", "GEPS Procurement", "政府電子調達 調達ポータル",
     run_geps, "government", "scraped", "https://www.p-portal.go.jp/",
     "Central-government tenders, bidders, awards & contract values", 1);

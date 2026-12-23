@@ -1,21 +1,26 @@
 /* tests/unit/test_gov_money_chrome.c — gov_money.c stores a page's records,
- * never its chrome, and a refused page is a failure, never an empty source.
+ * never its chrome; reads every anchor the page has, in either case; and a
+ * refused page is a failure, never an empty source.
  *
  * Measured 2026-12-13 (docs/handwritten-pivot-probe-2026-12-13.md) and
- * re-measured 2026-12-23:
+ * 2026-12-23:
  *   - ASSET_DISCLOSURE answered HTTP 404 with rc=0 records=0 and no
- *     fetch-failure notice (rule 1). The page moved; a refused page now
- *     returns -1 so the scheduler files collector-fetch-failure (pinned
- *     here against a local stub that answers 404).
+ *     fetch-failure notice (rule 1). A refused page now returns -1 so the
+ *     scheduler files collector-fetch-failure (pinned against a local stub
+ *     that answers 404).
  *   - On the moved page the only anchor admitted was the breadcrumb
- *     "各種手続", stored as an asset-disclosure record. The scan is now scoped
- *     to the content container (div#MainContentsArea2 .. FooterBlock), which
- *     holds no link: 0 records, rc 0. A page without the container is not the
- *     page the source reads: -1.
- *   - POLITICAL_FUNDS kept the language selector (English, 中文 ...) until
- *     href_must limited it to /senkyo/seiji_s/seijishikin/reports/.
+ *     "各種手続", and every member's name answered empty although the reports
+ *     exist (on paper). The row is now a feed of ONE record: the page's own
+ *     heading and content text, no breadcrumb, menu or footer. A page without
+ *     the content container is -1.
+ *   - gm_scan_anchors() had its own scanner that matched only `<a ` and
+ *     `href="`, so upper-case `<A HREF=…>`, single-quoted and unquoted hrefs
+ *     were never read. It now uses html_anchor_next(), and a relative href
+ *     resolves against the page URL.
+ *   - POLITICAL_FUNDS kept the language selector until href_must limited it
+ *     to /senkyo/seiji_s/seijishikin/reports/.
  * The bodies below are trimmed from the live pages (UTF-8; the live pages are
- * Shift_JIS and gm_fetch_utf8() transcodes them before the scan). */
+ * Shift_JIS and gm_fetch_utf8() transcodes them first). */
 #include "../../collectors/sources/gov_money.c"
 #include "core/intel.h"
 
@@ -31,16 +36,22 @@ static void ok(int c, const char *what) {
 }
 
 static int g_records;
-static char g_titles[2048];
+static char g_titles[4096], g_links[4096], g_summary[4096], g_rtype[64];
 static int cap_emit(intel_sink *s, const intel_item *it) {
   (void)s;
   if (intel_item_is_notice(it)) return 1;
   g_records++;
   size_t have = strlen(g_titles);
   snprintf(g_titles + have, sizeof g_titles - have, "%s|", it->title ? it->title : "");
+  have = strlen(g_links);
+  snprintf(g_links + have, sizeof g_links - have, "%s|", it->link ? it->link : "");
+  snprintf(g_summary, sizeof g_summary, "%s", it->summary ? it->summary : "");
+  snprintf(g_rtype, sizeof g_rtype, "%s", it->record_type ? it->record_type : "");
   return 1;
 }
-static void reset(void) { g_records = 0; g_titles[0] = 0; }
+static void reset(void) {
+  g_records = 0; g_titles[0] = g_links[0] = g_summary[0] = g_rtype[0] = 0;
+}
 
 static const char SISAN[] =
   "<HTML><BODY><DIV id=HeaderBlock><UL id=MapandHelp>"
@@ -53,9 +64,9 @@ static const char SISAN[] =
   "<h1 id=\"TopContents\">衆議院議員の資産等報告書等の閲覧(資産公開)案内</h1>"
   "<p>次の要領で閲覧できます。</p><ol><li><h2>閲覧場所</h2></li>"
   "<p>東京都千代田区永田町２−２−１　衆議院第一議員会館地下１階</p></ol>"
-  "</div></div></div></div>"
+  "</div></div></div></div>\n<!-- フッターここから -->\n"
   "<DIV id=FooterBlock><UL id=FooterLine1>"
-  "<LI><a title=お問い合わせ href=\"/internet/itdb_annai.nsf/html/statics/mail.htm\">お問い合わせ</a></LI>"
+  "<LI><A title=お問い合わせ href=\"/internet/itdb_annai.nsf/html/statics/mail.htm\">お問い合わせ</A></LI>"
   "</UL></DIV></BODY></HTML>";
 
 static const char POLIFUNDS[] =
@@ -66,6 +77,17 @@ static const char POLIFUNDS[] =
   "<a href=\"/senkyo/seiji_s/seijishikin/reports/SD20261127.html\">令和8年11月27日公表（令和8年分　解散分）</a>"
   "<a href=\"/senkyo/seiji_s/seijishikin/reports/SS20261127/\">令和8年11月27日公表（令和7年分　定期公表）</a>"
   "</main><footer><a href=\"/menu_kyotsuu/sitemap.html\">サイトマップ</a></footer></body></html>";
+
+/* customs.go.jp-style legacy markup: upper-case tags, unquoted and
+ * single-quoted hrefs, a page-relative href, an anchor split over lines. */
+static const char LEGACY[] =
+  "<HTML><BODY>"
+  "<A HREF=\"/toukei/srch/index.htm\">普通貿易統計検索</A>"
+  "<A HREF=/toukei/suii/html/time.htm>統計品目表</A>"
+  "<a href='/toukei/shinbun/happyou.htm'>報道発表</a>"
+  "<a\nhref=\"latest/index.htm\">最近の輸出入動向</a>"
+  "<a href=\"#top\">ページトップへ</a>"
+  "</BODY></HTML>";
 
 /* python3 stub: every path answers 404 with an HTML error page. */
 static const char *STUB_PY =
@@ -124,51 +146,57 @@ static void stub_stop(void) {
 int main(void) {
   printf("test_gov_money_chrome\n");
   intel_sink sink = { .ctx = NULL, .emit = cap_emit };
-  char *h;
 
-  /* 1. ASSET_DISCLOSURE: the breadcrumb is what an unscoped scan admits... */
+  /* 1. ASSET_DISCLOSURE: one procedure record, the page's own words. */
   reset();
-  h = strdup(SISAN);
-  int r = gm_scan_anchors(&sink, h, "https://x/sisan.htm", NULL, "Diet Asset Disclosure",
-                          "asset-disclosure", "https://www.shugiin.go.jp", NULL, 30,
-                          "assets", NULL, NULL);
-  free(h);
-  /* The live footer anchors are upper-case <A>, which the scan never reads;
-   * the fixture spells one in lower case so the scope END is exercised too. */
-  ok(r == 2 && strstr(g_titles, "各種手続") && strstr(g_titles, "お問い合わせ"),
-     "unscoped scan admits the breadcrumb (the 2026-12-23 defect) and a footer link");
-
-  /* ...and the scoped scan, as run_assets runs it, admits nothing. */
+  int r = gm_emit_asset_procedure(&sink, SISAN, ASSETS_URL);
+  ok(r == 1 && g_records == 1, "asset procedure: exactly one record");
+  ok(!strcmp(g_titles, "衆議院議員の資産等報告書等の閲覧(資産公開)案内|"),
+     "asset procedure: title is the page's h1");
+  ok(strstr(g_summary, "衆議院第一議員会館地下１階") && strstr(g_summary, "閲覧場所"),
+     "asset procedure: summary is the page's content text");
+  ok(!strstr(g_summary, "各種手続") && !strstr(g_summary, "サイトマップ") &&
+     !strstr(g_summary, "お問い合わせ") && !strstr(g_summary, "衆議院トップページ"),
+     "asset procedure: no breadcrumb, menu or footer in it");
+  ok(!strcmp(g_rtype, "asset-disclosure-procedure") && strstr(g_links, ASSETS_URL),
+     "asset procedure: record type and the page as link");
   reset();
-  h = strdup(SISAN);
-  r = gm_scan_anchors(&sink, h, "https://x/sisan.htm", NULL, "Diet Asset Disclosure",
-                      "asset-disclosure", "https://www.shugiin.go.jp", NULL, 30,
-                      "assets", "id=\"MainContentsArea2\"", "id=FooterBlock");
-  free(h);
-  ok(r == 0 && g_records == 0, "scoped asset scan: no breadcrumb, no footer, rc 0");
-
-  /* A page without the content container is not the page: -1. */
-  reset();
-  h = strdup("<html><body><a href=\"/x\">各種手続</a></body></html>");
-  r = gm_scan_anchors(&sink, h, "https://x/sisan.htm", NULL, "Diet Asset Disclosure",
-                      "asset-disclosure", "https://www.shugiin.go.jp", NULL, 30,
-                      "assets", "id=\"MainContentsArea2\"", "id=FooterBlock");
-  free(h);
+  r = gm_emit_asset_procedure(&sink, "<html><body><a href=\"/x\">各種手続</a></body></html>",
+                              ASSETS_URL);
   ok(r == -1 && g_records == 0, "page without the content container: -1, no record");
+  ok(assets_def.kind == SOURCE_KIND_FEED && assets_def.update_interval_sec == 604800,
+     "ASSET_DISCLOSURE is a weekly feed, not an entity pivot");
 
   /* 2. POLITICAL_FUNDS: href_must keeps only the report pages. */
   reset();
-  h = strdup(POLIFUNDS);
-  r = gm_scan_anchors(&sink, h, "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/",
+  r = gm_scan_anchors(&sink, POLIFUNDS, "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/",
                       "/senkyo/seiji_s/seijishikin/reports/", "Political Funds",
                       "political-funds-report", "https://www.soumu.go.jp", NULL, 0,
-                      "polifunds", NULL, NULL);
-  free(h);
+                      "polifunds");
   ok(r == 2 && g_records == 2 && !strstr(g_titles, "English") &&
      !strstr(g_titles, "中文") && !strstr(g_titles, "サイトマップ"),
      "political funds: 2 report links, no language selector, menu or footer");
+  ok(strstr(g_links, "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20261127.html|") != NULL,
+     "a root-relative href resolves to the link it always had (uid unchanged)");
 
-  /* 3. A 404 is a failure (-1), never an empty source. */
+  /* 3. Upper-case and unquoted anchors are read; relative hrefs resolve. */
+  reset();
+  r = gm_scan_anchors(&sink, LEGACY, "https://www.customs.go.jp/toukei/info/index.htm",
+                      "/toukei/", "Customs Trade Statistics", "trade-statistics",
+                      "https://www.customs.go.jp", NULL, 0, "customs");
+  ok(r == 3 && g_records == 3, "legacy markup: the 3 /toukei/ anchors read (the old scanner read 0)");
+  ok(strstr(g_titles, "普通貿易統計検索") && strstr(g_titles, "統計品目表") &&
+     strstr(g_titles, "報道発表") && !strstr(g_titles, "ページトップへ"),
+     "legacy markup: <A HREF>, unquoted, single-quoted; no #top");
+  reset();
+  r = gm_scan_anchors(&sink, LEGACY, "https://www.customs.go.jp/toukei/info/index.htm",
+                      NULL, "Customs Trade Statistics", "trade-statistics",
+                      "https://www.customs.go.jp", NULL, 0, "customs");
+  ok(r == 4 && strstr(g_titles, "最近の輸出入動向") &&
+     strstr(g_links, "https://www.customs.go.jp/toukei/info/latest/index.htm|") != NULL,
+     "an anchor split over lines is read, and a page-relative href resolves against the page URL");
+
+  /* 4. A 404 is a failure (-1), never an empty source. */
   setenv("JO_HTTP_BLOCK_PRIVATE", "0", 1);
   http_client_global_init();
   int port = jo_free_port();
@@ -180,19 +208,14 @@ int main(void) {
   source_ctx ctx;
   memset(&ctx, 0, sizeof ctx);
   ctx.http = http_client_new();
-  ctx.source_id = "ASSET_DISCLOSURE";
+  ctx.source_id = "POLITICAL_FUNDS";
   char url[128];
-  snprintf(url, sizeof url, "http://127.0.0.1:%d/internet/statics/shiryo/sisan.htm", port);
-  reset();
-  r = gm_emit_anchors_scoped(&ctx, &sink, url, NULL, "Diet Asset Disclosure",
-                             "asset-disclosure", "https://www.shugiin.go.jp", NULL, 30,
-                             "assets", "id=\"MainContentsArea2\"", "id=FooterBlock");
-  ok(r == -1 && g_records == 0, "HTTP 404 on the asset page: -1, no record");
+  snprintf(url, sizeof url, "http://127.0.0.1:%d/senkyo/seiji_s/seijishikin/", port);
   reset();
   r = gm_emit_anchors(&ctx, &sink, url, "/senkyo/seiji_s/seijishikin/reports/",
                       "Political Funds", "political-funds-report",
                       "https://www.soumu.go.jp", NULL, 0, "polifunds");
-  ok(r == -1 && g_records == 0, "HTTP 404 on the funds index: -1, no record");
+  ok(r == -1 && g_records == 0, "HTTP 404 on an index page: -1, no record");
   http_client_free(ctx.http);
   stub_stop();
 
