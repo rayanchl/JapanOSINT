@@ -2184,7 +2184,7 @@ int main(void) {
    *   2026-12-22 on hubeau.eaufrance.fr: every page of a multi-page result
    *   answers 206 (the LAST page too), with a "next" URL in the body and no
    *   Content-Range; a one-page result answers 200. The engine accepted only
-   *   200, so six batch-94 Hub'Eau rows read nothing. */
+   *   200, so six batch-95 Hub'Eau rows read nothing. */
   {
     fx_reset();
     fx_add("/pn?q=", 206,
@@ -6751,7 +6751,7 @@ int main(void) {
      "58f: a CSV whose cells contain markup still stores its records");
 
   /* 58h. AN XML DOCUMENT WHOSE RECORDS HAVE AN <html> CHILD IS NOT A PAGE.
-   *      Batch 94 (2026-12-22): althingi.is's XML API answers text/xml,
+   *      Batch 95 (2026-12-22): althingi.is's XML API answers text/xml,
    *      `<?xml …?><þingmannalisti>`, and every <þingmaður> carries an
    *      element named <html> (links to the member's web pages) 423-959 bytes
    *      in. "Names html in its first 2 KB" read four such documents as HTML
@@ -8854,7 +8854,7 @@ int main(void) {
   /* 101. empty_when (hpengine.h): the upstream's OWN "nothing matched" page.
    *
    * THE GAP, measured on this engine before the field existed (2026-12-21,
-   * the batch-94 FILTER_UNCHECKED rows): the site's no-results page — an
+   * the batch-95 FILTER_UNCHECKED rows): the site's no-results page — an
    * HTML document with no record anchor and the words "No results found" —
    * was the honest empty on an HTML row (rc 0, nothing filed), but on a JSON,
    * XML and CSV row it filed a collector-fetch-failure ("the body is an HTML

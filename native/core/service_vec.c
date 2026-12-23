@@ -67,7 +67,7 @@
  * is confounded by whatever else is on :8082; `last_embedded` and
  * `embedded_count` are not.
  *
- * RAISED TO 12,288 ON 2026-12-22 (owner's decision). Batch 94 takes the
+ * RAISED TO 12,288 ON 2026-12-22 (owner's decision). Batch 95 takes the
  * entity pivots from 2,388 to 11,561, which no longer fit in one 4,096-card
  * pass: pivots are embedded first and the PIVOT kind answers only once all of
  * its cards are settled, so at 4,096 a cold index needed three passes before

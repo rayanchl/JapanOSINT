@@ -2,7 +2,7 @@
  * through http_request(), against loopback stubs that COUNT the connections
  * they hold open at once.
  *
- * WHAT IS BEING PROTECTED (batch 94 emit audit, 2026-12-22: CourtListener
+ * WHAT IS BEING PROTECTED (batch 95 emit audit, 2026-12-22: CourtListener
  * answered 429 to four rows at once and 200 to each alone).
  *   1. A host listed in host_limits.def / JO_HOST_MAX_CONC_OVERRIDES never
  *      sees more requests in flight than its limit, and every request still
