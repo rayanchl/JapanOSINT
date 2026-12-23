@@ -82,6 +82,12 @@ VRSS(eas_nhk_news_cat1, "eas-nhk-news-cat1", "NHK News — Society", "NHKニュ�
   "ja", "[\"jpn\",\"news\",\"broadcaster\"]", 3600,
   "NHK national broadcaster news headlines for the society desk.");
 
+VRSS(eas_nhk_news_cat2, "eas-nhk-news-cat2", "NHK News — Lifestyle", "NHKニュース — 暮らし",
+  "jp_local", "news",
+  "https://www.nhk.or.jp/rss/news/cat2.xml",
+  "ja", "[\"jpn\",\"news\",\"broadcaster\"]", 3600,
+  "NHK national broadcaster news headlines for the lifestyle desk (暮らし). Measured 2026-12-24: 48 live items.");
+
 VRSS(eas_nhk_news_cat3, "eas-nhk-news-cat3", "NHK News — Science and culture", "NHKニュース — 科学・文化",
   "jp_local", "news",
   "https://www.nhk.or.jp/rss/news/cat3.xml",

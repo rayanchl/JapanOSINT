@@ -17,7 +17,7 @@ const SOURCE_LABEL = { db: 'runtime override', env: 'environment', default: 'def
 // The server's per-key calibration state (core/thresholds.c). Unknown values
 // are shown verbatim rather than guessed at.
 const CALIBRATION_LABEL = {
-  'uncalibrated-for-bge-m3': 'not measured on the live model',
+  'uncalibrated-for-bge-m3': 'no bge-m3 positive labels',
   'not-an-embedding-threshold': 'not an embedding threshold',
 };
 const CALIBRATION_TONE = { 'uncalibrated-for-bge-m3': 'warning', 'not-an-embedding-threshold': 'neutral' };
@@ -110,7 +110,7 @@ export default function ThresholdsTab() {
         <div className="px-3 pt-2 text-[11px] text-osint-muted">
           Every embedding cut-off the server judges a vector comparison against. Resolution is {data?.meta?.order || 'db > env > default'}; a saved value applies on the next comparison, with no restart, and is recorded in the audit log.
           {data?.meta?.calibration && <span className="block mt-1 text-status-degraded" data-testid="thresholds-calibration-note">{data.meta.calibration}</span>}
-          <span className="block mt-1">The 2026-10-23 measurement (docs/measured-thresholds-2026-10-23.md), on multilingual-e5-large, not the model the indexes use now: unrelated query↔record pairs score 0.6874–0.8448 cosine, so a cut-off must be above about 0.85 before it rejects anything, and six of the eleven (relevance, suggest, route, resolve, repair floor, and the corpus L2 ceiling) admit essentially every unrelated pair at their current values. story_tau 0.85 separated known-same from unrelated pairs completely. Choosing the other values needs human-labelled positive pairs, which do not exist yet — nothing was changed on that reading.</span>
+          <span className="block mt-1">On the live bge-m3-Q8_0 model (docs/measured-thresholds-bge-m3-2026-12-23.md), 725 question↔unrelated-record pairs score 0.1148–0.5311 cosine (median 0.2980) and 725 question↔unrelated-source-card pairs 0.1355–0.4636: relevance 0.40 admits 8.1%, suggest 0.50 1.7%, resolve 0.60 / route 0.55 and above reject all observed, and the corpus L2 ceiling 1.4142 admits all (max 1.3306). The per-key labelled run read UNLABELLED — no positive bge-m3 labels exist — so values are not positively calibrated and nothing was changed. Earlier e5 reading (docs/measured-thresholds-2026-10-23.md): unrelated pairs scored 0.6874–0.8448 and story_tau 0.85 separated known-same completely.</span>
         </div>
         {loading && !data && <LoadingState />}
         {error && <div className="p-2"><ErrorNotice error={error} title={error instanceof ApiError && error.status === 403 ? 'The server refused this account (platform-operator allowlist)' : 'Could not load thresholds'} onRetry={reload} /></div>}

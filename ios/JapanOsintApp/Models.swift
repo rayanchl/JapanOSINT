@@ -444,6 +444,12 @@ struct StatusSummary: Decodable {
     /// Sources screen that `apis` carries category-"breach" rows.
     let breachTotal: Int?
     let breachMaterialized: Int?
+    /// Health-driven scheduling totals (core/scheduler.c), emitted by the
+    /// native server's summary so the admin dashboard can show the scheduler
+    /// digest without downloading the whole source table.
+    let schedBackedOff: Int?
+    let schedQuarantined: Int?
+    let repairQuarantined: Int?
 }
 
 /// Backend may emit `envVars` as either `["VAR_NAME", ...]` (legacy) or
@@ -980,6 +986,7 @@ struct SimilarityThreshold: Decodable, Identifiable, Hashable {
     let envValue: Double?
     let metric: String?
     let description: String?
+    let calibration: String?
     let updatedBy: String?
     let updatedAt: String?
 
@@ -988,7 +995,7 @@ struct SimilarityThreshold: Decodable, Identifiable, Hashable {
 
     private enum CodingKeys: String, CodingKey {
         case key, value, source, defaultValue = "default", min, max, env
-        case envValue = "env_value", metric, description
+        case envValue = "env_value", metric, description, calibration
         case updatedBy = "updated_by", updatedAt = "updated_at"
     }
 }

@@ -240,7 +240,7 @@ private struct StageRow: View {
                 // advancing reads as a soft fade rather than a pop.
                 ZStack {
                     if state == .current {
-                        ProgressView().controlSize(.small).tint(theme.accentAlt)
+                        ProgressView().controlSize(.small).tint(theme.text)
                             .transition(.opacity)
                     } else {
                         // Fixed size: the glyph shares the 22×22 gutter below
@@ -266,6 +266,9 @@ private struct StageRow: View {
             Text(stage.title + roundSuffix)
                 .font(state == .pending ? Typography.body(13) : Typography.body(13, weight: .semibold))
                 .foregroundStyle(state == .pending ? theme.textMuted : theme.text)
+                // The running stage reads like the card's phase title:
+                // primary text, pulsing — not a second accent colour.
+                .searchPulse(state == .current)
                 .padding(.top, 2)
             Spacer(minLength: 0)
         }
@@ -295,7 +298,7 @@ private struct StageRow: View {
     private var tint: Color {
         switch state {
         case .done:    return theme.success
-        case .current: return theme.accentAlt
+        case .current: return theme.text
         case .pending: return theme.textMuted
         case .error:   return theme.danger
         }
@@ -568,9 +571,17 @@ private struct ServiceQueueSection: View {
         let isExpanded = expanded.contains(s.id)
         VStack(alignment: .leading, spacing: Space.sm) {
             HStack(spacing: Space.sm) {
+                // One running clue: the spinner before the name. The status
+                // badge (mark + label) only shows once the service settles.
+                let live = serviceStatusInfo(s.status).live
+                if live {
+                    ClaudeSpinner().accessibilityLabel("running")
+                }
                 Pill(text: s.displayName, tone: .neutral)
                     .fixedSize(horizontal: true, vertical: false)
-                ServiceStatusBadge(status: s.status)
+                if !live {
+                    ServiceStatusBadge(status: s.status)
+                }
                 Text(serviceLine(s))
                     .font(Typography.body(11))
                     .foregroundStyle(serviceStatusInfo(s.status).live ? theme.accentAlt : theme.textMuted)
@@ -587,8 +598,19 @@ private struct ServiceQueueSection: View {
                 // called for / discovered light up in ENTITIES.
                 focus = (focus == .service(s.displayName)) ? nil : .service(s.displayName)
             }
+            // What the service is asking right now (sources_live), open while
+            // it runs and updated with every snapshot; settled, the final
+            // attribution in the expansion takes over as before.
+            let liveRows = s.sources_live ?? []
+            let untracked = s.sources_live_untracked ?? 0
+            if serviceStatusInfo(s.status).live && (!liveRows.isEmpty || untracked > 0) {
+                LiveSourcesList(sources: liveRows, untracked: untracked)
+                    .padding(.leading, Space.xs)
+            }
             ExpandReveal(isExpanded: isExpanded) {
-                detail(sources: sources, calls: calls, found: found)
+                detail(sources: sources, calls: calls, found: found,
+                       live: serviceStatusInfo(s.status).live ? [] : liveRows,
+                       untracked: untracked)
             }
         }
         .onHover { inside in
@@ -652,11 +674,15 @@ private struct ServiceQueueSection: View {
 
     @ViewBuilder
     private func detail(sources: [ServiceSource],
-                        calls: [ServiceResult], found: [EntityRef]) -> some View {
+                        calls: [ServiceResult], found: [EntityRef],
+                        live: [LiveSource] = [], untracked: Int = 0) -> some View {
         VStack(alignment: .leading, spacing: Space.sm) {
             // Sources the service hit + each one's response.
             linkLabel(icon: "point.3.connected.trianglepath.dotted", "Sources")
-            if sources.isEmpty {
+            if sources.isEmpty && !live.isEmpty {
+                // No final attribution: the engine's live rows, as they ended.
+                LiveSourcesList(sources: live, untracked: untracked)
+            } else if sources.isEmpty {
                 Text("No source attribution (populates when the run completes).")
                     .font(Typography.body(11)).foregroundStyle(theme.textMuted)
             } else {
@@ -675,6 +701,8 @@ private struct ServiceQueueSection: View {
                                            : src.isFailed ? theme.danger : theme.textMuted)
                             .accessibilityLabel(src.ok ? "OK" : src.isEmpty ? "Empty"
                                                 : src.isFailed ? "Failed" : "Status not reported")
+                        // Its icon, only when our server has one (core/favicon.h).
+                        SourceHostIcon(host: src.name, size: 12)
                         Text(src.name).font(Typography.body(11)).foregroundStyle(theme.text).lineLimit(1)
                         if let d = src.detail, !d.isEmpty {
                             Text(d).font(Typography.body(10))
@@ -998,7 +1026,7 @@ private struct EntityCrossLinkRow: View {
                     Label("Open profile", systemImage: "arrow.up.right.square").font(.caption2)
                 }
                 Button { onPivot(entity.value) } label: {
-                    Label("Pivot", systemImage: "arrow.triangle.branch").font(.caption2)
+                    Label("Pivot", systemImage: "eye").font(.caption2)
                 }
                 .buttonStyle(.plain).foregroundStyle(theme.accentAlt)
             }
@@ -1058,7 +1086,7 @@ private struct ThinkingSection: View {
     }
 }
 
-/// The stage-failure banner. Shown whenever the backend marks a run degraded.
+/// The run's stage notices and failures, folded behind one counted tag.
 ///
 /// This is the client's half of a rule-1 fix. Before the backend reported
 /// `stage_errors`, a search whose analysis model never answered walked every
@@ -1066,55 +1094,84 @@ private struct ThinkingSection: View {
 /// 0 returned data" — as though that were a conclusion drawn from the data.
 /// The backend now names every stage that produced nothing; this shows it
 /// ABOVE the synthesis so the reader meets the caveat before the text it
-/// qualifies, never after.
-private struct DegradedSection: View {
-    let failures: [StageError]
+/// qualifies, never after. It starts folded (mirrors the web card): a
+/// degraded run's tag stays red with its count, so a partial run never looks
+/// like a clean one at a glance. No outline: the tint carries it. This is the
+/// one place the failures are listed; nothing below repeats them.
+private struct RunNoticesSection: View {
+    let errors: [StageError]
+    let degraded: Bool
     @Environment(\.theme) private var theme
+    @State private var open = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
-            HStack(spacing: Space.xs) {
-                Image(systemName: "exclamationmark.triangle.fill")
-                    .foregroundStyle(theme.danger)
-                Text("DEGRADED RUN").font(Typography.h3).foregroundStyle(theme.danger)
+            Button {
+                withAnimation(.easeInOut(duration: 0.2)) { open.toggle() }
+            } label: {
+                HStack(spacing: Space.xs) {
+                    if degraded {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                    }
+                    Text(degraded ? "Degraded investigation" : "Run notices")
+                        .font(Typography.body(11, weight: .medium))
+                    Text("\(errors.count)")
+                        .font(Typography.body(11, weight: .semibold).monospacedDigit())
+                        .padding(.horizontal, 5)
+                        .background(Capsule().fill(degraded ? theme.danger.opacity(0.20) : theme.textMuted.opacity(0.20)))
+                    Image(systemName: "chevron.down")
+                        .font(.caption2)
+                        .rotationEffect(.degrees(open ? 180 : 0))
+                }
+                .foregroundStyle(degraded ? theme.danger : theme.textMuted)
+                .padding(.horizontal, Space.sm)
+                .padding(.vertical, 3)
+                .background(Capsule().fill(degraded ? theme.danger.opacity(0.15) : theme.textMuted.opacity(0.10)))
             }
-            Text("One or more pipeline stages produced nothing and the run "
-                 + "continued on a fallback. What follows is a count of what "
-                 + "ran, not an analysis of the data.")
-                .font(Typography.body(13))
-                .foregroundStyle(theme.text)
-                .fixedSize(horizontal: false, vertical: true)
-            VStack(alignment: .leading, spacing: Space.xs) {
-                ForEach(failures) { f in
-                    VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: Space.xs) {
-                            Text(f.stageLabel)
-                                .font(Typography.body(12).weight(.semibold))
-                                .foregroundStyle(theme.text)
-                            Text("·").foregroundStyle(theme.textMuted)
-                            Text(f.headline)
-                                .font(Typography.body(12))
-                                .foregroundStyle(theme.text)
-                        }
-                        if let d = f.detail, !d.isEmpty {
-                            Text(d)
-                                .font(Typography.body(11))
-                                .foregroundStyle(theme.textMuted)
-                                .textSelection(.enabled)
-                                .fixedSize(horizontal: false, vertical: true)
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(degraded ? "Degraded investigation" : "Run notices"), \(errors.count)")
+            .accessibilityValue(open ? "Expanded" : "Collapsed")
+
+            ExpandReveal(isExpanded: open) {
+                VStack(alignment: .leading, spacing: Space.xs) {
+                    if degraded {
+                        Text("One or more pipeline stages produced nothing and the run "
+                             + "continued on a fallback. What follows is what was "
+                             + "actually collected, not a complete investigation.")
+                            .font(Typography.body(13))
+                            .foregroundStyle(theme.text)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    ForEach(errors) { e in
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(spacing: Space.xs) {
+                                Text(e.stageLabel + ": " + e.headline)
+                                    .font(Typography.body(12).weight(.semibold))
+                                    .foregroundStyle(e.isError ? theme.danger : theme.text)
+                                Text(e.stage + " · " + e.code)
+                                    .font(Typography.monoSmall)
+                                    .foregroundStyle(e.isError ? theme.accent : theme.textMuted)
+                            }
+                            if let d = e.detail, !d.isEmpty {
+                                Text(d)
+                                    .font(Typography.body(11))
+                                    .foregroundStyle(theme.textMuted)
+                                    .textSelection(.enabled)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
                         }
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(Space.md)
+                .background(
+                    RoundedRectangle(cornerRadius: Radius.md)
+                        .fill(degraded ? theme.danger.opacity(0.10) : theme.textMuted.opacity(0.08))
+                )
+                .padding(.top, Space.xs)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Space.md)
-        .background(
-            RoundedRectangle(cornerRadius: Radius.md)
-                .fill(theme.danger.opacity(0.10))
-                .overlay(RoundedRectangle(cornerRadius: Radius.md)
-                            .stroke(theme.danger.opacity(0.45), lineWidth: 1))
-        )
     }
 }
 
@@ -1185,13 +1242,16 @@ struct SearchRunDetailView: View {
             // queue, entities, synthesis) so they read as distinct blocks.
             VStack(alignment: .leading, spacing: Space.xl) {
                 header(snap)
-                stageSection(snap)
 
-                // A degraded run says so BEFORE the synthesis, so the reader
-                // meets the caveat before the text it qualifies.
-                if let snap, snap.isDegraded {
-                    DegradedSection(failures: snap.stageFailures)
+                // Notices and failures sit at the top, folded behind one
+                // counted tag (red when degraded), so the reader meets the
+                // caveat before the text it qualifies. The one place they
+                // are listed.
+                if let snap, !(snap.stage_errors ?? []).isEmpty || snap.isDegraded {
+                    RunNoticesSection(errors: snap.stage_errors ?? [], degraded: snap.isDegraded)
                 }
+
+                stageSection(snap)
 
                 // Final analysis is the payoff — surface it first, right under
                 // the pipeline steps, as soon as it has been computed.

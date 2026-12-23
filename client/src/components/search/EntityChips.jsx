@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
-import { LuSparkles } from 'react-icons/lu';
+import { LuEye, LuSparkles } from 'react-icons/lu';
 import { entityVisual } from '../../utils/entityVisuals.js';
 import { cx } from '../ui/kit.jsx';
 import EntityTypeChip from '../ui/EntityTypeChip.jsx';
@@ -15,10 +15,13 @@ export function entityProfilePath(e) {
 
 /**
  * One entity pill (OSINTsaas entity chip): type icon, "Type: value", and the
- * pivot arrow. Type-tinted; a discovered entity carries a dashed ring and a
- * spark. Inside a run card, hovering it lights the services linked to it.
+ * pivot eye. Type-tinted; a discovered entity carries a dashed ring and a
+ * spark. Inside a run card, hovering it rings this entity's tags in the
+ * site accent (never the services linked to it).
  */
 export function EntityPill({ entity, onPivot, discovered = false, compact = false, className }) {
+  // `compact` is the folded run summary: the services strip's type there
+  // (mono, 11 px, regular weight), so the two sections read as one.
   const navigate = useNavigate();
   const v = entityVisual(entity.type);
   const { state, bind } = useLink({ kind: 'entity', value: entity.value });
@@ -27,14 +30,14 @@ export function EntityPill({ entity, onPivot, discovered = false, compact = fals
       type={entity.type}
       shape="pill"
       {...bind}
-      className={cx('group font-normal transition-all', discovered && 'border-dashed', linkClass(state), className)}
+      className={cx('group font-normal transition-all', compact && 'font-mono !text-[11px]', discovered && 'border-dashed', linkClass(state), className)}
       title={discovered && entity.discovered_by ? `discovered by ${entity.discovered_by}` : undefined}
     >
       <button
         type="button"
         title={`Open ${v.label} profile`}
         onClick={() => navigate(entityProfilePath(entity))}
-        className={cx('font-medium hover:underline truncate text-left', compact ? 'max-w-[160px]' : 'max-w-[240px]')}
+        className={cx('hover:underline truncate text-left', compact ? 'font-normal max-w-[160px]' : 'font-medium max-w-[240px]')}
       >
         <span className="opacity-70">{v.label}:</span> {entity.value}
       </button>
@@ -45,9 +48,9 @@ export function EntityPill({ entity, onPivot, discovered = false, compact = fals
           title="Pivot — run a new investigation on this entity"
           aria-label={`Pivot on ${entity.value}`}
           onClick={() => onPivot(entity.value)}
-          className="flex-shrink-0 opacity-50 group-hover:opacity-100 transition-opacity px-1 rounded-full hover:bg-osint-text/10"
+          className="flex-shrink-0 inline-flex items-center justify-center p-0.5 rounded-full opacity-50 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-osint-text/10"
         >
-          ⤳
+          <LuEye size={12} aria-hidden="true" />
         </button>
       )}
     </EntityTypeChip>
@@ -73,11 +76,10 @@ export default function EntityChips({ entities = [], discovered = [], onPivot, t
     return true;
   });
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-1">
+      {/* The same heading as the services strip below it (ServiceStrip). */}
       {title && (
-        <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-osint-muted">
-          {title}<span className="font-normal tabular-nums">{uniq.length}</span>
-        </div>
+        <div className="search-serif text-sm font-medium text-osint-text">{title} <span className="font-sans text-xs text-osint-muted tabular-nums">({uniq.length})</span></div>
       )}
       <div className="flex flex-wrap gap-1.5">
         {/* An entity the server discovers mid-run pops in (OSINTsaas

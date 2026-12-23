@@ -10,7 +10,7 @@ import SaveStarButton from '../saved/SaveStarButton.jsx';
 import PinToCaseButton from '../cases/CasePickerSheet.jsx';
 import AnnotationsSection from './AnnotationsSection.jsx';
 import SimilarItems from './SimilarItems.jsx';
-import { entityVisual } from '../../utils/entityVisuals.js';
+import { entityVisual, TAG_RADIUS } from '../../utils/entityVisuals.js';
 import { isSafeUrl } from '../../utils/safeUrl.js';
 import { fmtAbs, relativeTime } from '../../utils/time.js';
 
@@ -146,7 +146,7 @@ function EntitiesSection({ uid }) {
           const v = entityVisual(e.type);
           return (
             <Link key={e.entity_id} to={`/entities/${encodeURIComponent(String(e.type).toLowerCase())}/${encodeURIComponent(e.entity_id)}`}
-              className={cx('inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[11px] hover:brightness-125', v.color)} title={e.value}>
+              className={cx('inline-flex items-center gap-1 px-1.5 py-0.5 border text-[11px] hover:brightness-125', TAG_RADIUS, v.color)} title={e.value}>
               <span className="opacity-70">{v.label}</span><span className="font-mono">{e.label || e.value}</span>
             </Link>
           );

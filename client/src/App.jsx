@@ -1,3 +1,4 @@
+import { useThemeValue, toggleTheme, setTheme } from './utils/theme.js';
 import React, { Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router';
 import { AuthProvider, useAuth, GATE } from './auth/AuthContext.jsx';
@@ -36,37 +37,12 @@ const EntitiesPage = lazy(() => import('./components/entities/EntitiesPage'));
 const EntityProfile = lazy(() => import('./components/entities/EntityProfile'));
 const toolPage = (name) => lazy(() => import('./components/console/ToolPages.jsx').then((m) => ({ default: m[name] })));
 const CameraDiscoveryPage = toolPage('CameraDiscoveryPage');
-const DatabasePage = toolPage('DatabasePage');
-const FollowPage = toolPage('FollowPage');
 const MergeReviewPage = lazy(() => import('./components/entities/MergeReviewPage.jsx'));
 const ServerReadoutsPage = lazy(() => import('./components/console/ServerReadoutsPage.jsx'));
 
-const THEME_STORAGE_KEY = 'osint:theme';
-
-function readInitialTheme() {
-  if (typeof window === 'undefined') return 'dark';
-  try {
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (stored === 'light' || stored === 'dark') return stored;
-  } catch { /* ignore */ }
-  if (window.matchMedia?.('(prefers-color-scheme: light)').matches) return 'light';
-  return 'dark';
-}
-
 export function useTheme() {
-  const [theme, setTheme] = React.useState(readInitialTheme);
-  React.useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    try { window.localStorage.setItem(THEME_STORAGE_KEY, theme); } catch { /* ignore */ }
-  }, [theme]);
-  // Settings › Appearance changes the theme too; keep the sidebar toggle in sync.
-  React.useEffect(() => {
-    const onChange = (e) => { const t = e?.detail; if (t === 'light' || t === 'dark') setTheme(t); };
-    window.addEventListener('osint:theme-change', onChange);
-    return () => window.removeEventListener('osint:theme-change', onChange);
-  }, []);
-  const toggle = React.useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), []);
-  return { theme, toggle, setTheme };
+  const theme = useThemeValue();
+  return { theme, toggle: toggleTheme, setTheme };
 }
 
 /** Launch spinner with the backend-unreachable escape (iOS `LoadingGate`). */
@@ -159,9 +135,11 @@ function Shell() {
           <Route path="/console/workspace" element={<WorkspacePage />} />
           <Route path="/console/settings" element={<SettingsPage />} />
           <Route path="/console/admin" element={<OperatorOnly><AdminPage /></OperatorOnly>} />
-          <Route path="/console/database" element={<OperatorOnly><DatabasePage /></OperatorOnly>} />
-          <Route path="/console/scheduler" element={<OperatorOnly><DatabasePage initialTab="scheduler" /></OperatorOnly>} />
-          <Route path="/console/follow" element={<OperatorOnly><FollowPage /></OperatorOnly>} />
+          {/* Database, Scheduler and Follow log live inside the Admin panel;
+            * old links land on the dashboard with that floating panel open. */}
+          <Route path="/console/database" element={<Navigate to="/console/admin?tab=database" replace />} />
+          <Route path="/console/scheduler" element={<Navigate to="/console/admin?tab=scheduler" replace />} />
+          <Route path="/console/follow" element={<Navigate to="/console/admin?tab=follow" replace />} />
 
           {/* Old paths. The four below became segments of Cases and Alerts;
             * the query string is carried over (a case-scoped timeline link). */}

@@ -34317,7 +34317,7 @@ static const hp_source HP3B75_CKAN_5[] = {
     .url = "https://geoscience.data.qld.gov.au/api/3/action/datastore_search?resource_id=geo-doc1311703-cr126819&limit=1000&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
-    .title_keys = "_id",
+    .title_keys = "SAMPLE_MATERIAL,_id",
     .interval = 604800,
     .page_param = "offset",
     .page_size = 1000,

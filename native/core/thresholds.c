@@ -269,21 +269,33 @@ int threshold_reset(db_handle *db, const char *key) {
   return 0;
 }
 
-/* UNCALIBRATED FOR THE MODEL IN USE (audit 2026-12-12). The only measurement
- * of these cut-offs (docs/measured-thresholds-2026-10-23.md) was taken on
- * multilingual-e5-large-q8_0; the live indexes are built with bge-m3-Q8_0,
- * whose unrelated-pair band has not been measured, so no embedding value here
- * is known to separate anything on it. Said on every entry and in the list's
- * meta rather than only in a doc. Measure with
+/* UNCALIBRATED FOR THE MODEL IN USE — UNRELATED BAND MEASURED (2026-12-23).
+ * The per-key labelled measurement (docs/measured-thresholds-2026-10-23.md)
+ * was taken on multilingual-e5-large-q8_0. On the live bge-m3-Q8_0 model the
+ * unrelated-by-construction band was measured instead (725 question<->record
+ * pairs and 725 question<->source-card pairs; docs/measured-thresholds-bge-
+ * m3-2026-12-23.md): unrelated record pairs score cosine 0.1148-0.5311
+ * (median 0.2980), unrelated source cards 0.1355-0.4636 (median 0.3247);
+ * relevance 0.40 admits 8.1%, suggest 0.50 1.7%, resolve 0.60 and above and
+ * route 0.55 reject all observed, and the corpus L2 ceiling 1.4142 still
+ * admits all (max observed 1.3306). Positive labels for bge-m3 do not exist
+ * yet, so no value is known to accept true matches on it: the per-key run
+ * with
  *   python3 native/tools/measure_thresholds.py --embed-url <bge-m3 server>
  *     --db <a COPY of the database> --cap 200
- * and replace this note when a key has been measured on bge-m3. */
+ * read UNLABELLED on a live backup (empty cluster_id/entities/camera_stills
+ * pools). Said on every entry and in the list's meta rather than only in a
+ * doc; keep calibration "uncalibrated-for-bge-m3" until positives exist. */
 #define THRESHOLD_CALIBRATION_NOTE \
-  "Embedding thresholds were measured on multilingual-e5-large-q8_0 " \
-  "(docs/measured-thresholds-2026-10-23.md); the live indexes use " \
-  "bge-m3-Q8_0, on which none has been measured. Measure: python3 " \
-  "native/tools/measure_thresholds.py --embed-url <bge-m3 server> " \
-  "--db <copy of the database> --cap 200"
+  "Unrelated-band measured on bge-m3-Q8_0 (docs/measured-thresholds-bge-m3-" \
+  "2026-12-23.md): question<->unrelated-record cosine 0.1148-0.5311 " \
+  "(median 0.2980), question<->unrelated-source-card 0.1355-0.4636; " \
+  "relevance 0.40 admits 8.1%, suggest 0.50 1.7%, resolve 0.60 / route " \
+  "0.55 and above reject all observed, corpus L2 1.4142 admits all " \
+  "(max 1.3306). No positive bge-m3 labels exist, so values are not " \
+  "positively calibrated (the per-key measure_thresholds.py run read " \
+  "UNLABELLED); the 2026-10-23 e5 reading is " \
+  "docs/measured-thresholds-2026-10-23.md."
 
 static const char *threshold_calibration(const threshold_def *d) {
   if (!strcmp(d->metric, "llm_confidence")) return "not-an-embedding-threshold";

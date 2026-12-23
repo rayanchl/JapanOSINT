@@ -147,6 +147,30 @@ static void test_query_types(void) {
   CHECK(q.count == 0, "empty");
   route_query_types(NULL, &q);
   CHECK(q.count == 0, "NULL");
+  /* Japanese spellings of the same shapes: full-width digits and letters, the
+   * long-vowel mark used as a hyphen, and an entity glued to Japanese words.
+   * Measured 2026-12-23 on docs/routing-eval.tsv: these six were typed as a
+   * guessed name (or nothing) and so never offered the IP / phone / email
+   * pivots. */
+  route_query_types("８．８．８．８", &q);
+  CHECK(q.count == 1 && has_type(&q, "ip") && q.bare && !q.guessed, "full-width ip");
+  route_query_types("０９０ー１２３４ー５６７８", &q);
+  CHECK(has_type(&q, "phone") && q.bare && !q.guessed, "phone with ー for hyphens");
+  route_query_types("０３－１２３４－５６７８", &q);
+  CHECK(has_type(&q, "phone") && q.bare && !q.guessed, "full-width phone");
+  route_query_types("ｊｏｈｎ．ｄｏｅ＠ｅｘａｍｐｌｅ．ｃｏｍ", &q);
+  CHECK(has_type(&q, "email") && q.bare && !q.guessed, "full-width email");
+  route_query_types("example.orgのドメインの所有者は？", &q);
+  CHECK(has_type(&q, "domain") && !q.bare && !q.guessed, "a domain glued to Japanese words");
+  route_query_types("０９０－１２３４－５６７８の持ち主は誰ですか", &q);
+  CHECK(has_type(&q, "phone") && !q.bare, "a full-width phone inside a Japanese sentence");
+  route_query_types("IMO 9074729", &q);
+  CHECK(has_type(&q, "vessel") && q.bare && !q.guessed, "an IMO number");
+  route_query_types("9074729", &q);
+  CHECK(!has_type(&q, "vessel"), "seven bare digits are not an IMO number");
+  /* the fold must not turn a Japanese name into something else */
+  route_query_types("田中太郎", &q);
+  CHECK(q.guessed && has_type(&q, "person"), "a Japanese person name stays a guessed name");
   printf("  ok: query types — bare vs in a sentence, shape vs guess\n");
 }
 

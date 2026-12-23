@@ -1,20 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
-import Fold from './Fold.jsx';
+import Fold, { SwapFold } from './Fold.jsx';
 import { LuCheck, LuX, LuChevronDown, LuChevronUp, LuSparkles } from 'react-icons/lu';
 import EntityHighlighter from './EntityHighlighter.jsx';
 import { cx, SectionLabel, Pill } from '../ui/kit.jsx';
 import { useT } from '../../i18n/index.js';
 import { ClaudeSpinner } from '../ui/LiveStatus.jsx';
-import { EntitiesPanel, ServicesPanel, SynthesisSkeleton } from './RunPanels.jsx';
+import { Collapsible, EntitiesPanel, ServicesPanel, SynthesisSkeleton } from './RunPanels.jsx';
 import { runEntities, parseServiceEntities, entityKey } from './links.js';
 import {
   STAGES, LAST_STAGE, pipelineStages, targetStageIndex, roundSuffix, isTerminal,
-  stageFailures, stageErrorHeadline, stageErrorStageLabel,
+  stageFailures,
 } from './pipeline.js';
 
 /* ------------------------------------------------------------------------
- * Port of the iOS PipelineView: the walked stage diagram, the degraded
- * banner, the synthesis, the service queue with per-service attribution, the
+ * Port of the iOS PipelineView: the walked stage diagram, the synthesis, the service queue with per-service attribution, the
  * entity cross-link rows and the LLM reasoning block.
  * ---------------------------------------------------------------------- */
 
@@ -47,7 +46,9 @@ function StageGlyph({ state }) {
 }
 
 function StageRow({ stage, state, isLast, connectorDone, suffix }) {
-  const tone = state === 'done' ? 'text-osint-text' : state === 'current' ? 'text-neon-cyan' : state === 'error' ? 'text-neon-red' : 'text-osint-muted';
+  // The running stage reads like the card's phase title: primary text,
+  // pulsing — not a second accent colour.
+  const tone = state === 'done' || state === 'current' ? 'text-osint-text' : state === 'error' ? 'text-neon-red' : 'text-osint-muted';
   return (
     <div className="flex items-stretch gap-3">
       <div className="flex flex-col items-center">
@@ -55,7 +56,7 @@ function StageRow({ stage, state, isLast, connectorDone, suffix }) {
         {!isLast && <span className={cx('w-px flex-1 my-0.5', connectorDone ? 'bg-neon-green/40' : 'bg-osint-border')} />}
       </div>
       <div className={cx('text-sm pb-3 flex items-baseline gap-2 min-w-0', tone)}>
-        <span className="truncate">{stage.title}{suffix}</span>
+        <span className={cx('truncate', state === 'current' && 'animate-pulse')}>{stage.title}{suffix}</span>
         <span className="text-[10px] font-mono text-osint-muted">{state === 'done' ? 'done' : state === 'current' ? 'in progress' : state === 'error' ? 'failed' : 'pending'}</span>
       </div>
     </div>
@@ -91,30 +92,6 @@ export function StageDiagram({ snap, finished, animator }) {
   );
 }
 
-export function DegradedSection({ snap }) {
-  const { t } = useT();
-  const failures = stageFailures(snap);
-  if (!failures.length) return null;
-  return (
-    <section className="rounded-[10px] border border-neon-red/40 bg-neon-red/10 p-3 space-y-2">
-      <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-neon-red">{t('pipeline.degraded')}</div>
-      <p className="text-xs text-osint-text">
-        {t('pipeline.degradedMsg')}
-      </p>
-      <ul className="space-y-1">
-        {failures.map((f, i) => (
-          <li key={i} className="text-xs">
-            <span className="text-osint-text">{stageErrorStageLabel(f.stage)}</span>
-            <span className="text-osint-muted"> · </span>
-            <span className="text-neon-red">{stageErrorHeadline(f.code)}</span>
-            {f.detail && <div className="text-[11px] text-osint-muted font-mono break-words">{f.detail}</div>}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 /** Every lower-cased entity value some service was called for (the
  *  OSINTsaas "searched" dot in highlighted text). */
 export function searchedValues(snap) {
@@ -124,22 +101,28 @@ export function searchedValues(snap) {
   return out;
 }
 
-export function SynthesisSection({ snap, onPivot, finished }) {
+/** The synthesis as a card of the same make as ENTITIES and SERVICES
+ *  (Collapsible: header toggle, chevron, Fold), open by default like them;
+ *  the sparkle keeps the accent. */
+export function SynthesisSection({ snap, onPivot, finished, defaultOpen = true }) {
   const { t } = useT();
+  const [open, setOpen] = useState(defaultOpen);
   const text = snap?.results?.synthesis;
   // A run that is aggregating has not written its synthesis yet: say so
   // instead of leaving a hole.
-  if (!text) return !finished && snap?.phase === 'aggregating' ? <SynthesisSkeleton /> : null;
-  const degraded = stageFailures(snap).some((f) => f.stage === 'synthesis');
+  const writing = !text && !finished && snap?.phase === 'aggregating';
+  if (!text && !writing) return null;
+  const degraded = Boolean(text) && stageFailures(snap).some((f) => f.stage === 'synthesis');
   return (
-    <section className="space-y-1.5">
-      <SectionLabel right={degraded ? <Pill tone="danger">{t('pipeline.fallbackSynthesis')}</Pill> : null}>
-        <span className="inline-flex items-center gap-1 text-accent"><LuSparkles size={11} /> {t('pipeline.synthesis')}</span>
-      </SectionLabel>
-      <div className="rounded-[10px] border border-accent/25 bg-gradient-to-r from-accent/10 to-accent/[0.02] p-3 text-sm text-osint-text leading-relaxed whitespace-pre-wrap">
-        <EntityHighlighter text={text} entities={runEntities(snap)} onPivot={onPivot} searched={searchedValues(snap)} />
-      </div>
-    </section>
+    <Collapsible icon={LuSparkles} iconClassName="text-accent" title={t('pipeline.synthesis')}
+      open={open} onToggle={() => setOpen((v) => !v)}
+      right={degraded ? <Pill tone="danger">{t('pipeline.fallbackSynthesis')}</Pill> : null}>
+      {text ? (
+        <div className="text-sm text-osint-text leading-relaxed whitespace-pre-wrap">
+          <EntityHighlighter text={text} entities={runEntities(snap)} onPivot={onPivot} searched={searchedValues(snap)} />
+        </div>
+      ) : <SynthesisSkeleton />}
+    </Collapsible>
   );
 }
 
@@ -159,7 +142,7 @@ export function ThinkingSection({ snap }) {
 }
 
 /** The full detail view (SearchRunDetailView), used inside an expanded card:
- *  the walked stage diagram, degraded banner, synthesis, the ENTITIES and
+ *  the walked stage diagram, synthesis, the ENTITIES and
  *  SERVICES panels (linked on hover) and the LLM reasoning. Raw results are
  *  the card's own panel, so they exist folded or not. */
 export default function PipelineView({ run, onPivot }) {
@@ -175,15 +158,17 @@ export default function PipelineView({ run, onPivot }) {
         <button type="button" onClick={() => setCollapsed((v) => !v)} className="w-full" aria-expanded={!collapsed}>
           <SectionLabel right={collapsed ? <LuChevronDown size={12} className="text-osint-muted" /> : <LuChevronUp size={12} className="text-osint-muted" />}>{t('pipeline.pipeline')}</SectionLabel>
         </button>
-        {/* The diagram folds to its current stage with a height tween. */}
-        <Fold open={collapsed} speed="inner">
-          <StageRow stage={cur} state={animator.errored ? 'error' : (finished && animator.shown >= LAST_STAGE ? 'done' : 'current')} isLast connectorDone={false} suffix={cur.key === 'followup_analyzing' ? roundSuffix(snap) : ''} />
-        </Fold>
-        <Fold open={!collapsed} speed="inner">
-          <StageDiagram snap={snap} finished={finished} animator={animator} />
-        </Fold>
+        {/* The diagram folds to its current stage: one height container,
+          * the two bodies crossfading (SwapFold), so the section neither
+          * jitters nor snaps a margin when it settles. */}
+        <SwapFold swapKey={collapsed ? 'stage' : 'diagram'} speed="inner">
+          {collapsed ? (
+            <StageRow stage={cur} state={animator.errored ? 'error' : (finished && animator.shown >= LAST_STAGE ? 'done' : 'current')} isLast connectorDone={false} suffix={cur.key === 'followup_analyzing' ? roundSuffix(snap) : ''} />
+          ) : (
+            <StageDiagram snap={snap} finished={finished} animator={animator} />
+          )}
+        </SwapFold>
       </section>
-      <DegradedSection snap={snap} />
       <SynthesisSection snap={snap} onPivot={onPivot} finished={finished} />
       <EntitiesPanel snap={snap} onPivot={onPivot} />
       <ServicesPanel snap={snap} />

@@ -70,6 +70,14 @@ describe('navigation model', () => {
     expect(CONSOLE_NAV.find((r) => r.to === '/console/workspace').subtitle).not.toMatch(/quer/i);
     expect(CONSOLE_NAV.find((r) => r.to === '/console/settings').subtitle).not.toMatch(/schedul/i);
   });
+  it('the Admin group has one Admin panel destination; database, scheduler and follow log live inside it', () => {
+    const admin = CONSOLE_NAV.filter((r) => r.group === 'Admin');
+    expect(admin.map((r) => r.to)).toEqual(['/console/admin']);
+    expect(admin[0].requires).toBe('operator');
+    expect(to(CONSOLE_NAV)).not.toContain('/console/database');
+    expect(to(CONSOLE_NAV)).not.toContain('/console/scheduler');
+    expect(to(CONSOLE_NAV)).not.toContain('/console/follow');
+  });
   it('the tab bar is Map, Intel, Search, Cases and Console, every entry defined', () => {
     expect(TAB_BAR.every((t) => t && t.to && t.label && t.icon)).toBe(true);
     expect(to(TAB_BAR)).toEqual(['/', '/intel', '/search', '/cases', '/console']);

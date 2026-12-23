@@ -105,7 +105,7 @@ struct SearchQueryBar: View {
             .overlay(
                 Image(systemName: "checklist")
                     .font(.system(size: compact ? 16 : 18, weight: .regular))
-                    .foregroundStyle(reviewRounds ? Color.white : skin.textMuted)
+                    .foregroundStyle(reviewRounds ? skin.onFill : skin.textMuted)
             )
             .overlay(alignment: .topTrailing) {
                 if reviewRounds {
@@ -152,7 +152,7 @@ struct SearchQueryBar: View {
                 Text(reviewRounds ? "Turn off" : "Turn on")
                     .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity, minHeight: 36)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(skin.onFill)
                     .background(skin.fillStrong, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             }
             .buttonStyle(.plain)
@@ -175,7 +175,7 @@ struct SearchQueryBar: View {
                 if busy {
                     ProgressView()
                         .controlSize(.small)
-                        .tint(.white)
+                        .tint(skin.onFill)
                         .frame(width: 16, height: 16)
                         .transition(.opacity.combined(with: .scale(scale: 0.6)))
                 }
@@ -204,7 +204,7 @@ private struct InvestigateButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .foregroundStyle(enabled ? Color.white : skin.disabledText)
+            .foregroundStyle(enabled ? skin.onFill : skin.disabledText)
             .background(
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .fill(enabled ? (configuration.isPressed ? skin.fillStrongPressed : skin.fillStrong)

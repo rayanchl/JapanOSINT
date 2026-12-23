@@ -1,5 +1,5 @@
 import React from 'react';
-import { entityVisual } from '../../utils/entityVisuals.js';
+import { entityVisual, TAG_RADIUS } from '../../utils/entityVisuals.js';
 import { cx } from './kit.jsx';
 
 /**
@@ -10,7 +10,7 @@ import { cx } from './kit.jsx';
  *   <EntityTypeChip type="ip" />                       tag: glyph + "IP"
  *   <EntityTypeChip type="ip" shape="pill">…</EntityTypeChip>
  *                                                      pill: glyph + your content
- *                                                      (Search's "Type: value ⤳")
+ *                                                      (Search's "Type: value" + pivot eye)
  *
  * Extra props (event handlers, title, data-*) go to the outer span.
  */
@@ -24,7 +24,8 @@ export default function EntityTypeChip({ type, className, showLabel = true, shap
       {...rest}
       className={cx(
         'inline-flex items-center border font-medium whitespace-nowrap',
-        pill ? 'gap-1.5 pl-2 pr-1 py-0.5 rounded-full text-xs min-w-0 max-w-full' : 'gap-1 px-1.5 h-5 rounded-control text-[11px] flex-shrink-0',
+        pill ? 'gap-1.5 pl-2 pr-1 py-0.5 text-xs min-w-0 max-w-full' : 'gap-1 px-1.5 h-5 text-[11px] flex-shrink-0',
+        TAG_RADIUS,
         v.color,
         className,
       )}

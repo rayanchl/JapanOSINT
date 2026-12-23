@@ -13,7 +13,6 @@ import SearchAura from './SearchAura.jsx';
 import SearchHistoryDropdown from './SearchHistoryDropdown.jsx';
 import SearchSuggestCard from './SearchSuggestCard.jsx';
 import WorkspaceRuns from './WorkspaceRuns.jsx';
-import Fold from './Fold.jsx';
 import { isJapanese } from './pipeline.js';
 import { Page, Pill, ErrorNotice, cx } from '../ui/kit.jsx';
 import { useT } from '../../i18n/index.js';
@@ -45,7 +44,7 @@ const EXAMPLES = [
 /** The square buttons inside the bar: 40 px on phones, 44 px from 640 px. */
 const SQUARE = 'relative inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-lg flex-shrink-0 transition-colors duration-200';
 const SQUARE_OFF = 'border border-osint-border text-osint-text hover:bg-osint-panel';
-const SQUARE_ON = 'bg-search-fill text-white border border-transparent';
+const SQUARE_ON = 'bg-search-fill text-search-on-fill border border-transparent';
 
 /**
  * Review rounds as a square in the bar (OSINTsaas Full Search button): on =
@@ -98,8 +97,8 @@ function ReviewRoundsButton({ on, onChange }) {
           type="button"
           tabIndex={show ? 0 : -1}
           onClick={() => onChange(!on)}
-          className={cx('w-full rounded-md px-4 py-2 text-[13.6px] font-semibold text-white transition-colors duration-150',
-            on ? 'bg-red-600 hover:bg-red-700' : 'bg-search-fill hover:bg-search-fill-hover')}
+          className={cx('w-full rounded-md px-4 py-2 text-[13.6px] font-semibold transition-colors duration-150',
+            on ? 'bg-red-600 hover:bg-red-700 text-white' : 'bg-search-fill hover:bg-search-fill-hover text-search-on-fill')}
         >
           {on ? t('search.turnOff') : t('search.turnOn')}
         </button>
@@ -282,27 +281,19 @@ export default function SearchPage() {
 
   return (
     <MotionConfig reducedMotion="user">
+      {/* The site's one page header (title + subtitle, as on Intel); the
+        * bar below keeps its hero spacing until the first card arrives. */}
       <Page
+        title={t('search.title')}
+        subtitle={t('search.subtitle')}
         skin="search"
         centered
         backdrop={<SearchAura intensity={aura} />}
         className="bg-osint-bg"
         bodyClassName="max-w-[62.5rem] !space-y-0 pt-[3.75rem] md:pt-6 pb-10"
       >
-        <header className={cx('text-center transition-[padding] duration-[450ms] ease-[cubic-bezier(0.4,0,0.2,1)]', compact ? 'pt-2 pb-4 md:pt-4 md:pb-6' : 'pt-8 pb-10 md:pt-16 md:pb-16')}>
-          <motion.div {...heroIn}>
-            <h1
-              className={cx('search-serif font-semibold tracking-[-0.01em] leading-tight bg-clip-text text-transparent bg-[linear-gradient(135deg,#da7756,#bd5d3a)] transition-[font-size] duration-[450ms] ease-[cubic-bezier(0.4,0,0.2,1)] inline-block',
-                compact ? 'text-2xl' : 'text-[1.875rem] md:text-[2.25rem]')}
-            >
-              {t('search.title')}
-            </h1>
-            <Fold open={!compact}>
-              <p className="mx-auto mt-3 max-w-2xl text-base md:text-lg font-medium leading-[1.625] text-search-subtitle">{t('search.subtitle')}</p>
-            </Fold>
-          </motion.div>
-
-          <motion.div ref={barRef} className={cx('relative text-left transition-[margin] duration-[450ms]', compact ? 'mt-4' : 'mt-8 md:mt-10')} {...searchBarIn}>
+        <motion.header {...heroIn} className={cx('text-center transition-[padding] duration-[450ms] ease-[cubic-bezier(0.4,0,0.2,1)]', compact ? 'pb-4 md:pb-6' : 'pt-4 pb-10 md:pt-10 md:pb-16')}>
+          <motion.div ref={barRef} className="relative text-left mt-4" {...searchBarIn}>
             {/* One bar holding the field and its actions (OSINTsaas input bar):
               * the whole bar takes the 4 px orange focus ring. */}
             <form
@@ -361,9 +352,9 @@ export default function SearchPage() {
                   whileHover={canRun ? { y: -1 } : undefined}
                   whileTap={canRun ? { scale: 0.97 } : undefined}
                   className={cx('inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-3.5 sm:px-5 min-w-0 sm:min-w-[96px] lg:min-w-[120px] rounded-[0.65rem] text-[15.2px] font-semibold whitespace-nowrap flex-shrink-0 transition-colors duration-200',
-                    canRun ? 'bg-search-fill hover:bg-search-fill-hover text-white' : 'cursor-not-allowed border')}
+                    canRun ? 'bg-search-fill hover:bg-search-fill-hover text-search-on-fill' : 'cursor-not-allowed border')}
                   style={canRun ? undefined : (busy
-                    ? { background: '#b85a3a', color: '#fff', borderColor: 'transparent', cursor: 'progress' }
+                    ? { background: 'rgb(var(--accent))', color: '#1a1207', borderColor: 'transparent', cursor: 'progress' }
                     : { background: 'var(--search-disabled-bg)', color: 'var(--search-disabled-fg)', borderColor: 'var(--search-disabled-border)' })}
                 >
                   {busy && <span className="search-ring-spinner" aria-hidden="true" />}
@@ -406,7 +397,7 @@ export default function SearchPage() {
               ))}
             </motion.div>
           )}
-        </header>
+        </motion.header>
 
         <div className="space-y-4">
           {jp && (
@@ -461,7 +452,7 @@ export default function SearchPage() {
               <div className="text-sm text-osint-muted mt-1">{t('search.noneOpenHint')}</div>
               <button
                 type="button"
-                className="mt-4 inline-flex items-center gap-1.5 rounded-[0.65rem] bg-search-fill hover:bg-search-fill-hover px-4 py-2 text-sm font-semibold text-white transition-colors duration-200"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-[0.65rem] bg-search-fill hover:bg-search-fill-hover px-4 py-2 text-sm font-semibold text-search-on-fill transition-colors duration-200"
                 onClick={() => document.getElementById(INPUT_ID)?.focus()}
               >
                 <LuSearch size={14} aria-hidden="true" /> {t('search.startSearching')}

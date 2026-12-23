@@ -182,7 +182,7 @@ export function rippleSizePx(mag) {
 
 
 /** Layer keys whose features are earthquakes. */
-export const QUAKE_LAYERS = new Set(['earthquakes', 'jmaIntensity', 'worldQuakes', 'p2pquake', 'p2pquakeJma', 'wolfxEqlist', 'wolfxEew']);
+export const QUAKE_LAYERS = new Set(['earthquakes', 'worldQuakes', 'p2pquake', 'p2pquakeJma', 'wolfxEqlist', 'wolfxEew']);
 
 export function isQuakeLayer(layerType) {
   return QUAKE_LAYERS.has(layerType) || /quake/i.test(String(layerType ?? ''));

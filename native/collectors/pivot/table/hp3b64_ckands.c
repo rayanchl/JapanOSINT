@@ -959,25 +959,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "offset paging, each row is a tabular record with its own "
       "columns." },
 
-  { .id = "JO64_CKANDS_198358AEB7", .name = "datos.madrid.es - 232993-2-normativa-municipal",
-    .name_ja = "datos.madrid.es - 232993-2-normativa-municipal",
-    .category = "open-data", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=232993-2-normativa-municipal&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "TITULO,TEMA,_id",
-    .description = "CKAN datastore resource 232993-2-normativa-municipal "
-      "(232993-2-normativa-municipal) from dataset Normativa municipal "
-      "on datos.madrid.es. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
-
   { .id = "JO64_CKANDS_1E867B6187", .name = "datos.magyp.gob.ar - Índice de Costo de Pollos Parrilleros",
     .name_ja = "datos.magyp.gob.ar - Índice de Costo de Pollos Parrilleros",
     .category = "open-data", .portal = "https://datos.magyp.gob.ar",
@@ -2504,26 +2485,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "dati.toscana.it. datastore_search API, offset paging, each row "
       "is a tabular record with its own columns." },
 
-  { .id = "JO64_CKANDS_E6977E2D4C", .name = "datos.madrid.es - 300584-0-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-0-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-0-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC_GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-0-rrhh_efectivos_ult_periodo-csv "
-      "(300584-0-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
   { .id = "JO64_CKANDS_5F4DC57130", .name = "datos.magyp.gob.ar - Serie de tiempo de centeno",
     .name_ja = "datos.magyp.gob.ar - Serie de tiempo de centeno",
     .category = "open-data", .portal = "https://datos.magyp.gob.ar",
@@ -3997,26 +3958,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(i-Tree) on dati.toscana.it. datastore_search API, offset "
       "paging, each row is a tabular record with its own columns." },
 
-  { .id = "JO64_CKANDS_675FCC4CC2", .name = "datos.madrid.es - 300584-1-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-1-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-1-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,DESC_CATEGORIA,_id",
-    .description = "CKAN datastore resource 300584-1-rrhh_efectivos_ult_periodo-csv "
-      "(300584-1-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
   { .id = "JO64_CKANDS_98E3FA07EC", .name = "datos.magyp.gob.ar - Centeno - serie siembra, cosecha, "
       "producción, rendimiento",
     .name_ja = "datos.magyp.gob.ar - Centeno - serie siembra, cosecha, producción, rendimiento",
@@ -5466,26 +5407,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "API, offset paging, each row is a tabular record with its own "
       "columns." },
 
-  { .id = "JO64_CKANDS_0BFE386737", .name = "datos.madrid.es - 300584-2-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-2-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-2-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,DESC_CATEGORIA,_id",
-    .description = "CKAN datastore resource 300584-2-rrhh_efectivos_ult_periodo-csv "
-      "(300584-2-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
   { .id = "JO64_CKANDS_0BDD5216A9", .name = "datos.magyp.gob.ar - Serie de tiempo de avena",
     .name_ja = "datos.magyp.gob.ar - Serie de tiempo de avena",
     .category = "open-data", .portal = "https://datos.magyp.gob.ar",
@@ -5707,26 +5628,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(【可児市】AED設置箇所(Excel)(202504)) from dataset 【可児市】AED設置場所一覧 on "
       "gifu-opendata.pref.gifu.lg.jp. datastore_search API, offset "
       "paging, each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_EBF572B535", .name = "geoscience.data.qld.gov.au - CEI0212 Surface Lithology",
-    .name_ja = "geoscience.data.qld.gov.au - CEI0212 Surface Lithology",
-    .category = "open-data", .portal = "https://geoscience.data.qld.gov.au",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoscience.data.qld.gov.au/api/3/action/datastore_search?resource_id=geo-doc1311702-cr126819&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VEIN_DESCRIPTION,_id",
-    .description = "CKAN datastore resource geo-doc1311702-cr126819 (CEI0212 Surface "
-      "Lithology) from dataset COLLABORATIVE EXPLORATION INITIATIVE - "
-      "ROUND 4 - CEI0212 LEICHARDT BELT GEOCHEMISTRY on "
-      "geoscience.data.qld.gov.au. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_C2DD1401C5", .name = "opencom.no - Vannstand og tidevann Stavanger, Kartverket "
       "2026-11-14.csv",
@@ -6936,26 +6837,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "on dati.toscana.it. datastore_search API, offset paging, each "
       "row is a tabular record with its own columns." },
 
-  { .id = "JO64_CKANDS_15094CE82F", .name = "datos.madrid.es - 300584-3-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-3-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-3-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC_GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-3-rrhh_efectivos_ult_periodo-csv "
-      "(300584-3-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
   { .id = "JO64_CKANDS_C47EE5877A", .name = "datos.magyp.gob.ar - Avena - serie siembra, cosecha, producción, "
       "rendimiento",
     .name_ja = "datos.magyp.gob.ar - Avena - serie siembra, cosecha, producción, rendimiento",
@@ -7135,26 +7016,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(【可児市】AED設置箇所(CSV)(202504)) from dataset 【可児市】AED設置場所一覧 on "
       "gifu-opendata.pref.gifu.lg.jp. datastore_search API, offset "
       "paging, each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_79A55B1977", .name = "geoscience.data.qld.gov.au - CEI0212 Surface Sample",
-    .name_ja = "geoscience.data.qld.gov.au - CEI0212 Surface Sample",
-    .category = "open-data", .portal = "https://geoscience.data.qld.gov.au",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoscience.data.qld.gov.au/api/3/action/datastore_search?resource_id=geo-doc1311703-cr126819&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "SAMPLE_MATERIAL,_id",
-    .description = "CKAN datastore resource geo-doc1311703-cr126819 (CEI0212 Surface "
-      "Sample) from dataset COLLABORATIVE EXPLORATION INITIATIVE - "
-      "ROUND 4 - CEI0212 LEICHARDT BELT GEOCHEMISTRY on "
-      "geoscience.data.qld.gov.au. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_5883745246", .name = "opencom.no - Arrangementer",
     .name_ja = "opencom.no - Arrangementer",
@@ -8344,26 +8205,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Alberi pubblici - Parametri dendrometrici degli alberi comunali "
       "on dati.toscana.it. datastore_search API, offset paging, each "
       "row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_84DD04F300", .name = "datos.madrid.es - 300584-4-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-4-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-4-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-4-rrhh_efectivos_ult_periodo-csv "
-      "(300584-4-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_C9F9EC9602", .name = "datos.magyp.gob.ar - Serie de tiempo de girasol",
     .name_ja = "datos.magyp.gob.ar - Serie de tiempo de girasol",
@@ -9805,26 +9646,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "dati.toscana.it. datastore_search API, offset paging, each row "
       "is a tabular record with its own columns." },
 
-  { .id = "JO64_CKANDS_B04A9AD893", .name = "datos.madrid.es - 300584-15-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-15-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-15-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC_GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-15-rrhh_efectivos_ult_periodo-csv "
-      "(300584-15-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
   { .id = "JO64_CKANDS_7D6106B23C", .name = "datos.magyp.gob.ar - Girasol - serie siembra, cosecha, "
       "producción, rendimiento",
     .name_ja = "datos.magyp.gob.ar - Girasol - serie siembra, cosecha, producción, rendimiento",
@@ -11264,26 +11085,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "dati.toscana.it. datastore_search API, offset paging, each row "
       "is a tabular record with its own columns." },
 
-  { .id = "JO64_CKANDS_6753B93B56", .name = "datos.madrid.es - 300584-16-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-16-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-16-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-16-rrhh_efectivos_ult_periodo-csv "
-      "(300584-16-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
   { .id = "JO64_CKANDS_0DEBCCD7D4", .name = "datos.magyp.gob.ar - Serie de tiempo de maní",
     .name_ja = "datos.magyp.gob.ar - Serie de tiempo de maní",
     .category = "open-data", .portal = "https://datos.magyp.gob.ar",
@@ -11505,26 +11306,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(【全県データ】公園一覧(Excel)（202508）) from dataset 【全県データ】公園一覧 on "
       "gifu-opendata.pref.gifu.lg.jp. datastore_search API, offset "
       "paging, each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_B19B0C5159", .name = "geoscience.data.qld.gov.au - CEI0212 Sample Geochemistry Final",
-    .name_ja = "geoscience.data.qld.gov.au - CEI0212 Sample Geochemistry Final",
-    .category = "open-data", .portal = "https://geoscience.data.qld.gov.au",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoscience.data.qld.gov.au/api/3/action/datastore_search?resource_id=geo-doc1311706-cr126819&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource geo-doc1311706-cr126819 (CEI0212 Sample "
-      "Geochemistry Final) from dataset COLLABORATIVE EXPLORATION "
-      "INITIATIVE - ROUND 4 - CEI0212 LEICHARDT BELT GEOCHEMISTRY on "
-      "geoscience.data.qld.gov.au. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_83C96A3CD3", .name = "opencom.no - StromPriserSørlandetEURogNOKSone1.csv "
       "2026-11-14-2026-11-15.csv",
@@ -12679,26 +12460,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "meteorologiche - Picchi minimi giornalieri vento on "
       "dati.toscana.it. datastore_search API, offset paging, each row "
       "is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_196ADC807D", .name = "datos.madrid.es - 300584-17-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-17-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-17-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,DESC_CATEGORIA,_id",
-    .description = "CKAN datastore resource 300584-17-rrhh_efectivos_ult_periodo-csv "
-      "(300584-17-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_D183E71CF9", .name = "datos.magyp.gob.ar - Maní - serie siembra, cosecha, producción, "
       "rendimiento",
@@ -14043,26 +13804,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "meteorologiche - Picchi massimi giornalieri vento on "
       "dati.toscana.it. datastore_search API, offset paging, each row "
       "is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_DE2A27905B", .name = "datos.madrid.es - 300584-25-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-25-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-25-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC_GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-25-rrhh_efectivos_ult_periodo-csv "
-      "(300584-25-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_EA16312138", .name = "datos.magyp.gob.ar - Serie de tiempo de soja",
     .name_ja = "datos.magyp.gob.ar - Serie de tiempo de soja",
@@ -15445,26 +15186,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "meteorologiche - Picchi minimi giornalieri delle temperature on "
       "dati.toscana.it. datastore_search API, offset paging, each row "
       "is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_1046F55239", .name = "datos.madrid.es - 300584-26-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-26-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-26-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,DESC_CATEGORIA,_id",
-    .description = "CKAN datastore resource 300584-26-rrhh_efectivos_ult_periodo-csv "
-      "(300584-26-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_A4F791C0D7", .name = "datos.magyp.gob.ar - Serie de tiempo de soja de 1ra",
     .name_ja = "datos.magyp.gob.ar - Serie de tiempo de soja de 1ra",
@@ -16868,26 +16589,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Picchi minimi giornalieri di umidità on dati.toscana.it. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
-
-  { .id = "JO64_CKANDS_BF5800706E", .name = "datos.madrid.es - 300584-27-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-27-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-27-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,DESC_CATEGORIA,_id",
-    .description = "CKAN datastore resource 300584-27-rrhh_efectivos_ult_periodo-csv "
-      "(300584-27-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_5E7C88589D", .name = "datos.magyp.gob.ar - Serie de tiempo de soja 2da",
     .name_ja = "datos.magyp.gob.ar - Serie de tiempo de soja 2da",
@@ -18329,26 +18030,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "dati.toscana.it. datastore_search API, offset paging, each row "
       "is a tabular record with its own columns." },
 
-  { .id = "JO64_CKANDS_3EFC730DB1", .name = "datos.madrid.es - 300584-34-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-34-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-34-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,DESC_CATEGORIA,_id",
-    .description = "CKAN datastore resource 300584-34-rrhh_efectivos_ult_periodo-csv "
-      "(300584-34-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
   { .id = "JO64_CKANDS_D9AA7B8BBA", .name = "datos.magyp.gob.ar - Soja - serie siembra, cosecha, producción, "
       "rendimiento",
     .name_ja = "datos.magyp.gob.ar - Soja - serie siembra, cosecha, producción, rendimiento",
@@ -19748,26 +19429,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "meteorologiche - Picchi massimi giornalieri delle temperature on "
       "dati.toscana.it. datastore_search API, offset paging, each row "
       "is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_71A7D3F3BA", .name = "datos.madrid.es - 300584-35-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-35-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-35-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,DESC_CATEGORIA,_id",
-    .description = "CKAN datastore resource 300584-35-rrhh_efectivos_ult_periodo-csv "
-      "(300584-35-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_2B395BFBF6", .name = "datos.magyp.gob.ar - Soja 1ra - serie siembra, cosecha, "
       "producción, rendimiento",
@@ -21203,26 +20864,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
 
-  { .id = "JO64_CKANDS_0FD56E99FE", .name = "datos.madrid.es - 300584-36-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-36-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-36-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-36-rrhh_efectivos_ult_periodo-csv "
-      "(300584-36-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
   { .id = "JO64_CKANDS_CCA2F00791", .name = "datos.magyp.gob.ar - Soja 2da - serie siembra, cosecha, "
       "producción, rendimiento",
     .name_ja = "datos.magyp.gob.ar - Soja 2da - serie siembra, cosecha, producción, rendimiento",
@@ -22647,26 +22288,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "read whole in one request, each row is a tabular record with its own "
       "columns." },
 
-  { .id = "JO64_CKANDS_3DD8412354", .name = "datos.madrid.es - 300584-44-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-44-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-44-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC_GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-44-rrhh_efectivos_ult_periodo-csv "
-      "(300584-44-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
   { .id = "JO64_CKANDS_596F864105", .name = "datos.magyp.gob.ar - Serie de tiempo de sorgo",
     .name_ja = "datos.magyp.gob.ar - Serie de tiempo de sorgo",
     .category = "open-data", .portal = "https://datos.magyp.gob.ar",
@@ -24084,26 +23705,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(Mozioni 2024 (Formato dei dati: csv)) from dataset Mozioni - "
       "Anno 2024 on dati.toscana.it. datastore_search API, offset "
       "paging, each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_B7DBBD9882", .name = "datos.madrid.es - 300584-45-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-45-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-45-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,DESC_CATEGORIA,_id",
-    .description = "CKAN datastore resource 300584-45-rrhh_efectivos_ult_periodo-csv "
-      "(300584-45-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_E1924E3D18", .name = "datos.magyp.gob.ar - Sorgo - serie siembra, cosecha, producción, "
       "rendimiento",
@@ -25526,26 +25127,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(Valori massimi e minimi giornalieri) from dataset Picchi "
       "giornalieri stazione meteo on dati.toscana.it. datastore_search "
       "API, offset paging, each row is a tabular record with its own "
-      "columns." },
-
-  { .id = "JO64_CKANDS_7FEE13595C", .name = "datos.madrid.es - 300584-46-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-46-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-46-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-46-rrhh_efectivos_ult_periodo-csv "
-      "(300584-46-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
       "columns." },
 
   { .id = "JO64_CKANDS_4C5EDFAAB4", .name = "datos.magyp.gob.ar - Serie de tiempo de maíz",
@@ -26971,26 +26552,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
 
-  { .id = "JO64_CKANDS_28B55E5DE7", .name = "datos.madrid.es - 300584-50-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-50-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-50-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC_GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-50-rrhh_efectivos_ult_periodo-csv "
-      "(300584-50-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
   { .id = "JO64_CKANDS_D4C2EAF6FC", .name = "datos.magyp.gob.ar - Maíz - serie siembra, cosecha, producción, "
       "rendimiento",
     .name_ja = "datos.magyp.gob.ar - Maíz - serie siembra, cosecha, producción, rendimiento",
@@ -28368,26 +27929,6 @@ static const hp_source HP3B64_CKANDS[] = {
     .description = "CKAN datastore resource ce8c682f-aef7-4737-bb6b-24ddee09e779 "
       "(vaiano_2025.csv) from dataset Dati meteo Val di Bisenzio: "
       "Stazione di Vaiano on dati.toscana.it. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
-  { .id = "JO64_CKANDS_2A14F3298C", .name = "datos.madrid.es - 300584-51-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-51-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-51-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-51-rrhh_efectivos_ult_periodo-csv "
-      "(300584-51-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
 
@@ -29814,26 +29355,6 @@ static const hp_source HP3B64_CKANDS[] = {
     .description = "CKAN datastore resource bb1149f3-f7d6-40ed-b12e-4a5ba45c3503 "
       "(vaiano_2026.csv) from dataset Dati meteo Val di Bisenzio: "
       "Stazione di Vaiano on dati.toscana.it. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
-  { .id = "JO64_CKANDS_E7C9DEE51A", .name = "datos.madrid.es - 300584-56-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-56-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-56-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC_GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-56-rrhh_efectivos_ult_periodo-csv "
-      "(300584-56-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
 
@@ -31270,26 +30791,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
 
-  { .id = "JO64_CKANDS_DD6370138F", .name = "datos.madrid.es - 300584-58-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-58-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-58-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-58-rrhh_efectivos_ult_periodo-csv "
-      "(300584-58-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
   { .id = "JO64_CKANDS_1FF2D34999", .name = "datos.magyp.gob.ar - Serie de tiempo de cebada",
     .name_ja = "datos.magyp.gob.ar - Serie de tiempo de cebada",
     .category = "open-data", .portal = "https://datos.magyp.gob.ar",
@@ -32661,26 +32162,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Stazione di Migliana (Cantagallo) on dati.toscana.it. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
-
-  { .id = "JO64_CKANDS_7054C02F23", .name = "datos.madrid.es - 300584-61-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-61-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-61-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC_GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-61-rrhh_efectivos_ult_periodo-csv "
-      "(300584-61-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_A2E2DCE132", .name = "datos.magyp.gob.ar - Serie de tiempo de cebada cervecera",
     .name_ja = "datos.magyp.gob.ar - Serie de tiempo de cebada cervecera",
@@ -34076,26 +33557,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Stazione di Migliana (Cantagallo) on dati.toscana.it. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
-
-  { .id = "JO64_CKANDS_EA31977E88", .name = "datos.madrid.es - 300584-66-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-66-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-66-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-66-rrhh_efectivos_ult_periodo-csv "
-      "(300584-66-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_02E0D31EC8", .name = "datos.magyp.gob.ar - Serie de tiempo de cebada forrajera",
     .name_ja = "datos.magyp.gob.ar - Serie de tiempo de cebada forrajera",
@@ -35509,26 +34970,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Stazione di Sofignano (Vaiano) on dati.toscana.it. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
-
-  { .id = "JO64_CKANDS_DC10955F3D", .name = "datos.madrid.es - 300584-67-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-67-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-67-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC_GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-67-rrhh_efectivos_ult_periodo-csv "
-      "(300584-67-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_B031743415", .name = "datos.magyp.gob.ar - Cebada - serie siembra, cosecha, "
       "producción, rendimiento",
@@ -36957,26 +36398,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
 
-  { .id = "JO64_CKANDS_747DB2FFDF", .name = "datos.madrid.es - 300584-70-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-70-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-70-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC_GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-70-rrhh_efectivos_ult_periodo-csv "
-      "(300584-70-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
   { .id = "JO64_CKANDS_782D9C28D3", .name = "datos.magyp.gob.ar - Cebada cervecera - serie siembra, cosecha, "
       "producción, rendimiento",
     .name_ja = "datos.magyp.gob.ar - Cebada cervecera - serie siembra, cosecha, producción, rendimiento",
@@ -38376,26 +37797,6 @@ static const hp_source HP3B64_CKANDS[] = {
     .description = "CKAN datastore resource 806755d3-df93-479f-a4d8-3a30eee399e6 "
       "(montepiano_2025.csv) from dataset Dati meteo Val di Bisenzio: "
       "Stazione di Montepiano on dati.toscana.it. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
-  { .id = "JO64_CKANDS_F4A822FB57", .name = "datos.madrid.es - 300584-71-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-71-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-71-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-71-rrhh_efectivos_ult_periodo-csv "
-      "(300584-71-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
 
@@ -39800,26 +39201,6 @@ static const hp_source HP3B64_CKANDS[] = {
     .description = "CKAN datastore resource 9509fa39-ee6a-4d3c-8ec5-c16ac5044185 "
       "(montepiano_2026.csv) from dataset Dati meteo Val di Bisenzio: "
       "Stazione di Montepiano on dati.toscana.it. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
-
-  { .id = "JO64_CKANDS_D952152AA1", .name = "datos.madrid.es - 300584-74-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-74-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-74-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC_GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-74-rrhh_efectivos_ult_periodo-csv "
-      "(300584-74-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
 

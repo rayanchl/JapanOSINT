@@ -1,0 +1,177 @@
+# docs/embed-eval-queries-ja.tsv — 167 Japanese queries for tools/embed_eval.py.
+#
+# population<TAB>query<TAB>pivot id (one id each; the id is the card the query was written from).
+#
+# HOW THESE WERE MADE (2026-12-23). A seeded random sample of entity-pivot cards (the text the service
+# index embeds, `japanosint --dump-source-cards`); a Claude subagent wrote one Japanese query per card it could
+# serve faithfully, from the card's own text only; the id was checked to be a registered entity pivot.
+# No query was tuned against a model. LIMITS: written from the card, so wording overlaps the card more
+# than a real user's would; near-identical cards (WEKO3 tenants, state registers) make some labels
+# ambiguous by design — another id may answer equally well; one id per query, so recall here is a lower bound.
+ja	ロンドン交通局 列車 到着予測 リアルタイム	TFL_MODE_ARRIVALS
+ja	ヘルシンキ地域のオープンデータカタログを全文検索したい	JO29A_FGT_HELSINKI_HRI_SEARCH
+ja	台湾 会社 支店 一覧 統一編号	TW_GCIS_BRANCHES
+ja	自分のメールアドレスが流出していないか調べたい	BREACH_INDEX_EMAIL
+ja	英国 政府調達 契約落札 発注者 供給業者 金額	UK_CONTRACTS_FINDER
+ja	メールアドレスが実在して届くか検証するにはどうすればいいですか	ANYMAILFINDER_VERIFY_EMAIL
+ja	英国 関税割当 残量 数量 有効期間	UKTT_QUOTA_SEARCH
+ja	オーストリア 戦前 官報 法令 1930年代 検索	RIS_BR_BGBLALT
+ja	チェコ 企業 営業許可 登録 IČO 税務署	CZ_ARES_RZP
+ja	イギリス 慈善団体 登録情報 活動内容 活動地域	UK_CHARITY_DETAILS
+ja	医薬品 添付文書 警告 禁忌 副作用 米国FDA	US_FDA_DRUG_LABEL
+ja	メキシコで架空取引をした納税者のブラックリストを確認したい	MX_SAT_EFOS_69B
+ja	米国 連邦政府 契約 受注企業 ベンダー名で検索	us-fpds-contracts
+ja	米国政府が訴訟和解で支払った賠償金の記録	US_TREASURY_JUDGMENTS
+ja	npm パッケージ メンテナ 一覧 サプライチェーン	NPM_REGISTRY_SEARCH
+ja	英国 食品衛生 検査 事業形態別 施設 一覧	FSA_ESTABLISHMENT_BY_BUSINESS_TYPE
+ja	政府統計 表ID 調べる 省庁別 統計調査 一覧	JP_ESTAT_STATSLIST
+ja	オランダ中央銀行の監督対象 信託会社 ライセンス確認	NL_DNB_REGISTER
+ja	立教大学 学術リポジトリ 論文 著者 検索	JO35_WEKO_RIKKYO
+ja	川の防災情報 観測所コード 詳細 河川カメラ画像	JP_MLIT_KAWABOU_OBS_DETAIL
+ja	フルトン郡 オープンデータ ポータルでキーワードを含むデータセットを探す	JO34_SOCCAT_SHAREFULTON_FULTONCOUNTYGA_GOV
+ja	Open Libraryでジャンル別に作品を一覧したい 件名	OPENLIBRARY_SUBJECT_WORKS_PIVOT
+ja	PeeringDB 事業者組織 住所 同一企業グループのASN	PEERINGDB_ORG
+ja	エルサルバドル 公共調達 緊急購入 契約	SV_COMPRASAL
+ja	Arch Linux 脆弱性 アドバイザリ グループ 修正バージョン	ARCHLINUX_SEC_GROUP
+ja	衛星観測データ 個別ファイル 取得時刻 ダウンロードリンク MOD11A1	NASA_CMR_GRANULES
+ja	各国の官報をまとめて横断検索したい	GAZETTE_WORLD
+ja	大学の機関リポジトリ 博士論文 紀要 横断検索 JAIRO Cloud	WEKO3_REPOSITORIES
+ja	会社名のつづりが曖昧でもLEIを探せる方法はありますか	GLEIF_FUZZY_NAMES
+ja	ノルウェー国立図書館 デジタル蔵書 新聞 写真 検索	NB_NO_CATALOG_SEARCH_PIVOT
+ja	IPアドレスやAS番号はどの地域レジストリに割り当てられたか IANA	RIPESTAT_IANA_REGISTRY_INFO
+ja	製薬会社から医師への支払い 利益相反 米国	US_CMS_OPEN_PAYMENTS
+ja	介護施設 立入検査日 検査サイクル 米国	CMSPD_NURSINGHOME_SURVEY_DATES
+ja	社会保障・人口問題研究所 リポジトリ 報告書 検索	JP25_JPARCH_WEKO_IPSS
+ja	VINの先頭3桁から自動車メーカーを特定するにはどうしたらいい	US_NHTSA_VPIC_DECODE_WMI
+ja	ソフトウェアパッケージ 複数レジストリ 横断 公開者 初回リリース日	ECOSYSTEMS_PACKAGE
+ja	Rust クレート 検索 ダウンロード数 ライセンス	CRATESIO_SEARCH
+ja	北海道医療大学 学術リポジトリ 論文検索	JO91_WEKO_HSUH
+ja	オランダ下院 動議 法案 書面質問 件名検索	JO29B_NL_TWEEDEKAMER_ZAAK_SEARCH
+ja	米国 貨物運送業者 運行許可 取消 ドケット番号	JO29B_USDOT_AUTHORITY_REVOCATIONS
+ja	駅名から鉄道会社 路線 座標を調べたい	HEARTRAILS_STATION_NAME
+ja	ニューヨーク市 選挙 候補者 政治献金 寄付者検索	JO29B_NYC_CFB_CONTRIBUTIONS
+ja	ブラジル 商標 特許 出願人 グループ企業のブランド	BR_INPI_TRADEMARKS
+ja	オランダ ベルギー 古い教会記録 戸籍 人名で検索 系図	OPENARCH_RECORDS_SEARCH
+ja	アフリカ IPアドレス 逆引きDNS 委任 管理組織	AFRINIC_RDAP_REVERSE_DOMAIN
+ja	英国 不動産 成約価格 郵便番号 売買履歴	UK_LAND_REGISTRY_PPD
+ja	地名から緯度経度 標高 人口 を取得 ジオコーディング	OPENMETEO_GEOCODE
+ja	医師の出資・所有権 2021年度 製造業者	OPENPAY_OWNERSHIP_2021
+ja	ドイツ アウトバーン 電気自動車 充電スタンド 位置	AUTOBAHN_CHARGING_STATIONS
+ja	JVN iPedia 脆弱性情報をキーワードで検索	JPC_MYJVN_OVERVIEW_KEYWORD_PIVOT
+ja	カナダ アンチダンピング 相殺関税 輸出者別 税率	CA_SIMA_TRADE_MEASURES
+ja	ウクライナ 予算 債務負担 国庫登録 支払者 金額	UA_SPENDING_LIABILITIES
+ja	オンタリオ州 法人登記 役員 事業者名検索	CA_ON_BUSINESS_REGISTRY
+ja	IPアドレスの位置情報をMaxMindの契約なしで調べたい	RIPESTAT_MAXMIND_GEO
+ja	GitHubユーザーの公開アクティビティ コミット履歴 活動時間帯	GH_USER_EVENTS
+ja	FCC 提出書類 ロビー活動 エクスパルテ 会合	US_FCC_ECFS_FILINGS
+ja	ギリシャ 電力系統 需要 リアルタイム 日別データ	GR_ADMIE_SYSTEM_LOAD
+ja	ケニア カラティナ大学 農業研究 論文リポジトリ	KE_KARATINA_REPOSITORY
+ja	ファイルのハッシュ値からサンドボックス解析の判定を確認したい	HYBRIDANALYSIS_HASH
+ja	HS 4桁 品目分類 英国関税 商品コード階層	UKTT_HEADING
+ja	アルゼンチン 政府 オープンデータ 補助金 受益者リスト	AR_DATOS_GOB
+ja	ハーバード大学のデータバース内でコードブックやファイル単位で探す	DATAVERSE_HARVARD_FILE_SEARCH_PIVOT
+ja	登記所備付地図 ハザードマップ 地理空間情報 データセット検索	CKAN_GEOSPATIAL_SEARCH
+ja	英国議会 大臣 書面声明 全文 検索	JO29B_UK_WRITTEN_STATEMENTS_SEARCH
+ja	空港から出発する飛行計画 ウェイポイント ICAOコード	FLIGHTPLANDB_PLANS_FROM
+ja	PeeringDB 組織IDからインターネットエクスチェンジ一覧	PEERINGDB_IXPS_BY_ORG_PIVOT
+ja	CWE ビュー ソフトウェア開発 ハードウェア設計 弱点分類	CWE_VIEW
+ja	クロアチア 情報公開請求 公的機関 回答	FOI_IMAMOPRAVOZNATI_HR
+ja	DMR無線のIDからコールサインと運用者を調べたい	RADIOID_DMR_USER
+ja	米国 医療提供者 NPI番号 診療科 住所	NPI_REGISTRY
+ja	カタルーニャ 地震観測網 波形 品質 カタログ	EIDA_WFCATALOG_ICGC
+ja	出版社のメンバーIDからCrossrefに登録された最新論文を取得	CROSSREF_WORKS_BY_MEMBER_PIVOT
+ja	水道水 鉛 銅 サンプル 測定結果 個別	EPA_SDWIS_LCR_RESULT
+ja	ウクライナ 国家登記 オープンデータポータル 法人 車両 制裁	UA_OPENDATA_CKAN
+ja	ウクライナ 公共調達 入札 落札者 キーワード検索	UA_PROZORRO
+ja	マルウェアのハッシュやURLでサンドボックス投稿を検索	TRIAGE_SANDBOX_SEARCH
+ja	メキシコ 連邦政府 オープンデータ 補助金 許認可 検査記録	MX_DATOS_ABIERTOS
+ja	ブラジル 企業 CNPJ 株主 役員 QSA	BR_MINHARECEITA_CNPJ
+ja	GitHub ユーザーの公開Gist 設定ファイル ログ	GH_USER_GISTS
+ja	シンガポール 住所 郵便番号 ビル名 座標	AP19_SG_ONEMAP_SEARCH
+ja	テレビ番組名から放送局 国 IMDb IDを調べる	TVMAZE_SHOW_SEARCH
+ja	Hex.pm 開発者が公開しているパッケージ一覧	HEXPM_USER_PACKAGES
+ja	ロケット打ち上げ予定 過去の履歴 発射台 ペイロード	SPACE_LAUNCH_SCHEDULE
+ja	メリーランド州 立ち退き訴訟 事件データ 郡別	MD_DISTRICT_COURT_EVICTIONS
+ja	ビットコインアドレスの初回取引日 受取総額 取引ID一覧	BLOCKCHAIR_BTC_DASHBOARD
+ja	香港 政府 ライセンス 業者登録簿 オープンデータ	HK_LICENCES_OPENDATA
+ja	EEA域内の銀行や決済機関の認可状況とパスポート通知を確認したい	EU_EBA_CREDIT_REGISTER
+ja	ミュンヘン大学 バイエルン 地震観測 アーカイブ チャンネル	FDSN_AVAILABILITY_LMU
+ja	国別 ネットワーク別 Signal Telegram WhatsApp 遮断状況	OONI_IM_NETWORKS
+ja	メールアドレスで登録されたドメインを逆引きWHOISで調べたい	WHOXY_REVERSE_WHOIS_EMAIL
+ja	アイルランド 気象観測所 時間ごとの気温 風速 降水量	METEIREANN_STATION_OBS
+ja	韓国 法令 別表 書式 様式 ダウンロード	AP19_KR_LAW_LICBYL
+ja	この商標は誰が所有していますか WIPO EUIPO	TRADEMARK_SEARCH
+ja	チェコ 破産 倒産 登記簿 債務者 管財人	CZ_ISIR_INSOLVENCY
+ja	緯度経度を指定して日射量や気象の衛星データを取得	nasa-power-climate
+ja	小説家になろう 作者 作品 検索 レビュー	NAROU_SEARCH
+ja	米国 規則案 パブリックコメント 企業の意見書	US_REGULATIONS_COMMENTS
+ja	OSM リレーション メンバーロール multipolygon outer inner	TAGINFO_RELATION_ROLES
+ja	パラグアイ 政府調達 サプライヤー RUC 取締役	PY_DNCP_PROVEEDOR
+ja	シンガポール金融管理局 免許 金融機関 無登録業者警告	SG_MAS_FI_DIRECTORY
+ja	オーストリア 州法 統合版 条文 建築 狩猟 自然保護	RIS_LR_LRKONS
+ja	米国議会公聴会 連邦裁判所意見 政府刊行物 全文検索	US_GOVINFO_SEARCH
+ja	ドメインの証明書透明性ログからサブドメインを洗い出したい	CRTSH_CERTIFICATES
+ja	緯度経度周辺の街頭犯罪 カテゴリ 月別 英国	UK_POLICE_CRIME
+ja	欧州投資銀行 不正 汚職 取引除外 企業リスト	EU_EIB_EXCLUSION
+ja	公開リポジトリ全体でソースコードの特定の行を検索	SOURCEGRAPH_CODE_SEARCH
+ja	ハンガリー 情報公開請求 拒否 傾向	FOI_KIMITTUD_HU
+ja	国立国会図書館 ウェブアーカイブ 消えた官公庁サイト 過去のページ	JP25_JPARCH_WARP_SEARCH
+ja	BGP 経路広告 撤回 回数 不安定 障害 兆候	RIPESTAT_BGP_UPDATE_ACTIVITY
+ja	ポーランド下院 議会 点呼投票 賛成 反対 結果	PL_SEJM_VOTINGS
+ja	施設ごとの業種コード NAICS EPA 登録	EPA_FRS_NAICS
+ja	ブラジル 輸出入 統計 品目別 市区町村	BR_SISCOMEX_TRADE
+ja	ワシントン州 政治献金 寄付者区分 個人 企業 労働組合	WA_PDC_CONTRIBUTIONS
+ja	米国 連邦補助金 公募 助成機関 一覧	US_FEDERAL_GRANTS
+ja	慈善団体の年度別収入と支出の推移 イギリス	UK_CHARITY_FINANCIALS
+ja	インドの郵便番号PINから郵便局と地区を調べる	AP19_IN_PINCODE
+ja	パナマ 政府調達 入札 契約停止業者	PA_PANAMACOMPRA
+ja	インド 従業員積立基金 事業所 納付停止	IN_EPFO_ESTABLISHMENT
+ja	企業が排出する有害化学物質の排出量 年次推移 米国	US_EPA_TRI_RELEASES
+ja	ビットコイン マイニングプール シェア ブロック数 ハッシュレート集中	MEMPOOL_MINING_POOLS
+ja	ブラジル 官報 任命 認可 制裁 公示	BR_DOU_GAZETTE
+ja	外国企業の英国支店 登録 カンパニーズハウス	UK_CH_ESTABLISHMENTS
+ja	conda-forge パッケージ ビルド プラットフォーム 依存関係	ANACONDA_PACKAGE
+ja	PubMed IDから書誌情報 ORCID DOI を引きたい	OPENCITATIONS_META_BY_PMID_PIVOT
+ja	ユーラシア経済連合 関税 アンチダンピング 決定	EAEU_CUSTOMS_DECISIONS
+ja	研究の事前登録 OSF 登録 タイトル検索 タイムスタンプ	OSF_REGISTRATIONS_BY_TITLE_PIVOT
+ja	コロンビア 公共契約 契約者 金額 SECOP	CO_SECOP_CONTRACTS
+ja	米国原子力規制委員会 事象通知 原子炉 スクラム	NRC_EVENT_NOTIFICATIONS
+ja	港湾別 日次 寄港数 貨物量 ジュベル・アリ ハイファ	PORTWATCH_DAILY_PORTS
+ja	親会社の直接の子会社を一覧で見たい LEI	GLEIF_DIRECT_CHILDREN
+ja	アフリカのIPアドレス割り当て 保有組織 ネットネーム	RDAP_AFRINIC_IP
+ja	薬の商品名から標準化された薬剤コードを引きたい RxNorm	RXNORM_DRUG_LOOKUP
+ja	欧州委員会やFrontexへの情報公開請求とその回答	FOI_ASKTHEEU
+ja	南アフリカ 判決文 全文 ボツワナ ザンビア	AFRICA_SAFLII_JUDGMENTS
+ja	スロバキア 法人 履歴 過去の役員 住所変更	SK_RPO_ENTITY_HISTORY
+ja	J-STAGE 著者名で論文を探す 所属 DOI	JPC_JSTAGE_AUTHOR_PIVOT
+ja	npmパッケージ 最新版 作者メール tarball 依存関係	NPM_PACKAGE_LATEST
+ja	チェコ国立銀行 監督対象 免許範囲 制裁決定	CZ_CNB_REGISTER
+ja	ポルトガル 公共契約 随意契約 落札額 NIF	PT_BASE_CONTRACTS
+ja	ジンバブエ ビンドゥラ大学 修士論文 鉱業 環境	ZW_BINDURA_REPOSITORY
+ja	イタリア 汚職防止庁 公共契約 CIG 落札者 マフィア対策	IT_ANAC_CONTRACTS
+ja	金融庁 登録業者 証券 投資助言 貸金業 一覧	FSA_FINBIZ_REGISTRY
+ja	IPアドレス帯の上位割り当てと下位への再委譲を確認したい	RIPE_ADDRESS_HIERARCHY
+ja	タイ 証券取引委員会 免許業者 執行措置 警告	TH_SEC_LICENSEES
+ja	排水許可施設の過去の立入検査履歴 NPDES	EPA_PCS_INSPECTION
+ja	ARINのAS番号 aut-num ポリシー 管理者 取得	RIPEDB_AUTNUM_ARIN_GRS_PIVOT
+ja	米国債 入札結果 応札倍率 プライマリーディーラー 間接入札者	US_TREASURY_AUCTIONS
+ja	アイルランド 会社登記 CRO番号 登録住所 届出日	IE_CRO_COMPANIES
+ja	2025年 研究費 支払い 医師 治験 開示	OPENPAY_RESEARCH_2025
+ja	ガーナ ケープコースト大学 水産 教育 論文	GH_UCC_REPOSITORY
+ja	EU 食品 飼料 緊急警報 原産国 リコール	EU_RASFF_WINDOW
+ja	博物館 図書館 公文書館 横断検索 キーワード ジャパンサーチ	JAPAN_SEARCH_KEYWORD_PIVOT
+ja	ドメイン配下のホスト名を列挙したい	SUBDOMAIN_FINDER
+ja	ベトナム 入札 落札業者 投資家 入札禁止業者	VN_MUASAMCONG_TENDERS
+ja	アイルランド中央銀行 認可ファンド 保険会社 決済事業者 登録簿	IE_CBI_REGISTERS
+ja	ユーザー名からSNSアカウントを横断的に探す	SOCIAL_USERNAME
+ja	オーストリア 公務員 職員代表 監督委員会 決定	RIS_JUD_PVAK
+ja	国別インターネット遮断 BGP 能動プローブ ダークネット 時系列	IODA_SIGNALS_RAW_COUNTRY
+ja	メールアドレスからGitHubのコミッター名とリポジトリを探す	GITHUB_COMMITS_BY_EMAIL
+ja	アフリカ AS番号 登録 保有組織 連絡先 AFRINIC	AFRINIC_RDAP_AUTNUM
+ja	過去のWHOIS 以前のAS保有者 プレフィックス 移転履歴	RIPE_HISTORICAL_WHOIS
+ja	OpenStreetMapのノート 店舗閉鎖 工事 通行制限 現地情報	OSM_NOTES_SEARCH
+ja	世界の発電所データベース 所有者 容量 水リスク 森林	WRI_DATA_CATALOGUE
+ja	データセンター間の回線事業者 キャリア 名称検索	PEERINGDB_CARRIER_BY_NAME_PIVOT
+ja	船舶 寄港国検査 拘留履歴 欠陥 パリMOU	PARIS_MOU_INSPECTIONS
+ja	米国 連邦裁判所 州裁判所 判例 個人 会社 訴えられた履歴	COURTLISTENER_OPINIONS
+ja	IPアドレスのPTR 所属プレフィックス 広告しているAS	BGPVIEW_IP_DETAIL
