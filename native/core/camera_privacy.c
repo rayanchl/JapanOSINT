@@ -12,7 +12,12 @@ static const char *const ALLOW_DEFAULT[] = {
   "road", "roads", "traffic", "highway", "freeway", "expressway", "motorway",
   "river", "rivers", "kasen", "port", "harbor", "harbour", "volcano",
   "weather", "weathercam", "rwis", "mlit", "jma", "nzta", "digitraffic",
-  "dot", "511", "gov", "government", NULL };
+  "dot", "511", "gov", "government",
+  /* osm_webcam: an OSM camera whose mapper published its image or stream
+   * (contact:webcam). osm_surveillance stays denied by its deny word, which
+   * wins, so this allows the published webcams only. Owner request
+   * 2026-12-13. */
+  "osm", NULL };
 
 /* Does `s`, split into lowercase alphanumeric words, contain `word`? */
 static int has_word(const char *s, const char *word, size_t wl) {

@@ -1232,7 +1232,14 @@ def check_dup_endpoint():
     # with (a filter on what a fetched page links to), never itself requested.
     # The t.me/s/{qn} row's `.href_must = "https://t.me/"` read as the bare
     # endpoint "t.me", shared with world_telegram.c's handle-stripping prefix.
-    portal_re = re.compile(r'\.(?:portal|base|token_url|href_must)\s*=\s*"[^"]*"')
+    # `.index_url` is the same: the engine fetches it only to find the
+    # current data link (lib/hpengine.h index_url) and stores nothing
+    # from it; the row's records come from the page it resolves to, whose
+    # last-known address is the row's `.url`, still checked here. Batch
+    # 93's MIC political-funds row resolves the newest reports/SD page from
+    # the seijishikin index that gov_money.c reads as a list of links:
+    # two different record sets, one shared lookup page.
+    portal_re = re.compile(r'\.(?:portal|base|token_url|href_must|index_url)\s*=\s*"[^"]*"')
     # A `Referer:` / `Origin:` header VALUE names the site the request claims
     # to come from; it is never fetched. Batch 39 sends `Referer:
     # https://www.sse.com.cn/` from two tables (SSE's query API demands it),

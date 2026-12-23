@@ -142,6 +142,17 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when
             # as an unknown opt because of it.
             "row_header_path",
             "csv_delim", "csv_comment", "xlsx_sheet",
+            # HP_HTML: the records are the page's <img> stills (hpengine.h img_must)
+            "img_must",
+            # the link built by link_tmpl, stamped into the record (hpengine.h link_prop)
+            "link_prop",
+            # HP_JSON whose JSON is HTML-escaped in this attribute of the page
+            # (Hyogo's data-river-cameras); hpengine.h json_attr
+            "json_attr",
+            # the records are a STRING at this path holding JSON (HP_JSON:
+            # HKEX "result") or an HTML fragment (HP_HTML: jpaas data.html);
+            # hpengine.h string_path
+            "string_path",
             "date_keys", "body_keys", "lat_key", "lon_key",
             "latlon_key", "lonlat_key", "href_must",
             "base", "detail_url", "detail_key", "detail_path", "next_path",
@@ -180,6 +191,12 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when
 INT_OPTS = {"detail_max", "page_start", "page_size", "page_max", "max_items",
             "timeout_ms",
             "page_zero_based", "csv_skip_lines", "xlsx_sheet_index",
+            # a JavaScript-literal body re-spelled as JSON (lib/json5.h); the
+            # img record keyed on its file name (hpengine.h img_id_basename)
+            "json_lenient", "img_id_basename",
+            # HP_JSON: the object at array_path is a MAP whose members are the
+            # records, each with its name as `_key` (hpengine.h object_map)
+            "object_map",
             "xlsx_sheet_all", "zip_all_entries",
             "filter_query", "csv_no_header", "free_tier", "interval",
             # this file is a register of EVENTS, so two byte-identical rows are
@@ -322,6 +339,18 @@ def validate_opts(r):
                              "walks only HP_JSON rows, so this would make ONE "
                              "request; declare page_param / next_path / {page}"
                              % (r["_src"], r["id"], r["mode"]))
+    # object_map and json_attr are read only by the HP_JSON path, string_path
+    # by the HP_JSON and HP_HTML paths: on another mode each would generate,
+    # compile and be ignored -- a row that reads as declared and is not.
+    for k, modes in (("object_map", ("json",)), ("json_attr", ("json",)),
+                     ("string_path", ("json", "html"))):
+        if k in parsed and r["mode"] not in modes:
+            raise SystemExit("%s: %s: %s on a %s row -- the engine reads it on "
+                             "%s rows only" % (r["_src"], r["id"], k, r["mode"],
+                                               "/".join(modes)))
+    if parsed.get("object_map") not in (None, "0", "1"):
+        raise SystemExit("%s: %s: object_map=%r -- it is a flag, 0 or 1"
+                         % (r["_src"], r["id"], parsed.get("object_map")))
     for k, v in parsed.items():
         m = SWALLOWED.search(v) if k != "post_body" else None
         # `Content-Type: application/json;charset=utf-8` is a header written

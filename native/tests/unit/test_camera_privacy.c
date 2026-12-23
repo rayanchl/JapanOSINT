@@ -32,6 +32,10 @@ int main(void) {
   assert(!camera_channel_indexable("shodan_api", NULL));
   assert(!camera_channel_indexable("manual_ip_seed", NULL));
   assert(!camera_channel_indexable("osm_surveillance", NULL));
+  /* an OSM camera with a published image is a webcam and is indexable; the
+   * same source id with the surveillance channel is not */
+  assert(camera_channel_indexable("osm_webcam", "public-cameras"));
+  assert(!camera_channel_indexable("osm_surveillance", "public-cameras"));
   assert(!camera_channel_indexable(NULL, "JO29A_CAM_BALTIMORE_CITIWATCH_CCTV"));
   /* a deny word beats an allow word, in either argument */
   assert(!camera_channel_indexable("insecam_scrape", "traffic-cams"));
