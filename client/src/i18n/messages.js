@@ -82,7 +82,7 @@ export const MESSAGES = {
     'settings.language': 'Language',
     'settings.languageHint': 'Interface text only. Data (source names, records, server messages) is shown as obtained.',
     // search
-    'search.title': 'OSINT Search',
+    'search.title': 'Search',
     'search.placeholder': 'email, IP, domain, name, company, vessel IMO…',
     'search.recent': 'Recent searches',
     'search.investigate': 'Investigate',
@@ -274,7 +274,7 @@ export const MESSAGES = {
     'console.disconnectHint': 'バックエンド、ワークスペース、アカウントを切り替えます。',
     'settings.language': '言語',
     'settings.languageHint': '画面の文言のみ。データ（ソース名、レコード、サーバーのメッセージ）は取得したまま表示します。',
-    'search.title': 'OSINT 検索',
+    'search.title': '検索',
     'search.placeholder': 'メール、IP、ドメイン、氏名、会社、船舶 IMO…',
     'search.recent': '最近の検索',
     'search.investigate': '調査',

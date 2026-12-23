@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { render as rtlRender, screen, cleanup } from '@testing-library/react';
+import { render as rtlRender, screen, cleanup, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import React from 'react';
 import SearchCard from '../SearchCard.jsx';
@@ -102,6 +102,27 @@ describe('SearchCard degradation reporting', () => {
     expect(screen.queryByText(/Degraded investigation/i)).toBeNull();
     expect(screen.getByText(/Run notices/i)).toBeTruthy();
     expect(screen.getByText(/analysis · service_catalogue_bounded/)).toBeTruthy();
+  });
+
+  it('folds notices behind a counted tag; a degraded run starts open', () => {
+    const notice = (code) => ({ stage: 'analysis', code, severity: 'notice', detail: 'd' });
+    const { unmount } = render(
+      <SearchCard query="q" snapshot={snap({ degraded: false, stage_errors: [notice('a'), notice('b')] })} />,
+    );
+    const tag = screen.getByRole('button', { name: /Run notices/i });
+    expect(tag.getAttribute('aria-expanded')).toBe('false');
+    expect(tag.textContent).toMatch(/2/);
+    fireEvent.click(tag);
+    expect(tag.getAttribute('aria-expanded')).toBe('true');
+    unmount();
+
+    render(
+      <SearchCard query="q" snapshot={snap({ degraded: true, stage_errors: [{ stage: 'analysis', code: 'x', severity: 'error' }] })} />,
+    );
+    const red = screen.getByRole('button', { name: /Degraded investigation/i });
+    expect(red.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(red);
+    expect(red.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('renders a structured service payload as JSON, never "[object Object]"', () => {

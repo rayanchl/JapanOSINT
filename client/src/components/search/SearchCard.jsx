@@ -147,6 +147,7 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
   const wide = useWide();
   const s = snapshot;
   const requestId = run?.request_id || s?.request_id;
+  const [notesOpen, setNotesOpen] = useState(null);
   const [expanded, setExpandedState] = useState(() => (requestId && expandedRuns.has(requestId) ? expandedRuns.get(requestId) : defaultExpanded));
   const setExpanded = (fn) => setExpandedState((v) => {
     const next = typeof fn === 'function' ? fn(v) : fn;
@@ -188,6 +189,9 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
   const link = `${typeof window !== 'undefined' ? window.location.origin : ''}/search?run=${encodeURIComponent(requestId)}`;
   const showActions = finished && requestId;
   const hasNotes = streamError || (Array.isArray(s.stage_errors) && s.stage_errors.length > 0);
+  // null = the default: open for a degraded run, folded for notices only.
+  const notesShown = notesOpen ?? Boolean(s.degraded);
+  const notesId = `run-notices-${requestId || 'live'}`;
 
   return (
     <LinkHoverProvider snap={s}>
@@ -278,22 +282,38 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
                 the user sees it. `notice` rows are not failures: they are
                 bounded-view disclosures, e.g. the service catalogue being trimmed
                 to a prompt budget. */}
+            {/* Folded behind a counted tag: notices are on every run and
+                cluttered the card. A degraded run opens by default and its tag
+                stays red, so a partial run never looks like a clean one. */}
             {Array.isArray(s.stage_errors) && s.stage_errors.length > 0 && (
-              <div className={cx('rounded-md border px-2 py-1.5 space-y-1', s.degraded ? 'border-neon-red/50 bg-neon-red/10' : 'border-osint-border bg-osint-bg/40')}>
-                <div className={cx('text-[11px] font-medium uppercase tracking-wide', s.degraded ? 'text-neon-red' : 'text-osint-muted')}>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setNotesOpen(!notesShown)}
+                  aria-expanded={notesShown}
+                  aria-controls={notesId}
+                  className={cx('inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wide transition-colors duration-150',
+                    s.degraded ? 'border-neon-red/50 bg-neon-red/10 text-neon-red hover:bg-neon-red/20' : 'border-osint-border bg-osint-bg/40 text-osint-muted hover:text-osint-text')}
+                >
                   {s.degraded ? 'Degraded investigation' : 'Run notices'}
-                </div>
-                {s.degraded && (
-                  <div className="text-[11px] text-osint-text">
-                    Part of this run did not happen. What is shown below is what was actually collected, not a complete investigation.
+                  <span className={cx('rounded-full px-1.5 tabular-nums normal-case', s.degraded ? 'bg-neon-red/20' : 'bg-osint-border')}>{s.stage_errors.length}</span>
+                  <LuChevronDown size={12} aria-hidden="true" className={cx('transition-transform duration-200', notesShown && 'rotate-180')} />
+                </button>
+                <Fold open={notesShown} keepMounted id={notesId}>
+                  <div className={cx('mt-2 rounded-md border px-2 py-1.5 space-y-1', s.degraded ? 'border-neon-red/50 bg-neon-red/10' : 'border-osint-border bg-osint-bg/40')}>
+                    {s.degraded && (
+                      <div className="text-[11px] text-osint-text">
+                        Part of this run did not happen. What is shown below is what was actually collected, not a complete investigation.
+                      </div>
+                    )}
+                    {s.stage_errors.map((e, i) => (
+                      <div key={i} className="text-[11px] leading-snug">
+                        <span className={e.severity === 'notice' ? 'text-osint-muted' : 'text-accent'}>{e.stage} · {e.code}</span>
+                        {e.detail && <span className="text-osint-muted"> — {e.detail}</span>}
+                      </div>
+                    ))}
                   </div>
-                )}
-                {s.stage_errors.map((e, i) => (
-                  <div key={i} className="text-[11px] leading-snug">
-                    <span className={e.severity === 'notice' ? 'text-osint-muted' : 'text-accent'}>{e.stage} · {e.code}</span>
-                    {e.detail && <span className="text-osint-muted"> — {e.detail}</span>}
-                  </div>
-                ))}
+                </Fold>
               </div>
             )}
           </div>
