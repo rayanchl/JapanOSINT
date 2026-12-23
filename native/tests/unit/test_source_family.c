@@ -42,7 +42,7 @@ static const struct { const char *id; int floor; } FLOORS[] = {
   { "RIPESTAT_PREFIX_OVERVIEW_LOOKUP", 2 },
   { "RIPESTAT_ADDRESS_HIERARCHY_LOOKUP", 2 },
   { "RIPESTAT_REVERSE_DNS_LOOKUP", 2 }, { "DK_CVR_LOOKUP", 3 },
-  /* batch 94 (2026-12-22): about half of the members each had once the
+  /* batch 95 (2026-12-22): about half of the members each had once the
    * batch's emit audit settled (see the family table's comments) */
   { "WORDPRESS_SITE_SEARCH", 120 }, { "MEDIAWIKI_USER_CONTRIBS", 100 },
   { "MASTODON_ACCOUNTS", 80 }, { "MASTODON_USER_FEEDS", 75 },
@@ -142,7 +142,7 @@ static void test_vocabularies(void) {
   assert(source_category_synonym("research") == NULL);  /* deliberately absent */
 }
 
-/* SF_SELECT_SUFFIX (batch 94's RDAP servers): a domain reaches only the member
+/* SF_SELECT_SUFFIX (batch 95's RDAP servers): a domain reaches only the member
  * that serves its TLD, never all of them; a TLD no member serves reaches none;
  * and the suffix test itself reduces the entity to its host first. */
 static void test_suffix_select(void) {

@@ -223,7 +223,7 @@ def entity_of(r):
     # ...and at any other runtime token ({offset}, {size}, {page}, {date}):
     # the probe holds its value, not its name, so a suffix that still carried
     # `{offset}` was never found and the whole tail became the "entity"
-    # (batch 94: 93 CKAN datastore_search_sql rows read HTTP 409, asked for
+    # (batch 95: 93 CKAN datastore_search_sql rows read HTTP 409, asked for
     # `Crete%' ORDER BY "_id" LIMIT 1000 OFFSET 0`).
     if "{" in suf:
         suf = suf[:suf.index("{")]
@@ -238,7 +238,7 @@ def entity_of(r):
     # percent-encodes ({q}: "Mighty Wire" -> Mighty%20Wire, 田中 -> %E7%94%B0
     # %E4%B8%AD) comes back encoded. Handed to `--run` as is, the engine
     # encodes it again (%2520) and asks the upstream for a name nobody has:
-    # batch 94 measured 33 MediaWiki rows NO_RUN_LINE (an error document)
+    # batch 95 measured 33 MediaWiki rows NO_RUN_LINE (an error document)
     # and the MLIT negative-information and address pivots NO_RECORDS /
     # EMPTY_UPSTREAM that answer records for the decoded entity. Decode it;
     # a recovered entity with no `%` is unchanged.

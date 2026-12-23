@@ -15,7 +15,7 @@ at the end say where the risk sits.
 
 ## What is actually blocking us: measured, not guessed
 
-The 5,276 rejection lines of batch 94 (`docs/rejected-sources-batch94.\*.tsv`)
+The 5,276 rejection lines of batch 95 (`docs/rejected-sources-batch95.\*.tsv`)
 were tallied by reason. The counts are keyword counts, so treat them as
 orders of magnitude.
 
@@ -43,7 +43,7 @@ JSON behind a rendered page.
 `core/host\_agents.def`, cheapest first: engine agent → `HA\_NOCOLLECTOR` →
 `HA\_CONTACT` → `HA\_COMPAT` → `HA\_BROWSER`. Record the measurement beside
 each entry. One agent owns the file, so there are no edit races.
-Target: the 177 hosts in the batch-94 rejected lists, plus older batches.
+Target: the 177 hosts in the batch-95 rejected lists, plus older batches.
 2. **Session cookie jar per run.** Many court, jail and offender portals set
 `ASP.NET\_SessionId`, `JSESSIONID` or a load-balancer cookie on the first
 GET and refuse the next request without it. The engine fetches statelessly
@@ -178,8 +178,8 @@ French Code pénal art. 323-1 read the same way.
 
 ## Order of work
 
-1. Finish batch-94 discovery (running), then generate, run the emit audit,
-add families, run the gates, and open the PR (the batch-94 plan).
+1. Finish batch-95 discovery (running), then generate, run the emit audit,
+add families, run the gates, and open the PR (the batch-95 plan).
 2. Tier 1 #1 (agents), #9 (probe gaps) and the re-probe of the DNS and 403
 rows. These are cheap and need no engine change.
 3. Tier 1 #5 (XHR discovery tool), then re-author DSpace 7 and the jail SPAs.

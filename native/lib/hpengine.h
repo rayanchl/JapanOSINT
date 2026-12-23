@@ -802,7 +802,7 @@ typedef struct hp_source {
    * with a key, a header or a POST body are read unsliced (not supported).
    * Off when NULL. Appended last. */
   const char *slice_from;
-  /* THE ENTITY'S SUFFIX (2026-12-22, batch 94's RDAP servers). A row that only
+  /* THE ENTITY'S SUFFIX (2026-12-22, batch 95's RDAP servers). A row that only
    * answers for names under one suffix — a TLD registry's RDAP server answers
    * for ".kg" and nothing else — says so here (".kg", leading dot). The entity
    * is reduced to its host (scheme, path, port, trailing dot and case dropped)

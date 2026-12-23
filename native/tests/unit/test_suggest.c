@@ -56,7 +56,7 @@ int main(void) {
    * stub servers are on 127.0.0.1, so it opts out before any request. */
   setenv("JO_HTTP_BLOCK_PRIVATE", "0", 1);
   /* One build must embed every entity pivot (the test source is one, and
-   * it registers last): batch 94 took the pivots past the 4,096 cards a
+   * it registers last): batch 95 took the pivots past the 4,096 cards a
    * build tick embeds by default (core/service_vec.c), so the cap is
    * raised here rather than the test asking for several ticks. */
   setenv("JO_SVEC_MAX_PER_RUN", "16384", 1);

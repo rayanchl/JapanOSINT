@@ -49,11 +49,11 @@ static const source_family FAMILIES[] = {
   { .id = "DSPACE_REPOSITORIES", .platform = "dspace7",
     .name = "University and research repositories on DSpace 7",
     .category = "culture",
-    .pattern = "*/api/discover/search/objects[?]query={q}*",    /* 23; +83 batch 94 */
+    .pattern = "*/api/discover/search/objects[?]query={q}*",    /* 23; +83 batch 95 */
     .accepts = "person,company,text",
     .description = "Searches university and research repositories that run "
       "DSpace 7 — in Kenya, South Africa, Ghana and other African countries, "
-      "and (batch 94) in Europe, North America and Asia, Cambridge, Utrecht, "
+      "and (batch 95) in Europe, North America and Asia, Cambridge, Utrecht, "
       "KU Leuven, NTU and CGIAR among them — by a person's name or any term: "
       "theses, articles and reports with title, authors, date and handle." },
 
@@ -89,22 +89,22 @@ static const source_family FAMILIES[] = {
   { .id = "MASTODON_TAG_TIMELINES", .platform = "mastodon",
     .name = "Hashtag timelines on Mastodon servers",
     .category = "social",
-    /* `{q*}`: batch 94's rows bind the tag as {qn} (spaces removed) */
-    .pattern = "*/api/v1/timelines/tag/{q*}*",                 /* 6; +146 batch 94 */
+    /* `{q*}`: batch 95's rows bind the tag as {qn} (spaces removed) */
+    .pattern = "*/api/v1/timelines/tag/{q*}*",                 /* 6; +146 batch 95 */
     .accepts = "text",
     .description = "Reads the public hashtag timeline for a tag on Mastodon "
       "servers — the Japanese instances (mstdn.jp, pawoo.net, fedibird.com "
-      "and others) and, since batch 94, the large general and regional "
+      "and others) and, since batch 95, the large general and regional "
       "servers worldwide (mastodon.social among them): each post with "
       "author, time, text, media and link, local and federated." },
 
   { .id = "WIKIMEDIA_JA_SEARCH", .platform = "mediawiki",
     .name = "Full-text search across Wikimedia projects (Wikipedia editions, Japanese projects)",
     .category = "culture",
-    .pattern = "*/api.php[?]action=query&list=search&srsearch={q}*",  /* 6; +93 batch 94 */
+    .pattern = "*/api.php[?]action=query&list=search&srsearch={q}*",  /* 6; +93 batch 95 */
     .accepts = "person,company,place,text",
     .description = "Full-text search by any term of the Japanese Wikisource, "
-      "Wikinews, Wiktionary, Wikivoyage and Wikiquote and, since batch 94, "
+      "Wikinews, Wiktionary, Wikivoyage and Wikiquote and, since batch 95, "
       "of the Wikipedia language editions (French, German, Spanish, Chinese, "
       "Korean, Russian, Arabic and some ninety more): each matching page "
       "with title, snippet, size and timestamp." },
@@ -157,11 +157,11 @@ static const source_family FAMILIES[] = {
       "legal terms and old/new comparison tables. Needs the law.go.kr OC "
       "key the members declare." },
 
-  /* ── batch 94 (2026-12-22): multi-tenant platforms the batch added one row
-   * per tenant. Patterns measured against the batch 94 manifests and the
-   * base tree's `--list-pivots`; member counts are batch 94 + tree. A
+  /* ── batch 95 (2026-12-22): multi-tenant platforms the batch added one row
+   * per tenant. Patterns measured against the batch 95 manifests and the
+   * base tree's `--list-pivots`; member counts are batch 95 + tree. A
    * platform whose rows a family does NOT gather, and why, is listed in
-   * native/collectors/OSINT_SOURCES_BATCH_94_PUBLIC_RECORDS.md. ── */
+   * native/collectors/OSINT_SOURCES_BATCH_95_PUBLIC_RECORDS.md. ── */
   { .id = "WORDPRESS_SITE_SEARCH", .platform = "wordpress",
     .name = "Site search on WordPress sites (local governments, police, legal bodies)",
     .category = "government",
