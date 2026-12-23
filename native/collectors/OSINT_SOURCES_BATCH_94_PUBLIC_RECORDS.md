@@ -31,7 +31,7 @@ name. Every key has a group and an English and Japanese label.
 | cacams | 89 | 89 | 89 | 89 | 0 | 0 | 0 |
 | calegal | 316 | 316 | 316 | 315 | 0 | 1 | 0 |
 | caopen | 653 | 653 | 653 | 622 | 25 | 0 | 6 |
-| cnlegal | 332 | 332 | 201 | 201 | 0 | 0 | 0 |
+| cnlegal | 332 | 332 | 327 | 327 | 0 | 0 | 0 |
 | cnopen | 970 | 970 | 969 | 967 | 1 | 1 | 0 |
 | cnrecords | 4,646 | 4,646 | 4,630 | 4,628 | 2 | 0 | 0 |
 | eucams | 201 | 201 | 201 | 178 | 0 | 20 | 3 |
@@ -43,7 +43,7 @@ name. Every key has a group and an English and Japanese label.
 | frlegal | 532 | 532 | 532 | 532 | 0 | 0 | 0 |
 | fropen | 922 | 917 | 911 | 902 | 9 | 0 | 0 |
 | hazards | 607 | 607 | 606 | 592 | 8 | 4 | 2 |
-| infra | 1,173 | 1,173 | 1,159 | 1,146 | 4 | 0 | 9 |
+| infra | 1,173 | 1,173 | 1,173 | 1,160 | 4 | 0 | 9 |
 | intlwanted | 481 | 481 | 480 | 478 | 0 | 0 | 2 |
 | jplegal | 304 | 304 | 302 | 302 | 0 | 0 | 0 |
 | jpopen | 1,687 | 1,687 | 1,683 | 1,678 | 3 | 2 | 0 |
@@ -66,11 +66,12 @@ name. Every key has a group and an English and Japanese label.
 | usrecords | 1,692 | 1,692 | 1,692 | 1,668 | 2 | 0 | 22 |
 | ussexoff | 252 | 252 | 252 | 251 | 0 | 1 | 0 |
 | uswanted | 309 | 309 | 309 | 305 | 4 | 0 | 0 |
-| **total** | **35,816** | **35,810** | **35,553** | **35,003** | **346** | **143** | **61** |
+| **total** | **35,816** | **35,810** | **35,693** | **35,143** | **346** | **143** | **61** |
 
-Registry after the batch: 292,077 on the branch (256,496 + 35,553 rows + 28
-family rows; `make source-count` 292,031), and 292,533 after merging main
-50191452 (256,952 + 35,553 + 28; `make source-count` 292,487).
+Registry: 292,077 on the branch first (256,496 + 35,553 rows + 28 family
+rows), 292,533 after merging main 50191452 (256,952 + 35,553 + 28), and
+292,675 after the owner's follow-ups of 2026-12-22 (the 140 rows below
+restored, two more families); `make source-count` 292,627.
 
 ## Engine reading (rule 4)
 
@@ -144,12 +145,22 @@ Wikimedia search (6 → 99), whose names and descriptions now say so.
 `.../search.json?q={q}` is not Discourse). `diff_pivot_labels.py`: 0 CHANGED,
 0 REMOVED.
 
-Not made families, for the owner: RDAP per-TLD servers (203 rows; one domain
-belongs to one server, so a fan-out asks ~200 for one answer — route by TLD
-instead), GOV.UK search per organisation (517 + 75 rows slicing one search
-on one host), OpenFox SOR (two states, rows by search field) and the
+Follow-ups the owner approved on 2026-12-22 added two more families:
+
+- `GOVUK_SEARCH_BY_PUBLISHER`: the 592 GOV.UK search rows (517 per
+  organisation, 75 per document format), one host, four workers.
+- `RDAP_DOMAIN_BY_TLD`: the 324 shipped per-TLD RDAP domain rows (335
+  authored). A domain goes only to the server of its own TLD: hp_source has an
+  `entity_suffix` (".kg", from the IANA bootstrap listing each row was built
+  from; hp_run refuses an entity outside it without a request), and a family
+  with `select = SF_SELECT_SUFFIX` asks only the members whose suffix covers
+  the entity (`source_family_select`, unit-tested for every member). nic.kg:
+  1 of 324 members asked; a TLD no member serves: none asked, a no_data
+  notice says so.
+
+Still not families: OpenFox SOR (two states, rows by search field) and the
 dataset-per-row pivots (CKAN datastore, Socrata, ArcGIS), which are different
-registers, not tenants. About 6,000 batch-94 pivots stay individual menu
+registers, not tenants. About 5,100 batch-94 pivots stay individual menu
 entries.
 
 The router's index embeds 4,096 cards a build tick, pivots first
@@ -171,12 +182,11 @@ three DoD hosts answered their own 404 page on the rows' Most-Wanted paths
 disciplined practitioners on www.justice.gov); the refused rows stay
 rejected until re-probed.
 
-## Rejected after the emit audit: 263
+## Rejected after the emit audit: 123 (263 at first, 140 restored)
 
 | class | rows | why |
 | --- | ---: | --- |
-| NFRA regulator registers (cnlegal) | 131 | 403 to every agent, with a Referer, hours apart; most likely an address block after the audit's volume (each row pages up to 78 times and hops to every document). Re-probe from a fresh address and lower the volume |
-| other HTTP / transport failures | 74 | failed on two engine readings (14 of them Energy-Charts 429 even one at a time) |
+| HTTP / transport failures | 65 | failed on two engine readings |
 | Scripps local TV feeds (news) | 32 | the engine receives a 133 KB HTML page where curl receives the RSS from the same address |
 | Hub'Eau (fropen) | 6 | 206 Partial Content on every page of a multi-page answer; hpengine accepts only 200 |
 | Althingi XML (euopen) | 4 | the engine's HTML sniffer misreads a valid XML document |
@@ -186,7 +196,30 @@ rejected until re-probed.
 | Find a Grave | 1 | 403 to this client |
 
 The Hub'Eau, Althingi and Scripps rows are engine questions, not dead
-sources; the NFRA and Energy-Charts rows are re-probe candidates.
+sources.
+
+**Restored on 2026-12-23 (owner's follow-up 3).** The 126 NFRA regulator
+registers (cnlegal) and 14 Energy-Charts series (infra) the audit had
+rejected (NFRA 403 to every agent, Energy-Charts 429) were re-probed one
+request at a time (`probe_hp_batch.py --jobs 1`, 20 s between NFRA requests,
+12 s for Energy-Charts): 140 PASS. They were then read through the engine
+one row at a time (25 s between NFRA rows, at `JO_PAGE_MAX=1` and three
+detail hops each; 12 s between Energy-Charts rows): 140 OK, verdicts in the
+verified TSV. Two NFRA rows were read again at their production setting: Fujian 100
+notices (five pages, the cycle continues next run), Jiangsu 40 (its whole
+register), every one stored.
+
+NFRA's production volume was lowered, because the old setting is what got
+the address blocked: each row walked up to 78 pages a day and hopped to every
+notice (up to ~1,600 requests a row, ~200,000 a day over 131 rows on one
+host). Every NFRA row now declares `page_max=5`, `page_resume=1` (the next
+run continues where this one stopped, so the whole register is still read,
+over a cycle of up to ~16 runs), `detail_max=100` (one hop per notice read),
+`page_delay_ms=3000` and `interval=172800` (every two days): about 105
+requests a row a run, some 6,600 a day for all 131, one every ~13 s on
+average. The cost is freshness: a new notice on page 1 is read when the
+cycle comes back to the start, which the owner may want to shorten later by
+a second, page-1-only row per register.
 
 ## Files
 
