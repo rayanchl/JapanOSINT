@@ -61,7 +61,7 @@ describe('ThresholdsTab calibration', () => {
     mockServer([row({ calibration: 'uncalibrated-for-bge-m3' }), row({ key: 'llm_conf', metric: 'llm_confidence', calibration: 'not-an-embedding-threshold' }), row({ key: 'x', calibration: 'something-new' })]);
     render(<ThresholdsTab />);
     expect((await screen.findByTestId('thresholds-calibration-note')).textContent).toBe('Measured on model A; the indexes use model B.');
-    expect(within(screen.getByTestId('threshold-story_tau')).getByText('not measured on the live model')).toBeTruthy();
+    expect(within(screen.getByTestId('threshold-story_tau')).getByText('no bge-m3 positive labels')).toBeTruthy();
     expect(within(screen.getByTestId('threshold-llm_conf')).getByText('not an embedding threshold')).toBeTruthy();
     expect(within(screen.getByTestId('threshold-x')).getByText('something-new')).toBeTruthy();
   });

@@ -1377,3 +1377,55 @@ lapsed domains whose feed title had shared an acronym or was a bare domain:
 203 rows. The staging record stays a record: a row drawn from it is
 measured again, never registered on the old reading. Detail:
 `native/collectors/OSINT_SOURCES_BATCH_94_PARTIES_UNIONS_MORE.md`.
+
+## 2026-12-23: batch 100, Japanese open-data rows from the pasted source audit
+
+A multi-agent audit of the pasted health, disaster, environment, crime,
+geospatial, transport, IoT, social, statistics, finance, security and
+international source lists separated already-covered portals from real-data
+gaps and ineligible sources (paid, restricted, classified, PDF-only, dead or
+no machine-readable endpoint). Batch 100 registered 117 verified rows from the
+eligible gaps: 14 `hp3b100_jpgeo` (keyless ODPT endpoints, WorldPop JPN, JAXA
+CMR STAC, CDDIS CMR STAC, e-Stat dashboard indicators, XRAIN master levels and
+GSI elevation/reverse-geocoder pivots), 11 `hp3b100_jpstats` (JCG accident
+CSVs, JPX historical xlsx and NPA 2025 crime tables), and 92 `hp3b100_jpmlit`
+(MLIT 2021 road traffic census city and prefecture tables). All 117 probes
+passed, emit audits stored 502,254 distinct rows, and the registry floor moved
+to 257,826 (257,808 static). Detail:
+`native/collectors/OSINT_SOURCES_BATCH_100_JP_OPEN_DATA.md`.
+
+## 2026-12-24: batch 101, Japanese disaster/water/radiation APIs and defect repairs
+
+35 hpengine rows across `hp3b101_jpdisaster` (12: NIED K-NET/KiK-net CSRF
+station API via the new session/form engine support, Hi-net AQUA monthly CMT
+tables, J-SHIS point/mesh and reference APIs) and `hp3b101_jpwater` (23: MLIT
+river station/catalogue JSON, MOE envraddb Cs-137 monthly CSVs for 10 media),
+all probed 35/35 PASS and stored 11,014 records with 0 collisions. Added
+`jma-tide-hourly` (JMA genbo/sokuho fixed-width hourly files, 75 stations) and
+`eas-nhk-news-cat2`; repaired `edinet-filings` (body StatusCode 401/403),
+`npa-missing-persons` (R07 publications path), `nhk-world-rss` (NHK World JSON
+API, 1,578 items), `jartic-traffic` (live traffic-jam forecasts), and
+`OPENSKY_STATES_ALL` (OAuth2). Registry floor 257,863 / static 257,845. Detail:
+`native/collectors/OSINT_SOURCES_BATCH_101_JP_DISASTER_WATER.md`.
+
+## 2026-12-24 follow-up: nine live collectors close the batch-101 gaps
+
+Added hand-written collectors: `idwr-weekly-provisional` (1,340 rows),
+`jma-tide-prediction` (2,868), `estat-medical-latest`/`estat-isa-latest`/
+`estat-corrections-latest` (latest-date resolvers; medical 101, corrections 218,
+ISA resolves 132 files and stored 108,910 rows before a 1,000 s audit timeout),
+`mlit-river-water-quality` (CSRF/async water-quality download pivot, 12 rows
+for test station), `nies-tenbou-gisplus` (140,872 rows, latest year per series,
+all archive members), `nies-gio-ghg-inventory` (5,548 rows), and
+`mhlw-ndb-open-data` (2,351-file catalogue across 12 rounds). All verify via
+`audit_registry_emit` except the noted slow ISA full run; registry 257,872 /
+static 257,854. Detail: `native/collectors/OSINT_SOURCES_BATCH_101_JP_DISASTER_WATER.md`.
+
+## 2026-12-23: batch 102, Japanese entity-level corporate/legal/property/licensing/procurement sweep
+
+554 rows across `hp3b102_jpcorp` (91), `hp3b102_jplegal2` (277), `hp3b102_jpprop`
+(41), `hp3b102_jplic` (85) and `hp3b102_jpproc` (60), covering 492 distinct live
+endpoints; 554/554 probe PASS and 554 OK in emit audit with 618,895 records
+(the duplicate MIC political-funding index row was dropped at final lint).
+On the branch before merge, registry 258,427 / static 258,409. Detail:
+`native/collectors/OSINT_SOURCES_BATCH_102_JP_ENTITY_RECORDS.md`.

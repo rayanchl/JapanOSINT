@@ -1,0 +1,45 @@
+id	url	reason
+JO102_JPLEGAL2_FUNDING_AKITA	https://www.pref.akita.lg.jp/pages/archive/100192	NET_ERR: TLS certificate verify failed (probe_hp_batch)
+JO102_JPLEGAL2_FUNDING_FUKUSHIMA	https://www4.pref.fukushima.jp/sec/62010a/syuushihoukokusyo.html	NET_ERR: TLS certificate verify failed (probe_hp_batch)
+JO102_JPLEGAL2_PROC_JCG_SUSPENSIONS	https://www.kaiho.mlit.go.jp/ope/tyoutatu/tyoutatu.html	dropped after probe classified the page xml:li (13) rather than html anchors
+id|url|reason
+JO102_JPLEGAL2_PROF_GYOSEI_RENGO_EXCLUDED|https://www.gyosei.or.jp/about/disclosure/discipline|URL already present in sweep97_exclude_urls.txt (existing batch28 JO28_PROF_GYOSEI discipline source)
+JO102_JPLEGAL2_PROF_SHIHOSHOSHI_DIS_EXCLUDED|https://www.shiho-shoshi.or.jp/association/release/dis_list/|URL already present in sweep97_exclude_urls.txt (existing judicial scrivener discipline disclosure source)
+JO102_JPLEGAL2_PROF_CHOSASHI_HTTPS_REJECT|https://chosashi.or.jp/gaiyou/disclosure_new/|probe NET_ERR CERTIFICATE_VERIFY_FAILED on https; accepted over http:// where the page answers 200 with the same 9 case links
+JO102_JPLEGAL2_PROF_BENGOSHI_CHIBA_TOPIC|https://www.chiba-ben.or.jp/news/2026/000958.html|single news article, not a list; Chiba bar news index is unfiltered across all topics and exposes no discipline-only listing
+JO102_JPLEGAL2_PROF_BENGOSHI_ICHIBEN_TOPIC|https://www.ichiben.or.jp/news/oshirase/news/2026100231226.html|individual sanction announcement only; Ichiben yearly news archive is not filtered to discipline
+JO102_JPLEGAL2_PROF_BENGOSHI_TOBEN_INDEX|https://www.toben.or.jp/message/seimei/|president-statement index, not a disciplinary list; Tokyo bar discipline publications are individual PDFs with no dedicated index page
+JO102_JPLEGAL2_PROF_BENGOSHI_NICHIBENREN|https://www.nichibenren.or.jp/legal_advice/petition/chokai/|explains the discipline system and says announcements appear in 官報 and 自由と正義; no online list of sanctions
+JO102_JPLEGAL2_PROF_BENGOSHI_KANPO|https://www.kanpo.go.jp/|daily gazette front page; no discipline-filterable announcement index or stable list endpoint
+JO102_JPLEGAL2_PROF_BENGOSHI_OSAKA_INDEX|https://www.osakaben.or.jp/info/|general association news index; no discipline-only listing
+JO102_JPLEGAL2_PROF_CPA_JICPA_INDEX|https://jicpa.or.jp/news/information/|URL already present in sweep97_exclude_urls.txt; JICPA publishes sanctions as scattered individual news PDFs and no dedicated list page was found
+JO102_JPLEGAL2_PROF_CPA_JICPA_SELFREG|https://jicpa.or.jp/about/activity/self-regulatory/|overview of self-regulation, not a list of sanction cases
+JO102_JPLEGAL2_PROF_GYOSEI_OSAKA|https://osaka-gyoseishoshi.or.jp/|host unreachable from the probe environment (No route to host)
+JO102_JPLEGAL2_PROF_GYOSEI_AICHI|https://www.aichi-gyosei.or.jp/|site navigation links no discipline or disclosure page; news list is unfiltered
+JO102_JPLEGAL2_HEALTH_KOSEI_HOKKAIDO_TORIKESHI_SOTO|https://kouseikyoku.mhlw.go.jp/hokkaido/gyomu/gyomu/hoken_kikan/toroku_torikeshisoto_ichiran.html|page currently carries no file link for the cancellation-equivalent list
+JO102_JPLEGAL2_HEALTH_KOSEI_KYUSHU_HOUDOU|https://kouseikyoku.mhlw.go.jp/kyushu/houdou/|press-release index mixes awards and other topics; anchors carry no stable discipline path filter
+JO102_JPLEGAL2_HEALTH_KOSEI_TOKAIHOKURIKU_SHINKI|https://kouseikyoku.mhlw.go.jp/tokaihokuriku/newpage_00345.html|new-designation list, not a sanction list; out of scope
+JO102_JPLEGAL2_PREF_TAKKEN_KYOTO_CURRENT|https://www.pref.kyoto.jp/kenchiku/16000036.html|KEY_MISSING: header cells end with ideographic space U+3000 and probe strips keys, so no declared title/id/date key can match; table itself 2 rows
+JO102_JPLEGAL2_PREF_TAKKEN_KYOTO_OLDER|https://www.pref.kyoto.jp/kenchiku/16000036.html|KEY_MISSING: header cells end with ideographic space U+3000 and probe strips keys, so no declared title/id/date key can match; table itself 1 row
+JO102_JPLEGAL2_PREF_KENCHIKUSHI_CHIBA_TORIKESHI|https://www.pref.chiba.lg.jp/kenchiku/jouhoukoukai/shihoushobun/|KEY_MISSING: header cells end with ideographic space U+3000 and probe strips keys, so no declared title/id/date key can match; table itself 5 rows
+JO102_JPLEGAL2_PREF_TAKKEN_AICHI|http://www.pref.aichi.jp/soshiki/toshi-somu/takken-kantoku.html|302 redirect loop to the same URL (Imperva/Incapsula anti-bot); no response served
+JO102_JPLEGAL2_PREF_KENSETSU_AICHI|https://www.pref.aichi.jp/soshiki/toshi-somu/kantoku.html|302 redirect loop to the same URL (Imperva/Incapsula anti-bot)
+JO102_JPLEGAL2_PREF_KENCHIKUSHI_AICHI|https://www.pref.aichi.jp/soshiki/kenchikushido/kenchikushihou-shobun.html|302 redirect loop to the same URL (Imperva/Incapsula anti-bot)
+JO102_JPLEGAL2_PREF_SANPAI_OSAKA_TORIKESHI|https://www.pref.osaka.lg.jp/o120060/sangyohaiki/sanpai/torikeshishobun.html|only an xlsx download link; no HTML table or list
+JO102_JPLEGAL2_PREF_SANPAI_OSAKA_JIUDAI|https://www.pref.osaka.lg.jp/o120060/sangyohaiki/sanpai/torikeshishobun_judai.html|three press-release PDFs and a link to the xlsx; no HTML table
+JO102_JPLEGAL2_PREF_SANPAI_SAGA|https://www.pref.saga.lg.jp/kiji00314085/index.html|sanctions are prose paragraphs inside page text; no table and no case anchors
+JO102_JPLEGAL2_PREF_KENCHIKUSHI_HYOGO|https://web.pref.hyogo.lg.jp/ks29/wd30_000000047.html|only three PDFs (disciplinary list, office list, revocations); no HTML table
+JO102_JPLEGAL2_PREF_KENCHIKUSHI_HOKKAIDO|https://www.pref.hokkaido.lg.jp/kn/ksd/175496.html|two PDF links only; no HTML table
+JO102_JPLEGAL2_PREF_TAKKEN_NARA|https://www.pref.nara.lg.jp/n155/4460.html|links to a portal and the MLIT negative-information search; no table or case anchors
+JO102_JPLEGAL2_PREF_TAKKEN_OKAYAMA|https://www.pref.okayama.lg.jp/page/detail-70300.html|links to standards PDFs and the MLIT search only; no case list
+JO102_JPLEGAL2_PREF_TAKKEN_FUKUOKA|https://www.pref.fukuoka.lg.jp/contents/takkensyobun.html|yearly PDF files only; no HTML table
+JO102_JPLEGAL2_PREF_KENSETSU_KYOTO|https://www.pref.kyoto.jp/kensetugyo/kensetugyoukyoka/kantokuzyobun.html|criteria and PDF links only; no case table
+JO102_JPLEGAL2_PREF_KENSETSU_TOKUSHIMA|https://www.pref.tokushima.lg.jp/jigyoshanokata/kendozukuri/kensetsu/7304817|PDF attachments only; no HTML table
+JO102_JPLEGAL2_PREF_MEISHITEISHI_NAGOYA|https://www.chotatsu.city.nagoya.jp/DENCHO/PPJ/PPJ0070_0010/|JavaScript-rendered procurement shell; no server-rendered table
+JO102_JPLEGAL2_PREF_KAIGO_CHIBA|https://www.pref.chiba.lg.jp/koufuku/kaigohoken/service/seido/shiteitorikeshi.html|page states there is no information; no list
+JO102_JPLEGAL2_PREF_TAKKEN_MIE_BOSH|http://www.pref.mie.lg.jp/GYOHSEI/000070979.htm|Mie futrieki-disposition page is a disposition-standard outline entry, not a named case list
+JO102_JPLEGAL2_PREF_TAKKEN_MIE_SHIHI|http://www.pref.mie.lg.jp/GYOHSEI/000070978.htm|Mie futrieki-disposition page is a disposition-standard outline entry, not a named case list
+JO102_JPLEGAL2_PREF_TAKKEN_MIE_TORIKESHI|http://www.pref.mie.lg.jp/GYOHSEI/000070980.htm|Mie futrieki-disposition page is a disposition-standard outline entry, not a named case list
+JO102_JPLEGAL2_PREF_YAKUJI_NONE|-|no prefectural pharmacy or pharmaceutical administrative-sanction HTML list/table found; hits were notices, PDFs, open-data summaries or archives
+JO102_JPLEGAL2_PREF_KAIGO_NONE|-|no prefectural care-service designation-revocation HTML list/table found; hits were individual press releases or PDFs
+JO102_JPLEGAL2_PREF_KAIGOSHIN_NONE|-|no public prefectural list of care-manager registration eliminations found; only procedure and form pages

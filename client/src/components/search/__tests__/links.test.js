@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  parseServiceEntities, buildLinkIndex, linkState, linkRelations, servicesForEntity,
+  parseServiceEntities, buildLinkIndex, linkState, servicesForEntity,
   entitiesForService, entityFacts, parseCoordinates, runEntities,
 } from '../links.js';
 
@@ -62,20 +62,21 @@ describe('linkState (hover highlighting)', () => {
   it('is inert with nothing hovered', () => {
     expect(linkState(null, svc('DOMAIN_WHOIS'), idx)).toBeNull();
   });
-  it('hovering an entity lights the services called for it and dims the rest', () => {
+  it('hovering an entity lights that entity\'s tags only, never its services', () => {
+    expect(idx.byEntity.get('example.com').has('DOMAIN_WHOIS')).toBe(true);
     const h = ent('example.com');
-    expect(linkState(h, svc('DOMAIN_WHOIS'), idx)).toBe('linked');
-    expect(linkState(h, svc('PERSON_SEARCH'), idx)).toBe('dim');
-    expect(linkState(h, ent('example.com'), idx)).toBe('self');
-    expect(linkState(h, ent('rayan chouial'), idx)).toBe('dim');
-    expect(linkRelations(h, svc('DOMAIN_WHOIS'), idx)).toContain('called');
+    expect(linkState(h, svc('DOMAIN_WHOIS'))).toBeNull();
+    expect(linkState(h, svc('PERSON_SEARCH'))).toBeNull();
+    expect(linkState(h, ent('example.com'))).toBe('self');
+    expect(linkState(h, ent('rayan chouial'))).toBeNull();
   });
-  it('hovering a service lights the entities it was called for or found', () => {
-    const h = svc('DOMAIN_WHOIS');
-    expect(linkState(h, ent('example.com'), idx)).toBe('linked');
-    expect(linkState(h, ent('r@example.com'), idx)).toBe('linked');
-    expect(linkState(h, ent('rayan chouial'), idx)).toBe('dim');
-    expect(linkState(h, svc('DOMAIN_WHOIS'), idx)).toBe('self');
+  it('hovering a service lights that one tag only, never the entities it was called for', () => {
+    const h = { ...svc('DOMAIN_WHOIS'), id: 'a' };
+    expect(linkState(h, ent('example.com'))).toBeNull();
+    expect(linkState(h, ent('r@example.com'))).toBeNull();
+    expect(linkState(h, { ...svc('DOMAIN_WHOIS'), id: 'a' })).toBe('self');
+    expect(linkState(h, { ...svc('DOMAIN_WHOIS'), id: 'b' })).toBeNull();
+    expect(linkState(h, { ...svc('PERSON_SEARCH'), id: 'a' })).toBeNull();
   });
 });
 

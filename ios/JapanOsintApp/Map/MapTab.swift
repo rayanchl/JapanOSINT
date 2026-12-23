@@ -77,6 +77,8 @@ struct MapTab: View {
     @State private var windModel = WindModel()
     @State private var rainTiles = TileLoadStatus()
     @State private var cloudTiles = TileLoadStatus()
+    /// Tile/image load counts of raster-modality server layers.
+    @State private var rasterStatusBook = LayerRasterStatusBook()
     @AppStorage(WorldOverlayKeys.rainRadar)      private var rainOn = false
     @AppStorage(WorldOverlayKeys.wind)           private var windOn = false
     @AppStorage(WorldOverlayKeys.clouds)         private var cloudsOn = false
@@ -424,18 +426,28 @@ struct MapTab: View {
             viewport.size = size
         }
         .overlay {
-            WorldMapOverlays(
-                proxy: proxy,
-                viewport: viewport,
-                rain: rainModel,
-                clouds: cloudsModel,
-                wind: windModel,
-                rainTiles: rainTiles,
-                cloudTiles: cloudTiles,
-                rainOn: rainOn,
-                cloudsOn: cloudsOn,
-                windOn: windOn
-            )
+            ZStack {
+                // Raster-modality server layers (imagery the features carry),
+                // under the weather overlays.
+                LayerRasterOverlay(
+                    proxy: proxy,
+                    viewport: viewport,
+                    layers: rasterLayers,
+                    statusBook: rasterStatusBook
+                )
+                WorldMapOverlays(
+                    proxy: proxy,
+                    viewport: viewport,
+                    rain: rainModel,
+                    clouds: cloudsModel,
+                    wind: windModel,
+                    rainTiles: rainTiles,
+                    cloudTiles: cloudTiles,
+                    rainOn: rainOn,
+                    cloudsOn: cloudsOn,
+                    windOn: windOn
+                )
+            }
         }
         // Region dossier: a long-press is deliberate (a tap selects pins,
         // a drag pans), so one opens it — as the web client does on touch.
@@ -1033,7 +1045,7 @@ struct MapTab: View {
             Spacer()
 
             let heat = heatmapRecordCount
-            Text(featureCountText(heat: heat))
+            Text(featureCountText(heat: heat) + rasterNoteText)
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
@@ -1227,6 +1239,45 @@ struct MapTab: View {
             }
         }
         return out
+    }
+
+    // MARK: - Raster modality
+
+    /// Imagery each active raster-modality layer's features carry (tile
+    /// templates or georeferenced image URLs, as the site reads them). The
+    /// features themselves still draw as footprints through `visibleFeatures`.
+    private var rasterLayers: [LayerRasterEntry] {
+        var out: [LayerRasterEntry] = []
+        for id in settings.activeLayerIds.sorted() {
+            guard registry.layer(for: id)?.renderModality == .raster,
+                  let feats = featuresByLayer[id] else { continue }
+            out.append(LayerRasterEntry(
+                sources: LayerRasterSources.resolve(layerId: id, features: feats),
+                opacity: settings.opacity(for: id)
+            ))
+        }
+        return out
+    }
+
+    /// In-band raster notices for the footer: a raster layer whose records
+    /// carry no imagery URL (the site's `no_raster_url`), and failed loads.
+    private var rasterNoteText: String {
+        var parts: [String] = []
+        for entry in rasterLayers {
+            let s = entry.sources
+            let name = registry.layer(for: s.layerId).map { registry.displayName(for: $0) } ?? s.layerId
+            if s.isEmpty {
+                if s.scanned > 0 {
+                    parts.append("\(name): none of \(s.scanned.formatted()) records carries a tile template or georeferenced image URL, so no imagery is drawn; footprints shown")
+                }
+            } else {
+                let f = rasterStatusBook.failures(for: s.statusIds)
+                if f.count > 0 {
+                    parts.append("\(name): \(f.count.formatted()) imagery load\(f.count == 1 ? "" : "s") failed (\(f.lastError ?? "error"))")
+                }
+            }
+        }
+        return parts.isEmpty ? "" : " · " + parts.joined(separator: " · ")
     }
 
     /// Records currently aggregated into heatmap cells (in-band, so the

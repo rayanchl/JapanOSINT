@@ -102,8 +102,13 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
   for (int rr = reiwa; rr >= reiwa - 2 && !rows; rr--) {
     char url[256];
+    /* The old /safetylife/seianki/fumei/R0N*_csv.csv path stayed frozen at R06
+     * (2024) and 404s for newer editions. The live CSV is published under
+     * /publications/statistics/safetylife/R0Nyukuefumeisha.csv and linked from
+     * yukue.html; the same parser handles its 5-year cross-tab (measured
+     * 2026-12-24: R07 live, 2021-2025, total 80,486). */
     snprintf(url, sizeof url,
-      "https://www.npa.go.jp/safetylife/seianki/fumei/R0%dyukuefumeisha_csv.csv", rr);
+      "https://www.npa.go.jp/publications/statistics/safetylife/R%02dyukuefumeisha.csv", rr);
     http_response r = {0};
     int rc = http_request(ctx->http, "GET", url, NULL, NULL, 0, TIMEOUT_MS, 0, &r);
     if (rc != 0 || r.status < 200 || r.status >= 300 || !r.body) {

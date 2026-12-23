@@ -1,0 +1,76 @@
+# docs/embed-eval-queries-en.tsv — 66 English queries for tools/embed_eval.py.
+#
+# population<TAB>query<TAB>pivot id (one id each; the id is the card the query was written from).
+#
+# HOW THESE WERE MADE (2026-12-23). A seeded random sample of entity-pivot cards (the text the service
+# index embeds, `japanosint --dump-source-cards`); a Claude subagent wrote one English query per card it could
+# serve faithfully, from the card's own text only; the id was checked to be a registered entity pivot.
+# No query was tuned against a model. LIMITS: written from the card, so wording overlaps the card more
+# than a real user's would; near-identical cards (WEKO3 tenants, state registers) make some labels
+# ambiguous by design — another id may answer equally well; one id per query, so recall here is a lower bound.
+en	what treatment processes does a US public water utility run at each of its plants	EPA_SDWIS_TREATMENT
+en	daily data gaps and overlaps for a seismic station at the Swiss national network	EIDA_WFCATALOG_ETHZ
+en	percent availability and sampling rate per channel for a station held by the Potsdam archive	EIDA_WFCATALOG_GEOFON
+en	find peer-reviewed open access monographs by topic with ISBN and licence	DOAB_SEARCH_PIVOT
+en	search Austrian federal statutes by title with ELI link and amendment dates	AT_RIS_BUNDESRECHT
+en	which companies registered a given chemical in Europe and at what tonnage band	EU_ECHA_SUBSTANCES
+en	list all Swiss federal ordinances and treaties dated in March 2019	CH_FEDLEX_ACTS_BY_DATE
+en	which publisher owns this DOI prefix	CROSSREF_MEMBERS
+en	list of publications a researcher has claimed on their ORCID profile	ORCID_WORKS
+en	look up an Argentine tax ID number to see the registered name and fiscal address	AR_AFIP_PADRON
+en	mandatory airworthiness directive for an aircraft type with compliance deadline	EU_EASA_AIRWORTHINESS_DIRECTIVES
+en	find Stack Overflow users by name with reputation and account age	STACKEXCHANGE_USERS
+en	is this person or company on the European Union financial sanctions list	EU_SANCTIONS
+en	Japanese artist community posts under a specific hashtag on the Mastodon-style site	PAWOO_TAG_TIMELINE
+en	which buildings and roads use this map node as part of their geometry	OSM_API_NODE_PARENT_WAYS
+en	Spanish road cameras and incident map near the French border	CAM_ES_DGT_TRAFFIC
+en	climate advisories and bulletins from the East Africa regional geoportal with download links	ICPAC_GEONODE_DOCUMENTS
+en	who sits on the board and who are the shareholders of a Czech company by its IČO	CZ_ARES_VR_BODIES
+en	find a university by name with its ROR id, parent institutions and citation counts	OPENALEX_INSTITUTIONS
+en	Nigerian company registration lookup with RC number and registered address	NG_CAC_COMPANY_SEARCH
+en	expand a Japanese subject heading into broader and narrower terms with kana readings	jp-ndl-authority-subject
+en	which company submitted the application behind a pesticide or novel food opinion in Europe	EU_EFSA_OUTPUTS
+en	check an Ethereum wallet's balance and whether it is a verified contract, no API key	BLOCKSCOUT_ETH_ADDRESS
+en	reports of severe turbulence and icing from pilots in flight	AVWX_PIREP
+en	Austrian appeals court rulings on asylum and immigration decisions	RIS_JUD_BVWG
+en	where have research vessels recorded marine species sightings, with depth and coordinates	OBIS_MARINE_OCCURRENCE
+en	who won World Bank financed contracts in a given borrower country	WORLDBANK_PROC_NOTICES
+en	Norwegian street address with municipality, gnr and bnr cadastral numbers	NO_GEONORGE_ADDRESSES
+en	search company and court records across Brazil, Mexico, Argentina, Chile and Colombia	LATAM_REGISTRY
+en	is this IBAN valid and which bank and BIC does it belong to	OPENIBAN_VALIDATE
+en	theses and bulletin papers by an author at Jissen Women's University	JO91_WEKO_JISSEN
+en	Tajikistan company lookup by tax number and registration status	TJ_COMPANY_REGISTRY
+en	articles written by Japanese engineers about a particular technology tag	QIITA_TAG_ITEMS
+en	Japanese journal papers and conference proceedings search with volume and pages	CINII_RESEARCH_ARTICLES_SEARCH_PIVOT
+en	health inspection grades and violations for a New York City eatery	US_NYC_RESTAURANT_INSPECTIONS
+en	company lookup in Dubai, Saudi Arabia, Qatar, Turkey and Israel business registers	GULF_REGISTRY
+en	Utah company with its registered agent and principals	US_UT_BUSINESS_SEARCH
+en	consumer complaints against a business filed with a state attorney general in Washington	JO29B_WA_AG_CONSUMER_COMPLAINTS_SEARCH
+en	what penalties or enforcement actions were taken against a specific drinking water system	EPA_SDWIS_ENFORCEMENT
+en	search offshore leaks database for shell companies and officers	ICIJ_OFFSHORE
+en	how much money did Slovenian government bodies pay a specific supplier each month	SI_ERAR_PAYMENTS
+en	research papers from Tokyo University of Agriculture by author name	JO91_WEKO_NODAI
+en	Japanese library how-to guides for researching a topic like disaster prevention	JPN_NDL_CRD_MANUAL_PIVOT
+en	abuse contact email and country for an autonomous system number	BGPVIEW_ASN_DETAIL
+en	which websites embed this Google Analytics id in their page source	PUBLICWWW_SOURCE_SEARCH
+en	how many axles does a Dutch truck have and what are the permitted axle loads from its plate	RDW_VEHICLE_AXLES
+en	find the real homeserver behind a Matrix vanity domain	MATRIX_WELLKNOWN_CLIENT_PIVOT
+en	look up MX and TXT records for a domain through a public encrypted resolver	DOH_RESOLVE
+en	podcast feed subscriber counts from a non-Apple directory	GPODDER_SEARCH
+en	when was a git repository first archived and was it later deleted	SWH_ORIGIN_VISITS_PIVOT
+en	waveform archive quality for a German seismic station used for nuclear test monitoring	EIDA_WFCATALOG_BGR
+en	find a Nigerian business by name and get its RC number	NG_CAC_SEARCH
+en	search the European Commission index of internal documents even if the text is withheld	EU_DOCUMENTS_REGISTER
+en	search public source code on GitHub for a leaked internal hostname or API key	GREP_APP_CODE
+en	which prefix covers this IP and could it be a BGP hijack	BGP_PREFIX_SEARCH
+en	routing table entry with AS path for a prefix as seen by different route collectors	RIPESTAT_LOOKING_GLASS
+en	archived pages of a site when the Wayback Machine has none	COMMONCRAWL_INDEX
+en	Yokohama City University repository papers by researcher name	JO35_WEKO_YCU
+en	geocode a place name and get the OSM object id and bounding box	OPENSTREETMAP_NOMINATIM
+en	Estonian land parcel with area and permitted use	EE_LAND_BOARD_CADASTRE
+en	Connecticut property assessed value versus appraised value for land and buildings	CT_PARCEL_CAMA_DATA
+en	do palm oil or logging concessions overlap with recent deforestation alerts	GLOBAL_FOREST_CONCESSIONS
+en	who are the officers and directors of a Florida corporation	US_FL_SUNBIZ_ENTITY
+en	which country's exclusive economic zone contains these coordinates	MARINE_REGIONS_BY_COORD
+en	German member of parliament by name and the mandates and parties they held	DE_ABGEORDNETENWATCH
+en	Australian court decisions full-text search	COURT_AUSTLII
