@@ -3,9 +3,11 @@
  * Every cut-off a vector comparison is judged against (entity merge
  * candidates, story joining, semantic alerts, record relevance, suggestions,
  * the id resolver, camera duplicates, the repair gate, the corpus KNN arm)
- * used to be a named constant with its own getenv() in its own module. None
- * of them has been measured on the production model, so an operator needs to
- * move them while the server runs, and see which value is in force and why.
+ * used to be a named constant with its own getenv() in its own module. The
+ * e5-2026-10-23 positives did not transfer to the live bge-m3 model (whose
+ * unrelated band was measured 2026-12-23, no positives yet), so an operator
+ * needs to move them while the server runs and see which value is in force
+ * and why.
  *
  * Resolution, per key, on every threshold_get():
  *   1. a runtime override in settings_thresholds (written by

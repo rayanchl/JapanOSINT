@@ -133,6 +133,65 @@ IXF_TPIX	reference-dataset	2592000	86400	reference word: register	TPIX Warsaw �
 IZMIR_OPENDATA_ORGS	dataset-catalogue	604800	86400	url shape	Izmir Metropolitan Municipality open data — publishing departments
 IZMIR_ROADS_BY_DISTRICT	reference-dataset	2592000	86400	reference word: Municipalit	Izmir Metropolitan Municipality — road counts by district and neighbourhood
 JM_DATA_GOV_JM_CATALOG	dataset-catalogue	604800	86400	url shape	Government of Jamaica — open data catalogue
+JO100_WORLDPOP_JPN	declared-static	604800	604800	declared 604800 s, no volatile word	WorldPop — Japan population grid datasets 2000-2020
+JO101_JSHIS_DSTRCT_PHYS	declared-static	604800	604800	declared 604800 s, no volatile word	NIED J-SHIS — deep ground structure property profiles
+JO101_JSHIS_SSTRCT_PHYS	reference-dataset	2592000	604800	reference word: classification	NIED J-SHIS — shallow ground landform classification table
+JO101_MLIT_RIVER_KEN	reference-dataset	2592000	604800	reference word: code list	MLIT river database — prefecture code list
+JO101_MLIT_RIVER_STATIONS_DAM	reference-dataset	2592000	604800	reference word: station	MLIT river database — dam/weir station register
+JO101_MLIT_RIVER_STATIONS_GW	reference-dataset	2592000	604800	reference word: station	MLIT river database — groundwater station register
+JO101_MLIT_RIVER_STATIONS_SNOW	reference-dataset	2592000	604800	reference word: station	MLIT river database — snow-depth station register
+JO101_MLIT_RIVER_STATIONS_WQ	reference-dataset	2592000	604800	reference word: station	MLIT river database — water-quality and sediment station register
+JO101_MLIT_RIVER_SUIKEI	reference-dataset	2592000	604800	reference word: code list	MLIT river database — river basin code list
+JO102_JCORP_FSA_DAIRI_D	reference-dataset	2592000	604800	reference word: register	FSA — Rokin Bank Agency licence register
+JO102_JCORP_FSA_FOREIGN_CCP	reference-dataset	2592000	604800	reference word: register	FSA — Foreign Securities Clearing Organisations register
+JO102_JCORP_FSA_FURIKAE	reference-dataset	2592000	604800	reference word: register	FSA — Transfer Institutions register
+JO102_JCORP_FSA_IMRS	reference-dataset	2592000	604800	reference word: register	FSA — Investment Management Business Contractors register
+JO102_JCORP_FSA_KANSAHOJIN	reference-dataset	2592000	604800	reference word: Limite	FSA — Limited Liability Audit Corporations register
+JO102_JCORP_FSA_KIGYOUKACHITANPOKEN	reference-dataset	2592000	604800	reference word: register	FSA — Enterprise Value Security Trust Companies licence register
+JO102_JCORP_FSA_KINYUUSHOUHINTORIHIKISEISAN	reference-dataset	2592000	604800	reference word: register	FSA — Securities Clearing Organisations register
+JO102_JCORP_FSA_MUJIN	reference-dataset	2592000	604800	reference word: register	FSA — Mutual Loan (Mujin) Companies licence register
+JO102_JCORP_FSA_SHIKINSEISAN	reference-dataset	2592000	604800	reference word: register	FSA — Funds Clearing Organisations register
+JO102_JCORP_FSA_SHINKINDENDAI_TOUROKU	reference-dataset	2592000	604800	reference word: register	FSA — Shinkin Bank Electronic Payment Agency register
+JO102_JCORP_FSA_SHITEIOYAGAISHA	reference-dataset	2592000	604800	reference word: register	FSA — Designated Parent Companies register
+JO102_JCORP_FSA_SHOUKENKINYU	reference-dataset	2592000	604800	reference word: register	FSA — Securities Finance Companies licence register
+JO102_JCORP_FSA_TANPOTSUKISHASAISHINTAKU	reference-dataset	2592000	604800	reference word: register	FSA — Secured Corporate Bond Trust Companies licence register
+JO102_JCORP_FSA_TOKUTEIKINYUSHIHYOU	reference-dataset	2592000	604800	reference word: register	FSA — Specified Financial Benchmark Administrators register
+JO102_JCORP_FSA_TORIHIKIKYOKA	reference-dataset	2592000	604800	reference word: register	FSA — Exchange Transaction Licensed Firms register
+JO102_JCORP_JSDA_MEMBERS	reference-dataset	2592000	604800	reference word: register	JSDA — Regular Members (securities firms) register
+JO102_JCORP_JSDA_TOKUBETSU	reference-dataset	2592000	604800	reference word: register	JSDA — Special Members register
+JO102_JCORP_JSDA_TOKUTEI	reference-dataset	2592000	604800	reference word: register	JSDA — Specified Business Members register
+JO102_JCORP_KANAGAWA_NPO_NINTEI	reference-dataset	2592000	2592000	reference word: 指定	Kanagawa — Certified, specially certified and designated NPO corporations
+JO102_JCORP_KOCHI_KENSETSU_MEIBO	reference-dataset	2592000	2592000	reference word: 所在地	Kochi — Construction business licence roster
+JO102_JCORP_MIYAGI_JOUKASOU	reference-dataset	2592000	2592000	reference word: register	Miyagi — Johkasou contractor register
+JO102_JCORP_MIYAGI_JOUKASOU_TOKUREI	reference-dataset	2592000	2592000	reference word: 所在地	Miyagi — Special Johkasou contractor notifications
+JO102_JCORP_MIYAGI_KENSETSU_HOKUBU	reference-dataset	2592000	2592000	reference word: 所在地	Miyagi — Construction licence holders (Hokubu region)
+JO102_JCORP_MIYAGI_KENSETSU_KESENNUMA	reference-dataset	2592000	2592000	reference word: 所在地	Miyagi — Construction licence holders (Kesennuma region)
+JO102_JCORP_MIYAGI_KENSETSU_OGAWARA	reference-dataset	2592000	2592000	reference word: 所在地	Miyagi — Construction licence holders (Ogawara region)
+JO102_JCORP_MIYAGI_KENSETSU_TOUBU	reference-dataset	2592000	2592000	reference word: 所在地	Miyagi — Construction licence holders (Toubu region)
+JO102_JPLEGAL2_KFS_SAIKETSU_124	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 124 (令和3年7月分から9月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_125	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 125 (令和3年10月分から12月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_126	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 126 (令和4年1月分から3月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_127	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 127 (令和4年4月分から6月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_128	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 128 (令和4年7月分から9月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_129	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 129 (令和4年10月分から12月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_130	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 130 (令和5年1月分から3月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_131	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 131 (令和5年4月分から6月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_132	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 132 (令和5年7月分から9月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_133	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 133 (令和5年10月分から12月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_134	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 134 (令和6年1月分から3月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_135	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 135 (令和6年4月分から6月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_136	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 136 (令和6年7月分から9月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_137	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 137 (令和6年10月分から12月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_138	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 138 (令和7年1月分から3月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_139	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 139 (令和7年4月分から6月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_140	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 140 (令和7年7月分から9月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_141	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 141 (令和7年10月分から12月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_142	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 142 (令和8年1月分から3月分)
+JO102_JPLEGAL2_KFS_SAIKETSU_143	declared-static	2592000	2592000	declared 2592000 s, no volatile word	National Tax Tribunal — published decisions, volume 143 (令和8年4月分から6月分)
+JO102_JPLEGAL2_MIC_HUNSO_COLOCATION_REC	declared-static	604800	604800	declared 604800 s, no volatile word	MIC Telecommunications Dispute Resolution Council — 電気通信紛争処理委員会の総務大臣に対する勧告
+JO102_JPLEGAL2_MIC_HUNSO_MVNO_REC	declared-static	604800	604800	declared 604800 s, no volatile word	MIC Telecommunications Dispute Resolution Council — 電気通信紛争処理委員会の総務大臣に対する勧告
+JO102_JPLEGAL2_MIC_HUNSO_NTT_DOCOMO_WHOLESALE	declared-static	604800	604800	declared 604800 s, no volatile word	MIC Telecommunications Dispute Resolution Council — 総務大臣からの諮問に対する答申（卸電気通信役務の提供に関する裁定）
+JO102_JPPROP_CHOFU_FIXED_ASSET_LEDGER_R6	reference-dataset	2592000	604800	reference word: building	Chofu City fixed asset ledger R6 - asset-level land and building records
 JO28_104_NDB_OPENDATA_CLAIMS_XLSX	declared-static	7776000	7776000	declared 7776000 s, no volatile word	NDB Open Data (Claims / Health Checkup Database)
 JO28_124_JTSB_RAILWAY_ACCIDENT_SEARCH	declared-static	604800	604800	declared 604800 s, no volatile word	JTSB Railway Accident Report Search
 JO28_131_MOE_WATER_QUALITY_MONITORING	declared-static	2592000	2592000	declared 2592000 s, no volatile word	MOE Public Water Body Water Quality Monitoring Results
@@ -159462,6 +159521,7 @@ lv-data-gov-lv-org-vides-parraudzibas-valsts-birojs	dataset-catalogue	604800	864
 lv-data-gov-lv-orgs	dataset-catalogue	604800	86400	url shape	data.gov.lv — orgs (Latvia)
 manga-net-cafes	declared-static	2592000	2592000	declared 2592000 s, no volatile word	Manga / Net Cafes
 manhole-covers	declared-static	2592000	2592000	declared 2592000 s, no volatile word	Manhole Cards
+mhlw-ndb-open-data	declared-static	604800	604800	declared 604800 s, no volatile word	MHLW NDB Open Data — file catalogue
 mlit-c02-ports	declared-static	2592000	2592000	declared 2592000 s, no volatile word	MLIT C02 Ports
 mlit-dam	declared-static	604800	604800	declared 604800 s, no volatile word	MLIT Dam Data
 mlit-n02-stations	declared-static	2592000	2592000	declared 2592000 s, no volatile word	MLIT N02 Rail Stations
