@@ -54,7 +54,7 @@ export default function EntitiesPage() {
     if (arms) {
       armsNote = arms.mode === 'hybrid'
         ? `fused ${arms.fusion || 'rrf'}: full-text ${arms.fts?.hits ?? 0} hit(s)${arms.fts?.total != null ? ` of ${arms.fts.total}` : ''}, vector ${arms.vector?.hits ?? 0} hit(s) — each arm's top ${arms.window ?? '?'}`
-        : `vector arm not used${arms.vector?.reason ? ` — ${arms.vector.reason}` : ''}; this is the plain full-text answer`;
+        : `vector arm not used${(arms.vector?.error ?? arms.vector?.reason) ? ` — ${arms.vector.error ?? arms.vector.reason}` : ''}; this is the plain full-text answer`;
     } else if (meta) {
       armsNote = `the server answered without a vector arm${meta.note ? ` — ${meta.note}` : ''}; this is the plain full-text answer`;
     }
