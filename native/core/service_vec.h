@@ -86,12 +86,12 @@
 
 /* Build or refresh the service index, INCREMENTALLY: a card whose text hash
  * is unchanged costs a hash compare, a changed one is re-embedded, at most
- * JO_SVEC_MAX_PER_RUN (default 4096; 0 = no cap) embeds per call, pivots
- * first. Each kind answers queries only once all of its cards are settled for
- * the registry as it stands (meta sig_<kind>), so a partial build never
- * answers from a fraction of a kind. A model or dimension change starts the
- * index over. Returns the number of cards indexed, 0 when inert (not an
- * error), negative on failure. */
+ * JO_SVEC_MAX_PER_RUN (default 12288 since 2026-12-22, was 4096; 0 = no
+ * cap) embeds per call, pivots first. Each kind answers queries only once
+ * all of its cards are settled for the registry as it stands (meta
+ * sig_<kind>), so a partial build never answers from a fraction of a kind.
+ * A model or dimension change starts the index over. Returns the number of
+ * cards indexed, 0 when inert (not an error), negative on failure. */
 int service_vec_build(db_handle *db);
 
 /* What a search may return. `kind` NULL/"" = every kind that is ready. */

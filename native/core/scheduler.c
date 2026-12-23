@@ -1649,6 +1649,10 @@ static int host_intern(const char *host) {
    * more: reddit 30 s, news.google.com 1.5 s) - a second would only wait out
    * the gap inside hostgate_acquire, which is the parking this avoids. */
   g_hcap[id] = hostgate_pace_ms(host) >= 1000 ? 1 : g_host_cap_default;
+  /* ...and never more workers than the host may have requests in flight
+   * (core/host_limits.def): the extra worker would only park in the gate. */
+  { int conc = hostgate_host_conc(host);
+    if (conc > 0 && conc < g_hcap[id]) g_hcap[id] = conc; }
   g_htab[k] = id;
   return id;
 }

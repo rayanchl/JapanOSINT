@@ -806,14 +806,19 @@ static long retry_after_decision(long status, long ra_ms, int timeout_ms) {
   return ra_ms > bound ? -1 : ra_ms;
 }
 
-typedef struct { long retry_after_ms; } hdr_state;
+typedef struct { long retry_after_ms; int content_range; } hdr_state;
 
 /* Sees every header of every hop. A status line starts a new response, so a
  * Retry-After from a redirect hop cannot leak onto the final one. */
 static size_t on_header(char *buf, size_t sz, size_t nm, void *ud) {
   size_t n = sz * nm;
   hdr_state *h = (hdr_state *)ud;
-  if (n >= 5 && strncmp(buf, "HTTP/", 5) == 0) { h->retry_after_ms = -1; return n; }
+  if (n >= 5 && strncmp(buf, "HTTP/", 5) == 0) {
+    h->retry_after_ms = -1; h->content_range = 0; return n;
+  }
+  /* A Content-Range makes a 206 a byte slice (http_status_complete()). */
+  static const char CR[] = "content-range:";
+  if (n >= sizeof CR - 1 && strncasecmp(buf, CR, sizeof CR - 1) == 0) h->content_range = 1;
   static const char K[] = "retry-after:";
   if (n > sizeof K - 1 && n < 256 && strncasecmp(buf, K, sizeof K - 1) == 0) {
     char v[256];
@@ -1119,7 +1124,9 @@ static int do_once(http_client *c, const char *method, const char *url,
    * table's agent whatever User-Agent the caller set; any other host keeps a
    * caller's header, else JO_USER_AGENT. */
   int ha = host_agent_index(url);
+  int sent_range = 0;          /* a caller's own byte Range: see range_slice */
   for (const char *const *h = headers; h && *h; ++h) {
+    if (!strncasecmp(*h, "Range:", 6)) sent_range = 1;
     if (ha >= 0 && !strncasecmp(*h, "User-Agent:", 11)) continue;
     hl = curl_slist_append(hl, *h);
   }
@@ -1134,7 +1141,7 @@ static int do_once(http_client *c, const char *method, const char *url,
   free(keyed);
   curl_easy_setopt(e, CURLOPT_WRITEFUNCTION, on_data);
   curl_easy_setopt(e, CURLOPT_WRITEDATA, &b);
-  hdr_state hs = { -1 };
+  hdr_state hs = { -1, 0 };
   curl_easy_setopt(e, CURLOPT_HEADERFUNCTION, on_header);
   curl_easy_setopt(e, CURLOPT_HEADERDATA, &hs);
   /* curl_easy_strerror() gives the CLASS ("SSL peer certificate or SSH remote
@@ -1278,6 +1285,7 @@ static int do_once(http_client *c, const char *method, const char *url,
   out->status = code;
   out->body = b.buf ? b.buf : calloc(1, 1);
   out->body_len = b.len;
+  out->range_slice = sent_range || hs.content_range;
   return 0;
 }
 
@@ -1369,7 +1377,7 @@ static int do_follow(http_client *c, const char *method, const char *url,
  * See http_memo_new() in httpclient.h. One mutex, a list, a byte budget. */
 typedef struct memo_ent {
   char *key; size_t key_len;
-  long status; char *body; size_t body_len;
+  long status; int range_slice; char *body; size_t body_len;
   struct memo_ent *next;
 } memo_ent;
 struct http_memo {
@@ -1433,6 +1441,7 @@ static int memo_get(http_memo *m, const char *method, const char *url,
       if (e->body_len) memcpy(b, e->body, e->body_len);
       b[e->body_len] = 0;
       out->status = e->status; out->body = b; out->body_len = e->body_len;
+      out->range_slice = e->range_slice;
       m->hits++;
       hit = 1;
     }
@@ -1463,7 +1472,7 @@ static void memo_put(http_memo *m, const char *method, const char *url,
   if (!e || !b) { free(e); free(b); free(k); pthread_mutex_unlock(&m->mu); return; }
   if (r->body_len) memcpy(b, r->body, r->body_len);
   b[r->body_len] = 0;
-  e->key = k; e->key_len = kl; e->status = r->status;
+  e->key = k; e->key_len = kl; e->status = r->status; e->range_slice = r->range_slice;
   e->body = b; e->body_len = r->body_len;
   e->next = m->head; m->head = e;
   m->bytes += r->body_len + kl;
@@ -1474,7 +1483,7 @@ static void memo_put(http_memo *m, const char *method, const char *url,
 int http_request(http_client *c, const char *method, const char *url,
                   const char *const *headers, const char *body, size_t body_len,
                   int timeout_ms, int retries, http_response *out) {
-  out->status = 0; out->body = NULL; out->body_len = 0;
+  out->status = 0; out->body = NULL; out->body_len = 0; out->range_slice = 0;
   /* Single choke point for the maintenance pod's verified URL-swap repairs:
    * a stored override transparently rewrites this outbound URL for every
    * collector with no per-collector edits. No-op unless an override matches. */
@@ -1573,6 +1582,9 @@ int http_request(http_client *c, const char *method, const char *url,
     int dangling_3xx = !hard && r.status >= 300 && r.status <= 399 && r.status != 304;
     int retryable = hard || (r.status >= 500 && r.status <= 599) || r.status == 429 ||
                     dangling_3xx;
+    /* A 429 drops the host to one request in flight for a while, for every
+     * caller (core/hostgate.h): the burst that drew it does not keep firing. */
+    if (!hard && r.status == 429) hostgate_throttle(url);
     long ra_wait = hard ? -2 : retry_after_decision(r.status, ra_ms, timeout_ms);
     if (ra_wait != -2) {
       /* Every other fetch to this host honours the server's delay too. */

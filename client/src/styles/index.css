@@ -78,6 +78,93 @@
   --control-h-lg: 2.5rem;   /* 40px: a page's primary query row */
 }
 
+/* Search skin: the warm palette of the Search page only (docs/search-ui-
+ * osintsaas-spec.md 1.1). The app's own channels are redefined inside the
+ * page's `data-skin` scope, so every bg-osint-* / text-accent class there
+ * takes the warm values and every other page keeps the app palette. Meaning
+ * colours (neon-green / red / cyan: outcome, provenance, errors) stay out. */
+[data-skin='search'],
+:root[data-theme='dark'] [data-skin='search'] {
+  --osint-bg: 21 18 16;            /* #151210 */
+  --osint-surface: 31 27 24;       /* #1f1b18 */
+  --osint-panel: 42 35 30;         /* #2a231e */
+  --osint-border: 61 51 42;        /* #3d332a */
+  --osint-border-bright: 74 63 53; /* #4a3f35 */
+  --osint-text: 244 242 241;
+  --osint-text-muted: 185 179 172;
+  --accent: 218 119 86;            /* #da7756 */
+  --search-card: 21 18 16;
+  --search-strip: 23 19 16;
+  --search-hover: 26 22 19;
+  --search-code-bg: 31 31 31;      /* #1f1f1f */
+  --search-code-fg: 218 119 86;    /* #da7756 */
+  --search-block: 26 26 26;        /* #1a1a1a result block */
+  --search-ring: 251 146 60;       /* #fb923c focus border */
+  --search-tile-hover: 53 45 38;   /* #352d26 */
+  --search-selected: rgba(124, 45, 18, 0.30);
+  --search-load-fg: 253 186 116;   /* #fdba74 */
+  --search-load-fg2: 251 146 60;   /* #fb923c */
+  --search-band: linear-gradient(to right, rgba(124, 45, 18, 0.20), rgba(120, 53, 15, 0.20));
+  --search-summary: linear-gradient(to right, rgba(124, 45, 18, 0.10), rgba(120, 53, 15, 0.10));
+  --search-frame: linear-gradient(to right, #5d5048, #7a6858);
+  --search-skeleton: rgba(154, 52, 18, 0.5);
+  --search-subtitle: 185 179 172;
+  --search-disabled-bg: #2a231e;
+  --search-disabled-fg: #6b5d52;
+  --search-disabled-border: #3d332a;
+  --search-serif: ui-serif, Georgia, Cambria, 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Times New Roman', serif;
+  --search-card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35), 0 8px 10px -6px rgba(0, 0, 0, 0.30);
+}
+:root[data-theme='light'] [data-skin='search'] {
+  --osint-bg: 253 253 251;         /* #fdfdfb */
+  --osint-surface: 255 255 255;
+  --osint-panel: 249 250 251;      /* #f9fafb */
+  --osint-border: 229 231 235;     /* #e5e7eb */
+  --osint-border-bright: 209 213 219;
+  --osint-text: 61 57 41;          /* #3d3929 */
+  --osint-text-muted: 132 122 98;  /* #847a62 */
+  --accent: 184 90 58;             /* #b85a3a: text-safe on white (4.6:1) */
+  --search-card: 255 255 255;
+  --search-strip: 249 250 251;
+  --search-hover: 249 250 251;
+  --search-code-bg: 248 243 239;   /* #f8f3ef */
+  --search-code-fg: 184 90 58;     /* #b85a3a */
+  --search-block: 255 255 255;
+  --search-ring: 249 115 22;       /* #f97316 */
+  --search-tile-hover: 229 231 235;
+  --search-selected: #fff7ed;
+  --search-load-fg: 194 65 12;     /* #c2410c */
+  --search-load-fg2: 234 88 12;    /* #ea580c */
+  --search-band: linear-gradient(to right, #fff7ed, #fffbeb);
+  --search-summary: linear-gradient(to right, #fff7ed, #fffbeb);
+  --search-frame: linear-gradient(to right, #f0ebe8, #f5f0ed);
+  --search-skeleton: #fed7aa;
+  --search-subtitle: 74 69 56;     /* #4a4538 */
+  --search-disabled-bg: #e5e7eb;
+  --search-disabled-fg: #9ca3af;
+  --search-disabled-border: transparent;
+  --search-card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.10), 0 8px 10px -6px rgba(0, 0, 0, 0.10);
+}
+
+/* Investigate's spinner: a 16 px ring left of its label (OSINTsaas
+ * .claude-loading, 0.8 s linear). Kept turning under reduced motion. */
+.search-ring-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  animation: search-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+/* The Active heading breathes while a run is in flight (claude-pulse). */
+.search-pulse { animation: search-pulse 2s ease-in-out infinite; }
+@keyframes search-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes search-spin { to { transform: rotate(360deg); } }
+/* The serif heading face of the Search page. */
+.search-serif { font-family: var(--search-serif); }
+
 * {
   box-sizing: border-box;
 }
@@ -111,7 +198,8 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
   /* A frozen spinner reads as a hung page: progress keeps turning. */
-  .animate-spin {
+  .animate-spin,
+  .search-ring-spinner {
     animation-duration: 1s !important;
     animation-iteration-count: infinite !important;
   }
@@ -492,3 +580,29 @@ body {
     max-height: calc(100% - 0.75rem - var(--map-dock-clear, 6rem));
   }
 }
+
+/* ========================================
+   Motion: a card that changes size or state moves, it does not jump.
+   One duration and one curve for the whole site.
+   ======================================== */
+:root { --jo-ease: cubic-bezier(0.22, 0.61, 0.36, 1); --jo-dur: 280ms; }
+
+.jo-card {
+  transition: border-color 200ms var(--jo-ease), background-color 200ms var(--jo-ease),
+    box-shadow 200ms var(--jo-ease), transform 200ms var(--jo-ease), opacity 200ms var(--jo-ease);
+}
+
+/* Height 0 -> auto: animate a grid track, the one way CSS can do it. */
+.jo-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--jo-dur) var(--jo-ease), opacity 200ms var(--jo-ease);
+}
+.jo-collapse[data-open='true'] { grid-template-rows: 1fr; opacity: 1; }
+.jo-collapse > .jo-collapse-inner { overflow: hidden; min-height: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jo-card, .jo-collapse { transition-duration: 1ms; }
+}
+
