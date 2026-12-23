@@ -238,10 +238,7 @@ struct RootView: View {
             NavigationStack {
                 switch dest {
                 case .sources:    SourceDashboardTab()
-                case .database:   DatabaseTab()
-                case .scheduler:  SchedulerTab()
                 case .cameras:    CameraDiscoveryTab()
-                case .followLog:  FollowLogTab()
                 case .apiKeys:    ApiKeysTab()
                 // Inbox / Rules / Timeline — the same merged screen ConsoleHub
                 // pushes; `mapNav.alertsSegment` picks the segment.

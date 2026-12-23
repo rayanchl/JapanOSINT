@@ -1,19 +1,29 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
-import { LuDatabase, LuClock, LuScrollText, LuKey, LuRefreshCw, LuPlay, LuLockOpen, LuWrench } from 'react-icons/lu';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useSearchParams } from 'react-router';
+import {
+  LuDatabase, LuClock, LuScrollText, LuKey, LuRefreshCw, LuPlay, LuLockOpen, LuWrench,
+  LuShieldAlert, LuListOrdered, LuCpu, LuSlidersHorizontal, LuTimer, LuGitMerge,
+  LuServer, LuCalendarClock, LuArrowRight, LuX, LuActivity,
+} from 'react-icons/lu';
 import { api, ApiError, errorMessage } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 import { useMoreRows } from '../../hooks/usePagedList.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import ThresholdsTab from './ThresholdsTab.jsx';
 import ModelsTab from './ModelsTab.jsx';
+import ApiKeysPage from './ApiKeysPage.jsx';
 import RunControl, { gatedRunMessage } from '../sources/RunControl.jsx';
 import CollectorTtlsTab from './CollectorTtlsTab.jsx';
 import StationMergesTab from './StationMergesTab.jsx';
+import DatabaseExplorerTab from '../panels/DatabaseExplorerTab.jsx';
+import DatabaseSchedulerTab from '../panels/DatabaseSchedulerTab.jsx';
+import FollowPanel from '../panels/FollowPanel.jsx';
+import SourcesListPage from '../sources/SourcesListPage.jsx';
 import { isDocumentHidden } from '../../utils/visibility.js';
 import {
   Page, Section, SectionLabel, Row, Card, Pill, Button, Input, Field, Segmented, Sheet, Toggle, StatTile, Table,
-  ConfirmDialog, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, KV, Spinner, cx, toast, RefreshButton, Tabs } from '../ui/kit.jsx';
+  ConfirmDialog, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, KV, Spinner, cx, toast, RefreshButton } from '../ui/kit.jsx';
 
 /** A count the server sent, or '—' when it sent none (never a made-up 0). */
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v.toLocaleString() : '—');
@@ -24,17 +34,25 @@ const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v.toLocaleStri
  * server's platform-operator gate; a 403 is rendered as the server's refusal.
  */
 
-const TABS = [
-  { value: 'maintenance', label: 'Maintenance' },
-  { value: 'breach', label: 'Breach corpus' },
-  { value: 'pagination', label: 'Pagination' },
-  { value: 'models', label: 'Models' },
-  { value: 'thresholds', label: 'Thresholds' },
-  { value: 'ttls', label: 'Cache TTLs' },
-  { value: 'station-merges', label: 'Station merges' },
-  { value: 'audit', label: 'Audit log' },
-  { value: 'server', label: 'Server' },
+/* Every operator surface lives in the Admin panel. The cards open the real
+ * page code in a floating panel; `/console/admin` itself is the dashboard. */
+export const ADMIN_SECTIONS = [
+  { value: 'maintenance', label: 'Maintenance', sub: 'Self-healing pipeline & fixes', icon: LuWrench },
+  { value: 'breach', label: 'Breach corpus', sub: 'Request, parse, ingest datasets', icon: LuShieldAlert },
+  { value: 'pagination', label: 'Pagination', sub: 'Survey paging & probe jobs', icon: LuListOrdered },
+  { value: 'models', label: 'Models', sub: 'Which model each llama pod runs', icon: LuCpu },
+  { value: 'thresholds', label: 'Thresholds', sub: 'Embedding cut-offs, tunable live', icon: LuSlidersHorizontal },
+  { value: 'ttls', label: 'Cache TTLs', sub: 'Per-source cache lifetime', icon: LuTimer },
+  { value: 'station-merges', label: 'Station merges', sub: 'Review LLM-judged station pairs', icon: LuGitMerge },
+  { value: 'audit', label: 'Audit log', sub: 'Workspace and platform hash chains', icon: LuScrollText },
+  { value: 'server', label: 'Server', sub: 'Status and technical capabilities', icon: LuServer },
+  { value: 'database', label: 'Database', sub: 'Browse collected tables', icon: LuDatabase },
+  { value: 'scheduler', label: 'Scheduler', sub: 'Collection cadence', icon: LuClock },
+  { value: 'source-scheduling', label: 'Source scheduling', sub: 'Interval and mode, on each source page', icon: LuCalendarClock },
+  { value: 'follow', label: 'Follow log', sub: 'Live activity stream', icon: LuActivity },
+  { value: 'platform-keys', label: 'Platform API keys', sub: 'Server-wide default credentials', icon: LuKey },
 ];
+const FILL_SECTIONS = new Set(['database', 'scheduler', 'follow', 'source-scheduling', 'platform-keys']);
 
 function shortTime(s) {
   if (!s) return '—';
@@ -91,30 +109,30 @@ function opError(e) {
 export default function AdminPage() {
   const auth = useAuth();
   const [params, setParams] = useSearchParams();
-  const tab = TABS.some((t) => t.value === params.get('tab')) ? params.get('tab') : 'maintenance';
-  const setTab = (t) => setParams((p) => { const n = new URLSearchParams(p); n.set('tab', t); return n; }, { replace: true });
+  const active = ADMIN_SECTIONS.find((s) => s.value === params.get('tab')) || null;
+  const openSection = useCallback((value) => {
+    setParams((p) => { const n = new URLSearchParams(p); n.set('tab', value); return n; });
+  }, [setParams]);
+  const closeSection = useCallback(() => {
+    setParams((p) => { const n = new URLSearchParams(p); n.delete('tab'); return n; });
+  }, [setParams]);
   const [pipelineId, setPipelineId] = useState(params.get('source') || null);
 
   return (
     <Page
       title="Admin panel"
-      subtitle="Operator tools that affect every workspace on this host: the self-healing pipeline, the breach corpus, the pagination survey, the embedding-similarity thresholds and the server itself."
-      tabs={<Tabs label="Admin sections" value={tab} onChange={setTab} options={TABS} />}
+      subtitle="Overview of every system on this host, plus all operator tools. Nothing is open until you pick a card."
     >
-      <OperatorLinks />
-      {tab === 'maintenance' && <MaintenanceTab onOpenSource={setPipelineId} />}
-      {tab === 'breach' && <BreachTab />}
-      {tab === 'pagination' && <PaginationTab />}
-      {tab === 'models' && <ModelsTab />}
-      {tab === 'thresholds' && <ThresholdsTab />}
-      {tab === 'ttls' && <CollectorTtlsTab />}
-      {tab === 'station-merges' && <StationMergesTab />}
-      {tab === 'audit' && <AuditTab />}
-      {tab === 'server' && <ServerTab />}
-      <SourcePipelineSheet sourceId={pipelineId} onClose={() => setPipelineId(null)} />
       {auth.isPlatformAdmin === false && (
         <ErrorNotice title="The server answered 403 for this account on an operator route">Everything on this page will be refused until the account&apos;s user id is listed in PLATFORM_OPERATOR_IDS.</ErrorNotice>
       )}
+      <AdminDashboard onOpen={openSection} />
+      {active && (
+        <AdminFloatingPanel key={active.value} section={active} onClose={closeSection}>
+          {renderAdminSection(active.value, { onOpenSource: setPipelineId })}
+        </AdminFloatingPanel>
+      )}
+      <SourcePipelineSheet sourceId={pipelineId} onClose={() => setPipelineId(null)} />
     </Page>
   );
 }
@@ -219,27 +237,330 @@ export function AuditTab() {
   );
 }
 
-function OperatorLinks() {
-  const links = [
-    { to: '/console/database', icon: LuDatabase, label: 'Database', sub: 'Browse collected tables' },
-    { to: '/console/scheduler', icon: LuClock, label: 'Scheduler', sub: 'Collection cadence' },
-    { to: '/console/sources', icon: LuWrench, label: 'Source scheduling', sub: 'Interval and mode, on each source page' },
-    { to: '/console/follow', icon: LuScrollText, label: 'Follow log', sub: 'Live activity stream' },
-    { to: '/console/api-keys?scope=platform', icon: LuKey, label: 'Platform API keys', sub: 'Server-wide default credentials' },
-  ];
+/* ------------------------------------------------------------ dashboard */
+
+/** Parse the Prometheus text exposition into {metric: number}. */
+export function parsePrometheusMetrics(text) {
+  const out = {};
+  if (typeof text !== 'string') return out;
+  for (const line of text.split(/\r?\n/)) {
+    if (!line || line.startsWith('#')) continue;
+    const m = line.match(/^([a-zA-Z_:][a-zA-Z0-9_:]*)(?:\{.*\})?\s+([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*$/);
+    if (m) out[m[1]] = Number(m[2]);
+  }
+  return out;
+}
+
+/** How many staged fixes are awaiting review in a maintenance digest. */
+export function maintenanceAwaiting(digest) {
+  const p = digest?.pages || {};
+  const totals = [p.awaiting_apply?.total, p.awaiting_pr?.total]
+    .filter((v) => typeof v === 'number' && Number.isFinite(v));
+  if (!totals.length) return null;
+  return totals.reduce((a, b) => a + b, 0);
+}
+
+function AdminCategoryCard({ section, onClick }) {
+  const Icon = section.icon;
   return (
-    <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
-      {links.map((l) => (
-        <Link key={l.to} to={l.to} className="flex items-center gap-2 rounded-[10px] border border-osint-border bg-osint-surface px-3 py-2 hover:border-accent/50">
-          <span className="flex items-center justify-center w-7 h-7 rounded-md bg-accent/10 text-accent flex-shrink-0"><l.icon size={14} /></span>
-          <span className="min-w-0">
-            <span className="block text-xs font-medium text-osint-text truncate">{l.label}</span>
-            <span className="block text-[10px] text-osint-muted truncate">{l.sub}</span>
-          </span>
-        </Link>
-      ))}
+    <button
+      type="button"
+      onClick={onClick}
+      className="group relative flex items-start gap-3 rounded-xl border border-osint-border bg-osint-surface px-3 py-3 text-left shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-accent/60 hover:bg-osint-panel/50 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+    >
+      <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent ring-1 ring-inset ring-accent/20 transition-colors group-hover:bg-accent/15">
+        <Icon size={17} aria-hidden="true" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[13px] font-semibold text-osint-text">{section.label}</span>
+        <span className="mt-0.5 block text-[10px] leading-4 text-osint-muted">{section.sub}</span>
+      </span>
+      <LuArrowRight size={13} aria-hidden="true" className="mt-1 flex-shrink-0 text-osint-muted opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-accent group-hover:opacity-100" />
+    </button>
+  );
+}
+
+function SchedulerDigest({ summaryQ, metricsQ, onOpen }) {
+  const s = summaryQ.data?.summary;
+  const m = parsePrometheusMetrics(metricsQ.data);
+  const parts = [
+    { key: 'online', label: 'Online', value: s?.online, dot: 'bg-status-online', bar: 'bg-status-online' },
+    { key: 'degraded', label: 'Degraded', value: s?.degraded, dot: 'bg-status-degraded', bar: 'bg-status-degraded' },
+    { key: 'offline', label: 'Offline', value: s?.offline, dot: 'bg-status-offline', bar: 'bg-status-offline' },
+    { key: 'pending', label: 'Pending', value: s?.pending, dot: 'bg-status-pending', bar: 'bg-status-pending' },
+  ];
+  const total = s ? parts.reduce((acc, p) => acc + (typeof p.value === 'number' ? p.value : 0), 0) : 0;
+  const error = summaryQ.error || metricsQ.error;
+  const retry = () => { summaryQ.reload({ silent: true }); metricsQ.reload({ silent: true }); };
+  return (
+    <section className="flex min-h-[230px] flex-col rounded-card border border-osint-border bg-osint-surface p-4 shadow-sm" aria-label="Scheduler digest">
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/10 text-accent"><LuClock size={15} aria-hidden="true" /></span>
+          <div>
+            <h3 className="text-sm font-semibold text-osint-text">Scheduler</h3>
+            <div className="text-[11px] text-osint-muted">Collection cadence</div>
+          </div>
+        </div>
+        <Button size="sm" onClick={onOpen}>Open <LuArrowRight size={12} aria-hidden="true" /></Button>
+      </div>
+      {error && <div className="mt-3"><ErrorNotice error={error} title="Could not load scheduler health" onRetry={retry} /></div>}
+      {!s && !error && summaryQ.loading && <LoadingState label="Loading scheduler health…" className="py-6" />}
+      {s && (
+        <>
+          <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {parts.map((p) => (
+              <div key={p.key} className="rounded-control border border-osint-border bg-osint-bg/40 px-2.5 py-2">
+                <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-osint-muted">
+                  <span className={cx('w-1.5 h-1.5 rounded-full', p.dot)} />{p.label}
+                </div>
+                <div className="mt-0.5 font-mono text-base font-semibold tabular-nums text-osint-text">{num(p.value)}</div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 flex h-2 overflow-hidden rounded-full border border-osint-border bg-osint-bg">
+            {parts.map((p) => {
+              const pct = total > 0 && typeof p.value === 'number' && p.value > 0 ? (p.value / total) * 100 : 0;
+              return pct > 0 ? <span key={p.key} className={cx('h-full', p.bar)} style={{ width: `${pct}%` }} title={`${p.label}: ${num(p.value)}`} /> : null;
+            })}
+          </div>
+          <div className="mt-3 space-y-0.5 font-mono text-[11px] text-osint-muted">
+            <div>{num(s.total)} sources tracked · {num(s.schedBackedOff)} backed off · {num(s.schedQuarantined)} quarantined</div>
+            {metricsQ.data && <div>{num(m.japanosint_sources_scheduled)} scheduled · {num(m.japanosint_sources_pivots)} pivots · {num(m.japanosint_sources_pods)} pods</div>}
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+function FollowDigest({ onOpen }) {
+  const q = useApi('/api/follow/recent?limit=6', { poll: 15000 });
+  const events = Array.isArray(q.data?.events) ? q.data.events : [];
+  const okCount = events.filter((e) => !e.error && (!e.run_status || e.run_status === 'ok')).length;
+  const errCount = events.filter((e) => Boolean(e.error) || (e.run_status && e.run_status !== 'ok')).length;
+  const recTotal = events.reduce((sum, e) => sum + (typeof e.record_count === 'number' ? e.record_count : 0), 0);
+  return (
+    <section className="flex min-h-[230px] flex-col rounded-card border border-osint-border bg-osint-surface p-4 shadow-sm" aria-label="Follow log digest">
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/10 text-accent"><LuActivity size={15} aria-hidden="true" /></span>
+          <div>
+            <h3 className="text-sm font-semibold text-osint-text">Follow log</h3>
+            <div className="text-[11px] text-osint-muted">Live activity stream</div>
+          </div>
+        </div>
+        <Button size="sm" onClick={onOpen}>Open <LuArrowRight size={12} aria-hidden="true" /></Button>
+      </div>
+      {q.error && <div className="mt-3"><ErrorNotice error={q.error} title="Could not load recent collector runs" onRetry={() => q.reload()} /></div>}
+      {!q.data && !q.error && q.loading && <LoadingState label="Loading recent runs…" className="py-6" />}
+      {q.data && events.length === 0 && <div className="mt-3 text-xs text-osint-muted">No collector runs recorded yet.</div>}
+      {events.length > 0 && (
+        <>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px]">
+            <span className="text-status-online">{okCount} ok</span>
+            <span className={errCount ? 'text-neon-red' : 'text-osint-muted'}>{errCount} error{errCount === 1 ? '' : 's'}</span>
+            <span className="text-osint-muted">{num(recTotal)} records</span>
+            <span className="ml-auto text-[10px] text-osint-muted">
+              latest {events.length} run{events.length === 1 ? '' : 's'}{q.data.has_more ? ' · older runs exist' : ''}
+            </span>
+          </div>
+          <ul className="mt-2 divide-y divide-osint-border/60">
+            {events.map((ev) => {
+              const failed = Boolean(ev.error) || (ev.run_status && ev.run_status !== 'ok');
+              return (
+                <li key={ev.event_id || `${ev.collector}-${ev.timestamp}`} className="flex items-center gap-2 py-1.5 text-[11px]" title={ev.error || undefined}>
+                  <span className={cx('w-1.5 h-1.5 flex-shrink-0 rounded-full', failed ? 'bg-status-offline' : 'bg-status-online')} />
+                  <span className="min-w-0 flex-1 truncate font-mono text-osint-text">
+                    {ev.collector || 'collector'}{ev.error ? <span className="text-neon-red"> · {ev.error}</span> : null}
+                  </span>
+                  <span className="flex-shrink-0 font-mono tabular-nums text-osint-muted">{num(ev.record_count)} rec</span>
+                  <span className="w-20 flex-shrink-0 text-right font-mono text-[10px] text-osint-muted" title={ev.timestamp || undefined}>{shortTime(ev.timestamp)}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+    </section>
+  );
+}
+
+function AdminDashboard({ onOpen }) {
+  const summaryQ = useApi('/api/status?summary=1', { poll: 30000 });
+  const metricsQ = useApi('/api/metrics', { poll: 30000 });
+  const maintQ = useApi('/api/admin/maintenance?hours=24', { poll: 60000 });
+  const modelsQ = useApi('/api/admin/models', { poll: 30000 });
+  const thresholdsQ = useApi('/api/admin/thresholds', { poll: 60000 });
+  const healthQ = useApi('/api/health', { poll: 15000 });
+
+  const s = summaryQ.data?.summary;
+  const m = parsePrometheusMetrics(metricsQ.data);
+  const mt = maintQ.data?.totals;
+  const awaiting = maintenanceAwaiting(maintQ.data);
+  const roles = Array.isArray(modelsQ.data?.roles) ? modelsQ.data.roles : [];
+  const runningRoles = roles.filter((r) => r.active);
+  const thresholds = Array.isArray(thresholdsQ.data?.data) ? thresholdsQ.data.data : [];
+  const uncal = thresholds.filter((t) => t.calibration === 'uncalibrated-for-bge-m3').length;
+  const health = healthQ.data && !healthQ.error ? healthQ.data : null;
+  const switching = modelsQ.data?.switch?.state === 'switching';
+
+  const feeds = [
+    { name: 'fleet summary', q: summaryQ },
+    { name: 'collector metrics', q: metricsQ },
+    { name: 'maintenance digest', q: maintQ },
+    { name: 'models', q: modelsQ },
+    { name: 'thresholds', q: thresholdsQ },
+    { name: 'server health', q: healthQ },
+  ];
+  const failed = feeds.filter((f) => f.q.error);
+  const reloadFailed = () => { failed.forEach((f) => f.q.reload({ silent: true })); };
+
+  return (
+    <div className="space-y-5">
+      <section className="space-y-2">
+        <SectionLabel>Operator tools · {ADMIN_SECTIONS.length}</SectionLabel>
+        <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {ADMIN_SECTIONS.map((section) => (
+            <AdminCategoryCard key={section.value} section={section} onClick={() => onOpen(section.value)} />
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-2">
+        <SectionLabel right={<span className="font-mono text-[10px] text-osint-muted">refreshes automatically</span>}>System overview</SectionLabel>
+        {failed.length > 0 && (
+          <ErrorNotice error={failed[0].q.error} title={`Some system numbers could not be loaded (${failed.map((f) => f.name).join(', ')})`} onRetry={reloadFailed} />
+        )}
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-7">
+          <StatTile
+            label="Fleet online"
+            value={s ? num(s.online) : null}
+            tone="success"
+            hint={s ? `${num(s.total)} total · ${num(s.degraded)} degraded · ${num(s.offline)} offline` : undefined}
+          />
+          <StatTile
+            label="Scheduled sources"
+            value={metricsQ.data && typeof m.japanosint_sources_scheduled === 'number' ? num(m.japanosint_sources_scheduled) : null}
+            tone="accent"
+            hint={metricsQ.data ? `${num(m.japanosint_sources_pivots)} pivots · ${num(m.japanosint_sources_pods)} pods` : undefined}
+          />
+          <StatTile
+            label="Runs · last hour"
+            value={metricsQ.data && typeof m.japanosint_collector_runs_1h === 'number' ? num(m.japanosint_collector_runs_1h) : null}
+            tone={typeof m.japanosint_collector_failures_1h === 'number' && m.japanosint_collector_failures_1h > 0 ? 'danger' : undefined}
+            hint={metricsQ.data ? `${num(m.japanosint_collector_failures_1h)} failed · ${num(m.japanosint_sources_registered)} registered` : undefined}
+          />
+          <StatTile
+            label="Auto-fixed · 24h"
+            value={mt && typeof mt.merged === 'number' ? num(mt.merged) : null}
+            tone="success"
+            hint={maintQ.data ? `${num(awaiting)} awaiting · ${num(mt?.needs_human)} needs human` : undefined}
+          />
+          <StatTile
+            label="Models running"
+            value={modelsQ.data ? num(runningRoles.length) : null}
+            tone={roles.length && runningRoles.length === roles.length ? 'success' : 'accent'}
+            hint={modelsQ.data ? `of ${roles.length} role${roles.length === 1 ? '' : 's'}${switching ? ' · switching…' : ''}` : undefined}
+          />
+          <StatTile
+            label="Thresholds"
+            value={thresholdsQ.data ? num(thresholds.length) : null}
+            tone={uncal ? 'warning' : 'success'}
+            hint={thresholdsQ.data ? (uncal ? `${uncal} not calibrated for the live model` : 'all calibrated') : undefined}
+          />
+          <StatTile
+            label="Server health"
+            value={health?.status ? String(health.status).toUpperCase() : null}
+            tone={healthQ.error ? 'danger' : 'success'}
+            hint={health?.timestamp ? `replied ${shortTime(health.timestamp)}` : healthQ.error ? 'health check failed' : undefined}
+          />
+        </div>
+      </section>
+
+      <div className="grid items-stretch gap-4 lg:grid-cols-2">
+        <SchedulerDigest summaryQ={summaryQ} metricsQ={metricsQ} onOpen={() => onOpen('scheduler')} />
+        <FollowDigest onOpen={() => onOpen('follow')} />
+      </div>
     </div>
   );
+}
+
+function AdminFloatingPanel({ section, onClose, children }) {
+  const ref = useRef(null);
+  const closeRef = useRef(onClose);
+  useEffect(() => { closeRef.current = onClose; }, [onClose]);
+  useEffect(() => {
+    const opener = typeof document !== 'undefined' ? document.activeElement : null;
+    ref.current?.focus({ preventScroll: true });
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      // A nested Sheet (e.g. the maintenance source pipeline) is also a
+      // role="dialog"; Escape closes it first, not the panel underneath.
+      if (document.querySelectorAll('[role="dialog"]').length > 1) return;
+      closeRef.current?.();
+    };
+    window.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+      if (opener && typeof opener.focus === 'function' && document.contains(opener)) opener.focus();
+    };
+  }, []);
+  const Icon = section.icon;
+  const fill = FILL_SECTIONS.has(section.value);
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[90] flex items-stretch justify-center bg-black/60 backdrop-blur-sm md:items-center md:p-6"
+      onMouseDown={(e) => { if (e.target === e.currentTarget) onClose?.(); }}
+    >
+      <div
+        ref={ref}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal="true"
+        aria-label={section.label}
+        className="flex h-full w-full max-w-[86rem] flex-col overflow-hidden rounded-none border border-osint-border bg-osint-surface shadow-2xl outline-none ring-1 ring-white/5 md:h-[88vh] md:max-h-[960px] md:rounded-2xl"
+      >
+        <header className="flex flex-shrink-0 items-start gap-3 border-b border-osint-border bg-osint-bg/30 px-4 py-3.5 md:px-5">
+          <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent ring-1 ring-inset ring-accent/20">
+            <Icon size={19} aria-hidden="true" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate font-mono text-section-title text-osint-text">{section.label}</h2>
+            <p className="mt-0.5 text-xs text-osint-muted">{section.sub}</p>
+          </div>
+          <Button icon size="sm" variant="ghost" onClick={onClose} aria-label="Close" title="Close (Esc)"><LuX size={16} aria-hidden="true" /></Button>
+        </header>
+        <div className={fill ? 'min-h-0 flex-1 overflow-hidden' : 'min-h-0 flex-1 overflow-auto p-4 md:p-5'}>
+          {children}
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+function renderAdminSection(value, { onOpenSource }) {
+  switch (value) {
+    case 'maintenance': return <MaintenanceTab onOpenSource={onOpenSource} />;
+    case 'breach': return <BreachTab />;
+    case 'pagination': return <PaginationTab />;
+    case 'models': return <ModelsTab />;
+    case 'thresholds': return <ThresholdsTab />;
+    case 'ttls': return <CollectorTtlsTab />;
+    case 'station-merges': return <StationMergesTab />;
+    case 'audit': return <AuditTab />;
+    case 'server': return <ServerTab />;
+    case 'database': return <DatabaseExplorerTab />;
+    case 'scheduler': return <DatabaseSchedulerTab />;
+    case 'source-scheduling': return <SourcesListPage embedded />;
+    case 'follow': return <FollowPanel embedded />;
+    case 'platform-keys': return <ApiKeysPage embedded initialScope="platform" />;
+    default: return null;
+  }
 }
 
 /* ============================================================ maintenance */
@@ -988,14 +1309,169 @@ export function PaginationTab() {
 
 /* ================================================================= server */
 
-function CapabilityCard({ label, path }) {
-  const { data, error, loading, reload } = useApi(path);
-  const pairs = data && typeof data === 'object' ? Object.entries(data).map(([k, v]) => [k, typeof v === 'boolean' ? (v ? 'yes' : 'no') : v]) : [];
+const FIELD_ACRONYMS = {
+  ffmpeg: 'FFmpeg', ocr: 'OCR', exif: 'EXIF', phash: 'pHash', rtsp: 'RTSP', hls: 'HLS',
+  api: 'API', url: 'URL', urls: 'URLs', uuid: 'UUID', id: 'ID', ids: 'IDs', gpu: 'GPU',
+  cpu: 'CPU', http: 'HTTP', https: 'HTTPS', jpeg: 'JPEG', jpg: 'JPG', png: 'PNG',
+  mp4: 'MP4', webp: 'WebP', svg: 'SVG', mime: 'MIME', json: 'JSON', html: 'HTML',
+  tcp: 'TCP', udp: 'UDP', ipv4: 'IPv4', ipv6: 'IPv6',
+};
+
+/** Human label for a capability field key ("max_bytes" → "Max Bytes"). */
+export function humanField(key) {
+  return String(key)
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .split(/[_\-\s]+/)
+    .filter(Boolean)
+    .map((w) => FIELD_ACRONYMS[w.toLowerCase()] || (w[0].toUpperCase() + w.slice(1)))
+    .join(' ');
+}
+
+function isBlockValue(v) {
+  if (Array.isArray(v)) return v.some((x) => x && typeof x === 'object');
+  return Boolean(v && typeof v === 'object');
+}
+
+function StructuredObject({ data }) {
+  const entries = Object.entries(data || {});
+  if (!entries.length) return <span className="text-osint-muted">none</span>;
   return (
-    <Section label={label} right={<RefreshButton size="sm" onClick={() => reload()} />}>
-      {loading && !data && <LoadingState />}
+    <dl className="grid grid-cols-1 gap-x-4 gap-y-1.5 text-xs sm:grid-cols-[minmax(8rem,13rem)_1fr]">
+      {entries.map(([k, v]) => {
+        if (isBlockValue(v)) {
+          return (
+            <div key={k} className="space-y-1 rounded-lg border border-osint-border/60 bg-osint-bg/30 p-2.5 sm:col-span-2">
+              <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-osint-muted" title={k}>{humanField(k)}</dt>
+              <dd className="min-w-0"><StructuredValue value={v} /></dd>
+            </div>
+          );
+        }
+        return (
+          <React.Fragment key={k}>
+            <dt className="text-[11px] text-osint-muted sm:pt-0.5" title={k}>{humanField(k)}</dt>
+            <dd className="min-w-0 break-words"><StructuredValue value={v} /></dd>
+          </React.Fragment>
+        );
+      })}
+    </dl>
+  );
+}
+
+/** Readable rendering of any capability JSON: booleans as pills, arrays as
+ * chips, nested objects as labelled sub-cards — never a raw JSON dump. */
+export function StructuredValue({ value }) {
+  if (value === null || value === undefined) return <span className="text-osint-muted">—</span>;
+  if (typeof value === 'boolean') return <Pill tone={value ? 'success' : 'warning'}>{value ? 'yes' : 'no'}</Pill>;
+  if (typeof value === 'number') return <span className="font-mono tabular-nums text-osint-text">{Number.isFinite(value) ? value.toLocaleString() : String(value)}</span>;
+  if (typeof value === 'string') {
+    if (!value) return <span className="text-osint-muted">—</span>;
+    const code = value.includes('/') || value.includes('\\') || value.includes('://') || /\s--/.test(value) || value.length > 56;
+    return code
+      ? <code className="inline-block max-w-full whitespace-pre-wrap break-all rounded-md border border-osint-border bg-osint-bg px-1.5 py-0.5 font-mono text-[11px] text-osint-text">{value}</code>
+      : <span className="break-words text-osint-text">{value}</span>;
+  }
+  if (Array.isArray(value)) {
+    if (value.length === 0) return <span className="text-osint-muted">none</span>;
+    if (!value.some((v) => v && typeof v === 'object')) {
+      return (
+        <div className="flex flex-wrap gap-1">
+          {value.map((v, i) => (
+            <span key={i} className="inline-flex max-w-full items-center rounded-md border border-osint-border bg-osint-bg px-1.5 py-0.5 font-mono text-[11px] text-osint-text break-all">
+              {typeof v === 'boolean' ? <span className={v ? 'text-neon-green' : 'text-neon-red'}>{v ? 'yes' : 'no'}</span> : String(v)}
+            </span>
+          ))}
+        </div>
+      );
+    }
+    return (
+      <div className="space-y-2">
+        {value.map((v, i) => (
+          <div key={i} className="rounded-lg border border-osint-border/60 bg-osint-bg/30 p-2">
+            {v && typeof v === 'object' ? <StructuredObject data={v} /> : <StructuredValue value={v} />}
+          </div>
+        ))}
+      </div>
+    );
+  }
+  if (typeof value === 'object') return <StructuredObject data={value} />;
+  return <span className="font-mono text-[11px] text-osint-text">{String(value)}</span>;
+}
+
+export function CapabilityCard({ label, path }) {
+  const { data, error, loading, reload } = useApi(path);
+  const available = data && typeof data === 'object'
+    ? (typeof data.available === 'boolean' ? data.available : typeof data.enabled === 'boolean' ? data.enabled : null)
+    : null;
+  return (
+    <Section
+      label={label}
+      right={(
+        <div className="flex items-center gap-2">
+          {available !== null && <Pill tone={available ? 'success' : 'warning'}>{available ? 'available' : 'unavailable'}</Pill>}
+          <RefreshButton size="sm" onClick={() => reload()} />
+        </div>
+      )}
+    >
+      {loading && !data && <LoadingState label={`Loading ${label.toLowerCase()} capabilities…`} />}
       {error && <ErrorNotice error={error} title={opError(error) || 'Unavailable'} onRetry={reload} />}
-      {data && (pairs.length ? <KV pairs={pairs} /> : <pre className="text-[11px] font-mono text-osint-muted">{JSON.stringify(data, null, 2)}</pre>)}
+      {data && (typeof data === 'object'
+        ? <StructuredValue value={data} />
+        : <div className="break-words text-xs text-osint-text">{String(data)}</div>)}
+    </Section>
+  );
+}
+
+function ServerStatusSection() {
+  const healthQ = useApi('/api/health', { poll: 15000 });
+  const summaryQ = useApi('/api/status?summary=1', { poll: 30000 });
+  const metricsQ = useApi('/api/metrics', { poll: 30000 });
+  const modelsQ = useApi('/api/admin/models', { poll: 30000 });
+  const s = summaryQ.data?.summary;
+  const m = parsePrometheusMetrics(metricsQ.data);
+  const roles = Array.isArray(modelsQ.data?.roles) ? modelsQ.data.roles : [];
+  const runningRoles = roles.filter((r) => r.active);
+  const health = healthQ.data && !healthQ.error ? healthQ.data : null;
+  const switching = modelsQ.data?.switch?.state === 'switching';
+  const feeds = [
+    { name: 'health', q: healthQ },
+    { name: 'fleet summary', q: summaryQ },
+    { name: 'metrics', q: metricsQ },
+    { name: 'models', q: modelsQ },
+  ];
+  const failed = feeds.filter((f) => f.q.error);
+  const reloadAll = () => feeds.forEach((f) => f.q.reload({ silent: true }));
+  return (
+    <Section label="Server status" right={<RefreshButton size="sm" onClick={reloadAll} />}>
+      <div className="flex flex-wrap items-center gap-2 text-xs text-osint-text">
+        <span className={cx('w-2 h-2 flex-shrink-0 rounded-full', health ? 'bg-status-online' : healthQ.error ? 'bg-status-offline' : 'bg-status-pending')} />
+        <span>{health ? `Server answered ${health.status || 'ok'}` : healthQ.error ? 'Health check failed' : 'Checking server…'}</span>
+        {health?.timestamp && <span className="ml-auto font-mono text-[10px] text-osint-muted">last reply {shortTime(health.timestamp)}</span>}
+      </div>
+      {failed.length > 0 && (
+        <ErrorNotice error={failed[0].q.error} title={`Some server status could not be loaded (${failed.map((f) => f.name).join(', ')})`} onRetry={reloadAll} />
+      )}
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
+        <StatTile label="API health" value={health?.status ? String(health.status).toUpperCase() : null} tone={healthQ.error ? 'danger' : 'success'} hint={health?.timestamp ? shortTime(health.timestamp) : healthQ.error ? 'health check failed' : undefined} />
+        <StatTile label="Online sources" value={s ? num(s.online) : null} tone="success" hint={s ? `of ${num(s.total)} · ${num(s.degraded)} degraded · ${num(s.offline)} offline` : undefined} />
+        <StatTile label="Registered" value={metricsQ.data && typeof m.japanosint_sources_registered === 'number' ? num(m.japanosint_sources_registered) : null} tone="accent" hint={metricsQ.data ? `${num(m.japanosint_sources_scheduled)} scheduled · ${num(m.japanosint_sources_pivots)} pivots` : undefined} />
+        <StatTile label="Scheduled" value={metricsQ.data && typeof m.japanosint_sources_scheduled === 'number' ? num(m.japanosint_sources_scheduled) : null} tone="accent" hint={metricsQ.data ? `${num(m.japanosint_sources_pods)} pods` : undefined} />
+        <StatTile label="Runs · 1h" value={metricsQ.data && typeof m.japanosint_collector_runs_1h === 'number' ? num(m.japanosint_collector_runs_1h) : null} hint={metricsQ.data ? `${num(m.japanosint_collector_failures_1h)} failed` : undefined} tone={typeof m.japanosint_collector_failures_1h === 'number' && m.japanosint_collector_failures_1h > 0 ? 'danger' : undefined} />
+        <StatTile label="Models running" value={modelsQ.data ? num(runningRoles.length) : null} tone={roles.length && runningRoles.length === roles.length ? 'success' : 'accent'} hint={modelsQ.data ? `of ${roles.length} roles${switching ? ' · switching…' : ''}` : undefined} />
+      </div>
+      {modelsQ.data && roles.length > 0 && (
+        <div className="space-y-1.5 rounded-lg border border-osint-border bg-osint-bg/40 p-2.5">
+          <SectionLabel>Models</SectionLabel>
+          <ul className="space-y-1.5">
+            {roles.map((r) => (
+              <li key={r.role} className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="text-osint-text">{r.label || r.role}</span>
+                {r.active ? <Pill tone="success">{r.active}</Pill> : <Pill tone="warning">not running</Pill>}
+                {r.purpose && <span className="min-w-0 flex-1 truncate text-[11px] text-osint-muted" title={r.purpose}>{r.purpose}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </Section>
   );
 }
@@ -1026,7 +1502,8 @@ function ServerTab() {
 
   return (
     <div className="space-y-4">
-      <Section label="Server">
+      <ServerStatusSection />
+      <Section label="Server control">
         <Row label="Restart server" hint="Forces every collector to re-read API keys and other env vars. The native C server answers 501 for this route; it is shown here so the refusal is visible rather than hidden.">
           <Button variant="danger" busy={phase === 'restarting'} onClick={() => setConfirm(true)}>Restart</Button>
         </Row>
@@ -1037,10 +1514,13 @@ function ServerTab() {
           </ErrorNotice>
         )}
       </Section>
-      <div className="grid gap-4 md:grid-cols-3">
-        <CapabilityCard label="ffmpeg" path="/api/admin/ffmpeg/capabilities" />
-        <CapabilityCard label="Media" path="/api/media/capabilities" />
-        <CapabilityCard label="Camera stills" path="/api/camera-stills/capabilities" />
+      <div className="space-y-2">
+        <SectionLabel>Technical capabilities</SectionLabel>
+        <div className="space-y-4">
+          <CapabilityCard label="ffmpeg" path="/api/admin/ffmpeg/capabilities" />
+          <CapabilityCard label="Media" path="/api/media/capabilities" />
+          <CapabilityCard label="Camera stills" path="/api/camera-stills/capabilities" />
+        </div>
       </div>
       <ConfirmDialog open={confirm} onClose={() => setConfirm(false)} onConfirm={() => { setConfirm(false); restart(); }} title="Restart server?" confirmLabel="Restart"
         message="All in-flight requests will be dropped. The page polls /api/health for up to 30 s and reports whether the server came back." />

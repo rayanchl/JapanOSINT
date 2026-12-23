@@ -1,7 +1,7 @@
 import {
   LuMap, LuNewspaper, LuSearch, LuFolder, LuNetwork,
   LuChartPie, LuVideo, LuBellRing, LuMapPin, LuEye, LuShieldHalf,
-  LuKey, LuUsers, LuSettings, LuLockKeyhole, LuDatabase, LuClock, LuScrollText,
+  LuKey, LuUsers, LuSettings, LuLockKeyhole,
   LuSlidersHorizontal, LuLayers, LuGitMerge, LuActivity,
 } from 'react-icons/lu';
 
@@ -52,10 +52,7 @@ export const CONSOLE_NAV = [
   { group: 'Configuration', to: '/console/readouts', label: 'Server readouts', subtitle: 'Entity stats, vocabulary, categories, stories, metrics', icon: LuActivity },
   { group: 'Configuration', to: '/console/settings', label: 'Settings', subtitle: 'Appearance, language, limits', icon: LuSettings },
 
-  { group: 'Admin', to: '/console/admin', label: 'Admin panel', subtitle: 'Maintenance, breach corpus, thresholds, server', icon: LuLockKeyhole, requires: 'operator' },
-  { group: 'Admin', to: '/console/database', label: 'Database', subtitle: 'Raw table browser', icon: LuDatabase, requires: 'operator' },
-  { group: 'Admin', to: '/console/scheduler', label: 'Scheduler', subtitle: 'Run history and intervals', icon: LuClock, requires: 'operator' },
-  { group: 'Admin', to: '/console/follow', label: 'Follow log', subtitle: 'Live collector output', icon: LuScrollText, requires: 'operator' },
+  { group: 'Admin', to: '/console/admin', label: 'Admin panel', subtitle: 'Dashboard and operator tools', icon: LuLockKeyhole, requires: 'operator' },
 ];
 
 /** Phone bottom tab bar — the iOS 5-tab layout. The four workspace tabs are
