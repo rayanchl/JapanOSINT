@@ -554,7 +554,6 @@
       "native/collectors/sources/jamstec_argo.c": 2,
       "native/collectors/sources/japan_api_prefectures.c": 2,
       "native/collectors/sources/japan_post_offices.c": 1,
-      "native/collectors/sources/jartic_traffic.c": 1,
       "native/collectors/sources/jma_intensity.c": 2,
       "native/collectors/sources/jma_ocean_temp.c": 1,
       "native/collectors/sources/jma_ocean_wave.c": 1,
@@ -746,9 +745,9 @@
     "use-after-delete": 0
   },
   "registered_sources": {
-    "direct": 1253,
-    "macro_expanded": 291976,
-    "total": 293229,
+    "direct": 1263,
+    "macro_expanded": 292683,
+    "total": 293946,
     "unresolved": 0
   }
 }
