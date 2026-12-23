@@ -69,6 +69,18 @@ extension View {
         #endif
     }
 
+    /// Hide the navigation bar's own backing (the grey material it takes once
+    /// content scrolls under it) so a screen's full-bleed background reads
+    /// unbroken up to the status bar. iOS only: macOS has no navigation bar.
+    @ViewBuilder
+    func compatClearNavBarBackground() -> some View {
+        #if os(iOS)
+        toolbarBackground(.hidden, for: .navigationBar)
+        #else
+        self
+        #endif
+    }
+
     /// `navigationBarHidden(_:)` on iOS; `.toolbar(.hidden)` on macOS.
     @ViewBuilder
     func compatNavBarHidden(_ hidden: Bool = true) -> some View {

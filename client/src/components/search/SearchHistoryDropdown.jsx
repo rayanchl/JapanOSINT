@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
-import { LuUsers, LuRotateCcw, LuTrash2 } from 'react-icons/lu';
+import { LuUsers, LuRotateCcw, LuTrash2, LuClock } from 'react-icons/lu';
 import { api } from '../../api/client.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { intelHistoryRoute } from '../../api/searchHistory.js';
@@ -74,12 +74,12 @@ export default function SearchHistoryDropdown({ open, onRun, limit = 20, onClose
   };
 
   return (
-    <div className="rounded-[10px] border border-osint-border bg-osint-surface shadow-xl overflow-hidden">
-      <div className="flex items-start gap-2 px-3 py-2 border-b border-osint-border">
-        <LuUsers size={13} className="text-accent mt-0.5 flex-shrink-0" />
-        <div className="min-w-0 text-[11px]">
-          <div className="text-osint-text font-medium">Shared with your workspace</div>
-          <div className="text-osint-muted">Every member of this workspace sees every member&apos;s searches here, each with who ran it. Clearing removes only your own entries, and is not logged.</div>
+    <div className="rounded-[14px] border border-osint-border bg-osint-surface shadow-search-pop overflow-hidden">
+      <div className="flex items-start gap-2 p-4 border-b border-osint-border">
+        <LuUsers size={16} className="text-accent mt-0.5 flex-shrink-0" aria-hidden="true" />
+        <div className="min-w-0">
+          <div className="text-sm font-medium text-osint-text">Shared with your workspace</div>
+          <div className="text-xs text-osint-muted mt-0.5">Every member of this workspace sees every member&apos;s searches here, each with who ran it. Clearing removes only your own entries, and is not logged.</div>
         </div>
         <div className="ml-auto flex items-center gap-1">
           <Link to="/cases?tab=searches" className="text-[11px] text-osint-muted hover:text-accent whitespace-nowrap" onClick={onClose}>Manage</Link>
@@ -92,13 +92,14 @@ export default function SearchHistoryDropdown({ open, onRun, limit = 20, onClose
         <div className="px-3 py-4 text-xs text-osint-muted text-center">No recorded searches yet. Every search anyone in this workspace runs is recorded here.</div>
       )}
       {rows.length > 0 && (
-        <ul className="max-h-72 overflow-auto divide-y divide-osint-border">
+        <ul className="max-h-72 overflow-auto p-2 space-y-1">
           {rows.map((e) => {
             const k = KIND[e.kind] || { label: e.kind, tone: 'neutral' };
             const summary = paramsSummary(e.params);
             const target = rerunTarget(e);
             const body = (
               <>
+                <LuClock size={16} className="text-[#9ca3af] flex-shrink-0" aria-hidden="true" />
                 <Pill tone={k.tone}>{k.label}</Pill>
                 <span className="text-sm text-osint-text truncate flex-1">{summary || '(no query terms)'}</span>
                 <span className="text-[10px] text-osint-muted whitespace-nowrap">{authorLabel(e, names)}</span>
@@ -108,14 +109,14 @@ export default function SearchHistoryDropdown({ open, onRun, limit = 20, onClose
                 {target && <LuRotateCcw size={12} className="text-osint-muted flex-shrink-0" />}
               </>
             );
-            const cls = cx('w-full flex items-center gap-2 px-3 py-1.5 text-left', target ? 'hover:bg-white/5' : 'opacity-70');
+            const cls = cx('w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left transition-colors duration-150', target ? 'hover:bg-osint-panel' : 'opacity-70');
             if (target?.run) return <li key={e.id}><button type="button" className={cls} onClick={() => { onRun(target.run); onClose?.(); }}>{body}</button></li>;
             if (target?.to) return <li key={e.id}><Link to={target.to} className={cls} onClick={onClose}>{body}</Link></li>;
             return <li key={e.id} title="This kind cannot be re-run from here"><div className={cls}>{body}</div></li>;
           })}
         </ul>
       )}
-      <div className="px-3 py-1.5 border-t border-osint-border flex items-center justify-between gap-2">
+      <div className="px-4 py-2 border-t border-osint-border bg-osint-panel flex items-center justify-between gap-2">
         <PagedFooter shown={rows.length} total={list.total} hasMore={list.hasMore} busy={list.loadingMore} onMore={list.loadMore} error={list.moreError} noun="entries" />
         <span className="text-[10px] text-osint-muted">{retained ? `server keeps each member's ${retained} most recent` : "the server keeps only each member's most recent entries"}</span>
       </div>
