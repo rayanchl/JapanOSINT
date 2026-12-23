@@ -1184,6 +1184,79 @@ def check_feed_format_twin():
     return out
 
 
+# CKAN's DataStore reads ONE table per resource_id. Two rows that ask
+# `datastore_search?resource_id=X&limit=1000` and `...?resource_id=X&limit=100`
+# read the same table; limit/offset/q/sort/filters only bound or order the
+# walk. Keyed on the whole query, dup-endpoint saw two endpoints: PR #152
+# found three such pairs by hand (its JO92 rows against
+# JO64_CKANDS_50B0129707, JO64_CKANDS_C3DBF38444 and JO65_CKANDS_4991E507FF).
+# Narrow on purpose: only the `datastore_search` action (not
+# `datastore_search_sql`, whose SQL names the table itself), only when the
+# query carries exactly one resource_id, and only a STATIC query. A URL with
+# an expansion token (`{q}`, `{date}`, ...) is an entity pivot or a dated
+# window, run on demand or per window: measured 2026-12-23 on main faa6ddae,
+# collapsing those too added 396 groups, every one a full-table feed beside a
+# `{q}`-filtered pivot on the same table (hp3b95_usrecords.c alone 300) --
+# two services, not one table read twice -- against 37 groups of two static
+# rows. Anything else keeps its textual key.
+_CKAN_DS_PATH = re.compile(r"/datastore_search$", re.I)
+
+
+def _endpoint_key(netloc, path, query):
+    """dup-endpoint's grouping key: (host, path, query), lowercased host,
+    trailing slash dropped; a CKAN datastore_search keeps only its
+    resource_id."""
+    from urllib.parse import parse_qs
+    host, path = netloc.lower(), path.rstrip("/")
+    if _CKAN_DS_PATH.search(path) and "{" not in query:
+        rid = parse_qs(query, keep_blank_values=True).get("resource_id", [])
+        if len(rid) == 1 and rid[0]:
+            return (host, path, "resource_id=" + rid[0].strip().lower())
+    return (host, path, query)
+
+
+# (url_a, url_b, same_key)
+_ENDPOINT_KEY_FIXTURES = [
+    # the PR #152 shape: one table, two limits
+    ("https://data.example.jp/api/3/action/datastore_search?resource_id=AbC-1&limit=1000",
+     "https://data.example.jp/api/3/action/datastore_search?limit=100&resource_id=abc-1", True),
+    # offset, a fixed q and sort do not change the table either
+    ("https://data.example.jp/api/3/action/datastore_search?resource_id=abc-1&q=tokyo&sort=_id%20desc",
+     "https://data.example.jp/api/3/action/datastore_search/?resource_id=abc-1&offset=0", True),
+    # an entity pivot on the table is not the feed that walks it
+    ("https://data.example.jp/api/3/action/datastore_search?resource_id=abc-1&limit=100",
+     "https://data.example.jp/api/3/action/datastore_search?resource_id=abc-1&q={q}", False),
+    # a different table is a different endpoint
+    ("https://data.example.jp/api/3/action/datastore_search?resource_id=abc-1",
+     "https://data.example.jp/api/3/action/datastore_search?resource_id=abc-2", False),
+    # the same resource id on another portal is another table
+    ("https://data.example.jp/api/3/action/datastore_search?resource_id=abc-1",
+     "https://data.example.org/api/3/action/datastore_search?resource_id=abc-1", False),
+    # datastore_search_sql is not collapsed: its SQL is the query
+    ("https://data.example.jp/api/3/action/datastore_search_sql?sql=SELECT%201",
+     "https://data.example.jp/api/3/action/datastore_search_sql?sql=SELECT%202", False),
+    # any other endpoint keeps its whole query
+    ("https://api.example.test/v1/items?resource_id=abc-1&limit=10",
+     "https://api.example.test/v1/items?resource_id=abc-1&limit=20", False),
+]
+
+
+def _endpoint_key_fixtures_ok():
+    from urllib.parse import urlsplit
+    bad = []
+    for a, b, want in _ENDPOINT_KEY_FIXTURES:
+        sa, sb = urlsplit(a), urlsplit(b)
+        got = (_endpoint_key(sa.netloc, sa.path, sa.query)
+               == _endpoint_key(sb.netloc, sb.path, sb.query))
+        if got != want:
+            bad.append("  %s vs %s -> %s, expected %s" % (a, b, got, want))
+    if bad:
+        sys.stderr.write("dup-endpoint key no longer sees its own cases:\n"
+                         + "\n".join(bad) + "\n")
+        return False
+    return True
+
+
 def check_dup_endpoint():
     """The same upstream endpoint fetched by more than one collector file.
 
@@ -1204,6 +1277,8 @@ def check_dup_endpoint():
     this ratchets down instead of blocking. Adding a NEW duplicate fails.
     """
     from urllib.parse import urlsplit
+    if not _endpoint_key_fixtures_ok():
+        sys.exit(2)
     # A comma is LEGAL inside a query value and must not end the match.
     # Excluding it truncated `?from=act,trans&trans_country_code=BW` to
     # `?from=act`, so eleven distinct per-country IATI endpoints collapsed onto
@@ -1279,7 +1354,7 @@ def check_dup_endpoint():
                 # query twice, and that is still worth reporting.
                 if "{v}" in u:
                     continue
-                key = (s.netloc.lower(), s.path.rstrip("/"), s.query)
+                key = _endpoint_key(s.netloc, s.path, s.query)
                 by_url.setdefault(key, set()).add(os.path.relpath(p, REPO))
     out = []
     for (host, path, q), files in sorted(by_url.items()):

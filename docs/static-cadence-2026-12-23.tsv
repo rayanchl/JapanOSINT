@@ -18799,7 +18799,6 @@ JO64_CKANDS_0B437D64CE	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_0B7258443E	declared-static	604800	604800	declared 604800 s, no volatile word	datos.ose.com.uy - Sistemas de agua potable - más de 5000 hab. - 2024
 JO64_CKANDS_0BBAC602E2	reference-dataset	2592000	604800	reference word: 一覧	data.city.fukuyama.hiroshima.jp - 建築物空気環境測定業(２号)登録一覧.csv
 JO64_CKANDS_0BC0E20F55	declared-static	604800	604800	declared 604800 s, no volatile word	dati.toscana.it - Specie arboree degli alberi comunali
-JO64_CKANDS_0BFE386737	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-2-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_0C1090D76D	declared-static	604800	604800	declared 604800 s, no volatile word	data.bodik.jp - fukusyomail_2022
 JO64_CKANDS_0C17B5A5CB	declared-static	604800	604800	declared 604800 s, no volatile word	datos.ose.com.uy - Redes de tuberías de agua potable – año 2023
 JO64_CKANDS_0C2C3BBD29	declared-static	604800	604800	declared 604800 s, no volatile word	dadosabertos.bndes.gov.br - Saldos contábeis de repasses do Tesouro Nacional
@@ -18827,12 +18826,10 @@ JO64_CKANDS_0F03A3D60C	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_0F6F4E952D	declared-static	604800	604800	declared 604800 s, no volatile word	data.opendevelopmentcambodia.net - Mining concessions in Cambodia (1995-2022)
 JO64_CKANDS_0FBBA2977A	declared-static	604800	604800	declared 604800 s, no volatile word	data.wprdc.org - 2016 Property Sales Transactions
 JO64_CKANDS_0FD22D6D61	declared-static	604800	604800	declared 604800 s, no volatile word	dados.recife.pe.gov.br - Situação Final 2022
-JO64_CKANDS_0FD56E99FE	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-36-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_100D3D2B71	declared-static	604800	604800	declared 604800 s, no volatile word	data.smartdublin.ie - Pitchcall - for distribution 260904
 JO64_CKANDS_10198F7BF6	declared-static	604800	604800	declared 604800 s, no volatile word	dados.recife.pe.gov.br - Diário Oficial 2019
 JO64_CKANDS_102535F252	reference-dataset	2592000	604800	reference word: Land Use	data.milwaukee.gov - CSV
 JO64_CKANDS_10383CF9E6	declared-static	604800	604800	declared 604800 s, no volatile word	data.ca.gov - InjuredWitnessPassengers_2024
-JO64_CKANDS_1046F55239	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-26-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_105CD327BE	declared-static	604800	604800	declared 604800 s, no volatile word	datos.ose.com.uy - Metadatos – Red de saneamiento
 JO64_CKANDS_105E78DBD2	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.aragon.es - Cobertura 3G
 JO64_CKANDS_1075BA1802	declared-static	604800	604800	declared 604800 s, no volatile word	dati.toscana.it - Elenco segnalazioni con tema e stato
@@ -18864,7 +18861,6 @@ JO64_CKANDS_146EB3D52D	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_1485BE1FA9	declared-static	604800	604800	declared 604800 s, no volatile word	data.ca.gov - InjuredWitnessPassengers_2019
 JO64_CKANDS_14BAD540D1	declared-static	604800	604800	declared 604800 s, no volatile word	admin.opendata.az - Suraxanı Rayon İcra Hakimiyyətində vətəndaşların qəbulu cədvəli
 JO64_CKANDS_14FBFC3C89	declared-static	604800	604800	declared 604800 s, no volatile word	catalog.data.metro.tokyo.lg.jp - 第１５表 規模、産業別実質賃金指数 （現金給与総額）
-JO64_CKANDS_15094CE82F	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-3-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_1516DC5EBC	declared-static	604800	604800	declared 604800 s, no volatile word	dados.prefeitura.sp.gov.br - Denúncia (2022) - Planilha Geral
 JO64_CKANDS_1560762A0B	declared-static	604800	604800	declared 604800 s, no volatile word	dadosabertos.poa.br - Itinerário - Ônibus
 JO64_CKANDS_15ABC53A26	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.aragon.es - Partidos participantes en procesos electorales
@@ -18892,8 +18888,6 @@ JO64_CKANDS_191089EBE5	reference-dataset	2592000	604800	reference word: Pharmac	
 JO64_CKANDS_1915CE9352	declared-static	604800	604800	declared 604800 s, no volatile word	data.ontario.ca - Aggregate Resources Policies and Procedures Manual
 JO64_CKANDS_19285E7A65	declared-static	604800	604800	declared 604800 s, no volatile word	admin.opendata.az - “Uşaq Hüquqlarının Müdafiəsi üzrə komissiya” haqqında məlumat
 JO64_CKANDS_1946F69AB4	reference-dataset	2592000	604800	reference word: Building	data.gov.ie - HBFI Payments Q4 2025
-JO64_CKANDS_196ADC807D	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-17-rrhh_efectivos_ult_periodo-csv
-JO64_CKANDS_198358AEB7	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 232993-2-normativa-municipal
 JO64_CKANDS_19935D09EB	declared-static	604800	604800	declared 604800 s, no volatile word	acikveri.bizizmir.com - Afet ve Acil Durum Toplanma Alanları Listesi
 JO64_CKANDS_19F031D49B	reference-dataset	2592000	604800	reference word: 台帳	ckan.pf-sapporo.jp - 住民基本台帳人口 令和4年（2022年）総数
 JO64_CKANDS_1A2BE9570A	declared-static	604800	604800	declared 604800 s, no volatile word	data.smartdublin.ie - Pitchcall - 2020
@@ -18989,7 +18983,6 @@ JO64_CKANDS_2863130438	reference-dataset	2592000	604800	reference word: 一覧	o
 JO64_CKANDS_2882374196	declared-static	604800	604800	declared 604800 s, no volatile word	catalog-data.city.kanazawa.ishikawa.jp - 金沢市_町丁別・年齢5歳階級別人口（2013年07月）.csv
 JO64_CKANDS_2885B6764C	declared-static	604800	604800	declared 604800 s, no volatile word	data.ca.gov - InjuredWitnessPassengers_2023
 JO64_CKANDS_28987E70FE	declared-static	604800	604800	declared 604800 s, no volatile word	ckan.pbh.gov.br - 2024 Receitas
-JO64_CKANDS_28B55E5DE7	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-50-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_2908B5E615	declared-static	604800	604800	declared 604800 s, no volatile word	dati.comune.milano.it - DS921_20261113-230126_sessionDuration.csv
 JO64_CKANDS_2918924363	declared-static	604800	604800	declared 604800 s, no volatile word	dados.es.gov.br - Despesas-2015.csv
 JO64_CKANDS_292983E23B	declared-static	604800	604800	declared 604800 s, no volatile word	dadosabertos.poa.br - IPTU 2023
@@ -18998,7 +18991,6 @@ JO64_CKANDS_29856C4CD6	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_298E48A86C	declared-static	604800	604800	declared 604800 s, no volatile word	data.opendevelopmentcambodia.net - Community forestry (2008-2017)(English)
 JO64_CKANDS_2991983F36	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.com.pk - yellow_pages_pak_12.csv
 JO64_CKANDS_29C2F1D9E6	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.comune.bari.it - NIC Febbraio 2026
-JO64_CKANDS_2A14F3298C	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-51-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_2A6CBD50CA	declared-static	604800	604800	declared 604800 s, no volatile word	data.gov.gr - Δεδομένα σταθμού
 JO64_CKANDS_2A9AED25D4	declared-static	604800	604800	declared 604800 s, no volatile word	api.neso.energy - Upcoming Trades
 JO64_CKANDS_2ACD925794	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.ugr.es - estudiantes-matriculados-en-doctorado-nuevo-ingreso-2016-17.csv
@@ -19135,14 +19127,12 @@ JO64_CKANDS_3CFFCF4E3C	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_3D1B2B3B51	declared-static	604800	604800	declared 604800 s, no volatile word	dadesobertes.gva.es - Datos ERTE solicitados 2026-11-03
 JO64_CKANDS_3D23B95675	declared-static	604800	604800	declared 604800 s, no volatile word	data.gov.ie - HBFI Payments Q3 2021
 JO64_CKANDS_3D5A539F8E	declared-static	604800	604800	declared 604800 s, no volatile word	datosabiertos.malaga.eu - CSV Sistema Referencia EPSG 4326
-JO64_CKANDS_3DD8412354	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-44-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_3E1192EA9C	declared-static	604800	604800	declared 604800 s, no volatile word	www.offenesdatenportal.de - Leistungsbezug nach Altersgruppen und Geschlecht 2020
 JO64_CKANDS_3E3A09133C	declared-static	604800	604800	declared 604800 s, no volatile word	gifu-opendata.pref.gifu.lg.jp - 本町3丁目商店街：時間帯別通行車両台数・人数（20210627〜20231129）
 JO64_CKANDS_3E45A6EE8D	reference-dataset	2592000	604800	reference word: Historic	catalogue.data.wa.gov.au - Historic maps 1880-90 (CSV)
 JO64_CKANDS_3EB9B9B434	reference-dataset	2592000	604800	reference word: 一覧	data.city.fukuyama.hiroshima.jp - 建築物清掃業(１号)登録一覧.csv
 JO64_CKANDS_3EBD1CD33B	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.aragon.es - Cobertura 2G
 JO64_CKANDS_3EFB6C418F	declared-static	604800	604800	declared 604800 s, no volatile word	datos.ose.com.uy - Redes de tuberías de agua potable – año 2021
-JO64_CKANDS_3EFC730DB1	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-34-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_3F0FFF4FB9	declared-static	604800	604800	declared 604800 s, no volatile word	data.opendevelopmentcambodia.net - Mining concessions in Cambodia (1995-2022)
 JO64_CKANDS_3F262079E2	declared-static	604800	604800	declared 604800 s, no volatile word	dados.prefeitura.sp.gov.br - cadeias_produtivas_atividades_maio - 2025.xlsx
 JO64_CKANDS_3F3E2FAF22	declared-static	604800	604800	declared 604800 s, no volatile word	www.datosabiertos.gob.pa - IPHE - Resumen de Informe Sustantivos 2026
@@ -19388,8 +19378,6 @@ JO64_CKANDS_67188F6126	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_6738327C1B	reference-dataset	2592000	604800	reference word: 一覧	data.city.fukuyama.hiroshima.jp - 建築物排水管清掃業(６号)登録一覧.csv
 JO64_CKANDS_67394B89C7	declared-static	604800	604800	declared 604800 s, no volatile word	acikveri.bizizmir.com - Semt Pazar Yerleri
 JO64_CKANDS_6744712452	declared-static	604800	604800	declared 604800 s, no volatile word	data.renfe.com - Estaciones de FEVE
-JO64_CKANDS_6753B93B56	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-16-rrhh_efectivos_ult_periodo-csv
-JO64_CKANDS_675FCC4CC2	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-1-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_67765481FA	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.aragon.es - Tipo de producto
 JO64_CKANDS_67C45B1838	declared-static	604800	604800	declared 604800 s, no volatile word	opencom.no - Bysykler.csv
 JO64_CKANDS_67D4623C50	declared-static	604800	604800	declared 604800 s, no volatile word	data.sanantonio.gov - SAPD Offenses
@@ -19451,7 +19439,6 @@ JO64_CKANDS_6FB6BF2203	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_70176A423E	declared-static	604800	604800	declared 604800 s, no volatile word	data.boston.gov - Special One-Day Alcohol Licenses
 JO64_CKANDS_701FFA6C40	declared-static	604800	604800	declared 604800 s, no volatile word	catalog.city.utsunomiya.tochigi.jp - 町丁別人口（令和5年7月末）
 JO64_CKANDS_70457B670A	declared-static	604800	604800	declared 604800 s, no volatile word	dados.es.gov.br - Despesas-2021.csv
-JO64_CKANDS_7054C02F23	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-61-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_7077F51FF0	declared-static	604800	604800	declared 604800 s, no volatile word	ckan.pbh.gov.br - MCO-02-2023
 JO64_CKANDS_7087BD512A	declared-static	604800	604800	declared 604800 s, no volatile word	catalogue.data.wa.gov.au - Index to group settlements in WA
 JO64_CKANDS_70C15516E2	reference-dataset	2592000	604800	reference word: 一覧	gifu-opendata.pref.gifu.lg.jp - 【可児市】AED設置箇所(Excel)(202504)
@@ -19459,7 +19446,6 @@ JO64_CKANDS_70CC709692	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_7145F9A1A3	declared-static	604800	604800	declared 604800 s, no volatile word	dados.es.gov.br - RestosAPagar-2008.csv
 JO64_CKANDS_716445DADF	declared-static	604800	604800	declared 604800 s, no volatile word	datosabiertos.malaga.eu - CSV Sistema Referencia EPSG 4326
 JO64_CKANDS_716D4CE03B	declared-static	604800	604800	declared 604800 s, no volatile word	data.gov.gr - Δεδομένα σταθμού
-JO64_CKANDS_71A7D3F3BA	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-35-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_71CAC004F0	declared-static	604800	604800	declared 604800 s, no volatile word	data.smartdublin.ie - Playing Pitches DCC
 JO64_CKANDS_71D63F6702	reference-dataset	2592000	604800	reference word: registr	podatki.gov.si - Avgust_2013.csv
 JO64_CKANDS_71DC3E67CA	reference-dataset	2592000	604800	reference word: Tree	data.opendevelopmentcambodia.net - Tree cover by land cover class in Cambodia 2020
@@ -19483,7 +19469,6 @@ JO64_CKANDS_745A289906	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_745E7920E7	declared-static	604800	604800	declared 604800 s, no volatile word	acikveri.bizizmir.com - İzmir Elektrikli Otobüs Projesinin Ürettiği Çevresel Değerler
 JO64_CKANDS_7460FABCD6	declared-static	604800	604800	declared 604800 s, no volatile word	data.sanjoseca.gov - Police Calls 2023 Q2
 JO64_CKANDS_74713AF17E	declared-static	604800	604800	declared 604800 s, no volatile word	dati.comune.milano.it - ds2748_panchine.csv
-JO64_CKANDS_747DB2FFDF	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-70-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_748686A766	declared-static	604800	604800	declared 604800 s, no volatile word	dados.recife.pe.gov.br - Distrito 06
 JO64_CKANDS_74BE44DCED	declared-static	604800	604800	declared 604800 s, no volatile word	dadosabertos.poa.br - IPTU 2026
 JO64_CKANDS_74D3034563	declared-static	604800	604800	declared 604800 s, no volatile word	data.virginia.gov - Local Options Sales Tax - July 2026 data (XLSX)
@@ -19526,7 +19511,6 @@ JO64_CKANDS_7967BED1DE	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_796EA872D6	declared-static	604800	604800	declared 604800 s, no volatile word	transparenz.karlsruhe.de - Geburten je 1000 Einwohner/-innen
 JO64_CKANDS_797061405D	declared-static	604800	604800	declared 604800 s, no volatile word	www.datosabiertos.gob.pa - IPHE – Actos Públicos febrero 2026
 JO64_CKANDS_79A0895671	declared-static	604800	604800	declared 604800 s, no volatile word	data.gov.gr - Δεδομένα σταθμού
-JO64_CKANDS_79A55B1977	declared-static	604800	604800	declared 604800 s, no volatile word	geoscience.data.qld.gov.au - CEI0212 Surface Sample
 JO64_CKANDS_79CB5787CD	reference-dataset	2592000	604800	reference word: Building	data.gov.ie - HBFI Payments Q2 2023
 JO64_CKANDS_79E7986C5E	declared-static	604800	604800	declared 604800 s, no volatile word	data.data4citizen.jp - 2006
 JO64_CKANDS_7A0B9EF1BC	declared-static	604800	604800	declared 604800 s, no volatile word	data.data4citizen.jp - 2003
@@ -19570,7 +19554,6 @@ JO64_CKANDS_7F583C29BA	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_7FC0E4FC73	declared-static	604800	604800	declared 604800 s, no volatile word	datos.transporte.gob.ar - Aterrizajes y despegues procesados por ANAC en el año 2020
 JO64_CKANDS_7FE44EB6ED	declared-static	604800	604800	declared 604800 s, no volatile word	donnees.montreal.ca - Localisation des sites - Globale
 JO64_CKANDS_7FED5E7683	declared-static	604800	604800	declared 604800 s, no volatile word	catalog-data.city.kanazawa.ishikawa.jp - 金沢市_町丁別・年齢5歳階級別人口（2014年02月）.csv
-JO64_CKANDS_7FEE13595C	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-46-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_8004623B1D	declared-static	604800	604800	declared 604800 s, no volatile word	datos.ose.com.uy - Red de saneamiento – año 2020
 JO64_CKANDS_800BB5A3CD	reference-dataset	2592000	604800	reference word: 学校	catalog.opendata.pref.kanagawa.jp - 公立小・中・高等学校等一覧
 JO64_CKANDS_80275E6D97	declared-static	604800	604800	declared 604800 s, no volatile word	dati.comune.milano.it - DS724_aree_gioco.csv
@@ -19601,7 +19584,6 @@ JO64_CKANDS_84307528E4	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_845A7F3A3C	reference-dataset	2592000	604800	reference word: 一覧	opendata.city.minato.tokyo.jp - 高度管理医療機器販売・貸与業新規許可一覧2026年度
 JO64_CKANDS_8483AFC418	declared-static	604800	604800	declared 604800 s, no volatile word	data.milwaukee.gov - CSV
 JO64_CKANDS_84B39B7A01	declared-static	604800	604800	declared 604800 s, no volatile word	admin.opendata.dk - Aktive lånere
-JO64_CKANDS_84DD04F300	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-4-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_8512959C47	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.comune.bari.it - Centri Mobili di Raccolta
 JO64_CKANDS_8523E1ABF2	declared-static	604800	604800	declared 604800 s, no volatile word	data.data4citizen.jp - 2022
 JO64_CKANDS_854691D7CC	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.hawaii.gov - Affidavits Filed By Hawaii State and County Candidates (CSV)
@@ -19901,12 +19883,10 @@ JO64_CKANDS_AFDB29DCCE	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_AFE042BE3C	reference-dataset	2592000	604800	reference word: Building	data.gov.ie - HBFI Payments Q3 2023
 JO64_CKANDS_B03F6EA993	reference-dataset	2592000	604800	reference word: registr	podatki.gov.si - december 2017.csv.zip
 JO64_CKANDS_B04613526C	declared-static	604800	604800	declared 604800 s, no volatile word	data.virginia.gov - Local Options Sales Tax - May 2026 data (XLSX)
-JO64_CKANDS_B04A9AD893	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-15-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_B0A0C97481	reference-dataset	2592000	604800	reference word: 施設	gifu-opendata.pref.gifu.lg.jp - 【全県データ】公共施設（csv）（202204）
 JO64_CKANDS_B131FE5DFD	reference-dataset	2592000	604800	reference word: 台帳	ckan.pf-sapporo.jp - 住民基本台帳人口 令和8年（2026年）総数
 JO64_CKANDS_B13FA07D7C	declared-static	604800	604800	declared 604800 s, no volatile word	dadosabertos.poa.br - IPTU 2015
 JO64_CKANDS_B14031D530	declared-static	604800	604800	declared 604800 s, no volatile word	catalog.city.utsunomiya.tochigi.jp - 町丁別人口 (令和5年4月末)
-JO64_CKANDS_B19B0C5159	declared-static	604800	604800	declared 604800 s, no volatile word	geoscience.data.qld.gov.au - CEI0212 Sample Geochemistry Final
 JO64_CKANDS_B1B7D22BD7	declared-static	604800	604800	declared 604800 s, no volatile word	datosretc.mma.gob.cl - Generación de residuos peligrosos 2015
 JO64_CKANDS_B21B05869D	declared-static	604800	604800	declared 604800 s, no volatile word	dadosabertos.bndes.gov.br - Setorial do BNDES
 JO64_CKANDS_B21DB44C22	declared-static	604800	604800	declared 604800 s, no volatile word	data.kyivcity.gov.ua - listOfReports.csv
@@ -19951,7 +19931,6 @@ JO64_CKANDS_B7A51DD200	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_B7C61470B0	reference-dataset	2592000	604800	reference word: 施設	catalog.city.kobe.lg.jp - 2026年7月理容所確認施設
 JO64_CKANDS_B7CA9951C4	declared-static	604800	604800	declared 604800 s, no volatile word	dati.comune.milano.it - DS925_20261114-063406_avvisi_manomissione_final.csv
 JO64_CKANDS_B7D3F33C1B	declared-static	604800	604800	declared 604800 s, no volatile word	data.opendevelopmentcambodia.net - mining_other_data_kh in Datastore via GeoServer
-JO64_CKANDS_B7DBBD9882	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-45-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_B7E67BFC30	declared-static	604800	604800	declared 604800 s, no volatile word	datos.ose.com.uy - Sistemas de agua potable - más de 5000 hab. - 2025
 JO64_CKANDS_B8840151D5	declared-static	604800	604800	declared 604800 s, no volatile word	data.sanjoseca.gov - Police Calls 2022 Q4
 JO64_CKANDS_B884D9AD07	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.comune.bari.it - NIC Aprile 2026
@@ -19995,7 +19974,6 @@ JO64_CKANDS_BEF3818F29	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_BF1F5D360A	declared-static	604800	604800	declared 604800 s, no volatile word	datosretc.mma.gob.cl - Destinatarios de Residuos Peligrosos Históricos 2006 - 2018
 JO64_CKANDS_BF46228365	reference-dataset	2592000	604800	reference word: registr	podatki.gov.si - november_2018.csv.zip
 JO64_CKANDS_BF49D18C01	declared-static	604800	604800	declared 604800 s, no volatile word	data.gov.ie - HBFI Payments Q4 2021
-JO64_CKANDS_BF5800706E	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-27-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_BF68B00E2A	declared-static	604800	604800	declared 604800 s, no volatile word	admin.opendata.az - Ağdaş Rayon İcra Hakimiyyətinin rəhbərliyi və vəzifəli şəxsləri barədə məlumat
 JO64_CKANDS_BFA3687A92	reference-dataset	2592000	604800	reference word: Bridges	data.corkcity.ie - River Lee Bridges
 JO64_CKANDS_BFD22F6F15	declared-static	604800	604800	declared 604800 s, no volatile word	data.data4citizen.jp - 2023
@@ -20183,7 +20161,6 @@ JO64_CKANDS_D8D59233B6	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_D8FD9D9A5F	declared-static	604800	604800	declared 604800 s, no volatile word	data.kyivcity.gov.ua - 100_legalActs
 JO64_CKANDS_D90D8B65C3	declared-static	604800	604800	declared 604800 s, no volatile word	data.ca.gov - Parties_2024
 JO64_CKANDS_D92990C99D	declared-static	604800	604800	declared 604800 s, no volatile word	data.opendevelopmentcambodia.net - Indigenous communal land titles
-JO64_CKANDS_D952152AA1	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-74-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_D9552D2F3B	declared-static	604800	604800	declared 604800 s, no volatile word	transparenz.karlsruhe.de - 45 bis unter 65 Jährige nach Geschlecht
 JO64_CKANDS_D959ACFC24	declared-static	604800	604800	declared 604800 s, no volatile word	ckan.pbh.gov.br - 2024 Despesas Orçamentárias
 JO64_CKANDS_D9AF051B01	reference-dataset	2592000	604800	reference word: 一覧	gifu-opendata.pref.gifu.lg.jp - 【可児市】AED設置箇所(CSV)(202404)
@@ -20211,7 +20188,6 @@ JO64_CKANDS_DB9833BB6A	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_DBBD1C2923	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.muenchen.de - Tageswerte Wetter 2017
 JO64_CKANDS_DBCDD47765	declared-static	604800	604800	declared 604800 s, no volatile word	data.sanantonio.gov - PRELIMINARY PLAN REVIEW MEETINGS
 JO64_CKANDS_DBF9D5AC67	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.muenchen.de - Tageswerte Wetter 2018
-JO64_CKANDS_DC10955F3D	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-67-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_DC22CF2617	declared-static	604800	604800	declared 604800 s, no volatile word	dadosabertos.poa.br - Solicitação de consultas especializadas 2025
 JO64_CKANDS_DC3D417C5D	declared-static	604800	604800	declared 604800 s, no volatile word	data.houstontx.gov - Checkbook 2025
 JO64_CKANDS_DC607A2FB9	reference-dataset	2592000	604800	reference word: districts	catalogue.data.wa.gov.au - York and districts subset
@@ -20225,12 +20201,10 @@ JO64_CKANDS_DD213154C2	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_DD2A13B4E0	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.comune.bari.it - Abbonamenti 2023
 JO64_CKANDS_DD31A40A75	declared-static	604800	604800	declared 604800 s, no volatile word	data.virginia.gov - Local Options Sales Tax - January 2026 data (XLSX)
 JO64_CKANDS_DD443D98ED	reference-dataset	2592000	604800	reference word: 施設	catalog.city.kobe.lg.jp - 2026年7月クリーニング所確認施設
-JO64_CKANDS_DD6370138F	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-58-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_DDC97890C0	declared-static	604800	604800	declared 604800 s, no volatile word	www.data.qld.gov.au - Colmslie
 JO64_CKANDS_DDFC34998A	declared-static	604800	604800	declared 604800 s, no volatile word	data.ca.gov - Crashes_2019
 JO64_CKANDS_DE11023DFA	declared-static	604800	604800	declared 604800 s, no volatile word	energydata.info - GEP Climate Energy Modeling Parameters
 JO64_CKANDS_DE21B0D41B	declared-static	604800	604800	declared 604800 s, no volatile word	admin.opendata.dk - kbh_p_zoner.csv
-JO64_CKANDS_DE2A27905B	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-25-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_DE3369A5E7	declared-static	604800	604800	declared 604800 s, no volatile word	datosabiertos.malaga.eu - CSV Sistema Referencia EPSG 4326
 JO64_CKANDS_DE6BFB36CD	reference-dataset	2592000	604800	reference word: Historic	data.milwaukee.gov - CSV
 JO64_CKANDS_DE88336938	declared-static	604800	604800	declared 604800 s, no volatile word	justicehub.in - Subject-wise Grievance Redressal 2019-2020
@@ -20287,14 +20261,12 @@ JO64_CKANDS_E5DF2B7B61	reference-dataset	2592000	604800	reference word: 施設	c
 JO64_CKANDS_E62A7C9C8D	declared-static	604800	604800	declared 604800 s, no volatile word	acikveri.bizizmir.com - Semt Pazar Yerleri
 JO64_CKANDS_E67FE2DC90	declared-static	604800	604800	declared 604800 s, no volatile word	datos.ose.com.uy - Metadatos del Sistema de Saneamiento - más de 5000 hab.
 JO64_CKANDS_E6970597AD	declared-static	604800	604800	declared 604800 s, no volatile word	acikveri.bizizmir.com - Muhtarlıklar listesi
-JO64_CKANDS_E6977E2D4C	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-0-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_E6D5AF05DB	declared-static	604800	604800	declared 604800 s, no volatile word	datosretc.mma.gob.cl - Destinatarios de Residuos Peligrosos 2013
 JO64_CKANDS_E6EDA88DF0	declared-static	604800	604800	declared 604800 s, no volatile word	ckan.pref.akita.lg.jp - 県・25市町村の人口・世帯数（2017(平成29)年）
 JO64_CKANDS_E7501C226F	reference-dataset	2592000	604800	reference word: 台帳	ckan.pf-sapporo.jp - 住民基本台帳人口 令和元年（2019年）総数
 JO64_CKANDS_E76FDAA1E9	declared-static	604800	604800	declared 604800 s, no volatile word	dados.recife.pe.gov.br - Diário Oficial 2020
 JO64_CKANDS_E7721D755E	declared-static	604800	604800	declared 604800 s, no volatile word	data.renfe.com - Estaciones Cercanías Murcia/Alicante
 JO64_CKANDS_E7C65269A4	declared-static	604800	604800	declared 604800 s, no volatile word	ckan.opendata.swiss - {'de': 'full-line.csv', 'en': 'full-line.csv', 'fr': 'full-line.csv', 'it': 'full-line.csv'}
-JO64_CKANDS_E7C9DEE51A	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-56-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_E7D57E407A	declared-static	604800	604800	declared 604800 s, no volatile word	datosabiertos.malaga.eu - CSV Sistema Referencia EPSG 25830
 JO64_CKANDS_E7E508C34C	declared-static	604800	604800	declared 604800 s, no volatile word	ckan.pref.akita.lg.jp - 県・25市町村の人口・世帯数（2025(令和7)年）
 JO64_CKANDS_E7F2988E27	declared-static	604800	604800	declared 604800 s, no volatile word	data.milwaukee.gov - CSV
@@ -20314,14 +20286,12 @@ JO64_CKANDS_E9B1EC1D73	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_E9B27BA485	declared-static	604800	604800	declared 604800 s, no volatile word	opencom.no - Folkevandring Solvberget
 JO64_CKANDS_E9D809762C	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.muenchen.de - Tageswerte Wetter 2012
 JO64_CKANDS_E9EE0E5D37	reference-dataset	2592000	604800	reference word: registr	podatki.gov.si - marec2013.csv
-JO64_CKANDS_EA31977E88	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-66-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_EA444020F6	declared-static	604800	604800	declared 604800 s, no volatile word	data.wprdc.org - 2013 Property Sales Transactions
 JO64_CKANDS_EA64D3D593	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.aragon.es - Variedades de cultivos
 JO64_CKANDS_EB0412A6F1	declared-static	604800	604800	declared 604800 s, no volatile word	data.gov.lv - Atmosfēras spiediens jūras līmenī
 JO64_CKANDS_EB08DADF2C	declared-static	604800	604800	declared 604800 s, no volatile word	catalogodatos.gub.uy - Intensidad de viento
 JO64_CKANDS_EB4F680454	declared-static	604800	604800	declared 604800 s, no volatile word	justicehub.in - Grant Summary
 JO64_CKANDS_EB76839CC8	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.hawaii.gov - Other Receipts For Hawaii State and County Candidates From January 1, 2015 – October 19, 2026
-JO64_CKANDS_EBF572B535	declared-static	604800	604800	declared 604800 s, no volatile word	geoscience.data.qld.gov.au - CEI0212 Surface Lithology
 JO64_CKANDS_EC0B45730E	declared-static	604800	604800	declared 604800 s, no volatile word	admin.opendata.az - Ağdaş Rayon İcra Hakimiyyəti başçısının inzibati ərazi dairəsi üzrə nümayəndəlikləri barədə məlumat
 JO64_CKANDS_EC2E4EC867	reference-dataset	2592000	604800	reference word: Libraries	data.corkcity.ie - Cork City Libraries kml
 JO64_CKANDS_EC5D76446B	declared-static	604800	604800	declared 604800 s, no volatile word	justicehub.in - Grant No 3 - Administration of Justice
@@ -20377,7 +20347,6 @@ JO64_CKANDS_F43F8A0BA3	declared-static	604800	604800	declared 604800 s, no volat
 JO64_CKANDS_F44D69702A	reference-dataset	2592000	604800	reference word: streets	data.corkcity.ie - Telraam data for various streets
 JO64_CKANDS_F4698B1D88	declared-static	604800	604800	declared 604800 s, no volatile word	catalog-data.city.kanazawa.ishikawa.jp - 金沢市_町丁別・年齢5歳階級別人口（2013年09月）.csv
 JO64_CKANDS_F476DA20CB	declared-static	604800	604800	declared 604800 s, no volatile word	justicehub.in - State-wise Grievance Redressal 2020-2021
-JO64_CKANDS_F4A822FB57	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-71-rrhh_efectivos_ult_periodo-csv
 JO64_CKANDS_F4BF038B01	declared-static	604800	604800	declared 604800 s, no volatile word	data.houstontx.gov - Archived Solicitations Line Items
 JO64_CKANDS_F4C07DF177	declared-static	604800	604800	declared 604800 s, no volatile word	data.renfe.com - Estaciones Cercanías Murcia/Alicante
 JO64_CKANDS_F5014C314D	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.aragon.es - Variedades de cultivos
@@ -24413,7 +24382,6 @@ JO65_CKANDS_D1E4E73EF7	declared-static	604800	604800	declared 604800 s, no volat
 JO65_CKANDS_D220BAFD8B	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.aragon.es - Variedades de cultivos
 JO65_CKANDS_D244C607DB	declared-static	604800	604800	declared 604800 s, no volatile word	www.opendata-hro.de - Bevölkerung nach Staatsangehörigkeit 2009
 JO65_CKANDS_D27D1A882A	declared-static	604800	604800	declared 604800 s, no volatile word	dados.es.gov.br - OrcamentosExecucoes-2010.csv
-JO65_CKANDS_D2B9E9FDFE	declared-static	604800	604800	declared 604800 s, no volatile word	datos.madrid.es - 300584-78-rrhh_efectivos_ult_periodo-csv
 JO65_CKANDS_D2C7CBD6CF	declared-static	604800	604800	declared 604800 s, no volatile word	data.opendevelopmentcambodia.net - Forest cover loss from fire
 JO65_CKANDS_D3047E0D9E	declared-static	604800	604800	declared 604800 s, no volatile word	data.smartdublin.ie - 2024 Cycle Counts Dublin City
 JO65_CKANDS_D3729AC2DA	declared-static	604800	604800	declared 604800 s, no volatile word	dados.prefeitura.sp.gov.br - Dados do SP156 - 1º TRI 2025
@@ -31281,7 +31249,6 @@ JO67_CKANDS_4C6F170804	reference-dataset	2592000	604800	reference word: Pharmac	
 JO67_CKANDS_4CF0306453	reference-dataset	2592000	604800	reference word: Street	data.santamonica.gov - T_11_Street_Safety.csv
 JO67_CKANDS_4D041C4C37	reference-dataset	2592000	604800	reference word: tree	datosabiertos.navarra.es - Estación Lezaun
 JO67_CKANDS_4D108DFAA8	reference-dataset	2592000	604800	reference word: tree	donnees.ville.montreal.qc.ca - RSMA - Données QUALO 2010
-JO67_CKANDS_4D346F8564	reference-dataset	2592000	604800	reference word: Facilit	data.chhs.ca.gov - Facility Profile Attributes
 JO67_CKANDS_4D4910A9A0	reference-dataset	2592000	604800	reference word: tree	data.neolaiacampus.eu - SVAKO Dataset Degress_23-34.csv
 JO67_CKANDS_4D682CD986	reference-dataset	2592000	604800	reference word: tree	opendata.transport.nsw.gov.au - TZP24 Workforce data dictionary
 JO67_CKANDS_4DD0037851	reference-dataset	2592000	604800	reference word: tree	datosabiertos.navarra.es - Estación Andosilla
@@ -60168,7 +60135,6 @@ JO75_CKAN_A56C0E6045	declared-static	604800	604800	declared 604800 s, no volatil
 JO75_CKAN_A57280D154	reference-dataset	2592000	604800	reference word: 指定	catalog.data.metro.tokyo.lg.jp - 東京都地域防災計画 震災編（平成26年修正）別冊資料 - 資料第56 指定拠点一覧表（各防災機関）_6-3-1 輸送拠点－地域内輸送－地域内輸送拠点
 JO75_CKAN_A576E11925	declared-static	604800	604800	declared 604800 s, no volatile word	acikveri.bizizmir.com - Kültür Sanat Etkinlikleri - Kültür Sanat Etkinlik Bilgileri
 JO75_CKAN_A5785DF50C	declared-static	604800	604800	declared 604800 s, no volatile word	data.gov.lv - Mazo kuģu un laivu kustības uz/no ostas uzskaites informācija - OUTSMALLVESLS_20250622.csv
-JO75_CKAN_A57A39D52B	reference-dataset	2592000	604800	reference word: Geolog	geoscience.data.qld.gov.au - COLLABORATIVE EXPLORATION INITIATIVE - ROUND 4 - CEI0212 LEICHARDT BELT GEOCHEMISTRY - CEI0212_Project Tenement
 JO75_CKAN_A584E4404F	declared-static	604800	604800	declared 604800 s, no volatile word	data.virginia.gov - Percentage of Drivers and Front Seat Passengers Wearing Seat Belts, 2012 & 2014, Region 4 - Atlanta
 JO75_CKAN_A58ADC87E5	declared-static	604800	604800	declared 604800 s, no volatile word	data.gov.gr - Στατιστικά ληξιαρχικών πράξεων Δήμου Πλατανιά - Στατιστικά ληξιαρχικών πράξεων Δήμου Πλατανιά 2016
 JO75_CKAN_A5905B2D93	declared-static	604800	604800	declared 604800 s, no volatile word	data.virginia.gov - VDOT Pavement Conditions 2026 - CSV
@@ -78684,7 +78650,6 @@ JO76_CKAN_F6C269A416	declared-static	604800	604800	declared 604800 s, no volatil
 JO76_CKAN_F6CA36E8BF	reference-dataset	2592000	604800	reference word: schools	discover.data.vic.gov.au - Landmarks and places of interest, including schools, theatres, health services, sports facilities, places of worship, galleries and m
 JO76_CKAN_F6D728EE03	declared-static	604800	604800	declared 604800 s, no volatile word	opendata.hawaii.gov - Veterans_Experiencing_Homelessness__2005_to_2019 - Veterans_Experiencing_Homelessness__2005_to_2019_ (1).csv
 JO76_CKAN_F6DCA32FBD	declared-static	604800	604800	declared 604800 s, no volatile word	data.chhs.ca.gov - Major Diagnostic Categories Summary - Major Diagnostic Categories Summary (CSV)
-JO76_CKAN_F6DD139C33	reference-dataset	2592000	604800	reference word: Geolog	geoscience.data.qld.gov.au - COLLABORATIVE EXPLORATION INITIATIVE - ROUND 4 - CEI0212 LEICHARDT BELT GEOCHEMISTRY - CEI0212 Project Dictionary
 JO76_CKAN_F6DDD538DA	reference-dataset	2592000	604800	reference word: Registry	discover.data.vic.gov.au - Deaths registered per month
 JO76_CKAN_F6E4DB668B	declared-static	604800	604800	declared 604800 s, no volatile word	datosabiertos.navarra.es - Cuentas Abiertas: Entidades correspondientes al año 2026 - 2026 - Junio: Entidades
 JO76_CKAN_F6E935FF19	declared-static	604800	604800	declared 604800 s, no volatile word	dados.prefeitura.sp.gov.br - Pagamentos de Adiantamentos Efetuados - Relação de Pagamentos de Adiantamentos Efetuados - Administração Direta
