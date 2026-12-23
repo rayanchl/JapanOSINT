@@ -152,19 +152,11 @@ jobs:
         working-directory: native
         run: make tools-selftest
 
-      # test_s* run in the `unit-s` job below (2026-12-09: on PR #118, at
-      # 232,171 sources, this step took 39.6 of the job's 48 min, linking 174
-      # tests for 19.5 min and running them for 19.3, 13.7 of it test_s*).
-      - name: Unit tests (dispatcher fan-out)
-        working-directory: native
-        env:
-          JO_UNIT_SKIP: '^test_s'
-        # Offline suite (tests/unit/run.sh): ubuntu-24.04 runners refuse
-        # unprivileged user namespaces under AppArmor; lift that, then
-        # require the namespace so the suite cannot fall back to the network.
-        run: |
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
-          JO_UNIT_REQUIRE_OFFLINE=1 make unit
+      # The unit suite runs in the `unit` matrix below, sharded like asan
+      # (2026-12-23). History: test_s* left this job on 2026-12-09 (PR #118:
+      # the step took 39.6 of 48 min); by 2026-12-22 the remaining step took
+      # 2,196-2,988 s and cancelled #145 and #153 at the 60-minute ceiling.
+      # This job is now build, gates and the small offline engine tests only.
 
       # The offline engine tests. hpengine.c is the only code path with
       # pagination, detail hops and in-band truncation notices, and
@@ -333,14 +325,30 @@ jobs:
         # (~0.75 s) and slip under 1.0. Healthy probes measure ~0.01 s.
         run: tools/ci_concurrency_gate.sh ./bin/japanosint 0.5
 
-  # The test_s* unit tests, split out of build-and-test (see its unit step).
-  # Mostly O(registry): test_source_category, test_sourceindexapi,
-  # test_service_vec. Own job, own ceiling, so the next registry growth costs
-  # this job and not the gates in build-and-test.
-  unit-s:
-    name: unit (test_s)
+  # The offline unit suite, out of build-and-test and sharded the same way as
+  # the asan matrix, so registry growth costs one shard and never the gates.
+  # test_s* (mostly O(registry): test_source_category, test_sourceindexapi,
+  # test_service_vec) keep their own shard, as in the former unit-s job.
+  unit:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: a-h
+            only: '^test_[a-h]'
+            skip: ''
+          - shard: i-r
+            only: '^test_[i-r]'
+            skip: ''
+          - shard: s
+            only: '^test_s'
+            skip: ''
+          - shard: rest
+            only: ''
+            skip: '^test_[a-s]'
+    name: unit (${{ matrix.shard }})
     env:
       DEBIAN_FRONTEND: noninteractive
       JO_SCHEMA: ${{ github.workspace }}/native/core/schema.sql
@@ -349,7 +357,7 @@ jobs:
       # Step, not job-level env: `runner` is out of scope up there. See
       # build-and-test above.
       - name: Resolve the scratch DB path
-        run: echo "JO_DB=$RUNNER_TEMP/ci-unit-s.db" >> "$GITHUB_ENV"
+        run: echo "JO_DB=$RUNNER_TEMP/ci-unit.db" >> "$GITHUB_ENV"
       - name: Install build dependencies
         run: |
           # Third-party runner repositories out, Ubuntu archive in: see the script.
@@ -378,10 +386,11 @@ jobs:
           CCACHE_DIR: ${{ runner.temp }}/ccache
           CCACHE_MAXSIZE: 1G
         run: make -j"$(nproc)"
-      - name: Unit tests test_s*
+      - name: Unit tests
         working-directory: native
         env:
-          JO_UNIT_ONLY: '^test_s'
+          JO_UNIT_ONLY: ${{ matrix.only }}
+          JO_UNIT_SKIP: ${{ matrix.skip }}
         # Offline suite (tests/unit/run.sh): ubuntu-24.04 runners refuse
         # unprivileged user namespaces under AppArmor; lift that, then
         # require the namespace so the suite cannot fall back to the network.
@@ -920,7 +929,7 @@ jobs:
         working-directory: native
         run: make selftest
 
-      # test_s* run in the `unit-s` job below (2026-12-09: on PR #118, at
+      # test_s* are skipped here; Linux runs them in the `unit (s)` shard (2026-12-09: on PR #118, at
       # 232,171 sources, this step took 39.6 of the job's 48 min, linking 174
       # tests for 19.5 min and running them for 19.3, 13.7 of it test_s*).
       - name: Unit tests (dispatcher fan-out)
