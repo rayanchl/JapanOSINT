@@ -1,0 +1,40 @@
+/* core/host_cookies.def — THE per-host consent-cookie table: one line per
+ * cookie a host's own cookie banner sets, for a host whose banner GATES the
+ * content (the page answers the banner, not the data, until a choice is
+ * recorded). Included by core/httpclient.c (the engine) and read by
+ * tools/jo_http.py (tools/probe_hp_batch.py and every other fetching tool),
+ * so both send the same thing.
+ *
+ *   HOST_COOKIE("host", "name", "value")
+ *
+ * PRECEDENCE: one rule everywhere, as core/host_agents.def. For a host listed
+ * here every request the engine makes — any row, any collector, session or
+ * not — carries the cookie. It is put into the request's cookie engine as a
+ * HOST-ONLY session cookie (exact host, path "/", not secure-only, no expiry),
+ * never as a raw `Cookie:` header, so a redirect to another host does not
+ * carry it. Several cookies for one host are several lines. A host not
+ * listed gets no cookie it did not set itself.
+ *
+ * WHAT AN ENTRY IS. The cookie the site ITSELF sets when a visitor answers
+ * its banner — and the REFUSE answer whenever the banner offers one (the
+ * owner's rule: we decline tracking; we never accept it on anyone's behalf).
+ * Read it from the site, measured: click refuse in a browser with an empty
+ * profile, read the Set-Cookie (or the cookie the banner's script writes),
+ * and record the reading beside the entry:
+ *     the host and the page measured, the date,
+ *     the request without the cookie   -> what it answered (banner / status),
+ *     the request with it              -> what it answered (the data),
+ *     which button set it (REFUSE, or why there was none).
+ * An "accept" value only when the banner has no refuse choice at all, and the
+ * note says so.
+ *
+ * WHAT AN ENTRY IS NOT. Not a session id, a login, a CAPTCHA or challenge
+ * clearance (cf_clearance and friends), a paywall or metering cookie, or
+ * anything that stands in for a credential or defeats a bot check: those are
+ * out of scope for this table and for the engine. A cookie that expires or
+ * rotates per visitor is not a consent cookie; a row that needs one declares
+ * `session=1` / `form_url` (lib/hpengine.h) and gets it from the site itself.
+ *
+ * Starts empty (2026-12-21): no host has been measured yet. */
+
+/* (no entries) */

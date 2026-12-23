@@ -39,7 +39,7 @@ Honest limits (rule 1 applies to tools too):
   * Data pushed over a WebSocket (Shiny, SignalR) is not an endpoint a row
     can read: the page note says a socket was opened, nothing more.
 
-What it established on its first cases (2026-12-21, batch 94's rejects):
+What it established on its first cases (2026-12-21, batch 95's rejects):
   * DSpace 7+: the Angular UI calls <rest>/api/discover/search/objects?query=
     &page=&size= (records at _embedded.searchResult._embedded.objects, the
     item under _embedded.indexableObject). <rest> is NOT always /server

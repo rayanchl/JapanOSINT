@@ -527,6 +527,8 @@ private struct ServiceQueueSection: View {
     @Binding var focus: LinkFocus?
     let graph: SearchLinkGraph
     @Environment(\.theme) private var theme
+    /// Search skin: each call sits in its own result block (white / #1a1a1a).
+    @Environment(\.searchSkin) private var skin
 
     private var runningCount: Int { services.filter { serviceStatusInfo($0.status).live }.count }
 
@@ -739,6 +741,14 @@ private struct ServiceQueueSection: View {
                                           code: payload.text, isJSON: payload.isJSON)
                         }
                     }
+                    // Search skin: the call's result block. Outcome and
+                    // provenance stay in its title rows, where the reference
+                    // shows its confidence pill.
+                    .padding(skin == nil ? 0 : Space.md)
+                    .background(
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .fill(skin?.resultBg ?? Color.clear)
+                    )
                 }
             }
             if !found.isEmpty {

@@ -142,4 +142,22 @@ int  html_label_offer(html_label_set *s, const char *key, const char *label,
 int  html_label_covers(const char *a, const char *b);
 void html_label_free(html_label_set *s);
 
+/* ── form inputs ───────────────────────────────────────────────────────────
+ * THE one <input> reader (lib/hpengine.h `form_url`; tools/probe_hp_batch.py
+ * mirrors it as form_inputs()). Every `<input …>` tag in `html` that carries
+ * a non-empty `name` attribute, in document order, duplicates kept:
+ *   name   the attribute as written (entities decoded);
+ *   value  the `value` attribute, entities decoded (named amp lt gt quot apos
+ *          nbsp, &#NNN; and &#xHH;) and NOT whitespace-collapsed — a
+ *          __VIEWSTATE is sent back byte for byte; "" when it has none;
+ *   hidden 1 when `type` is "hidden" (any case).
+ * Attributes are read inside the tag only, quote-aware (double, single or
+ * unquoted), names case-insensitive; `<input` must be followed by
+ * whitespace, '/' or '>'. Text inside <!-- comments --> is skipped.
+ * Returns the count (0 = none) and a malloc'd array in *out (NULL when 0);
+ * -1 on allocation failure. Free with html_inputs_free(). */
+typedef struct { char *name, *value; int hidden; } html_input;
+int  html_inputs(const char *html, html_input **out);
+void html_inputs_free(html_input *v, int n);
+
 #endif

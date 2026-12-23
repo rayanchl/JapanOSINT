@@ -298,7 +298,9 @@ def row_body(r, entity=None, shift=0):
     dflt = o.get("probe_entity") or PROBE_ENTITY
     body = TOKEN_RE.sub(lambda m: entity if entity is not None else dflt, body)
     body = expand_runtime(body, r, shift)
-    ct = o.get("content_type") or "Content-Type: application/json"
+    # A form row submits what the form does (hpengine.h form_url).
+    ct = o.get("content_type") or ("Content-Type: application/x-www-form-urlencoded"
+                                   if o.get("form_url") else "Content-Type: application/json")
     name, _, val = ct.partition(":")
     return body, {name.strip(): val.strip()}
 
@@ -312,8 +314,31 @@ def row_body(r, entity=None, shift=0):
 # jo_http.Pacer, the same pacing every tool here now shares.
 HOST_GAP_MS = 1000
 
+# A TEMPORARY name-resolution failure (EAI_AGAIN) is the local resolver's
+# answer, not the upstream's. Measured 2026-12-21: WSL's DNS proxy
+# (10.255.255.254) resolves one name at a time cleanly and drops lookups when
+# ~38 probe runs each send 8 at once; rows failed NET_ERR "Temporary failure in
+# name resolution" on one run and passed on the next, a different set each
+# time, so a busy resolver read as dead sources. Retried with a backoff; a
+# name that does NOT exist (EAI_NONAME) and every other error are not retried.
+DNS_RETRY_WAITS = (2, 5, 12)
 
-def fetch(url, extra, timeout=None, body=None, mode=None):
+
+def _fetch_dns_retry(url, extra, timeout, body, mode, session=None):
+    import time
+    for wait in DNS_RETRY_WAITS + (None,):
+        try:
+            return fetch(url, extra, timeout, body, mode=mode, session=session)
+        except urllib.error.URLError as e:
+            if isinstance(e, urllib.error.HTTPError) or wait is None:
+                raise
+            reason = getattr(e, "reason", None)
+            if not (isinstance(reason, socket.gaierror) and reason.errno == socket.EAI_AGAIN):
+                raise
+            time.sleep(wait)
+
+
+def fetch(url, extra, timeout=None, body=None, mode=None, session=None):
     """This row's request as the ENGINE makes it (jo_http.engine_headers):
     the row's declared headers, the engine's default Accept for the row's
     MODE — `application/json` for json only, libcurl's `*/*` otherwise; this
@@ -326,9 +351,23 @@ def fetch(url, extra, timeout=None, body=None, mode=None):
     needed: the default context refuses handshakes the engine completes, and
     THIS is the gate that decides whether a row ships."""
     jo_http.PACER.gap_ms = HOST_GAP_MS
-    st, ct, raw, _h = jo_http.request(url, extra, timeout or VF.TIMEOUT, body,
-                                      MAXBYTES, mode=mode)
+    st, ct, raw, h = jo_http.request(url, extra, timeout or VF.TIMEOUT, body,
+                                     MAXBYTES, mode=mode, session=session)
+    # urllib hands back every 2xx; the engine reads only 200 or a 206 that is
+    # not a byte-range slice (http_status_complete). Anything else the engine
+    # refuses is refused here too, or the probe passes a row that reads nothing.
+    if not jo_http.status_complete(st, h, extra):
+        raise IncompleteAnswer(st, raw)
     return st, ct, raw
+
+
+class IncompleteAnswer(Exception):
+    """A 2xx the engine does not read as the answer (204, 203, a byte-range
+    206): see jo_http.status_complete()."""
+    def __init__(self, status, raw):
+        super().__init__("HTTP %d is not a complete answer the engine reads "
+                         "(it reads 200, or a 206 that is not a byte-range slice)" % status)
+        self.status, self.raw = status, raw
 
 
 def count_xml(text):
@@ -365,14 +404,67 @@ def count_xml(text):
 
 
 _FEED_ROOT = re.compile(r"<(rss|rdf:RDF|feed)[\s>]", re.I)
+_FEED_ROOTS = ("rss", "rdf:rdf", "feed")
+
+
+def _xml_root(text):
+    """(root element name, declared) of a markup body, read the way
+    lib/feedlib.h's feed_body_is_html reads it: skip a BOM, white space, the
+    XML declaration and processing instructions, comments and a DOCTYPE, and
+    name the first element. `declared` is True when the body carries an
+    `<?xml` declaration or a DOCTYPE naming a root other than html. The name
+    is None when the prolog does not close inside the first 2 KB or the body
+    is not markup. A DOCTYPE naming html returns ("html", False)."""
+    q = text.lstrip("\ufeff \t\r\n\f\v")[:2048]
+    declared = False
+    while True:
+        q = q.lstrip(" \t\r\n\f\v")
+        if not q.startswith("<"):
+            return None, declared
+        if q.startswith("<?"):
+            if re.match(r"<\?xml[\s?]", q, re.I):
+                declared = True
+            e = q.find("?>")
+            if e < 0:
+                return None, declared
+            q = q[e + 2:]
+            continue
+        if q.startswith("<!--"):
+            e = q.find("-->", 4)
+            if e < 0:
+                return None, declared
+            q = q[e + 3:]
+            continue
+        if q.startswith("<!"):
+            m = re.match(r"<!doctype\s+([^\s>\[]+)", q, re.I)
+            if not m:
+                return None, declared
+            if m.group(1).lower() == "html":
+                return "html", False
+            declared = True
+            e = q.find(">")
+            if e < 0:
+                return None, declared
+            q = q[e + 1:]
+            continue
+        m = re.match(r"<([^\s>/]+)", q)
+        return (m.group(1) if m else None), declared
 
 
 def _is_empty_feed(text):
     """True for a feed document (RSS 2.0, RSS 1.0 rdf:RDF, Atom) whose root
     is present but which carries no <item>/<entry>. Regex, like count_feed,
-    for the same reason: real government feeds are often not strict XML."""
-    head = text.lstrip()[:2000]
-    if not _FEED_ROOT.search(head):
+    for the same reason: real government feeds are often not strict XML.
+
+    The feed element must be the ROOT when the root can be read: althingi.is's
+    `<málaskrá>` (batch 95, 2026-12-22) gives every <mál> an <rss> child (the
+    case's own feed link), and "an <rss> tag in the first 2 KB" read the
+    570-record register as an empty RSS feed (EMPTY_RESULTSET)."""
+    root, _ = _xml_root(text)
+    if root is not None:
+        if root.lower() not in _FEED_ROOTS:
+            return False
+    elif not _FEED_ROOT.search(text.lstrip()[:2000]):
         return False
     return not re.search(r"<(item|entry)[\s>]", text, re.I)
 
@@ -383,6 +475,15 @@ def _looks_like_html(text):
     Content-type is the primary signal, but some challenge pages send
     text/plain, so sniff the opening bytes too.
     """
+    root, declared = _xml_root(text)
+    if root is not None and root.lower() == "html":
+        return True
+    # The engine's rule (lib/feedlib.h, feed_body_is_html): a body that
+    # declared itself XML, or whose root no HTML element is named like, is not
+    # a page whatever its children are called (althingi.is, 2026-12-22).
+    if root is not None and (declared or ":" in root or not root.isascii()
+                             or root.lower() in ("rss", "feed")):
+        return False
     head = text[:400].lstrip().lower()
     return head.startswith(("<!doctype html", "<html", "<head")) or \
         ("<html" in head and "<body" in text[:2000].lower())
@@ -993,13 +1094,140 @@ def verify(r):
     return res
 
 
+_XML_ENT = {"amp": "&", "lt": "<", "gt": ">", "quot": '"', "apos": "'"}
+_XML_REF = re.compile(r"&(amp|lt|gt|quot|apos);|&#([0-9]{1,10});|&#[xX]([0-9a-fA-F]{1,9});")
+
+
+def _xml_decode(s):
+    """lib/hpengine.c hp_xml_decode: CDATA unwrapped verbatim, the five
+    predefined entities and numeric references decoded, anything else (an
+    unknown entity, a NUL, a surrogate, past U+10FFFF) left literal."""
+    def ref(m):
+        if m.group(1):
+            return _XML_ENT[m.group(1)]
+        cp = int(m.group(2), 10) if m.group(2) else int(m.group(3), 16)
+        if cp <= 0 or cp > 0x10FFFF or 0xD800 <= cp <= 0xDFFF:
+            return m.group(0)
+        return chr(cp)
+    out, pos = [], 0
+    while True:
+        i = s.find("<![CDATA[", pos)
+        if i < 0:
+            out.append(_XML_REF.sub(ref, s[pos:]))
+            break
+        out.append(_XML_REF.sub(ref, s[pos:i]))
+        j = s.find("]]>", i + 9)
+        if j < 0:
+            out.append(s[i + 9:])
+            break
+        out.append(s[i + 9:j])
+        pos = j + 3
+    return "".join(out)
+
+
+def empty_when_said(r, text):
+    """The alternative of the row's `empty_when` that `text` carries, or None
+    — lib/hpengine.c hp_body_says_empty, read the same way: `,` separates
+    alternatives, ASCII spaces around each are trimmed, an empty one is
+    ignored, the match is a case-sensitive substring of the decoded body, tried
+    again after entity/CDATA decoding."""
+    spec = opt(r, "empty_when")
+    if not spec or not text:
+        return None
+    alts = [a.strip(" ") for a in spec.split(",")]
+    alts = [a for a in alts if a]
+    for t in (text, _xml_decode(text) if ("&" in text or "<" in text) else None):
+        for a in (alts if t else ()):
+            if a in t:
+                return a
+    return None
+
+
+_REFUSAL_VERDICTS = ("RATE_LIMITED", "CHALLENGE", "BOT_WALL", "HTML_CHALLENGE")
+_MAINT_TITLE = ("メンテナンス中", "under maintenance", "maintenance mode",
+                "site maintenance", "scheduled maintenance",
+                "temporarily unavailable")
+_TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title", re.I | re.S)
+
+
+def _refusal_words(text):
+    """True when `text` wears a refusal's own words, as the engine's
+    hp_body_refusal_kind reads them: jo_http.wall_kind's lists (read out of
+    the C), the <title> maintenance list of lib/jocore.h
+    jo_title_says_maintenance, and the Cloudflare 1005 ASN block."""
+    if not text:
+        return False
+    if jo_http.wall_kind(text):
+        return True
+    m = _TITLE_RE.search(text)
+    if m and any(w in m.group(1)[:511].lower() for w in _MAINT_TITLE):
+        return True
+    low = text.lower()
+    return "error code: 1005" in low or "error 1005" in low
+
+
 def _judge(r, url, shift=0, entity=None):
+    """_judge_once(), then the row's `empty_when` (hpengine.h): an answer that
+    counted no record and whose body carries the upstream's own "nothing
+    matched" text is EMPTY_RESULTSET, exactly as the engine reads it as an
+    honest empty. So --check-filter's impossible entity, which comes back as
+    the site's no-results page with no record anchors, compares ("ok") instead
+    of being UNPARSEABLE, and a real-entity probe that lands on that page is
+    EMPTY_RESULTSET, never a pass. An answer with records is untouched."""
+    seen = {}
+    res = _judge_once(r, url, shift, entity, seen)
+    if res[2] == "PASS" and isinstance(res[4], int) and res[4] > 0:
+        return res
+    # A refusal wins over the text, as in the engine (hp_body_says_empty_ok):
+    # a wall, rate-limit, maintenance or ASN-block page that also prints the
+    # template's no-results line is a fetch that did not happen.
+    if res[2] in _REFUSAL_VERDICTS or _refusal_words(seen.get("text")):
+        return res
+    hit = empty_when_said(r, seen.get("text"))
+    if hit is None:
+        return res
+    return (res[0], res[1], "EMPTY_RESULTSET", "empty_when", 0, res[5], res[6],
+            "the upstream's own no-results text: %r" % hit[:40])
+
+
+def _judge_once(r, url, shift=0, entity=None, seen=None):
     """Fetch `url` with row `r`'s headers -- and its POST body, date tokens
     stepped back `shift` times -- and judge the body in the row's own mode.
     Used for the probe URL AND the impossible-entity URL (`entity` fills the
     body's tokens), so both answers are counted by the same rules."""
     sid, url = r["id"], expand_runtime(url, r, shift)
     o, _dups, _junk = parse_opts(r["opts"])
+    # session=1 / form_url: one cookie jar for this row's requests, as one run
+    # of the row has (lib/hpengine.h; core/httpclient.h http_client_new_session).
+    sess = jo_http.Session() if (o.get("session") == "1" or o.get("form_url")) else None
+    form = None
+    if o.get("form_url"):
+        # hp_form_hop(): GET the form on the session, the row's headers minus
+        # Accept/Content-Type, read its <input>s; a form that cannot be read,
+        # or lacks a declared field, fails the row before the search is sent.
+        furl = expand_runtime(o["form_url"], r, shift)
+        furl = TOKEN_RE.sub(lambda m: urllib.parse.quote(entity if entity is not None
+                                                         else (o.get("probe_entity") or PROBE_ENTITY),
+                                                         safe=""), furl)
+        fh = {k: v for k, v in row_headers(r).items()
+              if k.lower() not in ("accept", "content-type")}
+        fh["Accept"] = jo_http.FORM_ACCEPT
+        try:
+            _fst, _fct, fpage = fetch(furl, fh, row_timeout(r), session=sess)
+        except urllib.error.HTTPError as e:
+            return (sid, furl, "FORM_ERR", "", 0, e.code, 0, str(e.reason)[:60])
+        except jo_http.NeedsCredential as e:
+            return (sid, furl, "GATED", "", 0, 0, 0, str(e)[:60])
+        except Exception as e:
+            return (sid, furl, "FORM_ERR", "", 0, 0, 0, ("%s: %s" % (type(e).__name__, e))[:60])
+        form = jo_http.form_inputs(fpage)
+        tmpls = [r["url"], o.get("post_body"), o.get("next_body"), o.get("next_tmpl"),
+                 o.get("detail_url")] + [o.get(k) for k in ("header1", "header2", "header3")]
+        miss = jo_http.form_missing(form, o.get("form_fields"), tmpls)
+        if miss:
+            return (sid, furl, "FORM_MISSING", "", 0, _fst, len(fpage),
+                    ("%d input(s); missing %s" % (len(form), ", ".join(miss)))[:120])
+        url = jo_http.form_expand(url, form, o.get("form_fields"))
     if o.get("index_url") and o.get("index_href_must"):
         # hp_run resolves the data URL from a landing page before anything
         # else (lib/hpengine.c, index_url): GET it, take the FIRST anchor whose
@@ -1009,7 +1237,7 @@ def _judge(r, url, shift=0, entity=None):
         # fails here the way it fails there.
         try:
             _st, _ct, page = fetch(o["index_url"], row_headers(r), row_timeout(r),
-                                   mode=r["mode"])
+                                   mode=r["mode"], session=sess)
         except Exception as e:
             return (sid, o["index_url"], "INDEX_ERR", "", 0, 0, 0, ("%s: %s" % (type(e).__name__, e))[:60])
         hrefs = re.findall(r"""<a\b[^>]*?\bhref\s*=\s*["']([^"']+)["']""",
@@ -1021,10 +1249,15 @@ def _judge(r, url, shift=0, entity=None):
         url = urllib.parse.urljoin(o["index_url"], hit)
     body, bh = row_body(r, entity, shift)
     hdrs = row_headers(r)
+    if form is not None:
+        body = jo_http.form_expand(body, form, o.get("form_fields"))
+        hdrs = {k: jo_http.form_expand(v, form, o.get("form_fields"), header=True)
+                for k, v in hdrs.items()}
     for k, v in bh.items():
         hdrs.setdefault(k, v)            # a declared header wins, as in hp_run
     try:
-        status, ctype, raw = fetch(url, hdrs, row_timeout(r), body, mode=r["mode"])
+        status, ctype, raw = _fetch_dns_retry(url, hdrs, row_timeout(r), body, r["mode"],
+                                              session=sess)
     except urllib.error.HTTPError as e:
         # A 401/403 whose body is a JS CHALLENGE (or a rate-limit page) is
         # named as one, as lib/hpengine.c names it: the remedy is not a
@@ -1034,10 +1267,14 @@ def _judge(r, url, shift=0, entity=None):
                                         e.headers.get("Content-Encoding") if e.headers else "")
         except Exception:
             eb = b""
+        if seen is not None and e.code in (404, 410):
+            seen["text"] = decode_body(eb, r, url)   # empty_when on a 404 (hp_run)
         wk = jo_http.wall_kind(eb.decode("utf-8", "replace"), e.code)
         if wk:
             return (sid, url, wk, "", 0, e.code, len(eb), _wall_note(wk))
         return (sid, url, "HTTP_ERR", "", 0, e.code, 0, str(e.reason)[:60])
+    except IncompleteAnswer as e:
+        return (sid, url, "HTTP_ERR", "", 0, e.status, len(e.raw or b""), str(e)[:60])
     except urllib.error.URLError as e:
         return (sid, url, "NET_ERR", "", 0, 0, 0, str(e.reason)[:60])
     except socket.timeout:
@@ -1068,6 +1305,8 @@ def _judge(r, url, shift=0, entity=None):
     text = decode_body(raw, r, url)
     if r["mode"] == "json":
         text = jsonp_inner(text) or text     # hp_jsonp_inner, before any JSON read
+    if seen is not None:
+        seen["text"] = text                  # for empty_when, read in _judge()
 
     if is_enveloped_error(text):
         return (sid, url, "ERROR_BODY", "", 0, status, nbytes,
@@ -1288,19 +1527,56 @@ def self_test():
         "/cf403": (403, "text/html",
                    b'<html>403 Forbidden<script src="/cdn-cgi/challenge-platform/h/b/s.js"></script>'),
         "/gz": (200, "application/json", __import__("gzip").compress(b'[{"id":1},{"id":2}]')),
+        # empty_when: a search page's own "nothing matched" answer, the same
+        # page carrying records, and a 404 that says it.
+        "/s?q=zzqx9nonexistent7q": (200, "text/html",
+            '<html><a href="/about">About</a><p>該当するデータはありません</p></html>'.encode()),
+        "/s?q=real": (200, "text/html",
+            b'<html><a href="/rec/1">One</a><a href="/rec/2">Two</a>'
+            b'<a href="/rec/3">Three</a><p>No results found? Try again.</p></html>'),
+        "/jnr": (200, "application/json", b'{"message":"No results &amp; nothing"}'),
+        "/nr404": (404, "text/html", b"<html><p>No results found</p></html>"),
+        "/nrmaint": (200, "text/html", b"<html><head><title>Site Maintenance</title></head>"
+                     b"<body><a href=\"/about\">About</a><p>No results found</p></body></html>"),
+        "/nrwall": (200, "text/html", b"<html><head><title>Pardon Our Interruption</title></head>"
+                    b"<body><p>No results found</p></body></html>"),
     }
 
+    # A WebForms-shaped search (lib/hpengine.h form_url): GET /form sets the
+    # session cookie and renders hidden state; POST /search answers only with
+    # that cookie AND that state in the body, else 403.
+    form_page = (b'<form method="post"><input type="hidden" name="__VIEWSTATE" '
+                 b'value="dDw+&amp;x/y=="><INPUT TYPE=HIDDEN NAME=__EVENTVALIDATION '
+                 b'VALUE=ev1><input type="text" name="q"></form>')
+    posts = []
+
     class H(http.server.BaseHTTPRequestHandler):
-        def do_GET(self):
-            seen[self.path] = dict(self.headers.items())
-            st, ct, b = bodies.get(self.path, (404, "text/plain", b"no"))
+        def _send(self, st, ct, b, extra=()):
             self.send_response(st)
             self.send_header("Content-Type", ct)
-            if self.path == "/gz":
-                self.send_header("Content-Encoding", "gzip")
+            for k, v in extra:
+                self.send_header(k, v)
             self.send_header("Content-Length", str(len(b)))
             self.end_headers()
             self.wfile.write(b)
+
+        def do_GET(self):
+            seen[self.path] = dict(self.headers.items())
+            if self.path in ("/form", "/form-nostate"):
+                return self._send(200, "text/html",
+                                  form_page if self.path == "/form" else b"<form></form>",
+                                  [("Set-Cookie", "SID=s1; Path=/")])
+            st, ct, b = bodies.get(self.path, (404, "text/plain", b"no"))
+            self._send(st, ct, b, [("Content-Encoding", "gzip")] if self.path == "/gz" else ())
+
+        def do_POST(self):
+            n = int(self.headers.get("Content-Length") or 0)
+            body = self.rfile.read(n).decode("latin-1")
+            posts.append((self.headers.get("Cookie"), self.headers.get("Content-Type"), body))
+            if self.headers.get("Cookie") == "SID=s1" and \
+                    "__VIEWSTATE=dDw%2B%26x%2Fy%3D%3D" in body:
+                return self._send(200, "application/json", b'{"results":[{"id":1},{"id":2}]}')
+            self._send(403, "text/plain", b"no session")
 
         def log_message(self, *a):
             pass
@@ -1332,6 +1608,64 @@ def self_test():
         check("an ordinary CF 403 (challenge-platform script) stays HTTP_ERR",
               verify(row("/cf403"))[2], "HTTP_ERR")
         check("a gzip body is decoded", verify(row("/gz"))[4], 2)
+        # form_url: the cookie and the hidden state reach the search POST
+        fopts = ("form_url=%s/form;post_body=__VIEWSTATE={form:__VIEWSTATE}&q=x;"
+                 "array_path=results" % base)
+        res = verify(row("/search", "json", fopts))
+        check("form row: session cookie + lifted state -> PASS", res[2], "PASS")
+        check("form row: both records", res[4], 2)
+        check("form row: the POST carried the session cookie",
+              posts[-1][0] if posts else None, "SID=s1")
+        check("form row: posted as the form's content type",
+              posts[-1][1] if posts else None, "application/x-www-form-urlencoded")
+        res = verify(row("/search", "json", "form_url=%s/form;form_fields=__EVENTVALIDATION, "
+                         "__VIEWSTATE;post_body={form};array_path=results" % base))
+        check("{form} with form_fields: names in order, encoded",
+              posts[-1][2] if posts else None,
+              "__EVENTVALIDATION=ev1&__VIEWSTATE=dDw%2B%26x%2Fy%3D%3D")
+        check("{form} row PASS", res[2], "PASS")
+        res = verify(row("/search", "json", fopts.replace("/form;", "/form-nostate;")))
+        check("form page lacking a declared field is FORM_MISSING", res[2], "FORM_MISSING")
+        n_posts = len(posts)
+        verify(row("/search", "json", fopts.replace("/form;", "/form-nostate;")))
+        check("FORM_MISSING sends no search", len(posts), n_posts)
+        res = verify(row("/search", "json", "post_body=__VIEWSTATE=dDw%2B%26x%2Fy%3D%3D;"
+                         "content_type=Content-Type: application/x-www-form-urlencoded;"
+                         "array_path=results"))
+        check("no session: the state alone is refused (cookie not invented)",
+              (res[2], res[5]), ("HTTP_ERR", 403))
+        # empty_when (hpengine.h): the impossible entity's no-results page is
+        # EMPTY_RESULTSET, so the filter check compares instead of giving up.
+        ew = "href_must=/rec/;empty_when=No results found, 該当するデータはありません"
+        tmpl = dict(row("/s?q={q}", "html", ew), probe=base + "/s?q=real")
+        check("empty_when: the real entity's records still PASS",
+              verify(tmpl)[2:5:2], ("PASS", 3))
+        check("empty_when: the impossible entity's no-results page compares",
+              filter_is_honoured(tmpl, 3), ("ok", ""))
+        check("empty_when: a probe landing on the no-results page is EMPTY_RESULTSET",
+              verify(dict(tmpl, probe=base + "/s?q=zzqx9nonexistent7q"))[2:4],
+              ("EMPTY_RESULTSET", "empty_when"))
+        check("control: without empty_when that page is UNPARSEABLE",
+              verify(dict(tmpl, opts="href_must=/rec/",
+                          probe=base + "/s?q=zzqx9nonexistent7q"))[2], "UNPARSEABLE")
+        check("control: without empty_when the filter check is unchecked",
+              filter_is_honoured(dict(tmpl, opts="href_must=/rec/"), 3)[0], "unchecked")
+        check("empty_when after entity decoding, on a JSON envelope",
+              verify(row("/jnr", "json", "array_path=results;empty_when=No results & nothing"))[2],
+              "EMPTY_RESULTSET")
+        check("control: the JSON envelope without empty_when is PATH_UNRESOLVED",
+              verify(row("/jnr", "json", "array_path=results"))[2], "PATH_UNRESOLVED")
+        check("empty_when on a 404 body",
+              verify(row("/nr404", "html", "href_must=/rec/;empty_when=No results found"))[2],
+              "EMPTY_RESULTSET")
+        check("empty_when never over a maintenance <title>",
+              verify(row("/nrmaint", "html", "href_must=/rec/;empty_when=No results found"))[2]
+              != "EMPTY_RESULTSET", True)
+        check("empty_when never over a bot wall",
+              verify(row("/nrwall", "html", "href_must=/rec/;empty_when=No results found"))[2]
+              != "EMPTY_RESULTSET", True)
+        check("control: the same 404 without empty_when is HTTP_ERR",
+              verify(row("/nr404", "html", "href_must=/rec/"))[2], "HTTP_ERR")
     finally:
         HOST_GAP_MS = gap
         srv.shutdown()
@@ -1339,6 +1673,26 @@ def self_test():
     check("array_path literal-dot key", resolve_array_path({"a.b": [{"x": 1}]}, "a.b"), [{"x": 1}])
     check("array_path crossing a list", resolve_array_path({"i": [{"i": [1]}, {"i": [2]}]}, "i.i"), [1, 2])
     check("array_path missing", resolve_array_path({"x": 1}, "results"), None)
+    # althingi.is (batch 95, 2026-12-22): <html> and <rss> CHILD elements in a
+    # declared XML register are fields, not a page and not a feed root.
+    ice = ('<?xml version="1.0" encoding="UTF-8"?>\n<m\u00e1laskr\u00e1><!-- x -->'
+           '<m\u00e1l n="1"><html>https://x/</html><rss>https://x/r</rss></m\u00e1l>'
+           '<m\u00e1l n="2"><html>https://y/</html><rss>https://y/r</rss></m\u00e1l>'
+           '</m\u00e1laskr\u00e1>')
+    check("xml root read past declaration and comment", _xml_root(ice)[0], "m\u00e1laskr\u00e1")
+    check("a declared XML register with <html> children is not a page", _looks_like_html(ice), False)
+    check("a register with <rss> children is not an empty feed", _is_empty_feed(ice), False)
+    check("the register counts as XML", count_xml(ice), ("xml:m\u00e1l", 2))
+    check("a real empty RSS feed is still an empty feed",
+          _is_empty_feed('<?xml version="1.0"?><rss version="2.0"><channel><title>t</title></channel></rss>'), True)
+    check("a page is still a page",
+          _looks_like_html("<!DOCTYPE html><html><body>Just a moment</body></html>"), True)
+    check("an undeclared RSS embedding a CDATA page is not a page (Scripps, PR #167)",
+          _looks_like_html('<rss version="2.0"><channel><item><description>'
+                           '<![CDATA[<html lang="en"><body>x</body></html>]]>'
+                           '</description></item></channel></rss>'), False)
+    check("an XHTML page declaring itself XML is still a page",
+          _looks_like_html('<?xml version="1.0"?><!DOCTYPE html PUBLIC "x" "y"><html><body>x</body></html>'), True)
     for b in bad:
         print("probe SELF-TEST FAIL  " + b)
     return not bad

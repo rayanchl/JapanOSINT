@@ -78,8 +78,15 @@ export function PageHeader({ title, subtitle, badge, actions, back, meta, tabs, 
 }
 
 /** Page scaffold. `wide` is accepted for older call sites; every page now
- *  shares one measure. */
-export function Page({ title, subtitle, actions, children, wide, fill = false, back, badge, meta, tabs, className, bodyClassName }) {
+ *  shares one measure.
+ *
+ *   backdrop  a full-bleed layer painted behind the body (the Search aura). It
+ *             is a direct child of the scroll container, OUTSIDE the spaced
+ *             body: inside it, `space-y-4` gave it a 16 px top margin and a
+ *             grey strip showed above the fade.
+ *   skin      sets `data-skin` on the scroll container (index.css scopes).
+ *   centered  centres the body column (`mx-auto`). */
+export function Page({ title, subtitle, actions, children, wide, fill = false, back, badge, meta, tabs, className, bodyClassName, backdrop, skin, centered = false }) {
   const hub = React.useContext(SegmentContext);
   const header = <PageHeader title={title} subtitle={subtitle} actions={actions} back={back} badge={badge} meta={meta} tabs={tabs} />;
   if (fill) {
@@ -92,8 +99,13 @@ export function Page({ title, subtitle, actions, children, wide, fill = false, b
     );
   }
   return (
-    <div className={cx('h-full overflow-auto', className)}>
-      <div className={cx('max-w-page p-4 md:p-6 space-y-4', bodyClassName)}>
+    <div data-skin={skin} data-testid={backdrop ? 'page-scroll' : undefined} className={cx('h-full overflow-auto', backdrop && 'relative isolate', className)}>
+      {backdrop && (
+        <div aria-hidden="true" data-testid="page-backdrop" className="pointer-events-none absolute inset-x-0 top-0 h-full -z-10">
+          {backdrop}
+        </div>
+      )}
+      <div className={cx('max-w-page p-4 md:p-6 space-y-4', centered && 'mx-auto', bodyClassName)}>
         {header}
         {children}
       </div>

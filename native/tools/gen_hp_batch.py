@@ -127,6 +127,9 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when
             # where a JSON envelope states the upstream's total (CKAN
             # datastore_search: result.total); hpengine.h total_path
             "total_path",
+            # the upstream's own "nothing matched" text, `a,b` alternatives
+            # (hpengine.h empty_when; probe_hp_batch reads it the same way)
+            "empty_when",
             "charset", "next_tmpl", "next_body",
             # OAuth token exchange (2026-12-06): the token_* fields mint {token}.
             "token_url", "token_body", "token_path", "key_env2",
@@ -176,17 +179,25 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when
             # (hp_source.slice_from: the earliest day; the URL carries
             # {wstart}/{wend} and a size parameter)
             "slice_from",
+            # the suffix a row serves (hpengine.h entity_suffix; the RDAP TLD servers)
+            "entity_suffix",
             # hp_source.lang (the language the records are written in) and
             # .layer (the map layer the records feed): both are fields of the
             # struct, both were rejected here as unknown opts (2026-11-07), and
             # self_test() now fails on the next field that misses this table.
-            "lang", "layer"}
+            "lang", "layer",
+            # SESSIONS AND FORMS (hpengine.h, 2026-12-21): the search form page
+            # GOT first, its inputs read into {form} / {form:NAME}, and the
+            # input names that must be on it
+            "form_url", "form_fields"}
 # page_walk (an INT opt below): CLAUDE.md tells authors to use it ("page_walk=1
 # (HP_JSON only) walks it the way a VJSON collector is walked"), and this set
 # used to reject it as an unknown opt, so the documented way to page a row could
 # not be written in a manifest at all.
 INT_OPTS = {"detail_max", "page_start", "page_size", "page_max", "max_items",
             "timeout_ms",
+            # one in-memory cookie jar for the whole run (hpengine.h session)
+            "session",
             "page_zero_based", "csv_skip_lines", "xlsx_sheet_index",
             # a JavaScript-literal body re-spelled as JSON (lib/json5.h); the
             # img record keyed on its file name (hpengine.h img_id_basename)
@@ -468,7 +479,8 @@ def emit_row(r):
                  % ", ".join('"%s"' % h.replace('"', '\\"') for h in hdrs))
     for k in sorted(o):
         if k in STR_OPTS:
-            L.append('    .%s = "%s",' % (k, o[k].replace('"', '\\"')))
+            # backslash first: a JSON post_body carries \" inside its strings (batch 95 Mass511)
+            L.append('    .%s = "%s",' % (k, o[k].replace("\\", "\\\\").replace('"', '\\"')))
         else:
             L.append('    .%s = %s,' % (k, o[k]))
     L.append('    .description = %s },' % cstr(r["description"]))

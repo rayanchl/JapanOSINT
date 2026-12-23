@@ -939,6 +939,11 @@ struct API: Sendable {
             "/api/search/suggest", query: [URLQueryItem(name: "q", value: q)])
         return (env.suggestions, env.meta?.retrieval != nil)
     }
+    /// The same request as `searchSuggest`, with the whole envelope: the
+    /// suggestion card labels each row with its `items[].source`.
+    func searchSuggestEnvelope(_ q: String) async throws -> SuggestEnvelope {
+        try await get("/api/search/suggest", query: [URLQueryItem(name: "q", value: q)])
+    }
     /// The same route with `expand=1`, which also asks the suggest LLM for
     /// extra ideas (items with source "llm", after the retrieved ones). Slow
     /// and paid: send it once per query on an explicit action or a long
