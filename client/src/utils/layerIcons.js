@@ -13,7 +13,6 @@ import {
   MdDangerous,
   MdLocalHospital,
   MdFavorite,
-  MdLocalPharmacy,
   MdLocalPolice,
   MdLocalFireDepartment,
   MdHome,
@@ -21,24 +20,17 @@ import {
   MdLocationCity,
   MdAccountBalance,
   MdGavel,
-  MdFlag,
   MdRestaurant,
   MdLocalBar,
   MdLocalCafe,
   MdLocalDrink,
   MdStore,
   MdLocalGroceryStore,
-  MdLocalGasStation,
-  MdEvStation,
   MdElectricBolt,
-  MdWaterDrop,
   MdWater,
   MdWhatshot,
   MdCellTower,
   MdSatelliteAlt,
-  MdRouter,
-  MdWifi,
-  MdPhone,
   MdCameraAlt,
   MdPeople,
   MdChat,
@@ -54,7 +46,6 @@ import {
   MdFactory,
   MdPrecisionManufacturing,
   MdMemory,
-  MdStorage,
   MdShield,
   MdSecurity,
   MdRadar,
@@ -67,7 +58,6 @@ import {
   MdDownhillSkiing,
   MdStar,
   MdTempleBuddhist,
-  MdCasino,
   MdMic,
   MdBook,
   MdBathtub,
@@ -75,11 +65,9 @@ import {
   MdAgriculture,
   MdDirectionsSubway,
   MdMap,
-  MdPublicOff,
   MdEmergency,
   MdWindPower,
   MdOilBarrel,
-  MdLightbulb,
   MdVolcano,
   MdFlood,
   MdNewspaper,
@@ -99,7 +87,7 @@ import {
   MdWbSunny,
 } from 'react-icons/md';
 
-import { FaShip, FaBridge, FaTowerBroadcast, FaFish, FaPlaneUp } from 'react-icons/fa6';
+import { FaShip, FaBridge, FaFish, FaPlaneUp } from 'react-icons/fa6';
 
 export const LAYER_ICONS = {
   // Environment
@@ -108,27 +96,11 @@ export const LAYER_ICONS = {
   airQuality: MdAir,
   radiation: MdDangerous,
   river: MdWater,
-  hiNet: MdCellTower,
-  kNet: MdCellTower,
-  jmaIntensity: MdEmergency,
-  jshisSeismic: MdEmergency,
-
-  // Ocean
-  jmaOceanWave: MdWaves,
-  jmaOceanTemp: MdWaves,
-  jmaTide: MdWaves,
-  lighthouseMap: MdLightbulb,
 
   // Transport
   transport: MdTrain,
-  mlitN02Stations: MdDirectionsSubway,
-  busRoutes: MdDirectionsBus,
-  ferryRoutes: MdDirectionsBoat,
-  highwayTraffic: MdDirectionsCar,
   unifiedHighway: MdDirectionsCar,
-  maritimeAis: FaShip,
   flightAdsb: FaPlaneUp,
-  jarticTraffic: MdTraffic,
 
   // Transport (unified)
   unifiedTrains: MdTrain,
@@ -139,35 +111,14 @@ export const LAYER_ICONS = {
 
   // Infrastructure
   plateauBuildings: MdLocationCity,
-  electricalGrid: MdElectricBolt,
-  gasNetwork: MdWhatshot,
-  waterInfra: MdWaterDrop,
-  cellTowers: MdCellTower,
   nuclearFacilities: MdDangerous,
-  evCharging: MdEvStation,
-  airportInfra: MdFlight,
-  portInfra: MdAnchor,
-  bridgeTunnelInfra: FaBridge,
-  famousPlaces: MdAttractions,
-  gasStations: MdLocalGasStation,
-  damWaterLevel: MdWater,
-
-  // Health
-  hospitalMap: MdLocalHospital,
-  aedMap: MdFavorite,
-  pharmacyMap: MdLocalPharmacy,
 
   // Safety
-  kobanMap: MdLocalPolice,
   fireStationMap: MdLocalFireDepartment,
-  bosaiShelter: MdShield,
-  hazardMapPortal: MdWarning,
   crime: MdLocalPolice,
 
   // Cyber / OSINT
   cameras: MdCameraAlt,
-  shodanIot: MdRouter,
-  wifiNetworks: MdWifi,
 
   // Social
   population: MdPeople,
@@ -181,15 +132,8 @@ export const LAYER_ICONS = {
   jobBoards: MdBusinessCenter,
   convenienceStores: MdLocalGroceryStore,
   tabelogRestaurants: MdRestaurant,
-  resasTourism: MdAttractions,
-  resasIndustry: MdFactory,
-  mlitTransaction: MdHome,
 
   // Government / Defense
-  governmentBuildings: MdAccountBalance,
-  cityHalls: MdLocationCity,
-  courtsPrisons: MdGavel,
-  embassies: MdFlag,
   jsdfBases: MdShield,
   usfjBases: MdShield,
   radarSites: MdRadar,
@@ -206,13 +150,7 @@ export const LAYER_ICONS = {
   windTurbines: MdWindPower,
 
   // Telecom
-  dataCenters: MdStorage,
-  internetExchanges: MdRouter,
-  submarineCables: MdWaves,
-  torExitNodes: MdPublicOff,
-  coverage5g: MdCellTower,
   satelliteGroundStations: MdSatelliteAlt,
-  amateurRadioRepeaters: FaTowerBroadcast,
 
   // Tourism / Culture
   nationalParks: MdPark,
@@ -225,20 +163,6 @@ export const LAYER_ICONS = {
   onsenMap: MdHotTub,
   skiResorts: MdDownhillSkiing,
   animePilgrimage: MdStar,
-
-  // Crime
-  prefPoliceCrime: MdLocalPolice,
-  npaMissingPersons: MdEmergency,
-  npaTrafficAccidents: MdWarning,
-  npaImportantWanted: MdEmergency,
-  npaSpecialFraud: MdPhone,
-  npaCyberThreatObs: MdSecurity,
-  estatCrime: MdGavel,
-  mojCrimeWhitepaper: MdGavel,
-  redLightZones: MdLocalBar,
-  pachinkoDensity: MdCasino,
-  wantedPersons: MdEmergency,
-  phoneScamHotspots: MdPhone,
 
   // Food / Agriculture
   sakeBreweries: MdLocalBar,
@@ -256,44 +180,7 @@ export const LAYER_ICONS = {
   themedCafes: MdLocalCafe,
 
   // External Mapping
-  marineTraffic: FaShip,
-  vesselFinder: MdDirectionsBoat,
   googleMyMaps: MdMap,
-
-  // Wave 15 — vuln intel
-  myJvn: MdSecurity,
-  cisaKevJp: MdDangerous,
-  osvDev: MdShield,
-  ghsaAdvisories: MdSecurity,
-  pocInGithub: MdEmergency,
-  trickestCve: MdEmergency,
-
-  // Wave 15 — IOC / attacker activity
-  shadowserverJp: MdShield,
-  urlhausJp: MdWarning,
-  threatfoxJp: MdWarning,
-  feodoTrackerJp: MdDangerous,
-  sslblJp: MdSecurity,
-  spamhausDrop: MdDangerous,
-  abuseipdbJp: MdWarning,
-  alienvaultOtxJp: MdShield,
-  phishingFeedsJp: MdWarning,
-  sansIsc: MdShield,
-
-  // Wave 15 — asset / breach
-  leakixJp: MdRouter,
-  netlasJp: MdRouter,
-  hudsonRockJp: MdSecurity,
-  virustotalJp: MdSecurity,
-  chaosBugbountyJp: MdShield,
-
-  // Wave 15 — network / BGP / DNS
-  peeringdbJp: MdRouter,
-  bgpToolsJp: MdPublic,
-  crtshHistorical: MdSecurity,
-  cloudflareRadarJp: MdRadar,
-  ooniJp: MdPublic,
-  iodaJp: MdPublic,
 
   // Wave 15 — SOCINT / news
   yahooRealtime: MdTrendingUp,
@@ -301,11 +188,6 @@ export const LAYER_ICONS = {
   blueskyJetstreamJp: MdChat,
   wikipediaJaRecent: MdBook,
   osmChangesetsJp: MdMap,
-  yahooNewsJpRss: MdChat,
-  jpNewsRss: MdChat,
-
-  // Wave 15 — geo / disaster
-  nasaFirmsJp: MdWhatshot,
 
   // ── Server layers (GET /api/layers, native/core/layers.def) with no
   // client presentation entry. Keyed by the SERVER id verbatim: buildCatalog

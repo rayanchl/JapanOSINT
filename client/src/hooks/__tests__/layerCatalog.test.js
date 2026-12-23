@@ -46,11 +46,11 @@ describe('buildCatalog', () => {
   });
 
   it('client-only layers have no modality/data_type (undeclared), and keep their /api/data endpoint', () => {
-    const e = catalog.hospitalMap;
+    const e = catalog.nuclearFacilities;
     expect(e.clientOnly).toBe(true);
     expect(e.modality).toBeNull();
     expect(e.data_type).toBeNull();
-    expect(e.endpoint).toBe('/api/data/hospital-map');
+    expect(e.endpoint).toBe('/api/data/nuclear-facilities');
   });
 
   it('maps the formerly-404 client ids onto real server layers', () => {
@@ -155,7 +155,7 @@ describe('groupByCategory', () => {
   it('hides fused upstream layers', () => {
     const c = buildCatalog(FIXTURE, LAYER_DEFINITIONS);
     const grouped = new Set(groupByCategory(c).flatMap(([, ids]) => ids));
-    expect(grouped.has('mlitN02Stations')).toBe(false);
+    expect(grouped.has('unifiedSubways')).toBe(false);
   });
 });
 

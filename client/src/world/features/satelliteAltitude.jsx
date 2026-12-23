@@ -1,6 +1,6 @@
 // Map feature "satelliteAltitude" — mounted by FeatureHost with { map, mapReady, layers, layerData }.
 //
-// While the satelliteTracking layer is visible, its satellites are drawn at
+// While the satellite-orbits layer is visible, its satellites are drawn at
 // their real altitude by a deck.gl overlay of our own (positions [lng, lat,
 // alt_m] propagated from each feature's TLE with satellite.js every second),
 // each with a thin line down to the point beneath it. True scale is huge, so a
@@ -24,7 +24,8 @@ import SatelliteCard from '../interactions/SatelliteCard.jsx';
 import { Button, Card, SectionLabel, Select } from '../../components/ui/kit.jsx';
 import { useCardSlot } from '../interactions/cardBits.jsx';
 
-const LAYER_KEY = 'satelliteTracking';
+// The server layer that carries the satellite-tracking source (core/layers.def).
+const LAYER_KEY = 'satellite-orbits';
 const TICK_MS = 1000;
 const SCALE_STORE = 'world:satelliteAltitude:scale';
 

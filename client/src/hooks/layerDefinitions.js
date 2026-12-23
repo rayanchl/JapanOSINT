@@ -26,6 +26,12 @@
 // layer. `nowphas-wave` is still named as a member in core/layers.def's
 // jma-ocean-data match list, but no source registers under it either; NOWPHAS
 // buoys reach the map through that server layer when a source exists.
+//
+// 96 more were deleted on 2026-12-23 (owner's decision: the web map shows
+// what iOS shows). Each fetched /api/data/<source-id> for ONE source that is
+// also a member of a curated server layer (aed-map in `health`, shodan-iot in
+// `cyber`, ...), so turning both on drew the same points twice. Their data
+// reaches the map through that server layer.
 
 const LAYER_DEFINITIONS = {
   earthquakes: {
@@ -127,69 +133,13 @@ const LAYER_DEFINITIONS = {
     category: 'Marketplace',
   },
 
-  // ── Cyber OSINT ─────────────────────────────────────────────────
-  shodanIot: {
-    name: 'Shodan IoT',
-    icon: '\u{1F4E1}',
-    color: '#d62d20',
-    endpoint: '/api/data/shodan-iot',
-    category: 'Cyber',
-  },
-  wifiNetworks: {
-    name: 'WiFi Networks',
-    icon: '\u{1F4F6}',
-    color: '#00bcd4',
-    endpoint: '/api/data/wifi-networks',
-    category: 'Cyber',
-  },
-
   // ── Transport (nationwide) ──────────────────────────────────────
-  mlitN02Stations: {
-    name: 'MLIT N02 Rail Stations',
-    icon: '\u{1F68A}',
-    color: '#2e7d32',
-    endpoint: '/api/data/mlit-n02-stations',
-    category: 'Transport',
-    hidden: true,
-  },
-  busRoutes: {
-    name: 'Bus Terminals',
-    icon: '\u{1F68C}',
-    color: '#fb8c00',
-    endpoint: '/api/data/bus-routes',
-    category: 'Transport',
-    hidden: true,
-  },
-  ferryRoutes: {
-    name: 'Ferries',
-    icon: '\u{26F4}',
-    color: '#039be5',
-    endpoint: '/api/data/ferry-routes',
-    category: 'Transport',
-  },
-  // Folded into unifiedHighway ("Expressways"). Hidden from LayerPanel.
-  highwayTraffic: {
-    name: 'Expressway IC/JCT',
-    icon: '\u{1F6E3}',
-    color: '#9e9e9e',
-    endpoint: '/api/data/highway-traffic',
-    category: 'Infrastructure',
-    hidden: true,
-  },
   unifiedHighway: {
     name: 'Expressways',
     icon: '\u{1F6E3}',
     color: '#9e9e9e',
     endpoint: '/api/data/unified-highway',
     category: 'Transport',
-  },
-  maritimeAis: {
-    name: 'AIS Ship Tracking',
-    icon: '\u{1F6A2}',
-    color: '#0277bd',
-    endpoint: '/api/data/maritime-ais',
-    category: 'Transport',
-    hidden: true,
   },
   // The server's unified-flights layer (core/layers.def): Japan's flight-adsb,
   // the worldwide world-aircraft feed (OpenSky / adsb.fi) and the adsb.fi /
@@ -242,34 +192,6 @@ const LAYER_DEFINITIONS = {
     clientRendered: true,
     category: 'Weather',
   },
-  electricalGrid: {
-    name: 'Electrical Grid',
-    icon: '\u{26A1}',
-    color: '#ffeb3b',
-    endpoint: '/api/data/electrical-grid',
-    category: 'Infrastructure',
-  },
-  gasNetwork: {
-    name: 'Gas Network',
-    icon: '\u{1F525}',
-    color: '#ff5722',
-    endpoint: '/api/data/gas-network',
-    category: 'Infrastructure',
-  },
-  waterInfra: {
-    name: 'Water Infrastructure',
-    icon: '\u{1F4A7}',
-    color: '#29b6f6',
-    endpoint: '/api/data/water-infra',
-    category: 'Infrastructure',
-  },
-  cellTowers: {
-    name: 'Cell Towers',
-    icon: '\u{1F4F1}',
-    color: '#9c27b0',
-    endpoint: '/api/data/cell-towers',
-    category: 'Infrastructure',
-  },
   nuclearFacilities: {
     name: 'Nuclear Facilities',
     icon: '\u{2622}',
@@ -277,65 +199,8 @@ const LAYER_DEFINITIONS = {
     endpoint: '/api/data/nuclear-facilities',
     category: 'Infrastructure',
   },
-  evCharging: {
-    name: 'EV Charging',
-    icon: '\u{1F50C}',
-    color: '#4caf50',
-    endpoint: '/api/data/ev-charging',
-    category: 'Infrastructure',
-  },
-  airportInfra: {
-    name: 'Airports',
-    icon: '\u{2708}',
-    color: '#546e7a',
-    endpoint: '/api/data/airport-infra',
-    category: 'Transport',
-  },
-  portInfra: {
-    name: 'Port Infrastructure',
-    icon: '\u{2693}',
-    color: '#1565c0',
-    endpoint: '/api/data/port-infra',
-    category: 'Transport',
-    hidden: true,
-  },
-  bridgeTunnelInfra: {
-    name: 'Bridges & Tunnels',
-    icon: '\u{1F309}',
-    color: '#795548',
-    endpoint: '/api/data/bridge-tunnel-infra',
-    category: 'Infrastructure',
-  },
-  famousPlaces: {
-    name: 'Famous Places',
-    icon: '\u{1F3EF}',
-    color: '#d81b60',
-    endpoint: '/api/data/famous-places',
-    category: 'Infrastructure',
-  },
 
   // ── Wave 1: Public Safety + Disaster ────────────────────────────
-  hospitalMap: {
-    name: 'Hospitals',
-    icon: '\u{1F3E5}',
-    color: '#e53935',
-    endpoint: '/api/data/hospital-map',
-    category: 'Health',
-  },
-  aedMap: {
-    name: 'AED Locations',
-    icon: '\u{2764}',
-    color: '#ff5252',
-    endpoint: '/api/data/aed-map',
-    category: 'Health',
-  },
-  kobanMap: {
-    name: 'Police Boxes (Koban)',
-    icon: '\u{1F46E}',
-    color: '#1565c0',
-    endpoint: '/api/data/koban-map',
-    category: 'Safety',
-  },
   fireStationMap: {
     name: 'Fire Stations',
     icon: '\u{1F692}',
@@ -343,70 +208,14 @@ const LAYER_DEFINITIONS = {
     endpoint: '/api/data/fire-station-map',
     category: 'Safety',
   },
-  bosaiShelter: {
-    name: 'Disaster Shelters',
-    icon: '\u{1F6E1}',
-    color: '#00897b',
-    endpoint: '/api/data/bosai-shelter',
-    category: 'Safety',
-  },
-  hazardMapPortal: {
-    name: 'Hazard Zones',
-    icon: '\u{26A0}',
-    color: '#ff6f00',
-    endpoint: '/api/data/hazard-map-portal',
-    category: 'Safety',
-  },
-  jshisSeismic: {
-    name: 'Seismic Hazard (J-SHIS)',
-    icon: '\u{1F30B}',
-    color: '#bf360c',
-    endpoint: '/api/data/jshis-seismic',
-    category: 'Safety',
-  },
-  hiNet: {
-    name: 'Hi-net Stations',
-    icon: '\u{1F4DF}',
-    color: '#7e57c2',
-    endpoint: '/api/data/hi-net',
-    category: 'Environment',
-  },
-  kNet: {
-    name: 'K-NET Stations',
-    icon: '\u{1F4DF}',
-    color: '#9575cd',
-    endpoint: '/api/data/k-net',
-    category: 'Environment',
-  },
-  jmaIntensity: {
-    name: 'JMA Intensity',
-    icon: '\u{1F4CA}',
-    color: '#c62828',
-    endpoint: '/api/data/jma-intensity',
-    category: 'Environment',
-  },
 
   // ── Wave 2: Health + Statistics + Commerce ──────────────────────
-  pharmacyMap: {
-    name: 'Pharmacies',
-    icon: '\u{1F48A}',
-    color: '#26a69a',
-    endpoint: '/api/data/pharmacy-map',
-    category: 'Health',
-  },
   convenienceStores: {
     name: 'Konbini',
     icon: '\u{1F3EA}',
     color: '#43a047',
     endpoint: '/api/data/convenience-stores',
     category: 'Marketplace',
-  },
-  gasStations: {
-    name: 'Gas Stations',
-    icon: '\u{26FD}',
-    color: '#e64a19',
-    endpoint: '/api/data/gas-stations',
-    category: 'Infrastructure',
   },
   tabelogRestaurants: {
     name: 'Restaurants',
@@ -415,103 +224,8 @@ const LAYER_DEFINITIONS = {
     endpoint: '/api/data/tabelog-restaurants',
     category: 'Marketplace',
   },
-  resasTourism: {
-    name: 'Tourism Sites',
-    icon: '\u{1F5FE}',
-    color: '#00acc1',
-    endpoint: '/api/data/resas-tourism',
-    category: 'Statistics',
-  },
-  resasIndustry: {
-    name: 'Industry Hubs',
-    icon: '\u{1F3ED}',
-    color: '#6d4c41',
-    endpoint: '/api/data/resas-industry',
-    category: 'Statistics',
-  },
-  mlitTransaction: {
-    name: 'Land Transactions',
-    icon: '\u{1F3E0}',
-    color: '#558b2f',
-    endpoint: '/api/data/mlit-transaction',
-    category: 'Economy',
-  },
-  damWaterLevel: {
-    name: 'Dam Water Levels',
-    icon: '\u{1F3DE}',
-    color: '#0288d1',
-    endpoint: '/api/data/dam-water-level',
-    category: 'Infrastructure',
-  },
-
-  // ── Wave 3: Maritime + Ocean + Aviation ─────────────────────────
-  jmaOceanWave: {
-    name: 'Ocean Waves',
-    icon: '\u{1F30A}',
-    color: '#0288d1',
-    endpoint: '/api/data/jma-ocean-wave',
-    category: 'Ocean',
-  },
-  jmaOceanTemp: {
-    name: 'Sea Surface Temp',
-    icon: '\u{1F321}',
-    color: '#ff6f00',
-    endpoint: '/api/data/jma-ocean-temp',
-    category: 'Ocean',
-  },
-  jmaTide: {
-    name: 'Tide Levels',
-    icon: '\u{1F30A}',
-    color: '#0277bd',
-    endpoint: '/api/data/jma-tide',
-    category: 'Ocean',
-  },
-  lighthouseMap: {
-    name: 'Lighthouses',
-    icon: '\u{1F3EE}',
-    color: '#fdd835',
-    endpoint: '/api/data/lighthouse-map',
-    category: 'Ocean',
-  },
-  // Folded into unifiedHighway ("Expressways"). Hidden from LayerPanel.
-  jarticTraffic: {
-    name: 'Traffic Congestion',
-    icon: '\u{1F6A6}',
-    color: '#e53935',
-    endpoint: '/api/data/jartic-traffic',
-    category: 'Transport',
-    hidden: true,
-  },
 
   // Wave 4: Government + Defense
-  governmentBuildings: {
-    name: 'Government Buildings',
-    icon: '\u{1F3DB}',
-    color: '#6a1b9a',
-    endpoint: '/api/data/government-buildings',
-    category: 'Government',
-  },
-  cityHalls: {
-    name: 'City Halls',
-    icon: '\u{1F3E2}',
-    color: '#7b1fa2',
-    endpoint: '/api/data/city-halls',
-    category: 'Government',
-  },
-  courtsPrisons: {
-    name: 'Courts & Prisons',
-    icon: '\u{2696}',
-    color: '#4527a0',
-    endpoint: '/api/data/courts-prisons',
-    category: 'Government',
-  },
-  embassies: {
-    name: 'Embassies',
-    icon: '\u{1F3F3}',
-    color: '#1565c0',
-    endpoint: '/api/data/embassies',
-    category: 'Government',
-  },
   jsdfBases: {
     name: 'JSDF Bases',
     icon: '\u{1F396}',
@@ -614,41 +328,6 @@ const LAYER_DEFINITIONS = {
   },
 
   // Wave 6: Telecom + Internet Infrastructure
-  dataCenters: {
-    name: 'Data Centers',
-    icon: '\u{1F5A5}',
-    color: '#00838f',
-    endpoint: '/api/data/data-centers',
-    category: 'Telecom',
-  },
-  internetExchanges: {
-    name: 'Internet Exchanges (IXP)',
-    icon: '\u{1F310}',
-    color: '#00acc1',
-    endpoint: '/api/data/internet-exchanges',
-    category: 'Telecom',
-  },
-  submarineCables: {
-    name: 'Submarine Cable Landings',
-    icon: '\u{1F30A}',
-    color: '#01579b',
-    endpoint: '/api/data/submarine-cables',
-    category: 'Telecom',
-  },
-  torExitNodes: {
-    name: 'Tor Exit Nodes',
-    icon: '\u{1F9C5}',
-    color: '#7b1fa2',
-    endpoint: '/api/data/tor-exit-nodes',
-    category: 'Telecom',
-  },
-  coverage5g: {
-    name: '5G Coverage',
-    icon: '\u{1F4F6}',
-    color: '#e91e63',
-    endpoint: '/api/data/5g-coverage',
-    category: 'Telecom',
-  },
   satelliteGroundStations: {
     name: 'Satellite Ground Stations',
     icon: '\u{1F6F0}',
@@ -662,23 +341,6 @@ const LAYER_DEFINITIONS = {
     color: '#64b5f6',
     endpoint: '/api/data/satellite-imagery',
     category: 'Satellite',
-  },
-  satelliteTracking: {
-    name: 'Live Satellite Positions',
-    // The markers are observed; the trailing line is propagated from the TLE
-    // 90 minutes forward in the browser. Say so on the toggle.
-    subtitle: 'ground track is predicted from TLE, not observed',
-    icon: '\u{1F6F0}',
-    color: '#ba68c8',
-    endpoint: '/api/data/satellite-tracking',
-    category: 'Satellite',
-  },
-  amateurRadioRepeaters: {
-    name: 'Amateur Radio Repeaters',
-    icon: '\u{1F4FB}',
-    color: '#8d6e63',
-    endpoint: '/api/data/amateur-radio-repeaters',
-    category: 'Telecom',
   },
 
   // ── Wave 7: Tourism + Culture ───────────────────────────────────
@@ -751,104 +413,6 @@ const LAYER_DEFINITIONS = {
     color: '#e91e63',
     endpoint: '/api/data/anime-pilgrimage',
     category: 'Culture',
-  },
-
-  // ── Wave 8: Crime + Vice + Wildlife ─────────────────────────────
-  redLightZones: {
-    name: 'Red Light Districts',
-    icon: '\u{1F4A1}',
-    color: '#d81b60',
-    endpoint: '/api/data/red-light-zones',
-    category: 'Crime',
-  },
-  pachinkoDensity: {
-    name: 'Pachinko Density',
-    icon: '\u{1F3B0}',
-    color: '#fdd835',
-    endpoint: '/api/data/pachinko-density',
-    category: 'Crime',
-  },
-  wantedPersons: {
-    name: 'Wanted Persons',
-    icon: '\u{1F6A8}',
-    color: '#d32f2f',
-    endpoint: '/api/data/wanted-persons',
-    category: 'Crime',
-    sensitive: true,
-  },
-  phoneScamHotspots: {
-    name: 'Phone Scam Hotspots',
-    icon: '\u{1F4DE}',
-    color: '#ff7043',
-    endpoint: '/api/data/phone-scam-hotspots',
-    category: 'Crime',
-  },
-  prefPoliceCrime: {
-    name: 'Prefectural Police Crime',
-    icon: '\u{1F46E}',
-    color: '#7e57c2',
-    endpoint: '/api/data/pref-police-crime',
-    category: 'Crime',
-    temporal: true,
-    temporalKey: 'year_month',
-  },
-  npaMissingPersons: {
-    name: 'Missing Persons (NPA)',
-    icon: '\u{1F50D}',
-    color: '#ec407a',
-    endpoint: '/api/data/npa-missing-persons',
-    category: 'Safety',
-    temporal: true,
-    temporalKey: 'year_month',
-  },
-  npaTrafficAccidents: {
-    name: 'Traffic Accidents',
-    icon: '\u{1F697}',
-    color: '#ef5350',
-    endpoint: '/api/data/npa-traffic-accidents',
-    category: 'Safety',
-    temporal: true,
-    temporalKey: 'year_month',
-  },
-  npaImportantWanted: {
-    name: 'Important Wanted (NPA)',
-    icon: '\u{1F6A8}',
-    color: '#b71c1c',
-    endpoint: '/api/data/npa-important-wanted',
-    category: 'Crime',
-    sensitive: true,
-  },
-  npaSpecialFraud: {
-    name: 'Special Fraud (Monthly)',
-    icon: '\u{1F4B8}',
-    color: '#ff8a65',
-    endpoint: '/api/data/npa-special-fraud',
-    category: 'Crime',
-    temporal: true,
-    temporalKey: 'year_month',
-  },
-  npaCyberThreatObs: {
-    name: 'Cyber Threat Observation',
-    icon: '\u{1F310}',
-    color: '#26c6da',
-    endpoint: '/api/data/npa-cyber-threat-obs',
-    category: 'Cyber',
-  },
-  estatCrime: {
-    name: 'e-Stat Crime (per prefecture)',
-    icon: '\u{1F4CA}',
-    color: '#5e35b1',
-    endpoint: '/api/data/estat-crime',
-    category: 'Crime',
-    temporal: true,
-    temporalKey: 'year_month',
-  },
-  mojCrimeWhitepaper: {
-    name: 'MOJ Crime White Paper',
-    icon: '\u{1F4D8}',
-    color: '#3949ab',
-    endpoint: '/api/data/moj-crime-whitepaper',
-    category: 'Crime',
   },
 
   // ── Wave 9: Food + Agriculture ──────────────────────────────────
@@ -933,22 +497,6 @@ const LAYER_DEFINITIONS = {
   },
 
   // ── Wave 11: External Mapping Platforms ─────────────────────────
-  marineTraffic: {
-    name: 'MarineTraffic AIS',
-    icon: '\u{1F6A2}',
-    color: '#01579b',
-    endpoint: '/api/data/marine-traffic',
-    category: 'Transport',
-    hidden: true,
-  },
-  vesselFinder: {
-    name: 'VesselFinder AIS',
-    icon: '\u{26F4}',
-    color: '#0288d1',
-    endpoint: '/api/data/vessel-finder',
-    category: 'Transport',
-    hidden: true,
-  },
   googleMyMaps: {
     name: 'Google My Maps',
     icon: '\u{1F5FA}',
@@ -1024,43 +572,13 @@ const LAYER_DEFINITIONS = {
     category: 'Transport',
     hidden: true,
   },
-  // ── Wave 11: broadened pulse ────────────────────────────────────
-  japanPostOffices: {
-    name: 'Post Offices',
-    icon: '\u{1F4EE}',
-    color: '#ef6c00',
-    endpoint: '/api/data/japan-post-offices',
-    category: 'Infrastructure',
-  },
-  certstreamJp: {
-    name: '.jp CT Monitor',
-    icon: '\u{1F512}',
-    color: '#26a69a',
-    endpoint: '/api/data/certstream-jp',
-    category: 'Cyber',
-  },
-
   // Wave 11 (cont.) — only the geospatial ones get map layers
-  wdcggCo2: {
-    name: 'GHG Stations',
-    icon: '\u{1F32B}',
-    color: '#66bb6a',
-    endpoint: '/api/data/wdcgg-co2',
-    category: 'Environment',
-  },
   suumoRentalDensity: {
     name: 'Rental Density',
     icon: '\u{1F3E0}',
     color: '#ab47bc',
     endpoint: '/api/data/suumo-rental-density',
     category: 'Social',
-  },
-  censysJapan: {
-    name: 'Censys Hosts (JP)',
-    icon: '\u{1F5A5}',
-    color: '#78909c',
-    endpoint: '/api/data/censys-japan',
-    category: 'Cyber',
   },
 
   // ── Intelligence ────────────────────────────────────────────────
@@ -1158,203 +676,6 @@ const LAYER_DEFINITIONS = {
     category: 'Social',
   },
 
-  // ── Wave 15: vuln-intel ───────────────────────────────────────────
-  myJvn: {
-    name: 'JVN iPedia',
-    icon: '\u{1F4DC}',
-    color: '#ef5350',
-    endpoint: '/api/data/my-jvn',
-    category: 'Cyber',
-  },
-  cisaKevJp: {
-    name: 'CISA KEV (JP)',
-    icon: '\u{2622}',
-    color: '#d32f2f',
-    endpoint: '/api/data/cisa-kev-jp',
-    category: 'Cyber',
-  },
-  osvDev: {
-    name: 'OSV.dev',
-    icon: '\u{1F4E6}',
-    color: '#ab47bc',
-    endpoint: '/api/data/osv-dev',
-    category: 'Cyber',
-  },
-  ghsaAdvisories: {
-    name: 'GitHub GHSA',
-    icon: '\u{1F4DC}',
-    color: '#7e57c2',
-    endpoint: '/api/data/ghsa-advisories',
-    category: 'Cyber',
-  },
-  pocInGithub: {
-    name: 'PoC-in-GitHub',
-    icon: '\u{1F4A3}',
-    color: '#e53935',
-    endpoint: '/api/data/poc-in-github',
-    category: 'Cyber',
-  },
-  trickestCve: {
-    name: 'Trickest CVE',
-    icon: '\u{1F4A3}',
-    color: '#ef6c00',
-    endpoint: '/api/data/trickest-cve',
-    category: 'Cyber',
-  },
-
-  // ── Wave 15: IOC / attacker activity ─────────────────────────────
-  shadowserverJp: {
-    name: 'Shadowserver (JP)',
-    icon: '\u{1F575}',
-    color: '#37474f',
-    endpoint: '/api/data/shadowserver-jp',
-    category: 'Cyber',
-  },
-  urlhausJp: {
-    name: 'URLhaus (JP)',
-    icon: '\u{1F517}',
-    color: '#c2185b',
-    endpoint: '/api/data/urlhaus-jp',
-    category: 'Cyber',
-  },
-  threatfoxJp: {
-    name: 'ThreatFox (JP)',
-    icon: '\u{1F98A}',
-    color: '#b71c1c',
-    endpoint: '/api/data/threatfox-jp',
-    category: 'Cyber',
-  },
-  feodoTrackerJp: {
-    name: 'Feodo C2 (JP)',
-    icon: '\u{1F47E}',
-    color: '#4a148c',
-    endpoint: '/api/data/feodo-tracker-jp',
-    category: 'Cyber',
-  },
-  sslblJp: {
-    name: 'SSLBL (JP)',
-    icon: '\u{1F512}',
-    color: '#880e4f',
-    endpoint: '/api/data/sslbl-jp',
-    category: 'Cyber',
-  },
-  spamhausDrop: {
-    name: 'Spamhaus DROP',
-    icon: '\u{1F6D1}',
-    color: '#bf360c',
-    endpoint: '/api/data/spamhaus-drop',
-    category: 'Cyber',
-  },
-  abuseipdbJp: {
-    name: 'AbuseIPDB (JP)',
-    icon: '\u{1F6A8}',
-    color: '#f4511e',
-    endpoint: '/api/data/abuseipdb-jp',
-    category: 'Cyber',
-  },
-  alienvaultOtxJp: {
-    name: 'OTX (JP-targeted)',
-    icon: '\u{1F47D}',
-    color: '#00897b',
-    endpoint: '/api/data/alienvault-otx-jp',
-    category: 'Cyber',
-  },
-  phishingFeedsJp: {
-    name: 'Phishing (JP brands)',
-    icon: '\u{1F41F}',
-    color: '#0277bd',
-    endpoint: '/api/data/phishing-feeds-jp',
-    category: 'Cyber',
-  },
-  sansIsc: {
-    name: 'SANS ISC',
-    icon: '\u{26C8}',
-    color: '#0288d1',
-    endpoint: '/api/data/sans-isc',
-    category: 'Cyber',
-  },
-
-  // ── Wave 15: asset / breach intel ────────────────────────────────
-  leakixJp: {
-    name: 'LeakIX (JP)',
-    icon: '\u{1F4A7}',
-    color: '#00838f',
-    endpoint: '/api/data/leakix-jp',
-    category: 'Cyber',
-  },
-  netlasJp: {
-    name: 'Netlas (JP)',
-    icon: '\u{1F50E}',
-    color: '#5d4037',
-    endpoint: '/api/data/netlas-jp',
-    category: 'Cyber',
-  },
-  hudsonRockJp: {
-    name: 'HudsonRock (JP)',
-    icon: '\u{1F575}',
-    color: '#3e2723',
-    endpoint: '/api/data/hudson-rock-jp',
-    category: 'Cyber',
-  },
-  virustotalJp: {
-    name: 'VirusTotal (JP)',
-    icon: '\u{1F9EA}',
-    color: '#1565c0',
-    endpoint: '/api/data/virustotal-jp',
-    category: 'Cyber',
-  },
-  chaosBugbountyJp: {
-    name: 'Chaos BB (JP)',
-    icon: '\u{1F41B}',
-    color: '#558b2f',
-    endpoint: '/api/data/chaos-bugbounty-jp',
-    category: 'Cyber',
-  },
-
-  // ── Wave 15: network / BGP / DNS history ─────────────────────────
-  peeringdbJp: {
-    name: 'PeeringDB (JP)',
-    icon: '\u{1F517}',
-    color: '#455a64',
-    endpoint: '/api/data/peeringdb-jp',
-    category: 'Telecom',
-  },
-  bgpToolsJp: {
-    name: 'BGP.tools (JP)',
-    icon: '\u{1F310}',
-    color: '#37474f',
-    endpoint: '/api/data/bgp-tools-jp',
-    category: 'Telecom',
-  },
-  crtshHistorical: {
-    name: 'crt.sh history',
-    icon: '\u{1F510}',
-    color: '#26a69a',
-    endpoint: '/api/data/crtsh-historical',
-    category: 'Cyber',
-  },
-  cloudflareRadarJp: {
-    name: 'CF Radar (JP)',
-    icon: '\u{1F4E1}',
-    color: '#ff8f00',
-    endpoint: '/api/data/cloudflare-radar-jp',
-    category: 'Cyber',
-  },
-  ooniJp: {
-    name: 'OONI (JP)',
-    icon: '\u{1F578}',
-    color: '#1b5e20',
-    endpoint: '/api/data/ooni-jp',
-    category: 'Cyber',
-  },
-  iodaJp: {
-    name: 'IODA (JP)',
-    icon: '\u{1F4C9}',
-    color: '#827717',
-    endpoint: '/api/data/ioda-jp',
-    category: 'Cyber',
-  },
-
   // ── Wave 15: SOCINT / news ───────────────────────────────────────
   yahooRealtime: {
     name: 'Yahoo! Realtime',
@@ -1390,29 +711,6 @@ const LAYER_DEFINITIONS = {
     color: '#558b2f',
     endpoint: '/api/data/osm-changesets-jp',
     category: 'Social',
-  },
-  yahooNewsJpRss: {
-    name: 'Yahoo News JP',
-    icon: '\u{1F5DE}',
-    color: '#d50000',
-    endpoint: '/api/data/yahoo-news-jp-rss',
-    category: 'Social',
-  },
-  jpNewsRss: {
-    name: 'JP News RSS',
-    icon: '\u{1F4F0}',
-    color: '#37474f',
-    endpoint: '/api/data/jp-news-rss',
-    category: 'Social',
-  },
-
-  // ── Wave 15: geo / disaster ──────────────────────────────────────
-  nasaFirmsJp: {
-    name: 'NASA FIRMS Fires',
-    icon: '\u{1F525}',
-    color: '#ff5722',
-    endpoint: '/api/data/nasa-firms-jp',
-    category: 'Environment',
   },
 
   // ── Wave 16: Category-based layers (global) ────────────────────────
@@ -1854,13 +1152,6 @@ const LAYER_DEFINITIONS = {
   },
 
   // ── Wave 16: Brought-back sources ──────────────────────────────────
-  hatenaBookmark: {
-    name: 'Hatena Bookmark',
-    icon: '\u{1F516}',
-    color: '#00a4de',
-    endpoint: '/api/data/hatena-bookmark',
-    category: 'Social',
-  },
   googleTrendsJp: {
     name: 'Google Trends (Japan)',
     icon: '\u{1F4C8}',
