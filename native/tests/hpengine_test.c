@@ -382,6 +382,27 @@ static const hp_source T[] = {
     .mode = HP_HTML, .href_must = "/day/", .base = "https://x.test",
     .record_type = "t-cal", .free_tier = 1, .description = "d" },
 
+  /* empty_when: the upstream's own "nothing matched" text, one row per mode
+   * driver that can come back empty (test 101). */
+  { .id = "T_EW_HTML", .name = "ew html", .url = "https://x.test/ewh?q={q}",
+    .mode = HP_HTML, .href_must = "/rec/", .base = "https://x.test",
+    .empty_when = "No results found, \xe8\xa9\xb2\xe5\xbd\x93\xe3\x81\x99\xe3\x82\x8b"
+                  "\xe3\x83\x87\xe3\x83\xbc\xe3\x82\xbf\xe3\x81\xaf\xe3\x81\x82"
+                  "\xe3\x82\x8a\xe3\x81\xbe\xe3\x81\x9b\xe3\x82\x93",
+    .record_type = "t-html", .free_tier = 1, .description = "d" },
+  { .id = "T_EW_JSON", .name = "ew json", .url = "https://x.test/ewj?q={q}",
+    .array_path = "results", .title_keys = "name", .id_keys = "id",
+    .empty_when = "No results found,No matching companies",
+    .record_type = "t-ew", .free_tier = 1, .description = "d" },
+  { .id = "T_EW_XML", .name = "ew xml", .url = "https://x.test/ewx?q={q}",
+    .mode = HP_XML, .array_path = "target", .title_keys = "name", .id_keys = "ref",
+    .empty_when = "No results found",
+    .record_type = "t-xml", .free_tier = 1, .description = "d" },
+  { .id = "T_EW_CSV", .name = "ew csv", .url = "https://x.test/ewc.csv?q={q}",
+    .mode = HP_CSV, .title_keys = "name", .id_keys = "id",
+    .empty_when = "No results found",
+    .record_type = "t-csv", .free_tier = 1, .description = "d" },
+
   /* The data URL is PUBLISHED on an index page, not fixed (hpengine.h
    * index_url). Kawasaki city stamps its licence CSVs with the month and
    * offers no stable path, so a baked-in URL works until the next refresh and
@@ -8623,6 +8644,192 @@ int main(void) {
        strstr(dj, "\"form_fields\":\"__EVENTVALIDATION, __VIEWSTATE\""),
        "71i: hp_describe_json lists form_url and form_fields");
     free(dj);
+  }
+
+  /* 101. empty_when (hpengine.h): the upstream's OWN "nothing matched" page.
+   *
+   * THE GAP, measured on this engine before the field existed (2026-12-21,
+   * the batch-94 FILTER_UNCHECKED rows): the site's no-results page — an
+   * HTML document with no record anchor and the words "No results found" —
+   * was the honest empty on an HTML row (rc 0, nothing filed), but on a JSON,
+   * XML and CSV row it filed a collector-fetch-failure ("the body is an HTML
+   * document"), and a JSON `{"message":"No results found","count":0}` filed
+   * array-path-missing, whose remedy is to re-point a path that is fine. The
+   * (c) cases below are those readings, kept as the controls: a body with
+   * neither records nor the declared text is reported exactly as before. */
+  {
+    static const char *NR_PAGE =
+      "<!DOCTYPE html><html><head><title>Search</title></head><body>"
+      "<a href=\"/about\">About us</a><p>No results found</p></body></html>";
+    static const char *OTHER_PAGE =
+      "<!DOCTYPE html><html><head><title>Search</title></head><body>"
+      "<a href=\"/about\">About us</a><p>Please refine your query</p></body></html>";
+    const char *ids[]  = { "T_EW_JSON", "T_EW_XML", "T_EW_CSV" };
+    const char *pats[] = { "/ewj?q=", "/ewx?q=", "/ewc.csv?q=" };
+    for (int i = 0; i < 3; i++) {
+      char what[256];
+      /* (a) the declared text, no records: an honest empty, nothing filed. */
+      fx_reset(); fx_add(pats[i], 200, NR_PAGE); g_ncap = 0;
+      rc = run_source(ids[i], "zzqx");
+      snprintf(what, sizeof what, "101a: %s: the upstream's no-results page is "
+               "rc 0, no record, no fetch-failure or shape notice", ids[i]);
+      ok(rc == 0 && g_ncap == 0, what);
+      /* (c) the control: the same page without the text files as before. */
+      fx_reset(); fx_add(pats[i], 200, OTHER_PAGE); g_ncap = 0;
+      rc = run_source(ids[i], "zzqx");
+      snprintf(what, sizeof what, "101c: %s: an HTML page WITHOUT the text is "
+               "still a fetch failure", ids[i]);
+      ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 1, what);
+    }
+
+    /* JSON envelope: the message the API answers instead of an array. */
+    fx_reset();
+    fx_add("/ewj?q=", 200, "{\"message\":\"No matching companies\",\"count\":0}");
+    g_ncap = 0; rc = run_source("T_EW_JSON", "zzqx");
+    ok(rc == 0 && g_ncap == 0,
+       "101a: a JSON {\"message\":<declared text>} is an honest empty, no array-path-missing");
+    fx_reset();
+    fx_add("/ewj?q=", 200, "{\"message\":\"Index rebuilt\",\"count\":0}");
+    g_ncap = 0; rc = run_source("T_EW_JSON", "zzqx");
+    { const cap *nt = NULL;
+      ok(rc == 0 && cap_count(NOTICE, &nt) == 1 && nt &&
+         strstr(nt->key, "shape:array-path-missing:") != NULL,
+         "101c: a JSON envelope without the text still files array-path-missing"); }
+
+    /* (b) records AND the text: the field changes nothing. */
+    fx_reset();
+    fx_add("/ewj?q=", 200, "{\"results\":[{\"id\":\"1\",\"name\":\"Alpha KK\"},"
+           "{\"id\":\"2\",\"name\":\"Beta KK\"}],\"hint\":\"No results found? Try kana\"}");
+    g_ncap = 0; rc = run_source("T_EW_JSON", "Alpha");
+    ok(rc == 0 && cap_count("t-ew", NULL) == 2 && g_ncap == 2,
+       "101b: JSON records beside the text are emitted normally");
+    fx_reset();
+    fx_add("/ewx?q=", 200, "<?xml version=\"1.0\"?><r><note>No results found</note>"
+           "<target><ref>1</ref><name>Alpha</name></target>"
+           "<target><ref>2</ref><name>Beta</name></target></r>");
+    g_ncap = 0; rc = run_source("T_EW_XML", "Alpha");
+    ok(rc == 0 && cap_count("t-xml", NULL) == 2,
+       "101b: XML records beside the text are emitted normally");
+    fx_reset();
+    fx_add("/ewc.csv?q=", 200, "id,name\n1,No results found\n2,Beta\n");
+    g_ncap = 0; rc = run_source("T_EW_CSV", "Alpha");
+    ok(rc == 0 && cap_count("t-csv", NULL) == 2,
+       "101b: CSV rows carrying the text are records, emitted normally");
+
+    /* HTML: the no-results page in Japanese, with the first character as a
+     * numeric reference (matched after hp_xml_decode). */
+    fx_reset();
+    fx_add("/ewh?q=", 200,
+           "<html><body><a href=\"/about\">About us</a>"
+           "<p>&#x8a72;当するデータはありません</p></body></html>");
+    g_ncap = 0; rc = run_source("T_EW_HTML", "zzqx");
+    ok(rc == 0 && g_ncap == 0,
+       "101a: HTML: the Japanese no-results text, entity-encoded, is an honest empty");
+    /* HTML whose only /rec/ anchors carry no usable label: anchors-unlabelled
+     * without the text (c), taken back with it (a). The text sits in the
+     * <title>: in the body the context-label fallback would borrow it as the
+     * anchors' label and emit them as records, which (b) leaves alone. */
+    fx_reset();
+    fx_add("/ewh?q=", 200, "<html><head><title>Search</title></head><body><ul>"
+           "<li><a href=\"/rec/1\">1</a></li><li><a href=\"/rec/2\">2</a></li></ul></body></html>");
+    g_ncap = 0; rc = run_source("T_EW_HTML", "zzqx");
+    { const cap *nt = NULL;
+      ok(rc == 0 && cap_count(NOTICE, &nt) == 1 && nt &&
+         strstr(nt->key, "anchors-unlabelled") != NULL,
+         "101c: HTML without the text still files anchors-unlabelled"); }
+    fx_reset();
+    fx_add("/ewh?q=", 200, "<html><head><title>No results found</title></head><body><ul>"
+           "<li><a href=\"/rec/1\">1</a></li><li><a href=\"/rec/2\">2</a></li></ul></body></html>");
+    g_ncap = 0; rc = run_source("T_EW_HTML", "zzqx");
+    ok(rc == 0 && g_ncap == 0,
+       "101a: HTML with the text: the pager's digit anchors file no notice");
+    fx_reset();
+    fx_add("/ewh?q=", 200, "<html><a href=\"/rec/1\">Alpha record</a>"
+           "<a href=\"/rec/2\">Beta record</a><p>No results found for Gamma</p></html>");
+    g_ncap = 0; rc = run_source("T_EW_HTML", "Alpha");
+    ok(rc == 0 && cap_count("t-html", NULL) == 2,
+       "101b: HTML records beside the text are emitted normally");
+
+    /* A "not found" status carrying the text (some search pages 404 it). */
+    fx_reset(); fx_add("/ewj?q=", 404, NR_PAGE); g_ncap = 0;
+    rc = run_source("T_EW_JSON", "zzqx");
+    ok(rc == 0 && g_ncap == 0, "101a: a 404 carrying the text is an honest empty");
+    fx_reset(); fx_add("/ewj?q=", 404, OTHER_PAGE); g_ncap = 0;
+    rc = run_source("T_EW_JSON", "zzqx");
+    ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 1,
+       "101c: a 404 without the text still files its fetch failure");
+    /* A 5xx is a failure whatever it says. */
+    fx_reset(); fx_add("/ewj?q=", 503, NR_PAGE); g_ncap = 0;
+    rc = run_source("T_EW_JSON", "zzqx");
+    ok(rc == -1, "101c: a 503 carrying the text is still a hard error");
+    fx_reset(); fx_add("/ewj?q=", 429, NR_PAGE); g_ncap = 0;
+    rc = run_source("T_EW_JSON", "zzqx");
+    ok(!(rc == 0 && g_ncap == 0),
+       "101c: a 429 carrying the text is never an honest empty");
+
+    /* 101d. A REFUSAL wins over the text. A site's search template can print
+     * its no-results line on the very page that says the site is down, is
+     * rate-limiting, or is a bot wall: that fetch did not happen, and reading
+     * it as an honest empty would be fabrication by omission (rule 1). Each
+     * body below carries the declared text AND a refusal's own words; each
+     * must file its fetch failure exactly as it would without empty_when. */
+    {
+      static const char *MAINT_NR =
+        "<!DOCTYPE html><html><head><title>Site Maintenance</title></head>"
+        "<body><a href=\"/about\">About us</a><p>No results found</p></body></html>";
+      static const char *MAINT_JA_NR =
+        "<!DOCTYPE html><html><head>"
+        "<title>\xe3\x83\xa1\xe3\x83\xb3\xe3\x83\x86\xe3\x83\x8a\xe3\x83\xb3"
+        "\xe3\x82\xb9\xe4\xb8\xad</title></head><body><p>"
+        "\xe8\xa9\xb2\xe5\xbd\x93\xe3\x81\x99\xe3\x82\x8b"
+        "\xe3\x83\x87\xe3\x83\xbc\xe3\x82\xbf\xe3\x81\xaf\xe3\x81\x82"
+        "\xe3\x82\x8a\xe3\x81\xbe\xe3\x81\x9b\xe3\x82\x93</p></body></html>";
+      static const char *WALL_NR =
+        "<!DOCTYPE html><html><head><title>Just a moment...</title></head>"
+        "<body><p>No results found</p></body></html>";
+      static const char *RL_NR =
+        "<!DOCTYPE html><html><head><title>Search</title></head>"
+        "<body><p>Too Many Requests</p><p>No results found</p></body></html>";
+      const char *bodies[] = { MAINT_NR, WALL_NR, RL_NR };
+      const char *bname[]  = { "maintenance", "bot wall", "rate limit" };
+      for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+          char what[256];
+          fx_reset(); fx_add(pats[j], 200, bodies[i]); g_ncap = 0;
+          rc = run_source(ids[j], "zzqx");
+          snprintf(what, sizeof what, "101d: %s: a %s page carrying the text "
+                   "still files its fetch failure", ids[j], bname[i]);
+          ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 1, what);
+        }
+      }
+      /* The HTML row, where a no-anchor page used to be the honest empty: a
+       * maintenance page in Japanese with the Japanese no-results text. */
+      fx_reset(); fx_add("/ewh?q=", 200, MAINT_JA_NR); g_ncap = 0;
+      rc = run_source("T_EW_HTML", "zzqx");
+      { const cap *nt = NULL;
+        ok(rc == 0 && cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+           strstr(nt->props, "SITE IS IN MAINTENANCE") != NULL,
+           "101d: HTML: a maintenance page carrying the no-results text is "
+           "disclosed as maintenance, not an honest empty"); }
+      /* A JSON envelope: the API's own rate-limit message beside the text. */
+      fx_reset();
+      fx_add("/ewj?q=", 200,
+             "{\"message\":\"No results found\",\"error\":\"rate limit exceeded\"}");
+      g_ncap = 0; rc = run_source("T_EW_JSON", "zzqx");
+      ok(!(rc == 0 && g_ncap == 0),
+         "101d: a JSON envelope saying rate limit beside the text is not an honest empty");
+      /* A 404 whose body is a maintenance notice that also prints the text. */
+      fx_reset(); fx_add("/ewj?q=", 404, MAINT_NR); g_ncap = 0;
+      rc = run_source("T_EW_JSON", "zzqx");
+      ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 1,
+         "101d: a 404 maintenance page carrying the text still files its fetch failure");
+    }
+
+    /* The row's declaration is listed by the source detail API. */
+    { char *dj = hp_describe_json("T_EW_JSON");
+      ok(dj && strstr(dj, "\"empty_when\":\"No results found,No matching companies\"") != NULL,
+         "101: hp_describe_json lists empty_when");
+      free(dj); }
   }
 
   /* 72. OBJECT MAP (hp_source.object_map). Ibaraki's itv.json is an object

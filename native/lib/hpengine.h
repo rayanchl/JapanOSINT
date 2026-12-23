@@ -998,6 +998,36 @@ typedef struct hp_source {
   int         session;
   const char *form_url;
   const char *form_fields;
+  /* empty_when (2026-12-21): the upstream's OWN words for "nothing matched",
+   * `text[,text…]` — the literal(s) its no-results page prints (「該当するデータ
+   * はありません」, "No results found"). Named after outcome_when, whose
+   * `empty` outcome this declares, but read from the BODY rather than from a
+   * record: a no-results page has no record to read it from.
+   *
+   * A page that emitted NO record and whose body contains any alternative
+   * (case-sensitive, after the engine's charset decoding; tried again after
+   * hp_xml_decode's entity/CDATA decoding) is the upstream saying nothing
+   * matched: zero records, rc 0, and NOTHING this page's parse would have
+   * filed — no array-path-missing / anchors-unlabelled notice, no
+   * unreadable-body or error-document fetch failure. So the result judge sees
+   * an honest empty. A page that emitted records is untouched (the text in a
+   * footer or a template changes nothing), and a page with neither records
+   * nor the text is reported exactly as before. Every mode driver but xlsx;
+   * on page 1, an HTTP 404/410 body carrying the text counts too (some
+   * search pages answer "no results" with a 404); a 403/429/5xx never does.
+   * A REFUSAL wins over the text: a body hp_body_refusal_at reads as a rate
+   * limit, bot wall or challenge, maintenance notice or ASN block is a fetch
+   * that did not happen even when the site's template also prints its
+   * no-results line, so it is filed as before (hptest 101d).
+   *
+   * `,` separates alternatives (as in outcome_when and id_keys, where `,`
+   * CHOOSES); ASCII spaces around each are trimmed, an empty one is ignored,
+   * so an alternative cannot hold a comma — declare a comma-free substring.
+   * A JSON upstream that backslash-u-escapes its message is matched as served: spell
+   * the escape. tools/probe_hp_batch.py reads the same field the same way
+   * (a match with no records is EMPTY_RESULTSET, so --check-filter's
+   * impossible entity compares). Off when NULL. Appended last. */
+  const char *empty_when;
 } hp_source;
 
 /* Register `n` rows. `defs` must be static storage of at least n entries owned

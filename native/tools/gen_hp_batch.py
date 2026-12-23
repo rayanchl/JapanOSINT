@@ -127,6 +127,9 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when
             # where a JSON envelope states the upstream's total (CKAN
             # datastore_search: result.total); hpengine.h total_path
             "total_path",
+            # the upstream's own "nothing matched" text, `a,b` alternatives
+            # (hpengine.h empty_when; probe_hp_batch reads it the same way)
+            "empty_when",
             "charset", "next_tmpl", "next_body",
             # OAuth token exchange (2026-12-06): the token_* fields mint {token}.
             "token_url", "token_body", "token_path", "key_env2",
