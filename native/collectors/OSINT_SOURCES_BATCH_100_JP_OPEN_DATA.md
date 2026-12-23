@@ -1,13 +1,13 @@
-# Batch 95: Japanese open catalogues, public-safety microdata and traffic census (2026-12-23)
+# Batch 100: Japanese open catalogues, public-safety microdata and traffic census (2026-12-23)
 
 120 rows across three hpengine tables, each probed live and run through the
 engine:
 
 | Beat | Table | Rows | Category focus |
 |---|---|---|---|
-| Open catalogues | `hp3b95_jpgeo.c` | 17 | transport, geospatial, population, satellites, statistics, radar |
-| Public-safety & market statistics | `hp3b95_jpstats.c` | 11 | coast-guard accidents, NPA traffic, JPX historical |
-| MLIT road traffic census | `hp3b95_jpmlit.c` | 92 | 2021 national road & street traffic census |
+| Open catalogues | `hp3b100_jpgeo.c` | 17 | transport, geospatial, population, satellites, statistics, radar |
+| Public-safety & market statistics | `hp3b100_jpstats.c` | 11 | coast-guard accidents, NPA traffic, JPX historical |
+| MLIT road traffic census | `hp3b100_jpmlit.c` | 92 | 2021 national road & street traffic census |
 
 ## What the rows are
 
@@ -56,10 +56,10 @@ engine:
 - `probe_hp_batch.py` (engine request conditions): **120/120 PASS**.
 - `audit_batch_emit.py --bin ./bin/japanosint --jobs 6`: **120 OK**, 502,361
   records emitted, 0 drops.
-- `audit_registry_emit.py --match '^JO95_' --entities ...`: **120 OK**,
+- `audit_registry_emit.py --match '^JO100_' --entities ...`: **120 OK**,
   `emitted=stored=db_rows=502,361`, **0 UID collisions**.
-- Per row: `docs/verified-sources-batch95.tsv`; manifests:
-  `docs/candidate-sources-batch95.{jpgeo,jpstats,jpmlit}.txt`.
+- Per row: `docs/verified-sources-batch100.tsv`; manifests:
+  `docs/candidate-sources-batch100.{jpgeo,jpstats,jpmlit}.txt`.
 
 ## What the pasted 2026-12-23 source list contained
 

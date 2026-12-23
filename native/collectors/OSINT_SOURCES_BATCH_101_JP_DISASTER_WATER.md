@@ -1,4 +1,4 @@
-# Batch 96: Japanese disaster/earthquake APIs, water registers and radiation data (2026-12-24)
+# Batch 101: Japanese disaster/earthquake APIs, water registers and radiation data (2026-12-24)
 
 35 new hpengine rows across two generated tables, plus two new live sources
 (`jma-tide-hourly`, `eas-nhk-news-cat2`) and repairs to the existing defects
@@ -10,22 +10,22 @@ engine before registration; the registry floor moved from 257,826 to 257,863
 
 | Beat | Table | Rows | Coverage |
 |---|---|---|---|
-| Disaster / earthquake | `hp3b96_jpdisaster.c` | 12 | NIED K-NET/KiK-net station API, Hi-net AQUA CMT (current + previous month), J-SHIS point/mesh APIs |
-| Water / radiation | `hp3b96_jpwater.c` | 23 | MLIT 水文水質データベース station & catalogue JSON, MOE 環境放射線データベース Cs-137 monthly CSVs |
+| Disaster / earthquake | `hp3b101_jpdisaster.c` | 12 | NIED K-NET/KiK-net station API, Hi-net AQUA CMT (current + previous month), J-SHIS point/mesh APIs |
+| Water / radiation | `hp3b101_jpwater.c` | 23 | MLIT 水文水質データベース station & catalogue JSON, MOE 環境放射線データベース Cs-137 monthly CSVs |
 
 **`jpdisaster` (12 rows)**
-- `JO96_KNET_STATIONLIST_API` — POST `/ja/stationlist/api/` through the new
+- `JO101_KNET_STATIONLIST_API` — POST `/ja/stationlist/api/` through the new
   hpengine `form_url`/`session` CSRF flow (`csrfmiddlewaretoken`, `datakind=3`);
   1,749 stations (1,047 K-NET + 702 KiK-net), 11 fields.
-- `JO96_HINET_AQUA_CURRENT` / `_PREV` — Hi-net AQUA automatic CMT catalogue HTML
+- `JO101_HINET_AQUA_CURRENT` / `_PREV` — Hi-net AQUA automatic CMT catalogue HTML
   tables (EUC-JP, `table_must=震源時`, inner table index 1); 16 current / 45
   previous-month events (footer dropped by `require_keys=緯度※`).
-- `JO96_JSHIS_PSHM_MESHINFO`, `_SSTRCT_MESHINFO`, `_AVGHZD_MESHINFO`,
+- `JO101_JSHIS_PSHM_MESHINFO`, `_SSTRCT_MESHINFO`, `_AVGHZD_MESHINFO`,
   `_DSTRCT_MESHINFO`, `_FLTSEARCH`, `_LANDSLIDE_CONTAINING`, `_MESHSEARCH` —
   live J-SHIS point/mesh APIs keyed on a `lat,lon` entity (`{qlat}/{qlon}`):
   hazard/site-amplification/deep-ground meshes, 21 fault scenarios, landslide
   containment and 1 km mesh search.
-- `JO96_JSHIS_SSTRCT_PHYS` / `_DSTRCT_PHYS` — static reference tables (25
+- `JO101_JSHIS_SSTRCT_PHYS` / `_DSTRCT_PHYS` — static reference tables (25
   landform classes; 5 deep-ground property profiles).
 
 **`jpwater` (23 rows)**
