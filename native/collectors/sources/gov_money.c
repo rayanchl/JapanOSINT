@@ -102,22 +102,38 @@ static char *gm_fetch_utf8(const source_ctx *ctx, const char *url, const char *t
   return conv;
 }
 
-/* Anchor scrape over an already-decoded page.
- *  href_must : if set, keep only hrefs containing this substring.
- *  query     : if set, keep only anchors whose text or href contains it.
+/* Anchor scan over an already-decoded page (html is the caller's, and may be
+ * written to: the scope end is cut with a NUL).
+ *  href_must  : if set, keep only hrefs containing this substring.
+ *  query      : if set, keep only anchors whose text or href contains it.
+ *  scope_from : if set, scan only from this marker (the page's content
+ *               container), so the header, breadcrumb and menus are never
+ *               read as records; a page without it is not the page this
+ *               source reads, and returns -1 (rule 1: a 2xx that is not the
+ *               listing is a failed fetch).
+ *  scope_to   : if set (with scope_from), stop at this marker (the footer).
  * Skips in-page nav anchors (href starting '#') — those produced rows titled
  * "skip to main content" in GEPS / LOCAL_TENDERS / CUSTOMS_TRADE. */
-static int gm_emit_anchors(const source_ctx *ctx, intel_sink *sink,
-                           const char *url, const char *href_must,
-                           const char *service, const char *record_type,
-                           const char *base, const char *query,
-                           int max, const char *tag) {
-  char *html = gm_fetch_utf8(ctx, url, tag);
-  /* A refused or missing page is a failure, not an empty listing (rule 1):
-   * the caller returns -1 and the scheduler files collector-fetch-failure. */
-  if (!html) return -1;
+static int gm_scan_anchors(intel_sink *sink, char *html, const char *url,
+                           const char *href_must, const char *service,
+                           const char *record_type, const char *base,
+                           const char *query, int max, const char *tag,
+                           const char *scope_from, const char *scope_to) {
   int emitted = 0, matched = 0;
   const char *p = html;
+  if (scope_from) {
+    char *from = strstr(html, scope_from);
+    if (!from) {
+      fprintf(stderr, "[%s] content container %s not on the page\n", tag,
+              scope_from);
+      return -1;
+    }
+    if (scope_to) {
+      char *to = strstr(from, scope_to);
+      if (to) *to = 0;
+    }
+    p = from;
+  }
   /* The dedupe table used to be `char *seen[64]` with `if (nseen < 64)`
    * guarding the insert, so on a listing with more than 64 distinct hrefs the
    * table stopped recording: every later href compared against a stale window
@@ -187,8 +203,6 @@ static int gm_emit_anchors(const source_ctx *ctx, intel_sink *sink,
     free(pj);
   }
   seen_free(&seen);
-  free(html);
-  (void)ctx;
   fprintf(stderr, "[%s] emitted %d of %d matching link(s)\n", tag, emitted,
           matched);
   /* These portals are index pages, so the per-service `max` is a bound on a
@@ -204,6 +218,32 @@ static int gm_emit_anchors(const source_ctx *ctx, intel_sink *sink,
   return emitted;
 }
 
+/* Fetch + scan. A refused or missing page is a failure, not an empty listing
+ * (rule 1): the caller returns -1 and the scheduler files
+ * collector-fetch-failure. */
+static int gm_emit_anchors_scoped(const source_ctx *ctx, intel_sink *sink,
+                                  const char *url, const char *href_must,
+                                  const char *service, const char *record_type,
+                                  const char *base, const char *query,
+                                  int max, const char *tag,
+                                  const char *scope_from, const char *scope_to) {
+  char *html = gm_fetch_utf8(ctx, url, tag);
+  if (!html) return -1;
+  int r = gm_scan_anchors(sink, html, url, href_must, service, record_type,
+                          base, query, max, tag, scope_from, scope_to);
+  free(html);
+  return r;
+}
+
+static int gm_emit_anchors(const source_ctx *ctx, intel_sink *sink,
+                           const char *url, const char *href_must,
+                           const char *service, const char *record_type,
+                           const char *base, const char *query,
+                           int max, const char *tag) {
+  return gm_emit_anchors_scoped(ctx, sink, url, href_must, service,
+                                record_type, base, query, max, tag, NULL, NULL);
+}
+
 static int run_polifunds(const source_ctx *ctx, intel_sink *sink) {
   /* Scheduled feed: only the report pages themselves — the site header and
    * language selector links on this page are chrome, never records. A failed
@@ -217,11 +257,21 @@ static int run_polifunds(const source_ctx *ctx, intel_sink *sink) {
 
 static int run_assets(const source_ctx *ctx, intel_sink *sink) {
   /* 2026-12-17: the old /statics/shiryo/sisan.htm returns 404; the page is
-   * /statics/tetuzuki/sisan.htm ("衆議院議員の資産等報告書等の閲覧案内"). */
-  return gm_emit_anchors(ctx, sink,
+   * /statics/tetuzuki/sisan.htm ("衆議院議員の資産等報告書等の閲覧案内").
+   *
+   * 2026-12-23: on that page the only anchor the scan admitted was the
+   * breadcrumb "各種手続" (-> tetsuzuki_top.htm), stored as an
+   * asset-disclosure record: site chrome, not a mention. The page's content
+   * (div#MainContentsArea2: where and when the reports can be viewed, in
+   * person) holds no link at all, so the scan is scoped to it and stops at the
+   * footer. The reports themselves are paper, viewable only in the 衆議院第一
+   * 議員会館 reading room; this pivot can only answer an honest empty for any
+   * member's name until the House publishes them online. */
+  return gm_emit_anchors_scoped(ctx, sink,
     "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/tetuzuki/sisan.htm",
     NULL, "Diet Asset Disclosure", "asset-disclosure", "https://www.shugiin.go.jp",
-    (ctx->entity && *ctx->entity) ? ctx->entity : NULL, 30, "assets") < 0 ? -1 : 0;
+    (ctx->entity && *ctx->entity) ? ctx->entity : NULL, 30, "assets",
+    "id=\"MainContentsArea2\"", "id=FooterBlock") < 0 ? -1 : 0;
 }
 
 static int run_geps(const source_ctx *ctx, intel_sink *sink) {
