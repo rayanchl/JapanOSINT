@@ -4100,31 +4100,6 @@ static const hp_source HP3B95_RESEARCH[] = {
       "DSPACE_REPOSITORIES family by URL pattern; this host was absent "
       "from the tree." },
 
-  { .id = "JO95_RESEARCH_IDREF_PERSON_SEARCH", .name = "IdRef - French academic authority file, person search",
-    .name_ja = "IdRef 人名典拠検索",
-    .category = "research", .portal = "https://www.idref.fr",
-    .record_type = "authority-person",
-    .tags = "\"authority\",\"person\",\"france\",\"thesis\",\"library\",\"sudoc\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.idref.fr/Sru/Solr?q=persname_t:({q})&q.op=AND&wt=json&rows=100",
-    .array_path = "response.docs",
-    .date_keys = "datemod_z",
-    .id_keys = "ppn_z,id",
-    .page_max = 20,
-    .page_param = "start",
-    .page_size = 100,
-    .page_zero_based = 1,
-    .title_keys = "affcourt_z,persname_t",
-    .total_path = "response.numFound",
-    .description = "IdRef, the authority file of French higher-education libraries "
-      "(ABES; SUDOC, theses.fr, HAL), searched on personal names "
-      "through its public Solr endpoint: each record gives the IdRef "
-      "PPN, the authorised name form, dates, and the "
-      "creation/modification metadata; the PPN is the identifier "
-      "theses.fr and SUDOC use for thesis authors, supervisors and jury "
-      "members. Measured 2026-12-21: persname_t:dupont answered "
-      "numFound 1755." },
-
   { .id = "JO95_RESEARCH_ISNI_NAME_SRU", .name = "ISNI - International Standard Name Identifier search (SRU)",
     .name_ja = "ISNI 国際標準名称識別子検索",
     .category = "research", .portal = "https://isni.org",

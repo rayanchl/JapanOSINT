@@ -265,17 +265,17 @@ COLLECTOR("pk_politics", "Pakistan — politics", NULL, NULL, "grp_government") 
 COLLECTOR("usgov_other", "United States — other .gov (untyped)", "米国 — その他 .gov", NULL, "grp_government")  /* 1 src; government 1 */
 COLLECTOR("world_gis_elections_admin", "World / publisher not attributable GIS — elections, precincts & wards", "世界・提供者不明 GIS — 選挙・投票区", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_government")  /* 1 src; government 1 */
 
-/* Law, courts, legislation & IP: 46 collector(s), 7697 sources */
-COLLECTOR("hp3b95_uscourts", "USA — court opinions, dockets & oral arguments (batch 95)", "米国 判決・訴訟記録・口頭弁論", NULL, "grp_legal")  /* 2068 src; legal 2068 */
+/* Law, courts, legislation & IP: 46 collector(s), 7582 sources */
+COLLECTOR("hp3b95_uscourts", "USA — court opinions, dockets & oral arguments (batch 95)", "米国 判決・訴訟記録・口頭弁論", NULL, "grp_legal")  /* 1983 src; legal 1983 */
 COLLECTOR("itgov_ordini", "Italy — professional orders & colleges", "イタリア — 職業団体", "Ordini and collegi of physicians, engineers, architects, accountants, nurses; notarial councils.", "grp_legal")  /* 746 src; legal 746 */
 COLLECTOR("hp3b95_eueast", "Nordics & Central/Eastern Europe — court decisions, case registers & gazettes (batch 95)", "北欧・中東欧 判決・事件登録・官報", NULL, "grp_legal")  /* 582 src; legal 575, police 7 */
 COLLECTOR("hp3b95_eulegal", "EU, Germany, Austria, Switzerland, Netherlands, Ireland — decisions, gazettes & registers (batch 95)", "EU・独墺瑞蘭愛 判決・官報・登録簿", NULL, "grp_legal")  /* 578 src; legal 562, business 8, transparency 8 */
 COLLECTOR("hp3b95_ukcourts", "UK — case law, tribunals, gazette notices & legal registers (batch 95)", "英国 判例・審判所・官報公告・法的登録簿", NULL, "grp_legal")  /* 578 src; legal 578 */
-COLLECTOR("hp3b95_frlegal", "France — courts, gazettes, sanctions & registers (batch 95)", "フランス 裁判所・官報・制裁・登録簿", NULL, "grp_legal")  /* 532 src; government 166, politics 153, business 69 */
+COLLECTOR("hp3b95_frlegal", "France — courts, gazettes, sanctions & registers (batch 95)", "フランス 裁判所・官報・制裁・登録簿", NULL, "grp_legal")  /* 521 src; government 166, politics 143, business 69 */
 COLLECTOR("hp3b49_jpwpprof", "Japan — professional bodies: tax, legal, labour, architects, realtors (batch 49)", "日本 士業団体", NULL, "grp_legal")  /* 431 src; legal 431 */
-COLLECTOR("hp3b95_cnlegal", "China — regulator penalties, sanctions, blacklists & court notices (batch 95)", "中国 行政処罰・制裁・ブラックリスト・裁判所公告", NULL, "grp_legal")  /* 327 src; regulatory 290, legal 20, financial-register 14 */
+COLLECTOR("hp3b95_cnlegal", "China — regulator penalties, sanctions, blacklists & court notices (batch 95)", "中国 行政処罰・制裁・ブラックリスト・裁判所公告", NULL, "grp_legal")  /* 326 src; regulatory 289, legal 20, financial-register 14 */
 COLLECTOR("hp3b95_calegal", "Canada — court & tribunal decisions, provincial public registers (batch 95)", "カナダ 裁判・審判所判断・州公的登録簿", NULL, "grp_legal")  /* 316 src; government 261, legal 40, law-enforcement 6 */
-COLLECTOR("hp3b95_jplegal", "Japan — court notices, police wanted & missing notices, MLIT negative information, political funding (batch 95)", "日本 裁判所公示・警察手配・行方不明・国交省ネガティブ情報・政治資金", NULL, "grp_legal")  /* 302 src; politics 98, police 85, legal 58 */
+COLLECTOR("hp3b95_jplegal", "Japan — court notices, police wanted & missing notices, MLIT negative information, political funding (batch 95)", "日本 裁判所公示・警察手配・行方不明・国交省ネガティブ情報・政治資金", NULL, "grp_legal")  /* 284 src; politics 97, police 85, legal 58 */
 COLLECTOR("hp3b95_eusouth", "Southern Europe — gazettes, court decisions, procurement & appointments (batch 95)", "南欧 官報・判決・調達・任命", NULL, "grp_legal")  /* 271 src; legal 202, business 68, government 1 */
 COLLECTOR("us_legal", "United States — legal", NULL, NULL, "grp_legal")  /* 190 src; legal 190 */
 COLLECTOR("legal", "Legal", "法務", NULL, "grp_legal")  /* 137 src; parliament 72, courts 45, gazette 7 */
@@ -313,10 +313,10 @@ COLLECTOR("nl_legal", "Netherlands — legal", NULL, NULL, "grp_legal")  /* 1 sr
 COLLECTOR("ph_legal", "Philippines — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 COLLECTOR("sk_legal", "Slovakia — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 
-/* Companies, finance & markets: 113 collector(s), 7980 sources */
+/* Companies, finance & markets: 113 collector(s), 7979 sources */
 COLLECTOR("hp3b49_jpwpcci", "Japan — chambers of commerce & industry (batch 49)", "日本 商工会議所", NULL, "grp_corporate")  /* 1021 src; business 1021 */
 COLLECTOR("hp3b42_jpcptcorp", "Japan — company sites, WordPress custom post types (batch 42)", "日本 企業サイト カスタム投稿", NULL, "grp_corporate")  /* 905 src; corporate 905 */
-COLLECTOR("hp3b95_filings", "Corporate filings, exchange disclosures, central-bank data & crypto (batch 95)", "企業開示・取引所開示・中央銀行データ・暗号資産", NULL, "grp_corporate")  /* 652 src; finance 652 */
+COLLECTOR("hp3b95_filings", "Corporate filings, exchange disclosures, central-bank data & crypto (batch 95)", "企業開示・取引所開示・中央銀行データ・暗号資産", NULL, "grp_corporate")  /* 651 src; finance 651 */
 COLLECTOR("hp3b74_socrata_economy", "Socrata (b74): economy & business datasets", "Socrata (b74): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 497 src; open-data 497 */
 COLLECTOR("hp3b42_jppages", "Japan — company sites, WordPress pages (batch 42)", "日本 企業サイト 固定ページ", NULL, "grp_corporate")  /* 407 src; corporate 355, research 24, finance 15 */
 COLLECTOR("hp3b49_jpwpcoop", "Japan — consumer, fishery & labour co-operatives (batch 49)", "日本 生協・漁協・労金", NULL, "grp_corporate")  /* 389 src; commerce 389 */
@@ -605,8 +605,8 @@ COLLECTOR("pk_statistics", "Pakistan — statistics", NULL, NULL, "grp_opendata"
 COLLECTOR("sl_statistics", "Sierra Leone — statistics", NULL, NULL, "grp_opendata")  /* 1 src; statistics 1 */
 COLLECTOR("tn_microdata", "Tunisia — microdata", NULL, NULL, "grp_opendata")  /* 1 src; microdata 1 */
 
-/* Science, research & academia: 33 collector(s), 6470 sources */
-COLLECTOR("hp3b95_research", "Research — journals, theses, repositories, patents & grants (batch 95)", "研究 学術誌・学位論文・リポジトリ・特許・助成", NULL, "grp_science")  /* 2444 src; research 2444 */
+/* Science, research & academia: 33 collector(s), 6469 sources */
+COLLECTOR("hp3b95_research", "Research — journals, theses, repositories, patents & grants (batch 95)", "研究 学術誌・学位論文・リポジトリ・特許・助成", NULL, "grp_science")  /* 2443 src; research 2443 */
 COLLECTOR("hp3b57_jpedu", "Japan — universities & colleges: WordPress and site feeds (batch 57)", NULL, NULL, "grp_science")  /* 1150 src; education 1150 */
 COLLECTOR("science", "Science feeds", "科学フィード", NULL, "grp_science")  /* 394 src; science 61, earthobs 60, spaceweather 51 */
 COLLECTOR("academic", "Academic and research feeds", "学術・研究フィード", NULL, "grp_science")  /* 371 src; literature 134, clinical 61, genomics 41 */

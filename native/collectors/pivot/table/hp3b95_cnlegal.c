@@ -5615,46 +5615,6 @@ static const hp_source HP3B95_CNLEGAL[] = {
       "query answered 502 Bad Gateway to non-code strings on 2026-12-21 "
       "while the POST answered 200." },
 
-  { .id = "JO95_CNLEGAL_NFRA_HQ_PENALTIES", .name = "NFRA headquarters — administrative penalty notices",
-    .name_ja = "国家金融监督管理总局机关 行政处罚",
-    .category = "regulatory", .portal = "https://www.nfra.gov.cn/cn/view/pages/ItemList.html?itemPId=923&itemId=4113",
-    .record_type = "financial-enforcement",
-    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"headquarters\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=4113&pageSize=20&pageIndex=1",
-    .array_path = "data.rows",
-    .date_keys = "publishDate",
-    .detail_key = "docId",
-    .detail_max = 100,
-    .detail_path = "data",
-    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
-    .id_keys = "docId",
-    .interval = 172800,
-    .page_delay_ms = 3000,
-    .page_max = 5,
-    .page_param = "pageIndex",
-    .page_resume = 1,
-    .timeout_ms = 60000,
-    .title_keys = "docSubtitle,docTitle",
-    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
-      "headquarters (总局机关): administrative penalty decisions and "
-      "penalty disclosure lists issued by the national regulator itself "
-      "to banks, insurers, trust and asset-management companies and "
-      "their executives. One record per published notice: docSubtitle "
-      "names the decision (行政处罚决定书 金罚决字〔2026〕N号 or the 行政处罚信息公示列表), "
-      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
-      "returns the notice itself (docClob): each punished institution "
-      "and each punished individual (chairmen, presidents, compliance "
-      "officers), the violation found, the legal basis and the fine, "
-      "warning or industry ban imposed. Read from the NFRA site's own "
-      "CMS JSON for item 4113 (总局机关 行政处罚): data.total 662 on 2026-12-21 "
-      "at the server's fixed 20 per page, so 34 pages; page_max 45 "
-      "leaves headroom. The bureau and sub-bureau channels of every "
-      "province are separate rows of this beat (their parents 4114 and "
-      "4115 aggregate them and are not registered twice). Paced at 1.5 "
-      "s a page: batch 40 measured the host firewall answering 403 "
-      "after about 40 unpaced pages." },
-
   { .id = "JO95_CNLEGAL_PBC_JILIN_PENALTIES", .name = "People's Bank of China Jilin branch — administrative penalty "
       "disclosures",
     .name_ja = "中国人民银行吉林省分行 行政处罚公示",

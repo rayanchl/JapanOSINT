@@ -3794,30 +3794,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "publication, kept online for three years as the Act requires, so "
       "one read is the whole page; measured 2026-12-21: 7 reports." },
 
-  { .id = "JO95_JPLEGAL_MIC_FUNDING_DISSOLVED_20261127", .name = "MIC — political funding reports of dissolved organisations "
-      "(published 2026-11-27)",
-    .name_ja = "総務省 政治資金収支報告書 令和８年１１月２７日公表（令和８年分　解散分）",
-    .category = "politics", .portal = "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/",
-    .record_type = "political-funding-report",
-    .tags = "\"japan\",\"political-funding\",\"mic\",\"politician\",\"disclosure\",\"donations\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SD20261127.html",
-    .href_must = "/contents/SD20261127/",
-    .interval = 2592000,
-    .lang = "ja",
-    .description = "The Ministry of Internal Affairs and Communications' release of "
-      "the final income and expenditure reports of political "
-      "organisations registered with the Minister that dissolved (解散分), "
-      "令和８年１１月２７日公表（令和８年分　解散分）: each anchor is one organisation's "
-      "scanned report (/contents/SD20261127/<n>.pdf) named by the "
-      "organisation (party branches, politicians' support groups and "
-      "fund-management bodies, political associations), giving its "
-      "representative and treasurer, donors over the disclosure "
-      "threshold with name, address and amount, and its expenditures "
-      "with payee. One release page, fixed once published and kept "
-      "online for three years, so one read is exhaustive; measured "
-      "2026-12-21: 63 reports." },
-
   { .id = "JO95_JPLEGAL_MIC_FUNDING_DISSOLVED_20261113", .name = "MIC — political funding reports of dissolved organisations "
       "(published 2026-11-13)",
     .name_ja = "総務省 政治資金収支報告書 令和８年１１月１３日公表（令和７年分　解散分）",
@@ -6049,33 +6025,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "current notice in one table with no paging; measured 2026-12-21: "
       "12 notices." },
 
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_IKKYUU_ALL", .name = "MLIT negative-information register — first-class architects: "
-      "every administrative sanction of the last five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 一級建築士 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=ikkyuu&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+被処分者名",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 24,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "被処分者名",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for first-class "
-      "architects (一級建築士), read as the whole list rather than a search: "
-      "every licence revocation, business suspension, instruction, "
-      "warning or other administrative sanction that MLIT, its regional "
-      "bureaus or (for fields the prefectures license) the prefectural "
-      "governors imposed in the last five years, one table row each, "
-      "newest first: 処分等年月日 / 被処分者名 / 処分等の種類 / 処分内容, with the 概要 link "
-      "to the sanction's summary. Ten rows a page, walked by page=; "
-      "measured 2026-12-21: 134 sanctions (14 pages)." },
-
   { .id = "JO95_JPLEGAL_MLIT_NEGA_IKKYUU_SEARCH", .name = "MLIT negative-information register — first-class architects: "
       "sanctions by name",
     .name_ja = "国土交通省ネガティブ情報等検索 一級建築士 名称検索",
@@ -6108,35 +6057,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "matched its own record only, and an impossible name matched "
       "none." },
 
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_SITEIKAKUNIN_ALL", .name = "MLIT negative-information register — designated "
-      "building-confirmation inspection bodies: every administrative "
-      "sanction of the last five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 指定確認検査機関 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=siteikakunin&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+事業者名",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 20,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "事業者名",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for designated "
-      "building-confirmation inspection bodies (指定確認検査機関), read as the "
-      "whole list rather than a search: every licence revocation, "
-      "business suspension, instruction, warning or other "
-      "administrative sanction that MLIT, its regional bureaus or (for "
-      "fields the prefectures license) the prefectural governors "
-      "imposed in the last five years, one table row each, newest "
-      "first: 処分等年月日 / 事業者名 / 本社住所 / 処分等の種類 / 処分内容, with the 概要 link to "
-      "the sanction's summary. Ten rows a page, walked by page=; "
-      "measured 2026-12-21: 40 sanctions (4 pages)." },
-
   { .id = "JO95_JPLEGAL_MLIT_NEGA_SITEIKAKUNIN_SEARCH", .name = "MLIT negative-information register — designated "
       "building-confirmation inspection bodies: sanctions by company "
       "name",
@@ -6167,35 +6087,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "Ten rows a page, walked by page=; an impossible name returns the "
       "page's 該当データはありません. Measured 2026-12-21 with 株式会社ＣＩ東海 from the "
       "register itself." },
-
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_KENTIKUKIJUN_ALL", .name = "MLIT negative-information register — building-standards "
-      "conformity assessors: every administrative sanction of the last "
-      "five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 建築基準適合判定資格者 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=kentikukijun&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+被処分者名",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 20,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "被処分者名",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for "
-      "building-standards conformity assessors (建築基準適合判定資格者), read as "
-      "the whole list rather than a search: every licence revocation, "
-      "business suspension, instruction, warning or other "
-      "administrative sanction that MLIT, its regional bureaus or (for "
-      "fields the prefectures license) the prefectural governors "
-      "imposed in the last five years, one table row each, newest "
-      "first: 処分等年月日 / 被処分者名 / 処分等の種類 / 処分内容, with the 概要 link to the "
-      "sanction's summary. Ten rows a page, walked by page=; measured "
-      "2026-12-21: 54 sanctions (6 pages)." },
 
   { .id = "JO95_JPLEGAL_MLIT_NEGA_KENTIKUKIJUN_SEARCH", .name = "MLIT negative-information register — building-standards "
       "conformity assessors: sanctions by name",
@@ -6229,64 +6120,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "the register matched its own record only, and an impossible name "
       "matched none." },
 
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_KENCHIKUCHOSAKENSA_ALL", .name = "MLIT negative-information register — building inspectors and "
-      "equipment examiners: every administrative sanction of the last "
-      "five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 建築物調査員・建築設備等検査員 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=kenchikuchosakensa&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+資格者証交付番号",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 20,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "資格者証交付番号",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for building "
-      "inspectors and equipment examiners (建築物調査員・建築設備等検査員), read as "
-      "the whole list rather than a search: every licence revocation, "
-      "business suspension, instruction, warning or other "
-      "administrative sanction that MLIT, its regional bureaus or (for "
-      "fields the prefectures license) the prefectural governors "
-      "imposed in the last five years, one table row each, newest "
-      "first: 処分等年月日 / 資格者証交付番号 / 処分等の種類 / 処分内容, with the 概要 link to "
-      "the sanction's summary. Ten rows a page, walked by page=; "
-      "measured 2026-12-21: 2 sanctions (1 pages)." },
-
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_TOUROKUJUUTAKU_ALL", .name = "MLIT negative-information register — registered "
-      "housing-performance evaluation bodies: every administrative "
-      "sanction of the last five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 登録住宅性能評価機関 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=tourokujuutaku&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+事業者名",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 20,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "事業者名",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for registered "
-      "housing-performance evaluation bodies (登録住宅性能評価機関), read as the "
-      "whole list rather than a search: every licence revocation, "
-      "business suspension, instruction, warning or other "
-      "administrative sanction that MLIT, its regional bureaus or (for "
-      "fields the prefectures license) the prefectural governors "
-      "imposed in the last five years, one table row each, newest "
-      "first: 処分等年月日 / 事業者名 / 本社住所 / 処分等の種類 / 処分内容, with the 概要 link to "
-      "the sanction's summary. Ten rows a page, walked by page=; "
-      "measured 2026-12-21: 2 sanctions (1 pages)." },
-
   { .id = "JO95_JPLEGAL_MLIT_NEGA_TOUROKUJUUTAKU_SEARCH", .name = "MLIT negative-information register — registered "
       "housing-performance evaluation bodies: sanctions by company name",
     .name_ja = "国土交通省ネガティブ情報等検索 登録住宅性能評価機関 名称検索",
@@ -6318,34 +6151,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "matched more than one sanctioned business, a specific name from "
       "the register matched its own record only, and an impossible name "
       "matched none." },
-
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_KENSETUGYOUSYA_ALL", .name = "MLIT negative-information register — construction businesses: "
-      "every administrative sanction of the last five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 建設業者 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=kensetugyousya&EID=search",
-    .date_keys = "処分年月日",
-    .id_keys = "link,処分年月日+商号又は名称",
-    .interval = 604800,
-    .lang = "ja",
-    .page_max = 222,
-    .page_param = "page",
-    .table_must = "商号又は名称",
-    .title_keys = "商号又は名称",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for construction "
-      "businesses (建設業者), read as the whole list rather than a search: "
-      "every licence revocation, business suspension, instruction, "
-      "warning or other administrative sanction that MLIT, its regional "
-      "bureaus or (for fields the prefectures license) the prefectural "
-      "governors imposed in the last five years, one table row each, "
-      "newest first: 商号又は名称 / 主たる営業所の所在地 / 処分年月日 / 処分を行った者 / 処分の内容 / "
-      "処分詳細, with the 概要 link to the sanction's summary. Ten rows a "
-      "page, walked by page=; measured 2026-12-21: 2114 sanctions (212 "
-      "pages)." },
 
   { .id = "JO95_JPLEGAL_MLIT_NEGA_KENSETUGYOUSYA_SEARCH", .name = "MLIT negative-information register — construction businesses: "
       "sanctions by company name",
@@ -6379,33 +6184,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "register matched its own record only, and an impossible name "
       "matched none." },
 
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_SOKURYOU_ALL", .name = "MLIT negative-information register — surveying businesses: every "
-      "administrative sanction of the last five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 測量業者 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=sokuryou&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+事業者名",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 20,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "事業者名",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for surveying "
-      "businesses (測量業者), read as the whole list rather than a search: "
-      "every licence revocation, business suspension, instruction, "
-      "warning or other administrative sanction that MLIT, its regional "
-      "bureaus or (for fields the prefectures license) the prefectural "
-      "governors imposed in the last five years, one table row each, "
-      "newest first: 処分等年月日 / 事業者名 / 本社住所 / 処分等の種類 / 処分内容, with the 概要 "
-      "link to the sanction's summary. Ten rows a page, walked by "
-      "page=; measured 2026-12-21: 4 sanctions (1 pages)." },
-
   { .id = "JO95_JPLEGAL_MLIT_NEGA_SOKURYOU_SEARCH", .name = "MLIT negative-information register — surveying businesses: "
       "sanctions by company name",
     .name_ja = "国土交通省ネガティブ情報等検索 測量業者 名称検索",
@@ -6436,33 +6214,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "2026-12-21: the name fragment 株式会社 matched more than one "
       "sanctioned business, a specific name from the register matched "
       "its own record only, and an impossible name matched none." },
-
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_KENSETUKONSARU_ALL", .name = "MLIT negative-information register — construction consultants: "
-      "every administrative sanction of the last five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 建設コンサルタント 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=kensetukonsaru&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+事業者名",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 20,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "事業者名",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for construction "
-      "consultants (建設コンサルタント), read as the whole list rather than a "
-      "search: every licence revocation, business suspension, "
-      "instruction, warning or other administrative sanction that MLIT, "
-      "its regional bureaus or (for fields the prefectures license) the "
-      "prefectural governors imposed in the last five years, one table "
-      "row each, newest first: 処分等年月日 / 事業者名 / 本社住所 / 処分等の種類 / 処分内容, "
-      "with the 概要 link to the sanction's summary. Ten rows a page, "
-      "walked by page=; measured 2026-12-21: 5 sanctions (1 pages)." },
 
   { .id = "JO95_JPLEGAL_MLIT_NEGA_KENSETUKONSARU_SEARCH", .name = "MLIT negative-information register — construction consultants: "
       "sanctions by company name",
@@ -6496,33 +6247,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "matched its own record only, and an impossible name matched "
       "none." },
 
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_TISITU_ALL", .name = "MLIT negative-information register — geological survey "
-      "businesses: every administrative sanction of the last five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 地質調査業者 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=tisitu&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+事業者名",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 20,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "事業者名",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for geological "
-      "survey businesses (地質調査業者), read as the whole list rather than a "
-      "search: every licence revocation, business suspension, "
-      "instruction, warning or other administrative sanction that MLIT, "
-      "its regional bureaus or (for fields the prefectures license) the "
-      "prefectural governors imposed in the last five years, one table "
-      "row each, newest first: 処分等年月日 / 事業者名 / 本社住所 / 処分等の種類 / 処分内容, "
-      "with the 概要 link to the sanction's summary. Ten rows a page, "
-      "walked by page=; measured 2026-12-21: 12 sanctions (2 pages)." },
-
   { .id = "JO95_JPLEGAL_MLIT_NEGA_TISITU_SEARCH", .name = "MLIT negative-information register — geological survey "
       "businesses: sanctions by company name",
     .name_ja = "国土交通省ネガティブ情報等検索 地質調査業者 名称検索",
@@ -6553,35 +6277,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "Measured 2026-12-21: the name fragment 工業 matched more than one "
       "sanctioned business, a specific name from the register matched "
       "its own record only, and an impossible name matched none." },
-
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_SHIMEITEISHI_ALL", .name = "MLIT negative-information register — firms suspended from "
-      "nomination for MLIT public works: every administrative sanction "
-      "of the last five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 指名停止 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=shimeiteishi&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+事業者名",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 27,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "事業者名",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for firms "
-      "suspended from nomination for MLIT public works (指名停止), read as "
-      "the whole list rather than a search: every licence revocation, "
-      "business suspension, instruction, warning or other "
-      "administrative sanction that MLIT, its regional bureaus or (for "
-      "fields the prefectures license) the prefectural governors "
-      "imposed in the last five years, one table row each, newest "
-      "first: 処分等年月日 / 処分等を行った者 / 事業者名 / 本社住所 / 処分等の種類 / 処分内容, with the "
-      "概要 link to the sanction's summary. Ten rows a page, walked by "
-      "page=; measured 2026-12-21: 170 sanctions (17 pages)." },
 
   { .id = "JO95_JPLEGAL_MLIT_NEGA_SHIMEITEISHI_SEARCH", .name = "MLIT negative-information register — firms suspended from "
       "nomination for MLIT public works: sanctions by company name",
@@ -6615,34 +6310,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "specific name from the register matched its own record only, and "
       "an impossible name matched none." },
 
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_TAKUTI_ALL", .name = "MLIT negative-information register — real-estate brokers (宅建業者): "
-      "every administrative sanction of the last five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 宅地建物取引業者 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=takuti&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+事業者名",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 37,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "事業者名",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for real-estate "
-      "brokers (宅建業者) (宅地建物取引業者), read as the whole list rather than a "
-      "search: every licence revocation, business suspension, "
-      "instruction, warning or other administrative sanction that MLIT, "
-      "its regional bureaus or (for fields the prefectures license) the "
-      "prefectural governors imposed in the last five years, one table "
-      "row each, newest first: 処分等年月日 / 処分等を行った者 / 事業者名 / 本社住所 / 処分等の種類 "
-      "/ 処分内容, with the 概要 link to the sanction's summary. Ten rows a "
-      "page, walked by page=; measured 2026-12-21: 268 sanctions (27 "
-      "pages)." },
-
   { .id = "JO95_JPLEGAL_MLIT_NEGA_TAKUTI_SEARCH", .name = "MLIT negative-information register — real-estate brokers (宅建業者): "
       "sanctions by company name",
     .name_ja = "国土交通省ネガティブ情報等検索 宅地建物取引業者 名称検索",
@@ -6673,33 +6340,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "Measured 2026-12-21: the name fragment 不動産 matched more than one "
       "sanctioned business, a specific name from the register matched "
       "its own record only, and an impossible name matched none." },
-
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_MANSYON_ALL", .name = "MLIT negative-information register — condominium management "
-      "businesses: every administrative sanction of the last five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト マンション管理業者 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=mansyon&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+事業者名",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 20,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "事業者名",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for condominium "
-      "management businesses (マンション管理業者), read as the whole list rather "
-      "than a search: every licence revocation, business suspension, "
-      "instruction, warning or other administrative sanction that MLIT, "
-      "its regional bureaus or (for fields the prefectures license) the "
-      "prefectural governors imposed in the last five years, one table "
-      "row each, newest first: 処分等年月日 / 事業者名 / 本社住所 / 処分等の種類 / 処分内容, "
-      "with the 概要 link to the sanction's summary. Ten rows a page, "
-      "walked by page=; measured 2026-12-21: 22 sanctions (3 pages)." },
 
   { .id = "JO95_JPLEGAL_MLIT_NEGA_MANSYON_SEARCH", .name = "MLIT negative-information register — condominium management "
       "businesses: sanctions by company name",
@@ -6733,33 +6373,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "the register matched its own record only, and an impossible name "
       "matched none." },
 
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_TINTAI_ALL", .name = "MLIT negative-information register — rental-housing management "
-      "businesses: every administrative sanction of the last five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 賃貸住宅管理業者等 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=tintai&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+事業者名",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 20,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "事業者名",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for rental-housing "
-      "management businesses (賃貸住宅管理業者等), read as the whole list rather "
-      "than a search: every licence revocation, business suspension, "
-      "instruction, warning or other administrative sanction that MLIT, "
-      "its regional bureaus or (for fields the prefectures license) the "
-      "prefectural governors imposed in the last five years, one table "
-      "row each, newest first: 処分等年月日 / 事業者名 / 本社住所 / 処分等の種類 / 処分内容, "
-      "with the 概要 link to the sanction's summary. Ten rows a page, "
-      "walked by page=; measured 2026-12-21: 6 sanctions (1 pages)." },
-
   { .id = "JO95_JPLEGAL_MLIT_NEGA_TINTAI_SEARCH", .name = "MLIT negative-information register — rental-housing management "
       "businesses: sanctions by company name",
     .name_ja = "国土交通省ネガティブ情報等検索 賃貸住宅管理業者等 名称検索",
@@ -6792,33 +6405,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "the register matched its own record only, and an impossible name "
       "matched none." },
 
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_TETUDOU_ALL", .name = "MLIT negative-information register — railway operators: every "
-      "administrative sanction of the last five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 鉄道事業者 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=tetudou&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+事業者名",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 37,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "事業者名",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for railway "
-      "operators (鉄道事業者), read as the whole list rather than a search: "
-      "every licence revocation, business suspension, instruction, "
-      "warning or other administrative sanction that MLIT, its regional "
-      "bureaus or (for fields the prefectures license) the prefectural "
-      "governors imposed in the last five years, one table row each, "
-      "newest first: 処分等年月日 / 事業者名 / 本社住所 / 処分等の種類 / 処分内容, with the 概要 "
-      "link to the sanction's summary. Ten rows a page, walked by "
-      "page=; measured 2026-12-21: 262 sanctions (27 pages)." },
-
   { .id = "JO95_JPLEGAL_MLIT_NEGA_TETUDOU_SEARCH", .name = "MLIT negative-information register — railway operators: "
       "sanctions by company name",
     .name_ja = "国土交通省ネガティブ情報等検索 鉄道事業者 名称検索",
@@ -6849,33 +6435,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "2026-12-21: the name fragment 鉄道 matched more than one "
       "sanctioned business, a specific name from the register matched "
       "its own record only, and an impossible name matched none." },
-
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_SENPAKU_ALL", .name = "MLIT negative-information register — ship operators: every "
-      "administrative sanction of the last five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 船舶運航事業者 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=senpaku&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+事業者名",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 27,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "事業者名",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for ship operators "
-      "(船舶運航事業者), read as the whole list rather than a search: every "
-      "licence revocation, business suspension, instruction, warning or "
-      "other administrative sanction that MLIT, its regional bureaus or "
-      "(for fields the prefectures license) the prefectural governors "
-      "imposed in the last five years, one table row each, newest "
-      "first: 処分等年月日 / 事業者名 / 本社住所 / 処分等の種類 / 処分内容, with the 概要 link to "
-      "the sanction's summary. Ten rows a page, walked by page=; "
-      "measured 2026-12-21: 170 sanctions (17 pages)." },
 
   { .id = "JO95_JPLEGAL_MLIT_NEGA_SENPAKU_SEARCH", .name = "MLIT negative-information register — ship operators: sanctions "
       "by company name",
@@ -6908,33 +6467,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "sanctioned business, a specific name from the register matched "
       "its own record only, and an impossible name matched none." },
 
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_KOUKUU_ALL", .name = "MLIT negative-information register — air carriers: every "
-      "administrative sanction of the last five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 航空運送事業者 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=koukuu&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+事業者名",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 20,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "事業者名",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for air carriers "
-      "(航空運送事業者), read as the whole list rather than a search: every "
-      "licence revocation, business suspension, instruction, warning or "
-      "other administrative sanction that MLIT, its regional bureaus or "
-      "(for fields the prefectures license) the prefectural governors "
-      "imposed in the last five years, one table row each, newest "
-      "first: 処分等年月日 / 事業者名 / 本社住所 / 処分等の種類 / 処分内容, with the 概要 link to "
-      "the sanction's summary. Ten rows a page, walked by page=; "
-      "measured 2026-12-21: 27 sanctions (3 pages)." },
-
   { .id = "JO95_JPLEGAL_MLIT_NEGA_KOUKUU_SEARCH", .name = "MLIT negative-information register — air carriers: sanctions by "
       "company name",
     .name_ja = "国土交通省ネガティブ情報等検索 航空運送事業者 名称検索",
@@ -6965,34 +6497,6 @@ static const hp_source HP3B95_JPLEGAL[] = {
       "2026-12-21: the name fragment 航空 matched more than one "
       "sanctioned business, a specific name from the register matched "
       "its own record only, and an impossible name matched none." },
-
-  { .id = "JO95_JPLEGAL_MLIT_NEGA_JIDOUSYASEIBI_ALL", .name = "MLIT negative-information register — motor-vehicle maintenance "
-      "businesses: every administrative sanction of the last five years",
-    .name_ja = "国土交通省ネガティブ情報等検索サイト 自動車整備事業者 行政処分等一覧",
-    .category = "disciplinary", .portal = "https://www.mlit.go.jp/nega-inf/",
-    .record_type = "administrative-sanction",
-    .tags = "\"japan\",\"mlit\",\"administrative-sanction\",\"disciplinary\",\"negative-information\",\"licence\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?jigyoubunya=jidousyaseibi&EID=search",
-    .date_keys = "処分等年月日",
-    .id_keys = "link,処分等年月日+事業者名",
-    .interval = 86400,
-    .lang = "ja",
-    .page_max = 91,
-    .page_param = "page",
-    .table_must = "処分等年月日",
-    .title_keys = "事業者名",
-    .description = "The Ministry of Land, Infrastructure, Transport and Tourism's "
-      "negative-information register (ネガティブ情報等検索サイト) for motor-vehicle "
-      "maintenance businesses (自動車整備事業者), read as the whole list rather "
-      "than a search: every licence revocation, business suspension, "
-      "instruction, warning or other administrative sanction that MLIT, "
-      "its regional bureaus or (for fields the prefectures license) the "
-      "prefectural governors imposed in the last five years, one table "
-      "row each, newest first: 処分等年月日 / 処分等を行った者 / 事業者名 / 本社住所 / 処分等の種類 "
-      "/ 処分内容, with the 概要 link to the sanction's summary. Ten rows a "
-      "page, walked by page=; measured 2026-12-21: 810 sanctions (81 "
-      "pages)." },
 
   { .id = "JO95_JPLEGAL_MLIT_NEGA_JIDOUSYASEIBI_SEARCH", .name = "MLIT negative-information register — motor-vehicle maintenance "
       "businesses: sanctions by company name",

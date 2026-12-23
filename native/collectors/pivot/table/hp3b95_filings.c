@@ -17842,28 +17842,6 @@ static const hp_source HP3B95_FILINGS[] = {
       "pageNum (100 a page), total declared in totalAnnouncement; a "
       "common term is bounded by page_max and says so." },
 
-  { .id = "JO95_FILINGS_CNINFO_SECURITY_SEARCH", .name = "CNINFO — security lookup by name, code or pinyin (China/HK)",
-    .name_ja = "巨潮資訊網 銘柄検索",
-    .category = "finance", .portal = "https://www.cninfo.com.cn/new/index",
-    .record_type = "listed-security",
-    .tags = "\"china\",\"cninfo\",\"security\",\"stock-code\",\"listed-company\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.cninfo.com.cn/new/information/topSearch/query",
-    .array_path = ".",
-    .content_type = "Content-Type: application/x-www-form-urlencoded",
-    .id_keys = "orgId+code",
-    .post_body = "keyWord={q}&maxNum=50",
-    .timeout_ms = 30000,
-    .title_keys = "zwjc,code",
-    .description = "Entity pivot into CNINFO's security lookup: the listed "
-      "securities (A-shares, B-shares, Hong Kong shares, bonds, funds) "
-      "whose short name, code or pinyin initials match the entity, with "
-      "code, Chinese short name, pinyin, category, board type, delisted "
-      "flag and the CNINFO orgId that keys every announcement list of "
-      "the issuer. Keyless public endpoint the site's search box posts "
-      "to; the lookup answers at most 50 matches (maxNum, its own "
-      "bound)." },
-
   { .id = "JO95_FILINGS_DEXSCREENER_SEARCH", .name = "DEX Screener — pair search (token name, symbol or address across "
       "every chain)",
     .name_ja = "DEX Screener ペア検索",

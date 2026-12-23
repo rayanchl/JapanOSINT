@@ -389,21 +389,6 @@ static const hp_source HP3B95_FRLEGAL[] = {
       "declaration. Read daily; 100 a page by From offset, five pages "
       "cover the declarations of several weeks." },
 
-  { .id = "JO95_FRLEGAL_CNIL_SANCTIONS", .name = "CNIL - sanctions pronounced (list of decisions)",
-    .category = "legal", .portal = "https://www.cnil.fr/fr/les-sanctions-prononcees-par-la-cnil",
-    .record_type = "regulator-sanction",
-    .tags = "\"france\",\"cnil\",\"gdpr\",\"sanction\",\"data-protection\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.cnil.fr/fr/les-sanctions-prononcees-par-la-cnil",
-    .href_must = "legifrance.gouv.fr/cnil/id/",
-    .interval = 86400,
-    .timeout_ms = 30000,
-    .description = "Feed: the CNIL's own table of the sanctions it has pronounced "
-      "since 2017 (one table a year: date, type of organisation, main "
-      "breaches, decision adopted), each decision linked to its text on "
-      "Legifrance (CNILTEXT). Read 2026-12-21: 134 Legifrance decision "
-      "anchors. The tree reads only the CNIL news RSS." },
-
   { .id = "JO95_FRLEGAL_GELS_REGISTRE_SEARCH", .name = "Registre national des gels (DG Tresor) - asset-freeze entries, "
       "structured search",
     .category = "sanctions", .portal = "https://data.economie.gouv.fr/explore/dataset/registre-national-des-gels/",
@@ -13627,48 +13612,6 @@ static const hp_source HP3B95_FRLEGAL[] = {
       "value answered 0. Paged 100 by offset (Opendatasoft caps "
       "offset+limit at 10,000), total_count declared." },
 
-  { .id = "JO95_FRLEGAL_SENAT_GENERAL", .name = "Senat open data - every senator since 1958 (identity, group, "
-      "constituency, profession)",
-    .category = "politics", .portal = "https://data.senat.fr/les-senateurs/",
-    .record_type = "legislator",
-    .tags = "\"france\",\"senate\",\"senator\",\"parliament\",\"politics\",\"biography\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.senat.fr/data/senateurs/ODSEN_GENERAL.json",
-    .array_path = "results",
-    .id_keys = "Matricule",
-    .interval = 604800,
-    .timeout_ms = 120000,
-    .title_keys = "Nom_usuel+Prenom_usuel",
-    .description = "Feed: the Senate's own register of every senator since the Fifth "
-      "Republic (data.senat.fr, ODSEN_GENERAL): matricule, civility, "
-      "usual name and first name, status (ACTIF/ANCIEN), date of birth "
-      "and of death, political group, permanent committee, "
-      "constituency, Senate Bureau office, public e-mail where the "
-      "senator allows it, INSEE socio-professional category and stated "
-      "profession. One JSON file, the whole register in one call "
-      "(measured 2026-12-21: 2,012 senators, matricule unique). The "
-      "tree reads no data.senat.fr file." },
-
-  { .id = "JO95_FRLEGAL_SENAT_ELUSEN", .name = "Senat open data - every senatorial mandate (election, start, "
-      "end, reason)",
-    .category = "politics", .portal = "https://data.senat.fr/les-senateurs/",
-    .record_type = "legislator-mandate",
-    .tags = "\"france\",\"senate\",\"senator\",\"mandate\",\"election\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.senat.fr/data/senateurs/ODSEN_ELUSEN.json",
-    .array_path = "results",
-    .date_keys = "Date_de_debut_de_mandat",
-    .id_keys = "Identifiant_mandat",
-    .interval = 604800,
-    .timeout_ms = 120000,
-    .title_keys = "Nom_usuel+Prenom_usuel",
-    .description = "Feed: every senatorial mandate held since 1958 (data.senat.fr, "
-      "ODSEN_ELUSEN): senator matricule and name, mandate id, election "
-      "date, start and end dates and years, reason the mandate began "
-      "and ended, constituency. One JSON file, exhaustive in one call "
-      "(measured 2026-12-21: 3,735 mandates, Identifiant_mandat "
-      "unique)." },
-
   { .id = "JO95_FRLEGAL_SENAT_ELUDEP", .name = "Senat open data - National Assembly mandates held by senators",
     .category = "politics", .portal = "https://data.senat.fr/les-senateurs/",
     .record_type = "elected-official-mandate",
@@ -13706,44 +13649,6 @@ static const hp_source HP3B95_FRLEGAL[] = {
       "in one call (measured 2026-12-21: 41 rows, Identifiant_mandat "
       "unique)." },
 
-  { .id = "JO95_FRLEGAL_SENAT_MANDAT_LOCAL", .name = "Senat open data - local mandates of senators (mayor, councillor, "
-      "president)",
-    .category = "politics", .portal = "https://data.senat.fr/les-senateurs/",
-    .record_type = "elected-official-mandate",
-    .tags = "\"france\",\"senate\",\"senator\",\"local-mandate\",\"mayor\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.senat.fr/data/senateurs/ODSEN_MANDAT_LOCAL.json",
-    .array_path = "results",
-    .id_keys = "Identifiant_mandat",
-    .interval = 604800,
-    .timeout_ms = 120000,
-    .title_keys = "Nom_usuel+Prenom_usuel+Organisme",
-    .description = "Feed: the municipal, departmental, regional and inter-communal "
-      "mandates held by senators (data.senat.fr, ODSEN_MANDAT_LOCAL): "
-      "senator, mandate type, mandate id, function (maire, adjoint, "
-      "president...), the collectivity, whether the mandate is current, "
-      "start and end dates. One JSON file, exhaustive in one call "
-      "(measured 2026-12-21: 5,381 rows, Identifiant_mandat unique)." },
-
-  { .id = "JO95_FRLEGAL_SENAT_COMS", .name = "Senat open data - committee memberships and functions of every "
-      "senator",
-    .category = "politics", .portal = "https://data.senat.fr/les-senateurs/",
-    .record_type = "legislator-membership",
-    .tags = "\"france\",\"senate\",\"senator\",\"committee\",\"membership\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.senat.fr/data/senateurs/ODSEN_COMS.json",
-    .array_path = "results",
-    .id_keys = "Id_de_fonction",
-    .interval = 604800,
-    .timeout_ms = 180000,
-    .title_keys = "Nom_usuel+Prenom_usuel+Nom_commission",
-    .description = "Feed: every committee membership and committee function of every "
-      "senator since 1958 (data.senat.fr, ODSEN_COMS): senator, "
-      "committee name and type, membership id with start and end dates, "
-      "function id, function and its dates. One JSON file, exhaustive "
-      "in one call (measured 2026-12-21: 21,492 rows, Id_de_fonction "
-      "unique; a membership id repeats once per function held in it)." },
-
   { .id = "JO95_FRLEGAL_SENAT_CUR_COMS", .name = "Senat open data - current committee memberships of sitting "
       "senators",
     .category = "politics", .portal = "https://data.senat.fr/les-senateurs/",
@@ -13761,25 +13666,6 @@ static const hp_source HP3B95_FRLEGAL[] = {
       "as the full history. One JSON file, exhaustive in one call "
       "(measured 2026-12-21: 554 rows, Id_de_fonction unique)." },
 
-  { .id = "JO95_FRLEGAL_SENAT_OFFDEL", .name = "Senat open data - memberships of parliamentary offices and "
-      "delegations",
-    .category = "politics", .portal = "https://data.senat.fr/les-senateurs/",
-    .record_type = "legislator-membership",
-    .tags = "\"france\",\"senate\",\"senator\",\"delegation\",\"office\",\"membership\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.senat.fr/data/senateurs/ODSEN_OFFDEL.json",
-    .array_path = "results",
-    .id_keys = "Id_de_fonction",
-    .interval = 604800,
-    .timeout_ms = 120000,
-    .title_keys = "Nom_usuel+Prenom_usuel+Nom_organisme",
-    .description = "Feed: every membership and function of senators in parliamentary "
-      "offices and delegations (OPECST, delegations aux droits des "
-      "femmes, aux collectivites...) since they exist (data.senat.fr, "
-      "ODSEN_OFFDEL): senator, body, type, membership and function ids "
-      "and dates. One JSON file, exhaustive in one call (measured "
-      "2026-12-21: 3,748 rows, Id_de_fonction unique)." },
-
   { .id = "JO95_FRLEGAL_SENAT_CUR_OFFDEL", .name = "Senat open data - current office and delegation memberships",
     .category = "politics", .portal = "https://data.senat.fr/les-senateurs/",
     .record_type = "legislator-membership",
@@ -13795,82 +13681,6 @@ static const hp_source HP3B95_FRLEGAL[] = {
       "senators currently sitting (data.senat.fr, ODSEN_CUR_OFFDEL). "
       "One JSON file, exhaustive in one call (measured 2026-12-21: 384 "
       "rows, Id_de_fonction unique)." },
-
-  { .id = "JO95_FRLEGAL_SENAT_ETUDES", .name = "Senat open data - study-group memberships of senators",
-    .category = "politics", .portal = "https://data.senat.fr/les-senateurs/",
-    .record_type = "legislator-membership",
-    .tags = "\"france\",\"senate\",\"senator\",\"study-group\",\"membership\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.senat.fr/data/senateurs/ODSEN_ETUDES.json",
-    .array_path = "results",
-    .id_keys = "Id_de_fonction",
-    .interval = 604800,
-    .timeout_ms = 180000,
-    .title_keys = "Nom_usuel+Prenom_usuel+Nom_groupe_d_etudes",
-    .description = "Feed: every membership and function of senators in the Senate's "
-      "study groups (groupes d'etudes: agriculture, energy, defence "
-      "industry...) (data.senat.fr, ODSEN_ETUDES): senator, group code "
-      "and name, type, attached committee, membership and function ids "
-      "and dates. One JSON file, exhaustive in one call (measured "
-      "2026-12-21: 10,441 rows, Id_de_fonction unique)." },
-
-  { .id = "JO95_FRLEGAL_SENAT_GIA", .name = "Senat open data - interparliamentary friendship-group "
-      "memberships",
-    .category = "politics", .portal = "https://data.senat.fr/les-senateurs/",
-    .record_type = "legislator-membership",
-    .tags = "\"france\",\"senate\",\"senator\",\"friendship-group\",\"foreign-relations\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.senat.fr/data/senateurs/ODSEN_GIA.json",
-    .array_path = "results",
-    .id_keys = "Id_de_fonction",
-    .interval = 604800,
-    .timeout_ms = 180000,
-    .title_keys = "Nom_usuel+Prenom_usuel+Nom_GIA",
-    .description = "Feed: every membership and function of senators in the "
-      "interparliamentary friendship groups (groupes "
-      "interparlementaires d'amitie, one per foreign country or region) "
-      "(data.senat.fr, ODSEN_GIA): senator, group code, name and type, "
-      "section, membership and function ids and dates; the record of "
-      "which senator chairs which country's friendship group. One JSON "
-      "file, exhaustive in one call (measured 2026-12-21: 30,692 rows, "
-      "Id_de_fonction unique)." },
-
-  { .id = "JO95_FRLEGAL_SENAT_HISTOGROUPES", .name = "Senat open data - political-group history of every senator",
-    .category = "politics", .portal = "https://data.senat.fr/les-senateurs/",
-    .record_type = "legislator-membership",
-    .tags = "\"france\",\"senate\",\"senator\",\"political-group\",\"history\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.senat.fr/data/senateurs/ODSEN_HISTOGROUPES.json",
-    .array_path = "results",
-    .id_keys = "Id_fonction_occupee",
-    .interval = 604800,
-    .timeout_ms = 120000,
-    .title_keys = "Nom+Prenom+Nom_court_du_groupe_politique",
-    .description = "Feed: the history of every senator's political-group membership "
-      "and group function since 1958 (data.senat.fr, "
-      "ODSEN_HISTOGROUPES): matricule, name, group code and short name, "
-      "membership and function ids, start and end dates of membership "
-      "and of function. One JSON file, exhaustive in one call (measured "
-      "2026-12-21: 3,749 rows, Id_fonction_occupee unique)." },
-
-  { .id = "JO95_FRLEGAL_SENAT_MEMOEP", .name = "Senat open data - senators appointed to external bodies",
-    .category = "politics", .portal = "https://data.senat.fr/les-senateurs/",
-    .record_type = "legislator-membership",
-    .tags = "\"france\",\"senate\",\"senator\",\"external-body\",\"appointment\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.senat.fr/data/senateurs/ODSEN_MEMOEP.json",
-    .array_path = "results",
-    .id_keys = "Identifiant_appartenance",
-    .interval = 604800,
-    .timeout_ms = 120000,
-    .title_keys = "Nom_usuel+Prenom_usuel+Organisme",
-    .description = "Feed: the appointments of senators to extra-parliamentary bodies "
-      "(organismes extraparlementaires: boards, councils, commissions "
-      "of the State and public companies) (data.senat.fr, "
-      "ODSEN_MEMOEP): senator, body code and name, appointment id, "
-      "start and end dates, titular or substitute. One JSON file, "
-      "exhaustive in one call (measured 2026-12-21: 4,584 rows, "
-      "Identifiant_appartenance unique)." },
 
   { .id = "JO95_FRLEGAL_SENAT_OEP", .name = "Senat open data - extra-parliamentary bodies with Senate members",
     .category = "politics", .portal = "https://data.senat.fr/les-senateurs/",
@@ -13889,24 +13699,6 @@ static const hp_source HP3B95_FRLEGAL[] = {
       "senators and term of office; the key the MEMOEP appointments "
       "point to. One JSON file, exhaustive in one call (measured "
       "2026-12-21: 450 bodies, Code_organisme unique)." },
-
-  { .id = "JO95_FRLEGAL_SENAT_API_SENATEURS", .name = "Senat - sitting senators with their bodies and social accounts",
-    .category = "politics", .portal = "https://www.senat.fr/senateurs/senatl.html",
-    .record_type = "legislator",
-    .tags = "\"france\",\"senate\",\"senator\",\"social-media\",\"current\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.senat.fr/api-senat/senateurs.json",
-    .array_path = ".",
-    .id_keys = "matricule",
-    .interval = 86400,
-    .timeout_ms = 60000,
-    .title_keys = "nom+prenom",
-    .description = "Feed: the list the senat.fr site itself loads of the senators "
-      "currently sitting: matricule, name, civility, series, seat "
-      "number, profile page, portrait, Twitter handle and Facebook "
-      "page, constituency, group and every body (organismes) the "
-      "senator belongs to with role. One JSON array, exhaustive in one "
-      "call (measured 2026-12-21: 348 senators, matricule unique)." },
 
   { .id = "JO95_FRLEGAL_HATVP_AGORA_REPERTOIRE", .name = "HATVP Agora - register of interest representatives (lobbyists) "
       "with their activities",
