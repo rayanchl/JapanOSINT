@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   LuChevronDown, LuTag, LuWrench, LuChartNoAxesColumn, LuSparkles, LuCog, LuSearch, LuGlobe,
-  LuExternalLink, LuArrowRight, LuCheck, LuUserRound, LuBot,
+  LuExternalLink, LuArrowRight, LuCheck, LuUserRound, LuBot, LuCircleDashed, LuKeyRound, LuX,
 } from 'react-icons/lu';
 import { useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
@@ -164,6 +164,25 @@ function Stat({ tone, children }) {
   return <span className={cx('inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium whitespace-nowrap', STAT_TONE[tone])}>{children}</span>;
 }
 
+/** An outcome pill shown as icon + count; pointing at it or focusing it
+ *  eases it open (grid column 0fr -> 1fr) and fades its label in, and it
+ *  closes again on leave. The label stays in the DOM (clipped), so the
+ *  accessible name is always "N label"; reduced motion opens it at once. */
+function CompactStat({ tone, icon: Icon, count, label }) {
+  return (
+    <span tabIndex={0} title={`${count} ${label}`}
+      className={cx('group/stat inline-flex items-center rounded-full px-2 py-1 text-xs font-medium whitespace-nowrap outline-none focus-visible:ring-1 focus-visible:ring-accent', STAT_TONE[tone])}>
+      <Icon size={12} className="flex-shrink-0" aria-hidden="true" />
+      <span className="ml-1 tabular-nums">{count}</span>
+      <span className="grid grid-cols-[0fr] group-hover/stat:grid-cols-[1fr] group-focus-visible/stat:grid-cols-[1fr] transition-[grid-template-columns] duration-300 ease-in-out motion-reduce:transition-none">
+        <span className="overflow-hidden min-w-0">
+          <span className="block pl-1 opacity-0 group-hover/stat:opacity-100 group-focus-visible/stat:opacity-100 transition-opacity duration-300 ease-in-out motion-reduce:transition-none">{` ${label}`}</span>
+        </span>
+      </span>
+    </span>
+  );
+}
+
 /** OSINTsaas "stats summary" pills, from the real counters. */
 export function StatsPills({ snap }) {
   const ents = runEntities(snap).length;
@@ -175,13 +194,14 @@ export function StatsPills({ snap }) {
   if (total) pills.push(<Stat key="s" tone="accent"><LuArrowRight size={12} />{total} service{total === 1 ? '' : 's'} launched</Stat>);
   if (c.running) pills.push(<Stat key="r" tone="cyan"><ClaudeSpinner className="text-[12px] text-neon-cyan" />{c.running} running</Stat>);
   const withData = st.completed_services ?? c.completed;
-  if (total) pills.push(<Stat key="c" tone="green"><LuCheck size={12} />{withData} with data</Stat>);
+  // The four outcomes collapse to icon + count and open on hover / focus.
+  if (total) pills.push(<CompactStat key="c" tone="green" icon={LuCheck} count={withData} label="with data" />);
   const empty = st.empty_services ?? c.empty;
-  if (empty) pills.push(<Stat key="m" tone="neutral">{empty} empty</Stat>);
+  if (empty) pills.push(<CompactStat key="m" tone="neutral" icon={LuCircleDashed} count={empty} label="empty" />);
   const gated = st.gated_services ?? c.gated;
-  if (gated) pills.push(<Stat key="g" tone="amber">{gated} need a key</Stat>);
+  if (gated) pills.push(<CompactStat key="g" tone="amber" icon={LuKeyRound} count={gated} label="need a key" />);
   const failed = st.failed_services ?? c.failed;
-  if (failed) pills.push(<Stat key="f" tone="red">{failed} failed</Stat>);
+  if (failed) pills.push(<CompactStat key="f" tone="red" icon={LuX} count={failed} label="failed" />);
   if (c.skipped) pills.push(<Stat key="k" tone="gray">{c.skipped} skipped</Stat>);
   const results = Number(snap?.total_results) || 0;
   if (results) pills.push(<Stat key="t" tone="blue"><LuChartNoAxesColumn size={12} />{results.toLocaleString()} result{results === 1 ? '' : 's'}</Stat>);
@@ -191,7 +211,7 @@ export function StatsPills({ snap }) {
 
 /* ============================= entities ============================== */
 
-function EntityRow({ entity, snap, onPivot, searched }) {
+function EntityRow({ entity, snap, onPivot }) {
   const navigate = useNavigate();
   const ctx = useLinkContext();
   const [pinned, setPinned] = useState(false);
@@ -204,14 +224,14 @@ function EntityRow({ entity, snap, onPivot, searched }) {
   const coords = canonical(entity.type) === 'coordinates' ? parseCoordinates(entity.value) : null;
   const isUrl = ['url', 'domain'].includes(canonical(entity.type));
   const anyLive = called.some((l) => serviceStatusView(svcByName.get(l.service)).live);
-  const { state, bind } = useLink({ kind: 'entity', value: entity.value });
   const hasMore = Boolean(discoveredBy || called.length || mentioned.length || facts.length || coords || isUrl);
 
+  // The row itself never highlights: only the entity pill (and the service
+  // tags in its cross-links) take the hover ring, one layer per element.
   return (
-    <div {...bind} className={cx('group/ent rounded-lg border border-osint-border bg-osint-panel transition-all hover:bg-search-tile-hover', linkClass(state === 'self' ? null : state))}>
+    <div className="group/ent rounded-lg border border-osint-border bg-osint-panel">
       <div className="flex items-center gap-2 px-2 py-1.5 min-w-0">
         <EntityPill entity={entity} discovered={entity._disc} onPivot={onPivot} />
-        {searched && <span className="w-1.5 h-1.5 rounded-full bg-neon-green flex-shrink-0" title="Services were called for this entity" />}
         {anyLive && <ClaudeSpinner className="text-[12px]" label="a service is running for this entity" />}
         <span className="ml-auto flex items-center gap-1 flex-shrink-0">
           {called.length > 0 && <span className="font-mono text-[10px] text-osint-muted tabular-nums" title="services called for this entity">{called.length} svc</span>}
@@ -268,10 +288,8 @@ function canonical(t) { return String(t || '').toLowerCase().replace(/^coords$/,
 
 export function EntitiesPanel({ snap, onPivot, defaultOpen = true }) {
   const [open, setOpen] = useState(defaultOpen);
-  const ctx = useLinkContext();
   const ents = runEntities(snap);
   if (!ents.length) return null;
-  const searched = (e) => servicesForEntity(ctx?.index, e.value).some((l) => l.rels.includes('called'));
   return (
     <Collapsible icon={LuTag} title="Entities" count={ents.length} open={open} onToggle={() => setOpen((v) => !v)}
       right={<span className="hidden sm:inline text-[10px] text-osint-muted">hover to see the services behind each</span>}>
@@ -281,7 +299,7 @@ export function EntitiesPanel({ snap, onPivot, defaultOpen = true }) {
         <AnimatePresence initial={false}>
           {ents.map((e) => (
             <motion.li key={`${e.type}|${entityKey(e.value)}`} layout="position" {...chipPop}>
-              <EntityRow entity={e} snap={snap} onPivot={onPivot} searched={searched(e)} />
+              <EntityRow entity={e} snap={snap} onPivot={onPivot} />
             </motion.li>
           ))}
         </AnimatePresence>
@@ -339,19 +357,19 @@ function ServiceCard({ svc, snap, since = 0 }) {
   const found = SearchLinks.entitiesDiscoveredBy(name, snap);
   const sources = SearchLinks.sourcesOf(name, snap);
   const hasCall = SearchLinks.callsOf(name, snap).length > 0;
-  const { state, bind } = useLink({ kind: 'service', name });
   const hasReveal = calledFor.length > 0 || found.length > 0 || sources.length > 0;
+  // The card is a container: hovering it opens its cross-links but never
+  // highlights it, so an entity tag inside lit on hover is the only ring.
   return (
     <div
-      {...bind}
       role={hasCall ? 'button' : undefined}
       tabIndex={0}
       onClick={hasCall ? () => ctx?.revealResult(name) : undefined}
       onKeyDown={hasCall ? (e) => { if (e.key === 'Enter') ctx?.revealResult(name); } : undefined}
       title={hasCall ? 'Show this service’s raw result' : undefined}
-      className={cx('group/svc rounded-lg border bg-osint-panel transition-all outline-none hover:bg-search-tile-hover focus-visible:ring-1 focus-visible:ring-accent/60',
-        view.live ? 'border-neon-cyan/40' : 'border-osint-border hover:border-osint-border-bright',
-        hasCall && 'cursor-pointer', linkClass(state === 'self' ? null : state))}
+      className={cx('group/svc rounded-lg border bg-osint-panel outline-none focus-visible:ring-1 focus-visible:ring-accent/60',
+        view.live ? 'border-neon-cyan/40' : 'border-osint-border',
+        hasCall && 'cursor-pointer')}
     >
       <div className="flex items-center gap-2 px-2 py-1.5 min-w-0">
         <span className="text-xs font-mono text-osint-text truncate">{name}</span>
@@ -438,7 +456,7 @@ function StripItem({ svc, since = 0 }) {
   return (
     <span {...bind} tabIndex={0} title={view.note || view.label}
       className={cx('inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[11px] transition-all outline-none',
-        view.live ? 'border-neon-cyan/40 text-osint-text' : 'border-osint-border text-osint-muted', linkClass(state === 'self' ? null : state))}>
+        view.live ? 'border-neon-cyan/40 text-osint-text' : 'border-osint-border text-osint-muted', linkClass(state))}>
       <StatusMark status={svc.status} size={10} />
       <span className="text-osint-text">{name}</span>
       {/* `entities` is which entity this service was dispatched ON — the
@@ -460,7 +478,6 @@ function ResultBlock({ call, snap, anchorId, flash }) {
   const st = callStatus(call);
   const payload = formatPayload(call.data);
   const highlights = useMemo(() => runEntities(snap).map((e) => { const v = entityVisual(e.type); return { value: String(e.value), className: v.color, title: `${v.label}: ${e.value}` }; }), [snap]);
-  const { state, bind } = useLink({ kind: 'service', name });
   const ev = call.entity ? { value: call.entity } : null;
   const meta = (
     <>
@@ -473,7 +490,7 @@ function ResultBlock({ call, snap, anchorId, flash }) {
     </>
   );
   return (
-    <div id={anchorId} {...bind} className={cx('scroll-mt-4 rounded-lg bg-search-block p-3 transition-all', flash && 'ring-2 ring-search-accent ring-offset-2 ring-offset-osint-bg', linkClass(state === 'self' ? null : state))}>
+    <div id={anchorId} className={cx('scroll-mt-4 rounded-lg bg-search-block p-3 transition-all', flash && 'ring-2 ring-search-accent ring-offset-2 ring-offset-osint-bg')}>
       {/* OSINTsaas result block: the name, then where it puts its confidence
         * pill this page puts the OUTCOME and the provenance (rule 1: there is
         * no confidence pill and `success` is never read). */}

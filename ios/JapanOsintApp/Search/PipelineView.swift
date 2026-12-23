@@ -998,7 +998,7 @@ private struct EntityCrossLinkRow: View {
                     Label("Open profile", systemImage: "arrow.up.right.square").font(.caption2)
                 }
                 Button { onPivot(entity.value) } label: {
-                    Label("Pivot", systemImage: "arrow.triangle.branch").font(.caption2)
+                    Label("Pivot", systemImage: "eye").font(.caption2)
                 }
                 .buttonStyle(.plain).foregroundStyle(theme.accentAlt)
             }

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import Fold from './Fold.jsx';
+import Fold, { SwapFold } from './Fold.jsx';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   LuChevronDown, LuChevronUp, LuClock, LuCpu, LuFlaskConical, LuRocket, LuCog, LuFileSearch,
@@ -323,25 +323,26 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
           <div className="px-4 sm:px-6 pb-6"><EntityReviewPanel requestId={requestId} snap={s} /></div>
         )}
 
-        {/* Folded summary and expanded detail swap with the slow section
-            unfold (Fold: height 0.5 s, opacity 0.7 s), so the card grows and
-            shrinks instead of jumping. */}
-        <Fold open={!expanded}>
-          <div className="border-t border-osint-border bg-search-strip px-4 sm:px-6 py-4 space-y-3">
-            {s.gpt_thinking && <div className="text-sm text-osint-muted italic line-clamp-2">{s.gpt_thinking}</div>}
-            <EntityChips entities={s.entities} discovered={s.discovered_entities} onPivot={onPivot} title={t('pipeline.entities')} />
-            <ServiceStrip snap={s} />
-            {s.results?.synthesis ? (
-              <SynthesisBand text={s.results.synthesis} snap={s} onPivot={onPivot} />
-            ) : (working && s.phase === 'aggregating' ? <SynthesisSkeleton /> : null)}
-          </div>
-        </Fold>
-
-        <Fold open={expanded}>
-          <div className="border-t border-osint-border bg-search-strip px-4 sm:px-6 py-4">
-            <PipelineView run={runObj} onPivot={onPivot} />
-          </div>
-        </Fold>
+        {/* Folded summary and expanded detail replace each other in one
+            height container (SwapFold): the card grows and shrinks in one
+            tween while the bodies crossfade, and settles without a jump.
+            The strip's border and tint stay put; only the bodies fade. */}
+        <SwapFold swapKey={expanded ? 'expanded' : 'folded'} className="border-t border-osint-border bg-search-strip">
+          {expanded ? (
+            <div className="px-4 sm:px-6 py-4">
+              <PipelineView run={runObj} onPivot={onPivot} />
+            </div>
+          ) : (
+            <div className="px-4 sm:px-6 py-4 space-y-3">
+              {s.gpt_thinking && <div className="text-sm text-osint-muted italic line-clamp-2">{s.gpt_thinking}</div>}
+              <EntityChips entities={s.entities} discovered={s.discovered_entities} onPivot={onPivot} title={t('pipeline.entities')} />
+              <ServiceStrip snap={s} />
+              {s.results?.synthesis ? (
+                <SynthesisBand text={s.results.synthesis} snap={s} onPivot={onPivot} />
+              ) : (working && s.phase === 'aggregating' ? <SynthesisSkeleton /> : null)}
+            </div>
+          )}
+        </SwapFold>
 
         <ResultsPanel snap={s} requestId={requestId} variant="strip" />
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import Fold from './Fold.jsx';
+import Fold, { SwapFold } from './Fold.jsx';
 import { LuCheck, LuX, LuChevronDown, LuChevronUp, LuSparkles } from 'react-icons/lu';
 import EntityHighlighter from './EntityHighlighter.jsx';
 import { cx, SectionLabel, Pill } from '../ui/kit.jsx';
@@ -175,13 +175,16 @@ export default function PipelineView({ run, onPivot }) {
         <button type="button" onClick={() => setCollapsed((v) => !v)} className="w-full" aria-expanded={!collapsed}>
           <SectionLabel right={collapsed ? <LuChevronDown size={12} className="text-osint-muted" /> : <LuChevronUp size={12} className="text-osint-muted" />}>{t('pipeline.pipeline')}</SectionLabel>
         </button>
-        {/* The diagram folds to its current stage with a height tween. */}
-        <Fold open={collapsed} speed="inner">
-          <StageRow stage={cur} state={animator.errored ? 'error' : (finished && animator.shown >= LAST_STAGE ? 'done' : 'current')} isLast connectorDone={false} suffix={cur.key === 'followup_analyzing' ? roundSuffix(snap) : ''} />
-        </Fold>
-        <Fold open={!collapsed} speed="inner">
-          <StageDiagram snap={snap} finished={finished} animator={animator} />
-        </Fold>
+        {/* The diagram folds to its current stage: one height container,
+          * the two bodies crossfading (SwapFold), so the section neither
+          * jitters nor snaps a margin when it settles. */}
+        <SwapFold swapKey={collapsed ? 'stage' : 'diagram'} speed="inner">
+          {collapsed ? (
+            <StageRow stage={cur} state={animator.errored ? 'error' : (finished && animator.shown >= LAST_STAGE ? 'done' : 'current')} isLast connectorDone={false} suffix={cur.key === 'followup_analyzing' ? roundSuffix(snap) : ''} />
+          ) : (
+            <StageDiagram snap={snap} finished={finished} animator={animator} />
+          )}
+        </SwapFold>
       </section>
       <DegradedSection snap={snap} />
       <SynthesisSection snap={snap} onPivot={onPivot} finished={finished} />
