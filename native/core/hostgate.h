@@ -38,6 +38,14 @@
  *                       An override host waits for its gap (up to 5 min)
  *                       instead of failing open: walking into a known 429
  *                       wall is not availability.
+ *   JO_HOST_MAX_CONC_OVERRIDES "host=n,host=n" per-host in-flight caps that
+ *                       beat the global one; built in: core/host_limits.def
+ *                       (courtlistener.com=1, measured). A listed host is
+ *                       strict like an override-gap host: a request finding
+ *                       it full waits (cancel-aware, up to 5 min) instead of
+ *                       failing open.
+ *   A 429 (hostgate_throttle) holds its host to one in flight for 10 min,
+ *                       with the same strict wait.
  */
 #ifndef JO_HOSTGATE_H
 #define JO_HOSTGATE_H
@@ -80,6 +88,7 @@ typedef struct {
   long capacity;     /* slots                                                */
   long evictions;    /* idle slots reclaimed for a new host                  */
   long penalties;    /* hostgate_penalize() calls that landed                */
+  long throttles;    /* hostgate_throttle() calls that landed (429s)         */
 } hostgate_stats_t;
 void hostgate_stats(hostgate_stats_t *out);
 
@@ -87,6 +96,18 @@ void hostgate_stats(hostgate_stats_t *out);
  * `url`'s host starts for `ms` (capped at 60 s), across every caller. Waiters
  * wait it out rather than failing open, as for an override host. */
 void hostgate_penalize(const char *url, long ms);
+
+/* The server answered 429: `url`'s host is held to ONE request in flight for
+ * the next ten minutes (each further 429 restarts the window), and its waiters
+ * wait for that slot instead of failing open. Independent of Retry-After,
+ * which hostgate_penalize() handles; a 429 without one throttles too. */
+void hostgate_throttle(const char *url);
+
+/* The configured in-flight cap for `host` (any case): its core/host_limits.def
+ * or JO_HOST_MAX_CONC_OVERRIDES entry, else JO_HOST_MAX_CONC (0 = none). The
+ * scheduler sizes its per-host worker cap from it. Not the 429 throttle, which
+ * hostgate_peek_ready_ms() reports. */
+int hostgate_host_conc(const char *host);
 
 /* ── SSRF destination check ────────────────────────────────────────────────
  * This lives here, next to url_host(), because this file already owns "what

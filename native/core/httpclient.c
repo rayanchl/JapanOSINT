@@ -1582,6 +1582,9 @@ int http_request(http_client *c, const char *method, const char *url,
     int dangling_3xx = !hard && r.status >= 300 && r.status <= 399 && r.status != 304;
     int retryable = hard || (r.status >= 500 && r.status <= 599) || r.status == 429 ||
                     dangling_3xx;
+    /* A 429 drops the host to one request in flight for a while, for every
+     * caller (core/hostgate.h): the burst that drew it does not keep firing. */
+    if (!hard && r.status == 429) hostgate_throttle(url);
     long ra_wait = hard ? -2 : retry_after_decision(r.status, ra_ms, timeout_ms);
     if (ra_wait != -2) {
       /* Every other fetch to this host honours the server's delay too. */
