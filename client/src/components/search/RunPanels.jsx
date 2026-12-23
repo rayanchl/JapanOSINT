@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   LuChevronDown, LuTag, LuWrench, LuChartNoAxesColumn, LuSparkles, LuCog, LuSearch, LuGlobe,
-  LuExternalLink, LuArrowRight, LuCheck, LuUserRound,
+  LuExternalLink, LuArrowRight, LuCheck, LuUserRound, LuBot,
 } from 'react-icons/lu';
 import { useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
@@ -72,19 +72,25 @@ function TimingNote({ svc, since, className }) {
 export function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
 
 /** Header + body that folds with a height tween (Fold). The body stays
- *  mounted while folded (find-in-page and tests still see it). */
-export function Collapsible({ icon: Icon, title, count, right, open, onToggle, children, className }) {
+ *  mounted while folded (find-in-page and tests still see it).
+ *
+ *   variant  'panel' (a rounded tile, inside the pipeline view) or 'strip'
+ *            (a full-bleed section of the card, OSINTsaas's grey strips).
+ *   speed    the fold speed: inner panels 'inner', card sections 'section'. */
+export function Collapsible({ icon: Icon, title, count, right, open, onToggle, children, className, variant = 'panel', speed = 'inner' }) {
+  const strip = variant === 'strip';
   return (
-    <section className={cx('rounded-[10px] border border-osint-border bg-osint-bg/30', className)}>
-      <button type="button" onClick={onToggle} aria-expanded={open} className="w-full flex items-center gap-2 px-3 py-2 text-left">
-        {Icon && <Icon size={13} className="text-osint-muted" />}
-        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-osint-muted">{title}</span>
-        {count !== undefined && <span className="font-mono text-[10px] tabular-nums text-osint-muted/80">({count})</span>}
+    <section className={cx(strip ? 'border-t border-osint-border bg-search-strip' : 'rounded-lg border border-osint-border bg-search-strip', className)}>
+      <button type="button" onClick={onToggle} aria-expanded={open}
+        className={cx('w-full flex items-center gap-2 text-left', strip ? 'px-4 sm:px-6 pt-4 pb-2' : 'px-3 py-2.5')}>
+        {Icon && <Icon size={16} className="text-osint-muted flex-shrink-0" aria-hidden="true" />}
+        <span className="search-serif text-sm font-medium text-osint-text">{title}</span>
+        {count !== undefined && <span className="text-xs tabular-nums text-osint-muted">({count})</span>}
         <span className="ml-auto flex items-center gap-2">{right}</span>
-        <LuChevronDown size={13} className={cx('text-osint-muted transition-transform duration-200', !open && '-rotate-90')} />
+        <LuChevronDown size={16} className={cx('text-osint-muted transition-transform duration-200 flex-shrink-0', !open && '-rotate-90')} />
       </button>
-      <Fold open={open} keepMounted>
-        <div className="px-3 pb-3">{children}</div>
+      <Fold open={open} keepMounted speed={speed}>
+        <div className={strip ? 'px-4 sm:px-6 pt-2 pb-4' : 'px-3 pb-3'}>{children}</div>
       </Fold>
     </section>
   );
@@ -140,6 +146,24 @@ function MiniEntity({ entity, discovered }) {
 
 /* ============================== stats ================================ */
 
+/** Stat pill tones (OSINTsaas SearchCard stats summary): Tailwind 100 / 700
+ *  in light, 900/30 / 400 in dark. Empty, need-a-key and failed stay three
+ *  different colours (rule 5: empty is not failed, gated is not failed). */
+const STAT_TONE = {
+  purple: 'bg-purple-900/30 text-purple-400 light:bg-purple-100 light:text-purple-700',
+  accent: 'bg-search-accent/20 text-accent',
+  green: 'bg-green-900/30 text-green-400 light:bg-green-100 light:text-green-700',
+  blue: 'bg-blue-900/30 text-blue-400 light:bg-blue-100 light:text-blue-700',
+  cyan: 'bg-neon-cyan/10 text-neon-cyan',
+  neutral: 'bg-osint-panel text-osint-muted border border-osint-border',
+  amber: 'bg-amber-900/30 text-amber-400 light:bg-amber-100 light:text-amber-700',
+  red: 'bg-red-900/30 text-red-400 light:bg-red-100 light:text-red-700',
+  gray: 'bg-gray-800/40 text-gray-400 light:bg-gray-100 light:text-gray-600',
+};
+function Stat({ tone, children }) {
+  return <span className={cx('inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium whitespace-nowrap', STAT_TONE[tone])}>{children}</span>;
+}
+
 /** OSINTsaas "stats summary" pills, from the real counters. */
 export function StatsPills({ snap }) {
   const ents = runEntities(snap).length;
@@ -147,22 +171,22 @@ export function StatsPills({ snap }) {
   const c = statusCounts(snap?.services);
   const total = st.total_services ?? (snap?.services || []).length;
   const pills = [];
-  if (ents) pills.push(<Pill key="e" tone="purple"><LuTag size={10} />{ents} entit{ents === 1 ? 'y' : 'ies'}</Pill>);
-  if (total) pills.push(<Pill key="s" tone="accent"><LuArrowRight size={10} />{total} service{total === 1 ? '' : 's'} launched</Pill>);
-  if (c.running) pills.push(<Pill key="r" tone="cyan"><ClaudeSpinner className="text-[11px] text-neon-cyan" />{c.running} running</Pill>);
+  if (ents) pills.push(<Stat key="e" tone="purple"><LuTag size={12} />{ents} entit{ents === 1 ? 'y' : 'ies'}</Stat>);
+  if (total) pills.push(<Stat key="s" tone="accent"><LuArrowRight size={12} />{total} service{total === 1 ? '' : 's'} launched</Stat>);
+  if (c.running) pills.push(<Stat key="r" tone="cyan"><ClaudeSpinner className="text-[12px] text-neon-cyan" />{c.running} running</Stat>);
   const withData = st.completed_services ?? c.completed;
-  if (total) pills.push(<Pill key="c" tone="success"><LuCheck size={10} />{withData} with data</Pill>);
+  if (total) pills.push(<Stat key="c" tone="green"><LuCheck size={12} />{withData} with data</Stat>);
   const empty = st.empty_services ?? c.empty;
-  if (empty) pills.push(<Pill key="m" tone="neutral">{empty} empty</Pill>);
+  if (empty) pills.push(<Stat key="m" tone="neutral">{empty} empty</Stat>);
   const gated = st.gated_services ?? c.gated;
-  if (gated) pills.push(<Pill key="g" tone="warning">{gated} need a key</Pill>);
+  if (gated) pills.push(<Stat key="g" tone="amber">{gated} need a key</Stat>);
   const failed = st.failed_services ?? c.failed;
-  if (failed) pills.push(<Pill key="f" tone="danger">{failed} failed</Pill>);
-  if (c.skipped) pills.push(<Pill key="k" tone="neutral">{c.skipped} skipped</Pill>);
+  if (failed) pills.push(<Stat key="f" tone="red">{failed} failed</Stat>);
+  if (c.skipped) pills.push(<Stat key="k" tone="gray">{c.skipped} skipped</Stat>);
   const results = Number(snap?.total_results) || 0;
-  if (results) pills.push(<Pill key="t" tone="cyan"><LuChartNoAxesColumn size={10} />{results.toLocaleString()} result{results === 1 ? '' : 's'}</Pill>);
+  if (results) pills.push(<Stat key="t" tone="blue"><LuChartNoAxesColumn size={12} />{results.toLocaleString()} result{results === 1 ? '' : 's'}</Stat>);
   if (!pills.length) return null;
-  return <div className="flex flex-wrap gap-1.5">{pills}</div>;
+  return <div className="flex flex-wrap gap-2">{pills}</div>;
 }
 
 /* ============================= entities ============================== */
@@ -184,7 +208,7 @@ function EntityRow({ entity, snap, onPivot, searched }) {
   const hasMore = Boolean(discoveredBy || called.length || mentioned.length || facts.length || coords || isUrl);
 
   return (
-    <div {...bind} className={cx('group/ent rounded-md border border-osint-border bg-osint-surface/60 transition-all hover:border-osint-border-bright', linkClass(state === 'self' ? null : state))}>
+    <div {...bind} className={cx('group/ent rounded-lg border border-osint-border bg-osint-panel transition-all hover:bg-search-tile-hover', linkClass(state === 'self' ? null : state))}>
       <div className="flex items-center gap-2 px-2 py-1.5 min-w-0">
         <EntityPill entity={entity} discovered={entity._disc} onPivot={onPivot} />
         {searched && <span className="w-1.5 h-1.5 rounded-full bg-neon-green flex-shrink-0" title="Services were called for this entity" />}
@@ -325,7 +349,7 @@ function ServiceCard({ svc, snap, since = 0 }) {
       onClick={hasCall ? () => ctx?.revealResult(name) : undefined}
       onKeyDown={hasCall ? (e) => { if (e.key === 'Enter') ctx?.revealResult(name); } : undefined}
       title={hasCall ? 'Show this service’s raw result' : undefined}
-      className={cx('group/svc rounded-md border bg-osint-surface/60 transition-all outline-none focus-visible:ring-1 focus-visible:ring-accent/60',
+      className={cx('group/svc rounded-lg border bg-osint-panel transition-all outline-none hover:bg-search-tile-hover focus-visible:ring-1 focus-visible:ring-accent/60',
         view.live ? 'border-neon-cyan/40' : 'border-osint-border hover:border-osint-border-bright',
         hasCall && 'cursor-pointer', linkClass(state === 'self' ? null : state))}
     >
@@ -393,7 +417,7 @@ export function ServiceStrip({ snap }) {
   if (!svcs.length) return null;
   return (
     <div className="space-y-1">
-      <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-osint-muted">Services <span className="font-normal">{svcs.length}</span></div>
+      <div className="search-serif text-sm font-medium text-osint-text">Services <span className="font-sans text-xs text-osint-muted">({svcs.length})</span></div>
       <div className="flex flex-wrap gap-1.5">
         <AnimatePresence initial={false}>
           {svcs.map((s) => (
@@ -449,9 +473,12 @@ function ResultBlock({ call, snap, anchorId, flash }) {
     </>
   );
   return (
-    <div id={anchorId} {...bind} className={cx('scroll-mt-4 rounded-[10px] transition-all', flash && 'ring-2 ring-accent ring-offset-2 ring-offset-osint-bg', linkClass(state === 'self' ? null : state))}>
+    <div id={anchorId} {...bind} className={cx('scroll-mt-4 rounded-lg bg-search-block p-3 transition-all', flash && 'ring-2 ring-search-accent ring-offset-2 ring-offset-osint-bg', linkClass(state === 'self' ? null : state))}>
+      {/* OSINTsaas result block: the name, then where it puts its confidence
+        * pill this page puts the OUTCOME and the provenance (rule 1: there is
+        * no confidence pill and `success` is never read). */}
       <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono">
-        <span className="text-osint-text">{name}</span>
+        <span className="font-sans text-sm font-medium text-osint-text">{name}</span>
         {ev && <span className="text-osint-muted">→ {call.entity}</span>}
         {call.resolved_from && <span className="text-accent" title={call.resolver ? `matched by ${call.resolver}` : undefined}>asked as {call.resolved_from}</span>}
         <span className="text-osint-muted">·</span><OutcomeText result={call} />
@@ -459,14 +486,14 @@ function ResultBlock({ call, snap, anchorId, flash }) {
           <span className="text-osint-muted">· {call.record_count.toLocaleString()} record{call.record_count === 1 ? '' : 's'} stored</span>
         )}
       </div>
-      <ProvenanceLine provenance={call.provenance} className="mb-1" />
+      <ProvenanceLine provenance={call.provenance} className="mb-2" />
       {/* Which upstream providers this call actually hit, and how many
           records each returned (results.services[i].sources). */}
       {Array.isArray(call.sources) && call.sources.length > 0 && (
         <div className="mb-1 flex flex-wrap gap-1">{call.sources.map((s, i) => <SourceLine key={`${s.name}-${i}`} src={s} />)}</div>
       )}
       {payload ? (
-        <CodeBlock code={payload.text} language={payload.language} title={`${slug(name)}${call.entity ? ` · ${call.entity}` : ''}.${payload.language === 'json' ? 'json' : 'txt'}`} meta={meta} highlights={highlights} />
+        <CodeBlock code={payload.text} language={payload.language} title={`${slug(name)}${call.entity ? ` · ${call.entity}` : ''}.${payload.language === 'json' ? 'json' : 'txt'}`} meta={meta} highlights={highlights} tone="ember" />
       ) : (
         <div className="rounded-md border border-dashed border-osint-border px-2 py-1.5 text-[11px] text-osint-muted">
           No payload was returned for this call{st === 'gated' ? ' — the service needs an API key and made no request' : st === 'empty' ? ' — the service answered with nothing' : ''}.
@@ -476,7 +503,7 @@ function ResultBlock({ call, snap, anchorId, flash }) {
   );
 }
 
-export function ResultsPanel({ snap, requestId, defaultOpen = false }) {
+export function ResultsPanel({ snap, requestId, defaultOpen = false, variant = 'panel' }) {
   const calls = useMemo(() => snap?.results?.services || [], [snap]);
   const ctx = useLinkContext();
   const [open, setOpen] = useState(defaultOpen);
@@ -507,7 +534,8 @@ export function ResultsPanel({ snap, requestId, defaultOpen = false }) {
   const withPayload = calls.filter((c) => formatPayload(c.data)).length;
   return (
     <Collapsible icon={LuChartNoAxesColumn} title="Raw results" count={calls.length} open={open} onToggle={() => setOpen((v) => !v)}
-      right={<span className="font-mono text-[10px] text-osint-muted">{withPayload} with a payload</span>}>
+      variant={variant} speed="section"
+      right={<span className="text-xs text-osint-muted">{withPayload} with a payload</span>}>
       <div className="space-y-3 max-h-[36rem] overflow-y-auto pr-1">
         {calls.map((c, i) => <ResultBlock key={`${c.name}|${c.entity}|${i}`} call={c} snap={snap} anchorId={`${base}-${i}`} flash={flash === i} />)}
       </div>
@@ -517,22 +545,24 @@ export function ResultsPanel({ snap, requestId, defaultOpen = false }) {
 
 /* ============================ synthesis ============================== */
 
-/** Loading state while the run is aggregating and no synthesis exists yet. */
+/** Loading state while the run is aggregating and no synthesis exists yet
+ *  (OSINTsaas summary band: three skeleton bars, then the loader line). */
 export function SynthesisSkeleton() {
   return (
-    <div className="rounded-[10px] border border-accent/25 bg-gradient-to-r from-accent/10 to-accent/[0.02] p-3 space-y-2" aria-busy="true">
-      <div className="flex items-center gap-2 text-[11px] text-accent">
-        <RunLoader className="text-xl" label="writing the synthesis" />
-        <span>
-          <span className="block font-medium">Writing the synthesis</span>
-          <span className="block text-osint-muted">from what the services returned…</span>
-        </span>
-      </div>
+    <div className="rounded-lg p-4 space-y-3" style={{ background: 'var(--search-summary)' }} aria-busy="true">
       {/* Shape only: no text is shown until the server sends the synthesis. */}
-      <div className="space-y-1.5 animate-pulse" aria-hidden="true">
+      <div className="space-y-2 animate-pulse" aria-hidden="true">
         {['w-full', 'w-5/6', 'w-2/3'].map((w, i) => (
-          <motion.div key={w} className={cx('h-2.5 rounded bg-accent/20', w)} {...skeletonBar(i)} />
+          <motion.div key={w} className={cx('h-3 rounded', w)} style={{ background: 'var(--search-skeleton)' }} {...skeletonBar(i)} />
         ))}
+      </div>
+      <div className="flex items-center justify-center gap-3">
+        <RunLoader className="text-2xl !text-search-load-2" label="writing the synthesis" />
+        <span className="text-center">
+          <span className="block text-sm font-medium text-search-load">Writing the synthesis</span>
+          <span className="block text-xs text-search-load-2">from what the services returned…</span>
+        </span>
+        <LuBot size={24} className="text-search-load-2" aria-hidden="true" />
       </div>
     </div>
   );

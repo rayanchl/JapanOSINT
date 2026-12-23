@@ -88,6 +88,10 @@ export default function AppShell({ children, theme, onToggleTheme, status }) {
   const consoleRows = visibleConsoleNav(auth);
   const groups = groupBy(consoleRows);
   const isMap = location.pathname === '/';
+  // On Search the phone top bar floats, transparent, over the page's warm
+  // fade, so the fade reaches the top of the screen (the page pads its body
+  // by the bar's height below md).
+  const floatBar = location.pathname === '/search';
   const { t } = useT();
 
   return (
@@ -165,10 +169,11 @@ export default function AppShell({ children, theme, onToggleTheme, status }) {
       </aside>
 
       {/* Content */}
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className="flex-1 min-w-0 flex flex-col relative">
         {/* Phone top bar — the map draws its own chrome */}
         {!isMap && (
-          <div className="md:hidden flex items-center justify-between h-11 px-3 border-b border-osint-border bg-osint-surface flex-shrink-0">
+          <div className={cx('md:hidden flex items-center justify-between h-11 px-3 border-b flex-shrink-0',
+            floatBar ? 'absolute inset-x-0 top-0 z-20 bg-transparent border-transparent' : 'border-osint-border bg-osint-surface')}>
             <NavLink to="/" className="font-mono text-sm font-bold"><span>Japan</span><span className="text-accent">OSINT</span></NavLink>
             <div className="flex items-center gap-2">
               <span className={cx('w-2 h-2 rounded-full', status?.isConnected ? 'status-online' : 'status-offline')} />

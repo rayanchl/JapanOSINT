@@ -861,3 +861,122 @@ void html_label_free(html_label_set *s) {
   s->v = NULL; s->n = s->cap = 0;
   s->h = NULL; s->hcap = 0;
 }
+
+/* ── form inputs (htmlparse.h html_inputs) ─────────────────────────────── */
+
+/* An attribute value -> its text: character references decoded, nothing
+ * else touched (no whitespace collapse: a form value goes back as it came).
+ * A reference that is malformed or unknown stays as written. malloc'd. */
+static char *in_attr_decode(const char *s, size_t n) {
+  char *out = malloc(n * 2 + 1);       /* a reference never grows past 2x */
+  if (!out) return NULL;
+  char *w = out;
+  for (size_t i = 0; i < n; ) {
+    if (s[i] == '&') {
+      const char *semi = memchr(s + i, ';', n - i > 12 ? 12 : n - i);
+      unsigned long cp = 0; int ok = 0;
+      if (semi) {
+        const char *e = s + i + 1; size_t el = (size_t)(semi - e);
+        if (el > 1 && e[0] == '#') {
+          int hx = e[1] == 'x' || e[1] == 'X';
+          const char *d = e + 1 + hx;
+          int digits = d < semi;
+          for (const char *q = d; q < semi; q++)
+            if (!(hx ? isxdigit((unsigned char)*q) : isdigit((unsigned char)*q))) { digits = 0; break; }
+          if (digits) {
+            char *endp = NULL;
+            cp = strtoul(d, &endp, hx ? 16 : 10);
+            ok = endp == semi && cp > 0;
+            if (ok && (cp > 0x10FFFF || (cp >= 0xD800 && cp <= 0xDFFF))) cp = 0xFFFD;
+          }
+        } else if (el == 3 && !strncmp(e, "amp", 3))  { cp = '&';  ok = 1; }
+        else if (el == 2 && !strncmp(e, "lt", 2))     { cp = '<';  ok = 1; }
+        else if (el == 2 && !strncmp(e, "gt", 2))     { cp = '>';  ok = 1; }
+        else if (el == 4 && !strncmp(e, "quot", 4))   { cp = '"';  ok = 1; }
+        else if (el == 4 && !strncmp(e, "apos", 4))   { cp = '\''; ok = 1; }
+        else if (el == 4 && !strncmp(e, "nbsp", 4))   { cp = 0xA0; ok = 1; }
+      }
+      if (ok) { ht_utf8(&w, cp); i = (size_t)(semi - s) + 1; continue; }
+    }
+    *w++ = s[i++];
+  }
+  *w = 0;
+  return out;
+}
+
+static int in_space(char c) {
+  return c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\f';
+}
+
+void html_inputs_free(html_input *v, int n) {
+  for (int i = 0; v && i < n; i++) { free(v[i].name); free(v[i].value); }
+  free(v);
+}
+
+int html_inputs(const char *html, html_input **out) {
+  *out = NULL;
+  if (!html) return 0;
+  html_input *v = NULL;
+  int n = 0, cap = 0;
+  for (const char *p = html; (p = strchr(p, '<')) != NULL; ) {
+    if (!strncmp(p, "<!--", 4)) {               /* a commented-out form is not one */
+      const char *e = strstr(p + 4, "-->");
+      if (!e) break;
+      p = e + 3;
+      continue;
+    }
+    if (strncasecmp(p + 1, "input", 5) != 0 ||
+        !(in_space(p[6]) || p[6] == '/' || p[6] == '>')) { p++; continue; }
+    const char *a = p + 6;
+    const char *nm = NULL, *vl = NULL, *ty = NULL;
+    size_t nml = 0, vll = 0, tyl = 0;
+    /* attribute by attribute, to the tag's own '>' (quote-aware) */
+    for (;;) {
+      while (in_space(*a) || *a == '/') a++;
+      if (!*a || *a == '>') break;
+      const char *an = a;
+      while (*a && !in_space(*a) && *a != '=' && *a != '>' && *a != '/') a++;
+      size_t anl = (size_t)(a - an);
+      while (in_space(*a)) a++;
+      const char *av = NULL; size_t avl = 0;
+      if (*a == '=') {
+        a++;
+        while (in_space(*a)) a++;
+        if (*a == '"' || *a == '\'') {
+          char q = *a++;
+          const char *e = strchr(a, q);
+          if (!e) { a += strlen(a); break; }      /* unterminated: no more tag */
+          av = a; avl = (size_t)(e - a); a = e + 1;
+        } else {
+          av = a;
+          while (*a && !in_space(*a) && *a != '>') a++;
+          avl = (size_t)(a - av);
+        }
+      }
+      if (!anl) { if (*a && *a != '>') a++; continue; }
+      if (anl == 4 && !strncasecmp(an, "name", 4) && !nm && av)  { nm = av; nml = avl; }
+      else if (anl == 5 && !strncasecmp(an, "value", 5) && !vl) { vl = av ? av : ""; vll = avl; }
+      else if (anl == 4 && !strncasecmp(an, "type", 4) && !ty && av) { ty = av; tyl = avl; }
+    }
+    p = *a ? a + 1 : a;
+    if (!nm || !nml) continue;
+    if (n == cap) {
+      int nc = cap ? cap * 2 : 16;
+      html_input *g = realloc(v, (size_t)nc * sizeof *g);
+      if (!g) { html_inputs_free(v, n); return -1; }
+      v = g; cap = nc;
+    }
+    v[n].name = in_attr_decode(nm, nml);
+    v[n].value = in_attr_decode(vl ? vl : "", vl ? vll : 0);
+    v[n].hidden = ty && tyl == 6 && !strncasecmp(ty, "hidden", 6);
+    if (!v[n].name || !v[n].value) {
+      free(v[n].name); free(v[n].value);
+      html_inputs_free(v, n);
+      return -1;
+    }
+    n++;
+    if (!*p) break;
+  }
+  *out = v;
+  return n;
+}

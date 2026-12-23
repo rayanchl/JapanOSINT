@@ -72,6 +72,10 @@ const char *http_tls_cause_name(int cause) { (void)cause; return ""; }
  * dragged in, exactly as tests/hpengine_test.c stubs the same two. */
 http_client *http_client_new(void) { return NULL; }
 void http_client_free(http_client *c) { (void)c; }
+/* lib/hpengine.c's `session=1` / `form_url` rows (core/httpclient.h); no
+ * row here declares one, so these are never reached. */
+http_client *http_client_new_session(void) { return NULL; }
+void http_client_absorb(http_client *dst, const http_client *src) { (void)dst; (void)src; }
 const char *url_override_apply(const char *url) { return url; }
 /* The per-host agent table (core/host_agents.def) is a property of the real
  * client; what goes on the wire is not what this test is about. */
