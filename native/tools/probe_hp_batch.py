@@ -328,9 +328,23 @@ def fetch(url, extra, timeout=None, body=None, mode=None, session=None):
     needed: the default context refuses handshakes the engine completes, and
     THIS is the gate that decides whether a row ships."""
     jo_http.PACER.gap_ms = HOST_GAP_MS
-    st, ct, raw, _h = jo_http.request(url, extra, timeout or VF.TIMEOUT, body,
-                                      MAXBYTES, mode=mode, session=session)
+    st, ct, raw, h = jo_http.request(url, extra, timeout or VF.TIMEOUT, body,
+                                     MAXBYTES, mode=mode, session=session)
+    # urllib hands back every 2xx; the engine reads only 200 or a 206 that is
+    # not a byte-range slice (http_status_complete). Anything else the engine
+    # refuses is refused here too, or the probe passes a row that reads nothing.
+    if not jo_http.status_complete(st, h, extra):
+        raise IncompleteAnswer(st, raw)
     return st, ct, raw
+
+
+class IncompleteAnswer(Exception):
+    """A 2xx the engine does not read as the answer (204, 203, a byte-range
+    206): see jo_http.status_complete()."""
+    def __init__(self, status, raw):
+        super().__init__("HTTP %d is not a complete answer the engine reads "
+                         "(it reads 200, or a 206 that is not a byte-range slice)" % status)
+        self.status, self.raw = status, raw
 
 
 def count_xml(text):
@@ -1174,6 +1188,8 @@ def _judge_once(r, url, shift=0, entity=None, seen=None):
         if wk:
             return (sid, url, wk, "", 0, e.code, len(eb), _wall_note(wk))
         return (sid, url, "HTTP_ERR", "", 0, e.code, 0, str(e.reason)[:60])
+    except IncompleteAnswer as e:
+        return (sid, url, "HTTP_ERR", "", 0, e.status, len(e.raw or b""), str(e)[:60])
     except urllib.error.URLError as e:
         return (sid, url, "NET_ERR", "", 0, 0, 0, str(e.reason)[:60])
     except socket.timeout:
