@@ -43,12 +43,17 @@ function normalizeRow(raw, scope) {
   return { name: raw.name, role: raw.role, set: Boolean(raw.set), byok: Boolean(raw.byok), source: raw.source ?? null };
 }
 
-export default function ApiKeysPage() {
+export default function ApiKeysPage({ embedded = false, initialScope = null } = {}) {
   const auth = useAuth();
   const [params, setParams] = useSearchParams();
-  const scopeParam = params.get('scope') === 'platform' ? 'platform' : 'workspace';
+  const scopeParam = embedded
+    ? (initialScope === 'platform' ? 'platform' : 'workspace')
+    : (params.get('scope') === 'platform' ? 'platform' : 'workspace');
   const [scope, setScopeState] = useState(scopeParam);
-  const setScope = (s) => { setScopeState(s); setParams(s === 'platform' ? { scope: 'platform' } : {}, { replace: true }); };
+  const setScope = (s) => {
+    setScopeState(s);
+    if (!embedded) setParams(s === 'platform' ? { scope: 'platform' } : {}, { replace: true });
+  };
 
   const listPath = scope === 'platform' ? '/api/keys' : '/api/tenant-keys';
   const { data, error, loading, reload, setData } = useApi(listPath, { deps: [scope] });
@@ -61,7 +66,7 @@ export default function ApiKeysPage() {
   const [q, setQ] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [roleFilter, setRoleFilter] = useState('');
-  const [selected, setSelected] = useState(params.get('key') || null);
+  const [selected, setSelected] = useState(embedded ? null : (params.get('key') || null));
   const [showPolicy, setShowPolicy] = useState(false);
 
   const rows = useMemo(() => {
@@ -100,25 +105,9 @@ export default function ApiKeysPage() {
 
   const selectedRow = selected ? rows.find((r) => r.name === selected) : null;
 
-  return (
-    <Page
-      title={scope === 'platform' ? 'Platform keys' : 'API keys'}
-      subtitle={scope === 'platform'
-        /* Stated as it is (2026-11-12): a workspace key is used for THIS
-         * workspace's on-demand pivots (an entity lookup run from its searches),
-         * resolved before the platform key, and scrubbed from what the run
-         * stores (core/osint_dispatch.c, core/keysapi.c). Scheduled collection
-         * into the shared corpus still uses the platform keys, and so do the
-         * hand-written collectors that read their key outside the declarative
-         * engine. Until 2026-11-12 nothing read workspace keys at all, which is
-         * what this line used to say. */
-        ? 'The credentials collectors actually use (the server process environment, plus any overlay set here). Platform operators only.'
-        : "Workspace keys are stored encrypted and used for this workspace's on-demand pivots (entity lookups run from its searches), before the platform key. Scheduled collection still uses the platform keys (Platform keys / PUT /api/keys)."}
-      actions={<RefreshButton onClick={() => { reload(); gated.reload(); }} label="Reload keys" />}
-      tabs={auth.isPlatformAdmin ? (
-        <Tabs label="Key scope" value={scope} onChange={setScope} options={[{ value: 'workspace', label: 'Workspace' }, { value: 'platform', label: 'Platform' }]} />
-      ) : null}
-    >
+  const reloadAll = () => { reload(); gated.reload(); };
+  const content = (
+    <>
       {scope === 'workspace' && data && (
         <Card className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-xs text-osint-muted flex items-center gap-2">
@@ -200,6 +189,45 @@ export default function ApiKeysPage() {
         onUpdated={onUpdated}
       />
       <KeyPolicySheet open={showPolicy} onClose={() => setShowPolicy(false)} onSaved={() => reload({ silent: true })} />
+    </>
+  );
+  if (embedded) {
+    return (
+      <div className="h-full overflow-auto">
+        <div className="p-4 md:p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-[11px] text-osint-muted">
+              {scope === 'platform'
+                ? 'The credentials collectors actually use (the server process environment, plus any overlay set here). Platform operators only.'
+                : "Workspace keys are stored encrypted and used for this workspace's on-demand pivots."}
+            </div>
+            <RefreshButton onClick={reloadAll} label="Reload keys" />
+          </div>
+          {content}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <Page
+      title={scope === 'platform' ? 'Platform keys' : 'API keys'}
+      subtitle={scope === 'platform'
+        /* Stated as it is (2026-11-12): a workspace key is used for THIS
+         * workspace's on-demand pivots (an entity lookup run from its searches),
+         * resolved before the platform key, and scrubbed from what the run
+         * stores (core/osint_dispatch.c, core/keysapi.c). Scheduled collection
+         * into the shared corpus still uses the platform keys, and so do the
+         * hand-written collectors that read their key outside the declarative
+         * engine. Until 2026-11-12 nothing read workspace keys at all, which is
+         * what this line used to say. */
+        ? 'The credentials collectors actually use (the server process environment, plus any overlay set here). Platform operators only.'
+        : "Workspace keys are stored encrypted and used for this workspace's on-demand pivots (entity lookups run from its searches), before the platform key. Scheduled collection still uses the platform keys (Platform keys / PUT /api/keys)."}
+      actions={<RefreshButton onClick={reloadAll} label="Reload keys" />}
+      tabs={auth.isPlatformAdmin ? (
+        <Tabs label="Key scope" value={scope} onChange={setScope} options={[{ value: 'workspace', label: 'Workspace' }, { value: 'platform', label: 'Platform' }]} />
+      ) : null}
+    >
+      {content}
     </Page>
   );
 }

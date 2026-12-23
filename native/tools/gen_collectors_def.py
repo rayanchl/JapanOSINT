@@ -247,6 +247,15 @@ OVERRIDES = {
     "hp3b90_wfsafrica": "grp_geo", "hp3b90_wfsintl": "grp_geo", "hp3b90_wfseurope": "grp_geo",
     "hp3b90_wfslatam": "grp_geo", "hp3b90_wfsnamerica": "grp_geo", "hp3b90_wfsasiapac": "grp_geo",
     "hp3b63_euods": "grp_opendata",
+    # Batch 100: Japanese open catalogues, public-safety microdata and census tables.
+    "hp3b100_jpgeo": "grp_opendata", "hp3b100_jpstats": "grp_safety",
+    "hp3b100_jpmlit": "grp_transport",
+    # Batch 101: Japanese disaster/earthquake APIs and water/radiation open data.
+    "hp3b101_jpdisaster": "grp_environment", "hp3b101_jpwater": "grp_environment",
+    # Batch 102: Japanese entity-level corporate, legal, property, licensing and procurement records.
+    "hp3b102_jpcorp": "grp_corporate", "hp3b102_jplegal2": "grp_legal",
+    "hp3b102_jpprop": "grp_geo", "hp3b102_jplic": "grp_legal",
+    "hp3b102_jpproc": "grp_procurement",
     # Universities are Science by the group definition above (itgov_universita,
     # frgov_enseignement, hp3b41_jpuniwp, hp3b42_jpcptuni all are); hp3b57_jpedu is
     # 1,151 of 1,160 *.ac.jp university/college sites and had gone to Education
@@ -734,6 +743,16 @@ LABELS_AUDIT = {
     "hp3b89_exchanges": "World — feeds stock and commodity exchanges declare on their own homepages (batch 89)",
     "hp3b94_parties": "World — more feeds political parties declare on their own homepages (batch 94)",
     "hp3b94_unions": "World — more feeds labour unions declare on their own homepages (batch 94)",
+    "hp3b100_jpgeo": "Japan — open geospatial, transport, population, radar and indicator catalogues (batch 100)",
+    "hp3b100_jpstats": "Japan — coast guard accidents, police traffic records and exchange statistics (batch 100)",
+    "hp3b100_jpmlit": "Japan — MLIT 2021 road and street traffic census prefecture tables (batch 100)",
+    "hp3b101_jpdisaster": "Japan — NIED K-NET stations, Hi-net AQUA CMT and J-SHIS mesh APIs (batch 101)",
+    "hp3b101_jpwater": "Japan — MLIT river station registers and MOE environmental radiation measurements (batch 101)",
+    "hp3b102_jpcorp": "Japan — corporate registries, filings, ownership and insolvency notices (batch 102)",
+    "hp3b102_jplegal2": "Japan — courts, enforcement, sanctions, PEP and regulatory discipline (batch 102)",
+    "hp3b102_jpprop": "Japan — property, land and public auction registers (batch 102)",
+    "hp3b102_jplic": "Japan — license, permit and professional registers (batch 102)",
+    "hp3b102_jpproc": "Japan — procurement awards, tenders and public contracts (batch 102)",
     "hp3b63_euods": "Europe — OpenDataSoft open-data datasets (batch 63)",
     "hp3b32_jparcgis": "Japan — local-government GIS: hydrants, permits, sensors (batch 32)",
     # government websites and feeds

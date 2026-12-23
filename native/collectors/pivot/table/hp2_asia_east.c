@@ -157,7 +157,13 @@ static const hp_source HP2_ASIA_EAST[] = {
     .lang = "ja",
     .tags = "\"jp\",\"enforcement\",\"construction\"", .type = "scraped",
     .mode = HP_HTML, .free_tier = 1,
-    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi?NAME={q}",
+    /* The old GET ?NAME=... answered the same 17,647-byte search form for a
+     * real firm and for an impossible word (filter ignored). The live search
+     * is a POST of the same form: measured 2026-12-24 with disposal_name1=鹿島
+     * -> 200 and 検索結果：1件; impossible -> 0件. */
+    .url = "https://www.mlit.go.jp/nega-inf/cgi-bin/search.cgi",
+    .post_body = "jigyoubunya=kensetsugyousya&EID=search&disposal_name1={q}",
+    .content_type = "Content-Type: application/x-www-form-urlencoded",
     .base = "https://www.mlit.go.jp", .filter_query = 1,
     .description = "Administrative dispositions against Japanese construction "
       "firms — business suspensions, licence revocations and the conduct behind "
