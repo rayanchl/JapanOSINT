@@ -153,6 +153,9 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when
             # HKEX "result") or an HTML fragment (HP_HTML: jpaas data.html);
             # hpengine.h string_path
             "string_path",
+            # table_follow on report grids: the header row by its text, and
+            # the columns printed once for the rows below (hpengine.h)
+            "table_header_must", "table_fill_down",
             "date_keys", "body_keys", "lat_key", "lon_key",
             "latlon_key", "lonlat_key", "href_must",
             "base", "detail_url", "detail_key", "detail_path", "next_path",
@@ -211,6 +214,8 @@ INT_OPTS = {"detail_max", "page_start", "page_size", "page_max", "max_items",
             # HP_HTML table mode: the list continues in the page's later
             # tables (hpengine.h table_follow)
             "table_follow",
+            # an unnamed grid column's text joins the named one to its left
+            "table_span_left",
             "xlsx_sheet_all", "zip_all_entries",
             "filter_query", "csv_no_header", "free_tier", "interval",
             # this file is a register of EVENTS, so two byte-identical rows are

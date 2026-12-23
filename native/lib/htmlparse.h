@@ -80,6 +80,13 @@ typedef struct { html_row *rows; int nrows; int width;
 int  html_table_parse(const char *html, const char *must, int table_index,
                       html_table *out);
 void html_table_free(html_table *t);
+/* Where every <table> of the document starts and ends, in the order of their
+ * open tags (nested tables included) — the order html_table_parse() counts
+ * them in when `must` is empty. opens[i]/ends[i] are byte offsets of the i-th
+ * table's open tag and of its end. A caller walking all tables uses it to
+ * tell a nested table (it opens before the previous one ends) from the next
+ * one. Returns the count; 0 = none or out of memory. The caller frees both. */
+size_t html_table_spans(const char *html, size_t **opens, size_t **ends);
 
 /* Dedupe of hrefs already emitted is just the generic growable seen-set
  * (lib/seenset.h) — one implementation for the whole tree. */

@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 293317 sources)
+# collector census - ./bin/japanosint --collector-census (registry 293326 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	4	enrichment:4
@@ -189,7 +189,7 @@ government	131	government:102;:11;environment:8
 gr_government	2	government:2
 gr_procurement	1	procurement:1
 health	192	health:67;clinical:53;literature:25
-hk_courts	22	legal:22
+hk_courts	31	legal:31
 hk_finance	6	finance:6
 hp2_asia_central	15	government:14;safety:1
 hp2_asia_east	18	government:10;economy:3;legal:2

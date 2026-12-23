@@ -1110,6 +1110,11 @@ static const hp_source T[] = {
     .mode = HP_HTML, .table_must = "Claim No.",
     .id_keys = "Claim No.", .title_keys = "Claimant",
     .interval = 3600, .record_type = "t-tfollow-off", .free_tier = 1, .description = "d" },
+  { .id = "T_TGRID", .name = "a report-layout grid", .url = "https://x.test/grid.html",
+    .mode = HP_HTML, .table_must = "Case No", .table_follow = 1,
+    .table_header_must = "Case No", .table_span_left = 1, .table_fill_down = "Time",
+    .require_keys = "Case No+Hearing", .id_keys = "Case No", .title_keys = "Case No",
+    .interval = 3600, .record_type = "t-tgrid", .free_tier = 1, .description = "d" },
   { .id = "T_LINKQ", .name = "query value", .url = "https://x.test/lq.json",
     .array_path = "items", .id_keys = "id", .title_keys = "name", .interval = 3600,
     .link_keys = "path", .link_tmpl = "https://x.test/view?f={v}",
@@ -1616,6 +1621,19 @@ static const hp_source TMAP[] = {
     .id_keys = "名称", .interval = 600, .record_type = "t-strtable", .free_tier = 1, .description = "d" },
 
   /* The live upstreams (bodies saved 2026-12-19; see the note above). */
+  { .id = "TM_LIVE_FMC18", .name = "Family Court list, the 18 Dec shifted layout",
+    .url = "https://e-services.judiciary.hk/dcl/view.jsp?lang=en&date=18122026&court=FMC",
+    .mode = HP_HTML, .table_must = "Representation", .table_skip_rows = 1,
+    .table_span_left = 1, .table_fill_down = "Court+Judge(s)+Time",
+    .id_keys = "Suit / Application No.+Court+Time", .title_keys = "Suit / Application No.",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
+  { .id = "TM_LIVE_KTMAG", .name = "Kwun Tong Magistrates' grid",
+    .url = "https://e-services.judiciary.hk/dcl/view.jsp?lang=en&date=23122026&court=KTMAG",
+    .mode = HP_HTML, .table_must = "Case No", .table_follow = 1,
+    .table_header_must = "Case No", .table_span_left = 1, .table_fill_down = "Time 時間",
+    .require_keys = "Case No 案件編號+Hearing 聆訊", .id_keys = "Case No 案件編號",
+    .title_keys = "Case No 案件編號",
+    .interval = 600, .record_type = "t-live", .free_tier = 1, .description = "d" },
   { .id = "TM_LIVE_IBARAKI", .name = "Ibaraki river cameras",
     .url = "http://www.kasen.pref.ibaraki.jp/pc/ajax/itv.json",
     .object_map = 1, .array_path = ".", .title_keys = "an", .id_keys = "_key",
@@ -9276,6 +9294,31 @@ int main(void) {
   live_case("74L", "TM_LIVE_HKEX", "hkex.json", "titleSearchServlet.do");
   live_case("74L", "TM_LIVE_MOFCOM", "mofcom_unit.json", "pageId=e17b35bcd44d43908368d7e92c7bef00");
   live_case("74L", "TM_LIVE_SAMR", "samr_unit.json", "pageId=WECv6bGROQomXvG1juqWU");
+  /* 83L. The Hong Kong grids, saved with curl: the Family Court list of
+   * 18 Dec 2026 (22 of 50 rows one grid column right of their header) and
+   * the Kwun Tong Magistrates' grid of 23 Dec. */
+  live_case("83L", "TM_LIVE_FMC18", "hk_fmc_18122026.html", "court=FMC");
+  {
+    size_t fl = 0;
+    char *fb = live_body("hk_fmc_18122026.html", &fl);
+    if (fb) {
+      fx_reset();
+      fx_add_bin("court=FMC", 200, fb, fl);
+      g_ncap = 0; rc = run_source("TM_LIVE_FMC18", NULL);
+      int under = 0, stray = 0;
+      for (int i = 0; i < g_ncap; i++) {
+        const char *s = strstr(g_cap[i].props, "\"Suit / Application No.\":\"");
+        if (s && (strstr(s, "FCMC") || strstr(s, "FCJA") || strstr(s, "FCMP"))) under++;
+        if (strstr(g_cap[i].props, "\"col")) stray++;
+      }
+      printf("        83L: %d of %d record(s) with a suit number under its column, %d with an unnamed column\n",
+             under, g_ncap, stray);
+      ok(under >= 40 && stray == 0,
+         "83L: the shifted rows read under their headers (no text left in an unnamed column)");
+      free(fb);
+    }
+  }
+  live_case("83L", "TM_LIVE_KTMAG", "hk_ktmag_23122026.html", "court=KTMAG");
 
 
   /* 75. link_tmpl: a path value keeps its `/`, a query value is encoded. */
@@ -9362,6 +9405,40 @@ int main(void) {
     ok(rc == 0 && g_ncap == 2 && strstr(g_cap[1].props, "SCTC 6"),
        "82g: a rowspan continuation is not a second record; a new row with one equal cell is");
   }
+
+  /* 83. A report-layout grid (the Hong Kong Magistrates' shape): a notice
+   * and a courtroom banner above a header found by its text, a header cell
+   * spanning two grid columns, the time printed once per block, one row
+   * printed a column to the right, a second courtroom with its header again. */
+  fx_reset();
+  fx_add("/grid.html", 200,
+    "<table>"
+    "<tr><td colspan=\"6\">Notice text</td></tr>"
+    "<tr><td colspan=\"2\">Court :</td><td colspan=\"4\">No.1</td></tr>"
+    "<tr><td></td><td>Time</td><td colspan=\"2\">Case No</td><td>Defendant</td><td>Hearing</td></tr>"
+    "<tr><td></td><td>09:30</td><td colspan=\"2\">ESCC 1</td>"
+    "<td><table><tr><td>Alpha One</td></tr></table></td><td>Mention</td></tr>"
+    "<tr><td></td><td></td><td colspan=\"2\">ESCC 2</td><td>B</td><td>Plea</td></tr>"
+    "<tr><td></td><td></td><td></td><td>ESCC 3</td><td>C</td><td>Mention</td></tr>"
+    "<tr><td colspan=\"2\">Court :</td><td colspan=\"4\">No.2</td></tr>"
+    "<tr><td></td><td>Time</td><td colspan=\"2\">Case No</td><td>Defendant</td><td>Hearing</td></tr>"
+    "<tr><td></td><td></td><td colspan=\"2\">ESCC 4</td><td>D</td><td>Plea</td></tr>"
+    "</table>");
+  g_ncap = 0; rc = run_source("T_TGRID", NULL);
+  ok(rc == 0 && g_ncap == 4 && !strcmp(g_cap[0].title, "ESCC 1") && !strcmp(g_cap[3].title, "ESCC 4"),
+     "83a: the header is found by its text; the four cases are the records, the banners and header repeat are not");
+  ok(g_ncap == 4 && strstr(g_cap[0].props, "\"section\":\"Notice text / Court : / No.1\""),
+     "83b: the rows above the header head the first block");
+  ok(g_ncap == 4 && strstr(g_cap[1].props, "\"Time\":\"09:30\"") &&
+     strstr(g_cap[2].props, "\"Time\":\"09:30\""),
+     "83c: table_fill_down: a blank time is the time printed above it");
+  ok(g_ncap == 4 && !strcmp(g_cap[2].title, "ESCC 3"),
+     "83d: table_span_left: a case printed one column right is still the case number");
+  ok(g_ncap == 4 && !strstr(g_cap[3].props, "\"Time\"") &&
+     strstr(g_cap[3].props, "\"section\":\"Court : / No.2\""),
+     "83e: a new banner block resets the filled time (no time is carried across courtrooms)");
+  ok(g_ncap == 4 && strstr(g_cap[0].props, "Alpha One") && !strstr(g_cap[1].props, "Alpha One"),
+     "83f: a table nested in a cell is that cell's text, never rows or a banner of its own");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;
