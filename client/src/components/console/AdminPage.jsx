@@ -6,6 +6,7 @@ import {
   LuShieldAlert, LuListOrdered, LuCpu, LuSlidersHorizontal, LuTimer, LuGitMerge,
   LuServer, LuCalendarClock, LuArrowRight, LuX, LuActivity,
 } from 'react-icons/lu';
+import AdminControls from './AdminControls.jsx';
 import { api, ApiError, errorMessage } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 import { useMoreRows } from '../../hooks/usePagedList.js';
@@ -127,6 +128,7 @@ export default function AdminPage() {
         <ErrorNotice title="The server answered 403 for this account on an operator route">Everything on this page will be refused until the account&apos;s user id is listed in PLATFORM_OPERATOR_IDS.</ErrorNotice>
       )}
       <AdminDashboard onOpen={openSection} />
+      <AdminControls />
       {active && (
         <AdminFloatingPanel key={active.value} section={active} onClose={closeSection}>
           {renderAdminSection(active.value, { onOpenSource: setPipelineId })}
