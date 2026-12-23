@@ -1,0 +1,79 @@
+# docs/embed-eval-queries-zh.tsv — 69 Simplified Chinese queries for tools/embed_eval.py.
+#
+# population<TAB>query<TAB>pivot id (one id each; the id is the card the query was written from).
+#
+# HOW THESE WERE MADE (2026-12-23). A seeded random sample of entity-pivot cards (the text the service
+# index embeds, `japanosint --dump-source-cards`); a Claude subagent wrote one Simplified Chinese query per card it could
+# serve faithfully, from the card's own text only; the id was checked to be a registered entity pivot.
+# No query was tuned against a model. LIMITS: written from the card, so wording overlaps the card more
+# than a real user's would; near-identical cards (WEKO3 tenants, state registers) make some labels
+# ambiguous by design — another id may answer equally well; one id per query, so recall here is a lower bound.
+zh	东京证券交易所上市公司适时披露 业绩修正 股票回购	JP_TDNET_TIMELY_DISCLOSURE
+zh	一次召回涉及哪些品牌和车型？同集团姊妹车型是否有同样缺陷	RDW_RECALL_MAKE_TYPE
+zh	某个自治系统的BGP邻居历史变化，如何发现它更换了上游运营商	RIPESTAT_ASN_NEIGHBOURS_HISTORY
+zh	查询某篇PubMed文献的参考文献列表，并看是否匹配到标识符	EUROPEPMC_REFERENCES
+zh	用OpenSanctions做制裁名单筛查	WATCHLIST_CHECK_NEW
+zh	根据经纬度反查地址，返回门牌、道路、城市和邮编	NOMINATIM_REVERSE
+zh	Arquivo.pt 某个网址的网页存档抓取时间索引	ARQUIVO_PT_CDX
+zh	金沢大学机构知识库里有没有关于某位研究者的论文	JO35_WEKO_KANAZAWA_U
+zh	某个源头AS所宣告的前缀依赖哪些中转网络，前缀级别的霸权分数	IHR_HEGEMONY_PREFIXES
+zh	搜索最近48小时内包含某个关键词的新闻	NEWSDATA_LATEST_SEARCH
+zh	欧盟法院判例检索	COURT_CJEU
+zh	日本红十字会机构知识库的论文和报告检索	JO35_WEKO_REDCROSS
+zh	立正大学机构库中的学位论文和纪要文章	JO35_WEKO_RISSHO
+zh	Homebrew软件包的依赖、预编译包校验和和弃用原因	BREW_FORMULA
+zh	某个npm开发者名下发布了哪些包	NPM_MAINTAINER_PACKAGES
+zh	各国每天对某个域名的网络封锁测量统计，想看封锁时间线	OONI_COUNTRY_AGGREGATION
+zh	某家药企作为申办方的临床试验有哪些，处于什么阶段	CLINICALTRIALS_SPONSOR
+zh	北海学园大学的机构知识库检索	JO91_WEKO_HOKUGA
+zh	输入航班号查计划和实际起降时间、登机口、航站楼	AVIATIONSTACK_FLIGHT
+zh	秘鲁被禁止承接政府合同的供应商黑名单	PE_OSCE_DEBARRED
+zh	饥荒预警网的IPC分类，区分有无人道援助的情景	FEWSNET_IPC_CLASSIFICATION
+zh	斯坦陵布什大学的学位论文和阿非利堪斯语研究文献	ZA_STELLENBOSCH_SCHOLAR
+zh	佛罗里达州建筑、房地产执照持有人及其纪律处分记录	US_FL_DBPR_LICENCE
+zh	惠康收藏馆馆藏目录检索	JO29B_WELLCOME_CATALOGUE_WORKS
+zh	俄罗斯企业破产意向、资产质押和重组公告	RU_FEDRESURS_FACTS
+zh	欧盟实施法案和授权法案在成员国委员会的表决与会议记录	EU_COMITOLOGY_REGISTER
+zh	台湾立法院的议案、质询以及立委财产申报开放数据	TW_LEGISLATIVE_YUAN_DATA
+zh	怎么查韩国企业的营业登记号是正常营业、休业还是已停业？	KR_NTS_BUSINESS_STATUS
+zh	非洲开发银行制裁的被禁入企业名单	AFDB_DEBARMENT_LIST
+zh	英国、哥伦比亚、墨西哥等国的开放合同招标信息，含采购方和金额	PROCUREMENT_OCDS
+zh	墨西哥税务局第69条列出的不合规纳税人，包括查无下落的企业	MX_SAT_INCUMPLIDOS
+zh	奥地利最高行政法院的判决和法律要旨	RIS_JUD_VWGH
+zh	希腊政府公开决定中提到某公司的采购和任命	GR_DIAVGEIA
+zh	挪威商业登记处某组织号发布过的所有公告，如董事变更、合并	NO_BRREG_KUNNGJORING_ORGNR
+zh	波兰国家卫生基金与医疗机构签订的合同及金额	PL_NFZ_AGREEMENTS
+zh	查询Solana地址最近的交易签名	SOLANA_SIGNATURES
+zh	把ICAO机场代码转换成机场名称、IATA代码和坐标	HEXDB_AIRPORT_ICAO
+zh	奥地利数据保护局的GDPR执法决定	AT_RIS_DSB_DECISIONS
+zh	台湾政府采购得标公告，谁中标了、金额多少	TW_PCC_TENDERS
+zh	我的邮箱有没有出现在信息窃取木马泄露的日志里？	HIBP_STEALER_LOGS
+zh	某国IPC第4、5阶段粮食危机分类的历史记录	FEWSNET_IPC_PHASE
+zh	按作者单位名称查找某大学最新发表的论文DOI	CROSSREF_WORKS_BY_AFFILIATION_PIVOT
+zh	某个前缀或AS现在是否在BGP中被宣告，可见度如何	RIPE_ROUTING_STATUS
+zh	日文维基百科DBpedia实体名称前缀搜索，比如トヨタ	JP25_JPARCH_JA_DBPEDIA_LABEL
+zh	DShield某个威胁名单里的IP地址及首次、最近出现日期	DSHIELD_THREATLIST
+zh	某个DOI前缀对应出版机构最新登记的文献	CROSSREF_WORKS_BY_PREFIX_PIVOT
+zh	日本国际协力机构的援助合同和禁止投标企业名单	JP_JICA_CONTRACTS
+zh	欧洲自由贸易联盟监督局对挪威、冰岛的国家援助和竞争案件决定	EU_EFTA_SURVEILLANCE_CASES
+zh	欧盟开放数据门户的数据集目录	EU_OPEN_DATA_PORTAL
+zh	某英国慈善机构收到的所有拨款及资助方	JO29B_360GIVING_GRANTS_RECEIVED
+zh	神户女子大学机构知识库论文检索	JO91_WEKO_SUICA
+zh	某公司的维基数据完整陈述，母公司、高管和各国注册号	WIKIDATA_ENTITY
+zh	OpenStreetMap关系的历史版本，谁修改了行政边界	OSM_API_RELATION_HISTORY
+zh	OpenAIRE上的科研软件记录，含许可证和资助项目	OPENAIRE_SOFTWARE
+zh	巴吞鲁日市政府开放数据里哪些数据集提到某个关键词	JO34_SOCCAT_DATA_BRLA_GOV
+zh	约翰内斯堡威特沃特斯兰德大学的南非采矿和劳工史论文	ZA_WITS_WIREDSPACE
+zh	东北大学机构知识库TOUR的论文检索	JO35_WEKO_TOHOKU
+zh	田纳西州公司注册信息，注册代理人和年报历史	US_TN_SOS_BUSINESS
+zh	按名称查网络的ASN、对等互联政策	PEERINGDB_GLOBAL
+zh	奥地利1945到2003年联邦法律公报扫描件全文检索	RIS_BR_BGBLPDF
+zh	按groupId或artifactId搜索Java库的最新版本	MAVEN_CENTRAL_SEARCH
+zh	东京文化财研究所机构知识库的研究报告检索	JP25_JPARCH_WEKO_TOBUNKEN
+zh	日本现行法律和政令全文检索，含修订历史	JP_EGOV_LAW_SEARCH
+zh	用法人番号核实某企业是否为适格发票开具事业者	INVOICE_REGISTRY
+zh	这个域名是谁注册的？注册商、域名服务器和到期日	DOMAIN_WHOIS
+zh	新西兰法院和审裁处提到某公司的判决	NZ_LEGAL_SEARCH
+zh	日本国际问题研究所的研究报告库检索	JP25_JPARCH_WEKO_JIIA
+zh	近畿大学学术资源库中的论文	JO35_WEKO_KINDAI
+zh	查询以太坊地址余额和最近交易	DEFI_TRACKER

@@ -95,6 +95,20 @@ def fts_expr(q, max_tokens=12):
     return " OR ".join(toks)
 
 
+CJK = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f]+")
+
+
+def cjk_bigrams(text):
+    """Every run of CJK/kana characters becomes overlapping character bigrams
+    (a single character stays itself), space separated, so unicode61, which
+    cannot find a word boundary in Japanese or Chinese, can match them. Other
+    text is untouched.  Applied to the cards AND the query (--cjk-bigram)."""
+    def run(m):
+        t = m.group(0)
+        return " " + " ".join(t[i:i + 2] for i in range(max(1, len(t) - 1))) + " "
+    return CJK.sub(run, text)
+
+
 class Fts:
     def __init__(self, cards):
         self.db = sqlite3.connect(":memory:")
@@ -113,11 +127,12 @@ class Fts:
             return []
 
 
-def rrf(*lists):
+def rrf(*lists, weights=None):
     s = {}
-    for lst in lists:
+    for n, lst in enumerate(lists):
+        w = 1.0 if weights is None else weights[n]
         for r, i in enumerate(lst):
-            s[i] = s.get(i, 0.0) + 1.0 / (RRF_K + r + 1)
+            s[i] = s.get(i, 0.0) + w / (RRF_K + r + 1)
     return [i for i, _ in sorted(s.items(), key=lambda t: -t[1])]
 
 
@@ -138,18 +153,22 @@ def worst_rank(ranked, expected):
 
 
 def evaluate(embed, cards, queries, ks, qprefix="", dprefix="", detail=None,
-             types=None):
+             types=None, bigram=False):
     ids = [c[0] for c in cards]
     dvs = [norm(v) for v in embed([dprefix + c[1] for c in cards])]
     qtexts = [q for _, q, _ in queries]
     qvs = [norm(v) for v in embed([qprefix + q for q in qtexts])]
-    fts = Fts(cards)
+    fts = Fts([(i, cjk_bigrams(t)) for i, t in cards] if bigram else cards)
+    fq = cjk_bigrams if bigram else (lambda x: x)
+    FW = (0.5, 0.25)        # keyword-arm weights tried besides the engine's 1.0
     arms = {"dense": {}, "fts": {}, "rrf": {}}
+    for w in FW:
+        arms["rrf_fts%g" % w] = {}
     exp = {}
     pops = {}
     for (pop, q, ex), qv in zip(queries, qvs):
         d = dense_rank(qv, dvs, ids)
-        f = fts.rank(q)
+        f = fts.rank(fq(q))
         if types is not None:
             # ORACLE type filter: the router's type is taken from the labels'
             # own pivots, i.e. as if type detection were right. It measures
@@ -160,6 +179,8 @@ def evaluate(embed, cards, queries, ks, qprefix="", dprefix="", detail=None,
             d = [i for i in d if i in keep]
             f = [i for i in f if i in keep]
         arms["dense"][q], arms["fts"][q], arms["rrf"][q] = d, f, rrf(d, f)
+        for w in FW:
+            arms["rrf_fts%g" % w][q] = rrf(d, f, weights=(1.0, w))
         exp[q] = ex
         pops.setdefault(pop, set()).add(q)
     if detail is not None:
@@ -244,13 +265,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--embed-url")
     ap.add_argument("--bin", default="bin/japanosint")
-    ap.add_argument("--queries", default="../docs/routing-eval.tsv")
+    ap.add_argument("--queries", default="../docs/routing-eval.tsv",
+                    help="one file or a comma-separated list")
     ap.add_argument("--ks", default="5,10,20")
     ap.add_argument("--query-prefix", default="")
     ap.add_argument("--doc-prefix", default="")
     ap.add_argument("--typed", action="store_true",
                     help="oracle type filter (see evaluate): rank within the "
                     "route type of the expected pivots")
+    ap.add_argument("--cjk-bigram", action="store_true",
+                    help="segment CJK runs into character bigrams for the keyword arm (cards and queries)")
+    ap.add_argument("--fts-only", action="store_true",
+                    help="no embedding server: report the keyword arm only (dense and rrf rows are zeros)")
     ap.add_argument("--out")
     ap.add_argument("--misses", help="TSV: per query, the rank of its worst "
                     "expected id on each arm (0 = not retrieved at all)")
@@ -259,21 +285,27 @@ def main():
     if a.selftest:
         selftest()
         return 0
-    if not a.embed_url:
+    if not a.embed_url and not a.fts_only:
         print("embed_eval: --embed-url required (no offline substitute)",
               file=sys.stderr)
         return 2
     ks = [int(x) for x in a.ks.split(",")]
     cards, types = load_cards(a.bin)
-    queries, skipped = load_queries(a.queries, {c[0] for c in cards})
+    queries, skipped = [], 0
+    for path in a.queries.split(","):       # several files: one population per language
+        qs, sk = load_queries(path, {c[0] for c in cards})
+        queries += qs
+        skipped += sk
     if not cards or not queries:
         print("embed_eval: no cards or no queries", file=sys.stderr)
         return 1
-    mid = model_id(a.embed_url)
+    mid = "fts-only" if a.fts_only else model_id(a.embed_url)
     detail = [] if a.misses else None
-    rows = evaluate(lambda t: embed_all(a.embed_url, t), cards, queries, ks,
-                    a.query_prefix, a.doc_prefix, detail,
-                    types if a.typed else None)
+    emb = (lambda t: [[1.0] for _ in t]) if a.fts_only else (lambda t: embed_all(a.embed_url, t))
+    rows = evaluate(emb, cards, queries, ks, a.query_prefix, a.doc_prefix, detail,
+                    types if a.typed else None, a.cjk_bigram)
+    if a.fts_only:
+        rows = [r for r in rows if r[0] == "fts"]
     if a.misses:
         with open(a.misses, "w", encoding="utf-8") as fh:
             fh.write("population\tquery\texpected\tdense\tfts\trrf\n")
