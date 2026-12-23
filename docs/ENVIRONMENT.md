@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-592 variables. A first-boot subset, with example values, is in `.env.example`.
+593 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
@@ -376,6 +376,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_STORY_BUDGET_MS` |  | `1..INT_MAX` | `core/story.c` |
 | `JO_STORY_HOOK` |  |  | `core/story.c` |
 | `JO_STORY_MAX_MEMBERS` |  | `1..INT_MAX` | `core/story.c` |
+| `JO_SVEC_FTS_WEIGHT` |  | `0.05..1.0` | `core/service_vec.c` |
 | `JO_SVEC_MAX_PER_RUN` |  | `0..LONG_MAX` | `core/service_vec.c` |
 | `JO_SVEC_RUN_SEC` | `3600` | `0..86400` | `core/service_vec_pod.c` |
 | `JO_SWEEP_LIMIT` | `10000` | `1..INT_MAX` | `core/sweepapi.c` |
