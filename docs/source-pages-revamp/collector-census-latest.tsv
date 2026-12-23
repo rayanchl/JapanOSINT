@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 257706 sources)
+# collector census - ./bin/japanosint --collector-census (registry 258428 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	4	enrichment:4
@@ -107,7 +107,7 @@ eg_health	1	health:1
 eg_microdata	1	microdata:1
 eg_statistics	6	statistics:6
 energy	77	energy-grid:71;commodities:3;statistics:3
-environment	259	environment:96;weather:46;:26
+environment	264	environment:101;weather:46;:26
 es_government	8	government:8
 es_opendata	57	opendata:57
 et_aid	2	aid:2
@@ -188,7 +188,7 @@ gnews_monitors	70	news:70
 government	131	government:102;:11;environment:8
 gr_government	2	government:2
 gr_procurement	1	procurement:1
-health	192	health:67;clinical:53;literature:25
+health	196	health:71;clinical:53;literature:25
 hk_courts	18	legal:18
 hk_finance	6	finance:6
 hp2_asia_central	15	government:14;safety:1
@@ -692,6 +692,16 @@ hp3b93_camus	24	infrastructure:24
 hp3b93_jpcam	7	infrastructure:7
 hp3b94_parties	133	politics:133
 hp3b94_unions	70	labour:70
+hp3b95_jpgeo	17	transport:7;disaster:4;geospatial:2
+hp3b95_jpmlit	92	transport:92
+hp3b95_jpstats	11	maritime-safety:7;finance:2;transport:2
+hp3b96_jpdisaster	12	environment:12
+hp3b96_jpwater	23	environment:23
+hp3b97_jpcorp	91	legal:54;finance:19;corporate:18
+hp3b97_jplegal2	278	legal:113;disciplinary:96;procurement:28
+hp3b97_jplic	86	legal:64;environment:19;government:3
+hp3b97_jpproc	60	procurement:60
+hp3b97_jpprop	41	geospatial:23;government:18
 hp_americas_deep	20	government:14;economy:3;health:2
 hp_apac_deep	18	government:14;economy:3;legal:1
 hp_chain_finance	20	cyber:12;economy:8
@@ -778,7 +788,7 @@ jp_gov_prefectures	40	local-gov:39;procurement:1
 jp_gov_tokyo	88	opendata:45;local-gov:43
 jp_government	36	government:36
 jp_infrastructure	1	infrastructure:1
-jp_local	182	opendata:59;weather:57;government:44
+jp_local	183	opendata:59;weather:57;government:44
 jp_opendata	36	opendata:36
 jp_prefectural	185	disaster:76;opendata:12;transport:12
 jp_research	143	science:109;research:34
@@ -913,7 +923,7 @@ ro_opendata	35	opendata:35
 rw_aid	2	aid:2
 rw_company-registry	1	company-registry:1
 rw_statistics	3	statistics:3
-safety	11	:11
+safety	12	:11;safety:1
 sanctions	54	government:34;sanctions:8;safety:6
 sasia_gov	25	news:18;economy:7
 sasia_hazard	10	hazard:10
