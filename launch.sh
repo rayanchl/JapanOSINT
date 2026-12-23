@@ -324,6 +324,7 @@ ${G}POD SELECTION (./launch.sh up ...)${NC}
   --no-web           don't start the web pod (the site)
   --maint            after server is up, run llm-enricher once (warm graph)
   --rebuild          make clean && make (full)        --force  skip make-guard
+                     (or the commands: ./launch.sh forcemake | forceup)
   --port N  --web-port N  --db PATH  --env-file PATH  --model PATH
 
 ${G}SERVER / RUNTIME POD  (read by bin/japanosint)${NC}
@@ -403,9 +404,17 @@ cmd_freeze(){
   pkill -f "llama-server.* --port $LLAMA_SUGGEST_PORT " 2>/dev/null && ok "killed stray suggest llama-server" || true
   web_stop
   # concurrent build guard (don't trample another editor/agent compiling native/)
-  if pgrep -fl "make .*-j|cc1 .*native|clang .*native/" >/dev/null 2>&1; then
-    if [ "$FORCE" = 1 ]; then warn "concurrent make detected — proceeding (--force)"
-    else die "a 'make' is compiling native/ (concurrent session). Close it or pass --force."; fi
+  # Only a make/compiler whose working directory is THIS checkout's native/
+  # counts: builds in worktrees or elsewhere don't touch our objects, and a
+  # command-line match ("make .*-j") also caught shell loops merely naming make.
+  local busy="" p cwd
+  for p in $(pgrep -x make 2>/dev/null) $(pgrep -x cc1 2>/dev/null) $(pgrep -x clang 2>/dev/null); do
+    cwd="$(readlink "/proc/$p/cwd" 2>/dev/null)" || continue
+    case "$cwd/" in "$NATIVE"/*) busy="$p"; break ;; esac
+  done
+  if [ -n "$busy" ]; then
+    if [ "$FORCE" = 1 ]; then warn "concurrent make detected (pid $busy) — proceeding (--force)"
+    else die "a 'make' is compiling native/ (pid $busy, concurrent session). Close it, or run ./launch.sh forcemake / forceup."; fi
   fi
   ok "freeze complete"
 }
@@ -1156,6 +1165,10 @@ cmd_up(){
 case "$CMD" in
   up)           cmd_up ;;
   build)        cmd_freeze; cmd_build ;;
+  # Build (forcemake) or bring everything up (forceup) past the make-guard,
+  # i.e. `build --force` / `up --force` without remembering the flag.
+  forcemake)    FORCE=1; cmd_freeze; cmd_build ;;
+  forceup)      FORCE=1; cmd_up ;;
   serve|server) cmd_serve ;;
   web)          cmd_web ;;
   web-stop)     web_stop ;;
@@ -1173,5 +1186,5 @@ case "$CMD" in
   freeze)       cmd_freeze ;;
   preflight)    media_preflight ;;
   tags|help)    cmd_tags ;;
-  *) die "unknown command '$CMD' (up|build|serve|web|web-stop|llama|maint|status|stack|down|logs|tags)";;
+  *) die "unknown command '$CMD' (up|forceup|build|forcemake|serve|web|web-stop|llama|maint|status|stack|down|logs|tags)";;
 esac
