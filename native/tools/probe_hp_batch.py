@@ -298,7 +298,9 @@ def row_body(r, entity=None, shift=0):
     dflt = o.get("probe_entity") or PROBE_ENTITY
     body = TOKEN_RE.sub(lambda m: entity if entity is not None else dflt, body)
     body = expand_runtime(body, r, shift)
-    ct = o.get("content_type") or "Content-Type: application/json"
+    # A form row submits what the form does (hpengine.h form_url).
+    ct = o.get("content_type") or ("Content-Type: application/x-www-form-urlencoded"
+                                   if o.get("form_url") else "Content-Type: application/json")
     name, _, val = ct.partition(":")
     return body, {name.strip(): val.strip()}
 
@@ -313,7 +315,7 @@ def row_body(r, entity=None, shift=0):
 HOST_GAP_MS = 1000
 
 
-def fetch(url, extra, timeout=None, body=None, mode=None):
+def fetch(url, extra, timeout=None, body=None, mode=None, session=None):
     """This row's request as the ENGINE makes it (jo_http.engine_headers):
     the row's declared headers, the engine's default Accept for the row's
     MODE — `application/json` for json only, libcurl's `*/*` otherwise; this
@@ -327,7 +329,7 @@ def fetch(url, extra, timeout=None, body=None, mode=None):
     THIS is the gate that decides whether a row ships."""
     jo_http.PACER.gap_ms = HOST_GAP_MS
     st, ct, raw, _h = jo_http.request(url, extra, timeout or VF.TIMEOUT, body,
-                                      MAXBYTES, mode=mode)
+                                      MAXBYTES, mode=mode, session=session)
     return st, ct, raw
 
 
@@ -1000,6 +1002,37 @@ def _judge(r, url, shift=0, entity=None):
     body's tokens), so both answers are counted by the same rules."""
     sid, url = r["id"], expand_runtime(url, r, shift)
     o, _dups, _junk = parse_opts(r["opts"])
+    # session=1 / form_url: one cookie jar for this row's requests, as one run
+    # of the row has (lib/hpengine.h; core/httpclient.h http_client_new_session).
+    sess = jo_http.Session() if (o.get("session") == "1" or o.get("form_url")) else None
+    form = None
+    if o.get("form_url"):
+        # hp_form_hop(): GET the form on the session, the row's headers minus
+        # Accept/Content-Type, read its <input>s; a form that cannot be read,
+        # or lacks a declared field, fails the row before the search is sent.
+        furl = expand_runtime(o["form_url"], r, shift)
+        furl = TOKEN_RE.sub(lambda m: urllib.parse.quote(entity if entity is not None
+                                                         else (o.get("probe_entity") or PROBE_ENTITY),
+                                                         safe=""), furl)
+        fh = {k: v for k, v in row_headers(r).items()
+              if k.lower() not in ("accept", "content-type")}
+        fh["Accept"] = jo_http.FORM_ACCEPT
+        try:
+            _fst, _fct, fpage = fetch(furl, fh, row_timeout(r), session=sess)
+        except urllib.error.HTTPError as e:
+            return (sid, furl, "FORM_ERR", "", 0, e.code, 0, str(e.reason)[:60])
+        except jo_http.NeedsCredential as e:
+            return (sid, furl, "GATED", "", 0, 0, 0, str(e)[:60])
+        except Exception as e:
+            return (sid, furl, "FORM_ERR", "", 0, 0, 0, ("%s: %s" % (type(e).__name__, e))[:60])
+        form = jo_http.form_inputs(fpage)
+        tmpls = [r["url"], o.get("post_body"), o.get("next_body"), o.get("next_tmpl"),
+                 o.get("detail_url")] + [o.get(k) for k in ("header1", "header2", "header3")]
+        miss = jo_http.form_missing(form, o.get("form_fields"), tmpls)
+        if miss:
+            return (sid, furl, "FORM_MISSING", "", 0, _fst, len(fpage),
+                    ("%d input(s); missing %s" % (len(form), ", ".join(miss)))[:120])
+        url = jo_http.form_expand(url, form, o.get("form_fields"))
     if o.get("index_url") and o.get("index_href_must"):
         # hp_run resolves the data URL from a landing page before anything
         # else (lib/hpengine.c, index_url): GET it, take the FIRST anchor whose
@@ -1009,7 +1042,7 @@ def _judge(r, url, shift=0, entity=None):
         # fails here the way it fails there.
         try:
             _st, _ct, page = fetch(o["index_url"], row_headers(r), row_timeout(r),
-                                   mode=r["mode"])
+                                   mode=r["mode"], session=sess)
         except Exception as e:
             return (sid, o["index_url"], "INDEX_ERR", "", 0, 0, 0, ("%s: %s" % (type(e).__name__, e))[:60])
         hrefs = re.findall(r"""<a\b[^>]*?\bhref\s*=\s*["']([^"']+)["']""",
@@ -1021,10 +1054,15 @@ def _judge(r, url, shift=0, entity=None):
         url = urllib.parse.urljoin(o["index_url"], hit)
     body, bh = row_body(r, entity, shift)
     hdrs = row_headers(r)
+    if form is not None:
+        body = jo_http.form_expand(body, form, o.get("form_fields"))
+        hdrs = {k: jo_http.form_expand(v, form, o.get("form_fields"), header=True)
+                for k, v in hdrs.items()}
     for k, v in bh.items():
         hdrs.setdefault(k, v)            # a declared header wins, as in hp_run
     try:
-        status, ctype, raw = fetch(url, hdrs, row_timeout(r), body, mode=r["mode"])
+        status, ctype, raw = fetch(url, hdrs, row_timeout(r), body, mode=r["mode"],
+                                   session=sess)
     except urllib.error.HTTPError as e:
         # A 401/403 whose body is a JS CHALLENGE (or a rate-limit page) is
         # named as one, as lib/hpengine.c names it: the remedy is not a
@@ -1290,17 +1328,41 @@ def self_test():
         "/gz": (200, "application/json", __import__("gzip").compress(b'[{"id":1},{"id":2}]')),
     }
 
+    # A WebForms-shaped search (lib/hpengine.h form_url): GET /form sets the
+    # session cookie and renders hidden state; POST /search answers only with
+    # that cookie AND that state in the body, else 403.
+    form_page = (b'<form method="post"><input type="hidden" name="__VIEWSTATE" '
+                 b'value="dDw+&amp;x/y=="><INPUT TYPE=HIDDEN NAME=__EVENTVALIDATION '
+                 b'VALUE=ev1><input type="text" name="q"></form>')
+    posts = []
+
     class H(http.server.BaseHTTPRequestHandler):
-        def do_GET(self):
-            seen[self.path] = dict(self.headers.items())
-            st, ct, b = bodies.get(self.path, (404, "text/plain", b"no"))
+        def _send(self, st, ct, b, extra=()):
             self.send_response(st)
             self.send_header("Content-Type", ct)
-            if self.path == "/gz":
-                self.send_header("Content-Encoding", "gzip")
+            for k, v in extra:
+                self.send_header(k, v)
             self.send_header("Content-Length", str(len(b)))
             self.end_headers()
             self.wfile.write(b)
+
+        def do_GET(self):
+            seen[self.path] = dict(self.headers.items())
+            if self.path in ("/form", "/form-nostate"):
+                return self._send(200, "text/html",
+                                  form_page if self.path == "/form" else b"<form></form>",
+                                  [("Set-Cookie", "SID=s1; Path=/")])
+            st, ct, b = bodies.get(self.path, (404, "text/plain", b"no"))
+            self._send(st, ct, b, [("Content-Encoding", "gzip")] if self.path == "/gz" else ())
+
+        def do_POST(self):
+            n = int(self.headers.get("Content-Length") or 0)
+            body = self.rfile.read(n).decode("latin-1")
+            posts.append((self.headers.get("Cookie"), self.headers.get("Content-Type"), body))
+            if self.headers.get("Cookie") == "SID=s1" and \
+                    "__VIEWSTATE=dDw%2B%26x%2Fy%3D%3D" in body:
+                return self._send(200, "application/json", b'{"results":[{"id":1},{"id":2}]}')
+            self._send(403, "text/plain", b"no session")
 
         def log_message(self, *a):
             pass
@@ -1332,6 +1394,32 @@ def self_test():
         check("an ordinary CF 403 (challenge-platform script) stays HTTP_ERR",
               verify(row("/cf403"))[2], "HTTP_ERR")
         check("a gzip body is decoded", verify(row("/gz"))[4], 2)
+        # form_url: the cookie and the hidden state reach the search POST
+        fopts = ("form_url=%s/form;post_body=__VIEWSTATE={form:__VIEWSTATE}&q=x;"
+                 "array_path=results" % base)
+        res = verify(row("/search", "json", fopts))
+        check("form row: session cookie + lifted state -> PASS", res[2], "PASS")
+        check("form row: both records", res[4], 2)
+        check("form row: the POST carried the session cookie",
+              posts[-1][0] if posts else None, "SID=s1")
+        check("form row: posted as the form's content type",
+              posts[-1][1] if posts else None, "application/x-www-form-urlencoded")
+        res = verify(row("/search", "json", "form_url=%s/form;form_fields=__EVENTVALIDATION, "
+                         "__VIEWSTATE;post_body={form};array_path=results" % base))
+        check("{form} with form_fields: names in order, encoded",
+              posts[-1][2] if posts else None,
+              "__EVENTVALIDATION=ev1&__VIEWSTATE=dDw%2B%26x%2Fy%3D%3D")
+        check("{form} row PASS", res[2], "PASS")
+        res = verify(row("/search", "json", fopts.replace("/form;", "/form-nostate;")))
+        check("form page lacking a declared field is FORM_MISSING", res[2], "FORM_MISSING")
+        n_posts = len(posts)
+        verify(row("/search", "json", fopts.replace("/form;", "/form-nostate;")))
+        check("FORM_MISSING sends no search", len(posts), n_posts)
+        res = verify(row("/search", "json", "post_body=__VIEWSTATE=dDw%2B%26x%2Fy%3D%3D;"
+                         "content_type=Content-Type: application/x-www-form-urlencoded;"
+                         "array_path=results"))
+        check("no session: the state alone is refused (cookie not invented)",
+              (res[2], res[5]), ("HTTP_ERR", 403))
     finally:
         HOST_GAP_MS = gap
         srv.shutdown()

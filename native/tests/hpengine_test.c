@@ -74,7 +74,7 @@ static const source_def *find_def(const char *id) {
 /* ── stub HTTP: fixtures keyed by URL substring ──────────────────────────── */
 /* `len` is 0 for a text body (strlen) and the byte count for a binary one —
  * a ZIP holds NULs, which strdup would cut at the first. */
-typedef struct { const char *match, *body; long status; size_t len; } fixture;
+typedef struct { const char *match, *body; long status; size_t len; const char *set_cookie; } fixture;
 static fixture g_fx[16];
 static int g_nfx = 0;
 static char g_last_url[2048];
@@ -84,6 +84,17 @@ static int  g_ncalls = 0;
 /* The headers of EACH call, in order — a later page's request must be checked
  * on its own, and g_last_hdrs only ever holds the final one. */
 static char g_call_hdrs[16][512];
+/* SESSIONS (hpengine.h `session`, `form_url`). core/httpclient.c is not
+ * linked, so a session client is this stub: ONE cookie, which a fixture with
+ * `set_cookie` sets and every later request through the same client carries
+ * (recorded per call in g_call_cookie). A request on no client (ctx.http is
+ * NULL here) carries none — exactly what a non-session run's requests share. */
+struct http_client { char cookie[128]; };
+static char g_call_cookie[16][128];
+static int  g_sess_new, g_sess_free, g_sess_absorb;
+http_client *http_client_new_session(void) { g_sess_new++; return calloc(1, sizeof(http_client)); }
+void http_client_free(http_client *c) { if (c) g_sess_free++; free(c); }
+void http_client_absorb(http_client *dst, const http_client *src) { (void)dst; if (src) g_sess_absorb++; }
 /* A fixture status that answers 304 Not Modified (no body) unless the request
  * carries `Cache-Control: no-cache`, and then 200 with the fixture's body: a
  * cache on the path answering for a page it never fetched, and the one retry
@@ -104,19 +115,25 @@ static int  g_fx_delay_ms = 0;
 static void fx_reset(void) { g_nfx = 0; g_ncalls = 0; g_last_url[0] = 0;
                              g_last_body[0] = 0; g_last_hdrs[0] = 0;
                              g_fx_tls = HTTP_TLS_NONE;
-                             memset(g_call_hdrs, 0, sizeof g_call_hdrs); }
+                             memset(g_call_hdrs, 0, sizeof g_call_hdrs);
+                             memset(g_call_cookie, 0, sizeof g_call_cookie); }
 static void fx_add(const char *match, long status, const char *body) {
-  if (g_nfx < 16) g_fx[g_nfx++] = (fixture){ match, body, status, 0 };
+  if (g_nfx < 16) g_fx[g_nfx++] = (fixture){ match, body, status, 0, NULL };
+}
+static void fx_add_cookie(const char *match, long status, const char *body, const char *cookie) {
+  if (g_nfx < 16) g_fx[g_nfx++] = (fixture){ match, body, status, 0, cookie };
 }
 static void fx_add_bin(const char *match, long status, const char *body, size_t len) {
-  if (g_nfx < 16) g_fx[g_nfx++] = (fixture){ match, body, status, len };
+  if (g_nfx < 16) g_fx[g_nfx++] = (fixture){ match, body, status, len, NULL };
 }
 
 int http_request(http_client *c, const char *method, const char *url,
                  const char *const *headers, const char *body, size_t body_len,
                  int timeout_ms, int retries, http_response *out) {
-  (void)c; (void)method; (void)timeout_ms; (void)retries;
+  (void)method; (void)timeout_ms; (void)retries;
   g_ncalls++;
+  if (g_ncalls <= 16)
+    snprintf(g_call_cookie[g_ncalls - 1], sizeof g_call_cookie[0], "%s", c ? c->cookie : "");
   if (g_fx_delay_ms > 0) {
     struct timespec d = { g_fx_delay_ms / 1000, (long)(g_fx_delay_ms % 1000) * 1000000L };
     nanosleep(&d, NULL);
@@ -138,6 +155,8 @@ int http_request(http_client *c, const char *method, const char *url,
               : strstr(url, g_fx[i].match) != NULL;
     if (hit) {
       out->status = g_fx[i].status;
+      if (c && g_fx[i].set_cookie)
+        snprintf(c->cookie, sizeof c->cookie, "%s", g_fx[i].set_cookie);
       /* No status, no body: the exchange never completed. */
       if (out->status == FX_TRANSPORT_FAIL) {
         out->status = 0; out->body = NULL; out->body_len = 0; return 1;
@@ -1488,6 +1507,33 @@ static const hp_source TZIPALL[] = {
 };
 HP_REGISTER_TABLE(TZIPALL)
 
+/* SESSIONS AND FORMS (hpengine.h `session`, `form_url`, `form_fields`). */
+static const hp_source TSESS[] = {
+  { .id = "TS_FORM", .name = "webforms search", .url = "https://x.test/ssearch",
+    .form_url = "https://x.test/sform",
+    .post_body = "__VIEWSTATE={form:__VIEWSTATE}&__EVENTVALIDATION={form:__EVENTVALIDATION}&q={q}",
+    .headers = { "X-Token: {form:__RequestVerificationToken}", NULL },
+    .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .record_type = "t-sform", .free_tier = 1, .description = "d" },
+  { .id = "TS_FORMFF", .name = "webforms {form} by form_fields", .url = "https://x.test/ssearch",
+    .form_url = "https://x.test/sform", .form_fields = "__EVENTVALIDATION, __VIEWSTATE",
+    .post_body = "{form}&q={q}",
+    .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .record_type = "t-sform", .free_tier = 1, .description = "d" },
+  { .id = "TS_FORMHID", .name = "webforms {form} every hidden", .url = "https://x.test/ssearch",
+    .form_url = "https://x.test/sform", .post_body = "{form}&q={q}",
+    .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .record_type = "t-sform", .free_tier = 1, .description = "d" },
+  { .id = "TS_SESS", .name = "session list + detail", .url = "https://x.test/sa?q={q}",
+    .session = 1, .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .detail_url = "https://x.test/sd/{v}", .detail_key = "id",
+    .record_type = "t-sess", .free_tier = 1, .description = "d" },
+  { .id = "TS_PLAIN", .name = "same endpoint, no session", .url = "https://x.test/sa?q={q}",
+    .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .detail_url = "https://x.test/sd/{v}", .detail_key = "id",
+    .record_type = "t-sess", .free_tier = 1, .description = "d" },
+};
+HP_REGISTER_TABLE(TSESS)
 /* Tests 72-74 (2026-12-19): three record shapes the engine could not read,
  * each measured on a live upstream and rejected as ENGINE_GAP in batch 93 (first numbered 89)
  * (docs/rejected-sources-batch93.camjpvendor.tsv / .osintcn.tsv).
@@ -8484,6 +8530,112 @@ int main(void) {
                                  "t-vj", "en", "[]");
     ok(n1 == -1 && n2 == -1 && n3 == 0,
        "70h: VJSON object-with-no-array page 1 is -1; \"*\" over an empty array is an honest 0");
+  }
+
+  /* 71. SESSIONS AND FORMS (hpengine.h `session`, `form_url`). */
+  {
+    static const char FORM[] =
+      "<html><!-- <input type=\"hidden\" name=\"__VIEWSTATE\" value=\"OLD\"> -->"
+      "<form method=\"post\"><input type=\"hidden\" name=\"__VIEWSTATE\" "
+      "value=\"dDw+a/b==&amp;\"><INPUT TYPE=HIDDEN NAME=__EVENTVALIDATION VALUE=ev1>"
+      "<input type='hidden' name='__RequestVerificationToken' value='rvt 9'>"
+      "<input type=\"text\" name=\"q\"></form></html>";
+    static const char ITEMS[] = "{\"items\":[{\"id\":\"1\",\"name\":\"A\"}]}";
+
+    /* 71a. the form's GET starts the session; the search POST carries the
+     *      cookie, the lifted state URL-encoded, and the form's content type */
+    fx_reset();
+    int s0 = g_sess_new, f0 = g_sess_free;
+    fx_add_cookie("/sform", 200, FORM, "ASP.NET_SessionId=s1");
+    fx_add("/ssearch", 200, ITEMS);
+    rc = run_source("TS_FORM", "smith");
+    ok(rc == 0 && g_ncap == 1 && g_ncalls == 2, "71a: form GET then search POST, one record");
+    ok(!g_call_cookie[0][0] && !strcmp(g_call_cookie[1], "ASP.NET_SessionId=s1"),
+       "71a: the cookie the form's GET set rides the search POST");
+    ok(!strcmp(g_last_body, "__VIEWSTATE=dDw%2Ba%2Fb%3D%3D%26&__EVENTVALIDATION=ev1&q=smith"),
+       "71a: {form:NAME} lifted (comment skipped, entities decoded) and URL-encoded");
+    ok(strstr(g_last_hdrs, "X-Token: rvt 9\n") != NULL,
+       "71a: {form:NAME} expands in a header too, as written (not URL-encoded)");
+    ok(strstr(g_last_hdrs, "Content-Type: application/x-www-form-urlencoded") != NULL,
+       "71a: a form row posts as the form does, not as JSON");
+    ok(strstr(g_call_hdrs[0], "Accept: text/html") && !strstr(g_call_hdrs[0], "Content-Type"),
+       "71a: the form page is asked for as HTML, with no body type");
+    ok(g_sess_new == s0 + 1 && g_sess_free == f0 + 1,
+       "71a: one jar for the run, discarded when the run ends");
+
+    /* 71b. {form} = form_fields, in their order */
+    fx_reset();
+    fx_add_cookie("/sform", 200, FORM, "S=1");
+    fx_add("/ssearch", 200, ITEMS);
+    rc = run_source("TS_FORMFF", "x");
+    ok(rc == 0 && !strcmp(g_last_body, "__EVENTVALIDATION=ev1&__VIEWSTATE=dDw%2Ba%2Fb%3D%3D%26&q=x"),
+       "71b: {form} sends form_fields, in form_fields order");
+    /* 71c. {form} with no form_fields = every hidden input, page order */
+    fx_reset();
+    fx_add("/sform", 200, FORM);
+    fx_add("/ssearch", 200, ITEMS);
+    rc = run_source("TS_FORMHID", "x");
+    ok(rc == 0 && !strcmp(g_last_body, "__VIEWSTATE=dDw%2Ba%2Fb%3D%3D%26&__EVENTVALIDATION=ev1"
+                                       "&__RequestVerificationToken=rvt%209&q=x"),
+       "71c: {form} alone sends every hidden input, in page order");
+
+    /* 71d. a form page lacking a declared field: a disclosed failure, the
+     *      search never sent */
+    fx_reset();
+    fx_add("/sform", 200, "<form><input type=hidden name=__VIEWSTATE value=v>"
+                          "<input type=hidden name=__RequestVerificationToken value=t></form>");
+    fx_add("/ssearch", 200, ITEMS);
+    rc = run_source("TS_FORM", "smith");
+    const cap *ff = NULL;
+    ok(rc < 0 && g_ncalls == 1, "71d: missing __EVENTVALIDATION -> rc<0, search not sent");
+    ok(cap_count("collector-fetch-failure", &ff) == 1 && ff &&
+       strstr(ff->props, "\"missing_fields\":[\"__EVENTVALIDATION\"]") &&
+       strstr(ff->props, "\"stage\":\"form_url\"") &&
+       strstr(ff->props, "\"url\":\"https://x.test/sform\""),
+       "71d: the notice names the form, the stage and the missing field");
+    ok(g_ncap == 1, "71d: nothing but the notice is stored");
+    /* 71e. {form} alone on a page with no hidden input */
+    fx_reset();
+    fx_add("/sform", 200, "<form><input name=q></form>");
+    rc = run_source("TS_FORMHID", "x");
+    ok(rc < 0 && g_ncalls == 1 && cap_count("collector-fetch-failure", NULL) == 1,
+       "71e: {form} with no hidden input on the page is a disclosed failure");
+    /* 71f. the form page refused */
+    fx_reset();
+    fx_add("/sform", 503, "<html>busy</html>");
+    rc = run_source("TS_FORM", "smith");
+    ff = NULL;
+    ok(rc < 0 && g_ncalls == 1 && cap_count("collector-fetch-failure", &ff) == 1 && ff &&
+       strstr(ff->props, "\"http_status\":503") && !strstr(ff->props, "missing_fields"),
+       "71f: a refused form page is a disclosed failure with its status");
+
+    /* 71g. session=1: the cookie the list set rides the detail hop */
+    fx_reset();
+    fx_add_cookie("/sa?q=", 200, ITEMS, "SID=s1");
+    fx_add("/sd/1", 200, "{\"x\":1}");
+    rc = run_source("TS_SESS", "a");
+    ok(rc == 0 && g_ncalls == 2 && !g_call_cookie[0][0] && !strcmp(g_call_cookie[1], "SID=s1"),
+       "71g: session=1 carries request 1's cookie to request 2 (the detail hop)");
+    /* 71h. no leakage: another row, and the same row's next run, start empty */
+    fx_reset();
+    fx_add_cookie("/sa?q=", 200, ITEMS, "SID=s2");
+    fx_add("/sd/1", 200, "{\"x\":1}");
+    rc = run_source("TS_PLAIN", "a");
+    ok(rc == 0 && g_ncalls == 2 && !g_call_cookie[0][0] && !g_call_cookie[1][0],
+       "71h: a row without session keeps no cookie, and sees none of TS_SESS's");
+    fx_reset();
+    fx_add("/sa?q=", 200, ITEMS);
+    fx_add("/sd/1", 200, "{\"x\":1}");
+    rc = run_source("TS_SESS", "a");
+    ok(rc == 0 && !g_call_cookie[0][0] && !g_call_cookie[1][0],
+       "71h: the next run of the session row starts with an empty jar");
+    ok(g_sess_new == g_sess_free && g_sess_absorb == g_sess_new,
+       "71h: every jar was freed and its run folded into the caller's client");
+    char *dj = hp_describe_json("TS_FORMFF");
+    ok(dj && strstr(dj, "\"form_url\":\"https://x.test/sform\"") &&
+       strstr(dj, "\"form_fields\":\"__EVENTVALIDATION, __VIEWSTATE\""),
+       "71i: hp_describe_json lists form_url and form_fields");
+    free(dj);
   }
 
   /* 72. OBJECT MAP (hp_source.object_map). Ibaraki's itv.json is an object

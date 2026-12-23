@@ -62,6 +62,30 @@ void         http_easy_harden(void *curl_easy);
 http_client *http_client_new(void);
 void         http_client_free(http_client *);
 
+/* A SESSION client: http_client_new() plus ONE in-memory cookie jar that
+ * every request made through it shares — cookies a response sets (on any
+ * redirect hop too) go back on the client's later requests, by libcurl's own
+ * cookie rules (domain, path, secure, expiry). For an upstream that needs the
+ * cookie its first page sets: an ASP.NET or Java portal whose search form
+ * POST is refused without the session the form's GET started
+ * (lib/hpengine.h `session` / `form_url`).
+ *   - the jar lives exactly as long as the client: nothing is read from or
+ *     written to disk, and http_client_free() discards it;
+ *   - no two clients share a jar, so a run that makes its own session client
+ *     cannot see, or leak, another run's cookies;
+ *   - it may be used from several threads (the jar is locked); it never uses
+ *     the thread's connection cache (see thread_share() in httpclient.c);
+ *   - a response memo is never consulted for it (an answer depends on
+ *     cookies the memo key does not see).
+ * NULL when the linked libcurl has no cookie support. */
+http_client *http_client_new_session(void);
+int          http_client_is_session(const http_client *c);
+
+/* core/host_cookies.def: every request to a listed host — session client or
+ * not — carries that host's consent cookie(s), host-only, so a redirect to
+ * another host does not. One table, read by tools/jo_http.py as well; see its
+ * header for what an entry may and may not be. */
+
 /* A RESPONSE MEMO: answers a request that was already answered, without
  * sending it again. For a caller that knows several of its runs ask the SAME
  * question — a fused platform family (core/source_family.h), whose twin rows

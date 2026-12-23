@@ -597,13 +597,16 @@ char *entityapi_search_hybrid(db_handle *db, const char *q, const char *type,
     free(plain);
     if (!o) return NULL;
     cJSON *meta = cJSON_GetObjectItem(o, "meta");
-    cJSON *arms = cJSON_CreateObject();
-    cJSON *fa = cJSON_AddObjectToObject(arms, "fts");
-    cJSON_AddBoolToObject(fa, "used", 1);
-    cJSON *va = cJSON_AddObjectToObject(arms, "vector");
-    cJSON_AddBoolToObject(va, "used", 0);
-    cJSON_AddStringToObject(va, "reason", why);
-    cJSON_AddStringToObject(arms, "mode", "fts");
+    /* The one arms shape (lib/vecindex.h). No fusion ran, so window, fused
+     * and the FTS hit count are null (the plain answer's page meta carries
+     * its own total); vector.error is the reason. vector.reason is the key
+     * the client read before the shape was unified, kept beside it. */
+    vecindex_arms ar = { .mode = "fts", .window = 0, .fts_used = 1,
+                         .fts_hits = -1, .fts_total = -1, .vec_used = 0,
+                         .vec_hits = 0, .vec_index = entity_vec_spec.table,
+                         .vec_error = why, .fused = -1 };
+    cJSON *arms = vecindex_arms_json(&ar);
+    cJSON_AddStringToObject(cJSON_GetObjectItem(arms, "vector"), "reason", why);
     if (meta) cJSON_AddItemToObject(meta, "arms", arms);
     else cJSON_Delete(arms);
     char *js = cJSON_PrintUnformatted(o);
@@ -693,6 +696,7 @@ char *entityapi_search_hybrid(db_handle *db, const char *q, const char *type,
   }
   sqlite3_finalize(es);
   sqlite3_finalize(ex);
+  int fused_n = f.n;
   vecindex_fused_free(&f);
   if (is_operator) search_breach_exact(db, q, type, lim, results);
 
@@ -704,23 +708,15 @@ char *entityapi_search_hybrid(db_handle *db, const char *q, const char *type,
   cJSON_AddBoolToObject(fl, "q_applied", 1);
   add_page_meta(o, lim, off, live, fl);
   cJSON *meta = cJSON_GetObjectItem(o, "meta");
-  cJSON *arms = cJSON_AddObjectToObject(meta, "arms");
-  cJSON_AddStringToObject(arms, "mode", "hybrid");
-  cJSON_AddStringToObject(arms, "fusion", "rrf");
-  cJSON_AddNumberToObject(arms, "rrf_k", VECINDEX_RRF_K);
-  cJSON_AddNumberToObject(arms, "window", ENTITY_HYBRID_ARM_K);
+  vecindex_arms ar = { .mode = "hybrid", .window = ENTITY_HYBRID_ARM_K,
+                       .fts_used = nf >= 0, .fts_hits = nf, .fts_total = fts_total,
+                       .vec_used = 1, .vec_hits = nv,
+                       .vec_index = entity_vec_spec.table, .fused = fused_n };
+  cJSON *arms = vecindex_arms_json(&ar);
+  cJSON_AddItemToObject(meta, "arms", arms);
   cJSON_AddStringToObject(arms, "total_is",
       "the fused window: each arm's top `window` hits, union; fts.total is "
       "every FTS match");
-  cJSON *fa = cJSON_AddObjectToObject(arms, "fts");
-  cJSON_AddBoolToObject(fa, "used", nf >= 0);
-  cJSON_AddNumberToObject(fa, "hits", nf > 0 ? nf : 0);
-  if (fts_total >= 0) cJSON_AddNumberToObject(fa, "total", (double)fts_total);
-  else cJSON_AddNullToObject(fa, "total");
-  cJSON *va = cJSON_AddObjectToObject(arms, "vector");
-  cJSON_AddBoolToObject(va, "used", 1);
-  cJSON_AddNumberToObject(va, "hits", nv);
-  cJSON_AddStringToObject(va, "index", entity_vec_spec.table);
   cJSON_AddNumberToObject(arms, "stale_skipped", stale);
   char *js = cJSON_PrintUnformatted(o);
   cJSON_Delete(o);
