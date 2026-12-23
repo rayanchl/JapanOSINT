@@ -45,6 +45,8 @@ static const route_row ROUTES[] = {
   R(RM_ANY,  "/api/search/analyze",      RG_TENANT, RR_LOOP,   0, "search-analyze"),
   R(RM_ANY,  "/api/search/suggest",      RG_AUTH,   RR_WORKER, 0, "search-suggest"),
   R(RM_ANY,  "/api/search/runs",         RG_TENANT, RR_LOOP,   0, "search-runs"),
+  /* A contacted host's icon, fetched by the server (core/favicon.h). */
+  R(RM_GET,  "/api/search/icon",         RG_AUTH,   RR_WORKER, 0, "search-icon"),
   R(RM_ANY,  "/api/search/results/:id",  RG_TENANT, RR_LOOP,   0, "search-result"),
   /* The owner's answer to a run paused for entity review (core/progress.h). */
   R(RM_POST, "/api/search/:id/review",   RG_TENANT, RR_LOOP,   0, "search-review"),

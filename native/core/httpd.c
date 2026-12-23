@@ -49,6 +49,7 @@
 #include "station_merges.h"    /* /api/admin/station-merges */
 #include "report_template.h"   /* /api/reports/template */
 #include "cameraproxy.h"
+#include "favicon.h"         /* GET /api/search/icon: a host's icon, via the server */
 #include "uploadapi.h"
 #include "ffmpeg.h"
 #include "docmeta.h"
@@ -1671,7 +1672,8 @@ static int export_offload(hs_conn *c, exp_arg *ea) {
  * resolver for a TXT record. All three ran inline until 2026-12-05. */
 typedef enum { OB_GEOCODE, OB_REVERSE, OB_PLATEAU, OB_PROBE, OB_CAMPROXY,
                OB_BREACH_SEARCH, OB_BREACH_RESCAN, OB_WORLDMOB, OB_WIND,
-               OB_EVIDENCE_RAW, OB_STILL_RAW, OB_BREACH_VERIFY } ob_kind;
+               OB_EVIDENCE_RAW, OB_STILL_RAW, OB_BREACH_VERIFY,
+               OB_FAVICON } ob_kind;
 
 typedef struct {
   hs_mgr *mgr; unsigned long cid;
@@ -1776,6 +1778,26 @@ static void *ob_thread(void *vp) {
       db_worker_close(&own);
       if (ej) wakeup_reply_big(a->mgr, a->cid, ist, ej);   /* consumes ej */
       else    wakeup_reply_raw(a->mgr, a->cid, img, ilen, ict);
+      break;
+    }
+    case OB_FAVICON: {           /* s1 = host (core/favicon.h) */
+      unsigned char *img = NULL; size_t ilen = 0;
+      char ict[24] = {0};
+      int st = favicon_get(a->s1, &img, &ilen, ict, sizeof ict);
+      if (st == 200 && img) {
+        char hdr[WRAW_HDR_MAX];
+        /* A sniffed raster type only (never SVG), nosniff, and a private
+         * cache: the client asks once per host per day at most. */
+        snprintf(hdr, sizeof hdr,
+          "Content-Type: %s\r\nX-Content-Type-Options: nosniff\r\n"
+          "Content-Security-Policy: default-src 'none'\r\n"
+          "Cache-Control: private, max-age=86400\r\n", ict);
+        wakeup_reply_hdr(a->mgr, a->cid, img, ilen, hdr);   /* takes img */
+      } else {
+        free(img);
+        wakeup_reply(a->mgr, a->cid, st == 400 ? 400 : 404,
+                     st == 400 ? "{\"error\":\"bad_host\"}" : "{\"error\":\"no_icon\"}");
+      }
       break;
     }
     case OB_WORLDMOB: {          /* s1 = live|aircraft|route|resolve, s2 = arg */
@@ -3758,6 +3780,21 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
                                   mv[0] == '1' || mv[0] == 't', cv, &rst);
       if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
       reply_json(c, rst, body); free(body); return;
+    }
+    /* GET /api/search/icon?host=<name> — the host's own icon, fetched by the
+     * server so the browser never contacts the host or a favicon service
+     * (core/favicon.h); 404 when it has none. Off-loop: a cache miss is up to
+     * two fetches at a 10 s timeout. */
+    if (eq(u, "/api/search/icon")) {
+      char hv[256] = {0};
+      int hl = hs_get_var(&hm->query, "host", hv, sizeof hv);
+      if (hl < 0 || !favicon_valid_host(hv)) {
+        reply_json(c, 400, "{\"error\":\"bad_host\"}"); return; }
+      ob_arg oa = {0};
+      oa.kind = OB_FAVICON;
+      snprintf(oa.s1, sizeof oa.s1, "%s", hv);
+      if (ob_offload(c, &oa)) return;
+      reply_busy(c); return;
     }
     /* POST /api/search/:id/review — {action: continue|finish|cancel,
      * entities?: [{value,type}], skip?: [{value,type}]}: the owner's answer to

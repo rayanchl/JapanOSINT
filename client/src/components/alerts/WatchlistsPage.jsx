@@ -4,7 +4,7 @@ import { LuEye, LuTrash2, LuPencil, LuX } from 'react-icons/lu';
 import { usePaged } from '../../hooks/useCases.js';
 import { api, errorMessage } from '../../api/client.js';
 import { useEntitySearch } from '../../hooks/useSearch.js';
-import { entityVisual } from '../../utils/entityVisuals.js';
+import { entityVisual, TAG_RADIUS } from '../../utils/entityVisuals.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import { canWriteWorkspace, readOnlyNote } from '../../auth/roles.js';
@@ -149,7 +149,7 @@ export default function WatchlistsPage() {
 function EntityChip({ id, label, type, onRemove }) {
   const v = type ? entityVisual(type) : null;
   return (
-    <span className={cx('inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[11px] font-mono', v ? v.color : 'border-osint-border text-osint-muted')}>
+    <span className={cx('inline-flex items-center gap-1 px-1.5 py-0.5 border text-[11px] font-mono', TAG_RADIUS, v ? v.color : 'border-osint-border text-osint-muted')}>
       {v && <span>{v.label}</span>}
       <span className="truncate max-w-[180px]" title={id}>{label || id}</span>
       {onRemove && <button type="button" onClick={onRemove} className="hover:text-neon-red" title={`Remove ${label || id}`}><LuX size={10} /></button>}
@@ -224,7 +224,7 @@ function WatchlistEditor({ open, watchlist, onClose, onSaved }) {
               return (
                 <li key={e.entity_id}>
                   <button type="button" disabled={on} onClick={() => add(e)} className="w-full flex items-center gap-2 px-2 py-1.5 text-left hover:bg-osint-panel disabled:opacity-40">
-                    <span className={cx('px-1.5 py-0.5 rounded border text-[10px]', v.color)}>{v.label}</span>
+                    <span className={cx('px-1.5 py-0.5 border text-[10px]', TAG_RADIUS, v.color)}>{v.label}</span>
                     <span className="text-sm text-osint-text flex-1 truncate">{e.value}</span>
                     <span className="text-[11px] text-osint-muted font-mono">{e.mention_count} mentions</span>
                   </button>

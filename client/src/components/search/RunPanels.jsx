@@ -14,11 +14,14 @@ import { useLink, useLinkContext, linkClass } from './LinkHover.jsx';
 import {
   runEntities, servicesForEntity, entitiesForService, entityKey, entityFacts, parseCoordinates, REL_LABEL,
 } from './links.js';
-import { serviceStatusView, callStatus, statusCounts, STATUS_VIEW } from './serviceStatus.js';
+import {
+  serviceStatusView, callStatus, statusCounts, STATUS_VIEW, liveSourceView, finalSourceStatus,
+} from './serviceStatus.js';
+import HostIcon from './HostIcon.jsx';
 import { formatPayload } from '../ui/jsonTokens.js';
 import { OutcomeText, ProvenanceLine } from './Outcome.jsx';
 import { SearchLinks, serviceDisplayName } from './pipeline.js';
-import { entityVisual } from '../../utils/entityVisuals.js';
+import { entityVisual, TAG_RADIUS } from '../../utils/entityVisuals.js';
 import { chipPop, skeletonBar } from './motionPresets.js';
 import { formatElapsed, isTimedRunning, queryingLabel, serviceElapsedMs } from './serviceTiming.js';
 
@@ -77,13 +80,13 @@ export function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9
  *   variant  'panel' (a rounded tile, inside the pipeline view) or 'strip'
  *            (a full-bleed section of the card, OSINTsaas's grey strips).
  *   speed    the fold speed: inner panels 'inner', card sections 'section'. */
-export function Collapsible({ icon: Icon, title, count, right, open, onToggle, children, className, variant = 'panel', speed = 'inner' }) {
+export function Collapsible({ icon: Icon, iconClassName, title, count, right, open, onToggle, children, className, variant = 'panel', speed = 'inner' }) {
   const strip = variant === 'strip';
   return (
     <section className={cx(strip ? 'border-t border-osint-border bg-search-strip' : 'rounded-lg border border-osint-border bg-search-strip', className)}>
       <button type="button" onClick={onToggle} aria-expanded={open}
         className={cx('w-full flex items-center gap-2 text-left', strip ? 'px-4 sm:px-6 pt-4 pb-2' : 'px-3 py-2.5')}>
-        {Icon && <Icon size={16} className="text-osint-muted flex-shrink-0" aria-hidden="true" />}
+        {Icon && <Icon size={16} className={cx(iconClassName || 'text-osint-muted', 'flex-shrink-0')} aria-hidden="true" />}
         <span className="search-serif text-sm font-medium text-osint-text">{title}</span>
         {count !== undefined && <span className="text-xs tabular-nums text-osint-muted">({count})</span>}
         <span className="ml-auto flex items-center gap-2">{right}</span>
@@ -136,7 +139,7 @@ function MiniEntity({ entity, discovered }) {
   const Icon = v.icon;
   const { state, bind } = useLink({ kind: 'entity', value: entity.value });
   return (
-    <span {...bind} className={cx('inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] max-w-[220px] transition-all', v.color, discovered && 'border-dashed', linkClass(state))}>
+    <span {...bind} className={cx('inline-flex items-center gap-1 border px-1.5 py-0.5 text-[10px] max-w-[220px] transition-all', TAG_RADIUS, v.color, discovered && 'border-dashed', linkClass(state))}>
       <Icon size={10} className="flex-shrink-0" />
       <span className="font-mono uppercase opacity-70">{entity.type ? v.label : 'query'}</span>
       <span className="truncate">{entity.value}</span>
@@ -310,19 +313,42 @@ export function EntitiesPanel({ snap, onPivot, defaultOpen = true }) {
 
 /* ============================= services ============================== */
 
-function SourceLine({ src }) {
-  // No status from the server is "status not reported", in a neutral colour:
-  // never green, which would claim an answer nobody reported.
-  const status = src.status || null;
-  const tone = status === 'ok' ? 'text-neon-green' : status ? 'text-accent' : 'text-osint-text';
+/** A source's mark: the live-status glyph for the vocabulary's own keys
+ *  (running = the spinner), a still hollow ring for an observation that is
+ *  not an outcome ("answered", "returned", not reported). */
+function SourceMark({ status }) {
+  if (STATUS_VIEW[status]) return <StatusMark status={status} size={9} />;
   return (
-    <span className="inline-flex items-center gap-1 rounded border border-osint-border bg-osint-bg/70 px-1.5 py-0.5 font-mono text-[10px]" title={src.detail || status || 'status not reported'}>
+    <span className="inline-flex w-[13px] justify-center" aria-hidden="true">
+      <span className="w-1.5 h-1.5 rounded-full border border-osint-muted" />
+    </span>
+  );
+}
+
+/** One source row, live or final, in one shape: its icon (only when the
+ *  server has one), its name, its mark, and what was measured. */
+function SourceLine({ src, live = false }) {
+  // Live rows carry `state` (progress.c sources_live); final rows carry the
+  // attribution's `status` (ok | empty | error). No status from the server is
+  // "status not reported", in a neutral colour: never green, which would
+  // claim an answer nobody reported.
+  const view = live ? liveSourceView(src) : { status: finalSourceStatus(src.status), label: src.status || 'status not reported' };
+  const tone = view.status === 'completed' ? 'text-neon-green' : (view.status === 'failed' || view.status === 'gated') ? 'text-accent' : 'text-osint-text';
+  const host = src.kind === 'source' ? src.host : src.name;
+  // `records` is null when the server could only attribute by HTTP host;
+  // printing 0 there would state a measurement nobody made.
+  const measured = typeof src.records === 'number' ? `${src.records} rec`
+    : typeof src.requests === 'number' && (src.requests > 0 || !live) ? `${src.requests} req`
+      : live ? '' : 'rec n/a';
+  return (
+    <span data-testid="source-line" data-state={live ? src.state : src.status || ''}
+      className={cx('inline-flex items-center gap-1 border border-osint-border bg-osint-bg/70 px-1.5 py-0.5 font-mono text-[10px]', TAG_RADIUS)}
+      title={[src.detail, src.kind === 'source' && src.host ? `via ${src.host}` : null].filter(Boolean).join(' · ') || view.label}>
+      <SourceMark status={view.status} />
+      <HostIcon host={host} size={11} />
       <span className={tone}>{src.name}</span>
       <span className="text-osint-muted">
-        {/* `records` is null when the server could only attribute by HTTP
-            host; printing 0 there would state a measurement nobody made. */}
-        {typeof src.records === 'number' ? `${src.records} rec` : typeof src.requests === 'number' ? `${src.requests} req` : 'rec n/a'}
-        {' · '}{status || 'status not reported'}
+        {measured}{measured ? ' · ' : ''}{view.label}
       </span>
     </span>
   );
@@ -330,20 +356,34 @@ function SourceLine({ src }) {
 
 const SOURCES_SHOWN = 5;
 
-function SourcesList({ sources }) {
+/** Every source, folded past SOURCES_SHOWN behind a counted toggle; rows the
+ *  engine could not keep are counted too (rule 2: never a silent slice). */
+function SourcesList({ sources, live = false, untracked = 0, label = 'Sources' }) {
   const [all, setAll] = useState(false);
   const shown = all ? sources : sources.slice(0, SOURCES_SHOWN);
   const hidden = sources.length - SOURCES_SHOWN;
   return (
-    <LinkLine icon={LuGlobe} label={`Sources (${sources.length})`}>
-      {shown.map((s) => <SourceLine key={s.name} src={s} />)}
+    <LinkLine icon={LuGlobe} label={`${label} (${sources.length + untracked})`}>
+      {shown.map((s, i) => <SourceLine key={`${s.kind || ''}|${s.name}|${i}`} src={s} live={live} />)}
       {hidden > 0 && (
         <button type="button" onClick={(e) => { e.stopPropagation(); setAll((v) => !v); }} className="rounded border border-osint-border px-1.5 py-0.5 text-[10px] text-osint-muted hover:text-accent">
           {all ? 'show less' : `${hidden} more`}
         </button>
       )}
+      {untracked > 0 && (
+        <span className="text-[10px] text-osint-muted" title="the engine keeps at most this many rows per service; the rest are counted, not listed">
+          +{untracked} more not listed by the engine
+        </span>
+      )}
     </LinkLine>
   );
+}
+
+/** Live counts by state for the card while running: "3 running · 5 waiting". */
+function liveSummary(rows) {
+  const c = {};
+  for (const r of rows) c[r.state] = (c[r.state] || 0) + 1;
+  return ['running', 'waiting'].filter((k) => c[k]).map((k) => `${c[k]} ${k}`).join(' · ');
 }
 
 function ServiceCard({ svc, snap, since = 0 }) {
@@ -355,9 +395,18 @@ function ServiceCard({ svc, snap, since = 0 }) {
   const byKey = new Map(ents.map((e) => [entityKey(e.value), e]));
   const calledFor = linked.filter((l) => l.rels.includes('called')).map((l) => byKey.get(l.key) || { type: null, value: l.key });
   const found = SearchLinks.entitiesDiscoveredBy(name, snap);
-  const sources = SearchLinks.sourcesOf(name, snap);
+  const finalSources = SearchLinks.sourcesOf(name, snap);
+  // What the service is asking right now (progress.c sources_live). Shown
+  // open while it runs; once it has settled the final attribution takes the
+  // hover reveal as before, and the live rows stand in only when the run has
+  // no final attribution for it.
+  const liveRows = Array.isArray(svc.sources_live) ? svc.sources_live : [];
+  const untracked = Number(svc.sources_live_untracked) || 0;
+  const showLive = view.live && (liveRows.length > 0 || untracked > 0);
+  const useLiveAfter = !view.live && finalSources.length === 0 && liveRows.length > 0;
+  const sources = useLiveAfter ? liveRows : finalSources;
   const hasCall = SearchLinks.callsOf(name, snap).length > 0;
-  const hasReveal = calledFor.length > 0 || found.length > 0 || sources.length > 0;
+  const hasReveal = calledFor.length > 0 || found.length > 0 || (sources.length > 0 && !showLive);
   // The card is a container: hovering it opens its cross-links but never
   // highlights it, so an entity tag inside lit on hover is the only ring.
   return (
@@ -367,7 +416,7 @@ function ServiceCard({ svc, snap, since = 0 }) {
       onClick={hasCall ? () => ctx?.revealResult(name) : undefined}
       onKeyDown={hasCall ? (e) => { if (e.key === 'Enter') ctx?.revealResult(name); } : undefined}
       title={hasCall ? 'Show this service’s raw result' : undefined}
-      className={cx('group/svc rounded-lg border bg-osint-panel outline-none focus-visible:ring-1 focus-visible:ring-accent/60',
+      className={cx('group/svc border bg-osint-panel', TAG_RADIUS, 'outline-none focus-visible:ring-1 focus-visible:ring-accent/60',
         view.live ? 'border-neon-cyan/40' : 'border-osint-border',
         hasCall && 'cursor-pointer')}
     >
@@ -383,6 +432,12 @@ function ServiceCard({ svc, snap, since = 0 }) {
           {!view.live && <LiveStatusBadge status={svc.status} title={view.note || undefined} />}
         </span>
       </div>
+      {showLive && (
+        <div className="px-2 pb-2 pt-0.5" data-testid="live-sources">
+          <SourcesList sources={liveRows} live untracked={untracked}
+            label={liveSummary(liveRows) ? `Sources, ${liveSummary(liveRows)}` : 'Sources'} />
+        </div>
+      )}
       {hasReveal && (
         <HoverReveal group="svc">
           <div className="px-2 pb-2 pt-0.5 space-y-1.5">
@@ -392,7 +447,7 @@ function ServiceCard({ svc, snap, since = 0 }) {
             {found.length > 0 && (
               <LinkLine icon={LuSparkles} label={found.length === 1 ? 'Entity discovered' : 'Entities discovered'}>{found.map((e) => <MiniEntity key={`${e.type}|${e.value}`} entity={e} discovered />)}</LinkLine>
             )}
-            {sources.length > 0 && <SourcesList sources={sources} />}
+            {sources.length > 0 && !showLive && <SourcesList sources={sources} live={useLiveAfter} untracked={useLiveAfter ? untracked : 0} />}
           </div>
         </HoverReveal>
       )}

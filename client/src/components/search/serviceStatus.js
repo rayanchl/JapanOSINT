@@ -70,3 +70,44 @@ export function statusCounts(services) {
   }
   return out;
 }
+
+/**
+ * One row of a service's live sources (progress.c `sources_live`, core/
+ * progress.h "SOURCES, LIVE") as { status, label }: `status` is a live-status
+ * key StatusMark draws (running -> the spinner), `label` the words. Only what
+ * the engine observed: a source not yet contacted is "waiting", never empty;
+ * a host row says what the transport saw ("answered", "HTTP 404",
+ * "unreachable"), never data or empty, because records are not attributed per
+ * host. Unknown states keep their own word in a neutral mark.
+ */
+const LIVE_SOURCE_VIEW = {
+  waiting:     { status: 'pending',   label: 'waiting' },
+  running:     { status: 'running',   label: 'running' },
+  data:        { status: 'completed', label: 'data' },
+  empty:       { status: 'empty',     label: 'empty' },
+  failed:      { status: 'failed',    label: 'failed' },
+  gated:       { status: 'gated',     label: 'needs key' },
+  skipped:     { status: 'skipped',   label: 'skipped' },
+  not_run:     { status: 'skipped',   label: 'not run' },
+  returned:    { status: 'returned',  label: 'returned' },
+  answered:    { status: 'answered',  label: 'answered' },
+  unreachable: { status: 'failed',    label: 'unreachable' },
+};
+
+export function liveSourceView(row) {
+  const st = String(row?.state || '');
+  if (st === 'http_error') {
+    return { status: 'failed', label: row?.http_status ? `HTTP ${row.http_status}` : 'HTTP error' };
+  }
+  return LIVE_SOURCE_VIEW[st] || { status: st || 'unknown', label: st ? st.replace(/_/g, ' ') : 'status not reported' };
+}
+
+/** The final attribution's status word (osint_dispatch: ok | empty | error)
+ *  as a live-status key, so finished rows draw the same marks as live ones.
+ *  No status is "not reported": a neutral mark, never a check. */
+export function finalSourceStatus(status) {
+  if (status === 'ok') return 'completed';
+  if (status === 'empty') return 'empty';
+  if (status === 'error') return 'failed';
+  return status || 'unknown';
+}

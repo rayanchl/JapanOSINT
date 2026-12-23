@@ -5,7 +5,7 @@ import EntityHighlighter from './EntityHighlighter.jsx';
 import { cx, SectionLabel, Pill } from '../ui/kit.jsx';
 import { useT } from '../../i18n/index.js';
 import { ClaudeSpinner } from '../ui/LiveStatus.jsx';
-import { EntitiesPanel, ServicesPanel, SynthesisSkeleton } from './RunPanels.jsx';
+import { Collapsible, EntitiesPanel, ServicesPanel, SynthesisSkeleton } from './RunPanels.jsx';
 import { runEntities, parseServiceEntities, entityKey } from './links.js';
 import {
   STAGES, LAST_STAGE, pipelineStages, targetStageIndex, roundSuffix, isTerminal,
@@ -101,22 +101,28 @@ export function searchedValues(snap) {
   return out;
 }
 
-export function SynthesisSection({ snap, onPivot, finished }) {
+/** The synthesis as a card of the same make as ENTITIES and SERVICES
+ *  (Collapsible: header toggle, chevron, Fold), open by default like them;
+ *  the sparkle keeps the accent. */
+export function SynthesisSection({ snap, onPivot, finished, defaultOpen = true }) {
   const { t } = useT();
+  const [open, setOpen] = useState(defaultOpen);
   const text = snap?.results?.synthesis;
   // A run that is aggregating has not written its synthesis yet: say so
   // instead of leaving a hole.
-  if (!text) return !finished && snap?.phase === 'aggregating' ? <SynthesisSkeleton /> : null;
-  const degraded = stageFailures(snap).some((f) => f.stage === 'synthesis');
+  const writing = !text && !finished && snap?.phase === 'aggregating';
+  if (!text && !writing) return null;
+  const degraded = Boolean(text) && stageFailures(snap).some((f) => f.stage === 'synthesis');
   return (
-    <section className="space-y-1.5">
-      <SectionLabel right={degraded ? <Pill tone="danger">{t('pipeline.fallbackSynthesis')}</Pill> : null}>
-        <span className="inline-flex items-center gap-1 text-accent"><LuSparkles size={11} /> {t('pipeline.synthesis')}</span>
-      </SectionLabel>
-      <div className="rounded-[10px] border border-accent/25 bg-gradient-to-r from-accent/10 to-accent/[0.02] p-3 text-sm text-osint-text leading-relaxed whitespace-pre-wrap">
-        <EntityHighlighter text={text} entities={runEntities(snap)} onPivot={onPivot} searched={searchedValues(snap)} />
-      </div>
-    </section>
+    <Collapsible icon={LuSparkles} iconClassName="text-accent" title={t('pipeline.synthesis')}
+      open={open} onToggle={() => setOpen((v) => !v)}
+      right={degraded ? <Pill tone="danger">{t('pipeline.fallbackSynthesis')}</Pill> : null}>
+      {text ? (
+        <div className="text-sm text-osint-text leading-relaxed whitespace-pre-wrap">
+          <EntityHighlighter text={text} entities={runEntities(snap)} onPivot={onPivot} searched={searchedValues(snap)} />
+        </div>
+      ) : <SynthesisSkeleton />}
+    </Collapsible>
   );
 }
 

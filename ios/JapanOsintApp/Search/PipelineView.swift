@@ -598,8 +598,19 @@ private struct ServiceQueueSection: View {
                 // called for / discovered light up in ENTITIES.
                 focus = (focus == .service(s.displayName)) ? nil : .service(s.displayName)
             }
+            // What the service is asking right now (sources_live), open while
+            // it runs and updated with every snapshot; settled, the final
+            // attribution in the expansion takes over as before.
+            let liveRows = s.sources_live ?? []
+            let untracked = s.sources_live_untracked ?? 0
+            if serviceStatusInfo(s.status).live && (!liveRows.isEmpty || untracked > 0) {
+                LiveSourcesList(sources: liveRows, untracked: untracked)
+                    .padding(.leading, Space.xs)
+            }
             ExpandReveal(isExpanded: isExpanded) {
-                detail(sources: sources, calls: calls, found: found)
+                detail(sources: sources, calls: calls, found: found,
+                       live: serviceStatusInfo(s.status).live ? [] : liveRows,
+                       untracked: untracked)
             }
         }
         .onHover { inside in
@@ -663,11 +674,15 @@ private struct ServiceQueueSection: View {
 
     @ViewBuilder
     private func detail(sources: [ServiceSource],
-                        calls: [ServiceResult], found: [EntityRef]) -> some View {
+                        calls: [ServiceResult], found: [EntityRef],
+                        live: [LiveSource] = [], untracked: Int = 0) -> some View {
         VStack(alignment: .leading, spacing: Space.sm) {
             // Sources the service hit + each one's response.
             linkLabel(icon: "point.3.connected.trianglepath.dotted", "Sources")
-            if sources.isEmpty {
+            if sources.isEmpty && !live.isEmpty {
+                // No final attribution: the engine's live rows, as they ended.
+                LiveSourcesList(sources: live, untracked: untracked)
+            } else if sources.isEmpty {
                 Text("No source attribution (populates when the run completes).")
                     .font(Typography.body(11)).foregroundStyle(theme.textMuted)
             } else {
@@ -686,6 +701,8 @@ private struct ServiceQueueSection: View {
                                            : src.isFailed ? theme.danger : theme.textMuted)
                             .accessibilityLabel(src.ok ? "OK" : src.isEmpty ? "Empty"
                                                 : src.isFailed ? "Failed" : "Status not reported")
+                        // Its icon, only when our server has one (core/favicon.h).
+                        SourceHostIcon(host: src.name, size: 12)
                         Text(src.name).font(Typography.body(11)).foregroundStyle(theme.text).lineLimit(1)
                         if let d = src.detail, !d.isEmpty {
                             Text(d).font(Typography.body(10))

@@ -20,6 +20,8 @@ export function entityProfilePath(e) {
  * site accent (never the services linked to it).
  */
 export function EntityPill({ entity, onPivot, discovered = false, compact = false, className }) {
+  // `compact` is the folded run summary: the services strip's type there
+  // (mono, 11 px, regular weight), so the two sections read as one.
   const navigate = useNavigate();
   const v = entityVisual(entity.type);
   const { state, bind } = useLink({ kind: 'entity', value: entity.value });
@@ -28,14 +30,14 @@ export function EntityPill({ entity, onPivot, discovered = false, compact = fals
       type={entity.type}
       shape="pill"
       {...bind}
-      className={cx('group font-normal transition-all', discovered && 'border-dashed', linkClass(state), className)}
+      className={cx('group font-normal transition-all', compact && 'font-mono !text-[11px]', discovered && 'border-dashed', linkClass(state), className)}
       title={discovered && entity.discovered_by ? `discovered by ${entity.discovered_by}` : undefined}
     >
       <button
         type="button"
         title={`Open ${v.label} profile`}
         onClick={() => navigate(entityProfilePath(entity))}
-        className={cx('font-medium hover:underline truncate text-left', compact ? 'max-w-[160px]' : 'max-w-[240px]')}
+        className={cx('hover:underline truncate text-left', compact ? 'font-normal max-w-[160px]' : 'font-medium max-w-[240px]')}
       >
         <span className="opacity-70">{v.label}:</span> {entity.value}
       </button>
@@ -74,11 +76,10 @@ export default function EntityChips({ entities = [], discovered = [], onPivot, t
     return true;
   });
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-1">
+      {/* The same heading as the services strip below it (ServiceStrip). */}
       {title && (
-        <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-osint-muted">
-          {title}<span className="font-normal tabular-nums">{uniq.length}</span>
-        </div>
+        <div className="search-serif text-sm font-medium text-osint-text">{title} <span className="font-sans text-xs text-osint-muted tabular-nums">({uniq.length})</span></div>
       )}
       <div className="flex flex-wrap gap-1.5">
         {/* An entity the server discovers mid-run pops in (OSINTsaas

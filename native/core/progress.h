@@ -221,6 +221,38 @@ void  progress_scope_release(void *cap);
 void  progress_source_begin(const char *source_id);
 void  progress_source_end(const char *source_id);
 
+/* ── SOURCES, LIVE (2026-12-23) ─────────────────────────────────────────
+ *
+ * Each services[] row also carries `sources_live`: what that dispatch is
+ * asking, while it asks, so the run view can show it before the results
+ * exist. Two kinds of row:
+ *
+ *   kind "source" — a registered source a platform family fanned out to.
+ *     progress_sources_plan() lists the members it WILL ask ("waiting");
+ *     progress_source_begin() of a planned id makes it "running" (and its
+ *     thread's HTTP requests count on its row, with the last `host`);
+ *     progress_source_outcome() records what it gave: data | empty | failed
+ *     | gated | skipped (+ records, + detail). A member that ran and reported
+ *     no outcome is "returned"; one still waiting when the service ended is
+ *     "not_run".
+ *   kind "host" — an HTTP host the service called directly (core/httpclient.c
+ *     calls progress_http_begin/_end around every request it sends; a memo
+ *     answer sent nothing and is not counted). "running" while a request is
+ *     in flight, then what the transport saw: "answered" (some request got a
+ *     2xx/3xx), "http_error" (`http_status` names it) or "unreachable".
+ *     A host's answer is NOT the service's data or emptiness: records are not
+ *     attributed per host, so `records` is null on host rows.
+ *
+ * Every row has `requests` and `failed_requests`. At most
+ * PROGRESS_SOURCE_ROWS_MAX rows are kept per dispatch; `sources_live_untracked`
+ * counts the rows past it (rule 2: bounded and said so). With nothing bound
+ * (a scheduled run) all of these return at once. */
+void  progress_sources_plan(const char *const *ids, int n);
+void  progress_source_outcome(const char *source_id, const char *state,
+                              long records, const char *detail);
+void  progress_http_begin(const char *url);
+void  progress_http_end(const char *url, long status, int hard);
+
 /* ── ENTITY REVIEW BETWEEN ROUNDS (2026-12-11; OSINTsaas EntityReviewPanel) ─
  *
  * Opt-in per search (`"review": true` on POST /api/search/analyze). When on,
