@@ -157,7 +157,7 @@ export function Card({ children, className, padded = true, onClick, as: Tag = 'd
     <Tag
       onClick={onClick}
       className={cx(
-        'rounded-card border border-osint-border bg-osint-surface',
+        'rounded-card border border-osint-border bg-osint-surface jo-card',
         padded && 'p-3 md:p-4',
         onClick && 'cursor-pointer hover:border-accent/50 transition-colors text-left w-full',
         className,
@@ -307,6 +307,18 @@ export function LinkButton({ to, href, variant = 'secondary', size = 'md', class
     BTN_SIZE[size] || BTN_SIZE.md, BTN[variant] || BTN.secondary, className);
   if (href) return <a href={href} target="_blank" rel="noreferrer" className={cls} {...rest}>{children}</a>;
   return <Link to={to} className={cls} {...rest}>{children}</Link>;
+}
+
+/** Content that opens and closes by growing its own height, so the card around
+ *  it resizes with a transition instead of jumping. `open` toggles it; the
+ *  children stay mounted while it closes, so the close is smooth too.
+ *  Timings and the reduced-motion rule live in styles/index.css (.jo-collapse). */
+export function Collapse({ open, children, className }) {
+  return (
+    <div className={cx('jo-collapse', className)} data-open={open ? 'true' : 'false'} aria-hidden={open ? undefined : true}>
+      <div className="jo-collapse-inner">{children}</div>
+    </div>
+  );
 }
 
 export function Spinner({ size = 16, className }) {
@@ -846,7 +858,7 @@ export function CopyButton({ text, label = 'Copy', size = 'sm' }) {
 
 /** Key/value grid for detail views. `pairs`: [[k, v], …]; nullish v skipped. */
 export function KV({ pairs, className }) {
-  const rows = (pairs || []).filter(([, v]) => v !== null && v !== undefined && v !== '');
+  const rows = (pairs || []).filter(Boolean).filter(([, v]) => v !== null && v !== undefined && v !== '');
   if (!rows.length) return null;
   return (
     <dl className={cx('grid grid-cols-[auto,1fr] gap-x-3 gap-y-1 text-xs', className)}>

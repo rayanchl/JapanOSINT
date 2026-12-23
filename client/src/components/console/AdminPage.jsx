@@ -1,3 +1,4 @@
+import AdminControls from './AdminControls.jsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { LuDatabase, LuClock, LuScrollText, LuKey, LuRefreshCw, LuPlay, LuLockOpen, LuWrench } from 'react-icons/lu';
@@ -102,6 +103,7 @@ export default function AdminPage() {
       tabs={<Tabs label="Admin sections" value={tab} onChange={setTab} options={TABS} />}
     >
       <OperatorLinks />
+      <AdminControls />
       {tab === 'maintenance' && <MaintenanceTab onOpenSource={setPipelineId} />}
       {tab === 'breach' && <BreachTab />}
       {tab === 'pagination' && <PaginationTab />}

@@ -492,3 +492,29 @@ body {
     max-height: calc(100% - 0.75rem - var(--map-dock-clear, 6rem));
   }
 }
+
+/* ========================================
+   Motion: a card that changes size or state moves, it does not jump.
+   One duration and one curve for the whole site.
+   ======================================== */
+:root { --jo-ease: cubic-bezier(0.22, 0.61, 0.36, 1); --jo-dur: 280ms; }
+
+.jo-card {
+  transition: border-color 200ms var(--jo-ease), background-color 200ms var(--jo-ease),
+    box-shadow 200ms var(--jo-ease), transform 200ms var(--jo-ease), opacity 200ms var(--jo-ease);
+}
+
+/* Height 0 -> auto: animate a grid track, the one way CSS can do it. */
+.jo-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--jo-dur) var(--jo-ease), opacity 200ms var(--jo-ease);
+}
+.jo-collapse[data-open='true'] { grid-template-rows: 1fr; opacity: 1; }
+.jo-collapse > .jo-collapse-inner { overflow: hidden; min-height: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jo-card, .jo-collapse { transition-duration: 1ms; }
+}
+

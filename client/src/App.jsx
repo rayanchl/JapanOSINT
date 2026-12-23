@@ -1,3 +1,4 @@
+import { useThemeValue, toggleTheme, setTheme } from './utils/theme.js';
 import React, { Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router';
 import { AuthProvider, useAuth, GATE } from './auth/AuthContext.jsx';
@@ -41,32 +42,9 @@ const FollowPage = toolPage('FollowPage');
 const MergeReviewPage = lazy(() => import('./components/entities/MergeReviewPage.jsx'));
 const ServerReadoutsPage = lazy(() => import('./components/console/ServerReadoutsPage.jsx'));
 
-const THEME_STORAGE_KEY = 'osint:theme';
-
-function readInitialTheme() {
-  if (typeof window === 'undefined') return 'dark';
-  try {
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (stored === 'light' || stored === 'dark') return stored;
-  } catch { /* ignore */ }
-  if (window.matchMedia?.('(prefers-color-scheme: light)').matches) return 'light';
-  return 'dark';
-}
-
 export function useTheme() {
-  const [theme, setTheme] = React.useState(readInitialTheme);
-  React.useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    try { window.localStorage.setItem(THEME_STORAGE_KEY, theme); } catch { /* ignore */ }
-  }, [theme]);
-  // Settings › Appearance changes the theme too; keep the sidebar toggle in sync.
-  React.useEffect(() => {
-    const onChange = (e) => { const t = e?.detail; if (t === 'light' || t === 'dark') setTheme(t); };
-    window.addEventListener('osint:theme-change', onChange);
-    return () => window.removeEventListener('osint:theme-change', onChange);
-  }, []);
-  const toggle = React.useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), []);
-  return { theme, toggle, setTheme };
+  const theme = useThemeValue();
+  return { theme, toggle: toggleTheme, setTheme };
 }
 
 /** Launch spinner with the backend-unreachable escape (iOS `LoadingGate`). */
