@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-592 variables. A first-boot subset, with example values, is in `.env.example`.
+595 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
@@ -244,6 +244,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_GEOJSON_PAGE_MAX` |  | `1..INT_MAX` | `lib/geojson.c` |
 | `JO_GIOS_STATIONS` |  | `1..INT_MAX` | `collectors/sources/eni_gios_poland_air.c` |
 | `JO_HOST_MAX_CONC` | `2` | `0..INT_MAX` | `core/hostgate.c` |
+| `JO_HOST_MAX_CONC_OVERRIDES` |  |  | `core/hostgate.c` |
 | `JO_HOST_MIN_GAP_MS` | `150` | `0..INT_MAX` | `core/hostgate.c` |
 | `JO_HOST_MIN_GAP_OVERRIDES` |  |  | `core/hostgate.c` |
 | `JO_HP_DETAIL_MAX` |  | `1..INT_MAX` | `lib/hpengine.c` |
@@ -462,6 +463,8 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `NETLAS_QUERY` |  |  | `collectors/sources/netlas_jp.c` |
 | `NEWSAPI_KEY` |  |  | `collectors/sources/news_aggregator.c`, `collectors/sources/news_world2.c` |
 | `NEWSDATA_API_KEY` |  |  | `collectors/pivot/table/hp3b70_refapi.c` |
+| `NLR_API_KEY` |  |  | `collectors/pivot/table/hp3b95_transport.c` |
+| `NPS_API_KEY` |  |  | `collectors/pivot/table/hp3b95_uscams.c` |
 | `NSW_TRANSPORT_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survcam.c` |
 | `NTA_HOUJIN_APP_ID` |  |  | `collectors/pivot/table/hp3b31_jpgov.c` |
 | `NTA_INVOICE_APP_ID` |  |  | `collectors/pivot/table/hp3b31_jpgov.c` |
