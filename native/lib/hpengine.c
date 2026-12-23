@@ -3695,20 +3695,24 @@ static int hp_body_is_challenge(const char *body) {
  * `hp_body_refusal` macro below and pass 200; the refusing-status arm in
  * hp_run passes what the server said. See jo_body_says_maintenance for why
  * that distinction is the whole safety argument for reading the body there. */
-static void hp_body_refusal_at(hp_run_state *st, const char *body,
-                               long status) {
-  if (!body) return;
+enum { HPR_NONE = 0, HPR_RATELIMIT, HPR_CHALLENGE, HPR_BOTWALL,
+       HPR_MAINT_TITLE, HPR_MAINT_BODY, HPR_IPBLOCK };
+
+/* Which refusal shape `body` wears, or HPR_NONE: the classification alone, so
+ * a caller can ask without filing anything (empty_when asks before it lets a
+ * page's own "nothing matched" words stand: hp_body_says_empty_ok). */
+static int hp_body_refusal_kind(const char *body, long status) {
+  if (!body) return HPR_NONE;
   if (hp_body_is_ratelimit(body))
-    st->unreadable_ratelimit = 1;
+    return HPR_RATELIMIT;
   /* A CHALLENGE is a bot wall whose remedy is NOT the agent ladder: see
    * hp_body_is_challenge for the marker and the measurement behind it. */
-  else if (hp_body_is_challenge(body)) {
-    st->unreadable_botwall = 1; st->unreadable_challenge = 1;
-  }
-  else if (hp_body_is_botwall(body))
-    st->unreadable_botwall = 1;
-  else if (hp_title_says_maintenance(body))
-    st->unreadable_maintenance = 1;
+  if (hp_body_is_challenge(body))
+    return HPR_CHALLENGE;
+  if (hp_body_is_botwall(body))
+    return HPR_BOTWALL;
+  if (hp_title_says_maintenance(body))
+    return HPR_MAINT_TITLE;
   /* The SAME finding by its second route: a maintenance notice with no
    * <title> at all, read only because the caller already has a refusing
    * status. jo_body_says_maintenance's comment carries the measurement (164
@@ -3717,8 +3721,8 @@ static void hp_body_refusal_at(hp_run_state *st, const char *body,
    * than 1 so every notice below can say which route found it: a record that
    * claimed "the page's own <title> says" of a body with no title would be
    * this disclosure inventing its own evidence. */
-  else if (status >= 400 && jo_body_says_maintenance(body))
-    st->unreadable_maintenance = 2;
+  if (status >= 400 && jo_body_says_maintenance(body))
+    return HPR_MAINT_BODY;
   /* A FIFTH shape, and it is the one case here with NO remedy at all, which is
    * why it is named apart from the bot wall it otherwise resembles.
    * Cloudflare's `error code: 1005` is an ASN block — the whole datacenter
@@ -3730,13 +3734,116 @@ static void hp_body_refusal_at(hp_run_state *st, const char *body,
    * SEVENTEEN-BYTE body, `error code: 1005`, under all four agent rungs.
    * Telling it apart from a challenge matters because the challenge's remedy
    * is an agent to try and this one's is "record it as unmeasurable". */
-  else if (jo_strcasestr(body, "error code: 1005") ||
-           jo_strcasestr(body, "error 1005"))
-    st->unreadable_ipblock = 1;
+  if (jo_strcasestr(body, "error code: 1005") ||
+      jo_strcasestr(body, "error 1005"))
+    return HPR_IPBLOCK;
+  return HPR_NONE;
+}
+
+static void hp_body_refusal_at(hp_run_state *st, const char *body,
+                               long status) {
+  switch (hp_body_refusal_kind(body, status)) {
+    case HPR_RATELIMIT:   st->unreadable_ratelimit = 1; break;
+    case HPR_CHALLENGE:   st->unreadable_botwall = 1;
+                          st->unreadable_challenge = 1; break;
+    case HPR_BOTWALL:     st->unreadable_botwall = 1; break;
+    case HPR_MAINT_TITLE: st->unreadable_maintenance = 1; break;
+    case HPR_MAINT_BODY:  st->unreadable_maintenance = 2; break;
+    case HPR_IPBLOCK:     st->unreadable_ipblock = 1; break;
+    default: break;
+  }
 }
 
 /* A body the engine chose to parse: the five mode drivers' case. */
 #define hp_body_refusal(st, body) hp_body_refusal_at((st), (body), 200)
+
+/* ── empty_when: the upstream's OWN "nothing matched" page ────────────────
+ *
+ * hp_body_refusal's mirror image: the body's words say the request was
+ * SERVED and held nothing. Measured 2026-12-21 (hptest 101): today an HTML
+ * row handed its site's no-results page is already the honest empty (no
+ * anchor matched, nothing filed), but the same page on a JSON, XML or CSV row
+ * files a collector-fetch-failure ("the body is an HTML document"), and a
+ * JSON `{"message":"No results found"}` files array-path-missing whose remedy
+ * is RE-POINT THE PATH — the drift reading of an answer that is correct.
+ *
+ * ONE test, applied in hp_run after whichever mode driver read the page, so
+ * it reaches every driver at once (the defect hp_body_refusal's history
+ * records: a fix that went into one driver of five). The drivers stay as they
+ * are; what a page's parse filed is snapshotted before it and put back when
+ * the page emitted nothing and its body says empty_when. */
+static int hp_empty_when_in(const char *spec, const char *body) {
+  for (const char *p = spec; p && *p; ) {
+    const char *e = strchr(p, ',');
+    size_t n = e ? (size_t)(e - p) : strlen(p);
+    const char *a = p;
+    while (n && *a == ' ') { a++; n--; }
+    while (n && a[n - 1] == ' ') n--;
+    if (n && jo_memmem(body, strlen(body), a, n)) return 1;
+    if (!e) break;
+    p = e + 1;
+  }
+  return 0;
+}
+
+/* 1 when `body` carries any alternative of `spec` (see hp_source.empty_when),
+ * as served or after hp_xml_decode (entities, numeric references, CDATA). */
+static int hp_body_says_empty(const char *spec, const char *body) {
+  if (!spec || !*spec || !body) return 0;
+  if (hp_empty_when_in(spec, body)) return 1;
+  if (!strpbrk(body, "&<")) return 0;          /* nothing to decode */
+  char *d = strdup(body);
+  if (!d) return 0;
+  hp_xml_decode(d);
+  int hit = hp_empty_when_in(spec, d);
+  free(d);
+  return hit;
+}
+
+/* hp_body_says_empty, but never over a REFUSAL. A rate-limit page, a bot wall
+ * or challenge, a maintenance notice or an ASN block is a fetch that did not
+ * happen, whatever else it prints: a site's search template can carry its
+ * "No results found" line on the very page that says the site is down for
+ * maintenance, and reading that as an honest empty would be fabrication by
+ * omission (rule 1: never decide a row's fate on a reading taken while its
+ * publisher is down). So the refusal test every driver files from,
+ * hp_body_refusal_kind, runs first and wins; `status` is what the server said
+ * (200 for a page the engine parsed). hptest 101d. */
+static int hp_body_says_empty_ok(const char *spec, const char *body,
+                                 long status) {
+  if (!hp_body_says_empty(spec, body)) return 0;
+  return hp_body_refusal_kind(body, status) == HPR_NONE;
+}
+
+/* What ONE page's parse may file, so an empty_when page can take it back. */
+typedef struct {
+  int  path_missing, unlabelled, upstream_error;
+  int  ratelimit, botwall, maintenance, ipblock, challenge;
+  long err_code;
+  char path_kind[96], err_msg[256];
+} hp_empty_snap;
+
+static void hp_empty_snap_take(const hp_run_state *st, hp_empty_snap *k) {
+  k->path_missing = st->sh_path_missing;  k->unlabelled = st->sh_unlabelled;
+  k->upstream_error = st->upstream_error; k->err_code = st->err_code;
+  k->ratelimit = st->unreadable_ratelimit; k->botwall = st->unreadable_botwall;
+  k->maintenance = st->unreadable_maintenance;
+  k->ipblock = st->unreadable_ipblock;   k->challenge = st->unreadable_challenge;
+  memcpy(k->path_kind, st->sh_path_kind, sizeof k->path_kind);
+  memcpy(k->err_msg, st->err_msg, sizeof k->err_msg);
+}
+
+static void hp_empty_snap_put(hp_run_state *st, const hp_empty_snap *k) {
+  st->sh_path_missing = k->path_missing;  st->sh_unlabelled = k->unlabelled;
+  st->upstream_error = k->upstream_error; st->err_code = k->err_code;
+  st->unreadable_ratelimit = k->ratelimit; st->unreadable_botwall = k->botwall;
+  st->unreadable_maintenance = k->maintenance;
+  st->unreadable_ipblock = k->ipblock;   st->unreadable_challenge = k->challenge;
+  memcpy(st->sh_path_kind, k->path_kind, sizeof k->path_kind);
+  memcpy(st->err_msg, k->err_msg, sizeof k->err_msg);
+  st->unreadable = 0;
+  st->page_records = 0;
+}
 
 /* Is this body an HTML DOCUMENT? For every mode whose data is not HTML — JSON,
  * XML, CSV, NDJSON — a body that is one is a redirect to a notice, a wall, or
@@ -8478,6 +8585,15 @@ dated_restart:;
         /* hp_status_is_declared_empty(): the upstream said "nothing matched"
          * in its own words. The request WAS served; it held no records. */
         first_nodata = hp_status_is_declared_empty(fst, hr.body);
+        /* The row's own no-results text on a "not found" status (empty_when:
+         * some search pages answer "no results" with a 404). */
+        if (!first_nodata && s->empty_when && (fst == 404 || fst == 410) &&
+            hr.body) {
+          char *u8 = hp_body_to_utf8(s, page_url, hr.body, hr.body_len);
+          first_nodata = hp_body_says_empty_ok(s->empty_when,
+                                              u8 ? u8 : hr.body, fst);
+          free(u8);
+        }
         if (first_nodata)
           fprintf(stderr, "[hp:%s] the upstream answered HTTP %ld with its own "
                   "no-data wording: an EMPTY result, not a refusal\n", s->id, fst);
@@ -8717,6 +8833,10 @@ dated_restart:;
      * row parsed archive bytes and a JSON row filed a shape notice about a
      * document that was never a document. */
     int zip_bad = zip_body && !unz;
+    /* What this page's parse files, so empty_when can take it back below. */
+    hp_empty_snap ew_snap;
+    hp_empty_snap_take(&st, &ew_snap);
+    int ew_before = st.emitted;
     char *utf8 = s->mode == HP_XLSX || zip_bad ? NULL
                : hp_body_to_utf8(s, page_url, rawb, rawlen);
     const char *pbody = utf8 ? utf8 : rawb;
@@ -8817,6 +8937,17 @@ dated_restart:;
       }
       case HP_JSON:
       default:      out = hp_run_json(&st, pbody); break;
+    }
+    /* empty_when: a page that emitted nothing and says, in the row's declared
+     * words, that nothing matched is an honest empty — whatever its parse
+     * filed is put back (hp_body_says_empty). */
+    if (s->empty_when && s->mode != HP_XLSX && !zip_bad &&
+        st.emitted == ew_before &&
+        hp_body_says_empty_ok(s->empty_when, pbody, 200)) {
+      hp_empty_snap_put(&st, &ew_snap);
+      fprintf(stderr, "[hp:%s] page %d carries the upstream's own no-results "
+              "text (empty_when): an EMPTY result, not drift or a refusal\n",
+              s->id, page + 1);
     }
     free(xcsv);
     free(utf8);
@@ -10172,6 +10303,7 @@ char *hp_describe_json(const char *id) {
   hp_desc_str(pa, "id_keys", s->id_keys);
   hp_desc_str(pa, "require_keys", s->require_keys);
   hp_desc_str(pa, "outcome_when", s->outcome_when);
+  hp_desc_str(pa, "empty_when", s->empty_when);
   hp_desc_str(pa, "link_keys", s->link_keys);
   hp_desc_str(pa, "link_tmpl", s->link_tmpl);
   hp_desc_str(pa, "link_prop", s->link_prop);
