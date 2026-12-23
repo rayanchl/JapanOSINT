@@ -119,61 +119,110 @@ static int run_scrape(const source_ctx *ctx, intel_sink *sink) {
  * The DIPS portal has no public drone or owner records (the register is behind
  * login), so as an entity pivot it only ever listed the portal's own links —
  * English, ログイン, よくある質問 — as "drone-registration" records. What it
- * does publish is a server-rendered notice list (newsLists: date + title).
- * The feed emits those real notices and nothing else. */
-static int run_drone_notices(const source_ctx *ctx, intel_sink *sink) {
-  static const char *const URL = "https://www.dips-reg.mlit.go.jp/drs/";
-  char *body = jo_get(ctx, URL, NULL, "DRONE_REGISTRY");
-  if (!body) return jo_fail_rc(jo_last_status(), 0);
-  const char *nl = strstr(body, "newsLists");
-  const char *ul = nl ? strstr(nl, "<ul>") : NULL;
-  const char *ue = ul ? strstr(ul, "</ul>") : NULL;
-  if (!ul || !ue || ue <= ul) {
-    fprintf(stderr, "[DRONE_REGISTRY] no notice list on the page\n");
-    free(body);
-    return -1;
-  }
-  char *seg = malloc((size_t)(ue - ul) + 1);
-  if (!seg) { free(body); return -1; }
-  memcpy(seg, ul, (size_t)(ue - ul));
-  seg[ue - ul] = 0;
-  free(body);
+ * does publish is its notice list; the feed emits those notices and nothing
+ * else.
+ *
+ * 2026-12-23: the feed read the portal FRONT page (www.dips-reg.mlit.go.jp/drs/,
+ * which redirects to ossportal .../portal/top/), whose newsLists box shows only
+ * the 10 newest titles and links to the archive "お知らせ一覧・詳細へ"
+ * (/portal/noticeList/). The archive is a superset (every front-page title is
+ * in it, measured) and carries each notice's full text, so the feed reads the
+ * archive: 30 notices with their bodies on the day measured, against 10 bare
+ * titles. The archive is one server-rendered page with no pager: ?page=2,
+ * ?pageNo=2 and ?p=2 serve the same 30 notices and the page declares no
+ * total, so there is nothing further to walk and no known bound to disclose.
+ * (www.dips-reg.mlit.go.jp/portal/noticeList/ is a CloudFront 403; the
+ * archive lives on the ossportal host the front page redirects to.)
+ *
+ * Each notice is <h2 class="heading05 accordion"><div>TITLE</div>
+ * <span><div>YYYY/MM/DD</div></span></h2> followed by
+ * <div class="accordionContent"><p>BODY</p></div>. Identity is
+ * dips-notice:<date>:<title>, as the front-page feed keyed it, so a stored
+ * row keeps its uid; but the key used to be cut at 140 BYTES, which split a
+ * Japanese title mid-character: 7 of the 30 measured keys were invalid UTF-8
+ * ("Could not decode to UTF-8" reading the uid column) and two titles of one
+ * date sharing their first 140 bytes would have collided. The key now holds
+ * the whole title; keys of titles under 140 bytes are byte-identical to the
+ * old ones. Only <main> is read: the header menu and the footer are chrome. */
+static const char DIPS_NOTICE_URL[] =
+  "https://www.ossportal.dips.mlit.go.jp/portal/noticeList/";
 
-  int emitted = 0;
-  const char *cur = seg, *inner = NULL;
-  int ilen = 0;
-  while ((cur = html_block(cur, "li", &inner, &ilen)) != NULL) {
-    if (ilen <= 0) continue;
-    char *li = malloc((size_t)ilen + 1);
-    if (!li) break;
-    memcpy(li, inner, (size_t)ilen);
-    li[ilen] = 0;
-    char date_raw[80] = "", title_raw[1200] = "";
-    int hd = html_tag(li, "div", date_raw, sizeof date_raw);
-    int ht = html_tag(li, "p", title_raw, sizeof title_raw);
-    char *date = hd ? html_strip(date_raw) : NULL;
-    char *title = ht ? html_strip(title_raw) : NULL;
-    free(li);
-    if (date && title && *date && *title) {
+/* Parse the archive page. Returns the number of notices emitted, or -1 when
+ * the body is not the notice list (a maintenance "Sorry" page or a moved
+ * page is a failed fetch, rule 1). *found counts the notices parsed. */
+static int dips_emit_notices(const char *html, const char *link,
+                             intel_sink *sink, int *found) {
+  if (found) *found = 0;
+  const char *m = html ? jo_strcasestr(html, "<main") : NULL;
+  const char *me = m ? jo_strcasestr(m, "</main>") : NULL;
+  if (!m || !me) return -1;
+  size_t mlen = (size_t)(me - m);
+  char *seg = malloc(mlen + 1);
+  if (!seg) return -1;
+  memcpy(seg, m, mlen);
+  seg[mlen] = 0;
+  /* The archive's own heading: without it this is some other page. */
+  if (!strstr(seg, "お知らせ")) { free(seg); return -1; }
+
+  int emitted = 0, n = 0;
+  const char *cur = seg;
+  while ((cur = strstr(cur, "heading05")) != NULL) {
+    const char *h2e = jo_strcasestr(cur, "</h2>");
+    if (!h2e) break;
+    const char *next = strstr(cur + 9, "heading05");
+    /* heading: the title div, then the date div inside <span>. */
+    size_t hlen = (size_t)(h2e - cur);
+    char *head = malloc(hlen + 1);
+    if (!head) break;
+    memcpy(head, cur, hlen);
+    head[hlen] = 0;
+    char title_raw[1200] = "", date_raw[80] = "";
+    html_tag(head, "div", title_raw, sizeof title_raw);
+    const char *sp = jo_strcasestr(head, "<span");
+    if (sp) html_tag(sp, "div", date_raw, sizeof date_raw);
+    free(head);
+    /* body: the accordionContent after THIS heading, never the next one's. */
+    char *body = NULL;
+    const char *ac = strstr(h2e, "accordionContent");
+    if (ac && (!next || ac < next)) {
+      const char *gt = strchr(ac, '>');
+      const char *ae = gt ? jo_strcasestr(gt, "</div>") : NULL;
+      if (gt && ae && (!next || ae < next)) {
+        size_t blen = (size_t)(ae - gt - 1);
+        char *raw = malloc(blen + 1);
+        if (raw) {
+          memcpy(raw, gt + 1, blen);
+          raw[blen] = 0;
+          body = html_strip(raw);
+          free(raw);
+        }
+      }
+    }
+    char *title = html_strip(title_raw);
+    char *date = html_strip(date_raw);
+    if (title && date && *title && *date) {
+      n++;
       char iso[16] = {0};
       if (strlen(date) >= 10 && date[4] == '/' && date[7] == '/')
         snprintf(iso, sizeof iso, "%.4s-%.2s-%.2s", date, date + 5, date + 8);
-      char key[220];
-      snprintf(key, sizeof key, "dips-notice:%s:%.140s", date, title);
+      /* title is html_strip()ped from at most 1,199 bytes; date from 79. */
+      char key[1400];
+      snprintf(key, sizeof key, "dips-notice:%s:%s", date, title);
       cJSON *props = cJSON_CreateObject();
       if (props) {
         cJSON_AddStringToObject(props, "service", "DRONE_REGISTRY");
         cJSON_AddStringToObject(props, "date", date);
         cJSON_AddStringToObject(props, "title", title);
-        cJSON_AddStringToObject(props, "endpoint", URL);
+        if (body && *body) cJSON_AddStringToObject(props, "body", body);
+        cJSON_AddStringToObject(props, "endpoint", link);
         cJSON_AddBoolToObject(props, "success", 1);
         char *pj = cJSON_PrintUnformatted(props);
         cJSON_Delete(props);
         intel_item it = {0};
         it.remote_key = key;
         it.title = title;
-        it.link = URL;
-        it.summary = date;
+        it.link = link;
+        it.summary = (body && *body) ? body : date;
         it.published_at = iso[0] ? iso : NULL;
         it.lang = "ja";
         it.record_type = "drone-registry-notice";
@@ -183,11 +232,28 @@ static int run_drone_notices(const source_ctx *ctx, intel_sink *sink) {
         free(pj);
       }
     }
-    free(date);
     free(title);
+    free(date);
+    free(body);
+    cur = h2e;
   }
   free(seg);
-  fprintf(stderr, "[DRONE_REGISTRY] emitted %d notice(s)\n", emitted);
+  if (found) *found = n;
+  return emitted;
+}
+
+static int run_drone_notices(const source_ctx *ctx, intel_sink *sink) {
+  char *body = jo_get(ctx, DIPS_NOTICE_URL, NULL, "DRONE_REGISTRY");
+  if (!body) return jo_fail_rc(jo_last_status(), 0);
+  int found = 0;
+  int emitted = dips_emit_notices(body, DIPS_NOTICE_URL, sink, &found);
+  free(body);
+  if (emitted < 0) {
+    fprintf(stderr, "[DRONE_REGISTRY] no notice list on the page\n");
+    return -1;
+  }
+  fprintf(stderr, "[DRONE_REGISTRY] emitted %d of %d notice(s)\n", emitted,
+          found);
   return 0;
 }
 
@@ -206,7 +272,7 @@ static const source_def drone_def = {
   .kind = SOURCE_KIND_FEED,
   .category = "safety", .type = "scraped",
   .url = "https://www.dips-reg.mlit.go.jp/",
-  .description = "DIPS drone registration system notices (date and title; public portal feed)",
+  .description = "DIPS drone registration system notices (date, title and full text from the public notice archive; feed)",
   .layer = NULL, .free_tier = 1,
 };
 REGISTER_SOURCE(drone_def)
