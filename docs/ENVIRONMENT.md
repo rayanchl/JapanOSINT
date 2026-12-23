@@ -130,9 +130,9 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `GEOJSON_FILE` |  |  | `collectors/pod/geojson_file.c` |
 | `GEONAMES_USER` |  |  | `collectors/pivot/table/hp_exposure_geo.c`, `collectors/sources/global_geonames.c` |
 | `GFW_API_TOKEN` |  |  | `collectors/pivot/table/hp3b31_survtransport.c`, `collectors/pivot/table/hp_maritime_air.c` |
-| `GITHUB_API_TOKEN` |  |  | `collectors/sources/code_search.c`, `collectors/sources/credential_leak.c` |
+| `GITHUB_API_TOKEN` |  |  | `collectors/sources/code_search.c`, `collectors/sources/credential_leak.c`, `collectors/sources/social_intel.c` |
 | `GITHUB_LEAK_PER_QUERY` | `20` | `1..100` | `collectors/sources/github_leaks_jp.c` |
-| `GITHUB_TOKEN` |  |  | `collectors/pivot/table/hp_people_ident.c`, `collectors/sources/code_search.c`, `collectors/sources/code_world2.c` and 8 more |
+| `GITHUB_TOKEN` |  |  | `collectors/pivot/table/hp_people_ident.c`, `collectors/sources/code_search.c`, `collectors/sources/code_world2.c` and 9 more |
 | `GITLAB_TOKEN` |  |  | `collectors/pivot/table/hp3b70_keyed.c` |
 | `GNEWS_API_KEY` |  |  | `collectors/sources/news_world2.c` |
 | `GOOGLE_CSE_CX` |  |  | `collectors/sources/google_dorking.c` |
