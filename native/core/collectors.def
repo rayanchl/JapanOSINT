@@ -313,7 +313,7 @@ COLLECTOR("nl_legal", "Netherlands — legal", NULL, NULL, "grp_legal")  /* 1 sr
 COLLECTOR("ph_legal", "Philippines — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 COLLECTOR("sk_legal", "Slovakia — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 
-/* Companies, finance & markets: 113 collector(s), 7979 sources */
+/* Companies, finance & markets: 113 collector(s), 7951 sources */
 COLLECTOR("hp3b49_jpwpcci", "Japan — chambers of commerce & industry (batch 49)", "日本 商工会議所", NULL, "grp_corporate")  /* 1021 src; business 1021 */
 COLLECTOR("hp3b42_jpcptcorp", "Japan — company sites, WordPress custom post types (batch 42)", "日本 企業サイト カスタム投稿", NULL, "grp_corporate")  /* 905 src; corporate 905 */
 COLLECTOR("hp3b95_filings", "Corporate filings, exchange disclosures, central-bank data & crypto (batch 95)", "企業開示・取引所開示・中央銀行データ・暗号資産", NULL, "grp_corporate")  /* 651 src; finance 651 */
@@ -326,7 +326,6 @@ COLLECTOR("hp3b49_jpwpcommerce", "Japan — corporate-tax associations 法人会
 COLLECTOR("hp3b67_socrata_economy", "Socrata (b67): economy & business datasets", "Socrata (b67): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 246 src; open-data 246 */
 COLLECTOR("hp3b66_socrata_economy", "Socrata (b66): economy & business datasets", "Socrata (b66): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 223 src; open-data 223 */
 COLLECTOR("wdgov_regulators_central_banks", "World — regulators & central banks", "世界 — 規制当局・中央銀行", NULL, "grp_corporate")  /* 165 src; government 165 */
-COLLECTOR("hp3b64_ckands_economy", "CKAN datastore (b64): economy & business datasets", "CKAN datastore (b64): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 122 src; open-data 122 */
 COLLECTOR("hp3b30_jpbank2", "Japan — banks (batch 30)", "日本 銀行", NULL, "grp_corporate")  /* 121 src; finance 121 */
 COLLECTOR("hp3b65_ods_economy", "OpenDataSoft (b65): economy & business datasets", "OpenDataSoft (b65): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 121 src; open-data 121 */
 COLLECTOR("hp3b45_jpwpcorp", "Japan — company sites, WordPress collections (batch 45)", "日本 企業サイト WordPress（45）", NULL, "grp_corporate")  /* 116 src; business 63, corporate 33, commerce 9 */
@@ -335,6 +334,7 @@ COLLECTOR("hp3b64_ods_economy", "OpenDataSoft (b64): economy & business datasets
 COLLECTOR("igo_companies_blogs", "Companies & studios (filed with IGOs by Wikidata class)", "企業・スタジオ", "Game studios, publishers and company blogs Wikidata classed as think tanks.", "grp_corporate")  /* 109 src; commercial 109 */
 COLLECTOR("hp3b25_jpbizreg", "Japan — municipal business licences & procurement notices (batch 25)", NULL, NULL, "grp_corporate")  /* 104 src; government 51, business 24, health 19 */
 COLLECTOR("hp3b19_finance", "Finance — business registers, exchanges & gazette notices (batch 19)", NULL, NULL, "grp_corporate")  /* 102 src; corporate 66, economy 27, legal 4 */
+COLLECTOR("hp3b64_ckands_economy", "CKAN datastore (b64): economy & business datasets", "CKAN datastore (b64): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 95 src; open-data 95 */
 COLLECTOR("hp3b25_jpfinance", "Japan — finance press & institution releases (batch 25)", NULL, NULL, "grp_corporate")  /* 93 src; finance 93 */
 COLLECTOR("hp3b63_euods_economy", "OpenDataSoft (Europe, b63): economy & business datasets", "OpenDataSoft (Europe, b63): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 85 src; open-data 85 */
 COLLECTOR("hp3b66_ckands_economy", "CKAN datastore (b66): economy & business datasets", "CKAN datastore (b66): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 85 src; open-data 85 */
@@ -342,7 +342,7 @@ COLLECTOR("economy", "Economy & economic statistics", "経済・経済統計", N
 COLLECTOR("hp3b25_jpbiz2", "Japan — company IR feeds, bar & trade associations (batch 25)", NULL, NULL, "grp_corporate")  /* 71 src; business 71 */
 COLLECTOR("igo_other", "Other / unclassified (Wikidata think-tank class)", "その他・未分類", "Bodies the name alone does not type.", "grp_corporate")  /* 70 src; international 68, government 2 */
 COLLECTOR("eu_gis_economy_business", "Europe GIS — business, economy & agriculture", "欧州 GIS — 事業所・経済・農業", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_corporate")  /* 65 src; geospatial 48, environment 6, transport 6 */
-COLLECTOR("hp3b65_ckands_economy", "CKAN datastore (b65): economy & business datasets", "CKAN datastore (b65): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 64 src; open-data 64 */
+COLLECTOR("hp3b65_ckands_economy", "CKAN datastore (b65): economy & business datasets", "CKAN datastore (b65): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 63 src; open-data 63 */
 COLLECTOR("hp3b36_africa", "Africa — World Bank country indicators (batch 36)", NULL, NULL, "grp_corporate")  /* 59 src; economy 59 */
 COLLECTOR("finance", "Financial regulators & registers", "金融規制・登録", NULL, "grp_corporate")  /* 57 src; regulator 21, statistics 20, registry 12 */
 COLLECTOR("finreg", "Financial regulation", "金融規制", NULL, "grp_corporate")  /* 42 src; finance 42 */
@@ -493,10 +493,10 @@ COLLECTOR("pa_public-finance", "Panama — public finance", NULL, NULL, "grp_pro
 COLLECTOR("pk_anti-corruption", "Pakistan — anti corruption", NULL, NULL, "grp_procurement")  /* 1 src; anti-corruption 1 */
 COLLECTOR("pl_procurement", "Poland — procurement", NULL, NULL, "grp_procurement")  /* 1 src; procurement 1 */
 
-/* Open data portals & statistics: 110 collector(s), 145020 sources */
-COLLECTOR("hp3b75_ckan", "World — CKAN datastore tables of every portal already read (batch 75)", NULL, NULL, "grp_opendata")  /* 17204 src; open-data 17204 */
+/* Open data portals & statistics: 110 collector(s), 145013 sources */
+COLLECTOR("hp3b75_ckan", "World — CKAN datastore tables of every portal already read (batch 75)", NULL, NULL, "grp_opendata")  /* 17203 src; open-data 17203 */
 COLLECTOR("hp3b82_ckan", "World — CKAN datastore tables of every portal already read (batch 82)", NULL, NULL, "grp_opendata")  /* 17120 src; open-data 17120 */
-COLLECTOR("hp3b76_ckan", "World — CKAN datastore tables of every portal already read (batch 76)", NULL, NULL, "grp_opendata")  /* 17052 src; open-data 17052 */
+COLLECTOR("hp3b76_ckan", "World — CKAN datastore tables of every portal already read (batch 76)", NULL, NULL, "grp_opendata")  /* 17051 src; open-data 17051 */
 COLLECTOR("hp3b77_ckan", "World — CKAN datastore tables of every portal already read (batch 77)", NULL, NULL, "grp_opendata")  /* 16912 src; open-data 16912 */
 COLLECTOR("hp3b79_ckan", "World — CKAN datastore tables of every portal already read (batch 79)", NULL, NULL, "grp_opendata")  /* 16546 src; open-data 16546 */
 COLLECTOR("hp3b78_ckan", "World — CKAN datastore tables of every portal already read (batch 78)", NULL, NULL, "grp_opendata")  /* 16542 src; open-data 16542 */
@@ -508,7 +508,7 @@ COLLECTOR("hp3b67_socrata", "socrata (batch 67)", NULL, NULL, "grp_opendata")  /
 COLLECTOR("hp3b66_socrata", "socrata (batch 66)", NULL, NULL, "grp_opendata")  /* 963 src; open-data 963 */
 COLLECTOR("hp3b95_fropen", "France — open data: risks, geo, water, research, culture & transport (batch 95)", "フランス オープンデータ（リスク・地理・水・研究・文化・交通）", NULL, "grp_opendata")  /* 911 src; government 273, environment 180, finance 113 */
 COLLECTOR("hp3b65_ods", "ods (batch 65)", NULL, NULL, "grp_opendata")  /* 827 src; open-data 827 */
-COLLECTOR("hp3b64_ckands", "ckands (batch 64)", NULL, NULL, "grp_opendata")  /* 749 src; open-data 749 */
+COLLECTOR("hp3b64_ckands", "ckands (batch 64)", NULL, NULL, "grp_opendata")  /* 745 src; open-data 745 */
 COLLECTOR("hp3b66_ckands", "ckands (batch 66)", NULL, NULL, "grp_opendata")  /* 727 src; open-data 727 */
 COLLECTOR("hp3b65_ckands", "ckands (batch 65)", NULL, NULL, "grp_opendata")  /* 710 src; open-data 710 */
 COLLECTOR("hp3b64_ods", "ods (batch 64)", NULL, NULL, "grp_opendata")  /* 598 src; open-data 598 */
@@ -516,7 +516,7 @@ COLLECTOR("hp3b92_ckan", "Japan — BODIK municipal CKAN datastore tables, one o
 COLLECTOR("europe_data", "European open data", "欧州オープンデータ", NULL, "grp_opendata")  /* 343 src; opendata 343 */
 COLLECTOR("fr_opendata", "France — open data", "フランス オープンデータ", NULL, "grp_opendata")  /* 287 src; opendata 261, government 11, registry 6 */
 COLLECTOR("hp3b74_socrata_population", "Socrata (b74): population & demographics datasets", "Socrata (b74): 人口・統計データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_opendata")  /* 260 src; open-data 260 */
-COLLECTOR("hp3b67_ckands", "ckands (batch 67)", NULL, NULL, "grp_opendata")  /* 247 src; open-data 247 */
+COLLECTOR("hp3b67_ckands", "ckands (batch 67)", NULL, NULL, "grp_opendata")  /* 246 src; open-data 246 */
 COLLECTOR("ch_opendata", "Switzerland — open data", "スイス オープンデータ", NULL, "grp_opendata")  /* 208 src; opendata 208 */
 COLLECTOR("hp3b65_ckands_population", "CKAN datastore (b65): population & demographics datasets", "CKAN datastore (b65): 人口・統計データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_opendata")  /* 174 src; open-data 174 */
 COLLECTOR("hp3b63_euods", "Europe — OpenDataSoft open-data datasets (batch 63)", NULL, NULL, "grp_opendata")  /* 172 src; open-data 172 */

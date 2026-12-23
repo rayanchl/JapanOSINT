@@ -4043,25 +4043,6 @@ static const hp_source HP3B67_CKANDS[] = {
       "portal new to the tree in batch 67. datastore_search, offset "
       "paging." },
 
-  { .id = "JO67_CKANDS_4D346F8564", .name = "data.chhs.ca.gov - Facility Profile Attributes",
-    .name_ja = "data.chhs.ca.gov - Facility Profile Attributes",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.chhs.ca.gov/api/3/action/datastore_search?resource_id=f2e9a1b2-0663-4c9c-9f89-c9af59ac44fa&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "facility_desc,license_type_desc,license_category_desc,_id",
-    .description = "CKAN datastore resource 29afed21-d976-4dc9-9684-7be21e96ded5 "
-      "(Facility Profile Attributes) of dataset Facility Profile "
-      "Attributes on data.chhs.ca.gov, a portal new to the tree in "
-      "batch 67. datastore_search, offset paging." },
-
   { .id = "JO67_CKANDS_B7E6BFA555", .name = "data.chhs.ca.gov - Total Call Volume",
     .name_ja = "data.chhs.ca.gov - Total Call Volume",
     .category = "open-data", .portal = "https://data.chhs.ca.gov",

@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 293312 sources)
+# collector census - ./bin/japanosint --collector-census (registry 293277 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	4	enrichment:4
@@ -429,10 +429,10 @@ hp3b63_euods_population	22	open-data:22
 hp3b63_euods_safety	5	open-data:5
 hp3b63_euods_telecom	7	open-data:7
 hp3b63_euods_transport	230	open-data:230
-hp3b64_ckands	749	open-data:749
+hp3b64_ckands	745	open-data:745
 hp3b64_ckands_budget	133	open-data:133
 hp3b64_ckands_culture	64	open-data:64
-hp3b64_ckands_economy	122	open-data:122
+hp3b64_ckands_economy	95	open-data:95
 hp3b64_ckands_education	67	open-data:67
 hp3b64_ckands_energy_utilities	53	open-data:53
 hp3b64_ckands_environment	228	open-data:228
@@ -462,7 +462,7 @@ hp3b64_ods_transport	254	open-data:254
 hp3b65_ckands	710	open-data:710
 hp3b65_ckands_budget	108	open-data:108
 hp3b65_ckands_culture	36	open-data:36
-hp3b65_ckands_economy	64	open-data:64
+hp3b65_ckands_economy	63	open-data:63
 hp3b65_ckands_education	37	open-data:37
 hp3b65_ckands_energy_utilities	51	open-data:51
 hp3b65_ckands_environment	215	open-data:215
@@ -527,7 +527,7 @@ hp3b66_socrata_population	141	open-data:141
 hp3b66_socrata_safety	280	open-data:280
 hp3b66_socrata_telecom	33	open-data:33
 hp3b66_socrata_transport	237	open-data:237
-hp3b67_ckands	247	open-data:247
+hp3b67_ckands	246	open-data:246
 hp3b67_ckands_budget	38	open-data:38
 hp3b67_ckands_culture	16	open-data:16
 hp3b67_ckands_economy	42	open-data:42
@@ -635,8 +635,8 @@ hp3b74_socrata_population	260	open-data:260
 hp3b74_socrata_safety	467	open-data:467
 hp3b74_socrata_telecom	51	open-data:51
 hp3b74_socrata_transport	985	open-data:985
-hp3b75_ckan	17204	open-data:17204
-hp3b76_ckan	17052	open-data:17052
+hp3b75_ckan	17203	open-data:17203
+hp3b76_ckan	17051	open-data:17051
 hp3b77_ckan	16912	open-data:16912
 hp3b78_ckan	16542	open-data:16542
 hp3b79_ckan	16546	open-data:16546
