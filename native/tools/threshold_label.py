@@ -197,9 +197,15 @@ def choose_pairs(key, A, B, n, rng, embed=None):
     represented. Without: half best word overlap, half random."""
     if not A or not B:
         return []
+    # Sample each side ONCE per key. Resampling B inside the A loop made up to
+    # (n//3)*40 distinct texts to embed for a single key (800 at --per-key 60)
+    # when the grid only needs (n//3)+40; that turned candidate generation into
+    # ~10 minutes per key on a CPU bge-m3 server and starved the labelling page.
+    a_pick = rng.sample(A, min(len(A), max(4, n // 3)))
+    b_pick = rng.sample(B, min(len(B), 40))
     grid = []
-    for a in rng.sample(A, min(len(A), max(4, n // 3))):
-        for b in rng.sample(B, min(len(B), 40)):
+    for a in a_pick:
+        for b in b_pick:
             if a["text"] != b["text"]:
                 grid.append((a, b))
     if not grid:

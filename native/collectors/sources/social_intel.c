@@ -11,7 +11,10 @@
  * queried via their full JSON APIs (profile + stats + verified identities);
  * the rest of the original's platform list (a ">1000-byte body is a
  * profile" GET) is not run since 2026-12-07 — see jo_social_intel_run().
- * No API key. Invalid username → upstream returns NULL → here -1.
+ * No key needed; GitHub's call sends GITHUB_TOKEN (or GITHUB_API_TOKEN) when
+ * set, for its larger rate budget. Only each platform's own documented "no such user"
+ * answer is an honest empty; any other answer of the three (401/403/429, rate limit, challenge, non-JSON) is a failure named in a collector-fetch-failure row
+ * (github_verdict, reddit_verdict, keybase_verdict via api_lookup). Invalid username → upstream returns NULL → here -1.
  *
  * PER-RECORD EMIT: emits ONE osint_service_result row per platform where a real
  * profile was actually fetched (remote_key="profile:<platform>:<username>",
@@ -23,8 +26,10 @@
 #include "lib/feedlib.h"
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
+#include "_partial_failure.inc"
 #include <ctype.h>
 #include <string.h>
+#include <strings.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -40,15 +45,86 @@ static int is_valid_username(const char *u) {
   return 1;
 }
 
-static cJSON *query_github(http_client *http, const char *username) {
+/* The verdict on one api.github.com/users/<u> answer, separate from the fetch
+ * so recorded answers can be judged offline (tests/unit/test_social_intel.c).
+ *    1  a user: 200 with an object whose `login` is the handle asked;
+ *    0  GitHub's own "no such user": 404 {"message":"Not Found",...};
+ *   -1  anything else: a 401 "Bad credentials", a 403 "API rate limit
+ *       exceeded" or "secondary rate limit", a 429, a 5xx, an HTML page, a
+ *       200 that is not a user. The port read ANY body carrying `message` as
+ *       "not found", so a rate-limited run said the user did not exist
+ *       (2026-12-23). `*out` gets the parsed 200 body on 1 (caller frees). */
+static int github_verdict(long status, const char *body, const char *username,
+                          cJSON **out) {
+  if (out) *out = NULL;
+  if (!body) return -1;
+  cJSON *j = cJSON_Parse(body);
+  if (!j || !cJSON_IsObject(j)) { cJSON_Delete(j); return -1; }
+  if (status == 404) {
+    const char *m = cJSON_GetStringValue(cJSON_GetObjectItem(j, "message"));
+    int nf = m && strcmp(m, "Not Found") == 0;
+    cJSON_Delete(j);
+    return nf ? 0 : -1;
+  }
+  if (status == 200) {
+    const char *login = cJSON_GetStringValue(cJSON_GetObjectItem(j, "login"));
+    if (login && username && strcasecmp(login, username) == 0) {
+      if (out) *out = j; else cJSON_Delete(j);
+      return 1;
+    }
+  }
+  cJSON_Delete(j);
+  return -1;
+}
+
+/* The one shape of the three lookups' verdicts (github_verdict,
+ * reddit_verdict, keybase_verdict): 1 a user (*out = the parsed body, caller
+ * frees), 0 the platform's own documented "no such user", -1 anything else. */
+typedef int (*api_verdict_fn)(long status, const char *body, const char *username,
+                              cJSON **out);
+
+/* Fetch `url` and judge it with `verdict`. A -1 (a refusal, a rate limit, a
+ * challenge page, a non-JSON body, a transport failure) is noted in `fs` and
+ * so named in the run's collector-fetch-failure row; never "no user". */
+static int api_lookup(http_client *http, const char *url, const char **headers,
+                      api_verdict_fn verdict, const char *username,
+                      jo_failset *fs, cJSON **out) {
+  *out = NULL;
+  http_response hr = {0};
+  int hc = http_request(http, "GET", url, headers, NULL, 0, 30000, 1, &hr);
+  int v = hc == 0 ? verdict(hr.status, hr.body, username, out) : -1;
+  long st = hc == 0 ? hr.status : FEED_ST_TRANSPORT;
+  http_response_free(&hr);
+  if (v < 0) {
+    jo_failset_note(fs, url, 0, st,
+                    st == 200 ? "200 that is not the platform's user or no-user answer" : NULL);
+    return -1;
+  }
+  jo_failset_note(fs, url, 1, 0, NULL);
+  return v;
+}
+
+/* GitHub user API. Sends GITHUB_TOKEN (or GITHUB_API_TOKEN, the pair the
+ * other GitHub collectors read) when set: the unauthenticated budget is 60
+ * requests an hour per address. Unset, the call is still made: /users/<u>
+ * needs no key. A refusal is noted in `fs` and *rc = -1; never "no user". */
+static cJSON *query_github(http_client *http, const char *username,
+                           jo_failset *fs, int *rc) {
   char url[256];
   snprintf(url, sizeof url, "https://api.github.com/users/%s", username);
+  const char *tok = jo_getenv("GITHUB_TOKEN");
+  if (!tok || !*tok) tok = jo_getenv("GITHUB_API_TOKEN");
+  char auth[320] = {0};
+  if (tok && *tok) snprintf(auth, sizeof auth, "Authorization: Bearer %s", tok);
   const char *headers[] = {
     "Accept: application/vnd.github.v3+json",
+    auth[0] ? auth : NULL,
     NULL
   };
-  cJSON *json = feed_get_json_h(http, url, headers, 30000);
-  if (!json || cJSON_GetObjectItem(json, "message")) { if (json) cJSON_Delete(json); return NULL; }
+  cJSON *json = NULL;
+  int v = api_lookup(http, url, headers, github_verdict, username, fs, &json);
+  *rc = v < 0 ? -1 : 0;
+  if (v <= 0) return NULL;                     /* 404 "Not Found" or refused */
 
   cJSON *result = cJSON_CreateObject();
   cJSON_AddStringToObject(result, "platform", "github");
@@ -92,16 +168,53 @@ static cJSON *query_github(http_client *http, const char *username) {
   return result;
 }
 
-static cJSON *query_reddit(http_client *http, const char *username) {
+/* The verdict on one www.reddit.com/user/<u>/about.json answer.
+ *    1  200 with a `data` object whose `name` is the handle asked;
+ *    0  Reddit's own "no such user": 404 JSON {"message":"Not Found",
+ *       "error":404};
+ *   -1  anything else: the 403 "blocked by network security" HTML page this
+ *       host gets for every name (measured 2026-12-23, so the 404 shape is
+ *       Reddit's documented one, not a reading from here), a 401, a 429, a
+ *       challenge, a 200 that is not this user. The port read any body
+ *       without `data` (a refusal included) as "no such user". */
+static int reddit_verdict(long status, const char *body, const char *username,
+                          cJSON **out) {
+  if (out) *out = NULL;
+  if (!body) return -1;
+  cJSON *j = cJSON_Parse(body);
+  if (!j || !cJSON_IsObject(j)) { cJSON_Delete(j); return -1; }
+  if (status == 404) {
+    const cJSON *e = cJSON_GetObjectItem(j, "error");
+    const char *m = cJSON_GetStringValue(cJSON_GetObjectItem(j, "message"));
+    int nf = (e && cJSON_IsNumber(e) && e->valueint == 404) ||
+             (m && strcmp(m, "Not Found") == 0);
+    cJSON_Delete(j);
+    return nf ? 0 : -1;
+  }
+  if (status == 200) {
+    cJSON *d = cJSON_GetObjectItem(j, "data");
+    const char *name = d ? cJSON_GetStringValue(cJSON_GetObjectItem(d, "name")) : NULL;
+    if (name && username && strcasecmp(name, username) == 0) {
+      if (out) *out = j; else cJSON_Delete(j);
+      return 1;
+    }
+  }
+  cJSON_Delete(j);
+  return -1;
+}
+
+static cJSON *query_reddit(http_client *http, const char *username,
+                           jo_failset *fs, int *rc) {
   char url[256];
   snprintf(url, sizeof url, "https://www.reddit.com/user/%s/about.json", username);
   const char *headers[] = {
     NULL
   };
-  cJSON *json = feed_get_json_h(http, url, headers, 30000);
-  if (!json) return NULL;
+  cJSON *json = NULL;
+  int v = api_lookup(http, url, headers, reddit_verdict, username, fs, &json);
+  *rc = v < 0 ? -1 : 0;
+  if (v <= 0) return NULL;                     /* JSON 404 or refused */
   cJSON *data = cJSON_GetObjectItem(json, "data");
-  if (!data) { cJSON_Delete(json); return NULL; }
 
   cJSON *result = cJSON_CreateObject();
   cJSON_AddStringToObject(result, "platform", "reddit");
@@ -150,23 +263,77 @@ static cJSON *query_reddit(http_client *http, const char *username) {
   return result;
 }
 
-static cJSON *query_keybase(http_client *http, const char *username) {
+/* The verdict on one Keybase lookup.json answer, separate from the fetch so
+ * recorded answers can be judged offline (tests/unit/test_social_intel.c).
+ * Returns the user object inside `json` (owned by it), or NULL when the
+ * answer names no user. An unknown username is 200
+ * {"status":{"code":0},"them":[null]}: the array holds JSON null, not an
+ * object. Treating that pointer as a user emitted a "found" profile for every
+ * impossible name (measured 2026-12-13, fixed 2026-12-18). */
+static cJSON *keybase_user_of(cJSON *json) {
+  if (!json) return NULL;
+  cJSON *status = cJSON_GetObjectItem(json, "status");
+  cJSON *code = status ? cJSON_GetObjectItem(status, "code") : NULL;
+  if (!code || !cJSON_IsNumber(code) || code->valueint != 0) return NULL;
+  cJSON *them = cJSON_GetObjectItem(json, "them");
+  if (!them || !cJSON_IsArray(them) || cJSON_GetArraySize(them) == 0) return NULL;
+  cJSON *user = cJSON_GetArrayItem(them, 0);  /* exhaustive-ok: Keybase lookup of ONE user */
+  if (!user || !cJSON_IsObject(user)) return NULL;
+  /* a user object must name the user: basics.username */
+  cJSON *basics = cJSON_GetObjectItem(user, "basics");
+  cJSON *ku = basics ? cJSON_GetObjectItem(basics, "username") : NULL;
+  if (!ku || !cJSON_IsString(ku) || !ku->valuestring[0]) return NULL;
+  return user;
+}
+
+/* The verdict on one Keybase lookup.json answer (measured 2026-12-23; every
+ * answer is HTTP 200, the outcome is in status.code):
+ *    1  code 0, them[0] a user object whose basics.username is the handle;
+ *    0  Keybase's own "no such user": code 0 with them [null] or [] (an
+ *       impossible name), or code 100 INPUT_ERROR "bad list value" (a value
+ *       Keybase rejects as a username, e.g. "a--b__": no such user can exist);
+ *   -1  anything else: a non-200, a non-JSON body (a challenge, a 5xx page),
+ *       another status code (219 MISSING_PARAMETER, a rate limit), a 200 that
+ *       names another user. The port read every one of those as "no user". */
+static int keybase_verdict(long status, const char *body, const char *username,
+                           cJSON **out) {
+  if (out) *out = NULL;
+  if (status != 200 || !body) return -1;
+  cJSON *j = cJSON_Parse(body);
+  if (!j || !cJSON_IsObject(j)) { cJSON_Delete(j); return -1; }
+  cJSON *st = cJSON_GetObjectItem(j, "status");
+  cJSON *code = st ? cJSON_GetObjectItem(st, "code") : NULL;
+  int v = -1;
+  if (code && cJSON_IsNumber(code)) {
+    const char *name = cJSON_GetStringValue(cJSON_GetObjectItem(st, "name"));
+    if (code->valueint == 100 && name && !strcmp(name, "INPUT_ERROR")) v = 0;
+    else if (code->valueint == 0) {
+      cJSON *them = cJSON_GetObjectItem(j, "them");
+      cJSON *first = them && cJSON_IsArray(them) ? cJSON_GetArrayItem(them, 0) : NULL;  /* exhaustive-ok: Keybase lookup of ONE user */
+      if (them && cJSON_IsArray(them) && (!first || cJSON_IsNull(first))) v = 0;
+      else {
+        cJSON *user = keybase_user_of(j);
+        const char *ku = user ? cJSON_GetStringValue(cJSON_GetObjectItem(
+                                  cJSON_GetObjectItem(user, "basics"), "username")) : NULL;
+        if (ku && username && strcasecmp(ku, username) == 0) v = 1;
+      }
+    }
+  }
+  if (v == 1 && out) *out = j; else cJSON_Delete(j);
+  return v;
+}
+
+static cJSON *query_keybase(http_client *http, const char *username,
+                            jo_failset *fs, int *rc) {
   char url[256];
   snprintf(url, sizeof url,
     "https://keybase.io/_/api/1.0/user/lookup.json?usernames=%s", username);
-  cJSON *json = feed_get_json(http, url, 30000);
-  if (!json) return NULL;
-
-  cJSON *status = cJSON_GetObjectItem(json, "status");
-  cJSON *code = status ? cJSON_GetObjectItem(status, "code") : NULL;
-  if (!status || !code || code->valueint != 0) { cJSON_Delete(json); return NULL; }
-  cJSON *them = cJSON_GetObjectItem(json, "them");
-  if (!them || !cJSON_IsArray(them) || cJSON_GetArraySize(them) == 0) { cJSON_Delete(json); return NULL; }
-  cJSON *user = cJSON_GetArrayItem(them, 0);  /* exhaustive-ok: Keybase lookup of ONE user */
-  /* An unknown username is 200 {"status":{"code":0},"them":[null]} — the
-   * array holds JSON null, not an object. Treating that pointer as a user
-   * emitted a "found" profile for every impossible name (measured 2026-12-13). */
-  if (!user || !cJSON_IsObject(user)) { cJSON_Delete(json); return NULL; }
+  const char *headers[] = { NULL };
+  cJSON *json = NULL;
+  int v = api_lookup(http, url, headers, keybase_verdict, username, fs, &json);
+  *rc = v < 0 ? -1 : 0;
+  if (v <= 0) return NULL;                     /* them:[null] / INPUT_ERROR, or refused */
+  cJSON *user = keybase_user_of(json);
 
   cJSON *result = cJSON_CreateObject();
   cJSON_AddStringToObject(result, "platform", "keybase");
@@ -277,10 +444,12 @@ int jo_social_intel_run(const source_ctx *ctx, intel_sink *sink) {
 
   /* PER-RECORD EMIT: one row per platform where a real profile was found.
    * No aggregate / presence_level / assessment row. None found → emit nothing. */
-  int n = 0;
-  n += emit_profile(sink, username, query_github(ctx->http, username));
-  n += emit_profile(sink, username, query_reddit(ctx->http, username));
-  n += emit_profile(sink, username, query_keybase(ctx->http, username));
+  int n = 0, gh_rc = 0, rd_rc = 0, kb_rc = 0;
+  jo_failset fs;
+  jo_failset_init(&fs);
+  n += emit_profile(sink, username, query_github(ctx->http, username, &fs, &gh_rc));
+  n += emit_profile(sink, username, query_reddit(ctx->http, username, &fs, &rd_rc));
+  n += emit_profile(sink, username, query_keybase(ctx->http, username, &fs, &kb_rc));
 
   /* AUDIT 2026-12-07 (docs/osintsaas-port-audit-2026-12-07.tsv). The rest of
    * PLATFORMS[] went through check_platform_simple(): "a page over 1,000
@@ -293,6 +462,12 @@ int jo_social_intel_run(const source_ctx *ctx, intel_sink *sink) {
    * answers it differently. One reading per site, the better one: the shallow
    * loop and its table are gone. The three API lookups above are kept — they read the
    * platform's own user API, not a page size. */
+  /* A refused lookup (GitHub, Reddit, Keybase) is said in-band (one
+   * collector-fetch-failure row), whatever the others stored; nothing stored
+   * and something refused: -1, never "no
+   * profiles" (jo_acc in the hosts counts the failure). */
+  jo_failset_flush(&fs, sink, "SOCIAL_USERNAME", "user-apis", n > 0 ? n : -1);
+  if ((gh_rc < 0 || rd_rc < 0 || kb_rc < 0) && n == 0) return -1;
   return n;   /* emitted count: jo_acc in SOCIAL_USERNAME counts hits, not 0 */
 }
 

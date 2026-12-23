@@ -108,9 +108,10 @@ export function SemanticSourceResults({ q, k = 50, kind = '' }) {
   );
 }
 
-export default function SourcesListPage() {
+export default function SourcesListPage({ embedded = false } = {}) {
   const [sp, setSp] = useSearchParams();
-  const filters = useMemo(() => readFilters(sp), [sp]);
+  const [embeddedFilters, setEmbeddedFilters] = useState({});
+  const filters = useMemo(() => (embedded ? embeddedFilters : readFilters(sp)), [embedded, embeddedFilters, sp]);
   const [draft, setDraft] = useState(filters.q || '');
   // The URL's q drives the box: re-seed the draft when it changes (derived while rendering).
   const [draftQ, setDraftQ] = useState(filters.q || '');
@@ -119,7 +120,15 @@ export default function SourcesListPage() {
   const [semantic, setSemantic] = useState(false);
   const [semKind, setSemKind] = useState('');
 
-  const set = (patch) => setSp(writeFilters({ ...filters, ...patch }), { replace: true });
+  const set = (patch) => {
+    const next = { ...filters, ...patch };
+    if (embedded) setEmbeddedFilters(next);
+    else setSp(writeFilters(next), { replace: true });
+  };
+  const clearFilters = () => {
+    if (embedded) setEmbeddedFilters({});
+    else setSp(new URLSearchParams(), { replace: true });
+  };
   const path = useMemo(() => searchPath(filters), [filters]);
   const list = usePagedList(path, { pageSize: 50 });
   const summary = useApi('/api/status?summary=1', { poll: 30000 });
@@ -133,15 +142,16 @@ export default function SourcesListPage() {
   // the registry's own count (search/collectors meta), not the status table's, which also carries the breach catalog
   const registryTotal = list.meta?.registry_total ?? collectors.data?.meta?.registry_total ?? null;
 
-  return (
-    <Page title="Sources"
-      subtitle="Every registered source, searched on the server."
-      actions={<>
-        <LinkButton to="/console/collectors">Collectors</LinkButton>
-        <Button onClick={() => setShowProbe((v) => !v)} aria-pressed={showProbe} className={cx(showProbe && 'border-accent/40 text-accent')} title="Live probe detail (operator tool)">Probe detail</Button>
-        <RefreshButton onClick={() => { list.reload(); summary.reload({ silent: true }); }} label="Reload sources" />
-      </>}
-    >
+  const actions = (
+    <>
+      <LinkButton to="/console/collectors">Collectors</LinkButton>
+      <Button onClick={() => setShowProbe((v) => !v)} aria-pressed={showProbe} className={cx(showProbe && 'border-accent/40 text-accent')} title="Live probe detail (operator tool)">Probe detail</Button>
+      <RefreshButton onClick={() => { list.reload(); summary.reload({ silent: true }); }} label="Reload sources" />
+    </>
+  );
+  const content = (
+    <>
+      {embedded && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       <SourcesPanel open={showProbe} onClose={() => setShowProbe(false)} />
       <CadenceCard canEdit={canEditCadence} />
 
@@ -199,7 +209,7 @@ export default function SourcesListPage() {
         <span className="text-xs text-osint-muted">Sort</span>
         <Segmented label="Sort sources by" value={filters.sort || 'name'} onChange={(v) => set({ sort: v })} options={[{ value: 'name', label: 'name' }, { value: 'items', label: 'items' }, { value: 'fetched', label: 'fetched' }, { value: 'grade', label: 'grade' }, { value: 'collector', label: 'collector' }]} />
         <Toggle on={Boolean(filters.desc)} onChange={(v) => set({ desc: v })} label="Descending" />
-        {Object.keys(filters).length > 0 && <Button variant="ghost" onClick={() => setSp(new URLSearchParams(), { replace: true })}>Clear filters</Button>}
+        {Object.keys(filters).length > 0 && <Button variant="ghost" onClick={clearFilters}>Clear filters</Button>}
         </Toolbar>
       </form>
 
@@ -224,6 +234,18 @@ export default function SourcesListPage() {
       )}
       {list.rows.length > 0 && <PagedFooter shown={list.rows.length} total={list.page?.total} hasMore={list.page?.has_more} busy={list.loadingMore} onMore={list.loadMore} error={list.moreError} noun="sources" />}
       </>}
+    </>
+  );
+  if (embedded) {
+    return (
+      <div className="h-full overflow-auto">
+        <div className="p-4 md:p-5 space-y-4">{content}</div>
+      </div>
+    );
+  }
+  return (
+    <Page title="Sources" subtitle="Every registered source, searched on the server." actions={actions}>
+      {content}
     </Page>
   );
 }

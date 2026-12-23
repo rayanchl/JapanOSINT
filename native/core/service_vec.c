@@ -161,6 +161,21 @@ static long svec_max_per_run(void) {
  *   JO_EMBED_QUERY_PREFIX=query:      (note the trailing space when set)
  *   JO_EMBED_DOC_PREFIX=passage:
  */
+/* How much the keyword arm counts against the vector arm when the service menu
+ * fuses them. Measured 2026-12-23 on 373 queries in four languages (bge-m3,
+ * share whose card is in the top 10, docs/embed-eval-multilang-bge-m3.tsv):
+ * weight 1 (plain RRF) 94.1 %, below the vector arm alone (96.2 %), mostly
+ * French (87.3 vs 100 %): a keyword arm that matches nothing in another
+ * language still reorders the vector arm's list. Weight 0.5: 96.8 %, English
+ * still 100 %, French 98.6 %. docs/routing-eval.tsv (English): weights 1 and
+ * 0.5 tie at k=10. Only this fusion is measured, so only this fusion is
+ * weighted. JO_SVEC_FTS_WEIGHT overrides it (0.05 to 1). */
+#define SVEC_FTS_WEIGHT_DEFAULT 0.5
+static double svec_fts_weight(void) {
+  /* out of range or unparseable: the measured default, not a clamp */
+  return jo_env_double_strict("JO_SVEC_FTS_WEIGHT", SVEC_FTS_WEIGHT_DEFAULT, 0.05, 1.0);
+}
+
 static const char *svec_query_prefix(void) {
   const char *e = getenv("JO_EMBED_QUERY_PREFIX");
   return e ? e : "";
@@ -865,6 +880,7 @@ int service_vec_search(db_handle *db, const char *query,
    * rank fusion. Each arm contributes at most `k` candidates and the fused
    * list is cut back to `k`. */
   vecindex_fused cands = {0};
+  cands.fts_weight = svec_fts_weight();
   {
     vecindex_val kv[SC_NKINDS];
     int nkv = 0;

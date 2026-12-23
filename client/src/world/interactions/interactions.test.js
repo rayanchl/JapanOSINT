@@ -55,7 +55,7 @@ describe('quakeMath', () => {
     expect(u.kind).toBe('usgs');
     expect(u.detailUrl).toMatch(/usgs/);
     expect(u.time).toBe(1764000000000);
-    const j = normalizeQuake({ geometry: { type: 'Point', coordinates: [130.6, 32.5] }, properties: { name: '熊本県熊本地方', magnitude: 4.5, intensity: '4', time: '2026-12-03T13:01:00+09:00', source: 'jma_bosai' } }, 'jmaIntensity');
+    const j = normalizeQuake({ geometry: { type: 'Point', coordinates: [130.6, 32.5] }, properties: { name: '熊本県熊本地方', magnitude: 4.5, intensity: '4', time: '2026-12-03T13:01:00+09:00', source: 'jma_bosai' } }, 'earthquakes');
     expect(j.kind).toBe('jma');
     expect(j.place).toBe('熊本県熊本地方');
     expect(j.time).toBe(Date.parse('2026-12-03T04:01:00Z'));

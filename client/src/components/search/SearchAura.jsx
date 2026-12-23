@@ -34,19 +34,19 @@ export default function SearchAura({ intensity = 0 }) {
           background: linear-gradient(180deg, #2d1f16 0%, #251a14 24%, #1c1410 44%, rgba(28, 20, 16, 0) 64%);
         }
         .search-aura-idle {
-          background: linear-gradient(180deg, rgba(218, 119, 86, 0.14) 0%, rgba(218, 119, 86, 0.049) 30%, transparent 62%);
+          background: linear-gradient(180deg, rgb(var(--accent) / 0.14) 0%, rgb(var(--accent) / 0.049) 30%, transparent 62%);
         }
         .search-aura-run {
-          background: linear-gradient(180deg, rgba(218, 119, 86, 0.40) 0%, rgba(218, 119, 86, 0.14) 30%, transparent 62%);
+          background: linear-gradient(180deg, rgb(var(--accent) / 0.40) 0%, rgb(var(--accent) / 0.14) 30%, transparent 62%);
         }
         :root[data-theme='light'] .search-aura-base {
-          background: linear-gradient(180deg, #fed7aa 0%, #ffedd5 24%, #fff7ed 44%, rgba(255, 247, 237, 0) 64%);
+          background: linear-gradient(180deg, rgb(var(--accent) / 0.22) 0%, rgb(var(--accent) / 0.12) 24%, rgb(var(--accent) / 0.05) 44%, rgb(var(--accent) / 0) 64%);
         }
         :root[data-theme='light'] .search-aura-idle {
-          background: linear-gradient(180deg, rgba(218, 119, 86, 0.06) 0%, rgba(218, 119, 86, 0.021) 30%, transparent 62%);
+          background: linear-gradient(180deg, rgb(var(--accent) / 0.06) 0%, rgb(var(--accent) / 0.021) 30%, transparent 62%);
         }
         :root[data-theme='light'] .search-aura-run {
-          background: linear-gradient(180deg, rgba(218, 119, 86, 0.20) 0%, rgba(218, 119, 86, 0.07) 30%, transparent 62%);
+          background: linear-gradient(180deg, rgb(var(--accent) / 0.20) 0%, rgb(var(--accent) / 0.07) 30%, transparent 62%);
         }
         @keyframes search-aura-breath {
           0%, 100% { transform: translateY(0) scaleY(1); }

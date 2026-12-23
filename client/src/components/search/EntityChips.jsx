@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
-import { LuSparkles } from 'react-icons/lu';
+import { LuEye, LuSparkles } from 'react-icons/lu';
 import { entityVisual } from '../../utils/entityVisuals.js';
 import { cx } from '../ui/kit.jsx';
 import EntityTypeChip from '../ui/EntityTypeChip.jsx';
@@ -15,8 +15,9 @@ export function entityProfilePath(e) {
 
 /**
  * One entity pill (OSINTsaas entity chip): type icon, "Type: value", and the
- * pivot arrow. Type-tinted; a discovered entity carries a dashed ring and a
- * spark. Inside a run card, hovering it lights the services linked to it.
+ * pivot eye. Type-tinted; a discovered entity carries a dashed ring and a
+ * spark. Inside a run card, hovering it rings this entity's tags in the
+ * site accent (never the services linked to it).
  */
 export function EntityPill({ entity, onPivot, discovered = false, compact = false, className }) {
   const navigate = useNavigate();
@@ -45,9 +46,9 @@ export function EntityPill({ entity, onPivot, discovered = false, compact = fals
           title="Pivot — run a new investigation on this entity"
           aria-label={`Pivot on ${entity.value}`}
           onClick={() => onPivot(entity.value)}
-          className="flex-shrink-0 opacity-50 group-hover:opacity-100 transition-opacity px-1 rounded-full hover:bg-osint-text/10"
+          className="flex-shrink-0 inline-flex items-center justify-center p-0.5 rounded-full opacity-50 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-osint-text/10"
         >
-          ⤳
+          <LuEye size={12} aria-hidden="true" />
         </button>
       )}
     </EntityTypeChip>

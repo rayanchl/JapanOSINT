@@ -273,6 +273,16 @@ static void test_fusion(void) {
   vecindex_fused_add(&g, "x", 1, 0, 0.5);
   vecindex_fused_sort(&g);
   assert(!strcmp(g.v[0].key, "x"));
+  /* the keyword arm's weight scales only its share of the score */
+  vecindex_fused w = {0};
+  w.fts_weight = 0.5;
+  vecindex_fused_add(&w, "k", 0, 1, 0);
+  vecindex_fused_add(&w, "v", 1, 0, 0.1);
+  vecindex_fused_sort(&w);
+  /* v: 1/61 from the vector arm; k: 0.5/61 from the keyword arm */
+  assert(!strcmp(w.v[0].key, "v") && !strcmp(w.v[1].key, "k"));
+  assert(w.v[1].score > 0.5 / 61.001 && w.v[1].score < 0.5 / 60.999);
+  vecindex_fused_free(&w);
   vecindex_fused_free(&f); vecindex_fused_free(&g);
   float a[3] = { 1, 0, 0 }, b[3] = { 0, 1, 0 }, z[3] = { 0, 0, 0 };
   assert(vec_cosine(a, a, 3) > 0.9999 && vec_cosine(a, b, 3) == 0 && vec_cosine(a, z, 3) == 0);

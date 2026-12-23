@@ -4,6 +4,7 @@ import React from 'react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, renderHook, cleanup, screen, waitFor, act, fireEvent } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router';
+vi.mock('../../auth/AuthContext.jsx', () => ({ useAuthOptional: () => globalThis.__testAuth ?? null }));
 import { pageBound } from '../../hooks/usePagedList.js';
 import { usePaged, nextCursorOf } from '../../hooks/useCases.js';
 import { rejectBodyError, ApiError } from '../../api/client.js';
@@ -143,6 +144,7 @@ describe('source detail', () => {
     expect(calls.every((u) => path(u) === '/api/sources/S1/logs')).toBe(true);
   });
   it('reads avg_duration_ms_30d, the field the server writes', async () => {
+    globalThis.__testAuth = { isPlatformAdmin: true };  // the Frequency card is an operator's
     const DETAIL = {
       registry: { id: 'S1', name: 'S one', collector: 'c', kind: 'scheduled', engine: 'vjson' },
       engine: { engine: 'vjson' },
@@ -156,7 +158,11 @@ describe('source detail', () => {
     render(<MemoryRouter initialEntries={['/console/sources/S1']}><Routes><Route path="/console/sources/:id" element={<SourceDetailPage />} /></Routes></MemoryRouter>);
     await waitFor(() => expect(screen.getByText('1234 ms')).toBeTruthy());
     expect(screen.queryByText(/as declared/)).toBeNull();
-    // no AuthProvider here: the reader is not known to be allowed to run it
+    cleanup();
+    // no AuthProvider now: the reader is not known to be allowed to run it
+    delete globalThis.__testAuth;
+    render(<MemoryRouter initialEntries={['/console/sources/S1']}><Routes><Route path="/console/sources/:id" element={<SourceDetailPage />} /></Routes></MemoryRouter>);
+    await waitFor(() => expect(screen.getByText('Address and location')).toBeTruthy());
     expect(screen.queryByText(/Run now/)).toBeNull();
   });
 });

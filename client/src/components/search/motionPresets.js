@@ -114,6 +114,14 @@ export const innerFold = {
   opacity: { duration: 0.6, ease: [0.4, 0, 0.2, 1] },
 };
 
+/** `SwapFold` (one body replacing another in one height container): the
+ *  height and the crossfade on ONE duration and ease, so they end together
+ *  (no opacity trailing past a settled height). */
+export const swapFold = {
+  section: { duration: 0.45, ease: [0.4, 0, 0.2, 1] },
+  inner: { duration: 0.3, ease: [0.4, 0, 0.2, 1] },
+};
+
 /** `Fold`'s default. `MotionConfig reducedMotion="user"` does not cover
  *  height (it only drops transforms and layout), so `Fold` reads the
  *  preference itself and snaps. */

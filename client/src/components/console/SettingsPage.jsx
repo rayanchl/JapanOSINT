@@ -2,19 +2,16 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { LuWifi, LuCircleCheck, LuCircleX, LuSun, LuMoon } from 'react-icons/lu';
 import { api } from '../../api/client.js';
-import { useApi } from '../../hooks/useApi.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import { savedStore } from '../../store/savedStore.js';
 import { clearLayerCatalogCache } from '../../hooks/useLayerCatalog.js';
 import { clearMapLayerCache } from '../../hooks/useMapLayers.js';
-import { ServerSettings } from '../auth/OnboardingFlow.jsx';
-import { ProbeActions } from './ApiKeysPage.jsx';
-import { usePagedList } from '../../hooks/usePagedList.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 import { useT, LOCALES } from '../../i18n/index.js';
+import { useThemeValue, setTheme } from '../../utils/theme.js';
 import {
-  Page, Section, Row, Pill, Button, Input, Segmented, ConfirmDialog,
-  ErrorNotice, EmptyState, LoadingState, PagedFooter, cx, toast,
+  Page, Section, Row, Pill, Button, Segmented, ConfirmDialog,
+  ErrorNotice, Collapse, toast,
 } from '../ui/kit.jsx';
 
 /**
@@ -26,32 +23,16 @@ import {
  * Source schedules are not edited here: see the Scheduler and each source's page.
  */
 
-const THEME_KEY = 'osint:theme';
-function readTheme() {
-  try { const t = window.localStorage.getItem(THEME_KEY); if (t === 'light' || t === 'dark') return t; } catch { /* ignore */ }
-  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-}
-function applyTheme(t) {
-  document.documentElement.setAttribute('data-theme', t);
-  try { window.localStorage.setItem(THEME_KEY, t); } catch { /* ignore */ }
-  // App.jsx owns the toggle state; tell it (and anyone else) the value moved.
-  window.dispatchEvent(new CustomEvent('osint:theme-change', { detail: t }));
-}
-
 export default function SettingsPage() {
-  const auth = useAuth();
   return (
     <Page title="Settings" subtitle="Backend, appearance and limits for this browser and this workspace.">
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-4">
           <BackendSection />
           <AppearanceSection />
-          <ConnectionSection />
           <DataCacheSection />
         </div>
         <div className="space-y-4">
-          {auth.isPlatformAdmin && <SourceScheduleSection />}
-          {auth.isPlatformAdmin && <ProbeConsentSection />}
           <CredentialsSection />
           <AccountSection />
         </div>
@@ -61,6 +42,8 @@ export default function SettingsPage() {
 }
 
 /* ---------------------------------------------------------------- backend */
+
+const MIN_SPIN_MS = 500;
 
 function BackendSection() {
   const [phase, setPhase] = useState('idle'); // idle | checking | live | failure
@@ -72,15 +55,19 @@ function BackendSection() {
   const check = async () => {
     setPhase('checking');
     const started = Date.now();
+    let outcome;
     try {
       const r = await api.get('/api/health');
-      const ms = Date.now() - started;
-      setResult({ ok: true, status: r?.status || 'unknown', timestamp: r?.timestamp || null, ms });
-      setPhase('live');
+      outcome = { res: { ok: true, status: r?.status || 'unknown', timestamp: r?.timestamp || null, ms: Date.now() - started }, phase: 'live' };
     } catch (e) {
-      setResult({ ok: false, error: e });
-      setPhase('failure');
+      outcome = { res: { ok: false, error: e }, phase: 'failure' };
     }
+    // The spinner shows for at least half a second: a check that answers in
+    // 40 ms looks like nothing happened otherwise.
+    const wait = MIN_SPIN_MS - (Date.now() - started);
+    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+    setResult(outcome.res);
+    setPhase(outcome.phase);
     setTimeout(() => setPhase('idle'), 5000);
   };
 
@@ -98,18 +85,20 @@ function BackendSection() {
           {phase === 'failure' && 'Connection failed'}
         </Button>
       </div>
-      {result?.ok && (
-        <div className="mt-2 rounded-md border border-osint-border bg-osint-bg p-2 space-y-1 text-xs">
-          <div className="flex items-center justify-between"><span className="text-osint-muted font-semibold">Health response</span><Pill tone="success">HTTP 200 · {result.ms}ms</Pill></div>
-          <div className="flex items-center justify-between"><span className="text-osint-muted">Status</span><Pill tone={result.status === 'ok' ? 'success' : 'warning'}>{result.status}</Pill></div>
-          {result.timestamp && (
-            <div className="flex items-center justify-between"><span className="text-osint-muted">Timestamp</span>
-              <span className="font-mono text-right">{fmtAbs(result.timestamp)}<br /><span className="text-osint-muted">{relativeTime(result.timestamp)}</span></span>
-            </div>
-          )}
-        </div>
-      )}
-      {result && !result.ok && <ErrorNotice error={result.error} title="Health check failed" className="mt-2" />}
+      <Collapse open={!!result}>
+        {result?.ok && (
+          <div className="mt-2 rounded-md border border-osint-border bg-osint-bg p-2 space-y-1 text-xs">
+            <div className="flex items-center justify-between"><span className="text-osint-muted font-semibold">Health response</span><Pill tone="success">HTTP 200 · {result.ms}ms</Pill></div>
+            <div className="flex items-center justify-between"><span className="text-osint-muted">Status</span><Pill tone={result.status === 'ok' ? 'success' : 'warning'}>{result.status}</Pill></div>
+            {result.timestamp && (
+              <div className="flex items-center justify-between"><span className="text-osint-muted">Timestamp</span>
+                <span className="font-mono text-right">{fmtAbs(result.timestamp)}<br /><span className="text-osint-muted">{relativeTime(result.timestamp)}</span></span>
+              </div>
+            )}
+          </div>
+        )}
+        {result && !result.ok && <ErrorNotice error={result.error} title="Health check failed" className="mt-2" />}
+      </Collapse>
     </Section>
   );
 }
@@ -117,23 +106,13 @@ function BackendSection() {
 /* ------------------------------------------------------------- appearance */
 
 function AppearanceSection() {
-  const [theme, setTheme] = useState(readTheme);
+  const theme = useThemeValue();
   const { t, locale, setLocale } = useT();
-  useEffect(() => {
-    const onChange = (e) => { if (e.detail === 'light' || e.detail === 'dark') setTheme(e.detail); };
-    window.addEventListener('osint:theme-change', onChange);
-    const mo = new MutationObserver(() => setTheme(readTheme()));
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    return () => { window.removeEventListener('osint:theme-change', onChange); mo.disconnect(); };
-  }, []);
   return (
     <Section label="Appearance">
       <Row label="Theme" hint="Situation-room dark (the iOS cyberpunk palette) or light.">
-        <Segmented
-          value={theme}
-          onChange={(t) => { setTheme(t); applyTheme(t); }}
-          options={[{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }]}
-        />
+        <Segmented value={theme} onChange={setTheme}
+          options={[{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }]} />
       </Row>
       <Row label={t('settings.language')} hint={t('settings.languageHint')}>
         <Segmented value={locale} onChange={setLocale} options={LOCALES} />
@@ -141,20 +120,6 @@ function AppearanceSection() {
       <Row label="Preview">
         <span className="flex items-center gap-1">{theme === 'dark' ? <LuMoon size={13} /> : <LuSun size={13} />}<span className="font-mono">{theme}</span></span>
       </Row>
-    </Section>
-  );
-}
-
-/* ------------------------------------------------------------- connection */
-
-function ConnectionSection() {
-  const [open, setOpen] = useState(false);
-  return (
-    <Section label="Connection">
-      <Row label="Supabase project" hint="Sign-in provider. Only change for a self-hosted project; takes effect at the next sign-in." onClick={() => setOpen((v) => !v)}>
-        <span className="text-accent">{open ? 'Hide' : 'Edit'} ›</span>
-      </Row>
-      {open && <div className="pt-3"><ServerSettings /></div>}
     </Section>
   );
 }
@@ -219,81 +184,6 @@ function DataCacheSection() {
   );
 }
 
-/* ---------------------------------------------------- source scheduling */
-
-/* Schedules are edited in two places only: the fleet-wide Scheduler and the
- * Frequency section of each source's own page (which carries the map-cron /
- * search-only mode this section used to edit from a third list). */
-function SourceScheduleSection() {
-  return (
-    <Section label="Source scheduling">
-      <Row label="Scheduler" hint="Every source's cadence and run history, fleet-wide.">
-        <Link to="/console/scheduler" className="text-accent hover:underline">Open ›</Link>
-      </Row>
-      <Row label="One source" hint="Interval and map-cron / search-only mode are under Frequency on the source's page.">
-        <Link to="/console/sources" className="text-accent hover:underline">Sources ›</Link>
-      </Row>
-    </Section>
-  );
-}
-
-/* --------------------------------------------------------- probe consent */
-
-/* A keyed source's probe consent, one source's status row at a time
- * (GET /api/status/:id) — the old section downloaded the whole status dump
- * to find the keyed rows. Opens on the sources the server reports as gated
- * (waiting on a credential); a search reaches any other source. */
-function ProbeRow({ row }) {
-  const [open, setOpen] = useState(false);
-  const full = useApi(open ? `/api/status/${encodeURIComponent(row.id)}` : null);
-  const [upd, setUpd] = useState(null);
-  const r = upd || full.data;
-  return (
-    <div className="py-1.5 border-b border-osint-border last:border-0">
-      <div className="flex items-center gap-2">
-        <span className={cx('w-2 h-2 rounded-full flex-shrink-0', `status-${row.status || 'pending'}`)} />
-        <span className="min-w-0 flex-1">
-          <span className="block text-xs text-osint-text truncate">{row.name || row.id}</span>
-          <span className="block text-[10px] text-osint-muted font-mono truncate">{row.id}{row.category ? ` · ${row.category}` : ''}</span>
-        </span>
-        {r ? <Pill tone={r.probeConsent ? 'success' : r.gated ? 'warning' : 'neutral'}>{r.probeConsent ? 'ALLOWED' : r.gated ? 'GATED' : 'MANUAL'}</Pill>
-          : <Button size="sm" onClick={() => setOpen(true)} aria-label={`Open probe consent of ${row.id}`}>Open</Button>}
-        {r && r.configured === false && <Pill tone="danger">NO KEY</Pill>}
-      </div>
-      {open && full.loading && !r && <div className="text-[10px] text-osint-muted ml-4">Loading…</div>}
-      {full.error && <div className="text-[10px] text-neon-red font-mono ml-4">{full.error.message}</div>}
-      {r && (r.requiresKey
-        ? <ProbeActions row={r} onUpdate={(u) => setUpd({ ...r, ...u })} />
-        : <div className="text-[10px] text-osint-muted ml-4">This source reports no credential requirement.</div>)}
-    </div>
-  );
-}
-
-function ProbeConsentSection() {
-  const [q, setQ] = useState('');
-  const [qApplied, setQApplied] = useState('');
-  const path = `/api/sources/search?${qApplied ? `q=${encodeURIComponent(qApplied)}` : 'health=gated'}`;
-  const list = usePagedList(path, { pageSize: 40 });
-  return (
-    <Section label="Probe consent">
-      <div className="text-[11px] text-osint-muted">Keyed sources are only auto-probed by the scheduler once you allow it here; a manual probe uses the configured key so the request actually reaches the upstream. Platform operators only. {qApplied ? `Showing a search for “${qApplied}”.` : 'Listing the sources currently waiting on a credential; search to reach any other source.'}</div>
-      <form className="flex items-center gap-2 mt-2" onSubmit={(e) => { e.preventDefault(); setQApplied(q.trim()); }}>
-        <Input aria-label="Search keyed sources" placeholder="Search sources (Enter)…" value={q} onChange={(e) => setQ(e.target.value)} />
-        <Button type="submit" size="sm">Search</Button>
-      </form>
-      {list.loading && list.rows.length === 0 && <LoadingState label="Loading sources…" />}
-      {list.error && <ErrorNotice error={list.error} title="Could not load sources" onRetry={list.reload} className="mt-2" />}
-      {list.loaded && !list.error && (
-        <div className="mt-2 max-h-[420px] overflow-auto -mx-1 px-1">
-          {list.rows.length === 0 && <EmptyState title={qApplied ? 'No sources match.' : 'No source is waiting on a credential.'} />}
-          {list.rows.map((r) => <ProbeRow key={r.id} row={r} />)}
-          <PagedFooter className="pt-2" shown={list.rows.length} total={list.total} hasMore={list.hasMore} busy={list.loadingMore} onMore={list.loadMore} error={list.moreError} noun="sources" />
-        </div>
-      )}
-    </Section>
-  );
-}
-
 /* ------------------------------------------------------------ credentials */
 
 function CredentialsSection() {
@@ -306,11 +196,6 @@ function CredentialsSection() {
       {auth.role === 'owner' && (
         <Row label="Key-edit policy" hint="Who, besides owner and admins, may edit this workspace's keys.">
           <Link to="/console/workspace" className="text-accent hover:underline">Workspace ›</Link>
-        </Row>
-      )}
-      {auth.isPlatformAdmin && (
-        <Row label="Platform keys" hint="The credentials scheduled collectors run with; a workspace key overrides one for that workspace's pivots.">
-          <Link to="/console/api-keys?scope=platform" className="text-accent hover:underline">Open ›</Link>
         </Row>
       )}
     </Section>
@@ -327,8 +212,8 @@ function AccountSection() {
       {auth.accountEmail && <Row label="Signed in as"><span className="text-osint-text break-all">{auth.accountEmail}</span></Row>}
       {auth.tenantName && <Row label="Workspace">{auth.tenantName}</Row>}
       {auth.role && <Row label="Role"><Pill tone={auth.role === 'owner' ? 'accent' : 'neutral'}>{auth.role}</Pill></Row>}
-      <Row label="Platform operator" hint="Derived from the server's answer to an operator-only route, never assumed.">
-        {auth.isPlatformAdmin === null ? <span>unknown</span> : <Pill tone={auth.isPlatformAdmin ? 'accent' : 'neutral'}>{auth.isPlatformAdmin ? 'YES' : 'NO'}</Pill>}
+      <Row label="Platform operator">
+        {auth.isPlatformAdmin === null ? <span>unknown</span> : <Pill tone={auth.isPlatformAdmin ? 'accent' : 'neutral'}>{auth.isPlatformAdmin ? 'yes' : 'no'}</Pill>}
       </Row>
       <Row label={<span className="text-neon-red">Disconnect</span>} hint="Switch backend, workspace or account without reinstalling anything.">
         <Button variant="danger" size="sm" onClick={() => setConfirm(true)}>Disconnect</Button>

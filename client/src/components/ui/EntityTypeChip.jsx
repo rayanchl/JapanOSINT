@@ -10,7 +10,7 @@ import { cx } from './kit.jsx';
  *   <EntityTypeChip type="ip" />                       tag: glyph + "IP"
  *   <EntityTypeChip type="ip" shape="pill">…</EntityTypeChip>
  *                                                      pill: glyph + your content
- *                                                      (Search's "Type: value ⤳")
+ *                                                      (Search's "Type: value" + pivot eye)
  *
  * Extra props (event handlers, title, data-*) go to the outer span.
  */
