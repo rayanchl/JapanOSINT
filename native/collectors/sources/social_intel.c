@@ -150,6 +150,29 @@ static cJSON *query_reddit(http_client *http, const char *username) {
   return result;
 }
 
+/* The verdict on one Keybase lookup.json answer, separate from the fetch so
+ * recorded answers can be judged offline (tests/unit/test_social_intel.c).
+ * Returns the user object inside `json` (owned by it), or NULL when the
+ * answer names no user. An unknown username is 200
+ * {"status":{"code":0},"them":[null]}: the array holds JSON null, not an
+ * object. Treating that pointer as a user emitted a "found" profile for every
+ * impossible name (measured 2026-12-13, fixed 2026-12-18). */
+static cJSON *keybase_user_of(cJSON *json) {
+  if (!json) return NULL;
+  cJSON *status = cJSON_GetObjectItem(json, "status");
+  cJSON *code = status ? cJSON_GetObjectItem(status, "code") : NULL;
+  if (!code || !cJSON_IsNumber(code) || code->valueint != 0) return NULL;
+  cJSON *them = cJSON_GetObjectItem(json, "them");
+  if (!them || !cJSON_IsArray(them) || cJSON_GetArraySize(them) == 0) return NULL;
+  cJSON *user = cJSON_GetArrayItem(them, 0);  /* exhaustive-ok: Keybase lookup of ONE user */
+  if (!user || !cJSON_IsObject(user)) return NULL;
+  /* a user object must name the user: basics.username */
+  cJSON *basics = cJSON_GetObjectItem(user, "basics");
+  cJSON *ku = basics ? cJSON_GetObjectItem(basics, "username") : NULL;
+  if (!ku || !cJSON_IsString(ku) || !ku->valuestring[0]) return NULL;
+  return user;
+}
+
 static cJSON *query_keybase(http_client *http, const char *username) {
   char url[256];
   snprintf(url, sizeof url,
@@ -157,16 +180,8 @@ static cJSON *query_keybase(http_client *http, const char *username) {
   cJSON *json = feed_get_json(http, url, 30000);
   if (!json) return NULL;
 
-  cJSON *status = cJSON_GetObjectItem(json, "status");
-  cJSON *code = status ? cJSON_GetObjectItem(status, "code") : NULL;
-  if (!status || !code || code->valueint != 0) { cJSON_Delete(json); return NULL; }
-  cJSON *them = cJSON_GetObjectItem(json, "them");
-  if (!them || !cJSON_IsArray(them) || cJSON_GetArraySize(them) == 0) { cJSON_Delete(json); return NULL; }
-  cJSON *user = cJSON_GetArrayItem(them, 0);  /* exhaustive-ok: Keybase lookup of ONE user */
-  /* An unknown username is 200 {"status":{"code":0},"them":[null]} — the
-   * array holds JSON null, not an object. Treating that pointer as a user
-   * emitted a "found" profile for every impossible name (measured 2026-12-13). */
-  if (!user || !cJSON_IsObject(user)) { cJSON_Delete(json); return NULL; }
+  cJSON *user = keybase_user_of(json);
+  if (!user) { cJSON_Delete(json); return NULL; }
 
   cJSON *result = cJSON_CreateObject();
   cJSON_AddStringToObject(result, "platform", "keybase");
