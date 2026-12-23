@@ -42,6 +42,8 @@
       "api.gtfs-data.jp/v2/feeds": 1,
       "api.mainnet-beta.solana.com": 1,
       "api.mercadopublico.cl/servicios/v1/publico/licitaciones.json": 1,
+      "api.neso.energy/api/3/action/datastore_search?resource_id=0e5fde43-2de7-4fb4-833d-c7bca3b658b0": 1,
+      "api.neso.energy/api/3/action/datastore_search?resource_id=f93d1835-75bc-43e5-84ad-12472b180a98": 1,
       "api.obis.org/v3/checklist?size=100": 1,
       "api.obis.org/v3/node": 1,
       "api.odpt.org/api/v4": 1,
@@ -402,7 +404,9 @@
       "{}.tumblr.com": 1
     },
     "dup-id": 0,
+    "empty-when-shape": 0,
     "feed-format-twin": 0,
+    "form-without-form-url": 0,
     "gated-without-notice": 0,
     "geo-precision": {
       "native/collectors/sources/5g_coverage.c": 1,
@@ -550,7 +554,6 @@
       "native/collectors/sources/jamstec_argo.c": 2,
       "native/collectors/sources/japan_api_prefectures.c": 2,
       "native/collectors/sources/japan_post_offices.c": 1,
-      "native/collectors/sources/jartic_traffic.c": 1,
       "native/collectors/sources/jma_intensity.c": 2,
       "native/collectors/sources/jma_ocean_temp.c": 1,
       "native/collectors/sources/jma_ocean_wave.c": 1,
@@ -742,9 +745,9 @@
     "use-after-delete": 0
   },
   "registered_sources": {
-    "direct": 1253,
-    "macro_expanded": 256435,
-    "total": 257688,
+    "direct": 1263,
+    "macro_expanded": 292683,
+    "total": 293946,
     "unresolved": 0
   }
 }

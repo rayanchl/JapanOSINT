@@ -38175,25 +38175,6 @@ static const hp_source HP3B65_CKANDS[] = {
       "dati.comune.milano.it. datastore_search API, offset paging, "
       "deeper pass beyond batch 64's first 60/portal." },
 
-  { .id = "JO65_CKANDS_D2B9E9FDFE", .name = "datos.madrid.es - 300584-78-rrhh_efectivos_ult_periodo-csv",
-    .name_ja = "datos.madrid.es - 300584-78-rrhh_efectivos_ult_periodo-csv",
-    .category = "open-data", .collector = "hp3b65_ckands_economy", .portal = "https://datos.madrid.es",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-78-rrhh_efectivos_ult_periodo-csv&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC__GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
-    .description = "CKAN datastore resource 300584-78-rrhh_efectivos_ult_periodo-csv "
-      "(300584-78-rrhh_efectivos_ult_periodo-csv) from dataset Recursos "
-      "humanos efectivos on datos.madrid.es. datastore_search API, "
-      "offset paging, deeper pass beyond batch 64's first 60/portal." },
-
   { .id = "JO65_CKANDS_1E8EAB2993", .name = "datos.jus.gob.ar - Datos estructurales 2018",
     .name_ja = "datos.jus.gob.ar - Datos estructurales 2018",
     .category = "open-data", .collector = "hp3b65_ckands_safety", .portal = "https://datos.jus.gob.ar",

@@ -280,11 +280,21 @@ long http_client_host_status(http_client *c, int i);
 unsigned long long http_client_bytes_in(const http_client *c);
 int                http_client_request_count(const http_client *c);
 /* Fold a worker's client into the run's: bytes, attempts and the host log.
- * A collector that fans out over its own clients (one per thread, since a
- * client is not shared across threads) calls this as each worker finishes —
- * under its own lock — so the run line, fetch_log.bytes_fetched and the
+ * A collector that fans out over its own clients (one per worker) calls this
+ * as each worker finishes, so the run line, fetch_log.bytes_fetched and the
  * fetch-failure disclosure's hosts see every request the run made, not only
- * the ones on ctx->http. */
+ * the ones on ctx->http.
+ *
+ * Threads: since 74ac6620 a per-client mutex (stat_mu) guards every WRITE to
+ * the counters and the host log, so several threads may make requests through
+ * one client, and `dst` here may still be in use by other threads (this takes
+ * dst's lock). What the lock does NOT cover: `src` is read without a lock, so
+ * its worker must have finished with it; the readers above
+ * (http_client_bytes_in, _request_count, _host_count, _host_at, _host_status)
+ * are unlocked, so read them once the threads are done; and the connection
+ * cache is per THREAD by default — with $JO_HTTP_SHARE_PER_RUN=1 a client owns
+ * one curl share with no lock callbacks, which is not safe to use from two
+ * threads at once. A session client's cookie jar has its own locks. */
 void               http_client_absorb(http_client *dst, const http_client *src);
 
 /* TESTS ONLY: record a host in the log as though a request had been made,

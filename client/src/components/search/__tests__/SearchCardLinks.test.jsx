@@ -40,7 +40,7 @@ describe('SearchCard entity <-> service hover', () => {
     // the row around it takes no highlight
     expect(pill.closest('.group\\/ent').className).not.toMatch(/ring-|hover:bg/);
     // the same entity in a service card is its one counterpart
-    const mini = screen.getAllByText('example.com').map((n) => n.closest('span.rounded'))
+    const mini = screen.getAllByText('example.com').map((n) => n.closest('span.rounded-lg'))
       .filter((n) => n && n.closest('.group\\/svc'));
     expect(mini.length).toBeGreaterThan(0);
     mini.forEach((m) => expect(m.className).toContain('ring-accent'));

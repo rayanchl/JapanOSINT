@@ -15937,7 +15937,7 @@ static const hp_source HP3B79_CKAN_1[] = {
     .url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300584-50-rrhh_efectivos_ult_periodo-csv&limit=1000&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
-    .title_keys = "_id",
+    .title_keys = "DENOMINACION_ORGANO_DIRECTIVO,DESC_GRUPO_PERSONAL,DESC_GRUPO_TITULACION,_id",
     .interval = 604800,
     .page_param = "offset",
     .page_size = 1000,

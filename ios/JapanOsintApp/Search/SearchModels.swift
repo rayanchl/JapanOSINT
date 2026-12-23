@@ -64,6 +64,12 @@ struct ServiceProgress: Codable, Hashable, Sendable, Identifiable {
     /// The sources this service is asking at the snapshot instant.
     let querying: [ServiceQuerying]?
     let sources_finished: Int?
+    /// What this dispatch is asking, live (core/progress.h "SOURCES, LIVE"):
+    /// fanned-out member sources and directly called hosts, each with the
+    /// state the engine observed. `sources_live_untracked` counts rows past
+    /// the engine's per-service cap (said, never silently dropped).
+    let sources_live: [LiveSource]?
+    let sources_live_untracked: Int?
     var id: String { name }
 
     var isTimedRunning: Bool { status == "running" && started_at_ms != nil && finished_at_ms == nil }
@@ -89,6 +95,45 @@ struct ServiceQuerying: Codable, Hashable, Sendable {
     let source_id: String
     let started_at_ms: Double?
     let elapsed_ms: Double?
+}
+
+/// One row of services[].sources_live. Decoded leniently: a row this client
+/// does not understand never fails the whole snapshot.
+struct LiveSource: Codable, Hashable, Sendable, Identifiable {
+    let name: String
+    /// "source" (a fanned-out member) or "host" (an HTTP host called directly).
+    let kind: String
+    /// waiting | running | data | empty | failed | gated | skipped | not_run |
+    /// returned (members); running | answered | http_error | unreachable (hosts).
+    let state: String
+    let requests: Int?
+    let failed_requests: Int?
+    /// Members only; null on host rows (records are not attributed per host).
+    let records: Int?
+    let http_status: Int?
+    /// Member rows: the last host it called.
+    let host: String?
+    let detail: String?
+    var id: String { "\(kind)|\(name)" }
+
+    /// The host whose icon stands for this row, if any.
+    var iconHost: String? { kind == "source" ? host : name }
+
+    enum CodingKeys: String, CodingKey {
+        case name, kind, state, requests, failed_requests, records, http_status, host, detail
+    }
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        name = (try? c.decode(String.self, forKey: .name)) ?? "?"
+        kind = (try? c.decode(String.self, forKey: .kind)) ?? "host"
+        state = (try? c.decode(String.self, forKey: .state)) ?? ""
+        requests = try? c.decode(Int.self, forKey: .requests)
+        failed_requests = try? c.decode(Int.self, forKey: .failed_requests)
+        records = try? c.decode(Int.self, forKey: .records)
+        http_status = try? c.decode(Int.self, forKey: .http_status)
+        host = try? c.decode(String.self, forKey: .host)
+        detail = try? c.decode(String.self, forKey: .detail)
+    }
 }
 
 /// One entity a paused run proposes for its next round (snapshot.review).
