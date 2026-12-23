@@ -3,12 +3,20 @@ import SwiftUI
 /// OSINT Search tab — the ported entity-pivot search. Query + 9 suggestions,
 /// live SSE progress cards, completed history. Tap an entity chip to open its
 /// profile; "pivot" starts a fresh investigation.
+///
+/// Look and motion follow docs/search-ui-osintsaas-spec.md §5: the warm
+/// `SearchSkin`, one fat query bar with its buttons inside, a suggestion card
+/// that drops under it, serif headings, phase-edged cards, and a warm fade that
+/// runs edge to edge under a transparent navigation bar.
 struct SearchTab: View {
     @EnvironmentObject var apiClient: APIClient
     @EnvironmentObject var nav: MapNavigation
     @EnvironmentObject var auth: AuthSession
+    /// The APP theme (this view sits above the skin override it installs).
     @Environment(\.theme) private var theme
     @Environment(\.horizontalSizeClass) private var hSize
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @StateObject private var store = SearchStore()
 
     /// "Save as alert" draft (moved from the removed Workspace › Queries
@@ -17,6 +25,9 @@ struct SearchTab: View {
 
     @State private var query = ""
     @State private var suggestions: [String] = []
+    /// Where each suggestion came from (`items[].source`: history / saved /
+    /// service / llm), keyed by its text. Empty when the server named none.
+    @State private var suggestSources: [String: String] = [:]
     @State private var suggestTask: Task<Void, Never>?
     /// Set from the last answer: true once the server shows it answers by
     /// retrieval. Until then every suggestion may be an LLM completion.
@@ -38,11 +49,22 @@ struct SearchTab: View {
     /// the server ignores expand.
     private static let suggestExpandPauseNanos: UInt64 = 4_000_000_000
     /// True from the instant a query is submitted until the run is registered
-    /// in `store.active` — see `auraIntensity`.
+    /// in `store.active` — see `auraIntensity`. Also drives the Investigate
+    /// button's spinner and "Starting…".
     @State private var launching = false
     /// Opt-in: pause after each follow-up round to review the discovered
     /// entities (core/progress.h). Off = the run is exactly what it was.
+    /// Driven by the Review-rounds square inside the bar.
     @State private var reviewRounds = false
+    /// The bar's focus: paints its ring and opens the suggestion card.
+    @FocusState private var barFocused: Bool
+    /// `barFocused`, released 200 ms late, so a click on a card row (macOS
+    /// may move focus first) still lands before the card closes.
+    @State private var cardFocus = false
+    /// Suggestion row picked with ↑ ↓ (hardware keyboard) or the pointer.
+    @State private var selectedSuggestion: Int?
+    /// Escape closed the card for the current text; the next keystroke reopens it.
+    @State private var cardDismissed = false
     /// Cards keep their identity between Active and Completed, so the move
     /// animates as one card gliding (OSINTsaas LayoutGroup).
     @Namespace private var runSpace
@@ -54,64 +76,28 @@ struct SearchTab: View {
         "Toyota Motor Corporation", "東京都千代田区丸の内",
     ]
 
+    private var skin: SearchSkin { SearchSkin.resolve(colorScheme) }
+
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Toggle("Review entities between rounds", isOn: $reviewRounds)
-                        .font(.caption)
-                        .tint(theme.accent)
-                    if !suggestions.isEmpty {
-                        FlowChips(items: suggestions, marked: aiSuggestions) { s in Task { await run(s) } }
-                            .transition(.opacity.combined(with: .offset(y: -10)))
-                    } else if trimmedQuery.isEmpty {
+                    queryBlock
+                    if trimmedQuery.isEmpty {
                         exampleChips.transition(.opacity)
-                    }
-                    if canExpand || expanding {
-                        Button { startExpand(trimmedQuery) } label: {
-                            HStack(spacing: 4) {
-                                if expanding {
-                                    RunLoader(font: .system(.caption, design: .monospaced).bold())
-                                } else {
-                                    Image(systemName: "sparkles")
-                                }
-                                Text(expanding ? "Asking the model…" : "More ideas")
-                            }
-                                .font(.caption2)
-                                .padding(.horizontal, Space.sm).padding(.vertical, Space.xs)
-                                .background(Capsule().stroke(theme.accent.opacity(0.5)))
-                                .foregroundColor(theme.accent)
-                        }
-                        .buttonStyle(.plain)
-                        .disabled(expanding)
-                        .accessibilityHint("Asks the model for more search ideas")
-                    }
-                    if let note = suggestNote {
-                        Text(note).font(.caption2).foregroundColor(theme.textMuted)
                     }
                     if let e = store.lastError {
                         Text(e).font(.caption).foregroundColor(theme.danger)
                     }
 
                     if !store.active.isEmpty {
-                        HStack(spacing: 6) {
-                            Image(systemName: "clock")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(theme.textMuted)
-                                .symbolEffect(.pulse, options: .repeating, isActive: true)
-                                .accessibilityHidden(true)
-                            sectionHeader("Active")
-                        }
+                        listHeading("Active", symbol: "clock", count: store.active.count, pulsing: true)
+                            .padding(.top, Space.sm)
                         ForEach(store.active) { item in runLink(item) }
                     }
                     if !store.completed.isEmpty {
-                        HStack(spacing: 6) {
-                            Image(systemName: "magnifyingglass")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(theme.textMuted)
-                                .accessibilityHidden(true)
-                            sectionHeader("Completed")
-                        }
+                        listHeading("Completed", symbol: "magnifyingglass", count: store.completed.count, pulsing: false)
+                            .padding(.top, Space.sm)
                         ForEach(store.completed) { item in runLink(item) }
                     }
                     if store.active.isEmpty && store.completed.isEmpty {
@@ -119,26 +105,32 @@ struct SearchTab: View {
                     }
                 }
                 .padding(Space.lg)
+                .frame(maxWidth: 1032)
+                .frame(maxWidth: .infinity)
                 // Every change below is the server's (a run registered, a run
                 // finished, a suggestion answer): animate it, never invent it.
                 .animation(.easeOut(duration: 0.3), value: store.active.map(\.id))
                 .animation(.easeOut(duration: 0.3), value: store.completed.map(\.id))
-                .animation(.easeOut(duration: 0.2), value: suggestions)
-                .animation(.easeOut(duration: 0.2), value: trimmedQuery.isEmpty)
+                .animation(SearchMotion.fade(reduceMotion), value: trimmedQuery.isEmpty)
             }
+            .scrollDismissesKeyboard(.interactively)
             // The living background (see SearchAuraBackground). Not
             // `themedScreenBackground`, which paints a flat surface: the aura
             // needs that surface UNDER it (it composites onto it and its
             // corners fall back to it), so the two are stacked here instead.
+            // Edge to edge, under the status bar and the navigation bar.
             .scrollContentBackground(.hidden)
             .background {
                 ZStack {
-                    theme.surface
+                    skin.bg
                     SearchAuraBackground(intensity: auraIntensity)
                 }
                 .ignoresSafeArea()
             }
             .navigationTitle("Search")
+            // No grey bar backing when content scrolls under the title: the
+            // warm fade stays unbroken to the top of the screen.
+            .compatClearNavBarBackground()
             .toolbar {
                 // Roadmap 38 — reach the (server-synced) search history. Re-run
                 // a past query straight from the row, on the surface for the
@@ -175,16 +167,16 @@ struct SearchTab: View {
                 }
             }
             .sheet(item: $alertDraft) { rule in
+                // A sheet is outside the Search skin: it keeps the app palette.
                 AlertEditor(rule: rule, onSave: { _ in alertDraft = nil })
+                    .environment(\.theme, theme)
+                    .environment(\.searchSkin, nil)
             }
-            .searchable(
-                text: $query,
-                placement: .compatDrawer,
-                prompt: "email, IP, domain, name, vessel IMO…"
-            )
-            .autocorrectionDisabled()
-            .onSubmit(of: .search) { Task { await run(query) } }
         }
+        // The Search skin, scoped to this tab and the screens it pushes.
+        .environment(\.searchSkin, skin)
+        .environment(\.theme, skin.themed(theme))
+        .tint(skin.fill)
         .onChange(of: query) { _, q in
             // Debounce: 300 ms once the server has shown it answers by
             // retrieval (history, saved searches, service index — meta.retrieval
@@ -196,6 +188,7 @@ struct SearchTab: View {
             // A keystroke also cancels any expand=1 request in flight (its
             // answer is for an older query), and the long pause below is part
             // of the same task, so it restarts with every keystroke too.
+            cardDismissed = false
             suggestTask?.cancel()
             expandTask?.cancel(); expandTask = nil; expanding = false
             let trimmed = q.trimmingCharacters(in: .whitespaces)
@@ -204,9 +197,9 @@ struct SearchTab: View {
                 let debounce: UInt64 = suggestCheap ? 300_000_000 : 3_000_000_000
                 try? await Task.sleep(nanoseconds: debounce)
                 if Task.isCancelled { return }
-                let result: (suggestions: [String], cheap: Bool)
+                let env: SuggestEnvelope
                 do {
-                    result = try await apiClient.api.searchSuggest(q)
+                    env = try await apiClient.api.searchSuggestEnvelope(q)
                 } catch {
                     // A failed request is not "no suggestions": say so. (A
                     // keystroke cancels this task; that is not a failure.)
@@ -216,18 +209,31 @@ struct SearchTab: View {
                     return
                 }
                 if Task.isCancelled { return }
-                suggestCheap = result.cheap
-                suggestions = result.suggestions
+                let cheap = env.meta?.retrieval != nil
+                suggestCheap = cheap
+                suggestions = env.suggestions
+                suggestSources = Self.sources(env)
                 aiSuggestions = []
                 suggestNote = nil
                 suggestFor = trimmed
                 // The long pause: still this query once the pause has passed
                 // since the last keystroke → ask the model, once (startExpand
                 // refuses a query already asked).
-                guard result.cheap, Self.suggestExpandPauseNanos > debounce else { return }
+                guard cheap, Self.suggestExpandPauseNanos > debounce else { return }
                 try? await Task.sleep(nanoseconds: Self.suggestExpandPauseNanos - debounce)
                 if Task.isCancelled { return }
                 startExpand(trimmed)
+            }
+        }
+        .onChange(of: suggestions) { _, _ in selectedSuggestion = nil }
+        .onChange(of: barFocused) { _, focused in
+            if focused {
+                cardFocus = true
+            } else {
+                Task {
+                    try? await Task.sleep(nanoseconds: 200_000_000)
+                    if !barFocused { cardFocus = false }
+                }
             }
         }
         // Query handed in by an App Intent / Siri / Shortcuts / the share-queue
@@ -244,6 +250,104 @@ struct SearchTab: View {
         .onDisappear { store.cancelFinishedStreams() }
     }
 
+    // MARK: Query bar + suggestion card
+
+    /// The bar, with the suggestion card dropping 8 pt under it. The card
+    /// floats over the content below (zIndex), so nothing reflows when it
+    /// opens or closes.
+    private var queryBlock: some View {
+        SearchQueryBar(
+            text: $query,
+            focused: $barFocused,
+            reviewRounds: $reviewRounds,
+            busy: launching,
+            prompt: "email, IP, domain, name, vessel IMO…",
+            onSubmit: submitFromBar,
+            onMove: moveSelection,
+            onTab: tabExpand,
+            onEscape: escapeCard
+        )
+        .frame(maxWidth: .infinity)
+        .overlay(alignment: .bottom) {
+            if showsSuggestCard {
+                SearchSuggestCard(
+                    rows: suggestRows,
+                    selected: selectedSuggestion,
+                    canExpand: canExpand,
+                    expanding: expanding,
+                    note: suggestNote,
+                    onRun: { s in Task { await run(s) } },
+                    onExpand: { startExpand(trimmedQuery) },
+                    onHover: { i in selectedSuggestion = i }
+                )
+                .frame(maxWidth: 1000)
+                .fixedSize(horizontal: false, vertical: true)
+                // Top of the card 8 pt below the bar's bottom edge.
+                .alignmentGuide(.bottom) { d in d[.top] - 8 }
+                .transition(reduceMotion ? AnyTransition.opacity : AnyTransition.dropdown)
+            }
+        }
+        .animation(SearchMotion.drop(reduceMotion), value: showsSuggestCard)
+        .animation(SearchMotion.fade(reduceMotion), value: suggestions)
+        .zIndex(10)
+    }
+
+    /// Open while the bar has focus and there is something to show for the
+    /// query on screen: rows, the "More ideas" offer, the model being asked,
+    /// or an in-band note (a cut list, a failed request).
+    private var showsSuggestCard: Bool {
+        cardFocus && !cardDismissed && trimmedQuery.count >= 3
+            && (!suggestions.isEmpty || canExpand || expanding || suggestNote != nil)
+    }
+
+    private var suggestRows: [SuggestRow] {
+        suggestions.map { s in
+            SuggestRow(text: s, source: aiSuggestions.contains(s) ? "llm" : suggestSources[s])
+        }
+    }
+
+    private static func sources(_ env: SuggestEnvelope) -> [String: String] {
+        var out: [String: String] = [:]
+        for item in env.items ?? [] {
+            if let src = item.source, out[item.text] == nil { out[item.text] = src }
+        }
+        return out
+    }
+
+    /// Return / Investigate: a row picked with the keyboard runs that row;
+    /// otherwise the typed query runs.
+    private func submitFromBar() {
+        if showsSuggestCard, let i = selectedSuggestion, suggestions.indices.contains(i) {
+            let s = suggestions[i]
+            Task { await run(s) }
+        } else {
+            let q = query
+            guard !q.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+            Task { await run(q) }
+        }
+    }
+
+    private func moveSelection(_ delta: Int) -> Bool {
+        guard showsSuggestCard, !suggestions.isEmpty else { return false }
+        let n = suggestions.count
+        let next = ((selectedSuggestion ?? (delta > 0 ? -1 : n)) + delta + n) % n
+        selectedSuggestion = next
+        return true
+    }
+
+    private func tabExpand() -> Bool {
+        guard canExpand else { return false }
+        startExpand(trimmedQuery)
+        return true
+    }
+
+    private func escapeCard() -> Bool {
+        guard showsSuggestCard else { return false }
+        cardDismissed = true
+        selectedSuggestion = nil
+        return true
+    }
+
     /// Kick off a handed-in query exactly once, clearing the hand-off slot so it
     /// can't replay on the next view update.
     private func consumePendingSearch(_ q: String?) {
@@ -252,45 +356,74 @@ struct SearchTab: View {
         Task { await run(q) }
     }
 
-    private func sectionHeader(_ t: String) -> some View {
-        SectionHeader(t)
+    // MARK: Headings, empty state, examples
+
+    /// Serif list heading with its glyph in the accent and the count; the
+    /// Active heading pulses while runs work.
+    private func listHeading(_ title: LocalizedStringKey, symbol: String, count: Int, pulsing: Bool) -> some View {
+        HStack(spacing: Space.sm) {
+            Image(systemName: symbol)
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(skin.fill)
+                .accessibilityHidden(true)
+            Text(title)
+                .font(SearchSkin.sectionTitle)
+                .foregroundStyle(skin.text)
+            Text(verbatim: "(\(count))")
+                .font(SearchSkin.sectionTitle)
+                .foregroundStyle(skin.textMuted)
+                .contentTransition(.numericText(value: Double(count)))
+        }
+        .searchPulse(pulsing)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
     }
 
-    /// OSINTsaas ClaudeEmptyState: icon tile, title, one line, an action.
+    /// OSINTsaas ClaudeEmptyState: icon tile, title, one line.
     private var emptyState: some View {
         VStack(spacing: Space.sm) {
             IconTile(systemImage: "magnifyingglass")
                 .padding(.bottom, Space.xs)
             Text("No investigations yet.")
-                .font(.subheadline.weight(.semibold)).foregroundStyle(theme.text)
+                .font(SearchSkin.emptyTitle).foregroundStyle(skin.text)
             Text("Enter an entity in the search field to begin.")
-                .font(.footnote).foregroundStyle(theme.textMuted)
+                .font(.footnote).foregroundStyle(skin.textMuted)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, Space.xl)
-        .background(RoundedRectangle(cornerRadius: Radius.md).fill(theme.surfaceElevated.opacity(0.6)))
+        .padding(.horizontal, Space.lg)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(skin.card))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(skin.border, lineWidth: 1))
+        .shadow(color: .black.opacity(0.05), radius: 1, y: 1)
+        .frame(maxWidth: 448)
+        .frame(maxWidth: .infinity)
         .padding(.top, Space.xl)
     }
 
-    /// Example formats; a tap fills the field and runs nothing.
+    /// Example formats, centred under the bar; a tap fills the field and runs
+    /// nothing.
     private var exampleChips: some View {
-        VStack(alignment: .leading, spacing: Space.xs) {
-            Text("TRY").font(.caption2.monospaced().weight(.semibold)).foregroundStyle(theme.textMuted)
-            FlowLayout(spacing: 6) {
+        VStack(spacing: Space.sm) {
+            Text("Try")
+                .font(.caption)
+                .foregroundStyle(skin.textMuted)
+            CenteredFlowLayout(spacing: Space.sm) {
                 ForEach(Self.examples, id: \.self) { ex in
                     Button { query = ex } label: {
-                        Text(ex).font(.caption2).lineLimit(1)
-                            .padding(.horizontal, Space.sm).padding(.vertical, Space.xs)
-                            .background(theme.accent.opacity(0.1), in: Capsule())
-                            .overlay(Capsule().strokeBorder(theme.accent.opacity(0.25), lineWidth: 0.5))
-                            .foregroundStyle(theme.accent)
+                        Text(ex).font(.subheadline.weight(.medium)).lineLimit(1)
+                            .padding(.horizontal, Space.md).padding(.vertical, Space.xs)
+                            .background(skin.fill.opacity(0.1), in: Capsule())
+                            .overlay(Capsule().strokeBorder(skin.fill.opacity(0.2), lineWidth: 1))
+                            .foregroundStyle(skin.textAccent)
                     }
                     .buttonStyle(.plain)
                     .accessibilityHint("Fills the search field with this example")
                 }
             }
         }
+        .frame(maxWidth: .infinity)
+        .padding(.top, Space.xs)
     }
 
     private func runLink(_ item: SearchStore.Run) -> some View {
@@ -364,15 +497,17 @@ struct SearchTab: View {
 
     private func clearSuggestions() {
         suggestions = []
+        suggestSources = [:]
         aiSuggestions = []
         suggestFor = ""
         suggestNote = nil
+        selectedSuggestion = nil
     }
 
-    /// The one expand=1 request for `q` — from "More ideas" or the long pause.
-    /// A query already asked is refused; a keystroke cancels the Task (and with
-    /// it the request), and an answer for anything but the current query is
-    /// dropped. Nothing here records search history.
+    /// The one expand=1 request for `q` — from "More ideas", Tab or the long
+    /// pause. A query already asked is refused; a keystroke cancels the Task
+    /// (and with it the request), and an answer for anything but the current
+    /// query is dropped. Nothing here records search history.
     private func startExpand(_ q: String) {
         guard q.count >= 3, q == suggestFor, suggestCheap, !expandAsked.contains(q) else { return }
         expandAsked.insert(q)
@@ -397,6 +532,7 @@ struct SearchTab: View {
                 return
             }
             suggestions = env.suggestions
+            suggestSources = Self.sources(env)
             aiSuggestions = Set((env.items ?? []).filter { $0.source == "llm" }.map(\.text))
             if let m = env.meta, m.truncated == true, let shown = m.shown, let total = m.candidates {
                 suggestNote = "Showing \(shown) of \(total) suggestions (the list is cut at \(m.cut_at ?? shown))."
@@ -410,6 +546,7 @@ struct SearchTab: View {
 
     private func run(_ q: String) async {
         clearSuggestions()
+        barFocused = false
         launching = true
         defer { launching = false }
         await store.start(q, api: apiClient.api, review: reviewRounds)
@@ -419,9 +556,16 @@ struct SearchTab: View {
 
 private struct SearchRunCard: View {
     let run: SearchStore.Run
+    /// Inside the skin override: accent = terra cotta, text = skin text.
     @Environment(\.theme) private var theme
+    @Environment(\.searchSkin) private var skinOpt
+    @Environment(\.horizontalSizeClass) private var hSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let cardEntityLimit = 4
     private let cardServiceLimit = 8
+
+    private var skin: SearchSkin { skinOpt ?? .dark }
+    private var regular: Bool { hSize == .regular }
 
     var body: some View {
         let s = run.snapshot
@@ -432,10 +576,11 @@ private struct SearchRunCard: View {
         let isWorking = !run.finished && !isError
         let phase = run.finished && !isError ? "completed" : (s?.phase ?? "queued")
         let pct = s?.progress_percent ?? 0
+        let frac = CGFloat(max(0, min(100, pct)) / 100.0)
         VStack(alignment: .leading, spacing: Space.sm) {
-            // OSINTsaas phase row: loader, phase glyph (pulsing while the run
-            // works), phase label, percent. When the run ends the loader
-            // leaves and the row closes up over its slot.
+            // OSINTsaas phase row: loader in a fixed 28 pt slot, phase glyph
+            // and label (pulsing while the run works), percent. When the run
+            // ends the loader leaves and the row closes up over its slot.
             HStack(spacing: 6) {
                 if isWorking {
                     RunLoader()
@@ -443,22 +588,23 @@ private struct SearchRunCard: View {
                         .transition(.opacity)
                 }
                 Image(systemName: searchPhaseSymbol(isError ? "error" : phase))
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(isError ? theme.danger : run.finished ? theme.success : theme.accent)
-                    .symbolEffect(.pulse, options: .repeating, isActive: isWorking)
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(isError ? theme.danger : run.finished ? theme.success : skin.fill)
+                    .symbolEffect(.pulse, options: .repeating, isActive: isWorking && !reduceMotion)
                     .contentTransition(.symbolEffect(.replace))
                 Text(stageLabel(s) + roundSuffix(s))
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(isError ? theme.danger : theme.text)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(isError ? theme.danger : skin.text)
                     .lineLimit(1)
                     .id(stageLabel(s))
                     .transition(.opacity)
+                    .searchPulse(isWorking)
                 Spacer()
                 if !run.finished {
                     // The server's progress_percent; digits roll between frames.
                     Text("\(Int(pct))%")
                         .font(.caption.monospacedDigit())
-                        .foregroundColor(isError ? theme.danger : theme.accent)
+                        .foregroundColor(isError ? theme.danger : skin.textMuted)
                         .contentTransition(.numericText(value: pct))
                         .transition(.opacity)
                 }
@@ -466,28 +612,40 @@ private struct SearchRunCard: View {
             .animation(.easeOut(duration: 0.3), value: isWorking)
             .animation(.easeInOut(duration: 0.3), value: stageLabel(s))
             queryTitle(s?.query ?? run.query)
-                .font(.headline)
+                .font(SearchSkin.queryTitle)
+                .foregroundColor(skin.text)
                 .lineLimit(1)
             if !run.finished {
-                ProgressView(value: pct / 100.0)
-                    .tint(isError ? theme.danger : theme.accent)
-                    .compatThinProgress()
-                    // Ease the fill between backend percentage jumps instead of
-                    // snapping — the bar glides to each new stage.
-                    .animation(.easeInOut(duration: 0.6), value: pct)
+                // 8 pt track, accent fill at the server's percent; the fill
+                // eases between backend jumps instead of snapping.
+                Capsule()
+                    .fill(skin.isDark ? skin.panel : skin.border)
+                    .frame(height: 8)
+                    .overlay(alignment: .leading) {
+                        GeometryReader { g in
+                            Capsule()
+                                .fill(isError ? theme.danger : skin.fill)
+                                .frame(width: g.size.width * frac)
+                        }
+                    }
+                    .animation(.easeInOut(duration: 0.3), value: pct)
                     .transition(.opacity)
+                    .accessibilityElement()
+                    .accessibilityLabel("Progress")
+                    .accessibilityValue("\(Int(pct)) percent")
             }
             if s == nil && isWorking {
                 // Starting: no snapshot yet. Shape only, never a number.
                 VStack(alignment: .leading, spacing: 6) {
                     SkeletonBar(widthFraction: 0.66, index: 0)
                     SkeletonBar(widthFraction: 0.5, index: 1)
+                    SkeletonBar(widthFraction: 0.83, index: 2)
                 }
             }
             HStack {
                 Spacer()
                 Image(systemName: "chevron.right")
-                    .font(.caption2).foregroundColor(theme.textMuted)
+                    .font(.caption2).foregroundColor(skin.textMuted)
             }
             // Entities with their type icon, then every service with its own
             // live status mark (queued / running / done / empty / needs key /
@@ -509,27 +667,37 @@ private struct SearchRunCard: View {
                         HStack(spacing: 3) {
                             ServiceStatusMark(status: sv.status)
                             Text(sv.displayName).font(.caption2.monospaced()).lineLimit(1)
-                                .foregroundColor(theme.textMuted)
+                                .foregroundColor(skin.textMuted)
                         }
                         .accessibilityElement(children: .combine)
                     }
                     if svcs.count > cardServiceLimit {
-                        Text("+\(svcs.count - cardServiceLimit)").font(.caption2).foregroundColor(theme.textMuted)
+                        Text("+\(svcs.count - cardServiceLimit)").font(.caption2).foregroundColor(skin.textMuted)
                     }
                 }
             }
         }
-        .padding(Space.md)
+        // 24 / 24 / 16 on regular width, 16 all round on a phone; the 4 pt
+        // edge sits inside the leading padding.
+        .padding(.top, regular ? Space.xl : Space.lg)
+        .padding(.bottom, Space.lg)
+        .padding(.horizontal, regular ? Space.xl : Space.lg)
         .padding(.leading, 2)
-        .background(RoundedRectangle(cornerRadius: Radius.md).fill(theme.surfaceElevated))
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(skin.card))
         // Phase-coloured left edge (OSINTsaas `border-l-4` cardVariants).
         .overlay(alignment: .leading) {
-            UnevenRoundedRectangle(topLeadingRadius: Radius.md, bottomLeadingRadius: Radius.md)
+            UnevenRoundedRectangle(topLeadingRadius: 12, bottomLeadingRadius: 12, style: .continuous)
                 .fill(searchPhaseTint(isError ? "error" : phase, theme: theme))
                 .frame(width: 4)
                 .animation(.easeInOut(duration: 0.5), value: phase)
         }
-        .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
+        // An error card must not look like a success: it keeps a red outline.
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(theme.danger.opacity(isError ? 0.4 : 0), lineWidth: 1)
+        )
+        .shadow(color: .black.opacity(skin.isDark ? 0.35 : 0.10), radius: 12, y: 10)
+        .shadow(color: .black.opacity(skin.isDark ? 0.25 : 0.06), radius: 5, y: 4)
         .animation(.easeOut(duration: 0.3), value: run.finished)
     }
 
@@ -539,7 +707,7 @@ private struct SearchRunCard: View {
         guard parts.count > 1 else { return Text(q) }
         var out = Text(parts[0])
         for p in parts.dropFirst() {
-            out = out + Text("  ") + Text(Image(systemName: "arrow.right")).foregroundColor(theme.textMuted) + Text("  ") + Text(p)
+            out = out + Text("  ") + Text(Image(systemName: "arrow.right")).foregroundColor(skin.textMuted) + Text("  ") + Text(p)
         }
         return out
     }
