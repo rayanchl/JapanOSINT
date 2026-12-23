@@ -492,7 +492,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `OPENCORPORATES_API_KEY` |  |  | `collectors/pivot/table/hp3b70_recovered.c`, `collectors/pivot/table/hp_people_ident.c`, `collectors/sources/corporate_world2.c`, `collectors/sources/people_finder.c` |
 | `OPENSANCTIONS_API_KEY` |  |  | `collectors/pivot/table/hp_maritime_air.c`, `collectors/sources/pep_watchlist.c` |
 | `OPENSECRETS_KEY` |  |  | `collectors/sources/transparency_world.c` |
-| `OPENSKY_CLIENT_ID` |  |  | `collectors/pivot/table/hp3b31_survtransport.c`, `collectors/sources/_opensky_auth.inc`, `collectors/sources/world_aircraft.c` |
+| `OPENSKY_CLIENT_ID` |  |  | `collectors/pivot/table/hp3_sigint.c`, `collectors/pivot/table/hp3b31_survtransport.c`, `collectors/sources/_opensky_auth.inc`, `collectors/sources/world_aircraft.c` |
 | `OPENSKY_CLIENT_SECRET` |  |  | `collectors/sources/_opensky_auth.inc`, `collectors/sources/world_aircraft.c` |
 | `OPENWEATHERMAP_API_KEY` |  |  | `collectors/pivot/table/hp3b70_coords.c`, `collectors/sources/weather_service.c` |
 | `OPEN_SUPPLY_HUB_TOKEN` |  |  | `collectors/pivot/table/hp2_world_critical.c` |

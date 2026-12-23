@@ -21,6 +21,26 @@ static const char *sv(const cJSON *o, const char *k) {
            ? v->valuestring : NULL;
 }
 
+/* EDINET v2 answers HTTP 200 even for an authentication error: the body
+ * carries StatusCode 401 and no results. Read the body-level status before
+ * treating an absent results array as an honest empty day. */
+static int body_status(const cJSON *data) {
+  const cJSON *v = cJSON_GetObjectItem(data, "StatusCode");
+  if (!v) v = cJSON_GetObjectItem(data, "statusCode");
+  if (!v) {
+    const cJSON *meta = cJSON_GetObjectItem(data, "metadata");
+    v = meta ? cJSON_GetObjectItem(meta, "status") : NULL;
+  }
+  if (!v) return 0;
+  if (cJSON_IsNumber(v)) return (int)v->valuedouble;
+  if (cJSON_IsString(v) && v->valuestring && v->valuestring[0]) {
+    char *end = NULL;
+    long n = strtol(v->valuestring, &end, 10);
+    if (end && end != v->valuestring) return (int)n;
+  }
+  return 0;
+}
+
 static int run(const source_ctx *ctx, intel_sink *sink) {
   const char *key = jo_getenv("EDINET_API_KEY");
   if (!key || !*key) {
@@ -51,6 +71,24 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
   cJSON *data = feed_get_json(ctx->http, url, 10000);
   if (!data) return -1;
+
+  /* HTTP 200 + StatusCode 401 (invalid/missing subscription key) used to fall
+   * through to "results absent → honest empty", hiding a rejected credential. */
+  int bst = body_status(data);
+  if (bst && bst != 200) {
+    const char *msg = sv(data, "message");
+    if (msg) fprintf(stderr, "[edinet-filings] upstream body status %d: %.200s\n",
+                     bst, msg);
+    cJSON_Delete(data);
+    if (bst == 401 || bst == 403) {
+      return jo_needs_credential(sink,
+        ctx->source_id ? ctx->source_id : "edinet-filings", "EDINET API v2",
+        (const char *const[]){"EDINET_API_KEY", NULL},
+        "https://api.edinet-fsa.go.jp/api/v2/documents.json",
+        "a valid EDINET API v2 subscription key");
+    }
+    return -1;
+  }
 
   cJSON *list = cJSON_GetObjectItem(data, "results");
   int n = 0, i = 0;

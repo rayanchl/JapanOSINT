@@ -36,8 +36,6 @@ const EntitiesPage = lazy(() => import('./components/entities/EntitiesPage'));
 const EntityProfile = lazy(() => import('./components/entities/EntityProfile'));
 const toolPage = (name) => lazy(() => import('./components/console/ToolPages.jsx').then((m) => ({ default: m[name] })));
 const CameraDiscoveryPage = toolPage('CameraDiscoveryPage');
-const DatabasePage = toolPage('DatabasePage');
-const FollowPage = toolPage('FollowPage');
 const MergeReviewPage = lazy(() => import('./components/entities/MergeReviewPage.jsx'));
 const ServerReadoutsPage = lazy(() => import('./components/console/ServerReadoutsPage.jsx'));
 
@@ -159,9 +157,11 @@ function Shell() {
           <Route path="/console/workspace" element={<WorkspacePage />} />
           <Route path="/console/settings" element={<SettingsPage />} />
           <Route path="/console/admin" element={<OperatorOnly><AdminPage /></OperatorOnly>} />
-          <Route path="/console/database" element={<OperatorOnly><DatabasePage /></OperatorOnly>} />
-          <Route path="/console/scheduler" element={<OperatorOnly><DatabasePage initialTab="scheduler" /></OperatorOnly>} />
-          <Route path="/console/follow" element={<OperatorOnly><FollowPage /></OperatorOnly>} />
+          {/* Database, Scheduler and Follow log live inside the Admin panel;
+            * old links land on the dashboard with that floating panel open. */}
+          <Route path="/console/database" element={<Navigate to="/console/admin?tab=database" replace />} />
+          <Route path="/console/scheduler" element={<Navigate to="/console/admin?tab=scheduler" replace />} />
+          <Route path="/console/follow" element={<Navigate to="/console/admin?tab=follow" replace />} />
 
           {/* Old paths. The four below became segments of Cases and Alerts;
             * the query string is carried over (a case-scoped timeline link). */}

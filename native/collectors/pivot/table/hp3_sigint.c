@@ -200,7 +200,17 @@ static const hp_source HP3_SIGINT[] = {
     .record_type = "aircraft-position",
     .tags = "\"sigint\",\"adsb\",\"aviation\",\"opensky\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    /* Anonymous /states/all is now a shared-IP 400-credit/day quota (measured
+     * 429 from this host with a ~11.6 h retry-after); OpenSky supports OAuth2
+     * client credentials only. The same env pair and token exchange as
+     * OPENSKY_FLIGHT_HISTORY; authenticated quota is 4,000 credits/day and
+     * 900 s polling costs ~384 credits/day. Without the pair the engine files
+     * a needs-credential notice instead of spending a doomed anonymous call. */
+    .key_env = "OPENSKY_CLIENT_ID", .key_env2 = "OPENSKY_CLIENT_SECRET",
     .url = "https://opensky-network.org/api/states/all",
+    .token_url = "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token",
+    .token_body = "grant_type=client_credentials&client_id={key1}&client_secret={key2}",
+    .headers = { "Authorization: Bearer {token}", NULL },
     .array_path = "states",
     .id_keys = "0",
     .interval = 900,
@@ -208,7 +218,8 @@ static const hp_source HP3_SIGINT[] = {
     .description = "The OpenSky research network complete current state-vector set: "
       "ICAO24, callsign, origin country, position, altitude, velocity, "
       "heading, vertical rate and ground flag. An academically operated "
-      "network with a long retention archive" },
+      "network with a long retention archive; requires OPENSKY_CLIENT_ID and "
+      "OPENSKY_CLIENT_SECRET of an OpenSky API client (OAuth2 client credentials)" },
 
   { .id = "EMSC_SEISMIC_EVENTS", .name = "EMSC — European-Mediterranean seismic events",
     .name_ja = "EMSC 欧州地中海地震",
