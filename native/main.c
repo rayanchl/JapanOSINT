@@ -52,6 +52,7 @@
 #include "core/feeddisc.h"
 #include "core/route_types.h"   /* route_pivot_label — --list-pivots */
 #include "lib/hpengine.h"       /* hp_spec_get — --list-pivots */
+#include "core/layertab.h"       /* layertab_layer_for_source — --layer-coverage */
 #include "source.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -140,6 +141,7 @@ static void usage(FILE *out) {
     "                             (for tools/static_cadence_sweep.py)\n"
     "  --schedule                 TSV: how each source is actually scheduled (interval\n"
     "                             that runs, what decided it, health, next due)\n"
+    "  --layer-coverage           TSV: the map layer each source resolves to, and its declared coordinates\n"
     "  --collector-census         TSV of collector key, source count, top categories (for tools/gen_collectors_def.py)\n"
     "  --dump-source-cards        print id<TAB>kind<TAB>category<TAB>card for every\n"
     "                             source: the exact text the service index embeds\n"
@@ -218,7 +220,7 @@ int main(int argc, char **argv) {
    * into a hard failure of the CI step that runs it, so the flag is now real:
    * an explicit request for the run that used to happen by accident. */
   static const char *KNOWN[] = {
-    "--serve", "--sched", "--list-sources", "--list-urls", "--schedule", "--source-meta", "--collector-census", "--dump-source-cards",
+    "--serve", "--sched", "--list-sources", "--list-urls", "--schedule", "--source-meta", "--layer-coverage", "--collector-census", "--dump-source-cards",
     "--discover-feeds", "--jobs", "--host-agents",
     "--run", "--dispatch", "--list-pivots", "--rejudge", "--route-eval", "--analysis-prompt",
     "--ingest", "--type", "--materialize", "--dry-run",
@@ -785,6 +787,40 @@ int main(int argc, char **argv) {
             putchar(*p == '\t' || *p == '\n' || *p == '\r' ? ' ' : *p);
         }
         putchar('\n');
+      }
+      db_close(&db);
+      return 0;
+    }
+    if (!strcmp(argv[i], "--layer-coverage")) {
+      /* Which map layer each registered source resolves to, through the one
+       * resolver /api/layers uses (core/layertab.c), with what the row
+       * STATICALLY declares about coordinates. `layer` empty = no curated or
+       * declared layer: its geocoded rows land in the generated rt-<record_type>
+       * catch-all. `geo` lists declarations only (lat_key, latlon, outSR,
+       * srsName, vgeo); an empty `geo` is "not declared", not "has no
+       * coordinates": a hand-written run() and hp_auto_geo are only visible
+       * in the database. Read by tools/layer_coverage.py. */
+      const source_def **a = registry_all();
+      printf("id\tcollector\tengine\tkind\tcategory\trecord_type\tgeo\tlayer\n");
+      for (int k = 0; k < registry_count(); k++) {
+        const source_def *d = a[k];
+        const hp_source *h = hp_source_get(d->id);
+        const char *url = h && h->url ? h->url : (d->url ? d->url : "");
+        char geo[64]; geo[0] = 0;
+        if (h && h->lat_key && h->lon_key) strcat(geo, "lat_key,");
+        if (h && (h->latlon_key || h->lonlat_key)) strcat(geo, "latlon,");
+        if (strstr(url, "outSR=")) strcat(geo, "outSR,");
+        if (strstr(url, "srsName=") || strstr(url, "srsname=")) strcat(geo, "srsName,");
+        if (d->engine && !strcmp(d->engine, "vgeo")) strcat(geo, "vgeo,");
+        size_t gl = strlen(geo);
+        if (gl) geo[gl - 1] = 0;
+        const char *lay = layertab_layer_for_source(d->id);
+        static const char *kn[] = { "feed", "pivot", "pod", "probe" };
+        int kd = (int)source_def_kind_of(d);
+        printf("%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", d->id,
+               d->collector ? d->collector : "", d->engine ? d->engine : "native",
+               kd >= 0 && kd < 4 ? kn[kd] : "?", d->category ? d->category : "",
+               h && h->record_type ? h->record_type : "", geo, lay ? lay : "");
       }
       db_close(&db);
       return 0;
