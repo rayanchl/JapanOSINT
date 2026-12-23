@@ -947,6 +947,57 @@ typedef struct hp_source {
    * with a key, a header or a POST body are read unsliced (not supported).
    * Off when NULL. Appended last. */
   const char *slice_from;
+  /* SESSIONS AND FORMS (2026-12-21) — for the public search pages that are
+   * ASP.NET WebForms or Java portals (sex-offender registries, jail rosters,
+   * clerk-of-court searches): the search only answers a POST that carries the
+   * session cookie the form's own GET set and the hidden state the form page
+   * rendered. That is the one request a person's browser makes when they
+   * submit the public form; nothing here solves a challenge or a CAPTCHA.
+   *
+   * session=1: every request of ONE run of this row — token_url, form_url,
+   *   index_url, every page, every detail hop, every date-slice count — goes
+   *   through one in-memory cookie jar (core/httpclient.h
+   *   http_client_new_session), made when the run starts and discarded when
+   *   it ends. Never written to disk, never shared with another row or another
+   *   run of this row, never consulted from a response memo. The run's bytes,
+   *   requests and hosts are folded into the caller's client afterwards, so
+   *   the run line and the fetch-failure disclosure see them as before.
+   *
+   * form_url: a page to GET before the row's own request (token expansion as
+   *   in `url`; implies session=1 — hidden state belongs to the session that
+   *   rendered it). Its `<input>` tags are read, and two tokens expand in
+   *   url, post_body, next_body, headers and detail_url:
+   *     {form:NAME}  the value of the first <input name="NAME"> on the page
+   *                  (any type; entities decoded; "" when it has no value
+   *                  attribute), URL-encoded — what a browser's
+   *                  application/x-www-form-urlencoded submission sends
+   *                  (in a HEADER: as written, control characters removed —
+   *                  an anti-forgery token sent as a header);
+   *     {form}      `name=value&name=value…`, each part URL-encoded: the
+   *                  fields named in `form_fields`, in that order (first
+   *                  occurrence of each), or, with no `form_fields`, EVERY
+   *                  <input type="hidden"> with a name, in page order —
+   *                  which is ASP.NET's __VIEWSTATE, __VIEWSTATEGENERATOR,
+   *                  __EVENTVALIDATION, __EVENTTARGET/ARGUMENT and the
+   *                  anti-forgery __RequestVerificationToken alike.
+   *   A form_url with no {form…} token anywhere is a warm-up GET: it only
+   *   starts the session.
+   * form_fields: comma-separated input names that MUST be on the form page.
+   *   Required on the page: every name in form_fields, every NAME a
+   *   {form:NAME} token uses, and — for {form} without form_fields — at least
+   *   one hidden input. A form page that cannot be fetched (transport failure
+   *   or a non-2xx), or lacks a required name, is a DISCLOSED failure: a
+   *   `collector-fetch-failure` record naming the form URL, its status and
+   *   the missing names, and rc -1 — never an honest empty, and the row's own
+   *   request is not sent with a half-built body.
+   * With form_url set and no content_type, a POST body goes out as
+   *   `Content-Type: application/x-www-form-urlencoded` (the form's), not the
+   *   engine's JSON default. The form is read ONCE per run: a postback walk
+   *   whose every page needs the previous page's __VIEWSTATE is not modelled.
+   * Appended last so no existing initializer moves. */
+  int         session;
+  const char *form_url;
+  const char *form_fields;
 } hp_source;
 
 /* Register `n` rows. `defs` must be static storage of at least n entries owned
