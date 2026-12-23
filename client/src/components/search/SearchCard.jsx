@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Fold from './Fold.jsx';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -8,7 +8,7 @@ import {
 import EntityChips from './EntityChips.jsx';
 import EntityHighlighter from './EntityHighlighter.jsx';
 import PipelineView, { searchedValues } from './PipelineView.jsx';
-import RunActions from './RunActions.jsx';
+import RunActions, { ACTION_ICON_BTN } from './RunActions.jsx';
 import { LinkHoverProvider } from './LinkHover.jsx';
 import { StatsPills, ServiceStrip, ResultsPanel, SynthesisSkeleton } from './RunPanels.jsx';
 import EntityReviewPanel from './EntityReviewPanel.jsx';
@@ -22,9 +22,9 @@ import {
   HEADER_SLIDE_PX, headerSlide, spinnerOut, phaseFade, progressFade, skeletonBar,
 } from './motionPresets.js';
 
-// Phase -> icon / one-line description / left accent (OSINTsaas phaseIcons,
-// phaseDescriptions, cardVariants), in this site's tokens. The descriptions
-// say what the engine is doing in that phase, nothing more.
+// Phase -> icon / one-line description / left edge (OSINTsaas phaseIcons,
+// phaseDescriptions, cardVariants). The descriptions say what the engine is
+// doing in that phase, nothing more.
 const PHASE_ICON = {
   queued: LuClock, image_analyzing: LuImage, gpt_analyzing: LuFlaskConical, services_assigned: LuCpu,
   services_launching: LuRocket, agents_working: LuCog, preliminary_results: LuFileSearch,
@@ -46,17 +46,33 @@ const PHASE_DESC = {
   error: 'The run stopped with an error.',
   cancelled: 'Cancelled by its owner at an entity review. Everything below is what was gathered before that.',
 };
+// OSINTsaas phase edge hues (SearchCard.js cardVariants, Tailwind 500s).
 const PHASE_BORDER = {
-  queued: 'border-l-osint-muted', image_analyzing: 'border-l-neon-purple', gpt_analyzing: 'border-l-accent',
-  services_assigned: 'border-l-osint-border-bright', services_launching: 'border-l-neon-cyan', agents_working: 'border-l-neon-cyan',
-  preliminary_results: 'border-l-neon-green', awaiting_review: 'border-l-accent', followup_analyzing: 'border-l-neon-purple',
-  aggregating: 'border-l-accent', completed: 'border-l-neon-green', error: 'border-l-neon-red',
-  cancelled: 'border-l-osint-muted',
+  queued: 'border-l-gray-500', image_analyzing: 'border-l-purple-500', gpt_analyzing: 'border-l-search-accent',
+  services_assigned: 'border-l-gray-600', services_launching: 'border-l-blue-500', agents_working: 'border-l-blue-400',
+  preliminary_results: 'border-l-green-500', awaiting_review: 'border-l-search-accent', followup_analyzing: 'border-l-purple-500',
+  aggregating: 'border-l-search-accent', completed: 'border-l-green-500', error: 'border-l-red-500',
+  cancelled: 'border-l-gray-500',
 };
 
 // Expanded/folded per run, kept for the life of the tab so a card that moves
 // from Active to Completed (a remount) keeps the state the reader left it in.
 const expandedRuns = new Map();
+
+/** At 768 px and up the finished run's actions sit in the header as icon
+ *  buttons; below, they stay in the footer with their labels. */
+const WIDE_QUERY = '(min-width: 768px)';
+function useWide() {
+  const [wide, setWide] = useState(() => (typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia(WIDE_QUERY).matches : false));
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    const mq = window.matchMedia(WIDE_QUERY);
+    const on = () => setWide(mq.matches);
+    mq.addEventListener?.('change', on);
+    return () => mq.removeEventListener?.('change', on);
+  }, []);
+  return wide;
+}
 
 function fmtTime(sec) {
   if (!Number.isFinite(sec) || sec <= 0) return null;
@@ -75,7 +91,7 @@ function QueryTitle({ text }) {
   if (parts.length < 2) return <>{text}</>;
   return parts.map((p, i) => (
     <React.Fragment key={i}>
-      {i > 0 && <LuArrowRight size={15} className="inline mx-1.5 -mt-0.5 text-osint-muted" aria-label="then" />}
+      {i > 0 && <LuArrowRight size={16} className="inline mx-1.5 -mt-0.5 text-osint-muted" aria-label="then" />}
       {p}
     </React.Fragment>
   ));
@@ -96,15 +112,39 @@ function exportRun(snapshot, requestId) {
   URL.revokeObjectURL(url);
 }
 
+/** The synthesis band (OSINTsaas summary band): warm gradient, its own
+ *  chevron folds the body. */
+function SynthesisBand({ text, snap, onPivot }) {
+  const [open, setOpen] = useState(true);
+  return (
+    <div className="rounded-lg p-4" style={{ background: 'var(--search-summary)' }}>
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="w-full flex items-center gap-2 text-left">
+        <LuSparkles size={16} className="text-search-load flex-shrink-0" aria-hidden="true" />
+        <span className="text-sm font-medium text-search-load">Synthesis</span>
+        <LuChevronDown size={16} className={cx('ml-auto text-search-load transition-transform duration-200', !open && '-rotate-90')} aria-hidden="true" />
+      </button>
+      <Fold open={open} keepMounted speed="inner">
+        <div className="pt-2 text-sm text-osint-text whitespace-pre-wrap leading-relaxed">
+          <EntityHighlighter text={text} entities={runEntities(snap)} onPivot={onPivot} searched={searchedValues(snap)} />
+        </div>
+      </Fold>
+    </div>
+  );
+}
+
+const CARD = 'rounded-xl bg-search-card shadow-search-card overflow-hidden border-l-4 transition-colors duration-500';
+
 /**
- * One investigation (OSINTsaas SearchCard, in JapanOSINT's look): phase
- * header with the live spinner, inline progress and the real counters; the
- * entities, a live per-service strip and the synthesis while folded; the full
- * pipeline (stage diagram, linked ENTITIES / SERVICES panels, reasoning) when
- * open; and the raw results as code blocks either way.
+ * One investigation (OSINTsaas SearchCard): a white / near-black card with a
+ * 4 px phase edge; a header with the glyph loader in a fixed 28 px slot, the
+ * phase, the server's own progress, the query in serif, the real counters and
+ * the times; the entities, a live per-service strip and the synthesis while
+ * folded; the full pipeline (stage diagram, linked ENTITIES / SERVICES
+ * panels, reasoning) when open; and the raw results as code either way.
  */
 export default function SearchCard({ snapshot, query, onPivot, run, defaultExpanded = false }) {
   const { t } = useT();
+  const wide = useWide();
   const s = snapshot;
   const requestId = run?.request_id || s?.request_id;
   const [expanded, setExpandedState] = useState(() => (requestId && expandedRuns.has(requestId) ? expandedRuns.get(requestId) : defaultExpanded));
@@ -117,15 +157,15 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
 
   if (!s) {
     return (
-      <div className="rounded-[10px] border border-osint-border border-l-[3px] border-l-osint-muted bg-osint-surface p-3 space-y-2">
+      <div className={cx(CARD, 'border-l-gray-500 p-4 sm:p-6 space-y-3')}>
         <div className="flex items-center gap-2">
           {streamError ? null : <RunLoader className="text-xl" label="starting" />}
-          <div className="text-sm text-osint-text truncate flex-1">{query}</div>
+          <div className="search-serif text-xl font-bold text-osint-text truncate flex-1">{query}</div>
           {streamError && <span className="text-[11px] text-neon-red">{streamError}</span>}
         </div>
-        <div className="text-xs text-osint-muted">{streamError ? 'The run never reported progress.' : 'Starting…'}</div>
+        <div className="text-sm text-osint-muted">{streamError ? 'The run never reported progress.' : 'Starting…'}</div>
         {!streamError && (
-          <div className="space-y-1.5 animate-pulse" aria-hidden="true">
+          <div className="space-y-2 animate-pulse" aria-hidden="true">
             {['w-2/3', 'w-1/2', 'w-5/6'].map((w, i) => (
               <motion.div key={w} className={cx('h-2 rounded bg-accent/15', w)} {...skeletonBar(i)} />
             ))}
@@ -145,14 +185,17 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
   const started = fmtTime(s.created_at);
   const ended = finished ? fmtTime(s.updated_at) : null;
   const took = finished && s.created_at && s.updated_at ? fmtDuration(s.updated_at - s.created_at) : null;
+  const link = `${typeof window !== 'undefined' ? window.location.origin : ''}/search?run=${encodeURIComponent(requestId)}`;
+  const showActions = finished && requestId;
+  const hasNotes = streamError || (Array.isArray(s.stage_errors) && s.stage_errors.length > 0);
 
   return (
     <LinkHoverProvider snap={s}>
-      <article className={cx('rounded-[10px] border border-l-4 bg-osint-surface p-3 space-y-3 shadow-lg shadow-black/10 transition-colors duration-500',
-        isError ? 'border-neon-red/40' : 'border-osint-border', PHASE_BORDER[phaseKey] || 'border-l-osint-border')}>
+      {/* An error run keeps a red outline: it must not look like a success. */}
+      <article className={cx(CARD, isError && 'border border-neon-red/40 border-l-4', PHASE_BORDER[phaseKey] || 'border-l-gray-500')}>
         {/* The whole header toggles the card (OSINTsaas), its own controls excepted. */}
         <header
-          className="space-y-1.5 -mx-3 -mt-3 px-3 pt-3 pb-1 rounded-t-[10px] cursor-pointer hover:bg-osint-panel/40 transition-colors"
+          className="pt-4 px-4 pb-3 sm:pt-6 sm:px-6 sm:pb-4 cursor-pointer hover:bg-search-hover transition-colors duration-150"
           onClick={(e) => { if (!isControl(e.target)) setExpanded((v) => !v); }}
         >
           <div className="flex items-center gap-2 min-w-0">
@@ -169,8 +212,8 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
                   )}
                 </AnimatePresence>
               </span>
-              <PhaseIcon size={18} className={cx('flex-shrink-0', isError ? 'text-neon-red' : finished ? 'text-neon-green' : 'text-accent', working && 'animate-pulse')} />
-              <span className={cx('text-base font-semibold ml-1.5 truncate', isError ? 'text-neon-red' : 'text-osint-text', working && 'animate-pulse')}>
+              <PhaseIcon className={cx('w-5 h-5 flex-shrink-0', isError ? 'text-neon-red' : finished ? 'text-neon-green' : 'text-accent', working && 'animate-pulse')} />
+              <span className={cx('text-lg font-semibold ml-1.5 truncate', isError ? 'text-neon-red' : 'text-osint-text', working && 'animate-pulse')}>
                 {PHASE_LABEL[phaseKey] || phaseKey}{roundSuffix(s)}
               </span>
             </motion.div>
@@ -178,30 +221,40 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
               {!finished && (
                 <motion.span key="progress" className="flex items-center gap-2 ml-1 flex-shrink-0" {...progressFade}>
                   {/* The server's own progress_percent, eased between frames — never extrapolated. */}
-                  <span className="hidden sm:block w-24 md:w-32 h-2 rounded-full bg-osint-border/60 overflow-hidden">
-                    <span className={cx('block h-full rounded-full transition-[width] duration-300', isError ? 'bg-neon-red' : 'bg-accent')} style={{ width: `${pct}%` }} />
+                  <span className="hidden sm:block w-24 md:w-32 h-2 rounded-full bg-osint-border overflow-hidden">
+                    <span className={cx('block h-full rounded-full transition-all duration-300', isError ? 'bg-neon-red' : 'bg-search-accent')} style={{ width: `${pct}%` }} />
                   </span>
-                  <span className={cx('text-xs font-mono tabular-nums', isError ? 'text-neon-red' : 'text-accent')}>{Math.round(pct)}%</span>
+                  <span className={cx('text-xs tabular-nums', isError ? 'text-neon-red' : 'text-osint-muted')}>{Math.round(pct)}%</span>
                 </motion.span>
               )}
             </AnimatePresence>
-            <button
-              type="button"
-              onClick={() => setExpanded((v) => !v)}
-              className="ml-auto flex-shrink-0 rounded-md border border-osint-border p-1 text-osint-muted hover:text-accent hover:border-accent/40"
-              aria-expanded={expanded}
-              aria-label={expanded ? 'Fold the run' : 'Open the run'}
-            >
-              {expanded ? <LuChevronUp size={14} /> : <LuChevronDown size={14} />}
-            </button>
+            <div className="ml-auto flex items-center gap-1.5 flex-shrink-0">
+              {showActions && wide && (
+                <>
+                  <button type="button" onClick={() => exportRun(s, requestId)} title="Download this run (the snapshot the server sent) as JSON" aria-label="Export JSON" className={ACTION_ICON_BTN}>
+                    <LuDownload size={16} aria-hidden="true" />
+                  </button>
+                  <RunActions compact requestId={requestId} query={s.query || query} link={link} />
+                </>
+              )}
+              <button
+                type="button"
+                onClick={() => setExpanded((v) => !v)}
+                className={ACTION_ICON_BTN}
+                aria-expanded={expanded}
+                aria-label={expanded ? 'Fold the run' : 'Open the run'}
+              >
+                {expanded ? <LuChevronUp size={16} /> : <LuChevronDown size={16} />}
+              </button>
+            </div>
           </div>
-          <h3 className="text-lg font-bold text-osint-text truncate" title={s.query || query}><QueryTitle text={s.query || query} /></h3>
+          <h3 className="search-serif mt-2 text-xl font-bold leading-tight text-osint-text truncate" title={s.query || query}><QueryTitle text={s.query || query} /></h3>
           <AnimatePresence mode="wait" initial={false}>
-            <motion.p key={phaseKey} className={cx('text-xs text-osint-muted', working && 'animate-pulse')} {...phaseFade}>{PHASE_DESC[phaseKey] || ''}</motion.p>
+            <motion.p key={phaseKey} className={cx('mt-1 text-sm text-osint-muted', working && 'animate-pulse')} {...phaseFade}>{PHASE_DESC[phaseKey] || ''}</motion.p>
           </AnimatePresence>
-          <StatsPills snap={s} />
+          <div className="mt-3"><StatsPills snap={s} /></div>
           {(started || ended) && (
-            <div className="flex flex-wrap gap-x-4 font-mono text-[10px] text-osint-muted">
+            <div className="mt-2 flex flex-wrap gap-x-4 text-[13px] text-osint-muted">
               {started && <span>started {started}</span>}
               {ended && <span>finished {ended}</span>}
               {took && <span>took {took}</span>}
@@ -209,81 +262,83 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
           )}
         </header>
 
-        {streamError && (
-          <div className="rounded-md border border-neon-red/40 bg-neon-red/10 px-2 py-1.5 text-[11px] text-neon-red">
-            Live progress lost — {streamError}. What is shown is the last snapshot the server gave us.
-          </div>
-        )}
-
-        {/* A run whose ANALYSIS STAGE FAILED must not look like one that
-            succeeded. When llama-server is unreachable the pipeline still walks
-            the whole phase ladder to "completed" at 100%, so the progress bar
-            says nothing is wrong. The server names every stage it could not
-            complete (`stage_errors`, severity error|notice) and this is where
-            the user sees it. `notice` rows are not failures: they are
-            bounded-view disclosures, e.g. the service catalogue being trimmed
-            to a prompt budget. */}
-        {Array.isArray(s.stage_errors) && s.stage_errors.length > 0 && (
-          <div className={cx('rounded-md border px-2 py-1.5 space-y-1', s.degraded ? 'border-neon-red/50 bg-neon-red/10' : 'border-osint-border bg-osint-bg/40')}>
-            <div className={cx('text-[11px] font-medium uppercase tracking-wide', s.degraded ? 'text-neon-red' : 'text-osint-muted')}>
-              {s.degraded ? 'Degraded investigation' : 'Run notices'}
-            </div>
-            {s.degraded && (
-              <div className="text-[11px] text-osint-text">
-                Part of this run did not happen. What is shown below is what was actually collected, not a complete investigation.
+        {hasNotes && (
+          <div className="px-4 sm:px-6 pb-4 space-y-3">
+            {streamError && (
+              <div className="rounded-md border border-neon-red/40 bg-neon-red/10 px-2 py-1.5 text-[11px] text-neon-red">
+                Live progress lost — {streamError}. What is shown is the last snapshot the server gave us.
               </div>
             )}
-            {s.stage_errors.map((e, i) => (
-              <div key={i} className="text-[11px] leading-snug">
-                <span className={e.severity === 'notice' ? 'text-osint-muted' : 'text-accent'}>{e.stage} · {e.code}</span>
-                {e.detail && <span className="text-osint-muted"> — {e.detail}</span>}
+
+            {/* A run whose ANALYSIS STAGE FAILED must not look like one that
+                succeeded. When llama-server is unreachable the pipeline still walks
+                the whole phase ladder to "completed" at 100%, so the progress bar
+                says nothing is wrong. The server names every stage it could not
+                complete (`stage_errors`, severity error|notice) and this is where
+                the user sees it. `notice` rows are not failures: they are
+                bounded-view disclosures, e.g. the service catalogue being trimmed
+                to a prompt budget. */}
+            {Array.isArray(s.stage_errors) && s.stage_errors.length > 0 && (
+              <div className={cx('rounded-md border px-2 py-1.5 space-y-1', s.degraded ? 'border-neon-red/50 bg-neon-red/10' : 'border-osint-border bg-osint-bg/40')}>
+                <div className={cx('text-[11px] font-medium uppercase tracking-wide', s.degraded ? 'text-neon-red' : 'text-osint-muted')}>
+                  {s.degraded ? 'Degraded investigation' : 'Run notices'}
+                </div>
+                {s.degraded && (
+                  <div className="text-[11px] text-osint-text">
+                    Part of this run did not happen. What is shown below is what was actually collected, not a complete investigation.
+                  </div>
+                )}
+                {s.stage_errors.map((e, i) => (
+                  <div key={i} className="text-[11px] leading-snug">
+                    <span className={e.severity === 'notice' ? 'text-osint-muted' : 'text-accent'}>{e.stage} · {e.code}</span>
+                    {e.detail && <span className="text-osint-muted"> — {e.detail}</span>}
+                  </div>
+                ))}
               </div>
-            ))}
+            )}
           </div>
         )}
 
-        {s.awaiting_user_action && s.review && <EntityReviewPanel requestId={requestId} snap={s} />}
+        {s.awaiting_user_action && s.review && (
+          <div className="px-4 sm:px-6 pb-6"><EntityReviewPanel requestId={requestId} snap={s} /></div>
+        )}
 
-        {/* Folded summary and expanded detail swap with a height tween
-            (Fold), so the card grows and shrinks instead of jumping. */}
+        {/* Folded summary and expanded detail swap with the slow section
+            unfold (Fold: height 0.5 s, opacity 0.7 s), so the card grows and
+            shrinks instead of jumping. */}
         <Fold open={!expanded}>
-          <div className="space-y-3">
-            {s.gpt_thinking && <div className="text-xs text-osint-muted italic line-clamp-2">{s.gpt_thinking}</div>}
+          <div className="border-t border-osint-border bg-search-strip px-4 sm:px-6 py-4 space-y-3">
+            {s.gpt_thinking && <div className="text-sm text-osint-muted italic line-clamp-2">{s.gpt_thinking}</div>}
             <EntityChips entities={s.entities} discovered={s.discovered_entities} onPivot={onPivot} title={t('pipeline.entities')} />
             <ServiceStrip snap={s} />
             {s.results?.synthesis ? (
-              <div className="rounded-[10px] border border-accent/25 bg-gradient-to-r from-accent/10 to-accent/[0.02] p-3 space-y-1.5">
-                <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-accent"><LuSparkles size={11} /> Synthesis</div>
-                <div className="text-sm text-osint-text whitespace-pre-wrap leading-relaxed">
-                  <EntityHighlighter text={s.results.synthesis} entities={runEntities(s)} onPivot={onPivot} searched={searchedValues(s)} />
-                </div>
-              </div>
+              <SynthesisBand text={s.results.synthesis} snap={s} onPivot={onPivot} />
             ) : (working && s.phase === 'aggregating' ? <SynthesisSkeleton /> : null)}
           </div>
         </Fold>
 
         <Fold open={expanded}>
-          <div className="border-t border-osint-border pt-3">
+          <div className="border-t border-osint-border bg-search-strip px-4 sm:px-6 py-4">
             <PipelineView run={runObj} onPivot={onPivot} />
           </div>
         </Fold>
 
-        <ResultsPanel snap={s} requestId={requestId} />
+        <ResultsPanel snap={s} requestId={requestId} variant="strip" />
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div className="border-t border-osint-border px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="inline-flex items-center gap-1 text-[11px] text-osint-muted hover:text-accent"
+            className="inline-flex items-center gap-1 text-xs text-osint-muted hover:text-accent transition-colors duration-150"
             aria-expanded={expanded}
           >
-            {expanded ? <LuChevronUp size={12} /> : <LuChevronDown size={12} />}
+            {expanded ? <LuChevronUp size={14} /> : <LuChevronDown size={14} />}
             {expanded ? 'Hide pipeline' : 'Pipeline & details'}
           </button>
-          {finished && requestId && (
+          {showActions && !wide && (
             <div className="flex flex-wrap items-center gap-1.5">
               <Button size="sm" onClick={() => exportRun(s, requestId)} title="Download this run (the snapshot the server sent) as JSON"><LuDownload size={12} /> Export JSON</Button>
-              <RunActions requestId={requestId} query={s.query || query} link={`${typeof window !== 'undefined' ? window.location.origin : ''}/search?run=${encodeURIComponent(requestId)}`} />
+              <RunActions requestId={requestId} query={s.query || query} link={link} />
             </div>
           )}
         </div>

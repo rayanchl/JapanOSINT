@@ -202,3 +202,21 @@ is usually wrong three times before it is right. Nothing in CI reads it, so
 the same last line as a green suite is the shape this file keeps correcting: a
 tool reporting on a set it never opened.
 
+
+## 2026-12-23: the unit suite leaves build-and-test, sharded like asan
+
+build-and-test hit its 60-minute ceiling twice in a week with no test
+failing: #145's run (50698391062) and #153's (51177822601) were cancelled
+during the lint step, after the "Unit tests (dispatcher fan-out)" step had
+taken 2,988 s (main's last green run, 51168257866: 2,196 s). The step grows
+with the registry, and on main the whole job was already about 50 of its 60
+minutes, so an ordinary slow runner tipped it over.
+
+The ceiling was not raised (process rule: a cancellation is a question, not
+slack to widen). The suite moved instead: the former `unit-s` job (test_s*
+only, since 2026-12-09) became a `unit` matrix with the asan matrix's shards
+(`a-h`, `i-r`, `s`, `rest`), each its own 60-minute job, and build-and-test
+keeps the build, the gates and the small offline engine tests. The check
+names change from `unit (test_s)` to `unit (a-h)` … `unit (rest)`; main has
+no branch protection, so no required check names a job that is gone. macOS
+keeps its single unit step under its 90-minute ceiling.

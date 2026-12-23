@@ -455,4 +455,7 @@ extension AnyTransition {
     static var rowIn: AnyTransition {
         .asymmetric(insertion: .opacity.combined(with: .offset(x: -20)), removal: .opacity)
     }
+    /// SearchAutocomplete card: drops 10 pt with a fade, and leaves the same
+    /// way (animate it with `SearchMotion.drop`).
+    static var dropdown: AnyTransition { .opacity.combined(with: .offset(y: -10)) }
 }

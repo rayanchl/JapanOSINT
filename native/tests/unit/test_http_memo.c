@@ -65,6 +65,28 @@ int main(void) {
   http_response_free(&got);
   http_response_free(&bin);
 
+  /* A remembered 206 keeps whether it was a byte-range slice: a paging
+   * server's whole-page 206 stays complete, a slice stays a slice. */
+  http_response page = resp(206, "{\"p\":1}");
+  http_response slice = resp(206, "{\"p\"");
+  slice.range_slice = 1;
+  memo_put(m, "GET", "https://x.example/page", h1, NULL, 0, &page);
+  memo_put(m, "GET", "https://x.example/slice", h1, NULL, 0, &slice);
+  http_response gp = {0}, gs = {0};
+  assert(memo_get(m, "GET", "https://x.example/page", h1, NULL, 0, &gp));
+  assert(memo_get(m, "GET", "https://x.example/slice", h1, NULL, 0, &gs));
+  assert(http_status_complete(&gp) && !http_status_complete(&gs));
+  http_response_free(&gp); http_response_free(&gs);
+  http_response_free(&page); http_response_free(&slice);
+
+  /* http_status_complete(): 200 and a non-slice 206 only */
+  http_response c200 = { .status = 200 }, c206 = { .status = 206 },
+                c206r = { .status = 206, .range_slice = 1 },
+                c204 = { .status = 204 }, c203 = { .status = 203 };
+  assert(http_status_complete(&c200) && http_status_complete(&c206));
+  assert(!http_status_complete(&c206r) && !http_status_complete(&c204) &&
+         !http_status_complete(&c203) && !http_status_complete(NULL));
+
   http_response_free(&ok);
   http_memo_free(m);
   printf("test_http_memo: OK\n");

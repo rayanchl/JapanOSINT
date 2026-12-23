@@ -140,15 +140,19 @@ func searchPhaseSymbol(_ phase: String?) -> String {
     }
 }
 
-/// Left-edge colour per phase (OSINTsaas `cardVariants`, web PHASE_BORDER).
+/// Left-edge colour per phase (web PHASE_BORDER, spec §2.5): Tailwind
+/// 500-weight hues; the analysing / aggregating / review phases take the
+/// accent (terra cotta on the Search screens).
 func searchPhaseTint(_ phase: String?, theme: ThemePalette) -> Color {
     switch phase ?? "" {
-    case "completed", "preliminary_results": return theme.success
-    case "error":                            return theme.danger
-    case "agents_working", "services_launching": return theme.accentAlt
-    case "image_analyzing", "followup_analyzing": return .purple
-    case "queued", "services_assigned":      return theme.textMuted
-    default:                                 return theme.accent
+    case "completed", "preliminary_results":       return Color(hex: "22C55E")
+    case "error":                                  return Color(hex: "EF4444")
+    case "services_launching":                     return Color(hex: "3B82F6")
+    case "agents_working":                         return Color(hex: "60A5FA")
+    case "image_analyzing", "followup_analyzing":  return Color(hex: "A855F7")
+    case "services_assigned":                      return Color(hex: "4B5563")
+    case "queued", "cancelled":                    return Color(hex: "6B7280")
+    default:                                       return theme.accent
     }
 }
 
@@ -348,6 +352,10 @@ struct JSONCodeBlock: View {
     var isJSON: Bool = true
     var maxChars: Int = 4000
     @Environment(\.theme) private var theme
+    /// Set on the Search screens: the block takes the "ember" tone there
+    /// (monochrome terra cotta on parchment / #1f1f1f, no traffic dots, no
+    /// outer stroke). Everywhere else it keeps the app look.
+    @Environment(\.searchSkin) private var skin
     @State private var showAll = false
     @State private var copied = false
 
@@ -356,18 +364,24 @@ struct JSONCodeBlock: View {
         let shown = clipped ? Self.clip(code, maxChars) : code
         let totalLines = code.components(separatedBy: "\n").count
         let shownLines = shown.components(separatedBy: "\n").count
+        let ember = skin
+        let fg = ember?.codeFg ?? theme.text
+        let radius: CGFloat = ember == nil ? Radius.md : 8
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: Space.sm) {
-                HStack(spacing: 3) {
-                    Circle().fill(theme.danger.opacity(0.5)).frame(width: 7, height: 7)
-                    Circle().fill(theme.accent.opacity(0.5)).frame(width: 7, height: 7)
-                    Circle().fill(theme.success.opacity(0.5)).frame(width: 7, height: 7)
+                if ember == nil {
+                    HStack(spacing: 3) {
+                        Circle().fill(theme.danger.opacity(0.5)).frame(width: 7, height: 7)
+                        Circle().fill(theme.accent.opacity(0.5)).frame(width: 7, height: 7)
+                        Circle().fill(theme.success.opacity(0.5)).frame(width: 7, height: 7)
+                    }
+                    .accessibilityHidden(true)
                 }
-                .accessibilityHidden(true)
-                Text(title).font(Typography.monoSmall).foregroundStyle(theme.text).lineLimit(1)
+                Text(title).font(Typography.monoSmall).foregroundStyle(fg).lineLimit(1)
                 Spacer(minLength: Space.xs)
                 Text("\(isJSON ? "json" : "text") · \(totalLines) line\(totalLines == 1 ? "" : "s")")
-                    .font(Typography.monoSmall).foregroundStyle(theme.textMuted)
+                    .font(ember == nil ? Typography.monoSmall : .system(.caption2, design: .monospaced))
+                    .foregroundStyle(ember?.textMuted ?? theme.textMuted)
                 Button {
                     Clipboard.copy(code)
                     copied = true
@@ -375,44 +389,108 @@ struct JSONCodeBlock: View {
                 } label: {
                     Label(copied ? "copied" : "copy", systemImage: copied ? "checkmark" : "doc.on.doc")
                         .font(Typography.monoSmall)
+                        .padding(.horizontal, ember == nil ? 0 : 6)
+                        .padding(.vertical, ember == nil ? 0 : 2)
+                        .overlay {
+                            if let ember {
+                                RoundedRectangle(cornerRadius: 4)
+                                    .strokeBorder(ember.codeFg.opacity(0.3), lineWidth: 1)
+                            }
+                        }
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(copied ? theme.success : theme.textMuted)
+                .foregroundStyle(copied ? theme.success : (ember?.codeFg ?? theme.textMuted))
                 .accessibilityLabel("Copy payload")
             }
-            .padding(.horizontal, Space.sm).padding(.vertical, 6)
-            .background(theme.surfaceElevated)
+            .padding(.horizontal, ember == nil ? Space.sm : Space.md)
+            .padding(.vertical, ember == nil ? 6 : Space.sm)
+            .background(ember == nil ? theme.surfaceElevated : Color.clear)
+            .overlay(alignment: .bottom) {
+                if let ember {
+                    Rectangle().fill(ember.codeFg.opacity(0.15)).frame(height: 1)
+                }
+            }
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(alignment: .top, spacing: Space.sm) {
                     Text((1...max(1, shownLines)).map(String.init).joined(separator: "\n"))
                         .font(Typography.monoSmall)
-                        .foregroundStyle(theme.textMuted.opacity(0.5))
+                        .foregroundStyle(ember.map { $0.codeFg.opacity(0.35) } ?? theme.textMuted.opacity(0.5))
                         .multilineTextAlignment(.trailing)
                         .accessibilityHidden(true)
-                    Text(isJSON ? Self.highlight(shown, theme: theme) : AttributedString(shown))
+                    if let ember {
+                        Rectangle().fill(ember.codeFg.opacity(0.12)).frame(width: 1)
+                            .accessibilityHidden(true)
+                    }
+                    Text(isJSON
+                         ? (ember.map { Self.highlightEmber(shown, fg: $0.codeFg) } ?? Self.highlight(shown, theme: theme))
+                         : Self.plain(shown, fg: ember?.codeFg))
                         .font(Typography.monoSmall)
+                        .lineSpacing(ember == nil ? 0 : 2)
                         .textSelection(.enabled)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(Space.sm)
+                .padding(ember == nil ? Space.sm : Space.md)
             }
             .frame(maxHeight: 320)
 
             if clipped {
                 HStack {
                     Text("Showing the first \(shown.count) of \(code.count) characters.")
-                        .font(Typography.monoSmall).foregroundStyle(theme.accent)
+                        .font(Typography.monoSmall).foregroundStyle(ember?.codeFg ?? theme.accent)
                     Spacer()
                     Button("Show all") { showAll = true }
-                        .font(Typography.monoSmall).buttonStyle(.plain).foregroundStyle(theme.textMuted)
+                        .font(Typography.monoSmall).buttonStyle(.plain)
+                        .foregroundStyle(ember?.codeFg ?? theme.textMuted)
                 }
                 .padding(.horizontal, Space.sm).padding(.vertical, Space.xs)
+                .overlay(alignment: .top) {
+                    if let ember {
+                        Rectangle().fill(ember.codeFg.opacity(0.15)).frame(height: 1)
+                    }
+                }
             }
         }
-        .background(RoundedRectangle(cornerRadius: Radius.md).fill(theme.surface))
-        .clipShape(RoundedRectangle(cornerRadius: Radius.md))
-        .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(theme.textMuted.opacity(0.25), lineWidth: 0.5))
+        .background(RoundedRectangle(cornerRadius: radius).fill(ember?.codeBg ?? theme.surface))
+        .clipShape(RoundedRectangle(cornerRadius: radius))
+        .overlay(RoundedRectangle(cornerRadius: radius)
+            .strokeBorder(theme.textMuted.opacity(ember == nil ? 0.25 : 0), lineWidth: 0.5))
+    }
+
+    /// Unhighlighted text, in the ember colour when the skin is on.
+    static func plain(_ text: String, fg: Color?) -> AttributedString {
+        var out = AttributedString(text)
+        if let fg { out.foregroundColor = fg }
+        return out
+    }
+
+    /// Ember tone: every token in the one code colour (monochrome, as the
+    /// reference prints it), punctuation at 55 %, true / false / null italic.
+    static func highlightEmber(_ text: String, fg: Color) -> AttributedString {
+        let pattern = #"("(?:\\.|[^"\\])*")(\s*:)?|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|(\btrue\b|\bfalse\b|\bnull\b)"#
+        var out = AttributedString(text)
+        out.foregroundColor = fg.opacity(0.55)
+        guard let re = try? NSRegularExpression(pattern: pattern) else { return out }
+        let ns = text as NSString
+        for m in re.matches(in: text, range: NSRange(location: 0, length: ns.length)) {
+            let r: NSRange
+            var italic = false
+            if m.range(at: 1).location != NSNotFound {
+                r = m.range(at: 1)
+            } else if m.range(at: 3).location != NSNotFound {
+                r = m.range(at: 3)
+            } else {
+                r = m.range(at: 4); italic = true
+            }
+            guard let sr = Range(r, in: text),
+                  let lo = AttributedString.Index(sr.lowerBound, within: out),
+                  let hi = AttributedString.Index(sr.upperBound, within: out) else { continue }
+            out[lo..<hi].foregroundColor = fg
+            if italic {
+                out[lo..<hi].font = Font.system(.caption, design: .monospaced).italic()
+            }
+        }
+        return out
     }
 
     static func clip(_ s: String, _ max: Int) -> String {

@@ -340,6 +340,12 @@ static void test_s2_items_hybrid(void) {
   assert(!strcmp(jget(j, "meta.sort")->valuestring, "hybrid"));
   assert(!strcmp(jget(j, "meta.hybrid.vector_arm")->valuestring, "ok"));
   assert(jnum(j, "meta.hybrid.fts_hits") == 10);
+  /* the one arms shape (lib/vecindex.h) beside the legacy keys */
+  assert(!strcmp(jget(j, "meta.arms.mode")->valuestring, "hybrid"));
+  assert(!strcmp(jget(j, "meta.arms.fusion")->valuestring, "rrf"));
+  assert(jnum(j, "meta.arms.fts.hits") == 10 && jnum(j, "meta.arms.rrf_k") == 60);
+  assert(jget(j, "meta.arms.vector.used")->type == cJSON_True);
+  assert(jnum(j, "meta.arms.fused") >= 10);
   assert(jget(j, "meta.hybrid.coverage") && jget(j, "meta.hybrid.note"));
   long total = (long)jnum(j, "page.total");
   assert(total >= 10);
@@ -380,9 +386,26 @@ static void test_s2_items_hybrid(void) {
   assert(!strcmp(jget(j, "meta.hybrid.vector_arm_error.error")->valuestring,
                  "semantic_unavailable"));
   assert(jnum(j, "page.total") == 10 && jnum(j, "meta.hybrid.vector_hits") == 0);
+  /* a vector arm that did not run says so, with the reason, in the same shape */
+  assert(jget(j, "meta.arms.vector.used")->type == cJSON_False);
+  assert(!strcmp(jget(j, "meta.arms.vector.error")->valuestring, "semantic_unavailable"));
+  assert(jget(j, "meta.arms.fts.used")->type == cJSON_True);
   cJSON_Delete(j);
   setenv("JO_EMBED_URL", saved, 1);
   free(saved);
+  /* a source filter the vector index cannot hold (more than
+   * SEMSEARCH_MAX_SOURCES names) skips the vector arm: that is "did not
+   * run", with the reason, never "ok" with 0 hits */
+  { char qs[1024] = "q=harbour%20crane&sort=hybrid&source=src-a";
+    for (int i = 0; i < SEMSEARCH_MAX_SOURCES; i++) {
+      size_t L = strlen(qs);
+      snprintf(qs + L, sizeof qs - L, ",nx%d", i);
+    }
+    j = route(semsearchapi_items_hybrid, "t1", "", qs, 200);
+    assert(!strcmp(jget(j, "meta.hybrid.vector_arm")->valuestring, "unavailable"));
+    assert(jget(j, "meta.arms.vector.used")->type == cJSON_False);
+    assert(!strcmp(jget(j, "meta.arms.vector.error")->valuestring, "too_many_sources"));
+    cJSON_Delete(j); }
   printf("  S2: sort=hybrid fuses BM25 + KNN, pages by offset, feed filters "
          "post-checked and counted, BM25-only fallback disclosed: ok\n");
 }
