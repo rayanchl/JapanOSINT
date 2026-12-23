@@ -80,6 +80,14 @@ import {
   MdWindPower,
   MdOilBarrel,
   MdLightbulb,
+  MdVolcano,
+  MdFlood,
+  MdNewspaper,
+  MdDns,
+  MdDirectionsBike,
+  MdExplore,
+  MdHealthAndSafety,
+  MdFireExtinguisher,
 } from 'react-icons/md';
 
 import { FaShip, FaBridge, FaTowerBroadcast, FaFish, FaPlaneUp } from 'react-icons/fa6';
@@ -289,6 +297,51 @@ export const LAYER_ICONS = {
 
   // Wave 15 — geo / disaster
   nasaFirmsJp: MdWhatshot,
+
+  // ── Server layers (GET /api/layers, native/core/layers.def) with no
+  // client presentation entry. Keyed by the SERVER id verbatim: buildCatalog
+  // uses that id as the catalogue id of a server-only layer, so a new curated
+  // layer needs exactly one line here (without it, it falls back to MdPlace).
+  // Picked by the layer's data_type, noted on each line.
+  'police-crime-heatmap': MdLocalPolice,      // crime-density
+  'police-crime-points': MdGavel,             // crime-report
+  'police-facilities': MdLocalPolice,         // facility-location
+  'public-safety': MdHealthAndSafety,         // facilities, zones, incidents
+  'safety-equipment': MdFireExtinguisher,     // safety-equipment-location
+  emergency: MdEmergency,                     // emergency-event
+  hazard: MdWarning,                          // hazard-zone
+  volcanoes: MdVolcano,                       // volcanic-activity
+  wildfires: MdWhatshot,                      // wildfire-incident
+  floods: MdFlood,                            // flood-observation
+  ocean: MdWaves,                             // ocean-observation
+  environment: MdPark,                        // environmental-observation
+  'maritime-chokepoints': MdAnchor,           // chokepoint
+  shipping: MdDirectionsBoat,                 // maritime-traffic
+  'airspace-zones': MdRadar,                  // airspace-boundary
+  'unified-airports': MdFlight,               // airport-facility
+  'transit-vehicles': MdDirectionsBus,        // transit-vehicle-position
+  'bike-share-stations': MdDirectionsBike,    // bike-share-station
+  'traffic-incidents': MdTraffic,             // traffic-incident
+  'satellite-orbits': MdSatelliteAlt,         // satellite-orbit
+  'geomagnetic-observatories': MdExplore,     // geomagnetic-observatory
+  'fireball-events': MdStar,                  // fireball-detection
+  'world-places': MdPublic,                   // gazetteer-place
+  geodata: MdMap,                             // geospatial-reference
+  'malware-c2': MdDangerous,                  // c2-server
+  cyber: MdSecurity,                          // threat-indicator
+  'dns-web': MdDns,                           // dns-web-record
+  telecom: MdCellTower,                       // telecom-infrastructure
+  'news-geotagged': MdNewspaper,              // news-article
+  'telegram-geotagged': MdChat,               // social-post
+  energy: MdElectricBolt,                     // energy-infrastructure
+  infrastructure: FaBridge,                   // infrastructure-asset
+  'offshore-platforms': MdOilBarrel,          // offshore-platform
+  health: MdLocalHospital,                    // health-statistic
+  'health-estimates': MdFavorite,             // health-prevalence-estimate
+  economy: MdTrendingUp,                      // economic-statistic
+  'business-registrations': MdBusinessCenter, // business-registration
+  defense: MdShield,                          // defense-data
+  'government-data': MdAccountBalance,        // open-dataset
 };
 
 export function getLayerIcon(layerId) {

@@ -42,13 +42,17 @@ const LAYER_DEFINITIONS = {
     endpoint: '/api/data/weather',
     category: 'Environment',
   },
+  // The server's `transport` layer is "Transport (Other)": layer/cat transport
+  // sources no unified-* row claims (core/layers.def: first match wins, one
+  // layer per source), so it duplicates nothing. The hidden flag dated from
+  // 2026-04 (b5d217ee), when /api/data/transport was the Japan station list the
+  // unified layers replaced; kept, it would hide those sources entirely.
   transport: {
     name: 'Transit Stations',
     icon: '\u{1F683}',
     color: '#66bb6a',
     endpoint: '/api/data/transport',
     category: 'Transport',
-    hidden: true,
   },
   airQuality: {
     name: 'Air Quality',
