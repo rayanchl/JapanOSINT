@@ -5,6 +5,7 @@
 #include "source_family.h"
 #include "../source.h"
 #include "../lib/hpengine.h"
+#include "../lib/jpnorm.h"
 
 #include <arpa/inet.h>
 #include <ctype.h>
@@ -183,6 +184,16 @@ static int is_phone(const char *s) {
   return 1;
 }
 
+/* "IMO 9074729": the seven digits a ship keeps for life. Only with the IMO
+ * prefix: seven bare digits are anything. */
+static int is_imo(const char *s) {
+  if (strncasecmp(s, "IMO", 3)) return 0;
+  const char *p = s + 3;
+  while (*p == ' ' || *p == '-') p++;
+  size_t n = strlen(p);
+  return n == 7 && all_digits(p);
+}
+
 static int is_crypto(const char *s) {
   size_t n = strlen(s);
   if (n == 42 && s[0] == '0' && (s[1] == 'x' || s[1] == 'X') && all_hex(s + 2, 40)) return 1;
@@ -222,6 +233,7 @@ static const char *shape_of(const char *v) {
   if (is_coordinates(v)) return "coordinates";
   if (is_domain(v)) return "domain";
   if (is_phone(v)) return "phone";
+  if (is_imo(v)) return "vessel";
   return NULL;
 }
 
@@ -307,6 +319,51 @@ static int is_function_word(const char *tok) {
   return 0;
 }
 
+/* A query typed in Japanese spelling: "８．８．８．８", "０９０ー１２３４ー５６７８",
+ * "ｊｏｈｎ．ｄｏｅ＠ｅｘａｍｐｌｅ．ｃｏｍ", or an entity inside Japanese text
+ * ("example.orgのドメインの所有者は？"). The shapes are ASCII, so the query is
+ * folded with lib/jpnorm (the fold the index uses) and judged again. Only a
+ * SHAPE found this way is accepted: the fold also lower-cases and turns
+ * katakana into hiragana, and a name must keep going through the unfolded
+ * path below. Returns 1 when `out` was filled. */
+static int fold_retry(const char *whole, route_query *out) {
+  int high = 0;
+  for (const char *p = whole; *p; p++) if ((unsigned char)*p >= 0x80) { high = 1; break; }
+  if (!high) return 0;
+  char *f = jpnorm_fold_dup(whole);
+  if (!f) return 0;
+  /* ー (U+30FC) between two digits is the hyphen of a phone number */
+  for (char *p = f; *p; p++) {
+    if (!strncmp(p, "\xE3\x83\xBC", 3) && p > f && isdigit((unsigned char)p[-1]) &&
+        isdigit((unsigned char)p[3])) {
+      *p = '-';
+      memmove(p + 1, p + 3, strlen(p + 3) + 1);
+    }
+  }
+  int done = 0;
+  const char *sh = shape_of(f);
+  if (sh) { q_add_shape(out, sh); out->bare = 1; done = 1; }
+  else {
+    /* ASCII runs inside the text: an entity glued to Japanese words */
+    const char *p = f;
+    while (*p) {
+      while (*p && !((unsigned char)*p < 0x80 && (isalnum((unsigned char)*p) || *p == '+'))) p++;
+      const char *s = p;
+      while (*p && (unsigned char)*p < 0x80 && !isspace((unsigned char)*p) &&
+             (isalnum((unsigned char)*p) || strchr("@._:/+-", *p))) p++;
+      size_t n = (size_t)(p - s);
+      if (n < 4 || n >= 256) continue;
+      char run[256];
+      memcpy(run, s, n); run[n] = 0;
+      while (n && strchr(".-:", run[n - 1])) run[--n] = 0;
+      q_add_shape(out, shape_of(run));
+    }
+    if (out->count > 0) done = 1;
+  }
+  free(f);
+  return done;
+}
+
 void route_query_types(const char *query, route_query *out) {
   if (!out) return;
   memset(out, 0, sizeof *out);
@@ -323,6 +380,7 @@ void route_query_types(const char *query, route_query *out) {
   /* The whole query first. */
   q_add_shape(out, shape_of(whole));
   if (out->count > 0) { out->bare = 1; return; }
+  if (fold_retry(whole, out)) return;
 
   enum { MAXTOK = 48 };
   char copy[1024];
