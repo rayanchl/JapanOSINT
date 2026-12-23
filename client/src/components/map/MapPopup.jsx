@@ -1023,8 +1023,8 @@ const DETAIL_RENDERERS = {
   'twitter-geo': TwitterGeoDetail,
   satelliteImagery: SatelliteImageryDetail,
   'satellite-imagery': SatelliteImageryDetail,
-  satelliteTracking: SatelliteTrackingDetail,
-  'satellite-tracking': SatelliteTrackingDetail,
+  // The satellite-tracking source is drawn by the server's satellite-orbits layer.
+  'satellite-orbits': SatelliteTrackingDetail,
   unifiedTrains: StationPopup,
   'unified-trains': StationPopup,
   unifiedSubways: StationPopup,

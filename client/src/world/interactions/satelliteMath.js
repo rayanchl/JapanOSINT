@@ -128,5 +128,5 @@ export function hexToRgb(hex, fallback = [186, 104, 200]) {
 
 /** Whether a clicked feature is a satellite with TLE lines. */
 export function isSatelliteFeature(props = {}, layerType = '') {
-  return !!(props?.tle_line1 && props?.tle_line2) || layerType === 'satelliteTracking';
+  return !!(props?.tle_line1 && props?.tle_line2) || layerType === 'satellite-orbits';
 }
