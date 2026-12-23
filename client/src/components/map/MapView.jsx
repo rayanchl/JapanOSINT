@@ -199,7 +199,10 @@ function imageCoordsFromGeom(geom) {
 
 // Layers whose features carry a heading/track and should have the icon
 // rotated to match direction of travel.
-const ROTATING_LAYERS = new Set(['flightAdsb']);
+// unifiedAisShips: the vessel entries that used to rotate (maritimeAis,
+// marineTraffic, vesselFinder) were removed as duplicates of this server
+// layer, so the server layer carries the heading now.
+const ROTATING_LAYERS = new Set(['flightAdsb', 'unifiedAisShips']);
 
 // Every icon floats 30 px above its true lng/lat so the pin stands up.
 // Aircraft get an altitude-scaled bonus on top; that's handled separately
@@ -275,12 +278,20 @@ function convertCircleConfigToSymbol(config, iconImageId, fallbackOpacity, layer
   };
 
   if (rotating) {
+    // AIS sends heading 511 (and cog 360) for "not available": an
+    // out-of-range value falls through to the next field instead of
+    // pointing the icon at 511 mod 360.
+    const deg = (key) => ['case',
+      ['all', ['has', key], ['>=', ['to-number', ['get', key], -1], 0],
+        ['<', ['to-number', ['get', key], -1], 360]],
+      ['to-number', ['get', key]], null];
     layout['icon-rotate'] = [
       'coalesce',
-      ['get', 'heading'],
-      ['get', 'true_track'],
-      ['get', 'heading_deg'],
-      ['get', 'course'],
+      deg('heading'),
+      deg('true_track'),
+      deg('heading_deg'),
+      deg('course'),
+      deg('cog'),
       0,
     ];
     layout['icon-rotation-alignment'] = 'map';
