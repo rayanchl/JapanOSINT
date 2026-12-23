@@ -2218,13 +2218,15 @@ static const hp_source HP3B94_CNLEGAL[] = {
     .array_path = "data.rows",
     .date_keys = "publishDate",
     .detail_key = "docId",
+    .detail_max = 100,
     .detail_path = "data",
     .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
     .id_keys = "docId",
-    .interval = 86400,
-    .page_delay_ms = 1500,
-    .page_max = 101,
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
     .page_param = "pageIndex",
+    .page_resume = 1,
     .timeout_ms = 60000,
     .title_keys = "docSubtitle,docTitle",
     .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
@@ -2251,13 +2253,15 @@ static const hp_source HP3B94_CNLEGAL[] = {
     .array_path = "data.rows",
     .date_keys = "publishDate",
     .detail_key = "docId",
+    .detail_max = 100,
     .detail_path = "data",
     .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
     .id_keys = "docId",
-    .interval = 86400,
-    .page_delay_ms = 1500,
-    .page_max = 56,
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
     .page_param = "pageIndex",
+    .page_resume = 1,
     .timeout_ms = 60000,
     .title_keys = "docSubtitle,docTitle",
     .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
@@ -2284,13 +2288,15 @@ static const hp_source HP3B94_CNLEGAL[] = {
     .array_path = "data.rows",
     .date_keys = "publishDate",
     .detail_key = "docId",
+    .detail_max = 100,
     .detail_path = "data",
     .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
     .id_keys = "docId",
-    .interval = 86400,
-    .page_delay_ms = 1500,
-    .page_max = 32,
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
     .page_param = "pageIndex",
+    .page_resume = 1,
     .timeout_ms = 60000,
     .title_keys = "docSubtitle,docTitle",
     .description = "National Financial Regulatory Administration (国家金融监督管理总局) Xiamen "
@@ -2307,6 +2313,112 @@ static const hp_source HP3B94_CNLEGAL[] = {
       "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
       "is ignored), so 22 pages; page_max 32 leaves headroom." },
 
+  { .id = "JO94_CNLEGAL_NFRA_FUJIAN_BUREAU", .name = "NFRA Fujian Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局福建监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/fujian/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"fujian\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1129&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Fujian "
+      "Regulatory Bureau, bureau-level decisions: administrative "
+      "penalty disclosures for banks, insurers and their staff. One "
+      "record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1129 (福建监管局本级行政处罚): data.total 1175 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 59 pages; page_max 78 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_FUJIAN_SUBBUREAUS", .name = "NFRA Fujian sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局福建各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/fujian/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"fujian\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1130&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Fujian "
+      "prefecture-level sub-bureaus (监管分局), every sub-bureau of the "
+      "province in one channel: administrative penalty disclosures for "
+      "banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1130 "
+      "(福建监管分局本级行政处罚): data.total 879 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 44 pages; "
+      "page_max 60 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_NINGBO_BUREAU", .name = "NFRA Ningbo Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局宁波监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/ningbo/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"ningbo\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1162&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Ningbo "
+      "Regulatory Bureau, bureau-level decisions: administrative "
+      "penalty disclosures for banks, insurers and their staff. One "
+      "record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1162 (宁波监管局本级行政处罚): data.total 1017 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 51 pages; page_max 68 leaves headroom." },
+
   { .id = "JO94_CNLEGAL_NFRA_ZHEJIANG_BUREAU", .name = "NFRA Zhejiang Regulatory Bureau — administrative penalty notices",
     .name_ja = "国家金融监督管理总局浙江监管局（本级） 行政处罚",
     .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/zhejiang/view/pages/index/index.html",
@@ -2317,13 +2429,15 @@ static const hp_source HP3B94_CNLEGAL[] = {
     .array_path = "data.rows",
     .date_keys = "publishDate",
     .detail_key = "docId",
+    .detail_max = 100,
     .detail_path = "data",
     .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
     .id_keys = "docId",
-    .interval = 86400,
-    .page_delay_ms = 1500,
-    .page_max = 65,
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
     .page_param = "pageIndex",
+    .page_resume = 1,
     .timeout_ms = 60000,
     .title_keys = "docSubtitle,docTitle",
     .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
@@ -2350,13 +2464,15 @@ static const hp_source HP3B94_CNLEGAL[] = {
     .array_path = "data.rows",
     .date_keys = "publishDate",
     .detail_key = "docId",
+    .detail_max = 100,
     .detail_path = "data",
     .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
     .id_keys = "docId",
-    .interval = 86400,
-    .page_delay_ms = 1500,
-    .page_max = 130,
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
     .page_param = "pageIndex",
+    .page_resume = 1,
     .timeout_ms = 60000,
     .title_keys = "docSubtitle,docTitle",
     .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
@@ -2373,6 +2489,2032 @@ static const hp_source HP3B94_CNLEGAL[] = {
       "(浙江监管分局本级行政处罚): data.total 1988 on 2026-12-21 at the server's "
       "fixed 20 per page (a larger pageSize is ignored), so 100 pages; "
       "page_max 130 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_ANHUI_BUREAU", .name = "NFRA Anhui Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局安徽监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/anhui/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"anhui\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1228&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Anhui "
+      "Regulatory Bureau, bureau-level decisions: administrative "
+      "penalty disclosures for banks, insurers and their staff. One "
+      "record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1228 (安徽监管局本级行政处罚): data.total 1130 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 57 pages; page_max 76 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_ANHUI_SUBBUREAUS", .name = "NFRA Anhui sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局安徽各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/anhui/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"anhui\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1229&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Anhui "
+      "prefecture-level sub-bureaus (监管分局), every sub-bureau of the "
+      "province in one channel: administrative penalty disclosures for "
+      "banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1229 "
+      "(安徽监管分局本级行政处罚): data.total 2313 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 116 pages; "
+      "page_max 150 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_JIANGSU_BUREAU", .name = "NFRA Jiangsu Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局江苏监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/jiangsu/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"jiangsu\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1261&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Jiangsu Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1261 (江苏监管局本级行政处罚): data.total 1390 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 70 pages; page_max 92 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_JIANGSU_SUBBUREAUS", .name = "NFRA Jiangsu sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局江苏各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/jiangsu/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"jiangsu\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1262&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Jiangsu prefecture-level sub-bureaus (监管分局), every sub-bureau of "
+      "the province in one channel: administrative penalty disclosures "
+      "for banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1262 "
+      "(江苏监管分局本级行政处罚): data.total 3134 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 157 pages; "
+      "page_max 201 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SHANDONG_BUREAU", .name = "NFRA Shandong Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局山东监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/shandong/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"shandong\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1294&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Shandong Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1294 (山东监管局本级行政处罚): data.total 1124 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 57 pages; page_max 76 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SHANDONG_SUBBUREAUS", .name = "NFRA Shandong sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局山东各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/shandong/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"shandong\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1295&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Shandong prefecture-level sub-bureaus (监管分局), every sub-bureau "
+      "of the province in one channel: administrative penalty "
+      "disclosures for banks, insurers and their staff. One record per "
+      "published penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the "
+      "issuing office and the decision numbers, publishDate the date; "
+      "the detail hop to DocInfo/SelectByDocId returns the notice "
+      "itself (docClob), the table naming each punished institution and "
+      "each punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1295 "
+      "(山东监管分局本级行政处罚): data.total 3977 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 199 pages; "
+      "page_max 253 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HEILONGJIANG_BUREAU", .name = "NFRA Heilongjiang Regulatory Bureau — administrative penalty "
+      "notices",
+    .name_ja = "国家金融监督管理总局黑龙江监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/heilongjiang/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"heilongjiang\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1327&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Heilongjiang Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1327 (黑龙江监管局本级行政处罚): data.total 1147 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 58 pages; page_max 77 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HEILONGJIANG_SUBBUREAUS", .name = "NFRA Heilongjiang sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局黑龙江各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/heilongjiang/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"heilongjiang\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1328&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Heilongjiang prefecture-level sub-bureaus (监管分局), every "
+      "sub-bureau of the province in one channel: administrative "
+      "penalty disclosures for banks, insurers and their staff. One "
+      "record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1328 (黑龙江监管分局本级行政处罚): data.total 2180 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 109 pages; page_max 141 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SHANXI_BUREAU", .name = "NFRA Shanxi Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局山西监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/shanxi/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"shanxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1370&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Shanxi "
+      "Regulatory Bureau, bureau-level decisions: administrative "
+      "penalty disclosures for banks, insurers and their staff. One "
+      "record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1370 (山西监管局本级行政处罚): data.total 801 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 41 pages; page_max 56 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SHANXI_SUBBUREAUS", .name = "NFRA Shanxi sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局山西各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/shanxi/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"shanxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1371&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Shanxi "
+      "prefecture-level sub-bureaus (监管分局), every sub-bureau of the "
+      "province in one channel: administrative penalty disclosures for "
+      "banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1371 "
+      "(山西监管分局本级行政处罚): data.total 1344 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 68 pages; "
+      "page_max 90 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HENAN_BUREAU", .name = "NFRA Henan Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局河南监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/henan/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"henan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1403&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Henan "
+      "Regulatory Bureau, bureau-level decisions: administrative "
+      "penalty disclosures for banks, insurers and their staff. One "
+      "record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1403 (河南监管局本级行政处罚): data.total 1268 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 64 pages; page_max 85 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HENAN_SUBBUREAUS", .name = "NFRA Henan sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局河南各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/henan/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"henan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1404&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Henan "
+      "prefecture-level sub-bureaus (监管分局), every sub-bureau of the "
+      "province in one channel: administrative penalty disclosures for "
+      "banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1404 "
+      "(河南监管分局本级行政处罚): data.total 2570 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 129 pages; "
+      "page_max 166 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HUBEI_BUREAU", .name = "NFRA Hubei Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局湖北监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hubei/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"hubei\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1436&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Hubei "
+      "Regulatory Bureau, bureau-level decisions: administrative "
+      "penalty disclosures for banks, insurers and their staff. One "
+      "record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1436 (湖北监管局本级行政处罚): data.total 1080 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 54 pages; page_max 72 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HUBEI_SUBBUREAUS", .name = "NFRA Hubei sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局湖北各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hubei/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"hubei\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1437&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Hubei "
+      "prefecture-level sub-bureaus (监管分局), every sub-bureau of the "
+      "province in one channel: administrative penalty disclosures for "
+      "banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1437 "
+      "(湖北监管分局本级行政处罚): data.total 1045 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 53 pages; "
+      "page_max 71 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_JILIN_BUREAU", .name = "NFRA Jilin Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局吉林监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/jilin/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"jilin\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1469&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Jilin "
+      "Regulatory Bureau, bureau-level decisions: administrative "
+      "penalty disclosures for banks, insurers and their staff. One "
+      "record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1469 (吉林监管局本级行政处罚): data.total 892 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 45 pages; page_max 61 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_JILIN_SUBBUREAUS", .name = "NFRA Jilin sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局吉林各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/jilin/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"jilin\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1470&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Jilin "
+      "prefecture-level sub-bureaus (监管分局), every sub-bureau of the "
+      "province in one channel: administrative penalty disclosures for "
+      "banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1470 "
+      "(吉林监管分局本级行政处罚): data.total 1112 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 56 pages; "
+      "page_max 75 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HUNAN_BUREAU", .name = "NFRA Hunan Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局湖南监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hunan/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"hunan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1502&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Hunan "
+      "Regulatory Bureau, bureau-level decisions: administrative "
+      "penalty disclosures for banks, insurers and their staff. One "
+      "record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1502 (湖南监管局本级行政处罚): data.total 1087 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 55 pages; page_max 73 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HUNAN_SUBBUREAUS", .name = "NFRA Hunan sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局湖南各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hunan/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"hunan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1503&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Hunan "
+      "prefecture-level sub-bureaus (监管分局), every sub-bureau of the "
+      "province in one channel: administrative penalty disclosures for "
+      "banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1503 "
+      "(湖南监管分局本级行政处罚): data.total 3882 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 195 pages; "
+      "page_max 248 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_JIANGXI_BUREAU", .name = "NFRA Jiangxi Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局江西监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/jiangxi/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"jiangxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1535&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Jiangxi Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1535 (江西监管局本级行政处罚): data.total 999 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 50 pages; page_max 67 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_JIANGXI_SUBBUREAUS", .name = "NFRA Jiangxi sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局江西各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/jiangxi/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"jiangxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1536&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Jiangxi prefecture-level sub-bureaus (监管分局), every sub-bureau of "
+      "the province in one channel: administrative penalty disclosures "
+      "for banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1536 "
+      "(江西监管分局本级行政处罚): data.total 2273 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 114 pages; "
+      "page_max 147 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GUANGDONG_BUREAU", .name = "NFRA Guangdong Regulatory Bureau — administrative penalty "
+      "notices",
+    .name_ja = "国家金融监督管理总局广东监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/guangdong/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"guangdong\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1568&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Guangdong Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1568 (广东监管局本级行政处罚): data.total 2070 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 104 pages; page_max 135 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GUANGDONG_SUBBUREAUS", .name = "NFRA Guangdong sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局广东各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/guangdong/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"guangdong\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1569&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Guangdong prefecture-level sub-bureaus (监管分局), every sub-bureau "
+      "of the province in one channel: administrative penalty "
+      "disclosures for banks, insurers and their staff. One record per "
+      "published penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the "
+      "issuing office and the decision numbers, publishDate the date; "
+      "the detail hop to DocInfo/SelectByDocId returns the notice "
+      "itself (docClob), the table naming each punished institution and "
+      "each punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1569 "
+      "(广东监管分局本级行政处罚): data.total 1580 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 79 pages; "
+      "page_max 103 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HAINAN_BUREAU", .name = "NFRA Hainan Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局海南监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hainan/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"hainan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1601&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Hainan "
+      "Regulatory Bureau, bureau-level decisions: administrative "
+      "penalty disclosures for banks, insurers and their staff. One "
+      "record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1601 (海南监管局本级行政处罚): data.total 534 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 27 pages; page_max 38 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HAINAN_SUBBUREAUS", .name = "NFRA Hainan sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局海南各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hainan/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"hainan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1602&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Hainan "
+      "prefecture-level sub-bureaus (监管分局), every sub-bureau of the "
+      "province in one channel: administrative penalty disclosures for "
+      "banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1602 "
+      "(海南监管分局本级行政处罚): data.total 103 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 6 pages; "
+      "page_max 12 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GUANGXI_BUREAU", .name = "NFRA Guangxi Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局广西监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/guangxi/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"guangxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1634&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Guangxi Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1634 (广西监管局本级行政处罚): data.total 602 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 31 pages; page_max 43 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GUANGXI_SUBBUREAUS", .name = "NFRA Guangxi sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局广西各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/guangxi/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"guangxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1635&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Guangxi prefecture-level sub-bureaus (监管分局), every sub-bureau of "
+      "the province in one channel: administrative penalty disclosures "
+      "for banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1635 "
+      "(广西监管分局本级行政处罚): data.total 911 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 46 pages; "
+      "page_max 62 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SHAANXI_BUREAU", .name = "NFRA Shaanxi Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局陕西监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/shaanxi/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"shaanxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1667&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Shaanxi Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1667 (陕西监管局本级行政处罚): data.total 1172 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 59 pages; page_max 78 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SHAANXI_SUBBUREAUS", .name = "NFRA Shaanxi sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局陕西各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/shaanxi/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"shaanxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1668&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Shaanxi prefecture-level sub-bureaus (监管分局), every sub-bureau of "
+      "the province in one channel: administrative penalty disclosures "
+      "for banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1668 "
+      "(陕西监管分局本级行政处罚): data.total 1587 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 80 pages; "
+      "page_max 105 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_LIAONING_BUREAU", .name = "NFRA Liaoning Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局辽宁监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/liaoning/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"liaoning\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1710&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Liaoning Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1710 (辽宁监管局本级行政处罚): data.total 1055 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 53 pages; page_max 71 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_LIAONING_SUBBUREAUS", .name = "NFRA Liaoning sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局辽宁各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/liaoning/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"liaoning\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1711&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Liaoning prefecture-level sub-bureaus (监管分局), every sub-bureau "
+      "of the province in one channel: administrative penalty "
+      "disclosures for banks, insurers and their staff. One record per "
+      "published penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the "
+      "issuing office and the decision numbers, publishDate the date; "
+      "the detail hop to DocInfo/SelectByDocId returns the notice "
+      "itself (docClob), the table naming each punished institution and "
+      "each punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1711 "
+      "(辽宁监管分局本级行政处罚): data.total 924 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 47 pages; "
+      "page_max 63 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_DALIAN_BUREAU", .name = "NFRA Dalian Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局大连监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/dalian/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"dalian\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1743&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Dalian "
+      "Regulatory Bureau, bureau-level decisions: administrative "
+      "penalty disclosures for banks, insurers and their staff. One "
+      "record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1743 (大连监管局本级行政处罚): data.total 748 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 38 pages; page_max 52 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_QINGDAO_BUREAU", .name = "NFRA Qingdao Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局青岛监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/qingdao/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"qingdao\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1776&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Qingdao Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1776 (青岛监管局本级行政处罚): data.total 797 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 40 pages; page_max 55 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_TIANJIN_BUREAU", .name = "NFRA Tianjin Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局天津监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/tianjin/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"tianjin\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1809&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Tianjin Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1809 (天津监管局本级行政处罚): data.total 1184 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 60 pages; page_max 80 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_TIANJIN_SUBBUREAUS", .name = "NFRA Tianjin sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局天津各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/tianjin/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"tianjin\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1810&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Tianjin prefecture-level sub-bureaus (监管分局), every sub-bureau of "
+      "the province in one channel: administrative penalty disclosures "
+      "for banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1810 "
+      "(天津监管分局本级行政处罚): data.total 76 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 4 pages; "
+      "page_max 10 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HEBEI_BUREAU", .name = "NFRA Hebei Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局河北监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hebei/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"hebei\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1842&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Hebei "
+      "Regulatory Bureau, bureau-level decisions: administrative "
+      "penalty disclosures for banks, insurers and their staff. One "
+      "record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1842 (河北监管局本级行政处罚): data.total 554 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 28 pages; page_max 40 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HEBEI_SUBBUREAUS", .name = "NFRA Hebei sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局河北各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hebei/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"hebei\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1843&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Hebei "
+      "prefecture-level sub-bureaus (监管分局), every sub-bureau of the "
+      "province in one channel: administrative penalty disclosures for "
+      "banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1843 "
+      "(河北监管分局本级行政处罚): data.total 1021 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 52 pages; "
+      "page_max 70 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_BEIJING_BUREAU", .name = "NFRA Beijing Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局北京监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/beijing/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"beijing\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1875&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Beijing Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1875 (北京监管局本级行政处罚): data.total 923 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 47 pages; page_max 63 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_NEIMENGGU_BUREAU", .name = "NFRA Inner Mongolia Regulatory Bureau — administrative penalty "
+      "notices",
+    .name_ja = "国家金融监督管理总局内蒙古监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/neimenggu/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"neimenggu\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1908&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Inner "
+      "Mongolia Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1908 (内蒙古监管局本级行政处罚): data.total 689 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 35 pages; page_max 48 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_NEIMENGGU_SUBBUREAUS", .name = "NFRA Inner Mongolia sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局内蒙古各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/neimenggu/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"neimenggu\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1909&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Inner "
+      "Mongolia prefecture-level sub-bureaus (监管分局), every sub-bureau "
+      "of the province in one channel: administrative penalty "
+      "disclosures for banks, insurers and their staff. One record per "
+      "published penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the "
+      "issuing office and the decision numbers, publishDate the date; "
+      "the detail hop to DocInfo/SelectByDocId returns the notice "
+      "itself (docClob), the table naming each punished institution and "
+      "each punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1909 "
+      "(内蒙古监管分局本级行政处罚): data.total 1545 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 78 pages; "
+      "page_max 102 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GUIZHOU_BUREAU", .name = "NFRA Guizhou Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局贵州监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/guizhou/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"guizhou\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1941&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Guizhou Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1941 (贵州监管局本级行政处罚): data.total 803 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 41 pages; page_max 56 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GUIZHOU_SUBBUREAUS", .name = "NFRA Guizhou sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局贵州各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/guizhou/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"guizhou\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1942&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Guizhou prefecture-level sub-bureaus (监管分局), every sub-bureau of "
+      "the province in one channel: administrative penalty disclosures "
+      "for banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1942 "
+      "(贵州监管分局本级行政处罚): data.total 1099 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 55 pages; "
+      "page_max 73 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_YUNNAN_BUREAU", .name = "NFRA Yunnan Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局云南监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/yunnan/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"yunnan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1974&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Yunnan "
+      "Regulatory Bureau, bureau-level decisions: administrative "
+      "penalty disclosures for banks, insurers and their staff. One "
+      "record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 1974 (云南监管局本级行政处罚): data.total 1022 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 52 pages; page_max 70 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_YUNNAN_SUBBUREAUS", .name = "NFRA Yunnan sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局云南各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/yunnan/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"yunnan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1975&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Yunnan "
+      "prefecture-level sub-bureaus (监管分局), every sub-bureau of the "
+      "province in one channel: administrative penalty disclosures for "
+      "banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 1975 "
+      "(云南监管分局本级行政处罚): data.total 1972 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 99 pages; "
+      "page_max 128 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_CHONGQING_BUREAU", .name = "NFRA Chongqing Regulatory Bureau — administrative penalty "
+      "notices",
+    .name_ja = "国家金融监督管理总局重庆监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/chongqing/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"chongqing\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2007&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Chongqing Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 2007 (重庆监管局本级行政处罚): data.total 1050 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 53 pages; page_max 71 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_CHONGQING_SUBBUREAUS", .name = "NFRA Chongqing sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局重庆各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/chongqing/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"chongqing\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2008&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Chongqing prefecture-level sub-bureaus (监管分局), every sub-bureau "
+      "of the province in one channel: administrative penalty "
+      "disclosures for banks, insurers and their staff. One record per "
+      "published penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the "
+      "issuing office and the decision numbers, publishDate the date; "
+      "the detail hop to DocInfo/SelectByDocId returns the notice "
+      "itself (docClob), the table naming each punished institution and "
+      "each punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 2008 "
+      "(重庆监管分局本级行政处罚): data.total 270 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 14 pages; "
+      "page_max 22 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SICHUAN_BUREAU", .name = "NFRA Sichuan Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局四川监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/sichuan/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"sichuan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2045&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Sichuan Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 2045 (四川监管局本级行政处罚): data.total 1099 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 55 pages; page_max 73 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SICHUAN_SUBBUREAUS", .name = "NFRA Sichuan sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局四川各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/sichuan/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"sichuan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2046&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Sichuan prefecture-level sub-bureaus (监管分局), every sub-bureau of "
+      "the province in one channel: administrative penalty disclosures "
+      "for banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 2046 "
+      "(四川监管分局本级行政处罚): data.total 1790 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 90 pages; "
+      "page_max 117 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_QINGHAI_BUREAU", .name = "NFRA Qinghai Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局青海监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/qinghai/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"qinghai\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2078&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Qinghai Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 2078 (青海监管局本级行政处罚): data.total 293 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 15 pages; page_max 23 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_QINGHAI_SUBBUREAUS", .name = "NFRA Qinghai sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局青海各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/qinghai/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"qinghai\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2079&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Qinghai prefecture-level sub-bureaus (监管分局), every sub-bureau of "
+      "the province in one channel: administrative penalty disclosures "
+      "for banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 2079 "
+      "(青海监管分局本级行政处罚): data.total 235 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 12 pages; "
+      "page_max 20 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GANSU_BUREAU", .name = "NFRA Gansu Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局甘肃监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/gansu/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"gansu\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2111&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Gansu "
+      "Regulatory Bureau, bureau-level decisions: administrative "
+      "penalty disclosures for banks, insurers and their staff. One "
+      "record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 2111 (甘肃监管局本级行政处罚): data.total 350 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 18 pages; page_max 27 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GANSU_SUBBUREAUS", .name = "NFRA Gansu sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局甘肃各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/gansu/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"gansu\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2112&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Gansu "
+      "prefecture-level sub-bureaus (监管分局), every sub-bureau of the "
+      "province in one channel: administrative penalty disclosures for "
+      "banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 2112 "
+      "(甘肃监管分局本级行政处罚): data.total 367 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 19 pages; "
+      "page_max 28 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_XINJIANG_BUREAU", .name = "NFRA Xinjiang Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局新疆监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/xinjiang/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"xinjiang\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2144&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Xinjiang Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 2144 (新疆监管局本级行政处罚): data.total 943 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 48 pages; page_max 65 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_XINJIANG_SUBBUREAUS", .name = "NFRA Xinjiang sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局新疆各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/xinjiang/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"xinjiang\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2145&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Xinjiang prefecture-level sub-bureaus (监管分局), every sub-bureau "
+      "of the province in one channel: administrative penalty "
+      "disclosures for banks, insurers and their staff. One record per "
+      "published penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the "
+      "issuing office and the decision numbers, publishDate the date; "
+      "the detail hop to DocInfo/SelectByDocId returns the notice "
+      "itself (docClob), the table naming each punished institution and "
+      "each punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 2145 "
+      "(新疆监管分局本级行政处罚): data.total 1735 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 87 pages; "
+      "page_max 113 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_XIZANG_BUREAU", .name = "NFRA Tibet Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局西藏监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/xizang/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"xizang\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2177&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Tibet "
+      "Regulatory Bureau, bureau-level decisions: administrative "
+      "penalty disclosures for banks, insurers and their staff. One "
+      "record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 2177 (西藏监管局本级行政处罚): data.total 91 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 5 pages; page_max 11 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_XIZANG_SUBBUREAUS", .name = "NFRA Tibet sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局西藏各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/xizang/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"xizang\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2178&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Tibet "
+      "prefecture-level sub-bureaus (监管分局), every sub-bureau of the "
+      "province in one channel: administrative penalty disclosures for "
+      "banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 2178 "
+      "(西藏监管分局本级行政处罚): data.total 16 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 1 pages; "
+      "page_max 10 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_NINGXIA_BUREAU", .name = "NFRA Ningxia Regulatory Bureau — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局宁夏监管局（本级） 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/ningxia/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"ningxia\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2210&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Ningxia Regulatory Bureau, bureau-level decisions: "
+      "administrative penalty disclosures for banks, insurers and their "
+      "staff. One record per published penalty notice (行政处罚信息公开表/公示列表): "
+      "docSubtitle names the issuing office and the decision numbers, "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob), the table naming each "
+      "punished institution and each punished individual (bank "
+      "managers, insurance agents), the violation found, the legal "
+      "basis and the fine or ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 2210 (宁夏监管局本级行政处罚): data.total 251 on "
+      "2026-12-21 at the server's fixed 20 per page (a larger pageSize "
+      "is ignored), so 13 pages; page_max 21 leaves headroom." },
+
+  { .id = "JO94_CNLEGAL_NFRA_NINGXIA_SUBBUREAUS", .name = "NFRA Ningxia sub-bureaus — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局宁夏各监管分局 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/ningxia/view/pages/index/index.html",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"ningxia\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2211&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Ningxia prefecture-level sub-bureaus (监管分局), every sub-bureau of "
+      "the province in one channel: administrative penalty disclosures "
+      "for banks, insurers and their staff. One record per published "
+      "penalty notice (行政处罚信息公开表/公示列表): docSubtitle names the issuing "
+      "office and the decision numbers, publishDate the date; the "
+      "detail hop to DocInfo/SelectByDocId returns the notice itself "
+      "(docClob), the table naming each punished institution and each "
+      "punished individual (bank managers, insurance agents), the "
+      "violation found, the legal basis and the fine or ban imposed. "
+      "Read from the NFRA site's own CMS JSON for item 2211 "
+      "(宁夏监管分局本级行政处罚): data.total 172 on 2026-12-21 at the server's "
+      "fixed 20 per page (a larger pageSize is ignored), so 9 pages; "
+      "page_max 16 leaves headroom." },
 
   { .id = "JO94_CNLEGAL_SAFE_BEIJING_PENALTIES", .name = "SAFE Beijing branch — foreign-exchange penalty decisions",
     .name_ja = "国家外汇管理局（北京） 外汇行政处罚信息",
@@ -3472,6 +5614,46 @@ static const hp_source HP3B94_CNLEGAL[] = {
       "form fields; gp in the query string): the GET form of the same "
       "query answered 502 Bad Gateway to non-code strings on 2026-12-21 "
       "while the POST answered 200." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HQ_PENALTIES", .name = "NFRA headquarters — administrative penalty notices",
+    .name_ja = "国家金融监督管理总局机关 行政处罚",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/cn/view/pages/ItemList.html?itemPId=923&itemId=4113",
+    .record_type = "financial-enforcement",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"penalty\",\"enforcement\",\"headquarters\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=4113&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "headquarters (总局机关): administrative penalty decisions and "
+      "penalty disclosure lists issued by the national regulator itself "
+      "to banks, insurers, trust and asset-management companies and "
+      "their executives. One record per published notice: docSubtitle "
+      "names the decision (行政处罚决定书 金罚决字〔2026〕N号 or the 行政处罚信息公示列表), "
+      "publishDate the date; the detail hop to DocInfo/SelectByDocId "
+      "returns the notice itself (docClob): each punished institution "
+      "and each punished individual (chairmen, presidents, compliance "
+      "officers), the violation found, the legal basis and the fine, "
+      "warning or industry ban imposed. Read from the NFRA site's own "
+      "CMS JSON for item 4113 (总局机关 行政处罚): data.total 662 on 2026-12-21 "
+      "at the server's fixed 20 per page, so 34 pages; page_max 45 "
+      "leaves headroom. The bureau and sub-bureau channels of every "
+      "province are separate rows of this beat (their parents 4114 and "
+      "4115 aggregate them and are not registered twice). Paced at 1.5 "
+      "s a page: batch 40 measured the host firewall answering 403 "
+      "after about 40 unpaced pages." },
 
   { .id = "JO94_CNLEGAL_PBC_JILIN_PENALTIES", .name = "People's Bank of China Jilin branch — administrative penalty "
       "disclosures",
@@ -4899,6 +7081,2829 @@ static const hp_source HP3B94_CNLEGAL[] = {
       "decision number), docContent (the full decision text), "
       "docRelTime and docPubUrl. A name in no decision answers dataList "
       "[] and total 0." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SHANGHAI_BUREAU_LICENSING", .name = "NFRA Shanghai Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局上海监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/shanghai/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"shanghai\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1028&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Shanghai, bureau-level: administrative licensing decisions "
+      "(行政许可) issued by the Shanghai Regulatory Bureau itself. One "
+      "record per published decision: docSubtitle names the decision, "
+      "typically the approval of a named person's qualification to "
+      "serve as chairman, president, director, branch head or senior "
+      "manager of a named bank or insurer (关于某某任职资格的批复), or the "
+      "approval to open, merge, relocate or close a branch, change a "
+      "shareholder, or the cancellation of a licence; publishDate is "
+      "the date. The detail hop to DocInfo/SelectByDocId returns the "
+      "decision text (docClob). Read from the NFRA site's own CMS JSON "
+      "for item 1028: data.total 17140 on 2026-12-21 at the server's "
+      "fixed 20 per page, so 857 pages: each daily run walks the newest "
+      "60 pages (1,200 decisions, at the 1.5 s page pace the host's "
+      "firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SHENZHEN_BUREAU_LICENSING", .name = "NFRA Shenzhen Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局深圳监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/shenzhen/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"shenzhen\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1061&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Shenzhen, bureau-level: administrative licensing decisions "
+      "(行政许可) issued by the Shenzhen Regulatory Bureau itself. One "
+      "record per published decision: docSubtitle names the decision, "
+      "typically the approval of a named person's qualification to "
+      "serve as chairman, president, director, branch head or senior "
+      "manager of a named bank or insurer (关于某某任职资格的批复), or the "
+      "approval to open, merge, relocate or close a branch, change a "
+      "shareholder, or the cancellation of a licence; publishDate is "
+      "the date. The detail hop to DocInfo/SelectByDocId returns the "
+      "decision text (docClob). Read from the NFRA site's own CMS JSON "
+      "for item 1061: data.total 9535 on 2026-12-21 at the server's "
+      "fixed 20 per page, so 477 pages: each daily run walks the newest "
+      "60 pages (1,200 decisions, at the 1.5 s page pace the host's "
+      "firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_XIAMEN_BUREAU_LICENSING", .name = "NFRA Xiamen Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局厦门监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/xiamen/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"xiamen\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1094&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Xiamen, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Xiamen Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1094: "
+      "data.total 4562 on 2026-12-21 at the server's fixed 20 per page, "
+      "so 229 pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_FUJIAN_BUREAU_LICENSING", .name = "NFRA Fujian Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局福建监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/fujian/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"fujian\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1127&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Fujian, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Fujian Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1127: "
+      "data.total 12885 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 645 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_FUJIAN_SUBBUREAUS_LICENSING", .name = "NFRA Fujian Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局福建监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/fujian/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"fujian\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1128&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Fujian, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 1128: data.total 7364 "
+      "on 2026-12-21 at the server's fixed 20 per page, so 369 pages: "
+      "each daily run walks the newest 60 pages (1,200 decisions, at "
+      "the 1.5 s page pace the host's firewall needs) and the engine "
+      "files a collector-truncation-notice against data.total for the "
+      "older backlog; new decisions land at the head of the list, so "
+      "none published after the first run is missed. Paced at 1.5 s a "
+      "page (batch 40 measured the host answering 403 after about 40 "
+      "unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_NINGBO_BUREAU_LICENSING", .name = "NFRA Ningbo Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局宁波监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/ningbo/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"ningbo\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1160&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Ningbo, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Ningbo Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1160: "
+      "data.total 6512 on 2026-12-21 at the server's fixed 20 per page, "
+      "so 326 pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_ZHEJIANG_BUREAU_LICENSING", .name = "NFRA Zhejiang Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局浙江监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/zhejiang/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"zhejiang\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1193&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Zhejiang, bureau-level: administrative licensing decisions "
+      "(行政许可) issued by the Zhejiang Regulatory Bureau itself. One "
+      "record per published decision: docSubtitle names the decision, "
+      "typically the approval of a named person's qualification to "
+      "serve as chairman, president, director, branch head or senior "
+      "manager of a named bank or insurer (关于某某任职资格的批复), or the "
+      "approval to open, merge, relocate or close a branch, change a "
+      "shareholder, or the cancellation of a licence; publishDate is "
+      "the date. The detail hop to DocInfo/SelectByDocId returns the "
+      "decision text (docClob). Read from the NFRA site's own CMS JSON "
+      "for item 1193: data.total 25322 on 2026-12-21 at the server's "
+      "fixed 20 per page, so 1267 pages: each daily run walks the "
+      "newest 60 pages (1,200 decisions, at the 1.5 s page pace the "
+      "host's firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_ZHEJIANG_SUBBUREAUS_LICENSING", .name = "NFRA Zhejiang Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局浙江监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/zhejiang/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"zhejiang\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1194&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Zhejiang, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 1194: data.total "
+      "15344 on 2026-12-21 at the server's fixed 20 per page, so 768 "
+      "pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_ANHUI_BUREAU_LICENSING", .name = "NFRA Anhui Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局安徽监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/anhui/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"anhui\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1226&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Anhui, "
+      "bureau-level: administrative licensing decisions (行政许可) issued "
+      "by the Anhui Regulatory Bureau itself. One record per published "
+      "decision: docSubtitle names the decision, typically the approval "
+      "of a named person's qualification to serve as chairman, "
+      "president, director, branch head or senior manager of a named "
+      "bank or insurer (关于某某任职资格的批复), or the approval to open, merge, "
+      "relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1226: "
+      "data.total 12748 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 638 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_ANHUI_SUBBUREAUS_LICENSING", .name = "NFRA Anhui Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局安徽监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/anhui/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"anhui\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1227&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Anhui, "
+      "sub-bureaus: administrative licensing decisions (行政许可) issued by "
+      "the bureau's prefecture-level sub-bureaus (金融监管分局) and county "
+      "offices (监管支局). One record per published decision: docSubtitle "
+      "names the decision, typically the approval of a named person's "
+      "qualification to serve as chairman, president, director, branch "
+      "head or senior manager of a named bank or insurer (关于某某任职资格的批复), "
+      "or the approval to open, merge, relocate or close a branch, "
+      "change a shareholder, or the cancellation of a licence; "
+      "publishDate is the date. The detail hop to DocInfo/SelectByDocId "
+      "returns the decision text (docClob). Read from the NFRA site's "
+      "own CMS JSON for item 1227: data.total 14486 on 2026-12-21 at "
+      "the server's fixed 20 per page, so 725 pages: each daily run "
+      "walks the newest 60 pages (1,200 decisions, at the 1.5 s page "
+      "pace the host's firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_JIANGSU_BUREAU_LICENSING", .name = "NFRA Jiangsu Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局江苏监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/jiangsu/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"jiangsu\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1259&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Jiangsu, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Jiangsu Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1259: "
+      "data.total 19086 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 955 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_JIANGSU_SUBBUREAUS_LICENSING", .name = "NFRA Jiangsu Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局江苏监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/jiangsu/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"jiangsu\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1260&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Jiangsu, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 1260: data.total "
+      "21828 on 2026-12-21 at the server's fixed 20 per page, so 1092 "
+      "pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SHANDONG_BUREAU_LICENSING", .name = "NFRA Shandong Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局山东监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/shandong/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"shandong\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1292&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Shandong, bureau-level: administrative licensing decisions "
+      "(行政许可) issued by the Shandong Regulatory Bureau itself. One "
+      "record per published decision: docSubtitle names the decision, "
+      "typically the approval of a named person's qualification to "
+      "serve as chairman, president, director, branch head or senior "
+      "manager of a named bank or insurer (关于某某任职资格的批复), or the "
+      "approval to open, merge, relocate or close a branch, change a "
+      "shareholder, or the cancellation of a licence; publishDate is "
+      "the date. The detail hop to DocInfo/SelectByDocId returns the "
+      "decision text (docClob). Read from the NFRA site's own CMS JSON "
+      "for item 1292: data.total 24150 on 2026-12-21 at the server's "
+      "fixed 20 per page, so 1208 pages: each daily run walks the "
+      "newest 60 pages (1,200 decisions, at the 1.5 s page pace the "
+      "host's firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SHANDONG_SUBBUREAUS_LICENSING", .name = "NFRA Shandong Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局山东监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/shandong/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"shandong\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1293&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Shandong, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 1293: data.total "
+      "26677 on 2026-12-21 at the server's fixed 20 per page, so 1334 "
+      "pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HEILONGJIANG_BUREAU_LICENSING", .name = "NFRA Heilongjiang Regulatory Bureau (bureau-level) — "
+      "administrative licensing decisions",
+    .name_ja = "国家金融监督管理总局黑龙江监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/heilongjiang/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"heilongjiang\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1325&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Heilongjiang, bureau-level: administrative licensing decisions "
+      "(行政许可) issued by the Heilongjiang Regulatory Bureau itself. One "
+      "record per published decision: docSubtitle names the decision, "
+      "typically the approval of a named person's qualification to "
+      "serve as chairman, president, director, branch head or senior "
+      "manager of a named bank or insurer (关于某某任职资格的批复), or the "
+      "approval to open, merge, relocate or close a branch, change a "
+      "shareholder, or the cancellation of a licence; publishDate is "
+      "the date. The detail hop to DocInfo/SelectByDocId returns the "
+      "decision text (docClob). Read from the NFRA site's own CMS JSON "
+      "for item 1325: data.total 10266 on 2026-12-21 at the server's "
+      "fixed 20 per page, so 514 pages: each daily run walks the newest "
+      "60 pages (1,200 decisions, at the 1.5 s page pace the host's "
+      "firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HEILONGJIANG_SUBBUREAUS_LICENSING", .name = "NFRA Heilongjiang Regulatory Bureau (sub-bureaus) — "
+      "administrative licensing decisions",
+    .name_ja = "国家金融监督管理总局黑龙江监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/heilongjiang/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"heilongjiang\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1326&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Heilongjiang, sub-bureaus: administrative licensing decisions "
+      "(行政许可) issued by the bureau's prefecture-level sub-bureaus "
+      "(金融监管分局) and county offices (监管支局). One record per published "
+      "decision: docSubtitle names the decision, typically the approval "
+      "of a named person's qualification to serve as chairman, "
+      "president, director, branch head or senior manager of a named "
+      "bank or insurer (关于某某任职资格的批复), or the approval to open, merge, "
+      "relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1326: "
+      "data.total 8461 on 2026-12-21 at the server's fixed 20 per page, "
+      "so 424 pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SHANXI_BUREAU_LICENSING", .name = "NFRA Shanxi Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局山西监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/shanxi/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"shanxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1368&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Shanxi, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Shanxi Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1368: "
+      "data.total 10968 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 549 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SHANXI_SUBBUREAUS_LICENSING", .name = "NFRA Shanxi Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局山西监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/shanxi/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"shanxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1369&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Shanxi, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 1369: data.total 9944 "
+      "on 2026-12-21 at the server's fixed 20 per page, so 498 pages: "
+      "each daily run walks the newest 60 pages (1,200 decisions, at "
+      "the 1.5 s page pace the host's firewall needs) and the engine "
+      "files a collector-truncation-notice against data.total for the "
+      "older backlog; new decisions land at the head of the list, so "
+      "none published after the first run is missed. Paced at 1.5 s a "
+      "page (batch 40 measured the host answering 403 after about 40 "
+      "unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HENAN_BUREAU_LICENSING", .name = "NFRA Henan Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局河南监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/henan/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"henan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1401&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Henan, "
+      "bureau-level: administrative licensing decisions (行政许可) issued "
+      "by the Henan Regulatory Bureau itself. One record per published "
+      "decision: docSubtitle names the decision, typically the approval "
+      "of a named person's qualification to serve as chairman, "
+      "president, director, branch head or senior manager of a named "
+      "bank or insurer (关于某某任职资格的批复), or the approval to open, merge, "
+      "relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1401: "
+      "data.total 16391 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 820 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HENAN_SUBBUREAUS_LICENSING", .name = "NFRA Henan Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局河南监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/henan/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"henan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1402&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Henan, "
+      "sub-bureaus: administrative licensing decisions (行政许可) issued by "
+      "the bureau's prefecture-level sub-bureaus (金融监管分局) and county "
+      "offices (监管支局). One record per published decision: docSubtitle "
+      "names the decision, typically the approval of a named person's "
+      "qualification to serve as chairman, president, director, branch "
+      "head or senior manager of a named bank or insurer (关于某某任职资格的批复), "
+      "or the approval to open, merge, relocate or close a branch, "
+      "change a shareholder, or the cancellation of a licence; "
+      "publishDate is the date. The detail hop to DocInfo/SelectByDocId "
+      "returns the decision text (docClob). Read from the NFRA site's "
+      "own CMS JSON for item 1402: data.total 16727 on 2026-12-21 at "
+      "the server's fixed 20 per page, so 837 pages: each daily run "
+      "walks the newest 60 pages (1,200 decisions, at the 1.5 s page "
+      "pace the host's firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HUBEI_BUREAU_LICENSING", .name = "NFRA Hubei Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局湖北监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hubei/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"hubei\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1434&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Hubei, "
+      "bureau-level: administrative licensing decisions (行政许可) issued "
+      "by the Hubei Regulatory Bureau itself. One record per published "
+      "decision: docSubtitle names the decision, typically the approval "
+      "of a named person's qualification to serve as chairman, "
+      "president, director, branch head or senior manager of a named "
+      "bank or insurer (关于某某任职资格的批复), or the approval to open, merge, "
+      "relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1434: "
+      "data.total 16045 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 803 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HUBEI_SUBBUREAUS_LICENSING", .name = "NFRA Hubei Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局湖北监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hubei/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"hubei\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1435&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Hubei, "
+      "sub-bureaus: administrative licensing decisions (行政许可) issued by "
+      "the bureau's prefecture-level sub-bureaus (金融监管分局) and county "
+      "offices (监管支局). One record per published decision: docSubtitle "
+      "names the decision, typically the approval of a named person's "
+      "qualification to serve as chairman, president, director, branch "
+      "head or senior manager of a named bank or insurer (关于某某任职资格的批复), "
+      "or the approval to open, merge, relocate or close a branch, "
+      "change a shareholder, or the cancellation of a licence; "
+      "publishDate is the date. The detail hop to DocInfo/SelectByDocId "
+      "returns the decision text (docClob). Read from the NFRA site's "
+      "own CMS JSON for item 1435: data.total 11489 on 2026-12-21 at "
+      "the server's fixed 20 per page, so 575 pages: each daily run "
+      "walks the newest 60 pages (1,200 decisions, at the 1.5 s page "
+      "pace the host's firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_JILIN_BUREAU_LICENSING", .name = "NFRA Jilin Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局吉林监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/jilin/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"jilin\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1467&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Jilin, "
+      "bureau-level: administrative licensing decisions (行政许可) issued "
+      "by the Jilin Regulatory Bureau itself. One record per published "
+      "decision: docSubtitle names the decision, typically the approval "
+      "of a named person's qualification to serve as chairman, "
+      "president, director, branch head or senior manager of a named "
+      "bank or insurer (关于某某任职资格的批复), or the approval to open, merge, "
+      "relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1467: "
+      "data.total 10230 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 512 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_JILIN_SUBBUREAUS_LICENSING", .name = "NFRA Jilin Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局吉林监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/jilin/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"jilin\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1468&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Jilin, "
+      "sub-bureaus: administrative licensing decisions (行政许可) issued by "
+      "the bureau's prefecture-level sub-bureaus (金融监管分局) and county "
+      "offices (监管支局). One record per published decision: docSubtitle "
+      "names the decision, typically the approval of a named person's "
+      "qualification to serve as chairman, president, director, branch "
+      "head or senior manager of a named bank or insurer (关于某某任职资格的批复), "
+      "or the approval to open, merge, relocate or close a branch, "
+      "change a shareholder, or the cancellation of a licence; "
+      "publishDate is the date. The detail hop to DocInfo/SelectByDocId "
+      "returns the decision text (docClob). Read from the NFRA site's "
+      "own CMS JSON for item 1468: data.total 5294 on 2026-12-21 at the "
+      "server's fixed 20 per page, so 265 pages: each daily run walks "
+      "the newest 60 pages (1,200 decisions, at the 1.5 s page pace the "
+      "host's firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HUNAN_BUREAU_LICENSING", .name = "NFRA Hunan Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局湖南监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hunan/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"hunan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1500&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Hunan, "
+      "bureau-level: administrative licensing decisions (行政许可) issued "
+      "by the Hunan Regulatory Bureau itself. One record per published "
+      "decision: docSubtitle names the decision, typically the approval "
+      "of a named person's qualification to serve as chairman, "
+      "president, director, branch head or senior manager of a named "
+      "bank or insurer (关于某某任职资格的批复), or the approval to open, merge, "
+      "relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1500: "
+      "data.total 16676 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 834 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HUNAN_SUBBUREAUS_LICENSING", .name = "NFRA Hunan Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局湖南监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hunan/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"hunan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1501&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Hunan, "
+      "sub-bureaus: administrative licensing decisions (行政许可) issued by "
+      "the bureau's prefecture-level sub-bureaus (金融监管分局) and county "
+      "offices (监管支局). One record per published decision: docSubtitle "
+      "names the decision, typically the approval of a named person's "
+      "qualification to serve as chairman, president, director, branch "
+      "head or senior manager of a named bank or insurer (关于某某任职资格的批复), "
+      "or the approval to open, merge, relocate or close a branch, "
+      "change a shareholder, or the cancellation of a licence; "
+      "publishDate is the date. The detail hop to DocInfo/SelectByDocId "
+      "returns the decision text (docClob). Read from the NFRA site's "
+      "own CMS JSON for item 1501: data.total 11974 on 2026-12-21 at "
+      "the server's fixed 20 per page, so 599 pages: each daily run "
+      "walks the newest 60 pages (1,200 decisions, at the 1.5 s page "
+      "pace the host's firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_JIANGXI_BUREAU_LICENSING", .name = "NFRA Jiangxi Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局江西监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/jiangxi/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"jiangxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1533&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Jiangxi, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Jiangxi Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1533: "
+      "data.total 8946 on 2026-12-21 at the server's fixed 20 per page, "
+      "so 448 pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_JIANGXI_SUBBUREAUS_LICENSING", .name = "NFRA Jiangxi Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局江西监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/jiangxi/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"jiangxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1534&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Jiangxi, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 1534: data.total "
+      "11605 on 2026-12-21 at the server's fixed 20 per page, so 581 "
+      "pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GUANGDONG_BUREAU_LICENSING", .name = "NFRA Guangdong Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局广东监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/guangdong/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"guangdong\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1566&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Guangdong, bureau-level: administrative licensing decisions "
+      "(行政许可) issued by the Guangdong Regulatory Bureau itself. One "
+      "record per published decision: docSubtitle names the decision, "
+      "typically the approval of a named person's qualification to "
+      "serve as chairman, president, director, branch head or senior "
+      "manager of a named bank or insurer (关于某某任职资格的批复), or the "
+      "approval to open, merge, relocate or close a branch, change a "
+      "shareholder, or the cancellation of a licence; publishDate is "
+      "the date. The detail hop to DocInfo/SelectByDocId returns the "
+      "decision text (docClob). Read from the NFRA site's own CMS JSON "
+      "for item 1566: data.total 25177 on 2026-12-21 at the server's "
+      "fixed 20 per page, so 1259 pages: each daily run walks the "
+      "newest 60 pages (1,200 decisions, at the 1.5 s page pace the "
+      "host's firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GUANGDONG_SUBBUREAUS_LICENSING", .name = "NFRA Guangdong Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局广东监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/guangdong/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"guangdong\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1567&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Guangdong, sub-bureaus: administrative licensing decisions "
+      "(行政许可) issued by the bureau's prefecture-level sub-bureaus "
+      "(金融监管分局) and county offices (监管支局). One record per published "
+      "decision: docSubtitle names the decision, typically the approval "
+      "of a named person's qualification to serve as chairman, "
+      "president, director, branch head or senior manager of a named "
+      "bank or insurer (关于某某任职资格的批复), or the approval to open, merge, "
+      "relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1567: "
+      "data.total 17414 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 871 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HAINAN_BUREAU_LICENSING", .name = "NFRA Hainan Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局海南监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hainan/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"hainan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1599&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Hainan, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Hainan Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1599: "
+      "data.total 4248 on 2026-12-21 at the server's fixed 20 per page, "
+      "so 213 pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HAINAN_SUBBUREAUS_LICENSING", .name = "NFRA Hainan Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局海南监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hainan/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"hainan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1600&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Hainan, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 1600: data.total 493 "
+      "on 2026-12-21 at the server's fixed 20 per page, so 25 pages; "
+      "page_max 38 leaves headroom and the walk reads the register "
+      "whole. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GUANGXI_BUREAU_LICENSING", .name = "NFRA Guangxi Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局广西监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/guangxi/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"guangxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1632&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Guangxi, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Guangxi Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1632: "
+      "data.total 10909 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 546 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GUANGXI_SUBBUREAUS_LICENSING", .name = "NFRA Guangxi Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局广西监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/guangxi/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"guangxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1633&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Guangxi, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 1633: data.total "
+      "10112 on 2026-12-21 at the server's fixed 20 per page, so 506 "
+      "pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SHAANXI_BUREAU_LICENSING", .name = "NFRA Shaanxi Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局陕西监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/shaanxi/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"shaanxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1665&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Shaanxi, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Shaanxi Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1665: "
+      "data.total 12575 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 629 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SHAANXI_SUBBUREAUS_LICENSING", .name = "NFRA Shaanxi Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局陕西监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/shaanxi/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"shaanxi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1666&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Shaanxi, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 1666: data.total 7060 "
+      "on 2026-12-21 at the server's fixed 20 per page, so 353 pages: "
+      "each daily run walks the newest 60 pages (1,200 decisions, at "
+      "the 1.5 s page pace the host's firewall needs) and the engine "
+      "files a collector-truncation-notice against data.total for the "
+      "older backlog; new decisions land at the head of the list, so "
+      "none published after the first run is missed. Paced at 1.5 s a "
+      "page (batch 40 measured the host answering 403 after about 40 "
+      "unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_LIAONING_BUREAU_LICENSING", .name = "NFRA Liaoning Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局辽宁监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/liaoning/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"liaoning\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1708&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Liaoning, bureau-level: administrative licensing decisions "
+      "(行政许可) issued by the Liaoning Regulatory Bureau itself. One "
+      "record per published decision: docSubtitle names the decision, "
+      "typically the approval of a named person's qualification to "
+      "serve as chairman, president, director, branch head or senior "
+      "manager of a named bank or insurer (关于某某任职资格的批复), or the "
+      "approval to open, merge, relocate or close a branch, change a "
+      "shareholder, or the cancellation of a licence; publishDate is "
+      "the date. The detail hop to DocInfo/SelectByDocId returns the "
+      "decision text (docClob). Read from the NFRA site's own CMS JSON "
+      "for item 1708: data.total 16295 on 2026-12-21 at the server's "
+      "fixed 20 per page, so 815 pages: each daily run walks the newest "
+      "60 pages (1,200 decisions, at the 1.5 s page pace the host's "
+      "firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_LIAONING_SUBBUREAUS_LICENSING", .name = "NFRA Liaoning Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局辽宁监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/liaoning/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"liaoning\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1709&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Liaoning, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 1709: data.total 8689 "
+      "on 2026-12-21 at the server's fixed 20 per page, so 435 pages: "
+      "each daily run walks the newest 60 pages (1,200 decisions, at "
+      "the 1.5 s page pace the host's firewall needs) and the engine "
+      "files a collector-truncation-notice against data.total for the "
+      "older backlog; new decisions land at the head of the list, so "
+      "none published after the first run is missed. Paced at 1.5 s a "
+      "page (batch 40 measured the host answering 403 after about 40 "
+      "unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_DALIAN_BUREAU_LICENSING", .name = "NFRA Dalian Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局大连监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/dalian/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"dalian\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1741&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Dalian, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Dalian Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1741: "
+      "data.total 6240 on 2026-12-21 at the server's fixed 20 per page, "
+      "so 312 pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_QINGDAO_BUREAU_LICENSING", .name = "NFRA Qingdao Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局青岛监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/qingdao/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"qingdao\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1774&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Qingdao, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Qingdao Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1774: "
+      "data.total 8065 on 2026-12-21 at the server's fixed 20 per page, "
+      "so 404 pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_TIANJIN_BUREAU_LICENSING", .name = "NFRA Tianjin Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局天津监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/tianjin/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"tianjin\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1807&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Tianjin, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Tianjin Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1807: "
+      "data.total 10066 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 504 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_TIANJIN_SUBBUREAUS_LICENSING", .name = "NFRA Tianjin Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局天津监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/tianjin/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"tianjin\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1808&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Tianjin, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 1808: data.total 776 "
+      "on 2026-12-21 at the server's fixed 20 per page, so 39 pages; "
+      "page_max 57 leaves headroom and the walk reads the register "
+      "whole. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HEBEI_BUREAU_LICENSING", .name = "NFRA Hebei Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局河北监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hebei/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"hebei\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1840&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Hebei, "
+      "bureau-level: administrative licensing decisions (行政许可) issued "
+      "by the Hebei Regulatory Bureau itself. One record per published "
+      "decision: docSubtitle names the decision, typically the approval "
+      "of a named person's qualification to serve as chairman, "
+      "president, director, branch head or senior manager of a named "
+      "bank or insurer (关于某某任职资格的批复), or the approval to open, merge, "
+      "relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1840: "
+      "data.total 18459 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 923 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_HEBEI_SUBBUREAUS_LICENSING", .name = "NFRA Hebei Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局河北监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/hebei/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"hebei\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1841&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Hebei, "
+      "sub-bureaus: administrative licensing decisions (行政许可) issued by "
+      "the bureau's prefecture-level sub-bureaus (金融监管分局) and county "
+      "offices (监管支局). One record per published decision: docSubtitle "
+      "names the decision, typically the approval of a named person's "
+      "qualification to serve as chairman, president, director, branch "
+      "head or senior manager of a named bank or insurer (关于某某任职资格的批复), "
+      "or the approval to open, merge, relocate or close a branch, "
+      "change a shareholder, or the cancellation of a licence; "
+      "publishDate is the date. The detail hop to DocInfo/SelectByDocId "
+      "returns the decision text (docClob). Read from the NFRA site's "
+      "own CMS JSON for item 1841: data.total 17775 on 2026-12-21 at "
+      "the server's fixed 20 per page, so 889 pages: each daily run "
+      "walks the newest 60 pages (1,200 decisions, at the 1.5 s page "
+      "pace the host's firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_BEIJING_BUREAU_LICENSING", .name = "NFRA Beijing Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局北京监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/beijing/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"beijing\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1873&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Beijing, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Beijing Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1873: "
+      "data.total 18514 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 926 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_NEIMENGGU_BUREAU_LICENSING", .name = "NFRA Inner Mongolia Regulatory Bureau (bureau-level) — "
+      "administrative licensing decisions",
+    .name_ja = "国家金融监督管理总局内蒙古监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/neimenggu/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"neimenggu\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1906&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Inner "
+      "Mongolia, bureau-level: administrative licensing decisions "
+      "(行政许可) issued by the Inner Mongolia Regulatory Bureau itself. "
+      "One record per published decision: docSubtitle names the "
+      "decision, typically the approval of a named person's "
+      "qualification to serve as chairman, president, director, branch "
+      "head or senior manager of a named bank or insurer (关于某某任职资格的批复), "
+      "or the approval to open, merge, relocate or close a branch, "
+      "change a shareholder, or the cancellation of a licence; "
+      "publishDate is the date. The detail hop to DocInfo/SelectByDocId "
+      "returns the decision text (docClob). Read from the NFRA site's "
+      "own CMS JSON for item 1906: data.total 13295 on 2026-12-21 at "
+      "the server's fixed 20 per page, so 665 pages: each daily run "
+      "walks the newest 60 pages (1,200 decisions, at the 1.5 s page "
+      "pace the host's firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_NEIMENGGU_SUBBUREAUS_LICENSING", .name = "NFRA Inner Mongolia Regulatory Bureau (sub-bureaus) — "
+      "administrative licensing decisions",
+    .name_ja = "国家金融监督管理总局内蒙古监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/neimenggu/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"neimenggu\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1907&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Inner "
+      "Mongolia, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 1907: data.total 8890 "
+      "on 2026-12-21 at the server's fixed 20 per page, so 445 pages: "
+      "each daily run walks the newest 60 pages (1,200 decisions, at "
+      "the 1.5 s page pace the host's firewall needs) and the engine "
+      "files a collector-truncation-notice against data.total for the "
+      "older backlog; new decisions land at the head of the list, so "
+      "none published after the first run is missed. Paced at 1.5 s a "
+      "page (batch 40 measured the host answering 403 after about 40 "
+      "unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GUIZHOU_BUREAU_LICENSING", .name = "NFRA Guizhou Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局贵州监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/guizhou/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"guizhou\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1939&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Guizhou, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Guizhou Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1939: "
+      "data.total 9044 on 2026-12-21 at the server's fixed 20 per page, "
+      "so 453 pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GUIZHOU_SUBBUREAUS_LICENSING", .name = "NFRA Guizhou Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局贵州监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/guizhou/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"guizhou\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1940&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Guizhou, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 1940: data.total 4959 "
+      "on 2026-12-21 at the server's fixed 20 per page, so 248 pages: "
+      "each daily run walks the newest 60 pages (1,200 decisions, at "
+      "the 1.5 s page pace the host's firewall needs) and the engine "
+      "files a collector-truncation-notice against data.total for the "
+      "older backlog; new decisions land at the head of the list, so "
+      "none published after the first run is missed. Paced at 1.5 s a "
+      "page (batch 40 measured the host answering 403 after about 40 "
+      "unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_YUNNAN_BUREAU_LICENSING", .name = "NFRA Yunnan Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局云南监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/yunnan/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"yunnan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1972&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Yunnan, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Yunnan Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 1972: "
+      "data.total 13473 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 674 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_YUNNAN_SUBBUREAUS_LICENSING", .name = "NFRA Yunnan Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局云南监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/yunnan/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"yunnan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=1973&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Yunnan, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 1973: data.total "
+      "11099 on 2026-12-21 at the server's fixed 20 per page, so 555 "
+      "pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_CHONGQING_BUREAU_LICENSING", .name = "NFRA Chongqing Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局重庆监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/chongqing/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"chongqing\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2005&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Chongqing, bureau-level: administrative licensing decisions "
+      "(行政许可) issued by the Chongqing Regulatory Bureau itself. One "
+      "record per published decision: docSubtitle names the decision, "
+      "typically the approval of a named person's qualification to "
+      "serve as chairman, president, director, branch head or senior "
+      "manager of a named bank or insurer (关于某某任职资格的批复), or the "
+      "approval to open, merge, relocate or close a branch, change a "
+      "shareholder, or the cancellation of a licence; publishDate is "
+      "the date. The detail hop to DocInfo/SelectByDocId returns the "
+      "decision text (docClob). Read from the NFRA site's own CMS JSON "
+      "for item 2005: data.total 7924 on 2026-12-21 at the server's "
+      "fixed 20 per page, so 397 pages: each daily run walks the newest "
+      "60 pages (1,200 decisions, at the 1.5 s page pace the host's "
+      "firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_CHONGQING_SUBBUREAUS_LICENSING", .name = "NFRA Chongqing Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局重庆监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/chongqing/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"chongqing\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2006&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Chongqing, sub-bureaus: administrative licensing decisions "
+      "(行政许可) issued by the bureau's prefecture-level sub-bureaus "
+      "(金融监管分局) and county offices (监管支局). One record per published "
+      "decision: docSubtitle names the decision, typically the approval "
+      "of a named person's qualification to serve as chairman, "
+      "president, director, branch head or senior manager of a named "
+      "bank or insurer (关于某某任职资格的批复), or the approval to open, merge, "
+      "relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 2006: "
+      "data.total 4411 on 2026-12-21 at the server's fixed 20 per page, "
+      "so 221 pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SICHUAN_BUREAU_LICENSING", .name = "NFRA Sichuan Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局四川监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/sichuan/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"sichuan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2043&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Sichuan, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Sichuan Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 2043: "
+      "data.total 18640 on 2026-12-21 at the server's fixed 20 per "
+      "page, so 932 pages: each daily run walks the newest 60 pages "
+      "(1,200 decisions, at the 1.5 s page pace the host's firewall "
+      "needs) and the engine files a collector-truncation-notice "
+      "against data.total for the older backlog; new decisions land at "
+      "the head of the list, so none published after the first run is "
+      "missed. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_SICHUAN_SUBBUREAUS_LICENSING", .name = "NFRA Sichuan Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局四川监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/sichuan/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"sichuan\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2044&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Sichuan, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 2044: data.total "
+      "17425 on 2026-12-21 at the server's fixed 20 per page, so 872 "
+      "pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_QINGHAI_BUREAU_LICENSING", .name = "NFRA Qinghai Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局青海监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/qinghai/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"qinghai\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2076&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Qinghai, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Qinghai Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 2076: "
+      "data.total 4045 on 2026-12-21 at the server's fixed 20 per page, "
+      "so 203 pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_QINGHAI_SUBBUREAUS_LICENSING", .name = "NFRA Qinghai Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局青海监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/qinghai/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"qinghai\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2077&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Qinghai, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 2077: data.total 1949 "
+      "on 2026-12-21 at the server's fixed 20 per page, so 98 pages: "
+      "each daily run walks the newest 60 pages (1,200 decisions, at "
+      "the 1.5 s page pace the host's firewall needs) and the engine "
+      "files a collector-truncation-notice against data.total for the "
+      "older backlog; new decisions land at the head of the list, so "
+      "none published after the first run is missed. Paced at 1.5 s a "
+      "page (batch 40 measured the host answering 403 after about 40 "
+      "unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GANSU_BUREAU_LICENSING", .name = "NFRA Gansu Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局甘肃监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/gansu/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"gansu\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2109&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Gansu, "
+      "bureau-level: administrative licensing decisions (行政许可) issued "
+      "by the Gansu Regulatory Bureau itself. One record per published "
+      "decision: docSubtitle names the decision, typically the approval "
+      "of a named person's qualification to serve as chairman, "
+      "president, director, branch head or senior manager of a named "
+      "bank or insurer (关于某某任职资格的批复), or the approval to open, merge, "
+      "relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 2109: "
+      "data.total 8960 on 2026-12-21 at the server's fixed 20 per page, "
+      "so 448 pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_GANSU_SUBBUREAUS_LICENSING", .name = "NFRA Gansu Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局甘肃监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/gansu/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"gansu\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2110&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Gansu, "
+      "sub-bureaus: administrative licensing decisions (行政许可) issued by "
+      "the bureau's prefecture-level sub-bureaus (金融监管分局) and county "
+      "offices (监管支局). One record per published decision: docSubtitle "
+      "names the decision, typically the approval of a named person's "
+      "qualification to serve as chairman, president, director, branch "
+      "head or senior manager of a named bank or insurer (关于某某任职资格的批复), "
+      "or the approval to open, merge, relocate or close a branch, "
+      "change a shareholder, or the cancellation of a licence; "
+      "publishDate is the date. The detail hop to DocInfo/SelectByDocId "
+      "returns the decision text (docClob). Read from the NFRA site's "
+      "own CMS JSON for item 2110: data.total 6678 on 2026-12-21 at the "
+      "server's fixed 20 per page, so 334 pages: each daily run walks "
+      "the newest 60 pages (1,200 decisions, at the 1.5 s page pace the "
+      "host's firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_XINJIANG_BUREAU_LICENSING", .name = "NFRA Xinjiang Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局新疆监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/xinjiang/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"xinjiang\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2142&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Xinjiang, bureau-level: administrative licensing decisions "
+      "(行政许可) issued by the Xinjiang Regulatory Bureau itself. One "
+      "record per published decision: docSubtitle names the decision, "
+      "typically the approval of a named person's qualification to "
+      "serve as chairman, president, director, branch head or senior "
+      "manager of a named bank or insurer (关于某某任职资格的批复), or the "
+      "approval to open, merge, relocate or close a branch, change a "
+      "shareholder, or the cancellation of a licence; publishDate is "
+      "the date. The detail hop to DocInfo/SelectByDocId returns the "
+      "decision text (docClob). Read from the NFRA site's own CMS JSON "
+      "for item 2142: data.total 9940 on 2026-12-21 at the server's "
+      "fixed 20 per page, so 497 pages: each daily run walks the newest "
+      "60 pages (1,200 decisions, at the 1.5 s page pace the host's "
+      "firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_XINJIANG_SUBBUREAUS_LICENSING", .name = "NFRA Xinjiang Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局新疆监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/xinjiang/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"xinjiang\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2143&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Xinjiang, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 2143: data.total 7474 "
+      "on 2026-12-21 at the server's fixed 20 per page, so 374 pages: "
+      "each daily run walks the newest 60 pages (1,200 decisions, at "
+      "the 1.5 s page pace the host's firewall needs) and the engine "
+      "files a collector-truncation-notice against data.total for the "
+      "older backlog; new decisions land at the head of the list, so "
+      "none published after the first run is missed. Paced at 1.5 s a "
+      "page (batch 40 measured the host answering 403 after about 40 "
+      "unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_XIZANG_BUREAU_LICENSING", .name = "NFRA Tibet (Xizang) Regulatory Bureau (bureau-level) — "
+      "administrative licensing decisions",
+    .name_ja = "国家金融监督管理总局西藏监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/xizang/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"xizang\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2175&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Tibet "
+      "(Xizang), bureau-level: administrative licensing decisions "
+      "(行政许可) issued by the Tibet (Xizang) Regulatory Bureau itself. "
+      "One record per published decision: docSubtitle names the "
+      "decision, typically the approval of a named person's "
+      "qualification to serve as chairman, president, director, branch "
+      "head or senior manager of a named bank or insurer (关于某某任职资格的批复), "
+      "or the approval to open, merge, relocate or close a branch, "
+      "change a shareholder, or the cancellation of a licence; "
+      "publishDate is the date. The detail hop to DocInfo/SelectByDocId "
+      "returns the decision text (docClob). Read from the NFRA site's "
+      "own CMS JSON for item 2175: data.total 1251 on 2026-12-21 at the "
+      "server's fixed 20 per page, so 63 pages: each daily run walks "
+      "the newest 60 pages (1,200 decisions, at the 1.5 s page pace the "
+      "host's firewall needs) and the engine files a "
+      "collector-truncation-notice against data.total for the older "
+      "backlog; new decisions land at the head of the list, so none "
+      "published after the first run is missed. Paced at 1.5 s a page "
+      "(batch 40 measured the host answering 403 after about 40 unpaced "
+      "pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_XIZANG_SUBBUREAUS_LICENSING", .name = "NFRA Tibet (Xizang) Regulatory Bureau (sub-bureaus) — "
+      "administrative licensing decisions",
+    .name_ja = "国家金融监督管理总局西藏监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/xizang/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"xizang\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2176&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) Tibet "
+      "(Xizang), sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 2176: data.total 114 "
+      "on 2026-12-21 at the server's fixed 20 per page, so 6 pages; "
+      "page_max 13 leaves headroom and the walk reads the register "
+      "whole. Paced at 1.5 s a page (batch 40 measured the host "
+      "answering 403 after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_NINGXIA_BUREAU_LICENSING", .name = "NFRA Ningxia Regulatory Bureau (bureau-level) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局宁夏监管局（本级） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/ningxia/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"ningxia\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2208&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Ningxia, bureau-level: administrative licensing decisions (行政许可) "
+      "issued by the Ningxia Regulatory Bureau itself. One record per "
+      "published decision: docSubtitle names the decision, typically "
+      "the approval of a named person's qualification to serve as "
+      "chairman, president, director, branch head or senior manager of "
+      "a named bank or insurer (关于某某任职资格的批复), or the approval to open, "
+      "merge, relocate or close a branch, change a shareholder, or the "
+      "cancellation of a licence; publishDate is the date. The detail "
+      "hop to DocInfo/SelectByDocId returns the decision text "
+      "(docClob). Read from the NFRA site's own CMS JSON for item 2208: "
+      "data.total 3477 on 2026-12-21 at the server's fixed 20 per page, "
+      "so 174 pages: each daily run walks the newest 60 pages (1,200 "
+      "decisions, at the 1.5 s page pace the host's firewall needs) and "
+      "the engine files a collector-truncation-notice against "
+      "data.total for the older backlog; new decisions land at the head "
+      "of the list, so none published after the first run is missed. "
+      "Paced at 1.5 s a page (batch 40 measured the host answering 403 "
+      "after about 40 unpaced pages)." },
+
+  { .id = "JO94_CNLEGAL_NFRA_NINGXIA_SUBBUREAUS_LICENSING", .name = "NFRA Ningxia Regulatory Bureau (sub-bureaus) — administrative "
+      "licensing decisions",
+    .name_ja = "国家金融监督管理总局宁夏监管局（分局） 行政许可",
+    .category = "regulatory", .portal = "https://www.nfra.gov.cn/branch/ningxia/view/pages/index/index.html",
+    .record_type = "financial-licensing",
+    .tags = "\"china\",\"nfra\",\"cbirc\",\"regulator\",\"banking\",\"insurance\",\"licensing\",\"executive-qualification\",\"ningxia\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=2209&pageSize=20&pageIndex=1",
+    .array_path = "data.rows",
+    .date_keys = "publishDate",
+    .detail_key = "docId",
+    .detail_max = 100,
+    .detail_path = "data",
+    .detail_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={v}",
+    .id_keys = "docId",
+    .interval = 172800,
+    .page_delay_ms = 3000,
+    .page_max = 5,
+    .page_param = "pageIndex",
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "docSubtitle,docTitle",
+    .total_path = "data.total",
+    .description = "National Financial Regulatory Administration (国家金融监督管理总局) "
+      "Ningxia, sub-bureaus: administrative licensing decisions (行政许可) "
+      "issued by the bureau's prefecture-level sub-bureaus (金融监管分局) and "
+      "county offices (监管支局). One record per published decision: "
+      "docSubtitle names the decision, typically the approval of a "
+      "named person's qualification to serve as chairman, president, "
+      "director, branch head or senior manager of a named bank or "
+      "insurer (关于某某任职资格的批复), or the approval to open, merge, relocate "
+      "or close a branch, change a shareholder, or the cancellation of "
+      "a licence; publishDate is the date. The detail hop to "
+      "DocInfo/SelectByDocId returns the decision text (docClob). Read "
+      "from the NFRA site's own CMS JSON for item 2209: data.total 1765 "
+      "on 2026-12-21 at the server's fixed 20 per page, so 89 pages: "
+      "each daily run walks the newest 60 pages (1,200 decisions, at "
+      "the 1.5 s page pace the host's firewall needs) and the engine "
+      "files a collector-truncation-notice against data.total for the "
+      "older backlog; new decisions land at the head of the list, so "
+      "none published after the first run is missed. Paced at 1.5 s a "
+      "page (batch 40 measured the host answering 403 after about 40 "
+      "unpaced pages)." },
 
   { .id = "JO94_CNLEGAL_CDI_HUNAN_INVESTIGATIONS", .name = "Hunan Commission for Discipline Inspection — officials placed "
       "under investigation",

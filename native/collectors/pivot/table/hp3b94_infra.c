@@ -28471,6 +28471,28 @@ static const hp_source HP3B94_INFRA[] = {
       "value of that interval (values.<series id>), keyed on the "
       "timestamp." },
 
+  { .id = "JO94_INFRA_EC_REN_SHARE_DAILY_EU", .name = "Energy-Charts — average daily renewable share of load in the EU, "
+      "trailing 365 days",
+    .name_ja = "欧州電力 再エネ比率 eu",
+    .category = "energy", .portal = "https://www.energy-charts.info",
+    .record_type = "renewable-share",
+    .tags = "\"electricity\",\"energy-charts\",\"fraunhofer\",\"renewable\",\"share\",\"eu\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.energy-charts.info/v2/ren_share_daily_avg?country=eu&year=-1",
+    .array_path = "data",
+    .collector = "infra_energy_eu",
+    .date_keys = "timestamp",
+    .id_keys = "timestamp",
+    .interval = 86400,
+    .timeout_ms = 90000,
+    .title_keys = "timestamp",
+    .description = "Energy-Charts API v2 (Fraunhofer ISE, CC BY 4.0, no key): "
+      "average daily renewable share of load in the EU, trailing 365 "
+      "days. A run reads the trailing 365 days (year=-1). The v2 "
+      "envelope states timezone, resolution and unit inline; each "
+      "record is one timestamp with every series value of that interval "
+      "(values.<series id>), keyed on the timestamp." },
+
   { .id = "JO94_INFRA_EC_CBET_AT", .name = "Energy-Charts — scheduled cross-border electricity trading of AT "
       "with each neighbour (GW, positive import), plus the sum",
     .name_ja = "欧州電力 越境取引 at",
@@ -28834,6 +28856,28 @@ static const hp_source HP3B94_INFRA[] = {
       "inline; each record is one timestamp with every series value of "
       "that interval (values.<series id>), keyed on the timestamp." },
 
+  { .id = "JO94_INFRA_EC_REN_SHARE_DAILY_BG", .name = "Energy-Charts — average daily renewable share of load in BG, "
+      "trailing 365 days",
+    .name_ja = "欧州電力 再エネ比率 bg",
+    .category = "energy", .portal = "https://www.energy-charts.info",
+    .record_type = "renewable-share",
+    .tags = "\"electricity\",\"energy-charts\",\"fraunhofer\",\"renewable\",\"share\",\"bg\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.energy-charts.info/v2/ren_share_daily_avg?country=bg&year=-1",
+    .array_path = "data",
+    .collector = "infra_energy_eu",
+    .date_keys = "timestamp",
+    .id_keys = "timestamp",
+    .interval = 86400,
+    .timeout_ms = 90000,
+    .title_keys = "timestamp",
+    .description = "Energy-Charts API v2 (Fraunhofer ISE, CC BY 4.0, no key): "
+      "average daily renewable share of load in BG, trailing 365 days. "
+      "A run reads the trailing 365 days (year=-1). The v2 envelope "
+      "states timezone, resolution and unit inline; each record is one "
+      "timestamp with every series value of that interval "
+      "(values.<series id>), keyed on the timestamp." },
+
   { .id = "JO94_INFRA_EC_INSTALLED_CY", .name = "Energy-Charts — installed generating capacity of CY per "
       "production type, year by year (GW)",
     .name_ja = "欧州電力 設備容量 cy",
@@ -29152,6 +29196,28 @@ static const hp_source HP3B94_INFRA[] = {
       "every series value of that interval (values.<series id>), keyed "
       "on the timestamp." },
 
+  { .id = "JO94_INFRA_EC_REN_SHARE_DAILY_DK", .name = "Energy-Charts — average daily renewable share of load in DK, "
+      "trailing 365 days",
+    .name_ja = "欧州電力 再エネ比率 dk",
+    .category = "energy", .portal = "https://www.energy-charts.info",
+    .record_type = "renewable-share",
+    .tags = "\"electricity\",\"energy-charts\",\"fraunhofer\",\"renewable\",\"share\",\"dk\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.energy-charts.info/v2/ren_share_daily_avg?country=dk&year=-1",
+    .array_path = "data",
+    .collector = "infra_energy_eu",
+    .date_keys = "timestamp",
+    .id_keys = "timestamp",
+    .interval = 86400,
+    .timeout_ms = 90000,
+    .title_keys = "timestamp",
+    .description = "Energy-Charts API v2 (Fraunhofer ISE, CC BY 4.0, no key): "
+      "average daily renewable share of load in DK, trailing 365 days. "
+      "A run reads the trailing 365 days (year=-1). The v2 envelope "
+      "states timezone, resolution and unit inline; each record is one "
+      "timestamp with every series value of that interval "
+      "(values.<series id>), keyed on the timestamp." },
+
   { .id = "JO94_INFRA_EC_CBET_EE", .name = "Energy-Charts — scheduled cross-border electricity trading of EE "
       "with each neighbour (GW, positive import), plus the sum",
     .name_ja = "欧州電力 越境取引 ee",
@@ -29425,6 +29491,28 @@ static const hp_source HP3B94_INFRA[] = {
       "every series value of that interval (values.<series id>), keyed "
       "on the timestamp." },
 
+  { .id = "JO94_INFRA_EC_REN_SHARE_DAILY_FI", .name = "Energy-Charts — average daily renewable share of load in FI, "
+      "trailing 365 days",
+    .name_ja = "欧州電力 再エネ比率 fi",
+    .category = "energy", .portal = "https://www.energy-charts.info",
+    .record_type = "renewable-share",
+    .tags = "\"electricity\",\"energy-charts\",\"fraunhofer\",\"renewable\",\"share\",\"fi\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.energy-charts.info/v2/ren_share_daily_avg?country=fi&year=-1",
+    .array_path = "data",
+    .collector = "infra_energy_eu",
+    .date_keys = "timestamp",
+    .id_keys = "timestamp",
+    .interval = 86400,
+    .timeout_ms = 90000,
+    .title_keys = "timestamp",
+    .description = "Energy-Charts API v2 (Fraunhofer ISE, CC BY 4.0, no key): "
+      "average daily renewable share of load in FI, trailing 365 days. "
+      "A run reads the trailing 365 days (year=-1). The v2 envelope "
+      "states timezone, resolution and unit inline; each record is one "
+      "timestamp with every series value of that interval "
+      "(values.<series id>), keyed on the timestamp." },
+
   { .id = "JO94_INFRA_EC_CBET_FR", .name = "Energy-Charts — scheduled cross-border electricity trading of FR "
       "with each neighbour (GW, positive import), plus the sum",
     .name_ja = "欧州電力 越境取引 fr",
@@ -29514,6 +29602,29 @@ static const hp_source HP3B94_INFRA[] = {
       "A run reads the trailing 365 days (year=-1). The v2 envelope "
       "states timezone, resolution and unit inline; each record is one "
       "timestamp with every series value of that interval "
+      "(values.<series id>), keyed on the timestamp." },
+
+  { .id = "JO94_INFRA_EC_CBET_GE", .name = "Energy-Charts — scheduled cross-border electricity trading of GE "
+      "with each neighbour (GW, positive import), plus the sum",
+    .name_ja = "欧州電力 越境取引 ge",
+    .category = "energy", .portal = "https://www.energy-charts.info",
+    .record_type = "cross-border-exchange",
+    .tags = "\"electricity\",\"energy-charts\",\"fraunhofer\",\"cross-border\",\"trade\",\"ge\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.energy-charts.info/v2/cbet?country=ge&start={date-1d:%Y-%m-%d}&end={date:%Y-%m-%d}",
+    .array_path = "data",
+    .collector = "infra_energy_eu",
+    .date_keys = "timestamp",
+    .id_keys = "timestamp",
+    .interval = 21600,
+    .timeout_ms = 90000,
+    .title_keys = "timestamp",
+    .description = "Energy-Charts API v2 (Fraunhofer ISE, CC BY 4.0, no key): "
+      "scheduled cross-border electricity trading of GE with each "
+      "neighbour (GW, positive import), plus the sum. A run reads "
+      "yesterday and today (start/end), refreshed every six hours. The "
+      "v2 envelope states timezone, resolution and unit inline; each "
+      "record is one timestamp with every series value of that interval "
       "(values.<series id>), keyed on the timestamp." },
 
   { .id = "JO94_INFRA_EC_CBPF_GE", .name = "Energy-Charts — cross-border physical electricity flows of GE "
@@ -29833,6 +29944,29 @@ static const hp_source HP3B94_INFRA[] = {
       "record is one timestamp with every series value of that interval "
       "(values.<series id>), keyed on the timestamp." },
 
+  { .id = "JO94_INFRA_EC_CBPF_HU", .name = "Energy-Charts — cross-border physical electricity flows of HU "
+      "with each neighbour (GW)",
+    .name_ja = "欧州電力 越境潮流 hu",
+    .category = "energy", .portal = "https://www.energy-charts.info",
+    .record_type = "cross-border-flow",
+    .tags = "\"electricity\",\"energy-charts\",\"fraunhofer\",\"cross-border\",\"flow\",\"hu\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.energy-charts.info/v2/cbpf?country=hu&start={date-1d:%Y-%m-%d}&end={date:%Y-%m-%d}",
+    .array_path = "data",
+    .collector = "infra_energy_eu",
+    .date_keys = "timestamp",
+    .id_keys = "timestamp",
+    .interval = 21600,
+    .timeout_ms = 90000,
+    .title_keys = "timestamp",
+    .description = "Energy-Charts API v2 (Fraunhofer ISE, CC BY 4.0, no key): "
+      "cross-border physical electricity flows of HU with each "
+      "neighbour (GW). A run reads yesterday and today (start/end), "
+      "refreshed every six hours. The v2 envelope states timezone, "
+      "resolution and unit inline; each record is one timestamp with "
+      "every series value of that interval (values.<series id>), keyed "
+      "on the timestamp." },
+
   { .id = "JO94_INFRA_EC_INSTALLED_HU", .name = "Energy-Charts — installed generating capacity of HU per "
       "production type, year by year (GW)",
     .name_ja = "欧州電力 設備容量 hu",
@@ -30037,6 +30171,29 @@ static const hp_source HP3B94_INFRA[] = {
       "every series value of that interval (values.<series id>), keyed "
       "on the timestamp." },
 
+  { .id = "JO94_INFRA_EC_INSTALLED_IT", .name = "Energy-Charts — installed generating capacity of IT per "
+      "production type, year by year (GW)",
+    .name_ja = "欧州電力 設備容量 it",
+    .category = "energy", .portal = "https://www.energy-charts.info",
+    .record_type = "installed-capacity",
+    .tags = "\"electricity\",\"energy-charts\",\"fraunhofer\",\"capacity\",\"installed\",\"it\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.energy-charts.info/v2/installed_power?country=it&time_step=yearly",
+    .array_path = "data",
+    .collector = "infra_energy_eu",
+    .date_keys = "timestamp",
+    .id_keys = "timestamp",
+    .interval = 2592000,
+    .timeout_ms = 90000,
+    .title_keys = "timestamp",
+    .description = "Energy-Charts API v2 (Fraunhofer ISE, CC BY 4.0, no key): "
+      "installed generating capacity of IT per production type, year by "
+      "year (GW). A run reads the whole yearly history the API holds "
+      "(one small response). The v2 envelope states timezone, "
+      "resolution and unit inline; each record is one timestamp with "
+      "every series value of that interval (values.<series id>), keyed "
+      "on the timestamp." },
+
   { .id = "JO94_INFRA_EC_REN_SHARE_DAILY_IT", .name = "Energy-Charts — average daily renewable share of load in IT, "
       "trailing 365 days",
     .name_ja = "欧州電力 再エネ比率 it",
@@ -30057,6 +30214,29 @@ static const hp_source HP3B94_INFRA[] = {
       "A run reads the trailing 365 days (year=-1). The v2 envelope "
       "states timezone, resolution and unit inline; each record is one "
       "timestamp with every series value of that interval "
+      "(values.<series id>), keyed on the timestamp." },
+
+  { .id = "JO94_INFRA_EC_CBET_LT", .name = "Energy-Charts — scheduled cross-border electricity trading of LT "
+      "with each neighbour (GW, positive import), plus the sum",
+    .name_ja = "欧州電力 越境取引 lt",
+    .category = "energy", .portal = "https://www.energy-charts.info",
+    .record_type = "cross-border-exchange",
+    .tags = "\"electricity\",\"energy-charts\",\"fraunhofer\",\"cross-border\",\"trade\",\"lt\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.energy-charts.info/v2/cbet?country=lt&start={date-1d:%Y-%m-%d}&end={date:%Y-%m-%d}",
+    .array_path = "data",
+    .collector = "infra_energy_eu",
+    .date_keys = "timestamp",
+    .id_keys = "timestamp",
+    .interval = 21600,
+    .timeout_ms = 90000,
+    .title_keys = "timestamp",
+    .description = "Energy-Charts API v2 (Fraunhofer ISE, CC BY 4.0, no key): "
+      "scheduled cross-border electricity trading of LT with each "
+      "neighbour (GW, positive import), plus the sum. A run reads "
+      "yesterday and today (start/end), refreshed every six hours. The "
+      "v2 envelope states timezone, resolution and unit inline; each "
+      "record is one timestamp with every series value of that interval "
       "(values.<series id>), keyed on the timestamp." },
 
   { .id = "JO94_INFRA_EC_CBPF_LT", .name = "Energy-Charts — cross-border physical electricity flows of LT "
@@ -30488,6 +30668,29 @@ static const hp_source HP3B94_INFRA[] = {
       "record is one timestamp with every series value of that interval "
       "(values.<series id>), keyed on the timestamp." },
 
+  { .id = "JO94_INFRA_EC_CBPF_ME", .name = "Energy-Charts — cross-border physical electricity flows of ME "
+      "with each neighbour (GW)",
+    .name_ja = "欧州電力 越境潮流 me",
+    .category = "energy", .portal = "https://www.energy-charts.info",
+    .record_type = "cross-border-flow",
+    .tags = "\"electricity\",\"energy-charts\",\"fraunhofer\",\"cross-border\",\"flow\",\"me\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.energy-charts.info/v2/cbpf?country=me&start={date-1d:%Y-%m-%d}&end={date:%Y-%m-%d}",
+    .array_path = "data",
+    .collector = "infra_energy_eu",
+    .date_keys = "timestamp",
+    .id_keys = "timestamp",
+    .interval = 21600,
+    .timeout_ms = 90000,
+    .title_keys = "timestamp",
+    .description = "Energy-Charts API v2 (Fraunhofer ISE, CC BY 4.0, no key): "
+      "cross-border physical electricity flows of ME with each "
+      "neighbour (GW). A run reads yesterday and today (start/end), "
+      "refreshed every six hours. The v2 envelope states timezone, "
+      "resolution and unit inline; each record is one timestamp with "
+      "every series value of that interval (values.<series id>), keyed "
+      "on the timestamp." },
+
   { .id = "JO94_INFRA_EC_INSTALLED_ME", .name = "Energy-Charts — installed generating capacity of ME per "
       "production type, year by year (GW)",
     .name_ja = "欧州電力 設備容量 me",
@@ -30829,6 +31032,29 @@ static const hp_source HP3B94_INFRA[] = {
       "record is one timestamp with every series value of that interval "
       "(values.<series id>), keyed on the timestamp." },
 
+  { .id = "JO94_INFRA_EC_CBPF_PL", .name = "Energy-Charts — cross-border physical electricity flows of PL "
+      "with each neighbour (GW)",
+    .name_ja = "欧州電力 越境潮流 pl",
+    .category = "energy", .portal = "https://www.energy-charts.info",
+    .record_type = "cross-border-flow",
+    .tags = "\"electricity\",\"energy-charts\",\"fraunhofer\",\"cross-border\",\"flow\",\"pl\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.energy-charts.info/v2/cbpf?country=pl&start={date-1d:%Y-%m-%d}&end={date:%Y-%m-%d}",
+    .array_path = "data",
+    .collector = "infra_energy_eu",
+    .date_keys = "timestamp",
+    .id_keys = "timestamp",
+    .interval = 21600,
+    .timeout_ms = 90000,
+    .title_keys = "timestamp",
+    .description = "Energy-Charts API v2 (Fraunhofer ISE, CC BY 4.0, no key): "
+      "cross-border physical electricity flows of PL with each "
+      "neighbour (GW). A run reads yesterday and today (start/end), "
+      "refreshed every six hours. The v2 envelope states timezone, "
+      "resolution and unit inline; each record is one timestamp with "
+      "every series value of that interval (values.<series id>), keyed "
+      "on the timestamp." },
+
   { .id = "JO94_INFRA_EC_INSTALLED_PL", .name = "Energy-Charts — installed generating capacity of PL per "
       "production type, year by year (GW)",
     .name_ja = "欧州電力 設備容量 pl",
@@ -31124,6 +31350,29 @@ static const hp_source HP3B94_INFRA[] = {
       "every series value of that interval (values.<series id>), keyed "
       "on the timestamp." },
 
+  { .id = "JO94_INFRA_EC_INSTALLED_RS", .name = "Energy-Charts — installed generating capacity of RS per "
+      "production type, year by year (GW)",
+    .name_ja = "欧州電力 設備容量 rs",
+    .category = "energy", .portal = "https://www.energy-charts.info",
+    .record_type = "installed-capacity",
+    .tags = "\"electricity\",\"energy-charts\",\"fraunhofer\",\"capacity\",\"installed\",\"rs\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.energy-charts.info/v2/installed_power?country=rs&time_step=yearly",
+    .array_path = "data",
+    .collector = "infra_energy_eu",
+    .date_keys = "timestamp",
+    .id_keys = "timestamp",
+    .interval = 2592000,
+    .timeout_ms = 90000,
+    .title_keys = "timestamp",
+    .description = "Energy-Charts API v2 (Fraunhofer ISE, CC BY 4.0, no key): "
+      "installed generating capacity of RS per production type, year by "
+      "year (GW). A run reads the whole yearly history the API holds "
+      "(one small response). The v2 envelope states timezone, "
+      "resolution and unit inline; each record is one timestamp with "
+      "every series value of that interval (values.<series id>), keyed "
+      "on the timestamp." },
+
   { .id = "JO94_INFRA_EC_PUBLIC_POWER_RS", .name = "Energy-Charts — public net electricity production of RS per "
       "production type and load",
     .name_ja = "欧州電力 公共発電 rs",
@@ -31414,6 +31663,29 @@ static const hp_source HP3B94_INFRA[] = {
       "cross-border physical electricity flows of SK with each "
       "neighbour (GW). A run reads yesterday and today (start/end), "
       "refreshed every six hours. The v2 envelope states timezone, "
+      "resolution and unit inline; each record is one timestamp with "
+      "every series value of that interval (values.<series id>), keyed "
+      "on the timestamp." },
+
+  { .id = "JO94_INFRA_EC_INSTALLED_SK", .name = "Energy-Charts — installed generating capacity of SK per "
+      "production type, year by year (GW)",
+    .name_ja = "欧州電力 設備容量 sk",
+    .category = "energy", .portal = "https://www.energy-charts.info",
+    .record_type = "installed-capacity",
+    .tags = "\"electricity\",\"energy-charts\",\"fraunhofer\",\"capacity\",\"installed\",\"sk\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.energy-charts.info/v2/installed_power?country=sk&time_step=yearly",
+    .array_path = "data",
+    .collector = "infra_energy_eu",
+    .date_keys = "timestamp",
+    .id_keys = "timestamp",
+    .interval = 2592000,
+    .timeout_ms = 90000,
+    .title_keys = "timestamp",
+    .description = "Energy-Charts API v2 (Fraunhofer ISE, CC BY 4.0, no key): "
+      "installed generating capacity of SK per production type, year by "
+      "year (GW). A run reads the whole yearly history the API holds "
+      "(one small response). The v2 envelope states timezone, "
       "resolution and unit inline; each record is one timestamp with "
       "every series value of that interval (values.<series id>), keyed "
       "on the timestamp." },
@@ -32246,6 +32518,28 @@ static const hp_source HP3B94_INFRA[] = {
       "inline; each record is one timestamp with every series value of "
       "that interval (values.<series id>), keyed on the timestamp." },
 
+  { .id = "JO94_INFRA_EC_PRICE_NO1", .name = "Energy-Charts — day-ahead spot market price of bidding zone NO1 "
+      "(EUR/MWh)",
+    .name_ja = "欧州電力 前日価格 NO1",
+    .category = "energy", .portal = "https://www.energy-charts.info",
+    .record_type = "power-price",
+    .tags = "\"electricity\",\"energy-charts\",\"fraunhofer\",\"price\",\"day-ahead\",\"no1\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.energy-charts.info/v2/price?bzn=NO1&start={date-1d:%Y-%m-%d}&end={date:%Y-%m-%d}",
+    .array_path = "data",
+    .collector = "infra_energy_eu",
+    .date_keys = "timestamp",
+    .id_keys = "timestamp",
+    .interval = 21600,
+    .timeout_ms = 90000,
+    .title_keys = "timestamp",
+    .description = "Energy-Charts API v2 (Fraunhofer ISE, CC BY 4.0, no key): "
+      "day-ahead spot market price of bidding zone NO1 (EUR/MWh). A run "
+      "reads yesterday and today (start/end), refreshed every six "
+      "hours. The v2 envelope states timezone, resolution and unit "
+      "inline; each record is one timestamp with every series value of "
+      "that interval (values.<series id>), keyed on the timestamp." },
+
   { .id = "JO94_INFRA_EC_PRICE_NO2NSL", .name = "Energy-Charts — day-ahead spot market price of bidding zone "
       "NO2NSL (EUR/MWh)",
     .name_ja = "欧州電力 前日価格 NO2NSL",
@@ -32505,6 +32799,28 @@ static const hp_source HP3B94_INFRA[] = {
     .title_keys = "timestamp",
     .description = "Energy-Charts API v2 (Fraunhofer ISE, CC BY 4.0, no key): "
       "day-ahead spot market price of bidding zone IE(SEM) (EUR/MWh). A "
+      "run reads yesterday and today (start/end), refreshed every six "
+      "hours. The v2 envelope states timezone, resolution and unit "
+      "inline; each record is one timestamp with every series value of "
+      "that interval (values.<series id>), keyed on the timestamp." },
+
+  { .id = "JO94_INFRA_EC_PRICE_UA_IPS", .name = "Energy-Charts — day-ahead spot market price of bidding zone "
+      "UA-IPS (EUR/MWh)",
+    .name_ja = "欧州電力 前日価格 UA-IPS",
+    .category = "energy", .portal = "https://www.energy-charts.info",
+    .record_type = "power-price",
+    .tags = "\"electricity\",\"energy-charts\",\"fraunhofer\",\"price\",\"day-ahead\",\"ua-ips\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.energy-charts.info/v2/price?bzn=UA-IPS&start={date-1d:%Y-%m-%d}&end={date:%Y-%m-%d}",
+    .array_path = "data",
+    .collector = "infra_energy_eu",
+    .date_keys = "timestamp",
+    .id_keys = "timestamp",
+    .interval = 21600,
+    .timeout_ms = 90000,
+    .title_keys = "timestamp",
+    .description = "Energy-Charts API v2 (Fraunhofer ISE, CC BY 4.0, no key): "
+      "day-ahead spot market price of bidding zone UA-IPS (EUR/MWh). A "
       "run reads yesterday and today (start/end), refreshed every six "
       "hours. The v2 envelope states timezone, resolution and unit "
       "inline; each record is one timestamp with every series value of "
