@@ -189,7 +189,11 @@ static const hp_source HP3B93_DETAILHOPS[] = {
    * extreme-point rectangle holds 17. page_walk = 1 is the guard for the day
    * it holds 20: a full page makes the walk ask offset=20, the upstream
    * re-serves the same records, and the engine files its repeated-page notice
-   * instead of passing the cap off as the whole scope. */
+   * instead of passing the cap off as the whole scope. The WHOLE world is read
+   * by collectors/sources/eni_opensensemap_world.c (opensensemap-boxes-world),
+   * a quadtree of rectangles that each answer fewer than 20, one pass a week;
+   * this row stays the daily read of the Japan rectangle, with the per-box
+   * detail hop. */
   { .id = "de-opensensemap-boxes",
     .name = "openSenseMap boxes in the Japan bounding rectangle, with their sensors",
     .collector = "de_environment", .category = "environment",

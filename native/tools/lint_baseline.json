@@ -402,7 +402,9 @@
       "{}.tumblr.com": 1
     },
     "dup-id": 0,
+    "empty-when-shape": 0,
     "feed-format-twin": 0,
+    "form-without-form-url": 0,
     "gated-without-notice": 0,
     "geo-precision": {
       "native/collectors/sources/5g_coverage.c": 1,
@@ -742,9 +744,9 @@
     "use-after-delete": 0
   },
   "registered_sources": {
-    "direct": 1253,
-    "macro_expanded": 256435,
-    "total": 257688,
+    "direct": 1254,
+    "macro_expanded": 292015,
+    "total": 293269,
     "unresolved": 0
   }
 }

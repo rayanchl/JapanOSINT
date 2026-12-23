@@ -947,6 +947,60 @@ typedef struct hp_source {
    * with a key, a header or a POST body are read unsliced (not supported).
    * Off when NULL. Appended last. */
   const char *slice_from;
+  /* ── link_tmpl's {v} is the NUMBER in the value, zero-padded ──────────────
+   * A still named after a record's number, spelled differently from the
+   * record's own key: Ibaraki's river cameras are keyed "26" and the still is
+   * camData/now_026.jpg (now_26.jpg answers 404); Toyama's road cameras are
+   * keyed "camera_052" and the still is kl/camimg/camimg052.jpg. link_tmpl
+   * substitutes the whole value, so both rows had to declare no still at all.
+   *
+   * With `link_digits = N` (N >= 1) the value {v} receives is the first run of
+   * digits in the link value, left-padded with zeros to N digits; a longer run
+   * is kept whole and never cut ("1234" with N=3 stays "1234"), and leading
+   * zeros the upstream wrote are kept ("052" with N=1 stays "052"). A value
+   * with no digit builds NO link (never a link to a guessed name). 0 = off.
+   * Only with link_tmpl. Appended last. */
+  int         link_digits;
+  /* ── HP_HTML table mode: the list CONTINUES in the page's later tables ────
+   * Some pages print one list over many <table>s. The Hong Kong Judiciary's
+   * daily cause lists (e-services.judiciary.hk/dcl, measured 2026-12-22):
+   *   - High Court (CACFI): the column header is a table of its own and the
+   *     hearings are the next table, whose first row is a section banner
+   *     ("上訴法庭 The Court of Appeal");
+   *   - Masters (HCMC): one table most days, but on 21 Dec a second table with
+   *     no header held one of the day's 42 hearings;
+   *   - Lands Tribunal: title, header and hearings tables again per courtroom;
+   *   - Small Claims Tribunal: 218 tables on 22 Dec — the header once per
+   *     courtroom and EVERY hearing a one-row table of its own, with the
+   *     courtroom and adjudicator in narrow banner tables between them.
+   * Table mode read the one table it was pointed at, so each of these lost
+   * hearings or read nothing (docs/rejected-sources-batch93.hkcourts.tsv).
+   *
+   * With `table_follow = 1`, the table `table_must`/`table_index` picks
+   * still names the columns (its row `table_skip_rows`, as always), and then
+   * every table of the page is read row by row in page order under those
+   * names. Tables BEFORE the chosen one are banner text only (the first
+   * courtroom's heading is printed above the column header); the chosen
+   * table's rows after its header, and every later table's rows, are read so:
+   *   - a row of the header's width is a record — unless `require_keys` is set
+   *     and the row lacks one of them (the banner rows inside a hearings
+   *     table have no case number);
+   *   - a row repeating one of the header table's own rows (the header printed
+   *     again for the next courtroom, in either language) is skipped, and so
+   *     is a row whose every non-empty cell is the previous record's own (a
+   *     rowspan the parser carried down: the Lands Tribunal's second line of
+   *     one hearing read as a second hearing on 2026-12-23);
+   *   - any other non-empty row — a narrower table's, a row with text past the
+   *     header's width, a row lacking a required key — is BANNER text: its
+   *     cells, joined, are carried into the field `section` of every record
+   *     that follows it, until a new banner block begins. The courtroom, the
+   *     judge, the tribunal's heading reach the hearings they head instead of
+   *     being dropped (rule 2). Text after the last record (the listing
+   *     officer's signature, explanatory notes) heads no record and is not
+   *     stored; stderr counts it.
+   * The chosen table's own rows obey the same rules. 0 = off: table mode reads
+   * the one table, exactly as before. Appended last. */
+  int         table_follow;
   /* SESSIONS AND FORMS (2026-12-21) — for the public search pages that are
    * ASP.NET WebForms or Java portals (sex-offender registries, jail rosters,
    * clerk-of-court searches): the search only answers a POST that carries the

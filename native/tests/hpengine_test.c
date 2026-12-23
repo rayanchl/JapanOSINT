@@ -1097,6 +1097,19 @@ static const hp_source T[] = {
     .array_path = "items", .id_keys = "id", .title_keys = "name", .interval = 3600,
     .link_keys = "path", .link_tmpl = "https://static.x.test/{v}",
     .record_type = "t-linkpath", .free_tier = 1, .description = "d" },
+  { .id = "T_LINKDIG", .name = "still named by the record's number", .url = "https://x.test/ld.json",
+    .array_path = "items", .id_keys = "id", .title_keys = "name", .interval = 3600,
+    .link_keys = "id", .link_tmpl = "https://x.test/camData/now_{v}.jpg", .link_digits = 3,
+    .link_prop = "image_url",
+    .record_type = "t-linkdig", .free_tier = 1, .description = "d" },
+  { .id = "T_TFOLLOW", .name = "one list over many tables", .url = "https://x.test/tf.html",
+    .mode = HP_HTML, .table_must = "Claim No.", .table_follow = 1,
+    .require_keys = "Claim No.", .id_keys = "Claim No.", .title_keys = "Claimant",
+    .interval = 3600, .record_type = "t-tfollow", .free_tier = 1, .description = "d" },
+  { .id = "T_TFOLLOW_OFF", .name = "the same page, one table", .url = "https://x.test/tf.html",
+    .mode = HP_HTML, .table_must = "Claim No.",
+    .id_keys = "Claim No.", .title_keys = "Claimant",
+    .interval = 3600, .record_type = "t-tfollow-off", .free_tier = 1, .description = "d" },
   { .id = "T_LINKQ", .name = "query value", .url = "https://x.test/lq.json",
     .array_path = "items", .id_keys = "id", .title_keys = "name", .interval = 3600,
     .link_keys = "path", .link_tmpl = "https://x.test/view?f={v}",
@@ -9281,6 +9294,74 @@ int main(void) {
   g_ncap = 0; rc = run_source("T_LINKQ", NULL);
   ok(rc == 0 && g_ncap == 1 && !strcmp(g_cap[0].link, "https://x.test/view?f=a%2Fb%26c%3Dd"),
      "75b: THE CONTROL: a query value is one parameter, fully encoded");
+
+  /* 81. link_digits: {v} is the value's number, zero-padded; no number, no link. */
+  fx_reset();
+  fx_add("/ld.json", 200,
+    "{\"items\":[{\"id\":\"26\",\"name\":\"A\"},{\"id\":\"camera_052\",\"name\":\"B\"},"
+    "{\"id\":\"1234\",\"name\":\"C\"},{\"id\":\"none\",\"name\":\"D\"}]}");
+  g_ncap = 0; rc = run_source("T_LINKDIG", NULL);
+  ok(rc == 0 && g_ncap == 4 && !strcmp(g_cap[0].link, "https://x.test/camData/now_026.jpg"),
+     "81a: a short number is zero-padded to link_digits");
+  ok(g_ncap == 4 && !strcmp(g_cap[1].link, "https://x.test/camData/now_052.jpg"),
+     "81b: the digits are taken out of a prefixed key, their own zeros kept");
+  ok(g_ncap == 4 && !strcmp(g_cap[2].link, "https://x.test/camData/now_1234.jpg"),
+     "81c: a number longer than link_digits is kept whole, never cut");
+  ok(g_ncap == 4 && !g_cap[3].link[0],
+     "81d: a value with no number builds no link (not a guessed name)");
+  ok(g_ncap == 4 && strstr(g_cap[0].props, "\"image_url\":\"https://x.test/camData/now_026.jpg\"") &&
+     !strstr(g_cap[3].props, "image_url"),
+     "81e: link_prop carries the built link, and nothing when none was built");
+
+  /* 82. table_follow: one list printed over many tables (the Hong Kong
+   * Small Claims Tribunal's shape: a heading, the header, one table per
+   * hearing, the next courtroom's heading and header, a trailing note). */
+  {
+    const char *tf =
+      "<html><body>"
+      "<table><tr><td>Small Claims Tribunal</td></tr></table>"
+      "<table><tr><td>Court No. 13</td></tr></table>"
+      "<table><tr><td>Time</td><td>Claim No.</td><td>Claimant</td></tr></table>"
+      "<table><tr><td>09:15</td><td>SCTC 1</td><td>Alpha</td></tr></table>"
+      "<table><tr><td>14:30</td><td>SCTC 2</td><td>Beta</td></tr></table>"
+      "<table><tr><td>Court No. 22</td></tr></table>"
+      "<table><tr><td>Time</td><td>Claim No.</td><td>Claimant</td></tr></table>"
+      "<table><tr><td>09:30</td><td>SCTC 3</td><td>Gamma</td></tr>"
+      "<tr><td>Court of Appeal</td><td></td><td></td></tr>"
+      "<tr><td>10:00</td><td>SCTC 4</td><td>Delta</td></tr></table>"
+      "<table><tr><td>Listing Officer</td></tr></table>"
+      "</body></html>";
+    fx_reset();
+    fx_add("/tf.html", 200, tf);
+    g_ncap = 0; rc = run_source("T_TFOLLOW", NULL);
+    ok(rc == 0 && g_ncap == 4 && !strcmp(g_cap[0].title, "Alpha") &&
+       !strcmp(g_cap[3].title, "Delta"),
+       "82a: every hearing of every later table is a record (4), the header repeat is not");
+    ok(g_ncap == 4 && strstr(g_cap[0].props, "\"section\":\"Small Claims Tribunal / Court No. 13\"") &&
+       strstr(g_cap[1].props, "Court No. 13"),
+       "82b: the headings above the first header reach the first courtroom's hearings");
+    ok(g_ncap == 4 && strstr(g_cap[2].props, "\"section\":\"Court No. 22\"") &&
+       !strstr(g_cap[2].props, "Court No. 13"),
+       "82c: a new heading after a hearing starts a new section");
+    ok(g_ncap == 4 && strstr(g_cap[3].props, "\"section\":\"Court of Appeal\""),
+       "82d: a row lacking require_keys inside a table is a banner, not a record");
+    ok(g_ncap == 4 && !strstr(g_cap[3].props, "Listing Officer"),
+       "82e: text after the last hearing heads nothing and is not a section");
+    fx_reset();
+    fx_add("/tf.html", 200, tf);
+    g_ncap = 0; rc = run_source("T_TFOLLOW_OFF", NULL);
+    ok(rc == 0 && g_ncap == 0,
+       "82f: THE CONTROL: without table_follow the header table alone reads no hearing");
+    fx_reset();
+    fx_add("/tf.html", 200,
+      "<table><tr><td>Time</td><td>Claim No.</td><td>Claimant</td></tr></table>"
+      "<table><tr><td>09:30</td><td rowspan=\"2\">SCTC 5</td><td rowspan=\"2\">Eta</td></tr>"
+      "<tr><td></td></tr>"
+      "<tr><td>11:00</td><td>SCTC 6</td><td>Eta</td></tr></table>");
+    g_ncap = 0; rc = run_source("T_TFOLLOW", NULL);
+    ok(rc == 0 && g_ncap == 2 && strstr(g_cap[1].props, "SCTC 6"),
+       "82g: a rowspan continuation is not a second record; a new row with one equal cell is");
+  }
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

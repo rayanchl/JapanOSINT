@@ -740,6 +740,109 @@ static const hp_source HP3B93_HKCOURTS[] = {
       "which court to attend, that they are not retained after the "
       "hearing day, and that personal data in them shall not be used "
       "for any unrelated purpose." },
+
+  { .id = "JO93_HKCOURTS_DCL_CACFI", .name = "Hong Kong Judiciary - High Court (Court of Appeal and Court of First Instance) daily cause list",
+    .name_ja = "香港司法機構 高等法院 上訴法庭及原訟法庭 審訊案件表",
+    .category = "legal", .portal = "https://e-services.judiciary.hk/dcl/index.jsp?lang=en",
+    .record_type = "court-hearing",
+    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
+    .collector = "hk_courts",
+    .date_back = 1,
+    .date_field = "hearing_date",
+    .interval = 21600,
+    .table_follow = 1,
+    .tz_minutes = 480,
+    .tags = "\"hong-kong\",\"judiciary\",\"courts\",\"cause-list\",\"high-court\"",
+    .url = "https://e-services.judiciary.hk/dcl/view.jsp?lang=en&date={date:%d%m%Y}&court=CACFI",
+    .id_keys = "hearing_date+Case No.+Court+Time",
+    .require_keys = "Case No.",
+    .table_must = "Representation",
+    .table_skip_rows = 1,
+    .title_keys = "Case No.",
+    .description = "The High Court's hearings for the day: court, judges, time, case number, parties, offences or nature, representation. The page prints its column header as a table of its own and the hearings in the next table, opened by a banner row ('上訴法庭 The Court of Appeal', '原訟法庭 The Court of First Instance'); read on 2026-12-22 the header table had 2 rows (Chinese, then English: table_skip_rows=1) and the hearings table 63. table_follow reads the hearings under the header's names and carries the banner into each hearing's `section`; a row with no case number is banner text, not a hearing. "
+      "Scheduled on today's list in Hong Kong time ({date:%d%m%Y}, tz 480); "
+      "a day with no list answers the no-hearing page, an honest empty, "
+      "and date_back=1 steps one day back. Each page states that cause "
+      "lists are published so the public and court users know which "
+      "court to attend, are not retained after the hearing day, and that "
+      "personal data in them shall not be used for any unrelated purpose." },
+
+  { .id = "JO93_HKCOURTS_DCL_HCMC", .name = "Hong Kong Judiciary - High Court Masters' daily cause list",
+    .name_ja = "香港司法機構 高等法院 聆案官 審訊案件表",
+    .category = "legal", .portal = "https://e-services.judiciary.hk/dcl/index.jsp?lang=en",
+    .record_type = "court-hearing",
+    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
+    .collector = "hk_courts",
+    .date_back = 1,
+    .date_field = "hearing_date",
+    .interval = 21600,
+    .table_follow = 1,
+    .tz_minutes = 480,
+    .tags = "\"hong-kong\",\"judiciary\",\"courts\",\"cause-list\",\"high-court-masters\"",
+    .url = "https://e-services.judiciary.hk/dcl/view.jsp?lang=en&date={date:%d%m%Y}&court=HCMC",
+    .id_keys = "hearing_date+Case No.+Court+Time",
+    .require_keys = "Case No.",
+    .table_must = "Representation",
+    .table_skip_rows = 1,
+    .title_keys = "Case No.",
+    .description = "The High Court Masters' hearings for the day: court, master, time, case number, parties, nature, representation. Usually one table (99 rows on 2026-12-22), but on 21 Dec a second table with no header held one of the day's 42 hearings (HCA 1146/2026), which a one-table read dropped; table_follow reads every later table of the header's width under the same names. "
+      "Scheduled on today's list in Hong Kong time ({date:%d%m%Y}, tz 480); "
+      "a day with no list answers the no-hearing page, an honest empty, "
+      "and date_back=1 steps one day back. Each page states that cause "
+      "lists are published so the public and court users know which "
+      "court to attend, are not retained after the hearing day, and that "
+      "personal data in them shall not be used for any unrelated purpose." },
+
+  { .id = "JO93_HKCOURTS_DCL_LANDS", .name = "Hong Kong Judiciary - Lands Tribunal daily cause list",
+    .name_ja = "香港司法機構 土地審裁處 審訊案件表",
+    .category = "legal", .portal = "https://e-services.judiciary.hk/dcl/index.jsp?lang=en",
+    .record_type = "court-hearing",
+    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
+    .collector = "hk_courts",
+    .date_back = 1,
+    .date_field = "hearing_date",
+    .interval = 21600,
+    .table_follow = 1,
+    .tz_minutes = 480,
+    .tags = "\"hong-kong\",\"judiciary\",\"courts\",\"cause-list\",\"lands-tribunal\"",
+    .url = "https://e-services.judiciary.hk/dcl/view.jsp?lang=en&date={date:%d%m%Y}&court=LANDS",
+    .id_keys = "hearing_date+Case No.+Court+Time",
+    .require_keys = "Case No.",
+    .table_must = "Representation",
+    .table_skip_rows = 1,
+    .title_keys = "Case No.",
+    .description = "The Lands Tribunal's hearings for the day: court, presiding officers or members, time, case number (LDBM, LDPE, LDPD ...), parties, nature, representation. The page repeats four tables per courtroom (title, a header-only table, the hearings with no header row, the listing officer): 15 tables for 4 courtrooms on 2026-12-22. table_follow reads every courtroom's hearings under the first header's names; the repeated headers are skipped and the titles carried as `section`. "
+      "Scheduled on today's list in Hong Kong time ({date:%d%m%Y}, tz 480); "
+      "a day with no list answers the no-hearing page, an honest empty, "
+      "and date_back=1 steps one day back. Each page states that cause "
+      "lists are published so the public and court users know which "
+      "court to attend, are not retained after the hearing day, and that "
+      "personal data in them shall not be used for any unrelated purpose." },
+
+  { .id = "JO93_HKCOURTS_DCL_SMT", .name = "Hong Kong Judiciary - Small Claims Tribunal daily cause list",
+    .name_ja = "香港司法機構 小額錢債審裁處 審訊案件表",
+    .category = "legal", .portal = "https://e-services.judiciary.hk/dcl/index.jsp?lang=en",
+    .record_type = "court-hearing",
+    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
+    .collector = "hk_courts",
+    .date_back = 1,
+    .date_field = "hearing_date",
+    .interval = 21600,
+    .table_follow = 1,
+    .tz_minutes = 480,
+    .tags = "\"hong-kong\",\"judiciary\",\"courts\",\"cause-list\",\"small-claims-tribunal\"",
+    .url = "https://e-services.judiciary.hk/dcl/view.jsp?lang=en&date={date:%d%m%Y}&court=SMT",
+    .id_keys = "hearing_date+申索編號 Claim No.+時間 Time",
+    .require_keys = "申索編號 Claim No.",
+    .table_must = "Claim No.",
+    .title_keys = "申索編號 Claim No.",
+    .description = "The Small Claims Tribunal's hearings for the day: time, SCTC claim number, claimant, defendant, claim nature, hearing type. Every hearing is a one-row table of its own: 218 tables on 2026-12-22, the header (one bilingual row: '時間 Time', '申索編號 Claim No.' ...) printed again per courtroom and the courtroom, adjudicator and date in narrow tables above it. table_follow reads every hearing under the header's names and carries the adjudicator and courtroom into its `section`. "
+      "Scheduled on today's list in Hong Kong time ({date:%d%m%Y}, tz 480); "
+      "a day with no list answers the no-hearing page, an honest empty, "
+      "and date_back=1 steps one day back. Each page states that cause "
+      "lists are published so the public and court users know which "
+      "court to attend, are not retained after the hearing day, and that "
+      "personal data in them shall not be used for any unrelated purpose." },
 };
 
 HP_REGISTER_TABLE(HP3B93_HKCOURTS)
