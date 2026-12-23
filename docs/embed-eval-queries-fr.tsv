@@ -1,0 +1,81 @@
+# docs/embed-eval-queries-fr.tsv — 71 French queries for tools/embed_eval.py.
+#
+# population<TAB>query<TAB>pivot id (one id each; the id is the card the query was written from).
+#
+# HOW THESE WERE MADE (2026-12-23). A seeded random sample of entity-pivot cards (the text the service
+# index embeds, `japanosint --dump-source-cards`); a Claude subagent wrote one French query per card it could
+# serve faithfully, from the card's own text only; the id was checked to be a registered entity pivot.
+# No query was tuned against a model. LIMITS: written from the card, so wording overlaps the card more
+# than a real user's would; near-identical cards (WEKO3 tenants, state registers) make some labels
+# ambiguous by design — another id may answer equally well; one id per query, so recall here is a lower bound.
+fr	participations détenues par des médecins dans des entreprises du secteur de la santé en 2020, avec le montant investi	OPENPAY_OWNERSHIP_2020
+fr	registres statutaires d'une société britannique : administrateurs, secrétaires, PSC	UK_CH_REGISTERS
+fr	Comment savoir si la liste des actionnaires d'une société britannique est publique ?	UK_CH_REGISTERS
+fr	registre des sociétés pakistanaises, numéro d'immatriculation et statut	PK_SECP_COMPANY
+fr	Où trouver les alertes aux investisseurs de la SECP sur les opérateurs sans licence ?	PK_SECP_COMPANY
+fr	profil d'un compte GitLab à partir du nom d'utilisateur	GITLAB_USER_LOOKUP
+fr	Peut-on retrouver la localisation et l'e-mail public d'un utilisateur GitLab ?	GITLAB_USER_LOOKUP
+fr	marchés publics paraguayens au format OCDS, attributaires et fournisseurs	PY_DNCP_TENDERS
+fr	décrets présidentiels ouzbeks accordant des exonérations fiscales à des entreprises nommées	UZ_LEX_LEGISLATION
+fr	base de la législation d'Ouzbékistan, lois et résolutions du cabinet	UZ_LEX_LEGISLATION
+fr	recherche de jeux de données dans les portails open data des villes américaines comme New York et Chicago	OPENDATA_SOCRATA
+fr	Cette personne figure-t-elle parmi les fugitifs les plus recherchés en Europe ?	EUROPOL_MOST_WANTED
+fr	fugitifs recherchés par Europol avec pays demandeur et infraction	EUROPOL_MOST_WANTED
+fr	contributions politiques des lobbyistes aux candidats fédéraux et aux PAC, rapports LD-203	US_SENATE_LDA_CONTRIBUTIONS
+fr	entreprises brésiliennes sanctionnées en vertu de la loi anticorruption, accords de clémence	BR_CNEP_SANCTIONS
+fr	Quelles sociétés ont été sanctionnées au Brésil après une affaire de corruption ?	BR_CNEP_SANCTIONS
+fr	Comment vérifier la licence d'un courtier immobilier de Tokyo à partir de sa raison sociale ?	JP25_JPBIZ_TOKYO_TAKKEN
+fr	appels d'offres turcs et liste des entreprises exclues des marchés publics	TR_EKAP_PROCUREMENT
+fr	Journal officiel des marchés de l'UE : avis de marché par recherche en texte intégral	TED_EU_TENDERS
+fr	failles de sécurité de paquets open source avec plages de versions affectées et correctifs	OSV_VULN_QUERY
+fr	essais cliniques enregistrés, sites participants et promoteur industriel	CLINICALTRIALS_STUDIES
+fr	Quels établissements participent à un essai clinique, et où sont-ils situés ?	CLINICALTRIALS_STUDIES
+fr	dépôt institutionnel de l'université de Tokushima, thèses et articles par auteur	JO35_WEKO_TOKUSHIMA_U
+fr	affaires civiles d'application de la loi environnementale américaine contre une entreprise, pénalités et règlement	US_EPA_ENFORCEMENT_CASES
+fr	recherche d'un navire par nom, IMO ou MMSI avec pavillon et position	DATALASTIC_VESSEL
+fr	catalogue des données ouvertes du gouvernement britannique avec licence et fréquence de mise à jour	UK_DATA_GOV
+fr	Où ce nom de domaine pointait-il auparavant ? DNS passif avec dates de première et dernière observation	MNEMONIC_PASSIVE_DNS
+fr	adresse et coordonnées GPS d'un centre de données à partir du nom de l'exploitant	PEERINGDB_FACILITIES
+fr	registre des fournisseurs exclus des marchés publics au Kenya	KE_PPRA_DEBARMENT
+fr	fabricant et mandataire d'un dispositif médical vendu dans l'UE, classe de risque	EU_EUDAMED_DEVICES
+fr	Qui a reçu des subventions publiques en Espagne, avec montant et organisme concédant ?	ES_BDNS_SUBSIDIES
+fr	sites qui redirigent vers un domaine donné, avec dates de détection	BUILTWITH_REDIRECTS_INBOUND
+fr	code d'une gare italienne à partir du début de son nom	VIAGGIATRENO_STATION_SEARCH
+fr	profil d'une entreprise indienne avec CIN, capital autorisé et administrateurs	IN_ZAUBA_CORP
+fr	réseau de pouvoir : sièges au conseil, dons et liens familiaux d'une personnalité	LITTLESIS_RELATIONSHIPS
+fr	entrepreneurs individuels polonais, NIP, REGON et codes d'activité PKD	PL_CEIDG_SOLE_TRADERS
+fr	Qui est propriétaire d'un avion immatriculé aux États-Unis ? Recherche par nom du propriétaire	US_FAA_AIRCRAFT_REGISTRY
+fr	liste des administrateurs d'une association caritative britannique	UK_CHARITY_TRUSTEES
+fr	recherche plein texte dans les actes de procédure fédéraux américains archivés, plaintes et pièces	CL_RECAP_DOCUMENTS
+fr	profil d'un chercheur à partir de son identifiant ORCID, indice h et affiliations	OPENALEX_AUTHOR_BY_ORCID
+fr	bulletins météo METAR bruts d'un aérodrome canadien	NAVCANADA_METAR
+fr	déclarations de franchissement de seuil d'actionnaires importants d'une société sud-coréenne	KR_DART_MAJOR_HOLDERS
+fr	fonctionnaires brésiliens révoqués pour faute grave, avec motif juridique	BR_CEAF_DISMISSALS
+fr	volumes des swaps de change interbancaires de la Malaisie par échéance	BNM_INTERBANK_SWAP
+fr	statistiques européennes harmonisées sur le commerce, l'énergie et la criminalité	EUROSTAT_DATASETS
+fr	ports ouverts, bannières et vulnérabilités connues d'une adresse IP	SHODAN_HOST_BY_IP
+fr	moteur de recherche de jeux de données ouverts de la préfecture de Gifu	JPL_GIFU_CKAN_SEARCH_PIVOT
+fr	suivi en direct d'un avion par code hexadécimal ADS-B, second réseau indépendant	AIRPLANES_LIVE_HEX
+fr	alertes européennes sur les produits non alimentaires dangereux, importateurs et pays d'origine	EU_SAFETY_GATE_ALERTS
+fr	jeux de données déposés par les chercheurs d'une institution identifiée par son ROR	DRYAD_DATASETS_BY_ROR_PIVOT
+fr	événements communautaires au Japon par mot-clé, lieu et date	JP25_JPMEDIA_DOORKEEPER_EVENTS
+fr	rechercher le code LEI d'une personne morale à partir de sa dénomination	GLEIF_LEI
+fr	liste des communes d'une préfecture japonaise avec leur code officiel	HEARTRAILS_GEO_CITIES
+fr	procédures de passation de marchés en Bulgarie, autorité contractante et recours déposés	BG_EOP_TENDERS
+fr	catalogue de la Bibliothèque nationale de la Diète, recherche par mot-clé de notices bibliographiques	JPN_NDL_SEARCH_SRU_PIVOT
+fr	recherche simultanée dans les registres d'entreprises d'Asie du Sud-Est et d'Asie du Sud	SEA2_REGISTRY
+fr	Y a-t-il des alertes trafic en cours sur une autoroute allemande ?	AUTOBAHN_WARNINGS
+fr	qui cite cet article ? publications citant un travail donné par son identifiant W	OPENALEX_WORKS_CITING_WORK_PIVOT
+fr	codes des organisations du NHS : hôpitaux, cabinets de médecins généralistes, pharmacies	UK_NHS_ODS_ORG
+fr	totaux annuels de paiements reçus par un médecin de la part de fabricants, avec transactions contestées	OPENPAY_PHYSICIAN_TOTALS
+fr	dons de campagne fédéraux américains d'un donateur avec employeur et profession	FEC_CONTRIBUTIONS
+fr	registraire des entreprises du Québec : NEQ, administrateurs et actionnaires majoritaires	CA_QC_REGISTRAIRE
+fr	députés finlandais par nom de famille, parti et fonction ministérielle	FI_EDUSKUNTA_RECORDS
+fr	portail de données ouvertes de Hong Kong, recherche de jeux de données	CN_HK_CKAN_SEARCH
+fr	confirmer le numéro de dossier et la date de constitution d'une société du Delaware	US_DE_ENTITY_SEARCH
+fr	projets d'infrastructure financés par la banque asiatique d'investissement dans les infrastructures et liste des entités exclues	AIIB_PROJECT_DISCLOSURE
+fr	points d'échange Internet où un système autonome est présent, avec adresses de peering et débits des ports	PEERINGDB_IX_PRESENCE
+fr	registre des sociétés d'Oklahoma, agent enregistré et fusions entre sociétés écrans	US_OK_SOS_BUSINESS
+fr	quel logiciel fait tourner cette instance fediverse et combien d'utilisateurs a-t-elle ?	NODEINFO_20_PIVOT
+fr	plaintes de consommateurs à la FCC concernant un numéro de téléphone, démarchage et appels automatisés	JO29B_FCC_CONSUMER_COMPLAINTS_SEARCH
+fr	DOI de jeux de données et de logiciels de recherche avec financeurs et dépôt hébergeur	DATACITE_WORKS

@@ -16,7 +16,7 @@ enum AppTab: Int { case map = 0, intel = 1, console = 3, search = 4, cases = 5 }
 /// `alerts` is the merged Inbox / Rules / Timeline screen (`AlertsHub`); the
 /// segment it opens on is `MapNavigation.alertsSegment`.
 enum ConsoleDestination: Hashable {
-    case sources, database, scheduler, cameras, followLog, apiKeys, alerts, settings, workspace, admin
+    case sources, cameras, apiKeys, alerts, settings, workspace, admin
     case aoi, watchlists, breachMonitors
     /// Entity merge-review queue: readable by any workspace member,
     /// decided by the platform operator (`EntityMergeReviewView`).

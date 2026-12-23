@@ -1393,7 +1393,7 @@ vecindex_cand *vecindex_fused_add(vecindex_fused *f, const char *key,
   }
   if (frank && !c->frank) {
     c->frank = frank;
-    c->score += 1.0 / (VECINDEX_RRF_K + frank);
+    c->score += (f->fts_weight > 0 ? f->fts_weight : 1.0) / (VECINDEX_RRF_K + frank);
   }
   return c;
 }

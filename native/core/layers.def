@@ -338,7 +338,8 @@ LAYER("hazard", "Hazard Zones", "hazard",
 
 LAYER("emergency", "Emergency & Warnings", "safety",
       "emergency-event", NULL,
-      "layer:emergency|layer:warnings|cat:humanitarian")
+      "layer:emergency|layer:warnings|cat:humanitarian"
+      "|id:JO61_USGIS_18A83EB172")
 
 /* ── Environment / weather ───────────────────────────────────────────── */
 
@@ -356,7 +357,9 @@ LAYER("weather", "Weather Observations", "weather",
 
 LAYER("river", "Rivers & Water Levels", "environment",
       "water-observation", "point",
-      "layer:river|cat:hydrology")
+      "layer:river|cat:hydrology"
+      "|id:JO46_AGS_SERVICES_10_YEAR_WELL_TRENDS"
+      "|id:JO67_ODS_8D7A850087")
 
 LAYER("ocean", "Ocean Observations", "ocean",
       "ocean-observation", NULL,
@@ -364,7 +367,15 @@ LAYER("ocean", "Ocean Observations", "ocean",
 
 LAYER("environment", "Environment", "environment",
       "environmental-observation", NULL,
-      "cat:environment|cat:biodiversity")
+      "cat:environment|cat:biodiversity"
+      "|id:JO46_AGS_DATA_GIS_CENTRESPLANTDIVERSI"
+      "|id:JO46_AGS_DATA_GIS_CENTRESPLANTDIVERSI_42A1"
+      "|id:JO46_AGS_SERVICES1_SHEET1"
+      "|id:JO53_AGS_DATA_GIS_CENTRESPLANTDIVERSI"
+      "|id:JO62_EUGIS_1AA450E83A"
+      "|id:JO62_EUGIS_4793B5B77E"
+      "|id:JO62_EUGIS_81209027A4"
+      "|id:JO65_EUODS_5E4FA6C095")
 
 /* ── Airspace & aviation ─────────────────────────────────────────────── */
 
@@ -408,7 +419,8 @@ LAYER("maritime-chokepoints", "Maritime Chokepoints", "ocean",
 
 LAYER("unified-trains", "Trains", "transport",
       "rail-transit", "point",
-      "layer:unified-trains|id:mlit-n02-stations|id:osm-transport-trains")
+      "layer:unified-trains|id:mlit-n02-stations|id:osm-transport-trains"
+      "|id:JO63_EUODS_66611C3994")
 
 LAYER("unified-subways", "Subways", "transport",
       "rail-transit", "point",
@@ -457,7 +469,8 @@ LAYER("shipping", "Shipping & Navigation", "ocean",
 
 LAYER("transport", "Transport (Other)", "transport",
       "transport-data", NULL,
-      "layer:transport|cat:transport")
+      "layer:transport|cat:transport"
+      "|id:JO77_CKAN_1CC6A03FFE")
 
 /* ── World intel (OSIRIS port: places, cyber C2, geotagged news) ────────
  * ONE contiguous block, owned by the world/engine-intel branch. It sits above
@@ -472,7 +485,8 @@ LAYER("transport", "Transport (Other)", "transport",
  * appear on a map. */
 LAYER("world-places", "World Places (GeoNames)", "geospatial",
       "gazetteer-place", "point",
-      "id:world-geonames-places")
+      "id:world-geonames-places"
+      "|id:JO67_SOCRATA_BF67AB37A3")
 
 /* malware-c2: malware and botnet command-and-control servers, one point per
  * C2 address. The point is ip-api.com's geolocation of the IP, written by the
@@ -529,22 +543,34 @@ LAYER("energy", "Energy Infrastructure", "infrastructure",
 
 LAYER("infrastructure", "Infrastructure", "infrastructure",
       "infrastructure-asset", NULL,
-      "layer:infrastructure|cat:infrastructure")
+      "layer:infrastructure|cat:infrastructure"
+      "|id:JO63_EUODS_20E9730309"
+      "|id:JO64_EUODS_AAA0C6F399"
+      "|id:JO76_CKAN_24C96C8A10"
+      "|id:JO76_CKAN_80FE5CF4A6")
 
 /* ── Statistics / society / government ───────────────────────────────── */
 
 /* Mesh/choropleth demographic surfaces — polygons by publication format. */
 LAYER("population", "Population & Demographics", "statistics",
       "demographic-statistic", "polygon",
-      "layer:population")
+      "layer:population"
+      "|id:JO53_AGS_SERVICES1_AUSTINNEIGHBORHOOD")
 
 LAYER("health", "Public Health", "health",
       "health-statistic", NULL,
-      "layer:health|cat:health")
+      "layer:health|cat:health"
+      "|id:JO67_SOCRATA_5A2D6CBA3D"
+      "|id:JO75_CKAN_6167878535"
+      "|id:JO77_CKAN_4960932927"
+      "|id:JO78_CKAN_E2F9AF7876"
+      "|id:JO78_CKAN_FCA8DE2723")
 
 LAYER("economy", "Economy", "economy",
       "economic-statistic", NULL,
-      "layer:economy|cat:economy|cat:property")
+      "layer:economy|cat:economy|cat:property"
+      "|id:JO67_SOCRATA_B21EFD6C72"
+      "|id:JO82_CKAN_12353ADE08")
 
 LAYER("defense", "Defense & Security", "defense",
       "defense-data", NULL,
@@ -557,13 +583,21 @@ LAYER("government-data", "Government Open Data", "government",
 
 LAYER("geodata", "Geospatial Reference", "geospatial",
       "geospatial-reference", NULL,
-      "cat:geo|cat:geodata|cat:geospatial|cat:geology")
+      "cat:geo|cat:geodata|cat:geospatial|cat:geology"
+      "|id:JO53_AGS_GIS_GS_COUNTIES"
+      "|id:JO53_AGS_SERVICES_CROP_MAPPING_2014"
+      "|id:JO53_AGS_SERVICES_NC_GRIDDED_SOIL_SUR"
+      "|id:JO61_USGIS_530B8345CC"
+      "|id:JO63_EUODS_122190E6E5"
+      "|id:JO71_SOCRATA_3B7BA146D1"
+      "|id:JO95_FROPEN_KOUMOUL_RPG2025")
 
 /* ── Research / academia ────────────────────────────────────────────── */
 
 LAYER("research", "Research & Academia", "research",
       "research-dataset", NULL,
-      "cat:research|cat:library|cat:archive|cat:science")
+      "cat:research|cat:library|cat:archive|cat:science"
+      "|id:JO66_SOCRATA_4AFB06D127")
 
 /* ── Finance / markets ──────────────────────────────────────────────── */
 
@@ -606,7 +640,9 @@ LAYER("investigation", "Investigation Tools", "investigation",
 
 LAYER("politics", "Politics & Parliament", "politics",
       "political-data", NULL,
-      "cat:politics|cat:parliament|cat:legislative|cat:sanctions")
+      "cat:politics|cat:parliament|cat:legislative|cat:sanctions"
+      "|id:JO60_USGIS_5749882150"
+      "|id:JO61_USGIS_A356B366A8")
 
 /* ── Disaster response ──────────────────────────────────────────────── */
 
@@ -619,7 +655,9 @@ LAYER("disaster", "Disaster Response", "disaster",
 
 LAYER("aviation", "Aviation", "aviation",
       "aviation-data", NULL,
-      "cat:aviation")
+      "cat:aviation"
+      "|id:sec-faa-hotspot"
+      "|id:sec-faa-obstacle")
 
 /* ── Maritime (distinct from AIS vessel tracking) ───────────────────── */
 
@@ -631,13 +669,26 @@ LAYER("maritime-data", "Maritime Data", "maritime",
 
 LAYER("labour", "Labour & Employment", "labour",
       "labour-data", NULL,
-      "cat:labour|cat:labor")
+      "cat:labour|cat:labor"
+      "|id:JO46_AGS_SERVICES1_AUSTINNEIGHBORHOOD"
+      "|id:JO46_AGS_SERVICES1_AUSTINNEIGHBORHOOD_3E52"
+      "|id:JO46_AGS_SERVICES1_FES2012BLOCKDATA"
+      "|id:JO46_AGS_SERVICES1_FES2017BLOCKDATA"
+      "|id:JO78_CKAN_E975D8CB07")
 
 /* ── Commerce / trade ───────────────────────────────────────────────── */
 
 LAYER("commerce", "Commerce & Trade", "commerce",
       "commerce-data", NULL,
-      "cat:commerce|cat:trade|cat:procurement|cat:spending|cat:consumer-safety")
+      "cat:commerce|cat:trade|cat:procurement|cat:spending|cat:consumer-safety"
+      "|id:JO64_EUODS_F3E9ABE034"
+      "|id:JO65_EUODS_87067FAE62"
+      "|id:JO66_SOCRATA_BA4A0E0575"
+      "|id:JO71_SOCRATA_722B5497F3"
+      "|id:JO76_CKAN_3C61FE275F"
+      "|id:JO77_CKAN_D39C27B98C"
+      "|id:JO79_CKAN_34C05B4A1E"
+      "|id:JO80_CKAN_7B6DBA4033")
 
 /* ── Registries (company, charity, asset) ───────────────────────────── */
 
@@ -655,26 +706,42 @@ LAYER("aid", "Aid & Humanitarian", "aid",
 
 LAYER("demographics", "Demographics & Society", "demographics",
       "demographic-data", NULL,
-      "cat:demographics|cat:society|cat:microdata|cat:regional")
+      "cat:demographics|cat:society|cat:microdata|cat:regional"
+      "|id:JO32_ARC_SHIBUYA_POPULATION"
+      "|id:JO62_EUGIS_5B4D7ED220"
+      "|id:JO74_SOCRATA_89AD96E4AE"
+      "|id:JO74_SOCRATA_910D930A9D"
+      "|id:JO77_CKAN_9471906C8B"
+      "|id:JO82_CKAN_50389D962E")
 
 /* ── Internet / network infrastructure ──────────────────────────────── */
 
 LAYER("internet", "Internet Infrastructure", "internet",
       "internet-data", NULL,
-      "cat:internet|cat:ip|cat:network|cat:routing")
+      "cat:internet|cat:ip|cat:network|cat:routing"
+      "|id:JO74_SOCRATA_A78F512300")
 
 /* ── Regulatory / enforcement ───────────────────────────────────────── */
 
 LAYER("regulatory", "Regulatory & Enforcement", "regulatory",
       "regulatory-data", NULL,
       "cat:regulatory|cat:regulator|cat:enforcement|cat:advisory|"
-      "cat:disclosure|cat:security")
+      "cat:disclosure|cat:security"
+      "|id:JO74_SOCRATA_7CB17A794C"
+      "|id:JO75_CKAN_5603A12025"
+      "|id:JO75_CKAN_A611FA61BC")
 
 /* ── Construction / land ────────────────────────────────────────────── */
 
 LAYER("construction", "Construction & Land", "construction",
       "construction-data", NULL,
-      "cat:construction|cat:land|cat:heritage|cat:local-history")
+      "cat:construction|cat:land|cat:heritage|cat:local-history"
+      "|id:JO62_EUGIS_058CBF36FE"
+      "|id:JO64_EUODS_26214C0198"
+      "|id:JO65_EUODS_AC480D4DEB"
+      "|id:JO66_SOCRATA_6B73BCCB7C"
+      "|id:JO74_SOCRATA_001CCCD82F"
+      "|id:JO74_SOCRATA_CB9E2C7F35")
 
 /* ── Technology / webcams ───────────────────────────────────────────── */
 
@@ -900,7 +967,8 @@ LAYER("business-registrations", "Business Registrations", "economy",
 /* Bike-share docking stations (GBFS station_information; rt-transit). */
 LAYER("bike-share-stations", "Bike-share Stations", "transport",
       "bike-share-station", "point",
-      "id:jpx-odpt-hello-station")
+      "id:jpx-odpt-hello-station"
+      "|id:JO76_CKAN_047252E2BD")
 
 /* Real-time road traffic incidents (discrete events, not flow lines). */
 LAYER("traffic-incidents", "Traffic Incidents", "transport",
@@ -919,17 +987,179 @@ LAYER("offshore-platforms", "Offshore Platforms", "infrastructure",
       "offshore-platform", "point",
       "id:emodnet-offshore-platforms")
 
-/* Public safety equipment locations (street fire extinguishers, …). */
+/* Public safety equipment locations (street fire extinguishers, …). The
+ * Setagaya extinguisher source was split into five district rows (one per
+ * 総合支所, all record_type street-fire-extinguisher, lat_key + outSR); the
+ * prefix keeps all five here instead of leaving four in rt-*. */
 LAYER("safety-equipment", "Public Safety Equipment", "safety",
       "safety-equipment-location", "point",
-      "id:JO30_GOV_SETAGAYA_EXTINGUISHER_SETAGAYA")
+      "idp:JO30_GOV_SETAGAYA_EXTINGUISHER_")
 
 /* Geomagnetic observatories (station locations). */
 LAYER("geomagnetic-observatories", "Geomagnetic Observatories", "space",
       "geomagnetic-observatory", "point",
-      "id:geo-bgs-geomag-observatories")
+      "id:geo-bgs-geomag-observatories"
+      "|id:geo-bgs-magnetograms")
 
 /* Bright fireball / bolide detections (JPL CNEOS). */
 LAYER("fireball-events", "Fireballs & Bolides", "space",
       "fireball-detection", "point",
       "id:jpl-fireballs")
+
+/* Hospitals, clinics, care offices and health-programme sites as locations; the
+ * health row above carries health STATISTICS, a different data type. (7 sources, classified from their rows and stored records,
+ * tools --layer-coverage 2026-12-23). */
+LAYER("health-facilities", "Health Facilities", "health",
+      "health-facility", "point",
+      "id:JO66_SOCRATA_18178C80F8|id:JO75_CKAN_A72DB774C0"
+      "|id:JO76_CKAN_865D3760D4|id:JO76_CKAN_92DF5B821C"
+      "|id:JO77_CKAN_8E3E65FB50|id:JO78_CKAN_010A0B8002"
+      "|id:JO78_CKAN_BC8A9C4141")
+
+/* Individual medical-examiner death cases with cause and manner: neither a
+ * statistic (health) nor a crime report. (1 sources, classified from their rows and stored records,
+ * tools --layer-coverage 2026-12-23). */
+LAYER("mortality-cases", "Mortality Cases (coroner)", "health",
+      "mortality-case", "point",
+      "id:JO67_SOCRATA_1791D674ED")
+
+/* Nurseries and kindergartens (JP common-format 子育て施設一覧). The cat:childcare
+ * terms above sit in the disaster row, whose data type does not fit these. (2 sources, classified from their rows and stored records,
+ * tools --layer-coverage 2026-12-23). */
+LAYER("childcare-facilities", "Childcare Facilities", "social",
+      "childcare-facility", "point",
+      "id:JO78_CKAN_B5BB472824|id:JO92_CKAN_9AA5131FAB")
+
+/* Municipal facility directories: libraries, archives, halls, schools. (3 sources, classified from their rows and stored records,
+ * tools --layer-coverage 2026-12-23). */
+LAYER("public-facilities", "Public Facilities (libraries, halls, schools)", "government",
+      "public-facility", "point",
+      "id:JO65_EUODS_2355DB643C|id:JO75_CKAN_BFAF80DA80"
+      "|id:JO77_CKAN_F4FEE66387")
+
+/* Sports grounds, ovals, pools and park sport venues. Some publish true polygons
+ * that are stored at a geocoded point today, so the map draws points. (4 sources, classified from their rows and stored records,
+ * tools --layer-coverage 2026-12-23). */
+LAYER("sports-recreation-facilities", "Sports & Recreation Facilities", "culture",
+      "sports-facility", "point",
+      "id:JO64_EUODS_B7EB721344|id:JO65_EUODS_70E8D64515"
+      "|id:JO74_SOCRATA_FFAE0F1FDF|id:JO77_CKAN_C05CF6AF8D")
+
+/* Individual 311-style requests and complaints, each at its reported street
+ * address: discrete events, not statistics or facilities. (2 sources, classified from their rows and stored records,
+ * tools --layer-coverage 2026-12-23). */
+LAYER("service-requests", "Citizen Service Requests (311)", "government",
+      "service-request", "point",
+      "id:JO65_CKANDS_3431BBAA37|id:JO75_CKAN_F9CD03E47A")
+
+/* Vehicle, bicycle and pedestrian counts at fixed count stations; unified-highway
+ * is declared as lines, which these station points contradict. (2 sources, classified from their rows and stored records,
+ * tools --layer-coverage 2026-12-23). */
+LAYER("traffic-counts", "Traffic Counts", "transport",
+      "traffic-count", "point",
+      "id:JO66_CKANDS_BCC99849A3|id:JO77_CKAN_E603E5F880")
+
+/* People counted at a place over time (facility counters, street footfall): not
+ * residents (demographics) and not mesh surfaces (population). Geometry is not
+ * stated by the rows, so NULL. (2 sources, classified from their rows and stored records,
+ * tools --layer-coverage 2026-12-23). */
+LAYER("footfall-counts", "Pedestrian & Visitor Counts", "statistics",
+      "people-count", NULL,
+      "id:JO32_ARC_SHIBUYA_FOOTFALL|id:JO32_ARC_SHIBUYA_PEOPLECOUNT")
+
+/* 文化財, 埋蔵文化財包蔵地, rijksmonumenten, monuments historiques: points and
+ * polygon centroids by the rows' own esriGeometry, so mixed: NULL. (50 sources, classified from their rows and stored records,
+ * tools --layer-coverage 2026-12-23). */
+LAYER("cultural-heritage", "Cultural Heritage Sites", "culture",
+      "cultural-heritage-site", NULL,
+      "id:JO32_MUNI_GIFU_CULTURAL_PROPERTIES_MUNI"
+      "|id:JO32_MUNI_IBARAKI_ARCHAEOLOGICAL_SITES"
+      "|id:JO59_JPGIS_0FA694DB5E|id:JO59_JPGIS_136030DBA4"
+      "|id:JO59_JPGIS_1FE56C3043|id:JO59_JPGIS_235764119E"
+      "|id:JO59_JPGIS_24EC17FB85|id:JO59_JPGIS_2A8FABAC6A"
+      "|id:JO59_JPGIS_2D184F5D65|id:JO59_JPGIS_3409C69D57"
+      "|id:JO59_JPGIS_3AEB5F8577|id:JO59_JPGIS_3F783AB76F"
+      "|id:JO59_JPGIS_44020834EE|id:JO59_JPGIS_45930FA67D"
+      "|id:JO59_JPGIS_463A53C9CA|id:JO59_JPGIS_4987FC1B23"
+      "|id:JO59_JPGIS_5A84637EB8|id:JO59_JPGIS_5F9881811B"
+      "|id:JO59_JPGIS_6E2D28CF85|id:JO59_JPGIS_6EF49E9CAE"
+      "|id:JO59_JPGIS_7089091973|id:JO59_JPGIS_8502083B97"
+      "|id:JO59_JPGIS_884B2CBFE2|id:JO59_JPGIS_8B177ABD3E"
+      "|id:JO59_JPGIS_9717D13660|id:JO59_JPGIS_997717FB58"
+      "|id:JO59_JPGIS_AADCE0227F|id:JO59_JPGIS_AB91D14A12"
+      "|id:JO59_JPGIS_B13D495612|id:JO59_JPGIS_B4B08FF710"
+      "|id:JO59_JPGIS_B95AE6EF1E|id:JO59_JPGIS_BAFD698C94"
+      "|id:JO59_JPGIS_D908859121|id:JO59_JPGIS_DDD7E67B34"
+      "|id:JO59_JPGIS_E494137E41|id:JO59_JPGIS_E8D89DA1E8"
+      "|id:JO59_JPGIS_EC791ADD14|id:JO59_JPGIS_FA2229B92D"
+      "|id:JO60_EUGIS_B98D586FEB|id:JO60_EUGIS_E0647B06A0"
+      "|id:JO61_USGIS_6CCF197359|id:JO62_EUGIS_0A3F563939"
+      "|id:JO62_EUGIS_2BFD379C3D|id:JO62_EUGIS_471081C050"
+      "|id:JO62_EUGIS_4E1261B2C9|id:JO62_EUGIS_5D74150855"
+      "|id:JO62_EUGIS_85D1CDDB1D|id:JO62_EUGIS_933CD63969"
+      "|id:JO62_EUGIS_98B9AB5117|id:JO62_EUGIS_BDB16A33A1"
+      "|id:JO95_FROPEN_KOUMOUL_MONUMENTS_HISTORIQUES")
+
+/* Tourist spots, landmarks, museums, recreation assets. Not world-places, which is
+ * the GeoNames settlement gazetteer. (12 sources, classified from their rows and stored records,
+ * tools --layer-coverage 2026-12-23). */
+LAYER("points-of-interest", "Landmarks & Points of Interest", "culture",
+      "point-of-interest", NULL,
+      "id:JO53_AGS_SERVICES7|id:JO53_AGS_SERVICES_AP1_BOATING_AND_FIS"
+      "|id:JO53_AGS_SERVICES_AP1_BOOKABLE_SITE|id:JO59_JPGIS_93ABA6766F"
+      "|id:JO59_JPGIS_A070FF0E8A|id:JO59_JPGIS_ED383EE657"
+      "|id:JO61_USGIS_0AF664C402|id:JO61_USGIS_265BE97ADB"
+      "|id:JO61_USGIS_A0FFE9E2CA|id:JO61_USGIS_A123E7F206"
+      "|id:JO62_EUGIS_45B4B73D7B|id:JO62_EUGIS_E73D7892A0")
+
+/* Well locations (points) and mining/quarry permit areas (polygon centroids); not
+ * supply-chain-facilities, which is production plants. (4 sources, classified from their rows and stored records,
+ * tools --layer-coverage 2026-12-23). */
+LAYER("resource-extraction", "Resource Extraction Sites & Concessions", "infrastructure",
+      "extraction-site", NULL,
+      "id:JO46_AGS_GIS_WELL_LOCATIONS"
+      "|id:JO46_AGS_SERVICES1_AUTHORISATION_FOR"
+      "|id:JO46_AGS_SERVICES1_EXPLOITATION_PERMI"
+      "|id:JO53_AGS_GIS_ORPHAN_WELLS")
+
+/* Registered associations (France: Répertoire National des Associations,
+ * associations reconnues d'utilité publique), each at its registered seat.
+ * Not business-registrations, which is companies. Batch 95 search rows that
+ * declare latlon; added on the merge with main, 2026-12-23. */
+LAYER("association-registrations", "Registered Associations", "registry",
+      "association-registration", "point",
+      "id:JO95_FROPEN_GPOITIERS_RNA_VIENNE|id:JO95_FROPEN_KOUMOUL_ARUP")
+
+/* Space-weather products (SWPC indices and forecasts, Kp/Dst, the day/night
+ * terminator): every registry category "spaceweather" source is one, so the
+ * category is the membership. Below geomagnetic-observatories, which keeps
+ * the observatory station rows. */
+LAYER("space-weather", "Space Weather", "space",
+      "space-weather-data", NULL,
+      "cat:spaceweather")
+
+/* Fire stations across Japan (OSM Overpass, fire_station_map.c). Until
+ * 2026-12-23 this was only the source's own declared `.layer`, resolved at
+ * step 2; the cat:safety row below is step 1 and would have taken it, moving
+ * the points web and iOS draw as "fire-station-map". Curated here under the
+ * same id so nothing a client asks for changes. */
+LAYER("fire-station-map", "Fire Stations", "safety",
+      "fire-station", "point",
+      "layer:fire-station-map")
+
+/* Every other registry category "safety" source: 4,322 rows that declare
+ * coordinates (ArcGIS outSR=4326 layers from batches 46/53/59/68 and the
+ * world WFS beats) and 14 measured in data/japanmap.db with 15,448 geocoded
+ * records, which until now reached the map only through the rt-gis-feature
+ * catch-all (tools: --layer-coverage, 2026-12-23). They mix points
+ * (hydrants, shelters, stations, collisions) and polygons (evacuation zones,
+ * fire districts), so the modality is NULL — undecided, not a guess — the
+ * same call the broad hazard and infrastructure rows make. LAST in the
+ * table on purpose: every specific row above (safety-equipment,
+ * police-*, emergency, hazard, …) keeps its members, and only a safety
+ * source no other row claims lands here. */
+LAYER("public-safety", "Public Safety (facilities, zones, incidents)", "safety",
+      "public-safety-feature", NULL,
+      "cat:safety"
+      "|id:JO80_CKAN_CD72B32644"
+      "|id:JO92_CKAN_C48031B77B")
