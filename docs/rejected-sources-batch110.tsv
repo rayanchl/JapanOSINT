@@ -1,0 +1,570 @@
+url_or_root	name	stage	verdict	detail
+https://www.ppda.go.ug/feed/	Public Procurement and Disposal of Public Assets Authority (PPDA) — RSS feed	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR Internal Server Error
+https://geoportal.icpac.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Asudan_settlements&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	ICPAC (IGAD climate centre, East Africa) — sudan_settlements [geonode:sudan_settlements]	EXCLUSIONS	DUPLICATE	batch_exclusions: endpoint already registered by main (collectors/pivot/table/hp3b90_wfsafrica.c)
+https://geoportal.icpac.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Auga_villages_jan_2009&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	ICPAC (IGAD climate centre, East Africa) — uga_villages_jan_2009 [geonode:uga_villages_jan_2009]	EXCLUSIONS	DUPLICATE	batch_exclusions: endpoint already registered by main (collectors/pivot/table/hp3b90_wfsafrica.c)
+https://geoportal.icpac.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Asom_settlements&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	ICPAC (IGAD climate centre, East Africa) — som_settlements [geonode:som_settlements]	EXCLUSIONS	DUPLICATE	batch_exclusions: endpoint already registered by main (collectors/pivot/table/hp3b90_wfsafrica.c)
+https://geoportal.icpac.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Asouth_sudan_settlement&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	ICPAC (IGAD climate centre, East Africa) — south_sudan_settlement [geonode:south_sudan_settlement]	EXCLUSIONS	DUPLICATE	batch_exclusions: endpoint already registered by main (collectors/pivot/table/hp3b90_wfsafrica.c)
+https://geoportal.icpac.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Aschools_unicef_2004&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	ICPAC (IGAD climate centre, East Africa) — schools_unicef_2004 [geonode:schools_unicef_2004]	EXCLUSIONS	DUPLICATE	batch_exclusions: endpoint already registered by main (collectors/pivot/table/hp3b90_wfsafrica.c)
+https://geoserver.digitalearth.africa/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=africapolis%3AAfricapolis_2020&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Digital Earth Africa — Africapolis 2020 with urban green space indicators [africapolis:Africapolis_2020]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR Service Temporarily Unavailable
+https://geoserver.digitalearth.africa/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=waterbodies%3ADEAfrica_Waterbodies_v0_0_2&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Digital Earth Africa — DEAfrica Waterbodies v0.0.2 [waterbodies:DEAfrica_Waterbodies_v0_0_2]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR Service Temporarily Unavailable
+https://geoserver.digitalearth.africa/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=waterbodies%3ADEAfrica_Waterbodies&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Digital Earth Africa — DEAfrica Waterbodies [waterbodies:DEAfrica_Waterbodies]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR Service Temporarily Unavailable
+https://geoserver.digitalearth.africa/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=waterbodies%3ADEAfrica_Waterbodies_v0_0_3&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Digital Earth Africa — DEAfrica Waterbodies v0.0.3 [waterbodies:DEAfrica_Waterbodies_v0_0_3]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR Service Temporarily Unavailable
+https://geoserver.digitalearth.africa/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=waterbodies%3ADEAfrica_Waterbodies_v0_0_4&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Digital Earth Africa — DEAfrica Waterbodies v0.0.4 [waterbodies:DEAfrica_Waterbodies_v0_0_4]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR Service Temporarily Unavailable
+https://geoserver.digitalearth.africa/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=waterbodies%3ADEAfrica_Waterbodies_v0_0_5&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Digital Earth Africa — DEAfrica Waterbodies v0.0.5 [waterbodies:DEAfrica_Waterbodies_v0_0_5]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR Service Temporarily Unavailable
+https://geoserver.digitalearth.africa/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=waterbodies%3ADEAfrica_Waterbodies_v0_0_1&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Digital Earth Africa — DEAfrica Waterbodies v0.0.1 [waterbodies:DEAfrica_Waterbodies_v0_0_1]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR Service Temporarily Unavailable
+https://geoserver.digitalearth.africa/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=coastlines%3Acoastlines_v0_3_0&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Digital Earth Africa — coastlines_v0.3.0 [coastlines:coastlines_v0_3_0]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR Service Temporarily Unavailable
+https://geoserver.digitalearth.africa/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=coastlines%3Acoastlines_v0_3_0_hotspots_zoom_2&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Digital Earth Africa — coastlines_v0.3.0_hotspots_zoom_2 [coastlines:coastlines_v0_3_0_hotspots_zoom_2]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR Service Temporarily Unavailable
+https://geoserver.digitalearth.africa/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=coastlines%3Acoastlines_v0_3_0_hotspots_zoom_1&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Digital Earth Africa — coastlines_v0.3.0_hotspots_zoom_1 [coastlines:coastlines_v0_3_0_hotspots_zoom_1]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR Service Temporarily Unavailable
+https://geoportal.govmu.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Apolice_stations0&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Mauritius government geoportal — police_stations0 [geonode:police_stations0]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://geoportal.govmu.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Abustransport&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Mauritius government geoportal — bustransport [geonode:bustransport]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://geoportal.govmu.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Abusstops&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Mauritius government geoportal — busstops [geonode:busstops]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://geoportal.govmu.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Aprimary_schools&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Mauritius government geoportal — primary_schools [geonode:primary_schools]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://geoportal.govmu.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3AFix_speed_cameras&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Mauritius government geoportal — Fix_speed_cameras [geonode:Fix_speed_cameras]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://geoportal.govmu.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Ahospitals_clinics&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Mauritius government geoportal — hospitals_clinics [geonode:hospitals_clinics]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://geoportal.govmu.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3AATMs&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Mauritius government geoportal — ATMs [geonode:ATMs]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://geoportal.govmu.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Apost_offices&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Mauritius government geoportal — post_offices [geonode:post_offices]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://geoportal.govmu.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Asocial_welfare_centres&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Mauritius government geoportal — social_welfare_centres [geonode:social_welfare_centres]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://geoportal.govmu.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Atourist_spots&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Mauritius government geoportal — tourist_spots [geonode:tourist_spots]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://geoportal.govmu.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Ashoppingmall&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Mauritius government geoportal — shoppingmall [geonode:shoppingmall]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://geoportal.govmu.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Afads&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Mauritius government geoportal — fads [geonode:fads]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://geoportal.govmu.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3AReservoirs&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Mauritius government geoportal — Reservoirs [geonode:Reservoirs]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://geoportal.govmu.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Adangerous_bathing&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Mauritius government geoportal — dangerous_bathing [geonode:dangerous_bathing]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://geoportal.govmu.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Aict_comp&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Mauritius government geoportal — ict_comp [geonode:ict_comp]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://geoportal.rcmrd.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Asudan_allsettlements_imwg_merged_un&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	RCMRD (regional centre for mapping, East Africa) — sudan_allsettlements_imwg_merged_un [geonode:sudan_allsettlements_imwg_merged_un]	EXCLUSIONS	DUPLICATE	batch_exclusions: endpoint already registered by main (collectors/pivot/table/hp3b90_wfsafrica.c)
+https://geoportal.rcmrd.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Azambia_settlements&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	RCMRD (regional centre for mapping, East Africa) — zambia_settlements [geonode:zambia_settlements]	EXCLUSIONS	DUPLICATE	batch_exclusions: endpoint already registered by main (collectors/pivot/table/hp3b90_wfsafrica.c)
+https://geoportal.rcmrd.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Atanzania_roads&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	RCMRD (regional centre for mapping, East Africa) — tanzania_roads [geonode:tanzania_roads]	EXCLUSIONS	DUPLICATE	batch_exclusions: endpoint already registered by main (collectors/pivot/table/hp3b90_wfsafrica.c)
+https://geoportal.rcmrd.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Azimbabwe_road2&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	RCMRD (regional centre for mapping, East Africa) — zimbabwe_road2 [geonode:zimbabwe_road2]	EXCLUSIONS	DUPLICATE	batch_exclusions: endpoint already registered by main (collectors/pivot/table/hp3b90_wfsafrica.c)
+https://geoportal.rcmrd.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Asudan_roads_clipped2&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	RCMRD (regional centre for mapping, East Africa) — sudan_roads_clipped2 [geonode:sudan_roads_clipped2]	EXCLUSIONS	DUPLICATE	batch_exclusions: endpoint already registered by main (collectors/pivot/table/hp3b90_wfsafrica.c)
+https://geonode.resilienceacademy.ac.tz/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Adar_es_salaam_waste_sites&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326	Resilience Academy Tanzania (climate risk database) — Dar es Salaam Waste Sites [geonode:dar_es_salaam_waste_sites]	PROBE	FAILED_GATE	probe_hp_batch: HTTP_ERR
+https://maps.rcmrd.org/arcgis/rest/services/Hosted/Potential_Conservation_Areas_in_ESA_Region/FeatureServer/108	Unprotected_KBAs	SELECT	LOW_VALUE	the server's one public service is the H3 hexagon grid of a single analysis, per country and resolution
+https://maps.rcmrd.org/arcgis/rest/services/Hosted/Potential_Conservation_Areas_in_ESA_Region/FeatureServer/0	CR	SELECT	LOW_VALUE	the server's one public service is the H3 hexagon grid of a single analysis, per country and resolution
+https://maps.rcmrd.org/arcgis/rest/services/Hosted/Potential_Conservation_Areas_in_ESA_Region/FeatureServer/1	EN	SELECT	LOW_VALUE	the server's one public service is the H3 hexagon grid of a single analysis, per country and resolution
+https://maps.rcmrd.org/arcgis/rest/services/Hosted/Potential_Conservation_Areas_in_ESA_Region/FeatureServer/2	VU	SELECT	LOW_VALUE	the server's one public service is the H3 hexagon grid of a single analysis, per country and resolution
+https://maps.rcmrd.org/arcgis/rest/services/Hosted/Potential_Conservation_Areas_in_ESA_Region/FeatureServer/3	AGO_H3_Lv4	SELECT	LOW_VALUE	the server's one public service is the H3 hexagon grid of a single analysis, per country and resolution
+https://maps.rcmrd.org/arcgis/rest/services/Hosted/Potential_Conservation_Areas_in_ESA_Region/FeatureServer/4	AGO_H3_Lv5	SELECT	LOW_VALUE	the server's one public service is the H3 hexagon grid of a single analysis, per country and resolution
+https://maps.rcmrd.org/arcgis/rest/services/Hosted/Potential_Conservation_Areas_in_ESA_Region/FeatureServer/5	AGO_H3_Lv6	SELECT	LOW_VALUE	the server's one public service is the H3 hexagon grid of a single analysis, per country and resolution
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/DLG_Hazard/MapServer/3	Koeberg Nuclear Power Station	PROBE	SMALL	1 features
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/DLG_Hazard/MapServer/4	Koeberg Nuclear Power Station 16Km Buffer	PROBE	SMALL	1 features
+https://maps.rcmrd.org/arcgis/rest/services/Hosted/Potential_Conservation_Areas_in_ESA_Region/FeatureServer/6	AGO_H3_Lv7	SELECT	LOW_VALUE	the server's one public service is the H3 hexagon grid of a single analysis, per country and resolution
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/DLG_Hazard/MapServer/5	Koeberg Nuclear Power Station 5km Buffer	PROBE	SMALL	1 features
+https://maps.rcmrd.org/arcgis/rest/services/Hosted/Potential_Conservation_Areas_in_ESA_Region/FeatureServer/7	AGO_H3_Lv8	SELECT	LOW_VALUE	the server's one public service is the H3 hexagon grid of a single analysis, per country and resolution
+https://maps.rcmrd.org/arcgis/rest/services/Hosted/Potential_Conservation_Areas_in_ESA_Region/FeatureServer/8	BWA_H3_Lv4	SELECT	LOW_VALUE	the server's one public service is the H3 hexagon grid of a single analysis, per country and resolution
+https://maps.rcmrd.org/arcgis/rest/services/Hosted/Potential_Conservation_Areas_in_ESA_Region/FeatureServer/9	BWA_H3_Lv5	SELECT	LOW_VALUE	the server's one public service is the H3 hexagon grid of a single analysis, per country and resolution
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/StatsSA_CensusBoundaries/MapServer/6	District Municipalities (Census 2011)	PROBE	SMALL	6 features
+https://maps.rcmrd.org/arcgis/rest/services/Hosted/Potential_Conservation_Areas_in_ESA_Region/FeatureServer/10	BWA_H3_Lv6	SELECT	LOW_VALUE	the server's one public service is the H3 hexagon grid of a single analysis, per country and resolution
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/EMF_Status/MapServer/3	District Municipalities	PROBE	SMALL	2 features
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/CoCT_Management_Boundaries/MapServer/18	Planning and building development districts	PROBE	SMALL	8 features
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/CoCT_Management_Boundaries/MapServer/26	Roads and Stormwater Districts	PROBE	SMALL	8 features
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/Transportation/MapServer/11	Rail Transport Facilities (NGI)	PROBE	SMALL	4 features
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/WCED_Facilities/MapServer/7	Education District Boundaries	PROBE	SMALL	9 features
+https://gis.westerncape.gov.za/server2/rest/services/DCAS/DCAS_Facilities___AGOL_Viewer/MapServer/6	Regional Sport Centres	PROBE	SMALL	6 features
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Coastal_Management_Lines_Garden_Route/MapServer/1	Coastal Management Line Protected Areas	PROBE	SMALL	3 features
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Datahub_Lookup_View/FeatureServer/0	Datahub_Downloads_Lookup	PROBE	SMALL	4 features
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/EIIF_Monitoring_Tool_Summary_Statistics/MapServer/0	GisSQLUserDEADPSIM.EIIF_MONITORING_TOOL_SUMMARY_STATS	PROBE	SMALL	1 features
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/EMF_Status/MapServer/2	Local Municipalities and Regions	PROBE	SMALL	7 features
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_Nigeria__Lagos__State_Boundary/FeatureServer/1	GRID3 Nigeria (Lagos) State Boundary	PROBE	SMALL	1 features
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_Nigeria__Ogun__State_Boundary/FeatureServer/1	GRID3 Nigeria (Ogun) State Boundary	PROBE	SMALL	1 features
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/EMF_Zones_Drakenstein/MapServer/6	Industrial Development	PROBE	SMALL	1 features
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Floodlines/MapServer/1	Groot Brak Floodline 1 in 50 Current	PROBE	SMALL	7 features
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Floodlines/MapServer/2	Groot Brak Floodline 1 in 50 Current - Tributary	PROBE	SMALL	7 features
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Floodlines/MapServer/4	Groot Brak Floodline 1 in 50 Future - Tributary	PROBE	SMALL	6 features
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Floodlines/MapServer/5	Groot Brak Floodline 1 in 100 Current	PROBE	SMALL	9 features
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Floodlines/MapServer/6	Groot Brak Floodline 1 in 100 Current - Tributary	PROBE	SMALL	6 features
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Namibia_Social_Distancing_Index_Version_1_0/FeatureServer/0	GRID3 Namibia Social Distancing Layers (Urban Points), Version 1.0	PROBE	SMALL	2 features
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Namibia_Social_Distancing_Index_Version_1_0/FeatureServer/1	GRID3 Namibia Social Distancing Layers (Urban Extents), Version 1.0	PROBE	SMALL	2 features
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Floodlines/MapServer/8	Groot Brak Floodline 1 in 100 Future - Tributary	PROBE	SMALL	6 features
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Saldanha_Strategic_Offset_Strategy_SSOS/MapServer/7	Saldanha Proposed Industrial Zone	PROBE	SMALL	1 features
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/WC_Provincial_Spatial_Development_Frameworks/MapServer/33	Secondary Settlements	PROBE	SMALL	1 features
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/WC_Provincial_Spatial_Development_Frameworks/MapServer/26	Greater Cape Metro	PROBE	SMALL	1 features
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Sierra_Leone_Social_Distancing_Index_Version_1_0/FeatureServer/0	GRID3 Sierra Leone Social Distancing Layers (Urban Points), Version 1.0	PROBE	SMALL	9 features
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Sierra_Leone_Social_Distancing_Index_Version_1_0/FeatureServer/1	GRID3 Sierra Leone Social Distancing Layers (Urban Extents), Version 1.0	PROBE	SMALL	8 features
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/AfriGIS_Boundaries/MapServer/17	District Councils	PROBE	SMALL	6 features
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_NGA_settlement_extents_v4_1/FeatureServer/0	main.grid3_nga_settlement_extents_v4_1	SELECT	SAME_TITLE_SERIES	another layer of this root has the same name apart from its digits or version
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_COD_settlement_names_v8_0/FeatureServer/0	GRID3_COD_settlement_names_v8_0	SELECT	SAME_TITLE_SERIES	another layer of this root has the same name apart from its digits or version
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_COD_health_areas_v8_0/FeatureServer/0	GRID3_COD_health_areas_v8_0	SELECT	SAME_TITLE_SERIES	another layer of this root has the same name apart from its digits or version
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_COD_health_zones_v9_0/FeatureServer/0	GRID3_COD_health_zones_v9_0	SELECT	SAME_TITLE_SERIES	another layer of this root has the same name apart from its digits or version
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_NGA_operational_wards_v3_0/FeatureServer/0	main.GRID3_NGA_operational_wards_v3_0	SELECT	SAME_TITLE_SERIES	another layer of this root has the same name apart from its digits or version
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_SOM_Settlement_Extents_v3_0/FeatureServer/0	GRID3_SOM_Settlement_Extents_v3_0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_TGO_Settlement_Extents_v3_0/FeatureServer/0	GRID3_TGO_Settlement_Extents_v3_0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_SEN_Settlement_Extents_v3_0/FeatureServer/0	GRID3_SEN_Settlement_Extents_v3_0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/ZMB_SocialDistancing_v1_0_index/FeatureServer/2	GRID3 Zambia Social Distancing Layers (Index), Version 1.0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_RWA_Settlement_Extents_v3_0/FeatureServer/0	GRID3_RWA_Settlement_Extents_v3_0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_SLE_Settlement_Extents_v3_0/FeatureServer/0	GRID3_SLE_Settlement_Extents_v3_0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_SWZ_Settlement_Extents_v3_0/FeatureServer/0	GRID3_SWZ_Settlement_Extents_v3_0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_Nigeria__Ogun__Settlement_Extents_Version_01/FeatureServer/1	GRID3 Nigeria (Ogun) Settlement Extents Version 01	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_SLE_settlement_names_v1_0/FeatureServer/0	GRID3_SLE_settlement_names_v1_0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_COD_health_areas_v9_0/FeatureServer/0	GRID3_COD_health_areas_v9_0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Nigeria_Existing_Health_Care_Facilities/FeatureServer/9	Nigeria Existing Health Care Facilities	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_COD_-_Ituri_-_Geospatial_Data_Layers_/FeatureServer/3	main.grid3_cod_it_settlement_names	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_COD_NK_geospatial_data_layers/FeatureServer/3	main.GRID3_COD_NK_settlement_names	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_REU_Settlement_Extents_v3_0/FeatureServer/0	GRID3_REU_Settlement_Extents_v3_0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_Nigeria__Lagos__Settlement_Extents_Version_01/FeatureServer/1	GRID3 Nigeria (Lagos) Settlement Extents Version 01	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_STP_Settlement_Extents_v3_0/FeatureServer/0	GRID3_STP_Settlement_Extents_v3_0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_COD_health_zones_v8_0/FeatureServer/0	GRID3_COD_health_zones_v8_0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_Nigeria__Lagos__Markets/FeatureServer/1	GRID3 Nigeria (Lagos) Markets	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_MYT_Settlement_Extents_v3_0/FeatureServer/0	GRID3_MYT_Settlement_Extents_v3_0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_Burkina_Faso_Malaria_Risk_Indicators_by_Commune/FeatureServer/0	GRID3_Burkina_Faso_Malaria_Risk_Indicators_by_Commune	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_SHN_Settlement_Extents_v3_0/FeatureServer/0	GRID3_SHN_Settlement_Extents_v3_0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_SYC_Settlement_Extents_v3_0/FeatureServer/0	GRID3_SYC_Settlement_Extents_v3_0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_Nigeria__Ogun__Markets/FeatureServer/1	GRID3 Nigeria (Ogun) Markets	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Covered_and_uncovered_population_per_district/FeatureServer/0	Covered_and_uncovered_population_per_district	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Join_Features_to_District_Boundary/FeatureServer/0	Join_Features_to_District_Boundary	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Zambia_Administrative_Boundaries_Districts_2020/FeatureServer/0	NSDI_Zambia_Districts_2022	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Zambia_Fraym_Risk_Aggregations/FeatureServer/1	zmb_Fraym_aggregated_by_Dis24072020	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_BFA_Media_Access_Indicators_by_District_Sanitaire/FeatureServer/0	GRID3_BFA_Media_Access_Indicators_by_District_Sanitaire	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_Burkina_Faso_Malaria_Risk_Inidcators_by_Province/FeatureServer/0	GRID3_Burkina_Faso_Malaria_Risk_Inidcators_by_Province	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_Burkina_Faso_Malaria_Risk_Indicators_by_Region/FeatureServer/0	GRID3_Burkina_Faso_Malaria_Risk_Indicators_by_Region	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Nigeria_Suggested_COVID19_Sites/FeatureServer/52	NGA Suggested COVID19 Sites	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Nigeria_Suggested_COVID19_Sites_2km_Buffer/FeatureServer/55	nga_covax_sites_all_states_lga_sort_buff_2	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Water_points_in_Nigeria/FeatureServer/0	grid3_nga_poi_water	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/ZMB_EPI_Miscellaneous/FeatureServer/25	NSDI_ZMB_Ops_POI_20220201	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/OSM_rivers/FeatureServer/0	OSM_RoA_merge	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/OSM_rivers_2km_buffer/FeatureServer/0	Zambia Rivers buffered by 2km	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/ZMB_EPI_HFCA_Population_Distance/FeatureServer/42	ZMB_epi_hfca_pop_distance	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Buffer_of_Optimized_Vaccination_Sites/FeatureServer/0	Buffer_of_Optimized_Vaccination_Sites	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Zambia_vaccination_sites_20220501/FeatureServer/0	Zambia_vaccination_sites_20220501	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Nigeria__Ogun__COVAX_Vaccination_Sites/FeatureServer/1	Nigeria (Ogun) COVAX Vaccination Sites	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Nigeria__Ogun__COVAX_Vaccination_Sites_2km_Buffer/FeatureServer/1	2km Buffer Suggested COVAX Sites	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/IDP_sites_in_Nigeria/FeatureServer/0	grid3_nga_idp_survey	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_Data_Explorer_Application_Data_view/FeatureServer/0	GRID3_Data_Expolore_Application	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_Nigeria_Local_Government_Area_Boundaries_with_Names/FeatureServer/11	GRID3_NGA_LGA_bounds_names	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/NGA_LGA_Boundaries_2/FeatureServer/0	grid3_nga_boundary_vacclgas	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Socioeconomic_Vulnerability_Profile_by_LGA/FeatureServer/0	nga_socioecon_profile_ctg_aggregated_by_lgas_v1_70	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/ZMB_EPI_Forest_Reserve/FeatureServer/1	ZMB_epi_forestReserve_20220126	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_App_Data_3_view/FeatureServer/0	GRID3_App_Data	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Nigeria__Lagos__COVAX_Vaccination_Sites/FeatureServer/1	Nigeria (Lagos) COVAX Vaccination Sites	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Nigeria__Lagos__COVAX_Vaccination_Sites_2km_Buffer/FeatureServer/1	Nigeria Lagos COVAX Sites Buffer	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GlobalMap_AllCountries/FeatureServer/0	Global Map	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Mozambique_Social_Distancing_Index_Version_1_0/FeatureServer/0	GRID3 Mozambique Social Distancing Layers (Urban Points), Version 1.0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/ZMB_SocialDistancing_v1_0_index/FeatureServer/0	GRID3 Zambia Social Distancing Layers (Urban Points), Version 1.0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Accessibility_Profile_by_State/FeatureServer/0	nga_accessibility_profile_ctg_aggregated_by_Boundary_VaccStates	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/NGA_State_Boundaries_V2/FeatureServer/0	grid3_nga_boundary_vaccstates	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/NGA_ZamfaraState_HF_5kmBuff_Pop/FeatureServer/185	NGA_ZamfaraState_HF_5kmBuffer_Ward	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Mozambique_Social_Distancing_Index_Version_1_0/FeatureServer/2	GRID3 Mozambique Social Distancing Layers (Index), Version 1.0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Buffer_of_Zambia_vaccination_sites_20220404/FeatureServer/0	Buffer_of_Zambia_vaccination_sites_20220404	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_NGA_operational_wards_v4_0/FeatureServer/0	main.GRID3_NGA_operational_wards_v4_0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Sierra_Leone_Social_Distancing_Index_Version_1_0/FeatureServer/2	GRID3 Sierra Leone Social Distancing Layers (Index), Version 1.0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Zambia_vaccination_sites_20220616_500_or_more/FeatureServer/0	ZMD_Optimised_Sites_15September2022	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Namibia_Social_Distancing_Index_Version_1_0/FeatureServer/2	GRID3 Namibia Social Distancing Layers (Index), Version 1.0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Spatially_Integrated_Displacement_Datasets_for_the_Democratic_Republic_of_the_Congo_v1/FeatureServer/0	main.adm4	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Spatially_Integrated_Displacement_Datasets_for_Nigeria_v1/FeatureServer/0	main.ncnw_adm3	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Spatially_Integrated_Displacement_Datasets_for_Nigeria_v1/FeatureServer/1	main.ne_adm3	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Zambia_wetlands_lakes/FeatureServer/0	Zam_Wetl_lakes	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/ZMB_SocialDistancing_v1_0_index/FeatureServer/1	GRID3 Zambia Social Distancing Layers (Urban Extents), Version 1.0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Mozambique_Social_Distancing_Index_Version_1_0/FeatureServer/1	GRID3 Mozambique Social Distancing Layers (Urban Extents), Version 1.0	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_NGA_TB_Statistics_by_State/FeatureServer/0	TB Statistics by State	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Zambia_Provinces/FeatureServer/0	Zambia_Provinces	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/ZMB_EPI_Province/FeatureServer/21	GRID3_Zambia_Adm_Province_update	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Floodlines/MapServer/11	Klein Brak Floodline 1 in 50 Future	SELECT	SAME_TITLE_SERIES	another layer of this root has the same name apart from its digits or version
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Floodlines/MapServer/12	Klein Brak Floodline 1 in 100 Current	SELECT	SAME_TITLE_SERIES	another layer of this root has the same name apart from its digits or version
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Floodlines/MapServer/7	Groot Brak Floodline 1 in 100 Future	SELECT	SAME_TITLE_SERIES	another layer of this root has the same name apart from its digits or version
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/CapeNature_WCBSP2017/MapServer/244	Ecological Support Areas 1 (ESA1)	SELECT	SAME_TITLE_SERIES	another layer of this root has the same name apart from its digits or version
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Coastal_Management_Lines_West_Coast/MapServer/12	Hazard Lines (50 years)	SELECT	SAME_TITLE_SERIES	another layer of this root has the same name apart from its digits or version
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Coastal_Management_Lines_West_Coast/MapServer/11	Hazard Lines (20 years)	SELECT	SAME_TITLE_SERIES	another layer of this root has the same name apart from its digits or version
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/Transportation/MapServer/7	GoGeorge Bus Routes	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/Transportation/MapServer/13	Road Transport Facilities (NGI)	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/RiskVulnerability/MapServer/13	Terrestrial Flooding Risk	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/EIIF_QuaternaryCatchmentProvincialPriorities/MapServer/8	Increased Flood Degradation	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/EIIF_QuaternaryCatchmentProvincialPriorities/MapServer/9	Increased Flood Urbanisation	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/RiskVulnerability/MapServer/24	Coastal Erosion Flooding Risk	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/SAPS_PoliceStations/MapServer/0	Police Stations	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/SAPS_PoliceStations/MapServer/3	Police Precincts	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/Transportation/MapServer/9	MyCiti Bus Routes	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Floodlines/MapServer/10	Klein Brak Floodline 1 in 50 Current	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Floodlines/MapServer/13	Klein Brak Floodline 1 in 100 Future	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/WCED_Facilities/MapServer/6	Education District Offices	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Floodlines/MapServer/3	Groot Brak Floodline 1 in 50 Future	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/AfriGIS_CadastreSearch/MapServer/0	Erven	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/AfriGIS_PlanningCadastre/MapServer/0	AfriGIS Erven	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/AfriGIS_CadastreSearch/MapServer/3	Streets Cadastre	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/AfriGIS_PlanningCadastre/MapServer/3	AfriGIS Streets Cadastre	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DOI-Transport/Km_Markers/MapServer/0	Km Markers	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/AfriGIS_CadastreSearch/MapServer/4	Parks Cadastre	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/AfriGIS_PlanningCadastre/MapServer/4	AfriGIS Parks Cadastre	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/AfriGIS_PlanningCadastre/MapServer/5	AfriGIS Gated Communities	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/AfriGIS_CadastreSearch/MapServer/2	Farms	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/AfriGIS_PlanningCadastre/MapServer/2	AfriGIS Farms	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/PDO/Population_Boundaries/MapServer/0	Population Census Boundaries	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/Conservation/MapServer/3	National monuments	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DotP/Public_DamLevel_App/MapServer/4	State Dams Percentage Full	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/AfriGIS_Boundaries/MapServer/14	Local Municipalities (Before May 2021)	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/AfriGIS_Boundaries/MapServer/15	Local Municipalities (Before August 2016)	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/AfriGIS_Boundaries/MapServer/19	AfriGIS_LocalMuniciplityShortNames	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Saldanha_Strategic_Offset_Strategy_SSOS/MapServer/8	Besaansklip Industrial Zone Spatial Categories	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DotP/Public_DamLevel_App/MapServer/5	State Dams with no capacity data	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/CapeNature_WCBSP2023/MapServer/2	Ecological Support Areas 1 ESA1	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/CapeNature_WCBSP2023/MapServer/3	Ecological Support Areas 2 ESA2 (restore)	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/CapeNature_WCBSP2023/MapServer/4	Protected Areas PA (as of September 2025)	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DLG/DLG_Disaster_Risk/MapServer/0	Civil Unrest Risk	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DLG/DLG_Disaster_Risk/MapServer/2	Water Pollution Risk	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DLG/DLG_Disaster_Risk/MapServer/3	Tsunami Risk	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DLG/DLG_Disaster_Risk/MapServer/4	Polyphagus Shot Hole Borer Areas Affected Risk	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/CapeNature_WCBSP2017/MapServer/243	Ecological Support Areas 2 (ESA2)	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/RiskVulnerability/MapServer/2	Risk Composite	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/RiskVulnerability/MapServer/4	Air Quality Vulnerability	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DLG/DLG_Disaster_Risk/MapServer/6	Permanent Water Risk	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/Conservation/MapServer/6	SANBI/SANPARKS Formal Protected Areas	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Coastal_Management_Lines_West_Coast/MapServer/13	Hazard Lines (100 years)	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/EMF_Zones_Greater_Saldanha/MapServer/14	Industrial Activity	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/EMF_Zones_Sandveld/MapServer/31	Protected	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Coastal_Management_Lines_Overberg/MapServer/10	Short Term 1 in 20 Year High Risk	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Coastal_Management_Lines_Overberg/MapServer/11	Medium Term 1 in 50 Year Medium Risk	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/Conservation/MapServer/7	SANPARKS Informally Protected Areas	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Coastal_Management_Lines_Overberg/MapServer/12	Long Term 1 in 100 Year Low Risk	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/DEADP_Web_GIS_Buffers/MapServer/35	World Heritage Site 5km Buffer	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Coastal_Management_Lines_West_Coast/MapServer/16	Medium Risk Zones	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Coastal_Management_Lines_West_Coast/MapServer/18	General Risk Zones	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Coastal_Management_Lines_West_Coast/MapServer/17	Low Risk Zones	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Coastal_Management_Lines_West_Coast/MapServer/15	High Risk Zones	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Coastal_Management_Lines_Overberg/MapServer/19	Rural Risk Zone	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/CapeNature_WCBSP2023/MapServer/5	Marine Protected Areas (MPA) (as of September 2025)	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Coastal_Management_Lines_Overberg/MapServer/16	Urban High Risk Zone	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Coastal_Management_Lines_Overberg/MapServer/18	Urban Low Risk Zone	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://gis.westerncape.gov.za/server2/rest/services/DEADP/Coastal_Management_Lines_Overberg/MapServer/17	Urban Medium Risk Zone	SELECT	OVER_ROOT_CAP	measured and usable, this batch keeps at most 60 layers a root and 8 a service
+https://www.bog.gov.gh/feed/		DISCOVER	EMPTY_FEED	
+https://www.centralbank.org.sz/home/feed/		DISCOVER	EMPTY_FEED	
+http://www.ins.tn/rss.xml		DISCOVER	EMPTY_FEED	
+https://www.stat-niger.org/?feed=atom		DISCOVER	TWIN	the Atom edition of the RSS feed kept
+https://www.statistics.sl/index.php?format=feed&type=rss		DISCOVER	EMPTY_FEED	
+https://www.statistics.sl/index.php?format=feed&type=atom		DISCOVER	EMPTY_FEED	
+http://www.brb.bi/rss.xml		DISCOVER	HTTP_ERROR	HTTP 503
+https://www.siu.org.za/feed/		DISCOVER	PROBE	0 records on re-fetch
+https://www.concourt.org.za/index.php?format=feed&type=rss		DISCOVER	EMPTY_FEED	
+https://www.concourt.org.za/index.php?format=feed&type=atom		DISCOVER	EMPTY_FEED	
+https://www.judiciary.org.za/index.php?format=feed&type=atom		DISCOVER	TWIN	the Atom edition of the RSS feed kept
+https://www.kra.go.ke/?format=feed&type=rss		DISCOVER	EMPTY_FEED	
+https://www.kra.go.ke/?format=feed&type=atom		DISCOVER	EMPTY_FEED	
+https://odpp.go.ke/feed/		DISCOVER	HTTP_ERROR	HTTP 403
+https://www.sec.gov.ng/feeds/events.rss		DISCOVER	THIN	1 items
+https://icpc.gov.ng/feed/podcast		DISCOVER	EMPTY_FEED	
+https://www.ucc.co.ug/home-2/feed/		DISCOVER	EMPTY_FEED	
+https://www.ec.or.ug/rss.xml		DISCOVER	EMPTY_FEED	
+https://www.potraz.gov.zw		DISCOVER	NOT_FEED	
+https://www.mra.mu/index.php?format=feed&type=rss		DISCOVER	EMPTY_FEED	
+https://www.mra.mu/index.php?format=feed&type=atom		DISCOVER	EMPTY_FEED	
+https://primature.ml/feed/		DISCOVER	PROBE	0 records on re-fetch
+https://ephi.gov.et/feed/		DISCOVER	PROBE	0 records on re-fetch
+https://afrosai-e.org.za/feed/		DISCOVER	EMPTY_FEED	
+https://www.eacj.org/?feed=rss2&page_id=10		DISCOVER	COMMENTS_FEED	a comments feed
+https://geoportal.rcmrd.org/geoserver/ows	geonode:Flood_Prevalence Flood_Prevalence	PROBE	BELOW_MIN_ROWS	6 features, under --min-rows 10
+https://maps.kartoza.com/geoserver/ows	kartoza:district_municipalities District Municipalities	PROBE	NO_JSON	500 <?xml version="1.0" encoding="UTF-8"?><ows:ExceptionReport xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:xsi="htt
+https://geoportal.icpac.net/geoserver/ows	geonode:dji_rails dji_rails	PROBE	BELOW_MIN_ROWS	2 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:Flood_Prevalence1 Flood_Prevalence	PROBE	BELOW_MIN_ROWS	4 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:eri_rails eri_rails	PROBE	BELOW_MIN_ROWS	3 features, under --min-rows 10
+https://maps.kartoza.com/geoserver/ows	kartoza:northern_cape_cba_mview Northern Cape Critical Biodiversity Plan	PROBE	NO_JSON	500 <?xml version="1.0" encoding="UTF-8"?><ows:ExceptionReport xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:xsi="htt
+https://geoportal.rcmrd.org/geoserver/ows	geonode:Flood_Prevalence2 Flood_Prevalence	PROBE	BELOW_MIN_ROWS	7 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:eth_rails eth_rails	PROBE	BELOW_MIN_ROWS	3 features, under --min-rows 10
+https://geoportal.govmu.org/geoserver/ows	geonode:metro_stations metro_stations	PROBE	BELOW_MIN_ROWS	6 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:Flood_Prone_Areas0 Flood_Prone_Areas	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://maps.kartoza.com/geoserver/ows	sanbi:District_Municipality District Municipality_CL	PROBE	NO_JSON	500 <?xml version="1.0" encoding="UTF-8"?><ows:ExceptionReport xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:xsi="htt
+https://geoportal.rcmrd.org/geoserver/ows	geonode:comoros_settlements comoros_settlements	PROBE	BELOW_MIN_ROWS	4 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:flood_prone_areas flood_prone_areas	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:comoros_wells comoros_wells	PROBE	BELOW_MIN_ROWS	2 features, under --min-rows 10
+https://maps.kartoza.com/geoserver/ows	inasafe_fbf:exposed_buildings Flood Event Buildings Map	PROBE	NO_JSON	500 <?xml version="1.0" encoding="UTF-8"?><ows:ExceptionReport xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:xsi="htt
+https://geoportal.rcmrd.org/geoserver/ows	geonode:lesotho_district_capitals lesotho_district_capitals	PROBE	BELOW_MIN_ROWS	9 features, under --min-rows 10
+https://maps.kartoza.com/geoserver/ows	kartoza:gauteng_cba_mview Gauteng Critical Biodiversity Plan	PROBE	NO_JSON	500 <?xml version="1.0" encoding="UTF-8"?><ows:ExceptionReport xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:xsi="htt
+https://geoportal.rcmrd.org/geoserver/ows	geonode:muranga_dam muranga_dam	PROBE	BELOW_MIN_ROWS	2 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:muranga_dams muranga_dams	PROBE	BELOW_MIN_ROWS	2 features, under --min-rows 10
+https://maps.kartoza.com/geoserver/ows	kartoza:geoclass Geomorphological Zones	PROBE	NO_JSON	500 <?xml version="1.0" encoding="UTF-8"?><ows:ExceptionReport xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:xsi="htt
+https://geoportal.rcmrd.org/geoserver/ows	geonode:seychelles_roads seychelles_roads	PROBE	BELOW_MIN_ROWS	8 features, under --min-rows 10
+https://geoportal.govmu.org/geoserver/ows	geonode:districts districts	PROBE	BELOW_MIN_ROWS	9 features, under --min-rows 10
+https://geoportal.govmu.org/geoserver/ows	geonode:railway railway	PROBE	BELOW_MIN_ROWS	2 features, under --min-rows 10
+https://spatial.faoswalim.org/geoserver/ows	geonode:CDI_district Combined Drought Index (CDI)	PROBE	OFFSET_REFUSED	holds more than one request returns and its offset could not be verified: REFUSED 400 <?xml version="1.0" encoding="UTF-8"?><ows:ExceptionReport xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ows="http://www.opengis.net/ows
+https://spatial.faoswalim.org/geoserver/ows	geonode:floods_gu_2025 Data - Floods GU 2025 (Jowhar)	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.govmu.org/geoserver/ows	geonode:islet_parks islet_parks	PROBE	BELOW_MIN_ROWS	8 features, under --min-rows 10
+https://spatial.faoswalim.org/geoserver/ows	geonode:som_flood_prone_areas_20200 Flood prone areas 2020	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:kigogo_mbuyuni_indicators Kigogo-Mbuyuni flood risk and community data indicators 2026	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:proposed_soild_waste_landfill Mwanza Proposed Soild Waste Landfill	PROBE	BELOW_MIN_ROWS	2 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:existing_electricity_sub_stations Mwanza existing electricity sub stations	PROBE	BELOW_MIN_ROWS	6 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:africa_reefbase_is africa_reefbase_is	PROBE	BELOW_MIN_ROWS	5 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:proposed_solid_waste_transfer_station Mwanza proposed solid waste transfer station	PROBE	BELOW_MIN_ROWS	4 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:tanzania_international_conservation_areas_2026 Tanzania World Heritage and Ramsar Sites 2026	PROBE	BELOW_MIN_ROWS	8 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:som_rails som_rails	PROBE	BELOW_MIN_ROWS	2 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:botswana_nationalboundarya botswana_nationalboundarya	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:dar_es_salaam_administrative_districts Dar es Salaam Administrative Districts	PROBE	BELOW_MIN_ROWS	5 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:burundi_admin1 burundi_admin1	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:ssd_rails ssd_rails	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:comoros_boundaries_adm0 comoros_boundaries_adm0	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:comoros_political_boundary comoros_political_boundary	PROBE	BELOW_MIN_ROWS	7 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:djibout_admin0_poly djibout_admin0_poly	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:djibout_admin2_poly djibout_admin2_poly	PROBE	BELOW_MIN_ROWS	5 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:msimbazi_charrette_boundary_20180706 Msimbazi River Valley Planning Area Boundary_ 2018	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:existing_landfill_site Mwanza Existing Landfill Site	PROBE	BELOW_MIN_ROWS	7 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:tsetse_hazard_dissolved tsetse_hazard_dissolved	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:eritrea_adm0 eritrea_adm0	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:eritrea_adm1 eritrea_adm1	PROBE	BELOW_MIN_ROWS	6 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:proposed_sewerage_transfer_station Mwanza Proposed Sewerage Transfer Station	PROBE	BELOW_MIN_ROWS	4 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:ethiopia_adm0 ethiopia_adm0	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:ethiopia_admin0_2004_region ethiopia_admin0_2004_region	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:existing_sewerage_pump_station Mwanza existing Dumping Site	PROBE	BELOW_MIN_ROWS	3 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:existing_electricity_network Mwanza existing electricity network	PROBE	BELOW_MIN_ROWS	3 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:existing_waste_water_treatment_plant Mwanza existing waste water treatment plant	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:proposed_solid_waste_collection_zone Mwanza proposed Solid Waste Collection Zone	PROBE	BELOW_MIN_ROWS	2 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:kenya_adm0 kenya_adm0	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.rcmrd.org/geoserver/ows	geonode:kenya_adm1 kenya_adm1	PROBE	BELOW_MIN_ROWS	8 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:urban_green_2022_natural_drainagegpkg_wal Dar Urban Greening Project - Natural drainage	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://spatial.faoswalim.org/geoserver/ows	geonode:som_juba_shabelle_flooding_gu_2020 Juba Shabelle River Floods - Gu 2020	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:dar_es_salaam_flood_scenario_25___200_cm Dar es Salaam Flood Scenario_ 25-200 cm	PROBE	BELOW_MIN_ROWS	5 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:SCIDAIII_AOI SCIDAIII_AOI	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://spatial.faoswalim.org/geoserver/ows	geonode:pdi_district Precipitation Drought Index (PDI)	PROBE	OFFSET_REFUSED	holds more than one request returns and its offset could not be verified: REFUSED 400 <?xml version="1.0" encoding="UTF-8"?><ows:ExceptionReport xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ows="http://www.opengis.net/ows
+https://spatial.faoswalim.org/geoserver/ows	geonode:som_rivers_juba_shabelle_line_faoswalim River Juba and Shabelle (line)	PROBE	BELOW_MIN_ROWS	7 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__1984_TC1A a__1984_TC1A	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__1984_TC_1A0 a__1984_TC_1A0	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__1984_TC_4B a__1984_TC_4B	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__1992_TC_12A a__1992_TC_12A	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__1994_TC05A a__1994_TC05A	PROBE	BELOW_MIN_ROWS	2 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__1994_TC_05A a__1994_TC_05A	PROBE	BELOW_MIN_ROWS	2 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2010_TCBandu a__2010_TCBandu	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2010_TC_Bandu a__2010_TC_Bandu	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2010_TC_Bandu0 a__2010_TC_Bandu0	PROBE	BELOW_MIN_ROWS	5 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2012_TCMurjan a__2012_TCMurjan	PROBE	BELOW_MIN_ROWS	5 features, under --min-rows 10
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	geonode:existing_ferry_route Mwanza Existing Ferry Route	PROBE	BELOW_MIN_ROWS	5 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2012_TC_Murjan a__2012_TC_Murjan	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2012_TC_Murjan0 a__2012_TC_Murjan0	PROBE	BELOW_MIN_ROWS	5 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2013_TC3A a__2013_TC3A	PROBE	BELOW_MIN_ROWS	8 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2013_TC_3A a__2013_TC_3A	PROBE	BELOW_MIN_ROWS	2 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2013_TC_3A0 a__2013_TC_3A0	PROBE	OPAQUE_TITLE	neither the title nor the type name holds a word
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2015_TCChapal a__2015_TCChapal	PROBE	BELOW_MIN_ROWS	2 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2015_TCMeg a__2015_TCMeg	PROBE	BELOW_MIN_ROWS	2 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2018_TCSaga a__2018_TCSaga	PROBE	BELOW_MIN_ROWS	9 features, under --min-rows 10
+https://geoserver.digitalearth.africa/geoserver/ows	coastlines:coastlines_v0_3_0_hotspots_zoom_3 coastlines_v0.3.0_hotspots_zoom_3	PROBE	OFFSET_REFUSED	holds more than one request returns and its offset could not be verified: REFUSED 400 <?xml version="1.0" encoding="UTF-8"?><ows:ExceptionReport xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ows="http://www.opengis.net/ows
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2018_TC_Sagar a__2018_TC_Sagar	PROBE	BELOW_MIN_ROWS	8 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2019_TCPawan a__2019_TCPawan	PROBE	BELOW_MIN_ROWS	2 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2019_TC_Pawan a__2019_TC_Pawan	PROBE	BELOW_MIN_ROWS	4 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2020_TCGati a__2020_TCGati	PROBE	BELOW_MIN_ROWS	9 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:a__2020_TC_Gati a__2020_TC_Gati	PROBE	BELOW_MIN_ROWS	2 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:admin_level_0 admin_level_0	PROBE	BELOW_MIN_ROWS	1 features, under --min-rows 10
+https://geoportal.icpac.net/geoserver/ows	geonode:afr_g2014_2013_0 afr_g2014_2013_0	PROBE	OPAQUE_TITLE	neither the title nor the type name holds a word
+https://spatial.faoswalim.org/geoserver/ows	geonode:juba_shabelle_river_floods_gu_2023 Juba Shabelle River Floods - Gu 2023	PROBE	SAME_TITLE_SERIES	another type on this server has the same title apart from its digits
+https://spatial.faoswalim.org/geoserver/ows	geonode:river_breakage_shabell_aug_2025 Data - Status of River Breakages along Shabelle River - Issued August 2025	PROBE	SAME_TITLE_SERIES	another type on this server has the same title apart from its digits
+https://spatial.faoswalim.org/geoserver/ows	geonode:som_juba_shabelle_river_floods_gu_2021 Juba Shabelle River Floods - Gu 2021	PROBE	SAME_TITLE_SERIES	another type on this server has the same title apart from its digits
+https://spatial.faoswalim.org/geoserver/ows	geonode:som_juba_shabelle_river_floods_gu_20180 Juba Shabelle River Floods - Gu 2018	PROBE	SAME_TITLE_SERIES	another type on this server has the same title apart from its digits
+https://spatial.faoswalim.org/geoserver/ows	geonode:som_juba_shabelle_river_floods_gu_2016 Juba Shabelle River Floods - Gu 2016	PROBE	SAME_TITLE_SERIES	another type on this server has the same title apart from its digits
+https://spatial.faoswalim.org/geoserver/ows	geonode:som_juba_shabelle_river_floods_deyr_20180_0rjpvzt Juba Shabelle River Floods - Deyr 2018	PROBE	SAME_TITLE_SERIES	another type on this server has the same title apart from its digits
+https://spatial.faoswalim.org/geoserver/ows	geonode:som_juba_shabelle_river_floods_deyr_2013 Juba Shabelle River Floods - Deyr 2013	PROBE	SAME_TITLE_SERIES	another type on this server has the same title apart from its digits
+https://spatial.faoswalim.org/geoserver/ows	geonode:som_juba_shabelle_river_floods_gu_2019 Juba Shabelle River Floods - Gu 2019	PROBE	SAME_TITLE_SERIES	another type on this server has the same title apart from its digits
+https://spatial.faoswalim.org/geoserver/ows	geonode:som_juba_shabelle_river_floods_gu_2015 Juba Shabelle River Floods - Gu 2015	PROBE	SAME_TITLE_SERIES	another type on this server has the same title apart from its digits
+https://geoserver.digitalearth.africa/geoserver/ows	africapolis:Africapolis_2015 Africapolis 2015 with urban green space indicators	PROBE	SAME_TITLE_SERIES	another type on this server has the same title apart from its digits
+https://geoportal.rcmrd.org/geoserver/ows	geonode:kenya_croplands_2015 kenya_croplands_2015	PROBE	SAME_TITLE_SERIES	another type on this server has the same title apart from its digits
+https://geoportal.rcmrd.org/geoserver/ows	geonode:kenya_county_boundary0 kenya_county_boundary	PROBE	SAME_TITLE_SERIES	another type on this server has the same title apart from its digits
+https://nsdi.go.ug/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.nsdi.go.ug/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.rcmrd.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.nbs.go.tz/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoserver.environment.gov.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://ghana.africageoportal.com/geoserver/ows		CAPS	NO_CAPABILITIES	200 caps did not parse: ParseError: not well-formed (invalid token): line 13, column 49
+https://geonode.nigeriasdi.gov.ng/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.gov.gh/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.grid3.ng/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoserver.grid-nigeria.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://masdap.mw/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'masdap.mw'. (_ssl.c:1035)>
+https://geoportal.gov.et/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://ethiogis-mapserver.org/geoserver/ows		CAPS	NO_CAPABILITIES	403 Forbidden
+https://geonode.ins.tn/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://www.masdap.mw/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>
+https://geonode.cilss.int/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://www.ethionsdi.gov.et/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1035)>
+https://ethionsdi.gov.et/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1035)>
+https://geoportail.gouv.bj/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geobenin.bj/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://www.geoportail.bf/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportail.ign.bj/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://data.gov.gh/geoserver/ows		CAPS	NO_CAPABILITIES	200 caps did not parse: ParseError: mismatched tag: line 76, column 2
+https://geoserver.ign.bj/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportail.gouv.ci/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geosenegal.gouv.sn/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://www.geosenegal.gouv.sn/services/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geoportail.cm/geoserver/ows		CAPS	NO_CAPABILITIES	530 <none>
+https://geoportail.cd/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://sigsahel.info/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geoportail.mg/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geo.mineral.cd/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.bngrc.mg/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.dmc.gov.et/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.ingd.gov.mz/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://igb.bf/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://zmb-geowb.hub.arcgis.com/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geonode.ingc.gov.mz/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://sig.bf/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://znsdi.mlnr.gov.zm/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://mozgis.gov.mz/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'mozgis.gov.mz'. (_ssl.c:1035)>
+https://nsdi.mlnr.gov.zm/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.zamstats.gov.zm/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoserver.sasscal.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://www.mozgis.gov.mz/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geonode.sasscal.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://www.eis.gov.na/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://data.sasscal.org/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://maps.digitalearth.africa/geoserver/ows		CAPS	NO_CAPABILITIES	200 caps did not parse: ParseError: syntax error: line 1, column 0
+https://geoportal.bw/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoserver.nsa.org.na/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.statsbots.org.bw/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.zimstat.co.zw/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.rw/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://sasscal.org/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://zimgeoportal.org.zw/geoserver/ows		CAPS	NO_CAPABILITIES	500 Internal Server Error
+https://rwanda.geoportal.gov.rw/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geodata.gov.rw/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geo.statistics.gov.rw/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://bi.geoportal.bi/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.southsudan.net/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'geoportal.southsudan.net'. (_ssl.c:1035)>
+https://digitalearthafrica.org/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geonode.statistics.sl/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://liberia.geonode.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.sl/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.gambia.gm/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.lisgis.gov.lr/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoserver.sanbi.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://gis.saeon.ac.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://maps.saeon.ac.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://bgis.sanbi.org/geoserver/ows		CAPS	NO_CAPABILITIES	403 Forbidden
+https://geodata.rw/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://digitalnamibia.nsa.org.na/geoserver/ows		CAPS	NO_CAPABILITIES	200 caps did not parse: ParseError: not well-formed (invalid token): line 8, column 27559
+https://geoserver.saeon.ac.za/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geoserver.ocims.gov.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.igad.int/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
+https://geonode.csir.co.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://apps.rcmrd.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
+https://ocims.environment.gov.za/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geoserver.afis.co.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoss.africa/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.ubos.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
+https://geonode.uneca.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://www.ocims.gov.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://greenbook.co.za/geoserver/ows		CAPS	NO_CAPABILITIES	200 caps did not parse: ParseError: not well-formed (invalid token): line 16, column 141
+https://maps.geoscience.org.za/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://africageoportal.uneca.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://aims.afdb.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://sarva.saeon.ac.za/geoserver/ows		CAPS	NO_CAPABILITIES	200 caps did not parse: ParseError: syntax error: line 1, column 0
+https://ecastats.uneca.org/geoserver/ows		CAPS	NO_CAPABILITIES	502 Bad Gateway
+https://geonode.oss-online.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.oss-online.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://ngdi.nasrda.gov.ng/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
+https://geonode.wascal.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://agrhymet.cilss.int/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geoportal.wascal.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://egis.environment.gov.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
+https://ecowrex.org/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geonode.ecowas.int/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://www.oss-online.org/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geonode.nilebasin.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://www.ecowrex.org/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://ikp.nilebasin.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://sadc-gmi.org/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://nbi.nilebasin.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://sadc-gip.org/geoserver/ows		CAPS	NO_CAPABILITIES	200 caps did not parse: ParseError: syntax error: line 1, column 0
+https://sig.agrhymet.ne/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.cicos.int/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://wascal-dataportal.org/geoserver/ows		CAPS	NO_CAPABILITIES	200 caps did not parse: ParseError: mismatched tag: line 104, column 2
+https://geoportal.zambezicommission.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.lvbcom.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.limpopo.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1035)>
+https://gip.sadc-gmi.org/geoserver/ows		CAPS	NO_CAPABILITIES	200 caps did not parse: ParseError: syntax error: line 1, column 0
+https://kenya.rcmrd.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://sierraleone.geonode.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://okacom.org/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://kenyaspacegency.go.ke/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://nlims.go.ke/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.knbs.or.ke/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'geoportal.knbs.or.ke'. (_ssl.c:1035)>
+https://geoportal.nlc.or.ke/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://zamwis.zambezicommission.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1035)>
+https://geoportal.ksa.go.ke/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://maps.nema.go.ke/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.kws.go.ke/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.kfs.go.ke/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://gis.knbs.or.ke/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geoportail.agrhymet.ne/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.tanzania.go.tz/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://zansdi.go.tz/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.zansea.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.ardhi.go.tz/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://dar.ramanihuria.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'dar.ramanihuria.org'. (_ssl.c:1035)>
+https://geoportal.gst.go.tz/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoserver.abn.ne/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>
+https://geonode.ramani.go.tz/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.mwe.go.ug/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.nfa.go.ug/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://gis.mwe.go.ug/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.ansd.sn/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.cse.sn/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportail.anat.sn/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'geoportail.anat.sn'. (_ssl.c:1035)>
+https://geoportail.gouv.ml/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportail.gouv.ne/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportail.gov.mr/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportail.tg/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportail.gouv.ga/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://sidrc.cd/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportail.gouv.td/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportail.gouv.cg/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://www.cse.sn/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1035)>
+https://geofind.nsa.org.na/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
+https://geoportail.gouv.tg/geoserver/ows		CAPS	NO_CAPABILITIES	200 caps did not parse: ParseError: syntax error: line 1, column 0
+https://geoportail.ondr.dz/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geodata.gouv.tg/geoserver/ows		CAPS	NO_CAPABILITIES	200 caps did not parse: ParseError: syntax error: line 1, column 0
+https://cod-forest-atlas.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportail.inct.mdn.dz/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportail.asal.dz/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>
+https://rgc.cd/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geoportail.tn/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://www.rgc.cd/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geoportail.ancfcc.gov.ma/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geo.environnement.gov.ma/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.gov.eg/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportail.onagri.tn/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.gov.ly/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://catalog.agridata.tn/geoserver/ows		CAPS	NO_CAPABILITIES	404 NOT FOUND
+https://geonode.statsmauritius.govmu.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.rlma.rw/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
+https://geoportal.gov.sc/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://www.agridata.tn/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geonode.cv/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.mwri.gov.eg/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://idea.gov.ao/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.ine.gov.ao/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://spatialdata.saeon.ac.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
+https://webgis.gov.sc/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geoportal.ine.gov.mz/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.cenacarta.gov.mz/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.gov.ls/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.gov.sz/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.mesa.rcmrd.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://gmes.rcmrd.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>
+https://eahazardswatch.icpac.net/geoserver/ows		CAPS	NO_CAPABILITIES	500 Internal Server Error
+https://cropmonitor.icpac.net/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.ocha.so/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoserver.idecv.gov.cv/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoinfo.uneca.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
+https://droughtwatch.icpac.net/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://www.idecv.gov.cv/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportail.gov.ma/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.faoswalim.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'geonode.faoswalim.org'. (_ssl.c:1035)>
+https://geoserver.sansa.org.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoserver.elsenburg.com/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://faoswalim.org/geoserver/ows		CAPS	NO_CAPABILITIES	500 Service unavailable (with message)
+https://www.cenacarta.com/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geoserver.nrf.ac.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoserver.openup.org.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoportal.gov.sd/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://cenacarta.com/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://idecv.gov.cv/geoserver/ows		CAPS	NO_CAPABILITIES	200 caps did not parse: ParseError: not well-formed (invalid token): line 13, column 49
+https://afrigis.services/geoserver/ows		CAPS	NO_CAPABILITIES	403 Forbidden
+https://geoportal.nigeria.gov.ng/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoserver.wazimap.co.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geo.wazimap.co.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.ehealthafrica.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://nsdi.gov.ng/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoserver.vulekamali.gov.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoserver.ehealthafrica.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geonode.energydata.gh/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://vts.eocng.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://www.dws.gov.za/geoserver/ows		CAPS	NO_CAPABILITIES	403 Forbidden
+https://ghana-forest.org/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://mapit.openup.org.za/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://energyaccess.gov.gh/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://dffeportal.environment.gov.za/geoserver/ows		CAPS	NO_CAPABILITIES	404 Not Found
+https://geoportal.lc.gov.gh/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://geoserver.mofa.gov.gh/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+https://www.gmis-tanzania.com/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
+https://ngds.cgs.org.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
+https://geoportal.capmas.gov.eg/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>
+https://mapservice.environment.gov.za/geoserver/ows		CAPS	NO_CAPABILITIES	-1 URLError: <urlopen error [Errno 104] Connection reset by peer>

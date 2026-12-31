@@ -1,0 +1,10 @@
+# url<TAB>label<TAB>cc — every ArcGIS REST root whose directory was walked (batch 110, Africa)
+https://ags.joburg.org.za/server/rest/services	City of Johannesburg	za
+https://citymaps.capetown.gov.za/agsext/rest/services	City of Cape Town	za
+https://gis.durban.gov.za/server/rest/services	eThekwini Municipality (Durban, South Africa)	za
+https://gis.ekurhuleni.gov.za/arcgis/rest/services	City of Ekurhuleni (South Africa)	za
+https://gis.nema.go.ke/arcgis/rest/services	NEMA Kenya (National Environment Management Authority)	ke
+https://gis.westerncape.gov.za/server2/rest/services	Western Cape Government (South Africa)	za
+https://gis.westerncape.gov.za/server3/rest/services	Western Cape Department of Agriculture (South Africa)	za
+https://maps.rcmrd.org/arcgis/rest/services	RCMRD (regional centre for mapping, East Africa)	ke
+https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services	GRID3 (Geo-Referenced Infrastructure and Demographic Data for Development)	int

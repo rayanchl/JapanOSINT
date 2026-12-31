@@ -1,0 +1,229 @@
+# url<TAB>label<TAB>cc — every WFS endpoint asked for GetCapabilities (batch 110, Africa); label 'x' = a guessed host with no publisher label
+https://geoportal.rcmrd.org/geoserver/ows	RCMRD (regional centre for mapping, East Africa)	ke
+https://geoportal.icpac.net/geoserver/ows	ICPAC (IGAD climate centre, East Africa)	ke
+https://geonode.ubos.org/geoserver/ows	UBOS (Uganda Bureau of Statistics)	ug
+https://www.masdap.mw/geoserver/ows	MASDAP (Malawi spatial data platform)	mw
+https://masdap.mw/geoserver/ows	MASDAP (Malawi spatial data platform)	mw
+https://geonode.igad.int/geoserver/ows	IGAD GeoNode	ke
+https://maps.kartoza.com/geoserver/ows	Kartoza	za
+https://geoserver.environment.gov.za/geoserver/ows	DFFE South Africa	za
+https://egis.environment.gov.za/geoserver/ows	DFFE South Africa	za
+https://geonode.nbs.go.tz/geoserver/ows	NBS Tanzania GeoNode	tz
+https://nsdi.go.ug/geoserver/ows	Uganda NSDI	ug
+https://geoportal.nsdi.go.ug/geoserver/ows	Uganda NSDI	ug
+https://geonode.rcmrd.org/geoserver/ows	RCMRD GeoNode	ke
+https://apps.rcmrd.org/geoserver/ows	RCMRD apps	ke
+https://ghana.africageoportal.com/geoserver/ows	Ghana geoportal	gh
+https://geoportal.gov.gh/geoserver/ows	Ghana geoportal	gh
+https://data.gov.gh/geoserver/ows	Ghana	gh
+https://geonode.nigeriasdi.gov.ng/geoserver/ows	Nigeria NGDI	ng
+https://ngdi.nasrda.gov.ng/geoserver/ows	NASRDA NGDI	ng
+https://geoserver.grid-nigeria.org/geoserver/ows	GRID Nigeria	ng
+https://geoportal.grid3.ng/geoserver/ows	GRID3 Nigeria	ng
+https://ethiogis-mapserver.org/geoserver/ows	EthioGIS	et
+https://geoportal.gov.et/geoserver/ows	Ethiopia geoportal	et
+https://ethionsdi.gov.et/geoserver/ows	Ethiopia NSDI	et
+https://www.ethionsdi.gov.et/geoserver/ows	Ethiopia NSDI	et
+https://geonode.ins.tn/geoserver/ows	INS Tunisia	tn
+https://geosenegal.gouv.sn/geoserver/ows	GéoSénégal	sn
+https://www.geosenegal.gouv.sn/services/ows	GéoSénégal	sn
+https://geonode.cilss.int/geoserver/ows	CILSS	bf
+https://sigsahel.info/geoserver/ows	CILSS SIG Sahel	bf
+https://geoportail.gouv.bj/geoserver/ows	Bénin géoportail	bj
+https://geobenin.bj/geoserver/ows	GéoBénin	bj
+https://geoportail.ign.bj/geoserver/ows	IGN Bénin	bj
+https://geoserver.ign.bj/geoserver/ows	IGN Bénin	bj
+https://www.geoportail.bf/geoserver/ows	Burkina géoportail	bf
+https://igb.bf/geoserver/ows	IGB Burkina	bf
+https://sig.bf/geoserver/ows	Burkina	bf
+https://geoportail.gouv.ci/geoserver/ows	Côte d'Ivoire géoportail	ci
+https://geoportail.cm/geoserver/ows	Cameroun	cm
+https://geoportail.cd/geoserver/ows	RDC	cd
+https://geo.mineral.cd/geoserver/ows	RDC	cd
+https://geoportail.mg/geoserver/ows	Madagascar	mg
+https://geonode.bngrc.mg/geoserver/ows	BNGRC Madagascar	mg
+https://geonode.dmc.gov.et/geoserver/ows	x	et
+https://mozgis.gov.mz/geoserver/ows	Mozambique MozGIS	mz
+https://www.mozgis.gov.mz/geoserver/ows	Mozambique MozGIS	mz
+https://geonode.ingd.gov.mz/geoserver/ows	INGD Mozambique	mz
+https://geonode.ingc.gov.mz/geoserver/ows	INGC Mozambique	mz
+https://zmb-geowb.hub.arcgis.com/geoserver/ows	x	zm
+https://nsdi.mlnr.gov.zm/geoserver/ows	Zambia NSDI	zm
+https://znsdi.mlnr.gov.zm/geoserver/ows	Zambia NSDI	zm
+https://geonode.zamstats.gov.zm/geoserver/ows	ZamStats	zm
+https://digitalearthafrica.org/geoserver/ows	DE Africa	za
+https://geoserver.digitalearth.africa/geoserver/ows	Digital Earth Africa	za
+https://maps.digitalearth.africa/geoserver/ows	Digital Earth Africa	za
+https://geoserver.sasscal.org/geoserver/ows	SASSCAL	na
+https://sasscal.org/geoserver/ows	SASSCAL	na
+https://data.sasscal.org/geoserver/ows	SASSCAL	na
+https://geonode.sasscal.org/geoserver/ows	SASSCAL	na
+https://www.eis.gov.na/geoserver/ows	x	na
+https://geofind.nsa.org.na/geoserver/ows	Namibia Statistics Agency	na
+https://digitalnamibia.nsa.org.na/geoserver/ows	Namibia Statistics Agency	na
+https://geoserver.nsa.org.na/geoserver/ows	Namibia Statistics Agency	na
+https://geonode.statsbots.org.bw/geoserver/ows	Statistics Botswana	bw
+https://geoportal.bw/geoserver/ows	Botswana	bw
+https://geonode.zimstat.co.zw/geoserver/ows	ZIMSTAT	zw
+https://zimgeoportal.org.zw/geoserver/ows	Zimbabwe geoportal	zw
+https://geonode.rw/geoserver/ows	Rwanda	rw
+https://geodata.rw/geoserver/ows	Rwanda geodata	rw
+https://geoportal.rlma.rw/geoserver/ows	Rwanda Land Authority	rw
+https://rwanda.geoportal.gov.rw/geoserver/ows	Rwanda	rw
+https://geodata.gov.rw/geoserver/ows	Rwanda	rw
+https://geo.statistics.gov.rw/geoserver/ows	NISR Rwanda	rw
+https://bi.geoportal.bi/geoserver/ows	Burundi	bi
+https://geoportal.southsudan.net/geoserver/ows	South Sudan	ss
+https://geoportal.sl/geoserver/ows	Sierra Leone	sl
+https://geonode.statistics.sl/geoserver/ows	Stats SL	sl
+https://liberia.geonode.org/geoserver/ows	Liberia	lr
+https://geonode.lisgis.gov.lr/geoserver/ows	LISGIS Liberia	lr
+https://geoportal.gambia.gm/geoserver/ows	Gambia	gm
+https://geoserver.sanbi.org/geoserver/ows	SANBI	za
+https://bgis.sanbi.org/geoserver/ows	SANBI BGIS	za
+https://gis.saeon.ac.za/geoserver/ows	SAEON	za
+https://geoserver.saeon.ac.za/geoserver/ows	SAEON	za
+https://maps.saeon.ac.za/geoserver/ows	SAEON	za
+https://spatialdata.saeon.ac.za/geoserver/ows	SAEON	za
+https://ocims.environment.gov.za/geoserver/ows	OCIMS South Africa (oceans and coasts information)	za
+https://www.ocims.gov.za/geoserver/ows	OCIMS South Africa (oceans and coasts information)	za
+https://geoserver.ocims.gov.za/geoserver/ows	OCIMS South Africa	za
+https://maps.geoscience.org.za/geoserver/ows	Council for Geoscience	za
+https://geonode.csir.co.za/geoserver/ows	CSIR	za
+https://greenbook.co.za/geoserver/ows	CSIR Green Book	za
+https://geoserver.afis.co.za/geoserver/ows	AFIS (CSIR fire information)	za
+https://sarva.saeon.ac.za/geoserver/ows	SARVA	za
+https://geoss.africa/geoserver/ows	x	za
+https://geonode.uneca.org/geoserver/ows	UNECA	et
+https://ecastats.uneca.org/geoserver/ows	UNECA	et
+https://africageoportal.uneca.org/geoserver/ows	UNECA	et
+https://geoinfo.uneca.org/geoserver/ows	UNECA	et
+https://aims.afdb.org/geoserver/ows	AfDB	ci
+https://geonode.oss-online.org/geoserver/ows	OSS (Sahara and Sahel Observatory)	tn
+https://www.oss-online.org/geoserver/ows	OSS	tn
+https://geoportal.oss-online.org/geoserver/ows	OSS	tn
+https://agrhymet.cilss.int/geoserver/ows	AGRHYMET	ne
+https://geoportail.agrhymet.ne/geoserver/ows	AGRHYMET	ne
+https://sig.agrhymet.ne/geoserver/ows	AGRHYMET	ne
+https://geonode.wascal.org/geoserver/ows	WASCAL	gh
+https://wascal-dataportal.org/geoserver/ows	WASCAL	gh
+https://geoportal.wascal.org/geoserver/ows	WASCAL	gh
+https://geonode.ecowas.int/geoserver/ows	ECOWAS	ng
+https://ecowrex.org/geoserver/ows	ECOWREX (ECOWAS renewable energy observatory)	cv
+https://www.ecowrex.org/geoserver/ows	ECOWREX	cv
+https://sadc-gmi.org/geoserver/ows	SADC GMI	za
+https://sadc-gip.org/geoserver/ows	SADC Groundwater Information Portal	za
+https://gip.sadc-gmi.org/geoserver/ows	SADC Groundwater Information Portal	za
+https://geonode.nilebasin.org/geoserver/ows	Nile Basin Initiative	ug
+https://nbi.nilebasin.org/geoserver/ows	Nile Basin Initiative	ug
+https://ikp.nilebasin.org/geoserver/ows	Nile Basin Initiative	ug
+https://geoportal.lvbcom.org/geoserver/ows	Lake Victoria Basin Commission	ke
+https://okacom.org/geoserver/ows	OKACOM	bw
+https://geonode.cicos.int/geoserver/ows	CICOS	cd
+https://geoportal.zambezicommission.org/geoserver/ows	ZAMCOM	zw
+https://zamwis.zambezicommission.org/geoserver/ows	ZAMCOM ZAMWIS	zw
+https://geonode.limpopo.org/geoserver/ows	LIMCOM	mz
+https://geoserver.abn.ne/geoserver/ows	ABN Niger Basin Authority	ne
+https://sierraleone.geonode.org/geoserver/ows	x	sl
+https://kenya.rcmrd.org/geoserver/ows	x	ke
+https://gis.knbs.or.ke/geoserver/ows	KNBS	ke
+https://geoportal.knbs.or.ke/geoserver/ows	KNBS	ke
+https://nlims.go.ke/geoserver/ows	x	ke
+https://geoportal.nlc.or.ke/geoserver/ows	NLC Kenya	ke
+https://kenyaspacegency.go.ke/geoserver/ows	KSA	ke
+https://geoportal.ksa.go.ke/geoserver/ows	Kenya Space Agency	ke
+https://maps.nema.go.ke/geoserver/ows	NEMA	ke
+https://geoportal.kws.go.ke/geoserver/ows	KWS	ke
+https://geoportal.kfs.go.ke/geoserver/ows	KFS	ke
+https://geonode.tanzania.go.tz/geoserver/ows	x	tz
+https://geoportal.ardhi.go.tz/geoserver/ows	x	tz
+https://geoportal.gst.go.tz/geoserver/ows	Geological Survey of Tanzania	tz
+https://www.gmis-tanzania.com/geoserver/ows	Tanzania GMIS	tz
+https://zansdi.go.tz/geoserver/ows	Zanzibar SDI	tz
+https://geonode.zansea.org/geoserver/ows	x	tz
+https://dar.ramanihuria.org/geoserver/ows	Ramani Huria	tz
+https://geonode.resilienceacademy.ac.tz/geoserver/ows	Resilience Academy Tanzania (climate risk database)	tz
+https://geonode.ramani.go.tz/geoserver/ows	x	tz
+https://geoportal.mwe.go.ug/geoserver/ows	MWE Uganda	ug
+https://gis.mwe.go.ug/geoserver/ows	x	ug
+https://geoportal.nfa.go.ug/geoserver/ows	x	ug
+https://geonode.ansd.sn/geoserver/ows	ANSD	sn
+https://geoportail.anat.sn/geoserver/ows	ANAT Sénégal	sn
+https://geonode.cse.sn/geoserver/ows	CSE Sénégal	sn
+https://www.cse.sn/geoserver/ows	CSE Sénégal	sn
+https://geoportail.gouv.ml/geoserver/ows	Mali	ml
+https://geoportail.gouv.ne/geoserver/ows	Niger	ne
+https://geoportail.gouv.tg/geoserver/ows	Togo	tg
+https://geoportail.tg/geoserver/ows	Togo	tg
+https://geodata.gouv.tg/geoserver/ows	Togo	tg
+https://geoportail.gov.mr/geoserver/ows	Mauritanie	mr
+https://geoportail.gouv.ga/geoserver/ows	Gabon	ga
+https://geoportail.gouv.cg/geoserver/ows	Congo	cg
+https://geoportail.gouv.td/geoserver/ows	Tchad	td
+https://sidrc.cd/geoserver/ows	x	cd
+https://rgc.cd/geoserver/ows	Référentiel Géographique Commun RDC	cd
+https://www.rgc.cd/geoserver/ows	Référentiel Géographique Commun RDC	cd
+https://cod-forest-atlas.org/geoserver/ows	x	cd
+https://geoportail.ondr.dz/geoserver/ows	x	dz
+https://geoportail.asal.dz/geoserver/ows	ASAL Algérie	dz
+https://geoportail.inct.mdn.dz/geoserver/ows	INCT Algérie	dz
+https://geoportail.gov.ma/geoserver/ows	Maroc	ma
+https://geoportail.ancfcc.gov.ma/geoserver/ows	ANCFCC Maroc	ma
+https://geo.environnement.gov.ma/geoserver/ows	Maroc environnement	ma
+https://geoportail.tn/geoserver/ows	Tunisie	tn
+https://geoportail.onagri.tn/geoserver/ows	ONAGRI Tunisie	tn
+https://www.agridata.tn/geoserver/ows	Agridata Tunisie	tn
+https://catalog.agridata.tn/geoserver/ows	Agridata Tunisie	tn
+https://geoportal.gov.eg/geoserver/ows	Egypt	eg
+https://geoportal.capmas.gov.eg/geoserver/ows	CAPMAS Egypt	eg
+https://geoportal.mwri.gov.eg/geoserver/ows	x	eg
+https://geoportal.gov.ly/geoserver/ows	x	ly
+https://geoportal.gov.sd/geoserver/ows	x	sd
+https://geoportal.govmu.org/geoserver/ows	Mauritius	mu
+https://geonode.statsmauritius.govmu.org/geoserver/ows	x	mu
+https://webgis.gov.sc/geoserver/ows	Seychelles	sc
+https://geoportal.gov.sc/geoserver/ows	Seychelles	sc
+https://geonode.cv/geoserver/ows	Cabo Verde	cv
+https://idecv.gov.cv/geoserver/ows	IDE-CV Cabo Verde	cv
+https://www.idecv.gov.cv/geoserver/ows	IDE-CV Cabo Verde	cv
+https://geoserver.idecv.gov.cv/geoserver/ows	IDE-CV	cv
+https://geonode.ine.gov.ao/geoserver/ows	x	ao
+https://idea.gov.ao/geoserver/ows	IDEA Angola	ao
+https://geoportal.ine.gov.mz/geoserver/ows	x	mz
+https://cenacarta.com/geoserver/ows	CENACARTA Mozambique	mz
+https://www.cenacarta.com/geoserver/ows	CENACARTA Mozambique	mz
+https://geonode.cenacarta.gov.mz/geoserver/ows	x	mz
+https://geoportal.gov.ls/geoserver/ows	Lesotho	ls
+https://geoportal.gov.sz/geoserver/ows	Eswatini	sz
+https://geoportal.mesa.rcmrd.org/geoserver/ows	x	ke
+https://gmes.rcmrd.org/geoserver/ows	GMES RCMRD	ke
+https://eahazardswatch.icpac.net/geoserver/ows	x	ke
+https://droughtwatch.icpac.net/geoserver/ows	x	ke
+https://cropmonitor.icpac.net/geoserver/ows	x	ke
+https://geonode.ocha.so/geoserver/ows	x	so
+https://faoswalim.org/geoserver/ows	FAO SWALIM Somalia	so
+https://spatial.faoswalim.org/geoserver/ows	FAO SWALIM Somalia	so
+https://geonode.faoswalim.org/geoserver/ows	FAO SWALIM	so
+https://geoserver.elsenburg.com/geoserver/ows	x	za
+https://geoserver.sansa.org.za/geoserver/ows	SANSA	za
+https://afrigis.services/geoserver/ows	x	za
+https://mapservice.environment.gov.za/geoserver/ows	x	za
+https://dffeportal.environment.gov.za/geoserver/ows	x	za
+https://www.dws.gov.za/geoserver/ows	x	za
+https://geoserver.nrf.ac.za/geoserver/ows	x	za
+https://ngds.cgs.org.za/geoserver/ows	x	za
+https://geoserver.openup.org.za/geoserver/ows	OpenUp	za
+https://geo.wazimap.co.za/geoserver/ows	Wazimap	za
+https://geoserver.wazimap.co.za/geoserver/ows	Wazimap	za
+https://mapit.openup.org.za/geoserver/ows	x	za
+https://geoserver.vulekamali.gov.za/geoserver/ows	x	za
+https://geoportal.nigeria.gov.ng/geoserver/ows	x	ng
+https://nsdi.gov.ng/geoserver/ows	x	ng
+https://geoserver.ehealthafrica.org/geoserver/ows	eHealth Africa	ng
+https://geonode.ehealthafrica.org/geoserver/ows	eHealth Africa	ng
+https://vts.eocng.org/geoserver/ows	x	ng
+https://geonode.energydata.gh/geoserver/ows	x	gh
+https://energyaccess.gov.gh/geoserver/ows	x	gh
+https://geoportal.lc.gov.gh/geoserver/ows	x	gh
+https://ghana-forest.org/geoserver/ows	x	gh
+https://geoserver.mofa.gov.gh/geoserver/ows	x	gh

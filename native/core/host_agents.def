@@ -57,6 +57,9 @@ HOST_AGENT_KIND(HA_SEC,         "JapanOSINT/1.0 research (%CONTACT%)")
 
 /* ── token and contact-URL blocks (was UA_OVERRIDE) ────────────────────── */
   HOST_AGENT("data.humdata.org", HA_RCORP)
+  /* MAS serves its Solr JSON APIs as HTML to an agent with no browser-compatible
+   * prefix. Measured 2026-12-31 (batch 113, sgreg). */
+  HOST_AGENT("www.mas.gov.sg", HA_COMPAT)
   /* Same token block as HDX. Measured 2026-08-24:
    *     engine UA (contains "OSINT")  520
    *     the agent below                200

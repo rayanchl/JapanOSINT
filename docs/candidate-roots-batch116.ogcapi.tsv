@@ -1,0 +1,644 @@
+root	cc	publisher	api_title	collections	note
+https://api.pdok.nl/kadaster/3d-basisvoorziening/ogc/v1	nl	PDOK (Netherlands national geodata platform)	3D Basisvoorziening	8	
+https://api.pdok.nl/kadaster/3d-geluid/ogc/v1	nl	PDOK (Netherlands national geodata platform)	3D Geluid	3	
+https://api.pdok.nl/kadaster/3d-basisvoorziening-terugmeldingen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	3D Terugmeldingen	1	
+https://api.pdok.nl/dienst-der-hydrografie/aansluitende-zone-volgens-unclos-noordzee/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Aansluitende zone volgens UNCLOS - Noordzee (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/kadaster/brk-administratieve-eenheden/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Administratieve Eenheden (INSPIRE geharmoniseerd)	2	
+https://api.pdok.nl/kadaster/adressen-geharmoniseerd/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Adressen (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/ienw/agglomeraties-omgevingslawaai-geharmoniseerd/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Agglomeraties gemeenten inclusief bevolkingsaantallen volgens Richtlijn Omgevingslawaai 2022 (INSPIRE geharmoniseerd) 	1	
+https://api.pdok.nl/kadaster/bag-terugmeldingen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	BAG Terugmeldingen	1	
+https://api.pdok.nl/kadaster/bgt-terugmeldingen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	BGT Terugmeldingen	1	
+https://api.pdok.nl/tno/bro-grondwatermonitoring-in-samenhang-karakteristieken/ogc/v1	nl	PDOK (Netherlands national geodata platform)	BRO - Grondwatermonitoring (GM) in samenhang - karakteristieken	7	
+https://api.pdok.nl/kadaster/brt-achtergrondkaart/ogc/v1	nl	PDOK (Netherlands national geodata platform)	BRT Achtergrondkaart	0	NO_COLLECTIONS 404 b'404 page not found\n'
+https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1	nl	PDOK (Netherlands national geodata platform)	BRT TOP10NL	32	
+https://api.pdok.nl/kadaster/brt-terugmeldingen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	BRT Terugmeldingen	1	
+https://api.pdok.nl/kadaster/bag/ogc/v2	nl	PDOK (Netherlands national geodata platform)	Basisregistratie Adressen en Gebouwen	6	
+https://api.pdok.nl/rvo/gewaspercelen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Basisregistratie Gewaspercelen (BRP) 	1	
+https://api.pdok.nl/kadaster/bgt/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Basisregistratie Grootschalige Topografie	49	
+https://api.pdok.nl/rce/beschermde-gebieden-cultuurhistorie/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Beschermde Gebieden - Cultuurhistorie (INSPIRE geharmoniseerd) 	2	
+https://api.pdok.nl/kadaster/brk-bestuurlijke-gebieden/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Bestuurlijke Gebieden	3	
+https://api.pdok.nl/kadaster/bgt-kwaliteitsbevindingen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Bevindingen BGT-Kwaliteitsdashboard	1	
+https://api.pdok.nl/dienst-der-hydrografie/blokindeling-nederlands-continentaal-plat/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Blokindeling van het Nederlands Continentaal Plat volgens de Mijnbouwwet en Grensgebied volgens de Aanvullende Overeenkomst bij het Eems-Dollardverdrag (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/kadaster/brt-bodemgebruik/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Bodemgebruik - Land Cover (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/tno/bro-bodemkaart/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Bodemkaart	0	NO_COLLECTIONS 404 b'404 page not found\n'
+https://api.pdok.nl/cbs/bestand-bodemgebruik-2010/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Bestand Bodemgebruik 2010	1	
+https://api.pdok.nl/cbs/bestand-bodemgebruik-2015/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Bestand Bodemgebruik 2015	1	
+https://api.pdok.nl/cbs/bestand-bodemgebruik-2017/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Bestand Bodemgebruik 2017	1	
+https://api.pdok.nl/cbs/bevolkingskernen-2011/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Bevolkingskernen 2011	1	
+https://api.pdok.nl/cbs/bevolkingskernen-2021/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Bevolkingskernen 2021	1	
+https://api.pdok.nl/cbs/landuse/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Existing Land Use (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/cbs/gebiedsindelingen-historisch/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Gebiedsindelingen 1995-2015	60	
+https://api.pdok.nl/cbs/gebiedsindelingen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Gebiedsindelingen 2016 t/m heden	63	
+https://api.pdok.nl/cbs/postcode4/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Postcode4 statistieken	1	
+https://api.pdok.nl/cbs/postcode6/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Postcode6 statistieken	1	
+https://api.pdok.nl/cbs/vierkantstatistieken100m/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Vierkantstatistieken 100m	1	
+https://api.pdok.nl/cbs/vierkantstatistieken500m/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Vierkantstatistieken 500m	1	
+https://api.pdok.nl/cbs/wijken-en-buurten-2023/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Wijken en Buurten 2023	3	
+https://api.pdok.nl/cbs/wijken-en-buurten-2024/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Wijken en Buurten 2024	3	
+https://api.pdok.nl/cbs/wijken-en-buurten-2025/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Wijken en Buurten 2025	3	
+https://api.pdok.nl/cbs/wijken-en-buurten-2026/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Wijken en Buurten 2026 versie 0	3	
+https://api.pdok.nl/cbs/wijken-en-buurten-historisch/ogc/v1	nl	PDOK (Netherlands national geodata platform)	CBS Wijken en Buurten historisch	3	
+https://api.pdok.nl/rws/digitaal-topografisch-bestand/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Digitaal Topografisch Bestand	3	
+https://api.pdok.nl/dienst-der-hydrografie/eemsmonding-volgens-eems-dollardverdrag/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Eemsmonding volgens het Eems-Dollardverdrag (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/dienst-der-hydrografie/exclusieve-economische-zone-volgens-unclos-noordzee/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Exclusieve Economische Zone volgens UNCLOS - Noordzee (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/rvo/fysisch-geografische-regios/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Fysisch Geografische Regio's	1	
+https://api.pdok.nl/rws/overstromingen-risicogebied/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Gebieden met Natuurrisico's - Overstromingen - Risicogebied - Richtlijn Overstromingsrisico's (ROR) (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/rws/overstromingen-gebeurtenis/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Gebieden met natuurrisico's - Overstromingen - Geobserveerde gebeurtenis - Richtlijn Overstromingsrisico's (ROR) (INSPIRE geharmoniseerd) 	1	
+https://api.pdok.nl/rws/overstromingen-gevarengebied/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Gebieden met natuurrisico's - Overstromingen - Gevarengebied - Richtlijn Overstromingsrisico's (ROR) (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/rws/overstromingen-risicogebied/ogc/v2	nl	PDOK (Netherlands national geodata platform)	Gebieden met natuurrisico's - Overstromingen - Risicogebied - Richtlijn Overstromingsrisico's (ROR) (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/rws/kwetsbaar-gebied-agglomeraties/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Gebiedsbeheer eenheden - Kwetsbaar gebied - Agglomeraties - RSA (INSPIRE geharmoniseerd) 	1	
+https://api.pdok.nl/rws/kwetsbaar-gebied/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Gebiedsbeheer eenheden - Kwetsbaar gebied - RSA (INSPIRE geharmoniseerd) 	1	
+https://api.pdok.nl/kadaster/gebouwen-geharmoniseerd/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Gebouwen (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/kadaster/brt-geografische-namen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Geografische Namen (INSPIRE geharmoniseerd)	5	
+https://api.pdok.nl/dienst-der-hydrografie/geografische-namen-nat-nederland/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Geografische Namen (Nat) - Nederland (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/kadaster/omgevingswet-geometrieen/ogc/v2	nl	PDOK (Netherlands national geodata platform)	Geometrieën Omgevingswet API	10	
+https://api.pdok.nl/rvo/gesloten-gebieden-visserij/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Gesloten Gebieden voor Visserij	1	
+https://api.pdok.nl/rvo/gewaspercelen-geharmoniseerd/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Gewaspercelen (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/rvo/habitatrichtlijn-verspreiding-typen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Habitatrichtlijn verspreiding van habitattypen	1	
+https://api.pdok.nl/rvo/habitatrichtlijn-verspreiding-soorten/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Habitatrichtlijn verspreiding van soorten	1	
+https://api.pdok.nl/ienw/hoofd-luchtvervoersnetwerk-omgevingslawaai-geharmoniseerd/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Hoofd Luchtvervoersnetwerk volgens Richtlijn Omgevingslawaai 2022 (INSPIRE geharmoniseerd) 	1	
+https://api.pdok.nl/ienw/hoofdspoorwegen-omgevingslawaai-geharmoniseerd/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Hoofd spoorwegen volgens Richtlijn Omgevingslawaai 2022 (INSPIRE geharmoniseerd) 	1	
+https://api.pdok.nl/ienw/hoofdwegen-omgevingslawaai-geharmoniseerd/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Hoofdwegen volgens Richtlijn Omgevingslawaai 2022 (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/cbs/human-health-statistics/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Human Health Statistics Netherlands (INSPIRE geharmoniseerd)	2	
+https://api.pdok.nl/kadaster/brt-hydrografie/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Hydrografie (INSPIRE geharmoniseerd)	17	
+https://api.pdok.nl/rws/hydrografie-netwerk/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Hydrografie - Netwerk - NHI (INSPIRE geharmoniseerd) 	2	
+https://api.pdok.nl/rvo/indicatieve-aandachtsgebieden-funderingsproblematiek/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Indicatieve aandachtsgebieden funderingsproblematiek	1	
+https://api.pdok.nl/rvo/invasieve-exoten-geharmoniseerd/ogc/v2	nl	PDOK (Netherlands national geodata platform)	Invasieve Exoten (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/rvo/krm-beschermde-gebieden/ogc/v1	nl	PDOK (Netherlands national geodata platform)	KRM Beschermde Gebieden	1	
+https://api.pdok.nl/rvo/kaderrichtlijn-mariene-strategie-geharmoniseerd/ogc/v1	nl	PDOK (Netherlands national geodata platform)	KRM beschermde gebieden (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/kadaster/brk-kadastrale-kaart/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Kadastrale Kaart	5	
+https://api.pdok.nl/kadaster/brk-kadastrale-percelen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Kadastrale Percelen (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/rws/kaderrichtlijn-mariene-strategie/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Kaderrichtlijn Mariene Strategie Nederland	3	
+https://api.pdok.nl/dienst-der-hydrografie/maritieme-grenzen-basislijn-noordzee/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Maritieme grenzen - basislijn Noordzee (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/dienst-der-hydrografie/maritieme-grenzen-zeegrenzen-noordzee/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Maritieme grenzen - zeegrenzen Noordzee  (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/rvo/mossel-en-oesterhabitats/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Mossel- en oesterhabitats 	1	
+https://api.pdok.nl/rvo/mosselzaadinvanginstallaties/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Mosselzaadinvanginstallaties 	1	
+https://api.pdok.nl/rvo/nationaal-beschermde-gebieden-cdda/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Nationaal Beschermde Gebieden (CDDA)	1	
+https://api.pdok.nl/rws/nationaal-hydrologisch-instrumentarium-netwerkschematisatie/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Nationaal Hydrologisch Instrumentarium (NHI)	2	
+https://api.pdok.nl/rws/nationaal-wegenbestand-vaarwegen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Nationaal wegenbestand - vaarwegen - Vaarwegvakken en kilometerpunten (NWB) 	2	
+https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Nationaal wegenbestand - wegen - Wegvakken en hectometerpunten (NWB) 	2	
+https://api.pdok.nl/rvo/nationale-parken/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Nationale Parken 	1	
+https://api.pdok.nl/rvo/nationale-parken-geharmoniseerd/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Nationale Parken (INSPIRE Geharmoniseerd) 	1	
+https://api.pdok.nl/rvo/natura2000-geharmoniseerd/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Natura 2000 (INSPIRE geharmoniseerd) 	1	
+https://api.pdok.nl/rvo/natura2000/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Natura 2000	1	
+https://api.pdok.nl/rvo/natuurmeting-op-kaart-2014/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Natuurmeting op Kaart 2014	4	
+https://api.pdok.nl/dienst-der-hydrografie/nederlands-deel-particularly-sensitive-sea-area-waddenzee/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Nederlands deel Particularly Sensitive Sea Area (PSSA) Waddenzee (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/rws/rioolnetwerk-leidingelementen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Nuts- en Overheidsdiensten - Riool - Leidingelementen - RSA (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/rws/rioolnetwerk-milieumanagementvoorziening/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Nuts- en Overheidsdiensten - Riool - Milieu management voorziening - RSA (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/kvk/overheidsdiensten-geharmoniseerd/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Overheidsdiensten (INSPIRE geharmoniseerd)	2	
+https://api.pdok.nl/cbs/population-distribution/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Population Distribution (INSPIRE geharmoniseerd)	3	
+https://api.pdok.nl/rvo/potentieel-warmte-koude-opslagsystemen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Potentieel koude en warmte uit open en gesloten WKO systemen (GJ/ha.jaar) 	3	
+https://api.pdok.nl/rvo/potentiekaart-omgevingswarmte/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Potentiekaart Omgevingswarmte	8	
+https://api.pdok.nl/rvo/potentiekaart-reststromen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Potentiekaart Reststromen: Potentieel biogas & Potentieel houtachtige biomassa per gemeente (GJ/ha.jaar) 	7	
+https://api.pdok.nl/rvo/potentiekaart-restwarmte/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Potentiekaart restwarmte	1	
+https://api.pdok.nl/kadaster/deltaplan-agrarisch-waterbeheer/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Projecten Deltaplan Agrarisch Waterbeheer	2	
+https://api.pdok.nl/kadaster/brk-publiekrechtelijke-beperkingen-wkpb/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Publiekrechtelijke Beperkingen Wkpb	2	
+https://api.pdok.nl/kadaster/rdinfo/ogc/v1	nl	PDOK (Netherlands national geodata platform)	RD info	2	
+https://api.pdok.nl/rvo/referentiepercelen-geharmoniseerd/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Referentiepercelen (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/rvo/referentiepercelen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Referentiepercelen	1	
+https://api.pdok.nl/rws/richtlijn-stedelijk-afvalwater/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Richtlijn Stedelijk Afvalwater (RSA)	4	
+https://api.pdok.nl/rws/scheepvaart-verkeersscheidingsstelsel-noordzee/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Scheepvaart Verkeersscheidingsstelsel Noordzee (Nederlands Continentaal Plat)	5	
+https://api.pdok.nl/rvo/schelpdierpercelen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Schelpdierpercelen 	1	
+https://api.pdok.nl/rvo/schelpdierpercelen-geharmoniseerd/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Schelpdierpercelen (INSPIRE geharmoniseerd) 	1	
+https://api.pdok.nl/prorail/spoorwegen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Spoorwegen	7	
+https://api.pdok.nl/cbs/statistical-units-vector/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Statistical Units Vector (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/rioned/beheer-stedelijk-watersystemen-gwsw/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Stedelijk Water (Riolering)	8	
+https://api.pdok.nl/dienst-der-hydrografie/territoriale-zee-volgens-unclos-noordzee/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Territoriale Zee volgens UNCLOS - Noordzee (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/defensie/luchtvaartobstakels-terugmeldingen/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Terugmeldingen op luchtvaartobstakels (AERO)	1	
+https://api.pdok.nl/rws/vaarweg-netwerk-data-service-bevaarbaarheid/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Vaarweg Netwerk Data Service - bevaarbaarheid 	1	
+https://api.pdok.nl/rws/vaarwegmarkeringen-nederland/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Vaarwegmarkeringen Nederland 	2	
+https://api.pdok.nl/kadaster/brt-vervoersnetwerken/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Vervoersnetwerken (INSPIRE geharmoniseerd)	9	
+https://api.pdok.nl/rws/vervoersnetwerken-vaarwegen-netwerk/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Vervoersnetwerken - Vaarwegen - Netwerk (INSPIRE geharmoniseerd)	7	
+https://api.pdok.nl/rws/vervoersnetwerken-waterwegen-netwerk/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Vervoersnetwerken - Waterwegen - Netwerk (INSPIRE geharmoniseerd)	7	
+https://api.pdok.nl/rws/vervoersnetwerken-wegen-netwerk/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Vervoersnetwerken - Wegen - Netwerk (INSPIRE geharmoniseerd)	4	
+https://api.pdok.nl/cbs/vierkant-1km-laea/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Vierkant 1 kilometer bij 1 kilometer Nederland LAEA	1	
+https://api.pdok.nl/cbs/vierkant-500m/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Vierkant 500 meter bij 500 meter Nederland	1	
+https://api.pdok.nl/rvo/visserijmaatregelen-noordzee-geharmoniseerd/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Visserijmaatregelen Noordzee (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/rvo/visserijmaatregelen-noordzee/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Visserijmaatregelen Noordzee	1	
+https://api.pdok.nl/rvo/vogelrichtlijn-verspreiding-soorten/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Vogelrichtlijn verspreiding van soorten	1	
+https://api.pdok.nl/rvo/vogelrichtlijn-verspreidingsgebied-soorten/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Vogelrichtlijn verspreidingsgebied van soorten	1	
+https://api.pdok.nl/hwh/waterschappen-hydrografie/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Waterschappen Hydrografie (INSPIRE geharmoniseerd) 	8	
+https://api.pdok.nl/hwh/waterschappen-keringen-imwa/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Waterschappen Keringen IMWA	27	
+https://api.pdok.nl/hwh/waterschappen-kunstwerken-imwa/ogc/v2	nl	PDOK (Netherlands national geodata platform)	Waterschappen Kunstwerken IMWA	18	
+https://api.pdok.nl/hwh/waterschappen-oppervlaktewateren-imwa/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Waterschappen Oppervlaktewateren IMWA	5	
+https://api.pdok.nl/hwh/waterschappen-waterbeheergebieden-imwa/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Waterschappen Waterbeheergebieden IMWA	7	
+https://api.pdok.nl/hwh/waterschappen-waterketen-damo/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Waterschappen Waterketen DAMO	18	
+https://api.pdok.nl/rioned/waterschappen-waterketen-gwsw/ogc/v1_0	nl	PDOK (Netherlands national geodata platform)	Waterschappen Waterketen GWSW 	14	
+https://api.pdok.nl/hwh/waterschappen-zoneringen-imwa/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Waterschappen Waterstaatskundige zoneringen waterstaatswerk IMWA	8	
+https://api.pdok.nl/rws/weggegevens/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Weggegevens (WEGGEG)	2	
+https://api.pdok.nl/rvo/wetlands-geharmoniseerd/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Wetlands (INSPIRE Geharmoniseerd) 	1	
+https://api.pdok.nl/rvo/wetlands/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Wetlands	1	
+https://api.pdok.nl/rvo/windsnelheden/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Windsnelheden 100m hoogte	1	
+https://api.pdok.nl/kadaster/brt-zeegebieden/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Zeegebieden (INSPIRE geharmoniseerd)	4	
+https://api.pdok.nl/dienst-der-hydrografie/zones-eu-gemeenschappelijk-visserijbeleid/ogc/v1	nl	PDOK (Netherlands national geodata platform)	Zones volgens EU Gemeenschappelijk Visserijbeleid tot 3M en 6M (INSPIRE geharmoniseerd)	1	
+https://api.pdok.nl/rws/productie-en-industrie-productie-installaties/ogc/v1	nl	PDOK (Netherlands national geodata platform)	productie-en-industrie-productie-installaties	2	
+https://api.pdok.nl/rws/productie-en-industrie-productiefaciliteiten/ogc/v1	nl	PDOK (Netherlands national geodata platform)	productie-en-industrie-productiefaciliteiten	6	
+https://ogc-api.nrw.de/inspire-lc-zfum/v1	de	Geobasis NRW (North Rhine-Westphalia)	Ausnahme des Umbruchverbots für Zwischenfrüchte im Rheinland in NRW	1	
+https://ogc-api.nrw.de/inspire-lu-ble/v1	de	Geobasis NRW (North Rhine-Westphalia)	Beantragte und als förderfähig festgestellte Landschaftselemente in NRW	1	
+https://ogc-api.nrw.de/inspire-lu-ts/v1	de	Geobasis NRW (North Rhine-Westphalia)	Beantragte und als förderfähig festgestellte Teilschläge in NRW	1	
+https://ogc-api.nrw.de/inspire-am-bergbauberechtigungen/v1	de	Geobasis NRW (North Rhine-Westphalia)	Bergbauberechtigungen in NRW	1	
+https://ogc-api.nrw.de/brgnrw/v1	de	Geobasis NRW (North Rhine-Westphalia)	Bohrungen in NRW	3	
+https://ogc-api.nrw.de/inspire-lc-dgl/v1	de	Geobasis NRW (North Rhine-Westphalia)	Dauergrünland in NRW	1	
+https://ogc-api.nrw.de/inspire-lc-fb/v1	de	Geobasis NRW (North Rhine-Westphalia)	Feldblöcke in NRW	1	
+https://ogc-api.nrw.de/inspire-us-feuerwehr/v1	de	Geobasis NRW (North Rhine-Westphalia)	Feuerwehrleitstellen in NRW	1	
+https://ogc-api.nrw.de/inspire-nz-gdu/v1	de	Geobasis NRW (North Rhine-Westphalia)	GDU Bürgerversion	2	
+https://ogc-api.nrw.de/inspire-lc-topup/v1	de	Geobasis NRW (North Rhine-Westphalia)	Gebiete mit besonderen umweltspezifischen Einschränkungen in NRW (TopUp)	1	
+https://ogc-api.nrw.de/inspire-lc-umwe/v1	de	Geobasis NRW (North Rhine-Westphalia)	Gebiete mit umweltspezifischen Einschränkungen in NRW	1	
+https://ogc-api.nrw.de/3dg/v1	de	Geobasis NRW (North Rhine-Westphalia)	Gebäude in NRW (Level of Detail 2)	1	
+https://ogc-api.nrw.de/inspire-ge-geoelektrik/v1	de	Geobasis NRW (North Rhine-Westphalia)	Geoelektrische Kartierung in NRW	2	
+https://ogc-api.nrw.de/inspire-am-geotope	de	Geobasis NRW (North Rhine-Westphalia)	Geotopkataster: Geotope in Nordrhein-Westfalen	2	
+https://ogc-api.nrw.de/grid_observation/v1	de	Geobasis NRW (North Rhine-Westphalia)	Grid Observation	2	
+https://ogc-api.nrw.de/inspire-lc-fbhist/v1	de	Geobasis NRW (North Rhine-Westphalia)	Historische Feldblöcke in NRW	1	
+https://ogc-api.nrw.de/inspire-lc-lehist/v1	de	Geobasis NRW (North Rhine-Westphalia)	Historische Landschaftselemente in NRW	1	
+https://ogc-api.nrw.de/inspire-lu-blehist/v1	de	Geobasis NRW (North Rhine-Westphalia)	Historische beantragte und als förderfähig festgestellte Landschaftselemente in NRW (ab 2019)	1	
+https://ogc-api.nrw.de/inspire-lu-tshist/v1	de	Geobasis NRW (North Rhine-Westphalia)	Historische beantragte und als förderfähig festgestellte Teilschläge in NRW (ab 2019)	1	
+https://ogc-api.nrw.de/inspire-ge-hk100/v1	de	Geobasis NRW (North Rhine-Westphalia)	Hydrogeologische Karte 1:100.000	5	
+https://ogc-api.nrw.de/hk50/v1	de	Geobasis NRW (North Rhine-Westphalia)	Hydrogeologische Karte von Nordrhein- Westfalen 1:50.000	31	
+https://ogc-api.nrw.de/ismoor/v1	de	Geobasis NRW (North Rhine-Westphalia)	Informationssystem Moorboden Nordrhein-Westfalen	3	
+https://ogc-api.nrw.de/erdbebenereignisse/v1	de	Geobasis NRW (North Rhine-Westphalia)	Katalog der Erdbebenereignisse in Nordrhein-Westfalen und Umgebung seit 1980	1	
+https://ogc-api.nrw.de/inspire-us-kindergarten/v1	de	Geobasis NRW (North Rhine-Westphalia)	Kindertageseinrichtungen in NRW	1	
+https://ogc-api.nrw.de/inspire-us-krankenhaus/v1	de	Geobasis NRW (North Rhine-Westphalia)	Krankenhäuser in NRW	1	
+https://ogc-api.nrw.de/inspire-lc-le/v1	de	Geobasis NRW (North Rhine-Westphalia)	Landschaftselemente in NRW	1	
+https://ogc-api.nrw.de/inspire-lc-bena/v1	de	Geobasis NRW (North Rhine-Westphalia)	Landwirtschaftlich benachteiligte Gebiete in NRW	1	
+https://ogc-api.nrw.de/inspire-am-luftreinhaltung/v1	de	Geobasis NRW (North Rhine-Westphalia)	Maßnahmen zur Luftreinhaltung in NRW	2	
+https://ogc-api.nrw.de/inspire-ac-phaenologie/v1	de	Geobasis NRW (North Rhine-Westphalia)	Phänologie der Buche und Eiche	2	
+https://ogc-api.nrw.de/inspire-ge-quellenkataster/v1	de	Geobasis NRW (North Rhine-Westphalia)	Quellenkataster - Quellen in NRW (Referenzdatenbestand)	2	
+https://ogc-api.nrw.de/inspire-mr-rk50fg	de	Geobasis NRW (North Rhine-Westphalia)	Rohstoffkarte 1 : 50 000 Festgestein in NRW	1	
+https://ogc-api.nrw.de/inspire-mr-rk50lg	de	Geobasis NRW (North Rhine-Westphalia)	Rohstoffkarte 1 : 50 000 Lockergestein in NRW	5	
+https://ogc-api.nrw.de/inspire-lu-bplan/v1	de	Geobasis NRW (North Rhine-Westphalia)	Räumliche Pläne nach BauGB	1	
+https://ogc-api.nrw.de/codelist/v1	de	Geobasis NRW (North Rhine-Westphalia)	Schlüssellisten	10	
+https://ogc-api.nrw.de/inspire-us-schule/v1	de	Geobasis NRW (North Rhine-Westphalia)	Schulstandorte in NRW	1	
+https://ogc-api.nrw.de/inspire-ps-schutzgebiete/v1	de	Geobasis NRW (North Rhine-Westphalia)	Schutzgebiete in NRW	9	
+https://ogc-api.nrw.de/seismik/v1	de	Geobasis NRW (North Rhine-Westphalia)	Seismik NRW – Seismische Untersuchungen in Nordrhein-Westfalen	2	
+https://ogc-api.nrw.de/inspire-ge-eas/v1	de	Geobasis NRW (North Rhine-Westphalia)	Seismologische Stationen in NRW (Erdbebenalarmsystem)	1	
+https://ogc-api.nrw.de/solarkataster/v1	de	Geobasis NRW (North Rhine-Westphalia)	Solarkataster	1	
+https://ogc-api.nrw.de/inspire-lc-udgl/v1	de	Geobasis NRW (North Rhine-Westphalia)	Umweltsensibles Dauergrünland in NRW	1	
+https://ogc-api.nrw.de/vup/v1	de	Geobasis NRW (North Rhine-Westphalia)	VUP	1	
+https://ogc-api.nrw.de/inspire-lc-kwas/v1	de	Geobasis NRW (North Rhine-Westphalia)	Wassererosionsgefährdete Gebiete in NRW	1	
+https://ogc-api.nrw.de/inspire-lc-kwind/v1	de	Geobasis NRW (North Rhine-Westphalia)	Winderosionsgefährdete Gebiete in NRW	1	
+https://ogc-api.nrw.de/inspire-lc-zfga/v1	de	Geobasis NRW (North Rhine-Westphalia)	Zwischenfrucht GA 2015 NRW	1	
+https://ogc-api.nrw.de/inspire-lc-zwf/v1	de	Geobasis NRW (North Rhine-Westphalia)	Zwischenfrucht ab Herbsteinsaat 2023 in NRW	1	
+https://ogc-api.nrw.de/inspire-lc-oevf/v1	de	Geobasis NRW (North Rhine-Westphalia)	Ökologische Vorrangflächen in NRW	1	
+https://ogc-api.nrw.de/lika/v1	de	Geobasis NRW (North Rhine-Westphalia)	Daten des Liegenschaftskatasters in NRW	7	
+https://ogc-api.nrw.de/gebref/v1	de	Geobasis NRW (North Rhine-Westphalia)	Gebäudereferenzen	1	
+https://ogc-api.nrw.de/tfis/v1	de	Geobasis NRW (North Rhine-Westphalia)	Touristik und Freizeit Informationssystem NRW (TFIS NRW)	14	
+https://api.hamburg.de/datasets/v1/lod2_hamburg	de	Freie und Hansestadt Hamburg (Urban Data Platform)	3D-Gebäudemodell LoD2-DE Hamburg	1	
+https://api.hamburg.de/datasets/v1/alkis_aufnahmepunkte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	ALKIS - Aufnahmepunkte mit Anmessung	1	
+https://api.hamburg.de/datasets/v1/alkis_aufnahmepunktnester	de	Freie und Hansestadt Hamburg (Urban Data Platform)	ALKIS - Aufnahmepunktnester (Verwaltungspunkt)	1	
+https://api.hamburg.de/datasets/v1/alkis_vereinfacht	de	Freie und Hansestadt Hamburg (Urban Data Platform)	ALKIS - Liegenschaften und Verwaltungseinheiten	6	
+https://api.hamburg.de/datasets/v1/bodenschaetzung	de	Freie und Hansestadt Hamburg (Urban Data Platform)	ALKIS Bodenschätzungskarte Hamburg	7	
+https://api.hamburg.de/datasets/v1/verwaltungsgrenzen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	ALKIS Verwaltungsgrenzen Hamburg	6	
+https://api.hamburg.de/datasets/v1/abfall_recycling	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Abfall und Recycling Hamburg	6	
+https://api.hamburg.de/datasets/v1/escooter	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Abstellflächen und Parkverbotszonen E-Scooter Hamburg	3	
+https://api.hamburg.de/datasets/v1/abwasserentsorgungsgebiet_hamburg_wasser	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Abwasserentsorgungsgebiet HAMBURG WASSER	1	
+https://api.hamburg.de/datasets/v1/abwasserleitungen_waermequelle_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Abwasserleitungen als Wärmequelle - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/abweich_wasserhaushalt	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Abweichung Wasserhaushalt Hamburg	1	
+https://api.hamburg.de/datasets/v1/abwaermequellen_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Abwärmequellen - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/verkehrsinformation	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Aktuelle Verkehrsinformationen Polizei Hamburg	4	
+https://api.hamburg.de/datasets/v1/aktuelle_waermeversorgung_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Aktuelle Wärmeversorgung - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/asd	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Allgemeiner Sozialer Dienst (ASD) Hamburg	1	
+https://api.hamburg.de/datasets/v1/ambulante_pflegedienste	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Ambulante Pflegedienste Hamburg	1	
+https://api.hamburg.de/datasets/v1/freiwilliges_engagement	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Angebote des freiwilligen Engagements Hamburg	3	
+https://api.hamburg.de/datasets/v1/familien_angebote	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Angebote für Familien Hamburg	9	
+https://api.hamburg.de/datasets/v1/jsa	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Angebote und Nutzung der Jugendsozialarbeit Hamburg	1	
+https://api.hamburg.de/datasets/v1/okja	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Angebote und Nutzung der Offenen Kinder- und Jugendarbeit Hamburg	18	
+https://api.hamburg.de/datasets/v1/ied_anlagen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Anlagen nach der Industrieemissions-Richtlinie in Hamburg (IED-Anlagen Hamburg)	1	
+https://api.hamburg.de/datasets/v1/kind_nicht_deutscher_fam_sprache	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Anteile Kinder mit nicht-deutscher Familiensprache in Kitas Hamburg	2	
+https://api.hamburg.de/datasets/v1/aquiferspeicherpotenzial_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Aquiferspeicherpotenzial - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/aubs	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Arten- und Biotopschutz - AuBS (ehem. APRO)	12	
+https://api.hamburg.de/datasets/v1/ausgleichsflaechen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Ausgleichsflächen gemäß Bundesnaturschutzgesetz (Kompensationsverzeichnis) Hamburg	2	
+https://api.hamburg.de/datasets/v1/autobahnkilometrierung	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Autobahnkilometrierung Hamburg	1	
+https://api.hamburg.de/datasets/v1/badegewaesser	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Badegewaesser	2	
+https://api.hamburg.de/datasets/v1/baugenehmigungen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Baugenehmigungen pro Bezirk	2	
+https://api.hamburg.de/datasets/v1/bauschutzbereich_12_luftvg	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bauschutzbereich § 12 LuftVG Hamburg	19	
+https://api.hamburg.de/datasets/v1/baustellen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Baustellen Hamburg	2	
+https://api.hamburg.de/datasets/v1/bplaene	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bebauungspläne Hamburg	2	
+https://api.hamburg.de/datasets/v1/bedarfsumleitungen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bedarfsumleitungen Hamburg	1	
+https://api.hamburg.de/datasets/v1/bedeutungsraeume_fussverkehr	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bedeutungsräume für den Fußverkehr	1	
+https://api.hamburg.de/datasets/v1/begegnungsstaetten_assistenz_sozialpsychiatrie	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Begegnungsstätten Assistenz in der Sozialpsychiatrie Hamburg	1	
+https://api.hamburg.de/datasets/v1/behindertenstellplaetze	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Behindertenstellplätze Hamburg	1	
+https://api.hamburg.de/datasets/v1/beratung_kitabetreuung_kitapflege	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Beratung zur Kindertagesbetreuung und Kindertagespflege Hamburg	2	
+https://api.hamburg.de/datasets/v1/wohnungsnotfaelle	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Beratungsstellen für Wohnungsnotfälle Hamburg	1	
+https://api.hamburg.de/datasets/v1/beratungsstellen_sgb_ii	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Beratungsstellen für kommunale Leistungen nach § 16 a SGB II Hamburg	3	
+https://api.hamburg.de/datasets/v1/beratung_senior_queeren_community_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Beratungsstellen und Gruppenangebote für Senior:innen der queeren Community Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/betreuungsquote_kindertagesbetreuung	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Betreuungsquote Kindertagesbetreuung Hamburg	2	
+https://api.hamburg.de/datasets/v1/statistik_stadtteile_bevoelkerung	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bevölkerungsdaten zu Stadtteilen in Hamburg	14	
+https://api.hamburg.de/datasets/v1/bevoelkerungsprognosen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bevölkerungsprognosen in Hamburg	3	
+https://api.hamburg.de/datasets/v1/bewohnerparkgebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bewohnerparkgebiete Hamburg	1	
+https://api.hamburg.de/datasets/v1/bezirksradrouten_altona	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bezirksradrouten Hamburg Altona (Finales Zielnetz)	1	
+https://api.hamburg.de/datasets/v1/bezirksradrouten_bergedorf	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bezirksradrouten Hamburg Bergedorf (Finales Zielnetz)	2	
+https://api.hamburg.de/datasets/v1/bezirksradrouten_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bezirksradrouten Hamburg Eimsbüttel (Finales Zielnetz)	14	
+https://api.hamburg.de/datasets/v1/bezirksradrouten_mitte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bezirksradrouten Hamburg-Mitte (Finales Zielnetz)	13	
+https://api.hamburg.de/datasets/v1/bezirksradrouten_hamburg_nord	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bezirksradrouten Hamburg-Nord (Finales Zielnetz)	11	
+https://api.hamburg.de/datasets/v1/bsgb_netz	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bezirksstraßen mit gesamtstädtischer Bedeutung (BSGB) Hamburg	1	
+https://api.hamburg.de/datasets/v1/bike_und_ride	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bike + Ride Anlagen Hamburg	1	
+https://api.hamburg.de/datasets/v1/bildung_kultur_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bildung und Kultur Eimsbüttel Hamburg	7	
+https://api.hamburg.de/datasets/v1/billebogen_entwicklungsgebiet_mr_mitte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Billebogen Entwicklungsgebiet - MR Hamburg-Mitte	1	
+https://api.hamburg.de/datasets/v1/biosphaerenreservate	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Biosphärenreservate in Hamburg	1	
+https://api.hamburg.de/datasets/v1/biotopkataster	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Biotopkataster Hamburg	7	
+https://api.hamburg.de/datasets/v1/biotopverbund_gesamtdarstellung	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Biotopverbund Gesamtdarstellung - nicht abgestimmte Fachgrundlage - Hamburg	8	
+https://api.hamburg.de/datasets/v1/biotopverbund_feuchtlebensraeume	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Biotopverbund der Feuchtlebensräume - nicht abgestimmte Fachgrundlage - Hamburg	5	
+https://api.hamburg.de/datasets/v1/biotopverbund_gewaesserlebensraeume	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Biotopverbund der Gewässerlebensräume – nicht abgestimmte Fachgrundlage – Hamburg	3	
+https://api.hamburg.de/datasets/v1/biotopverbund_trockenlebensraeume	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Biotopverbund der Trockenlebensräume – nicht abgestimmte Fachgrundlage – Hamburg	5	
+https://api.hamburg.de/datasets/v1/biotopverbund_waldlebensraeume	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Biotopverbund der Waldlebensräume – nicht abgestimmte Fachgrundlage – Hamburg	5	
+https://api.hamburg.de/datasets/v1/bodenformen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bodenformengesellschaften Hamburg	1	
+https://api.hamburg.de/datasets/v1/bodenkunde_horizonte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bodenkunde-Horizonte	1	
+https://api.hamburg.de/datasets/v1/bodenkunde_profile	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bodenkunde-Profile	1	
+https://api.hamburg.de/datasets/v1/bodenkuehlleistungskarte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bodenkühlleistungskarte Hamburg	2	
+https://api.hamburg.de/datasets/v1/bodenlehrpfade	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bodenlehrpfade	5	
+https://api.hamburg.de/datasets/v1/uek_normierte_bodenrichtwerte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bodenrichtwerte Übersichtskarte über normierte Bodenrichtwerte Hamburg	6	
+https://api.hamburg.de/datasets/v1/bruchkanten	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Bruchkanten Hamburg	2	
+https://api.hamburg.de/datasets/v1/brueckenbauwerke	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Brücken und sonstige Ingenieurbauwerke Hamburg	11	
+https://api.hamburg.de/datasets/v1/busfahrstreifen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Busfahrstreifen Hamburg	1	
+https://api.hamburg.de/datasets/v1/bid_hamburg	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Business Improvement Districts Hamburg	1	
+https://api.hamburg.de/datasets/v1/busbeschleunigung_metrobus	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Busoptimierung Metrobuslinien Hamburg	3	
+https://api.hamburg.de/datasets/v1/clubkataster	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Club-Kataster Hamburg	3	
+https://api.hamburg.de/datasets/v1/dachflaechen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Dachflächen Hamburg	1	
+https://api.hamburg.de/datasets/v1/dalben_binnenhafen_hamburg_harburg	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Dalben Binnenhafen Hamburg-Harburg	1	
+https://api.hamburg.de/datasets/v1/dauerzaehlstellen_rad	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Dauerzählstellen (Rad) Hamburg	1	
+https://api.hamburg.de/datasets/v1/deichinformationen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Deichinformationen Hamburg	5	
+https://api.hamburg.de/datasets/v1/demenz_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Demenz Eimsbüttel Hamburg	3	
+https://api.hamburg.de/datasets/v1/denkmalschutz	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Denkmalkartierung Baudenkmale Hamburg	13	
+https://api.hamburg.de/datasets/v1/denkmal_public	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Denkmalkartierung Bodendenkmale Hamburg	9	
+https://api.hamburg.de/datasets/v1/dialogforum_schiene_altona	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Dialogforum Schiene Hamburg-Altona	2	
+https://api.hamburg.de/datasets/v1/dienststellenstandorte_sbv	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Dienststellenstandorte der Straßenbauverwaltungen Hamburg	1	
+https://api.hamburg.de/datasets/v1/digital_unterwegs_im_alter_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Digital unterwegs im Alter Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/gruenplan	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Digitaler Grünplan / Kataster der öffentlichen Grünanlagen	3	
+https://api.hamburg.de/datasets/v1/drohnenflugverbotszonen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Drohnenflugverbotszonen Hamburg	3	
+https://api.hamburg.de/datasets/v1/dynamisches_koordinierungsnetz	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Dynamisches Koordinierungsnetz Hamburg	3	
+https://api.hamburg.de/datasets/v1/eignung_waermenetzversorgung_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Eignung Wärmenetzversorgung - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/eignung_waermeversorgungsarten_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Eignung Wärmeversorgungsarten - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/eignung_dezentr_waermeversorgung_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Eignung dezentrale Wärmeversorgung - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/eignungsflaechen_hausboote	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Eignungsflächen Hausboote Hamburg	4	
+https://api.hamburg.de/datasets/v1/einbahnstrassen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Einbahnstraßen Hamburg	1	
+https://api.hamburg.de/datasets/v1/einbau_ersatzbaustoffe	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Einbau Ersatzbaustoffe Hamburg	1	
+https://api.hamburg.de/datasets/v1/einfach_mehrweg	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Einfach Mehrweg Hamburg	6	
+https://api.hamburg.de/datasets/v1/einzelhandel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Einzelhandel - Nahversorgung - Hamburg	7	
+https://api.hamburg.de/datasets/v1/einzelhandel_zvb	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Einzelhandel - Zentrale Versorgungsbereiche (ZVB) – Hamburg	15	
+https://api.hamburg.de/datasets/v1/einzelhandel_o_nv	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Einzelhandel - Übriger Einzelhandel ohne Nahversorgung - Hamburg	13	
+https://api.hamburg.de/datasets/v1/hvv_einzugsbereiche	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Einzugsbereiche von HVV-Haltestellen	12	
+https://api.hamburg.de/datasets/v1/emobility	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Elektro Ladestandorte Hamburg	1	
+https://api.hamburg.de/datasets/v1/elektrobusdisposition	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Elektrobusdisposition Hamburg	1	
+https://api.hamburg.de/datasets/v1/energieeinsparpot_prozesswaerme_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Energieeinsparpotenzial Prozesswärme - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/backstein_kategorien	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Erhaltenswerte Backsteingebiete und -ensembles in Hamburg	2	
+https://api.hamburg.de/datasets/v1/ertragsmesszahlen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Ertragsmesszahlen Hamburg	1	
+https://api.hamburg.de/datasets/v1/evakuierungsgebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Evakuierungsgebiete sturmflutgefährdete Bereiche Hamburgs	1	
+https://api.hamburg.de/datasets/v1/beratung_sexualisierte_gewalt	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Fachberatungsstellen gegen sexualisierte Gewalt Hamburg	1	
+https://api.hamburg.de/datasets/v1/schutzboeden	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Fachplan Schutzwürdige Böden Hamburg	4	
+https://api.hamburg.de/datasets/v1/fahrgastunterstaende_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Fahrgastunterstände Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/fahrradbuegel_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Fahrradbügel Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/fahrradhaeuschen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Fahrradhäuschen Hamburg	1	
+https://api.hamburg.de/datasets/v1/fahrradluftstationen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Fahrradluftstationen Hamburg	1	
+https://api.hamburg.de/datasets/v1/automatisiertes_fahren	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Fahrstreifengenauer Datensatz der Teststrecke für automatisiertes und vernetztes Fahren (TAVF)	3	
+https://api.hamburg.de/datasets/v1/fauna_flora_habitat_gebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Fauna-Flora-Habitat-Gebiete in Hamburg	1	
+https://api.hamburg.de/datasets/v1/feinkartierung_gruen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Feinkartierung Grün Hamburg	3	
+https://api.hamburg.de/datasets/v1/feinkartierung_strasse	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Feinkartierung Straße Hamburg	3	
+https://api.hamburg.de/datasets/v1/baufertigstellungen2013	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Fertiggestellte Wohnungen	1	
+https://api.hamburg.de/datasets/v1/feuerungsanlagen_44_bimschv	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Feuerungsanlagen nach 44. BImSchV Hamburg	2	
+https://api.hamburg.de/datasets/v1/feuerwehrwachen_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Feuerwehrwachen Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/feuerwehrstandorte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Feuerwehrwachen Hamburg	2	
+https://api.hamburg.de/datasets/v1/siedlungsbeschraenkungsbereiche	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Fluglärm - Siedlungsbeschränkungsbereich	2	
+https://api.hamburg.de/datasets/v1/flaechen_des_bundes	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Flächen des Bundes Hamburg	5	
+https://api.hamburg.de/datasets/v1/fnp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Flächennutzungsplan Hamburg	8	
+https://api.hamburg.de/datasets/v1/fnp_aend	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Flächennutzungsplan Hamburg - Änderungsübersicht	2	
+https://api.hamburg.de/datasets/v1/forstflurstuecke_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Forstflurstücke Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/frauenberatung_hamburg	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Frauenberatung Hamburg	1	
+https://api.hamburg.de/datasets/v1/hundeauslaufzonen_paragraf_9	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Freilaufmöglichkeiten für geprüfte Hunde nach § 9 Hamburger HundeG	1	
+https://api.hamburg.de/datasets/v1/freiraumprojekte_innenstadt	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Freiraumprojekte Innenstadt Hamburg	1	
+https://api.hamburg.de/datasets/v1/freizeitrouten	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Freizeitrouten und Radfernwege Hamburg	7	
+https://api.hamburg.de/datasets/v1/fussgaengerueberwege	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Fußgängerüberwege Hamburg	1	
+https://api.hamburg.de/datasets/v1/fussverkehrsleitsystem	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Fußverkehrsleitsystem Hamburg	2	
+https://api.hamburg.de/datasets/v1/gas_wasserstoffnetz_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Gas- und Wasserstoffnetz - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/gasbildende_weichschichten_elbmarsch_groesser_2m	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Gasbildende Weichschichten in der Hamburger Elbmarsch (Mächtigkeit größer 2m)	1	
+https://api.hamburg.de/datasets/v1/gebiete_mit_waermenetz_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Gebiete mit Wärmenetz - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/gebaeudestruktur_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Gebäudestruktur - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/gefahrgutstrassen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Gefahrgutstraßen Hamburg	1	
+https://api.hamburg.de/datasets/v1/gelaendemodelle_hamburg_bruchkanten	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Geländemodelle Hamburg - Bruchkanten	2	
+https://api.hamburg.de/datasets/v1/bimschg_auf_anlagenebene	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Genehmigungsbedürftige Anlagen nach Bundes-Immissionsschutzgesetz (BImSchG-Anlagen Hamburg)	1	
+https://api.hamburg.de/datasets/v1/wahlen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Geodaten zu Wahlen von Hamburg	7	
+https://api.hamburg.de/datasets/v1/sh_wahlen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Geodaten zu Wahlen von Schleswig-Holstein (Bundestags- und Landtagswahl)	2	
+https://api.hamburg.de/datasets/v1/geologische_karte_5000	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Geologische Karte 1:5 000 Hamburg	1	
+https://api.hamburg.de/datasets/v1/geologische_karte_50000	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Geologische Karte 1:50 000 Hamburg	4	
+https://api.hamburg.de/datasets/v1/praequartaerer_untergrund	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Geologische Karte Präquartärer Untergrund 1:50 000 Hamburg	1	
+https://api.hamburg.de/datasets/v1/quartaerbasis	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Geologische Karte Quartärbasis 1:50 000 Hamburg	1	
+https://api.hamburg.de/datasets/v1/geologische_profilschnitte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Geologische Profilschnitte Hamburg	1	
+https://api.hamburg.de/datasets/v1/karte_geologische_profilschnitte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Geologische Profilschnitte in Hamburg	1	
+https://api.hamburg.de/datasets/v1/geothermie_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Geothermiepotenzial - tief und mitteltief - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/bohrarchiv_geothermie	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Geothermisch ausgewertete Bohrungen	1	
+https://api.hamburg.de/datasets/v1/geotourismus	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Geotourismus-Karte 1:60 000	9	
+https://api.hamburg.de/datasets/v1/geringleiterbloecke	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Geringleiterblöcke Hamburg	1	
+https://api.hamburg.de/datasets/v1/gestaltungsverordnungen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Gestaltungsverordnungen Hamburg	1	
+https://api.hamburg.de/datasets/v1/gesundheit_beratung_praevention	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Gesundheitliche Beratungs- und Präventionsangebote Hamburg	1	
+https://api.hamburg.de/datasets/v1/gewaesser_2_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Gewässer II Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/gewaesser_einzugsgebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Gewässer-Einzugsgebiete Hamburg	4	
+https://api.hamburg.de/datasets/v1/gewaesserbauwerke	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Gewässerbauwerke Hamburg	1	
+https://api.hamburg.de/datasets/v1/gewaesserunterhaltung	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Gewässerunterhaltung Hamburg	2	
+https://api.hamburg.de/datasets/v1/gewaesserzustaendigkeiten	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Gewässerzuständigkeiten Hamburg	7	
+https://api.hamburg.de/datasets/v1/gitternetze	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Gitternetz Hamburg	12	
+https://api.hamburg.de/datasets/v1/grossraum_und_schwertransport_routen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Großraum- und Schwertransport-Routen in Hamburg	1	
+https://api.hamburg.de/datasets/v1/grossverbraucher_waerme_gas_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Großverbraucher Wärme und Gas - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/grundwasserflurabstand	de	Freie und Hansestadt Hamburg (Urban Data Platform)	GrundwasserFlurabstand Hamburg	2	
+https://api.hamburg.de/datasets/v1/grundwassergleichen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	GrundwasserGleichenpläne Hamburg	3	
+https://api.hamburg.de/datasets/v1/grundwassergleichen_obks_2008	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Grundwassergleichen OBKS 2008	1	
+https://api.hamburg.de/datasets/v1/grundwassergleichen_ubks_2008	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Grundwassergleichen UBKS 2008	1	
+https://api.hamburg.de/datasets/v1/grundwassermessstellen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Grundwassermessstellen Hamburg	1	
+https://api.hamburg.de/datasets/v1/graeben_maehflaechen_hh_mitte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Gräben und Mähflächen der Straßenunterhaltung – MR Hamburg-Mitte	2	
+https://api.hamburg.de/datasets/v1/hochwasser_gefaehrdeter_bereich_tidegebiet_elbe	de	Freie und Hansestadt Hamburg (Urban Data Platform)	HW-gefährdeter Bereich Tidegebiet Elbe Hamburg	1	
+https://api.hamburg.de/datasets/v1/hwrm_1_zyklus	de	Freie und Hansestadt Hamburg (Urban Data Platform)	HWRM-Karten 1.Zyklus Hamburg	37	
+https://api.hamburg.de/datasets/v1/hwrm_2_zyklus	de	Freie und Hansestadt Hamburg (Urban Data Platform)	HWRM-Karten 2.Zyklus Hamburg	35	
+https://api.hamburg.de/datasets/v1/hwrm_3_zyklus	de	Freie und Hansestadt Hamburg (Urban Data Platform)	HWRM-Karten 3.Zyklus Hamburg	29	
+https://api.hamburg.de/datasets/v1/hafengebietsgrenzen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hafengebietsgrenzen Hamburg	1	
+https://api.hamburg.de/datasets/v1/hafenmessfahrten_hamburg	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hafenmessfahrten Hamburg	16	
+https://api.hamburg.de/datasets/v1/haltverbote	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Haltverbote Hamburg	2	
+https://api.hamburg.de/datasets/v1/autonomes_fahren	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hamburg Electric Autonomous Transportation (HEAT)	2	
+https://api.hamburg.de/datasets/v1/amtsgerichte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hamburger Amtsgerichte	1	
+https://api.hamburg.de/datasets/v1/ausbildungsbetriebe_vermessung	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hamburger Ausbildungsbetriebe in der Vermessungstechnik	1	
+https://api.hamburg.de/datasets/v1/finanzamtbezirke	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hamburger Finanzamtsbezirke	2	
+https://api.hamburg.de/datasets/v1/gruendach_foerdergebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hamburger Gründachförderung – Karte PLUS Förderung	1	
+https://api.hamburg.de/datasets/v1/luftmessnetz	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hamburger Luftmessnetz (HaLm)	1	
+https://api.hamburg.de/datasets/v1/mietenspiegel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hamburger Mietenspiegel	2	
+https://api.hamburg.de/datasets/v1/wohnlagen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hamburger Wohnlagenverzeichnis	1	
+https://api.hamburg.de/datasets/v1/hauptverkehrsstrassen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hauptverkehrsstraßen Hamburg	1	
+https://api.hamburg.de/datasets/v1/hecken_mitte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hecken - der Grünunterhaltung Hamburg-Mitte	1	
+https://api.hamburg.de/datasets/v1/heiratsorte_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Heiratsorte Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/heizenergieeinsparpot_nwg_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Heizenergieeinsparpotenzial Nichtwohngebäude - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/heizenergieeinsparpot_wg_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Heizenergieeinsparpotenzial Wohngebäude  - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/hinderniserfassungsbereich_sonderlandeplatz	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hinderniserfassungsbereich Sonderlandeplatz Hamburg-Finkenwerder	5	
+https://api.hamburg.de/datasets/v1/hochschulen_forschungseinrichtungen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hochschulen und Forschungseinrichtungen Hamburg	2	
+https://api.hamburg.de/datasets/v1/hospize_trauerarbeit_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hospizarbeit und Trauerbegleitung Eimsbüttel Hamburg	3	
+https://api.hamburg.de/datasets/v1/hundeauslaufzonen_paragraf_8	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hundeauslaufzonen für Hunde nach § 8 Hamburger HundeG	1	
+https://api.hamburg.de/datasets/v1/hydrogeologische_profiltypen_ungesaettigte_zone	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Hydrogeologische Profiltypen der ungesättigten Zone	1	
+https://api.hamburg.de/datasets/v1/hoehenpunkte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Höhenpunkte (Gebrauchshöhen)	1	
+https://api.hamburg.de/datasets/v1/iq_projekte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	IQ Projekte Hamburg	1	
+https://api.hamburg.de/datasets/v1/its_dienste_hamburg	de	Freie und Hansestadt Hamburg (Urban Data Platform)	ITS-Dienste an Lichtsignalanlagen Hamburg	6	
+https://api.hamburg.de/datasets/v1/integrationsangebote_zugewanderte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Integrationsangebote für Zugewanderte Hamburg	3	
+https://api.hamburg.de/datasets/v1/rise_projekte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Integrierte Stadtteilentwicklung - Projekte in aktuellen und ehemaligen RISE-Fördergebieten in Hamburg	6	
+https://api.hamburg.de/datasets/v1/rise_fg	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Integrierte Stadtteilentwicklung - RISE - Fördergebiete in Hamburg	6	
+https://api.hamburg.de/datasets/v1/iot_registry	de	Freie und Hansestadt Hamburg (Urban Data Platform)	IoT Registry Hamburg	1	
+https://api.hamburg.de/datasets/v1/jacobusweg	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Jacobusweg Hamburg	1	
+https://api.hamburg.de/datasets/v1/jobcenter_jugendberufsagentur	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Jobcenter team.arbeit.hamburg / Jugendberufsagenturen Hamburg	3	
+https://api.hamburg.de/datasets/v1/jugend_aktiv_plus	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Jugend aktiv plus Hamburg	1	
+https://api.hamburg.de/datasets/v1/kostra_dwd_regendaten	de	Freie und Hansestadt Hamburg (Urban Data Platform)	KOSTRA DWD Regendaten	2	
+https://api.hamburg.de/datasets/v1/kehrbezirke	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Kehrbezirke der Schornsteinfeger Hamburg	1	
+https://api.hamburg.de/datasets/v1/kleingartenvereine	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Kleingartenvereine Hamburg	1	
+https://api.hamburg.de/datasets/v1/kommunale_waermeplanung	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Kommunale Wärmeplanung Hamburg – Eignungsprüfung	1	
+https://api.hamburg.de/datasets/v1/krankenhaeuser	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Krankenhäuser Hamburg	1	
+https://api.hamburg.de/datasets/v1/kreisverkehre	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Kreisverkehre Hamburg	1	
+https://api.hamburg.de/datasets/v1/kreuzungsskizzen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Kreuzungsskizzen Hamburg	3	
+https://api.hamburg.de/datasets/v1/ladeinfrabedarf_schwerlastverkehr	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Ladebedarf Elektromobilität Schwerlastverkehr Hamburg	1	
+https://api.hamburg.de/datasets/v1/ladeinfrastruktur_ausbaugebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Ladeinfrastruktur Ausbaugebiete Hamburg	7	
+https://api.hamburg.de/datasets/v1/lig_grundbesitz	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Landesgrundbesitzverzeichnis Hamburg	57	
+https://api.hamburg.de/datasets/v1/landschaftsprogramm_freiraumverbund	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Landschaftsprogramm / Freiraumverbund Hamburg	7	
+https://api.hamburg.de/datasets/v1/lapro	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Landschaftsprogramm Hamburg	7	
+https://api.hamburg.de/datasets/v1/lapro_aend	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Landschaftsprogramm Hamburg - Änderungsübersicht	1	
+https://api.hamburg.de/datasets/v1/landschaftsschutzgebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Landschaftsschutzgebiete in Hamburg	1	
+https://api.hamburg.de/datasets/v1/lastenradbuegel_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Lastenradbügel Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/lichtsignalanlagen_hafen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Lichtsignalanlagen Hafen Hamburg	1	
+https://api.hamburg.de/datasets/v1/lichtsignalanlagen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Lichtsignalanlagen Hamburg	1	
+https://api.hamburg.de/datasets/v1/ladezonen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Liefer- und Ladezonen Hamburg	1	
+https://api.hamburg.de/datasets/v1/fluglaermschutzzonen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Lärmschutzbereich Flughafen Hamburg	5	
+https://api.hamburg.de/datasets/v1/industriekultur	de	Freie und Hansestadt Hamburg (Urban Data Platform)	MRH Industriekultur	20	
+https://api.hamburg.de/datasets/v1/mrh_veranstaltungsdaten	de	Freie und Hansestadt Hamburg (Urban Data Platform)	MRH Veranstaltungen	2	
+https://api.hamburg.de/datasets/v1/mrh_wissenschaft_forschung	de	Freie und Hansestadt Hamburg (Urban Data Platform)	MRH Wissenschaft und Forschung	2	
+https://api.hamburg.de/datasets/v1/magistralen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Magistralen Hamburg	13	
+https://api.hamburg.de/datasets/v1/masterportal_community	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Masterportal Community	7	
+https://api.hamburg.de/datasets/v1/mautstrassen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Mautstraßen Hamburg	1	
+https://api.hamburg.de/datasets/v1/milieugebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Milieugebiete Hamburg	1	
+https://api.hamburg.de/datasets/v1/modalsplit	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Modal Split Hamburg	3	
+https://api.hamburg.de/datasets/v1/moorkartierung	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Moorkartierung Hamburg	4	
+https://api.hamburg.de/datasets/v1/motorradstellplaetze	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Motorradstellplätze Hamburg	1	
+https://api.hamburg.de/datasets/v1/museen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Museen Hamburg	1	
+https://api.hamburg.de/datasets/v1/muetterberatung	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Mütterberatung Hamburg	1	
+https://api.hamburg.de/datasets/v1/nationalpark_wattenmeer	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Nationalpark Hamburgisches Wattenmeer	1	
+https://api.hamburg.de/datasets/v1/naturdenkmale	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Naturdenkmale in Hamburg	1	
+https://api.hamburg.de/datasets/v1/naturraeume_geest_und_marsch	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Naturraum Geest und Marsch Hamburg	1	
+https://api.hamburg.de/datasets/v1/naturschutzgebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Naturschutzgebiete in Hamburg	1	
+https://api.hamburg.de/datasets/v1/netzstationen_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Netzstationen Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/newis_teilnetz_fhh	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Niederschlagsentwässerungs-Informationssystem (NEwIS - Teilnetz FHH) Hamburg	13	
+https://api.hamburg.de/datasets/v1/notunterkuenfte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Notunterkünfte Hamburg	1	
+https://api.hamburg.de/datasets/v1/nutzungsbedingungen_erdwaermekollektoren	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Nutzungsbedingungen Erdwärmekollektoren Hamburg	1	
+https://api.hamburg.de/datasets/v1/nutzungsbedingungen_geothermie	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Nutzungsbedingungen Geothermie	1	
+https://api.hamburg.de/datasets/v1/olympiasportstaetten	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Olympia-Sportstätten Hamburg	1	
+https://api.hamburg.de/datasets/v1/luftfahrthindernisse	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Online Beantragung Luftfahrthindernisse Hamburg	1	
+https://api.hamburg.de/datasets/v1/opferberatungsstellen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Opferberatungsstellen Hamburg	1	
+https://api.hamburg.de/datasets/v1/pv_geeignete_dachflaechen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	PV-geeignete Dachflächen Hamburg	1	
+https://api.hamburg.de/datasets/v1/p_und_r	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Park + Ride Anlagen Hamburg	1	
+https://api.hamburg.de/datasets/v1/parkanlagen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Parkanlagen	1	
+https://api.hamburg.de/datasets/v1/parkhaeuser	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Parkhäuser Hamburg	1	
+https://api.hamburg.de/datasets/v1/parkscheinautomaten	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Parkscheinautomaten Hamburg	1	
+https://api.hamburg.de/datasets/v1/umweltpartner	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Partnerkarte der UmweltPartnerschaft Hamburg	1	
+https://api.hamburg.de/datasets/v1/pflegestuetzpunkte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Pflegestützpunkte Hamburg	1	
+https://api.hamburg.de/datasets/v1/schulen_sepl	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Planungsregionen Schulentwicklungsplan (SEPL) Hamburg	1	
+https://api.hamburg.de/datasets/v1/plaetze	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Plätze	1	
+https://api.hamburg.de/datasets/v1/pk_grenzen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Polizeikommissariate Hamburg	3	
+https://api.hamburg.de/datasets/v1/positivnetz_feldversuch_langlkw	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Positivnetz Lang-LKW Hamburg	1	
+https://api.hamburg.de/datasets/v1/post_kaesten_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Postbrief- und Postablagekästen Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/postleitzahlen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Postleitzahlen Hamburg	1	
+https://api.hamburg.de/datasets/v1/priobike	de	Freie und Hansestadt Hamburg (Urban Data Platform)	PrioBike Hamburg	4	
+https://api.hamburg.de/datasets/v1/clever_cities	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Projektdaten CLEVER Cities Hamburg	3	
+https://api.hamburg.de/datasets/v1/clever_cities_an_de_geest	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Projektdaten CLEVER Cities Hamburg - Biotopkartierung Regenrückhaltebecken An de Geest	3	
+https://api.hamburg.de/datasets/v1/my_smart_life	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Projektdaten mySMARTLife	3	
+https://api.hamburg.de/datasets/v1/energiewende	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Projekte zur Energiewende	1	
+https://api.hamburg.de/datasets/v1/praevention_und_sexuelle_gesundheit	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Prävention und sexuelle Gesundheit Hamburg	1	
+https://api.hamburg.de/datasets/v1/kehrwieder_becher	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Rabatt-Kampagne KEHR.WIEDER-Becher	1	
+https://api.hamburg.de/datasets/v1/radinfrastruktur_wege	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Radinfrastruktur - Wege Hamburg	8	
+https://api.hamburg.de/datasets/v1/radnetz	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Radnetz Hamburg	2	
+https://api.hamburg.de/datasets/v1/radrouten_plus	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Radrouten+ Vorzugstrassen Metropolregion Hamburg	9	
+https://api.hamburg.de/datasets/v1/dbradplus	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Radverkehrsmengen (DB Rad+) Hamburg	6	
+https://api.hamburg.de/datasets/v1/stadtradeln	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Radverkehrsmengen (Stadtradeln) Hamburg	3	
+https://api.hamburg.de/datasets/v1/rv_schule_jugendhilfe	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Rahmenvereinbarung (RV) Schule - Jugendhilfe Hamburg	3	
+https://api.hamburg.de/datasets/v1/ramsargebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Ramsargebiete in Hamburg	1	
+https://api.hamburg.de/datasets/v1/rechen_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Rechen Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/rechtlicher_ausbau	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Rechtlicher Ausbau von Straßenverkehrsflächen Hamburg	2	
+https://api.hamburg.de/datasets/v1/rechtsberatung_zielgruppenor_beratung_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Rechtsberatung und zielgruppenorientierte Beratung Eimsbüttel Hamburg	2	
+https://api.hamburg.de/datasets/v1/refnatnahwasshaus	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Referenzwerte naturnaher Wasserhaushalt Hamburg	3	
+https://api.hamburg.de/datasets/v1/refill_station_hamburg	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Refill Station Hamburg	1	
+https://api.hamburg.de/datasets/v1/regionaler_bildungsatlas_einzugsgebiete_schulwahl	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Regionaler Bildungsatlas - Einzugsgebiete und Schulwahl am Wohnort der Schulen Hamburgs	2	
+https://api.hamburg.de/datasets/v1/regionaler_bildungsatlas_bev_bezirk	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Regionaler Bildungsatlas - Kennzahlen zur Bevölkerung der Bezirke Hamburgs	1	
+https://api.hamburg.de/datasets/v1/regionaler_bildungsatlas_bev_sozialraum	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Regionaler Bildungsatlas - Kennzahlen zur Bevölkerung der Sozialräume Hamburgs	1	
+https://api.hamburg.de/datasets/v1/regionaler_bildungsatlas_bev_stadtteil	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Regionaler Bildungsatlas - Kennzahlen zur Bevölkerung der Stadtteile Hamburgs	1	
+https://api.hamburg.de/datasets/v1/regionaler_bildungsatlas_bev_statgeb	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Regionaler Bildungsatlas - Kennzahlen zur Bevölkerung der Statistischen Gebiete Hamburgs	1	
+https://api.hamburg.de/datasets/v1/regionaler_bildungsatlas_schul_bezirk	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Regionaler Bildungsatlas - Kennzahlen zur Schullandschaft der Bezirke Hamburgs	2	
+https://api.hamburg.de/datasets/v1/regionaler_bildungsatlas_schul_sozialraum	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Regionaler Bildungsatlas - Kennzahlen zur Schullandschaft der Sozialräume Hamburgs	2	
+https://api.hamburg.de/datasets/v1/regionaler_bildungsatlas_schul_stadtteil	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Regionaler Bildungsatlas - Kennzahlen zur Schullandschaft der Stadtteile Hamburgs	2	
+https://api.hamburg.de/datasets/v1/regionaler_bildungsatlas_schul_statgeb	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Regionaler Bildungsatlas - Kennzahlen zur Schullandschaft der Statistischen Gebiete Hamburgs	1	
+https://api.hamburg.de/datasets/v1/regionalstatistische_daten_bezirke	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Regionalstatistische Daten der Bezirke Hamburgs und Hamburg insgesamt	2	
+https://api.hamburg.de/datasets/v1/regionalstatistische_daten_stadtteile	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Regionalstatistische Daten der Stadtteile Hamburgs	1	
+https://api.hamburg.de/datasets/v1/regionalstatistische_daten_mrh	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Regionalstatistische Daten zur Metropolregion Hamburg	3	
+https://api.hamburg.de/datasets/v1/reisebusparkplaetze	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Reisebusparkplätze Hamburg	1	
+https://api.hamburg.de/datasets/v1/rettungspunkte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Rettungspunkte in Hamburger Waldgebieten	1	
+https://api.hamburg.de/datasets/v1/reviere_wegeaufsicht_nord	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Reviere der Wegeaufsicht - Hamburg-Nord	1	
+https://api.hamburg.de/datasets/v1/ringstrassen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Ringstraßen Hamburg	3	
+https://api.hamburg.de/datasets/v1/ruheinseln	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Ruheinseln Hamburg	1	
+https://api.hamburg.de/datasets/v1/ruhige_gebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Ruhige Gebiete Hamburg (§ 47d BImSchG)	1	
+https://api.hamburg.de/datasets/v1/rueckhaltebecken_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Rückhaltebecken Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/sp_gebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	SP-Gebiete Hamburg	4	
+https://api.hamburg.de/datasets/v1/sachverstaendige_gehorsamspruefung_hundeg	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Sachverständige Gehorsamsprüfung HundeG Hamburg	1	
+https://api.hamburg.de/datasets/v1/schienennetze_norddeutschland	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Schienennetze Norddeutschland	9	
+https://api.hamburg.de/datasets/v1/sporthallen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Schulsporthallen Hamburg	1	
+https://api.hamburg.de/datasets/v1/schulen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Schulstammdaten und Schülerzahlen der Hamburger Schulen	3	
+https://api.hamburg.de/datasets/v1/schutzgebiet_wattenmeer	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Schutzgebiet Nationalpark Hamburgisches Wattenmeer	1	
+https://api.hamburg.de/datasets/v1/schwermetallmessungen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Schwermetalldaten Hamburger Südosten	1	
+https://api.hamburg.de/datasets/v1/seniorentreffs	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Senior:innentreffs und Senior:innengruppen Hamburg	2	
+https://api.hamburg.de/datasets/v1/seniorenvertretung_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Seniorenvertretung Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/solarpotenzialanalyse	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Solarpotenzialflächen Hamburg	2	
+https://api.hamburg.de/datasets/v1/belastungsklasse_soll	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Soll-Belastungsklassen Straßenoberbau Hamburg	1	
+https://api.hamburg.de/datasets/v1/soz_erh_vo	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Soziale Erhaltungsverordnungen - Gebiete in Hamburg	2	
+https://api.hamburg.de/datasets/v1/sozialmonitoring	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Sozialmonitoring Integrierte Stadtteilentwicklung Hamburg - Karte Gesamtindex	1	
+https://api.hamburg.de/datasets/v1/sozialraeume	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Sozialräume Hamburg	1	
+https://api.hamburg.de/datasets/v1/sozialraeumliche_angebote_der_jugend_und_familienhilfe	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Sozialräumliche Angebote der Jugend- und Familienhilfe (SAJF) Hamburg	5	
+https://api.hamburg.de/datasets/v1/sozialraeumliche_integration_sin	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Sozialräumliche Integrationsnetzwerke (SIN) Hamburg	1	
+https://api.hamburg.de/datasets/v1/spielhallenstandorte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Spielhallenstandorte Hamburg	1	
+https://api.hamburg.de/datasets/v1/spielplaetze	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Spielplätze	1	
+https://api.hamburg.de/datasets/v1/sport_bewegung_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Sport und Bewegung Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/stadtrad	de	Freie und Hansestadt Hamburg (Urban Data Platform)	StadtRAD-Stationen Hamburg	1	
+https://api.hamburg.de/datasets/v1/stadtklimaanalyse_hamburg_2023	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Stadtklimaanalyse Hamburg 2023	9	
+https://api.hamburg.de/datasets/v1/sportstaetten	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Stammdaten Hamburger Sportstätten	1	
+https://api.hamburg.de/datasets/v1/swis_sensoren	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Standorte des Straßenwetterinformationssystems SWIS Hamburg	1	
+https://api.hamburg.de/datasets/v1/standorte_mr_mitte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Standorte von MR Hamburg-Mitte	1	
+https://api.hamburg.de/datasets/v1/windkraftanlagen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Standorte von Windkraftanlagen in Hamburg	1	
+https://api.hamburg.de/datasets/v1/statistische_gebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Statistische Gebiete in Hamburg	1	
+https://api.hamburg.de/datasets/v1/strassen_und_wegenetz	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Straßen- und Wegenetz Hamburg (HH-SIB)	28	
+https://api.hamburg.de/datasets/v1/strassenbaumkataster	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Straßenbaumkataster Hamburg	1	
+https://api.hamburg.de/datasets/v1/strassenbaumkataster_hafen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Straßenbaumkataster Hamburger Hafen	1	
+https://api.hamburg.de/datasets/v1/strassenbegleitgruen_ba_m	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Straßenbegleitgrün - Mähflächen der Grünunterhaltung Hamburg-Mitte	1	
+https://api.hamburg.de/datasets/v1/strassenbegleitgruen_maehflaechen_gruenunterhaltung_nord	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Straßenbegleitgrün - Mähflächen der Grünunterhaltung Hamburg-Nord	1	
+https://api.hamburg.de/datasets/v1/strassendecke	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Straßendeckschichttypen nach RLS-19 in Hamburg	1	
+https://api.hamburg.de/datasets/v1/strassengraeben_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Straßengräben Eimsbüttel Hamburg	1	
+https://api.hamburg.de/datasets/v1/querschnitte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Straßenquerschnittsflächen SIB Hamburg	1	
+https://api.hamburg.de/datasets/v1/a1_7_verkehrsnetze	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Straßenverkehrsnetz Hamburg (INSPIRE)	11	
+https://api.hamburg.de/datasets/v1/sturmflut	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Sturmflutgebiet von 1962	2	
+https://api.hamburg.de/datasets/v1/erhaltungsverordnung	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Städtebauliche Erhaltungsverordnungen Hamburg	1	
+https://api.hamburg.de/datasets/v1/stoerfallbetriebe	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Störfallbetriebe Hamburg	1	
+https://api.hamburg.de/datasets/v1/suchthilfe	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Suchthilfe Hamburg	5	
+https://api.hamburg.de/datasets/v1/jobcenter_tah	de	Freie und Hansestadt Hamburg (Urban Data Platform)	TAH-Polygon (Hamburger Jobcenter)	2	
+https://api.hamburg.de/datasets/v1/tagesfoerderstaetten	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Tagesförderstätten Hamburg	1	
+https://api.hamburg.de/datasets/v1/tagespflege	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Tagespflegeeinrichtungen Hamburg	1	
+https://api.hamburg.de/datasets/v1/taxenstaende	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Taxenstände Hamburg	1	
+https://api.hamburg.de/datasets/v1/temperatur_100m_unter_gelaende	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Temperatur in 100 m unter Gelände	1	
+https://api.hamburg.de/datasets/v1/temperatur_minus_100_mnhn	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Temperatur in minus 100 mNHN	1	
+https://api.hamburg.de/datasets/v1/theater	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Theater Hamburg	1	
+https://api.hamburg.de/datasets/v1/trinkwasserbrunnen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Trinkwasserbrunnen Hamburg	1	
+https://api.hamburg.de/datasets/v1/trockenfallende_gewaesser	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Trockenfallende Gewässer Hamburg	2	
+https://api.hamburg.de/datasets/v1/biosphaerenreservate_wattenmeer	de	Freie und Hansestadt Hamburg (Urban Data Platform)	UNESCO Biosphärenreservat Hamburgisches Wattenmeer	1	
+https://api.hamburg.de/datasets/v1/unterbringung_gefluechtete_schutzlose_wohnungslose	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Unterbringung Geflüchteter, Schutzsuchender, Wohnungsloser in Hamburg	8	
+https://api.hamburg.de/datasets/v1/unterstuetzung_zu_hause_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Unterstützung zu Hause Eimsbüttel Hamburg	7	
+https://api.hamburg.de/datasets/v1/wasser_und_bodenverbaende	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Verbandsgrenzen Wasser- und Bodenverbände Hamburg	1	
+https://api.hamburg.de/datasets/v1/verborgene_potenziale_innenstadt	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Verborgene Potenziale Innenstadt Hamburg	1	
+https://api.hamburg.de/datasets/v1/verbreitung_tiere	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Verbreitung der Tiere Hamburgs	2	
+https://api.hamburg.de/datasets/v1/verkehrskameras	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Verkehrskameras Hamburg	1	
+https://api.hamburg.de/datasets/v1/verkehrslage	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Verkehrslage Hamburg	1	
+https://api.hamburg.de/datasets/v1/verkehrsmengen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Verkehrsmengen auf Hauptverkehrsstraßen in Hamburg	4	
+https://api.hamburg.de/datasets/v1/verkehrsstaerken	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Verkehrsstärken Hamburg	4	
+https://api.hamburg.de/datasets/v1/verkehrszeichen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Verkehrszeichen Hamburg	1	
+https://api.hamburg.de/datasets/v1/verkehrszellen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Verkehrszellen Verkehrsmodell Hamburg	1	
+https://api.hamburg.de/datasets/v1/verkehrszaehlstellen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Verkehrszählstellen Hamburg	3	
+https://api.hamburg.de/datasets/v1/geplanter_verlauf_wilhelmsburger_reichsstrasse	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Verlegung Wilhelmsburger Reichsstraße Hamburg	2	
+https://api.hamburg.de/datasets/v1/versickerung	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Versickerungspotentialkarte Hamburg	2	
+https://api.hamburg.de/datasets/v1/vertrag_hamburgs_stadtgruen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Vertrag für Hamburgs Stadtgrün/Schutz und Kompensation	7	
+https://api.hamburg.de/datasets/v1/vertragskataster_mr_mitte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Vertragskataster - MR Hamburg-Mitte	1	
+https://api.hamburg.de/datasets/v1/virtuelle_passpunkte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Virtuelle Passpunkte Hamburg	1	
+https://api.hamburg.de/datasets/v1/vogelschutzgebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Vogelschutzgebiete in Hamburg	1	
+https://api.hamburg.de/datasets/v1/pflegeeinrichtungen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Vollstationäre Pflegeeinrichtungen Hamburg	1	
+https://api.hamburg.de/datasets/v1/wc_mit_trinkbrunnen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	WC-Anlagen mit Trinkbrunnen Hamburg	1	
+https://api.hamburg.de/datasets/v1/wrrl_grundlagendaten	de	Freie und Hansestadt Hamburg (Urban Data Platform)	WRRL Grundlagendaten Hamburg	10	
+https://api.hamburg.de/datasets/v1/statistik_stadtteile_wahlergebnisse	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wahlergebnisse zu Stadtteilen in Hamburg	7	
+https://api.hamburg.de/datasets/v1/wald_in_hamburg	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wald in Hamburg	4	
+https://api.hamburg.de/datasets/v1/waldfunktionen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Waldfunktionen (Auswahl) Hamburg	4	
+https://api.hamburg.de/datasets/v1/wanderrouten	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wandern entlang der Landschaftsachsen Hamburg	7	
+https://api.hamburg.de/datasets/v1/wasserbuch_hamburg	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wasserbuch Hamburg	1	
+https://api.hamburg.de/datasets/v1/wrrl_1_bwz	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wasserrahmenrichtlinie Daten zum 1. Bewirtschaftungszyklus Hamburg	9	
+https://api.hamburg.de/datasets/v1/wrrl_2_bwz	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wasserrahmenrichtlinie Daten zum 2. Bewirtschaftungszyklus Hamburg	10	
+https://api.hamburg.de/datasets/v1/wrrl_3_bwz	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wasserrahmenrichtlinie Daten zum 3. Bewirtschaftungszyklus Hamburg	11	
+https://api.hamburg.de/datasets/v1/wasserrettungspunkte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wasserrettungspunkte Hamburg	1	
+https://api.hamburg.de/datasets/v1/wasserschutzgebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wasserschutzgebiete Hamburg	1	
+https://api.hamburg.de/datasets/v1/wasserversorgungsgebiet_hamburg_wasser	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wasserversorgungsgebiet HAMBURG WASSER	1	
+https://api.hamburg.de/datasets/v1/werbeanlagen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Werbeanlagen Hamburg	3	
+https://api.hamburg.de/datasets/v1/werkstaetten_menschen_behinderung	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Werkstätten für Menschen mit Behinderung Hamburg	1	
+https://api.hamburg.de/datasets/v1/wettbewerbe	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wettbewerbe Hamburg	1	
+https://api.hamburg.de/datasets/v1/wettvermittlungsstellen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wettvermittlungsstellen Hamburg	2	
+https://api.hamburg.de/datasets/v1/widmungen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Widmungen gemäß Hamburgischem Wegegesetz	2	
+https://api.hamburg.de/datasets/v1/wilhelmsburger_loop	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wilhelmsburger Loop Hamburg-Mitte	1	
+https://api.hamburg.de/datasets/v1/winterdienst_radverkehr_hpa	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Winterdienst für den Radverkehr durch HPA Hamburg	1	
+https://api.hamburg.de/datasets/v1/winterdienst_radverkehr_srh	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Winterdienst für den Radverkehr durch SRH Hamburg	2	
+https://api.hamburg.de/datasets/v1/wohnen_pflege_eimsbuettel	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wohnen und Pflege Eimsbüttel Hamburg	6	
+https://api.hamburg.de/datasets/v1/wohnungsbauprojekte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wohnungsbauprojekte	1	
+https://api.hamburg.de/datasets/v1/statistik_stadtteile_wohnungsdaten	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wohnungsdaten zu Stadtteilen in Hamburg	4	
+https://api.hamburg.de/datasets/v1/waermekataster_energieerzeugungsanlagen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wärmekataster Energieerzeugungsanlagen Hamburg	1	
+https://api.hamburg.de/datasets/v1/waermekataster_bplaene_mit_energetischen_vorgaben	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wärmekataster Hamburg – B-Pläne mit energetischen Vorgaben	1	
+https://api.hamburg.de/datasets/v1/waermekataster_quartierssanierungsprojekte	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wärmekataster Hamburg –Quartierssanierungsprojekte	1	
+https://api.hamburg.de/datasets/v1/waermekataster_heizungsart_zensus2011	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wärmekataster Heizungsart ZENSUS2011 Hamburg	1	
+https://api.hamburg.de/datasets/v1/waermekataster_stromverbrauch	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wärmekataster Stromverbrauch Hamburg	1	
+https://api.hamburg.de/datasets/v1/waermekataster_waermebedarf	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wärmekataster Wärmebedarf Hamburg	8	
+https://api.hamburg.de/datasets/v1/waermeleitfaehigkeit_bis_100m	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wärmeleitfähigkeit bis 100 m	1	
+https://api.hamburg.de/datasets/v1/waermeleitfaehigkeit_bis_40m	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wärmeleitfähigkeit bis 40 m	1	
+https://api.hamburg.de/datasets/v1/waermeleitfaehigkeit_bis_60m	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wärmeleitfähigkeit bis 60 m	1	
+https://api.hamburg.de/datasets/v1/waermeleitfaehigkeit_bis_80m	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wärmeleitfähigkeit bis 80 m	1	
+https://api.hamburg.de/datasets/v1/waermeliniendichte_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wärmeliniendichte - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/waermenetzeignungsgebiete	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wärmenetzeignungsgebiete Hamburg	1	
+https://api.hamburg.de/datasets/v1/waermepumpenpotenzial	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wärmepumpenpotenzial Hamburg	2	
+https://api.hamburg.de/datasets/v1/waermeversorgungsdetails_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Wärmeversorgungsdetails - kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/xplan	de	Freie und Hansestadt Hamburg (Urban Data Platform)	XPlanungsdaten vereinfacht Hamburg	247	
+https://api.hamburg.de/datasets/v1/zeb_zustandsklassen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	ZEB Zustandsklassen Hamburg	21	
+https://api.hamburg.de/datasets/v1/zeb_netz_hvs_bsgb	de	Freie und Hansestadt Hamburg (Urban Data Platform)	ZEB-Netz der Hauptverkehrsstraßen und Bezirksstraßen mit gesamtstädtischer Bedeutung Hamburg	1	
+https://api.hamburg.de/datasets/v1/gages_vereinfacht	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Zentraler AdressService Hamburg - vereinfacht	2	
+https://api.hamburg.de/datasets/v1/zielszenario_kwp	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Zielszenario – kommunale Wärmeplanung Hamburg	1	
+https://api.hamburg.de/datasets/v1/zulaessige_hoechstgeschwindigkeiten	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Zulässige Höchstgeschwindigkeiten Hamburg	5	
+https://api.hamburg.de/datasets/v1/svz_zaehlstellenbereiche	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Zählstellenbereiche von Straßenverkehrszählungen Hamburg	1	
+https://api.hamburg.de/datasets/v1/switch	de	Freie und Hansestadt Hamburg (Urban Data Platform)	hvv switch Punkte Hamburg	1	
+https://api.hamburg.de/datasets/v1/oeffentliche_bibliotheken	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Öffentliche Bibliotheken Hamburg	1	
+https://api.hamburg.de/datasets/v1/parkraum	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Öffentlicher Parkraum Hamburg	1	
+https://api.hamburg.de/datasets/v1/uebernachtungsangebote	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Übernachtungs- und Versorgungsangebote für obdachlose und wohnungslose Menschen Hamburg	1	
+https://api.hamburg.de/datasets/v1/uebernahme_wegebaulast	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Übernahme der Wegebaulast Hamburg	1	
+https://api.hamburg.de/datasets/v1/uesg	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Überschwemmungsgebiete Hamburg	2	
+https://api.hamburg.de/datasets/v1/dkl_lubi10	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Übersicht Bildmittelpunkte Datenklasse LUBI10 Langzeitspeicherung Hamburg	8	
+https://api.hamburg.de/datasets/v1/dkl_dop10	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Übersicht Kachelbezeichnung Datenklasse DOP10 Langzeitspeicherung Hamburg	8	
+https://api.hamburg.de/datasets/v1/dkl_dop10b	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Übersicht Kachelbezeichnung Datenklasse DOP10B Langzeitspeicherung Hamburg	4	
+https://api.hamburg.de/datasets/v1/dkl_dop5	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Übersicht Kachelbezeichnung Datenklasse DOP5 Langzeitspeicherung Hamburg	3	
+https://api.hamburg.de/datasets/v1/uebersicht_kachelbezeichnungen	de	Freie und Hansestadt Hamburg (Urban Data Platform)	Übersicht Kachelbezeichnungen Hamburg	14	
+https://ogcapi.dgterritorio.gov.pt	pt	Direção-Geral do Território (Portugal)		96	
+https://api-features.idee.es	es	IDEE (Spain national spatial data infrastructure)		38	
+https://api-features.ign.es	es	IGN España (Instituto Geográfico Nacional)		11	
+https://geo.api.vlaanderen.be/GRB/ogc/features	be	Digitaal Vlaanderen (Flanders)	GRB	27	
+https://geo.api.vlaanderen.be/Adressenregister/ogc/features	be	Digitaal Vlaanderen (Flanders)	Adressenregister	1	
+https://geo.api.vlaanderen.be/Gebouwenregister/ogc/features	be	Digitaal Vlaanderen (Flanders)	Gebouwenregister	2	
+https://geo.api.vlaanderen.be/Wegenregister/ogc/features	be	Digitaal Vlaanderen (Flanders)	Wegenregister	2	
+https://geo.api.vlaanderen.be/VRBG/ogc/features	be	Digitaal Vlaanderen (Flanders)	VRBG	5	
+https://geo.api.vlaanderen.be/Percelen/ogc/features	be	Digitaal Vlaanderen (Flanders)	Percelen	0	NO_COLLECTIONS 404 b'<!DOCTYPE html><HTML><HEAD>    <TITLE>Microsoft Azure 
+https://geo.api.vlaanderen.be/Haltes/ogc/features	be	Digitaal Vlaanderen (Flanders)	Haltes	1	
+https://geo.api.vlaanderen.be/BWK/ogc/features	be	Digitaal Vlaanderen (Flanders)	BWK	3	
+https://geo.api.vlaanderen.be/Erfgoed/ogc/features	be	Digitaal Vlaanderen (Flanders)	Erfgoed	0	NO_COLLECTIONS 404 b'<!DOCTYPE html><HTML><HEAD>    <TITLE>Microsoft Azure 
+https://geo.api.vlaanderen.be/Lbgbrprc/ogc/features	be	Digitaal Vlaanderen (Flanders)	Lbgbrprc	0	NO_COLLECTIONS 404 b'<!DOCTYPE html><HTML><HEAD>    <TITLE>Microsoft Azure 
+https://geo.api.vlaanderen.be/Watervlakken/ogc/features	be	Digitaal Vlaanderen (Flanders)	Watervlakken	0	NO_COLLECTIONS 404 b'<!DOCTYPE html><HTML><HEAD>    <TITLE>Microsoft Azure 
+https://geo.api.vlaanderen.be/GIPOD/ogc/features	be	Digitaal Vlaanderen (Flanders)	GIPOD	11	
+https://geo.api.vlaanderen.be/VHA/ogc/features	be	Digitaal Vlaanderen (Flanders)	VHA	0	NO_COLLECTIONS 404 b'<!DOCTYPE html><HTML><HEAD>    <TITLE>Microsoft Azure 
+https://geo.api.vlaanderen.be/Mercator/ogc/features	be	Digitaal Vlaanderen (Flanders)	Mercator	0	NO_COLLECTIONS 404 b'<!DOCTYPE html><HTML><HEAD>    <TITLE>Microsoft Azure 
+https://geo.ngu.no/api/features/ankringsforhold	no	NGU (Geological Survey of Norway)	Marin: Ankringsforhold	3	
+https://geo.ngu.no/api/features/bunnfellingsomrader	no	NGU (Geological Survey of Norway)	Marin: Bunnfellingsområder	3	
+https://geo.ngu.no/api/features/bunnsedimentdannelsedetaljert	no	NGU (Geological Survey of Norway)	Marin: Bunnsediment dannelse detaljert	5	
+https://geo.ngu.no/api/features/bunnsedimentdannelseregionalt	no	NGU (Geological Survey of Norway)	Marin: Bunnsediment dannelse regionalt	5	
+https://geo.ngu.no/api/features/bunnsedimentdannelseoversikt	no	NGU (Geological Survey of Norway)	Marin: Bunnsediment dannelse oversikt	5	
+https://geo.ngu.no/api/features/bunnsedimentkornstorrelsedetaljert	no	NGU (Geological Survey of Norway)	Marin: Bunnsedimentkornstørrelser detaljert	6	
+https://geo.ngu.no/api/features/bunnsedimentkornstorrelseregionalt	no	NGU (Geological Survey of Norway)	Marin: Bunnsedimentkornstørrelser regionalt	6	
+https://geo.ngu.no/api/features/bunnsedimentkornstorrelseoversikt	no	NGU (Geological Survey of Norway)	Marin: Bunnsedimentkornstørrelser oversikt	6	
+https://geo.ngu.no/api/features/frostonline	no	NGU (Geological Survey of Norway)	Permafrost: Måling av jordtemperatur (Met)	6	
+https://geo.ngu.no/api/features/gassoppkommer	no	NGU (Geological Survey of Norway)	Marin: Gassoppkommer	1	
+https://geo.ngu.no/api/features/gravbarhet	no	NGU (Geological Survey of Norway)	Marin: Gravbarhet	3	
+https://geo.ngu.no/api/features/grunngassdetaljert	no	NGU (Geological Survey of Norway)	Marin: Grunn gass detaljert	3	
+https://geo.ngu.no/api/features/grunngassregionalt	no	NGU (Geological Survey of Norway)	Marin: Grunn gass regionalt	3	
+https://geo.ngu.no/api/features/grunngassoversikt	no	NGU (Geological Survey of Norway)	Marin: Grunn gass oversikt	3	
+https://geo.ngu.no/api/features/grunnundersokelser_utvidet	no	NGU (Geological Survey of Norway)	Grunnundersøkelser: NADAG - utvidet full modell	26	
+https://geo.ngu.no/api/features/hover_project	no	NGU (Geological Survey of Norway)	EU-prosjekt: Hover project (GSEU)	1	
+https://geo.ngu.no/api/features/maringrense	no	NGU (Geological Survey of Norway)	Løsmasser: Marin grense	5	
+https://geo.ngu.no/api/features/muligmarinleire	no	NGU (Geological Survey of Norway)	Løsmasser: Mulighet for marin leire	8	
+https://geo.ngu.no/api/features/marinleire	no	NGU (Geological Survey of Norway)	Løsmasser: Marin leire	2	
+https://geo.ngu.no/api/features/marinelandskap	no	NGU (Geological Survey of Norway)	Marin: Marine landskap	3	
+https://geo.ngu.no/api/features/sedimentmiljodetaljert	no	NGU (Geological Survey of Norway)	Marin: Sedimentasjonsmiljø detaljert	4	
+https://geo.ngu.no/api/features/sedimentmiljoregionalt	no	NGU (Geological Survey of Norway)	Marin: Sedimentasjonsmiljø regionalt	4	
+https://geo.ngu.no/api/features/skjellsandomrader	no	NGU (Geological Survey of Norway)	Marin: Skjellsandområder	2	
+https://geo.ngu.no/api/features/radonaktsomhet	no	NGU (Geological Survey of Norway)	Geofysikk: Radon aktsomhet	3	
+https://geo.ngu.no/api/features/losmassedetaljert	no	NGU (Geological Survey of Norway)	Løsmasser: Løsmasser detaljert	15	
+https://geo.ngu.no/api/features/losmasselokalt	no	NGU (Geological Survey of Norway)	Løsmasser: Løsmasser lokalt	15	
+https://geo.ngu.no/api/features/losmasseregionalt	no	NGU (Geological Survey of Norway)	Løsmasser: Løsmasser regionalt	15	
+https://geo.ngu.no/api/features/aktsomhetsvakhetssonerfjell	no	NGU (Geological Survey of Norway)	Geofysikk: Aktsomhet svakhetssoner i fjell	2	
+https://geo.ngu.no/api/features/grunnvannborehull	no	NGU (Geological Survey of Norway)	Grunnvann: Grunnvannsborehull	8	

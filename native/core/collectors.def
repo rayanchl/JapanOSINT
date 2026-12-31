@@ -67,7 +67,7 @@ COLLECTOR("grp_unassigned", "Unassigned — add to core/collectors.def", "未分
           "Collectors the registry carries that collectors.def does not list yet. Should be empty.", NULL)
 
 /* ── collectors (parent = group) ─────────────────────────────────────── */
-/* Government & public administration: 196 collector(s), 42684 sources */
+/* Government & public administration: 204 collector(s), 42933 sources */
 COLLECTOR("frgov_mairies", "France — mairies (municipal councils)", "フランス — 市町村役場", "Town halls (mairies, mairies déléguées) from the service-public.fr local directory; municipal news feeds.", "grp_government")  /* 6185 src; local-gov 6185 */
 COLLECTOR("hp3b95_cnrecords", "China — government disclosure directories (Guangdong gkmlpt), bankruptcy & credit records (batch 95)", "中国 政府情報公開目録（広東）・破産・信用記録", NULL, "grp_government")  /* 4630 src; government 4617, legal 13 */
 COLLECTOR("hp3b95_euopen", "Europe — EU agencies, parliaments, statistics, registers & geo (batch 95)", "欧州 EU機関・議会・統計・登録簿・地理", NULL, "grp_government")  /* 2028 src; statistics 1002, geo 428, government 216 */
@@ -81,7 +81,7 @@ COLLECTOR("hp3b43_jprss", "Japan — municipal & prefectural RSS feeds (batch 43
 COLLECTOR("frgov_social", "France — municipal social action (CCAS) & care services", "フランス — 社会福祉・自立支援", "CCAS/CIAS, departmental disability and autonomy houses (MDPH, MDA), elder-care information points, family and housing advice.", "grp_government")  /* 1115 src; local-gov 1115 */
 COLLECTOR("hp3b95_cnopen", "China — government notices, policy documents & appointments (batch 95)", "中国 政府公告・政策文書・人事", NULL, "grp_government")  /* 969 src; government 921, finance 27, statistics 16 */
 COLLECTOR("hp3b95_jprecords", "Japan — assembly minutes & video person search, municipal records (batch 95)", "日本 議会会議録・映像の人名検索・自治体記録", NULL, "grp_government")  /* 791 src; government 791 */
-COLLECTOR("us_gis_elections_admin", "United States GIS — elections, precincts & wards", "米国 GIS — 選挙・投票区", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_government")  /* 783 src; infrastructure 558, geospatial 211, transport 7 */
+COLLECTOR("us_gis_elections_admin", "United States GIS — elections, precincts & wards", "米国 GIS — 選挙・投票区", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_government")  /* 786 src; infrastructure 558, geospatial 211, transport 8 */
 COLLECTOR("hp3b68_asia", "asia (batch 68)", NULL, NULL, "grp_government")  /* 772 src; government 388, corporate 272, news 43 */
 COLLECTOR("itgov_comuni", "Italy — comuni (municipalities)", "イタリア — 市町村", NULL, "grp_government")  /* 658 src; local-gov 658 */
 COLLECTOR("hp3b95_caopen", "Canada — federal & provincial open information, Parliament (batch 95)", "カナダ 連邦・州の公開情報・議会", NULL, "grp_government")  /* 653 src; government 560, energy 54, environment 24 */
@@ -146,6 +146,7 @@ COLLECTOR("hp3b19_apac", "Asia-Pacific — environment portals & city monitors (
 COLLECTOR("hp3b25_jpmunireserve", "Japan — municipal update feeds, reserve set (batch 25)", NULL, NULL, "grp_government")  /* 74 src; government 74 */
 COLLECTOR("hp3b28_jpindustry", "Japan — labour bureaus, statistics pages & subsidies (batch 28)", NULL, NULL, "grp_government")  /* 73 src; labor 47, commerce 18, procurement 5 */
 COLLECTOR("hp3b94_unions", "World — more feeds labour unions declare on their own homepages (batch 94)", NULL, NULL, "grp_government")  /* 70 src; labour 70 */
+COLLECTOR("hp3b113_wpsea", "Southeast Asia — WordPress REST collections of government sites (batch 113)", NULL, NULL, "grp_government")  /* 61 src; government 61 */
 COLLECTOR("wdgov_local_regional", "World — local & regional governments", "世界 — 地方政府", NULL, "grp_government")  /* 61 src; government 61 */
 COLLECTOR("hp3b64_ckands_government", "CKAN datastore (b64): government, elections & councils datasets", "CKAN datastore (b64): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 60 src; open-data 60 */
 COLLECTOR("hp3b69_wwgovwp", "World — government bodies, WordPress collections on hosts already read (batch 69)", NULL, NULL, "grp_government")  /* 58 src; government 58 */
@@ -159,15 +160,21 @@ COLLECTOR("hp3b36_usa", "United States — Socrata portal inventories (batch 36)
 COLLECTOR("hp3b28_jpgov", "Japan — ministry data & bulletins: Cabinet Office, PMDA (batch 28)", NULL, NULL, "grp_government")  /* 41 src; government 24, health 6, safety 5 */
 COLLECTOR("jp_gov_prefectures", "Japan — prefecture news feeds", "日本 — 都道府県ニュース", NULL, "grp_government")  /* 40 src; local-gov 39, procurement 1 */
 COLLECTOR("cn_gov_hongkong", "Hong Kong — government feeds", "香港 — 政府フィード", NULL, "grp_government")  /* 39 src; government 39 */
+COLLECTOR("world_gis_elections_admin", "World / publisher not attributable GIS — elections, precincts & wards", "世界・提供者不明 GIS — 選挙・投票区", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_government")  /* 38 src; government 38 */
 COLLECTOR("hp3b69_jpprefgov", "Japan — prefectures & designated cities: government, assembly and disaster feeds (batch 69)", NULL, NULL, "grp_government")  /* 36 src; government 36 */
 COLLECTOR("jp_government", "Japan — government", NULL, NULL, "grp_government")  /* 36 src; government 36 */
 COLLECTOR("hp3b32_jpmuni3", "Japan — municipal permits & parcel data (batch 32)", NULL, NULL, "grp_government")  /* 35 src; geo 10, infrastructure 6, permits 4 */
 COLLECTOR("hp3b66_ckands_government", "CKAN datastore (b66): government, elections & councils datasets", "CKAN datastore (b66): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 32 src; open-data 32 */
 COLLECTOR("latam_gov", "Latin America — gov", NULL, NULL, "grp_government")  /* 32 src; legal 9, economy 7, gov 6 */
 COLLECTOR("hp3b36_france", "France — OpenDataSoft catalogues & Sirene (batch 36)", NULL, NULL, "grp_government")  /* 31 src; government 28, economy 2, research 1 */
+COLLECTOR("hp3b110_cbnng", "Nigeria — Central Bank of Nigeria web API collections (batch 110)", NULL, NULL, "grp_government")  /* 29 src; economy 19, government 10 */
+COLLECTOR("hp3b110_feeds", "Africa — RSS/Atom feeds of official bodies (batch 110)", NULL, NULL, "grp_government")  /* 28 src; government 9, economy 7, legal 4 */
+COLLECTOR("hp3b110_sarbza", "South Africa — South African Reserve Bank web API (batch 110)", NULL, NULL, "grp_government")  /* 28 src; economy 28 */
 COLLECTOR("hp3b36_uk", "United Kingdom — Parliament datasets (batch 36)", NULL, NULL, "grp_government")  /* 28 src; government 9, environment 8, crime 3 */
 COLLECTOR("hp3b61_cn", "China — government portal homepage notices, second pass (batch 61)", NULL, NULL, "grp_government")  /* 28 src; government 28 */
+COLLECTOR("hp3b113_sgreg", "Singapore — register and regulator entity pivots (data.gov.sg q=, MAS) (batch 113)", NULL, NULL, "grp_government")  /* 25 src; corporate 8, education 4, finance 3 */
 COLLECTOR("hp3b23_jpregistry", "Japan — book, tsunami & library registry lookups (batch 23)", NULL, NULL, "grp_government")  /* 25 src; government 6, legal 4, reference 4 */
+COLLECTOR("hp3b117_ckansearchca", "Canada — public registers searched by name: penalties, licences, contracts, disclosures (batch 117)", NULL, NULL, "grp_government")  /* 24 src; company 7, government 6, finance 4 */
 COLLECTOR("fr_politics", "France — politics", NULL, NULL, "grp_government")  /* 23 src; politics 23 */
 COLLECTOR("hp2_northam_us_reg", "United States — federal regulators: CMS, NTSB, SEC (hp2)", NULL, NULL, "grp_government")  /* 23 src; government 9, economy 6, health 5 */
 COLLECTOR("hp3b31_usfed", "United States — federal records: DOE OSTI, FDIC, eCFR (batch 31)", NULL, NULL, "grp_government")  /* 23 src; government 18, finance 2, health 1 */
@@ -219,11 +226,13 @@ COLLECTOR("hp3b69_wwgovfeeds", "World — government bodies, feeds declared on h
 COLLECTOR("hp3b31_intlbody", "International bodies — OECD, IAEA, World Bank (batch 31)", NULL, NULL, "grp_government")  /* 9 src; government 8, finance 1 */
 COLLECTOR("tw_government", "Taiwan — government", NULL, NULL, "grp_government")  /* 9 src; government 9 */
 COLLECTOR("es_government", "Spain — government", NULL, NULL, "grp_government")  /* 8 src; government 8 */
+COLLECTOR("hp3b116_beparl", "Belgium — Flemish Parliament open data API: members, committees, meetings (batch 116)", NULL, NULL, "grp_government")  /* 8 src; politics 8 */
 COLLECTOR("hp3b19_media", "Transparency & freedom-of-information requests, Wikimedia feeds (batch 19)", NULL, NULL, "grp_government")  /* 8 src; government 6, archive 1, media 1 */
 COLLECTOR("hp3b69_wwcivicfeeds", "World — parliamentary monitors & civic organisations, feeds (batch 69)", NULL, NULL, "grp_government")  /* 8 src; government 6, legal 1, telecom 1 */
 COLLECTOR("hp3b19_intlorg", "International organisations — UNESCO, World Bank, UNHCR reference data (batch 19)", NULL, NULL, "grp_government")  /* 7 src; research 5, energy 1, government 1 */
 COLLECTOR("hp3b36_china", "Hong Kong — data.gov.hk & MTR open data (batch 36)", NULL, NULL, "grp_government")  /* 7 src; government 6, transport 1 */
 COLLECTOR("hp3b55_atparl", "Austria — Parliament materials (batch 55)", "オーストリア議会 資料", "The Austrian Parliament's whole materials index, read as seven complete legislative-period slices.", "grp_government")  /* 7 src; government 7 */
+COLLECTOR("hp3b116_nofoi", "Norway — eInnsyn public records journal: search, newest entries, bodies (batch 116)", NULL, NULL, "grp_government")  /* 6 src; government 6 */
 COLLECTOR("hp3b67_ckands_government", "CKAN datastore (b67): government, elections & councils datasets", "CKAN datastore (b67): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 6 src; open-data 6 */
 COLLECTOR("id_permits", "Indonesia — permits", NULL, NULL, "grp_government")  /* 6 src; permits 6 */
 COLLECTOR("cn_gov_macao", "Macao — government feeds", "マカオ — 政府フィード", NULL, "grp_government")  /* 5 src; government 4, education 1 */
@@ -263,7 +272,6 @@ COLLECTOR("np_projects", "Nepal — projects", NULL, NULL, "grp_government")  /*
 COLLECTOR("np_regulator", "Nepal — regulator", NULL, NULL, "grp_government")  /* 1 src; regulator 1 */
 COLLECTOR("pk_politics", "Pakistan — politics", NULL, NULL, "grp_government")  /* 1 src; politics 1 */
 COLLECTOR("usgov_other", "United States — other .gov (untyped)", "米国 — その他 .gov", NULL, "grp_government")  /* 1 src; government 1 */
-COLLECTOR("world_gis_elections_admin", "World / publisher not attributable GIS — elections, precincts & wards", "世界・提供者不明 GIS — 選挙・投票区", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_government")  /* 1 src; government 1 */
 
 /* Law, courts, legislation & IP: 48 collector(s), 7944 sources */
 COLLECTOR("hp3b95_uscourts", "USA — court opinions, dockets & oral arguments (batch 95)", "米国 判決・訴訟記録・口頭弁論", NULL, "grp_legal")  /* 1983 src; legal 1983 */
@@ -315,7 +323,7 @@ COLLECTOR("nl_legal", "Netherlands — legal", NULL, NULL, "grp_legal")  /* 1 sr
 COLLECTOR("ph_legal", "Philippines — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 COLLECTOR("sk_legal", "Slovakia — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 
-/* Companies, finance & markets: 114 collector(s), 8042 sources */
+/* Companies, finance & markets: 114 collector(s), 8053 sources */
 COLLECTOR("hp3b49_jpwpcci", "Japan — chambers of commerce & industry (batch 49)", "日本 商工会議所", NULL, "grp_corporate")  /* 1021 src; business 1021 */
 COLLECTOR("hp3b42_jpcptcorp", "Japan — company sites, WordPress custom post types (batch 42)", "日本 企業サイト カスタム投稿", NULL, "grp_corporate")  /* 905 src; corporate 905 */
 COLLECTOR("hp3b95_filings", "Corporate filings, exchange disclosures, central-bank data & crypto (batch 95)", "企業開示・取引所開示・中央銀行データ・暗号資産", NULL, "grp_corporate")  /* 651 src; finance 651 */
@@ -354,10 +362,10 @@ COLLECTOR("hp3b38_usa", "United States — Congress, Treasury & EIA statistics (
 COLLECTOR("hp3b39_cn39", "China — exchange announcements & environmental monitoring (batch 39)", NULL, NULL, "grp_corporate")  /* 31 src; finance 20, transport 4, environment 2 */
 COLLECTOR("taiwan_gov", "Taiwan — gov", NULL, NULL, "grp_corporate")  /* 31 src; economy 21, gazette 8, opendata 1 */
 COLLECTOR("hp3b32_jpregister", "Japan — Tokyo & Hokkaido registers: NPOs, trade, waste (batch 32)", NULL, NULL, "grp_corporate")  /* 29 src; registry 21, finance 5, government 3 */
+COLLECTOR("us_gis_economy_business", "United States GIS — business, economy & agriculture", "米国 GIS — 事業所・経済・農業", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_corporate")  /* 26 src; geospatial 9, infrastructure 8, safety 4 */
 COLLECTOR("hp3b89_exchanges", "World — feeds stock and commodity exchanges declare on their own homepages (batch 89)", NULL, NULL, "grp_corporate")  /* 25 src; markets 25 */
 COLLECTOR("osint_economy", "OSINT pivots — economy", "OSINTピボット — economy", "Hand-written entity pivots whose category is economy (collectors/sources/, DEFR/DEF rows).", "grp_corporate")  /* 25 src; economy 25 */
 COLLECTOR("hp3b40_cnmkt", "China — exchange & CSRC market data (batch 40)", NULL, NULL, "grp_corporate")  /* 23 src; finance 11, regulatory 10, registry 2 */
-COLLECTOR("us_gis_economy_business", "United States GIS — business, economy & agriculture", "米国 GIS — 事業所・経済・農業", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_corporate")  /* 23 src; geospatial 9, infrastructure 5, safety 4 */
 COLLECTOR("jp_gis_economy_business", "Japan GIS — business, economy & agriculture", "日本 GIS — 事業所・経済・農業", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_corporate")  /* 22 src; geospatial 17, environment 3, infrastructure 2 */
 COLLECTOR("fr_corporate", "France — corporate", NULL, NULL, "grp_corporate")  /* 21 src; corporate 21 */
 COLLECTOR("hp3b42_jpcptbank", "Japan — bank sites, WordPress custom post types (batch 42)", "日本 銀行サイト カスタム投稿", NULL, "grp_corporate")  /* 21 src; finance 21 */
@@ -372,6 +380,7 @@ COLLECTOR("hp3_corp", "Corporate reference — ECB rates, GLEIF (hp3)", NULL, NU
 COLLECTOR("hp3b28_jpbank", "Japan — financial-industry associations & FSA responses (batch 28)", NULL, NULL, "grp_corporate")  /* 13 src; finance 7, regulator 4, disclosure 2 */
 COLLECTOR("hp3b39_tbl39", "Japan — ISMS certification, NIED catalogues & JPX archives (batch 39)", NULL, NULL, "grp_corporate")  /* 13 src; finance 8, infrastructure 2, geo 1 */
 COLLECTOR("hp3b67_ods_economy", "OpenDataSoft (b67): economy & business datasets", "OpenDataSoft (b67): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 12 src; open-data 12 */
+COLLECTOR("world_gis_economy_business", "World / publisher not attributable GIS — business, economy & agriculture", "世界・提供者不明 GIS — 事業所・経済・農業", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_corporate")  /* 12 src; geospatial 7, infrastructure 3, agriculture 1 */
 COLLECTOR("hp3b40_cnsar", "Hong Kong — licence registers & interbank rates (batch 40)", NULL, NULL, "grp_corporate")  /* 11 src; registry 5, finance 3, government 1 */
 COLLECTOR("ch_corporate", "Switzerland — corporate", NULL, NULL, "grp_corporate")  /* 9 src; corporate 9 */
 COLLECTOR("fr_finance", "France — finance", NULL, NULL, "grp_corporate")  /* 9 src; finance 9 */
@@ -392,7 +401,6 @@ COLLECTOR("tw_registry", "Taiwan — registry", NULL, NULL, "grp_corporate")  /*
 COLLECTOR("hp3b69_wwecofeeds", "World — central banks, exchanges & economic bodies, feeds (batch 69)", NULL, NULL, "grp_corporate")  /* 4 src; economy 4 */
 COLLECTOR("il_insolvency", "Israel — insolvency", NULL, NULL, "grp_corporate")  /* 4 src; insolvency 4 */
 COLLECTOR("sg_company-registry", "Singapore — company registry", NULL, NULL, "grp_corporate")  /* 4 src; company-registry 4 */
-COLLECTOR("world_gis_economy_business", "World / publisher not attributable GIS — business, economy & agriculture", "世界・提供者不明 GIS — 事業所・経済・農業", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_corporate")  /* 4 src; geospatial 2, agriculture 1, transport 1 */
 COLLECTOR("bh_trade", "Bahrain — trade", NULL, NULL, "grp_corporate")  /* 3 src; trade 3 */
 COLLECTOR("commercial", "Commercial & press releases", "商業・プレスリリース", NULL, "grp_corporate")  /* 3 src; commercial 3 */
 COLLECTOR("sg_finance", "Singapore — finance", NULL, NULL, "grp_corporate")  /* 3 src; finance 3 */
@@ -431,7 +439,7 @@ COLLECTOR("vn_finance", "Vietnam — finance", NULL, NULL, "grp_corporate")  /* 
 COLLECTOR("za_company-registry", "South Africa — company registry", NULL, NULL, "grp_corporate")  /* 1 src; company-registry 1 */
 COLLECTOR("zm_company-registry", "Zambia — company registry", NULL, NULL, "grp_corporate")  /* 1 src; company-registry 1 */
 
-/* Procurement, aid & public spending: 64 collector(s), 2734 sources */
+/* Procurement, aid & public spending: 65 collector(s), 2737 sources */
 COLLECTOR("hp3b74_socrata_budget", "Socrata (b74): budgets, spending & contracts datasets", "Socrata (b74): 予算・支出・契約データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_procurement")  /* 661 src; open-data 661 */
 COLLECTOR("hp3b67_socrata_budget", "Socrata (b67): budgets, spending & contracts datasets", "Socrata (b67): 予算・支出・契約データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_procurement")  /* 442 src; open-data 442 */
 COLLECTOR("hp3b66_socrata_budget", "Socrata (b66): budgets, spending & contracts datasets", "Socrata (b66): 予算・支出・契約データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_procurement")  /* 412 src; open-data 412 */
@@ -452,6 +460,7 @@ COLLECTOR("ua_procurement", "Ukraine — procurement", NULL, NULL, "grp_procurem
 COLLECTOR("int_aid", "International — aid", NULL, NULL, "grp_procurement")  /* 7 src; aid 7 */
 COLLECTOR("au_procurement", "Australia — procurement", NULL, NULL, "grp_procurement")  /* 5 src; procurement 5 */
 COLLECTOR("us_procurement", "United States — procurement", NULL, NULL, "grp_procurement")  /* 4 src; procurement 4 */
+COLLECTOR("hp3b116_chproc", "Switzerland — simap.ch public procurement projects (batch 116)", NULL, NULL, "grp_procurement")  /* 3 src; procurement 3 */
 COLLECTOR("bf_aid", "Burkina Faso — aid", NULL, NULL, "grp_procurement")  /* 2 src; aid 2 */
 COLLECTOR("bj_aid", "Benin — aid", NULL, NULL, "grp_procurement")  /* 2 src; aid 2 */
 COLLECTOR("br_procurement", "Brazil — procurement", NULL, NULL, "grp_procurement")  /* 2 src; procurement 2 */
@@ -497,7 +506,7 @@ COLLECTOR("pa_public-finance", "Panama — public finance", NULL, NULL, "grp_pro
 COLLECTOR("pk_anti-corruption", "Pakistan — anti corruption", NULL, NULL, "grp_procurement")  /* 1 src; anti-corruption 1 */
 COLLECTOR("pl_procurement", "Poland — procurement", NULL, NULL, "grp_procurement")  /* 1 src; procurement 1 */
 
-/* Open data portals & statistics: 111 collector(s), 145027 sources */
+/* Open data portals & statistics: 118 collector(s), 146025 sources */
 COLLECTOR("hp3b75_ckan", "World — CKAN datastore tables of every portal already read (batch 75)", NULL, NULL, "grp_opendata")  /* 17203 src; open-data 17203 */
 COLLECTOR("hp3b82_ckan", "World — CKAN datastore tables of every portal already read (batch 82)", NULL, NULL, "grp_opendata")  /* 17120 src; open-data 17120 */
 COLLECTOR("hp3b76_ckan", "World — CKAN datastore tables of every portal already read (batch 76)", NULL, NULL, "grp_opendata")  /* 17051 src; open-data 17051 */
@@ -516,7 +525,9 @@ COLLECTOR("hp3b64_ckands", "ckands (batch 64)", NULL, NULL, "grp_opendata")  /* 
 COLLECTOR("hp3b66_ckands", "ckands (batch 66)", NULL, NULL, "grp_opendata")  /* 727 src; open-data 727 */
 COLLECTOR("hp3b65_ckands", "ckands (batch 65)", NULL, NULL, "grp_opendata")  /* 710 src; open-data 710 */
 COLLECTOR("hp3b64_ods", "ods (batch 64)", NULL, NULL, "grp_opendata")  /* 598 src; open-data 598 */
+COLLECTOR("hp3b113_sgdata", "Singapore — data.gov.sg agency datasets through datastore_search (batch 113)", NULL, NULL, "grp_opendata")  /* 475 src; government 99, legal 65, environment 64 */
 COLLECTOR("hp3b92_ckan", "Japan — BODIK municipal CKAN datastore tables, one or more per publishing body (batch 92)", NULL, NULL, "grp_opendata")  /* 456 src; open-data 456 */
+COLLECTOR("hp3b113_mydata", "Malaysia — data.gov.my / OpenDOSM data catalogue tables (batch 113)", NULL, NULL, "grp_opendata")  /* 348 src; economy 154, government 63, social 30 */
 COLLECTOR("europe_data", "European open data", "欧州オープンデータ", NULL, "grp_opendata")  /* 343 src; opendata 343 */
 COLLECTOR("fr_opendata", "France — open data", "フランス オープンデータ", NULL, "grp_opendata")  /* 287 src; opendata 261, government 11, registry 6 */
 COLLECTOR("hp3b74_socrata_population", "Socrata (b74): population & demographics datasets", "Socrata (b74): 人口・統計データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_opendata")  /* 260 src; open-data 260 */
@@ -539,10 +550,13 @@ COLLECTOR("hp30tokyo_tokyo", "Tokyo — Metropolitan open-data catalogue & stati
 COLLECTOR("hp3b34_ckanbulk", "CKAN portals — every dataset with its resources (batch 34)", NULL, NULL, "grp_opendata")  /* 87 src; government 87 */
 COLLECTOR("hp3b64_ods_population", "OpenDataSoft (b64): population & demographics datasets", "OpenDataSoft (b64): 人口・統計データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_opendata")  /* 83 src; open-data 83 */
 COLLECTOR("hp3b65_ods_population", "OpenDataSoft (b65): population & demographics datasets", "OpenDataSoft (b65): 人口・統計データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_opendata")  /* 72 src; open-data 72 */
+COLLECTOR("hp3b117_ckanquebec", "Canada — Données Québec datastore tables (batch 117)", NULL, NULL, "grp_opendata")  /* 67 src; open-data 67 */
+COLLECTOR("hp3b117_ckanopencanada", "Canada — Open Government Canada datastore tables (batch 117)", NULL, NULL, "grp_opendata")  /* 61 src; open-data 61 */
 COLLECTOR("es_opendata", "Spain — opendata", NULL, NULL, "grp_opendata")  /* 57 src; opendata 57 */
 COLLECTOR("hp3b29a_forgotten", "CKAN & Socrata dataset-search pivots (batch 29)", NULL, NULL, "grp_opendata")  /* 47 src; government 47 */
 COLLECTOR("hp3b67_ods", "ods (batch 67)", NULL, NULL, "grp_opendata")  /* 46 src; open-data 46 */
 COLLECTOR("be_opendata", "Belgium — opendata", NULL, NULL, "grp_opendata")  /* 42 src; opendata 42 */
+COLLECTOR("hp3b117_ckanbc", "Canada — BC Data Catalogue datastore tables (batch 117)", NULL, NULL, "grp_opendata")  /* 39 src; open-data 39 */
 COLLECTOR("statistics", "Statistics", "統計", NULL, "grp_opendata")  /* 37 src; statistics 24,  12, economy 1 */
 COLLECTOR("jp_opendata", "Japan — opendata", NULL, NULL, "grp_opendata")  /* 36 src; opendata 36 */
 COLLECTOR("ro_opendata", "Romania — opendata", NULL, NULL, "grp_opendata")  /* 35 src; opendata 35 */
@@ -565,6 +579,8 @@ COLLECTOR("hp3_infra", "National statistics databases — Norway, Netherlands, F
 COLLECTOR("eg_statistics", "Egypt — statistics", NULL, NULL, "grp_opendata")  /* 6 src; statistics 6 */
 COLLECTOR("hr_opendata", "Croatia — opendata", NULL, NULL, "grp_opendata")  /* 6 src; opendata 6 */
 COLLECTOR("hp3b37_us", "United States — city open-data portals (batch 37)", NULL, NULL, "grp_opendata")  /* 5 src; opendata 5 */
+COLLECTOR("hp3b110_nada", "Africa — NADA microdata catalogues (batch 110)", NULL, NULL, "grp_opendata")  /* 4 src; statistics 4 */
+COLLECTOR("hp3b110_nadasearch", "Africa — NADA microdata catalogue search, entity pivots (batch 110)", NULL, NULL, "grp_opendata")  /* 4 src; statistics 4 */
 COLLECTOR("hp3b37_eu", "Europe — national open-data portals & ECB rates (batch 37)", NULL, NULL, "grp_opendata")  /* 4 src; opendata 3, finance 1 */
 COLLECTOR("hp3b66_ods", "ods (batch 66)", NULL, NULL, "grp_opendata")  /* 4 src; open-data 4 */
 COLLECTOR("ke_statistics", "Kenya — statistics", NULL, NULL, "grp_opendata")  /* 4 src; statistics 4 */
@@ -645,7 +661,7 @@ COLLECTOR("hp3b81_refapi", "World — JSON and feed endpoints linked as APIs by 
 COLLECTOR("it_research", "Italy — research", NULL, NULL, "grp_science")  /* 2 src; research 2 */
 COLLECTOR("hp3b28_jpdb", "Japan — CiNii Research (batch 28)", "日本 CiNii Research", NULL, "grp_science")  /* 1 src; reference 1 */
 
-/* Health, food & agriculture: 61 collector(s), 9575 sources */
+/* Health, food & agriculture: 61 collector(s), 9597 sources */
 COLLECTOR("hp3b74_socrata_health", "Socrata (b74): health, food & agriculture datasets", "Socrata (b74): 保健・食品・農業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_health")  /* 1675 src; open-data 1675 */
 COLLECTOR("hp3b49_jpwpmedical", "Japan — medical, pharmacist, nursing & veterinary associations (batch 49)", "日本 医師会・薬剤師会・看護協会・獣医師会", NULL, "grp_health")  /* 1041 src; health 1041 */
 COLLECTOR("hp3b57_jpheal", "Japan — hospitals & clinics: WordPress and site feeds (batch 57)", NULL, NULL, "grp_health")  /* 928 src; health 928 */
@@ -672,7 +688,7 @@ COLLECTOR("hp3b19_health", "Health — drug & provider databases (batch 19)", NU
 COLLECTOR("eu_gis_health_social", "Europe GIS — health, care & social services", "欧州 GIS — 保健・福祉・医療", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_health")  /* 107 src; geospatial 85, infrastructure 10, environment 5 */
 COLLECTOR("hp3b65_ods_health", "OpenDataSoft (b65): health, food & agriculture datasets", "OpenDataSoft (b65): 保健・食品・農業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_health")  /* 103 src; open-data 103 */
 COLLECTOR("hp3b84_openpay", "United States — CMS Open Payments datasets (batch 84)", NULL, NULL, "grp_health")  /* 74 src; health 74 */
-COLLECTOR("us_gis_health_social", "United States GIS — health, care & social services", "米国 GIS — 保健・福祉・医療", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_health")  /* 50 src; geospatial 34, infrastructure 11, transport 4 */
+COLLECTOR("us_gis_health_social", "United States GIS — health, care & social services", "米国 GIS — 保健・福祉・医療", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_health")  /* 59 src; geospatial 34, infrastructure 11, health 4 */
 COLLECTOR("uk_gov_health_social", "UK — health & social-care bodies", "英国 — 保健・福祉", NULL, "grp_health")  /* 40 src; government 37, regulator 3 */
 COLLECTOR("hp3b25_jpkaigo", "Japan — long-term care provider registers (batch 25)", NULL, NULL, "grp_health")  /* 35 src; health 35 */
 COLLECTOR("us_health", "United States — health", NULL, NULL, "grp_health")  /* 30 src; health 24, regulator 6 */
@@ -681,6 +697,7 @@ COLLECTOR("hp3b67_ods_health", "OpenDataSoft (b67): health, food & agriculture d
 COLLECTOR("int_health", "International — health", NULL, NULL, "grp_health")  /* 19 src; health 19 */
 COLLECTOR("hp3b21_healthpay", "Health payments — CMS Open Payments (batch 21)", NULL, NULL, "grp_health")  /* 16 src; health 16 */
 COLLECTOR("hp3b71_nhsbsa", "England — NHSBSA open data read from each resource's CSV: contracts, commercial pipeline, secondary-care medicines (batch 71)", NULL, NULL, "grp_health")  /* 16 src; health 16 */
+COLLECTOR("world_gis_health_social", "World / publisher not attributable GIS — health, care & social services", "世界・提供者不明 GIS — 保健・福祉・医療", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_health")  /* 15 src; health 9, government 4, geospatial 1 */
 COLLECTOR("agriculture", "Agriculture & wildlife", "農業・野生生物", NULL, "grp_health")  /* 11 src; agriculture 6,  5 */
 COLLECTOR("hp3b21_providerreg", "Health providers — CMS provider data (batch 21)", NULL, NULL, "grp_health")  /* 10 src; health 10 */
 COLLECTOR("osint_health", "OSINT pivots — health", "OSINTピボット — health", "Hand-written entity pivots whose category is health (collectors/sources/, DEFR/DEF rows).", "grp_health")  /* 10 src; health 10 */
@@ -692,7 +709,6 @@ COLLECTOR("hp3b72_nhsbsa_epd", "England — NHS prescribing: English Prescribing
 COLLECTOR("food", "Food safety", "食品安全", NULL, "grp_health")  /* 4 src;  4 */
 COLLECTOR("hp3b66_ods_health", "OpenDataSoft (b66): health, food & agriculture datasets", "OpenDataSoft (b66): 保健・食品・農業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_health")  /* 2 src; open-data 2 */
 COLLECTOR("tw_health", "Taiwan — health", NULL, NULL, "grp_health")  /* 2 src; health 2 */
-COLLECTOR("world_gis_health_social", "World / publisher not attributable GIS — health, care & social services", "世界・提供者不明 GIS — 保健・福祉・医療", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_health")  /* 2 src; government 1, health 1 */
 COLLECTOR("bf_health", "Burkina Faso — health", NULL, NULL, "grp_health")  /* 1 src; health 1 */
 COLLECTOR("bj_health", "Benin — health", NULL, NULL, "grp_health")  /* 1 src; health 1 */
 COLLECTOR("cd_health", "DR Congo — health", NULL, NULL, "grp_health")  /* 1 src; health 1 */
@@ -708,10 +724,10 @@ COLLECTOR("mg_health", "Madagascar — health", NULL, NULL, "grp_health")  /* 1 
 COLLECTOR("ml_health", "Mali — health", NULL, NULL, "grp_health")  /* 1 src; health 1 */
 COLLECTOR("sn_health", "Senegal — health", NULL, NULL, "grp_health")  /* 1 src; health 1 */
 
-/* Environment, climate & hazards: 61 collector(s), 13226 sources */
+/* Environment, climate & hazards: 61 collector(s), 13395 sources */
 COLLECTOR("hp3b68_jpdisaster", "Japan — disaster data: flood depth, damage and shelters (ISUT / NIED) (batch 68)", NULL, NULL, "grp_environment")  /* 4199 src; safety 1707, environment 1648, infrastructure 803 */
 COLLECTOR("eu_gis_environment_hazards", "Europe GIS — environment, water bodies, habitats & hazards", "欧州 GIS — 環境・水域・生物・ハザード", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_environment")  /* 2223 src; environment 942, geospatial 923, infrastructure 203 */
-COLLECTOR("us_gis_environment_hazards", "United States GIS — environment, water bodies, habitats & hazards", "米国 GIS — 環境・水域・生物・ハザード", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_environment")  /* 1766 src; geospatial 856, safety 408, infrastructure 233 */
+COLLECTOR("us_gis_environment_hazards", "United States GIS — environment, water bodies, habitats & hazards", "米国 GIS — 環境・水域・生物・ハザード", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_environment")  /* 1826 src; geospatial 860, safety 437, infrastructure 247 */
 COLLECTOR("jp_gis_environment_hazards", "Japan GIS — environment, water bodies, habitats & hazards", "日本 GIS — 環境・水域・生物・ハザード", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_environment")  /* 618 src; geospatial 290, safety 231, environment 70 */
 COLLECTOR("hp3b95_hazards", "Hazards, alerts, air, radiation, recalls & disease feeds (batch 95)", "災害・警報・大気・放射線・リコール・感染症", NULL, "grp_environment")  /* 606 src; disaster 215, health 179, environment 160 */
 COLLECTOR("hp3b74_socrata_environment", "Socrata (b74): environment & climate datasets", "Socrata (b74): 環境・気候データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_environment")  /* 506 src; open-data 506 */
@@ -726,6 +742,7 @@ COLLECTOR("frgov_environnement", "France — environment, nature & maritime affa
 COLLECTOR("hp3b63_euods_environment", "OpenDataSoft (Europe, b63): environment & climate datasets", "OpenDataSoft (Europe, b63): 環境・気候データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_environment")  /* 172 src; open-data 172 */
 COLLECTOR("hp3b67_socrata_environment", "Socrata (b67): environment & climate datasets", "Socrata (b67): 環境・気候データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_environment")  /* 167 src; open-data 167 */
 COLLECTOR("hp3b66_ckands_environment", "CKAN datastore (b66): environment & climate datasets", "CKAN datastore (b66): 環境・気候データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_environment")  /* 137 src; open-data 137 */
+COLLECTOR("world_gis_environment_hazards", "World / publisher not attributable GIS — environment, water bodies, habitats & hazards", "世界・提供者不明 GIS — 環境・水域・生物・ハザード", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_environment")  /* 133 src; environment 56, safety 32, geospatial 21 */
 COLLECTOR("earthobs", "Earth observation", "地球観測", NULL, "grp_environment")  /* 129 src; geodata 63, science 25, environment 17 */
 COLLECTOR("europe_env", "European environment", "欧州環境", NULL, "grp_environment")  /* 120 src; geo 88, environment 26, hazard 6 */
 COLLECTOR("hp3b66_socrata_environment", "Socrata (b66): environment & climate datasets", "Socrata (b66): 環境・気候データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_environment")  /* 113 src; open-data 113 */
@@ -736,7 +753,6 @@ COLLECTOR("namerica_hazard", "North America — hazard", NULL, NULL, "grp_enviro
 COLLECTOR("ocean_cryo", "Oceans & cryosphere", NULL, NULL, "grp_environment")  /* 31 src; environment 13, hydrology 11, geodata 3 */
 COLLECTOR("seasia_hazard", "South-East Asia — hazard", NULL, NULL, "grp_environment")  /* 27 src; hazard 26, environment 1 */
 COLLECTOR("hp3_geo", "Hazard & land data — World Bank land, Copernicus EMS, GDACS (hp3)", NULL, NULL, "grp_environment")  /* 26 src; environment 16, disaster 6, infrastructure 1 */
-COLLECTOR("world_gis_environment_hazards", "World / publisher not attributable GIS — environment, water bodies, habitats & hazards", "世界・提供者不明 GIS — 環境・水域・生物・ハザード", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_environment")  /* 24 src; environment 13, infrastructure 3, geospatial 2 */
 COLLECTOR("hp3b101_jpwater", "Japan — MLIT river station registers and MOE environmental radiation measurements (batch 101)", NULL, NULL, "grp_environment")  /* 23 src; environment 23 */
 COLLECTOR("hp3b21_envreg", "Environment regulators — EPA SDWIS & PCS records (batch 21)", NULL, NULL, "grp_environment")  /* 23 src; environment 23 */
 COLLECTOR("africa_hazard", "Africa — hazard", NULL, NULL, "grp_environment")  /* 18 src; hazard 18 */
@@ -831,8 +847,8 @@ COLLECTOR("osint_telecom", "OSINT pivots — telecom", "OSINTピボット — te
 COLLECTOR("hp3b67_ods_telecom", "OpenDataSoft (b67): telecom & connectivity datasets", "OpenDataSoft (b67): 通信データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_telecom")  /* 2 src; open-data 2 */
 COLLECTOR("hp3b65_ckands_telecom", "CKAN datastore (b65): telecom & connectivity datasets", "CKAN datastore (b65): 通信データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_telecom")  /* 1 src; open-data 1 */
 
-/* Infrastructure, energy & utilities: 70 collector(s), 5911 sources */
-COLLECTOR("us_gis_utilities_infrastructure", "United States GIS — utilities: water, sewer, hydrants, power & telecom", "米国 GIS — 水道・下水・消火栓・電力・通信", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_infrastructure")  /* 885 src; safety 535, infrastructure 168, geospatial 153 */
+/* Infrastructure, energy & utilities: 71 collector(s), 5986 sources */
+COLLECTOR("us_gis_utilities_infrastructure", "United States GIS — utilities: water, sewer, hydrants, power & telecom", "米国 GIS — 水道・下水・消火栓・電力・通信", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_infrastructure")  /* 932 src; safety 538, infrastructure 205, geospatial 155 */
 COLLECTOR("itgov_servizi_pubblici", "Italy — public-service operators & utilities", "イタリア — 公共サービス事業者", "IPA 'gestori di pubblici servizi' and public companies: water, waste, transport, energy and port operators.", "grp_infrastructure")  /* 448 src; utility 448 */
 COLLECTOR("eu_gis_utilities_infrastructure", "Europe GIS — utilities: water, sewer, hydrants, power & telecom", "欧州 GIS — 水道・下水・消火栓・電力・通信", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_infrastructure")  /* 396 src; geospatial 238, infrastructure 121, safety 16 */
 COLLECTOR("hp3b74_socrata_energy_utilities", "Socrata (b74): energy & utilities datasets", "Socrata (b74): エネルギー・公共設備データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_infrastructure")  /* 291 src; open-data 291 */
@@ -869,6 +885,7 @@ COLLECTOR("infra_energy_us", "USA — grid operator data (NYISO, CAISO)", "米�
 COLLECTOR("hp3b65_ckands_energy_utilities", "CKAN datastore (b65): energy & utilities datasets", "CKAN datastore (b65): エネルギー・公共設備データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_infrastructure")  /* 51 src; open-data 51 */
 COLLECTOR("infra_energy_no", "Norway — water, energy and hydropower data (NVE)", "ノルウェー 水資源・エネルギー（NVE）", NULL, "grp_infrastructure")  /* 47 src; energy 47 */
 COLLECTOR("hp3b66_ckands_energy_utilities", "CKAN datastore (b66): energy & utilities datasets", "CKAN datastore (b66): エネルギー・公共設備データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_infrastructure")  /* 44 src; open-data 44 */
+COLLECTOR("world_gis_utilities_infrastructure", "World / publisher not attributable GIS — utilities: water, sewer, hydrants, power & telecom", "世界・提供者不明 GIS — 水道・下水・消火栓・電力・通信", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_infrastructure")  /* 38 src; infrastructure 18, geospatial 7, economy 5 */
 COLLECTOR("hp3b67_ods_housing_planning", "OpenDataSoft (b67): housing, planning & property datasets", "OpenDataSoft (b67): 住宅・都市計画・不動産データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_infrastructure")  /* 33 src; open-data 33 */
 COLLECTOR("hp3b39_jp39", "Japan — power utilities' supply and demand actuals (batch 39)", NULL, NULL, "grp_infrastructure")  /* 28 src; infrastructure 24, finance 2, consumer-safety 1 */
 COLLECTOR("infra_energy_ie", "Ireland — electricity grid data (EirGrid)", "アイルランド 電力網データ", NULL, "grp_infrastructure")  /* 27 src; energy 27 */
@@ -876,7 +893,6 @@ COLLECTOR("hp3b32_jptelemetry", "Japan — road-closure, road-sensor & traffic-c
 COLLECTOR("infra_gas_eu", "Europe — gas transmission data (ENTSOG Transparency Platform)", "欧州 ガス輸送データ（ENTSOG）", NULL, "grp_infrastructure")  /* 21 src; energy 21 */
 COLLECTOR("hp3_energy", "Hazard & commodity data — GDACS, World Bank metals (hp3)", NULL, NULL, "grp_infrastructure")  /* 14 src; energy 5, environment 4, disaster 3 */
 COLLECTOR("us_infrastructure", "United States — infrastructure", NULL, NULL, "grp_infrastructure")  /* 12 src; infrastructure 12 */
-COLLECTOR("world_gis_utilities_infrastructure", "World / publisher not attributable GIS — utilities: water, sewer, hydrants, power & telecom", "世界・提供者不明 GIS — 水道・下水・消火栓・電力・通信", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_infrastructure")  /* 12 src; economy 5, geospatial 3, infrastructure 3 */
 COLLECTOR("hp3b69_jpprefinfra", "Japan — waterworks, sewerage & public-enterprise bureaus, feeds (batch 69)", NULL, NULL, "grp_infrastructure")  /* 11 src; infrastructure 11 */
 COLLECTOR("hp3b63_euods_energy_utilities", "OpenDataSoft (Europe, b63): energy & utilities datasets", "OpenDataSoft (Europe, b63): エネルギー・公共設備データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_infrastructure")  /* 10 src; open-data 10 */
 COLLECTOR("infra_energy_de", "Germany — energy installations register (Marktstammdatenregister)", "ドイツ エネルギー設備登録（MaStR）", NULL, "grp_infrastructure")  /* 8 src; energy 8 */
@@ -888,6 +904,7 @@ COLLECTOR("hp3b67_ckands_housing_planning", "CKAN datastore (b67): housing, plan
 COLLECTOR("eu_energy", "EU — energy", NULL, NULL, "grp_infrastructure")  /* 4 src; energy 4 */
 COLLECTOR("gb_energy", "UK — energy", NULL, NULL, "grp_infrastructure")  /* 4 src; energy 4 */
 COLLECTOR("gb_infrastructure", "UK — infrastructure", NULL, NULL, "grp_infrastructure")  /* 2 src; infrastructure 2 */
+COLLECTOR("hp3b116_ukplan", "United Kingdom — PlanIt planning applications search and recent changes (batch 116)", NULL, NULL, "grp_infrastructure")  /* 2 src; property 2 */
 COLLECTOR("hp3b67_ods_energy_utilities", "OpenDataSoft (b67): energy & utilities datasets", "OpenDataSoft (b67): エネルギー・公共設備データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_infrastructure")  /* 2 src; open-data 2 */
 COLLECTOR("infra_dams_us", "USA — National Inventory of Dams", "米国 ダム台帳（NID）", NULL, "grp_infrastructure")  /* 2 src; infrastructure 2 */
 COLLECTOR("pa_energy", "Panama — energy", NULL, NULL, "grp_infrastructure")  /* 2 src; energy 2 */
@@ -903,9 +920,9 @@ COLLECTOR("nl_infrastructure", "Netherlands — infrastructure", NULL, NULL, "gr
 COLLECTOR("np_infrastructure", "Nepal — infrastructure", NULL, NULL, "grp_infrastructure")  /* 1 src; infrastructure 1 */
 COLLECTOR("pa_infrastructure", "Panama — infrastructure", NULL, NULL, "grp_infrastructure")  /* 1 src; infrastructure 1 */
 
-/* Transport, aviation & maritime: 39 collector(s), 8166 sources */
+/* Transport, aviation & maritime: 39 collector(s), 8298 sources */
 COLLECTOR("hp3b95_transport", "Transport — bike share, transit, aviation & maritime data (batch 95)", "交通 シェアサイクル・公共交通・航空・海事", NULL, "grp_transport")  /* 2022 src; transport 2022 */
-COLLECTOR("us_gis_transport", "United States GIS — roads, transit, parking & bridges", "米国 GIS — 道路・交通・駐車・橋梁", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_transport")  /* 1002 src; transport 560, geospatial 319, infrastructure 47 */
+COLLECTOR("us_gis_transport", "United States GIS — roads, transit, parking & bridges", "米国 GIS — 道路・交通・駐車・橋梁", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_transport")  /* 1052 src; transport 600, geospatial 325, infrastructure 47 */
 COLLECTOR("hp3b74_socrata_transport", "Socrata (b74): transport datasets", "Socrata (b74): 交通データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_transport")  /* 985 src; open-data 985 */
 COLLECTOR("eu_gis_transport", "Europe GIS — roads, transit, parking & bridges", "欧州 GIS — 道路・交通・駐車・橋梁", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_transport")  /* 685 src; transport 334, geospatial 295, infrastructure 30 */
 COLLECTOR("jp_gis_transport", "Japan GIS — roads, transit, parking & bridges", "日本 GIS — 道路・交通・駐車・橋梁", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_transport")  /* 449 src; transport 285, geospatial 134, infrastructure 21 */
@@ -919,6 +936,7 @@ COLLECTOR("transport", "Transport", "交通", NULL, "grp_transport")  /* 194 src
 COLLECTOR("hp3b65_ckands_transport", "CKAN datastore (b65): transport datasets", "CKAN datastore (b65): 交通データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_transport")  /* 182 src; open-data 182 */
 COLLECTOR("hp3b64_ckands_transport", "CKAN datastore (b64): transport datasets", "CKAN datastore (b64): 交通データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_transport")  /* 175 src; open-data 175 */
 COLLECTOR("hp3b89_airports", "World — feeds airports and airfields declare on their own homepages (batch 89)", NULL, NULL, "grp_transport")  /* 105 src; aviation 105 */
+COLLECTOR("world_gis_transport", "World / publisher not attributable GIS — roads, transit, parking & bridges", "世界・提供者不明 GIS — 道路・交通・駐車・橋梁", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_transport")  /* 104 src; transport 88, geospatial 11, safety 3 */
 COLLECTOR("hp3b66_ckands_transport", "CKAN datastore (b66): transport datasets", "CKAN datastore (b66): 交通データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_transport")  /* 103 src; open-data 103 */
 COLLECTOR("hp3b100_jpmlit", "Japan — MLIT 2021 road and street traffic census prefecture tables (batch 100)", NULL, NULL, "grp_transport")  /* 92 src; transport 92 */
 COLLECTOR("aviation", "Aviation & airspace", "航空・空域", NULL, "grp_transport")  /* 91 src; airspace 49, aviation-safety 20, space 14 */
@@ -928,7 +946,6 @@ COLLECTOR("hp3b67_ods_transport", "OpenDataSoft (b67): transport datasets", "Ope
 COLLECTOR("hp3b89_ports", "World — feeds ports and port authorities declare on their own homepages (batch 89)", NULL, NULL, "grp_transport")  /* 45 src; maritime 45 */
 COLLECTOR("hp3b20_airspace", "Aviation — FAA airport mapping & NASR pending cycles (batch 20)", NULL, NULL, "grp_transport")  /* 41 src; aviation 41 */
 COLLECTOR("osint_transport", "OSINT pivots — transport", "OSINTピボット — transport", "Hand-written entity pivots whose category is transport (collectors/sources/, DEFR/DEF rows).", "grp_transport")  /* 29 src; transport 29 */
-COLLECTOR("world_gis_transport", "World / publisher not attributable GIS — roads, transit, parking & bridges", "世界・提供者不明 GIS — 道路・交通・駐車・橋梁", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_transport")  /* 22 src; transport 19, geospatial 1, government 1 */
 COLLECTOR("hp3b21_vehiclereg", "Vehicle registers — RDW roadworthiness & recalls (batch 21)", NULL, NULL, "grp_transport")  /* 19 src; transport 19 */
 COLLECTOR("hp3b69_jppreftransport", "Japan — municipal transport bureaus, feeds & WordPress collections (batch 69)", NULL, NULL, "grp_transport")  /* 19 src; transport 19 */
 COLLECTOR("hp_maritime_air", "Maritime & aviation — ADS-B, USCG vessels, airports (hp)", NULL, NULL, "grp_transport")  /* 15 src; transport 15 */
@@ -994,24 +1011,26 @@ COLLECTOR("marketplace", "Marketplaces", "マーケットプレイス", NULL, "g
 COLLECTOR("classifieds", "Classifieds", "クラシファイド広告", NULL, "grp_social")  /* 1 src;  1 */
 COLLECTOR("np_people", "Nepal — people", NULL, NULL, "grp_social")  /* 1 src; people 1 */
 
-/* Geospatial & mapping: 77 collector(s), 11458 sources */
+/* Geospatial & mapping: 89 collector(s), 12941 sources */
 COLLECTOR("eu_gis_other", "Europe GIS — other / unclassified by layer name", "欧州 GIS — その他・名称から分類不能", "Layers whose name, service name and category type nothing: the honest residue.", "grp_geo")  /* 1636 src; geospatial 1336, infrastructure 298, defense 1 */
 COLLECTOR("eu_gis_boundaries", "Europe GIS — boundaries & administrative areas", "欧州 GIS — 境界・行政区域", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 1291 src; geospatial 978, infrastructure 170, environment 99 */
-COLLECTOR("us_gis_other", "United States GIS — other / unclassified by layer name", "米国 GIS — その他・名称から分類不能", "Layers whose name, service name and category type nothing: the honest residue.", "grp_geo")  /* 741 src; geospatial 600, infrastructure 137, industry 3 */
-COLLECTOR("us_gis_parcels_landuse", "United States GIS — parcels, buildings, addresses & land use", "米国 GIS — 地籍・建物・住所・土地利用", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 717 src; infrastructure 472, geospatial 176, safety 49 */
-COLLECTOR("us_gis_boundaries", "United States GIS — boundaries & administrative areas", "米国 GIS — 境界・行政区域", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 705 src; geospatial 327, infrastructure 264, safety 68 */
-COLLECTOR("us_gis_planning_zoning", "United States GIS — planning, zoning & development", "米国 GIS — 都市計画・用途地域・開発", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 426 src; infrastructure 321, geospatial 90, government 5 */
+COLLECTOR("us_gis_other", "United States GIS — other / unclassified by layer name", "米国 GIS — その他・名称から分類不能", "Layers whose name, service name and category type nothing: the honest residue.", "grp_geo")  /* 760 src; geospatial 612, infrastructure 140, government 4 */
+COLLECTOR("us_gis_parcels_landuse", "United States GIS — parcels, buildings, addresses & land use", "米国 GIS — 地籍・建物・住所・土地利用", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 736 src; infrastructure 473, geospatial 179, safety 49 */
+COLLECTOR("us_gis_boundaries", "United States GIS — boundaries & administrative areas", "米国 GIS — 境界・行政区域", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 713 src; geospatial 331, infrastructure 265, safety 68 */
+COLLECTOR("us_gis_planning_zoning", "United States GIS — planning, zoning & development", "米国 GIS — 都市計画・用途地域・開発", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 452 src; infrastructure 325, geospatial 90, government 26 */
+COLLECTOR("world_gis_other", "World / publisher not attributable GIS — other / unclassified by layer name", "世界・提供者不明 GIS — その他・名称から分類不能", "Layers whose name, service name and category type nothing: the honest residue.", "grp_geo")  /* 410 src; geospatial 269, government 82, infrastructure 51 */
 COLLECTOR("hp3b74_socrata_geo", "Socrata (b74): geography & boundaries datasets", "Socrata (b74): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 405 src; open-data 405 */
 COLLECTOR("eu_gis_planning_zoning", "Europe GIS — planning, zoning & development", "欧州 GIS — 都市計画・用途地域・開発", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 381 src; infrastructure 216, geospatial 141, transport 14 */
 COLLECTOR("jp_gis_other", "Japan GIS — other / unclassified by layer name", "日本 GIS — その他・名称から分類不能", "Layers whose name, service name and category type nothing: the honest residue.", "grp_geo")  /* 368 src; geospatial 276, infrastructure 83, government 7 */
 COLLECTOR("eu_gis_parcels_landuse", "Europe GIS — parcels, buildings, addresses & land use", "欧州 GIS — 地籍・建物・住所・土地利用", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 360 src; geospatial 210, infrastructure 123, environment 24 */
 COLLECTOR("jp_gis_planning_zoning", "Japan GIS — planning, zoning & development", "日本 GIS — 都市計画・用途地域・開発", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 321 src; infrastructure 177, geospatial 77, transport 57 */
 COLLECTOR("hp3b88_wfseurope", "Europe — the rest of the measured WFS layers from city, regional and agency GeoServers (batch 88)", NULL, NULL, "grp_geo")  /* 318 src; geospatial 179, transport 56, infrastructure 23 */
-COLLECTOR("us_gis_imagery_basemap", "United States GIS — imagery, elevation & basemap references", "米国 GIS — 画像・標高・背景地図", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 312 src; geospatial 205, infrastructure 42, safety 33 */
+COLLECTOR("us_gis_imagery_basemap", "United States GIS — imagery, elevation & basemap references", "米国 GIS — 画像・標高・背景地図", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 318 src; geospatial 205, infrastructure 42, safety 34 */
 COLLECTOR("hp3b87_wfseurope", "Europe — more WFS layers from city, regional and agency GeoServers (batch 87)", NULL, NULL, "grp_geo")  /* 309 src; geospatial 179, transport 43, government 25 */
 COLLECTOR("eu_gis_imagery_basemap", "Europe GIS — imagery, elevation & basemap references", "欧州 GIS — 画像・標高・背景地図", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 264 src; geospatial 161, environment 86, infrastructure 16 */
 COLLECTOR("jp_gis_parcels_landuse", "Japan GIS — parcels, buildings, addresses & land use", "日本 GIS — 地籍・建物・住所・土地利用", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 252 src; geospatial 127, infrastructure 65, transport 21 */
 COLLECTOR("hp3b86_wfseurope", "Europe — WFS layers from city, regional and agency GeoServers (batch 86)", NULL, NULL, "grp_geo")  /* 242 src; geospatial 140, infrastructure 35, transport 28 */
+COLLECTOR("hp3b116_ogcnl", "Netherlands — PDOK OGC API Features collections (batch 116)", NULL, NULL, "grp_geo")  /* 238 src; geospatial 143, environment 67, transport 14 */
 COLLECTOR("jp_gis_boundaries", "Japan GIS — boundaries & administrative areas", "日本 GIS — 境界・行政区域", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 174 src; geospatial 128, infrastructure 20, safety 11 */
 COLLECTOR("hp3b67_socrata_geo", "Socrata (b67): geography & boundaries datasets", "Socrata (b67): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 167 src; open-data 167 */
 COLLECTOR("hp3b90_wfseurope", "Europe — further WFS layers from city, regional and agency GeoServers (batch 90)", NULL, NULL, "grp_geo")  /* 142 src; geospatial 84, transport 17, government 12 */
@@ -1020,48 +1039,58 @@ COLLECTOR("hp3b88_wfslatam", "Latin America — the rest of the measured WFS lay
 COLLECTOR("hp3b63_euods_geo", "OpenDataSoft (Europe, b63): geography & boundaries datasets", "OpenDataSoft (Europe, b63): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 113 src; open-data 113 */
 COLLECTOR("hp3b66_socrata_geo", "Socrata (b66): geography & boundaries datasets", "Socrata (b66): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 108 src; open-data 108 */
 COLLECTOR("hp3b86_wfslatam", "Latin America — WFS layers from government GeoServers (batch 86)", NULL, NULL, "grp_geo")  /* 98 src; geospatial 30, transport 20, government 17 */
+COLLECTOR("hp3b116_ogcnordic", "Norway — NGU geological survey OGC API Features collections (batch 116)", NULL, NULL, "grp_geo")  /* 93 src; environment 63, geospatial 29, infrastructure 1 */
+COLLECTOR("hp3b116_ogcnrw", "North Rhine-Westphalia — Geobasis NRW OGC API Features collections (batch 116)", NULL, NULL, "grp_geo")  /* 91 src; geospatial 56, environment 15, government 10 */
 COLLECTOR("hp3b25_jpgeospatial", "Japan — G-Spatial Information Center: MOJ map XML & municipal sets (batch 25)", NULL, NULL, "grp_geo")  /* 88 src; government 88 */
 COLLECTOR("hp3b66_ckands_geo", "CKAN datastore (b66): geography & boundaries datasets", "CKAN datastore (b66): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 81 src; open-data 81 */
 COLLECTOR("hp3b64_ods_geo", "OpenDataSoft (b64): geography & boundaries datasets", "OpenDataSoft (b64): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 77 src; open-data 77 */
 COLLECTOR("hp3b65_ckands_geo", "CKAN datastore (b65): geography & boundaries datasets", "CKAN datastore (b65): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 76 src; open-data 76 */
+COLLECTOR("hp3b110_wfsswalim", "Somalia — FAO SWALIM WFS layers (batch 110)", NULL, NULL, "grp_geo")  /* 75 src; environment 25, geospatial 24, safety 15 */
+COLLECTOR("hp3b110_wfstanzania", "Tanzania — Resilience Academy WFS layers (batch 110)", NULL, NULL, "grp_geo")  /* 73 src; geospatial 33, transport 14, government 7 */
+COLLECTOR("world_gis_imagery_basemap", "World / publisher not attributable GIS — imagery, elevation & basemap references", "世界・提供者不明 GIS — 画像・標高・背景地図", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 71 src; geospatial 46, transport 12, environment 8 */
 COLLECTOR("hp3b65_ods_geo", "OpenDataSoft (b65): geography & boundaries datasets", "OpenDataSoft (b65): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 68 src; open-data 68 */
+COLLECTOR("world_gis_boundaries", "World / publisher not attributable GIS — boundaries & administrative areas", "世界・提供者不明 GIS — 境界・行政区域", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 61 src; government 49, geospatial 5, infrastructure 2 */
+COLLECTOR("hp3b110_agsgrid3", "Africa — GRID3 ArcGIS feature layers: settlements, boundaries, facilities (batch 110)", NULL, NULL, "grp_geo")  /* 60 src; geospatial 28, health 13, safety 9 */
+COLLECTOR("hp3b110_agswcape", "South Africa — Western Cape Government ArcGIS layers (batch 110)", NULL, NULL, "grp_geo")  /* 60 src; safety 20, government 14, health 9 */
+COLLECTOR("hp3b110_wfsrcmrd", "Africa — RCMRD GeoNode WFS layers, East and Southern Africa (batch 110)", NULL, NULL, "grp_geo")  /* 60 src; geospatial 36, government 12, environment 7 */
 COLLECTOR("hp3b90_wfslatam", "Latin America — further WFS layers from government GeoServers (batch 90)", NULL, NULL, "grp_geo")  /* 60 src; geospatial 32, government 8, transport 6 */
 COLLECTOR("hp3b32_jparcgis", "Japan — local-government GIS: hydrants, permits, sensors (batch 32)", NULL, NULL, "grp_geo")  /* 53 src; infrastructure 18, public-safety 12, environment 8 */
+COLLECTOR("hp3b110_wfsicpac", "Africa — ICPAC GeoNode WFS layers, IGAD region (batch 110)", NULL, NULL, "grp_geo")  /* 52 src; geospatial 15, government 15, transport 14 */
 COLLECTOR("hp3b64_ckands_geo", "CKAN datastore (b64): geography & boundaries datasets", "CKAN datastore (b64): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 49 src; open-data 49 */
 COLLECTOR("hp3b87_wfsintl", "International bodies — more WFS layers from open GeoServers (batch 87)", NULL, NULL, "grp_geo")  /* 48 src; environment 14, geospatial 14, government 12 */
 COLLECTOR("hp3b88_wfsnamerica", "North America — the rest of the measured WFS layers from government and library GeoServers (batch 88)", NULL, NULL, "grp_geo")  /* 46 src; education 13, geospatial 11, infrastructure 11 */
-COLLECTOR("world_gis_other", "World / publisher not attributable GIS — other / unclassified by layer name", "世界・提供者不明 GIS — その他・名称から分類不能", "Layers whose name, service name and category type nothing: the honest residue.", "grp_geo")  /* 44 src; geospatial 26, government 8, infrastructure 6 */
 COLLECTOR("hp3b86_wfsintl", "International bodies — WFS layers from open GeoServers (batch 86)", NULL, NULL, "grp_geo")  /* 42 src; environment 13, geospatial 13, government 8 */
 COLLECTOR("hp3b102_jpprop", "Japan — property, land and public auction registers (batch 102)", NULL, NULL, "grp_geo")  /* 41 src; geospatial 23, government 18 */
+COLLECTOR("hp3b116_ogces", "Spain — IDEE and IGN OGC API Features collections (batch 116)", NULL, NULL, "grp_geo")  /* 41 src; geospatial 18, transport 12, environment 7 */
 COLLECTOR("hp3b86_wfsnamerica", "North America — WFS layers from government and library GeoServers (batch 86)", NULL, NULL, "grp_geo")  /* 40 src; geospatial 11, education 8, government 7 */
+COLLECTOR("hp3b116_ogcpt", "Portugal — DGT OGC API Features collections (batch 116)", NULL, NULL, "grp_geo")  /* 37 src; geospatial 22, environment 6, transport 5 */
 COLLECTOR("infra_geo_ch", "Switzerland — federal infrastructure registers (geo.admin.ch)", "スイス 連邦インフラ登録（geo.admin.ch）", NULL, "grp_geo")  /* 35 src; infrastructure 35 */
 COLLECTOR("jp_gis_imagery_basemap", "Japan GIS — imagery, elevation & basemap references", "日本 GIS — 画像・標高・背景地図", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 35 src; geospatial 18, transport 5, environment 4 */
 COLLECTOR("hp3b19_osm", "OpenStreetMap — Overpass, taginfo & HOT campaigns (batch 19)", NULL, NULL, "grp_geo")  /* 33 src; reference 13, transport 8, osint 6 */
 COLLECTOR("hp3b87_wfsnamerica", "North America — more WFS layers from government and library GeoServers (batch 87)", NULL, NULL, "grp_geo")  /* 32 src; education 10, geospatial 8, infrastructure 6 */
 COLLECTOR("hp3b40_jpgeo3", "Japan — MLIT reports, lot-number points & market volumes (batch 40)", NULL, NULL, "grp_geo")  /* 29 src; environment 7, registry 4, economy 3 */
+COLLECTOR("hp3b116_ogcflanders", "Flanders — Digitaal Vlaanderen OGC API Features collections (batch 116)", NULL, NULL, "grp_geo")  /* 28 src; geospatial 20, environment 4, government 3 */
 COLLECTOR("hp3b88_wfsintl", "International bodies — the rest of the measured WFS layers from open GeoServers (batch 88)", NULL, NULL, "grp_geo")  /* 28 src; environment 14, government 5, geospatial 4 */
 COLLECTOR("osint_geospatial", "OSINT pivots — geospatial", "OSINTピボット — geospatial", "Hand-written entity pivots whose category is geospatial (collectors/sources/, DEFR/DEF rows).", "grp_geo")  /* 28 src; geospatial 28 */
 COLLECTOR("hp3b88_wfsafrica", "Africa — the rest of the measured WFS layers from regional and national GeoServers (batch 88)", NULL, NULL, "grp_geo")  /* 26 src; transport 19, geospatial 3, safety 2 */
 COLLECTOR("geospatial", "Geospatial data", "地理空間データ", NULL, "grp_geo")  /* 25 src;  11, geospatial 8, opendata 6 */
 COLLECTOR("hp3b87_wfsasiapac", "Asia-Pacific — more WFS layers from government GeoServers (batch 87)", NULL, NULL, "grp_geo")  /* 24 src; geospatial 12, government 5, environment 3 */
-COLLECTOR("world_gis_boundaries", "World / publisher not attributable GIS — boundaries & administrative areas", "世界・提供者不明 GIS — 境界・行政区域", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 21 src; government 14, geospatial 3, infrastructure 2 */
+COLLECTOR("world_gis_planning_zoning", "World / publisher not attributable GIS — planning, zoning & development", "世界・提供者不明 GIS — 都市計画・用途地域・開発", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 21 src; government 12, geospatial 8, infrastructure 1 */
 COLLECTOR("hp3b86_wfsasiapac", "Asia-Pacific — WFS layers from government GeoServers (batch 86)", NULL, NULL, "grp_geo")  /* 20 src; geospatial 10, government 4, infrastructure 3 */
 COLLECTOR("hp3b87_wfsafrica", "Africa — more WFS layers from regional and national GeoServers (batch 87)", NULL, NULL, "grp_geo")  /* 20 src; transport 9, geospatial 7, government 2 */
 COLLECTOR("hp3b88_wfsasiapac", "Asia-Pacific — the rest of the measured WFS layers from government GeoServers (batch 88)", NULL, NULL, "grp_geo")  /* 19 src; geospatial 8, government 5, environment 2 */
 COLLECTOR("hp3b90_wfsintl", "International bodies — further WFS layers from open GeoServers (batch 90)", NULL, NULL, "grp_geo")  /* 19 src; geospatial 11, safety 4, government 3 */
+COLLECTOR("world_gis_parcels_landuse", "World / publisher not attributable GIS — parcels, buildings, addresses & land use", "世界・提供者不明 GIS — 地籍・建物・住所・土地利用", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 19 src; government 9, geospatial 5, environment 4 */
 COLLECTOR("hp3b86_wfsafrica", "Africa — WFS layers from regional and national GeoServers (batch 86)", NULL, NULL, "grp_geo")  /* 14 src; geospatial 5, health 3, transport 3 */
 COLLECTOR("us_civilian", "United States — civilian", NULL, NULL, "grp_geo")  /* 14 src; civilian 14 */
 COLLECTOR("hp3b90_wfsafrica", "Africa — further WFS layers from regional and national GeoServers (batch 90)", NULL, NULL, "grp_geo")  /* 10 src; geospatial 7, transport 2, education 1 */
 COLLECTOR("hp3b90_wfsasiapac", "Asia-Pacific — further WFS layers from government GeoServers (batch 90)", NULL, NULL, "grp_geo")  /* 10 src; transport 5, environment 4, geospatial 1 */
 COLLECTOR("hp3b90_wfsnamerica", "North America — further WFS layers from government and library GeoServers (batch 90)", NULL, NULL, "grp_geo")  /* 10 src; education 3, geospatial 3, infrastructure 2 */
-COLLECTOR("world_gis_planning_zoning", "World / publisher not attributable GIS — planning, zoning & development", "世界・提供者不明 GIS — 都市計画・用途地域・開発", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 10 src; government 7, geospatial 2, infrastructure 1 */
 COLLECTOR("infra_osm", "OpenStreetMap infrastructure by place (Overpass)", "OpenStreetMap インフラ（Overpass）", NULL, "grp_geo")  /* 9 src; infrastructure 9 */
 COLLECTOR("ar_geography", "Argentina — geography", NULL, NULL, "grp_geo")  /* 7 src; geography 7 */
 COLLECTOR("hp3b67_ckands_geo", "CKAN datastore (b67): geography & boundaries datasets", "CKAN datastore (b67): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 6 src; open-data 6 */
 COLLECTOR("infra_address_nl", "Netherlands — addresses and buildings (Kadaster BAG)", "オランダ 住所・建物（BAG）", NULL, "grp_geo")  /* 6 src; geo 6 */
 COLLECTOR("fr_geospatial", "France — geospatial", NULL, NULL, "grp_geo")  /* 5 src; geospatial 5 */
-COLLECTOR("world_gis_imagery_basemap", "World / publisher not attributable GIS — imagery, elevation & basemap references", "世界・提供者不明 GIS — 画像・標高・背景地図", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 5 src; geospatial 3, infrastructure 2 */
-COLLECTOR("world_gis_parcels_landuse", "World / publisher not attributable GIS — parcels, buildings, addresses & land use", "世界・提供者不明 GIS — 地籍・建物・住所・土地利用", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 5 src; government 4, infrastructure 1 */
 COLLECTOR("hp3b67_ods_geo", "OpenDataSoft (b67): geography & boundaries datasets", "OpenDataSoft (b67): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 4 src; open-data 4 */
 COLLECTOR("mm_geodata", "Myanmar — geodata", NULL, NULL, "grp_geo")  /* 4 src; geodata 4 */
 COLLECTOR("np_geospatial", "Nepal — geospatial", NULL, NULL, "grp_geo")  /* 4 src; geospatial 4 */
@@ -1073,10 +1102,10 @@ COLLECTOR("ph_geography", "Philippines — geography", NULL, NULL, "grp_geo")  /
 COLLECTOR("br_geography", "Brazil — geography", NULL, NULL, "grp_geo")  /* 2 src; geography 2 */
 COLLECTOR("osm", "OpenStreetMap — taginfo & changesets", "OpenStreetMap タグ・変更セット", NULL, "grp_geo")  /* 2 src; civilian 2 */
 
-/* Crime, policing, defense & conflict: 42 collector(s), 4838 sources */
+/* Crime, policing, defense & conflict: 42 collector(s), 4899 sources */
 COLLECTOR("jp_gis_safety_emergency", "Japan GIS — emergency, evacuation, fire, police & crashes", "日本 GIS — 避難・消防・警察・事故", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_safety")  /* 751 src; safety 563, geospatial 152, transport 21 */
+COLLECTOR("us_gis_safety_emergency", "United States GIS — emergency, evacuation, fire, police & crashes", "米国 GIS — 避難・消防・警察・事故", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_safety")  /* 501 src; safety 344, geospatial 124, transport 13 */
 COLLECTOR("hp3b74_socrata_safety", "Socrata (b74): safety, police & justice datasets", "Socrata (b74): 安全・警察・司法データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_safety")  /* 467 src; open-data 467 */
-COLLECTOR("us_gis_safety_emergency", "United States GIS — emergency, evacuation, fire, police & crashes", "米国 GIS — 避難・消防・警察・事故", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_safety")  /* 466 src; safety 321, geospatial 122, transport 11 */
 COLLECTOR("hp3b67_socrata_safety", "Socrata (b67): safety, police & justice datasets", "Socrata (b67): 安全・警察・司法データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_safety")  /* 408 src; open-data 408 */
 COLLECTOR("hp3b95_usjail", "USA — jail rosters, bookings, inmate & probation records (batch 95)", "米国 拘置所名簿・逮捕記録・受刑者・保護観察", NULL, "grp_safety")  /* 337 src; police 337 */
 COLLECTOR("hp3b95_uswanted", "USA — wanted & missing persons, exclusion lists, registers & DOJ prosecutions (batch 95)", "米国 指名手配・行方不明・除外リスト・司法省訴追", NULL, "grp_safety")  /* 309 src; police 170, legal 115, sanctions 23 */
@@ -1097,6 +1126,7 @@ COLLECTOR("wdgov_police_security", "World — police, defence & security service
 COLLECTOR("defense", "Defense", "防衛", NULL, "grp_safety")  /* 44 src; defense 40,  4 */
 COLLECTOR("hp3b28_jppolice", "Japan — police notices (batch 28)", "日本 警察情報", NULL, "grp_safety")  /* 42 src; police 37, maritime-safety 4, fraud-alert 1 */
 COLLECTOR("hp3b67_ckands_safety", "CKAN datastore (b67): safety, police & justice datasets", "CKAN datastore (b67): 安全・警察・司法データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_safety")  /* 33 src; open-data 33 */
+COLLECTOR("world_gis_safety_emergency", "World / publisher not attributable GIS — emergency, evacuation, fire, police & crashes", "世界・提供者不明 GIS — 避難・消防・警察・事故", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_safety")  /* 33 src; safety 31, geospatial 1, infrastructure 1 */
 COLLECTOR("crime", "Crime", "犯罪", NULL, "grp_safety")  /* 29 src; safety 19,  9, crime 1 */
 COLLECTOR("hp3b64_ods_safety", "OpenDataSoft (b64): safety, police & justice datasets", "OpenDataSoft (b64): 安全・警察・司法データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_safety")  /* 26 src; open-data 26 */
 COLLECTOR("hp3b65_ods_safety", "OpenDataSoft (b65): safety, police & justice datasets", "OpenDataSoft (b65): 安全・警察・司法データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_safety")  /* 24 src; open-data 24 */
@@ -1107,7 +1137,6 @@ COLLECTOR("safety", "Public safety", "公共安全", NULL, "grp_safety")  /* 12 
 COLLECTOR("hp3b100_jpstats", "Japan — coast guard accidents, police traffic records and exchange statistics (batch 100)", NULL, NULL, "grp_safety")  /* 11 src; maritime-safety 7, finance 2, transport 2 */
 COLLECTOR("hp3b57_jppolice", "Japan — prefectural police websites (batch 57)", NULL, NULL, "grp_safety")  /* 11 src; police 11 */
 COLLECTOR("hp3b19_humanrights", "Human rights & humanitarian — UNHCR, FEWS NET (batch 19)", NULL, NULL, "grp_safety")  /* 10 src; conflict 10 */
-COLLECTOR("world_gis_safety_emergency", "World / publisher not attributable GIS — emergency, evacuation, fire, police & crashes", "世界・提供者不明 GIS — 避難・消防・警察・事故", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_safety")  /* 7 src; safety 6, infrastructure 1 */
 COLLECTOR("hp3b63_euods_safety", "OpenDataSoft (Europe, b63): safety, police & justice datasets", "OpenDataSoft (Europe, b63): 安全・警察・司法データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_safety")  /* 5 src; open-data 5 */
 COLLECTOR("ua_legal", "Ukraine — legal", NULL, NULL, "grp_safety")  /* 5 src; legal 5 */
 COLLECTOR("au_enforcement", "Australia — enforcement", NULL, NULL, "grp_safety")  /* 4 src; enforcement 4 */
@@ -1124,10 +1153,10 @@ COLLECTOR("hp_sanctions_deep", "Sanctions — OFAC raw lists, OpenSanctions stat
 COLLECTOR("br_sanctions", "Brazil — sanctions", NULL, NULL, "grp_sanctions")  /* 2 src; sanctions 2 */
 COLLECTOR("hp3_worldbank_sanctions", "World Bank debarment list (hp3)", NULL, NULL, "grp_sanctions")  /* 1 src; sanctions 1 */
 
-/* Culture, heritage, libraries & archives: 31 collector(s), 5185 sources */
+/* Culture, heritage, libraries & archives: 31 collector(s), 5215 sources */
 COLLECTOR("hp3b69_jpculture", "Japan — museums, galleries, aquariums & halls, WordPress collections (batch 69)", NULL, NULL, "grp_culture")  /* 842 src; culture 842 */
 COLLECTOR("hp3b57_jpcult", "Japan — museums, galleries & cultural facilities (batch 57)", NULL, NULL, "grp_culture")  /* 605 src; culture 605 */
-COLLECTOR("us_gis_culture_recreation", "United States GIS — parks, recreation, culture & heritage", "米国 GIS — 公園・文化・遺産", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_culture")  /* 547 src; environment 249, geospatial 160, transport 81 */
+COLLECTOR("us_gis_culture_recreation", "United States GIS — parks, recreation, culture & heritage", "米国 GIS — 公園・文化・遺産", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_culture")  /* 567 src; environment 249, geospatial 164, transport 83 */
 COLLECTOR("hp3b74_socrata_culture", "Socrata (b74): culture, sport & tourism datasets", "Socrata (b74): 文化・スポーツ・観光データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_culture")  /* 419 src; open-data 419 */
 COLLECTOR("eu_gis_culture_recreation", "Europe GIS — parks, recreation, culture & heritage", "欧州 GIS — 公園・文化・遺産", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_culture")  /* 377 src; geospatial 240, infrastructure 41, environment 30 */
 COLLECTOR("hp3b49_jpwpculture", "Japan — public cultural facilities, zoos & aquariums (batch 49)", "日本 公立文化施設・動物園・水族館", NULL, "grp_culture")  /* 302 src; culture 302 */
@@ -1153,17 +1182,17 @@ COLLECTOR("hp3b28_jpforgotten", "Japan — digital archives & trade-association 
 COLLECTOR("hp3b45_jpwpculture", "Japan — libraries & culture, WordPress collections (batch 45)", "日本 図書館・文化 WordPress", NULL, "grp_culture")  /* 22 src; library 22 */
 COLLECTOR("culture", "Culture & heritage", "文化・遺産", NULL, "grp_culture")  /* 20 src; heritage 12,  8 */
 COLLECTOR("hp3b67_ckands_culture", "CKAN datastore (b67): culture, sport & tourism datasets", "CKAN datastore (b67): 文化・スポーツ・観光データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_culture")  /* 16 src; open-data 16 */
+COLLECTOR("world_gis_culture_recreation", "World / publisher not attributable GIS — parks, recreation, culture & heritage", "世界・提供者不明 GIS — 公園・文化・遺産", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_culture")  /* 15 src; geospatial 12, transport 2, government 1 */
 COLLECTOR("tourism", "Tourism", "観光", NULL, "grp_culture")  /* 9 src;  9 */
-COLLECTOR("world_gis_culture_recreation", "World / publisher not attributable GIS — parks, recreation, culture & heritage", "世界・提供者不明 GIS — 公園・文化・遺産", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_culture")  /* 5 src; geospatial 3, transport 2 */
 COLLECTOR("hp3b66_ods_culture", "OpenDataSoft (b66): culture, sport & tourism datasets", "OpenDataSoft (b66): 文化・スポーツ・観光データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_culture")  /* 2 src; open-data 2 */
 
-/* Education & schools: 20 collector(s), 5124 sources */
+/* Education & schools: 20 collector(s), 5137 sources */
 COLLECTOR("itgov_scuole", "Italy — schools (istituti comprensivi, licei, CPIA)", "イタリア — 学校", "State schools from the IPA register: comprehensive and secondary institutes, licei, adult-education centres.", "grp_education")  /* 2691 src; education 2691 */
 COLLECTOR("hp3b74_socrata_education", "Socrata (b74): education datasets", "Socrata (b74): 教育データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_education")  /* 1157 src; open-data 1157 */
 COLLECTOR("hp3b67_socrata_education", "Socrata (b67): education datasets", "Socrata (b67): 教育データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_education")  /* 232 src; open-data 232 */
 COLLECTOR("hp3b66_socrata_education", "Socrata (b66): education datasets", "Socrata (b66): 教育データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_education")  /* 171 src; open-data 171 */
 COLLECTOR("hp3b65_ods_education", "OpenDataSoft (b65): education datasets", "OpenDataSoft (b65): 教育データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_education")  /* 140 src; open-data 140 */
-COLLECTOR("us_gis_education", "United States GIS — schools & education", "米国 GIS — 学校・教育", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_education")  /* 129 src; geospatial 100, infrastructure 20, safety 5 */
+COLLECTOR("us_gis_education", "United States GIS — schools & education", "米国 GIS — 学校・教育", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_education")  /* 136 src; geospatial 100, infrastructure 20, education 6 */
 COLLECTOR("hp3b63_euods_education", "OpenDataSoft (Europe, b63): education datasets", "OpenDataSoft (Europe, b63): 教育データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_education")  /* 102 src; open-data 102 */
 COLLECTOR("hp3b66_ckands_education", "CKAN datastore (b66): education datasets", "CKAN datastore (b66): 教育データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_education")  /* 100 src; open-data 100 */
 COLLECTOR("hp3b64_ods_education", "OpenDataSoft (b64): education datasets", "OpenDataSoft (b64): 教育データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_education")  /* 89 src; open-data 89 */
@@ -1174,10 +1203,10 @@ COLLECTOR("jp_gis_education", "Japan GIS — schools & education", "日本 GIS �
 COLLECTOR("hp3b65_ckands_education", "CKAN datastore (b65): education datasets", "CKAN datastore (b65): 教育データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_education")  /* 37 src; open-data 37 */
 COLLECTOR("hp3b69_jpprefedu", "Japan — prefectural & city boards of education, feeds (batch 69)", NULL, NULL, "grp_education")  /* 20 src; education 20 */
 COLLECTOR("hp3b69_jpschool", "Japan — schools & boards of education, WordPress collections (batch 69)", NULL, NULL, "grp_education")  /* 9 src; education 9 */
+COLLECTOR("world_gis_education", "World / publisher not attributable GIS — schools & education", "世界・提供者不明 GIS — 学校・教育", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_education")  /* 8 src; education 6, geospatial 2 */
 COLLECTOR("fr_education", "France — education", NULL, NULL, "grp_education")  /* 5 src; education 5 */
 COLLECTOR("hp3b67_ods_education", "OpenDataSoft (b67): education datasets", "OpenDataSoft (b67): 教育データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_education")  /* 5 src; open-data 5 */
 COLLECTOR("hp3b49_jpwpedu", "Japan — junior-college & private-university associations (batch 49)", "日本 短大協会・私大協", NULL, "grp_education")  /* 3 src; education 3 */
-COLLECTOR("world_gis_education", "World / publisher not attributable GIS — schools & education", "世界・提供者不明 GIS — 学校・教育", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_education")  /* 2 src; geospatial 2 */
 
 /* Cameras, sensors & exposure: 21 collector(s), 1385 sources */
 COLLECTOR("hp3b95_uscams", "USA — wildfire, webcam & road cameras operators publish (batch 95)", "米国 山火事・ウェブ・道路カメラ", NULL, "grp_surveillance")  /* 267 src; infrastructure 267 */
