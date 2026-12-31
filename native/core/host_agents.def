@@ -60,6 +60,9 @@ HOST_AGENT_KIND(HA_SEC,         "JapanOSINT/1.0 research (%CONTACT%)")
   /* MAS serves its Solr JSON APIs as HTML to an agent with no browser-compatible
    * prefix. Measured 2026-12-31 (batch 113, sgreg). */
   HOST_AGENT("www.mas.gov.sg", HA_COMPAT)
+  /* NSE archives refuse the engine agent (TRANSPORT_FAIL on all 22 corporate-filing
+   * feeds); HA_CONTACT is answered. Measured 2026-12-31 (batch 112, nsefeeds). */
+  HOST_AGENT("nsearchives.nseindia.com", HA_CONTACT)
   /* Same token block as HDX. Measured 2026-08-24:
    *     engine UA (contains "OSINT")  520
    *     the agent below                200
