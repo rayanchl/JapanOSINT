@@ -1,0 +1,7 @@
+# url	label	cc
+https://data.opendevelopmentmekong.net/geoserver/ows	Open Development Mekong	int
+https://geonode.rimes.int/geoserver/ows	RIMES GeoNode (Regional Integrated Multi-Hazard Early Warning System, Thailand)	th
+https://geoportal.slemankab.go.id/geoserver/ows	Sleman Regency geoportal (Yogyakarta, Indonesia)	id
+https://geoserver.hcmgis.vn/geoserver/ows	HCMGIS (Ho Chi Minh City GIS centre, Vietnam)	vn
+https://iplan.planmalaysia.gov.my/geoserver/ows	PLANMalaysia I-Plan (town and country planning, Malaysia)	my
+https://geoserver.geoportal.gov.ph/geoserver/ows	Philippine Geoportal (NAMRIA) GeoServer	ph

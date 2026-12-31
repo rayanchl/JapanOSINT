@@ -1,0 +1,5 @@
+# base	label	cc	packages_read	datastore_resources	not_registered	note
+https://catalogue.data.gov.bc.ca	BC Data Catalogue	ca	3372	2361	2361	catalogue read to the end
+https://www.donneesquebec.ca/recherche	Données Québec	ca	1621	4810	4047	catalogue read to the end
+https://data.cnra.ca.gov	California Natural Resources Agency Open Data	us	None	0	0	package_search refused (HTTP 502 at 1000 and 100 rows); its _table_metadata lists 4,240 datastore tables
+https://open.canada.ca/data	Open Government Canada	ca	48540	4062	4062	catalogue read to the end

@@ -1,0 +1,52 @@
+# url<TAB>label<TAB>cc
+https://geossdi.dmp.wa.gov.au/services/ows	Western Australia DMIRS (mines and petroleum) geoserver	au
+https://gs.geoscience.nsw.gov.au/geoserver/ows	Geological Survey of New South Wales geoserver	au
+https://sarigdata.pir.sa.gov.au/geoserver/ows	SARIG (South Australia resources information gateway)	au
+https://geoserver.tern.org.au/geoserver/ows	TERN (Australian terrestrial ecosystem research network)	au
+https://geology.information.qld.gov.au/geoserver/ows	Geological Survey of Queensland geoserver	au
+https://services.ga.gov.au/gis/earthresource/ows	Geoscience Australia earth resources	au
+https://services.ga.gov.au/gis/ows	Geoscience Australia	au
+https://services.ga.gov.au/gis/boreholes/ows	Geoscience Australia boreholes	au
+https://services.ga.gov.au/gis/stratunits/ows	Geoscience Australia stratigraphic units	au
+https://services.ga.gov.au/gis/geophysical-surveys/ows	Geoscience Australia geophysical surveys	au
+https://services.ga.gov.au/gis/eggs/ows	Geoscience Australia EGGS	au
+https://services.ga.gov.au/gis/provinces/ows	Geoscience Australia geological provinces	au
+https://geoserver.apps.aims.gov.au/aims/ows	AIMS (Australian Institute of Marine Science)	au
+https://maps.eatlas.org.au/maps/ows	eAtlas (Australian tropical environmental atlas)	au
+https://spatial.ala.org.au/geoserver/ows	Atlas of Living Australia spatial portal	au
+https://hotspots.dea.ga.gov.au/geoserver/ows	Digital Earth Australia Hotspots	au
+https://geoserver.dea.ga.gov.au/geoserver/ows	Digital Earth Australia geoserver	au
+https://www.cmar.csiro.au/geoserver/ows	CSIRO Marine and Atmospheric Research geoserver	au
+https://data.auscover.org.au/geoserver/ows	TERN AusCover	au
+https://geofabric.bom.gov.au/simplefeatures/ows	Bureau of Meteorology Geofabric	au
+https://ntlis.nt.gov.au/geoserver/ows	Northern Territory land information	au
+https://geoserver.nationalmap.nicta.com.au/geotopo_250k/ows	NationalMap GeoTopo 250k	au
+https://data.environment.sa.gov.au/geoserver/ows	South Australia environment	au
+https://geoserver.imas.utas.edu.au/geoserver/seamap/ows	IMAS Seamap	au
+https://geoserver.research.csiro.au/geoserver/ows	CSIRO research geoserver	au
+https://nesp.maps.eatlas.org.au/maps/ows	eAtlas NESP	au
+https://maps.gns.cri.nz/geology/wfs	GNS Science New Zealand geology	nz
+https://maps.gns.cri.nz/gns/wfs	GNS Science New Zealand	nz
+https://data.gns.cri.nz/webmaps/petroleum/wfs	GNS Science petroleum	nz
+https://dc.niwa.co.nz/niwa_dc/ows	NIWA data catalogue	nz
+https://geoserver.niwa.co.nz/ows	NIWA geoserver	nz
+https://maps.scinfo.org.nz/geoserver/ows	Manaaki Whenua Landcare Research	nz
+https://geoserver.hbrc.govt.nz/geoserver/ows	Hawke's Bay Regional Council	nz
+https://geonode.pacificdata.org/geoserver/ows	Pacific Data Hub GeoNode	int
+https://opm.gem.spc.int/geoserver/ows	SPC ocean prediction and monitoring	int
+https://geoserver.sprep.org/geoserver/ows	SPREP	int
+https://png-geoportal.org/geoserver/ows	Papua New Guinea geoportal	pg
+https://geoportal.gov.vu/geoserver/ows	Vanuatu geoportal	vu
+https://map.vinaka.fj/geoserver/ows	Fiji VanuaGIS	fj
+https://geoportal.nsdi.gov.mn/geoserver/ows	Mongolia NSDI geoportal	mn
+https://www.geologycloud.tw/geoserver/ows	Taiwan geology cloud	tw
+https://dwgis.ncdr.nat.gov.tw/geoserver/ows	Taiwan NCDR disaster GIS	tw
+https://data.kigam.re.kr/geoserver/ows	KIGAM Korea geoscience	kr
+https://geoserver.pacificclimatechange.net/geoserver/ows	Pacific Climate Change Portal	int
+https://solomons-geonode.sprep.org/geoserver/ows	Solomon Islands GeoNode	sb
+https://tonga-data.sprep.org/geoserver/ows	Tonga environment data	to
+https://geoserver.ausseabed.gov.au/geoserver/ows	AusSeabed	au
+https://warehouse.ausseabed.gov.au/geoserver/ows	AusSeabed warehouse	au
+https://geoserver.digitalatlas.gov.au/geoserver/ows	Digital Atlas of Australia	au
+https://geo.data.wa.gov.au/geoserver/ows	Western Australia data geoserver	au
+https://maps.environment.gov.au/geoserver/ows	Australian environment department	au

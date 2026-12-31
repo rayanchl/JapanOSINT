@@ -1,0 +1,72 @@
+https://geocatmin.ingemmet.gob.pe/arcgis/rest/services	INGEMMET Peru (geological, mining and metallurgical institute)	pe
+https://sigrid.cenepred.gob.pe/arcgis/rest/services	CENEPRED Peru (SIGRID disaster risk information system)	pe
+https://geosnirh.ana.gob.pe/server/rest/services	ANA Peru (national water authority)	pe
+https://gisem.osinergmin.gob.pe/serverosih/rest/services	OSINERGMIN Peru (energy and mining regulator)	pe
+https://geo.serfor.gob.pe/geoservicios/rest/services	SERFOR Peru (forest and wildlife service)	pe
+https://pifa.oefa.gob.pe/arcgis/rest/services	OEFA Peru (environmental enforcement agency)	pe
+https://geo.minagri.gob.pe/arcgis/rest/services	MIDAGRI Peru (agriculture ministry)	pe
+https://mapas.igac.gov.co/server/rest/services	IGAC Colombia (national geographic institute)	co
+https://geoportal.dane.gov.co/mparcgis/rest/services	DANE Colombia (national statistics department)	co
+https://geoservicios.upra.gov.co/arcgis/rest/services	UPRA Colombia (rural agricultural planning unit)	co
+https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services	IDECA Bogotá (Catastro Distrital)	co
+https://www.medellin.gov.co/mapas/rest/services	Alcaldía de Medellín	co
+https://geo.upme.gov.co/server/rest/services	UPME Colombia (mining and energy planning unit)	co
+https://hermes2.invias.gov.co/server/rest/services	INVIAS Colombia (national roads institute)	co
+https://visualizador.ideam.gov.co/gisserver/rest/services	IDEAM Colombia	co
+https://sig.sdp.gov.co/serverp/rest/services	SDP Bogotá (planning secretariat)	co
+https://mapas.cundinamarca.gov.co/server/rest/services	Gobernación de Cundinamarca	co
+https://srvags.sgc.gov.co/arcgis/rest/services	SGC Colombia (geological survey)	co
+https://geovisor.anh.gov.co/server/rest/services	ANH Colombia	co
+https://sig.anla.gov.co/arcgis/rest/services	ANLA Colombia	co
+https://esri.ciren.cl/server/rest/services	CIREN Chile (natural resources information centre)	cl
+https://rest-sit.mop.gob.cl/arcgis/rest/services	MOP Chile (public works ministry)	cl
+https://geoide.minvu.cl/server/rest/services	MINVU Chile (housing and urbanism ministry)	cl
+https://arcgis.mma.gob.cl/server/rest/services	MMA Chile	cl
+https://sig.sma.gob.cl/arcgis/rest/services	SMA Chile	cl
+https://sig.minenergia.cl/arcgis/rest/services	Ministerio de Energía Chile	cl
+https://sig.sag.gob.cl/arcgis/rest/services	SAG Chile	cl
+https://gis.sernageomin.cl/arcgis/rest/services	SERNAGEOMIN Chile	cl
+https://ide.sernapesca.cl/arcgis/rest/services	SERNAPESCA Chile	cl
+https://geoportal.conaf.cl/server/rest/services	CONAF Chile	cl
+https://web.snig.gub.uy/arcgisserver/rest/services	SNIG Uruguay (livestock information system, MGAP)	uy
+https://dgrn.mgap.gub.uy/arcgis/rest/services	MGAP Uruguay (natural resources directorate)	uy
+https://sig.montevideo.gub.uy/arcgis/rest/services	Intendencia de Montevideo	uy
+https://sigel.aneel.gov.br/arcgis/rest/services	ANEEL Brazil (electricity regulator, SIGEL)	br
+https://gisepeprd2.epe.gov.br/arcgis/rest/services	EPE Brazil (energy research office)	br
+https://servicos.dnit.gov.br/vgeo/rest/services	DNIT Brazil	br
+https://geoinea.inea.rj.gov.br/server/rest/services	INEA Rio de Janeiro	br
+https://iede.rs.gov.br/server/rest/services	IEDE Rio Grande do Sul (state spatial data infrastructure)	br
+https://www.geoservicos.ide.df.gov.br/arcgis/rest/services	IDE-DF (Distrito Federal)	br
+https://portal1.snirh.gov.br/server/rest/services	ANA Brazil (SNIRH)	br
+https://www.snirh.gov.br/arcgis/rest/services	ANA Brazil (SNIRH)	br
+https://geo.anm.gov.br/arcgis/rest/services	ANM Brazil (mining agency)	br
+https://sistemas.anatel.gov.br/arcgis/rest/services	ANATEL Brazil	br
+https://geoservicos.sgb.gov.br/arcgis/rest/services	SGB Brazil	br
+https://geoportal.cprm.gov.br/server/rest/services	SGB/CPRM Brazil	br
+https://pgeo3.rio.rj.gov.br/arcgis/rest/services	Prefeitura do Rio de Janeiro (Data.Rio)	br
+https://geoservicos.inde.gov.br/arcgis/rest/services	INDE	br
+https://sig.sistemas.ro.gov.br/arcgis/rest/services	Rondônia	br
+https://mapas.inea.rj.gov.br/server/rest/services	INEA RJ	br
+https://geo.salvador.ba.gov.br/arcgis/rest/services	Salvador	br
+https://sigagis.conagua.gob.mx/gas1/rest/services	CONAGUA Mexico (national water commission)	mx
+https://servicios2.cenapred.unam.mx:6443/arcgis/rest/services	CENAPRED Mexico	mx
+https://sig.conanp.gob.mx/arcgis/rest/services	CONANP Mexico	mx
+https://mapas.sgm.gob.mx/arcgis/rest/services	SGM Mexico	mx
+https://gaia.inegi.org.mx/arcgis/rest/services	INEGI	mx
+https://sig.cdmx.gob.mx/arcgis/rest/services	CDMX	mx
+https://geo.sedema.cdmx.gob.mx/arcgis/rest/services	SEDEMA CDMX	mx
+https://sig.ambiente.gob.ar/arcgis/rest/services	Ambiente Argentina	ar
+https://sig.segemar.gov.ar/arcgis/rest/services	SEGEMAR	ar
+https://mapas.ineter.gob.ni/arcgis/rest/services	INETER Nicaragua	ni
+https://sig.mopt.go.cr/arcgis/rest/services	MOPT Costa Rica	cr
+https://mapas.cne.go.cr/arcgis/rest/services	CNE Costa Rica	cr
+https://gis.minae.go.cr/server/rest/services	MINAE Costa Rica	cr
+https://geoportal.icf.gob.hn/server/rest/services	ICF Honduras	hn
+https://geo.marn.gob.sv/arcgis/rest/services	MARN El Salvador	sv
+https://sig.miambiente.gob.pa/server/rest/services	MiAmbiente Panama	pa
+https://geoportal.inec.gob.pa/server/rest/services	INEC Panama	pa
+https://gis.nepa.gov.jm/arcgis/rest/services	NEPA Jamaica	jm
+https://sig.mopc.gov.py/arcgis/rest/services	MOPC Paraguay	py
+https://geo.inec.gob.ec/arcgis/rest/services	INEC Ecuador	ec
+https://sigtierras.gob.ec/arcgis/rest/services	SIGTIERRAS	ec
+https://geovisor.ine.gob.bo/arcgis/rest/services	INE Bolivia	bo

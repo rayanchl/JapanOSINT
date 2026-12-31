@@ -1,0 +1,304 @@
+https://geo.gob.bo/geoserver/ows	GeoBolivia (Bolivia national spatial data infrastructure)	bo
+https://geoservicios.indec.gob.ar/geoserver/ows	INDEC Argentina (national statistics institute)	ar
+https://wms.ign.gob.ar/geoserver/ows	IGN Argentina (national geographic institute)	ar
+https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/ows	IDECOR (Córdoba province, Argentina)	ar
+https://geoservicios.mtop.gub.uy/geoserver/ows	MTOP Uruguay (transport and public works ministry)	uy
+https://mapas.mides.gub.uy/geoserver/ows	MIDES Uruguay (social development ministry)	uy
+https://geoserver.montevideo.gub.uy/geoserver/ows	Intendencia de Montevideo	uy
+https://geoservicos.ibge.gov.br/geoserver/ows	IBGE Brazil (national statistics and geography)	br
+https://geoservicos.inde.gov.br/geoserver/ows	INDE Brazil (national spatial data infrastructure)	br
+https://terrabrasilis.dpi.inpe.br/geoserver/ows	INPE TerraBrasilis (Brazil deforestation monitoring)	br
+https://geoserver.funai.gov.br/geoserver/ows	FUNAI Brazil (indigenous lands agency)	br
+https://geoserver.car.gov.br/geoserver/ows	SICAR Brazil (rural environmental registry)	br
+https://geoservidorperu.minam.gob.pe/geoserver/ows	MINAM Peru (environment ministry)	pe
+https://geos.snitcr.go.cr/be/IGN_5/wfs	SNIT Costa Rica (IGN 1:5,000)	cr
+https://geos.snitcr.go.cr/be/IGN_200/wfs	SNIT Costa Rica (IGN 1:200,000)	cr
+https://geos.snitcr.go.cr/be/IGN_NG/wfs	SNIT Costa Rica (IGN geographic names)	cr
+https://ideg.segeplan.gob.gt/geoserver/ows	SEGEPLAN Guatemala (planning secretariat)	gt
+https://haitidata.org/geoserver/ows	HaitiData (Haiti GeoNode)	ht
+https://idegeo.centrogeo.org.mx/geoserver/ows	IDEGeo CentroGeo (Mexico)	mx
+https://gis.invemar.org.co/geoserver/ows	INVEMAR Colombia (marine research institute)	co
+https://www.geoportaligm.gob.ec/geoserver/ows	IGM Ecuador (military geographic institute)	ec
+http://ide.ambiente.gob.ec/geoserver/ows	Ministerio del Ambiente Ecuador	ec
+https://geoportal.gov.gy/geoserver/ows	Guyana geoportal	gy
+https://geoportal.iderd.gob.do/geoserver/ows	IDE-RD (Dominican Republic)	do
+https://www.idep.gob.pe/geoserver/ows	IDEP Peru	pe
+https://geonode.minedu.gob.bo/geoserver/ows	Ministerio de Educación Bolivia	bo
+https://geo.fbds.org.br/geoserver/ows	FBDS Brazil	br
+https://geonode.ingeominas.gov.co/geoserver/ows	SGC Colombia	co
+https://www.ide.cl/geoserver/ows	IDE Chile	cl
+https://geoportal.sag.gob.cl/geoserver/ows	SAG Chile	cl
+https://ide.mma.gob.cl/geoserver/ows	MMA Chile	cl
+https://geonode.anati.gob.pa/geoserver/ows	ANATI Panama	pa
+https://mapas.ine.gov.py/geoserver/ows	INE Paraguay	py
+https://geoservicios.sernageomin.cl/geoserver/ows	SERNAGEOMIN Chile	cl
+https://geoserver.geoportal.gob.sv/geoserver/ows	El Salvador geoportal	sv
+https://geoserver.geosampa.prefeitura.sp.gov.br/geoserver/ows	GeoSampa (São Paulo city)	br
+http://wms.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs	GeoSampa (São Paulo city) wfs	br
+https://geoserver.pbh.gov.br/geoserver/ows	BHMap (Belo Horizonte)	br
+https://bhmap.pbh.gov.br/v2/api/idebhgeo/wfs	BHMap (Belo Horizonte) IDE	br
+https://geoserver.curitiba.pr.gov.br/geoserver/ows	Curitiba	br
+https://pgeo3.rio.rj.gov.br/geoserver/ows	Rio de Janeiro	br
+https://geoservicos.fortaleza.ce.gov.br/geoserver/ows	Fortaleza	br
+https://geoservicos.pmf.sc.gov.br/geoserver/ows	Florianópolis	br
+https://geoserver.datasus.gov.br/geoserver/ows	DATASUS Brazil	br
+https://sigmine.dnpm.gov.br/geoserver/ows	ANM Brazil mining	br
+https://geo.anm.gov.br/geoserver/ows	ANM Brazil	br
+https://geoserver.aneel.gov.br/geoserver/ows	ANEEL Brazil	br
+https://metadados.snirh.gov.br/geoserver/ows	ANA Brazil SNIRH	br
+https://geoserver.cnpm.embrapa.br/geoserver/ows	Embrapa	br
+https://geoinfo.cnpm.embrapa.br/geoserver/ows	Embrapa GeoInfo	br
+https://panorama.sipam.gov.br/geoserver/ows	CENSIPAM Brazil	br
+https://geoservicos.sgb.gov.br/geoserver/ows	SGB/CPRM Brazil geological survey	br
+https://catalogo.ipea.gov.br/geoserver/ows	IPEA Brazil	br
+https://mapas.dnit.gov.br/geoserver/ows	DNIT Brazil	br
+https://geoserver.icmbio.gov.br/geoserver/ows	ICMBio Brazil	br
+https://datageo.ambiente.sp.gov.br/geoserver/datageo/ows	DataGEO (São Paulo state environment system)	br
+https://idesisema.meioambiente.mg.gov.br/geoserver/ows	IDE-Sisema (Minas Gerais environment system)	br
+https://geoserver.pr.gov.br/geoserver/ows	GeoPR (Paraná state)	br
+https://siscom.ibama.gov.br/geoserver/ows	IBAMA Brazil (federal environment agency)	br
+https://geomaps.anp.gov.br/geoserver/ows	ANP Brazil (oil, gas and biofuels agency)	br
+https://gishub.anp.gov.br/geoserver/ows	ANP Brazil GISHub	br
+https://terrabrasilis.dpi.inpe.br/queimadas/geoserver/ows	INPE Queimadas (Brazil fire monitoring)	br
+https://ide.geobases.es.gov.br/geoserver/ows	GEOBASES (Espírito Santo state)	br
+https://geoserver.inema.ba.gov.br/geoserver/ows	INEMA Bahia (environment institute)	br
+https://geo.sema.mt.gov.br/geoserver/ows	SEMA Mato Grosso (environment secretariat)	br
+https://geoserver.semas.pa.gov.br/geoserver/ows	SEMAS Pará (environment secretariat)	br
+https://geoserver.sedur.ba.gov.br/geoserver/ows	SEDUR Bahia	br
+https://pedea.sema.ce.gov.br/geoserver/ows	SEMA Ceará (PEDEA)	br
+https://geoserver.ipece.ce.gov.br/geoserver/ows	IPECE Ceará	br
+https://geoserver.seplan.to.gov.br/geoserver/ows	SEPLAN Tocantins	br
+https://geoportal.seplan.to.gov.br/geoserver/ows	SEPLAN Tocantins geoportal	br
+https://geoserver.cemaden.gov.br/geoserver/ows	CEMADEN Brazil	br
+https://acervofundiario.incra.gov.br/i3geo/ogc.php	INCRA Brazil (land reform institute)	br
+https://mapas.mma.gov.br/i3geo/ogc.php	MMA Brazil (environment ministry)	br
+https://geoserver.vitoria.es.gov.br/geoserver/ows	Vitória (ES)	br
+https://geoweb.vitoria.es.gov.br/geoserver/ows	Vitória GeoWeb	br
+https://geoserver.joinville.sc.gov.br/geoserver/ows	Joinville	br
+https://geo.campinas.sp.gov.br/geoserver/ows	Campinas	br
+https://geoserver.niteroi.rj.gov.br/geoserver/ows	Niterói	br
+https://geoserver.sorocaba.sp.gov.br/geoserver/ows	Sorocaba	br
+https://geoserver.jundiai.sp.gov.br/geoserver/ows	Jundiaí	br
+https://geoserver.palmas.to.gov.br/geoserver/ows	Palmas	br
+https://geoserver.recife.pe.gov.br/geoserver/ows	Recife	br
+https://geo.salvador.ba.gov.br/geoserver/ows	Salvador	br
+https://geoserver.goiania.go.gov.br/geoserver/ows	Goiânia	br
+https://geoserver.manaus.am.gov.br/geoserver/ows	Manaus	br
+https://geoserver.natal.rn.gov.br/geoserver/ows	Natal	br
+https://geoserver.maceio.al.gov.br/geoserver/ows	Maceió	br
+https://geoserver.sjc.sp.gov.br/geoserver/ows	São José dos Campos	br
+https://geosampa.prefeitura.sp.gov.br/geoserver/ows	GeoSampa	br
+https://geoserver.santos.sp.gov.br/geoserver/ows	Santos	br
+https://geoserver.londrina.pr.gov.br/geoserver/ows	Londrina	br
+https://geo.maringa.pr.gov.br/geoserver/ows	Maringá	br
+https://geoserver.contagem.mg.gov.br/geoserver/ows	Contagem	br
+https://geoserver.uberlandia.mg.gov.br/geoserver/ows	Uberlândia	br
+https://geoserver.ima.al.gov.br/geoserver/ows	IMA Alagoas	br
+https://geoserver.idema.rn.gov.br/geoserver/ows	IDEMA Rio Grande do Norte	br
+https://geoserver.sudema.pb.gov.br/geoserver/ows	SUDEMA Paraíba	br
+https://geoserver.aesa.pb.gov.br/geoserver/ows	AESA Paraíba	br
+https://geoserver.cprh.pe.gov.br/geoserver/ows	CPRH Pernambuco	br
+https://geoserver.semad.go.gov.br/geoserver/ows	SEMAD Goiás	br
+https://siga.meioambiente.go.gov.br/geoserver/ows	SIGA Goiás	br
+https://geoserver.imasul.ms.gov.br/geoserver/ows	IMASUL Mato Grosso do Sul	br
+https://www.pinms.ms.gov.br/geoserver/ows	PIN-MS Mato Grosso do Sul	br
+https://geoserver.sedam.ro.gov.br/geoserver/ows	SEDAM Rondônia	br
+https://geoserver.femarh.rr.gov.br/geoserver/ows	FEMARH Roraima	br
+https://geoserver.ipaam.am.gov.br/geoserver/ows	IPAAM Amazonas	br
+https://geoserver.sema.ap.gov.br/geoserver/ows	SEMA Amapá	br
+https://geoserver.sema.ma.gov.br/geoserver/ows	SEMA Maranhão	br
+https://geoserver.semar.pi.gov.br/geoserver/ows	SEMAR Piauí	br
+https://geo.fepam.rs.gov.br/geoserver/ows	FEPAM Rio Grande do Sul	br
+https://geoserver.ima.sc.gov.br/geoserver/ows	IMA Santa Catarina	br
+https://geoseuc.ima.sc.gov.br/geoserver/ows	IMA Santa Catarina (conservation units)	br
+https://sigsc.sc.gov.br/geoserver/ows	SIGSC Santa Catarina	br
+https://geoserver.inea.rj.gov.br/geoserver/ows	INEA Rio de Janeiro	br
+https://geoserver.itesp.sp.gov.br/geoserver/ows	ITESP São Paulo	br
+https://geo.iat.pr.gov.br/geoserver/ows	IAT Paraná	br
+https://geoserver.aguasparana.pr.gov.br/geoserver/ows	Águas Paraná	br
+https://geoserver.antt.gov.br/geoserver/ows	ANTT Brazil	br
+https://geoserver.antaq.gov.br/geoserver/ows	ANTAQ Brazil	br
+https://geoserver.inmet.gov.br/geoserver/ows	INMET Brazil	br
+https://geoserver.saude.gov.br/geoserver/ows	Ministério da Saúde Brazil	br
+https://geo.epe.gov.br/geoserver/ows	EPE Brazil	br
+https://geoserver.iphan.gov.br/geoserver/ows	IPHAN Brazil	br
+https://portal.iphan.gov.br/geoserver/ows	IPHAN Brazil (SICG)	br
+https://sicg.iphan.gov.br/geoserver/ows	IPHAN Brazil (SICG)	br
+https://geoserver.florestal.gov.br/geoserver/ows	Serviço Florestal Brasileiro	br
+https://geo.florestal.gov.br/geoserver/ows	Serviço Florestal Brasileiro	br
+https://sistemas.florestal.gov.br/geoserver/ows	Serviço Florestal Brasileiro	br
+https://geoservicos.cprm.gov.br/geoserver/ows	CPRM Brazil	br
+https://geoserver.pmf.sc.gov.br/geoserver/ows	Florianópolis	br
+https://ide.transporte.gob.ar/geoserver/ows	Ministerio de Transporte Argentina (IDE Transporte)	ar
+https://geoservicios.conae.gov.ar/geoserver/ows	CONAE Argentina (space agency)	ar
+https://geo.inta.gob.ar/geoserver/ows	INTA Argentina (GeoINTA)	ar
+https://geointa.inta.gob.ar/geoserver/ows	INTA Argentina (GeoINTA)	ar
+https://ide.magyp.gob.ar/geoserver/ows	MAGyP Argentina	ar
+https://www.idesf.santafe.gov.ar/geoserver/ows	IDESF (Santa Fe province)	ar
+https://aswe.santafe.gov.ar/idesf/geoserver/ows	IDESF (Santa Fe province)	ar
+https://geo.arba.gov.ar/geoserver/ows	ARBA (Buenos Aires province revenue agency)	ar
+https://www.geoinfra.minfra.gba.gov.ar/geoserver/ows	GeoInfra (Buenos Aires province infrastructure ministry)	ar
+https://geoserver.buenosaires.gob.ar/geoserver/ows	Ciudad de Buenos Aires	ar
+https://idet.tucuman.gob.ar/geoserver/ows	IDET (Tucumán province)	ar
+https://geoportal.idesa.gob.ar/geoserver/ows	IDESA (Salta province)	ar
+https://mapa.educacion.gob.ar/geoserver/ows	Mapa Educativo Nacional (Argentina education ministry)	ar
+https://sigam.segemar.gov.ar/geoserver215/ows	SEGEMAR Argentina (geological survey)	ar
+https://ide.ambiente.gob.ar/geoserver/ows	Ministerio de Ambiente Argentina	ar
+https://geo.ambiente.gob.ar/geoserver/ows	Ministerio de Ambiente Argentina	ar
+https://ide.obraspublicas.gob.ar/geoserver/ows	Ministerio de Obras Públicas Argentina	ar
+https://geoserver.idera.gob.ar/geoserver/ows	IDERA Argentina	ar
+https://ide.mendoza.gov.ar/geoserver/ows	IDE Mendoza	ar
+https://giscopade.neuquen.gov.ar/geoserver/ows	COPADE Neuquén	ar
+https://ide.chubut.gov.ar/geoserver/ows	IDE Chubut	ar
+https://ide.rionegro.gov.ar/geoserver/ows	IDE Río Negro	ar
+https://ide.jujuy.gob.ar/geoserver/ows	IDE Jujuy	ar
+https://ide.lapampa.gob.ar/geoserver/ows	IDE La Pampa	ar
+https://ide.santacruz.gob.ar/geoserver/ows	IDE Santa Cruz	ar
+https://ide.tierradelfuego.gob.ar/geoserver/ows	IDE Tierra del Fuego	ar
+https://ide.corrientes.gob.ar/geoserver/ows	IDE Corrientes	ar
+https://ide.formosa.gob.ar/geoserver/ows	IDE Formosa	ar
+https://ide.entrerios.gov.ar/geoserver/ows	IDE Entre Ríos	ar
+https://www.atlas.catamarca.gob.ar/geoserver/ows	Atlas Catamarca	ar
+https://idecatamarca.gob.ar/geoserver/ows	IDE Catamarca	ar
+https://idechaco.gob.ar/geoserver/ows	IDE Chaco	ar
+https://ide.sanjuan.gob.ar/geoserver/ows	IDE San Juan	ar
+https://ide.sanluis.gov.ar/geoserver/ows	IDE San Luis	ar
+https://ide.misiones.gob.ar/geoserver/ows	IDE Misiones	ar
+https://ide.santiago.gob.ar/geoserver/ows	IDE Santiago del Estero	ar
+https://geobasig.com.ar/geoserver29/ows	Bahía Blanca (GeoBaSIG)	ar
+https://ide.pergamino.gob.ar/geoserver/ows	IDE Pergamino	ar
+https://sig.se.gob.ar/geoserver/ows	Secretaría de Energía Argentina	ar
+https://sig.energia.gob.ar/geoserver/ows	Secretaría de Energía Argentina	ar
+https://geoserver.smn.gob.ar/geoserver/ows	SMN Argentina	ar
+https://ide.habitat.gob.ar/geoserver/ows	Hábitat Argentina	ar
+https://sig.ina.gob.ar/geoserver/ows	INA Argentina	ar
+https://alerta.ina.gob.ar/geoserver/ows	INA Argentina (hydrological alert)	ar
+https://geoportal.rosario.gob.ar/geoserver/ows	Rosario	ar
+https://infomapa.rosario.gov.ar/wms/planobase	Rosario	ar
+https://gis.cordoba.gob.ar/geoserver/ows	Córdoba city	ar
+https://ide.cordoba.gob.ar/geoserver/ows	Córdoba city	ar
+https://mapas.ide.uy/geoserver-vectorial/ows	IDE Uruguay (national spatial data infrastructure)	uy
+https://mapas.ide.uy/geoserver-vectorial/ideuy/ows	IDE Uruguay (national spatial data infrastructure)	uy
+https://www.ambiente.gub.uy/geoserver/ows	Ministerio de Ambiente Uruguay	uy
+https://www.dinama.gub.uy/geoserver/ows	DINAMA Uruguay	uy
+https://sit.mvotma.gub.uy/geoserver/ows	MVOT Uruguay	uy
+https://geoportal.maldonado.gub.uy/geoserver/ows	Intendencia de Maldonado	uy
+https://geo.imcanelones.gub.uy/geoserver/ows	Intendencia de Canelones	uy
+https://geoserver.ine.gub.uy/geoserver/ows	INE Uruguay	uy
+https://mapas.ine.gub.uy/geoserver/ows	INE Uruguay	uy
+https://visualizador.ide.uy/geoserver/ows	IDE Uruguay	uy
+https://geoservicios.miem.gub.uy/geoserver/ows	MIEM Uruguay	uy
+https://visor.dinamige.gub.uy/geoserver/ows	DINAMIGE Uruguay	uy
+https://sig.anep.edu.uy/geoserver/ows	ANEP Uruguay	uy
+https://sig.mides.gub.uy/geoserver/ows	MIDES Uruguay	uy
+https://geoserver.inumet.gub.uy/geoserver/ows	INUMET Uruguay	uy
+https://geoweb.montevideo.gub.uy/geoserver/ows	Intendencia de Montevideo	uy
+https://www.ine.gov.py/geoserver/ows	INE Paraguay	py
+https://geo.stp.gov.py/geoserver/ows	STP Paraguay	py
+https://geoserver.mopc.gov.py/geoserver/ows	MOPC Paraguay	py
+https://geo.mades.gov.py/geoserver/ows	MADES Paraguay	py
+https://www.catastro.gov.py/geoserver/ows	SNC Paraguay	py
+https://geoportal.infona.gov.py/geoserver/ows	INFONA Paraguay	py
+https://geosinager.defensacivil.gob.bo/geoserver/ows	GeoSINAGER (Bolivia civil defence)	bo
+https://geoportal.mmaya.gob.bo/geoserver/ows	MMAyA Bolivia	bo
+https://datos.siarh.gob.bo/geoserver/ows	SIARH Bolivia	bo
+https://geo.ine.gob.bo/geoserver/ows	INE Bolivia	bo
+https://geo.abt.gob.bo/geoserver/ows	ABT Bolivia	bo
+https://siip.produccion.gob.bo/geoserver/ows	SIIP Bolivia	bo
+https://geovisor.ine.gob.bo/geoserver/ows	INE Bolivia	bo
+https://ide.igp.gob.pe/geoserver/ows	IGP Peru (geophysical institute)	pe
+https://idesep.senamhi.gob.pe/geoserver/ows	SENAMHI Peru (meteorology and hydrology service)	pe
+https://espacialg.geoperu.gob.pe/geoserver/ows	GeoPerú (Peru national geoportal)	pe
+https://swmapas.mtc.gob.pe:8443/geoserver/ows	MTC Peru	pe
+https://geoportal.regionsanmartin.gob.pe/geoserver/ows	Región San Martín	pe
+https://geobosques.minam.gob.pe/geoserver/ows	Geobosques Peru	pe
+https://maps.geoidep.gob.pe/geoserver/ows	GEOIDEP Peru	pe
+https://geo.serfor.gob.pe/geoserver/ows	SERFOR Peru	pe
+https://sinia.minam.gob.pe/geoserver/ows	SINIA Peru	pe
+https://geoservicios.sernanp.gob.pe/geoserver/ows	SERNANP Peru	pe
+https://geoservidor.minam.gob.pe/geoserver/ows	MINAM Peru	pe
+https://geoportal.agricultura.gob.ec/geoserver/ows	MAG Ecuador (agriculture ministry)	ec
+https://srvgeo.riesgos.gob.ec/geoserver/ows	SNGRE Ecuador	ec
+https://ide.cuenca.gob.ec/geoserver/ows	Cuenca	ec
+https://geosalud.msp.gob.ec/geoserver/ows	MSP Ecuador (GeoSalud)	ec
+https://ide.planificacion.gob.ec/geoserver/ows	Planifica Ecuador	ec
+https://sni.gob.ec/geoserver/ows	SNI Ecuador	ec
+https://geoinec.inec.gob.ec/geoinec/ows	INEC Ecuador	ec
+https://www.controlminero.gob.ec/geoserver/ows	ARCOM Ecuador	ec
+https://ideportal.iee.gob.ec/geoserver/ows	IEE Ecuador	ec
+https://geoportal.quito.gob.ec/geoserver/ows	Quito	ec
+https://geo.educacion.gob.ec/geoserver/ows	MinEduc Ecuador	ec
+https://geovisor.ambiente.gob.ec/geoserver/ows	MAATE Ecuador	ec
+https://mapas.parquesnacionales.gov.co/services/pnn/wfs	Parques Nacionales Naturales de Colombia	co
+https://mapas.parquesnacionales.gov.co/services/ows	Parques Nacionales Naturales de Colombia	co
+https://ws-idesc.cali.gov.co/geoserver/ows	IDESC (Santiago de Cali)	co
+https://geoservicios.ideam.gov.co/geoserver/ows	IDEAM Colombia	co
+https://geoserver.humboldt.org.co/geoserver/ows	Instituto Humboldt Colombia	co
+https://geonetwork.humboldt.org.co/geoserver/ows	Instituto Humboldt Colombia	co
+https://sig.anla.gov.co/geoserver/ows	ANLA Colombia	co
+https://geo.sinchi.org.co/geoserver/ows	SINCHI Colombia	co
+https://siatac.co/geoserver/ows	SIAT-AC Colombia	co
+https://geoserver.siac.gov.co/geoserver/ows	SIAC Colombia	co
+https://geo.conabio.gob.mx/geoserver/ows	CONABIO Mexico	mx
+http://geoportal.conabio.gob.mx/geoserver/ows	CONABIO Mexico	mx
+https://idefor.cnf.gob.mx/geoserver/ows	CONAFOR Mexico (IDEFOR)	mx
+https://gisviewer.semarnat.gob.mx/geoserver/ows	SEMARNAT Mexico	mx
+https://geoinfo.iieg.gob.mx/geoserver/ows	IIEG Jalisco	mx
+https://ide.sedatu.gob.mx/geoserver/ows	SEDATU Mexico	mx
+https://ide.sedatu.gob.mx:8080/ows	SEDATU Mexico	mx
+https://geoserver.conacyt.mx/geoserver/ows	CONAHCYT Mexico	mx
+https://geonode.conacyt.mx/geoserver/ows	CONAHCYT Mexico	mx
+https://sig.cdmx.gob.mx/geoserver/ows	CDMX	mx
+https://www.gits.igg.unam.mx/geoserver/ows	UNAM IGg	mx
+https://mapas.inecc.gob.mx/geoserver/ows	INECC Mexico	mx
+https://geoserver.cenapred.unam.mx/geoserver/ows	CENAPRED Mexico	mx
+https://mapa.hidrocarburos.gob.mx/geoserver/ows	CNH Mexico	mx
+https://sinaica.inecc.gob.mx/geoserver/ows	SINAICA Mexico	mx
+https://geomatica.conagua.gob.mx/geoserver/ows	CONAGUA Mexico	mx
+https://ide.imt.mx/geoserver/ows	IMT Mexico	mx
+https://geos.snitcr.go.cr/be/IGN_25/wfs	SNIT Costa Rica (IGN 1:25,000)	cr
+https://geos.snitcr.go.cr/be/IGN_CO/wfs	SNIT Costa Rica (IGN coastal)	cr
+https://geos.snitcr.go.cr/be/IGN_1/wfs	SNIT Costa Rica (IGN 1:1,000)	cr
+https://geos.snitcr.go.cr/be/IGN_50/wfs	SNIT Costa Rica (IGN 1:50,000)	cr
+https://geos.snitcr.go.cr/be/IGN_MM/wfs	SNIT Costa Rica (IGN)	cr
+https://geos.snitcr.go.cr/be/IGN_ZMT/wfs	SNIT Costa Rica (IGN maritime zone)	cr
+https://geos.snitcr.go.cr/be/IGN_CNE/wfs	SNIT Costa Rica (CNE)	cr
+https://geos.snitcr.go.cr/be/IGN_CATASTRO/wfs	SNIT Costa Rica (cadastre)	cr
+https://geos.snitcr.go.cr/be/IGN_ONT/wfs	SNIT Costa Rica (ONT)	cr
+https://geos.snitcr.go.cr/be/IGN_AN/wfs	SNIT Costa Rica	cr
+https://geos1pne.sirefor.go.cr/wfs	SIREFOR Costa Rica (forest resources)	cr
+https://mapas.da.go.cr/geoserver/ows	Dirección de Agua (Costa Rica)	cr
+https://geoportal.snet.gob.sv/geoserver/ows	MARN El Salvador	sv
+https://geo.marn.gob.sv/geoserver/ows	MARN El Salvador	sv
+https://geoportal.icf.gob.hn/geoserver/ows	ICF Honduras	hn
+https://geo.insivumeh.gob.gt/geoserver/ows	INSIVUMEH Guatemala	gt
+https://geoserver.ine.gob.gt/geoserver/ows	INE Guatemala	gt
+https://geoserver.miambiente.gob.pa/geoserver/ows	MiAmbiente Panama	pa
+https://www.sinia.gob.pa/geoserver/ows	SINIA Panama	pa
+https://dominode.dm/geoserver/ows	DomiNode (Dominica national GeoNode)	dm
+https://geonode.govt.lc/geoserver/ows	Saint Lucia GeoNode	lc
+https://geonode.gov.vc/geoserver/ows	St Vincent GeoNode	vc
+https://www.iderc.cu/geoserver/ows	IDERC Cuba	cu
+https://www.biodiversity.bz/geoserver/ows	Belize biodiversity	bz
+https://geonode.gov.bz/geoserver/ows	Belize GeoNode	bz
+https://nsdi.gov.jm/geoserver/ows	Jamaica NSDI	jm
+https://geonode.gov.gd/geoserver/ows	Grenada GeoNode	gd
+https://charim-geonode.net/geoserver/ows	CHARIM Caribbean GeoNode	lc
+https://geonode.cdema.org/geoserver/ows	CDEMA Caribbean	bb
+https://geocris2.cdema.org/geoserver/ows	CDEMA GeoCRIS	bb
+https://geoportal.conaf.cl/geoserver/ows	CONAF Chile	cl
+https://ide.minagri.gob.cl/geoserver/ows	IDE Minagri Chile	cl
+https://geoserver.subtel.gob.cl/geoserver/ows	SUBTEL Chile	cl
+https://sig.sea.gob.cl/geoserver/ows	SEA Chile	cl
+https://geoportal.shoa.cl/geoserver/ows	SHOA Chile	cl
+https://geonode.meteochile.gob.cl/geoserver/ows	DMC Chile	cl
+https://geoserver.ine.gob.cl/geoserver/ows	INE Chile	cl
+https://geoportal.cne.cl/geoserver/ows	CNE Chile	cl
+https://sig.minenergia.cl/geoserver/ows	Ministerio de Energía Chile	cl
+https://geoserver.sectra.gob.cl/geoserver/ows	SECTRA Chile	cl
+https://ide.subdere.gov.cl/geoserver/ows	SUBDERE Chile	cl
+https://geoportal.senapred.cl/geoserver/ows	SENAPRED Chile	cl
+https://sit.conaf.cl/geoserver/ows	CONAF SIT Chile	cl
+https://geoportal.mop.gob.cl/geoserver/ows	MOP Chile	cl
+https://simef.minagri.gob.cl/geoserver/ows	SIMEF Chile	cl
+https://geo.dga.mop.gob.cl/geoserver/ows	DGA Chile	cl

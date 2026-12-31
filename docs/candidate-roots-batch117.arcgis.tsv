@@ -1,0 +1,199 @@
+# url	label	cc	directory	detail	services_listed	layers_listed_in_the_services_read
+https://gis.blm.gov/arcgis/rest/services	US Bureau of Land Management	us	ANSWERED	ArcGIS 11.5	38	82
+https://apps.fs.usda.gov/arcx/rest/services	USDA Forest Service	us	ANSWERED	ArcGIS 11.5	148	144
+https://mapservices.nps.gov/arcgis/rest/services	US National Park Service	us	ANSWERED	ArcGIS 12.1	25	14
+https://geodata.epa.gov/arcgis/rest/services	US Environmental Protection Agency (geodata)	us	ANSWERED	ArcGIS 12.1	237	138
+https://gispub.epa.gov/arcgis/rest/services	US Environmental Protection Agency (gispub)	us	ANSWERED	ArcGIS 12.1	239	138
+https://geo.dot.gov/server/rest/services	US Department of Transportation (BTS)	us	ANSWERED	ArcGIS 11.5	951	232
+https://gis.boem.gov/arcgis/rest/services	US Bureau of Ocean Energy Management	us	ANSWERED	ArcGIS 11.3	29	124
+https://biamaps.geoplatform.gov/server/rest/services	US Bureau of Indian Affairs	us	ANSWERED	ArcGIS 11.5	35	24
+https://gis.cdc.gov/grasp/rest/services	US Centers for Disease Control and Prevention (GRASP)	us	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://tigerweb.geo.census.gov/arcgis/rest/services	US Census Bureau TIGERweb	us	ANSWERED	ArcGIS 11.5	171	500
+https://egis.hud.gov/arcgis/rest/services	US Department of Housing and Urban Development	us	NO_DIRECTORY	URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: un	0	0
+https://arcgis.netl.doe.gov/server/rest/services	US DOE National Energy Technology Laboratory	us	ANSWERED	ArcGIS 11.5	2690	55
+https://hazards.fema.gov/arcgis/rest/services	FEMA National Flood Hazard Layer server	us	ANSWERED	ArcGIS 11.1	18	311
+https://hydro.nationalmap.gov/arcgis/rest/services	USGS National Map hydrography	us	ANSWERED	ArcGIS 11.3	6	44
+https://services.nationalmap.gov/arcgis/rest/services	USGS National Map services	us	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://fwsprimary.wim.usgs.gov/server/rest/services	US Fish and Wildlife Service (wetlands server)	us	ANSWERED	ArcGIS 10.81	8	11
+https://geospatial.sec.usace.army.mil/dls/rest/services	US Army Corps of Engineers	us	ANSWERED	ArcGIS 11.5	4	19
+https://services2.coastalresilience.org/arcgis/rest/services	Coastal Resilience	us	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://idpgis.ncep.noaa.gov/arcgis/rest/services	NOAA NCEP	us	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://gis.ncdc.noaa.gov/arcgis/rest/services	NOAA NCEI	us	ANSWERED	ArcGIS 12.1	26	90
+https://maps.water.noaa.gov/server/rest/services	NOAA National Water Prediction Service	us	ANSWERED	ArcGIS 11.5	98	54
+https://nowcoast.noaa.gov/arcgis/rest/services	NOAA nowCOAST	us	NO_DIRECTORY	<HTTPError 403: 'Forbidden'>	0	0
+https://gisportal.ers.usda.gov/server/rest/services	USDA Economic Research Service	us	ANSWERED	ArcGIS 12	82	218
+https://gis.usbr.gov/arcgis/rest/services	US Bureau of Reclamation	us	NO_DIRECTORY	RemoteDisconnected('Remote end closed connection without response')	0	0
+https://gis.water.ca.gov/arcgis/rest/services	California Department of Water Resources	us	ANSWERED	ArcGIS 11.3	147	26
+https://egis.fire.ca.gov/arcgis/rest/services	CAL FIRE	us	NO_DIRECTORY	<HTTPError 404: ''>	0	0
+https://gis.cnra.ca.gov/arcgis/rest/services	California Natural Resources Agency	us	ANSWERED	ArcGIS 10.91	101	33
+https://gis.dogami.oregon.gov/arcgis/rest/services	Oregon Department of Geology and Mineral Industries	us	ANSWERED	ArcGIS 11.5	30	71
+https://navigator.state.or.us/arcgis/rest/services	Oregon Geospatial Enterprise Office	us	ANSWERED	ArcGIS 10.91	17	78
+https://gis.odot.state.or.us/arcgis1006/rest/services	Oregon Department of Transportation	us	ANSWERED	ArcGIS 10.61	155	203
+https://gis.ecology.wa.gov/serverext/rest/services	Washington State Department of Ecology	us	ANSWERED	ArcGIS 11.5	126	839
+https://data.wsdot.wa.gov/arcgis/rest/services	Washington State Department of Transportation	us	ANSWERED	ArcGIS 11.3	171	71
+https://gisservicemt.gov/arcgis/rest/services	Montana State Library	us	NO_DIRECTORY	JSONDecodeError('Expecting value: line 1 column 1 (char 0)')	0	0
+https://gis.dnrc.mt.gov/arcgis/rest/services	Montana DNRC	us	ANSWERED	ArcGIS 11.5	248	37
+https://services.wygisc.org/hostgis/rest/services	Wyoming Geographic Information Science Center	us	ANSWERED	ArcGIS 11.5	166	10
+https://gis.colorado.gov/public/rest/services	State of Colorado	us	ANSWERED	ArcGIS 11.5	34	49
+https://dtdapps.coloradodot.info/arcgis/rest/services	Colorado Department of Transportation	us	NO_DIRECTORY	<HTTPError 521: '<none>'>	0	0
+https://cogccmap.state.co.us/arcgis/rest/services	Colorado Energy and Carbon Management Commission	us	NO_DIRECTORY	URLError(ConnectionResetError(104, 'Connection reset by peer'))	0	0
+https://maps.udot.utah.gov/central/rest/services	Utah Department of Transportation	us	ANSWERED	ArcGIS 12.1	160	152
+https://webmaps.geology.utah.gov/arcgis/rest/services	Utah Geological Survey	us	ANSWERED	ArcGIS 10.91	43	1507
+https://azgeo.az.gov/arcgis/rest/services	Arizona AZGeo	us	ANSWERED	ArcGIS 10.71	114	35
+https://gisweb.azdeq.gov/arcgis/rest/services	Arizona Department of Environmental Quality	us	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://gis.emnrd.nm.gov/arcgis/rest/services	New Mexico Energy, Minerals and Natural Resources Department	us	ANSWERED	ArcGIS 11.5	228	54
+https://mapservice.nmstatelands.org/arcgis/rest/services	New Mexico State Land Office	us	ANSWERED	ArcGIS 10.91	30	93
+https://gis.ose.state.nm.us/arcgis/rest/services	New Mexico Office of the State Engineer	us	NO_DIRECTORY	URLError(ConnectionResetError(104, 'Connection reset by peer'))	0	0
+https://webgis.water.nv.gov/arcgis/rest/services	Nevada Division of Water Resources	us	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://gis.tceq.texas.gov/arcgis/rest/services	Texas Commission on Environmental Quality	us	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://maps.dot.state.tx.us/arcgis/rest/services	Texas Department of Transportation	us	ANSWERED	ArcGIS 11.5	21	49
+https://feature.geographic.texas.gov/arcgis/rest/services	Texas Geographic Information Office	us	ANSWERED	ArcGIS 12.1	20	35
+https://gis.occ.ok.gov/server/rest/services	Oklahoma Corporation Commission	us	ANSWERED	ArcGIS 12.1	81	22
+https://gis.deq.ok.gov/server/rest/services	Oklahoma Department of Environmental Quality	us	NO_DIRECTORY	URLError(ConnectionResetError(104, 'Connection reset by peer'))	0	0
+https://services.kansasgis.org/arcgis15/rest/services	Kansas Data Access and Support Center	us	ANSWERED	ArcGIS 10.91	28	47
+https://wfs.ksdot.org/arcgis_web_adaptor/rest/services	Kansas Department of Transportation	us	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://gis.ne.gov/Agency/rest/services	State of Nebraska	us	ANSWERED	ArcGIS 11.3	108	42
+https://giscat.ne.gov/enterprise/rest/services	State of Nebraska (enterprise)	us	ANSWERED	ArcGIS 11.3	128	30
+https://arcgis.sd.gov/arcgis/rest/services	State of South Dakota	us	NO_DIRECTORY	<HTTPError 523: '<none>'>	0	0
+https://ndgishub.nd.gov/arcgis/rest/services	North Dakota GIS Hub	us	ANSWERED	ArcGIS 11.5	127	224
+https://gis.dot.nd.gov/arcgis/rest/services	North Dakota Department of Transportation	us	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://arcgis.dnr.state.mn.us/public/rest/services	Minnesota Department of Natural Resources	us	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://pca-gis02.pca.state.mn.us/arcgis/rest/services	Minnesota Pollution Control Agency	us	ANSWERED	ArcGIS 11.1	99	163
+https://gis.iowadot.gov/public/rest/services	Iowa Department of Transportation	us	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://programs.iowadnr.gov/geospatial/rest/services	Iowa Department of Natural Resources	us	ANSWERED	ArcGIS 10.91	61	153
+https://gis.dnr.mo.gov/host/rest/services	Missouri Department of Natural Resources	us	ANSWERED	ArcGIS 11.5	227	25
+https://gis.arkansas.gov/arcgis/rest/services	Arkansas GIS Office	us	ANSWERED	ArcGIS 11.5	67	304
+https://giscache.dotd.la.gov/arcgis/rest/services	Louisiana DOTD	us	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://www.gis.ms.gov/arcgis/rest/services	Mississippi MARIS	us	NO_DIRECTORY	JSONDecodeError('Expecting value: line 1 column 1 (char 0)')	0	0
+https://gis.adem.alabama.gov/arcgis/rest/services	Alabama Department of Environmental Management	us	ANSWERED	ArcGIS 10.9	127	100
+https://maps.itos.uga.edu/arcgis/rest/services	University of Georgia ITOS	us	ANSWERED	ArcGIS 10.91	46	196
+https://rnhp.dot.ga.gov/hosting/rest/services	Georgia Department of Transportation	us	NO_DIRECTORY	URLError(ConnectionResetError(104, 'Connection reset by peer'))	0	0
+https://ca.dep.state.fl.us/arcgis/rest/services	Florida Department of Environmental Protection	us	ANSWERED	ArcGIS 11.1	120	188
+https://atoll.floridamarine.org/arcgis/rest/services	Florida Fish and Wildlife Conservation Commission	us	ANSWERED	ArcGIS 10.81	1	6
+https://gis.dhec.sc.gov/arcgis/rest/services	South Carolina DHEC	us	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://gis11.services.ncdot.gov/arcgis/rest/services	North Carolina Department of Transportation	us	ANSWERED	ArcGIS 10.91	113	83
+https://gismaps.vdem.virginia.gov/arcgis/rest/services	Virginia Department of Emergency Management	us	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://gis.dcr.virginia.gov/arcgis/rest/services	Virginia Department of Conservation and Recreation	us	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://apps.deq.virginia.gov/arcgis/rest/services	Virginia Department of Environmental Quality	us	ANSWERED	ArcGIS 12.1	18	170
+https://gismaps.vita.virginia.gov/arcgis/rest/services	Virginia Geographic Information Network	us	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://services.wvgis.wvu.edu/arcgis/rest/services	West Virginia GIS Technical Center	us	ANSWERED	ArcGIS 11.5	114	133
+https://tagis.dep.wv.gov/arcgis/rest/services	West Virginia Department of Environmental Protection	us	ANSWERED	ArcGIS 11.5	206	37
+https://gis.transportation.wv.gov/arcgis/rest/services	West Virginia Department of Transportation	us	ANSWERED	ArcGIS 10.81	108	124
+https://kygisserver.ky.gov/arcgis/rest/services	Commonwealth of Kentucky (KyGovMaps)	us	ANSWERED	ArcGIS 10.91	181	23
+https://maps.kytc.ky.gov/arcgis/rest/services	Kentucky Transportation Cabinet	us	ANSWERED	ArcGIS 10.91	75	160
+https://kgs.uky.edu/arcgis/rest/services	Kentucky Geological Survey	us	ANSWERED	ArcGIS 12.1	129	58
+https://tnmap.tn.gov/arcgis/rest/services	State of Tennessee (TNMap)	us	ANSWERED	ArcGIS 11.5	94	62
+https://gis.dot.state.oh.us/arcgis/rest/services	Ohio Department of Transportation	us	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://gis.ohiodnr.gov/arcgis_site2/rest/services	Ohio Department of Natural Resources	us	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://geo.epa.ohio.gov/arcgis/rest/services	Ohio Environmental Protection Agency	us	ANSWERED	ArcGIS 11.5	208	29
+https://gisago.mcgi.state.mi.us/arcgis/rest/services	State of Michigan (GIS open data server)	us	NO_DIRECTORY	URLError(ConnectionResetError(104, 'Connection reset by peer'))	0	0
+https://gisp.mcgi.state.mi.us/arcgis/rest/services	State of Michigan (GISP)	us	ANSWERED	ArcGIS 11.3	78	248
+https://maps.indiana.edu/arcgis/rest/services	IndianaMap (Indiana Geological and Water Survey)	us	NO_DIRECTORY	URLError(ConnectionResetError(104, 'Connection reset by peer'))	0	0
+https://gis1.dot.illinois.gov/arcgis/rest/services	Illinois Department of Transportation	us	ANSWERED	ArcGIS 10.81	45	111
+https://geoservices.epa.illinois.gov/arcgis/rest/services	Illinois Environmental Protection Agency	us	ANSWERED	ArcGIS 10.6	120	68
+https://clearinghouse.isgs.illinois.edu/arcgis/rest/services	Illinois State Geological Survey	us	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://dnrmaps.wi.gov/arcgis/rest/services	Wisconsin Department of Natural Resources	us	ANSWERED	ArcGIS 11.3	134	112
+https://dnrmaps.wi.gov/arcgis2/rest/services	Wisconsin Department of Natural Resources (arcgis2)	us	ANSWERED	ArcGIS 11.3	71	120
+https://gis.penndot.pa.gov/arcgis/rest/services	Pennsylvania Department of Transportation	us	ANSWERED	ArcGIS 10.91	61	39
+https://gis.dep.pa.gov/depgisprd/rest/services	Pennsylvania Department of Environmental Protection	us	ANSWERED	ArcGIS 10.71	301	18
+https://mapservices.pasda.psu.edu/server/rest/services	Pennsylvania Spatial Data Access (PASDA)	us	ANSWERED	ArcGIS 10.91	173	186
+https://gis.dot.ny.gov/hostingny/rest/services	New York State Department of Transportation	us	ANSWERED	ArcGIS 11.5	70	65
+https://mapsdep.nj.gov/arcgis/rest/services	New Jersey Department of Environmental Protection	us	ANSWERED	ArcGIS 11.3	47	208
+https://cteco.uconn.edu/ctmaps/rest/services	Connecticut Environmental Conditions Online	us	ANSWERED	ArcGIS 11.5	56	407
+https://risegis.ri.gov/hosting/rest/services	State of Rhode Island	us	NO_DIRECTORY	RemoteDisconnected('Remote end closed connection without response')	0	0
+https://nhgeodata.unh.edu/nhgeodata/rest/services	NH GRANIT	us	ANSWERED	ArcGIS 11.4	126	86
+https://gis.maine.gov/arcgis/rest/services	State of Maine	us	ANSWERED	ArcGIS 11.5	45	9
+https://gis.maine.gov/mapservices/rest/services	State of Maine (mapservices)	us	ANSWERED	ArcGIS 11.5	83	52
+https://geodata.md.gov/imap/rest/services	Maryland iMAP	us	NO_DIRECTORY	<HTTPError 503: 'Service Unavailable'>	0	0
+https://maps.dggs.alaska.gov/arcgis/rest/services	Alaska Division of Geological and Geophysical Surveys	us	ANSWERED	ArcGIS 11.5	169	36
+https://geodata.hawaii.gov/arcgis/rest/services	State of Hawaii Office of Planning	us	ANSWERED	ArcGIS 12.1	77	340
+https://public.gis.lacounty.gov/public/rest/services	Los Angeles County	us	ANSWERED	ArcGIS 10.91	25	316
+https://maps.lacity.org/lahub/rest/services	City of Los Angeles	us	ANSWERED	ArcGIS 10.71	40	247
+https://geo.sandag.org/server/rest/services	San Diego Association of Governments	us	ANSWERED	ArcGIS 12.1	394	22
+https://gis.oregonmetro.gov/arcgis/rest/services	Oregon Metro	us	ANSWERED	ArcGIS 11.5	12	34
+https://www.portlandmaps.com/arcgis/rest/services	City of Portland, Oregon	us	ANSWERED	ArcGIS 11.5	227	354
+https://gisdata.seattle.gov/server/rest/services	City of Seattle	us	ANSWERED	ArcGIS 10.81	0	0
+https://gis.mcassessor.maricopa.gov/arcgis/rest/services	Maricopa County Assessor	us	ANSWERED	ArcGIS 11.5	24	19
+https://gisdata.pima.gov/arcgis1/rest/services	Pima County	us	ANSWERED	ArcGIS 11.5	32	227
+https://maps.clarkcountynv.gov/arcgis/rest/services	Clark County, Nevada	us	ANSWERED	ArcGIS 11.5	477	34
+https://egis.dallascityhall.com/arcgis/rest/services	City of Dallas	us	ANSWERED	ArcGIS 10.61	2	28
+https://mycity2.houstontx.gov/pubgis02/rest/services	City of Houston	us	ANSWERED	ArcGIS 10.91	0	0
+https://www.gis.hctx.net/arcgis/rest/services	Harris County, Texas	us	ANSWERED	ArcGIS 10.81	132	37
+https://mapit.fortworthtexas.gov/ags/rest/services	City of Fort Worth	us	ANSWERED	ArcGIS 10.91	123	124
+https://maps.cityoftulsa.org/gis/rest/services	City of Tulsa	us	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://maps.kcmo.org/kcgis/rest/services	City of Kansas City, Missouri	us	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://maps.stlouisco.com/arcgis/rest/services	St. Louis County, Missouri	us	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://gis.hennepin.us/arcgis/rest/services	Hennepin County, Minnesota	us	ANSWERED	ArcGIS 11.5	71	235
+https://maps.co.ramsey.mn.us/arcgis/rest/services	Ramsey County, Minnesota	us	ANSWERED	ArcGIS 10.71	95	78
+https://gis.cookcountyil.gov/traditional/rest/services	Cook County, Illinois	us	NO_DIRECTORY	TimeoutError('The read operation timed out')	0	0
+https://gisapps.chicago.gov/arcgis/rest/services	City of Chicago	us	ANSWERED	ArcGIS 11.4	50	204
+https://xmaps.indy.gov/arcgis/rest/services	City of Indianapolis and Marion County	us	ANSWERED	ArcGIS 10.5	41	245
+https://gis.cuyahogacounty.us/server/rest/services	Cuyahoga County, Ohio	us	ANSWERED	ArcGIS 10.91	0	0
+https://maps.columbus.gov/arcgis/rest/services	City of Columbus, Ohio	us	ANSWERED	ArcGIS 11.5	28	9
+https://cagisonline.hamilton-co.org/arcgis/rest/services	Cincinnati Area GIS (CAGIS)	us	ANSWERED	ArcGIS 10.91	269	101
+https://gis.lojic.org/maps/rest/services	Louisville/Jefferson County Information Consortium	us	NO_DIRECTORY	URLError(ConnectionResetError(104, 'Connection reset by peer'))	0	0
+https://maps.nashville.gov/arcgis/rest/services	Metro Nashville	us	ANSWERED	ArcGIS 11.5	60	38
+https://gis.atlantaga.gov/dpcd/rest/services	City of Atlanta	us	ANSWERED	ArcGIS 11.3	25	128
+https://meckgis.mecklenburgcountync.gov/server/rest/services	Mecklenburg County, North Carolina	us	ANSWERED	ArcGIS 11.5	314	22
+https://maps.raleighnc.gov/arcgis/rest/services	City of Raleigh	us	ANSWERED	ArcGIS 12.1	34	179
+https://maps.wakegov.com/arcgis/rest/services	Wake County, North Carolina	us	ANSWERED	ArcGIS 11.5	55	74
+https://gis.charlottenc.gov/arcgis/rest/services	City of Charlotte	us	ANSWERED	ArcGIS 11.3	125	30
+https://www.fairfaxcounty.gov/mercator/rest/services	Fairfax County, Virginia	us	ANSWERED	ArcGIS 10.91	49	100
+https://arlgis.arlingtonva.us/arcgis/rest/services	Arlington County, Virginia	us	ANSWERED	ArcGIS 11.5	394	22
+https://gis3.montgomerycountymd.gov/arcgis/rest/services	Montgomery County, Maryland	us	ANSWERED	ArcGIS 11.3	209	49
+https://bcgis.baltimorecountymd.gov/arcgis/rest/services	Baltimore County, Maryland	us	ANSWERED	ArcGIS 10.61	46	245
+https://gisdata.alleghenycounty.us/arcgis/rest/services	Allegheny County, Pennsylvania	us	ANSWERED	ArcGIS 11.5	24	23
+https://gis.cambridgema.gov/arcgis/rest/services	City of Cambridge, Massachusetts	us	ANSWERED	ArcGIS 11.5	2	14
+https://gisportal.boston.gov/arcgis/rest/services	City of Boston	us	ANSWERED	ArcGIS 12.1	102	45
+https://gis.broward.org/arcgis/rest/services	Broward County, Florida	us	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://maps.co.palm-beach.fl.us/arcgis/rest/services	Palm Beach County, Florida	us	ANSWERED	ArcGIS 10.81	131	60
+https://maps.hillsboroughcounty.org/arcgis/rest/services	Hillsborough County, Florida	us	ANSWERED	ArcGIS 10.91	228	158
+https://maps.coj.net/coj/rest/services	City of Jacksonville	us	ANSWERED	ArcGIS 11.1	87	85
+https://ocgis4.ocfl.net/arcgis/rest/services	Orange County, Florida	us	ANSWERED	ArcGIS 11.5	13	320
+https://arcgis.tampagov.net/arcgis/rest/services	City of Tampa	us	ANSWERED	ArcGIS 11.5	234	57
+https://gis.nola.gov/arcgis/rest/services	City of New Orleans	us	ANSWERED	ArcGIS 10.4	117	72
+https://geo.sanjoseca.gov/server/rest/services	City of San Jose	us	ANSWERED	ArcGIS 12.1	88	336
+https://mapservices.gis.saccounty.net/arcgis/rest/services	Sacramento County	us	ANSWERED	ArcGIS 12.1	15	4
+https://www.ocgis.com/arcpub/rest/services	Orange County, California	us	ANSWERED	ArcGIS 11.5	654	30
+https://gis.countyofriverside.us/arcgis_mapping/rest/services	Riverside County, California	us	NO_DIRECTORY	<HTTPError 403: 'Forbidden'>	0	0
+https://maps.bouldercounty.org/arcgis/rest/services	Boulder County, Colorado	us	ANSWERED	ArcGIS 10.91	431	21
+https://maps.slcgov.com/gis/rest/services	Salt Lake City	us	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://coagisweb.cabq.gov/arcgis/rest/services	City of Albuquerque	us	NO_DIRECTORY	JSONDecodeError('Expecting value: line 1 column 1 (char 0)')	0	0
+https://mapdata.lasvegasnevada.gov/clvgis/rest/services	City of Las Vegas	us	ANSWERED	ArcGIS 10.91	51	59
+https://wcgisweb.washoecounty.us/arcgis/rest/services	Washoe County, Nevada	us	ANSWERED	ArcGIS 11.4	71	85
+https://maps-cartes.ec.gc.ca/arcgis/rest/services	Environment and Climate Change Canada	ca	ANSWERED	ArcGIS 11.5	0	0
+https://geoappext.nrcan.gc.ca/arcgis/rest/services	Natural Resources Canada (geoappext)	ca	ANSWERED	ArcGIS 10.61	75	215
+https://proxyinternet.nrcan.gc.ca/arcgis/rest/services	Natural Resources Canada (proxyinternet)	ca	NO_DIRECTORY	<HTTPError 503: 'Service Unavailable'>	0	0
+https://maps-cartes.services.geo.ca/server_serveur/rest/services	Canada Federal Geospatial Platform	ca	ANSWERED	ArcGIS 10.81	480	32
+https://maps-cartes.services.geo.ca/server2_serveur2/rest/services	Canada Federal Geospatial Platform (server2)	ca	ANSWERED	ArcGIS 10.81	87	148
+https://gisp.dfo-mpo.gc.ca/arcgis/rest/services	Fisheries and Oceans Canada	ca	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://geo.statcan.gc.ca/geo_wa/rest/services	Statistics Canada	ca	ANSWERED	ArcGIS 11.5	50	100
+https://agriculture.canada.ca/atlas/rest/services	Agriculture and Agri-Food Canada	ca	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://services.aadnc-aandc.gc.ca/geomatics/rest/services	Crown-Indigenous Relations and Northern Affairs Canada	ca	NO_DIRECTORY	URLError(ConnectionResetError(104, 'Connection reset by peer'))	0	0
+https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services	Ontario Land Information Ontario	ca	ANSWERED	ArcGIS 10.91	32	310
+https://geospatial.alberta.ca/titan/rest/services	Government of Alberta (GeoDiscover)	ca	ANSWERED	ArcGIS 11.3	284	179
+https://maps.alberta.ca/genesis/rest/services	Government of Alberta (Genesis)	ca	NO_DIRECTORY	URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: ce	0	0
+https://geonb.snb.ca/arcgis/rest/services	Service New Brunswick (GeoNB)	ca	ANSWERED	ArcGIS 10.91	74	70
+https://nsgiwa.novascotia.ca/arcgis/rest/services	Province of Nova Scotia (GeoNOVA)	ca	ANSWERED	ArcGIS 11.5	137	111
+https://fletcher.novascotia.ca/arcgis/rest/services	Nova Scotia Natural Resources	ca	ANSWERED	ArcGIS 10.3	40	637
+https://dnrmaps.gov.nl.ca/arcgis/rest/services	Newfoundland and Labrador Natural Resources	ca	ANSWERED	ArcGIS 10.81	20	335
+https://mapservices.gov.yk.ca/arcgis/rest/services	Government of Yukon	ca	ANSWERED	ArcGIS 11.3	26	402
+https://www.maps.geomatics.gov.nt.ca/arcgis/rest/services	Government of the Northwest Territories	ca	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://gis.toronto.ca/arcgis/rest/services	City of Toronto	ca	ANSWERED	ArcGIS 11.5	80	483
+https://maps.ottawa.ca/arcgis/rest/services	City of Ottawa	ca	ANSWERED	ArcGIS 10.81	81	288
+https://gis.edmonton.ca/site1/rest/services	City of Edmonton	ca	ANSWERED	ArcGIS 11.5	61	287
+https://maps.vancouver.ca/server/rest/services	City of Vancouver	ca	ANSWERED	ArcGIS 10.91	197	38
+https://gisservices.surrey.ca/arcgis/rest/services	City of Surrey	ca	ANSWERED	ArcGIS 11.5	98	127
+https://cosmos.surrey.ca/geo_ref/rest/services	City of Surrey (COSMOS)	ca	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://maps.london.ca/arcgisa/rest/services	City of London, Ontario	ca	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://maps1.brampton.ca/arcgis/rest/services	City of Brampton	ca	ANSWERED	ArcGIS 11.5	58	37
+https://maps.durham.ca/arcgis/rest/services	Regional Municipality of Durham	ca	ANSWERED	ArcGIS 11.3	41	397
+https://geo.kelowna.ca/arcgis/rest/services	City of Kelowna	ca	ANSWERED	ArcGIS 11.1	33	418
+https://maps.kamloops.ca/arcgis3/rest/services	City of Kamloops	ca	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
+https://gis.burnaby.ca/arcgis/rest/services	City of Burnaby	ca	ANSWERED	ArcGIS 11.2	56	315
+https://maps.gov.mb.ca/arcgis/rest/services	Government of Manitoba	ca	NO_DIRECTORY	URLError(ConnectionResetError(104, 'Connection reset by peer'))	0	0
+https://geoportal.gov.mb.ca/arcgis/rest/services	Government of Manitoba (geoportal)	ca	NO_DIRECTORY	JSONDecodeError('Expecting value: line 1 column 1 (char 0)')	0	0
+https://gis.halifax.ca/arcgis/rest/services	Halifax Regional Municipality	ca	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://maps.hamilton.ca/arcgis/rest/services	City of Hamilton	ca	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://gis.regina.ca/arcgis/rest/services	City of Regina	ca	NO_DIRECTORY	URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))	0	0
+https://kort.nunagis.gl/arcgis/rest/services	Greenland NunaGIS	gl	NO_DIRECTORY	<HTTPError 404: 'Not Found'>	0	0
