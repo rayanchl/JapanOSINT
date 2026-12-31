@@ -57,6 +57,13 @@ def main():
     hdr = os.environ.get("CKAN_HDR", "enumerated whole on %s and\n * probed one request each." % pdate)
     hdr = hdr.replace("\\n", "\n")
     meta = C.read_jsonl_last(C.wpath("ckan_enum.jsonl"))
+    # A resource some other registered row already reads (any file, any limit)
+    # is not generated again; this batch's own files are left out of the
+    # check so a --force regeneration still writes them.
+    own = "hp3b%s_ckan_" % a.batch
+    taken = {k: [f for f in v if own not in os.path.basename(f)]
+             for k, v in C.registered_rids_anywhere().items()}
+    skipped = []
     rows = []
     for p in C.read_jsonl_last(C.wpath("ckan_probe.jsonl")).values():
         if p.get("v") != "OK" or not p.get("n") or not p.get("hasid"):
@@ -66,6 +73,9 @@ def main():
         host = base.split("//")[1]
         rid = C.row_id(a.batch, base, p["id"])
         if only is not None and rid not in only and p["id"] not in only:
+            continue
+        if taken.get((C.CANON.get(base.rstrip("/"), base.rstrip("/")), p["id"])):
+            skipped.append((p["id"], taken[(C.CANON.get(base.rstrip("/"), base.rstrip("/")), p["id"])]))
             continue
         label = cs(m["name"]) or cs(m["pkg"])
         if m["pkg"] and cs(m["pkg"]) != label:
@@ -99,6 +109,9 @@ def main():
     .description = "%s" },
 ''' % (rid, host, label, host, label, base, a.batch, C.datastore_url(base, p["id"], 1000), tk, "\n    .page_resume = 1," if big else "", cs(desc))
         rows.append((rid, s))
+    for rid_, files in skipped:
+        print("already registered, not generated: %s (%s)" % (rid_, ", ".join(os.path.basename(f) for f in files)),
+              file=sys.stderr)
     rows.sort()
     ids = [r[0] for r in rows]
     assert len(ids) == len(set(ids)), "duplicate registry ids"

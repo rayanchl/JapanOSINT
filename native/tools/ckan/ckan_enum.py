@@ -24,6 +24,7 @@ def main():
         if p:
             bases.append(p[-1].rstrip("/"))
     reg = {t["rid"] for t in C.registered_tables()}
+    reg |= {rid for (_, rid) in C.registered_rids_anywhere()}
     out = C.Appender(C.wpath("ckan_enum.jsonl"))
     log = C.Appender(C.wpath("ckan_enum.log"))
 

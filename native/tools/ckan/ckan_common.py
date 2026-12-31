@@ -102,6 +102,34 @@ def registered_tables(table_dir=TABLE_DIR):
     return out
 
 
+# Any registered row anywhere in the collector tree that names a datastore
+# resource: batches 64-67 (`hp3b6*_ckands.c`) and hand-picked tables in other
+# files read the same resources with other limits, so the URL lint does not
+# see them as the same endpoint. Batch 92 first carried three such tables.
+_ANY_RID = re.compile(r'"(https?://[^/"]+)[^"]*?/datastore_search(?:_sql)?\?[^"]*?resource_id=([0-9A-Za-z_-]+)')
+COLLECTORS_DIR = os.path.join(NATIVE, "collectors")
+
+
+def registered_rids_anywhere(root=COLLECTORS_DIR):
+    """{(base, rid): [file, ...]} for every datastore resource any collector
+    source names, whatever its batch, limit or row shape."""
+    out = collections.defaultdict(list)
+    for dp, _, fs in os.walk(root):
+        for fn in fs:
+            if not fn.endswith(".c"):
+                continue
+            f = os.path.join(dp, fn)
+            with open(f, encoding="utf-8", errors="replace") as fh:
+                text = fh.read()
+            if "datastore_search" not in text:
+                continue
+            for m in _ANY_RID.finditer(text):
+                base = CANON.get(m.group(1).rstrip("/"), m.group(1).rstrip("/"))
+                if f not in out[(base, m.group(2))]:
+                    out[(base, m.group(2))].append(f)
+    return out
+
+
 NAME = re.compile(r"(name|title|label|descri|nombre|nom$|titre|subject|agency|facility|business"
                   r"|company|organi[sz]ation|street|address|名称|名)", re.I)
 

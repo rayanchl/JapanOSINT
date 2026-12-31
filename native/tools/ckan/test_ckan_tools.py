@@ -44,6 +44,13 @@ def main():
     check(G.cut("ab\\\\", 3) == "ab", "cut never leaves half an escape")
     check(G.cut("ab\\\\", 4) == "ab\\\\", "cut keeps a whole escape")
     check(C.datastore_url("https://p", "r", desc=True).endswith("sort=_id%20desc"), "tail URL")
+    # Rows outside hp3b*_ckan_*.c that name a datastore resource are seen too
+    # (batch 92 first carried three tables batches 64/65 already registered).
+    anywhere = C.registered_rids_anywhere()
+    for rid, f in (("6a6cad49-af9f-4b9a-8ac7-53e350daa609", "hp3b64_ckands.c"),
+                   ("007e6216-8429-4b71-bf31-db336fe75564", "hp3b65_ckands.c")):
+        check(any(x.endswith(f) for x in anywhere.get(("https://data.bodik.jp", rid), [])),
+              "registered_rids_anywhere sees %s in %s" % (rid, f))
     print("ckan tools self-test: ok")
 
 
