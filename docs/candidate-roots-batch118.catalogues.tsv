@@ -1,0 +1,21 @@
+# url<TAB>label<TAB>cc
+https://sdmx.oecd.org/public/rest/dataflow/all	OECD Data Explorer SDMX (1,557 dataflows listed)	int
+https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en	Eurostat table of contents (dataset codes and value counts)	int
+https://data-api.ecb.europa.eu/service/dataflow	European Central Bank Data Portal SDMX dataflows	int
+https://stats.bis.org/api/v1/dataflow/BIS/all/latest	Bank for International Settlements SDMX dataflows	int
+https://api.imf.org/external/sdmx/2.1/dataflow	IMF Data SDMX 2.1 dataflows (234 listed)	int
+https://sdmx.ilo.org/rest/dataflow/ILO	ILOSTAT SDMX dataflows (1,220 listed)	int
+https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/dataflow/all/all/latest	UNICEF Data Warehouse SDMX dataflows	int
+https://nsi-release-ro-statsuite.fao.org/rest/dataflow/all	FAO .Stat Suite SDMX dataflows (27 listed)	int
+https://ghoapi.azureedge.net/api/Indicator	WHO Global Health Observatory OData indicator list	int
+https://api.worldbank.org/v2/source/2/indicators?format=json&per_page=3000	World Bank World Development Indicators list	int
+https://unstats.un.org/sdgapi/v1/sdg/Series/List	UN Statistics Division SDG series list	int
+https://api.uis.unesco.org/api/public/definitions/indicators	UNESCO Institute for Statistics indicator definitions (5,556 listed)	int
+https://ourworldindata.org/sitemap.xml	Our World in Data sitemap (grapher chart slugs)	int
+https://stats-sdmx-disseminate.pacificdata.org/rest/dataflow/all	Pacific Data Hub SDMX (answered, left to the Oceania batch)	int
+https://sdmx.oecd.org/archive/rest/dataflow/all	OECD archive SDMX (1,388 dataflows listed, not swept)	int
+https://data.un.org/ws/rest/dataflow	UNdata SDMX (redirects to /legacy/, not swept)	int
+https://api.data.unescap.org/rest/dataflow/all	UN ESCAP SDMX (no answer from this container)	int
+https://ucdpapi.pcr.uu.se/api/gedevents/24.1	UCDP API (401: token required, not used)	int
+https://pip.worldbank.org/api/v1/pip	World Bank PIP API (answers an HTML app page, not used)	int
+https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/	Copernicus EMS rapid mapping (needs an activation code, not used)	int

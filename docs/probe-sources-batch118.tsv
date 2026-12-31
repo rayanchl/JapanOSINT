@@ -1,0 +1,1008 @@
+family	code	url	verdict	rows	bytes	id_keys_measured	note
+bis	BIS_REL_CAL	https://stats.bis.org/api/v1/data/BIS_REL_CAL/all?format=csv	OK	944	32251	FREQ+CATEGORY+RELEASE_TYPE+TIME_PERIOD	
+oecd	DSD_GOV@DF_GOV_DGOGD_2025	https://sdmx.oecd.org/public/rest/data/OECD.GOV.GIP,DSD_GOV@DF_GOV_DGOGD_2025,/all?format=csvfilewithlabels	OK	928	328575	FREQ+REF_AREA+MEASURE+UNIT_MEASURE+SECTOR+EDITION+CATEGORY+TIME_PERIOD	
+unicef	BRAZIL_CO	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/BRAZIL_CO,BRAZIL_CO,1.0/all?format=csv	OK	31750	2567230	REF_AREA+INDICATOR+AGE+EDUCATION_LEVEL+UNIT_MULTIPLIER+UNIT_MEASURE+TIME_PERIOD	
+estat	inn_c831	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/inn_c831?format=SDMX-CSV	OK	6666	463322	freq+indic_in+nace_r1+unit+geo+TIME_PERIOD	
+imf	FA	https://api.imf.org/external/sdmx/2.1/data/FA/all	TOO_BIG				Accept: text/csv
+fao	DF_SDG_12_3_1	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_12_3_1,1.0/all?format=csvfilewithlabels	OK	2400	1130770	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+ecb	AGR	https://data-api.ecb.europa.eu/service/data/AGR?format=csvdata	OK	4094	1904959	KEY+TIME_PERIOD	
+imf	TEG	https://api.imf.org/external/sdmx/2.1/data/TEG/all	TOO_BIG				Accept: text/csv
+fao	DF_SDG_14_4_1	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_14_4_1,1.0/all?format=csvfilewithlabels	OK	2275	1308920	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+oecd	DSD_SOCX_AGG@DF_PUB_FAM	https://sdmx.oecd.org/public/rest/data/OECD.ELS.SPD,DSD_SOCX_AGG@DF_PUB_FAM,/all?format=csvfilewithlabels	TOO_BIG				
+imf	WPFXI	https://api.imf.org/external/sdmx/2.1/data/WPFXI/all	TOO_BIG				Accept: text/csv
+ecb	AME	https://data-api.ecb.europa.eu/service/data/AME?format=csvdata	OK	5686	1984332	KEY+TIME_PERIOD	
+estat	hlth_dm040	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_dm040?format=SDMX-CSV	OK	86400	6550572	freq+unit+lev_limit+age+sex+geo+TIME_PERIOD	
+fao	DF_SDG_14_6_1	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_14_6_1,1.0/all?format=csvfilewithlabels	OK	1110	893908	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+unicef	BRAZIL_CO_SELO	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/BRAZIL_CO,BRAZIL_CO_SELO,1.0/all?format=csv	TOO_BIG				
+imf	MFS_NSRF	https://api.imf.org/external/sdmx/2.1/data/MFS_NSRF/all	TOO_BIG				Accept: text/csv
+estat	ilc_pns2	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ilc_pns2?format=SDMX-CSV	OK	2337	171175	freq+statinfo+age+sex+geo+TIME_PERIOD	
+bis	WS_CBPOL	https://stats.bis.org/api/v1/data/WS_CBPOL/all?format=csv	TOO_BIG				
+unicef	CAP2030	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/CAP2030,CAP2030,1.0/all?format=csv	OK	5669	2736914	COUNTRY+INDICATOR+SEX+AGE+TOPIC+REGION_UNICEF+REGION_WHO+REGION_SDG+INCOME+DOMAIN+TIME_PERIOD	
+oecd	DSD_DEBT_TRANS_COLL@DF_MICRO	https://sdmx.oecd.org/public/rest/data/OECD.DAF,DSD_DEBT_TRANS_COLL@DF_MICRO,/all?format=csvfilewithlabels	DUP_HEADER		36532		
+fao	DF_SDG_14_7_1	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_14_7_1,1.0/all?format=csvfilewithlabels	OK	1197	804979	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+ecb	BKN	https://data-api.ecb.europa.eu/service/data/BKN?format=csvdata	TOO_BIG				
+imf	CCI	https://api.imf.org/external/sdmx/2.1/data/CCI/all	TOO_BIG				Accept: text/csv
+estat	earn_ses18_32	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/earn_ses18_32?format=SDMX-CSV	OK	46662	3842002	freq+indic_se+isco08+sex+sizeclas+unit+geo+TIME_PERIOD	
+fao	DF_SDG_14_B_1	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_14_B_1,1.0/all?format=csvfilewithlabels	OK	1100	897462	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+unicef	ECACID	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/ECARO,ECACID,1.0/all?format=csv	OK	68129	14122035	REF_AREA+INDICATOR+SEX+AGE+RESIDENCE+WEALTH_QUINTILE+SUBNATIONAL_AREA+ETHNIC_GROUP+LANGUAGE+IDP_STATUS+MIGRANT_STATUS+FUNCTIONAL_DIFFICULTIES+HOUSEHOLD_TYPE+SURVEY_TYPE+MOTHERS_FUNCTIONAL_DIFFICULTIES+TIME_PERIOD	
+imf	FSI_COUNTRY_METADATA_TABLE_2	https://api.imf.org/external/sdmx/2.1/data/FSI_COUNTRY_METADATA_TABLE_2/all	TOO_BIG				Accept: text/csv
+estat	mar_go_qm_ee	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/mar_go_qm_ee?format=SDMX-CSV	OK	3492	307346	freq+direct+cargo+unit+par_mar+rep_mar+TIME_PERIOD	
+ecb	BLS	https://data-api.ecb.europa.eu/service/data/BLS?format=csvdata	TOO_BIG				
+imf	PCPS	https://api.imf.org/external/sdmx/2.1/data/PCPS/all	TOO_BIG				Accept: text/csv
+estat	tour_occ_anor2	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_occ_anor2?format=SDMX-CSV	OK	11740	852330	freq+accomunit+unit+geo+TIME_PERIOD	
+oecd	DSD_REG_LAB@DF_RATES	https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_REG_LAB@DF_RATES,/all?format=csvfilewithlabels	TOO_BIG				
+fao	DF_SDG_15_1_1	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_15_1_1,1.0/all?format=csvfilewithlabels	OK	4932	2509164	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+imf	GS_LI	https://api.imf.org/external/sdmx/2.1/data/GS_LI/all	TOO_BIG				Accept: text/csv
+ecb	BNT	https://data-api.ecb.europa.eu/service/data/BNT?format=csvdata	OK	1196	449968	KEY+TIME_PERIOD	
+ilo	DF_UNE_3WAP_SEX_AGE_EDU_RT	https://sdmx.ilo.org/rest/data/ILO,DF_UNE_3WAP_SEX_AGE_EDU_RT,/all?format=csv	TOO_BIG				
+imf	MFS_MA	https://api.imf.org/external/sdmx/2.1/data/MFS_MA/all	TOO_BIG				Accept: text/csv
+estat	lfsi_sup_a	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfsi_sup_a?format=SDMX-CSV	OK	83867	6853894	freq+sex+wstatus+age+unit+geo+TIME_PERIOD	
+imf	EER	https://api.imf.org/external/sdmx/2.1/data/EER/all	TOO_BIG				Accept: text/csv
+oecd	DSD_EO_114@DF_EO_114	https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO_114@DF_EO_114,/all?format=csvfilewithlabels	TOO_BIG				
+ecb	BOP	https://data-api.ecb.europa.eu/service/data/BOP?format=csvdata	TOO_BIG				
+fao	DF_SDG_15_2_1	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_15_2_1,1.0/all?format=csvfilewithlabels	OK	9016	5189097	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+imf	FFS	https://api.imf.org/external/sdmx/2.1/data/FFS/all	TOO_BIG				Accept: text/csv
+ilo	DF_CLD_XGPB_SEX_AGE_RT	https://sdmx.ilo.org/rest/data/ILO,DF_CLD_XGPB_SEX_AGE_RT,/all?format=csv	OK	4004	779806	REF_AREA+FREQ+MEASURE+SEX+AGE+TIME_PERIOD	
+imf	PI_WCA	https://api.imf.org/external/sdmx/2.1/data/PI_WCA/all	OK	2192	2819658	COUNTRY+PRODUCTION_INDEX+TYPE_OF_TRANSFORMATION+FREQUENCY+TIME_PERIOD	
+oecd	DSD_FFS@DF_FFS_PRT	https://sdmx.oecd.org/public/rest/data/OECD.TAD.ADM,DSD_FFS@DF_FFS_PRT,/all?format=csvfilewithlabels	OK	2800	1142510	FREQ+REF_AREA+INSTRUMENT+MECHANISM+IND_BENEFICIARY+STAGE+FUEL_CAT+SECTOR+STATE+UNIT_MEASURE+TIME_PERIOD	
+estat	inn_cis11_co	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/inn_cis11_co?format=SDMX-CSV	OK	103775	8728777	freq+enterpr+bsn_act+sizeclas+nace_r2+unit+geo+TIME_PERIOD	
+imf	GS_CGI	https://api.imf.org/external/sdmx/2.1/data/GS_CGI/all	TOO_BIG				Accept: text/csv
+oecd	DSD_REG_CLIM@DF_FIRES	https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_REG_CLIM@DF_FIRES,/all?format=csvfilewithlabels	HTTP_404				Error while retrieving Mappings from "Mapping Store"! Cause:Dataflow 'urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.CFE.EDS:DSD_REG_CLIM@DF_FIRES(2.5)
+estat	hsw_pb7	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hsw_pb7?format=SDMX-CSV	OK	8310	695028	freq+sex+age+isco08+unit+geo+TIME_PERIOD	
+imf	MFS_IR	https://api.imf.org/external/sdmx/2.1/data/MFS_IR/all	TOO_BIG				Accept: text/csv
+ecb	BSI	https://data-api.ecb.europa.eu/service/data/BSI?format=csvdata	TOO_BIG				
+imf	GDD	https://api.imf.org/external/sdmx/2.1/data/GDD/all	TOO_BIG				Accept: text/csv
+oecd	DSD_NOWCAST@DF_NOWCAST	https://sdmx.oecd.org/public/rest/data/OECD.STI.DEP,DSD_NOWCAST@DF_NOWCAST,/all?format=csvfilewithlabels	OK	470	126297	REF_AREA+MEASURE+TYPE+ACTIVITY+UNIT_MEASURE+FREQ+TIME_PERIOD	
+ecb	BSP	https://data-api.ecb.europa.eu/service/data/BSP?format=csvdata	TOO_BIG				
+imf	GFS_SSUC	https://api.imf.org/external/sdmx/2.1/data/GFS_SSUC/all	TOO_BIG				Accept: text/csv
+oecd	DSD_SWAC_PV@DF_PV_REGION	https://sdmx.oecd.org/public/rest/data/OECD.SWAC,DSD_SWAC_PV@DF_PV_REGION,/all?format=csvfilewithlabels	OK	8720	2459030	REF_AREA+FREQ+MEASURE+UNIT_MEASURE+ARMED_GROUP+TIME_PERIOD	
+ecb	CAR	https://data-api.ecb.europa.eu/service/data/CAR?format=csvdata	OK	1770	673874	KEY+TIME_PERIOD	
+imf	ANEA	https://api.imf.org/external/sdmx/2.1/data/ANEA/all	TOO_BIG				Accept: text/csv
+oecd	DSD_FFS@DF_FFS_MNE	https://sdmx.oecd.org/public/rest/data/OECD.DEV.RSDS,DSD_FFS@DF_FFS_MNE,/all?format=csvfilewithlabels	OK	192	97266	FREQ+REF_AREA+INSTRUMENT+MECHANISM+BENEFICIARY+STAGE+SECTOR+UNIT_MEASURE+VALUE_TYPE+ENERGY_TYPE+ENERGY_CAT+TIME_PERIOD	
+imf	CFBL	https://api.imf.org/external/sdmx/2.1/data/CFBL/all	OK	1672	1054738	COUNTRY+INDICATOR+FREQUENCY+TIME_PERIOD	
+ecb	CBD	https://data-api.ecb.europa.eu/service/data/CBD?format=csvdata	TOO_BIG				
+fao	DF_SDG_15_4_2	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_15_4_2,1.0/all?format=csvfilewithlabels	TOO_BIG				
+estat	educ_uoe_finf02	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/educ_uoe_finf02?format=SDMX-CSV	TOO_BIG				
+imf	BOP_AGG	https://api.imf.org/external/sdmx/2.1/data/BOP_AGG/all	TOO_BIG				Accept: text/csv
+oecd	DSD_AFDD_STAT_ANNEX@DF_TAB03	https://sdmx.oecd.org/public/rest/data/OECD.DEV.EMEA,DSD_AFDD_STAT_ANNEX@DF_TAB03,/all?format=csvfilewithlabels	OK	9971	3717400	MEASURE+REF_AREA+SEX+DEG_URB+UNIT_MEASURE+TABLE_ID+FREQ+TIME_PERIOD	
+estat	orch_peach2	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/orch_peach2?format=SDMX-CSV	OK	8855	758798	freq+density+unit+age+fruitvar+geo+TIME_PERIOD	
+imf	ENVTX	https://api.imf.org/external/sdmx/2.1/data/ENVTX/all	OK	19861	18574992	COUNTRY+INDICATOR+TYPE_OF_TRANSFORMATION+FREQUENCY+TIME_PERIOD	
+imf	ESG_FINANCE_CURRENCY	https://api.imf.org/external/sdmx/2.1/data/ESG_FINANCE_CURRENCY/all	OK	342	511822	COUNTRY+INDICATOR+CURRENCY_TYPE+FREQUENCY+TIME_PERIOD	
+ilo	DF_UNE_5EAP_SEX_AGE_RT	https://sdmx.ilo.org/rest/data/ILO,DF_UNE_5EAP_SEX_AGE_RT,/all?format=csv	TOO_BIG				
+ecb	CBD2	https://data-api.ecb.europa.eu/service/data/CBD2?format=csvdata	TOO_BIG				
+estat	ei_bsse_m_r2	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ei_bsse_m_r2?format=SDMX-CSV	OK	121199	9517366	freq+indic+s_adj+unit+geo+TIME_PERIOD	
+imf	PPI	https://api.imf.org/external/sdmx/2.1/data/PPI/all	TOO_BIG				Accept: text/csv
+fao	DF_SDG_15_6_1	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_15_6_1,1.0/all?format=csvfilewithlabels	OK	10944	7570194	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+bis	WS_CBS_PUB	https://stats.bis.org/api/v1/data/WS_CBS_PUB/all?format=csv	TOO_BIG				
+ecb	CCP	https://data-api.ecb.europa.eu/service/data/CCP?format=csvdata	TOO_BIG				
+oecd	DSD_TEC_ISIC4@DF_TEC08	https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_TEC_ISIC4@DF_TEC08,/all?format=csvfilewithlabels	TOO_BIG				
+imf	GFS_SOEF	https://api.imf.org/external/sdmx/2.1/data/GFS_SOEF/all	TOO_BIG				Accept: text/csv
+bis	WS_CBTA	https://stats.bis.org/api/v1/data/WS_CBTA/all?format=csv	TOO_BIG				
+ecb	CES	https://data-api.ecb.europa.eu/service/data/CES?format=csvdata	TOO_BIG				
+oecd	DSD_TAXBEN_IA@DF_IA	https://sdmx.oecd.org/public/rest/data/OECD.ELS.JAI,DSD_TAXBEN_IA@DF_IA,/all?format=csvfilewithlabels	OK	14912	5361661	REF_AREA+MEASURE+UNIT_MEASURE+HOUSEHOLD_TYPE+AGE_CHILDREN+INCOME_PART+HOUSE_BENEFIT+FREQ+TIME_PERIOD	
+bis	WS_CPMI_CASHLESS	https://stats.bis.org/api/v1/data/WS_CPMI_CASHLESS/all?format=csv	OK	19514	3645267	FREQ+REP_CTY+MEASURE+INSTRUMENT_TYPE+DIRECTION+TERMINAL_LOC+CARD_ISS_LOC+DEV_STATE_TECH+TERMINAL_TYPE+CARD_FCT+PAYMT_SPEED+ISSUER_OR_ONUS+UNIT_MULT+UNIT_MEASURE+TIME_FORMAT+TABLE+DECIMALS+COLLECTION+AVAILABILITY+OLD_TABLE+TIME_PERIOD	
+fao	DF_SDG_2_1_1	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_2_1_1,1.0/all?format=csvfilewithlabels	OK	10374	5342459	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+imf	MFS_FC	https://api.imf.org/external/sdmx/2.1/data/MFS_FC/all	TOO_BIG				Accept: text/csv
+imf	AI_HUB_AI_INVESTMENT	https://api.imf.org/external/sdmx/2.1/data/AI_HUB_AI_INVESTMENT/all	OK	120	90496	COUNTRY+INDICATOR+SOURCE_ORG+FREQ+TIME_PERIOD	
+estat	ert_eff_ic_q	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ert_eff_ic_q?format=SDMX-CSV	OK	159732	13659313	freq+exch_rt+unit+geo+TIME_PERIOD	
+oecd	DSD_TRENDS@DF_TRENDSCONT	https://sdmx.oecd.org/public/rest/data/OECD.ITF,DSD_TRENDS@DF_TRENDSCONT,/all?format=csvfilewithlabels	OK	7407	1683813	REF_AREA+FREQ+MEASURE+UNIT_MEASURE+TRANSPORT_MODE+VEHICLE_TYPE+INFRASTRUCTURE_TYPE+TIME_PERIOD	
+bis	WS_CPMI_CT1	https://stats.bis.org/api/v1/data/WS_CPMI_CT1/all?format=csv	OK	68197	8315566	FREQ+REP_CTY+INDICATOR_CT+MEASURE+UNIT_MEASURE+INSTRUMENT_TYPE_CT+WITH_AND_DEP+TERMINAL_TYPE_CT+CARD_TYPE+UNIT_MULT+TABLE+DECIMALS+COLLECTION+AVAILABILITY+TIME_FORMAT+TIME_PERIOD	
+ecb	CISS	https://data-api.ecb.europa.eu/service/data/CISS?format=csvdata	TOO_BIG				
+imf	FLTRI	https://api.imf.org/external/sdmx/2.1/data/FLTRI/all	TOO_BIG				Accept: text/csv
+estat	icw_aff_07	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/icw_aff_07?format=SDMX-CSV	OK	15597	1216644	freq+age+coicop+unit+geo+TIME_PERIOD	
+bis	WS_CPMI_CT2	https://stats.bis.org/api/v1/data/WS_CPMI_CT2/all?format=csv	OK	22755	3220431	FREQ+REP_CTY+SYSTEM_TYPE+SYSTEM+INDICATOR_CT+MEASURE+UNIT_MEASURE+UNIT_MULT+TABLE+DECIMALS+COLLECTION+AVAILABILITY+TIME_FORMAT+TIME_PERIOD	
+ecb	CLIFS	https://data-api.ecb.europa.eu/service/data/CLIFS?format=csvdata	OK	13184	3528541	KEY+TIME_PERIOD	
+imf	DIP	https://api.imf.org/external/sdmx/2.1/data/DIP/all	TOO_BIG				Accept: text/csv
+oecd	DSD_KIIBIH@DF_B23	https://sdmx.oecd.org/public/rest/data/OECD.DEV.LAC,DSD_KIIBIH@DF_B23,/all?format=csvfilewithlabels	OK	570	248736	REF_AREA+FREQ+MEASURE+UNIT_MEASURE+AGE+SEX+ATTAINMENT_LEV+WORKER_STATUS+DEG_URB+HOUSEHOLD_INF+WORKER_INF+SIZE_CLASS+HOURS+INCOME+TIME_PERIOD	
+bis	WS_CPMI_DEVICES	https://stats.bis.org/api/v1/data/WS_CPMI_DEVICES/all?format=csv	OK	3532	425433	FREQ+REP_CTY+DEVICE_TYPE+FUNCTION+SUB_FUNCTION+TECHNOLOGY+ISSUER+UNIT_MULT+UNIT_MEASURE+DECIMALS+COLLECTION+AVAILABILITY+TABLE+TIME_FORMAT+OLD_TABLE+TIME_PERIOD	
+estat	educ_momo_fld	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/educ_momo_fld?format=SDMX-CSV	OK	34238	2665821	freq+isced97+field+indic_ed+geo+TIME_PERIOD	
+bis	WS_CPMI_INSTITUT	https://stats.bis.org/api/v1/data/WS_CPMI_INSTITUT/all?format=csv	OK	7920	1118835	FREQ+REP_CTY+INSTITUTION_TYPE+MEASURE+INDICATOR+TIME_FORMAT+AVAILABILITY+COLLECTION+DECIMALS+TABLE+UNIT_MEASURE+UNIT_MULT+OLD_TABLE+TIME_PERIOD	
+imf	GS_ED	https://api.imf.org/external/sdmx/2.1/data/GS_ED/all	TOO_BIG				Accept: text/csv
+estat	edat_aes_l24	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/edat_aes_l24?format=SDMX-CSV	OK	11309	866910	freq+age+n_lang+unit+wstatus+geo+TIME_PERIOD	
+oecd	DSD_STEEL_CAPACITY@DF_CRUDE_STEEL	https://sdmx.oecd.org/public/rest/data/OECD.STI.SIP,DSD_STEEL_CAPACITY@DF_CRUDE_STEEL,/all?format=csvfilewithlabels	OK	3432	750651	REF_AREA+FREQ+MEASURE+UNIT_MEASURE+EQUIPMENT+TIME_PERIOD	
+ecb	CMT	https://data-api.ecb.europa.eu/service/data/CMT?format=csvdata	HTTP_404				{"detail":"No Series was returned for the query: <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><DataQuery dataflowId=\"CMT\" detail=\"FULL\" type
+bis	WS_CPMI_MACRO	https://stats.bis.org/api/v1/data/WS_CPMI_MACRO/all?format=csv	OK	8269	914672	FREQ+BIS_TOPIC+REP_CTY+BIS_SUFFIX+AVAILABILITY+BIS_UNIT+DECIMALS+UNIT_MULT+COLLECTION+TIME_FORMAT+TIME_PERIOD	
+imf	IL	https://api.imf.org/external/sdmx/2.1/data/IL/all	TOO_BIG				Accept: text/csv
+bis	WS_CPMI_PARTICIP	https://stats.bis.org/api/v1/data/WS_CPMI_PARTICIP/all?format=csv	OK	25086	3763080	FREQ+REP_CTY+SYSTEM_TYPE+SYSTEM+PART_TYPE+UNIT_MULT+UNIT_MEASURE+TABLE+DECIMALS+AVAILABILITY+TIME_FORMAT+COLLECTION+OLD_TABLE+TIME_PERIOD	
+ilo	DF_HOW_XEES_SEX_EST_MTS_NB	https://sdmx.ilo.org/rest/data/ILO,DF_HOW_XEES_SEX_EST_MTS_NB,/all?format=csv	TOO_BIG				
+ecb	CPP	https://data-api.ecb.europa.eu/service/data/CPP?format=csvdata	OK	148	50277	KEY+TIME_PERIOD	
+imf	ED	https://api.imf.org/external/sdmx/2.1/data/ED/all	TOO_BIG				Accept: text/csv
+oecd	DSD_FTPT@DF_FTPT_COMMON	https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_FTPT@DF_FTPT_COMMON,/all?format=csvfilewithlabels	TOO_BIG				
+bis	WS_CPMI_SYSTEMS	https://stats.bis.org/api/v1/data/WS_CPMI_SYSTEMS/all?format=csv	OK	38179	7696555	FREQ+REP_CTY+MEASURE+SYSTEM_TYPE+SYSTEM+INSTRUMENT_TYPE+OTHER_PS_TRANS+TYPE_OF_INFO+TABLE+COLLECTION+AVAILABILITY+UNIT_MULT+UNIT_MEASURE+TIME_FORMAT+DECIMALS+OLD_TABLE+TIME_PERIOD	
+imf	NSDP	https://api.imf.org/external/sdmx/2.1/data/NSDP/all	TOO_BIG				Accept: text/csv
+fao	DF_SDG_2_1_2	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_2_1_2,1.0/all?format=csvfilewithlabels	OK	31316	18446359	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+bis	WS_CPP	https://stats.bis.org/api/v1/data/WS_CPP/all?format=csv	OK	6560	5346285	FREQ+REF_AREA+COVERED_AREA+RE_TYPE+RE_VINTAGE+COMPILING_ORG+PRICED_UNIT+ADJUST_CODED+AVAILABILITY+DECIMALS+META_UPDATE+UNIT_MEASURE+UNIT_MULT+COLLECTION+TIME_FORMAT+TIME_PERIOD	
+imf	IIPCC	https://api.imf.org/external/sdmx/2.1/data/IIPCC/all	TOO_BIG				Accept: text/csv
+estat	edat_lfse_28	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/edat_lfse_28?format=SDMX-CSV	OK	143280	13969383	freq+sex+age+wstatus+c_birth+training+unit+geo+TIME_PERIOD	
+fao	DF_SDG_2_2_4	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_2_2_4,1.0/all?format=csvfilewithlabels	OK	2240	1139860	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+bis	WS_CREDIT_GAP	https://stats.bis.org/api/v1/data/WS_CREDIT_GAP/all?format=csv	OK	24752	1165506	FREQ+BORROWERS_CTY+TC_BORROWERS+TC_LENDERS+CG_DTYPE+COLLECTION+DECIMALS+UNIT_MEASURE+UNIT_MULT+TIME_FORMAT+TITLE_TS+TIME_PERIOD	
+oecd	DSD_PEFA@DF_PEFAERUSE	https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD.SEEA,DSD_PEFA@DF_PEFAERUSE,/all?format=csvfilewithlabels	TOO_BIG				
+imf	CSR	https://api.imf.org/external/sdmx/2.1/data/CSR/all	TOO_BIG				Accept: text/csv
+estat	inn_cis4_mo	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/inn_cis4_mo?format=SDMX-CSV	OK	21861	2010780	freq+indic_in+nace_r1+sizeclas+unit+type_inn+geo+TIME_PERIOD	
+imf	IIP	https://api.imf.org/external/sdmx/2.1/data/IIP/all	TOO_BIG				Accept: text/csv
+estat	teilm130	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/teilm130?format=SDMX-CSV	OK	8550	697268	freq+s_adj+unit+nace_r2+lcstruct+geo+TIME_PERIOD	
+oecd	DSD_FTPT@DF_FTPT_NATIONAL	https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_FTPT@DF_FTPT_NATIONAL,/all?format=csvfilewithlabels	TOO_BIG				
+fao	DF_SDG_2_3_1	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_2_3_1,1.0/all?format=csvfilewithlabels	OK	5461	3097867	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+imf	TAXFIT	https://api.imf.org/external/sdmx/2.1/data/TAXFIT/all	TOO_BIG				Accept: text/csv
+oecd	DSD_EO_119@DF_EO_119	https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO_119@DF_EO_119,/all?format=csvfilewithlabels	TOO_BIG				
+estat	demo_r_births	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_r_births?format=SDMX-CSV	OK	60752	4056689	freq+unit+geo+TIME_PERIOD	
+fao	DF_SDG_2_3_2	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_2_3_2,1.0/all?format=csvfilewithlabels	OK	6380	3513052	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+estat	tour_dem_npws	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_dem_npws?format=SDMX-CSV	OK	6933	572267	freq+reason+wstatus+unit+geo+TIME_PERIOD	
+imf	WEO	https://api.imf.org/external/sdmx/2.1/data/WEO/all	TOO_BIG				Accept: text/csv
+fao	DF_SDG_2_4_1	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_2_4_1,1.0/all?format=csvfilewithlabels	OK	3127	1838644	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+oecd	DSD_TAXBEN_NRR@DF_NRR	https://sdmx.oecd.org/public/rest/data/OECD.ELS.JAI,DSD_TAXBEN_NRR@DF_NRR,/all?format=csvfilewithlabels	TOO_BIG				
+ilo	DF_EMP_TEMP_SEX_IND_EDU_NB	https://sdmx.ilo.org/rest/data/ILO,DF_EMP_TEMP_SEX_IND_EDU_NB,/all?format=csv	TOO_BIG				
+fao	DF_SDG_2_4_1_PROXY	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_2_4_1_PROXY,1.0/all?format=csvfilewithlabels	OK	4660	3192163	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+imf	ISORA_LATEST_DATA_PUB	https://api.imf.org/external/sdmx/2.1/data/ISORA_LATEST_DATA_PUB/all	TOO_BIG				Accept: text/csv
+estat	prc_ppp_ind_1	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/prc_ppp_ind_1?format=SDMX-CSV	OK	154743	12742676	freq+indic_ppp+ppp_cat18+geo+TIME_PERIOD	
+oecd	DSD_STRI@DF_STRI_MAIN	https://sdmx.oecd.org/public/rest/data/OECD.TAD.TPD,DSD_STRI@DF_STRI_MAIN,/all?format=csvfilewithlabels	OK	66132	21149465	FREQ+REF_AREA+MEASURE+ACTIVITY+METHODOLOGY+STRI_TYPE+UNIT_MEASURE+COUNTERPART_AREA+TIME_PERIOD	
+fao	DF_SDG_2_5_1_A	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_2_5_1_A,1.0/all?format=csvfilewithlabels	OK	3000	1882832	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+imf	GS_LEPM	https://api.imf.org/external/sdmx/2.1/data/GS_LEPM/all	OK	10886	17780746	COUNTRY+INDICATOR+AGGREGATION_TYPE+FREQUENCY+TIME_PERIOD	
+ilo	DF_EIP_XPLF_SEX_RT	https://sdmx.ilo.org/rest/data/ILO,DF_EIP_XPLF_SEX_RT,/all?format=csv	OK	6264	658012	REF_AREA+FREQ+MEASURE+SEX+TIME_PERIOD	
+imf	BOP	https://api.imf.org/external/sdmx/2.1/data/BOP/all	TOO_BIG				Accept: text/csv
+unicef	TRANSMONEE	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/ECARO,TRANSMONEE,1.0/all?format=csv	TOO_BIG				
+oecd	DSD_FISH_PROD@DF_FISH_INLAND	https://sdmx.oecd.org/public/rest/data/OECD.TAD.ARP,DSD_FISH_PROD@DF_FISH_INLAND,/all?format=csvfilewithlabels	OK	36760	9054517	REF_AREA+FREQ+MEASURE+SPECIES+UNIT_MEASURE+TIME_PERIOD	
+imf	MPFT	https://api.imf.org/external/sdmx/2.1/data/MPFT/all	OK	14176	14242354	COUNTRY+INDICATOR+TYPE_OF_TRANSFORMATION+FREQUENCY+TIME_PERIOD	
+estat	inn_cis9_ipr	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/inn_cis9_ipr?format=SDMX-CSV	OK	125291	10760512	freq+sizeclas+nace_r2+type_inn+indic_in+unit+geo+TIME_PERIOD	
+unicef	MENARO	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/MENARO,MENARO,1.0/all?format=csv	TOO_BIG				
+estat	tipsii14	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tipsii14?format=SDMX-CSV	OK	2332	225589	freq+currency+partner+sector10+sectpart+stk_flow+bop_item+geo+TIME_PERIOD	
+oecd	DSD_GID@DF_GID_2023	https://sdmx.oecd.org/public/rest/data/OECD.DEV.NPG,DSD_GID@DF_GID_2023,/all?format=csvfilewithlabels	OK	9964	4105672	REF_AREA+MEASURE+UNIT_MEASURE+AGE+SEX+VARIABLE_CATEGORY+SIGI_FRAMEWORK+TIME_PERIOD	
+imf	EQ	https://api.imf.org/external/sdmx/2.1/data/EQ/all	TOO_BIG				Accept: text/csv
+estat	avia_if_typ	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/avia_if_typ?format=SDMX-CSV	OK	20405	1517103	freq+tra_infr+rep_airp+unit+TIME_PERIOD	
+imf	CRBRATE	https://api.imf.org/external/sdmx/2.1/data/CRBRATE/all	OK	7133	4490880	COUNTRY+INDICATOR+SECTOR+UNIT+FREQUENCY+TIME_PERIOD	
+unicef	PAKISTAN_CO	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/PCO,PAKISTAN_CO,1.0/all?format=csv	OK	128349	9395337	REF_AREA+INDICATOR+SEX+AGE+RESIDENCE+WEALTH_QUINTILE+EDUCATION_LEVEL+DATA_SOURCE+UNIT_MULTIPLIER+UNIT_MEASURE+TIME_PERIOD	
+fao	DF_SDG_2_5_1_B	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_2_5_1_B,1.0/all?format=csvfilewithlabels	OK	22707	13449307	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+estat	env_wat_bal	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_wat_bal?format=SDMX-CSV	OK	8111	638799	freq+wat_proc+wat_src+unit+geo+TIME_PERIOD	
+oecd	DSD_HEALTH_REAC_HOSP@DF_HOSP	https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,/all?format=csvfilewithlabels	OK	11585	2945439	REF_AREA+MEASURE+UNIT_MEASURE+STATISTICAL_OPERATION+OWNERSHIP_TYPE+HEALTH_FUNCTION+CARE_TYPE+MEDICAL_TECH+HEALTH_CARE_PROVIDER+TIME_PERIOD	
+imf	WHDREO	https://api.imf.org/external/sdmx/2.1/data/WHDREO/all	TOO_BIG				Accept: text/csv
+estat	hlth_de060	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_de060?format=SDMX-CSV	OK	9000	752803	freq+unit+yes_no+hlth_pb+age+sex+geo+TIME_PERIOD	
+unicef	CAUSE_OF_DEATH	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CAUSE_OF_DEATH,1.0/all?format=csv	TOO_BIG				
+imf	UNFCCC	https://api.imf.org/external/sdmx/2.1/data/UNFCCC/all	TOO_BIG				Accept: text/csv
+unicef	CCRI	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CCRI,1.0/all?format=csv	OK	4334	902560	REF_AREA+INDICATOR+UNIT_MULTIPLIER+UNIT_MEASURE+TIME_PERIOD	
+ilo	DF_EMP_TEMP_SEX_IFL_MTS_NB	https://sdmx.ilo.org/rest/data/ILO,DF_EMP_TEMP_SEX_IFL_MTS_NB,/all?format=csv	TOO_BIG				
+estat	hlth_ehis_hc5	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_ehis_hc5?format=SDMX-CSV	OK	20776	1757704	freq+sex+age+isced97+n_contact+isco08+geo+TIME_PERIOD	
+oecd	DSD_AGR@DF_OUTLOOK_2024_2033	https://sdmx.oecd.org/public/rest/data/OECD.TAD.ATM,DSD_AGR@DF_OUTLOOK_2024_2033,/all?format=csvfilewithlabels	TOO_BIG				
+imf	ITG	https://api.imf.org/external/sdmx/2.1/data/ITG/all	TOO_BIG				Accept: text/csv
+estat	bs_bs12_04	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/bs_bs12_04?format=SDMX-CSV	OK	32265	2647571	freq+indic_sb+nace_r1+cbtrade+lev_impt+barrier+geo+TIME_PERIOD	
+imf	AFRREO	https://api.imf.org/external/sdmx/2.1/data/AFRREO/all	TOO_BIG				Accept: text/csv
+oecd	DSD_SWACHE@DF_SWACHE_PRIMARY	https://sdmx.oecd.org/public/rest/data/OECD.ENV.EEI,DSD_SWACHE@DF_SWACHE_PRIMARY,/all?format=csvfilewithlabels	OK	420	152414	REF_AREA+MEASURE+UNIT_MEASURE+HEALTH_ENDPOINT+FREQ+ESTIMATES	
+ecb	CSEC	https://data-api.ecb.europa.eu/service/data/CSEC?format=csvdata	TOO_BIG				
+imf	INFORMRISK	https://api.imf.org/external/sdmx/2.1/data/INFORMRISK/all	OK	9896	6373991	COUNTRY+INDICATOR+FREQUENCY+TIME_PERIOD	
+unicef	CHILD_RELATED_SDG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CHILD_RELATED_SDG,1.0/all?format=csv	TOO_BIG				
+imf	FSICDM	https://api.imf.org/external/sdmx/2.1/data/FSICDM/all	TOO_BIG				Accept: text/csv
+ecb	DCM	https://data-api.ecb.europa.eu/service/data/DCM?format=csvdata	OK	3962	1988256	KEY+TIME_PERIOD	
+estat	tus_00profstat	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tus_00profstat?format=SDMX-CSV	OK	76887	6312655	freq+unit+sex+wstatus+acl00+geo+TIME_PERIOD	
+oecd	DSD_HEALTH_LVNG@DF_HEALTH_LVNG_FSC	https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_LVNG@DF_HEALTH_LVNG_FSC,/all?format=csvfilewithlabels	OK	18831	4661816	REF_AREA+FREQ+MEASURE+AGE+SEX+UNIT_MEASURE+METHODOLOGY+TIME_PERIOD	
+unicef	CHLD_PVTY	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CHLD_PVTY,1.0/all?format=csv	OK	119308	21170001	REF_AREA+INDICATOR+SEX+RESIDENCE+UNIT_MULTIPLIER+UNIT_MEASURE+TIME_PERIOD	
+estat	lfsi_long_e09	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfsi_long_e09?format=SDMX-CSV	OK	4192	297711	freq+sex+age+unit+geo+TIME_PERIOD	
+imf	WPCPER	https://api.imf.org/external/sdmx/2.1/data/WPCPER/all	OK	10135	15394648	CURRENCY+COUNTRY+INDICATOR+FREQUENCY+TIME_PERIOD	
+ecb	DD	https://data-api.ecb.europa.eu/service/data/DD?format=csvdata	HTTP_404				{"detail":"No Series was returned for the query: <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><DataQuery dataflowId=\"DD\" detail=\"FULL\" type=
+estat	earn_ses14_44	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/earn_ses14_44?format=SDMX-CSV	OK	25056	1997791	freq+indic_se+sizeclas+isced11+nace_r2+sex+geo+TIME_PERIOD	
+oecd	DSD_REV_ASAP@DF_REVAUS	https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_ASAP@DF_REVAUS,/all?format=csvfilewithlabels	OK	8493	2867843	REF_AREA+MEASURE+SECTOR+STANDARD_REVENUE+CTRY_SPECIFIC_REVENUE+UNIT_MEASURE+FREQ+TIME_PERIOD	
+fao	DF_SDG_2_5_2	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_2_5_2,1.0/all?format=csvfilewithlabels	OK	34992	19251623	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+imf	AI_HUB_AI_INFRASTRUCTURE	https://api.imf.org/external/sdmx/2.1/data/AI_HUB_AI_INFRASTRUCTURE/all	TOO_BIG				Accept: text/csv
+ecb	DWA	https://data-api.ecb.europa.eu/service/data/DWA?format=csvdata	TOO_BIG				
+imf	GS_HEALTH	https://api.imf.org/external/sdmx/2.1/data/GS_HEALTH/all	TOO_BIG				Accept: text/csv
+oecd	DSD_HSL@DF_HSL_CWB_INEQ	https://sdmx.oecd.org/public/rest/data/OECD.WISE.WDP,DSD_HSL@DF_HSL_CWB_INEQ,/all?format=csvfilewithlabels	HTTP_404				Error while retrieving Mappings from "Mapping Store"! Cause:Dataflow 'urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.WISE.WDP:DSD_HSL@DF_HSL_CWB_INEQ(1
+ecb	ECS	https://data-api.ecb.europa.eu/service/data/ECS?format=csvdata	OK	30240	13844228	KEY+TIME_PERIOD	
+oecd	DSD_DEBT_TRANS_DDOWN@DF_DDOWN	https://sdmx.oecd.org/public/rest/data/OECD.DAF,DSD_DEBT_TRANS_DDOWN@DF_DDOWN,/all?format=csvfilewithlabels	DUP_HEADER		598818		
+imf	FM	https://api.imf.org/external/sdmx/2.1/data/FM/all	OK	52225	9869039	COUNTRY+INDICATOR+FREQUENCY+TIME_PERIOD	
+imf	ECFIE	https://api.imf.org/external/sdmx/2.1/data/ECFIE/all	OK	9287	18427330	COUNTRY+INDICATOR+FREQUENCY+TIME_PERIOD	
+ecb	EFS	https://data-api.ecb.europa.eu/service/data/EFS?format=csvdata	OK	1755	267168	KEY+TIME_PERIOD	
+fao	DF_SDG_2_A_1	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_2_A_1,1.0/all?format=csvfilewithlabels	OK	16560	11217892	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+estat	env_esst_ggcp	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_esst_ggcp?format=SDMX-CSV	OK	209400	17826232	freq+na_item+ceparema+nace_r2+unit+geo+TIME_PERIOD	
+oecd	DSD_LFS@DF_IALFS_UNE_M	https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,/all?format=csvfilewithlabels	TOO_BIG				
+imf	AI_HUB_AI_JOBS	https://api.imf.org/external/sdmx/2.1/data/AI_HUB_AI_JOBS/all	TOO_BIG				Accept: text/csv
+estat	road_eqr_busveh	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/road_eqr_busveh?format=SDMX-CSV	OK	2011	143614	freq+vehicle+unit+geo+TIME_PERIOD	
+ecb	EMMS	https://data-api.ecb.europa.eu/service/data/EMMS?format=csvdata	TOO_BIG				
+imf	ICSD	https://api.imf.org/external/sdmx/2.1/data/ICSD/all	TOO_BIG				Accept: text/csv
+ilo	DF_LUU_XLU2_SEX_AGE_GEO_RT	https://sdmx.ilo.org/rest/data/ILO,DF_LUU_XLU2_SEX_AGE_GEO_RT,/all?format=csv	TOO_BIG				
+fao	DF_SDG_2_C_1	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_2_C_1,1.0/all?format=csvfilewithlabels	OK	6493	4311068	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+ecb	EON	https://data-api.ecb.europa.eu/service/data/EON?format=csvdata	OK	11201	5198434	KEY+TIME_PERIOD	
+imf	FD	https://api.imf.org/external/sdmx/2.1/data/FD/all	TOO_BIG				Accept: text/csv
+oecd	DSD_HEALTH_EMP_REAC@DF_REAC	https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_EMP_REAC@DF_REAC,/all?format=csvfilewithlabels	TOO_BIG				
+bis	WS_DEBT_SEC2_PUB	https://stats.bis.org/api/v1/data/WS_DEBT_SEC2_PUB/all?format=csv	TOO_BIG				
+imf	CTOT	https://api.imf.org/external/sdmx/2.1/data/CTOT/all	TOO_BIG				Accept: text/csv
+estat	ef_lfwtime	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ef_lfwtime?format=SDMX-CSV	OK	100812	8781216	freq+agrarea+wstatus+worktime+unit+geo+TIME_PERIOD	
+ecb	ESB	https://data-api.ecb.europa.eu/service/data/ESB?format=csvdata	OK	60751	19110697	KEY+TIME_PERIOD	
+fao	DF_SDG_5_A_1	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_5_A_1,1.0/all?format=csvfilewithlabels	OK	8683	6244234	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+oecd	DSD_WATER_USE@DF_WATER_USE	https://sdmx.oecd.org/public/rest/data/OECD.ENV.EPI,DSD_WATER_USE@DF_WATER_USE,/all?format=csvfilewithlabels	OK	19307	4110446	REF_AREA+FREQ+MEASURE+UNIT_MEASURE+SOURCE+TIME_PERIOD	
+imf	CO2EEIEM	https://api.imf.org/external/sdmx/2.1/data/CO2EEIEM/all	TOO_BIG				Accept: text/csv
+fao	DF_SDG_5_A_2	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_5_A_2,1.0/all?format=csvfilewithlabels	OK	1048	776773	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+imf	WPAIAX	https://api.imf.org/external/sdmx/2.1/data/WPAIAX/all	TOO_BIG				Accept: text/csv
+ecb	EST	https://data-api.ecb.europa.eu/service/data/EST?format=csvdata	OK	27190	8865932	KEY+TIME_PERIOD	
+unicef	CME	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME,1.0/all?format=csv	TOO_BIG				
+bis	WS_DER_OTC_TOV	https://stats.bis.org/api/v1/data/WS_DER_OTC_TOV/all?format=csv	TOO_BIG				
+oecd	DSD_PRICES_COICOP2018@DF_PRICES_C2018_N_IT_W	https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_N_IT_W,/all?format=csvfilewithlabels	OK	9702	3812287	REF_AREA+FREQ+METHODOLOGY+MEASURE+UNIT_MEASURE+EXPENDITURE+ADJUSTMENT+TRANSFORMATION+TIME_PERIOD	
+imf	PI	https://api.imf.org/external/sdmx/2.1/data/PI/all	TOO_BIG				Accept: text/csv
+ecb	EWT	https://data-api.ecb.europa.eu/service/data/EWT?format=csvdata	OK	1000	287710	KEY+TIME_PERIOD	
+imf	WORLD	https://api.imf.org/external/sdmx/2.1/data/WORLD/all	TOO_BIG				Accept: text/csv
+oecd	DSD_SDG@DF_SDG_G_11	https://sdmx.oecd.org/public/rest/data/OECD.WISE.RSB,DSD_SDG@DF_SDG_G_11,/all?format=csvfilewithlabels	OK	10199	8122078	REF_AREA+SDG_GOAL+SDG_TARGET+SDG_INDICATOR+SDG_SERIES+AGE+SEX+INCOME_WEALTH_QUANTILE+EDUCATION_LEV+DEG_URB+UNIT_MEASURE+TIME_PERIOD	
+bis	WS_DPP	https://stats.bis.org/api/v1/data/WS_DPP/all?format=csv	TOO_BIG				
+imf	SDG	https://api.imf.org/external/sdmx/2.1/data/SDG/all	OK	42789	5142708	FREQ+REPORTING_TYPE+SERIES+REF_AREA+SEX+AGE+URBANISATION+INCOME_WEALTH_QUANTILE+EDUCATION_LEV+OCCUPATION+CUST_BREAKDOWN+COMPOSITE_BREAKDOWN+DISABILITY_STATUS+ACTIVITY+PRODUCT+TIME_PERIOD	
+ilo	DF_EIP_TEIP_SEX_AGE_CCT_NB	https://sdmx.ilo.org/rest/data/ILO,DF_EIP_TEIP_SEX_AGE_CCT_NB,/all?format=csv	TOO_BIG				
+bis	WS_DSR	https://stats.bis.org/api/v1/data/WS_DSR/all?format=csv	OK	7248	513047	FREQ+BORROWERS_CTY+DSR_BORROWERS+COLLECTION+UNIT_MEASURE+UNIT_MULT+DECIMALS+TIME_PERIOD	
+estat	isoc_eb_iipn2	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/isoc_eb_iipn2?format=SDMX-CSV	OK	191942	17501778	freq+size_emp+nace_r2+indic_is+unit+geo+TIME_PERIOD	
+ecb	EXR	https://data-api.ecb.europa.eu/service/data/EXR?format=csvdata	TOO_BIG				
+estat	sdg_07_40	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/sdg_07_40?format=SDMX-CSV	OK	3188	222314	freq+nrg_bal+unit+geo+TIME_PERIOD	
+imf	AEA	https://api.imf.org/external/sdmx/2.1/data/AEA/all	TOO_BIG				Accept: text/csv
+fao	DF_SDG_6_4_1	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_6_4_1,1.0/all?format=csvfilewithlabels	OK	19656	10855479	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+oecd	DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES	https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,/all?format=csvfilewithlabels	OK	59336	16632018	REF_AREA+FREQ+MEASURE+UNIT_MEASURE+TIME_PERIOD	
+ecb	FCI	https://data-api.ecb.europa.eu/service/data/FCI?format=csvdata	OK	35602	6330631	KEY+TIME_PERIOD	
+imf	GFS_SFCP	https://api.imf.org/external/sdmx/2.1/data/GFS_SFCP/all	TOO_BIG				Accept: text/csv
+bis	WS_EER	https://stats.bis.org/api/v1/data/WS_EER/all?format=csv	TOO_BIG				
+imf	FDI	https://api.imf.org/external/sdmx/2.1/data/FDI/all	TOO_BIG				Accept: text/csv
+ilo	DF_EAR_EMTA_SEX_CBR_CUR_NB	https://sdmx.ilo.org/rest/data/ILO,DF_EAR_EMTA_SEX_CBR_CUR_NB,/all?format=csv	OK	16414	4210839	REF_AREA+FREQ+MEASURE+SEX+CBR+CUR+TIME_PERIOD	
+bis	WS_GLI	https://stats.bis.org/api/v1/data/WS_GLI/all?format=csv	OK	23430	3166856	FREQ+CURR_DENOM+BORROWERS_CTY+BORROWERS_SECTOR+LENDERS_SECTOR+L_POS_TYPE+L_INSTR+UNIT_MEASURE+UNIT_MULT+DECIMALS+COLLECTION+AVAILABILITY+TIME_PERIOD	
+estat	isoc_ci_it_h	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/isoc_ci_it_h?format=SDMX-CSV	OK	99427	8419622	freq+indic_is+unit+hhtyp+geo+TIME_PERIOD	
+ecb	FM	https://data-api.ecb.europa.eu/service/data/FM?format=csvdata	TOO_BIG				
+oecd	DSD_TCOMP_5_PUBLIC@DF_TECH_COMP_5_PUBLIC	https://sdmx.oecd.org/public/rest/data/OECD.FATF,DSD_TCOMP_5_PUBLIC@DF_TECH_COMP_5_PUBLIC,/all?format=csvfilewithlabels	OK	4812	5697641	FREQ+JURISDICTION+ASSESS_BODY+MEASURE+COMP_RATING+CRIT_RATING+TIME_PERIOD	
+imf	GFS_BS	https://api.imf.org/external/sdmx/2.1/data/GFS_BS/all	TOO_BIG				Accept: text/csv
+imf	GS_LGRGHTS	https://api.imf.org/external/sdmx/2.1/data/GS_LGRGHTS/all	TOO_BIG				Accept: text/csv
+ecb	FVC	https://data-api.ecb.europa.eu/service/data/FVC?format=csvdata	TOO_BIG				
+fao	DF_SDG_6_4_2	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_6_4_2,1.0/all?format=csvfilewithlabels	OK	20016	12435119	FREQ+SERIES+REF_AREA+SEX+AGE+ACTIVITY+PRODUCT+BIOCLIMATIC_BELT+UNIT_MEASURE+URBANISATION+LAND_COVER+PRICE_SEVERITY_LEVEL+TIME_PERIOD	
+ilo	DF_CLD_XHAZ_SEX_AGE_STE_NB	https://sdmx.ilo.org/rest/data/ILO,DF_CLD_XHAZ_SEX_AGE_STE_NB,/all?format=csv	OK	11587	2574667	REF_AREA+FREQ+MEASURE+SEX+AGE+STE+TIME_PERIOD	
+imf	COFER	https://api.imf.org/external/sdmx/2.1/data/COFER/all	TOO_BIG				Accept: text/csv
+oecd	DSD_PEFA_IND@DF_PEFAIND	https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD.SEEA,DSD_PEFA_IND@DF_PEFAIND,/all?format=csvfilewithlabels	TOO_BIG				
+imf	CPI	https://api.imf.org/external/sdmx/2.1/data/CPI/all	TOO_BIG				Accept: text/csv
+ecb	FXI	https://data-api.ecb.europa.eu/service/data/FXI?format=csvdata	TOO_BIG				
+estat	bd_hg_micro	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/bd_hg_micro?format=SDMX-CSV	OK	168632	13684091	freq+sizeclas+indic_sbs+nace_r2+geo+TIME_PERIOD	
+imf	GENENVPROEXP	https://api.imf.org/external/sdmx/2.1/data/GENENVPROEXP/all	OK	20566	18152878	COUNTRY+INDICATOR+TYPE_OF_TRANSFORMATION+FREQUENCY+TIME_PERIOD	
+estat	educ_fifunds	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/educ_fifunds?format=SDMX-CSV	OK	3165	220210	freq+indic_ed+unit+geo+TIME_PERIOD	
+oecd	DSD_FP@DF_MB	https://sdmx.oecd.org/public/rest/data/OECD.DAF.CM,DSD_FP@DF_MB,/all?format=csvfilewithlabels	OK	43946	12890061	REF_AREA+FREQ+MEASURE+UNIT_MEASURE+PLAN_TYPE+DEFINITION_TYPE+VEHICLE_TYPE+TIME_PERIOD	
+imf	SRD	https://api.imf.org/external/sdmx/2.1/data/SRD/all	TOO_BIG				Accept: text/csv
+estat	tour_dem_sdvexa	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_dem_sdvexa?format=SDMX-CSV	OK	3521	276426	freq+purpose+c_dest+unit+geo+TIME_PERIOD	
+ilo	DF_EMP_2FTE_SEX_JBF_NB	https://sdmx.ilo.org/rest/data/ILO,DF_EMP_2FTE_SEX_JBF_NB,/all?format=csv	OK	37944	4794177	REF_AREA+FREQ+MEASURE+SEX+JBF+TIME_PERIOD	
+imf	PIP	https://api.imf.org/external/sdmx/2.1/data/PIP/all	TOO_BIG				Accept: text/csv
+unicef	CME_CAUSE_OF_DEATH	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME_CAUSE_OF_DEATH,1.0/all?format=csv	TOO_BIG				
+oecd	DSD_MIG@DF_MIG_NUP_SEX	https://sdmx.oecd.org/public/rest/data/OECD.ELS.IMD,DSD_MIG@DF_MIG_NUP_SEX,/all?format=csvfilewithlabels	OK	15040	5597781	REF_AREA+CITIZENSHIP+FREQ+MEASURE+SEX+BIRTH_PLACE+EDUCATION_LEV+UNIT_MEASURE+TIME_PERIOD	
+ecb	HICP	https://data-api.ecb.europa.eu/service/data/HICP?format=csvdata	TOO_BIG				
+imf	MFS_CBS	https://api.imf.org/external/sdmx/2.1/data/MFS_CBS/all	TOO_BIG				Accept: text/csv
+unicef	CME_COUNTRY_PROFILES_DATA	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME_COUNTRY_PROFILES_DATA,1.0/all?format=csv	OK	92457	4557780	REF_AREA+INDICATOR+UNIT_MULTIPLIER+UNIT_MEASURE+TIME_PERIOD	
+estat	hlth_rs_prsrg	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_prsrg?format=SDMX-CSV	OK	77967	6057758	freq+unit+isco08+geo+TIME_PERIOD	
+oecd	DSD_MIG_INT@DF_MIG_INT_TEMP	https://sdmx.oecd.org/public/rest/data/OECD.ELS.IMD,DSD_MIG_INT@DF_MIG_INT_TEMP,/all?format=csvfilewithlabels	OK	2232	523053	REF_AREA+FREQ+MEASURE+MIGRATION_TYPE+UNIT_MEASURE+TIME_PERIOD	
+imf	MFS_OFC	https://api.imf.org/external/sdmx/2.1/data/MFS_OFC/all	TOO_BIG				Accept: text/csv
+ecb	ICB	https://data-api.ecb.europa.eu/service/data/ICB?format=csvdata	TOO_BIG				
+imf	GS_SDO	https://api.imf.org/external/sdmx/2.1/data/GS_SDO/all	TOO_BIG				Accept: text/csv
+oecd	DSD_TOURISM_INTER@DF_INBOUND	https://sdmx.oecd.org/public/rest/data/OECD.CFE.TOU,DSD_TOURISM_INTER@DF_INBOUND,/all?format=csvfilewithlabels	OK	20263	6161579	REF_AREA+COUNTERPART_AREA+MEASURE+UNIT_MEASURE+VISITOR_TYPE+ACCOMMODATION_TYPE+SOURCE+TIME_PERIOD	
+estat	hlth_ehis_pe2i	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_ehis_pe2i?format=SDMX-CSV	OK	110880	9574679	freq+unit+quant_inc+duration+sex+age+geo+TIME_PERIOD	
+ecb	ICO	https://data-api.ecb.europa.eu/service/data/ICO?format=csvdata	OK	2295	834378	KEY+TIME_PERIOD	
+imf	GPT	https://api.imf.org/external/sdmx/2.1/data/GPT/all	OK	1606	4118077	COUNTRY+INCOME_GROUP+INDICATOR+DURATION+TARGET+FUEL_STATUS+TYPE_OF_TRANSFORMATION+TERMINATION+FREQ+TIME_PERIOD	
+fao	DF_SDG_ALL_INDICATORS	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_ALL_INDICATORS,1.0/all?format=csvfilewithlabels	TOO_BIG				
+oecd	DSD_HSL@DF_HSL_CWB_AGE	https://sdmx.oecd.org/public/rest/data/OECD.WISE.WDP,DSD_HSL@DF_HSL_CWB_AGE,/all?format=csvfilewithlabels	HTTP_404				Error while retrieving Mappings from "Mapping Store"! Cause:Dataflow 'urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.WISE.WDP:DSD_HSL@DF_HSL_CWB_AGE(1.
+estat	iss_11sbmot	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/iss_11sbmot?format=SDMX-CSV	OK	3146	278822	freq+unit+indic_sb+lev_impt+reason+nace_r2+geo+TIME_PERIOD	
+imf	LS	https://api.imf.org/external/sdmx/2.1/data/LS/all	TOO_BIG				Accept: text/csv
+estat	trng_cvt_28n2	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/trng_cvt_28n2?format=SDMX-CSV	OK	2207	161883	freq+nace_r2+cvtagr+unit+geo+TIME_PERIOD	
+imf	GFS_COFOG	https://api.imf.org/external/sdmx/2.1/data/GFS_COFOG/all	TOO_BIG				Accept: text/csv
+ecb	ICP	https://data-api.ecb.europa.eu/service/data/ICP?format=csvdata	TOO_BIG				
+ilo	DF_POP_XWAP_SEX_AGE_CBR_NB	https://sdmx.ilo.org/rest/data/ILO,DF_POP_XWAP_SEX_AGE_CBR_NB,/all?format=csv	TOO_BIG				
+oecd	DSD_TALIS_PQ@DF_TALIS_PQ_STUDENTS_CHARACTERISTICS	https://sdmx.oecd.org/public/rest/data/OECD.EDU.ECS,DSD_TALIS_PQ@DF_TALIS_PQ_STUDENTS_CHARACTERISTICS,/all?format=csvfilewithlabels	TOO_BIG				
+estat	educ_uoe_enra24	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/educ_uoe_enra24?format=SDMX-CSV	OK	53978	4207401	freq+sex+isced11+age+unit+geo+TIME_PERIOD	
+ecb	IFI	https://data-api.ecb.europa.eu/service/data/IFI?format=csvdata	OK	7946	2481300	KEY+TIME_PERIOD	
+imf	FSIBSIS	https://api.imf.org/external/sdmx/2.1/data/FSIBSIS/all	TOO_BIG				Accept: text/csv
+estat	env_landfp_exp	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_landfp_exp?format=SDMX-CSV	OK	13326	1378477	freq+indic_env+prodgrp+hs22+c_dest+unit+c_orig+TIME_PERIOD	
+imf	CPI_WCA	https://api.imf.org/external/sdmx/2.1/data/CPI_WCA/all	OK	5780	8586181	COUNTRY+INDEX_TYPE+COICOP_1999+TYPE_OF_TRANSFORMATION+FREQUENCY+TIME_PERIOD	
+estat	tipsbp40	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tipsbp40?format=SDMX-CSV	OK	6318	592161	freq+s_adj+bop_item+sector10+sectpart+stk_flow+partner+unit+geo+TIME_PERIOD	
+ecb	ILM	https://data-api.ecb.europa.eu/service/data/ILM?format=csvdata	TOO_BIG				
+unicef	CME_DF_2021_WQ	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME_DF_2021_WQ,1.0/all?format=csv	TOO_BIG				
+oecd	DSD_NASEC10_IDC@DF_TABLE610Q_IDC	https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10_IDC@DF_TABLE610Q_IDC,/all?format=csvfilewithlabels	TOO_BIG				
+ecb	INW	https://data-api.ecb.europa.eu/service/data/INW?format=csvdata	OK	2540	917693	KEY+TIME_PERIOD	
+imf	FAS	https://api.imf.org/external/sdmx/2.1/data/FAS/all	TOO_BIG				Accept: text/csv
+unicef	CME_RISK_FACTORS	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME_RISK_FACTORS,1.0/all?format=csv	OK	22239	3390439	REF_AREA+INDICATOR+SEX+RESIDENCE+WEALTH_QUINTILE+EDUCATION_LEVEL+MATERNAL_AGE_AT_BIRTH+BIRTH_INTERVAL+BIRTH_ORDER+SERIES_YEAR+TIME_PERIOD	
+ecb	IRS	https://data-api.ecb.europa.eu/service/data/IRS?format=csvdata	OK	13961	6379866	KEY+TIME_PERIOD	
+imf	RSUI	https://api.imf.org/external/sdmx/2.1/data/RSUI/all	TOO_BIG				Accept: text/csv
+estat	earn_ses18_29	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/earn_ses18_29?format=SDMX-CSV	OK	96552	8494673	freq+emp_cont+indic_se+nace_r2+sex+sizeclas+unit+geo+TIME_PERIOD	
+oecd	DSD_SWAC_PV@DF_PV_NATIONAL	https://sdmx.oecd.org/public/rest/data/OECD.SWAC,DSD_SWAC_PV@DF_PV_NATIONAL,/all?format=csvfilewithlabels	OK	69760	19144180	REF_AREA+FREQ+MEASURE+UNIT_MEASURE+ARMED_GROUP+TIME_PERIOD	
+imf	SPE	https://api.imf.org/external/sdmx/2.1/data/SPE/all	TOO_BIG				Accept: text/csv
+unicef	CME_SUBNATIONAL	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME_SUBNATIONAL,1.0/all?format=csv	OK	135980	18253612	REF_AREA+INDICATOR+SEX+WEALTH_QUINTILE+SERIES_NAME+SERIES_YEAR+REF_AREA_PARENT+ADMIN_LEVEL+REGIONAL_GROUP+UNIT_MEASURE+TIME_PERIOD	
+estat	earn_ses_agt15	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/earn_ses_agt15?format=SDMX-CSV	OK	33173	2807845	freq+nace_r1+unit+emp_cont+indic_se+sex+geo+TIME_PERIOD	
+imf	QGDP_WCA	https://api.imf.org/external/sdmx/2.1/data/QGDP_WCA/all	OK	2300	514087	COUNTRY+INDICATOR+TYPE_OF_TRANSFORMATION+FREQUENCY+TIME_PERIOD	
+ilo	DF_EMP_TEMP_SEX_MJH_NB	https://sdmx.ilo.org/rest/data/ILO,DF_EMP_TEMP_SEX_MJH_NB,/all?format=csv	OK	82236	17653367	REF_AREA+FREQ+MEASURE+SEX+MJH+TIME_PERIOD	
+imf	ER	https://api.imf.org/external/sdmx/2.1/data/ER/all	TOO_BIG				Accept: text/csv
+oecd	DSD_REV_ASAP@DF_REV_ALL	https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_ASAP@DF_REV_ALL,/all?format=csvfilewithlabels	TOO_BIG				
+estat	trng_lfs_06	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/trng_lfs_06?format=SDMX-CSV	OK	85610	6404394	freq+unit+worktime+sex+age+geo+TIME_PERIOD	
+imf	GS_ATF	https://api.imf.org/external/sdmx/2.1/data/GS_ATF/all	TOO_BIG				Accept: text/csv
+fao	DF_SDG_GLH	https://nsi-release-ro-statsuite.fao.org/rest/data/IAEG-SDGs,DF_SDG_GLH,1.26/all?format=csvfilewithlabels	TOO_BIG				
+imf	AI_HUB_AI_ADOPTION	https://api.imf.org/external/sdmx/2.1/data/AI_HUB_AI_ADOPTION/all	TOO_BIG				Accept: text/csv
+oecd	DSD_REG_LAB@DF_PART_TIME	https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_REG_LAB@DF_PART_TIME,/all?format=csvfilewithlabels	TOO_BIG				
+imf	ESG_FINANCE	https://api.imf.org/external/sdmx/2.1/data/ESG_FINANCE/all	OK	1522	2202410	COUNTRY+INDICATOR+FREQUENCY+TIME_PERIOD	
+estat	env_epea_invap	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_epea_invap?format=SDMX-CSV	OK	94022	8968517	freq+env_pa+env_econ+nace_r2+unit+geo+TIME_PERIOD	
+estat	crim_just_job	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/crim_just_job?format=SDMX-CSV	OK	11499	870804	freq+isco08+sex+unit+geo+TIME_PERIOD	
+imf	IMTS	https://api.imf.org/external/sdmx/2.1/data/IMTS/all	TOO_BIG				Accept: text/csv
+oecd	DSD_AGR@DF_OUTLOOK_2026_2035	https://sdmx.oecd.org/public/rest/data/OECD.TAD.ATM,DSD_AGR@DF_OUTLOOK_2026_2035,/all?format=csvfilewithlabels	TOO_BIG				
+imf	NDGAIN	https://api.imf.org/external/sdmx/2.1/data/NDGAIN/all	OK	29694	21852850	COUNTRY+INDICATOR+FREQUENCY+TIME_PERIOD	
+oecd	DSD_HSL@DF_HSL_CWB_EDU	https://sdmx.oecd.org/public/rest/data/OECD.WISE.WDP,DSD_HSL@DF_HSL_CWB_EDU,/all?format=csvfilewithlabels	HTTP_404				Error while retrieving Mappings from "Mapping Store"! Cause:Dataflow 'urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.WISE.WDP:DSD_HSL@DF_HSL_CWB_EDU(1.
+ecb	IVF	https://data-api.ecb.europa.eu/service/data/IVF?format=csvdata	TOO_BIG				
+estat	vit_an6	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/vit_an6?format=SDMX-CSV	OK	115278	8590545	freq+indic_vi+yieldcls+geo+TIME_PERIOD	
+ecb	KRI	https://data-api.ecb.europa.eu/service/data/KRI?format=csvdata	OK	960	462395	KEY+TIME_PERIOD	
+imf	MFS_ODC	https://api.imf.org/external/sdmx/2.1/data/MFS_ODC/all	TOO_BIG				Accept: text/csv
+oecd	DSD_EWASTE@DF_EWASTE	https://sdmx.oecd.org/public/rest/data/OECD.ENV.EPI,DSD_EWASTE@DF_EWASTE,/all?format=csvfilewithlabels	OK	14589	3644640	REF_AREA+FREQ+PRODUCT_CATEGORIES+UNIT_MEASURE+MEASURE+TIME_PERIOD	
+ecb	LIG	https://data-api.ecb.europa.eu/service/data/LIG?format=csvdata	OK	5934	1372402	KEY+TIME_PERIOD	
+ilo	DF_EMP_5EMP_SEX_AGE_NB	https://sdmx.ilo.org/rest/data/ILO,DF_EMP_5EMP_SEX_AGE_NB,/all?format=csv	TOO_BIG				
+imf	NA_MAIN	https://api.imf.org/external/sdmx/2.1/data/NA_MAIN/all	OK	87718	10155693	FREQ+ADJUSTMENT+REF_AREA+COUNTERPART_AREA+REF_SECTOR+COUNTERPART_SECTOR+ACCOUNTING_ENTRY+STO+INSTR_ASSET+ACTIVITY+EXPENDITURE+UNIT_MEASURE+PRICES+TRANSFORMATION+TIME_PERIOD	
+oecd	DF_AEI2024_DASHBOARD	https://sdmx.oecd.org/public/rest/data/OECD.TAD.ARP,DF_AEI2024_DASHBOARD,/all?format=csvfilewithlabels	OK	13403	2207801	COUNTRY+INDIC+TIME_PERIOD	
+ecb	MFI	https://data-api.ecb.europa.eu/service/data/MFI?format=csvdata	TOO_BIG				
+imf	PSBS	https://api.imf.org/external/sdmx/2.1/data/PSBS/all	TOO_BIG				Accept: text/csv
+unicef	DM	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,DM,1.0/all?format=csv	TOO_BIG				
+imf	MCDREO	https://api.imf.org/external/sdmx/2.1/data/MCDREO/all	TOO_BIG				Accept: text/csv
+ecb	MIR	https://data-api.ecb.europa.eu/service/data/MIR?format=csvdata	TOO_BIG				
+estat	mar_pa_aa	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/mar_pa_aa?format=SDMX-CSV	OK	243497	18091187	freq+direct+unit+rep_mar+TIME_PERIOD	
+oecd	DSD_DAC2@DF_CPA	https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_CPA,/all?format=csvfilewithlabels	TOO_BIG				
+ilo	DF_EIP_NEET_SEX_EDU_RT	https://sdmx.ilo.org/rest/data/ILO,DF_EIP_NEET_SEX_EDU_RT,/all?format=csv	OK	35678	6985996	REF_AREA+FREQ+MEASURE+SEX+EDU+TIME_PERIOD	
+estat	inn_c421	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/inn_c421?format=SDMX-CSV	OK	4160	291865	freq+indic_in+nace_r1+unit+geo+TIME_PERIOD	
+imf	QGFS	https://api.imf.org/external/sdmx/2.1/data/QGFS/all	TOO_BIG				Accept: text/csv
+ecb	MMS	https://data-api.ecb.europa.eu/service/data/MMS?format=csvdata	OK	8720	2842022	KEY+TIME_PERIOD	
+ecb	MMSR	https://data-api.ecb.europa.eu/service/data/MMSR?format=csvdata	OK	33504	17127679	KEY+TIME_PERIOD	
+oecd	DSD_INS@DF_ASSET_ALLOC	https://sdmx.oecd.org/public/rest/data/OECD.DAF.CM,DSD_INS@DF_ASSET_ALLOC,/all?format=csvfilewithlabels	TOO_BIG				
+imf	ISORA_2016_DATA_PUB	https://api.imf.org/external/sdmx/2.1/data/ISORA_2016_DATA_PUB/all	TOO_BIG				Accept: text/csv
+estat	hlth_ehis_bm1i	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_ehis_bm1i?format=SDMX-CSV	OK	113400	9974622	freq+unit+bmi+quant_inc+sex+age+geo+TIME_PERIOD	
+ecb	MPD	https://data-api.ecb.europa.eu/service/data/MPD?format=csvdata	TOO_BIG				
+oecd	DSD_FP@DF_PA	https://sdmx.oecd.org/public/rest/data/OECD.DAF.CM,DSD_FP@DF_PA,/all?format=csvfilewithlabels	OK	15396	4042932	REF_AREA+FREQ+MEASURE+UNIT_MEASURE+PLAN_TYPE+DEFINITION_TYPE+VEHICLE_TYPE+TIME_PERIOD	
+estat	ilc_di07h	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ilc_di07h?format=SDMX-CSV	OK	5260	459698	freq+age+sex+workint+hhcomp+statinfo+unit+geo+TIME_PERIOD	
+imf	ITS	https://api.imf.org/external/sdmx/2.1/data/ITS/all	TOO_BIG				Accept: text/csv
+estat	trng_aes_201	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/trng_aes_201?format=SDMX-CSV	OK	6016	478351	freq+training+src_learn+age+unit+geo+TIME_PERIOD	
+ecb	NEC	https://data-api.ecb.europa.eu/service/data/NEC?format=csvdata	OK	4380	1826212	KEY+TIME_PERIOD	
+imf	QNEA	https://api.imf.org/external/sdmx/2.1/data/QNEA/all	TOO_BIG				Accept: text/csv
+oecd	DSD_DEO_1@DF_DEO_1	https://sdmx.oecd.org/public/rest/data/OECD.STI.DEP,DSD_DEO_1@DF_DEO_1,/all?format=csvfilewithlabels	DUP_HEADER		2408103		
+imf	APDREO	https://api.imf.org/external/sdmx/2.1/data/APDREO/all	OK	9848	17574027	COUNTRY+INDICATOR+FREQUENCY+TIME_PERIOD	
+ecb	OFI	https://data-api.ecb.europa.eu/service/data/OFI?format=csvdata	OK	30449	15657862	KEY+TIME_PERIOD	
+imf	CO2E	https://api.imf.org/external/sdmx/2.1/data/CO2E/all	OK	10206	7698694	COUNTRY+INDICATOR+FREQUENCY+TIME_PERIOD	
+estat	lfso_21obst03	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfso_21obst03?format=SDMX-CSV	OK	84139	8678097	freq+c_birth+reason+barrier+age+sex+unit+geo+TIME_PERIOD	
+oecd	DSD_STES@DF_CSBAR	https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CSBAR,/all?format=csvfilewithlabels	OK	21535	6431362	REF_AREA+FREQ+MEASURE+UNIT_MEASURE+ACTIVITY+ADJUSTMENT+TRANSFORMATION+TIME_HORIZ+METHODOLOGY+TIME_PERIOD	
+ecb	OMO	https://data-api.ecb.europa.eu/service/data/OMO?format=csvdata	OK	2395	617591	KEY+TIME_PERIOD	
+bis	WS_LBS_D_PUB	https://stats.bis.org/api/v1/data/WS_LBS_D_PUB/all?format=csv	HTTP_000				
+ilo	DF_EAP_2WAP_SEX_AGE_RT	https://sdmx.ilo.org/rest/data/ILO,DF_EAP_2WAP_SEX_AGE_RT,/all?format=csv	TOO_BIG				
+oecd	DSD_KFRA_5@DF_RC_IO	https://sdmx.oecd.org/public/rest/data/OECD.FATF,DSD_KFRA_5@DF_RC_IO,/all?format=csvfilewithlabels	OK	1680	10878687	FREQ+JURISDICTION+ASSESS_BODY+MEASURE+EFF_CAT+TIME_PERIOD	
+bis	WS_LONG_CPI	https://stats.bis.org/api/v1/data/WS_LONG_CPI/all?format=csv	OK	106343	4081807	FREQ+REF_AREA+UNIT_MEASURE+UNIT_MULT+TIME_FORMAT+BREAKS+COVERAGE+DECIMALS+TITLE_TS+TIME_PERIOD	
+bis	WS_NA_SEC_C3	https://stats.bis.org/api/v1/data/WS_NA_SEC_C3/all?format=csv	HTTP_404				<?xml version="1.0" ?> <message:Error xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/mes
+oecd	DSD_TAXBEN_SBE@DF_SBE	https://sdmx.oecd.org/public/rest/data/OECD.ELS.JAI,DSD_TAXBEN_SBE@DF_SBE,/all?format=csvfilewithlabels	OK	6144	1895827	REF_AREA+MEASURE+UNIT_MEASURE+BENEFIT_TIER+FREQ+TIME_PERIOD	
+estat	tour_dem_tnmd	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_dem_tnmd?format=SDMX-CSV	OK	199904	17462381	freq+c_dest+unit+purpose+duration+month+geo+TIME_PERIOD	
+oecd	DSD_INDIGO@DF_INDIGO	https://sdmx.oecd.org/public/rest/data/OECD.TAD.TPD,DSD_INDIGO@DF_INDIGO,/all?format=csvfilewithlabels	TOO_BIG				
+imf	ISORA_2018_DATA_PUB	https://api.imf.org/external/sdmx/2.1/data/ISORA_2018_DATA_PUB/all	TOO_BIG				Accept: text/csv
+imf	MFS_FMP	https://api.imf.org/external/sdmx/2.1/data/MFS_FMP/all	TOO_BIG				Accept: text/csv
+oecd	DSD_FFS@DF_FFS_BIH	https://sdmx.oecd.org/public/rest/data/OECD.DEV.RSDS,DSD_FFS@DF_FFS_BIH,/all?format=csvfilewithlabels	OK	402	207233	FREQ+REF_AREA+INSTRUMENT+MECHANISM+BENEFICIARY+STAGE+SECTOR+UNIT_MEASURE+VALUE_TYPE+ENERGY_TYPE+ENERGY_CAT+TIME_PERIOD	
+estat	migr_eirt_ass	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/migr_eirt_ass?format=SDMX-CSV	OK	114204	8042981	freq+return+citizen+unit+geo+TIME_PERIOD	
+ecb	PAY	https://data-api.ecb.europa.eu/service/data/PAY?format=csvdata	TOO_BIG				
+unicef	DM_PROJECTIONS	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,DM_PROJECTIONS,1.0/all?format=csv	TOO_BIG				
+imf	ESG_FINANCE_ISSUER	https://api.imf.org/external/sdmx/2.1/data/ESG_FINANCE_ISSUER/all	OK	255	380422	COUNTRY+INDICATOR+ISSUER+FREQUENCY+TIME_PERIOD	
+ilo	DF_EES_TEES_SEX_IND_JBC_NB	https://sdmx.ilo.org/rest/data/ILO,DF_EES_TEES_SEX_IND_JBC_NB,/all?format=csv	TOO_BIG				
+unicef	ECD	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,ECD,1.0/all?format=csv	OK	12600	3825007	REF_AREA+INDICATOR+ECD_DOMAIN+SEX+AGE+WEALTH_QUINTILE+RESIDENCE+MOTHER_EDUCATION+FATHER_EDUCATION+EC_EDUC_ATTND+PLAYTHNG_TYPE+INDQT_SPVN+UNIT_MULTIPLIER+UNIT_MEASURE+SOURCE_LINK+TIME_PERIOD	
+estat	urt_lfsd3pop	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/urt_lfsd3pop?format=SDMX-CSV	OK	37420	3148111	freq+unit+age+sex+terrtypo+geo+TIME_PERIOD	
+ecb	PCN	https://data-api.ecb.europa.eu/service/data/PCN?format=csvdata	OK	18649	5050340	KEY+TIME_PERIOD	
+imf	MFS_DC	https://api.imf.org/external/sdmx/2.1/data/MFS_DC/all	TOO_BIG				Accept: text/csv
+unicef	ECONOMIC	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,ECONOMIC,1.0/all?format=csv	OK	2245	209490	REF_AREA+INDICATOR+TIME_PERIOD_METHOD+SERIES_FOOTNOTE+UNIT_MULTIPLIER+UNIT_MEASURE+TIME_PERIOD	
+oecd	DSD_LFS@DF_LFS_COMP	https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_LFS@DF_LFS_COMP,/all?format=csvfilewithlabels	TOO_BIG				
+estat	for_epsuw	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/for_epsuw?format=SDMX-CSV	OK	7012	599805	freq+stk_flow+ind_acct+prod_wd+treespec+unit+geo+TIME_PERIOD	
+unicef	EDUCATION	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,EDUCATION,1.0/all?format=csv	OK	15293	1120668	REF_AREA+INDICATOR+SEX+EDUCATION_LEVEL+WEALTH_QUINTILE+RESIDENCE+UNIT_MEASURE+UNIT_MULTIPLIER+SOURCE_LINK+SERIES_FOOTNOTE+TIME_PERIOD	
+imf	HPD	https://api.imf.org/external/sdmx/2.1/data/HPD/all	OK	9628	10881433	COUNTRY+INDICATOR+FREQUENCY+TIME_PERIOD	
+unicef	EDUCATION_FLS	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,EDUCATION_FLS,1.0/all?format=csv	OK	33993	1883795	REF_AREA+INDICATOR+SEX+UNIT_MULTIPLIER+UNIT_MEASURE+TIME_PERIOD	
+imf	RE	https://api.imf.org/external/sdmx/2.1/data/RE/all	TOO_BIG				Accept: text/csv
+unicef	EDUCATION_FLS_NUMERACY	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,EDUCATION_FLS_NUMERACY,1.0/all?format=csv	OK	2126	207445	REF_AREA+INDICATOR+SEX+WEALTH_QUINTILE+RESIDENCE+SUB_DOMAIN+N_CORRECT+SURVEY_ID+DATA_VERSION+TIME_PERIOD	
+unicef	EDUCATION_FLS_SUBNATIONAL	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,EDUCATION_FLS_SUBNATIONAL,1.0/all?format=csv	OK	9621	1491460	REF_AREA+REF_AREA_PARENT+INDICATOR+SEX+WEALTH_QUINTILE+RESIDENCE+SURVEY_ID+DATA_VERSION+DATASET_FOOTNOTE+LAST_UPDATED+GEOGRAPHY_TYPE+UNIT_MEASURE+AGE+UNIT_MULTIPLIER+ADMIN_LEVEL+UCODE+BOUNDARY_VERSION+SURVEY_LEVEL+TIME_PERIOD	
+oecd	DSD_HW@DF_LNG_WK_HRS	https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_HW@DF_LNG_WK_HRS,/all?format=csvfilewithlabels	TOO_BIG				
+unicef	EDUCATION_LG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,EDUCATION_LG,1.0/all?format=csv	OK	26848	3399121	REF_AREA+INDICATOR+SEX+RESIDENCE+WEALTH_QUINTILE+EDUCATION_LEVEL+UNIT_MULTIPLIER+UNIT_MEASURE+TIME_PERIOD	
+oecd	DSD_SMEE_FINANCING@DF_SMEE_SCOREBOARD	https://sdmx.oecd.org/public/rest/data/OECD.CFE.SMEE,DSD_SMEE_FINANCING@DF_SMEE_SCOREBOARD,/all?format=csvfilewithlabels	OK	14059	4277570	REF_AREA+MEASURE+SEX_OWN+ENTR_SIZE+TRANSACTION_TYPE+UNIT_MEASURE+PRICES+TIME_PERIOD	
+bis	WS_NA_SEC_DSS	https://stats.bis.org/api/v1/data/WS_NA_SEC_DSS/all?format=csv	TOO_BIG				
+unicef	EDUCATION_UIS_SDG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,EDUCATION_UIS_SDG,1.0/all?format=csv	TOO_BIG				
+estat	apro_cpnh1_h	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/apro_cpnh1_h?format=SDMX-CSV	OK	235847	17700152	freq+crops+strucpro+geo+TIME_PERIOD	
+unicef	FUNCTIONAL_DIFF	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,FUNCTIONAL_DIFF,1.0/all?format=csv	OK	1960	214013	REF_AREA+INDICATOR+SEX+AGE+RESIDENCE+WEALTH_QUINTILE+ETHNIC_GROUP+EDUCATION_LEVEL+DISABILITY_STATUS+DATA_SOURCE+ADMIN_LEVEL+REF_AREA_PARENT+SERIES_FOOTNOTE+UNIT_MULTIPLIER+UNIT_MEASURE+TIME_PERIOD	
+estat	trng_cvt_02n2	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/trng_cvt_02n2?format=SDMX-CSV	OK	4661	357957	freq+nace_r2+reason+unit+geo+TIME_PERIOD	
+bis	WS_OTC_DERIV2	https://stats.bis.org/api/v1/data/WS_OTC_DERIV2/all?format=csv	OK	231245	16504812	FREQ+DER_TYPE+DER_INSTR+DER_RISK+DER_REP_CTY+DER_SECTOR_CPY+DER_CPC+DER_SECTOR_UDL+DER_CURR_LEG1+DER_CURR_LEG2+DER_ISSUE_MAT+DER_RATING+DER_EX_METHOD+DER_BASIS+DECIMALS+UNIT_MEASURE+UNIT_MULT+TIME_FORMAT+AVAILABILITY+COLLECTION+TITLE_TS+TIME_PERIOD	
+unicef	GENDER	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,GENDER,1.0/all?format=csv	OK	61967	4725447	REF_AREA+INDICATOR+SEX+AGE+RESIDENCE+EDUCATION_LEVEL+SERIES_FOOTNOTE+UNIT_MULTIPLIER+UNIT_MEASURE+TIME_PERIOD	
+oecd	DSD_EAG_UOE_NON_FIN_PERS@DF_UOE_NF_TEACH_DB	https://sdmx.oecd.org/public/rest/data/OECD.EDU.IMEP,DSD_EAG_UOE_NON_FIN_PERS@DF_UOE_NF_TEACH_DB,/all?format=csvfilewithlabels	TOO_BIG				
+estat	fish_ca_ind51_h	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/fish_ca_ind51_h?format=SDMX-CSV	OK	23370	1728651	freq+species+fishreg+unit+geo+TIME_PERIOD	
+bis	WS_SPP	https://stats.bis.org/api/v1/data/WS_SPP/all?format=csv	OK	35892	1321730	FREQ+REF_AREA+VALUE+UNIT_MEASURE+UNIT_MULT+BREAKS+COVERAGE+TITLE_TS+TIME_PERIOD	
+ecb	PCP	https://data-api.ecb.europa.eu/service/data/PCP?format=csvdata	TOO_BIG				
+estat	env_epea_cfin	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_epea_cfin?format=SDMX-CSV	OK	7418	620299	freq+env_pa+sector+unit+geo+TIME_PERIOD	
+oecd	DSD_TOURISM_RECEIPTS@DF_RECEIPTS	https://sdmx.oecd.org/public/rest/data/OECD.CFE.TOU,DSD_TOURISM_RECEIPTS@DF_RECEIPTS,/all?format=csvfilewithlabels	OK	6379	1417187	REF_AREA+MEASURE+UNIT_MEASURE+SERVICE+TIME_PERIOD	
+bis	WS_TC	https://stats.bis.org/api/v1/data/WS_TC/all?format=csv	TOO_BIG				
+estat	env_wat_cat	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_wat_cat?format=SDMX-CSV	OK	9901	768655	freq+wat_proc+nace_r2+unit+geo+TIME_PERIOD	
+ecb	PCT	https://data-api.ecb.europa.eu/service/data/PCT?format=csvdata	TOO_BIG				
+estat	dt_cpa_n47_r2	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/dt_cpa_n47_r2?format=SDMX-CSV	OK	24099	2129231	freq+unit+nace_r2+indic_sb+cpa08+geo+TIME_PERIOD	
+estat	tec00134	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tec00134?format=SDMX-CSV	OK	14340	972601	freq+unit+coicop+geo+TIME_PERIOD	
+oecd	DSD_TALIS_PQ@DF_TALIS_PQ	https://sdmx.oecd.org/public/rest/data/OECD.EDU.ECS,DSD_TALIS_PQ@DF_TALIS_PQ,/all?format=csvfilewithlabels	TOO_BIG				
+estat	env_wat_ind	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_wat_ind?format=SDMX-CSV	OK	7224	556688	freq+wat_proc+nace_r2+unit+geo+TIME_PERIOD	
+bis	WS_XRU	https://stats.bis.org/api/v1/data/WS_XRU/all?format=csv	TOO_BIG				
+ecb	PDD	https://data-api.ecb.europa.eu/service/data/PDD?format=csvdata	TOO_BIG				
+estat	hlth_ehis_mh1b	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_ehis_mh1b?format=SDMX-CSV	OK	32796	2860395	freq+hlth_pb+sex+age+c_birth+unit+geo+TIME_PERIOD	
+bis	WS_XTD_DERIV	https://stats.bis.org/api/v1/data/WS_XTD_DERIV/all?format=csv	OK	235224	10333173	FREQ+OD_TYPE+OD_RISK_CAT+OD_INSTR+ISSUE_CUR+XD_EXCHANGE+AVAILABILITY+DECIMALS+BIS_UNIT+UNIT_MULT+COLLECTION+TIME_PERIOD	
+oecd	DSD_SDG@DF_SDG_G_10	https://sdmx.oecd.org/public/rest/data/OECD.WISE.RSB,DSD_SDG@DF_SDG_G_10,/all?format=csvfilewithlabels	OK	26337	18357712	REF_AREA+SDG_GOAL+SDG_TARGET+SDG_INDICATOR+SDG_SERIES+AGE+SEX+INCOME_WEALTH_QUANTILE+EDUCATION_LEV+DEG_URB+UNIT_MEASURE+TIME_PERIOD	
+estat	tipsbp14	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tipsbp14?format=SDMX-CSV	OK	4369	388280	freq+currency+bop_item+sector10+sectpart+stk_flow+partner+geo+TIME_PERIOD	
+ecb	PEM	https://data-api.ecb.europa.eu/service/data/PEM?format=csvdata	TOO_BIG				
+ecb	PFB	https://data-api.ecb.europa.eu/service/data/PFB?format=csvdata	OK	5306	2311656	KEY+TIME_PERIOD	
+estat	inn_cis11_fin	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/inn_cis11_fin?format=SDMX-CSV	OK	62388	5554558	freq+fin_typ+effect+enterpr+sizeclas+nace_r2+unit+geo+TIME_PERIOD	
+oecd	DF_TEST_MEI	https://sdmx.oecd.org/public/rest/data/OECD.SDD.SDPS,DF_TEST_MEI,/all?format=csvfilewithlabels	TOO_BIG				
+ecb	PFBM	https://data-api.ecb.europa.eu/service/data/PFBM?format=csvdata	OK	584	87175	KEY+TIME_PERIOD	
+estat	tour_lfsq6r21	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_lfsq6r21?format=SDMX-CSV	OK	9095	783065	freq+worktime+wstatus+sex+nace_r2_1+unit+geo+TIME_PERIOD	
+ecb	PFBR	https://data-api.ecb.europa.eu/service/data/PFBR?format=csvdata	OK	21489	9649239	KEY+TIME_PERIOD	
+oecd	DSD_PATENTS@DF_PATENTS_COINVENTOR	https://sdmx.oecd.org/public/rest/data/OECD.STI.PIE,DSD_PATENTS@DF_PATENTS_COINVENTOR,/all?format=csvfilewithlabels	TOO_BIG				
+ecb	PIS	https://data-api.ecb.europa.eu/service/data/PIS?format=csvdata	OK	29584	7206817	KEY+TIME_PERIOD	
+ecb	PLB	https://data-api.ecb.europa.eu/service/data/PLB?format=csvdata	OK	3816	1301838	KEY+TIME_PERIOD	
+oecd	DSD_DAC2@DF_OFFICIAL	https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_OFFICIAL,/all?format=csvfilewithlabels	TOO_BIG				
+ecb	PMC	https://data-api.ecb.europa.eu/service/data/PMC?format=csvdata	TOO_BIG				
+oecd	DSD_SNGF_DISAGG@DF_REGOFI	https://sdmx.oecd.org/public/rest/data/OECD.CFE.RDG,DSD_SNGF_DISAGG@DF_REGOFI,/all?format=csvfilewithlabels	TOO_BIG				
+ilo	DF_HOW_TEMP_SEX_NB	https://sdmx.ilo.org/rest/data/ILO,DF_HOW_TEMP_SEX_NB,/all?format=csv	OK	3	952	REF_AREA+FREQ+MEASURE+SEX+TIME_PERIOD	
+estat	namq_10_pe	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/namq_10_pe?format=SDMX-CSV	OK	174610	14520236	freq+unit+s_adj+na_item+geo+TIME_PERIOD	
+oecd	DSD_HSCS@DF_HSCS	https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HSCS@DF_HSCS,/all?format=csvfilewithlabels	OK	17448	5219326	REF_AREA+MEASURE+ROUND_HSCS	
+estat	ef_ov_kvftob99	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ef_ov_kvftob99?format=SDMX-CSV	OK	27584	2576138	freq+esu+obzone+farmtype+variable+geo+TIME_PERIOD	
+ecb	PPC	https://data-api.ecb.europa.eu/service/data/PPC?format=csvdata	TOO_BIG				
+estat	tus_20lhlthprob	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tus_20lhlthprob?format=SDMX-CSV	OK	3762	316763	freq+hlth_pb+acl18+sex+unit+geo+TIME_PERIOD	
+oecd	DSD_WEALTH@DF_WEALTH	https://sdmx.oecd.org/public/rest/data/OECD.WISE.INE,DSD_WEALTH@DF_WEALTH,/all?format=csvfilewithlabels	OK	2160	627646	REF_AREA+FREQ+MEASURE+UNIT_MEASURE+STATISTICAL_OPERATION+THRESHOLD+TIME_PERIOD	
+ecb	PSN	https://data-api.ecb.europa.eu/service/data/PSN?format=csvdata	OK	28489	6921329	KEY+TIME_PERIOD	
+estat	env_ww_genv	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_ww_genv?format=SDMX-CSV	OK	13250	1016671	freq+ww_gtd+unit+geo+TIME_PERIOD	
+estat	cens_01ractz	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/cens_01ractz?format=SDMX-CSV	OK	82769	7095346	freq+wstatus+nace_r1+citizen+sex+unit+geo+TIME_PERIOD	
+oecd	DSD_NASEC20@DF_T7II_Q	https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC20@DF_T7II_Q,/all?format=csvfilewithlabels	TOO_BIG				
+ecb	PSS	https://data-api.ecb.europa.eu/service/data/PSS?format=csvdata	TOO_BIG				
+ecb	PST	https://data-api.ecb.europa.eu/service/data/PST?format=csvdata	TOO_BIG				
+unicef	GLOBAL_DATAFLOW	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,GLOBAL_DATAFLOW,1.0/all?format=csv	TOO_BIG				
+oecd	DSD_TPFD@DF_TPFD	https://sdmx.oecd.org/public/rest/data/OECD.DEV.INDP,DSD_TPFD@DF_TPFD,/all?format=csvfilewithlabels	TOO_BIG				
+unicef	HAZARD_EXPOSURE	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,HAZARD_EXPOSURE,1.0/all?format=csv	HTTP_404				<?xml version='1.0' encoding='UTF-8'?> <message:Error xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xml
+estat	tour_lfsq1r2	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_lfsq1r2?format=SDMX-CSV	OK	135397	11278701	freq+nace_r2+wstatus+worktime+unit+geo+TIME_PERIOD	
+oecd	DSD_QDD_GOV_REG_DD@DF_GOV_REG_DD	https://sdmx.oecd.org/public/rest/data/OECD.GOV.GIP,DSD_QDD_GOV_REG_DD@DF_GOV_REG_DD,/all?format=csvfilewithlabels	HTTP_404				NoRecordsFound
+unicef	HAZARD_INTENSITY	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,HAZARD_INTENSITY,1.0/all?format=csv	HTTP_404				<?xml version='1.0' encoding='UTF-8'?> <message:Error xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xml
+ecb	PTN	https://data-api.ecb.europa.eu/service/data/PTN?format=csvdata	TOO_BIG				
+estat	hsw_pb1	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hsw_pb1?format=SDMX-CSV	OK	6648	558672	freq+sex+age+isced11+unit+geo+TIME_PERIOD	
+unicef	HAZARD_POPULATION	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,HAZARD_POPULATION,1.0/all?format=csv	HTTP_404				<?xml version='1.0' encoding='UTF-8'?> <message:Error xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xml
+unicef	HIV_AIDS	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,HIV_AIDS,1.0/all?format=csv	TOO_BIG				
+estat	lfso_21lang04	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfso_21lang04?format=SDMX-CSV	OK	20727	2136497	freq+c_birth+isced11+training+age+sex+unit+geo+TIME_PERIOD	
+unicef	IMMUNISATION	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,IMMUNISATION,1.0/all?format=csv	OK	81427	10101012	REF_AREA+INDICATOR+VACCINE+AGE+UNIT_MULTIPLIER+UNIT_MEASURE+SOURCE_LINK+SERIES_FOOTNOTE+TIME_PERIOD	
+ilo	DF_EMP_PIFL_SEX_INS_DSB_NB	https://sdmx.ilo.org/rest/data/ILO,DF_EMP_PIFL_SEX_INS_DSB_NB,/all?format=csv	OK	13548	3123244	REF_AREA+FREQ+MEASURE+SEX+INS+DSB+TIME_PERIOD	
+oecd	DSD_EO_115@DF_EO_115	https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO_115@DF_EO_115,/all?format=csvfilewithlabels	TOO_BIG				
+unicef	MG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,MG,1.0/all?format=csv	TOO_BIG				
+estat	ei_bslh_m_r2	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ei_bslh_m_r2?format=SDMX-CSV	OK	76161	6235067	freq+indic+s_adj+unit+geo+TIME_PERIOD	
+unicef	MG_FLOW	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,MG_FLOW,1.0/all?format=csv	TOO_BIG				
+oecd	DSD_REICO_CB@DF_CB	https://sdmx.oecd.org/public/rest/data/OECD.STI.STP,DSD_REICO_CB@DF_CB,/all?format=csvfilewithlabels	OK	40261	9048584	REF_AREA+VAR+TIME_PERIOD	
+estat	gov_rrf_fa	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/gov_rrf_fa?format=SDMX-CSV	OK	10126	864409	freq+finpos+na_item+fin_typ+stk_flow+unit+geo+TIME_PERIOD	
+ecb	PTT	https://data-api.ecb.europa.eu/service/data/PTT?format=csvdata	TOO_BIG				
+oecd	DSD_TOOLKIT_4@DF_GD_BREAKDOWNS_4	https://sdmx.oecd.org/public/rest/data/OECD.STI.DEP,DSD_TOOLKIT_4@DF_GD_BREAKDOWNS_4,/all?format=csvfilewithlabels	TOO_BIG				
+unicef	MNCH	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,MNCH,1.0/all?format=csv	TOO_BIG				
+estat	ei_isen_m	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ei_isen_m?format=SDMX-CSV	OK	98476	7614489	freq+s_adj+indic+geo+TIME_PERIOD	
+ecb	RA	https://data-api.ecb.europa.eu/service/data/RA?format=csvdata	TOO_BIG				
+estat	trng_inf2	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/trng_inf2?format=SDMX-CSV	OK	2155	157777	freq+isced97+wstatus+yes_no+unit+geo+TIME_PERIOD	
+estat	hlth_ehis_am7e	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_ehis_am7e?format=SDMX-CSV	OK	9384	742284	freq+unit+isced11+sex+age+geo+TIME_PERIOD	
+oecd	DSD_LMP@DF_LMP	https://sdmx.oecd.org/public/rest/data/OECD.ELS.JAI,DSD_LMP@DF_LMP,/all?format=csvfilewithlabels	TOO_BIG				
+ecb	RAI	https://data-api.ecb.europa.eu/service/data/RAI?format=csvdata	TOO_BIG				
+estat	env_waselvt	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_waselvt?format=SDMX-CSV	OK	4535	310451	freq+wst_oper+unit+geo+TIME_PERIOD	
+ecb	RDE	https://data-api.ecb.europa.eu/service/data/RDE?format=csvdata	OK	5286	1378609	KEY+TIME_PERIOD	
+oecd	DSD_FFS@DF_FFS_SWE	https://sdmx.oecd.org/public/rest/data/OECD.TAD.ADM,DSD_FFS@DF_FFS_SWE,/all?format=csvfilewithlabels	OK	2695	1102778	FREQ+REF_AREA+INSTRUMENT+MECHANISM+IND_BENEFICIARY+STAGE+FUEL_CAT+SECTOR+STATE+UNIT_MEASURE+TIME_PERIOD	
+estat	ilc_hch08b	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ilc_hch08b?format=SDMX-CSV	OK	48960	3909243	freq+wstatus+deg_urb+quant_inc+frequenc+unit+geo+TIME_PERIOD	
+estat	edat_aes_l33	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/edat_aes_l33?format=SDMX-CSV	OK	12109	988142	freq+age+unit+isced11+lev_know+geo+TIME_PERIOD	
+ecb	RDF	https://data-api.ecb.europa.eu/service/data/RDF?format=csvdata	OK	13386	2680170	KEY+TIME_PERIOD	
+oecd	DF_T2SEV4EYSJTJMT3HVC8I	https://sdmx.oecd.org/public/rest/data/OECD.DEV.NPG,DF_T2SEV4EYSJTJMT3HVC8I,/all?format=csvfilewithlabels	OK	40882	5999887	LOCATION+AGGREGATES+VAR+TIME_PERIOD	
+estat	ten00124	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ten00124?format=SDMX-CSV	OK	2350	189623	freq+nrg_bal+siec+unit+geo+TIME_PERIOD	
+ecb	RESC	https://data-api.ecb.europa.eu/service/data/RESC?format=csvdata	OK	312	104323	KEY+TIME_PERIOD	
+oecd	DSD_ICIO_GHG_ORGN@DF_ICIO_GHG_ORGN_2023	https://sdmx.oecd.org/public/rest/data/OECD.STI.PIE,DSD_ICIO_GHG_ORGN@DF_ICIO_GHG_ORGN_2023,/all?format=csvfilewithlabels	HTTP_500				Internal server error
+estat	hrst_st_nfieage	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hrst_st_nfieage?format=SDMX-CSV	OK	41044	3386526	freq+field+age+unit+geo+TIME_PERIOD	
+ecb	RESH	https://data-api.ecb.europa.eu/service/data/RESH?format=csvdata	OK	13750	6969605	KEY+TIME_PERIOD	
+estat	hlth_ehis_tadlhi	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_ehis_tadlhi?format=SDMX-CSV	OK	13716	1186292	freq+unit+lev_diff+assist+age+quant_inc+geo+TIME_PERIOD	
+ecb	RESR	https://data-api.ecb.europa.eu/service/data/RESR?format=csvdata	TOO_BIG				
+oecd	DSD_AGR@DF_OUTLOOK_2025_2034	https://sdmx.oecd.org/public/rest/data/OECD.TAD.ATM,DSD_AGR@DF_OUTLOOK_2025_2034,/all?format=csvfilewithlabels	TOO_BIG				
+ecb	RESV	https://data-api.ecb.europa.eu/service/data/RESV?format=csvdata	OK	16540	3849135	KEY+TIME_PERIOD	
+ecb	RIR	https://data-api.ecb.europa.eu/service/data/RIR?format=csvdata	OK	8798	4960997	KEY+TIME_PERIOD	
+estat	hlth_ehis_am2c	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_ehis_am2c?format=SDMX-CSV	OK	112896	10151537	freq+unit+n_contact+isco08+sex+age+citizen+geo+TIME_PERIOD	
+ecb	RPP	https://data-api.ecb.europa.eu/service/data/RPP?format=csvdata	OK	11028	4459815	KEY+TIME_PERIOD	
+estat	road_eqs_lornum_h	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/road_eqs_lornum_h?format=SDMX-CSV	OK	4302	343067	freq+unit+weight+geo+TIME_PERIOD	
+oecd	DSD_STES@DF_INDSERV	https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_INDSERV,/all?format=csvfilewithlabels	TOO_BIG				
+ecb	RPV	https://data-api.ecb.europa.eu/service/data/RPV?format=csvdata	OK	6900	1675475	KEY+TIME_PERIOD	
+ilo	DF_EIP_3EIP_SEX_AGE_EDU_NB	https://sdmx.ilo.org/rest/data/ILO,DF_EIP_3EIP_SEX_AGE_EDU_NB,/all?format=csv	HTTP_504				<!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]--> <!--[if IE 7]> <html class="no-js ie7 oldie" lang="en-US"> <![endif]-
+oecd	DSD_BIMTS_6D@DF_BIMTS_HS2017_6D	https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_BIMTS_6D@DF_BIMTS_HS2017_6D,/all?format=csvfilewithlabels	HTTP_500				Internal server error
+estat	earn_ses10_33	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/earn_ses10_33?format=SDMX-CSV	OK	69303	5647645	freq+indic_se+cpayagr+sizeclas+nace_r2+sex+geo+TIME_PERIOD	
+ecb	RTD	https://data-api.ecb.europa.eu/service/data/RTD?format=csvdata	TOO_BIG				
+oecd	DSD_FDI@DF_FDI_POS_AGGR	https://sdmx.oecd.org/public/rest/data/OECD.DAF.INV,DSD_FDI@DF_FDI_POS_AGGR,/all?format=csvfilewithlabels	TOO_BIG				
+estat	lfso_19fxwt14	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfso_19fxwt14?format=SDMX-CSV	OK	96656	9193567	freq+wstatus+isced11+frequenc+age+sex+unit+geo+TIME_PERIOD	
+estat	ilc_sbjp03	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ilc_sbjp03?format=SDMX-CSV	OK	4656	307350	freq+wstatus+unit+geo+TIME_PERIOD	
+unicef	NUTRITION	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,NUTRITION,1.0/all?format=csv	TOO_BIG				
+unicef	PT	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,PT,1.0/all?format=csv	OK	15493	5124983	REF_AREA+INDICATOR+SEX+AGE+EDUCATION_LEVEL+WEALTH_QUINTILE+RESIDENCE+NUMBER_CHLD+UNIT_MULTIPLIER+UNIT_MEASURE+TIME_PERIOD	
+oecd	DSD_NAMAIN10@DF_TABLE9A	https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE9A,/all?format=csvfilewithlabels	TOO_BIG				
+estat	lfso_24match13	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfso_24match13?format=SDMX-CSV	OK	103326	9724440	freq+sex+age+isced11+duration+match_qj+geo+unit+TIME_PERIOD	
+unicef	PT_CM	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,PT_CM,1.0/all?format=csv	OK	17676	4224397	REF_AREA+INDICATOR+SEX+AGE+EDUCATION_LEVEL+WEALTH_QUINTILE+RESIDENCE+SCHOOL_ED_LEVEL+RELIGIOUS_GROUP+ETHNIC_GROUP+PROJ_SCENARIO+CH_MARRIAGE_STATUS+AREA_TYPE+M49+TIME_PERIOD_METHOD+FREQ_COLL+UNIT_MULTIPLIER+UNIT_MEASURE+TIME_PERIOD	
+ecb	SAFE	https://data-api.ecb.europa.eu/service/data/SAFE?format=csvdata	TOO_BIG				
+oecd	DSD_TOURISM_ENT_EMP@DF_ENT_EMP	https://sdmx.oecd.org/public/rest/data/OECD.CFE.TOU,DSD_TOURISM_ENT_EMP@DF_ENT_EMP,/all?format=csvfilewithlabels	OK	16526	3975880	REF_AREA+MEASURE+UNIT_MEASURE+ACTIVITY+TIME_PERIOD	
+unicef	PT_CM_SUBNATIONAL	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,PT_CM_SUBNATIONAL,1.0/all?format=csv	OK	2778	573737	REF_AREA+INDICATOR+AGE+SUBNATIONAL_LEVEL+REF_AREA_PARENT+BOUNDARIES+REF_AREA_PARENT_UCODE+UNIT_MULTIPLIER+UNIT_MEASURE+SERIES_FOOTNOTE+TIME_PERIOD	
+estat	hlth_ehis_tadlhu	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_ehis_tadlhu?format=SDMX-CSV	OK	5760	504130	freq+age+deg_urb+lev_diff+assist+unit+geo+TIME_PERIOD	
+unicef	PT_CONFLICT	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,PT_CONFLICT,1.0/all?format=csv	HTTP_404				<?xml version='1.0' encoding='UTF-8'?> <message:Error xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xml
+unicef	PT_FGM	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,PT_FGM,1.0/all?format=csv	OK	4658	1304961	REF_AREA+INDICATOR+FGM_PRACTITIONER+FGM_TYPE+AGE+AGE_FGM+MTH_FGM_STATUS+EDUCATION_LEVEL+WEALTH_QUINTILE+MARITAL_STATUS+RESIDENCE+RELIGIOUS_GROUP+ETHNIC_GROUP+PROJ_SCENARIO+UNIT_MULTIPLIER+UNIT_MEASURE+SOURCE_LINK+TIME_PERIOD	
+oecd	DSD_PII@DF_PUBLIC_INTEGRITY	https://sdmx.oecd.org/public/rest/data/OECD.GOV.PSI,DSD_PII@DF_PUBLIC_INTEGRITY,/all?format=csvfilewithlabels	OK	39137	14004135	REF_AREA+FREQ+MEASURE+UNIT_MEASURE+DD_DIM+DD_ID+TIME_PERIOD	
+estat	earn_ses10_14	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/earn_ses10_14?format=SDMX-CSV	OK	64628	5810426	freq+currency+indic_se+sizeclas+isco08+age+sex+geo+TIME_PERIOD	
+unicef	SDG_PROG_ASSESSMENT	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,SDG_PROG_ASSESSMENT,1.1/all?format=csv	OK	73837	10285772	COUNTRY+INDICATOR+TARGET_2030+GOAL+TIME_PERIOD	
+estat	trng_lfs_16	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/trng_lfs_16?format=SDMX-CSV	OK	19707	1490484	freq+lev_limit+sex+age+unit+geo+TIME_PERIOD	
+unicef	SOC_PROTECTION	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,SOC_PROTECTION,1.0/all?format=csv	OK	2814	271885	REF_AREA+INDICATOR+SEX+RESIDENCE+WEALTH_QUINTILE+POV_THRESHOLD+TIME_PERIOD_METHOD+SERIES_FOOTNOTE+UNIT_MULTIPLIER+UNIT_MEASURE+TIME_PERIOD	
+unicef	UNICEF_REGIONS_CLASSIFICATION	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,UNICEF_REGIONS_CLASSIFICATION,2.0/all?format=csv	HTTP_404				<?xml version='1.0' encoding='UTF-8'?> <message:Error xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xml
+oecd	DSD_EAG_UOE_NON_FIN_PERS@DF_UOE_NF_PERS_STU	https://sdmx.oecd.org/public/rest/data/OECD.EDU.IMEP,DSD_EAG_UOE_NON_FIN_PERS@DF_UOE_NF_PERS_STU,/all?format=csvfilewithlabels	TOO_BIG				
+estat	hlth_dhc040	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_dhc040?format=SDMX-CSV	OK	86400	6608554	freq+unit+lev_limit+age+sex+geo+TIME_PERIOD	
+unicef	WASH_HEALTHCARE_FACILITY	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,WASH_HEALTHCARE_FACILITY,1.0/all?format=csv	TOO_BIG				
+oecd	DSD_KIIBIH@DF_B12	https://sdmx.oecd.org/public/rest/data/OECD.DEV.LAC,DSD_KIIBIH@DF_B12,/all?format=csvfilewithlabels	OK	3609	1860626	REF_AREA+FREQ+MEASURE+UNIT_MEASURE+AGE+SEX+ATTAINMENT_LEV+WORKER_STATUS+DEG_URB+HOUSEHOLD_INF+WORKER_INF+SIZE_CLASS+HOURS+INCOME+TIME_PERIOD	
+estat	met_edat_lfse4	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/met_edat_lfse4?format=SDMX-CSV	OK	37560	3161123	freq+sex+isced11+age+unit+metroreg+TIME_PERIOD	
+oecd	DSD_DASHBOARD@PROP_TAX_REV	https://sdmx.oecd.org/public/rest/data/OECD.CFE.RDG,DSD_DASHBOARD@PROP_TAX_REV,/all?format=csvfilewithlabels	OK	7676	2584815	REF_AREA+MEASURE+COFOG+SECTOR+SIZE_CLASS+STATISTICAL_OPERATION+UNIT_MEASURE+TIME_PERIOD	
+ilo	DF_EAR_EHRM_SEX_DSB_CUR_NB	https://sdmx.ilo.org/rest/data/ILO,DF_EAR_EHRM_SEX_DSB_CUR_NB,/all?format=csv	OK	6235	1442645	REF_AREA+FREQ+MEASURE+SEX+DSB+CUR+TIME_PERIOD	
+estat	inn_cis5_gen	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/inn_cis5_gen?format=SDMX-CSV	OK	47584	4256124	freq+indic_in+nace_r1+sizeclas+unit+type_inn+geo+TIME_PERIOD	
+oecd	DSD_GNDR@DF_GENDER	https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_GNDR@DF_GENDER,/all?format=csvfilewithlabels	HTTP_500				Internal server error
+ecb	SEC	https://data-api.ecb.europa.eu/service/data/SEC?format=csvdata	TOO_BIG				
+unicef	WASH_HOUSEHOLDS	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,WASH_HOUSEHOLDS,1.0/all?format=csv	TOO_BIG				
+estat	ilc_scp14	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ilc_scp14?format=SDMX-CSV	OK	33264	2622333	freq+frequenc+deg_urb+hhcomp+quant_inc+unit+geo+TIME_PERIOD	
+unicef	WASH_HOUSEHOLD_MH	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,WASH_HOUSEHOLD_MH,1.0/all?format=csv	OK	50	20022	REF_AREA+INDICATOR+SEX+AGE+RESIDENCE+EDUCATION_LEVEL+UNIT_MULTIPLIER+UNIT_MEASURE+TIME_PERIOD	
+oecd	DSD_AGRI_ENV@DF_AGWATER	https://sdmx.oecd.org/public/rest/data/OECD.TAD.ARP,DSD_AGRI_ENV@DF_AGWATER,/all?format=csvfilewithlabels	OK	9233	2169139	REF_AREA+FREQ+MEASURE+EROSION_LEVEL+WATER_TYPE+NUTRIENTS+UNIT_MEASURE+TIME_PERIOD	
+estat	teilm140	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/teilm140?format=SDMX-CSV	OK	8550	694842	freq+s_adj+unit+nace_r2+lcstruct+geo+TIME_PERIOD	
+ecb	SEE	https://data-api.ecb.europa.eu/service/data/SEE?format=csvdata	OK	23983	6296144	KEY+TIME_PERIOD	
+estat	sprt_pcs_see	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/sprt_pcs_see?format=SDMX-CSV	OK	2247	167705	freq+isced97+frequenc+sex+unit+geo+TIME_PERIOD	
+unicef	WASH_HOUSEHOLD_SUBNAT	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,WASH_HOUSEHOLD_SUBNAT,1.0/all?format=csv	TOO_BIG				
+oecd	DSD_PL_P@DF_PL_P	https://sdmx.oecd.org/public/rest/data/OECD.ENV.EEI,DSD_PL_P@DF_PL_P,/all?format=csvfilewithlabels	OK	4032	1345141	REF_AREA+MEASURE+PLASTIC_CATEGORY+PLASTIC_WATER+FREQ+SCENARIO+TIME_PERIOD	
+ecb	SESFOD	https://data-api.ecb.europa.eu/service/data/SESFOD?format=csvdata	TOO_BIG				
+unicef	WASH_SCHOOLS	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,WASH_SCHOOLS,1.0/all?format=csv	OK	199323	21405451	REF_AREA+INDICATOR+SERVICE_TYPE+SCH_TYPE+RESIDENCE+UNIT_MULTIPLIER+UNIT_MEASURE+SERIES_FOOTNOTE+SOURCE_LINK+TIME_PERIOD	
+unicef	WT	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,WT,1.0/all?format=csv	OK	3692	565795	REF_AREA+INDICATOR+SEX+AGE+EDUCATION_LEVEL+WEALTH_QUINTILE+RESIDENCE+NUMBER_CHLD+UNIT_MULTIPLIER+UNIT_MEASURE+SOURCE_LINK+SERIES_FOOTNOTE+TIME_PERIOD	
+ecb	SHI	https://data-api.ecb.europa.eu/service/data/SHI?format=csvdata	OK	9739	3294206	KEY+TIME_PERIOD	
+unicef	LACRO_DATA_PORTAL	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF_LACRO,LACRO_DATA_PORTAL,1.0/all?format=csv	HTTP_404				<?xml version='1.0' encoding='UTF-8'?> <message:Error xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xml
+estat	earn_ses18_15	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/earn_ses18_15?format=SDMX-CSV	OK	117603	10512573	freq+emp_cont+indic_se+nace_r2+sex+sizeclas+unit+geo+TIME_PERIOD	
+oecd	DSD_FDI@DF_FDI_AGGR_SUMM	https://sdmx.oecd.org/public/rest/data/OECD.DAF.INV,DSD_FDI@DF_FDI_AGGR_SUMM,/all?format=csvfilewithlabels	TOO_BIG				
+ecb	SHS	https://data-api.ecb.europa.eu/service/data/SHS?format=csvdata	TOO_BIG				
+oecd	DSD_EAG_LSO_EA@DF_LSO_NEAC_EMP	https://sdmx.oecd.org/public/rest/data/OECD.EDU.IMEP,DSD_EAG_LSO_EA@DF_LSO_NEAC_EMP,/all?format=csvfilewithlabels	TOO_BIG				
+unicef	LACRO_DATA_PORTAL_TEST	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF_LACRO,LACRO_DATA_PORTAL_TEST,1.0/all?format=csv	TOO_BIG				
+oecd	DSD_FFS@DF_FFS_AZE	https://sdmx.oecd.org/public/rest/data/OECD.TAD.ADM,DSD_FFS@DF_FFS_AZE,/all?format=csvfilewithlabels	OK	630	265193	FREQ+REF_AREA+INSTRUMENT+MECHANISM+IND_BENEFICIARY+STAGE+FUEL_CAT+SECTOR+STATE+UNIT_MEASURE+TIME_PERIOD	
+estat	sbs_sc_4d_co02	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/sbs_sc_4d_co02?format=SDMX-CSV	OK	224345	17695076	freq+nace_r1+indic_sb+size_emp+geo+TIME_PERIOD	
+oecd	DSD_PAG@DF_PRR	https://sdmx.oecd.org/public/rest/data/OECD.ELS.SPD,DSD_PAG@DF_PRR,/all?format=csvfilewithlabels	OK	936	308113	REF_AREA+FREQ+MEASURE+UNIT_MEASURE+SEX+AGE+OPTIONALITY+TIME_PERIOD	
+ecb	SHSS	https://data-api.ecb.europa.eu/service/data/SHSS?format=csvdata	TOO_BIG				
+oecd	DSD_TIME_USE@DF_TIME_USE	https://sdmx.oecd.org/public/rest/data/OECD.WISE.INE,DSD_TIME_USE@DF_TIME_USE,/all?format=csvfilewithlabels	OK	525	89068	REF_AREA+MEASURE+SEX	
+estat	hlth_ehis_al1e	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_ehis_al1e?format=SDMX-CSV	OK	98763	8389551	freq+unit+frequenc+isced11+sex+age+geo+TIME_PERIOD	
+oecd	DSD_SOCX_AGG@DF_PUB_DIS_SIC	https://sdmx.oecd.org/public/rest/data/OECD.ELS.SPD,DSD_SOCX_AGG@DF_PUB_DIS_SIC,/all?format=csvfilewithlabels	TOO_BIG				
+estat	tour_lfs6r2	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_lfs6r2?format=SDMX-CSV	OK	59573	4835660	freq+worktime+wstatus+sex+nace_r2+unit+geo+TIME_PERIOD	
+estat	tipsnf11	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tipsnf11?format=SDMX-CSV	OK	4440	348549	freq+unit+direct+na_item+sector+geo+TIME_PERIOD	
+estat	dt_turn_n47_r2	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/dt_turn_n47_r2?format=SDMX-CSV	OK	6439	506099	freq+unit+nace_r2+indic_sb+geo+TIME_PERIOD	
+oecd	DSD_CBCR@DF_CBCRV	https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_CBCR@DF_CBCRV,/all?format=csvfilewithlabels	OK	5022	2272824	REF_AREA+COUNTERPART_AREA+FREQ+MEASURE+UNIT_MEASURE+STATISTICAL_OPERATION+AGGREGATION_TYPE+PROFIT_GROUPING+EFFECTIVE_TAX_RATE+MNE_SIZE+TIME_PERIOD	
+estat	tgs00078	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tgs00078?format=SDMX-CSV	OK	2483	186020	freq+unit+tra_meas+geo+TIME_PERIOD	
+estat	trng_cvt_29s	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/trng_cvt_29s?format=SDMX-CSV	OK	4411	335663	freq+size_emp+skills+unit+geo+TIME_PERIOD	
+oecd	DSD_REV_AFRICA@DF_REVGMB	https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_AFRICA@DF_REVGMB,/all?format=csvfilewithlabels	OK	5044	1495695	REF_AREA+MEASURE+SECTOR+STANDARD_REVENUE+CTRY_SPECIFIC_REVENUE+UNIT_MEASURE+FREQ+TIME_PERIOD	
+estat	isoc_ci_ras	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/isoc_ci_ras?format=SDMX-CSV	OK	12153	1180133	freq+size_emp+nace_r2+indic_is+unit+geo+TIME_PERIOD	
+estat	isoc_ec_wsobs	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/isoc_ec_wsobs?format=SDMX-CSV	OK	20043	2097236	freq+nace_r2+size_emp+indic_is+unit+geo+TIME_PERIOD	
+estat	tipsbp60	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tipsbp60?format=SDMX-CSV	OK	3048	259559	freq+unit+bop_item+stk_flow+partner+geo+TIME_PERIOD	
+oecd	DSD_STRI@DF_STRI_HETERO	https://sdmx.oecd.org/public/rest/data/OECD.TAD.TPD,DSD_STRI@DF_STRI_HETERO,/all?format=csvfilewithlabels	TOO_BIG				
+oecd	DSD_AFDD_STAT_ANNEX@DF_TAB21	https://sdmx.oecd.org/public/rest/data/OECD.DEV.EMEA,DSD_AFDD_STAT_ANNEX@DF_TAB21,/all?format=csvfilewithlabels	OK	44227	17004678	MEASURE+REF_AREA+SEX+DEG_URB+UNIT_MEASURE+TABLE_ID+FREQ+TIME_PERIOD	
+ecb	SPF	https://data-api.ecb.europa.eu/service/data/SPF?format=csvdata	TOO_BIG				
+estat	isoc_ske_itrcrn2	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/isoc_ske_itrcrn2?format=SDMX-CSV	OK	172241	16823422	freq+size_emp+nace_r2+indic_is+unit+geo+TIME_PERIOD	
+oecd	DSD_ATR_EUSE@DF_ATR_EUSE	https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD.SEEA,DSD_ATR_EUSE@DF_ATR_EUSE,/all?format=csvfilewithlabels	TOO_BIG				
+ecb	SSI	https://data-api.ecb.europa.eu/service/data/SSI?format=csvdata	OK	17565	6959697	KEY+TIME_PERIOD	
+estat	rail_go_contnbr	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/rail_go_contnbr?format=SDMX-CSV	OK	22450	1957681	freq+loadstat+tra_cov+cargo+unit+geo+TIME_PERIOD	
+ecb	SSP	https://data-api.ecb.europa.eu/service/data/SSP?format=csvdata	OK	61143	15588345	KEY+TIME_PERIOD	
+oecd	DSD_NASU@DF_INDICATOR_OTTM_P3S14	https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_INDICATOR_OTTM_P3S14,/all?format=csvfilewithlabels	OK	25119	16227808	FREQ+REF_AREA+TRANSACTION+ACTIVITY+PRODUCT+UNIT_MEASURE+VALUATION+PRICE_BASE+TABLE_IDENTIFIER+TIME_PERIOD	
+ilo	DF_EMP_TEMP_SEX_SKS_DSB_NB	https://sdmx.ilo.org/rest/data/ILO,DF_EMP_TEMP_SEX_SKS_DSB_NB,/all?format=csv	OK	12479	2660135	REF_AREA+FREQ+MEASURE+SEX+SKS+DSB+TIME_PERIOD	
+oecd	DSD_PW_P@DF_PW_P	https://sdmx.oecd.org/public/rest/data/OECD.ENV.EEI,DSD_PW_P@DF_PW_P,/all?format=csvfilewithlabels	OK	3780	1095872	REF_AREA+MEASURE+FREQ+PLASTIC_END_LIFE+SCENARIO+TIME_PERIOD	
+ecb	SST	https://data-api.ecb.europa.eu/service/data/SST?format=csvdata	TOO_BIG				
+estat	ilc_scp09	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ilc_scp09?format=SDMX-CSV	OK	166464	14217256	freq+frequenc+pers_cat+isced11+age+sex+unit+geo+TIME_PERIOD	
+oecd	DSD_CWB@DF_CWB	https://sdmx.oecd.org/public/rest/data/OECD.WISE.CWB,DSD_CWB@DF_CWB,/all?format=csvfilewithlabels	OK	15297	4402134	REF_AREA+MEASURE+DOMAIN+TIME_PERIOD	
+ecb	ST1	https://data-api.ecb.europa.eu/service/data/ST1?format=csvdata	OK	41823	13408311	KEY+TIME_PERIOD	
+estat	lfso_19mtwk23	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfso_19mtwk23?format=SDMX-CSV	OK	66769	6792810	freq+wstatus+isced11+job_autn+age+sex+unit+geo+TIME_PERIOD	
+estat	icw_pov_09	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/icw_pov_09?format=SDMX-CSV	OK	5944	472896	freq+hhtype+wstatus+lev_expn+unit+geo+TIME_PERIOD	
+ecb	ST3	https://data-api.ecb.europa.eu/service/data/ST3?format=csvdata	TOO_BIG				
+oecd	DSD_EAG_LSO_EA@DF_LSO_TRANS_ALL	https://sdmx.oecd.org/public/rest/data/OECD.EDU.IMEP,DSD_EAG_LSO_EA@DF_LSO_TRANS_ALL,/all?format=csvfilewithlabels	TOO_BIG				
+estat	isoc_sks_itsps	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/isoc_sks_itsps?format=SDMX-CSV	OK	2904	205477	freq+unit+sex+geo+TIME_PERIOD	
+oecd	DSD_PMR@DF_PMR	https://sdmx.oecd.org/public/rest/data/OECD.ECO.GCRD,DSD_PMR@DF_PMR,/all?format=csvfilewithlabels	OK	5358	1080838	REF_AREA+MEASURE+FREQ+TIME_PERIOD	
+ecb	STBS	https://data-api.ecb.europa.eu/service/data/STBS?format=csvdata	TOO_BIG				
+estat	earn_ses_agt34	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/earn_ses_agt34?format=SDMX-CSV	OK	32565	2625306	freq+nace_r1+age+indic_se+sex+geo+TIME_PERIOD	
+estat	tgs00112	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tgs00112?format=SDMX-CSV	OK	5963	461482	freq+accomunit+unit+nace_r2+geo+TIME_PERIOD	
+estat	hlth_ehis_de7	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_ehis_de7?format=SDMX-CSV	OK	8736	697866	freq+sex+age+frequenc+isced97+geo+TIME_PERIOD	
+oecd	DSD_TOURISM_INTER@DF_OUTBOUND	https://sdmx.oecd.org/public/rest/data/OECD.CFE.TOU,DSD_TOURISM_INTER@DF_OUTBOUND,/all?format=csvfilewithlabels	OK	7469	2061328	REF_AREA+COUNTERPART_AREA+MEASURE+UNIT_MEASURE+VISITOR_TYPE+ACCOMMODATION_TYPE+SOURCE+TIME_PERIOD	
+ecb	STP	https://data-api.ecb.europa.eu/service/data/STP?format=csvdata	TOO_BIG				
+estat	lfso_16emprt	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfso_16emprt?format=SDMX-CSV	OK	26525	2257710	freq+unit+workstud+isced11+age+sex+geo+TIME_PERIOD	
+ecb	STS	https://data-api.ecb.europa.eu/service/data/STS?format=csvdata	TOO_BIG				
+oecd	DSD_FUA_ECO@DF_ECONOMY	https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_FUA_ECO@DF_ECONOMY,/all?format=csvfilewithlabels	OK	57331	12054596	REF_AREA+FREQ+MEASURE+UNIT_MEASURE+TERRITORIAL_LEVEL+TIME_PERIOD	
+estat	mar_pa_qm_se	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/mar_pa_qm_se?format=SDMX-CSV	OK	87665	7221887	freq+natvessr+direct+unit+par_mar+rep_mar+TIME_PERIOD	
+estat	tgs00105	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tgs00105?format=SDMX-CSV	OK	4212	316759	freq+unit+isced11+age+sex+geo+TIME_PERIOD	
+ecb	SUP	https://data-api.ecb.europa.eu/service/data/SUP?format=csvdata	TOO_BIG				
+estat	hrst_fl_mobage	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hrst_fl_mobage?format=SDMX-CSV	OK	6460	470136	freq+unit+age+geo+TIME_PERIOD	
+ilo	DF_CLD_XGPB_SEX_AGE_NB	https://sdmx.ilo.org/rest/data/ILO,DF_CLD_XGPB_SEX_AGE_NB,/all?format=csv	OK	1026	184077	REF_AREA+FREQ+MEASURE+SEX+AGE+TIME_PERIOD	
+oecd	DSD_ICIO_GHG_MAIN_2025@DF_ICIO_GHG_MAIN_2025	https://sdmx.oecd.org/public/rest/data/OECD.STI.PIE,DSD_ICIO_GHG_MAIN_2025@DF_ICIO_GHG_MAIN_2025,/all?format=csvfilewithlabels	TOO_BIG				
+estat	mar_mp_aa_pphd	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/mar_mp_aa_pphd?format=SDMX-CSV	OK	3405	274214	freq+unit+direct+rep_mar+TIME_PERIOD	
+ecb	SUR	https://data-api.ecb.europa.eu/service/data/SUR?format=csvdata	OK	19040	7665246	KEY+TIME_PERIOD	
+estat	ilc_lvho50b	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ilc_lvho50b?format=SDMX-CSV	OK	45414	3372770	freq+unit+quant_inc+hhcomp+geo+TIME_PERIOD	
+ecb	TGB	https://data-api.ecb.europa.eu/service/data/TGB?format=csvdata	OK	11724	2238684	KEY+TIME_PERIOD	
+oecd	DSD_FDIRRI_REG_DATABASE@DF_FDIRRI_REG_DATABASE	https://sdmx.oecd.org/public/rest/data/OECD.DAF.INV,DSD_FDIRRI_REG_DATABASE@DF_FDIRRI_REG_DATABASE,/all?format=csvfilewithlabels	TOO_BIG				
+estat	hlth_ehis_fv1m	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_ehis_fv1m?format=SDMX-CSV	OK	59904	5733637	freq+unit+frequenc+coicop+sex+age+bmi+geo+TIME_PERIOD	
+estat	earn_ses22_04	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/earn_ses22_04?format=SDMX-CSV	OK	18243	1490014	freq+sex+isced11+sizeclas+nace_r2+unit+geo+TIME_PERIOD	
+ecb	TRD	https://data-api.ecb.europa.eu/service/data/TRD?format=csvdata	TOO_BIG				
+owid	share-of-adults-borrowing-from-different-sources	https://ourworldindata.org/grapher/share-of-adults-borrowing-from-different-sources.csv?v=1&csvType=full&useColumnShortNames=false	OK	641	31742		
+owid	airline-capacity-and-traffic	https://ourworldindata.org/grapher/airline-capacity-and-traffic.csv?v=1&csvType=full&useColumnShortNames=false	OK	75	3583		
+owid	share-of-services-in-total-exports	https://ourworldindata.org/grapher/share-of-services-in-total-exports.csv?v=1&csvType=full&useColumnShortNames=false	OK	8259	207273		
+owid	gross-national-income-per-capita-undp	https://ourworldindata.org/grapher/gross-national-income-per-capita-undp.csv?v=1&csvType=full&useColumnShortNames=false	OK	7661	281271		
+owid	refugee-population-by-country-or-territory-of-asylum	https://ourworldindata.org/grapher/refugee-population-by-country-or-territory-of-asylum.csv?v=1&csvType=full&useColumnShortNames=false	OK	7778	182591		
+sdg	DC_ODA_SIDS		OK	1122		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+owid	private-investment-in-artificial-intelligence-cset	https://ourworldindata.org/grapher/private-investment-in-artificial-intelligence-cset.csv?v=1&csvType=full&useColumnShortNames=false	OK	897	23976		
+owid	antarctica-sea-ice-extent	https://ourworldindata.org/grapher/antarctica-sea-ice-extent.csv?v=1&csvType=full&useColumnShortNames=false	OK	48	1630		
+wb	SP.REG.BRTH.UR.ZS	https://api.worldbank.org/v2/country/all/indicator/SP.REG.BRTH.UR.ZS?format=json&per_page=1000	OK	17556			
+owid	one-person-households	https://ourworldindata.org/grapher/one-person-households.csv?v=1&csvType=full&useColumnShortNames=false	OK	987	25226		
+owid	corporate-investment-in-artificial-intelligence-by-type		SHAPE	65			['Entity', 'Year', 'Global corporate investment in AI']
+owid	historys-hockey-stick-worldwide-historical-real-gross-domestic-product-per-capita-finn	https://ourworldindata.org/grapher/historys-hockey-stick-worldwide-historical-real-gross-domestic-product-per-capita-finn.csv?v=1&csvType=full&useColumnShortNames=false	OK	19706	496041		
+owid	passenger-kilometers-traveled-self-driving-taxis		SHAPE	55			['Entity', 'Month', 'Monthly distance traveled by robotaxi passengers']
+owid	homicide-rate-age-standardized		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+owid	number-of-wars-correlates-of-war	https://ourworldindata.org/grapher/number-of-wars-correlates-of-war.csv?v=1&csvType=full&useColumnShortNames=false	OK	1194	35436		
+owid	anxiety-disorders-prevalence-males-vs-females		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+wb	SH.XPD.PVTD.PC.CD	https://api.worldbank.org/v2/country/all/indicator/SH.XPD.PVTD.PC.CD?format=json&per_page=1000	OK	17556			
+owid	countries-third-gender-recognized	https://ourworldindata.org/grapher/countries-third-gender-recognized.csv?v=1&csvType=full&useColumnShortNames=false	OK	385	13928		
+sdg	SH_STA_POISN		OK	4326		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type+dimensions.Sex	
+owid	antidepressants-per-capita-vs-gdp	https://ourworldindata.org/grapher/antidepressants-per-capita-vs-gdp.csv?v=1&csvType=full&useColumnShortNames=false	OK	7445	285466		
+owid	share-of-the-population-living-with-hivaids		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+owid	beach-litter	https://ourworldindata.org/grapher/beach-litter.csv?v=1&csvType=full&useColumnShortNames=false	OK	746	23387		
+owid	countries-long-standing-liberal-democracies-row	https://ourworldindata.org/grapher/countries-long-standing-liberal-democracies-row.csv?v=1&csvType=full&useColumnShortNames=false	OK	1659	65781		
+owid	government-revenues-as-a-share-of-gdp-world-bank	https://ourworldindata.org/grapher/government-revenues-as-a-share-of-gdp-world-bank.csv?v=1&csvType=full&useColumnShortNames=false	OK	5038	147746		
+owid	government-spending-by-function	https://ourworldindata.org/grapher/government-spending-by-function.csv?v=1&csvType=full&useColumnShortNames=false	OK	652	52882		
+owid	cancer-death-rate-in-children-under-5-years-old-by-type		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+owid	gender-gap-education-levels	https://ourworldindata.org/grapher/gender-gap-education-levels.csv?v=1&csvType=full&useColumnShortNames=false	OK	10603	591265		
+owid	graphite-production	https://ourworldindata.org/grapher/graphite-production.csv?v=1&csvType=full&useColumnShortNames=false	OK	682	19560		
+sdg	SL_ISV_IFEM_19ICLS		OK	4320		series+geoAreaCode+timePeriodStart+dimensions.Activity+dimensions.Age+dimensions.Reporting Type+dimensions.Sex	
+owid	monthly-average-surface-temperatures-by-year	https://ourworldindata.org/grapher/monthly-average-surface-temperatures-by-year.csv?v=1&csvType=full&useColumnShortNames=false	OK	2556	1980294		
+owid	share-of-men-in-england-and-wales-who-have-ever-married-by-age		SHAPE	68			['Entity', 'Year', '1900', '1920', '1940', '1960']
+wb	SP.DYN.AMRT.FE	https://api.worldbank.org/v2/country/all/indicator/SP.DYN.AMRT.FE?format=json&per_page=1000	OK	17556			
+owid	wages-relative-to-the-cost-of-capital	https://ourworldindata.org/grapher/wages-relative-to-the-cost-of-capital.csv?v=1&csvType=full&useColumnShortNames=false	OK	492	14856		
+owid	death-rates-from-no-access-to-handwashing-facilities		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+owid	stateness-index-bti	https://ourworldindata.org/grapher/stateness-index-bti.csv?v=1&csvType=full&useColumnShortNames=false	OK	1435	42614		
+owid	death-rate-from-cardiovascular-disease-ghe	https://ourworldindata.org/grapher/death-rate-from-cardiovascular-disease-ghe.csv?v=1&csvType=full&useColumnShortNames=false	OK	4422	112827		
+owid	plastics-waste-in-2019-by-region-and-application		SHAPE	12			['Entity', 'Year', 'Europe', 'China', 'Americas (excl. USA)', 'Middle East & North Africa']
+sdg	SG_DMK_PARLYTHN_UC		OK	701		series+geoAreaCode+timePeriodStart+dimensions.Age+dimensions.Reporting Type	
+owid	the-share-and-number-of-people-living-in-extreme-poverty	https://ourworldindata.org/grapher/the-share-and-number-of-people-living-in-extreme-poverty.csv?v=1&csvType=full&useColumnShortNames=false	OK	2837	132107		
+sdg	SG_XPD_PR		SIZE_SKIP	242			
+owid	augmented-human-development-index	https://ourworldindata.org/grapher/augmented-human-development-index.csv?v=1&csvType=full&useColumnShortNames=false	OK	3685	135782		
+owid	nitrous-oxide-emissions-by-sector	https://ourworldindata.org/grapher/nitrous-oxide-emissions-by-sector.csv?v=1&csvType=full&useColumnShortNames=false	OK	6969	481593		
+owid	military-expenditure-as-a-share-of-government-spending	https://ourworldindata.org/grapher/military-expenditure-as-a-share-of-government-spending.csv?v=1&csvType=full&useColumnShortNames=false	OK	4972	174552		
+owid	share-of-species-evaluated-iucn		SHAPE	26			['Entity', 'Year', 'Share of described species that have been evaluated for their extinction risk']
+owid	percentage-of-americans-who-live-alone-by-age		SHAPE	49			['Entity', 'Year', 'Percentage of Americans living alone, by age, total (IPUMS)']
+wb	BM.TRF.PRVT.CD	https://api.worldbank.org/v2/country/all/indicator/BM.TRF.PRVT.CD?format=json&per_page=1000	OK	17556			
+owid	changes-visitors-covid	https://ourworldindata.org/grapher/changes-visitors-covid.csv?v=1&csvType=full&useColumnShortNames=false	OK	130554	8236313		
+owid	manufacturing-share-of-total-employment	https://ourworldindata.org/grapher/manufacturing-share-of-total-employment.csv?v=1&csvType=full&useColumnShortNames=false	OK	3256	87172		
+owid	number-of-tanker-spills-by-primary-cause-of-spill		SHAPE	2			['Entity', 'Year', 'Collision', 'Fire/explosion', 'Hull failure', 'Unknown']
+owid	burden-of-disease		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+owid	average-nitrate-concentration-in-freshwater	https://ourworldindata.org/grapher/average-nitrate-concentration-in-freshwater.csv?v=1&csvType=full&useColumnShortNames=false	OK	1004	42612		
+owid	deaths-from-fires-and-burns		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+owid	share-global-co2-coal	https://ourworldindata.org/grapher/share-global-co2-coal.csv?v=1&csvType=full&useColumnShortNames=false	OK	22148	677243		
+sdg	SH_ACS_DTP3		OK	5831		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+owid	total-financial-assistance-and-flows-for-agriculture-by-recipient	https://ourworldindata.org/grapher/total-financial-assistance-and-flows-for-agriculture-by-recipient.csv?v=1&csvType=full&useColumnShortNames=false	OK	3868	112032		
+sdg	ER_IAS_GLOFUNP		SIZE_SKIP	15			
+owid	share-in-informal-employment-male	https://ourworldindata.org/grapher/share-in-informal-employment-male.csv?v=1&csvType=full&useColumnShortNames=false	OK	1702	48479		
+sdg	ER_IAS_NBSAPP		SIZE_SKIP	72			
+owid	number-of-deaths-from-suicide-ghe	https://ourworldindata.org/grapher/number-of-deaths-from-suicide-ghe.csv?v=1&csvType=full&useColumnShortNames=false	OK	4422	113564		
+wb	IC.BUS.NREG	https://api.worldbank.org/v2/country/all/indicator/IC.BUS.NREG?format=json&per_page=1000	OK	17556			
+owid	weekly-work-hours-vs-gdp-per-capita	https://ourworldindata.org/grapher/weekly-work-hours-vs-gdp-per-capita.csv?v=1&csvType=full&useColumnShortNames=false	OK	21589	739113		
+owid	number-of-new-hiv-infections-per-year	https://ourworldindata.org/grapher/number-of-new-hiv-infections-per-year.csv?v=1&csvType=full&useColumnShortNames=false	OK	5461	159408		
+sdg	EN_MWT_RCYR		OK	1328		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+owid	share-of-the-daily-calorie-supply-that-comes-from-animal-protein	https://ourworldindata.org/grapher/share-of-the-daily-calorie-supply-that-comes-from-animal-protein.csv?v=1&csvType=full&useColumnShortNames=false	OK	26228	1212478		
+sdg	ER_MTN_GRNCVI		SIZE_SKIP	87462			
+owid	rate-of-new-cases-of-cancer-by-type		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+sdg	SN_STA_OVWGTN		SIZE_SKIP	14925			
+owid	coal-by-end-user-uk	https://ourworldindata.org/grapher/coal-by-end-user-uk.csv?v=1&csvType=full&useColumnShortNames=false	OK	77	7014		
+owid	share-of-professional-software-developers-using-ai-tools		SHAPE	4			['Entity', 'Code', 'Year', 'Share of professional software developers using AI tools']
+owid	key-media-freedoms	https://ourworldindata.org/grapher/key-media-freedoms.csv?v=1&csvType=full&useColumnShortNames=false	OK	35099	1569318		
+owid	poverty-share-on-less-than-30-per-day	https://ourworldindata.org/grapher/poverty-share-on-less-than-30-per-day.csv?v=1&csvType=full&useColumnShortNames=false	OK	2837	110527		
+owid	prevalence-cysticercosis		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+owid	share-of-the-top-1-vs-gini-coefficient-before-tax-wid	https://ourworldindata.org/grapher/share-of-the-top-1-vs-gini-coefficient-before-tax-wid.csv?v=1&csvType=full&useColumnShortNames=false	OK	3765	176748		
+owid	death-rates-from-drug-use-disorders-who	https://ourworldindata.org/grapher/death-rates-from-drug-use-disorders-who.csv?v=1&csvType=full&useColumnShortNames=false	OK	4422	104605		
+owid	child-mortality-by-income-level-of-country	https://ourworldindata.org/grapher/child-mortality-by-income-level-of-country.csv?v=1&csvType=full&useColumnShortNames=false	OK	13980	403147		
+wb	FM.LBL.BMNY.IR.ZS	https://api.worldbank.org/v2/country/all/indicator/FM.LBL.BMNY.IR.ZS?format=json&per_page=1000	OK	17556			
+owid	womens-weekly-earnings-as-a-percentage-of-mens-by-age-bureau-of-labor-statistics-2017		SHAPE	108			['Entity', 'Year', "Women's weekly earnings as a percentage of men's by age (Bureau of Labor Statistics (2017))"]
+sdg	GF_COM_PPPI_KD		OK	2625		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+owid	annual-forest-expansion	https://ourworldindata.org/grapher/annual-forest-expansion.csv?v=1&csvType=full&useColumnShortNames=false	OK	666	15979		
+owid	confidence-in-un-wvs	https://ourworldindata.org/grapher/confidence-in-un-wvs.csv?v=1&csvType=full&useColumnShortNames=false	OK	353	9386		
+owid	hypothetical-land-animals-slaughtered	https://ourworldindata.org/grapher/hypothetical-land-animals-slaughtered.csv?v=1&csvType=full&useColumnShortNames=false	OK	12491	389452		
+owid	ford-employees-across-the-world-in-2014	https://ourworldindata.org/grapher/ford-employees-across-the-world-in-2014.csv?v=1&csvType=full&useColumnShortNames=false	OK	22	542		
+owid	share-of-s-aureus-bloodstream-infections-that-are-resistant-to-antibiotics	https://ourworldindata.org/grapher/share-of-s-aureus-bloodstream-infections-that-are-resistant-to-antibiotics.csv?v=1&csvType=full&useColumnShortNames=false	OK	496	13756		
+owid	cases-of-paralytic-polio-from-vaccine-derived-viruses	https://ourworldindata.org/grapher/cases-of-paralytic-polio-from-vaccine-derived-viruses.csv?v=1&csvType=full&useColumnShortNames=false	OK	4120	84085		
+owid	death-rate-from-fires-and-burns-who	https://ourworldindata.org/grapher/death-rate-from-fires-and-burns-who.csv?v=1&csvType=full&useColumnShortNames=false	OK	4422	104755		
+owid	share-of-low-birthweight-babies-born	https://ourworldindata.org/grapher/share-of-low-birthweight-babies-born.csv?v=1&csvType=full&useColumnShortNames=false	OK	3507	102003		
+owid	death-rate-from-maternal-disorders	https://ourworldindata.org/grapher/death-rate-from-maternal-disorders.csv?v=1&csvType=full&useColumnShortNames=false	OK	4943	139541		
+wb	NY.GDP.PCAP.KD	https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=1000	OK	17556			
+owid	engaged-society-score	https://ourworldindata.org/grapher/engaged-society-score.csv?v=1&csvType=full&useColumnShortNames=false	OK	35299	922715		
+sdg	AG_LND_FRSTCERT		OK	4018		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+owid	hiv-expenditure	https://ourworldindata.org/grapher/hiv-expenditure.csv?v=1&csvType=full&useColumnShortNames=false	OK	1626	43202		
+owid	social-expenditure-as-percentage-of-gdp	https://ourworldindata.org/grapher/social-expenditure-as-percentage-of-gdp.csv?v=1&csvType=full&useColumnShortNames=false	OK	1524	104519		
+owid	death-rate-from-road-accidents		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+owid	prevalence-of-mental-and-substance-disorders-by-age		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+owid	malnutrition-death-rate-vs-gdp-per-capita		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+owid	deaths-from-parkinsons-disease-ghe	https://ourworldindata.org/grapher/deaths-from-parkinsons-disease-ghe.csv?v=1&csvType=full&useColumnShortNames=false	OK	4422	111405		
+owid	effective-power-to-govern-score-bti	https://ourworldindata.org/grapher/effective-power-to-govern-score-bti.csv?v=1&csvType=full&useColumnShortNames=false	OK	1435	39960		
+owid	polio-vaccine-schedule	https://ourworldindata.org/grapher/polio-vaccine-schedule.csv?v=1&csvType=full&useColumnShortNames=false	OK	215	6733		
+owid	inequality-in-life-expectancy	https://ourworldindata.org/grapher/inequality-in-life-expectancy.csv?v=1&csvType=full&useColumnShortNames=false	OK	3472	132477		
+wb	BN.TRF.KOGT.CD	https://api.worldbank.org/v2/country/all/indicator/BN.TRF.KOGT.CD?format=json&per_page=1000	OK	17556			
+owid	deaths-by-age-group-stacked		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+owid	haq-by-level-of-healthcare-spending-endpoints	https://ourworldindata.org/grapher/haq-by-level-of-healthcare-spending-endpoints.csv?v=1&csvType=full&useColumnShortNames=false	OK	4978	237781		
+sdg	ER_MTN_DGRDA		OK	3978		series+geoAreaCode+timePeriodStart+dimensions.Bioclimatic belt+dimensions.Reporting Type	
+owid	share-of-population-multidimensionally-poor-hot	https://ourworldindata.org/grapher/share-of-population-multidimensionally-poor-hot.csv?v=1&csvType=full&useColumnShortNames=false	OK	256	7218		
+owid	spending-by-international-visitors-while-visiting-a-country-as-a-share-of-gdp	https://ourworldindata.org/grapher/spending-by-international-visitors-while-visiting-a-country-as-a-share-of-gdp.csv?v=1&csvType=full&useColumnShortNames=false	OK	4380	158586		
+owid	per-capita-co-emissions-from-international-flights-tourism-adjusted	https://ourworldindata.org/grapher/per-capita-co-emissions-from-international-flights-tourism-adjusted.csv?v=1&csvType=full&useColumnShortNames=false	OK	896	32037		
+owid	co2-deforestation-for-food	https://ourworldindata.org/grapher/co2-deforestation-for-food.csv?v=1&csvType=full&useColumnShortNames=false	OK	44	1325		
+owid	rate-of-interstate-conflicts	https://ourworldindata.org/grapher/rate-of-interstate-conflicts.csv?v=1&csvType=full&useColumnShortNames=false	OK	1051	47982		
+owid	share-of-population-by-religious-affiliation	https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation.csv?v=1&csvType=full&useColumnShortNames=false	OK	428	37497		
+owid	share-global-co2-oil	https://ourworldindata.org/grapher/share-global-co2-oil.csv?v=1&csvType=full&useColumnShortNames=false	OK	24406	744449		
+wb	IQ.CPA.PADM.XQ	https://api.worldbank.org/v2/country/all/indicator/IQ.CPA.PADM.XQ?format=json&per_page=1000	OK	17556			
+owid	stroke-death-rates		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+owid	fertility-and-wanted-fertility	https://ourworldindata.org/grapher/fertility-and-wanted-fertility.csv?v=1&csvType=full&useColumnShortNames=false	OK	14918	406014		
+owid	life-expectancy-marimekko	https://ourworldindata.org/grapher/life-expectancy-marimekko.csv?v=1&csvType=full&useColumnShortNames=false	OK	60281	2295212		
+owid	men-weight-categories	https://ourworldindata.org/grapher/men-weight-categories.csv?v=1&csvType=full&useColumnShortNames=false	OK	8040	258541		
+owid	sustainable-fisheries-as-a-proportion-of-gdp	https://ourworldindata.org/grapher/sustainable-fisheries-as-a-proportion-of-gdp.csv?v=1&csvType=full&useColumnShortNames=false	OK	924	23675		
+owid	disease-burden-lead		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+sdg	SL_TLF_UEM_19ICLS		OK	6929		series+geoAreaCode+timePeriodStart+dimensions.Age+dimensions.Reporting Type+dimensions.Sex	
+owid	share-of-deaths-by-risk-factor		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+owid	so-emissions-by-world-region-in-million-tonnes	https://ourworldindata.org/grapher/so-emissions-by-world-region-in-million-tonnes.csv?v=1&csvType=full&useColumnShortNames=false	OK	63882	1869154		
+owid	deaths-due-to-unsafe-sanitation		SHAPE	0			['{"status":403', 'error:"This chart contains non-redistributable data that we are not allowed to re-share and it therefore cannot be downloaded as a CSV."}']
+owid	per-capita-meat-type	https://ourworldindata.org/grapher/per-capita-meat-type.csv?v=1&csvType=full&useColumnShortNames=false	OK	13439	998588		
+owid	projections-plastic-by-disposal-method	https://ourworldindata.org/grapher/projections-plastic-by-disposal-method.csv?v=1&csvType=full&useColumnShortNames=false	OK	420	24323		
+owid	foreign-aid-given-net-flows-vs-grant-equivalents-line	https://ourworldindata.org/grapher/foreign-aid-given-net-flows-vs-grant-equivalents-line.csv?v=1&csvType=full&useColumnShortNames=false	OK	434	17470		
+owid	expenditure-on-cultural-and-natural-heritage-per-capita	https://ourworldindata.org/grapher/expenditure-on-cultural-and-natural-heritage-per-capita.csv?v=1&csvType=full&useColumnShortNames=false	OK	118	2902		
+wb	NY.GNP.PCAP.PP.KD	https://api.worldbank.org/v2/country/all/indicator/NY.GNP.PCAP.PP.KD?format=json&per_page=1000	OK	17556			
+sdg	DC_ENVTECH_TT		OK	3021		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+sdg	NE_CON_GOVT_KD_ZG		OK	4507		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+wb	SL.TLF.0714.WK.TM	https://api.worldbank.org/v2/country/all/indicator/SL.TLF.0714.WK.TM?format=json&per_page=1000	OK	17556			
+sdg	SL_TLF_MANF		OK	3802		series+geoAreaCode+timePeriodStart+dimensions.Activity+dimensions.Reporting Type+dimensions.Sex	
+sdg	AG_LND_FRSTN		OK	1644		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+wb	SL.EMP.1524.SP.ZS	https://api.worldbank.org/v2/country/all/indicator/SL.EMP.1524.SP.ZS?format=json&per_page=1000	OK	17556			
+sdg	SG_REG_BRTH90N		OK	2101		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+sdg	EN_MAR_BEALIT_BV		SIZE_SKIP	21058			
+wb	SH.MLR.NETS.ZS	https://api.worldbank.org/v2/country/all/indicator/SH.MLR.NETS.ZS?format=json&per_page=1000	OK	17556			
+wb	DT.NFL.UNWT.CD	https://api.worldbank.org/v2/country/all/indicator/DT.NFL.UNWT.CD?format=json&per_page=1000	OK	17556			
+wb	SP.POP.TOTL.FE.IN	https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL.FE.IN?format=json&per_page=1000	OK	17556			
+sdg	FI_FSI_FSLS		OK	2143		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+wb	TM.VAL.MRCH.R4.ZS	https://api.worldbank.org/v2/country/all/indicator/TM.VAL.MRCH.R4.ZS?format=json&per_page=1000	OK	17556			
+sdg	EN_MAR_TN		OK	1056		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+sdg	DC_ODA_POVDLG		OK	773		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+wb	SH.DYN.MORT.MA	https://api.worldbank.org/v2/country/all/indicator/SH.DYN.MORT.MA?format=json&per_page=1000	OK	17556			
+sdg	EN_RSRV_MNWAP		OK	5679		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+sdg	ER_H2O_STRESS		SIZE_SKIP	20016			
+sdg	SD_MDP_CSMP		SIZE_SKIP	50			
+sdg	VC_HTF_DETVFLR		OK	7021		series+geoAreaCode+timePeriodStart+dimensions.Age+dimensions.Reporting Type+dimensions.Sex	
+sdg	ER_PTD_TERR		OK	6838		series+geoAreaCode+timePeriodStart+dimensions.Age+dimensions.Freq+dimensions.Location+dimensions.Reporting Type+dimensions.Sex	
+wb	ST.INT.TVLR.CD		FAIL				JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+sdg	EN_MAR_BEALIT_OV		OK	931		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+sdg	EN_H2O_WBAMBQ		OK	409		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+sdg	EN_NAD_CONTR		SIZE_SKIP	1			
+wb	SP.POP.6064.MA.5Y	https://api.worldbank.org/v2/country/all/indicator/SP.POP.6064.MA.5Y?format=json&per_page=1000	OK	17556			
+sdg	SG_STT_FPOS		OK	1985		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+wb	SL.SLF.0714.FE.ZS	https://api.worldbank.org/v2/country/all/indicator/SL.SLF.0714.FE.ZS?format=json&per_page=1000	OK	17556			
+sdg	SE_ADT_ALP_LITR		OK	2531		series+geoAreaCode+timePeriodStart+dimensions.Age+dimensions.Reporting Type+dimensions.Type of skill	
+wb	SP.POP.3539.MA.5Y	https://api.worldbank.org/v2/country/all/indicator/SP.POP.3539.MA.5Y?format=json&per_page=1000	OK	17556			
+sdg	SL_EMP_PCAP		OK	5888		series+geoAreaCode+timePeriodStart+dimensions.Age+dimensions.Reporting Type	
+wb	IE.PPI.WATR.CD	https://api.worldbank.org/v2/country/all/indicator/IE.PPI.WATR.CD?format=json&per_page=1000	OK	17556			
+sdg	IU_DMK_RESP		SIZE_SKIP	247			
+uis	CR.3.Q3.F	https://api.uis.unesco.org/api/public/data/indicators?indicator=CR.3.Q3.F	OK	670	75654		
+uis	EA.7T8.AG25T99.RUR.GPIA	https://api.uis.unesco.org/api/public/data/indicators?indicator=EA.7T8.AG25T99.RUR.GPIA	OK	659	85738		
+uis	43372	https://api.uis.unesco.org/api/public/data/indicators?indicator=43372	OK	1201	116478		
+uis	NART.3.Q3.GPIA	https://api.uis.unesco.org/api/public/data/indicators?indicator=NART.3.Q3.GPIA	OK	307	34040		
+sdg	EN_MAR_CHLANM		OK	3435		series+geoAreaCode+timePeriodStart+dimensions.Frequency of Chlorophyll-a concentration+dimensions.Reporting Type	
+uis	GAR.5T8.RUR.Q5.F	https://api.uis.unesco.org/api/public/data/indicators?indicator=GAR.5T8.RUR.Q5.F	OK	317	38028		
+uis	43001	https://api.uis.unesco.org/api/public/data/indicators?indicator=43001	OK	1203	116594		
+uis	FOSGP.5T8.F500.GPIA	https://api.uis.unesco.org/api/public/data/indicators?indicator=FOSGP.5T8.F500.GPIA	OK	1986	229776		
+uis	E.5T8.FOREIGN.ORG40500.GPIA	https://api.uis.unesco.org/api/public/data/indicators?indicator=E.5T8.FOREIGN.ORG40500.GPIA	OK	1168	143603		
+uis	CR.2.RUR.Q4.F	https://api.uis.unesco.org/api/public/data/indicators?indicator=CR.2.RUR.Q4.F	OK	610	70616		
+uis	43276	https://api.uis.unesco.org/api/public/data/indicators?indicator=43276	OK	1194	115937		
+uis	43188	https://api.uis.unesco.org/api/public/data/indicators?indicator=43188	OK	6542	822865		
+uis	43278	https://api.uis.unesco.org/api/public/data/indicators?indicator=43278	OK	1195	115801		
+uis	43126	https://api.uis.unesco.org/api/public/data/indicators?indicator=43126	OK	1188	115264		
+uis	NART.1.Q1.LPIA	https://api.uis.unesco.org/api/public/data/indicators?indicator=NART.1.Q1.LPIA	OK	308	34106		
+sdg	DC_OSSD_MPF		OK	1415		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+uis	XSPENDP.FDPUB.FNS	https://api.uis.unesco.org/api/public/data/indicators?indicator=XSPENDP.FDPUB.FNS	OK	1816	208354		
+uis	OAEPG.H.1.URB.WPIA	https://api.uis.unesco.org/api/public/data/indicators?indicator=OAEPG.H.1.URB.WPIA	OK	441	54686		
+uis	ICTSKILLFGSPUR.F	https://api.uis.unesco.org/api/public/data/indicators?indicator=ICTSKILLFGSPUR.F	OK	963	105509		
+uis	E.5T8.FOREIGN.ORG40535.M	https://api.uis.unesco.org/api/public/data/indicators?indicator=E.5T8.FOREIGN.ORG40535.M	OK	2109	283411		
+uis	26445	https://api.uis.unesco.org/api/public/data/indicators?indicator=26445	OK	2391	232104		
+uis	ICTSKILLVOIP.M.LPIA	https://api.uis.unesco.org/api/public/data/indicators?indicator=ICTSKILLVOIP.M.LPIA	OK	336	42515		
+uis	43104	https://api.uis.unesco.org/api/public/data/indicators?indicator=43104	OK	1183	114929		
+uis	READ.LOWERSEC.LANGTEST	https://api.uis.unesco.org/api/public/data/indicators?indicator=READ.LOWERSEC.LANGTEST	OK	531	64363		
+uis	REPR.1.G5.CP	https://api.uis.unesco.org/api/public/data/indicators?indicator=REPR.1.G5.CP	OK	4861	525127		
+uis	E.5T8.FOREIGN.ORG496.GPIA	https://api.uis.unesco.org/api/public/data/indicators?indicator=E.5T8.FOREIGN.ORG496.GPIA	OK	1186	139697		
+uis	E.5T8.FOREIGN.ORG40520.M	https://api.uis.unesco.org/api/public/data/indicators?indicator=E.5T8.FOREIGN.ORG40520.M	OK	216	30195		
+uis	EA.2T8.AG25T99.Q5.F	https://api.uis.unesco.org/api/public/data/indicators?indicator=EA.2T8.AG25T99.Q5.F	OK	432	53421		
+uis	NARA.AGM1.GPIA	https://api.uis.unesco.org/api/public/data/indicators?indicator=NARA.AGM1.GPIA	OK	703	84892		
+uis	LR.AG15T24.F	https://api.uis.unesco.org/api/public/data/indicators?indicator=LR.AG15T24.F	OK	10400	1525364		
+uis	E.5T8.FOREIGN.ORG227.GPIA	https://api.uis.unesco.org/api/public/data/indicators?indicator=E.5T8.FOREIGN.ORG227.GPIA	OK	1193	139878		
+uis	SCHBSP.2.WWASH	https://api.uis.unesco.org/api/public/data/indicators?indicator=SCHBSP.2.WWASH	OK	3042	408550		
+uis	26594	https://api.uis.unesco.org/api/public/data/indicators?indicator=26594	OK	2363	229288		
+uis	ROFST.1T3.GPIA.CP	https://api.uis.unesco.org/api/public/data/indicators?indicator=ROFST.1T3.GPIA.CP	OK	2942	370693		
+uis	OAEPG.H.1.URB.F	https://api.uis.unesco.org/api/public/data/indicators?indicator=OAEPG.H.1.URB.F	OK	656	77222		
+uis	CR.1.Q2	https://api.uis.unesco.org/api/public/data/indicators?indicator=CR.1.Q2	OK	739	81592		
+uis	EXPLC.SP.SF.GOVSP.FSNS	https://api.uis.unesco.org/api/public/data/indicators?indicator=EXPLC.SP.SF.GOVSP.FSNS	OK	548	63198		
+uis	21206	https://api.uis.unesco.org/api/public/data/indicators?indicator=21206	OK	1310	129974		
+uis	21000	https://api.uis.unesco.org/api/public/data/indicators?indicator=21000	OK	2128	213037		
+uis	EXPPPP.CONST.SP.SF.GOVSP.GOVFS	https://api.uis.unesco.org/api/public/data/indicators?indicator=EXPPPP.CONST.SP.SF.GOVSP.GOVFS	OK	1590	209891		
+sdg	SH_ACS_MCV2		OK	5831		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+uis	FPERSP.TFTE	https://api.uis.unesco.org/api/public/data/indicators?indicator=FPERSP.TFTE	OK	1143	124563		
+uis	21728	https://api.uis.unesco.org/api/public/data/indicators?indicator=21728	OK	1641	162700		
+sdg	SH_LGR_ACSRHEC3		SIZE_SKIP	185			
+uis	EXPLC.SP.SF.PRNPSP.BUSENTFS	https://api.uis.unesco.org/api/public/data/indicators?indicator=EXPLC.SP.SF.PRNPSP.BUSENTFS	OK	1075	130937		
+uis	EXPPPP.CUR.SP.SF.PRNPSP.FUNABFS	https://api.uis.unesco.org/api/public/data/indicators?indicator=EXPPPP.CUR.SP.SF.PRNPSP.FUNABFS	OK	1046	135971		
+uis	RESP.SP.TFTE.BUSENTSP	https://api.uis.unesco.org/api/public/data/indicators?indicator=RESP.SP.TFTE.BUSENTSP	OK	1611	191299		
+sdg	SE_SGE_OVERALL		OK	372		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+uis	EXPPPP.CONST.SP.SF.PRNPSP.FSNS	https://api.uis.unesco.org/api/public/data/indicators?indicator=EXPPPP.CONST.SP.SF.PRNPSP.FSNS	OK	380	46957		
+uis	EXPPPP.CUR.SP.SF.BUSENTSP.PRNPFS	https://api.uis.unesco.org/api/public/data/indicators?indicator=EXPPPP.CUR.SP.SF.BUSENTSP.PRNPFS	OK	1218	157765		
+uis	20220	https://api.uis.unesco.org/api/public/data/indicators?indicator=20220	OK	676	65663		
+uis	RESP.SP.THC.SPNS	https://api.uis.unesco.org/api/public/data/indicators?indicator=RESP.SP.THC.SPNS	OK	980	106422		
+uis	20215	https://api.uis.unesco.org/api/public/data/indicators?indicator=20215	OK	1323	131648		
+uis	20745	https://api.uis.unesco.org/api/public/data/indicators?indicator=20745	OK	630	61193		
+uis	FRESP.SP.TFTE.HIEDUSP	https://api.uis.unesco.org/api/public/data/indicators?indicator=FRESP.SP.TFTE.HIEDUSP	OK	1215	144450		
+uis	20207	https://api.uis.unesco.org/api/public/data/indicators?indicator=20207	OK	1256	125471		
+uis	EXPPPP.CUR.SP.SF.GOVSP.HIEDUFS	https://api.uis.unesco.org/api/public/data/indicators?indicator=EXPPPP.CUR.SP.SF.GOVSP.HIEDUFS	OK	1251	158896		
+uis	EXPPPP.CUR.SF.BUSENTFS	https://api.uis.unesco.org/api/public/data/indicators?indicator=EXPPPP.CUR.SF.BUSENTFS	OK	1869	231806		
+uis	21001	https://api.uis.unesco.org/api/public/data/indicators?indicator=21001	OK	2228	222360		
+uis	21709	https://api.uis.unesco.org/api/public/data/indicators?indicator=21709	OK	937	91714		
+uis	EXPPPP.CUR.SP.SF.PRNPSP.HIEDUFS	https://api.uis.unesco.org/api/public/data/indicators?indicator=EXPPPP.CUR.SP.SF.PRNPSP.HIEDUFS	OK	948	120291		
+sdg	SG_STT_NSDSFDOTHR		OK	1985		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type	
+uis	NY.GDP.MKTP.KN	https://api.uis.unesco.org/api/public/data/indicators?indicator=NY.GDP.MKTP.KN	OK	10459	1218234		
+uis	SP.DYN.LE00.IN	https://api.uis.unesco.org/api/public/data/indicators?indicator=SP.DYN.LE00.IN	OK	11859	1308803		
+uis	PA.NUS.PRVT.PP	https://api.uis.unesco.org/api/public/data/indicators?indicator=PA.NUS.PRVT.PP	OK	6333	706255		
+uis	NY.GDP.DEFL.ZS	https://api.uis.unesco.org/api/public/data/indicators?indicator=NY.GDP.DEFL.ZS	OK	10428	1165216		
+uis	NY.GNP.MKTP.CN	https://api.uis.unesco.org/api/public/data/indicators?indicator=NY.GNP.MKTP.CN	OK	10132	1171506		
+uis	NY.GDP.MKTP.KD.ZG	https://api.uis.unesco.org/api/public/data/indicators?indicator=NY.GDP.MKTP.KD.ZG	OK	10364	1181302		
+uis	200151	https://api.uis.unesco.org/api/public/data/indicators?indicator=200151	OK	12817	1314065		
+uis	NY.GDP.PCAP.CN	https://api.uis.unesco.org/api/public/data/indicators?indicator=NY.GDP.PCAP.CN	OK	10625	1217737		
+uis	PA.NUS.PPPC.RF	https://api.uis.unesco.org/api/public/data/indicators?indicator=PA.NUS.PPPC.RF	OK	6835	757700		
+uis	NY.GDP.MKTP.CD	https://api.uis.unesco.org/api/public/data/indicators?indicator=NY.GDP.MKTP.CD	OK	10556	1257641		
+uis	PA.NUS.FCRF	https://api.uis.unesco.org/api/public/data/indicators?indicator=PA.NUS.FCRF	OK	10843	1166713		
+wb	per_allsp.cov_pop_tot		FAIL				JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+uis	200345	https://api.uis.unesco.org/api/public/data/indicators?indicator=200345	OK	12817	1324658		
+uis	DT.TDS.DECT.GN.ZS	https://api.uis.unesco.org/api/public/data/indicators?indicator=DT.TDS.DECT.GN.ZS	OK	5510	628111		
+uis	200101	https://api.uis.unesco.org/api/public/data/indicators?indicator=200101	OK	12817	1329190		
+uis	220174	https://api.uis.unesco.org/api/public/data/indicators?indicator=220174	OK	899	88563		
+uis	HEXPCSTPPPCAP.HER.PU	https://api.uis.unesco.org/api/public/data/indicators?indicator=HEXPCSTPPPCAP.HER.PU	OK	271	32054		
+uis	HEXPCSTPPPCAPGOV.NTL.HER.PU	https://api.uis.unesco.org/api/public/data/indicators?indicator=HEXPCSTPPPCAPGOV.NTL.HER.PU	OK	240	30009		
+sdg	VC_IHR_PSRC		OK	10291		series+geoAreaCode+timePeriodStart+dimensions.Reporting Type+dimensions.Sex	
+wb	SH.HIV.INCD.TL.P3	https://api.worldbank.org/v2/country/all/indicator/SH.HIV.INCD.TL.P3?format=json&per_page=1000	OK	17556			
+sdg	IT_NET_BBND		OK	11022		series+geoAreaCode+timePeriodStart+dimensions.Age+dimensions.Freq+dimensions.Location+dimensions.Reporting Type+dimensions.Sex+dimensions.Type of speed	
+wb	IC.FRM.CRDC.PT.ZS	https://api.worldbank.org/v2/country/all/indicator/IC.FRM.CRDC.PT.ZS?format=json&per_page=1000	OK	17556			
+gho	R_excise_min_specific	https://ghoapi.azureedge.net/api/R_excise_min_specific	OK	195	108344	Id distinct 195, dimension tuple distinct 195	
+gho	GHED_OOPSCHE_SHA2011	https://ghoapi.azureedge.net/api/GHED_OOPSCHE_SHA2011	OK	4852	2758028	Id distinct 4852, dimension tuple distinct 4852	
+gho	WHS7_147	https://ghoapi.azureedge.net/api/WHS7_147	EMPTY	0	83		
+gho	GOE_Q047	https://ghoapi.azureedge.net/api/GOE_Q047	OK	123	70885	Id distinct 123, dimension tuple distinct 123	
+gho	SA_0000001542	https://ghoapi.azureedge.net/api/SA_0000001542	OK	1422	818354	Id distinct 1422, dimension tuple distinct 1422	
+gho	NUTUNDERWEIGHTPREV	https://ghoapi.azureedge.net/api/NUTUNDERWEIGHTPREV	OK	1400	903733	Id distinct 1400, dimension tuple distinct 1400	
+gho	itnwm	https://ghoapi.azureedge.net/api/itnwm	EMPTY	0	80		
+gho	NUT_BF_EVBF	https://ghoapi.azureedge.net/api/NUT_BF_EVBF	OK	12580	9303984	Id distinct 12580, dimension tuple distinct 12580	
+gho	MDG_0000000030	https://ghoapi.azureedge.net/api/MDG_0000000030	OK	363	210931	Id distinct 363, dimension tuple distinct 363	
+gho	MALARIA005	https://ghoapi.azureedge.net/api/MALARIA005	EMPTY	0	85		
+gho	P6_compliance	https://ghoapi.azureedge.net/api/P6_compliance	OK	776	453793	Id distinct 776, dimension tuple distinct 776	
+gho	SA_0000001704	https://ghoapi.azureedge.net/api/SA_0000001704	OK	181	99076	Id distinct 181, dimension tuple distinct 181	
+gho	AIR_18	https://ghoapi.azureedge.net/api/AIR_18	EMPTY	0	81		
+gho	NCD_CCS_DIET_AWARE	https://ghoapi.azureedge.net/api/NCD_CCS_DIET_AWARE	OK	194	107307	Id distinct 194, dimension tuple distinct 194	
+gho	FOODBORNE_YLD_TOTAL	https://ghoapi.azureedge.net/api/FOODBORNE_YLD_TOTAL	EMPTY	0	94		
+gho	IHRSPAR_CAPACITY10	https://ghoapi.azureedge.net/api/IHRSPAR_CAPACITY10	EMPTY	0	93		
+gho	SA_0000001444	https://ghoapi.azureedge.net/api/SA_0000001444	OK	573	323680	Id distinct 573, dimension tuple distinct 573	
+gho	RSUD_760	https://ghoapi.azureedge.net/api/RSUD_760	OK	776	447722	Id distinct 776, dimension tuple distinct 776	
+gho	CCO_3	https://ghoapi.azureedge.net/api/CCO_3	OK	340	185885	Id distinct 340, dimension tuple distinct 340	
+gho	CC_6	https://ghoapi.azureedge.net/api/CC_6	OK	8	4428	Id distinct 8, dimension tuple distinct 8	
+gho	DEVICES15	https://ghoapi.azureedge.net/api/DEVICES15	OK	535	306519	Id distinct 535, dimension tuple distinct 535	
+gho	WHS4_107	https://ghoapi.azureedge.net/api/WHS4_107	EMPTY	0	83		
+gho	RSUD_35	https://ghoapi.azureedge.net/api/RSUD_35	OK	122	67183	Id distinct 122, dimension tuple distinct 122	
+gho	WHS7_105	https://ghoapi.azureedge.net/api/WHS7_105	EMPTY	0	83		
+gho	EQ_CONDOMUSE	https://ghoapi.azureedge.net/api/EQ_CONDOMUSE	EMPTY	0	87		
+gho	FINPROTECTION_IMP_PG_190_STD	https://ghoapi.azureedge.net/api/FINPROTECTION_IMP_PG_190_STD	OK	1983	1248322	Id distinct 1983, dimension tuple distinct 1983	
+gho	NTD_LEPR8	https://ghoapi.azureedge.net/api/NTD_LEPR8	OK	2716	1493622	Id distinct 2716, dimension tuple distinct 2716	
+gho	Camp_news	https://ghoapi.azureedge.net/api/Camp_news	OK	1365	750717	Id distinct 1365, dimension tuple distinct 1365	
+gho	RSUD_73	https://ghoapi.azureedge.net/api/RSUD_73	OK	144	77977	Id distinct 144, dimension tuple distinct 144	
+gho	SA_0000001418	https://ghoapi.azureedge.net/api/SA_0000001418	OK	573	322325	Id distinct 573, dimension tuple distinct 573	
+gho	TAXBEV_EXCISE	https://ghoapi.azureedge.net/api/TAXBEV_EXCISE	OK	3352	2204356	Id distinct 3352, dimension tuple distinct 3352	
+gho	HWF_0002	https://ghoapi.azureedge.net/api/HWF_0002	OK	4293	2690259	Id distinct 4293, dimension tuple distinct 4293	
+gho	GDO_q4x1x1_SQ002	https://ghoapi.azureedge.net/api/GDO_q4x1x1_SQ002	OK	61	33982	Id distinct 61, dimension tuple distinct 61	
+gho	TB_1	https://ghoapi.azureedge.net/api/TB_1	OK	5166	2967315	Id distinct 5166, dimension tuple distinct 5166	
+gho	SA_0000001822_ARCHIVED	https://ghoapi.azureedge.net/api/SA_0000001822_ARCHIVED	OK	1164	712961	Id distinct 1164, dimension tuple distinct 1164	
+gho	GOE_Q132	https://ghoapi.azureedge.net/api/GOE_Q132	OK	120	71429	Id distinct 120, dimension tuple distinct 120	
+gho	FINPROTECTION_CATA_TOT_10_POP	https://ghoapi.azureedge.net/api/FINPROTECTION_CATA_TOT_10_POP	OK	6338	4092639	Id distinct 6338, dimension tuple distinct 6338	
+gho	SA_0000001728	https://ghoapi.azureedge.net/api/SA_0000001728	OK	320	175513	Id distinct 320, dimension tuple distinct 320	
+gho	AIR_73	https://ghoapi.azureedge.net/api/AIR_73	EMPTY	0	81		
+gho	GOE_Q160	https://ghoapi.azureedge.net/api/GOE_Q160	OK	122	72440	Id distinct 122, dimension tuple distinct 122	
+gho	WHS3_53	https://ghoapi.azureedge.net/api/WHS3_53	OK	5661	3113326	Id distinct 5661, dimension tuple distinct 5661	
+gho	WHS3_57	https://ghoapi.azureedge.net/api/WHS3_57	OK	5747	3166270	Id distinct 5747, dimension tuple distinct 5747	
+gho	RSUD_740	https://ghoapi.azureedge.net/api/RSUD_740	OK	1940	1119565	Id distinct 1940, dimension tuple distinct 1940	
+gho	SA_0000001798	https://ghoapi.azureedge.net/api/SA_0000001798	OK	582	337490	Id distinct 582, dimension tuple distinct 582	
+gho	MENING_2	https://ghoapi.azureedge.net/api/MENING_2	OK	97	54188	Id distinct 97, dimension tuple distinct 97	
+gho	SA_0000001476_ARCHIVED	https://ghoapi.azureedge.net/api/SA_0000001476_ARCHIVED	OK	196	116713	Id distinct 196, dimension tuple distinct 196	
+gho	WHS_PBR	https://ghoapi.azureedge.net/api/WHS_PBR	EMPTY	0	82		
+gho	NUTRITION_2005	https://ghoapi.azureedge.net/api/NUTRITION_2005	OK	89	50388	Id distinct 89, dimension tuple distinct 89	
+gho	GASPRP	https://ghoapi.azureedge.net/api/GASPRP	OK	640	349074	Id distinct 640, dimension tuple distinct 640	
+gho	W26_plainSPACEpackaging_A	https://ghoapi.azureedge.net/api/W26_plainSPACEpackaging_A	EMPTY	0	100		
+gho	SCSUD_MEDNTG	https://ghoapi.azureedge.net/api/SCSUD_MEDNTG	OK	1450	919357	Id distinct 1450, dimension tuple distinct 1450	
+gho	P_Group	https://ghoapi.azureedge.net/api/P_Group	OK	1755	947498	Id distinct 1755, dimension tuple distinct 1755	
+gho	SE_PRE_PARTN	https://ghoapi.azureedge.net/api/SE_PRE_PARTN	OK	4324	2427244	Id distinct 4324, dimension tuple distinct 4324	
+gho	MDG_0000000006_AGE1519	https://ghoapi.azureedge.net/api/MDG_0000000006_AGE1519	EMPTY	0	97		
+gho	Yth_daily_e-cig	https://ghoapi.azureedge.net/api/Yth_daily_e-cig	OK	495	282776	Id distinct 495, dimension tuple distinct 495	
+gho	UHC_INDEX_ACTUAL	https://ghoapi.azureedge.net/api/UHC_INDEX_ACTUAL	EMPTY	0	91		
+gho	GOE_Q138	https://ghoapi.azureedge.net/api/GOE_Q138	OK	123	73256	Id distinct 123, dimension tuple distinct 123	
+gho	FOODBORNE_DTH_100K_LT5	https://ghoapi.azureedge.net/api/FOODBORNE_DTH_100K_LT5	EMPTY	0	97		
+gho	FOODBORNE_ILL_100K_GE5	https://ghoapi.azureedge.net/api/FOODBORNE_ILL_100K_GE5	EMPTY	0	97		
+gho	SA_0000001550	https://ghoapi.azureedge.net/api/SA_0000001550	OK	1422	820439	Id distinct 1422, dimension tuple distinct 1422	
+gho	Yth_daily_tob_use	https://ghoapi.azureedge.net/api/Yth_daily_tob_use	OK	573	328877	Id distinct 573, dimension tuple distinct 573	
+gho	HIV_OAMT_COVERAGE_PERCENT	https://ghoapi.azureedge.net/api/HIV_OAMT_COVERAGE_PERCENT	OK	67	43628	Id distinct 67, dimension tuple distinct 67	
+gho	NTD_LEPR11	https://ghoapi.azureedge.net/api/NTD_LEPR11	OK	2716	1497625	Id distinct 2716, dimension tuple distinct 2716	
+gho	GDO_q12x2x3x3	https://ghoapi.azureedge.net/api/GDO_q12x2x3x3	OK	61	34145	Id distinct 61, dimension tuple distinct 61	
+gho	GDO_q1x1	https://ghoapi.azureedge.net/api/GDO_q1x1	OK	61	33235	Id distinct 61, dimension tuple distinct 61	
+gho	ORALHEALTH_AVAILABILITY_URGENTCARE	https://ghoapi.azureedge.net/api/ORALHEALTH_AVAILABILITY_URGENTCARE	OK	177	101921	Id distinct 177, dimension tuple distinct 177	
+gho	overwgt5	https://ghoapi.azureedge.net/api/overwgt5	EMPTY	0	83		
+gho	NCD_CCS_dialysis	https://ghoapi.azureedge.net/api/NCD_CCS_dialysis	OK	776	427822	Id distinct 776, dimension tuple distinct 776	
+gho	SA_0000001457_AA	https://ghoapi.azureedge.net/api/SA_0000001457_AA	OK	1080	668714	Id distinct 1080, dimension tuple distinct 1080	
+gho	WCO_HEADSWHO_WRS_NUM	https://ghoapi.azureedge.net/api/WCO_HEADSWHO_WRS_NUM	EMPTY	0	95		
+gho	SA_0000001749	https://ghoapi.azureedge.net/api/SA_0000001749	OK	582	344219	Id distinct 582, dimension tuple distinct 582	
+gho	SA_0000001730	https://ghoapi.azureedge.net/api/SA_0000001730	OK	2004	1212890	Id distinct 2004, dimension tuple distinct 2004	
+gho	UHC_NCD_NONELEVBP	https://ghoapi.azureedge.net/api/UHC_NCD_NONELEVBP	EMPTY	0	92		
+gho	TOBACCO_MPOWER_P1_SMOKEFREEPLACES	https://ghoapi.azureedge.net/api/TOBACCO_MPOWER_P1_SMOKEFREEPLACES	OK	15600	9625206	Id distinct 15600, dimension tuple distinct 15600	
+gho	MCV2	https://ghoapi.azureedge.net/api/MCV2	OK	5337	2924629	Id distinct 5337, dimension tuple distinct 5337	
+gho	NLIS_NU_CA_041	https://ghoapi.azureedge.net/api/NLIS_NU_CA_041	EMPTY	0	89		
+gho	UHC_INDEX_REPORTED	https://ghoapi.azureedge.net/api/UHC_INDEX_REPORTED	OK	5160	2908814	Id distinct 5160, dimension tuple distinct 5160	
+gho	LEAD_1	https://ghoapi.azureedge.net/api/LEAD_1	OK	8	4442	Id distinct 8, dimension tuple distinct 8	
+gho	SA_0000001725_ARCHIVED	https://ghoapi.azureedge.net/api/SA_0000001725_ARCHIVED	OK	53	29419	Id distinct 53, dimension tuple distinct 53	
+gho	NCD_BMI_MEAN	https://ghoapi.azureedge.net/api/NCD_BMI_MEAN	OK	25823	15915884	Id distinct 25823, dimension tuple distinct 25823	
+gho	WHS2_138	https://ghoapi.azureedge.net/api/WHS2_138	OK	248	141956	Id distinct 248, dimension tuple distinct 248	
+gho	SA_0000001768	https://ghoapi.azureedge.net/api/SA_0000001768	OK	320	175940	Id distinct 320, dimension tuple distinct 320	
+gho	TB_notif_num_newrel_ep	https://ghoapi.azureedge.net/api/TB_notif_num_newrel_ep	OK	4687	2834063	Id distinct 4687, dimension tuple distinct 4687	
+gho	P2_education	https://ghoapi.azureedge.net/api/P2_education	OK	1755	961329	Id distinct 1755, dimension tuple distinct 1755	
+gho	GDO_q8x3_5	https://ghoapi.azureedge.net/api/GDO_q8x3_5	OK	61	34730	Id distinct 61, dimension tuple distinct 61	
+gho	NUTRITION_ANAEMIA_REPRODUCTIVEAGE_NUM	https://ghoapi.azureedge.net/api/NUTRITION_ANAEMIA_REPRODUCTIVEAGE_NUM	OK	17568	14372148	Id distinct 17568, dimension tuple distinct 17568	
+gho	SA_0000001759_ARCHIVED	https://ghoapi.azureedge.net/api/SA_0000001759_ARCHIVED	OK	388	222036	Id distinct 388, dimension tuple distinct 388	
+gho	NCD_CCS_radio	https://ghoapi.azureedge.net/api/NCD_CCS_radio	OK	194	106350	Id distinct 194, dimension tuple distinct 194	
+gho	IHR07	https://ghoapi.azureedge.net/api/IHR07	EMPTY	0	80		
+gho	WHS6_116	https://ghoapi.azureedge.net/api/WHS6_116	OK	32	18159	Id distinct 32, dimension tuple distinct 32	
+gho	AMR_GI_001	https://ghoapi.azureedge.net/api/AMR_GI_001	EMPTY	0	85		
+gho	STI_SYPHILIS_PREVALENTCASES	https://ghoapi.azureedge.net/api/STI_SYPHILIS_PREVALENTCASES	OK	98	61566	Id distinct 98, dimension tuple distinct 98	
+gho	SA_0000001745_ARCHIVED	https://ghoapi.azureedge.net/api/SA_0000001745_ARCHIVED	OK	3	1761	Id distinct 3, dimension tuple distinct 3	
+gho	NUTRITION_ANT_HAZ_NE2	https://ghoapi.azureedge.net/api/NUTRITION_ANT_HAZ_NE2	OK	72925	55466123	Id distinct 72925, dimension tuple distinct 72925	
+gho	GDO_q4x1x2	https://ghoapi.azureedge.net/api/GDO_q4x1x2	OK	61	33625	Id distinct 61, dimension tuple distinct 61	
+gho	SA_0000001534	https://ghoapi.azureedge.net/api/SA_0000001534	OK	1422	818948	Id distinct 1422, dimension tuple distinct 1422	
+gho	WHS6_150	https://ghoapi.azureedge.net/api/WHS6_150	EMPTY	0	83		
+gho	PRISON_B9_1_DENTISTS_RATIO	https://ghoapi.azureedge.net/api/PRISON_B9_1_DENTISTS_RATIO	OK	28	15913	Id distinct 28, dimension tuple distinct 28	
+gho	TB_e_prev_num	https://ghoapi.azureedge.net/api/TB_e_prev_num	OK	5062	3020454	Id distinct 5062, dimension tuple distinct 5062	
+gho	GDO_q19x2	https://ghoapi.azureedge.net/api/GDO_q19x2	OK	61	33284	Id distinct 61, dimension tuple distinct 61	
+gho	NCD_CCS_PRICE_SUBS	https://ghoapi.azureedge.net/api/NCD_CCS_PRICE_SUBS	OK	194	107250	Id distinct 194, dimension tuple distinct 194	
+gho	MALARIA_NMCP_CALCULATIONS	https://ghoapi.azureedge.net/api/MALARIA_NMCP_CALCULATIONS	OK	2178	1260336	Id distinct 2178, dimension tuple distinct 2178	
+gho	MDG_0000000015	https://ghoapi.azureedge.net/api/MDG_0000000015	OK	75	42359	Id distinct 75, dimension tuple distinct 75	
+gho	NCD_CCS_cancer_surgery	https://ghoapi.azureedge.net/api/NCD_CCS_cancer_surgery	OK	194	108133	Id distinct 194, dimension tuple distinct 194	
+gho	HRH_25	https://ghoapi.azureedge.net/api/HRH_25	EMPTY	0	81		
+gho	RSUD_290	https://ghoapi.azureedge.net/api/RSUD_290	OK	388	222079	Id distinct 388, dimension tuple distinct 388	
+gho	SA_0000001508_ARCHIVED	https://ghoapi.azureedge.net/api/SA_0000001508_ARCHIVED	OK	235	142983	Id distinct 235, dimension tuple distinct 235	
+gho	RSUD_22	https://ghoapi.azureedge.net/api/RSUD_22	OK	145	78484	Id distinct 145, dimension tuple distinct 145	
+gho	CHILDDEATH5TO14	https://ghoapi.azureedge.net/api/CHILDDEATH5TO14	OK	26145	16319534	Id distinct 26145, dimension tuple distinct 26145	
+gho	SDGIPV12M	https://ghoapi.azureedge.net/api/SDGIPV12M	OK	342	208964	Id distinct 342, dimension tuple distinct 342	
+gho	SA_0000001510	https://ghoapi.azureedge.net/api/SA_0000001510	OK	1422	857892	Id distinct 1422, dimension tuple distinct 1422	
+gho	SCSUD_FINANCINGSUPPORT	https://ghoapi.azureedge.net/api/SCSUD_FINANCINGSUPPORT	OK	1595	1043474	Id distinct 1595, dimension tuple distinct 1595	
+gho	TOBACCO_0000000386	https://ghoapi.azureedge.net/api/TOBACCO_0000000386	EMPTY	0	93		
+gho	SCSUD_SBI	https://ghoapi.azureedge.net/api/SCSUD_SBI	OK	2610	1704630	Id distinct 2610, dimension tuple distinct 2610	
+gho	MH_2	https://ghoapi.azureedge.net/api/MH_2	OK	182	98077	Id distinct 182, dimension tuple distinct 182	
+gho	HRH_32	https://ghoapi.azureedge.net/api/HRH_32	EMPTY	0	81		
+gho	dptv	https://ghoapi.azureedge.net/api/dptv	EMPTY	0	79		
+gho	NTD_BU_SUSP	https://ghoapi.azureedge.net/api/NTD_BU_SUSP	OK	792	435979	Id distinct 792, dimension tuple distinct 792	
+gho	M_survey_title_youth	https://ghoapi.azureedge.net/api/M_survey_title_youth	EMPTY	0	95		
+gho	NUT_BF_EBF	https://ghoapi.azureedge.net/api/NUT_BF_EBF	OK	14405	10609981	Id distinct 14405, dimension tuple distinct 14405	
+gho	GDO_q8x4_1	https://ghoapi.azureedge.net/api/GDO_q8x4_1	OK	61	33671	Id distinct 61, dimension tuple distinct 61	
+gho	FOODBORNE_YLL_100K	https://ghoapi.azureedge.net/api/FOODBORNE_YLL_100K	OK	3498	2630388	Id distinct 3498, dimension tuple distinct 2112	
+gho	SA_0000001404	https://ghoapi.azureedge.net/api/SA_0000001404	OK	11793	7030433	Id distinct 11793, dimension tuple distinct 11793	
+gho	TOBACCO_0000000210	https://ghoapi.azureedge.net/api/TOBACCO_0000000210	EMPTY	0	93		
+gho	WHS4_154	https://ghoapi.azureedge.net/api/WHS4_154	OK	1166	695687	Id distinct 1166, dimension tuple distinct 1149	
+gho	SA_0000001711	https://ghoapi.azureedge.net/api/SA_0000001711	OK	178	97288	Id distinct 178, dimension tuple distinct 178	
+gho	SA_0000001744	https://ghoapi.azureedge.net/api/SA_0000001744	OK	7	3857	Id distinct 7, dimension tuple distinct 7	
+gho	GDO_q13x3	https://ghoapi.azureedge.net/api/GDO_q13x3	OK	61	33280	Id distinct 61, dimension tuple distinct 61	
+gho	MDG_0000000020	https://ghoapi.azureedge.net/api/MDG_0000000020	OK	5299	3103982	Id distinct 5299, dimension tuple distinct 5299	
+gho	PRISON_A2_PRISIONERS_N	https://ghoapi.azureedge.net/api/PRISON_A2_PRISIONERS_N	OK	36	20426	Id distinct 36, dimension tuple distinct 36	
+gho	HEPATITIS_HCV_LIVINGWITH_CRD_NUM	https://ghoapi.azureedge.net/api/HEPATITIS_HCV_LIVINGWITH_CRD_NUM	OK	462	330989	Id distinct 462, dimension tuple distinct 462	
+gho	HSS_MONITORPROGRESS	https://ghoapi.azureedge.net/api/HSS_MONITORPROGRESS	EMPTY	0	94		
+gho	TB_ret_oth	https://ghoapi.azureedge.net/api/TB_ret_oth	OK	2036	1123488	Id distinct 2036, dimension tuple distinct 2036	
+gho	CC_7	https://ghoapi.azureedge.net/api/CC_7	OK	8	4447	Id distinct 8, dimension tuple distinct 8	
+gho	WHS7_104	https://ghoapi.azureedge.net/api/WHS7_104	EMPTY	0	83		
+gho	SA_0000001649	https://ghoapi.azureedge.net/api/SA_0000001649	OK	33	18111	Id distinct 33, dimension tuple distinct 33	
+gho	LEAD_4	https://ghoapi.azureedge.net/api/LEAD_4	OK	8	4440	Id distinct 8, dimension tuple distinct 8	
+gho	SA_0000001751_ARCHIVED	https://ghoapi.azureedge.net/api/SA_0000001751_ARCHIVED	OK	229	137376	Id distinct 229, dimension tuple distinct 229	
+gho	E11_brand_stretching	https://ghoapi.azureedge.net/api/E11_brand_stretching	OK	1755	982118	Id distinct 1755, dimension tuple distinct 1755	
+gho	STI_URETHRAL_CASES_NUM	https://ghoapi.azureedge.net/api/STI_URETHRAL_CASES_NUM	OK	403	238232	Id distinct 403, dimension tuple distinct 403	
+gho	TOBACCO_0000000505	https://ghoapi.azureedge.net/api/TOBACCO_0000000505	EMPTY	0	93		
+gho	SA_0000001805	https://ghoapi.azureedge.net/api/SA_0000001805	OK	474	260534	Id distinct 474, dimension tuple distinct 474	
+gho	GDO_q12x2_4	https://ghoapi.azureedge.net/api/GDO_q12x2_4	OK	61	33581	Id distinct 61, dimension tuple distinct 61	
+gho	TB_hivtest_pos_pct	https://ghoapi.azureedge.net/api/TB_hivtest_pos_pct	OK	3719	2095857	Id distinct 3719, dimension tuple distinct 3719	
+gho	NCD_PAA	https://ghoapi.azureedge.net/api/NCD_PAA	OK	41262	25301414	Id distinct 41262, dimension tuple distinct 41262	
+gho	GDO_q12x1x1	https://ghoapi.azureedge.net/api/GDO_q12x1x1	OK	61	33876	Id distinct 61, dimension tuple distinct 61	
+gho	E27_indirect_ad_fines	https://ghoapi.azureedge.net/api/E27_indirect_ad_fines	OK	776	431112	Id distinct 776, dimension tuple distinct 776	
+gho	SA_0000001523	https://ghoapi.azureedge.net/api/SA_0000001523	OK	757	451832	Id distinct 757, dimension tuple distinct 757	
+gho	SA_0000001706	https://ghoapi.azureedge.net/api/SA_0000001706	OK	180	98527	Id distinct 180, dimension tuple distinct 180	
+gho	ASSISTIVETECH_SATISFACTIONACTIVITIES	https://ghoapi.azureedge.net/api/ASSISTIVETECH_SATISFACTIONACTIVITIES	OK	156	115533	Id distinct 156, dimension tuple distinct 156	
+gho	SCSUD_DATAPREV	https://ghoapi.azureedge.net/api/SCSUD_DATAPREV	OK	4205	2674994	Id distinct 4205, dimension tuple distinct 4205	
+gho	GOE_Q063	https://ghoapi.azureedge.net/api/GOE_Q063	OK	122	72775	Id distinct 122, dimension tuple distinct 122	
+gho	Adult_nonsmoked_national	https://ghoapi.azureedge.net/api/Adult_nonsmoked_national	EMPTY	0	99		
+gho	SA_0000001684	https://ghoapi.azureedge.net/api/SA_0000001684	OK	623	345567	Id distinct 623, dimension tuple distinct 623	
+gho	PRISON_F1_BMI25_TOT	https://ghoapi.azureedge.net/api/PRISON_F1_BMI25_TOT	OK	5	2882	Id distinct 5, dimension tuple distinct 5	
+gho	GOE_Q169	https://ghoapi.azureedge.net/api/GOE_Q169	OK	122	70256	Id distinct 122, dimension tuple distinct 122	
+gho	GDO_q9x1_4	https://ghoapi.azureedge.net/api/GDO_q9x1_4	OK	61	33900	Id distinct 61, dimension tuple distinct 61	
+gho	GOE_Q162	https://ghoapi.azureedge.net/api/GOE_Q162	OK	119	70791	Id distinct 119, dimension tuple distinct 119	
+gho	SA_0000001739_ARCHIVED	https://ghoapi.azureedge.net/api/SA_0000001739_ARCHIVED	OK	212	126199	Id distinct 212, dimension tuple distinct 212	
+gho	RSUD_150	https://ghoapi.azureedge.net/api/RSUD_150	OK	1940	1121808	Id distinct 1940, dimension tuple distinct 1940	
+gho	WCO_INTERGOVERNMENTALORGANIZATIONS_GROUPED_PER100	https://ghoapi.azureedge.net/api/WCO_INTERGOVERNMENTALORGANIZATIONS_GROUPED_PER100	EMPTY	0	124		
+gho	stunt5	https://ghoapi.azureedge.net/api/stunt5	EMPTY	0	81		
+gho	NCD_CCS_ACE	https://ghoapi.azureedge.net/api/NCD_CCS_ACE	OK	970	530524	Id distinct 970, dimension tuple distinct 970	
+gho	PRISON_F1_DRUGUSERS_TOT	https://ghoapi.azureedge.net/api/PRISON_F1_DRUGUSERS_TOT	OK	10	5729	Id distinct 10, dimension tuple distinct 10	
+gho	W18_misleading_terms_A	https://ghoapi.azureedge.net/api/W18_misleading_terms_A	OK	1755	977381	Id distinct 1755, dimension tuple distinct 1755	

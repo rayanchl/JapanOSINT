@@ -1,0 +1,18 @@
+# url<TAB>label<TAB>cc  (ArcGIS REST service directories asked)
+https://cbdgmapa.pgi.gov.pl/arcgis/rest/services	PIG-PIB (Polish Geological Institute, Central Geological Database)	pl
+https://gs-pub.praha.eu/arcgis/rest/services	IPR Praha (Prague Institute of Planning and Development)	cz
+https://gis.brno.cz/ags1/rest/services	City of Brno	cz
+https://gis.nature.cz/arcgis/rest/services	AOPK ČR (Nature Conservation Agency of the Czech Republic)	cz
+https://mapy.geology.cz/arcgis/rest/services	Czech Geological Survey	cz
+https://ags.cuzk.gov.cz/arcgis/rest/services	ČÚZK (Czech Office for Surveying, Mapping and Cadastre)	cz
+https://gis.jmk.cz/arcgis/rest/services	South Moravian Region (Jihomoravský kraj)	cz
+https://arc.sazp.sk/arcgis/rest/services	SAŽP (Slovak Environment Agency)	sk
+https://geoportal.bratislava.sk/hsite/rest/services	City of Bratislava	sk
+https://gis.nlcsk.org/arcgis/rest/services	NLC (National Forest Centre, Slovakia)	sk
+https://gis.tallinn.ee/arcgis/rest/services	City of Tallinn	ee
+https://gis.tartulv.ee/arcgis/rest/services	City of Tartu	ee
+https://eservices.dls.moi.gov.cy/arcgis/rest/services	Department of Lands and Surveys, Cyprus	cy
+https://geoportal.vizugy.hu/arcgis/rest/services	OVF (Hungarian General Directorate of Water Management)	hu
+https://gis.vplanas.lt/arcgis/rest/services	Vilniaus planas (Vilnius city municipality)	lt
+https://gis.ljubljana.si/arcgis/rest/services	City of Ljubljana	si
+https://geohub.gov.si/ags/rest/services	GeoHub Slovenia (Ministry of Natural Resources and Spatial Planning)	si

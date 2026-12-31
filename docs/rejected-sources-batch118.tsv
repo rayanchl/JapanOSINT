@@ -1,0 +1,371 @@
+id	stage	reason	url
+JO118_IMF_FA	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/FA/all
+JO118_IMF_TEG	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/TEG/all
+JO118_OECD_DSD_SOCX_AGG_DF_PUB_FAM	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.ELS.SPD,DSD_SOCX_AGG@DF_PUB_FAM,/all?format=csvfilewithlabels
+JO118_IMF_WPFXI	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/WPFXI/all
+JO118_UNICEF_BRAZIL_CO_SELO	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/BRAZIL_CO,BRAZIL_CO_SELO,1.0/all?format=csv
+JO118_IMF_MFS_NSRF	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/MFS_NSRF/all
+JO118_BIS_WS_CBPOL	sweep	TOO_BIG	https://stats.bis.org/api/v1/data/WS_CBPOL/all?format=csv
+JO118_OECD_DSD_DEBT_TRANS_COLL_DF_MICRO	sweep	DUP_HEADER	https://sdmx.oecd.org/public/rest/data/OECD.DAF,DSD_DEBT_TRANS_COLL@DF_MICRO,/all?format=csvfilewithlabels
+JO118_ECB_BKN	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/BKN?format=csvdata
+JO118_IMF_CCI	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/CCI/all
+JO118_IMF_FSI_COUNTRY_METADATA_TABLE_2	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/FSI_COUNTRY_METADATA_TABLE_2/all
+JO118_ECB_BLS	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/BLS?format=csvdata
+JO118_IMF_PCPS	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/PCPS/all
+JO118_OECD_DSD_REG_LAB_DF_RATES	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_REG_LAB@DF_RATES,/all?format=csvfilewithlabels
+JO118_IMF_GS_LI	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/GS_LI/all
+JO118_ILO_DF_UNE_3WAP_SEX_AGE_EDU_RT	sweep	TOO_BIG	https://sdmx.ilo.org/rest/data/ILO,DF_UNE_3WAP_SEX_AGE_EDU_RT,/all?format=csv
+JO118_IMF_MFS_MA	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/MFS_MA/all
+JO118_IMF_EER	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/EER/all
+JO118_OECD_DSD_EO_114_DF_EO_114	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO_114@DF_EO_114,/all?format=csvfilewithlabels
+JO118_ECB_BOP	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/BOP?format=csvdata
+JO118_IMF_FFS	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/FFS/all
+JO118_IMF_GS_CGI	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/GS_CGI/all
+JO118_OECD_DSD_REG_CLIM_DF_FIRES	sweep	HTTP_404	https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_REG_CLIM@DF_FIRES,/all?format=csvfilewithlabels
+JO118_IMF_MFS_IR	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/MFS_IR/all
+JO118_ECB_BSI	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/BSI?format=csvdata
+JO118_IMF_GDD	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/GDD/all
+JO118_ECB_BSP	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/BSP?format=csvdata
+JO118_IMF_GFS_SSUC	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/GFS_SSUC/all
+JO118_IMF_ANEA	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/ANEA/all
+JO118_ECB_CBD	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/CBD?format=csvdata
+JO118_FAO_DF_SDG_15_4_2	sweep	TOO_BIG	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_15_4_2,1.0/all?format=csvfilewithlabels
+JO118_ESTAT_EDUC_UOE_FINF02	sweep	TOO_BIG	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/educ_uoe_finf02?format=SDMX-CSV
+JO118_IMF_BOP_AGG	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/BOP_AGG/all
+JO118_ILO_DF_UNE_5EAP_SEX_AGE_RT	sweep	TOO_BIG	https://sdmx.ilo.org/rest/data/ILO,DF_UNE_5EAP_SEX_AGE_RT,/all?format=csv
+JO118_ECB_CBD2	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/CBD2?format=csvdata
+JO118_IMF_PPI	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/PPI/all
+JO118_BIS_WS_CBS_PUB	sweep	TOO_BIG	https://stats.bis.org/api/v1/data/WS_CBS_PUB/all?format=csv
+JO118_ECB_CCP	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/CCP?format=csvdata
+JO118_OECD_DSD_TEC_ISIC4_DF_TEC08	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_TEC_ISIC4@DF_TEC08,/all?format=csvfilewithlabels
+JO118_IMF_GFS_SOEF	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/GFS_SOEF/all
+JO118_BIS_WS_CBTA	sweep	TOO_BIG	https://stats.bis.org/api/v1/data/WS_CBTA/all?format=csv
+JO118_ECB_CES	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/CES?format=csvdata
+JO118_IMF_MFS_FC	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/MFS_FC/all
+JO118_ECB_CISS	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/CISS?format=csvdata
+JO118_IMF_FLTRI	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/FLTRI/all
+JO118_IMF_DIP	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/DIP/all
+JO118_IMF_GS_ED	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/GS_ED/all
+JO118_ECB_CMT	sweep	HTTP_404	https://data-api.ecb.europa.eu/service/data/CMT?format=csvdata
+JO118_IMF_IL	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/IL/all
+JO118_ILO_DF_HOW_XEES_SEX_EST_MTS_NB	sweep	TOO_BIG	https://sdmx.ilo.org/rest/data/ILO,DF_HOW_XEES_SEX_EST_MTS_NB,/all?format=csv
+JO118_IMF_ED	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/ED/all
+JO118_OECD_DSD_FTPT_DF_FTPT_COMMON	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_FTPT@DF_FTPT_COMMON,/all?format=csvfilewithlabels
+JO118_IMF_NSDP	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/NSDP/all
+JO118_IMF_IIPCC	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/IIPCC/all
+JO118_OECD_DSD_PEFA_DF_PEFAERUSE	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD.SEEA,DSD_PEFA@DF_PEFAERUSE,/all?format=csvfilewithlabels
+JO118_IMF_CSR	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/CSR/all
+JO118_IMF_IIP	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/IIP/all
+JO118_OECD_DSD_FTPT_DF_FTPT_NATIONAL	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_FTPT@DF_FTPT_NATIONAL,/all?format=csvfilewithlabels
+JO118_IMF_TAXFIT	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/TAXFIT/all
+JO118_OECD_DSD_EO_119_DF_EO_119	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO_119@DF_EO_119,/all?format=csvfilewithlabels
+JO118_IMF_WEO	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/WEO/all
+JO118_OECD_DSD_TAXBEN_NRR_DF_NRR	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.ELS.JAI,DSD_TAXBEN_NRR@DF_NRR,/all?format=csvfilewithlabels
+JO118_ILO_DF_EMP_TEMP_SEX_IND_EDU_NB	sweep	TOO_BIG	https://sdmx.ilo.org/rest/data/ILO,DF_EMP_TEMP_SEX_IND_EDU_NB,/all?format=csv
+JO118_IMF_ISORA_LATEST_DATA_PUB	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/ISORA_LATEST_DATA_PUB/all
+JO118_IMF_BOP	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/BOP/all
+JO118_UNICEF_TRANSMONEE	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/ECARO,TRANSMONEE,1.0/all?format=csv
+JO118_UNICEF_MENARO	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/MENARO,MENARO,1.0/all?format=csv
+JO118_IMF_EQ	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/EQ/all
+JO118_IMF_WHDREO	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/WHDREO/all
+JO118_UNICEF_CAUSE_OF_DEATH	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CAUSE_OF_DEATH,1.0/all?format=csv
+JO118_IMF_UNFCCC	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/UNFCCC/all
+JO118_ILO_DF_EMP_TEMP_SEX_IFL_MTS_NB	sweep	TOO_BIG	https://sdmx.ilo.org/rest/data/ILO,DF_EMP_TEMP_SEX_IFL_MTS_NB,/all?format=csv
+JO118_OECD_DSD_AGR_DF_OUTLOOK_2024_2033	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.TAD.ATM,DSD_AGR@DF_OUTLOOK_2024_2033,/all?format=csvfilewithlabels
+JO118_IMF_ITG	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/ITG/all
+JO118_IMF_AFRREO	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/AFRREO/all
+JO118_ECB_CSEC	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/CSEC?format=csvdata
+JO118_UNICEF_CHILD_RELATED_SDG	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CHILD_RELATED_SDG,1.0/all?format=csv
+JO118_IMF_FSICDM	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/FSICDM/all
+JO118_ECB_DD	sweep	HTTP_404	https://data-api.ecb.europa.eu/service/data/DD?format=csvdata
+JO118_IMF_AI_HUB_AI_INFRASTRUCTURE	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/AI_HUB_AI_INFRASTRUCTURE/all
+JO118_ECB_DWA	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/DWA?format=csvdata
+JO118_IMF_GS_HEALTH	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/GS_HEALTH/all
+JO118_OECD_DSD_HSL_DF_HSL_CWB_INEQ	sweep	HTTP_404	https://sdmx.oecd.org/public/rest/data/OECD.WISE.WDP,DSD_HSL@DF_HSL_CWB_INEQ,/all?format=csvfilewithlabels
+JO118_OECD_DSD_DEBT_TRANS_DDOWN_DF_DDOWN	sweep	DUP_HEADER	https://sdmx.oecd.org/public/rest/data/OECD.DAF,DSD_DEBT_TRANS_DDOWN@DF_DDOWN,/all?format=csvfilewithlabels
+JO118_OECD_DSD_LFS_DF_IALFS_UNE_M	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,/all?format=csvfilewithlabels
+JO118_IMF_AI_HUB_AI_JOBS	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/AI_HUB_AI_JOBS/all
+JO118_ECB_EMMS	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/EMMS?format=csvdata
+JO118_IMF_ICSD	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/ICSD/all
+JO118_ILO_DF_LUU_XLU2_SEX_AGE_GEO_RT	sweep	TOO_BIG	https://sdmx.ilo.org/rest/data/ILO,DF_LUU_XLU2_SEX_AGE_GEO_RT,/all?format=csv
+JO118_IMF_FD	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/FD/all
+JO118_OECD_DSD_HEALTH_EMP_REAC_DF_REAC	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_EMP_REAC@DF_REAC,/all?format=csvfilewithlabels
+JO118_BIS_WS_DEBT_SEC2_PUB	sweep	TOO_BIG	https://stats.bis.org/api/v1/data/WS_DEBT_SEC2_PUB/all?format=csv
+JO118_IMF_CTOT	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/CTOT/all
+JO118_IMF_CO2EEIEM	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/CO2EEIEM/all
+JO118_IMF_WPAIAX	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/WPAIAX/all
+JO118_UNICEF_CME	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME,1.0/all?format=csv
+JO118_BIS_WS_DER_OTC_TOV	sweep	TOO_BIG	https://stats.bis.org/api/v1/data/WS_DER_OTC_TOV/all?format=csv
+JO118_IMF_PI	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/PI/all
+JO118_IMF_WORLD	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/WORLD/all
+JO118_BIS_WS_DPP	sweep	TOO_BIG	https://stats.bis.org/api/v1/data/WS_DPP/all?format=csv
+JO118_ILO_DF_EIP_TEIP_SEX_AGE_CCT_NB	sweep	TOO_BIG	https://sdmx.ilo.org/rest/data/ILO,DF_EIP_TEIP_SEX_AGE_CCT_NB,/all?format=csv
+JO118_ECB_EXR	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/EXR?format=csvdata
+JO118_IMF_AEA	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/AEA/all
+JO118_IMF_GFS_SFCP	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/GFS_SFCP/all
+JO118_BIS_WS_EER	sweep	TOO_BIG	https://stats.bis.org/api/v1/data/WS_EER/all?format=csv
+JO118_IMF_FDI	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/FDI/all
+JO118_ECB_FM	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/FM?format=csvdata
+JO118_IMF_GFS_BS	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/GFS_BS/all
+JO118_IMF_GS_LGRGHTS	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/GS_LGRGHTS/all
+JO118_ECB_FVC	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/FVC?format=csvdata
+JO118_IMF_COFER	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/COFER/all
+JO118_OECD_DSD_PEFA_IND_DF_PEFAIND	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD.SEEA,DSD_PEFA_IND@DF_PEFAIND,/all?format=csvfilewithlabels
+JO118_IMF_CPI	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/CPI/all
+JO118_ECB_FXI	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/FXI?format=csvdata
+JO118_IMF_SRD	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/SRD/all
+JO118_IMF_PIP	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/PIP/all
+JO118_UNICEF_CME_CAUSE_OF_DEATH	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME_CAUSE_OF_DEATH,1.0/all?format=csv
+JO118_ECB_HICP	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/HICP?format=csvdata
+JO118_IMF_MFS_CBS	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/MFS_CBS/all
+JO118_IMF_MFS_OFC	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/MFS_OFC/all
+JO118_ECB_ICB	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/ICB?format=csvdata
+JO118_IMF_GS_SDO	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/GS_SDO/all
+JO118_FAO_DF_SDG_ALL_INDICATORS	sweep	TOO_BIG	https://nsi-release-ro-statsuite.fao.org/rest/data/FAO,DF_SDG_ALL_INDICATORS,1.0/all?format=csvfilewithlabels
+JO118_OECD_DSD_HSL_DF_HSL_CWB_AGE	sweep	HTTP_404	https://sdmx.oecd.org/public/rest/data/OECD.WISE.WDP,DSD_HSL@DF_HSL_CWB_AGE,/all?format=csvfilewithlabels
+JO118_IMF_LS	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/LS/all
+JO118_IMF_GFS_COFOG	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/GFS_COFOG/all
+JO118_ECB_ICP	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/ICP?format=csvdata
+JO118_ILO_DF_POP_XWAP_SEX_AGE_CBR_NB	sweep	TOO_BIG	https://sdmx.ilo.org/rest/data/ILO,DF_POP_XWAP_SEX_AGE_CBR_NB,/all?format=csv
+JO118_OECD_DSD_TALIS_PQ_DF_TALIS_PQ_STUDENTS_CH_E6FAAB	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.EDU.ECS,DSD_TALIS_PQ@DF_TALIS_PQ_STUDENTS_CHARACTERISTICS,/all?format=csvfilewithlabels
+JO118_IMF_FSIBSIS	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/FSIBSIS/all
+JO118_ECB_ILM	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/ILM?format=csvdata
+JO118_UNICEF_CME_DF_2021_WQ	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME_DF_2021_WQ,1.0/all?format=csv
+JO118_OECD_DSD_NASEC10_IDC_DF_TABLE610Q_IDC	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10_IDC@DF_TABLE610Q_IDC,/all?format=csvfilewithlabels
+JO118_IMF_FAS	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/FAS/all
+JO118_IMF_RSUI	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/RSUI/all
+JO118_IMF_SPE	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/SPE/all
+JO118_IMF_ER	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/ER/all
+JO118_OECD_DSD_REV_ASAP_DF_REV_ALL	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_ASAP@DF_REV_ALL,/all?format=csvfilewithlabels
+JO118_IMF_GS_ATF	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/GS_ATF/all
+JO118_FAO_DF_SDG_GLH	sweep	TOO_BIG	https://nsi-release-ro-statsuite.fao.org/rest/data/IAEG-SDGs,DF_SDG_GLH,1.26/all?format=csvfilewithlabels
+JO118_IMF_AI_HUB_AI_ADOPTION	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/AI_HUB_AI_ADOPTION/all
+JO118_OECD_DSD_REG_LAB_DF_PART_TIME	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_REG_LAB@DF_PART_TIME,/all?format=csvfilewithlabels
+JO118_IMF_IMTS	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/IMTS/all
+JO118_OECD_DSD_AGR_DF_OUTLOOK_2026_2035	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.TAD.ATM,DSD_AGR@DF_OUTLOOK_2026_2035,/all?format=csvfilewithlabels
+JO118_OECD_DSD_HSL_DF_HSL_CWB_EDU	sweep	HTTP_404	https://sdmx.oecd.org/public/rest/data/OECD.WISE.WDP,DSD_HSL@DF_HSL_CWB_EDU,/all?format=csvfilewithlabels
+JO118_ECB_IVF	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/IVF?format=csvdata
+JO118_IMF_MFS_ODC	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/MFS_ODC/all
+JO118_ILO_DF_EMP_5EMP_SEX_AGE_NB	sweep	TOO_BIG	https://sdmx.ilo.org/rest/data/ILO,DF_EMP_5EMP_SEX_AGE_NB,/all?format=csv
+JO118_ECB_MFI	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/MFI?format=csvdata
+JO118_IMF_PSBS	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/PSBS/all
+JO118_UNICEF_DM	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,DM,1.0/all?format=csv
+JO118_IMF_MCDREO	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/MCDREO/all
+JO118_ECB_MIR	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/MIR?format=csvdata
+JO118_OECD_DSD_DAC2_DF_CPA	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_CPA,/all?format=csvfilewithlabels
+JO118_IMF_QGFS	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/QGFS/all
+JO118_OECD_DSD_INS_DF_ASSET_ALLOC	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.DAF.CM,DSD_INS@DF_ASSET_ALLOC,/all?format=csvfilewithlabels
+JO118_IMF_ISORA_2016_DATA_PUB	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/ISORA_2016_DATA_PUB/all
+JO118_ECB_MPD	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/MPD?format=csvdata
+JO118_IMF_ITS	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/ITS/all
+JO118_IMF_QNEA	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/QNEA/all
+JO118_OECD_DSD_DEO_1_DF_DEO_1	sweep	DUP_HEADER	https://sdmx.oecd.org/public/rest/data/OECD.STI.DEP,DSD_DEO_1@DF_DEO_1,/all?format=csvfilewithlabels
+JO118_BIS_WS_LBS_D_PUB	sweep	HTTP_000	https://stats.bis.org/api/v1/data/WS_LBS_D_PUB/all?format=csv
+JO118_ILO_DF_EAP_2WAP_SEX_AGE_RT	sweep	TOO_BIG	https://sdmx.ilo.org/rest/data/ILO,DF_EAP_2WAP_SEX_AGE_RT,/all?format=csv
+JO118_BIS_WS_NA_SEC_C3	sweep	HTTP_404	https://stats.bis.org/api/v1/data/WS_NA_SEC_C3/all?format=csv
+JO118_OECD_DSD_INDIGO_DF_INDIGO	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.TAD.TPD,DSD_INDIGO@DF_INDIGO,/all?format=csvfilewithlabels
+JO118_IMF_ISORA_2018_DATA_PUB	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/ISORA_2018_DATA_PUB/all
+JO118_IMF_MFS_FMP	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/MFS_FMP/all
+JO118_ECB_PAY	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/PAY?format=csvdata
+JO118_UNICEF_DM_PROJECTIONS	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,DM_PROJECTIONS,1.0/all?format=csv
+JO118_ILO_DF_EES_TEES_SEX_IND_JBC_NB	sweep	TOO_BIG	https://sdmx.ilo.org/rest/data/ILO,DF_EES_TEES_SEX_IND_JBC_NB,/all?format=csv
+JO118_IMF_MFS_DC	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/MFS_DC/all
+JO118_OECD_DSD_LFS_DF_LFS_COMP	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_LFS@DF_LFS_COMP,/all?format=csvfilewithlabels
+JO118_IMF_RE	sweep	TOO_BIG	https://api.imf.org/external/sdmx/2.1/data/RE/all
+JO118_OECD_DSD_HW_DF_LNG_WK_HRS	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_HW@DF_LNG_WK_HRS,/all?format=csvfilewithlabels
+JO118_BIS_WS_NA_SEC_DSS	sweep	TOO_BIG	https://stats.bis.org/api/v1/data/WS_NA_SEC_DSS/all?format=csv
+JO118_UNICEF_EDUCATION_UIS_SDG	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,EDUCATION_UIS_SDG,1.0/all?format=csv
+JO118_OECD_DSD_EAG_UOE_NON_FIN_PERS_DF_UOE_NF_TEACH_DB	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.EDU.IMEP,DSD_EAG_UOE_NON_FIN_PERS@DF_UOE_NF_TEACH_DB,/all?format=csvfilewithlabels
+JO118_ECB_PCP	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/PCP?format=csvdata
+JO118_BIS_WS_TC	sweep	TOO_BIG	https://stats.bis.org/api/v1/data/WS_TC/all?format=csv
+JO118_ECB_PCT	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/PCT?format=csvdata
+JO118_OECD_DSD_TALIS_PQ_DF_TALIS_PQ	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.EDU.ECS,DSD_TALIS_PQ@DF_TALIS_PQ,/all?format=csvfilewithlabels
+JO118_BIS_WS_XRU	sweep	TOO_BIG	https://stats.bis.org/api/v1/data/WS_XRU/all?format=csv
+JO118_ECB_PDD	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/PDD?format=csvdata
+JO118_ECB_PEM	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/PEM?format=csvdata
+JO118_OECD_DF_TEST_MEI	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.SDD.SDPS,DF_TEST_MEI,/all?format=csvfilewithlabels
+JO118_OECD_DSD_PATENTS_DF_PATENTS_COINVENTOR	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.STI.PIE,DSD_PATENTS@DF_PATENTS_COINVENTOR,/all?format=csvfilewithlabels
+JO118_OECD_DSD_DAC2_DF_OFFICIAL	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_OFFICIAL,/all?format=csvfilewithlabels
+JO118_ECB_PMC	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/PMC?format=csvdata
+JO118_OECD_DSD_SNGF_DISAGG_DF_REGOFI	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.CFE.RDG,DSD_SNGF_DISAGG@DF_REGOFI,/all?format=csvfilewithlabels
+JO118_ECB_PPC	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/PPC?format=csvdata
+JO118_OECD_DSD_NASEC20_DF_T7II_Q	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC20@DF_T7II_Q,/all?format=csvfilewithlabels
+JO118_ECB_PSS	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/PSS?format=csvdata
+JO118_ECB_PST	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/PST?format=csvdata
+JO118_UNICEF_GLOBAL_DATAFLOW	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,GLOBAL_DATAFLOW,1.0/all?format=csv
+JO118_OECD_DSD_TPFD_DF_TPFD	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.DEV.INDP,DSD_TPFD@DF_TPFD,/all?format=csvfilewithlabels
+JO118_UNICEF_HAZARD_EXPOSURE	sweep	HTTP_404	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,HAZARD_EXPOSURE,1.0/all?format=csv
+JO118_OECD_DSD_QDD_GOV_REG_DD_DF_GOV_REG_DD	sweep	HTTP_404	https://sdmx.oecd.org/public/rest/data/OECD.GOV.GIP,DSD_QDD_GOV_REG_DD@DF_GOV_REG_DD,/all?format=csvfilewithlabels
+JO118_UNICEF_HAZARD_INTENSITY	sweep	HTTP_404	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,HAZARD_INTENSITY,1.0/all?format=csv
+JO118_ECB_PTN	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/PTN?format=csvdata
+JO118_UNICEF_HAZARD_POPULATION	sweep	HTTP_404	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,HAZARD_POPULATION,1.0/all?format=csv
+JO118_UNICEF_HIV_AIDS	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,HIV_AIDS,1.0/all?format=csv
+JO118_OECD_DSD_EO_115_DF_EO_115	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO_115@DF_EO_115,/all?format=csvfilewithlabels
+JO118_UNICEF_MG	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,MG,1.0/all?format=csv
+JO118_UNICEF_MG_FLOW	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,MG_FLOW,1.0/all?format=csv
+JO118_ECB_PTT	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/PTT?format=csvdata
+JO118_OECD_DSD_TOOLKIT_4_DF_GD_BREAKDOWNS_4	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.STI.DEP,DSD_TOOLKIT_4@DF_GD_BREAKDOWNS_4,/all?format=csvfilewithlabels
+JO118_UNICEF_MNCH	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,MNCH,1.0/all?format=csv
+JO118_ECB_RA	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/RA?format=csvdata
+JO118_OECD_DSD_LMP_DF_LMP	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.ELS.JAI,DSD_LMP@DF_LMP,/all?format=csvfilewithlabels
+JO118_ECB_RAI	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/RAI?format=csvdata
+JO118_OECD_DSD_ICIO_GHG_ORGN_DF_ICIO_GHG_ORGN_2023	sweep	HTTP_500	https://sdmx.oecd.org/public/rest/data/OECD.STI.PIE,DSD_ICIO_GHG_ORGN@DF_ICIO_GHG_ORGN_2023,/all?format=csvfilewithlabels
+JO118_ECB_RESR	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/RESR?format=csvdata
+JO118_OECD_DSD_AGR_DF_OUTLOOK_2025_2034	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.TAD.ATM,DSD_AGR@DF_OUTLOOK_2025_2034,/all?format=csvfilewithlabels
+JO118_OECD_DSD_STES_DF_INDSERV	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_INDSERV,/all?format=csvfilewithlabels
+JO118_ILO_DF_EIP_3EIP_SEX_AGE_EDU_NB	sweep	HTTP_504	https://sdmx.ilo.org/rest/data/ILO,DF_EIP_3EIP_SEX_AGE_EDU_NB,/all?format=csv
+JO118_OECD_DSD_BIMTS_6D_DF_BIMTS_HS2017_6D	sweep	HTTP_500	https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_BIMTS_6D@DF_BIMTS_HS2017_6D,/all?format=csvfilewithlabels
+JO118_ECB_RTD	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/RTD?format=csvdata
+JO118_OECD_DSD_FDI_DF_FDI_POS_AGGR	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.DAF.INV,DSD_FDI@DF_FDI_POS_AGGR,/all?format=csvfilewithlabels
+JO118_UNICEF_NUTRITION	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,NUTRITION,1.0/all?format=csv
+JO118_OECD_DSD_NAMAIN10_DF_TABLE9A	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE9A,/all?format=csvfilewithlabels
+JO118_ECB_SAFE	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/SAFE?format=csvdata
+JO118_UNICEF_PT_CONFLICT	sweep	HTTP_404	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,PT_CONFLICT,1.0/all?format=csv
+JO118_UNICEF_UNICEF_REGIONS_CLASSIFICATION	sweep	HTTP_404	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,UNICEF_REGIONS_CLASSIFICATION,2.0/all?format=csv
+JO118_OECD_DSD_EAG_UOE_NON_FIN_PERS_DF_UOE_NF_PERS_STU	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.EDU.IMEP,DSD_EAG_UOE_NON_FIN_PERS@DF_UOE_NF_PERS_STU,/all?format=csvfilewithlabels
+JO118_UNICEF_WASH_HEALTHCARE_FACILITY	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,WASH_HEALTHCARE_FACILITY,1.0/all?format=csv
+JO118_OECD_DSD_GNDR_DF_GENDER	sweep	HTTP_500	https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_GNDR@DF_GENDER,/all?format=csvfilewithlabels
+JO118_ECB_SEC	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/SEC?format=csvdata
+JO118_UNICEF_WASH_HOUSEHOLDS	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,WASH_HOUSEHOLDS,1.0/all?format=csv
+JO118_UNICEF_WASH_HOUSEHOLD_SUBNAT	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,WASH_HOUSEHOLD_SUBNAT,1.0/all?format=csv
+JO118_ECB_SESFOD	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/SESFOD?format=csvdata
+JO118_UNICEF_LACRO_DATA_PORTAL	sweep	HTTP_404	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF_LACRO,LACRO_DATA_PORTAL,1.0/all?format=csv
+JO118_OECD_DSD_FDI_DF_FDI_AGGR_SUMM	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.DAF.INV,DSD_FDI@DF_FDI_AGGR_SUMM,/all?format=csvfilewithlabels
+JO118_ECB_SHS	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/SHS?format=csvdata
+JO118_OECD_DSD_EAG_LSO_EA_DF_LSO_NEAC_EMP	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.EDU.IMEP,DSD_EAG_LSO_EA@DF_LSO_NEAC_EMP,/all?format=csvfilewithlabels
+JO118_UNICEF_LACRO_DATA_PORTAL_TEST	sweep	TOO_BIG	https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF_LACRO,LACRO_DATA_PORTAL_TEST,1.0/all?format=csv
+JO118_ECB_SHSS	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/SHSS?format=csvdata
+JO118_OECD_DSD_SOCX_AGG_DF_PUB_DIS_SIC	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.ELS.SPD,DSD_SOCX_AGG@DF_PUB_DIS_SIC,/all?format=csvfilewithlabels
+JO118_OECD_DSD_STRI_DF_STRI_HETERO	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.TAD.TPD,DSD_STRI@DF_STRI_HETERO,/all?format=csvfilewithlabels
+JO118_ECB_SPF	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/SPF?format=csvdata
+JO118_OECD_DSD_ATR_EUSE_DF_ATR_EUSE	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD.SEEA,DSD_ATR_EUSE@DF_ATR_EUSE,/all?format=csvfilewithlabels
+JO118_ECB_SST	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/SST?format=csvdata
+JO118_ECB_ST3	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/ST3?format=csvdata
+JO118_OECD_DSD_EAG_LSO_EA_DF_LSO_TRANS_ALL	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.EDU.IMEP,DSD_EAG_LSO_EA@DF_LSO_TRANS_ALL,/all?format=csvfilewithlabels
+JO118_ECB_STBS	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/STBS?format=csvdata
+JO118_ECB_STP	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/STP?format=csvdata
+JO118_ECB_STS	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/STS?format=csvdata
+JO118_ECB_SUP	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/SUP?format=csvdata
+JO118_OECD_DSD_ICIO_GHG_MAIN_2025_DF_ICIO_GHG_MAIN_2025	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.STI.PIE,DSD_ICIO_GHG_MAIN_2025@DF_ICIO_GHG_MAIN_2025,/all?format=csvfilewithlabels
+JO118_OECD_DSD_FDIRRI_REG_DATABASE_DF_FDIRRI_RE_5041AF	sweep	TOO_BIG	https://sdmx.oecd.org/public/rest/data/OECD.DAF.INV,DSD_FDIRRI_REG_DATABASE@DF_FDIRRI_REG_DATABASE,/all?format=csvfilewithlabels
+JO118_ECB_TRD	sweep	TOO_BIG	https://data-api.ecb.europa.eu/service/data/TRD?format=csvdata
+JO118_GHO_WHS7_147	sweep	EMPTY	https://ghoapi.azureedge.net/api/WHS7_147
+JO118_GHO_ITNWM	sweep	EMPTY	https://ghoapi.azureedge.net/api/itnwm
+JO118_GHO_MALARIA005	sweep	EMPTY	https://ghoapi.azureedge.net/api/MALARIA005
+JO118_GHO_AIR_18	sweep	EMPTY	https://ghoapi.azureedge.net/api/AIR_18
+JO118_GHO_FOODBORNE_YLD_TOTAL	sweep	EMPTY	https://ghoapi.azureedge.net/api/FOODBORNE_YLD_TOTAL
+JO118_GHO_IHRSPAR_CAPACITY10	sweep	EMPTY	https://ghoapi.azureedge.net/api/IHRSPAR_CAPACITY10
+JO118_GHO_WHS4_107	sweep	EMPTY	https://ghoapi.azureedge.net/api/WHS4_107
+JO118_GHO_WHS7_105	sweep	EMPTY	https://ghoapi.azureedge.net/api/WHS7_105
+JO118_GHO_EQ_CONDOMUSE	sweep	EMPTY	https://ghoapi.azureedge.net/api/EQ_CONDOMUSE
+JO118_GHO_AIR_73	sweep	EMPTY	https://ghoapi.azureedge.net/api/AIR_73
+JO118_GHO_WHS_PBR	sweep	EMPTY	https://ghoapi.azureedge.net/api/WHS_PBR
+JO118_GHO_W26_PLAINSPACEPACKAGING_A	sweep	EMPTY	https://ghoapi.azureedge.net/api/W26_plainSPACEpackaging_A
+JO118_GHO_MDG_0000000006_AGE1519	sweep	EMPTY	https://ghoapi.azureedge.net/api/MDG_0000000006_AGE1519
+JO118_GHO_UHC_INDEX_ACTUAL	sweep	EMPTY	https://ghoapi.azureedge.net/api/UHC_INDEX_ACTUAL
+JO118_GHO_FOODBORNE_DTH_100K_LT5	sweep	EMPTY	https://ghoapi.azureedge.net/api/FOODBORNE_DTH_100K_LT5
+JO118_GHO_FOODBORNE_ILL_100K_GE5	sweep	EMPTY	https://ghoapi.azureedge.net/api/FOODBORNE_ILL_100K_GE5
+JO118_GHO_OVERWGT5	sweep	EMPTY	https://ghoapi.azureedge.net/api/overwgt5
+JO118_GHO_WCO_HEADSWHO_WRS_NUM	sweep	EMPTY	https://ghoapi.azureedge.net/api/WCO_HEADSWHO_WRS_NUM
+JO118_GHO_UHC_NCD_NONELEVBP	sweep	EMPTY	https://ghoapi.azureedge.net/api/UHC_NCD_NONELEVBP
+JO118_GHO_NLIS_NU_CA_041	sweep	EMPTY	https://ghoapi.azureedge.net/api/NLIS_NU_CA_041
+JO118_GHO_IHR07	sweep	EMPTY	https://ghoapi.azureedge.net/api/IHR07
+JO118_GHO_AMR_GI_001	sweep	EMPTY	https://ghoapi.azureedge.net/api/AMR_GI_001
+JO118_GHO_WHS6_150	sweep	EMPTY	https://ghoapi.azureedge.net/api/WHS6_150
+JO118_GHO_HRH_25	sweep	EMPTY	https://ghoapi.azureedge.net/api/HRH_25
+JO118_GHO_TOBACCO_0000000386	sweep	EMPTY	https://ghoapi.azureedge.net/api/TOBACCO_0000000386
+JO118_GHO_HRH_32	sweep	EMPTY	https://ghoapi.azureedge.net/api/HRH_32
+JO118_GHO_DPTV	sweep	EMPTY	https://ghoapi.azureedge.net/api/dptv
+JO118_GHO_M_SURVEY_TITLE_YOUTH	sweep	EMPTY	https://ghoapi.azureedge.net/api/M_survey_title_youth
+JO118_GHO_TOBACCO_0000000210	sweep	EMPTY	https://ghoapi.azureedge.net/api/TOBACCO_0000000210
+JO118_GHO_HSS_MONITORPROGRESS	sweep	EMPTY	https://ghoapi.azureedge.net/api/HSS_MONITORPROGRESS
+JO118_GHO_WHS7_104	sweep	EMPTY	https://ghoapi.azureedge.net/api/WHS7_104
+JO118_GHO_TOBACCO_0000000505	sweep	EMPTY	https://ghoapi.azureedge.net/api/TOBACCO_0000000505
+JO118_GHO_ADULT_NONSMOKED_NATIONAL	sweep	EMPTY	https://ghoapi.azureedge.net/api/Adult_nonsmoked_national
+JO118_GHO_WCO_INTERGOVERNMENTALORGANIZATIONS_G_C6070C	sweep	EMPTY	https://ghoapi.azureedge.net/api/WCO_INTERGOVERNMENTALORGANIZATIONS_GROUPED_PER100
+JO118_GHO_STUNT5	sweep	EMPTY	https://ghoapi.azureedge.net/api/stunt5
+JO118_OWID_CORPORATE_INVESTMENT_IN_ARTIFICIAL_I_EA672F	sweep	SHAPE	https://ourworldindata.org/grapher/corporate-investment-in-artificial-intelligence-by-type
+JO118_OWID_PASSENGER_KILOMETERS_TRAVELED_SELF_D_774CD4	sweep	SHAPE	https://ourworldindata.org/grapher/passenger-kilometers-traveled-self-driving-taxis
+JO118_OWID_HOMICIDE_RATE_AGE_STANDARDIZED	sweep	SHAPE	https://ourworldindata.org/grapher/homicide-rate-age-standardized
+JO118_OWID_ANXIETY_DISORDERS_PREVALENCE_MALES_V_FF4BBB	sweep	SHAPE	https://ourworldindata.org/grapher/anxiety-disorders-prevalence-males-vs-females
+JO118_OWID_SHARE_OF_THE_POPULATION_LIVING_WITH_HIVAIDS	sweep	SHAPE	https://ourworldindata.org/grapher/share-of-the-population-living-with-hivaids
+JO118_OWID_CANCER_DEATH_RATE_IN_CHILDREN_UNDER_E786E5	sweep	SHAPE	https://ourworldindata.org/grapher/cancer-death-rate-in-children-under-5-years-old-by-type
+JO118_OWID_SHARE_OF_MEN_IN_ENGLAND_AND_WALES_WH_3EBC3F	sweep	SHAPE	https://ourworldindata.org/grapher/share-of-men-in-england-and-wales-who-have-ever-married-by-age
+JO118_OWID_DEATH_RATES_FROM_NO_ACCESS_TO_HANDWA_9B4FF4	sweep	SHAPE	https://ourworldindata.org/grapher/death-rates-from-no-access-to-handwashing-facilities
+JO118_OWID_PLASTICS_WASTE_IN_2019_BY_REGION_AND_05192C	sweep	SHAPE	https://ourworldindata.org/grapher/plastics-waste-in-2019-by-region-and-application
+JO118_SDG_SG_XPD_PR	sweep	SIZE_SKIP	https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode=SG_XPD_PR&pageSize=500
+JO118_OWID_SHARE_OF_SPECIES_EVALUATED_IUCN	sweep	SHAPE	https://ourworldindata.org/grapher/share-of-species-evaluated-iucn
+JO118_OWID_PERCENTAGE_OF_AMERICANS_WHO_LIVE_ALO_A9419A	sweep	SHAPE	https://ourworldindata.org/grapher/percentage-of-americans-who-live-alone-by-age
+JO118_OWID_NUMBER_OF_TANKER_SPILLS_BY_PRIMARY_C_790C54	sweep	SHAPE	https://ourworldindata.org/grapher/number-of-tanker-spills-by-primary-cause-of-spill
+JO118_OWID_BURDEN_OF_DISEASE	sweep	SHAPE	https://ourworldindata.org/grapher/burden-of-disease
+JO118_OWID_DEATHS_FROM_FIRES_AND_BURNS	sweep	SHAPE	https://ourworldindata.org/grapher/deaths-from-fires-and-burns
+JO118_SDG_ER_IAS_GLOFUNP	sweep	SIZE_SKIP	https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode=ER_IAS_GLOFUNP&pageSize=500
+JO118_SDG_ER_IAS_NBSAPP	sweep	SIZE_SKIP	https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode=ER_IAS_NBSAPP&pageSize=500
+JO118_SDG_ER_MTN_GRNCVI	sweep	SIZE_SKIP	https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode=ER_MTN_GRNCVI&pageSize=500
+JO118_OWID_RATE_OF_NEW_CASES_OF_CANCER_BY_TYPE	sweep	SHAPE	https://ourworldindata.org/grapher/rate-of-new-cases-of-cancer-by-type
+JO118_SDG_SN_STA_OVWGTN	sweep	SIZE_SKIP	https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode=SN_STA_OVWGTN&pageSize=500
+JO118_OWID_SHARE_OF_PROFESSIONAL_SOFTWARE_DEVEL_8BB4F3	sweep	SHAPE	https://ourworldindata.org/grapher/share-of-professional-software-developers-using-ai-tools
+JO118_OWID_PREVALENCE_CYSTICERCOSIS	sweep	SHAPE	https://ourworldindata.org/grapher/prevalence-cysticercosis
+JO118_OWID_WOMENS_WEEKLY_EARNINGS_AS_A_PERCENTA_46FE3E	sweep	SHAPE	https://ourworldindata.org/grapher/womens-weekly-earnings-as-a-percentage-of-mens-by-age-bureau-of-labor-statistics-2017
+JO118_OWID_DEATH_RATE_FROM_ROAD_ACCIDENTS	sweep	SHAPE	https://ourworldindata.org/grapher/death-rate-from-road-accidents
+JO118_OWID_PREVALENCE_OF_MENTAL_AND_SUBSTANCE_D_D29F34	sweep	SHAPE	https://ourworldindata.org/grapher/prevalence-of-mental-and-substance-disorders-by-age
+JO118_OWID_MALNUTRITION_DEATH_RATE_VS_GDP_PER_CAPITA	sweep	SHAPE	https://ourworldindata.org/grapher/malnutrition-death-rate-vs-gdp-per-capita
+JO118_OWID_DEATHS_BY_AGE_GROUP_STACKED	sweep	SHAPE	https://ourworldindata.org/grapher/deaths-by-age-group-stacked
+JO118_OWID_STROKE_DEATH_RATES	sweep	SHAPE	https://ourworldindata.org/grapher/stroke-death-rates
+JO118_OWID_DISEASE_BURDEN_LEAD	sweep	SHAPE	https://ourworldindata.org/grapher/disease-burden-lead
+JO118_OWID_SHARE_OF_DEATHS_BY_RISK_FACTOR	sweep	SHAPE	https://ourworldindata.org/grapher/share-of-deaths-by-risk-factor
+JO118_OWID_DEATHS_DUE_TO_UNSAFE_SANITATION	sweep	SHAPE	https://ourworldindata.org/grapher/deaths-due-to-unsafe-sanitation
+JO118_SDG_EN_MAR_BEALIT_BV	sweep	SIZE_SKIP	https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode=EN_MAR_BEALIT_BV&pageSize=500
+JO118_SDG_ER_H2O_STRESS	sweep	SIZE_SKIP	https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode=ER_H2O_STRESS&pageSize=500
+JO118_SDG_SD_MDP_CSMP	sweep	SIZE_SKIP	https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode=SD_MDP_CSMP&pageSize=500
+JO118_WB_ST_INT_TVLR_CD	sweep	FAIL	
+JO118_SDG_EN_NAD_CONTR	sweep	SIZE_SKIP	https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode=EN_NAD_CONTR&pageSize=500
+JO118_SDG_IU_DMK_RESP	sweep	SIZE_SKIP	https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode=IU_DMK_RESP&pageSize=500
+JO118_SDG_SH_LGR_ACSRHEC3	sweep	SIZE_SKIP	https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode=SH_LGR_ACSRHEC3&pageSize=500
+JO118_WB_PER_ALLSP_COV_POP_TOT	sweep	FAIL	
+JO118_BIS_BIS_REL_CAL	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 944 stored 944: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/BIS_REL_CAL/all?format=csv
+JO118_BIS_WS_CPMI_CASHLESS	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 19514 stored 19514: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/WS_CPMI_CASHLESS/all?format=csv
+JO118_BIS_WS_CPMI_CT1	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 68197 stored 68197: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/WS_CPMI_CT1/all?format=csv
+JO118_BIS_WS_CPMI_CT2	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 22755 stored 22755: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/WS_CPMI_CT2/all?format=csv
+JO118_BIS_WS_CPMI_DEVICES	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 3532 stored 3532: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/WS_CPMI_DEVICES/all?format=csv
+JO118_BIS_WS_CPMI_INSTITUT	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 7920 stored 7920: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/WS_CPMI_INSTITUT/all?format=csv
+JO118_BIS_WS_CPMI_MACRO	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 8269 stored 8269: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/WS_CPMI_MACRO/all?format=csv
+JO118_BIS_WS_CPMI_PARTICIP	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 25086 stored 25086: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/WS_CPMI_PARTICIP/all?format=csv
+JO118_BIS_WS_CPMI_SYSTEMS	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 38179 stored 38179: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/WS_CPMI_SYSTEMS/all?format=csv
+JO118_BIS_WS_CPP	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 6560 stored 6560: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/WS_CPP/all?format=csv
+JO118_BIS_WS_CREDIT_GAP	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 24752 stored 24752: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/WS_CREDIT_GAP/all?format=csv
+JO118_BIS_WS_DSR	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 7248 stored 7248: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/WS_DSR/all?format=csv
+JO118_BIS_WS_GLI	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 23430 stored 23430: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/WS_GLI/all?format=csv
+JO118_BIS_WS_LONG_CPI	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 106343 stored 106343: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/WS_LONG_CPI/all?format=csv
+JO118_BIS_WS_OTC_DERIV2	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired	https://stats.bis.org/api/v1/data/WS_OTC_DERIV2/all?format=csv
+JO118_BIS_WS_SPP	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 35892 stored 35892: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/WS_SPP/all?format=csv
+JO118_BIS_WS_XTD_DERIV	emit	FETCH_FAILED emitted=1 stored=1 HTTP 503 | remedy: re-run; if the status persists the endpoint has moved or retired (engine OK on 2026-12-19, emitted 235224 stored 235224: remedy WAIT and re-run, the publisher was refusing on the day)	https://stats.bis.org/api/v1/data/WS_XTD_DERIV/all?format=csv
+JO118_ESTAT_TEILM130	exclusions	DUPLICATE DUP-ENDPOINT JO118_ESTAT_TEILM130 -> already in collectors/pivot/table/hp3b95_euopen.c	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/teilm130?format=SDMX-CSV
+JO118_ESTAT_TIPSII14	exclusions	DUPLICATE DUP-ENDPOINT JO118_ESTAT_TIPSII14 -> already in collectors/pivot/table/hp3b95_euopen.c	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tipsii14?format=SDMX-CSV
+JO118_ESTAT_SDG_07_40	exclusions	DUPLICATE DUP-ENDPOINT JO118_ESTAT_SDG_07_40 -> already in collectors/pivot/table/hp3b95_euopen.c	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/sdg_07_40?format=SDMX-CSV
+JO118_ESTAT_TIPSBP40	exclusions	DUPLICATE DUP-ENDPOINT JO118_ESTAT_TIPSBP40 -> already in collectors/pivot/table/hp3b95_euopen.c	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tipsbp40?format=SDMX-CSV
+JO118_ESTAT_TEC00134	exclusions	DUPLICATE DUP-ENDPOINT JO118_ESTAT_TEC00134 -> already in collectors/pivot/table/hp3b95_euopen.c	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tec00134?format=SDMX-CSV
+JO118_ESTAT_TIPSBP14	exclusions	DUPLICATE DUP-ENDPOINT JO118_ESTAT_TIPSBP14 -> already in collectors/pivot/table/hp3b95_euopen.c	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tipsbp14?format=SDMX-CSV
+JO118_ESTAT_TEN00124	exclusions	DUPLICATE DUP-ENDPOINT JO118_ESTAT_TEN00124 -> already in collectors/pivot/table/hp3b95_euopen.c	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ten00124?format=SDMX-CSV
+JO118_ESTAT_TEILM140	exclusions	DUPLICATE DUP-ENDPOINT JO118_ESTAT_TEILM140 -> already in collectors/pivot/table/hp3b95_euopen.c	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/teilm140?format=SDMX-CSV
+JO118_ESTAT_TIPSNF11	exclusions	DUPLICATE DUP-ENDPOINT JO118_ESTAT_TIPSNF11 -> already in collectors/pivot/table/hp3b95_euopen.c	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tipsnf11?format=SDMX-CSV
+JO118_ESTAT_TGS00078	exclusions	DUPLICATE DUP-ENDPOINT JO118_ESTAT_TGS00078 -> already in collectors/pivot/table/hp3b95_euopen.c	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tgs00078?format=SDMX-CSV
+JO118_ESTAT_TIPSBP60	exclusions	DUPLICATE DUP-ENDPOINT JO118_ESTAT_TIPSBP60 -> already in collectors/pivot/table/hp3b95_euopen.c	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tipsbp60?format=SDMX-CSV
+JO118_ESTAT_TGS00112	exclusions	DUPLICATE DUP-ENDPOINT JO118_ESTAT_TGS00112 -> already in collectors/pivot/table/hp3b95_euopen.c	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tgs00112?format=SDMX-CSV
+JO118_ESTAT_TGS00105	exclusions	DUPLICATE DUP-ENDPOINT JO118_ESTAT_TGS00105 -> already in collectors/pivot/table/hp3b95_euopen.c	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tgs00105?format=SDMX-CSV
+JO118_ILO_DF_CLD_XGPB_SEX_AGE_RT	probe	HTTP_ERR 500 Internal Server Error (2026-12-31)	https://sdmx.ilo.org/rest/data/ILO,DF_CLD_XGPB_SEX_AGE_RT,/all?format=csv
+JO118_ILO_DF_EIP_XPLF_SEX_RT	probe	HTTP_ERR 500 Internal Server Error (2026-12-31)	https://sdmx.ilo.org/rest/data/ILO,DF_EIP_XPLF_SEX_RT,/all?format=csv
+JO118_ILO_DF_EAR_EMTA_SEX_CBR_CUR_NB	probe	HTTP_ERR 500 Internal Server Error (2026-12-31)	https://sdmx.ilo.org/rest/data/ILO,DF_EAR_EMTA_SEX_CBR_CUR_NB,/all?format=csv
+JO118_ILO_DF_CLD_XHAZ_SEX_AGE_STE_NB	probe	HTTP_ERR 500 Internal Server Error (2026-12-31)	https://sdmx.ilo.org/rest/data/ILO,DF_CLD_XHAZ_SEX_AGE_STE_NB,/all?format=csv
+JO118_ILO_DF_EMP_2FTE_SEX_JBF_NB	probe	HTTP_ERR 500 Internal Server Error (2026-12-31)	https://sdmx.ilo.org/rest/data/ILO,DF_EMP_2FTE_SEX_JBF_NB,/all?format=csv
+JO118_ILO_DF_EMP_TEMP_SEX_MJH_NB	probe	HTTP_ERR 500 Internal Server Error (2026-12-31)	https://sdmx.ilo.org/rest/data/ILO,DF_EMP_TEMP_SEX_MJH_NB,/all?format=csv
+JO118_ILO_DF_EIP_NEET_SEX_EDU_RT	probe	HTTP_ERR 500 Internal Server Error (2026-12-31)	https://sdmx.ilo.org/rest/data/ILO,DF_EIP_NEET_SEX_EDU_RT,/all?format=csv
+JO118_ILO_DF_HOW_TEMP_SEX_NB	probe	HTTP_ERR 500 Internal Server Error (2026-12-31)	https://sdmx.ilo.org/rest/data/ILO,DF_HOW_TEMP_SEX_NB,/all?format=csv
+JO118_ILO_DF_EMP_PIFL_SEX_INS_DSB_NB	probe	HTTP_ERR 500 Internal Server Error (2026-12-31)	https://sdmx.ilo.org/rest/data/ILO,DF_EMP_PIFL_SEX_INS_DSB_NB,/all?format=csv
+JO118_ILO_DF_EAR_EHRM_SEX_DSB_CUR_NB	probe	HTTP_ERR 500 Internal Server Error (2026-12-31)	https://sdmx.ilo.org/rest/data/ILO,DF_EAR_EHRM_SEX_DSB_CUR_NB,/all?format=csv
+JO118_ILO_DF_EMP_TEMP_SEX_SKS_DSB_NB	probe	HTTP_ERR 500 Internal Server Error (2026-12-31)	https://sdmx.ilo.org/rest/data/ILO,DF_EMP_TEMP_SEX_SKS_DSB_NB,/all?format=csv
+JO118_ILO_DF_CLD_XGPB_SEX_AGE_NB	probe	HTTP_ERR 403 Forbidden (2026-12-31)	https://sdmx.ilo.org/rest/data/ILO,DF_CLD_XGPB_SEX_AGE_NB,/all?format=csv
+JO118_GHO_CCO_3	probe	EMPTY_RESULTSET 200 declared array_path resolved to an empty array (2026-12-31)	https://ghoapi.azureedge.net/api/CCO_3
+JO118_GHO_MENING_2	probe	EMPTY_RESULTSET 200 declared array_path resolved to an empty array (2026-12-31)	https://ghoapi.azureedge.net/api/MENING_2
+JO118_GHO_NUTRITION_2005	probe	EMPTY_RESULTSET 200 declared array_path resolved to an empty array (2026-12-31)	https://ghoapi.azureedge.net/api/NUTRITION_2005
+JO118_GHO_SE_PRE_PARTN	probe	EMPTY_RESULTSET 200 declared array_path resolved to an empty array (2026-12-31)	https://ghoapi.azureedge.net/api/SE_PRE_PARTN

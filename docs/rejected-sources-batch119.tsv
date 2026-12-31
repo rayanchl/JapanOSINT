@@ -1,0 +1,315 @@
+id_or_dataset	beat_or_host	stage	reason
+distances-between-railway-stations-and-number-of-railway-stations-and-number-of-	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 34 exported records: no per-record identity to key or order on
+electrical-energy-sold-by-consumption-type-gwh-	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 144 exported records: no per-record identity to key or order on
+foreign-direct-investment	datasource.kapsarc.org	sweep	export failed: OSError: export ran to 3.4 GB for a dataset declaring under 9,000 records
+household-environment-statistics	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 8861 exported records: no per-record identity to key or order on
+hydro-power-plant	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 837 exported records: no per-record identity to key or order on
+india-gas-power-plants-1965-2016-and-proposed	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 285 exported records: no per-record identity to key or order on
+india-refinery-capacity	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 360 exported records: no per-record identity to key or order on
+meteoroloical-conditions2	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 117 exported records: no per-record identity to key or order on
+number-of-wastewater-treatments-plants-daily-designed-actual-hydraulic-flow-volu	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 2318 exported records: no per-record identity to key or order on
+quantity-of-produced-water-by-authority	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 762 exported records: no per-record identity to key or order on
+saudi-arabia-electricity-stat-1992-2009	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 495 exported records: no per-record identity to key or order on
+solor-pv-dataset	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 1967 exported records: no per-record identity to key or order on
+the-circular-carbon-economy-index-2025-copy	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 252 exported records: no per-record identity to key or order on
+the-total-number-of-passengers-and-public-transport-trips-within-cities-by-year-	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 1934 exported records: no per-record identity to key or order on
+time-series-of-wholesale-price-index-by-section-2014-100	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 1146 exported records: no per-record identity to key or order on
+tourism-establishments-survey	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 2125 exported records: no per-record identity to key or order on
+wind-solar-energy-data	datasource.kapsarc.org	sweep	no combination of up to 6 sortable non-null fields is distinct over the 7564 exported records: no per-record identity to key or order on
+02-results-of-private-schools-reviews	www.data.gov.bh	sweep	no combination of up to 6 sortable non-null fields is distinct over the 236 exported records: no per-record identity to key or order on
+accommodation-data-by-segment-date-and-key-metrics-supply-demand-occupancy-adr-revpar	www.data.gov.qa	sweep	export failed: ValueError: export not a non-empty array
+annual-mean-levels-of-fine-particulate-matter-pm10-in-cities-population-weighted0	www.data.gov.qa	sweep	export failed: OSError: curl rc=35 http=000
+index-of-agricultural-production-by-base-year-crop-group-and-crop	www.data.gov.qa	sweep	export failed: OSError: curl rc=35 http=000
+museum-collections-and-exhibits	www.data.gov.qa	sweep	export failed: ValueError: export not a non-empty array
+qu-graduated-students-per-semester-fall-2015-till-spring-2024	www.data.gov.qa	sweep	no combination of up to 6 sortable non-null fields is distinct over the 3870 exported records: no per-record identity to key or order on
+qu-registered-students-per-semester-fall-2015-till-spring-2025	www.data.gov.qa	sweep	no combination of up to 6 sortable non-null fields is distinct over the 7538 exported records: no per-record identity to key or order on
+specialized-training-courses-implemented-by-legal-and-judicial-studies-center1	www.data.gov.qa	sweep	no combination of up to 6 sortable non-null fields is distinct over the 978 exported records: no per-record identity to key or order on
+sports-facilities-by-type-and-agency0	www.data.gov.qa	sweep	no combination of up to 6 sortable non-null fields is distinct over the 2700 exported records: no per-record identity to key or order on
+df1b8d18-71b0-4796-a3f7-318f6cc05469	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+ebb238f8-e26d-4050-8ccb-c26a0354f3b9	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+92e7d48a-3b3d-4d53-8155-eb6b2c7d77f4	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+59a84af2-a055-4948-95d3-00158fd63b8f	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+429569a3-8e33-43dd-a03d-2bdd8dd5c6ae	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+7c6f6bec-6c85-425a-acd7-921c2bab10c9	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+f256b329-db0c-4a48-be1d-46acc95771bc	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+e18661c5-a7ab-4d01-a598-faff295714fb	acikveri.konya.bel.tr	sweep	datastore table of 292984 rows left for a cycled row
+1a177e95-427b-498d-877e-9b51a557f2e4	acikveri.konya.bel.tr	sweep	datastore table of 355962 rows left for a cycled row
+452c75ce-1bed-4692-a9ca-53d918eb36ca	acikveri.konya.bel.tr	sweep	datastore table of 390002 rows left for a cycled row
+f407fb9d-3509-4be2-adce-86efd3f0c4f0	acikveri.konya.bel.tr	sweep	datastore table of 321457 rows left for a cycled row
+f312f916-1146-4d8f-9eaa-5485b2ce1a08	acikveri.konya.bel.tr	sweep	datastore table of 203940 rows left for a cycled row
+f5a692a0-a5cf-4751-9e21-be88d568dbcf	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+567b3423-d500-4111-823c-80c878d8bc3d	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+e8eae338-fbdd-4421-a9f6-df19c43f22d9	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+a787d589-7542-4a1f-addd-5b27546b88e3	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+1994ab33-431f-4d13-9adb-11014ada04aa	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+d5e360a9-959c-43eb-920d-f00e6abea601	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+fce7ac9d-3fe2-4b52-9fb6-879ca075080c	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+400ccc69-3952-4b70-8b33-7663f7380a36	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+21240fb8-5551-4c11-a449-344d1d7cd2fb	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+db7a168a-ad45-408a-9967-a89643ccfcb7	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+b3f89ca7-5d47-4055-90f1-060eaede0e52	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+02ad1e30-b6dc-489a-a735-7bedee8816eb	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+b230fcab-a85f-4161-83e1-d24a27ae43b5	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+ab98aa9b-5ec4-4d71-8b91-10c6e222acd7	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+8b5d695a-ed61-47f3-89e3-0cf042a15677	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+2c9c38e1-df9a-42c3-a069-32754ddb0366	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+c36ba87f-1e41-4dc9-9036-9fced6ebfb85	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+0eabde40-3542-4696-b67b-8b867e3fea46	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+8ba45e8f-718a-474a-97ff-36b8a58c3c96	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+8d35b321-c452-42cd-ad63-e4c6605096b6	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+985f0972-b9be-4838-abf8-76ab4380f2bf	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+4049a3f4-6806-4f3c-b9e0-b06dbdd4f24e	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+d5d0431c-b123-42a8-9f91-3e796dcb9316	acikveri.konya.bel.tr	sweep	datastore table of 877855 rows left for a cycled row
+d1fccb58-e2a5-497d-b9ba-5a4aaf9e482a	acikveri.konya.bel.tr	sweep	datastore table of 888994 rows left for a cycled row
+7b4e0968-8c63-4df8-b5ad-cd456704f4d3	acikveri.konya.bel.tr	sweep	datastore table of 846490 rows left for a cycled row
+b40fb0b1-f4d2-4bb5-9b93-91749faf4e1d	acikveri.konya.bel.tr	sweep	datastore table of 886722 rows left for a cycled row
+239eba02-a6a5-485f-8b7d-9bd6791309b0	acikveri.konya.bel.tr	sweep	datastore table of 675382 rows left for a cycled row
+7b9f9a1a-3cbb-4abe-9169-cb886022dc1f	acikveri.konya.bel.tr	sweep	datastore table of 680486 rows left for a cycled row
+704ac17d-1adb-44bd-9deb-9cc5c3efd59f	acikveri.konya.bel.tr	sweep	datastore table of 793958 rows left for a cycled row
+edeeb272-dc41-4bb9-8cd5-4c18925ec830	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+348b9861-b614-4736-85fd-0ee3c95b445d	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+b1e7ae53-7c91-400e-b5b0-31848d2f3f92	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+17c66da6-d98f-442c-a0fe-c8db34b6d20e	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+5cea4954-b71f-40cf-8ef1-b90b9cd76f8c	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+3ff81869-3fe8-4ac1-aa62-6abdaf15024e	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+0e69eb55-12a6-4a0f-8d97-1b206e59d14b	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+87bb28e4-af78-427d-9f71-1ceabfe6d338	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+c41280e4-683d-4139-873e-c91d2b609168	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+610cbf44-9856-40ea-b0be-1bb36fd86b6a	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+8b899c7a-d5a0-4f34-964d-369df57337ba	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+7cb510de-b51e-43cf-8514-7f86973599ad	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+897127eb-5b68-4272-a0ac-3eeb49256a2c	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+8a54dc39-6896-4f8d-9421-aa160ee34494	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+e8a76855-8c24-4f07-85de-39e37b44f784	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+e1f2c1c8-e939-4831-baa6-59e28dc7f8b1	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+c6ec2c5d-2a18-406b-b51b-25167890ba7a	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+52303274-6546-4ac8-bc6a-bc9b3f13b4ea	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+3e43ad61-7ebf-426d-a720-e6701f9ecd3e	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+4961c086-02ac-40ea-910f-4c2be967e083	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+62527f85-322d-4d44-8c3f-cb9c305559fe	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+08f95cc3-d954-4dcc-b7d8-b2287def1def	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+edbe770c-6170-467d-ab77-a7dd70c8931c	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+7f7fbc0b-7d6e-4504-b1e7-73128ebe77e6	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+0e04ac7e-a43b-4023-acee-b678442b7391	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+861b069c-f3f0-4e62-8a81-20d1e4af741a	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+d1c6d18a-a061-45e4-a36b-478c3fe91086	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+4868a63b-f5bb-464c-9c17-c56ba110e6cd	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+8de7d99e-40b4-422a-af8d-89599722da42	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+345e4fa9-c908-4d98-9a0a-7b3710b70b44	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+24a927b6-bb8f-4c36-a10e-56c7974c851d	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+07632739-d8b7-4840-9538-9201322907b9	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+527b53fb-89cf-41fe-96da-c12f5974f1b3	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+ecc84dac-bb71-4cbe-b857-f6ca77e039a7	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+8fe8a0df-f1cf-4750-a559-57142965f84f	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+5c866e53-6f3c-4519-8679-b4dce55237a5	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+33192acd-c692-474d-bf2b-035ddd40ec3a	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+3515941e-58fa-474e-a524-3db48e872e16	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+3564aa47-a7ee-401a-97e2-e66c8eb486a7	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+b599118b-373a-40d5-a954-93bbca7295d0	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+2b4aba3c-3d42-4406-ab57-a83deab5090e	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+dee4cf43-2602-4f5e-a52e-0a53b234eaf1	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+f2707f67-df7f-48a1-b183-30c38a894b17	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+7ccb52c1-72ac-42d1-af22-badec6eafa6f	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+866b9a9a-dc6a-4e43-a9b6-54491ade7930	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+8f1f2cdf-de7a-4656-9451-585d98c4d16a	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+af9f813c-b784-477a-ac34-34ff6907c2c5	acikveri.konya.bel.tr	sweep	datastore_search refused: JSONDecodeError Expecting value: line 1 column 1 (char 0)
+b99d722a-d418-4f44-8909-b030a40b402f	acikveri.konya.bel.tr	sweep	datastore table has 4 rows (under 5) or no _id
+b6179d98-6a51-4e83-9e0f-7e303ec78e07	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+8420f697-3477-4806-9f94-3397990c6b70	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+3d008c79-2aa5-44f4-bfe0-84c5e7873b1d	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+f5203957-6e42-411d-a849-dca79cb104b5	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+d254e70c-3d76-4f7c-871b-abf9d3ef8c85	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+83ab3201-071d-4935-8aa9-c754957c19b1	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+adc6a3b5-0d37-4242-abca-9b9846ac3733	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+8ceebf44-a091-48c7-99e6-e8bfad78455e	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+460a1b7c-180d-4e60-8357-84d47b390d75	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+89cc4175-8362-4a2f-9a6a-c5dcbb8100c3	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+e94b298c-becf-4dae-aa2c-bce5f5aabf85	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+532c336b-b3b4-42f9-ae46-44d0597e3ff9	acikveri.konya.bel.tr	sweep	datastore table of 121840 rows left for a cycled row
+510273a7-adc0-4cd1-9fbf-cf8034cf6f1f	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+557e6647-5087-405e-a4bb-e0388ea26f6f	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+a7d912a6-a7ec-4ed2-acc5-b4bb0c6d2bd7	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+3a6b41f6-ba3e-4919-b82a-6c4ae5a7001f	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+0a377933-49b1-44fa-8dd7-3ed504e51e8c	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+b6598905-bf58-47ef-b9ef-80b51e3cd3c3	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+44af884f-7258-4ae3-b411-40615f540882	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+721d824a-d4f0-42cb-918c-5495c57fe25c	acikveri.konya.bel.tr	sweep	datastore table of 170858 rows left for a cycled row
+e58ba922-a9c9-4252-a625-2e1f29587add	acikveri.konya.bel.tr	sweep	datastore table of 147132 rows left for a cycled row
+8b2e4a82-a504-4a27-89ed-dc96f7907672	acikveri.konya.bel.tr	sweep	datastore table of 171612 rows left for a cycled row
+c0f76a42-21ce-4c5e-8706-2c522ba8c3ae	acikveri.konya.bel.tr	sweep	datastore table of 174074 rows left for a cycled row
+b4345a4d-b9fd-4e91-bbd7-d5213e0920de	acikveri.konya.bel.tr	sweep	datastore table of 173848 rows left for a cycled row
+2ec05f30-9c5a-44ff-9706-9a2ade6799d1	acikveri.konya.bel.tr	sweep	datastore table of 171545 rows left for a cycled row
+79604c57-2864-41ce-bfc4-8db2bce42522	acikveri.konya.bel.tr	sweep	datastore table of 252616 rows left for a cycled row
+1faf6181-9dd2-4d20-9d53-66780cf5f48d	acikveri.konya.bel.tr	sweep	datastore table of 247080 rows left for a cycled row
+d2adcc12-89b9-49fe-bb65-c8c3bdb12ee8	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+7fe13aa0-1cd3-44b1-9a5f-796bd6e9cdbe	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+fc595784-a18d-4b25-acb0-ea0b76388e49	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+f5322aa6-5d54-4ca6-b6ca-4e2fbacbb5b6	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+37a679e4-f050-4acf-9b33-d72c020c1c29	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+5f9a9801-623d-49ce-993d-7d96b1f3c0a9	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+10d6de53-a88d-430d-93a4-80d76c46457d	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+ce42a80f-36ba-4b1f-bc23-3db1043c94bf	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+ead0c65c-149e-4559-be4d-48ca3526c348	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+0501e038-5abe-4335-b6b2-8234759f539e	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+01be8a8a-03e4-4351-83b2-385cb0e690d6	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+259742d6-5ec7-4a72-aafb-074572e5af03	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+0b18deec-b7d1-4f4f-8fdc-b0927c2423c1	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+6714a2bc-69fa-41a7-8fae-f007f26aedb0	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+42c26846-b04b-4219-a241-ff02796352ea	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+e7f71807-85ef-4bb6-adc7-cb4875eb20f6	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+f70c64cd-6a7f-4eed-9fe1-8212113883cf	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+3b9b77a3-c5d7-4abf-8db2-e238b0eed594	acikveri.konya.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+37753933-387b-4297-9b22-e1802fc15129	acikveri.konya.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+af1197b2-b7cb-4f84-9ba9-84df17b946aa	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+67e55be9-c1cb-428d-a4ae-e9b52e9bdcf6	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+dc26aaed-5c79-4807-a8bc-9114f06ac161	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+1a5308a3-d0e1-47d1-9380-7780424c8cea	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+ec5c4f57-d662-4fde-ac19-e2103267d1ff	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+a0c4dfef-9c15-44db-8436-3cc295b24b68	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+2048a775-b66e-4964-924c-063d468586af	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+b016533e-37d7-4dbb-ae16-b76564f6e0ba	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+e263c3eb-730e-4e75-9437-02f7df497921	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+7284bee4-8088-42ad-9ed4-1495f46a7b21	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+4fc6b405-5fdb-48b5-9d80-46197763ec9d	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+579906d1-8243-4d5e-886b-788c53250d74	acikveri.konya.bel.tr	sweep	datastore table has 4 rows (under 5) or no _id
+2d8a91ac-28b4-4ecd-b6a8-8fbb98e4c4ca	acikveri.konya.bel.tr	sweep	datastore table has 4 rows (under 5) or no _id
+1898dcde-7330-4447-b17a-4d1f7accf98f	acikveri.konya.bel.tr	sweep	datastore table has 4 rows (under 5) or no _id
+41d08282-ce5a-4d7c-a881-245f1a4743a1	acikveri.konya.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+524dfdd1-ac35-494a-9283-9a0ee6f0edf5	acikveri.konya.bel.tr	sweep	datastore table has 4 rows (under 5) or no _id
+7c10292d-ba1a-43c2-83cb-1bb23177caf0	acikveri.konya.bel.tr	sweep	datastore table has 4 rows (under 5) or no _id
+b3c07894-8491-4625-b70f-8604887fb45a	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+cfe27540-3e03-4a63-a445-10ac95e930ed	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+ed97b4d1-532d-46cb-ac38-382a99d90719	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+cb9aed30-1515-4c09-9bff-f27ac95b30cc	acikveri.konya.bel.tr	sweep	datastore table has 4 rows (under 5) or no _id
+66ba82f8-0fb1-4306-899e-2ac9e5ebc4e1	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+855a9d76-1a27-4ef3-a93f-cd5189449310	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+04d3b3a7-6137-4462-acf8-7841d89a5f9e	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+bd590a6f-5ae6-47f3-ad97-c8c2542b3371	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+aa47f04f-bb78-4958-9a1e-72cbfe88fe90	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+e530fba2-e69c-4b4a-a5f0-765eac66911b	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+bafc0b1b-6ed8-44ae-954c-562c9179f1b7	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+9107f5ad-aeef-416a-9aa5-397c4cbfbdbc	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+93dd8b19-f659-4e77-bd56-02bab77d90a6	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+3f595cbc-fbe4-4da1-9b20-625560793b4a	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+ffe26bb0-3baf-4576-bc89-061ae5b7fbc1	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+159074b1-06f2-4f60-944a-0b5f2760d260	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+53cbfc6a-f64d-4988-b5e7-b184c9d2ad60	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+b2b1b84a-09a7-4b59-88dc-27c85ad8ebd5	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+0242b595-0d84-4e0a-813e-69e4e41b3fac	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+f13c9600-cac7-4863-aa85-4d61464be55f	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+462b6234-5a0d-4ebc-86f8-f2bdd24ae8f9	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+4311c8a8-741c-4f1e-910f-4293a1fb2f15	acikveri.konya.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+6c76de9f-1155-456b-a5a4-c7ce0a59e934	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+c5cff146-c3f6-4c72-bfca-88369515cee9	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+76e5c8ed-7e11-4b0b-831a-50057deceed2	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+da631ca4-e6d0-4d84-aa42-32ba8739a208	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+3f19dbea-cd14-4db6-95d2-c859ca013ef6	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+dc42ba40-09d4-4ae1-bfce-4c980786f6d7	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+03d58a7b-bcd3-4420-9ee2-250a388df737	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+2a6e6db2-1a82-4106-96f1-2ae5dbf4c0fc	acikveri.gaziantep.bel.tr	sweep	datastore table of 133587 rows left for a cycled row
+d6acb818-321b-48ba-9291-aea022536b32	acikveri.gaziantep.bel.tr	sweep	datastore table has 1 rows (under 5) or no _id
+feab6b56-4b5a-49a1-bb2b-4dd704490e19	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+d19e4901-7864-422f-984b-33e2f85f1cf1	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+870b800a-5f42-4af1-bf63-58fce69f6a7f	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+7577b9e8-896f-4251-98e9-e8b3968d2b20	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+0efe098f-1154-4ea2-9dbc-113b330110f4	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+3911419f-ba83-4d84-b5ad-434a56f117df	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+721ceb6e-86cf-45cd-8db3-352365065197	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+bb7274fc-444c-471c-959e-25c18018aef1	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+0b006e94-1c49-4db3-b691-2ff5a0eb0816	acikveri.gaziantep.bel.tr	sweep	datastore table has 0 rows (under 5) or no _id
+034d4597-9f32-4bf3-9d14-71d7a911abed	acikveri.gaziantep.bel.tr	sweep	datastore table has 0 rows (under 5) or no _id
+7f88b341-c5fa-498f-b0c9-7064508e6b67	acikveri.gaziantep.bel.tr	sweep	datastore table has 0 rows (under 5) or no _id
+7967474d-9ea4-4d89-8410-1bedc4772c43	acikveri.gaziantep.bel.tr	sweep	datastore table has 1 rows (under 5) or no _id
+26e2e839-7190-490b-9d1e-2f616267048b	acikveri.gaziantep.bel.tr	sweep	datastore table has 1 rows (under 5) or no _id
+c575bb3b-e2dc-4107-a6ae-7b3ce4304777	acikveri.gaziantep.bel.tr	sweep	datastore table has 0 rows (under 5) or no _id
+66427d59-be34-48fd-ac03-b5d93e5844c3	acikveri.gaziantep.bel.tr	sweep	datastore table has 2 rows (under 5) or no _id
+4c9393c2-d725-4d2e-baf7-6cceaa418c8a	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+c9e0bc0c-3692-4bce-b621-c1d37b418865	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+b33eeb11-c762-4e74-a93f-76e5c0f6e832	acikveri.gaziantep.bel.tr	sweep	datastore table has 0 rows (under 5) or no _id
+5f2baaf4-0b91-4df3-868d-0aec69db58e6	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+aeb55a5f-6ee4-4d60-8352-2d42f48aa6c7	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+3727b5cf-3751-436d-a140-7e9585526eda	acikveri.gaziantep.bel.tr	sweep	datastore table has 0 rows (under 5) or no _id
+044fc8e8-a697-4089-9f28-51e0817165fe	acikveri.gaziantep.bel.tr	sweep	datastore table has 0 rows (under 5) or no _id
+d354f717-87a3-4e33-ad3f-d5c01094b26f	acikveri.gaziantep.bel.tr	sweep	datastore table has 0 rows (under 5) or no _id
+deeb7fd2-5bf4-40d1-b11b-dda485ebdeba	acikveri.gaziantep.bel.tr	sweep	datastore table has 0 rows (under 5) or no _id
+117770ac-4208-4bd1-ae77-8639761d7463	acikveri.gaziantep.bel.tr	sweep	datastore table has 0 rows (under 5) or no _id
+569a9b1d-816d-4420-9966-d55de9c919ba	acikveri.gaziantep.bel.tr	sweep	datastore table has 0 rows (under 5) or no _id
+a6e9f38e-6631-467c-b393-403d2ad1f05d	acikveri.gaziantep.bel.tr	sweep	datastore table has 0 rows (under 5) or no _id
+41570974-32cb-4cac-bec8-793b3e7f6057	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+53c18b98-2d85-42e9-b899-c67aa2f326a4	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+54018ed7-b012-4731-a662-21f3eb58a505	acikveri.gaziantep.bel.tr	sweep	datastore table has 0 rows (under 5) or no _id
+fe536277-232d-46b7-b920-3180ece50dc0	acikveri.gaziantep.bel.tr	sweep	datastore table has 2 rows (under 5) or no _id
+b3a0fe84-c384-48b0-b05d-63dc70e01734	acikveri.gaziantep.bel.tr	sweep	datastore table has 2 rows (under 5) or no _id
+964bc392-1a98-4fe7-864a-94b0813ecc09	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+4c5e066f-4f02-451c-b088-680afcbfb0d8	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+bd8bae68-71c7-4410-856c-6e46f50b9346	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+02e3bde8-c991-47f6-9e25-4674aa23fcb2	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+a0420223-d95b-40ba-8a0e-3f9d66603d0f	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+8b6b9040-d8b0-4bb8-81c4-c692c0de2746	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+a1fe15a0-9aa4-471d-8ac1-45d0e6556941	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+5ef1ba30-bcfa-489f-b2a8-f814f06cf8df	acikveri.gaziantep.bel.tr	sweep	same package, row count and columns as another datastore resource of the package (the CSV and XLSX of one table): one is kept
+e3104b64-85e9-4412-ba60-7db3b36bf419	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+b28c1c85-536b-459a-8caf-f112ac74cab4	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+ae81ff7d-1e6f-4cd7-9797-4609dc26e1aa	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+2542b574-a6e8-4b70-a598-7e1120e76bd0	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+4f352c3c-b772-4e6a-b4e5-2b86c9067010	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+c3ddb1b2-8214-4ecf-a034-10488d70cc3a	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+497276ac-4d44-4458-8c4a-32dd24b46d60	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+f15ae4d4-5446-4fb2-89a7-6c25c4132f1a	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+b683dfad-c765-4d54-bb4e-6913a67e13cf	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+3ebba9a1-b376-4c79-80c1-62f952bd64fc	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+bc91d909-7f41-443c-aab3-9d76f86f0341	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+ed760d83-8226-46f4-af80-8a7b14cd81c4	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+1b14cecc-cd9b-4cf1-8cd6-10af112932ae	acikveri.gaziantep.bel.tr	sweep	datastore table has 4 rows (under 5) or no _id
+47cc8e4f-b29a-47a1-b3ab-d9f0edf4193a	acikveri.gaziantep.bel.tr	sweep	datastore table has 4 rows (under 5) or no _id
+174f3013-bf45-434b-92ae-c901e2a0061f	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+d49b02c5-fa7a-4dda-b85c-800109e95eba	acikveri.gaziantep.bel.tr	sweep	datastore table of 109485 rows left for a cycled row
+0aa80a2d-4de8-4756-bc3c-01b853cb2443	acikveri.gaziantep.bel.tr	sweep	datastore table has 2 rows (under 5) or no _id
+ab1f61b0-2266-41bd-9e16-1db9e59241fd	acikveri.gaziantep.bel.tr	sweep	datastore table has 2 rows (under 5) or no _id
+107e7ec4-212c-4ed4-9be5-5effea4c92be	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+a45e171f-aec4-438d-bc3e-851dc1a5a9c9	acikveri.gaziantep.bel.tr	sweep	datastore table has 1 rows (under 5) or no _id
+a3b4e1fe-af3c-4dab-bc63-4bfc3ff27c37	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+67e7f76f-747f-4413-bc13-33925daf50b4	acikveri.gaziantep.bel.tr	sweep	datastore table has 2 rows (under 5) or no _id
+512caa4e-8532-4d49-829b-22842f2181de	acikveri.gaziantep.bel.tr	sweep	datastore table has 4 rows (under 5) or no _id
+684229a5-ff4e-4451-8f30-d72010ae3133	acikveri.gaziantep.bel.tr	sweep	datastore table has 1 rows (under 5) or no _id
+733965ab-5824-499b-88b0-2fc8564c4c18	acikveri.gaziantep.bel.tr	sweep	datastore table has 1 rows (under 5) or no _id
+5bd682e5-8c25-483a-9021-7e61fef12a40	acikveri.gaziantep.bel.tr	sweep	datastore table has 0 rows (under 5) or no _id
+bde798b4-693e-472f-bbc7-fdcdbb461536	acikveri.gaziantep.bel.tr	sweep	datastore table has 2 rows (under 5) or no _id
+b46534ec-daf5-4799-88b3-fe3c217316b3	acikveri.gaziantep.bel.tr	sweep	datastore table has 2 rows (under 5) or no _id
+34e4ab84-2d02-4818-90a1-1b50ad86d4ff	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+f94149a7-a91f-4cb4-a717-1903bf4ef3f1	acikveri.gaziantep.bel.tr	sweep	datastore table has 3 rows (under 5) or no _id
+c6dcd60f-9333-48e1-9009-aff49d8ddd90	acikveri.gaziantep.bel.tr	sweep	datastore table has 0 rows (under 5) or no _id
+(3,670 datastore resources)	admin.opendata.az	sweep	datastore_search did not answer JSON for any resource asked on 2026-12-31 (NOT MEASURED, host unreadable from this container that day): no row written
+JO119_ODSKS_4BEE08F797	-	exclusions	DUP-ENDPOINT: already read by collectors/pivot/table/hp3b19_mena.c
+JO119_KNS_DOCUMENTISRAELLAW	-	probe	EMPTY_RESULTSET: the entity set answers odata.count 0 (read twice 2026-12-11), an honest empty with nothing to emit
+JO119_KNS_VIEWVOTERSLTSHDRAPPROVED	-	probe	EMPTY_RESULTSET: the view answers odata.count 0 (read twice 2026-12-11), an honest empty with nothing to emit
+JO119_OKNP_MEMBER_BY_NAME	-	probe	FILTER_UNCHECKED: the service answers an impossible entity with HTTP 422, so the filter could not be judged and the row is not PASS
+JO119_OKNP_MEMBER_VOTES	-	probe	FILTER_UNCHECKED: the service answers an impossible entity with HTTP 422, so the filter could not be judged and the row is not PASS
+JO119_OKNP_MEMBER_PRESENCE	-	probe	FILTER_UNCHECKED: the service answers an impossible entity with HTTP 422, so the filter could not be judged and the row is not PASS
+JO119_OKNP_MEMBER_COMMITTEE_MEETINGS	-	probe	FILTER_UNCHECKED: the service answers an impossible entity with HTTP 422, so the filter could not be judged and the row is not PASS
+JO119_OKNP_POSITIONS_BY_PERSON	-	probe	FILTER_UNCHECKED: the service answers an impossible entity with HTTP 422, so the filter could not be judged and the row is not PASS
+JO119_KNS_BILLHISTORYINITIATOR	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_BILLINITIATOR	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_BILLSPLIT	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_BILLUNION	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_CMTSITECODE	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_DOCUMENTAGENDA	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_DOCUMENTBILL	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_DOCUMENTCOMMITTEESESSION	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_DOCUMENTLAW	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_DOCUMENTPLENUMSESSION	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_ISRAELLAWBINDING	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_ISRAELLAWCLASSIFICIATION	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_ISRAELLAWMINISTRY	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_ITEMTYPE	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_JOINTCOMMITTEE	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_LAWBINDING	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_MKSITECODE	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_PERSONTOPOSITION	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_POSITION	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_STATUS	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_KNS_VOTERESULTTYPE	-	engine	HTTP 474 (knesset.gov.il WAF refuses this container's egress: 21 of 21 engine runs 2026-12-19, 2 of 3 direct requests 2026-12-31): NOT MEASURED, not shipped. The same entity sets are read through the Open Knesset mirror in beat oknesset
+JO119_ODSQA_F8A2A5D2E9	odsqatar	probe	probe NET_ERR http=0 [Errno 104] Connection reset by peer | https://www.data.gov.qa/api/explore/v2.1/catalog/datasets/number-of-students-by-level-of-education-grade-type-of-education-nationality-and-gender/records?limit=100&offset=0&order_by=number_of_students%20asc%2Cyear%20asc%2Cgrade%20asc%2Ctype_of_education%20asc%2Cnationality%20asc%2Cgender%20asc
+JO119_ODSBH_24930B26F8	odsbahrain	probe	probe NET_ERR http=0 [Errno 104] Connection reset by peer | https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/07-number-of-school-graduates-by-educational-level-school-sector-and-sex/records?limit=100&offset=0&order_by=year%20asc%2Clevel_of_education%20asc%2Cschool_sector%20asc%2Csex%20asc
+JO119_OBK_UNITED_SPENDING	budgetkey	engine	engine OK emitted=130 stored=129 | https://next.obudget.org/api/query?query=SELECT%20%2A%20FROM%20united_spending%20WHERE%20entity_id%3D%27{qsql}%27%20OR%20entity_name%20ILIKE%20%27%25{qsql}%25%27%20ORDER%20BY%20entity_id%2Cpayer%2Ctitle%2Cspending_type%2Cmin_year%2Cmax_year%2Camount%2Camount_committed&page=0
+JO119_OKN_COMMITTEES_KNS_CMTSITECODE	oknesset	engine	engine OK emitted=720 stored=718 | https://backend.oknesset.org/committees_kns_cmtsitecode/list?limit=1000&offset=0

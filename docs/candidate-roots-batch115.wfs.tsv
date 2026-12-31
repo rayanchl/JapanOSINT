@@ -1,0 +1,5 @@
+# url<TAB>label<TAB>cc  (WFS endpoints asked)
+https://geo.rae.gr/geoserver/ows	RAE (Regulatory Authority for Energy, Greece)	gr
+https://services.bioportal.hr/wfs	Bioportal (Croatian Ministry of Environment, nature protection information system)	hr
+https://prostor.zgs.gov.si/geoserver/ows	ZGS (Slovenia Forest Service)	si
+https://gsavalik.envir.ee/geoserver/ows	Estonian Environment Agency (Keskkonnaagentuur)	ee
