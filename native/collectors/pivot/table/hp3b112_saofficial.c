@@ -56,6 +56,7 @@ static const hp_source HP3B112_SAOFFICIAL[] = {
     .record_type = "statistics-record",
     .tags = "\"sri-lanka\",\"lk\",\"statistics\",\"microdata\",\"nada\",\"census\",\"search\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .accepts = "text",
     .url = "https://nada.statistics.gov.lk/index.php/api/catalog/search?ps=100&sort_by=idno&sort_order=asc&sk={q}",
     .array_path = "result.rows",
     .date_keys = "changed",
