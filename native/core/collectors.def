@@ -266,7 +266,7 @@ COLLECTOR("pk_politics", "Pakistan — politics", NULL, NULL, "grp_government") 
 COLLECTOR("usgov_other", "United States — other .gov (untyped)", "米国 — その他 .gov", NULL, "grp_government")  /* 1 src; government 1 */
 COLLECTOR("world_gis_elections_admin", "World / publisher not attributable GIS — elections, precincts & wards", "世界・提供者不明 GIS — 選挙・投票区", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_government")  /* 1 src; government 1 */
 
-/* Law, courts, legislation & IP: 48 collector(s), 7944 sources */
+/* Law, courts, legislation & IP: 50 collector(s), 8201 sources */
 COLLECTOR("hp3b95_uscourts", "USA — court opinions, dockets & oral arguments (batch 95)", "米国 判決・訴訟記録・口頭弁論", NULL, "grp_legal")  /* 1983 src; legal 1983 */
 COLLECTOR("itgov_ordini", "Italy — professional orders & colleges", "イタリア — 職業団体", "Ordini and collegi of physicians, engineers, architects, accountants, nurses; notarial councils.", "grp_legal")  /* 746 src; legal 746 */
 COLLECTOR("hp3b95_eueast", "Nordics & Central/Eastern Europe — court decisions, case registers & gazettes (batch 95)", "北欧・中東欧 判決・事件登録・官報", NULL, "grp_legal")  /* 582 src; legal 575, police 7 */
@@ -280,8 +280,10 @@ COLLECTOR("hp3b95_jplegal", "Japan — court notices, police wanted & missing no
 COLLECTOR("hp3b102_jplegal2", "Japan — courts, enforcement, sanctions, PEP and regulatory discipline (batch 102)", NULL, NULL, "grp_legal")  /* 277 src; legal 113, disciplinary 96, procurement 28 */
 COLLECTOR("hp3b95_eusouth", "Southern Europe — gazettes, court decisions, procurement & appointments (batch 95)", "南欧 官報・判決・調達・任命", NULL, "grp_legal")  /* 271 src; legal 202, business 68, government 1 */
 COLLECTOR("us_legal", "United States — legal", NULL, NULL, "grp_legal")  /* 190 src; legal 190 */
+COLLECTOR("hp3b103_uscourts", "United States — courts, law and public-safety records (batch 103)", NULL, NULL, "grp_legal")  /* 153 src; legal 145, public-safety 8 */
 COLLECTOR("legal", "Legal", "法務", NULL, "grp_legal")  /* 137 src; parliament 72, courts 45, gazette 7 */
 COLLECTOR("frgov_ordres", "France — professional orders & chambers", "フランス — 職業団体・会議所", "Orders of physicians, lawyers, notaries and architects; chambers of trades and of commerce.", "grp_legal")  /* 128 src; legal 128 */
+COLLECTOR("hp3b103_usfedreg", "United States — federal regulatory and enforcement records (batch 103)", NULL, NULL, "grp_legal")  /* 104 src; environment 61, safety 17, legal 13 */
 COLLECTOR("hp3b22_breachcat", "Data-protection decisions (GDPRhub) & breach databases (batch 22)", NULL, NULL, "grp_legal")  /* 91 src; legal 90, cyber 1 */
 COLLECTOR("hp3b102_jplic", "Japan — license, permit and professional registers (batch 102)", NULL, NULL, "grp_legal")  /* 85 src; legal 63, environment 19, government 3 */
 COLLECTOR("wdgov_legislatures_courts", "World — legislatures & courts", "世界 — 議会・裁判所", NULL, "grp_legal")  /* 71 src; government 71 */
@@ -316,7 +318,7 @@ COLLECTOR("nl_legal", "Netherlands — legal", NULL, NULL, "grp_legal")  /* 1 sr
 COLLECTOR("ph_legal", "Philippines — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 COLLECTOR("sk_legal", "Slovakia — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 
-/* Companies, finance & markets: 114 collector(s), 8042 sources */
+/* Companies, finance & markets: 117 collector(s), 8480 sources */
 COLLECTOR("hp3b49_jpwpcci", "Japan — chambers of commerce & industry (batch 49)", "日本 商工会議所", NULL, "grp_corporate")  /* 1021 src; business 1021 */
 COLLECTOR("hp3b42_jpcptcorp", "Japan — company sites, WordPress custom post types (batch 42)", "日本 企業サイト カスタム投稿", NULL, "grp_corporate")  /* 905 src; corporate 905 */
 COLLECTOR("hp3b95_filings", "Corporate filings, exchange disclosures, central-bank data & crypto (batch 95)", "企業開示・取引所開示・中央銀行データ・暗号資産", NULL, "grp_corporate")  /* 651 src; finance 651 */
@@ -328,9 +330,12 @@ COLLECTOR("hp3b42_jpusers", "Japan — company sites, WordPress authors (batch 4
 COLLECTOR("hp3b49_jpwpcommerce", "Japan — corporate-tax associations 法人会 (batch 49)", "日本 法人会", NULL, "grp_corporate")  /* 259 src; business 259 */
 COLLECTOR("hp3b67_socrata_economy", "Socrata (b67): economy & business datasets", "Socrata (b67): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 246 src; open-data 246 */
 COLLECTOR("hp3b66_socrata_economy", "Socrata (b66): economy & business datasets", "Socrata (b66): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 223 src; open-data 223 */
+COLLECTOR("hp3b103_usmoney", "United States — awards, banks, charities and corporate records (batch 103)", NULL, NULL, "grp_corporate")  /* 180 src; government 162, economy 15, finance 3 */
 COLLECTOR("wdgov_regulators_central_banks", "World — regulators & central banks", "世界 — 規制当局・中央銀行", NULL, "grp_corporate")  /* 165 src; government 165 */
+COLLECTOR("hp3b103_cnrec2", "China — listed-company disclosures, exchange and market registers (batch 103)", NULL, NULL, "grp_corporate")  /* 141 src; finance 111, corporate 20, regulatory 9 */
 COLLECTOR("hp3b30_jpbank2", "Japan — banks (batch 30)", "日本 銀行", NULL, "grp_corporate")  /* 121 src; finance 121 */
 COLLECTOR("hp3b65_ods_economy", "OpenDataSoft (b65): economy & business datasets", "OpenDataSoft (b65): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 121 src; open-data 121 */
+COLLECTOR("hp3b103_jpcorp2", "Japan — corporate, legal and regulatory registers, second tranche (batch 103)", NULL, NULL, "grp_corporate")  /* 117 src; regulatory 38, welfare 30, procurement 18 */
 COLLECTOR("hp3b45_jpwpcorp", "Japan — company sites, WordPress collections (batch 45)", "日本 企業サイト WordPress（45）", NULL, "grp_corporate")  /* 116 src; business 63, corporate 33, commerce 9 */
 COLLECTOR("hp3b69_jpcorp", "Japan — companies (airports, makers, regional firms), WordPress collections (batch 69)", NULL, NULL, "grp_corporate")  /* 116 src; corporate 116 */
 COLLECTOR("hp3b64_ods_economy", "OpenDataSoft (b64): economy & business datasets", "OpenDataSoft (b64): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 113 src; open-data 113 */
@@ -613,7 +618,7 @@ COLLECTOR("pk_statistics", "Pakistan — statistics", NULL, NULL, "grp_opendata"
 COLLECTOR("sl_statistics", "Sierra Leone — statistics", NULL, NULL, "grp_opendata")  /* 1 src; statistics 1 */
 COLLECTOR("tn_microdata", "Tunisia — microdata", NULL, NULL, "grp_opendata")  /* 1 src; microdata 1 */
 
-/* Science, research & academia: 33 collector(s), 6469 sources */
+/* Science, research & academia: 34 collector(s), 6571 sources */
 COLLECTOR("hp3b95_research", "Research — journals, theses, repositories, patents & grants (batch 95)", "研究 学術誌・学位論文・リポジトリ・特許・助成", NULL, "grp_science")  /* 2443 src; research 2443 */
 COLLECTOR("hp3b57_jpedu", "Japan — universities & colleges: WordPress and site feeds (batch 57)", NULL, NULL, "grp_science")  /* 1150 src; education 1150 */
 COLLECTOR("science", "Science feeds", "科学フィード", NULL, "grp_science")  /* 394 src; science 61, earthobs 60, spaceweather 51 */
@@ -625,6 +630,7 @@ COLLECTOR("wdgov_universities_research", "World — public research bodies, univ
 COLLECTOR("itgov_universita", "Italy — universities, conservatories & research institutes", "イタリア — 大学・音楽院・研究機関", NULL, "grp_science")  /* 147 src; research 147 */
 COLLECTOR("jp_research", "Japan — research", NULL, NULL, "grp_science")  /* 143 src; science 109, research 34 */
 COLLECTOR("frgov_enseignement", "France — universities, grandes écoles & research", "フランス — 大学・グランゼコール・研究", "Universities, écoles nationales, INSPE, CNRS and other research bodies.", "grp_science")  /* 123 src; research 123 */
+COLLECTOR("hp3b103_jpscience", "Japan — science, research and environment records (batch 103)", NULL, NULL, "grp_science")  /* 102 src; research 47, environment 40, science 15 */
 COLLECTOR("hp3b38_africa", "Africa — GLEIF, OpenAlex & GBIF country slices (batch 38)", NULL, NULL, "grp_science")  /* 102 src; research 54, economy 42, environment 6 */
 COLLECTOR("hp3b35_jpweko", "Japan — JAIRO Cloud repositories (batch 35)", "日本 機関リポジトリ", NULL, "grp_science")  /* 98 src; research 98 */
 COLLECTOR("hp3b25_jpacademic", "Japan — academic institutional repositories (batch 25)", NULL, NULL, "grp_science")  /* 95 src; research 95 */
