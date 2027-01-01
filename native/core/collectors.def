@@ -67,7 +67,7 @@ COLLECTOR("grp_unassigned", "Unassigned — add to core/collectors.def", "未分
           "Collectors the registry carries that collectors.def does not list yet. Should be empty.", NULL)
 
 /* ── collectors (parent = group) ─────────────────────────────────────── */
-/* Government & public administration: 196 collector(s), 42684 sources */
+/* Government & public administration: 197 collector(s), 42844 sources */
 COLLECTOR("frgov_mairies", "France — mairies (municipal councils)", "フランス — 市町村役場", "Town halls (mairies, mairies déléguées) from the service-public.fr local directory; municipal news feeds.", "grp_government")  /* 6185 src; local-gov 6185 */
 COLLECTOR("hp3b95_cnrecords", "China — government disclosure directories (Guangdong gkmlpt), bankruptcy & credit records (batch 95)", "中国 政府情報公開目録（広東）・破産・信用記録", NULL, "grp_government")  /* 4630 src; government 4617, legal 13 */
 COLLECTOR("hp3b95_euopen", "Europe — EU agencies, parliaments, statistics, registers & geo (batch 95)", "欧州 EU機関・議会・統計・登録簿・地理", NULL, "grp_government")  /* 2028 src; statistics 1002, geo 428, government 216 */
@@ -111,6 +111,7 @@ COLLECTOR("itgov_altri", "Italy — other public bodies (IPA)", "イタリア �
 COLLECTOR("uk_gov_other", "UK — other gov.uk bodies (residue)", "英国 — その他", "gov.uk organisations the name alone does not type.", "grp_government")  /* 171 src; government 163, transparency 4, regulator 3 */
 COLLECTOR("usgov_special_districts", "United States — special & school districts (.gov)", "米国 — 特別区・学区", NULL, "grp_government")  /* 170 src; government 170 */
 COLLECTOR("hp3b67_socrata_government", "Socrata (b67): government, elections & councils datasets", "Socrata (b67): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 169 src; open-data 169 */
+COLLECTOR("hp3b103_jplocal", "Japan — local-government records, facilities and GIS layers (batch 103)", NULL, NULL, "grp_government")  /* 160 src; government 159, infrastructure 1 */
 COLLECTOR("africa_gov", "Africa — government", "アフリカ 政府", NULL, "grp_government")  /* 153 src; opendata 98, gov 27, health 10 */
 COLLECTOR("eu_gis_elections_admin", "Europe GIS — elections, precincts & wards", "欧州 GIS — 選挙・投票区", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_government")  /* 148 src; geospatial 73, infrastructure 72, environment 1 */
 COLLECTOR("hp3b25_jpnatgov", "Japan — national research bodies & programme reviews (batch 25)", NULL, NULL, "grp_government")  /* 147 src; labour 52, government 40, research 14 */
@@ -497,7 +498,7 @@ COLLECTOR("pa_public-finance", "Panama — public finance", NULL, NULL, "grp_pro
 COLLECTOR("pk_anti-corruption", "Pakistan — anti corruption", NULL, NULL, "grp_procurement")  /* 1 src; anti-corruption 1 */
 COLLECTOR("pl_procurement", "Poland — procurement", NULL, NULL, "grp_procurement")  /* 1 src; procurement 1 */
 
-/* Open data portals & statistics: 112 collector(s), 145497 sources */
+/* Open data portals & statistics: 113 collector(s), 145660 sources */
 COLLECTOR("hp3b75_ckan", "World — CKAN datastore tables of every portal already read (batch 75)", NULL, NULL, "grp_opendata")  /* 17203 src; open-data 17203 */
 COLLECTOR("hp3b82_ckan", "World — CKAN datastore tables of every portal already read (batch 82)", NULL, NULL, "grp_opendata")  /* 17120 src; open-data 17120 */
 COLLECTOR("hp3b76_ckan", "World — CKAN datastore tables of every portal already read (batch 76)", NULL, NULL, "grp_opendata")  /* 17051 src; open-data 17051 */
@@ -526,6 +527,7 @@ COLLECTOR("ch_opendata", "Switzerland — open data", "スイス オープンデ
 COLLECTOR("hp3b65_ckands_population", "CKAN datastore (b65): population & demographics datasets", "CKAN datastore (b65): 人口・統計データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_opendata")  /* 174 src; open-data 174 */
 COLLECTOR("hp3b63_euods", "Europe — OpenDataSoft open-data datasets (batch 63)", NULL, NULL, "grp_opendata")  /* 172 src; open-data 172 */
 COLLECTOR("latam_data", "Latin America — open data", "中南米 オープンデータ", NULL, "grp_opendata")  /* 169 src; opendata 82, economy 32, reference 25 */
+COLLECTOR("hp3b103_cnopen", "China, Hong Kong and Macau — open-data and public APIs (batch 103)", NULL, NULL, "grp_opendata")  /* 163 src; registry 51, statistics 40, finance 26 */
 COLLECTOR("hp3b23_jpopendata", "Japan — G-Spatial Information Center CKAN, by organisation (batch 23)", NULL, NULL, "grp_opendata")  /* 155 src; government 155 */
 COLLECTOR("hp3b66_ckands_population", "CKAN datastore (b66): population & demographics datasets", "CKAN datastore (b66): 人口・統計データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_opendata")  /* 152 src; open-data 152 */
 COLLECTOR("hp3b64_ckands_population", "CKAN datastore (b64): population & demographics datasets", "CKAN datastore (b64): 人口・統計データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_opendata")  /* 151 src; open-data 151 */
