@@ -4484,6 +4484,32 @@ int main(void) {
                      "{\"_id\":1,\"name\":\"a\"},{\"_id\":2,\"name\":\"b\"}]}}");
   rc = run_source("T_TOTALPATH", "");
   ok(rc == 0 && g_ncap == 2, "37i: result.total equal to what was fetched: no notice");
+  /* 37i'. A total stated as a string (J-SHIS metaData.total "48") is read
+   * when it is nothing but digits, and only then. */
+  fx_reset();
+  fx_add("/tp", 200, "{\"success\":true,\"result\":{\"total\":\"40000\",\"records\":["
+                     "{\"_id\":1,\"name\":\"a\"},{\"_id\":2,\"name\":\"b\"}]}}");
+  rc = run_source("T_TOTALPATH", "");
+  {
+    int notice = 0;
+    for (int i = 0; i < g_ncap; i++)
+      if (!strcmp(g_cap[i].rtype, "collector-truncation-notice")) {
+        notice++;
+        ok(strstr(g_cap[i].props, "40000") != NULL, "37i': the notice states the string total 40000");
+      }
+    ok(rc == 0 && g_ncap == 3 && notice == 1,
+       "37i': result.total \"40000\" (a string) above the records fetched files a notice");
+  }
+  fx_reset();
+  fx_add("/tp", 200, "{\"success\":true,\"result\":{\"total\":\"40000 rows\",\"records\":["
+                     "{\"_id\":1,\"name\":\"a\"},{\"_id\":2,\"name\":\"b\"}]}}");
+  rc = run_source("T_TOTALPATH", "");
+  {
+    int notice = 0;
+    for (int i = 0; i < g_ncap; i++)
+      if (!strcmp(g_cap[i].rtype, "collector-truncation-notice") && strstr(g_cap[i].props, "40000")) notice++;
+    ok(rc == 0 && notice == 0, "37i': a string total that is not all digits is not read as 40000");
+  }
 
   /* 37j. A one-request row whose answer is exactly its URL's size parameter,
    * with no stated total (KKJ caps Count at 1,000 and honours no offset). */
