@@ -43,6 +43,7 @@ import urllib.request
 import urllib.parse
 import urllib.error
 import collections
+import html
 import json
 import re
 import socket
@@ -296,7 +297,33 @@ def row_body(r, entity=None, shift=0):
     # DOC_OPTS): a body template has no `probe` field to carry a real entity,
     # and a fixed word proves nothing about an API keyed on package names.
     dflt = o.get("probe_entity") or PROBE_ENTITY
-    body = TOKEN_RE.sub(lambda m: entity if entity is not None else dflt, body)
+    # Expanded as hp_expand_ctx() expands them in a body: {q} (and the other
+    # derived tokens) are percent-encoded there too (hp_urlenc), only {Q} is
+    # the raw entity, JSON- or XML-escaped for such a body (hp_q_for). This
+    # used to put the raw entity in for every token, so a JSON body spelling
+    # {q} passed here and matched nothing in the engine for any non-ASCII
+    # entity: batch 103's 34 Tokyo metro API pivots probed PASS and stored 0.
+    lead = body.lstrip()[:1]
+
+    def _sub(m):
+        val = entity if entity is not None else dflt
+        tok = m.group(1)
+        if tok == "qjson":      # v->jsons: JSON string escaping, no URL-encoding
+            return json.dumps(val, ensure_ascii=False)[1:-1]
+        if tok == "qsql":       # v->sqls: ' and \ backslash-escaped, then URL-encoded
+            val = "".join(c for c in val if ord(c) >= 0x20 and c != "\x7f")
+            return urllib.parse.quote(val.replace("\\", "\\\\").replace("'", "\\'"),
+                                      safe="-_.~")
+        if tok in ("qlat", "qlon", "qbin", "qaddr"):
+            return val          # as the probe always filled them
+        if tok != "Q":
+            return urllib.parse.quote(val, safe="-_.~")
+        if lead in "{[":
+            return json.dumps(val, ensure_ascii=False)[1:-1]
+        if lead == "<":
+            return html.escape(val, quote=True).replace("&#x27;", "&apos;")
+        return val
+    body = TOKEN_RE.sub(_sub, body)
     body = expand_runtime(body, r, shift)
     # A form row submits what the form does (hpengine.h form_url).
     ct = o.get("content_type") or ("Content-Type: application/x-www-form-urlencoded"
@@ -1507,6 +1534,16 @@ def self_test():
         if got != want:
             bad.append("%-54s got=%r want=%r" % (label, got, want))
 
+    # body tokens as hp_expand_ctx() fills them: {q} percent-encoded even in
+    # a JSON body, {Q} raw and JSON-escaped (batch 103's Tokyo metro pivots)
+    _r = {"id": "T_B", "url": "https://x.invalid/", "probe": "", "mode": "json",
+          "opts": 'post_body={"a":"{q}","b":"{Q}"}'}
+    _r2 = {"id": "T_B2", "url": "https://x.invalid/", "probe": "", "mode": "json",
+           "opts": 'post_body={"a":"{qjson}"}'}
+    check("{qjson} in a JSON body is JSON-escaped, not percent-encoded",
+          row_body(_r2, entity='johns "h" hopkins')[0], '{"a":"johns \\"h\\" hopkins"}')
+    check("{q} in a JSON body is percent-encoded, {Q} raw",
+          row_body(_r, entity='小"竹')[0], '{"a":"%E5%B0%8F%22%E7%AB%B9","b":"小\\"竹"}')
     # {ago:N<unit>} and {quarter}, as lib/datetok.c renders them
     t0 = _dt.datetime(2026, 5, 10, 12, 0, 0, tzinfo=_dt.timezone.utc)
     check("{ago:90} is 90 seconds", render_ago("90", t0), "2026-05-10T11:58:30Z")

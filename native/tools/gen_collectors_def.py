@@ -256,6 +256,11 @@ OVERRIDES = {
     "hp3b102_jpcorp": "grp_corporate", "hp3b102_jplegal2": "grp_legal",
     "hp3b102_jpprop": "grp_geo", "hp3b102_jplic": "grp_legal",
     "hp3b102_jpproc": "grp_procurement",
+    # Batch 103: US, China and Japan entity-level records and registers.
+    "hp3b103_usfedreg": "grp_legal", "hp3b103_usmoney": "grp_corporate",
+    "hp3b103_uscourts": "grp_legal", "hp3b103_cnrec2": "grp_corporate",
+    "hp3b103_cnopen": "grp_opendata", "hp3b103_jpcorp2": "grp_corporate",
+    "hp3b103_jplocal": "grp_government", "hp3b103_jpscience": "grp_science",
     # Universities are Science by the group definition above (itgov_universita,
     # frgov_enseignement, hp3b41_jpuniwp, hp3b42_jpcptuni all are); hp3b57_jpedu is
     # 1,151 of 1,160 *.ac.jp university/college sites and had gone to Education
@@ -753,6 +758,14 @@ LABELS_AUDIT = {
     "hp3b102_jpprop": "Japan — property, land and public auction registers (batch 102)",
     "hp3b102_jplic": "Japan — license, permit and professional registers (batch 102)",
     "hp3b102_jpproc": "Japan — procurement awards, tenders and public contracts (batch 102)",
+    "hp3b103_usfedreg": "United States — federal regulatory and enforcement records (batch 103)",
+    "hp3b103_usmoney": "United States — awards, banks, charities and corporate records (batch 103)",
+    "hp3b103_uscourts": "United States — courts, law and public-safety records (batch 103)",
+    "hp3b103_cnrec2": "China — listed-company disclosures, exchange and market registers (batch 103)",
+    "hp3b103_cnopen": "China, Hong Kong and Macau — open-data and public APIs (batch 103)",
+    "hp3b103_jpcorp2": "Japan — corporate, legal and regulatory registers, second tranche (batch 103)",
+    "hp3b103_jplocal": "Japan — local-government records, facilities and GIS layers (batch 103)",
+    "hp3b103_jpscience": "Japan — science, research and environment records (batch 103)",
     "hp3b63_euods": "Europe — OpenDataSoft open-data datasets (batch 63)",
     "hp3b32_jparcgis": "Japan — local-government GIS: hydrants, permits, sensors (batch 32)",
     # government websites and feeds

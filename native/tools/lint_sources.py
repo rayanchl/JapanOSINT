@@ -1325,6 +1325,12 @@ def check_dup_endpoint():
     # fetched, it is who to write to — read as one endpoint shared by six
     # tables and failed this gate.
     header_re = re.compile(r'"(?:Referer|Origin|User-Agent)\s*:\s*[^"]*"', re.I)
+    # An XML namespace in a SOAP/XML post_body names a vocabulary, not a
+    # resource: `xmlns:soap12=\"http://www.w3.org/2003/05/soap-envelope\"` is
+    # in every SOAP 1.2 envelope, and a service's own namespace is often its
+    # bare host (batch 103's USCG PSIX body, `xmlns=\"https://cgmix.uscg.mil\"`).
+    # Neither is fetched; both read as endpoints shared with other files.
+    xmlns_re = re.compile(r'xmlns(?::[\w.-]+)?=\\"[^"\\]*\\"')
     by_url = {}
     for root, _dirs, names in os.walk(COLLECTORS):
         if os.sep + "obj" in root:
@@ -1333,7 +1339,7 @@ def check_dup_endpoint():
             if not f.endswith((".c", ".inc")):
                 continue
             p = os.path.join(root, f)
-            for m in url_re.findall(header_re.sub("", portal_re.sub("", read(p)))):
+            for m in url_re.findall(xmlns_re.sub("", header_re.sub("", portal_re.sub("", read(p))))):
                 u = m.rstrip('".,)\\')
                 try:
                     s = urlsplit(u)
