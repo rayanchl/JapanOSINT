@@ -214,12 +214,14 @@ static const hp_source HP3B101_JPDISASTER[] = {
     .require_keys = "properties.meshcode",
     .timeout_ms = 30000,
     .title_keys = "properties.meshcode+properties.JNAME",
+    .total_path = "metaData.total",
     .description = "Takes latitude,longitude via {qlat}/{qlon}. Returns the ground "
-      "mesh features within radius 1 km sorted by distance (5 rows with "
-      "limit=5 in the probe; limit=100 fetches the full 1 km "
-      "neighbourhood). Each feature carries meshcode, JCODE, JNAME, "
-      "AVS, AVS_EB, AVS_REF and ARV; metadata.total states the upstream "
-      "total." },
+      "mesh features within radius 1 km sorted by distance (48 around "
+      "35.7,139.7 on 2027-01-01, so limit=100 fetches the whole 1 km "
+      "neighbourhood in one request; an offset past the end answers 404). "
+      "Each feature carries meshcode, JCODE, JNAME, AVS, AVS_EB, AVS_REF "
+      "and ARV; metaData.total states the upstream total, so a "
+      "neighbourhood past 100 is disclosed in-band." },
 
   { .id = "JO101_JSHIS_SSTRCT_PHYS", .name = "NIED J-SHIS — shallow ground landform classification table",
     .name_ja = "防災科研 J-SHIS 表層地盤 地形区分一覧",
