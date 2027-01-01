@@ -17,7 +17,7 @@
 #include "../third_party/cJSON.h"
 
 typedef struct {
-  char  service[64];     /* canonical (upper-cased) id */
+  char  service[JO_SOURCE_ID_MAX];     /* canonical (upper-cased) id */
   int   success;         /* 1 if the service emitted a usable result */
   /* (No `confidence`, 2026-12-13. It was success ? 70 : 0, a constant that
    *  measured nothing and that the clients printed as "70%". What a reader

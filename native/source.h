@@ -9,6 +9,13 @@
 #ifndef JO_SOURCE_H
 #define JO_SOURCE_H
 
+/* The longest source id any buffer has to hold, NUL included. Buffers of 64 and
+ * 80 bytes cut the ids batch 95 introduced (up to 96 characters): a cut id either
+ * resolved to nothing or to the sibling whose whole id was the prefix, and a run
+ * guard keyed on it was never released (2026-12-31). registry_add() refuses an id
+ * that does not fit. */
+#define JO_SOURCE_ID_MAX 256
+
 #include "core/db.h"
 #include "core/httpclient.h"
 #include "core/llm.h"

@@ -597,7 +597,7 @@ static int seg(hs_str u, const char *pre, const char *suf,
  * is idempotent, but two concurrent runs of one pod (a WAL checkpoint, a
  * retention pass) are not. */
 static pthread_mutex_t g_runlock = PTHREAD_MUTEX_INITIALIZER;
-static char g_running[16][80];
+static char g_running[16][JO_SOURCE_ID_MAX];
 static int run_begin(const char *id) {
   int ok = 0, slot = -1;
   pthread_mutex_lock(&g_runlock);
@@ -607,7 +607,7 @@ static int run_begin(const char *id) {
   }
   /* ...and against the scheduler pool: a manual run of a source a worker is
    * already running (or has queued) would run it twice at once. */
-  if (slot >= 0 && scheduler_claim(id)) { snprintf(g_running[slot], 80, "%s", id); ok = 1; }
+  if (slot >= 0 && scheduler_claim(id)) { snprintf(g_running[slot], sizeof g_running[slot], "%s", id); ok = 1; }
   pthread_mutex_unlock(&g_runlock);
   return ok;                                  /* 0 = in-flight (or table full) */
 }
@@ -2694,6 +2694,35 @@ static void *upl_thread(void *vp) {
   free(a->body); free(a);
   worker_release();
   return NULL;
+}
+
+/* /api/alerts requests that reach the network: saving a rule resolves every
+ * webhook host, and the test action delivers to each channel (a webhook has 15 s,
+ * SMTP 30 s). On the event loop one unresponsive webhook held every client. */
+typedef struct {
+  hs_mgr *mgr; unsigned long cid;
+  char tenant[64], user[64], meth[12], aid[128], act[32];
+  char *body;
+} alr_arg;
+static void *alr_thread(void *vp) {
+  alr_arg *a = vp;
+  db_handle own;
+  db_handle *db = db_worker_open(&own, g_db);
+  int st = 200;
+  char *body = alertsapi(db, a->tenant, a->user, a->meth, a->aid, a->act,
+                         a->body, 0, NULL, &st);
+  db_worker_close(&own);
+  if (!body && st == 204) wakeup_reply(a->mgr, a->cid, 204, "");
+  else if (!body) wakeup_reply(a->mgr, a->cid, st, "{\"error\":\"server_error\"}");
+  else wakeup_reply_big(a->mgr, a->cid, st, body);         /* consumes body */
+  free(a->body); free(a);
+  worker_release();
+  return NULL;
+}
+/* 1 = this alerts request does network work and belongs on a worker. */
+static int alerts_needs_worker(const char *meth, const char *act) {
+  if (!strcmp(meth, "POST")) return !act[0] || !strcmp(act, "test");
+  return !strcmp(meth, "PATCH") && !act[0];
 }
 
 /* Run `fn` on a worker; always replies (now, or deferred to HS_EV_WAKEUP). */
@@ -4943,9 +4972,11 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
             reply_json(c,500,"{\"error\":\"server_error\"}"); return; }
           sqlite3_bind_int(cs,1,on);
           sqlite3_bind_text(cs,2,idb,-1,SQLITE_TRANSIENT);
-          sqlite3_step(cs);
+          int urc = sqlite3_step(cs);
           int ch = sqlite3_changes(g_db->h);
           sqlite3_finalize(cs);
+          /* after a refused write sqlite3_changes() is the PREVIOUS statement's */
+          if (urc != SQLITE_DONE) { reply_json(c,503,"{\"error\":\"database_busy\"}"); return; }
           if (ch == 0) { reply_json(c,404,"{\"error\":\"not_found\"}"); return; }
           /* The AUDIT payload has the same defect the reply below it was fixed
            * for, and it is worse here because an audit row is the record of
@@ -4999,9 +5030,11 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
             reply_json(c,500,"{\"error\":\"server_error\"}"); return; }
           sqlite3_bind_int(cs,1,on);
           sqlite3_bind_text(cs,2,idb,-1,SQLITE_TRANSIENT);
-          sqlite3_step(cs);
+          int urc = sqlite3_step(cs);
           int ch = sqlite3_changes(g_db->h);
           sqlite3_finalize(cs);
+          /* after a refused write sqlite3_changes() is the PREVIOUS statement's */
+          if (urc != SQLITE_DONE) { reply_json(c,503,"{\"error\":\"database_busy\"}"); return; }
           if (ch == 0) { reply_json(c,404,"{\"error\":\"not_found\"}"); return; }
           /* Same fix as the evidence-capture audit payload above: a camera uid
            * reaches us decoded in a char[128], and `%.80s` would silently
@@ -5564,6 +5597,23 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
        * reachable. Sized like the other keyset cursors in this file. */
       char cv[768] = {0};
       hs_get_var(&hm->query, "cursor", cv, sizeof cv);
+      if (alerts_needs_worker(meth, act)) {
+        if (!worker_admit()) { free(bdy); reply_busy(c); return; }
+        alr_arg *wa = calloc(1, sizeof *wa);
+        if (wa) {
+          wa->mgr = c->mgr; wa->cid = c->id; wa->body = bdy;
+          snprintf(wa->tenant, sizeof wa->tenant, "%s", tc.tenant_id);
+          snprintf(wa->user, sizeof wa->user, "%s", tc.user_id);
+          snprintf(wa->meth, sizeof wa->meth, "%s", meth);
+          snprintf(wa->aid, sizeof wa->aid, "%s", aid);
+          snprintf(wa->act, sizeof wa->act, "%s", act);
+          pthread_t th;
+          if (worker_spawn(&th, alr_thread, wa) == 0) { pthread_detach(th); return; }
+          free(wa);
+        }
+        worker_release(); free(bdy);
+        reply_busy(c); return;
+      }
       int status = 200;
       char *body = alertsapi(g_db, tc.tenant_id, tc.user_id, meth,
                              aid, act, bdy, hl > 0 ? atoi(lv) : 0,
@@ -7095,10 +7145,15 @@ static void fn_deadline(hs_conn *c, int ev, void *ev_data) {
   fn(c, ev, ev_data);
   if (loopdl_disarm() && c->send.len >= sent0) {
     c->send.len = sent0;
+    /* The handler may have handed the request to a worker before the overrun
+     * was noticed. Its late reply would answer the NEXT request on a kept-alive
+     * connection, so this connection ends with the 503. */
+    c->close_after = 1;
     fprintf(stderr, "[httpd] request exceeded JO_LOOP_QUERY_MS (%ld ms): 503\n", loopdl_ms());
     char hb[CORS_HDR_MAX + 96];
     snprintf(hb, sizeof hb, "Content-Type: application/json\r\nRetry-After: 5\r\n%s", cors_h(c));
     hs_reply(c, 503, hb, "%s", loopdl_body());
+    c->is_draining = 1;
   }
   loop_slow_note(what, hs_millis() - t0);
 }

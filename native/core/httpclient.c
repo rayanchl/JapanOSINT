@@ -356,6 +356,8 @@ static int header_is_credential(const char *h) {
   if (nl >= sizeof name) return 0;
   for (size_t i = 0; i < nl; i++) name[i] = (char)tolower((unsigned char)h[i]);
   name[nl] = 0;
+  /* "ocp-apim-subscription-key", "x-rapidapi-key", "hibp-api-key", "key"... */
+  if (nl >= 3 && strcmp(name + nl - 3, "key") == 0) return 1;
   return strstr(name, "token") || strstr(name, "secret") ||
          strstr(name, "apikey") || strstr(name, "auth") ? 1 : 0;
 }

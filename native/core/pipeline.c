@@ -240,9 +240,9 @@ static void tasklist_free(tasklist *tl) {
 static void add_task(tasklist *tl, strset *exec, const char *svc,
                      const char *entity, const char *type) {
   if (!svc || !entity || !*entity) return;
-  char canon[64];
+  char canon[JO_SOURCE_ID_MAX];
   if (!osint_canon(svc, canon, sizeof canon)) return;
-  char hk[64]; osint_handler_key(canon, hk, sizeof hk);
+  char hk[JO_SOURCE_ID_MAX]; osint_handler_key(canon, hk, sizeof hk);
   char *el = lower_dup(entity);
   size_t kl = strlen(hk) + strlen(el) + 2;
   char *key = malloc(kl);

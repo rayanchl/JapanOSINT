@@ -18,6 +18,10 @@
 #include <sys/time.h>
 #include "../lib/jocore.h"   /* jo_iso_now */
 
+/* Channels one rule may name: each is a delivery made in turn, with its own
+ * timeout, for every event (and for the test action). */
+#define ALERT_MAX_CHANNELS 20
+
 /* ── authorization ─────────────────────────────────────────────────────────
  * This file had NONE. Every route ran at the caller's mere authenticated-ness,
  * so a `viewer` could point a webhook rule at a server they control and drain
@@ -406,6 +410,11 @@ static const char *validate_rule(cJSON *b, const char **name, int *enabled,
   if (!chans || !cJSON_IsArray(chans) || cJSON_GetArraySize(chans) == 0) {
     cJSON_Delete(*predicate); return "at least one channel required";
   }
+  if (cJSON_GetArraySize(chans) > ALERT_MAX_CHANNELS) {
+    cJSON_Delete(*predicate);
+    snprintf(ebuf, ecap, "too many channels (at most %d)", ALERT_MAX_CHANNELS);
+    return ebuf;
+  }
   cJSON *ch;
   cJSON_ArrayForEach(ch, chans) {
     cJSON *ty = ch ? cJSON_GetObjectItem(ch,"type") : NULL;
@@ -652,8 +661,9 @@ char *alertsapi(db_handle *db, const char *tid, const char *uid,
       sqlite3_bind_int64(s,5,dd); sqlite3_bind_int64(s,6,ssv);
       sqlite3_bind_text(s,7,id,-1,SQLITE_TRANSIENT);
       sqlite3_bind_text(s,8,tid,-1,SQLITE_TRANSIENT);
-      sqlite3_step(s); sqlite3_finalize(s); free(pj); free(cj);
+      int urc=sqlite3_step(s); sqlite3_finalize(s); free(pj); free(cj);
       if (jb) cJSON_Delete(jb);
+      if (urc!=SQLITE_DONE) return err(st,503,"database_busy");
       audit_write(db, tid, uid, "alert_rule.update", id, NULL);
       alert_sem_embed_async(id);
       return one_rule(db,tid,id,200,st);
@@ -691,8 +701,9 @@ char *alertsapi(db_handle *db, const char *tid, const char *uid,
     sqlite3_stmt *s; sqlite3_prepare_v2(db->h,sql,-1,&s,NULL);
     sqlite3_bind_text(s,1,id,-1,SQLITE_TRANSIENT);
     sqlite3_bind_text(s,2,tid,-1,SQLITE_TRANSIENT);
-    sqlite3_step(s); int ch=sqlite3_changes(db->h); sqlite3_finalize(s);
+    int urc=sqlite3_step(s), ch=sqlite3_changes(db->h); sqlite3_finalize(s);
     if (jb) cJSON_Delete(jb);
+    if (urc!=SQLITE_DONE) return err(st,503,"database_busy");
     if (ch==0) return err(st,404,"Not found");
     *st=200; return strdup("{\"ok\":true}");
   }
@@ -703,8 +714,9 @@ char *alertsapi(db_handle *db, const char *tid, const char *uid,
       "WHERE id=?1 AND tenant_id=?2",-1,&s,NULL);
     sqlite3_bind_text(s,1,id,-1,SQLITE_TRANSIENT);
     sqlite3_bind_text(s,2,tid,-1,SQLITE_TRANSIENT);
-    sqlite3_step(s); int ch=sqlite3_changes(db->h); sqlite3_finalize(s);
+    int urc=sqlite3_step(s), ch=sqlite3_changes(db->h); sqlite3_finalize(s);
     if (jb) cJSON_Delete(jb);
+    if (urc!=SQLITE_DONE) return err(st,503,"database_busy");
     if (ch==0) return err(st,404,"Not found");
     *st=200; return strdup("{\"ok\":true}");
   }

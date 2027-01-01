@@ -927,6 +927,10 @@ static char *h_commit(db_handle *db, const tenant_ctx *t, const char *id,
                               curl, "UPLOAD", NULL, 0L, NULL,
                               buf, (size_t)assembled,
                               r.has_ct ? r.ct : NULL);
+  /* The parts are the only copy until the store holds the blob. A store that
+   * failed (full disk, refused row) leaves the upload open, parts intact, so
+   * the client can commit again; the policy skips (EV_SKIP_*) go on. */
+  if (evrc == EV_ERR) { free(buf); return err(st, 503, "evidence_store_failed"); }
 
   /* Forensic attribution, extracted HERE because this is the only moment the
    * assembled document exists in memory — the bytes go to the content-

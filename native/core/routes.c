@@ -166,6 +166,10 @@ static const route_row ROUTES[] = {
   R(RM_GET,  "/api/alert-events/:id/deliveries", RG_TENANT, RR_LOOP, RF_STRICT, "alert-event-deliveries"),
   R(RM_ANY,  "/api/alert-events",        RG_TENANT, RR_LOOP,   0, "alert-events"),
   R(RM_ANY,  "/api/alert-events/*",      RG_TENANT, RR_LOOP,   0, "alert-event"),
+  /* Saving a rule resolves its webhook hosts; the test action delivers. */
+  R(RM_POST, "/api/alerts",              RG_TENANT, RR_WORKER, 0, "alert-create"),
+  R(RM_POST, "/api/alerts/:id/test",     RG_TENANT, RR_WORKER, 0, "alert-test"),
+  R(RM_PATCH,"/api/alerts/:id",          RG_TENANT, RR_WORKER, 0, "alert-update"),
   R(RM_ANY,  "/api/alerts",              RG_TENANT, RR_LOOP,   0, "alerts"),
   R(RM_ANY,  "/api/alerts/*",            RG_TENANT, RR_LOOP,   0, "alert"),
 

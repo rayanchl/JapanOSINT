@@ -288,6 +288,7 @@ static int tenant_resolve_uncached(db_handle *db, const auth_user *u,
       }
     }
     sqlite3_finalize(st);
+    int granted[16] = {0};
     for (int i = 0; i < nv; i++) {
       if (sqlite3_prepare_v2(h,
             "INSERT OR IGNORE INTO memberships (user_id,tenant_id,role) "
@@ -295,7 +296,7 @@ static int tenant_resolve_uncached(db_handle *db, const auth_user *u,
         sqlite3_bind_text(st, 1, out->user_id, -1, SQLITE_TRANSIENT);
         sqlite3_bind_text(st, 2, itids[i], -1, SQLITE_TRANSIENT);
         sqlite3_bind_text(st, 3, iroles[i], -1, SQLITE_TRANSIENT);
-        sqlite3_step(st);
+        granted[i] = sqlite3_step(st) == SQLITE_DONE;
       }
       sqlite3_finalize(st);
     }
@@ -306,6 +307,7 @@ static int tenant_resolve_uncached(db_handle *db, const auth_user *u,
      * admin's invite gone from /api/members too. Per-tenant deletes leave the
      * surplus invites in place, and the next sign-in claims the next batch. */
     for (int i = 0; i < nv; i++) {
+      if (!granted[i]) continue;      /* keep it: the next sign-in claims it */
       if (sqlite3_prepare_v2(h,
             "DELETE FROM tenant_invites WHERE lower(email)=lower(?1)"
             " AND tenant_id=?2", -1, &st, NULL) == SQLITE_OK) {
@@ -325,7 +327,8 @@ static int tenant_resolve_uncached(db_handle *db, const auth_user *u,
   sqlite3_bind_text(st, 1, out->user_id, -1, SQLITE_TRANSIENT);
   char first_tid[64] = {0}, first_role[32] = {0}, picked_tid[64] = {0},
        picked_role[32] = {0};
-  while (sqlite3_step(st) == SQLITE_ROW) {
+  int mrc;
+  while ((mrc = sqlite3_step(st)) == SQLITE_ROW) {
     const char *tid = (const char *)sqlite3_column_text(st, 0);
     const char *role = (const char *)sqlite3_column_text(st, 1);
     if (!has_membership) {
@@ -339,6 +342,9 @@ static int tenant_resolve_uncached(db_handle *db, const auth_user *u,
     has_membership = 1;
   }
   sqlite3_finalize(st);
+  /* A read that failed is not "no membership": it must not provision a second
+   * personal workspace. */
+  if (mrc != SQLITE_DONE) return -500;
 
   if (!has_membership) {
     char tid[37]; uuid4(tid);
@@ -357,7 +363,15 @@ static int tenant_resolve_uncached(db_handle *db, const auth_user *u,
           "VALUES (?1,?2,'owner')", -1, &st, NULL) != SQLITE_OK) return -500;
     sqlite3_bind_text(st,1,out->user_id,-1,SQLITE_TRANSIENT);
     sqlite3_bind_text(st,2,tid,-1,SQLITE_TRANSIENT);
-    sqlite3_step(st); sqlite3_finalize(st);
+    int orc = sqlite3_step(st); sqlite3_finalize(st);
+    if (orc != SQLITE_DONE) {          /* no workspace without its owner */
+      if (sqlite3_prepare_v2(h, "DELETE FROM tenants WHERE id=?1", -1, &st, NULL) == SQLITE_OK) {
+        sqlite3_bind_text(st,1,tid,-1,SQLITE_TRANSIENT);
+        sqlite3_step(st);
+      }
+      sqlite3_finalize(st);
+      return -500;
+    }
     /* Mark it as the auto-provisioned personal workspace (tenant_is_personal). */
     if (ensure_personal_column(db) &&
         sqlite3_prepare_v2(h, "UPDATE tenants SET personal=1 WHERE id=?1",

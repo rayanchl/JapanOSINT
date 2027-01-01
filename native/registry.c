@@ -223,6 +223,11 @@ static int registry_sampled_out(const source_def *def) {
 void registry_add(const source_def *def) {
   if (!def) return;
   if (registry_sampled_out(def)) return;
+  if (def->id && strlen(def->id) >= JO_SOURCE_ID_MAX) {
+    fprintf(stderr, "[registry] OVERFLOW: dropped '%s' (id longer than %d)\n",
+            def->id, JO_SOURCE_ID_MAX - 1);
+    return;
+  }
   if (g_n < MAX_SOURCES) {
     g_srcs[g_n++] = def;
     if (g_built) index_insert(g_n - 1);

@@ -125,9 +125,14 @@ static void overlay_path(char *p, size_t n) {
   if (f && *f) snprintf(p, n, "%s", f);
   else snprintf(p, n, "%s/data/api-keys.json", JO_REPO_ROOT);
 }
-static cJSON *overlay_read(void) {
+/* *bad (when given) is 1 when the file EXISTS and could not be read as an
+ * object: a reader may carry on with no overlay, a writer must not, because
+ * writing back "empty plus one key" erases every key the file held. */
+static cJSON *overlay_read(int *bad) {
+  if (bad) *bad = 0;
   char p[1024]; overlay_path(p, sizeof p);
-  FILE *f = fopen(p, "rb"); if (!f) return cJSON_CreateObject();
+  FILE *f = fopen(p, "rb");
+  if (!f) { if (bad) *bad = errno != ENOENT; return cJSON_CreateObject(); }
   fseek(f,0,SEEK_END); long n=ftell(f); fseek(f,0,SEEK_SET);
   cJSON *j = NULL;
   if (n > 0 && n < (1<<20)) {
@@ -140,7 +145,10 @@ static cJSON *overlay_read(void) {
     free(b);
   }
   fclose(f);
-  if (!j || !cJSON_IsObject(j)) { cJSON_Delete(j); j=cJSON_CreateObject(); }
+  if (!j || !cJSON_IsObject(j)) {
+    if (bad) *bad = n != 0;            /* a zero-length file holds no keys */
+    cJSON_Delete(j); j=cJSON_CreateObject();
+  }
   return j;
 }
 /* The overlay holds PLAINTEXT third-party API keys: created 0600 (fopen would
@@ -408,7 +416,8 @@ char *keysapi_platform(db_handle *db, const tenant_ctx *t, const char *method,
                        const char *name, const char *body, int *st) {
   (void)db;
   if (!is_admin_role(t->role)) return jerr(st,403,"Admin role required");
-  cJSON *ov = overlay_read();
+  int ov_bad = 0;
+  cJSON *ov = overlay_read(&ov_bad);
 
   if (!name[0]) {
     if (strcmp(method,"GET")!=0) { cJSON_Delete(ov); return jerr(st,404,"not_found"); }
@@ -440,6 +449,7 @@ char *keysapi_platform(db_handle *db, const tenant_ctx *t, const char *method,
   }
   if (strcmp(method,"PUT")==0) {
     if (!known) { cJSON_Delete(ov); return jerr(st,400,"Unknown key"); }
+    if (ov_bad) { cJSON_Delete(ov); return jerr(st,500,"key_store_unreadable"); }
     cJSON *jb = (body&&*body)?cJSON_Parse(body):NULL;
     cJSON *jv = jb?cJSON_GetObjectItem(jb,"value"):NULL;
     const char *val = (jv&&cJSON_IsString(jv))?jv->valuestring:"";
@@ -499,7 +509,7 @@ static int tenant_has_secret(db_handle *db,const char*tid,const char*name){
 
 char *keysapi_tenant(db_handle *db, const tenant_ctx *t, const char *method,
                      const char *seg, const char *body, int *st) {
-  cJSON *ov = overlay_read();
+  cJSON *ov = overlay_read(NULL);
 
   if (!seg[0]) {                                   /* GET / */
     if (strcmp(method,"GET")!=0){cJSON_Delete(ov);return jerr(st,404,"not_found");}
@@ -594,7 +604,8 @@ char *keysapi_tenant(db_handle *db, const tenant_ctx *t, const char *method,
       if (mid[0]) sqlite3_bind_text(s,2,mid,-1,SQLITE_TRANSIENT);
       else sqlite3_bind_null(s,2);
       sqlite3_bind_text(s,3,t->tenant_id,-1,SQLITE_TRANSIENT);
-      sqlite3_step(s); sqlite3_finalize(s);
+      int urc=sqlite3_step(s); sqlite3_finalize(s);
+      if (urc!=SQLITE_DONE) { if(jb)cJSON_Delete(jb); return jerr(st,503,"database_busy"); }
       /* Who may touch this workspace's credentials is itself a security
        * decision, so the change is on the record. */
       { cJSON *ap=cJSON_CreateObject();
@@ -843,7 +854,7 @@ void keysapi_scrub_sink_init(keysapi_scrub_sink *w, intel_sink *inner,
  * would be its own trap. lib/threatintel.h recorded this overlay as a known
  * deferral; it is no longer deferred. */
 void keysapi_apply_overlay_env(void) {
-  cJSON *ov = overlay_read();
+  cJSON *ov = overlay_read(NULL);
   int n = 0;
   for (cJSON *m = ov->child; m; m = m->next)
     if (m->string && cJSON_IsString(m) && m->valuestring[0]) {

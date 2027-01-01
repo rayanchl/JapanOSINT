@@ -343,7 +343,7 @@ int osint_resolve_near_db(db_handle *db, const char *canon, char *out, size_t n,
 }
 
 int osint_is_implemented(const char *name) {
-  char c[64];
+  char c[JO_SOURCE_ID_MAX];
   return osint_canon(name, c, sizeof c) && osint_lookup(c) != NULL;
 }
 
@@ -1288,7 +1288,7 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
    * below (not_implemented, not_a_pivot, quarantined) keeps this. */
   out->outcome = rj_outcome_name(RJ_NOT_OBTAINED);
   snprintf(out->outcome_why, sizeof out->outcome_why, "not_run");
-  char canon[64];
+  char canon[JO_SOURCE_ID_MAX];
   if (!osint_canon(service, canon, sizeof canon)) {
     out->error = strdup("not_implemented");
     return 0;
@@ -1301,7 +1301,7 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
    * spelling is not an id does the upper-cased / case-fold lookup apply. */
   const source_def *def = NULL;
   {
-    char typed[64];
+    char typed[JO_SOURCE_ID_MAX];
     const char *s = service;
     while (*s == ' ' || *s == '\t' || *s == '\n' || *s == '\r') s++;
     size_t w = 0;

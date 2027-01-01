@@ -376,7 +376,7 @@ static int blob_write(const char *sha, const void *body, size_t len,
  * reports OFF, so a half-migrated deployment captures nothing rather than
  * capturing everything. */
 
-typedef struct { char id[80]; int on; time_t ts; } evc_ent;
+typedef struct { char id[JO_SOURCE_ID_MAX]; int on; time_t ts; } evc_ent;
 static evc_ent         g_evc[EV_CACHE_SLOTS];
 static pthread_mutex_t g_evc_lock = PTHREAD_MUTEX_INITIALIZER;
 
