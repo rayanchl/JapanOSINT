@@ -480,6 +480,36 @@ static const source_family FAMILIES[] = {
       "nameservers and the DNSSEC delegation. Only the one server that holds "
       "the domain's TLD is asked." },
 
+  /* Batch 119 (2027-01-01, owner's decision): one publisher, many tables. Each
+   * member is one table of Budget Key's public SQL API, asked by exact id or by
+   * name; the family puts one entry on the menu instead of thirty. */
+  { .id = "IL_BUDGETKEY_RECORDS", .platform = "budgetkey",
+    .name = "Israel public records by company, person or term (Budget Key)",
+    .category = "corporate",
+    .pattern = "next.obudget.org/api/query[?]query=*{qsql}*",      /* 30 */
+    .accepts = "company,person,text",
+    .workers = 3,                      /* one host: next.obudget.org */
+    .description = "Searches the Israeli public registers and spending "
+      "tables that Budget Key (obudget.org) publishes, by a registration "
+      "number, a company or association name, a person's name or any term, "
+      "one request per table: the company, association, partnership, "
+      "cooperative and endowment registers, government companies, "
+      "GuideStar, state contracts, tenders and supports, officers of public "
+      "companies and their nominations, political donations, safety orders, "
+      "State Comptroller audits, findings and responses, government "
+      "decisions and budget changes. Each hit is the table's whole record." },
+
+  { .id = "IL_OPEN_KNESSET_PEOPLE", .platform = "oknesset",
+    .name = "Knesset lobbyists, their clients and faction members (Open Knesset)",
+    .category = "government",
+    .pattern = "backend.oknesset.org/*{q}*",                        /* 4 */
+    .accepts = "person,company,text",
+    .workers = 2,                      /* one host: backend.oknesset.org */
+    .description = "Searches Open Knesset's copy of the Knesset registers by "
+      "a name: registered lobbyists by their own name or by the corporation "
+      "they work for, the clients a lobbyist represents, and the members of "
+      "a parliamentary faction with their profile." },
+
   { .id = "RIPESTAT_WHOIS_LOOKUP", .platform = "ripestat",
     .name = "RIPEstat whois (fused)", .category = "cyber",
     .accepts = "domain_ip",

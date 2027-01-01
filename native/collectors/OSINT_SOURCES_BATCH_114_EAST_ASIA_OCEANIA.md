@@ -46,7 +46,9 @@ with its stage and reading.
   merchandise-trade flows that did not end in ten minutes are `UNMEASURED`.
 * **auregs**: an unknown ASX code answers the upstream's own HTTP 400 "Symbol
   not found", so `--check-filter` reads `FILTER_UNCHECKED` on the four ticker
-  rows; BHP and CBA return different records through the engine. The
+  rows; BHP and CBA return different records through the engine. Re-run on
+  the shipped binary on 2027-01-01 with BHP: profile 1, header 1, key statistics
+  1, announcements 5, all stored. The
   per-company announcements endpoint serves five items whatever `count` is
   asked (declared in the row). The legislation pivot: 'Privacy' 159 titles in
   three pages, a nonsense phrase none.

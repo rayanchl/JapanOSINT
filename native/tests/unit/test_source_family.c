@@ -59,6 +59,7 @@ static const struct { const char *id; int floor; } FLOORS[] = {
   { "VOICES_ASSEMBLY_MINUTES", 23 }, { "DISCUSSNET_ASSEMBLY_MINUTES", 270 },
   { "DISCUSSVISION_ASSEMBLY_VIDEO", 98 }, { "IBI511_CAMERA_SEARCH", 4 },
   { "GOVUK_SEARCH_BY_PUBLISHER", 290 }, { "RDAP_DOMAIN_BY_TLD", 160 },
+  { "IL_BUDGETKEY_RECORDS", 15 }, { "IL_OPEN_KNESSET_PEOPLE", 2 },
   /* hosted (2026-12-23): both named members, Bluesky and Mastodon account
    * search, must still be registered entity pivots */
   { "SOCIAL_USERNAME", 2 },

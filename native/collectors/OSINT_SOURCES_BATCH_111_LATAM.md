@@ -48,6 +48,8 @@ and `docs/probe-sources-batch111.tsv`, everything that did not ship
   `FILTER_UNCHECKED` (ChileCompra answers an unknown code with its own 404 body, DGCP and
   BCRA refuse an impossible number with HTTP 400): read by hand, the evidence is in the
   verified TSV's note column. No `FILTER_IGNORED`.
+  Re-run on the shipped binary on 2027-01-01 with a known code or number each: all six
+  stored (ChileCompra tender 3, award 1, record 1; DGCP contracts 8, offers 9; BCRA 24).
 * `batch_exclusions.py --bin` against the registry of 297,240: 0 collisions.
 * `audit_batch_pagination.py` 0, `audit_batch_reachable.py` 0 never-runs.
 * `audit_registry_emit.py --match '^JO111_'` under `JO_PAGE_MAX=3`: every kept row stored

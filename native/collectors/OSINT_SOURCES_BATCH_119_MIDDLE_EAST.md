@@ -47,3 +47,15 @@ claimed those numbers. Not registered by this note: the coordinator generates th
   data.ibb.gov.tr, open.data.gov.sa, data.egov.uz, kap.org.tr, ocds.zakupki.gov.kg, etender.gov.az (no
   connection from this container), register.minjust.gov.kg (HTTP 451, region block),
   cbd.minjust.gov.kg (403). None of these is counted.
+
+## Families (2027-01-01, owner's decision)
+
+The 34 pivots are two menu entries, `IL_BUDGETKEY_RECORDS` (30 members, pattern
+`next.obudget.org/api/query?query=*{qsql}*`) and `IL_OPEN_KNESSET_PEOPLE` (4 members,
+`backend.oknesset.org/*{q}*`), in `core/source_family.c`; members keep their ids and run by id.
+Measured with `--dispatch` on the shipped binary: `IL_BUDGETKEY_RECORDS` on "Teva" asked 30
+members, 30 answered, 0 failed, status `ok`. `IL_OPEN_KNESSET_PEOPLE` asked its 4 members and
+all 4 failed: backend.oknesset.org answered nginx's HTTP 503 "Service Temporarily Unavailable"
+to every request that hour, lobbyist list included, so the family filed `fetch_failed` and no
+data; its members stored on 2026-12-31 (`docs/verified-sources-batch119.tsv`). The family has
+not been seen returning data yet.
