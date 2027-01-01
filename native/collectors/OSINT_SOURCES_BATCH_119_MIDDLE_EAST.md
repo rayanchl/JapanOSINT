@@ -57,5 +57,5 @@ Measured with `--dispatch` on the shipped binary: `IL_BUDGETKEY_RECORDS` on "Tev
 members, 30 answered, 0 failed, status `ok`. `IL_OPEN_KNESSET_PEOPLE` asked its 4 members and
 all 4 failed: backend.oknesset.org answered nginx's HTTP 503 "Service Temporarily Unavailable"
 to every request that hour, lobbyist list included, so the family filed `fetch_failed` and no
-data; its members stored on 2026-12-31 (`docs/verified-sources-batch119.tsv`). The family has
-not been seen returning data yet.
+data. Dispatched again once the host answered 200, on a lobbyist's name taken from the
+register: 4 asked, 4 answered, 0 failed, status `ok`.
