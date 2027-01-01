@@ -307,7 +307,16 @@ def row_body(r, entity=None, shift=0):
 
     def _sub(m):
         val = entity if entity is not None else dflt
-        if m.group(1) != "Q":
+        tok = m.group(1)
+        if tok == "qjson":      # v->jsons: JSON string escaping, no URL-encoding
+            return json.dumps(val, ensure_ascii=False)[1:-1]
+        if tok == "qsql":       # v->sqls: ' and \ backslash-escaped, then URL-encoded
+            val = "".join(c for c in val if ord(c) >= 0x20 and c != "\x7f")
+            return urllib.parse.quote(val.replace("\\", "\\\\").replace("'", "\\'"),
+                                      safe="-_.~")
+        if tok in ("qlat", "qlon", "qbin", "qaddr"):
+            return val          # as the probe always filled them
+        if tok != "Q":
             return urllib.parse.quote(val, safe="-_.~")
         if lead in "{[":
             return json.dumps(val, ensure_ascii=False)[1:-1]
@@ -1529,6 +1538,10 @@ def self_test():
     # a JSON body, {Q} raw and JSON-escaped (batch 103's Tokyo metro pivots)
     _r = {"id": "T_B", "url": "https://x.invalid/", "probe": "", "mode": "json",
           "opts": 'post_body={"a":"{q}","b":"{Q}"}'}
+    _r2 = {"id": "T_B2", "url": "https://x.invalid/", "probe": "", "mode": "json",
+           "opts": 'post_body={"a":"{qjson}"}'}
+    check("{qjson} in a JSON body is JSON-escaped, not percent-encoded",
+          row_body(_r2, entity='johns "h" hopkins')[0], '{"a":"johns \\"h\\" hopkins"}')
     check("{q} in a JSON body is percent-encoded, {Q} raw",
           row_body(_r, entity='小"竹')[0], '{"a":"%E5%B0%8F%22%E7%AB%B9","b":"小\\"竹"}')
     # {ago:N<unit>} and {quarter}, as lib/datetok.c renders them
