@@ -555,7 +555,7 @@ static const hp_source HP3B103_JPCORP2[] = {
     .id_keys = "reg_no",
     .interval = 0,
     .lang = "ja",
-    .post_body = "mode=r&l=20&p=1&reg_no={q}",
+    .post_body = "mode=r&l=20&p=1&reg_no={q}",   /* exhaustive-ok: an exact registration-number lookup (measured 2027-01-01: 007880 and 0078 give cnt 1, 00 gives cnt 0), one record per answer */
     .timeout_ms = 60000,
     .title_keys = "last_name+first_name",
     .description = "Entity pivot over the statutory public register of Registered "
