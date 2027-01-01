@@ -1429,3 +1429,16 @@ endpoints; 554/554 probe PASS and 554 OK in emit audit with 618,895 records
 (the duplicate MIC political-funding index row was dropped at final lint).
 On the branch before merge, registry 258,427 / static 258,409. Detail:
 `native/collectors/OSINT_SOURCES_BATCH_102_JP_ENTITY_RECORDS.md`.
+
+## 2027-01-01: batch 103, more parties, unions and airports from batch 89's staging record
+
+Batch 103 fetched again the 834 staged feeds the registry still did not read
+(775 answered with a feed). It kept feeds with an item since 2026-12-18 (two
+weeks, because of the holiday lull) and at least 3 items, one row per host,
+and read the item titles of all 252. Thirteen were left out, twelve of them
+hosts now serving unrelated content and one a duplicate of a registered feed.
+The engine emitted 235 of the 239 rows, and they stored 3,858 records (159
+parties, 72 unions, 4 airports). The four engine failures (two 403s, one
+transport failure, one body that did not parse) are recorded unmeasured in
+`docs/rejected-sources-batch103.tsv`. Registry floor 294,699 (294,651 static).
+Detail: `native/collectors/OSINT_SOURCES_BATCH_103_PARTIES_UNIONS_AIRPORTS.md`.

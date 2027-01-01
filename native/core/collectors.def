@@ -67,7 +67,7 @@ COLLECTOR("grp_unassigned", "Unassigned — add to core/collectors.def", "未分
           "Collectors the registry carries that collectors.def does not list yet. Should be empty.", NULL)
 
 /* ── collectors (parent = group) ─────────────────────────────────────── */
-/* Government & public administration: 196 collector(s), 42684 sources */
+/* Government & public administration: 198 collector(s), 42915 sources */
 COLLECTOR("frgov_mairies", "France — mairies (municipal councils)", "フランス — 市町村役場", "Town halls (mairies, mairies déléguées) from the service-public.fr local directory; municipal news feeds.", "grp_government")  /* 6185 src; local-gov 6185 */
 COLLECTOR("hp3b95_cnrecords", "China — government disclosure directories (Guangdong gkmlpt), bankruptcy & credit records (batch 95)", "中国 政府情報公開目録（広東）・破産・信用記録", NULL, "grp_government")  /* 4630 src; government 4617, legal 13 */
 COLLECTOR("hp3b95_euopen", "Europe — EU agencies, parliaments, statistics, registers & geo (batch 95)", "欧州 EU機関・議会・統計・登録簿・地理", NULL, "grp_government")  /* 2028 src; statistics 1002, geo 428, government 216 */
@@ -111,6 +111,7 @@ COLLECTOR("itgov_altri", "Italy — other public bodies (IPA)", "イタリア �
 COLLECTOR("uk_gov_other", "UK — other gov.uk bodies (residue)", "英国 — その他", "gov.uk organisations the name alone does not type.", "grp_government")  /* 171 src; government 163, transparency 4, regulator 3 */
 COLLECTOR("usgov_special_districts", "United States — special & school districts (.gov)", "米国 — 特別区・学区", NULL, "grp_government")  /* 170 src; government 170 */
 COLLECTOR("hp3b67_socrata_government", "Socrata (b67): government, elections & councils datasets", "Socrata (b67): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 169 src; open-data 169 */
+COLLECTOR("hp3b103_parties", "World — more feeds political parties declare on their own homepages (batch 103)", NULL, NULL, "grp_government")  /* 159 src; politics 159 */
 COLLECTOR("africa_gov", "Africa — government", "アフリカ 政府", NULL, "grp_government")  /* 153 src; opendata 98, gov 27, health 10 */
 COLLECTOR("eu_gis_elections_admin", "Europe GIS — elections, precincts & wards", "欧州 GIS — 選挙・投票区", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_government")  /* 148 src; geospatial 73, infrastructure 72, environment 1 */
 COLLECTOR("hp3b25_jpnatgov", "Japan — national research bodies & programme reviews (batch 25)", NULL, NULL, "grp_government")  /* 147 src; labour 52, government 40, research 14 */
@@ -145,6 +146,7 @@ COLLECTOR("igo_intergovernmental", "Intergovernmental organisations", "政府間
 COLLECTOR("hp3b19_apac", "Asia-Pacific — environment portals & city monitors (batch 19)", NULL, NULL, "grp_government")  /* 79 src; environment 22, corporate 18, government 12 */
 COLLECTOR("hp3b25_jpmunireserve", "Japan — municipal update feeds, reserve set (batch 25)", NULL, NULL, "grp_government")  /* 74 src; government 74 */
 COLLECTOR("hp3b28_jpindustry", "Japan — labour bureaus, statistics pages & subsidies (batch 28)", NULL, NULL, "grp_government")  /* 73 src; labor 47, commerce 18, procurement 5 */
+COLLECTOR("hp3b103_unions", "World — more feeds labour unions declare on their own homepages (batch 103)", NULL, NULL, "grp_government")  /* 72 src; labour 72 */
 COLLECTOR("hp3b94_unions", "World — more feeds labour unions declare on their own homepages (batch 94)", NULL, NULL, "grp_government")  /* 70 src; labour 70 */
 COLLECTOR("wdgov_local_regional", "World — local & regional governments", "世界 — 地方政府", NULL, "grp_government")  /* 61 src; government 61 */
 COLLECTOR("hp3b64_ckands_government", "CKAN datastore (b64): government, elections & councils datasets", "CKAN datastore (b64): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 60 src; open-data 60 */
@@ -904,7 +906,7 @@ COLLECTOR("nl_infrastructure", "Netherlands — infrastructure", NULL, NULL, "gr
 COLLECTOR("np_infrastructure", "Nepal — infrastructure", NULL, NULL, "grp_infrastructure")  /* 1 src; infrastructure 1 */
 COLLECTOR("pa_infrastructure", "Panama — infrastructure", NULL, NULL, "grp_infrastructure")  /* 1 src; infrastructure 1 */
 
-/* Transport, aviation & maritime: 39 collector(s), 8166 sources */
+/* Transport, aviation & maritime: 40 collector(s), 8170 sources */
 COLLECTOR("hp3b95_transport", "Transport — bike share, transit, aviation & maritime data (batch 95)", "交通 シェアサイクル・公共交通・航空・海事", NULL, "grp_transport")  /* 2022 src; transport 2022 */
 COLLECTOR("us_gis_transport", "United States GIS — roads, transit, parking & bridges", "米国 GIS — 道路・交通・駐車・橋梁", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_transport")  /* 1002 src; transport 560, geospatial 319, infrastructure 47 */
 COLLECTOR("hp3b74_socrata_transport", "Socrata (b74): transport datasets", "Socrata (b74): 交通データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_transport")  /* 985 src; open-data 985 */
@@ -937,6 +939,7 @@ COLLECTOR("hp3b31_survtransport", "Transit & AIS — Transitland and national AI
 COLLECTOR("us_transport", "United States — transport", NULL, NULL, "grp_transport")  /* 12 src; transport 12 */
 COLLECTOR("gb_transport", "UK — transport", NULL, NULL, "grp_transport")  /* 8 src; transport 8 */
 COLLECTOR("hp3_maritime", "Maritime & coastal — NOAA CO-OPS tides, helipad maps (hp3)", NULL, NULL, "grp_transport")  /* 7 src; maritime 4, aviation 2, transport 1 */
+COLLECTOR("hp3b103_airports", "World — more feeds airports and airfields declare on their own homepages (batch 103)", NULL, NULL, "grp_transport")  /* 4 src; aviation 4 */
 COLLECTOR("de_transport", "Germany — transport", NULL, NULL, "grp_transport")  /* 3 src; transport 3 */
 COLLECTOR("fi_transport", "Finland — transport", NULL, NULL, "grp_transport")  /* 3 src; transport 3 */
 COLLECTOR("hp3b66_ods_transport", "OpenDataSoft (b66): transport datasets", "OpenDataSoft (b66): 交通データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_transport")  /* 3 src; open-data 3 */

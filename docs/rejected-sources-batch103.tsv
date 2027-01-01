@@ -1,0 +1,18 @@
+id	stage	reason	url
+JO103_AIRP_Q3914208	engine	HTTP 403 to the probe and to the engine on 2027-01-01; User-Agent not bisected, so unmeasured rather than dead; not registered because it never stored a record	https://www.welshpoolairport.co.uk/feed/
+JO103_PART_Q139489573	engine	probe PASS (urllib) but HTTP 403 to the engine on 2027-01-01: an agent-dependent refusal, not bisected; not registered because the engine never stored a record	https://equalityparty.org.uk/feed/
+JO103_PART_Q2182268	engine	probe PASS but the engine run failed in transport on 2027-01-01 (unmeasured); not registered because it never stored a record	https://www.ouderenappel.nl/feed/
+JO103_PART_Q1276996	engine	probe PASS (urllib) but the engine could not parse the body in xml mode on 2027-01-01; not registered until the body is read by hand	https://pups.org.rs/feed/
+(JO103_PART_Q1113577)	name-check	the feed no longer speaks for Democratic Party of Pensioners of Slovenia: health-advice content (blood sugar, heart failure), not the party	https://desus.si/feed/
+(JO103_PART_Q490133)	name-check	the feed no longer speaks for Creative Korea Party: a business-support site (한국경영지원센터 mail-order listings), not the party	http://www.ckp.kr/rss.xml
+(JO103_PART_Q38254)	name-check	the feed no longer speaks for Muhajir Qaumi Movement: Punjab e-payment and scheme guides, not the movement	https://mohajir.com.pk/feed/
+(JO103_PART_Q28229622)	name-check	the feed no longer speaks for National Movement for Sovereignty: "Business e curiosità tutte italiane": energy and recycling filler, not the movement	https://www.movimento-nazionale.it/feed/
+(JO103_UNIO_Q97129436)	name-check	the feed no longer speaks for Q97129436: divorce-lawyer articles, not the prison union	https://www.fopenitentiaire.fr/feed/index.xml
+(JO103_PART_Q570082)	name-check	the feed no longer speaks for Patriotic Society: "Health and glow": legal and business advisory filler, not the party	https://sociedadpatriotica.com/feed
+(JO103_UNIO_Q4969305)	name-check	the feed no longer speaks for Britannia Staff Union: "My Blog": online-gaming articles, not the union	https://britanniasu.org.uk/feed/
+(JO103_PART_Q7987048)	name-check	the feed no longer speaks for West Yorkshire Young Labour: Vietnamese articles on football tables and currency, not the organisation	https://westyorkshireyounglabour.co.uk/feed/
+(JO103_PART_Q3272676)	name-check	the feed no longer speaks for Lithuanian People's Party: coffee-machine repair and party-bus hire, not the party	https://www.liaudiespartija.lt/feed/
+(JO103_PART_Q853418)	name-check	the feed no longer speaks for Les Centristes: generic town-centre filler for a party that no longer publishes	https://www.le-nouveaucentre.org/feed.xml
+(JO103_PART_Q1524749)	name-check	the feed no longer speaks for Gimlaim: dog-care and eye-health articles, not the organisation	https://www.gimlaim.org.il/feed/
+(JO103_PART_Q1828114)	name-check	the feed no longer speaks for List Burgenland: a casino review among the items	https://buendnis-liste-burgenland.at/feed/
+(JO103_PART_Q1424442)	name-check	the feed no longer speaks for Romanian Socialist Party: the same statements as psr.org.ro, which is registered	https://www.socialistul.ro/feed/
