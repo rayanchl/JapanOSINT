@@ -1,0 +1,76 @@
+id	url	verdict	kind	items	http	bytes	note
+JO99_USRESTORE_ZP_ACADIA_SO_LA	https://acadia-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	188	200	928999	
+JO99_USRESTORE_ZP_ACADIA_SO_LA_SEARCH	https://acadia-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	5757	
+JO99_USRESTORE_ZP_CASS_911_MO	https://cass-911-mo.zuercherportal.com/api/portal/inmates/load	PASS	json:records	118	200	526508	
+JO99_USRESTORE_ZP_CASS_911_MO_SEARCH	https://cass-911-mo.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	3952	
+JO99_USRESTORE_ZP_COLLETON_SO_SC	https://colleton-so-sc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	82	200	333738	
+JO99_USRESTORE_ZP_COLLETON_SO_SC_SEARCH	https://colleton-so-sc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	5095	
+JO99_USRESTORE_ZP_DAVIE_SO_NC	https://davie-so-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	55	200	222096	
+JO99_USRESTORE_ZP_DAVIE_SO_NC_SEARCH	https://davie-so-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	4926	
+JO99_USRESTORE_ZP_LAFOURCHE_SO_LA	https://lafourche-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	502	200	338662	
+JO99_USRESTORE_ZP_LAFOURCHE_SO_LA_SEARCH	https://lafourche-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	5	200	5231	
+JO99_USRESTORE_ZP_LINCOLN_SO_WI	https://lincoln-so-wi.zuercherportal.com/api/portal/inmates/load	PASS	json:records	132	200	433965	
+JO99_USRESTORE_ZP_LINCOLN_SO_WI_SEARCH	https://lincoln-so-wi.zuercherportal.com/api/portal/inmates/load	PASS	json:records	2	200	6919	
+JO99_USRESTORE_ZP_MARSHALL_SO_IA	https://marshall-so-ia.zuercherportal.com/api/portal/inmates/load	PASS	json:records	129	200	527171	
+JO99_USRESTORE_ZP_MARSHALL_SO_IA_SEARCH	https://marshall-so-ia.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	3420	
+JO99_USRESTORE_ZP_MEADE_SO_SD	https://meade-so-sd.zuercherportal.com/api/portal/inmates/load	PASS	json:records	77	200	43574	
+JO99_USRESTORE_ZP_MEADE_SO_SD_SEARCH	https://meade-so-sd.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	377	
+JO99_USRESTORE_ZP_MONROE_SO_MI	https://monroe-so-mi.zuercherportal.com/api/portal/inmates/load	PASS	json:records	263	200	132657	
+JO99_USRESTORE_ZP_MONROE_SO_MI_SEARCH	https://monroe-so-mi.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	424	
+JO99_USRESTORE_ZP_NASH_911_NC	https://nash-911-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	286	200	1221410	
+JO99_USRESTORE_ZP_NASH_911_NC_SEARCH	https://nash-911-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	3418	
+JO99_USRESTORE_ZP_PASQUOTANK_911_NC	https://pasquotank-911-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	175	200	787381	
+JO99_USRESTORE_ZP_PASQUOTANK_911_NC_SEARCH	https://pasquotank-911-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	4625	
+JO99_USRESTORE_ZP_PENDER_SO_NC	https://pender-so-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	83	200	336286	
+JO99_USRESTORE_ZP_PENDER_SO_NC_SEARCH	https://pender-so-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	4297	
+JO99_USRESTORE_ZP_PULASKI_SO_AR	https://pulaski-so-ar.zuercherportal.com/api/portal/inmates/load	PASS	json:records	502	200	2299847	
+JO99_USRESTORE_ZP_PULASKI_SO_AR_SEARCH	https://pulaski-so-ar.zuercherportal.com/api/portal/inmates/load	PASS	json:records	7	200	32874	
+JO99_USRESTORE_ZP_RAVALLI_SO_MT	https://ravalli-so-mt.zuercherportal.com/api/portal/inmates/load	PASS	json:records	50	200	29066	
+JO99_USRESTORE_ZP_RAVALLI_SO_MT_SEARCH	https://ravalli-so-mt.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	373	
+JO99_USRESTORE_ZP_ROCKINGHAM_SO_NH	https://rockingham-so-nh.zuercherportal.com/api/portal/inmates/load	PASS	json:records	276	200	1450841	
+JO99_USRESTORE_ZP_ROCKINGHAM_SO_NH_SEARCH	https://rockingham-so-nh.zuercherportal.com/api/portal/inmates/load	PASS	json:records	2	200	9325	
+JO99_USRESTORE_ZP_SHELBY_SO_OH	https://shelby-so-oh.zuercherportal.com/api/portal/inmates/load	PASS	json:records	132	200	548132	
+JO99_USRESTORE_ZP_SHELBY_SO_OH_SEARCH	https://shelby-so-oh.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	3788	
+JO99_USRESTORE_ZP_SOMERSET_SO_ME	https://somerset-so-me.zuercherportal.com/api/portal/inmates/load	PASS	json:records	153	200	606222	
+JO99_USRESTORE_ZP_SOMERSET_SO_ME_SEARCH	https://somerset-so-me.zuercherportal.com/api/portal/inmates/load	PASS	json:records	8	200	32701	
+JO99_USRESTORE_ZP_STCHARLES_SO_LA	https://stcharles-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	169	200	654744	
+JO99_USRESTORE_ZP_STCHARLES_SO_LA_SEARCH	https://stcharles-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	3	200	11204	
+JO99_USRESTORE_ZP_STEPHENSON_SO_IL	https://stephenson-so-il.zuercherportal.com/api/portal/inmates/load	PASS	json:records	75	200	329115	
+JO99_USRESTORE_ZP_STEPHENSON_SO_IL_SEARCH	https://stephenson-so-il.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	4218	
+JO99_USRESTORE_ZP_STJAMES_SO_LA	https://stjames-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	69	200	362792	
+JO99_USRESTORE_ZP_STJAMES_SO_LA_SEARCH	https://stjames-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	5385	
+JO99_USRESTORE_ZP_SUTTER_SO_CA	https://sutter-so-ca.zuercherportal.com/api/portal/inmates/load	PASS	json:records	226	200	148459	
+JO99_USRESTORE_ZP_SUTTER_SO_CA_SEARCH	https://sutter-so-ca.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	827	
+JO99_USRESTORE_ZP_UNION_SO_SC	https://union-so-sc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	88	200	335776	
+JO99_USRESTORE_ZP_UNION_SO_SC_SEARCH	https://union-so-sc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	4918	
+JO99_USRESTORE_ZP_WASHINGTON_SO_TN	https://washington-so-tn.zuercherportal.com/api/portal/inmates/load	PASS	json:records	468	200	1911242	
+JO99_USRESTORE_ZP_WASHINGTON_SO_TN_SEARCH	https://washington-so-tn.zuercherportal.com/api/portal/inmates/load	PASS	json:records	3	200	12492	
+JO99_USRESTORE_TX_DPS_10MW_FUGITIVES	https://www.dps.texas.gov/Texas10MostWanted/MostWanted/Fugitives	PASS	html-anchors	10	200	787952	
+JO99_USRESTORE_TX_DPS_10MW_SEX_OFFENDERS	https://www.dps.texas.gov/Texas10MostWanted/MostWanted/SexOffenders	PASS	html-anchors	10	200	483866	
+JO99_USRESTORE_TX_DPS_10MW_CRIMINAL_ILLEGAL_IMMIGRANTS	https://www.dps.texas.gov/Texas10MostWanted/MostWanted/CriminalIllegalImmigrants	PASS	html-anchors	10	200	885949	
+JO99_USRESTORE_TX_DPS_STILL_WANTED_FUGITIVES	https://www.dps.texas.gov/Texas10MostWanted/MostWanted/StillWanted?searchTerm=Fugitive	PASS	html-anchors	18	200	978485	
+JO99_USRESTORE_TX_DPS_STILL_WANTED_SEX_OFFENDERS	https://www.dps.texas.gov/Texas10MostWanted/MostWanted/StillWanted?searchTerm=SexOffender	PASS	html-anchors	15	200	824618	
+JO99_USRESTORE_TX_DPS_STILL_WANTED_CII	https://www.dps.texas.gov/Texas10MostWanted/MostWanted/StillWanted?searchTerm=CII	PASS	html-anchors	11	200	1083671	
+JO99_USRESTORE_TX_DPS_10MW_CAPTURED	https://www.dps.texas.gov/Texas10MostWanted/MostWanted/Captured	PASS	html-anchors	252	200	17714030	
+JO99_USRESTORE_NY_HERKIMER_ANIMAL_ABUSE_REGISTRY	https://herkimercountyny.gov/programs/animal-abuse-registry/	PASS	html-table	8	200	28276	header=col0|Name|Date of Birth|Address|Conviction / Sentence|Date of Registration
+JO99_USRESTORE_FL_HILLSBOROUGH_ANIMAL_ABUSER_REGISTRY	https://app.hillsboroughcounty.org/caar.api/api/public-registry	PASS	json:.	22	200	8655	
+JO99_USRESTORE_MO_MSHP_NSOR_OFFENDERS_ALL	https://www.mshp.dps.mo.gov/arcgis/rest/services/NSOR/MapServer/7/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&orderByFields=ObjectID%20ASC&resultRecordCount=1000&f=json	PASS	json:features	1000	200	817997	
+JO99_USRESTORE_MO_MSHP_NSOR_OFFENDERS_SEARCH	https://www.mshp.dps.mo.gov/arcgis/rest/services/NSOR/MapServer/7/query?where=UPPER(LAST_NAME)%20LIKE%20UPPER('%25BUCKLES%25')&outFields=*&returnGeometry=true&outSR=4326&orderByFields=ObjectID%20ASC&resultRecordCount=1000&f=json	PASS	json:features	2	200	6548	
+JO99_USRESTORE_OK_OSCN_RSS_CIVIL_APPEALS	https://www.oscn.net/rss/civil-appeals/index.xml	PASS	rss	25	200	31775	
+JO99_USRESTORE_OK_OSCN_RSS_CRIMINAL_APPEALS	https://www.oscn.net/rss/criminal-appeals/index.xml	PASS	rss	25	200	37599	
+JO99_USRESTORE_OK_OSCN_RSS_CRIMINAL_APPEALS_PUB	https://www.oscn.net/rss/criminal-appeals/for-pub/index.xml	PASS	rss	2	200	5458	
+JO99_USRESTORE_OK_OSCN_RSS_SUPREME_COURT	https://www.oscn.net/rss/supreme-court/index.xml	PASS	rss	4	200	8320	
+JO99_USRESTORE_IN_APPELLATE_DECISIONS_RECENT	https://public.courts.in.gov/Decisions/api/Search?fromDate=2026-12-01	PASS	json:.	37	200	55997	
+JO99_USRESTORE_P2C_GALVESTON_TX	https://p2c.galvestoncountytx.gov/jqHandler.ashx?op=s	PASS	json:rows	663	200	314727	
+JO99_USRESTORE_P2C_GALVESTON_TX_SEARCH	https://p2c.galvestoncountytx.gov/jqHandler.ashx?op=s	PASS	json:rows	10	200	4792	
+JO99_USRESTORE_NW_WALTON_FL	https://nwscorrections.waltonso.org/NewWorld.InmateInquiry/WaltonCounty?InCustody=True&Page=1	PASS	html-table	100	200	65571	header=Photo|Name|Subject Number|In Custody|Scheduled Release Date|Gender|Date of Birth|Height
+JO99_USRESTORE_NW_WALTON_FL_SEARCH	https://nwscorrections.waltonso.org/NewWorld.InmateInquiry/WaltonCounty?Name=SMITH&Page=1	PASS	html-table	4	200	6158	header=Photo|Name|Subject Number|In Custody|Scheduled Release Date|Gender|Date of Birth|Height
+JO99_USRESTORE_NW_CAMDEN_NJ	http://66.222.93.2/NewWorld.InmateInquiry/CamdenCounty?InCustody=True&Page=1	PASS	html-table	100	200	54088	header=Name|Subject Number|In Custody|Scheduled Release Date|Race|Gender|Height|Weight
+JO99_USRESTORE_NW_CAMDEN_NJ_SEARCH	http://66.222.93.2/NewWorld.InmateInquiry/CamdenCounty?Name=SMITH&Page=1	PASS	html-table	100	200	50033	header=Name|Subject Number|In Custody|Scheduled Release Date|Race|Gender|Height|Weight
+JO99_USRESTORE_AGS_CHARLOTTESVILLE_VA_ARRESTS	https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/22/query?where=1%3D1&outFields=*&orderByFields=ArrestID%20ASC&resultRecordCount=10000&f=json	PASS	json:features	10000	200	2944823	
+JO99_USRESTORE_AGS_CHARLOTTESVILLE_VA_ARRESTS_SEARCH	https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/22/query?where=UPPER(LastName)%20LIKE%20UPPER('%25Anderson%25')&outFields=*&orderByFields=ArrestID%20ASC&resultRecordCount=10000&f=json	PASS	json:features	159	200	49280	
+JO99_USRESTORE_OPENI_HMD	https://openi.nlm.nih.gov/api/search?query=cholera&coll=hmd&m=1	PASS	json:list	58	200	77870	
+JO99_USRESTORE_OH_LEGISLATURE_136_LEGISLATION	https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/	PASS	json:.	2740	200	6271751	
+JO99_USRESTORE_WP_LCO_NSN	https://lco-nsn.gov/wp-json/wp/v2/posts?per_page=10&orderby=id&order=asc	PASS	json:.	10	200	101879	
+JO99_USRESTORE_WP_LCO_NSN_SEARCH	https://lco-nsn.gov/wp-json/wp/v2/posts?search=Communication&per_page=100	PASS	json:.	10	200	107547	
+JO99_USRESTORE_ID_IDOC_RESIDENT_SEARCH	https://www.idoc.idaho.gov/resident-client-search/?last_name=smith&ps_page=1	PASS	html-table	10	200	167143	header=IDOC Number|Last Name|First|Middle Name|Birth Year|Status

@@ -1,0 +1,561 @@
+id	url	verdict	kind	items	http	bytes	note
+JO103_LATAM_BR_TCU_CERTIDOES_CNPJ	https://certidoes-apf.apps.tcu.gov.br/api/rest/publico/certidoes/00000000000191?seEmitirPDF=false	FILTER_UNCHECKED	json:certidoes	4	200	1357	impossible-entity request came back HTTP_ERR (412 Precondition Failed); the comparison was not made
+JO103_LATAM_BR_CAMARA_PROPOSICOES_KEYWORDS	https://dadosabertos.camara.leg.br/api/v2/proposicoes?keywords=agrotoxico&itens=100&ordem=ASC&ordenarPor=id	PASS	json:dados	7	200	3373	
+JO103_LATAM_BR_SENADO_PROCESSO_TERMO	https://legis.senado.leg.br/dadosabertos/processo?termo=agrotoxico	PASS	json-array	7	200	6268	
+JO103_LATAM_BR_BRASILAPI_REGISTROBR_DOMAIN	https://brasilapi.com.br/api/registrobr/v1/google.com.br	PASS	json:hosts	4	200	285	
+JO103_LATAM_BR_OPENCNPJ_COMPANY	https://api.opencnpj.org/00000000000191	FILTER_UNCHECKED	json:QSA	41	200	18182	impossible-entity request came back HTTP_ERR (400 Bad Request); the comparison was not made
+JO103_LATAM_BR_PNCP_ORGAO_CNPJ	https://pncp.gov.br/api/pncp/v1/orgaos/00394460000141	FILTER_UNCHECKED	json-object	1	200	444	impossible-entity request came back HTTP_ERR (400 Bad Request); the comparison was not made
+JO103_LATAM_BR_PNCP_ORGAO_UNIDADES	https://pncp.gov.br/api/pncp/v1/orgaos/00394460000141/unidades	FILTER_UNCHECKED	json-array	693	200	421864	impossible-entity request came back HTTP_ERR (400 Bad Request); the comparison was not made
+JO103_LATAM_BR_PNCP_CONTRATOS_ORGAO	https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20260101&dataFinal=20270101&cnpjOrgao=00394460000141&pagina=1&tamanhoPagina=500	FILTER_UNCHECKED	json:data	500	200	860778	impossible-entity request came back HTTP_ERR (422 Unprocessable Content); the comparison was not made
+JO103_LATAM_BR_BCB_AGENCIAS_IF	https://olinda.bcb.gov.br/olinda/servico/Informes_Agencias/versao/v1/odata/Agencias?$filter=contains(NomeIf,'NUBANK')&$top=1000&$format=json	PASS	json:value	1	200	569	
+JO103_LATAM_BR_BCB_CORRESPONDENTES	https://olinda.bcb.gov.br/olinda/servico/Informes_Correspondentes/versao/v1/odata/Correspondentes?$filter=contains(NomeCorrespondente,'MESQUITA')&$top=1000&$format=json	PASS	json:value	146	200	48265	
+JO103_LATAM_AR_BCRA_DEUDAS_HISTORICAS	https://api.bcra.gob.ar/CentralDeDeudores/v1.0/Deudas/Historicas/30500010912	FILTER_UNCHECKED	json:results	1	200	70816	impossible-entity request came back HTTP_ERR (400 Bad Request); the comparison was not made
+JO103_LATAM_DO_DGCP_PROVEEDOR_RPE	https://datosabiertos.dgcp.gob.do/api-dgcp/v1/proveedores?rpe=2	PASS	json:payload.content	1	200	1305	
+JO103_LATAM_DO_DGCP_CONTRATOS_RPE	https://datosabiertos.dgcp.gob.do/api-dgcp/v1/contratos?rpe=1&limit=1000	PASS	json:payload.content	63	200	46771	
+JO103_LATAM_CL_OCDS_TENDER	https://api.mercadopublico.cl/APISOCDS/OCDS/tender/1057428-52-LP23	PASS	json:releases	4	200	14784	
+JO103_LATAM_CL_OCDS_AWARD	https://api.mercadopublico.cl/APISOCDS/OCDS/award/1057428-52-LP23	PASS	json:releases	1	200	5269	
+JO103_LATAM_AR_GEOREF_DIRECCIONES	https://apis.datos.gob.ar/georef/api/direcciones?direccion=Avenida%20Corrientes%201234	PASS	json:direcciones	3	200	1815	
+JO103_LATAM_AR_GEOREF_LOCALIDADES	https://apis.datos.gob.ar/georef/api/localidades?nombre=rosario&max=1000	PASS	json:localidades	15	200	5547	
+JO103_LATAM_BR_TRANSFEREGOV_TE_PLANO_CNPJ	https://api.transferegov.gestao.gov.br/transferenciasespeciais/plano_acao_especial?cnpj_beneficiario_plano_acao=eq.04218211000156&order=id_plano_acao&limit=1000	PASS	json-array	12	200	14239	
+JO103_LATAM_BR_TRANSFEREGOV_TE_PLANO_PARLAMENTAR	https://api.transferegov.gestao.gov.br/transferenciasespeciais/plano_acao_especial?nome_parlamentar_emenda_plano_acao=ilike.*Iracema%20Portella*&order=id_plano_acao&limit=1000	PASS	json-array	107	200	140816	
+JO103_LATAM_BR_TRANSFEREGOV_TE_EMPENHO_CNPJ	https://api.transferegov.gestao.gov.br/transferenciasespeciais/empenho_especial?cnpj_beneficiario_empenho=eq.04218211000156&order=id_empenho&limit=1000	PASS	json-array	14	200	13713	
+JO103_LATAM_BR_TRANSFEREGOV_TE_EXECUTOR_CNPJ	https://api.transferegov.gestao.gov.br/transferenciasespeciais/executor_especial?cnpj_executor=eq.01613028000167&order=id_executor&limit=1000	PASS	json-array	32	200	23555	
+JO103_LATAM_BR_TRANSFEREGOV_TE_EXECUTOR_NOME	https://api.transferegov.gestao.gov.br/transferenciasespeciais/executor_especial?nome_executor=ilike.*IRACEMA*&order=id_executor&limit=1000	PASS	json-array	89	200	68205	
+JO103_LATAM_BR_TRANSFEREGOV_FAF_BENEF_PARLAMENTAR	https://api.transferegov.gestao.gov.br/fundoafundo/programa_beneficiario?nome_parlamentar_beneficiario_programa=ilike.*Eduardo%20Gomes*&order=id_beneficiario_programa&limit=1000	PASS	json-array	2	200	817	
+JO103_LATAM_BR_TRANSFEREGOV_FAF_PLANO_CNPJ	https://api.transferegov.gestao.gov.br/fundoafundo/plano_acao?cnpj_ente_recebedor_plano_acao=eq.76416932000181&order=id_plano_acao&limit=1000	PASS	json-array	29	200	143661	
+JO103_LATAM_BR_TRANSFEREGOV_FAF_LANCAMENTO_FAVORECIDO	https://api.transferegov.gestao.gov.br/fundoafundo/gestao_financeira_lancamentos?nome_favorecido_gestao_financeira=ilike.*MONICA%20PETRONI%20MATHIAS*&order=id_lancamento_gestao_financeira&limit=1000	PASS	json-array	1	200	1644	
+JO103_LATAM_BR_TRANSFEREGOV_FAF_SUBTRANSACAO_BENEF	https://api.transferegov.gestao.gov.br/fundoafundo/gestao_financeira_subtransacoes?nome_beneficiario_subtransacao_gestao_financeira=ilike.*VG%20BARROS*&order=id_subtransacao_gestao_financeira&limit=1000	PASS	json-array	2	200	1884	
+JO103_LATAM_BR_TRANSFEREGOV_FAF_EMPENHO_CNPJ	https://api.transferegov.gestao.gov.br/fundoafundo/empenho?cnpj_favorecido_empenho=eq.00394718000100&order=id_empenho&limit=1000	PASS	json-array	2	200	2406	
+JO103_LATAM_BR_TRANSFEREGOV_TED_BENEFICIARIO	https://api.transferegov.gestao.gov.br/ted/programa_beneficiario?tx_nome_beneficiario=ilike.*Universidade%20de%20Bras*&order=id_programa,tx_codigo_siorg&limit=1000	PASS	json-array	281	200	41569	
+JO103_LATAM_BRMG_352407D4B9A1	https://dados.mg.gov.br/api/3/action/datastore_search?resource_id=352407d4-b9a1-4c1f-9b11-2382b720319f&q=AARAO%20LOPES&limit=1000	PASS	json:result.records	1	200	2553	
+JO103_LATAM_BRMG_A86F2882C76D	https://dados.mg.gov.br/api/3/action/datastore_search?resource_id=a86f2882-c76d-473c-a773-57f84799f716&q=AARAO%20LOPES&limit=1000	PASS	json:result.records	1	200	2556	
+JO103_LATAM_BRMG_B59C1D4571D3	https://dados.mg.gov.br/api/3/action/datastore_search?resource_id=b59c1d45-71d3-46dc-bbcc-79f678970500&q=AARAO%20LOPES&limit=1000	PASS	json:result.records	1	200	2554	
+JO103_LATAM_BRMG_1302954EEFB3	https://dados.mg.gov.br/api/3/action/datastore_search?resource_id=1302954e-efb3-458d-8a48-5ece6814f73b&q=AARAO%20LOPES&limit=1000	PASS	json:result.records	1	200	2558	
+JO103_LATAM_BRMG_AD640BFFFA1D	https://dados.mg.gov.br/api/3/action/datastore_search?resource_id=ad640bff-fa1d-400d-9f9f-cdd49d65e29e&q=AALTJE%20MARIA&limit=1000	PASS	json:result.records	1	200	2618	
+JO103_LATAM_BRMG_56C617639621	https://dados.mg.gov.br/api/3/action/datastore_search?resource_id=56c61763-9621-496e-9d02-686bb3b9014c&q=AARAO%20LOPES&limit=1000	PASS	json:result.records	2	200	3139	
+JO103_LATAM_BRMG_34DA8BD7186A	https://dados.mg.gov.br/api/3/action/datastore_search?resource_id=34da8bd7-186a-44f4-8adf-6668ebd528e3&q=AARAO%20LOPES&limit=1000	PASS	json:result.records	2	200	3140	
+JO103_LATAM_BRMG_9E4A05328324	https://dados.mg.gov.br/api/3/action/datastore_search?resource_id=9e4a0532-8324-423a-bd9c-8d4827359b4e&q=AARAO%20LOPES&limit=1000	PASS	json:result.records	2	200	3138	
+JO103_LATAM_BRMG_9C8E93A182FA	https://dados.mg.gov.br/api/3/action/datastore_search?resource_id=9c8e93a1-82fa-4691-9461-f7fed6a9cbe5&q=AARAO%20GOMES&limit=1000	PASS	json:result.records	7	200	6058	
+JO103_LATAM_BRMG_B1D44DD5A3FC	https://dados.mg.gov.br/api/3/action/datastore_search?resource_id=b1d44dd5-a3fc-4b05-b7a8-db7ebbbec573&q=AARAO%20GOMES&limit=1000	PASS	json:result.records	7	200	6061	
+JO103_LATAM_BRMG_25F02B6BCEC2	https://dados.mg.gov.br/api/3/action/datastore_search?resource_id=25f02b6b-cec2-4413-abe8-1542f8755793&q=CARLOS%20ELOY&limit=1000	PASS	json:result.records	3	200	3582	
+JO103_LATAM_BRMG_F66AD9DC090A	https://dados.mg.gov.br/api/3/action/datastore_search?resource_id=f66ad9dc-090a-4c0f-9da0-def65046e4b7&q=Secretaria%20Estado&limit=1000	PASS	json:result.records	47	200	45297	
+JO103_LATAM_BRMG_72D031E92753	https://dados.mg.gov.br/api/3/action/datastore_search?resource_id=72d031e9-2753-469a-acfa-2d67417a2f49&q=WHITE%20MARTINS&limit=1000	PASS	json:result.records	5	200	19046	
+JO103_LATAM_CL_FD2B91B0EB8E	https://datos.gob.cl/api/3/action/datastore_search?resource_id=fd2b91b0-eb8e-45f1-98d0-1f3316bb6468&q=Servicios%20Digitales&limit=1000	PASS	json:result.records	1	200	2711	
+JO103_LATAM_CL_42EE8C8C59CF	https://datos.gob.cl/api/3/action/datastore_search?resource_id=42ee8c8c-59cf-42e4-89af-ec19a87dbf8d&q=ASX&limit=1000	PASS	json:result.records	1	200	1727	
+JO103_LATAM_CL_71C8E355226A	https://datos.gob.cl/api/3/action/datastore_search?resource_id=71c8e355-226a-461e-809a-870c2275a178&q=Kalfu%C3%B1irre&limit=1000	EMPTY_RESULTSET	json:result.records	0	200	1319	declared array_path resolved to an empty array
+JO103_LATAM_CL_472DE7B5384F	https://datos.gob.cl/api/3/action/datastore_search?resource_id=472de7b5-384f-452d-9da5-2928689d8f2f&q=ECCOFLUSSO%20SPA&limit=1000	PASS	json:result.records	1	200	1766	
+JO103_LATAM_CL_42E64A9D010C	https://datos.gob.cl/api/3/action/datastore_search?resource_id=42e64a9d-010c-469c-8e78-0d920c6cbd73&q=MUNICIPALIDAD%20MALLOA&limit=1000	PASS	json:result.records	29	200	18205	
+JO103_LATAM_CL_5A013BA800C0	https://datos.gob.cl/api/3/action/datastore_search?resource_id=5a013ba8-00c0-4e0f-a978-1b2110ff0e29&q=SEREMI%20VIVIENDA&limit=1000	PASS	json:result.records	77	200	64307	
+JO103_LATAM_CL_74FA2766CD8D	https://datos.gob.cl/api/3/action/datastore_search?resource_id=74fa2766-cd8d-41c2-97ed-425aaf465131&q=SUBSECRETAR%C3%8DA%20DESARROLLO&limit=1000	PASS	json:result.records	1000	200	568975	
+JO103_LATAM_CL_B820C7C8D0CB	https://datos.gob.cl/api/3/action/datastore_search?resource_id=b820c7c8-d0cb-45fd-8ba4-db59b3f66efa&q=SUBSECRETAR%C3%8DA%20DESARROLLO&limit=1000	PASS	json:result.records	1000	200	572935	
+JO103_LATAM_CL_FACB1CD494F5	https://datos.gob.cl/api/3/action/datastore_search?resource_id=facb1cd4-94f5-469f-aed9-cde211325aca&q=SUBSECRETAR%C3%8DA%20DESARROLLO&limit=1000	PASS	json:result.records	1000	200	571565	
+JO103_LATAM_CL_7D8FC16C0FC1	https://datos.gob.cl/api/3/action/datastore_search?resource_id=7d8fc16c-0fc1-465e-9622-59c9ac63ed7e&q=CASINO&limit=1000	PASS	json:result.records	224	200	138084	
+JO103_LATAM_CL_B1A397114B8B	https://datos.gob.cl/api/3/action/datastore_search?resource_id=b1a39711-4b8b-4b55-8949-ad226d803570&q=GOBIERNO%20REGIONAL&limit=1000	PASS	json:result.records	968	200	585253	
+JO103_LATAM_CL_C849BA934F86	https://datos.gob.cl/api/3/action/datastore_search?resource_id=c849ba93-4f86-4e4d-9c7e-effc4370ff9f&q=SUBSECRETAR%C3%8DA%20DESARROLLO&limit=1000	PASS	json:result.records	1000	200	579129	
+JO103_LATAM_CL_406BBCF27670	https://datos.gob.cl/api/3/action/datastore_search?resource_id=406bbcf2-7670-4d3f-8261-2837617ee0de&q=GOBIERNO%20REGIONAL&limit=1000	PASS	json:result.records	1000	200	544809	
+JO103_LATAM_CL_D0B293F100A9	https://datos.gob.cl/api/3/action/datastore_search?resource_id=d0b293f1-00a9-41af-a0b7-d77eded66318&q=TEGUALDA&limit=1000	PASS	json:result.records	16	200	14863	
+JO103_LATAM_CL_91297C8138AC	https://datos.gob.cl/api/3/action/datastore_search?resource_id=91297c81-38ac-4ef6-9e39-96e700f9a03e&q=MUNICIPALIDAD%20LOS&limit=1000	PASS	json:result.records	1000	200	636548	
+JO103_LATAM_CL_0D7CEF959CB4	https://datos.gob.cl/api/3/action/datastore_search?resource_id=0d7cef95-9cb4-4fea-b7df-04b63922cd73&q=MUNICIPALIDAD%20CARTAGENA&limit=1000	PASS	json:result.records	114	200	96270	
+JO103_LATAM_CL_DC8BE559D574	https://datos.gob.cl/api/3/action/datastore_search?resource_id=dc8be559-d574-42c1-9f98-57beba48d246&q=FONDO%20SOLIDARIDAD&limit=1000	PASS	json:result.records	1000	200	648575	
+JO103_LATAM_CL_BEB2F9C407C1	https://datos.gob.cl/api/3/action/datastore_search?resource_id=beb2f9c4-07c1-46e7-b086-4b93e65f635f&q=CUERPO%20MILITAR&limit=1000	PASS	json:result.records	972	200	517671	
+JO103_LATAM_CL_9198E6E1CEE5	https://datos.gob.cl/api/3/action/datastore_search?resource_id=9198e6e1-cee5-4efe-940a-3b7446479af6&q=Convenio%20Suministro&limit=1000	PASS	json:result.records	59	200	21153	
+JO103_LATAM_CL_408A14D4BDBD	https://datos.gob.cl/api/3/action/datastore_search?resource_id=408a14d4-bdbd-4b2d-9ebd-b4e83ec21c74&q=Reparaci%C3%B3n%20Edificio&limit=1000	PASS	json:result.records	5	200	5386	
+JO103_LATAM_CL_3A734880F71B	https://datos.gob.cl/api/3/action/datastore_search?resource_id=3a734880-f71b-4184-89e0-02e8e11dfa01&q=ASESORIAS%20INSPECCION&limit=1000	PASS	json:result.records	48	200	34599	
+JO103_LATAM_CL_76D233797D04	https://datos.gob.cl/api/3/action/datastore_search?resource_id=76d23379-7d04-4f27-b6c8-034175a026e2&q=CONCESI%C3%93N%20AEROPUERTO&limit=1000	PASS	json:result.records	2	200	2388	
+JO103_LATAM_CL_BBFEE7D63A37	https://datos.gob.cl/api/3/action/datastore_search?resource_id=bbfee7d6-3a37-4cef-81ee-412911fd99cd&q=ASESORIAS%20INSPECCION&limit=1000	PASS	json:result.records	44	200	31205	
+JO103_LATAM_CL_75F57DAA85B2	https://datos.gob.cl/api/3/action/datastore_search?resource_id=75f57daa-85b2-4106-bcb4-5d53552cc19b&q=ROLAND%20DEL1&limit=1000	PASS	json:result.records	1	200	2165	
+JO103_LATAM_CL_65BEA04A062F	https://datos.gob.cl/api/3/action/datastore_search?resource_id=65bea04a-062f-4aba-ad68-805040f9037c&q=BANCO%20OPTICO&limit=1000	PASS	json:result.records	1	200	4457	
+JO103_LATAM_CL_46883F447E4F	https://datos.gob.cl/api/3/action/datastore_search?resource_id=46883f44-7e4f-4930-901c-0e20b754e252&q=Rodolfo%20Harwardt&limit=1000	PASS	json:result.records	2	200	2043	
+JO103_LATAM_CL_14B4BC7E9E52	https://datos.gob.cl/api/3/action/datastore_search?resource_id=14b4bc7e-9e52-47f2-a9a6-fce4b98c2b99&q=ALVARADO%20GALLARDO&limit=1000	PASS	json:result.records	1	200	1394	
+JO103_LATAM_CL_BBED81856882	https://datos.gob.cl/api/3/action/datastore_search?resource_id=bbed8185-6882-4191-abc9-1607070dac5c&q=ALVARADO%20GALLARDO&limit=1000	PASS	json:result.records	1	200	1474	
+JO103_LATAM_MX_DD264883A8C9	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=dd264883-a8c9-4003-85f8-f6876037fc83&q=Pemex%20Log%C3%ADstica&limit=1000	PASS	json:result.records	90	200	58226	
+JO103_LATAM_MX_4E896F17EBB4	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=4e896f17-ebb4-4d5b-958d-351d6143e502&q=Productora%20Papel&limit=1000	PASS	json:result.records	3	200	4289	
+JO103_LATAM_MX_A774502BF569	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=a774502b-f569-415c-95bf-f522e1ff0279&q=Natgas%20Quer%C3%A9taro&limit=1000	PASS	json:result.records	4	200	3355	
+JO103_LATAM_MX_93031BBE8296	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=93031bbe-8296-4b2e-9d47-fc2ae9f64e7d&q=Flextronics%20Technologies&limit=1000	PASS	json:result.records	1	200	2104	
+JO103_LATAM_MX_D21E88EC125B	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=d21e88ec-125b-4219-bf86-eabeac4ef995&q=Gas%20Natural&limit=1000	PASS	json:result.records	27	200	13406	
+JO103_LATAM_MX_21EAAEC662DC	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=21eaaec6-62dc-48f3-91d1-6db4da408bc5&q=DISTRIBUIDORA%20GARRI&limit=1000	PASS	json:result.records	2	200	2248	
+JO103_LATAM_MX_AFFACA5436F5	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=affaca54-36f5-44f5-8a7a-a0011a3eb382&q=Sheyla&limit=1000	PASS	json:result.records	2	200	7113	
+JO103_LATAM_MX_E3A390D97ECE	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=e3a390d9-7ece-49ff-a840-91a1f7078414&q=Abihail&limit=1000	PASS	json:result.records	1	200	11357	
+JO103_LATAM_MX_B2251EFC9625	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=b2251efc-9625-4346-b938-50e4e4250a1f&q=Valentina&limit=1000	PASS	json:result.records	4	200	16387	
+JO103_LATAM_MX_34338811FF9F	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=34338811-ff9f-4906-96f0-7608bfdaba13&q=Instituto%20Nacional&limit=1000	PASS	json:result.records	31	200	20508	
+JO103_LATAM_MX_24BACC44C232	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=24bacc44-c232-4130-8f2c-18f431116f9b&q=Instituto%20Nacional&limit=1000	PASS	json:result.records	29	200	19250	
+JO103_LATAM_MX_309271B4E1FE	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=309271b4-e1fe-4fc0-93e6-c0cd51457607&q=Servicios%20Salud&limit=1000	PASS	json:result.records	91	200	30231	
+JO103_LATAM_MX_01A8DC8F8876	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=01a8dc8f-8876-426e-afde-4cdcec45ddb1&q=Active%20Laboratorios&limit=1000	PASS	json:result.records	30	200	16893	
+JO103_LATAM_MX_035F10FA77AB	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=035f10fa-77ab-4dcc-b1d6-3f1c4080ab10&q=Lucta%20Mexicana&limit=1000	PASS	json:result.records	1	200	3314	
+JO103_LATAM_MX_E00545CC65DB	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=e00545cc-65db-49f8-86c8-3ba13d0236ff&q=Lucta%20Mexicana&limit=1000	PASS	json:result.records	1	200	3313	
+JO103_LATAM_MX_6A8D6359A03F	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=6a8d6359-a03f-4063-a488-5a3d4f40b00e&q=Lucta%20Mexicana&limit=1000	PASS	json:result.records	1	200	3327	
+JO103_LATAM_MX_7470B5BD31DD	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=7470b5bd-31dd-4128-b786-44a4e96d9b58&q=Sin%20Dato&limit=1000	PASS	json:result.records	3	200	8223	
+JO103_LATAM_MX_72841DB41A8F	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=72841db4-1a8f-4e44-a690-5e192703ef62&q=Productos%20Marinos&limit=1000	PASS	json:result.records	1	200	6203	
+JO103_LATAM_MX_96110D2106AE	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=96110d21-06ae-472d-a703-982f2cdcaa59&q=Ingenieria%20Servicios&limit=1000	PASS	json:result.records	6	200	4914	
+JO103_LATAM_MX_320C908C6624	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=320c908c-6624-43bf-9bb3-d15afbf7d4dd&q=Litra&limit=1000	PASS	json:result.records	1	200	2650	
+JO103_LATAM_MX_C9A42B0A6A71	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=c9a42b0a-6a71-4b29-99da-7f400dbd70e7&q=Helm%20M%C3%A9xico&limit=1000	PASS	json:result.records	8	200	6635	
+JO103_LATAM_MX_8F630DB9ACB8	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=8f630db9-acb8-4798-be47-6a2abde30b32&q=Distribuidora&limit=1000	PASS	json:result.records	86	200	54573	
+JO103_LATAM_MX_B20903B95C1B	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=b20903b9-5c1b-4c3c-acd3-b90ebca234b3&q=Helm%20Mexico&limit=1000	PASS	json:result.records	8	200	5180	
+JO103_LATAM_MX_442B2DFAD58B	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=442b2dfa-d58b-4947-b51b-cfba8cf7af1a&q=sin%20dato&limit=1000	PASS	json:result.records	1000	200	290415	
+JO103_LATAM_MX_AB1783C3E6F6	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=ab1783c3-e6f6-4f9c-9c2c-2bd8f49969d0&q=Jesus%20Fernando&limit=1000	PASS	json:result.records	2	200	2368	
+JO103_LATAM_MX_B7AA1694B692	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=b7aa1694-b692-4ef9-8255-8f769a8677b7&q=especialistas%20acabados&limit=1000	PASS	json:result.records	3	200	2756	
+JO103_LATAM_MX_35BB9D5D48AF	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=35bb9d5d-48af-4455-80f7-cc3750dba8f2&q=Gourmet%20Tisant&limit=1000	PASS	json:result.records	2	200	2051	
+JO103_LATAM_MX_D1FA90DA32D8	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=d1fa90da-32d8-4fc6-8dfa-e99d2f90d601&q=Viajes%20Premier&limit=1000	PASS	json:result.records	2	200	2878	
+JO103_LATAM_MX_89BE215C07A9	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=89be215c-07a9-4ded-9a19-0e9dadc220f8&q=Jos%C3%A9%20Ismael&limit=1000	PASS	json:result.records	1	200	2976	
+JO103_LATAM_MX_83D539FA0F0C	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=83d539fa-0f0c-4737-9ca3-53ce805b13e6&q=Reyna%20Isabel&limit=1000	PASS	json:result.records	1	200	1692	
+JO103_LATAM_MX_8E213238E259	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=8e213238-e259-4386-9441-6f730a2be4ec&q=Reyna%20Isabel&limit=1000	PASS	json:result.records	1	200	1695	
+JO103_LATAM_MX_07835D16906B	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=07835d16-906b-4807-a5bf-782e7557e1b6&q=Reyna%20Isabel&limit=1000	PASS	json:result.records	1	200	3492	
+JO103_LATAM_MX_35C5094931BE	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=35c50949-31be-4a97-8973-49f7dbbaa226&q=Uno&limit=1000	PASS	json:result.records	150	200	54794	
+JO103_LATAM_MX_7146D387ABA0	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=7146d387-aba0-475d-9042-c2442d5ee907&q=Enable&limit=1000	PASS	json:result.records	1	200	1606	
+JO103_LATAM_MX_170151A7EEAC	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=170151a7-eeac-4c3b-984a-32cf1f2a8933&q=Servicio%20Soporte&limit=1000	PASS	json:result.records	4	200	5126	
+JO103_LATAM_MX_D583ADAD6321	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=d583adad-6321-48ca-9471-387aa5fc54bd&q=Servicio%20Soporte&limit=1000	PASS	json:result.records	4	200	5171	
+JO103_LATAM_MX_79C63AB7CA32	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=79c63ab7-ca32-4811-beef-ddb4c822d04e&q=VOLTA%20Ing&limit=1000	PASS	json:result.records	1	200	3112	
+JO103_LATAM_MX_9347F4FF9AB4	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=9347f4ff-9ab4-4bec-96f6-73611a1e68b2&q=Colegio%20Frontera&limit=1000	PASS	json:result.records	16	200	24474	
+JO103_LATAM_MX_C4740DC046B5	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=c4740dc0-46b5-4d9f-95f2-8156e9961b04&q=Sin%20Dato&limit=1000	PASS	json:result.records	161	200	101540	
+JO103_LATAM_MX_3557DF22BE7A	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=3557df22-be7a-4df4-ad74-c16fd1134857&q=Bmw%20M%C3%A9xico&limit=1000	PASS	json:result.records	98	200	13629	
+JO103_LATAM_MX_3CE88BE534B5	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=3ce88be5-34b5-4708-92b4-05271eaf2839&q=Build%20Your&limit=1000	PASS	json:result.records	8	200	2060	
+JO103_LATAM_MX_3A9577C723C3	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=3a9577c7-23c3-42ce-9c43-73bc15af0d03&q=Comer&limit=1000	PASS	json:result.records	28	200	4255	
+JO103_LATAM_MX_E5B87A1AD5F5	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=e5b87a1a-d5f5-44d8-8c79-d1540b3c1376&q=SIAP%20Direcci%C3%B3n&limit=1000	PASS	json:result.records	227	200	297743	
+JO103_LATAM_MX_FA18ADDBDFCB	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=fa18addb-dfcb-493a-ad06-9f9e238a6bd3&q=Amarradores%20Buques&limit=1000	PASS	json:result.records	1	200	1398	
+JO103_LATAM_MX_326B0DB56AF2	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=326b0db5-6af2-4a5a-bd09-9ef27b1e6a82&q=Pemex%20Log%C3%ADstica&limit=1000	PASS	json:result.records	1	200	1089	
+JO103_LATAM_MX_02F12FD1357B	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=02f12fd1-357b-4205-9ee9-604b5aa6d59f&q=Sociedad%20Hidalgo&limit=1000	PASS	json:result.records	5	200	10639	
+JO103_LATAM_MX_D05EE250696D	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=d05ee250-696d-4b94-a688-8eec752d9e7d&q=Sociedad%20Hidalgo&limit=1000	PASS	json:result.records	5	200	13977	
+JO103_LATAM_MX_B26CD22CBA06	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=b26cd22c-ba06-4d7f-8546-b3b38e3881e2&q=Yuriza&limit=1000	PASS	json:result.records	1	200	2444	
+JO103_LATAM_MX_33EDB8108B13	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=33edb810-8b13-42d8-9478-a1c83be5ecef&q=David&limit=1000	PASS	json:result.records	42	200	31736	
+JO103_LATAM_MX_CE915B4B4F71	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=ce915b4b-4f71-4a95-86ce-07e5fbd7b5eb&q=Cesar&limit=1000	PASS	json:result.records	30	200	23292	
+JO103_LATAM_MX_05F69083AB97	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=05f69083-ab97-4971-a1fa-295929a61f8e&q=Yuriza&limit=1000	PASS	json:result.records	1	200	1895	
+JO103_LATAM_MX_9D2071E607E2	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=9d2071e6-07e2-4388-a608-ee8a1505939a&q=David&limit=1000	PASS	json:result.records	42	200	23272	
+JO103_LATAM_MX_3165D9B84574	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=3165d9b8-4574-4628-b1dd-0e952251a350&q=Cesar&limit=1000	PASS	json:result.records	30	200	15436	
+JO103_LATAM_MX_D5DA66951A3B	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=d5da6695-1a3b-4a86-93e2-4297e9463370&q=Hugo%20Enri&limit=1000	PASS	json:result.records	1	200	2774	
+JO103_LATAM_MX_EB7EC6D2BFE4	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=eb7ec6d2-bfe4-4dd0-9cee-b1f04c8beb87&q=Elio%20Cesar&limit=1000	PASS	json:result.records	1	200	3911	
+JO103_LATAM_MX_A82BEC3E50ED	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=a82bec3e-50ed-4ecb-a5d5-c9477e540687&q=Elio%20C%C3%A9sar&limit=1000	PASS	json:result.records	1	200	3911	
+JO103_LATAM_MX_AD41AD34D588	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=ad41ad34-d588-4b9e-a1a8-f87ca10e96fc&q=Presta%20Tr%C3%A9bol&limit=1000	PASS	json:result.records	1	200	2076	
+JO103_LATAM_MX_6AA95981E44D	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=6aa95981-e44d-4a71-8efe-bcfeb0c27377&q=Gema%20Solucion&limit=1000	PASS	json:result.records	1	200	1196	
+JO103_LATAM_MX_7A1B5BA702BB	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=7a1b5ba7-02bb-4429-99b4-c0a3693c2cdb&q=Steren&limit=1000	PASS	json:result.records	6	200	2598	
+JO103_LATAM_MX_CE0F10FEC445	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=ce0f10fe-c445-4303-b9f9-8820cc962601&q=Grupo%20Celanese&limit=1000	PASS	json:result.records	1	200	4642	
+JO103_LATAM_MX_D0FB21F18FCA	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=d0fb21f1-8fca-47fd-a70d-3c46ffe95067&q=Menlo%20Worldwide&limit=1000	PASS	json:result.records	1	200	4605	
+JO103_LATAM_MX_BC38C4073791	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=bc38c407-3791-42e5-9876-02c74ea856e1&q=Grupo%20Celanese&limit=1000	PASS	json:result.records	1	200	4652	
+JO103_LATAM_MX_CEDB84C03CA5	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=cedb84c0-3ca5-4997-b66d-ab8432763f2c&q=S%C3%BAper%20Talleres&limit=1000	PASS	json:result.records	1	200	2281	
+JO103_LATAM_MX_7467237229DB	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=74672372-29db-4022-8751-70766d417527&q=ArcelorMittal%20M%C3%A9xico&limit=1000	PASS	json:result.records	1	200	4843	
+JO103_LATAM_MX_2B5B0791F976	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=2b5b0791-f976-442a-9008-852d050bcb36&q=Acevedo%20S%C3%A1nchez&limit=1000	PASS	json:result.records	1	200	4238	
+JO103_LATAM_MX_F4EC37B5725A	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=f4ec37b5-725a-422a-b215-5005396f2e6b&q=Acentramex&limit=1000	PASS	json:result.records	1	200	4104	
+JO103_LATAM_MX_7F3223926709	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=7f322392-6709-416e-b262-ae08b22ef99e&q=Harbour%20Energy&limit=1000	PASS	json:result.records	2	200	2524	
+JO103_LATAM_MX_883CC28C3FD6	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=883cc28c-3fd6-4825-99bd-70bcc4f2c528&q=Presidencia%20Rep%C3%BAblica&limit=1000	PASS	json:result.records	1	200	3449	
+JO103_LATAM_MX_3DDAB7318E9A	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=3ddab731-8e9a-4991-b919-9c6a9343bdb5&q=Presidencia%20Rep%C3%BAblica&limit=1000	PASS	json:result.records	1	200	3421	
+JO103_LATAM_MX_98516785DF2D	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=98516785-df2d-4994-ba2d-27430c06d11d&q=LOGOS%20Ing&limit=1000	PASS	json:result.records	1	200	2080	
+JO103_LATAM_MX_29E9A373F445	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=29e9a373-f445-4f5e-bca3-18e5cc96de43&q=Arq%20Rafael&limit=1000	PASS	json:result.records	1	200	3966	
+JO103_LATAM_MX_CD30A9946BDF	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=cd30a994-6bdf-4619-88c1-b003c7056f03&q=LOGOS%20Ing&limit=1000	PASS	json:result.records	1	200	2124	
+JO103_LATAM_MX_5371E63B03D3	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=5371e63b-03d3-4aef-8153-5b916174a1a7&q=AXTEL&limit=1000	PASS	json:result.records	1	200	3559	
+JO103_LATAM_MX_D3166EC76A9C	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=d3166ec7-6a9c-4753-aa7c-5a18653ffd6e&q=Puerto%20Fronterizo&limit=1000	PASS	json:result.records	1	200	3558	
+JO103_LATAM_MX_700253233A18	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=70025323-3a18-4d72-b61b-8d9a28c33421&q=Gustavo%20Adolfo&limit=1000	PASS	json:result.records	1	200	2715	
+JO103_LATAM_MX_4912F00C3321	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=4912f00c-3321-43dd-8bb1-0acd87c8ecb7&q=Arturo&limit=1000	PASS	json:result.records	26	200	22119	
+JO103_LATAM_MX_18518F7FC6B5	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=18518f7f-c6b5-4452-82ad-00b498e3faaa&q=1ab871ddbe2c1257cb98eb2dbc7bb34cb21102aa04a5307dbc4a15580aafdebd&limit=1000	PASS	json:result.records	1	200	3902	
+JO103_LATAM_MX_32105F9376DE	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=32105f93-76de-4f0d-9ee0-8e0be80b1f70&q=23cf02a3cde75abb009283ab6e90641f9d1b28e2fa4177936905625b3c66eb01&limit=1000	PASS	json:result.records	1	200	4508	
+JO103_LATAM_MX_B686EE59C849	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=b686ee59-c849-41aa-856d-e6f1493b1b87&q=Canmi&limit=1000	PASS	json:result.records	1	200	1198	
+JO103_LATAM_MX_0003C242CB56	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=0003c242-cb56-4c44-b429-ca5ce3a1b467&q=Universidad%20Sierra&limit=1000	PASS	json:result.records	1	200	1243	
+JO103_LATAM_MX_44FE71949B3E	https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=44fe7194-9b3e-4ae3-a2ee-f0cf2b3ae0aa&q=Austin%20Bacis&limit=1000	PASS	json:result.records	1	200	1317	
+JO103_LATAM_CO_JBJYVK9H	https://www.datos.gov.co/resource/jbjy-vk9h.json?$q=MAROLIN%20MARTINEZ%20HERRERA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	4327	
+JO103_LATAM_CO_P6DX8ZBT	https://www.datos.gov.co/resource/p6dx-8zbt.json?$q=SECRETARIA%20DISTRITAL%20GOBIERNO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	2336686	
+JO103_LATAM_CO_RPMRUTCD	https://www.datos.gov.co/resource/rpmr-utcd.json?$q=CHOC%C3%93%20AGUAS%20DEL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	1208956	
+JO103_LATAM_CO_F7897HWG	https://www.datos.gov.co/resource/f789-7hwg.json?$q=BOYAC%C3%81%20ALCALD%C3%8DA%20MUNICIPIO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	3531412	
+JO103_LATAM_CO_QMZUGJ57	https://www.datos.gov.co/resource/qmzu-gj57.json?$q=KENYI%20YERARDIN%20ROMERO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	885	
+JO103_LATAM_CO_C36G9FC2	https://www.datos.gov.co/resource/c36g-9fc2.json?$q=MANUEL%20JESUS%20LUBO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	812	
+JO103_LATAM_CO_Y4QTW6TK	https://www.datos.gov.co/resource/y4qt-w6tk.json?$q=ADHESIVOS%20INTERNACIONALES%20ADHINTER&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	724	200	580667	
+JO103_LATAM_CO_4QKQCSDN	https://www.datos.gov.co/resource/4qkq-csdn.json?$q=EMPRESA%20MUNICIPAL%20SERVICIOS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	217	200	133313	
+JO103_LATAM_CO_CTCTGH6W	https://www.datos.gov.co/resource/ctct-gh6w.json?$q=PFIZER&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	5	200	6560	
+JO103_LATAM_CO_RTT5CGKK	https://www.datos.gov.co/resource/rtt5-cgkk.json?$q=ASOCIACION%20COMERCIALIZADORES%20GANADO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	345	
+JO103_LATAM_CO_IAEURCN6	https://www.datos.gov.co/resource/iaeu-rcn6.json?$q=GABRIEL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	203	200	177293	
+JO103_LATAM_CO_C82U588K	https://www.datos.gov.co/resource/c82u-588k.json?$q=RAMIREZ%20OSPINA%20MARIA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	88	200	80152	
+JO103_LATAM_CO_4N4QK399	https://www.datos.gov.co/resource/4n4q-k399.json?$q=WILSON%20CORREA%20OLIVEROS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	609	
+JO103_LATAM_CO_WF53J577	https://www.datos.gov.co/resource/wf53-j577.json?$q=MANUEL%20COBOS%20DUARTE&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	381	
+JO103_LATAM_CO_SR9N792W	https://www.datos.gov.co/resource/sr9n-792w.json?$q=BANCO%20BOGOT%C3%81&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	40	200	17129	
+JO103_LATAM_CO_GWQVSQVS	https://www.datos.gov.co/resource/gwqv-sqvs.json?$q=TOCORA%20QUINTERO%20ORLANDO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	6681	
+JO103_LATAM_CO_THWDIVMP	https://www.datos.gov.co/resource/thwd-ivmp.json?$q=BCD%20TRAVEL%20OFICINA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	2269	
+JO103_LATAM_CO_RGXMMMEA	https://www.datos.gov.co/resource/rgxm-mmea.json?$q=MINISTERIO%20LAS%20CULTURAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	639	200	1362067	
+JO103_LATAM_CO_7P9AZD9K	https://www.datos.gov.co/resource/7p9a-zd9k.json?$q=CENTRO%20ARBITRAJE%20CONCILIACI%C3%93N&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	16	200	5964	
+JO103_LATAM_CO_PI36FDPK	https://www.datos.gov.co/resource/pi36-fdpk.json?$q=HOSPITAL%20SAN%20JUAN&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	20	200	12204	
+JO103_LATAM_CO_UQKT7TIA	https://www.datos.gov.co/resource/uqkt-7tia.json?$q=SOLARVIT%20COLOMBIA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	27	200	25259	
+JO103_LATAM_CO_CFW5QZT5	https://www.datos.gov.co/resource/cfw5-qzt5.json?$q=INSTITUTO%20EDUCATIVO%20NISSI&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	9	200	5269	
+JO103_LATAM_CO_S484C9K3	https://www.datos.gov.co/resource/s484-c9k3.json?$q=JUNTA%20ACCION%20COMUNAL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	1414579	
+JO103_LATAM_CO_42HAFHVJ	https://www.datos.gov.co/resource/42ha-fhvj.json?$q=CANTERA%20EMILIA%20SAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	447	
+JO103_LATAM_CO_EJUIVE3C	https://www.datos.gov.co/resource/ejui-ve3c.json?$q=ORLANDO%20CASTA%C3%91EDA%20MONTENEGRO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	481	
+JO103_LATAM_CO_8FGRAG38	https://www.datos.gov.co/resource/8fgr-ag38.json?$q=ABELITO%20NARVAEZ%20TOSSE&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	195	
+JO103_LATAM_CO_UHS6QP53	https://www.datos.gov.co/resource/uhs6-qp53.json?$q=ARACELY%20VARGAS%20BELTRANFABRICA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	459	
+JO103_LATAM_CO_FGFQENIS	https://www.datos.gov.co/resource/fgfq-enis.json?$q=ESTABLECIMIENTO%20SANIDAD%20MILITAR&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	105	200	60705	
+JO103_LATAM_CO_HGI66WH3	https://www.datos.gov.co/resource/hgi6-6wh3.json?$q=SUBASTA%20INVERSA%20PRESENCIAL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	412	200	195368	
+JO103_LATAM_CO_2JZX383Z	https://www.datos.gov.co/resource/2jzx-383z.json?$q=FUERZA%20AEROESPACIAL%20COLOMBIANA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	741508	
+JO103_LATAM_CO_XBPM2JEE	https://www.datos.gov.co/resource/xbpm-2jee.json?$q=FARMACAPSULAS%20PLANTA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	15373	
+JO103_LATAM_CO_FFWHMGAW	https://www.datos.gov.co/resource/ffwh-mgaw.json?$q=VERGARA%20GALLEGO%20OSCAR&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	3926	
+JO103_LATAM_CO_TGSPKUJM	https://www.datos.gov.co/resource/tgsp-kujm.json?$q=GABRIELA%20WHITE%20VELEZ&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	9	200	5243	
+JO103_LATAM_CO_8BYH6AGX	https://www.datos.gov.co/resource/8byh-6agx.json?$q=Nelson%20Romero%20Urrego&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	613	
+JO103_LATAM_CO_CETHN4BN	https://www.datos.gov.co/resource/ceth-n4bn.json?$q=Compufacil%20Priceless%20CCE&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	2564	
+JO103_LATAM_CO_WK45PGW8	https://www.datos.gov.co/resource/wk45-pgw8.json?$q=PAOLA%20ANDREA%20PACHECO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	195	
+JO103_LATAM_CO_7PN8VPXH	https://www.datos.gov.co/resource/7pn8-vpxh.json?$q=ANDREA%20CAROLINA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	11	200	3940	
+JO103_LATAM_CO_DMGG8HIN	https://www.datos.gov.co/resource/dmgg-8hin.json?$q=INSTITUCI%C3%93N%20EDUCATIVA%20T%C3%89CNICO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	555112	
+JO103_LATAM_CO_38PT2NWA	https://www.datos.gov.co/resource/38pt-2nwa.json?$q=ESCRITURAC%C3%8DON&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	766749	
+JO103_LATAM_CO_A654CRDT	https://www.datos.gov.co/resource/a654-crdt.json?$q=Municipio%20Timbiqu%C3%AD%20Cauca&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	1899	
+JO103_LATAM_CO_AVXPNJM3	https://www.datos.gov.co/resource/avxp-njm3.json?$q=ESSENSA%20COLOMBIA%20SAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	15	200	17172	
+JO103_LATAM_CO_QRMYESWF	https://www.datos.gov.co/resource/qrmy-eswf.json?$q=ISMAEL%20MENDEZ%20MARTINEZ&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	128	
+JO103_LATAM_CO_Y69T3R2T	https://www.datos.gov.co/resource/y69t-3r2t.json?$q=VERAGRO%20SAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	239	
+JO103_LATAM_CO_IT5QHG94	https://www.datos.gov.co/resource/it5q-hg94.json?$q=COMANDO%20A%C3%89REO%20COMBATE&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	2077	
+JO103_LATAM_CO_B4DPXIMH	https://www.datos.gov.co/resource/b4dp-ximh.json?$q=Beatriz%20Magali%20Cruz&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	1907	
+JO103_LATAM_CO_SJI73UXF	https://www.datos.gov.co/resource/sji7-3uxf.json?$q=QUINTERO%20HURTADO%20LUIS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	489	
+JO103_LATAM_CO_QZJJMHDM	https://www.datos.gov.co/resource/qzjj-mhdm.json?$q=Extinplagas%20del%20Valle&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	177	
+JO103_LATAM_CO_UR2PH4YF	https://www.datos.gov.co/resource/ur2p-h4yf.json?$q=PROTECCION&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	3611705	
+JO103_LATAM_CO_J8BHXK3N	https://www.datos.gov.co/resource/j8bh-xk3n.json?$q=BOYACA%20TOURS%20AGENCIA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	52	200	18994	
+JO103_LATAM_CO_CF9K55FW	https://www.datos.gov.co/resource/cf9k-55fw.json?$q=Mejoramiento%20Sitios%20Crticos&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	6	200	5420	
+JO103_LATAM_CO_H236Q58P	https://www.datos.gov.co/resource/h236-q58p.json?$q=GAVIRIA%20CORREA%20ANIBAL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	360	
+JO103_LATAM_CO_B9M8FGTX	https://www.datos.gov.co/resource/b9m8-fgtx.json?$q=Barranquilla%20Aeropuerto%20Internacional&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	569	
+JO103_LATAM_CO_2VITA4HA	https://www.datos.gov.co/resource/2vit-a4ha.json?$q=Escrituraci%C3%B3n&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	630958	
+JO103_LATAM_CO_765MQ4XU	https://www.datos.gov.co/resource/765m-q4xu.json?$q=NUEVO%20ACTIVO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	15	200	8805	
+JO103_LATAM_CO_DRWFRMB8	https://www.datos.gov.co/resource/drwf-rmb8.json?$q=AGENCIA%20VIAJES%20MARADENTRO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	1453	
+JO103_LATAM_CO_IDEBCK93	https://www.datos.gov.co/resource/ideb-ck93.json?$q=Secretaria%20Salud%20Amazonas&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	222	
+JO103_LATAM_CO_NB3DV3N7	https://www.datos.gov.co/resource/nb3d-v3n7.json?$q=TIENDA%20FLORIDA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	373	200	264510	
+JO103_LATAM_CO_ASM3GFYN	https://www.datos.gov.co/resource/asm3-gfyn.json?$q=DOS%20MARCAN%20SAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	223	
+JO103_LATAM_CO_QDDKCGUX	https://www.datos.gov.co/resource/qddk-cgux.json?$q=DEPARTAMENTO%20ADMINISTRATIVO%20NACIONAL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	3777155	
+JO103_LATAM_CO_5686M6ZA	https://www.datos.gov.co/resource/5686-m6za.json?$q=PROQUIFAR%20PROFESIONALES%20QUIMICOS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	2322	
+JO103_LATAM_CO_6MJZ32MX	https://www.datos.gov.co/resource/6mjz-32mx.json?$q=ZAMBRANO%20CARVAJAL%20FRANCYS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	309	
+JO103_LATAM_CO_RPTQQ4RD	https://www.datos.gov.co/resource/rptq-q4rd.json?$q=MONTOYA%20ZULUAGA%20WILLIAN&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	568	
+JO103_LATAM_CO_P9N29QSB	https://www.datos.gov.co/resource/p9n2-9qsb.json?$q=Apoyo%20Diagn%C3%B3stico%20Complementaci%C3%B3n&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	647	200	422254	
+JO103_LATAM_CO_WI7W2NVM	https://www.datos.gov.co/resource/wi7w-2nvm.json?$q=SET%20GAD%20SAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	870074	
+JO103_LATAM_CO_WIZTZH64	https://www.datos.gov.co/resource/wizt-zh64.json?$q=Arthonia%20obscurella&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	752	
+JO103_LATAM_CO_FMAQA76W	https://www.datos.gov.co/resource/fmaq-a76w.json?$q=Rodolfo%20Chica&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	1138	
+JO103_LATAM_CO_SNW77H5V	https://www.datos.gov.co/resource/snw7-7h5v.json?$q=ESCRITURAC%C3%8DON&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	718082	
+JO103_LATAM_CO_5U2AWAH6	https://www.datos.gov.co/resource/5u2a-wah6.json?$q=ESPITIA%20HERNANDO%20FELIX&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	756	
+JO103_LATAM_CO_MZGHSHTP	https://www.datos.gov.co/resource/mzgh-shtp.json?$q=CONSTRUCCI%C3%93N%20VIVIENDA%20NUEVA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	210	200	119934	
+JO103_LATAM_CO_VHW23YZU	https://www.datos.gov.co/resource/vhw2-3yzu.json?$q=ALGARIN%20PEREZ%20DAVID&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	370	
+JO103_LATAM_CO_9SUEEZHX	https://www.datos.gov.co/resource/9sue-ezhx.json?$q=UNIDAD%20SERVICIOS%20PENITENCIARIOS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	1617727	
+JO103_LATAM_CO_7WUHVU4H	https://www.datos.gov.co/resource/7wuh-vu4h.json?$q=COLEGIO%20NUESTRA%20SE%C3%91ORA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	354	
+JO103_LATAM_CO_J6W9GEZC	https://www.datos.gov.co/resource/j6w9-gezc.json?$q=CONJUNTO%20EDIFICIOS%20CENTRO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	11	200	2953	
+JO103_LATAM_CO_MFMMJQMQ	https://www.datos.gov.co/resource/mfmm-jqmq.json?$q=FACT%203060%20CAFETER%C3%8DA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	609	
+JO103_LATAM_CO_8J5Z5S34	https://www.datos.gov.co/resource/8j5z-5s34.json?$q=TEMPORAL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	471	
+JO103_LATAM_CO_AVYAP282	https://www.datos.gov.co/resource/avya-p282.json?$q=BALSA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	367	200	96212	
+JO103_LATAM_CO_4EX9J3N8	https://www.datos.gov.co/resource/4ex9-j3n8.json?$q=EDITH%20ELIZABETH%20CORDOBA&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_JVRR9XST	https://www.datos.gov.co/resource/jvrr-9xst.json?$q=CORDOBA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	19	200	8370	
+JO103_LATAM_CO_Y3RH2HJ3	https://www.datos.gov.co/resource/y3rh-2hj3.json?$q=Institucion%20Educativa%20Camilo&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	13	200	2905	
+JO103_LATAM_CO_HF6PAPCD	https://www.datos.gov.co/resource/hf6p-apcd.json?$q=Fundaci%C3%B3n%20Santa%20Bogot%C3%A1&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	273	
+JO103_LATAM_CO_NIDC7F88	https://www.datos.gov.co/resource/nidc-7f88.json?$q=ALBA%20LUCIA%20ALZATE&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	212	
+JO103_LATAM_CO_B6M4QGQV	https://www.datos.gov.co/resource/b6m4-qgqv.json?$q=ESTABLECIMIENTO%20PENITENCIARIO%20MEDIANA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	551	200	1144754	
+JO103_LATAM_CO_2BTT9Z2G	https://www.datos.gov.co/resource/2btt-9z2g.json?$q=UNIDROGAS%20EDGOSA%20SAFME&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	193	
+JO103_LATAM_CO_QNHYZIZV	https://www.datos.gov.co/resource/qnhy-zizv.json?$q=DACHI%20DADA%20KERA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	410	
+JO103_LATAM_CO_X6YBA8CG	https://www.datos.gov.co/resource/x6yb-a8cg.json?$q=MEDICINA%20NUCLEAR%20DIAGN%C3%93STICA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	2599	
+JO103_LATAM_CO_VPB2GB8A	https://www.datos.gov.co/resource/vpb2-gb8a.json?$q=ESPRI%20COMANDO%20AMAZONAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	6	200	1874	
+JO103_LATAM_CO_SJWXDR6N	https://www.datos.gov.co/resource/sjwx-dr6n.json?$q=Acu%C3%B1a%20D%C3%ADaz%20Laureano&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	595	
+JO103_LATAM_CO_2IQSG9CV	https://www.datos.gov.co/resource/2iqs-g9cv.json?$q=EMBAJADA%20ESTADOS%20UNIDOS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	460	200	214396	
+JO103_LATAM_CO_ATD25JYZ	https://www.datos.gov.co/resource/atd2-5jyz.json?$q=Cooperativa%20Ahorro%20Cr%C3%A9dito&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	106	200	45943	
+JO103_LATAM_CO_W3UFW23H	https://www.datos.gov.co/resource/w3uf-w23h.json?$q=Institucion%20Educativa%20Camilo&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	1551	
+JO103_LATAM_CO_K3HE53CU	https://www.datos.gov.co/resource/k3he-53cu.json?$q=MEDIVELIUS%20FARMACEUTICA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	4	200	4717	
+JO103_LATAM_CO_WE9A3BYS	https://www.datos.gov.co/resource/we9a-3bys.json?$q=DISTRICONDOR&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	412	
+JO103_LATAM_CO_UWC4GVG3	https://www.datos.gov.co/resource/uwc4-gvg3.json?$q=COMUNIDAD%20HERMANAS%20DOMINICAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	16	200	15114	
+JO103_LATAM_CO_BVQEM7ZE	https://www.datos.gov.co/resource/bvqe-m7ze.json?$q=PROFESIONALES%20IMPUESTOS%20CONTABILIDADES&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	462	
+JO103_LATAM_CO_9KB7VDD3	https://www.datos.gov.co/resource/9kb7-vdd3.json?$q=AUTO%20MUNICH%20LTDA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	195	
+JO103_LATAM_CO_V9EMETCH	https://www.datos.gov.co/resource/v9em-etch.json?$q=CLAUDIA%20LUCIA%20PARRA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	4	200	4243	
+JO103_LATAM_CO_EMD6EF7X	https://www.datos.gov.co/resource/emd6-ef7x.json?$q=COLEGIO%20BOYACA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	50	200	40939	
+JO103_LATAM_CO_XKRAWDH4	https://www.datos.gov.co/resource/xkra-wdh4.json?$q=Nicolas%20Antonio%20Correa&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	524	200	238269	
+JO103_LATAM_CO_E5USRSWM	https://www.datos.gov.co/resource/e5us-rswm.json?$q=Callejon%20Cervera&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	909	
+JO103_LATAM_CO_6HGXQ9PI	https://www.datos.gov.co/resource/6hgx-q9pi.json?$q=disponible&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	1278596	
+JO103_LATAM_CO_X62ZXIK8	https://www.datos.gov.co/resource/x62z-xik8.json?$q=ADDA%20DROGUERIAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	821	
+JO103_LATAM_CO_GPGZ5R6K	https://www.datos.gov.co/resource/gpgz-5r6k.json?$q=Visionamos%20Salud%20Centro&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	6	200	6055	
+JO103_LATAM_CO_YW28MJ5V	https://www.datos.gov.co/resource/yw28-mj5v.json?$q=Direcci%C3%B3n%20Ejecutiva%20Administraci%C3%B3n&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	4	200	2658	
+JO103_LATAM_CO_4KJCKA8C	https://www.datos.gov.co/resource/4kjc-ka8c.json?$q=EXPEDICI%C3%93N%20COPIAS%20CERTIFICADOS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	2544	
+JO103_LATAM_CO_KCCK53Z5	https://www.datos.gov.co/resource/kcck-53z5.json?$q=MOLINO%20SABANA%20LIQUIDACION&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	577	
+JO103_LATAM_CO_IJERXD9K	https://www.datos.gov.co/resource/ijer-xd9k.json?$q=HARINERA%20DEL%20VALLE&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	421	
+JO103_LATAM_CO_7TUUGHN4	https://www.datos.gov.co/resource/7tuu-ghn4.json?$q=INVERSIONES%20SOLUCIONES%20INTEGRALES&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	859	
+JO103_LATAM_CO_WBCZ43UY	https://www.datos.gov.co/resource/wbcz-43uy.json?$q=Contratos&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	239	200	139484	
+JO103_LATAM_CO_4XFTNG7Z	https://www.datos.gov.co/resource/4xft-ng7z.json?$q=ESTUDIOS%20DISE%C3%91OS%20PARA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	40	200	28920	
+JO103_LATAM_CO_U8CXR425	https://www.datos.gov.co/resource/u8cx-r425.json?$q=ContractsManagement&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	1634795	
+JO103_LATAM_CO_33ARPQNF	https://www.datos.gov.co/resource/33ar-pqnf.json?$q=Fundaci%C3%B3n&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	12	200	9172	
+JO103_LATAM_CO_RUH7I6X6	https://www.datos.gov.co/resource/ruh7-i6x6.json?$q=ASOCIACI%C3%93N%20COLOMBIANA%20CULTIVADORES&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	507	
+JO103_LATAM_CO_A86WFH92	https://www.datos.gov.co/resource/a86w-fh92.json?$q=INRAVISI%C3%93N&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	1275793	
+JO103_LATAM_CO_UWNSMBWD	https://www.datos.gov.co/resource/uwns-mbwd.json?$q=Mejoramiento%20Infraestructura%20Vial&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	946765	
+JO103_LATAM_CO_9KSAMF4G	https://www.datos.gov.co/resource/9ksa-mf4g.json?$q=DEUDA%20P%C3%9ABLICA%20NACI%C3%93N&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	733686	
+JO103_LATAM_CO_C35XMUTB	https://www.datos.gov.co/resource/c35x-mutb.json?$q=PREZTUM&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	428	
+JO103_LATAM_CO_DVKZVW2V	https://www.datos.gov.co/resource/dvkz-vw2v.json?$q=OSCAR%20ANGEL%20MOLANO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	281	
+JO103_LATAM_CO_2XNFYE6Y	https://www.datos.gov.co/resource/2xnf-ye6y.json?$q=Departamento%20Administrativo%20Nacional&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	6	200	20425	
+JO103_LATAM_CO_PS885E3V	https://www.datos.gov.co/resource/ps88-5e3v.json?$q=14474869&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_GRA4PCP2	https://www.datos.gov.co/resource/gra4-pcp2.json?$q=Juan%20Antonio%20Zafra&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	13	200	9527	
+JO103_LATAM_CO_3Y8SI9T8	https://www.datos.gov.co/resource/3y8s-i9t8.json?$q=CARTAGENA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	8	200	5454	
+JO103_LATAM_CO_QXC2ITBP	https://www.datos.gov.co/resource/qxc2-itbp.json?$q=ACCIONES%20H%C3%81BEAS%20CORPUS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	37	200	29632	
+JO103_LATAM_CO_23QKHRMH	https://www.datos.gov.co/resource/23qk-hrmh.json?$q=Circulares%20Dispositivas&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	2684	
+JO103_LATAM_CO_49DA69FF	https://www.datos.gov.co/resource/49da-69ff.json?$q=NUEVO%20OCCIDENTE&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	946	
+JO103_LATAM_CO_QCE2G62I	https://www.datos.gov.co/resource/qce2-g62i.json?$q=PROMOTORA%20ALEJANDRIA%20liquidaci%C3%B3n&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	567	
+JO103_LATAM_CO_VVCHR9TX	https://www.datos.gov.co/resource/vvch-r9tx.json?$q=GREEN%20ECOHOUSE%20SAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	467	
+JO103_LATAM_CO_7G6SXCHE	https://www.datos.gov.co/resource/7g6s-xche.json?$q=TECNICA%20MARIA%20INMACULADA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	818	
+JO103_LATAM_CO_PRDXNXYP	https://www.datos.gov.co/resource/prdx-nxyp.json?$q=CASANARE%20ESE%20HOSPITAL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	1543233	
+JO103_LATAM_CO_6M4SYM5N	https://www.datos.gov.co/resource/6m4s-ym5n.json?$q=SUMMA%20CORP%20BIC&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	452	
+JO103_LATAM_CO_UYMX8P3J	https://www.datos.gov.co/resource/uymx-8p3j.json?$q=laura%20nieto%20bustamante&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	82	200	104029	
+JO103_LATAM_CO_4G2ZF9XS	https://www.datos.gov.co/resource/4g2z-f9xs.json?$q=PALACINO%20JOSE%20ALEXANDER&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	388	
+JO103_LATAM_CO_XFDXBEW4	https://www.datos.gov.co/resource/xfdx-bew4.json?$q=Caracterizaci%C3%B3n%20gen%C3%A9tica%20delf%C3%ADn&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	640	
+JO103_LATAM_CO_4S78BZVQ	https://www.datos.gov.co/resource/4s78-bzvq.json?$q=FUNDACI%C3%93N%20COMUNITARIA%20MIS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	9	200	9678	
+JO103_LATAM_CO_54I9ZSHX	https://www.datos.gov.co/resource/54i9-zshx.json?$q=ESE%20CENTRO%20SALUD&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	26	200	5000	
+JO103_LATAM_CO_K4T667BF	https://www.datos.gov.co/resource/k4t6-67bf.json?$q=OLIVERO%20ESCOBAR%20OSCAR&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	664	
+JO103_LATAM_CO_WWHE4SQ8	https://www.datos.gov.co/resource/wwhe-4sq8.json?$q=Vortal%20Comprador%20Entidad&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	653500	
+JO103_LATAM_CO_JR8EE8TU	https://www.datos.gov.co/resource/jr8e-e8tu.json?$q=COLPATRIA%20REDMULTIBANCA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	860	
+JO103_LATAM_CO_9EVQX8RX	https://www.datos.gov.co/resource/9evq-x8rx.json?$q=TIENDA%20CARNICERIA%20LOLITA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	439	
+JO103_LATAM_CO_XZU3GNAU	https://www.datos.gov.co/resource/xzu3-gnau.json?$q=CENOVIA%20GRUEZO%20JARAMILLO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	266	
+JO103_LATAM_CO_J54BD3I3	https://www.datos.gov.co/resource/j54b-d3i3.json?$q=BANCO%20BOGOTA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	224	
+JO103_LATAM_CO_BEDU5UZI	https://www.datos.gov.co/resource/bedu-5uzi.json?$q=ACUEDUCTO%20METROPOLITANO%20BUCARAMANGA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	486	
+JO103_LATAM_CO_BIQKM94C	https://www.datos.gov.co/resource/biqk-m94c.json?$q=HERRERA%20FLOREZ%20EDU&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	234	
+JO103_LATAM_CO_7MXFBP6X	https://www.datos.gov.co/resource/7mxf-bp6x.json?$q=Fortalecimiento%20Producci%C3%B3n%20Comercializaci%C3%B3n&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	164	200	77960	
+JO103_LATAM_CO_HF52JGHK	https://www.datos.gov.co/resource/hf52-jghk.json?$q=Implementar%20sistema%20ganader%C3%ADa&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	2469	
+JO103_LATAM_CO_U25V6UQM	https://www.datos.gov.co/resource/u25v-6uqm.json?$q=Comunicaci%C3%B3n%20Celular%20Comcel&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	2219	
+JO103_LATAM_CO_3SKV9NA7	https://www.datos.gov.co/resource/3skv-9na7.json?$q=MINVIVIENDA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	553424	
+JO103_LATAM_CO_RCQPMTIG	https://www.datos.gov.co/resource/rcqp-mtig.json?$q=CENTROS%20COMERCIALES&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	152	
+JO103_LATAM_CO_Y97CTFD9	https://www.datos.gov.co/resource/y97c-tfd9.json?$q=EMPRESA%20SERVICIOS%20RETIRO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	1197	
+JO103_LATAM_CO_FFR84WQ2	https://www.datos.gov.co/resource/ffr8-4wq2.json?$q=CONSTRUCIONES%20INMUNIZADAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	292	
+JO103_LATAM_CO_WY9XGQ8N	https://www.datos.gov.co/resource/wy9x-gq8n.json?$q=Direcci%C3%B3n%20Centro%20Documentaci%C3%B3n&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	7	200	5203	
+JO103_LATAM_CO_KCCGDIJ4	https://www.datos.gov.co/resource/kccg-dij4.json?$q=CENTRO%20CONCILIACI%C3%93N%20LEGALES&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	343	
+JO103_LATAM_CO_TVQDCGKF	https://www.datos.gov.co/resource/tvqd-cgkf.json?$q=CENTRO%20MEDICO%20NATURISTA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	295	
+JO103_LATAM_CO_JXFGER2I	https://www.datos.gov.co/resource/jxfg-er2i.json?$q=MONDO%20CERATO%20LIQUIDACION&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	617	
+JO103_LATAM_CO_QQK6K33I	https://www.datos.gov.co/resource/qqk6-k33i.json?$q=Hostel%20Encanto&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	184	
+JO103_LATAM_CO_6F7DIGRA	https://www.datos.gov.co/resource/6f7d-igra.json?$q=REBAJA%20PLUS%20MINIMARKET&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	4	200	1540	
+JO103_LATAM_CO_Y59NSVUQ	https://www.datos.gov.co/resource/y59n-svuq.json?$q=Reserva%20forestal%20protectora&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	4	200	118221	
+JO103_LATAM_CO_YV94VHJT	https://www.datos.gov.co/resource/yv94-vhjt.json?$q=Gobernacion%20del%20Cauca&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	269	
+JO103_LATAM_CO_RT4986PP	https://www.datos.gov.co/resource/rt49-86pp.json?$q=SILVA%20JIMENEZ%20MERY&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	527	
+JO103_LATAM_CO_YGFEWUJZ	https://www.datos.gov.co/resource/ygfe-wujz.json?$q=ARIAS%20PUSEY%20NERYETH&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	354	
+JO103_LATAM_CO_CNX66HIN	https://www.datos.gov.co/resource/cnx6-6hin.json?$q=UNICAMPO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	1121	
+JO103_LATAM_CO_J93SYEMU	https://www.datos.gov.co/resource/j93s-yemu.json?$q=Cundinamarca&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	1029667	
+JO103_LATAM_CO_2IHTWWXH	https://www.datos.gov.co/resource/2iht-wwxh.json?$q=FUNDACION%20CARDIOINFANTIL%20INSTITUTO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	1485	
+JO103_LATAM_CO_JFE7RRTK	https://www.datos.gov.co/resource/jfe7-rrtk.json?$q=Serie%20Ficci%C3%B3n%20Ellas&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	234	
+JO103_LATAM_CO_3XWX53WT	https://www.datos.gov.co/resource/3xwx-53wt.json?$q=Otros%20recursos&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	270366	
+JO103_LATAM_CO_3U57G4AA	https://www.datos.gov.co/resource/3u57-g4aa.json?$q=Exportaciones%20autorizadas%20base&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	34	200	39025	
+JO103_LATAM_CO_XKJ9VTDE	https://www.datos.gov.co/resource/xkj9-vtde.json?$q=ITT%20GOULDS%20PUMPS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	322	
+JO103_LATAM_CO_PUR4GYQR	https://www.datos.gov.co/resource/pur4-gyqr.json?$q=REALPE%20PALACIOS%20RITA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	217	
+JO103_LATAM_CO_SZP3JFWZ	https://www.datos.gov.co/resource/szp3-jfwz.json?$q=CHAPARRALITO%20LLANERO%20EDUCATIVOS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	1775	
+JO103_LATAM_CO_J7TEZASU	https://www.datos.gov.co/resource/j7te-zasu.json?$q=INST%20EDUC%20BUENAVISTA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	4	200	681	
+JO103_LATAM_CO_E57YXW8Y	https://www.datos.gov.co/resource/e57y-xw8y.json?$q=NOGO%20BOYACA%20LIMITADA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	2561	
+JO103_LATAM_CO_9NWA4TVT	https://www.datos.gov.co/resource/9nwa-4tvt.json?$q=OTSUKA%20PHARMACEUTICAL%20INDIA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	2872	
+JO103_LATAM_CO_JX7GF378	https://www.datos.gov.co/resource/jx7g-f378.json?$q=ALICIA%20MOSQUERA%20SANTAMARIA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	553	
+JO103_LATAM_CO_XHU93DQ9	https://www.datos.gov.co/resource/xhu9-3dq9.json?$q=Pasto%20NUEVA%20COLOMBIA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	309882	
+JO103_LATAM_CO_4Z5VCR6B	https://www.datos.gov.co/resource/4z5v-cr6b.json?$q=COLOMBIA%20TELECOMUNICACIONES&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	64	200	10061	
+JO103_LATAM_CO_8KPZM6CC	https://www.datos.gov.co/resource/8kpz-m6cc.json?$q=11251623&$select=*,:id&$limit=1000&$order=:id	EMPTY	json-array	0	200	3	parsed but zero items
+JO103_LATAM_CO_R3D5PIPZ	https://www.datos.gov.co/resource/r3d5-pipz.json?$q=BANCO%20AGRARIO%20COLOMBIA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	376164	
+JO103_LATAM_CO_P39TZ7QC	https://www.datos.gov.co/resource/p39t-z7qc.json?$q=RODRIGUEZ%20CORDOBA%20CARMEN&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	300	
+JO103_LATAM_CO_TGJMUX96	https://www.datos.gov.co/resource/tgjm-ux96.json?$q=SILVA%20JIMENEZ%20MERY&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	544	
+JO103_LATAM_CO_YKFZIFUI	https://www.datos.gov.co/resource/ykfz-ifui.json?$q=GAMMA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	813	
+JO103_LATAM_CO_95K2XS47	https://www.datos.gov.co/resource/95k2-xs47.json?$q=CASTANO%20GAVIRIA%20MARIA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	583	
+JO103_LATAM_CO_6HE35M6N	https://www.datos.gov.co/resource/6he3-5m6n.json?$q=FRANCISCO%20VILLOTA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	126	
+JO103_LATAM_CO_T8UXWIKM	https://www.datos.gov.co/resource/t8ux-wikm.json?$q=Empresa%20Transporte%20pasajeros&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	150	
+JO103_LATAM_CO_KGCDKT7I	https://www.datos.gov.co/resource/kgcd-kt7i.json?$q=DANE%20DIRECCION%20TERRITORIAL&$select=*,:id&$limit=1000&$order=:id	TIMEOUT		0	0	0	timeout
+JO103_LATAM_CO_HJU9DP3D	https://www.datos.gov.co/resource/hju9-dp3d.json?$q=ESE%20HOSPITAL%20LOCAL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	18	200	13792	
+JO103_LATAM_CO_KD2II85G	https://www.datos.gov.co/resource/kd2i-i85g.json?$q=ALMACEN%20REVANCHA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	1060	
+JO103_LATAM_CO_VPW2V8S8	https://www.datos.gov.co/resource/vpw2-v8s8.json?$q=COOSALUD%20EPS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	1128	
+JO103_LATAM_CO_CBG6UHXT	https://www.datos.gov.co/resource/cbg6-uhxt.json?$q=Acta%20comit%C3%A9s%20conciliaci%C3%B3n&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	634	
+JO103_LATAM_CO_HJHN23MX	https://www.datos.gov.co/resource/hjhn-23mx.json?$q=VISVASA%20SEGUROS%20AGENCIA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	469	
+JO103_LATAM_CO_JDRUQE2J	https://www.datos.gov.co/resource/jdru-qe2j.json?$q=FRISBY%20BIC&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	384	
+JO103_LATAM_CO_JFFD39RD	https://www.datos.gov.co/resource/jffd-39rd.json?$q=Contratista&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	2884803	
+JO103_LATAM_CO_F6VE8JTX	https://www.datos.gov.co/resource/f6ve-8jtx.json?$q=Zona%20camping%20Diamante&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	189	
+JO103_LATAM_CO_ITYVBXCT	https://www.datos.gov.co/resource/ityv-bxct.json?$q=PEDRO%20MANUEL%20SALAMANCA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	20	200	26509	
+JO103_LATAM_CO_5UKTQBCS	https://www.datos.gov.co/resource/5ukt-qbcs.json?$q=MARIA%20CAMILA%20GAMBOA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	5	200	3212	
+JO103_LATAM_CO_JEBMJP6Y	https://www.datos.gov.co/resource/jebm-jp6y.json?$q=DROGUERIA%20ANDALUZA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	262	
+JO103_LATAM_CO_43HC489P	https://www.datos.gov.co/resource/43hc-489p.json?$q=GOMEZ%20ORTEGA%20LUIS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	288	
+JO103_LATAM_CO_AA5VZKDI	https://www.datos.gov.co/resource/aa5v-zkdi.json?$q=Acciones%20Cumplimiento%20Acciones&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	517	
+JO103_LATAM_CO_QCW5PUVW	https://www.datos.gov.co/resource/qcw5-puvw.json?$q=PGAR%20Plan%20Gesti%C3%B3n&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	1124	
+JO103_LATAM_CO_XBFTSJ66	https://www.datos.gov.co/resource/xbft-sj66.json?$q=OLIVELLA%20SANDOVAL%20RIGOBERTO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	224	
+JO103_LATAM_CO_QFGAYP8A	https://www.datos.gov.co/resource/qfga-yp8a.json?$q=GALERIA%20ARTE%20PALMA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	1087	
+JO103_LATAM_CO_XIKZ44JA	https://www.datos.gov.co/resource/xikz-44ja.json?$q=Construcci%C3%B3n%20Canal%20Aguas&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	166	200	82625	
+JO103_LATAM_CO_MGWBCTNB	https://www.datos.gov.co/resource/mgwb-ctnb.json?$q=Decretos&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	15	200	10798	
+JO103_LATAM_CO_4ZXRBQVT	https://www.datos.gov.co/resource/4zxr-bqvt.json?$q=PROCLIN%20PHARMA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	1895	
+JO103_LATAM_CO_9AECFD7T	https://www.datos.gov.co/resource/9aec-fd7t.json?$q=COMERCIALIZADORA%20MONTES%20COLOMBIA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	504	
+JO103_LATAM_CO_E2U2SWIW	https://www.datos.gov.co/resource/e2u2-swiw.json?$q=ADMINISTRADORA%20COLOMBIANA%20PENSIONES&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	4	200	2521	
+JO103_LATAM_CO_QCD5UMZ2	https://www.datos.gov.co/resource/qcd5-umz2.json?$q=TERRA%20ENERGY%20GROUP&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	397	
+JO103_LATAM_CO_2KGNE38I	https://www.datos.gov.co/resource/2kgn-e38i.json?$q=ACCIONES%20CONSTITUCIONALES&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	503	
+JO103_LATAM_CO_4F76SIF9	https://www.datos.gov.co/resource/4f76-sif9.json?$q=RECREATOUR%20SAN%20CRISTOBAL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	362	
+JO103_LATAM_CO_HJQVFP48	https://www.datos.gov.co/resource/hjqv-fp48.json?$q=Bbva%20Asset%20Management&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	228	200	144180	
+JO103_LATAM_CO_JMPI87E7	https://www.datos.gov.co/resource/jmpi-87e7.json?$q=Procesos%20disciplinarios%20servidores&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	616	
+JO103_LATAM_CO_Y8U7Q37X	https://www.datos.gov.co/resource/y8u7-q37x.json?$q=BBVA%20Colombia&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	235499	
+JO103_LATAM_CO_9YH6GGH4	https://www.datos.gov.co/resource/9yh6-ggh4.json?$q=CONSULTOR%C3%8DA%20PARA%20ELABORACI%C3%93N&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	5	200	7691	
+JO103_LATAM_CO_U7G25TZ4	https://www.datos.gov.co/resource/u7g2-5tz4.json?$q=INSTITUCION%20EDUCATIVA%20JERONIMO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	6	200	2778	
+JO103_LATAM_CO_UDU34CZZ	https://www.datos.gov.co/resource/udu3-4czz.json?$q=MOSQUERA%20SAJONERO%20CIA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	450	
+JO103_LATAM_CO_WEMXQAEI	https://www.datos.gov.co/resource/wemx-qaei.json?$q=CLINICA%20CHICAMOCHA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	719922	
+JO103_LATAM_CO_HDP5PGEM	https://www.datos.gov.co/resource/hdp5-pgem.json?$q=SKANDIA%20PENSIONES%20CESANT%C3%8DAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	3615246	
+JO103_LATAM_CO_TQB45NXF	https://www.datos.gov.co/resource/tqb4-5nxf.json?$q=MANZUR&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	324	
+JO103_LATAM_CO_BYQD9UZU	https://www.datos.gov.co/resource/byqd-9uzu.json?$q=Costos%20Meta&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	546	
+JO103_LATAM_CO_WRVKFWWD	https://www.datos.gov.co/resource/wrvk-fwwd.json?$q=BATALLON%20ASPC%20CACIQUE&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	7	200	2527	
+JO103_LATAM_CO_8TZ7H3EU	https://www.datos.gov.co/resource/8tz7-h3eu.json?$q=ESE%20HOSPITAL%20UNIVERSITARIO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	800	200	623289	
+JO103_LATAM_CO_WTTTETFV	https://www.datos.gov.co/resource/wttt-etfv.json?$q=ANDRES%20FELIPE%20QUINTERO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	2636	
+JO103_LATAM_CO_PWHUHIM5	https://www.datos.gov.co/resource/pwhu-him5.json?$q=PORTOCARRERO%20OROBIO%20HECTOR&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	3961	
+JO103_LATAM_CO_4D72HKI7	https://www.datos.gov.co/resource/4d72-hki7.json?$q=AMALIA%20ROSA%20GONZ%C3%81LEZ&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	202	
+JO103_LATAM_CO_IVCRF25F	https://www.datos.gov.co/resource/ivcr-f25f.json?$q=BROASTER%20PARRILLADAS%20TERRAZA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	315	
+JO103_LATAM_CO_3PFHYJ57	https://www.datos.gov.co/resource/3pfh-yj57.json?$q=VELEZ%20MOTORS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	645	
+JO103_LATAM_CO_5D9PSR57	https://www.datos.gov.co/resource/5d9p-sr57.json?$q=trav%C3%A9s%20los%20cuales&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	1764	
+JO103_LATAM_CO_GHEJCWZ5	https://www.datos.gov.co/resource/ghej-cwz5.json?$q=EMPRESA%20SERVICIOS%20PUBLICOS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	66	200	29701	
+JO103_LATAM_CO_TJ5JBWVG	https://www.datos.gov.co/resource/tj5j-bwvg.json?$q=Plan%20Anual%20Oficina&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	729	
+JO103_LATAM_CO_IKIINM4A	https://www.datos.gov.co/resource/ikii-nm4a.json?$q=Acciones%20Cumplimiento%20Acciones&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	4	200	5109	
+JO103_LATAM_CO_8WWEWQTW	https://www.datos.gov.co/resource/8wwe-wqtw.json?$q=Plan%20desarrollo%20Gobernacion&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	1265	
+JO103_LATAM_CO_EJ27K972	https://www.datos.gov.co/resource/ej27-k972.json?$q=NINO%20PINILLA%20OCTAVIANO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	358	
+JO103_LATAM_CO_NGDEUKNS	https://www.datos.gov.co/resource/ngde-ukns.json?$q=OSPINA%20TORRES%20MANUEL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	153	
+JO103_LATAM_CO_797W7H28	https://www.datos.gov.co/resource/797w-7h28.json?$q=casa%20tarzan&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	171	
+JO103_LATAM_CO_9HU5ADBX	https://www.datos.gov.co/resource/9hu5-adbx.json?$q=Actas%20Consejo%20Gobierno&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	550	
+JO103_LATAM_CO_U3QUSWDA	https://www.datos.gov.co/resource/u3qu-swda.json?$q=Construcci%C3%B3n%20Pavimento%20Concreto&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	876311	
+JO103_LATAM_CO_XT2XS86A	https://www.datos.gov.co/resource/xt2x-s86a.json?$q=Iv%C3%A1n%20David%20Nemoc%C3%B3n&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	337	
+JO103_LATAM_CO_67ZXIJ5W	https://www.datos.gov.co/resource/67zx-ij5w.json?$q=SOLUCIONES%20SST&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	416	
+JO103_LATAM_CO_RRJT6P47	https://www.datos.gov.co/resource/rrjt-6p47.json?$q=Secretaria%20General&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	81	200	61768	
+JO103_LATAM_CO_8AE5PGSH	https://www.datos.gov.co/resource/8ae5-pgsh.json?$q=DIAZ%20AMAYA%20HERNANDO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	450	
+JO103_LATAM_CO_6QQCA5FD	https://www.datos.gov.co/resource/6qqc-a5fd.json?$q=INTRANET&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	564	
+JO103_LATAM_CO_KX7RGTB9	https://www.datos.gov.co/resource/kx7r-gtb9.json?$q=USUARIO%20NUMERO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	121	200	19149	
+JO103_LATAM_CO_8VSC3UZZ	https://www.datos.gov.co/resource/8vsc-3uzz.json?$q=META%20ALCALDIA%20MUNICIPIO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	696784	
+JO103_LATAM_CO_I82PXKDB	https://www.datos.gov.co/resource/i82p-xkdb.json?$q=Invitaci%C3%B3n%20eventos&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	451	
+JO103_LATAM_CO_A6ETUHJN	https://www.datos.gov.co/resource/a6et-uhjn.json?$q=COLGAS%20OCCIDENTE%20ESP&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	256693	
+JO103_LATAM_CO_7X7GN3TZ	https://www.datos.gov.co/resource/7x7g-n3tz.json?$q=COOPERATIVA%20SAN%20PIO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	8	200	1498	
+JO103_LATAM_CO_INBA3JTN	https://www.datos.gov.co/resource/inba-3jtn.json?$q=COMPUTADOR&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	704	200	916086	
+JO103_LATAM_CO_NRKQ92SH	https://www.datos.gov.co/resource/nrkq-92sh.json?$q=ALIANZA%20VIAJERA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	409	
+JO103_LATAM_CO_WXWJ8KR7	https://www.datos.gov.co/resource/wxwj-8kr7.json?$q=MUNICIPIO%20URUMITA%20FUNDACION&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	4252	
+JO103_LATAM_CO_AG3TTZ4V	https://www.datos.gov.co/resource/ag3t-tz4v.json?$q=Reconocimiento%20paternidad%20hijo&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	233	
+JO103_LATAM_CO_Y8AHCRHB	https://www.datos.gov.co/resource/y8ah-crhb.json?$q=Informe%20Riesgos%20Institucional&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	738	
+JO103_LATAM_CO_RYP4X8AI	https://www.datos.gov.co/resource/ryp4-x8ai.json?$q=INMUNIZADORA%20SERYE&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	420	
+JO103_LATAM_CO_NBAEKZAN	https://www.datos.gov.co/resource/nbae-kzan.json?$q=Secretar%C3%ADa%20Distrital%20Integraci%C3%B3n&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_2U7KMY4I	https://www.datos.gov.co/resource/2u7k-my4i.json?$q=Alcald%C3%ADa%20Municipal%20Barbacoas&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	19	200	8300	
+JO103_LATAM_CO_Q3N3V6BQ	https://www.datos.gov.co/resource/q3n3-v6bq.json?$q=Acci%C3%B3n%20Cumplimiento&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	938	
+JO103_LATAM_CO_BIZZ9EEC	https://www.datos.gov.co/resource/bizz-9eec.json?$q=Gobernaci%C3%B3n%20Amazonas&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	441455	
+JO103_LATAM_CO_95HGGJSS	https://www.datos.gov.co/resource/95hg-gjss.json?$q=CUIDADO%20INTERMEDIO%20PEDI%C3%81TRICO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	41	200	19226	
+JO103_LATAM_CO_75EKHMGY	https://www.datos.gov.co/resource/75ek-hmgy.json?$q=Medicina%20nuclear&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	16	200	20023	
+JO103_LATAM_CO_BSNUDDMP	https://www.datos.gov.co/resource/bsnu-ddmp.json?$q=EMPRESA%20SIGLO%20XXI&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	736	200	235755	
+JO103_LATAM_CO_P2AURCEU	https://www.datos.gov.co/resource/p2au-rceu.json?$q=APOYO%20DESARROLLO%20DEL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	229	200	151073	
+JO103_LATAM_CO_PEH8CCK9	https://www.datos.gov.co/resource/peh8-cck9.json?$q=LAGOS%20CLUB%20COMFATOLIMA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	542	
+JO103_LATAM_CO_3HIXY8ER	https://www.datos.gov.co/resource/3hix-y8er.json?$q=HERRERA%20ARMANDO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	807	
+JO103_LATAM_CO_7VJX5T84	https://www.datos.gov.co/resource/7vjx-5t84.json?$q=ACTAS%20CONSEJO&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_B28VEDJ8	https://www.datos.gov.co/resource/b28v-edj8.json?$q=INDUSTRIAS%20YOLUK&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	841099	
+JO103_LATAM_CO_9ITM2FJ2	https://www.datos.gov.co/resource/9itm-2fj2.json?$q=LICORERA%20PK2&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	429	
+JO103_LATAM_CO_DNC3UXZB	https://www.datos.gov.co/resource/dnc3-uxzb.json?$q=COMPUTADOR&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_3DA28CQ5	https://www.datos.gov.co/resource/3da2-8cq5.json?$q=ACTAS%20DEL%20COMITE&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_999D2D3W	https://www.datos.gov.co/resource/999d-2d3w.json?$q=SILVA%20JIMENEZ%20MERY&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	764	
+JO103_LATAM_CO_52TQAG6C	https://www.datos.gov.co/resource/52tq-ag6c.json?$q=INSTITUTO%20LOS%20SEGUROS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	1010657	
+JO103_LATAM_CO_6QGPWICH	https://www.datos.gov.co/resource/6qgp-wich.json?$q=GRUPO%20INVERSIONISTAS%20COSTA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	244	
+JO103_LATAM_CO_K28IMKRF	https://www.datos.gov.co/resource/k28i-mkrf.json?$q=ACTAS%20COMIT%C3%89%20DIRECTIVO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	347	
+JO103_LATAM_CO_P722ZHVQ	https://www.datos.gov.co/resource/p722-zhvq.json?$q=MIRAMAR%20TOUR&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	233	
+JO103_LATAM_CO_P7WBZ8ZS	https://www.datos.gov.co/resource/p7wb-z8zs.json?$q=EMPRESA%20ENERGIA%20ELECTRICA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	444238	
+JO103_LATAM_CO_W42H3VGE	https://www.datos.gov.co/resource/w42h-3vge.json?$q=BICENTENARIO%20SOLEDAD&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_MNB47RCS	https://www.datos.gov.co/resource/mnb4-7rcs.json?$q=Actas%20Consejo%20Municipal&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	7	200	3371	
+JO103_LATAM_CO_5HKEYIK4	https://www.datos.gov.co/resource/5hke-yik4.json?$q=SKANDIA%20PENSIONES%20CESANT%C3%8DAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	974664	
+JO103_LATAM_CO_F8VACF4M	https://www.datos.gov.co/resource/f8va-cf4m.json?$q=MINISTERIO%20JUSTICIA%20DEL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	575404	
+JO103_LATAM_CO_XWMIB8QA	https://www.datos.gov.co/resource/xwmi-b8qa.json?$q=Inscripciones%20Requisito%20Inscripci%C3%B3n&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	7	200	4660	
+JO103_LATAM_CO_6HCFXDQM	https://www.datos.gov.co/resource/6hcf-xdqm.json?$q=KHIRON%20COLOMBIA%20SAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	447	
+JO103_LATAM_CO_QG9FQUWY	https://www.datos.gov.co/resource/qg9f-quwy.json?$q=KENVUE%20LTDA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	2341	
+JO103_LATAM_CO_TXC8AES6	https://www.datos.gov.co/resource/txc8-aes6.json?$q=FAMBUR&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	321	
+JO103_LATAM_CO_F6W7V6VT	https://www.datos.gov.co/resource/f6w7-v6vt.json?$q=ACEVEDO%20MARTINEZ%20NESTOR&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	286	
+JO103_LATAM_CO_3YYXWDFI	https://www.datos.gov.co/resource/3yyx-wdfi.json?$q=AHORA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	4	200	1441	
+JO103_LATAM_CO_JKN7RXNH	https://www.datos.gov.co/resource/jkn7-rxnh.json?$q=Super%20rifas%20electrodom%C3%A9sticos&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	173	
+JO103_LATAM_CO_EHTDGJR3	https://www.datos.gov.co/resource/ehtd-gjr3.json?$q=CLUB%20DEPORTIVO%20ACT&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	279	
+JO103_LATAM_CO_57TSVKNW	https://www.datos.gov.co/resource/57ts-vknw.json?$q=ASOCIACION%20ACUICULTORES%20CAMPESINOS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	791	
+JO103_LATAM_CO_QDDHXWYK	https://www.datos.gov.co/resource/qddh-xwyk.json?$q=ALCALDIA%20MUNICIPAL%20BUENAVENTURA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	393631	
+JO103_LATAM_CO_PEVQV2XZ	https://www.datos.gov.co/resource/pevq-v2xz.json?$q=GONZALEZ%20TIBATA%20ANGELICA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	445	
+JO103_LATAM_CO_BI4CMYU3	https://www.datos.gov.co/resource/bi4c-myu3.json?$q=Pozo%20finca%20Vayan&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	486	
+JO103_LATAM_CO_87HK9786	https://www.datos.gov.co/resource/87hk-9786.json?$q=Manual%20funciones%20requisitos&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	526	
+JO103_LATAM_CO_BSQEUMZR	https://www.datos.gov.co/resource/bsqe-umzr.json?$q=BLANCA%20RUBI%20BUITRAGO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	371	
+JO103_LATAM_CO_8YVJ6DU4	https://www.datos.gov.co/resource/8yvj-6du4.json?$q=Gramalote&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_66CZMGRG	https://www.datos.gov.co/resource/66cz-mgrg.json?$q=Direcci%C3%B3n%20Ambiente%20Desarrollo&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	9	200	10969	
+JO103_LATAM_CO_JNXZXS2C	https://www.datos.gov.co/resource/jnxz-xs2c.json?$q=EDIFICIO%20PRADOS%20NOVALITO&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_6ZNNS72H	https://www.datos.gov.co/resource/6znn-s72h.json?$q=VIVIANA%20MARCELA%20RODRIGUEZ&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_CKXHFQUI	https://www.datos.gov.co/resource/ckxh-fqui.json?$q=Corporacion%20Nacional%20del&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_H5X3AX84	https://www.datos.gov.co/resource/h5x3-ax84.json?$q=DANIEL%20ALBERTO%20LENIS&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_X3VMTT3Z	https://www.datos.gov.co/resource/x3vm-tt3z.json?$q=Programa%20Control%20para&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	5	200	2610	
+JO103_LATAM_CO_G6MFEYM5	https://www.datos.gov.co/resource/g6mf-eym5.json?$q=ADRIANA%20BURGOS%20GALINDO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	625	
+JO103_LATAM_CO_UTRU7U8G	https://www.datos.gov.co/resource/utru-7u8g.json?$q=MORENO%20BUENDIA%20JORGE&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	207	
+JO103_LATAM_CO_PFSRMDYI	https://www.datos.gov.co/resource/pfsr-mdyi.json?$q=COONORTE&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	402022	
+JO103_LATAM_CO_MHJQP7HV	https://www.datos.gov.co/resource/mhjq-p7hv.json?$q=Actas%20Comit%C3%A9%20Control&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	458	
+JO103_LATAM_CO_25WJYK9R	https://www.datos.gov.co/resource/25wj-yk9r.json?$q=SOCIEDAD%20ESPACIO%20DISE%C3%91O&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	446	
+JO103_LATAM_CO_JJNKAGDJ	https://www.datos.gov.co/resource/jjnk-agdj.json?$q=Alcald%C3%ADa%20Manizales&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	275	
+JO103_LATAM_CO_TW4HIMP6	https://www.datos.gov.co/resource/tw4h-imp6.json?$q=comprobantes%20ingreso%20egreso&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	1194	
+JO103_LATAM_CO_WZXUR26K	https://www.datos.gov.co/resource/wzxu-r26k.json?$q=COLEGIO%20GIMNASIO%20PANAMERICANO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	260	
+JO103_LATAM_CO_R9IYII5N	https://www.datos.gov.co/resource/r9iy-ii5n.json?$q=LIBROS%20RADICADORES&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	54	200	51192	
+JO103_LATAM_CO_9XX7744J	https://www.datos.gov.co/resource/9xx7-744j.json?$q=INGENIERIA%20ELECTRONICA%20DEL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	825	
+JO103_LATAM_CO_NG4HZ24S	https://www.datos.gov.co/resource/ng4h-z24s.json?$q=Asuntos%20Legales%20Secretar%C3%ADa&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	15	200	9204	
+JO103_LATAM_CO_GHRHGAQA	https://www.datos.gov.co/resource/ghrh-gaqa.json?$q=CALDERON%20RINCON%20PABLO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	322	
+JO103_LATAM_CO_MC4RTIER	https://www.datos.gov.co/resource/mc4r-tier.json?$q=DENHEZ%20TORRES%20CLAUDIA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	405	
+JO103_LATAM_CO_YSEQN9NU	https://www.datos.gov.co/resource/yseq-n9nu.json?$q=JULIAN%20FELIPE%20CARRASCAL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	364	
+JO103_LATAM_CO_M69SDN94	https://www.datos.gov.co/resource/m69s-dn94.json?$q=Mecanismos%20contacto&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	1126	
+JO103_LATAM_CO_WKIAN62F	https://www.datos.gov.co/resource/wkia-n62f.json?$q=CONSORCIO%20INFRAROVER%20FERREO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	387	
+JO103_LATAM_CO_EF7JAMU8	https://www.datos.gov.co/resource/ef7j-amu8.json?$q=INFORMES%20SERVICIOS%20TECNOL%C3%93GICOS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	646	
+JO103_LATAM_CO_Q4MJBQ2M	https://www.datos.gov.co/resource/q4mj-bq2m.json?$q=Direcci%C3%B3n%20Jur%C3%ADdica&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	616	
+JO103_LATAM_CO_XN3VKSVA	https://www.datos.gov.co/resource/xn3v-ksva.json?$q=MINI%20AUTOSERVICIO%20UNO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	344	
+JO103_LATAM_CO_37HF6YC2	https://www.datos.gov.co/resource/37hf-6yc2.json?$q=EMPRESA%20SERVICIOS%20P%C3%9ABLICOS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	145	200	170960	
+JO103_LATAM_CO_TC3RJ2QP	https://www.datos.gov.co/resource/tc3r-j2qp.json?$q=Ciclo%20Libro%20Abc&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	340	
+JO103_LATAM_CO_D3EHARG3	https://www.datos.gov.co/resource/d3eh-arg3.json?$q=Adobe%20Acrobat%20Professional&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	898	
+JO103_LATAM_CO_5BKBKV5V	https://www.datos.gov.co/resource/5bkb-kv5v.json?$q=JYJ%20URIBE&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	164	
+JO103_LATAM_CO_DEFY457P	https://www.datos.gov.co/resource/defy-457p.json?$q=Comunicado%20suministro%20del&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	204	200	54132	
+JO103_LATAM_CO_JSUE2G59	https://www.datos.gov.co/resource/jsue-2g59.json?$q=MUNICIPIO%20MANIZALES&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	1153514	
+JO103_LATAM_CO_G69B6WZS	https://www.datos.gov.co/resource/g69b-6wzs.json?$q=ADMINISTRACION%20RESTAURANTES%20CASINOS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	614	
+JO103_LATAM_CO_QAQGFSSE	https://www.datos.gov.co/resource/qaqg-fsse.json?$q=FORTALECIMIENTO%20DEL%20SISTEMA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	6	200	5076	
+JO103_LATAM_CO_N4TPT5G6	https://www.datos.gov.co/resource/n4tp-t5g6.json?$q=Avenida%20Kevin%20%C3%81ngel&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	671	
+JO103_LATAM_CO_V2PYBVSS	https://www.datos.gov.co/resource/v2py-bvss.json?$q=CARDIOLOG%C3%8DA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	160	200	71137	
+JO103_LATAM_CO_SJ6F3F5B	https://www.datos.gov.co/resource/sj6f-3f5b.json?$q=Actas%20Comit%C3%A9%20Directivo&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	3	200	1729	
+JO103_LATAM_CO_PEGE3YBE	https://www.datos.gov.co/resource/pege-3ybe.json?$q=Informe%20Ejecuci%C3%B3n%20Presupuestal&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	815	
+JO103_LATAM_CO_GY9I5XZT	https://www.datos.gov.co/resource/gy9i-5xzt.json?$q=ROJAS%20HERMANOS%20SAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	1073	
+JO103_LATAM_CO_2DY4N85C	https://www.datos.gov.co/resource/2dy4-n85c.json?$q=actas%20comit%C3%A9%20remate2&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	809	
+JO103_LATAM_CO_DXS5VF88	https://www.datos.gov.co/resource/dxs5-vf88.json?$q=Actas%20Devoluci%C3%B3n%20almac%C3%A9n&$select=*,:id&$limit=1000&$order=:id	FILTER_UNCHECKED	json-array	1	200	429	impossible-entity request came back HTTP_ERR (500 Server Error); the comparison was not made
+JO103_LATAM_CO_KQUT4H4R	https://www.datos.gov.co/resource/kqut-4h4r.json?$q=Alcald%C3%ADa%20Encanto%20Amazonas&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	712	
+JO103_LATAM_CO_JBH8RYMV	https://www.datos.gov.co/resource/jbh8-rymv.json?$q=ADRIANA%20MEZ%20CARO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	524	
+JO103_LATAM_CO_2RD9KMZF	https://www.datos.gov.co/resource/2rd9-kmzf.json?$q=INVERSIONES%20BOREAL%20SAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	141	
+JO103_LATAM_CO_IHX25QF5	https://www.datos.gov.co/resource/ihx2-5qf5.json?$q=Historia%20Clinica%20Electronica&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	1085	
+JO103_LATAM_CO_KPCBSZSW	https://www.datos.gov.co/resource/kpcb-szsw.json?$q=RESOLUCIONES&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_MASGAHIY	https://www.datos.gov.co/resource/masg-ahiy.json?$q=ACTO%20DELEGACION&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_5TRIHX23	https://www.datos.gov.co/resource/5tri-hx23.json?$q=ACTAS&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_CVI3399J	https://www.datos.gov.co/resource/cvi3-399j.json?$q=EMPRESA%20SOCIAL%20DEL&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_H44KFVV7	https://www.datos.gov.co/resource/h44k-fvv7.json?$q=Fondo%20Nacional%20Garantias&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	89	200	37697	
+JO103_LATAM_CO_DQ738GQR	https://www.datos.gov.co/resource/dq73-8gqr.json?$q=ACTAS%20ASAMBLEA%20GENERAL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	673	
+JO103_LATAM_CO_MMZAT6Y4	https://www.datos.gov.co/resource/mmza-t6y4.json?$q=Vicepresidencia%20Registro%20Redes&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_NUQKREMA	https://www.datos.gov.co/resource/nuqk-rema.json?$q=PREZTUM&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	414	
+JO103_LATAM_CO_7PW837TV	https://www.datos.gov.co/resource/7pw8-37tv.json?$q=Informaci%C3%B3n%20entidad&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_2VPNKAPB	https://www.datos.gov.co/resource/2vpn-kapb.json?$q=BILLARES%20CIRO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	322	
+JO103_LATAM_CO_CUZYM286	https://www.datos.gov.co/resource/cuzy-m286.json?$q=ACTAS&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_J8W2U75F	https://www.datos.gov.co/resource/j8w2-u75f.json?$q=DIEGO%20MARIA%20CABRERA&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_89VUU8IK	https://www.datos.gov.co/resource/89vu-u8ik.json?$q=INMOBILIARIA%20CARSON%20LTDA&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_4JG23TGV	https://www.datos.gov.co/resource/4jg2-3tgv.json?$q=VALDERRAMA%20DUARTE%20INDALECIO&$select=*,:id&$limit=1000&$order=:id	FILTER_UNCHECKED	json-array	1	200	754	impossible-entity request came back HTTP_ERR (500 Server Error); the comparison was not made
+JO103_LATAM_CO_2TV8SXWZ	https://www.datos.gov.co/resource/2tv8-sxwz.json?$q=ECOPETROL%20PAREX%20RESOURCES&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_TBJPIE7C	https://www.datos.gov.co/resource/tbjp-ie7c.json?$q=JORGE%20HERNAN%20GUTIERREZ&$select=*,:id&$limit=1000&$order=:id	TIMEOUT		0	0	0	timeout
+JO103_LATAM_CO_AJQVFNAZ	https://www.datos.gov.co/resource/ajqv-fnaz.json?$q=OFICINA%20CONTROL%20INTERNO&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_EWJST9G8	https://www.datos.gov.co/resource/ewjs-t9g8.json?$q=VALDERRAMA%20DUARTE%20INDALECIO&$select=*,:id&$limit=1000&$order=:id	FILTER_UNCHECKED	json-array	1	200	433	impossible-entity request came back HTTP_ERR (500 Server Error); the comparison was not made
+JO103_LATAM_CO_7DG3FBYA	https://www.datos.gov.co/resource/7dg3-fbya.json?$q=PROCESOS%20DISCIPLINARIOS&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_JKMGI2QY	https://www.datos.gov.co/resource/jkmg-i2qy.json?$q=Despacho%20del%20Alcalde&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_6CTAVQAF	https://www.datos.gov.co/resource/6cta-vqaf.json?$q=CIENCIA%20LOS%20MATERIALES&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	4	200	4700	
+JO103_LATAM_CO_W7DQASRH	https://www.datos.gov.co/resource/w7dq-asrh.json?$q=MOV%20MISIONERO%20MUNDIAL&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_S7KXIC4H	https://www.datos.gov.co/resource/s7kx-ic4h.json?$q=BOLETINES%20PRENSA&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_EC9M625A	https://www.datos.gov.co/resource/ec9m-625a.json?$q=GERENCIA%20GENERAL&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_ACKA5RMT	https://www.datos.gov.co/resource/acka-5rmt.json?$q=Sierra%20nevada%20Perija&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_9PFMFC25	https://www.datos.gov.co/resource/9pfm-fc25.json?$q=LILIANA%20MEJIA%20VILLEGAS&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_RJ4GIJIA	https://www.datos.gov.co/resource/rj4g-ijia.json?$q=Plan%20Accion%20del&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_QFTRQ4BK	https://www.datos.gov.co/resource/qftr-q4bk.json?$q=Profesional%20Universitario%20con&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	26	200	18120	
+JO103_LATAM_CO_N7WUANHK	https://www.datos.gov.co/resource/n7wu-anhk.json?$q=CASTILLO%20FARFAN%20JOSE&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_ACINTYII	https://www.datos.gov.co/resource/acin-tyii.json?$q=RESOLUCIONES%20MUNICIPALES&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	462	
+JO103_LATAM_CO_9BM2A3PT	https://www.datos.gov.co/resource/9bm2-a3pt.json?$q=Almacen%20Correa&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_ISPA2NPK	https://www.datos.gov.co/resource/ispa-2npk.json?$q=ANA%20YULIETH%20ORTIZ&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	132	
+JO103_LATAM_CO_XQYJD3IR	https://www.datos.gov.co/resource/xqyj-d3ir.json?$q=Reglamento%20Interno%20del&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_M8RC9FBA	https://www.datos.gov.co/resource/m8rc-9fba.json?$q=GLOBAL%20FUMIGACIONES&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	416	
+JO103_LATAM_CO_9CBCEJ2F	https://www.datos.gov.co/resource/9cbc-ej2f.json?$q=Acciones%20cumplimiento&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	16	200	48263	
+JO103_LATAM_CO_H468UMFJ	https://www.datos.gov.co/resource/h468-umfj.json?$q=INFORMES%20ENTES%20CONTROL&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	970	
+JO103_LATAM_CO_HGZZC23P	https://www.datos.gov.co/resource/hgzz-c23p.json?$q=Otra%20Entidad&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	97	200	61193	
+JO103_LATAM_CO_EGCEJD6S	https://www.datos.gov.co/resource/egce-jd6s.json?$q=Procuradur%C3%ADa%20Judicial%20Administrativa&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	161	200	39552	
+JO103_LATAM_CO_GKDBQ3QG	https://www.datos.gov.co/resource/gkdb-q3qg.json?$q=Caf%C3%A9%20R%C3%ADo%20Pauto&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	294	
+JO103_LATAM_CO_WFWZXSRC	https://www.datos.gov.co/resource/wfwz-xsrc.json?$q=INVERSIONES%20GLP%20SAS&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1000	200	702726	
+JO103_LATAM_CO_HDETZGMH	https://www.datos.gov.co/resource/hdet-zgmh.json?$q=CARMONA%20RENDON%20YEDER&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_GTXE3FWK	https://www.datos.gov.co/resource/gtxe-3fwk.json?$q=MARIN%20ASOCIADOS%20ALCALA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	398	
+JO103_LATAM_CO_BG8XXA9M	https://www.datos.gov.co/resource/bg8x-xa9m.json?$q=JOSE%20PABLO%20ORTIZ&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_S3X6DUMD	https://www.datos.gov.co/resource/s3x6-dumd.json?$q=ENVIASEO&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_N2RXK8HK	https://www.datos.gov.co/resource/n2rx-k8hk.json?$q=GOBERNACION%20DEL%20CAUCA&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_9WABSFYA	https://www.datos.gov.co/resource/9wab-sfya.json?$q=Sistema%20proceso%20contrataci%C3%B3n&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_XZ9IGQEN	https://www.datos.gov.co/resource/xz9i-gqen.json?$q=CENTRO%20MEDICO%20NATURISTA&$select=*,:id&$limit=1000&$order=:id	FILTER_UNCHECKED	json-array	1	200	295	impossible-entity request came back HTTP_ERR (500 Server Error); the comparison was not made
+JO103_LATAM_CO_QSVKI22Y	https://www.datos.gov.co/resource/qsvk-i22y.json?$q=PROTECCION&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_B2FANITM	https://www.datos.gov.co/resource/b2fa-nitm.json?$q=ROM%C3%81N%20VELASQUEZ&$select=*,:id&$limit=1000&$order=:id	TIMEOUT		0	0	0	timeout
+JO103_LATAM_CO_FRDRBIUV	https://www.datos.gov.co/resource/frdr-biuv.json?$q=BANCO%20BOGOTA&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_84TNNNHF	https://www.datos.gov.co/resource/84tn-nnhf.json?$q=SOCIEDAD%20ACUEDUCTO%20ALCANTARILLADO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	2	200	1397	
+JO103_LATAM_CO_KRZNMZ2F	https://www.datos.gov.co/resource/krzn-mz2f.json?$q=Actas%20reuniones&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_MYU96WB7	https://www.datos.gov.co/resource/myu9-6wb7.json?$q=CARIBEMAR%20COSTA&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_4TZZ2G8I	https://www.datos.gov.co/resource/4tzz-2g8i.json?$q=MOTORYSA&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_EPZV8CK4	https://www.datos.gov.co/resource/epzv-8ck4.json?$q=Construcci%C3%B3n%20Dise%C3%B1o%20Reforzamiento&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	6	200	2080	
+JO103_LATAM_CO_85BR66V4	https://www.datos.gov.co/resource/85br-66v4.json?$q=APOYO%20PARA%20FORTALECIMIENTO&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	12	200	6021	
+JO103_LATAM_CO_7DU5V3AN	https://www.datos.gov.co/resource/7du5-v3an.json?$q=ESE%20HOSPITAL%20DEL&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_NIF6UKPV	https://www.datos.gov.co/resource/nif6-ukpv.json?$q=AFICIONADO%20VIVIANA%20LONDO%C3%91O&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	9	200	3367	
+JO103_LATAM_CO_2HK9AYVU	https://www.datos.gov.co/resource/2hk9-ayvu.json?$q=Acciones%20tutela&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	1	200	435	
+JO103_LATAM_CO_46XYQUE3	https://www.datos.gov.co/resource/46xy-que3.json?$q=VEOLIA%20ASEO%20BUGA&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_XVP8SDHF	https://www.datos.gov.co/resource/xvp8-sdhf.json?$q=Asistencia%20t%C3%A9cnica%20encaminados&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_CYD953TS	https://www.datos.gov.co/resource/cyd9-53ts.json?$q=ALANZA%20NATURAL%20SAS&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_JVS53ESF	https://www.datos.gov.co/resource/jvs5-3esf.json?$q=GESTION%20JURIDICA&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_4NCFAAMG	https://www.datos.gov.co/resource/4ncf-aamg.json?$q=BANCO%20DAVIVIENDA&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_JPI6V3PJ	https://www.datos.gov.co/resource/jpi6-v3pj.json?$q=CARTERA&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_4C22VZ3J	https://www.datos.gov.co/resource/4c22-vz3j.json?$q=LIMPIAMOS%20SAN%20ANDRES&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_G9BCXH32	https://www.datos.gov.co/resource/g9bc-xh32.json?$q=SALCEDO%20LOZADA%20BERENICE&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_PBKC7EAV	https://www.datos.gov.co/resource/pbkc-7eav.json?$q=Admon%20Caracol%C3%AD&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_WP27CC8Z	https://www.datos.gov.co/resource/wp27-cc8z.json?$q=SECRETARIA%20DEPORTE%20RECREACI%C3%93N&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_QTFTGK8N	https://www.datos.gov.co/resource/qtft-gk8n.json?$q=ANDRES%20FELIPE%20HERNADEZ&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_F6QZS28A	https://www.datos.gov.co/resource/f6qz-s28a.json?$q=PANADERIA%20RICO%20PAN&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_HJ87STKJ	https://www.datos.gov.co/resource/hj87-stkj.json?$q=correo%20electronico&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	8	200	3045	
+JO103_LATAM_CO_XTJ2IPWY	https://www.datos.gov.co/resource/xtj2-ipwy.json?$q=UNEPCA&$select=*,:id&$limit=1000&$order=:id	PASS	json-array	12	200	7431	
+JO103_LATAM_CO_PNCB3ICJ	https://www.datos.gov.co/resource/pncb-3icj.json?$q=CIRCULARES&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_9V9CHTJA	https://www.datos.gov.co/resource/9v9c-htja.json?$q=AGROINVERSIONES%20ARA%20ZOMAC&$select=*,:id&$limit=1000&$order=:id	HTTP_ERR		0	500	0	Server Error
+JO103_LATAM_CO_QFN8QP4U	https://www.datos.gov.co/resource/qfn8-qp4u.json?$q=Ejecuciones%20Presupuestales%20Ingresos&$select=*,:id&$limit=1000&$order=:id	FILTER_UNCHECKED	json-array	8	200	1850	impossible-entity request came back HTTP_ERR (500 Server Error); the comparison was not made

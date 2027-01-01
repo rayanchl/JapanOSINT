@@ -1,0 +1,57 @@
+id	url	verdict	kind	items	http	bytes	note
+JO99_USCOURTS_PACER_AKB	https://ecf.akb.uscourts.gov/cgi-bin/rss_outside.pl	PASS	rss	43	200	23893	
+JO99_USCOURTS_PACER_ALMD	https://ecf.almd.uscourts.gov/cgi-bin/rss_outside.pl	PASS	rss	101	200	46002	
+JO99_USCOURTS_PACER_AZB	https://ecf.azb.uscourts.gov/cgi-bin/rss_outside.pl	PASS	rss	1637	200	908284	
+JO99_USCOURTS_PACER_GASB	https://ecf.gasb.uscourts.gov/cgi-bin/rss_outside.pl	PASS	rss	40	200	23057	
+JO99_USCOURTS_PACER_IAND	https://ecf.iand.uscourts.gov/cgi-bin/rss_outside.pl	PASS	rss	16	200	7579	
+JO99_USCOURTS_PACER_IDD	https://ecf.idd.uscourts.gov/cgi-bin/rss_outside.pl	PASS	rss	24	200	11692	
+JO99_USCOURTS_PACER_ILSB	https://ecf.ilsb.uscourts.gov/cgi-bin/rss_outside.pl	PASS	rss	223	200	117778	
+JO99_USCOURTS_PACER_LAMD	https://ecf.lamd.uscourts.gov/cgi-bin/rss_outside.pl	PASS	rss	98	200	46857	
+JO99_USCOURTS_PACER_PAMB	https://ecf.pamb.uscourts.gov/cgi-bin/rss_outside.pl	PASS	rss	428	200	233809	
+JO99_USCOURTS_PACER_TXND	https://ecf.txnd.uscourts.gov/cgi-bin/rss_outside.pl	PASS	rss	243	200	107956	
+JO99_USCOURTS_OH_ATTORNEY_SEARCH	https://www.supremecourt.ohio.gov/AttorneySearch/Ajax.ashx	UNPARSEABLE		0	200	0	declared array_path but body is not JSON
+JO99_USCOURTS_PA_DB_ATTORNEY_SEARCH	https://www.padisciplinaryboard.org/api/attorneysearch?last=Zimmerman&pageLength=100&pageNumber=1	PASS	json:result.items	77	200	46727	
+JO99_USCOURTS_CA_BAR_LICENSEE_SEARCH	https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch?FreeText=Zimmerman	PASS	html-table	165	200	680790	header=Name|Status|Number|City|Admission Date
+JO99_USCOURTS_FL_BAR_MEMBER_SEARCH	https://www.floridabar.org/directories/find-mbr/?lName=Zimmerman&sdx=N&eligible=N&deceased=N&pageSize=50&pageNumber=1	BOT_WALL		0	403	5664	bot wall: bisect the agent (core/host_agents.def)
+JO99_USCOURTS_IN_APPELLATE_DECISIONS_PARTY	https://public.courts.in.gov/Decisions/api/Search?caseParty=Smith	PASS	json:.	163	200	249485	
+JO99_USCOURTS_PA_UJS_ORGANIZATION_CASES	https://ujsportal.pacourts.us/CaseSearch	PASS	html-table	501	200	3606450	header=Docket Number|col1|Docket Number_2|Court Type|Case Caption|Case Status|Filing Date|Primary Participa
+JO99_USCOURTS_CBCA_CDA	https://www.cbca.gov/decisions/cda-cases.html	PASS	html-anchors	3601	200	820557	
+JO99_USCOURTS_CBCA_TRAVEL	https://www.cbca.gov/decisions/travel.html	PASS	html-anchors	530	200	122698	
+JO99_USCOURTS_CBCA_RELOCATION	https://www.cbca.gov/decisions/relocation.html	PASS	html-anchors	1148	200	248209	
+JO99_USCOURTS_CBCA_FEMA	https://www.cbca.gov/decisions/fema.html	PASS	html-anchors	359	200	103092	
+JO99_USCOURTS_CBCA_RATE	https://www.cbca.gov/decisions/rate.html	PASS	html-anchors	40	200	27575	
+JO99_USCOURTS_CBCA_ISDA	https://www.cbca.gov/decisions/isda.html	PASS	html-anchors	495	200	139469	
+JO99_USCOURTS_CBCA_FCIC	https://www.cbca.gov/decisions/fcic.html	PASS	html-anchors	57	200	34860	
+JO99_USCOURTS_WI_COA_OPINIONS	https://www.wicourts.gov/rss/caopin.jsp	PASS	rss	120	200	88232	(re-probed 2027-01-01 after the first sweep: WI connection reset / AK probe entity changed)
+JO99_USCOURTS_WI_SC_OPINIONS	https://www.wicourts.gov/rss/scopin.jsp	PASS	rss	5	200	3058	
+JO99_USCOURTS_WI_SC_ORAL_ARGUMENTS	https://www.wicourts.gov/rss/scoa.jsp	PASS	rss	9	200	6178	
+JO99_USCOURTS_WI_SC_RULES	https://www.wicourts.gov/rss/sc_rules.jsp	PASS	rss	34	200	21406	
+JO99_USCOURTS_WI_COA_CERTIFICATIONS	https://www.wicourts.gov/rss/cacert.jsp	PASS	rss	1	200	1398	(re-probed 2027-01-01 after the first sweep: WI connection reset / AK probe entity changed)
+JO99_USCOURTS_WI_OLR_PUBLIC_DISCIPLINE	https://www.wicourts.gov/rss/olrpubdisplaw.jsp	EMPTY_RESULTSET	feed	0	200	702	well-formed feed document with 0 items/entries
+JO99_USCOURTS_WI_OLR_PENDING_COMPLAINTS	https://www.wicourts.gov/rss/olrpenddispcomp.jsp	EMPTY_RESULTSET	feed	0	200	657	well-formed feed document with 0 items/entries
+JO99_USCOURTS_WI_OLR_REINSTATEMENT_PETITIONS	https://www.wicourts.gov/rss/olrpetlicrestate.jsp	EMPTY_RESULTSET	feed	0	200	710	well-formed feed document with 0 items/entries
+JO99_USCOURTS_WA_SC_OPINIONS	https://www.courts.wa.gov/opinions/rssSCOpinionsFeed.cfm	PASS	rss	3	200	1828	
+JO99_USCOURTS_WA_COA1_PUBLISHED	https://www.courts.wa.gov/opinions/rssDivIOpinionsFeed.cfm	EMPTY_RESULTSET	feed	0	200	564	well-formed feed document with 0 items/entries
+JO99_USCOURTS_WA_COA1_UNPUBLISHED	https://www.courts.wa.gov/opinions/rssDivIUnpublishedOpinionsFeed.cfm	PASS	rss	21	200	10540	
+JO99_USCOURTS_WA_COA2_PUBLISHED	https://www.courts.wa.gov/opinions/rssDivIIOpinionsFeed.cfm	EMPTY_RESULTSET	feed	0	200	567	well-formed feed document with 0 items/entries
+JO99_USCOURTS_WA_COA2_UNPUBLISHED	https://www.courts.wa.gov/opinions/rssDivIIUnpublishedOpinionsFeed.cfm	PASS	rss	18	200	9939	
+JO99_USCOURTS_WA_COA3_PUBLISHED	https://www.courts.wa.gov/opinions/rssDivIIIOpinionsFeed.cfm	PASS	rss	3	200	1945	
+JO99_USCOURTS_WA_COA3_UNPUBLISHED	https://www.courts.wa.gov/opinions/rssDivIIIUnpublishedOpinionsFeed.cfm	PASS	rss	11	200	5587	
+JO99_USCOURTS_PA_SUPREME_OPINIONS	https://www.pacourts.us/Rss/Opinions/Supreme	PASS	rss	52	200	38216	
+JO99_USCOURTS_PA_SUPERIOR_OPINIONS	https://www.pacourts.us/Rss/Opinions/Superior	PASS	rss	54	200	38062	
+JO99_USCOURTS_PA_COMMONWEALTH_OPINIONS	https://www.pacourts.us/Rss/Opinions/Commonwealth	PASS	rss	50	200	35606	
+JO99_USCOURTS_UT_APPELLATE_OPINIONS	https://legacy.utcourts.gov/rss/opinions/index.xml	PASS	rss	4	200	1880	
+JO99_USCOURTS_LA_SC_OPINIONS	https://www.lasc.org/rss	PASS	rss	59	200	16136	
+JO99_USCOURTS_AK_APPELLATE_CASES_PARTY	https://appellate-records.courts.alaska.gov/CMSPublic/Search/PartyNameSearch?CourtTypeString=-1&IsActiveStatus=-1&LastName=Zimmerman&FirstName=&CompanyName=	PASS	html-table	2	200	16490	header=Full Match|Case Name|Case Type|Status|Trial Court Number|Date Opened
+JO99_USCOURTS_AK_APPELLATE_CASES_COMPANY	https://appellate-records.courts.alaska.gov/CMSPublic/Search/PartyNameSearch?CourtTypeString=-1&IsActiveStatus=-1&LastName=&FirstName=&CompanyName=Municipality%20of%20Anchorage	PASS	html-table	551	200	1230295	header=Full Match|Case Name|Case Type|Status|Trial Court Number|Date Opened (re-probed 2027-01-01 after the first sweep: WI connection reset / AK probe entity changed)
+JO99_USCOURTS_NMB_OPINIONS	https://www.nmb.uscourts.gov/opinions/rss.xml	PASS	rss	1203	200	1947809	
+JO99_USCOURTS_NMID_OPINIONS	https://www.nmid.uscourts.gov/opinions-and-decisions/rss.xml	PASS	rss	50	200	127682	
+JO99_USCOURTS_KS_APPELLATE_DECISIONS_SEARCH	https://searchdro.kscourts.gov/Documents/Search?StartDate=&EndDate=&statusFilter=&courtFilter=&Keyword=Zimmerman	PASS	html-table	56	200	70946	header=Release Date|Case Number|Case Title|Court|Status|PDF
+JO99_USCOURTS_KS_APPELLATE_DECISIONS_RECENT	https://searchdro.kscourts.gov/Documents/LoadPage	PASS	html-table	228	200	171355	header=Release Date|Case Number|Case Title|Court|Status|PDF
+JO99_USCOURTS_VT_OPINIONS_LIBRARY_SEARCH	https://www.vtcourts.gov/opinions-decisions?search_api_fulltext=Zimmerman&page=0	PASS	html-anchors	25	200	60768	
+JO99_USCOURTS_VT_SC_PUBLISHED_OPINIONS	https://www.vtcourts.gov/supreme-court/published-opinions-and-entry-orders	PASS	html-anchors	1605	200	900659	
+JO99_USCOURTS_PA_DB_CASE_RESEARCH_COLLECTION	https://www.padisciplinaryboard.org/api/crc/query	PASS	json:cases	1325	200	1844408	
+JO99_USCOURTS_PA_DB_PROCEEDINGS	https://www.padisciplinaryboard.org/api/proceedingsearch	PASS	json:results	20	200	5468	
+JO99_USCOURTS_VT_OPINIONS_LIBRARY_RECENT	https://www.vtcourts.gov/opinions-decisions?page=0	PASS	html-anchors	25	200	65165	
+JO99_USCOURTS_CAVC_OPINIONS	https://www.uscourts.cavc.gov/opinions.php	PASS	html-anchors	1215	200	175720	
+JO99_USCOURTS_CAVC_DISCIPLINARY_ACTIONS	https://www.uscourts.cavc.gov/disciplinary_action.php	PASS	html-anchors	19	200	18344	
