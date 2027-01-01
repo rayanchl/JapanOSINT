@@ -37,6 +37,8 @@ Usage:
 import argparse
 import collections
 import csv
+import multiprocessing
+import os
 import re
 import sys
 
@@ -213,6 +215,16 @@ def classify(r):
     return None, None, "no static class matched"
 
 
+def classify_all(rows):
+    """[classify(r) for r in rows], in order, over forked workers: each row is
+    independent and the word lists are long, so one process took minutes."""
+    n = min(8, os.cpu_count() or 1)
+    if n <= 1 or len(rows) < 5000 or "fork" not in multiprocessing.get_all_start_methods():
+        return [classify(r) for r in rows]
+    with multiprocessing.get_context("fork").Pool(n) as pool:
+        return pool.map(classify, rows, chunksize=2000)
+
+
 def read_meta(path):
     csv.field_size_limit(1 << 30)
     with open(path, newline="", encoding="utf-8", errors="replace") as f:
@@ -236,8 +248,7 @@ def main(argv):
         ap.error("meta TSV required")
     rows = read_meta(a.meta)
     out, why = [], collections.Counter()
-    for r in rows:
-        cls, iv, reason = classify(r)
+    for r, (cls, iv, reason) in zip(rows, classify_all(rows)):
         if cls is None:
             why[reason.split(":")[0]] += 1
             continue

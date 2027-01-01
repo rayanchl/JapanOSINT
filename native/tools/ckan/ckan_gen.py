@@ -87,8 +87,10 @@ def main():
         tk = (t + ",_id") if ok else "_id"
         tk = tk.replace("\\", "\\\\").replace('"', '\\"')
         desc = ("CKAN datastore resource %s on %s (%s): %d rows when probed on %s, read 1,000 a page "
-                "in _id order%s. Title column measured on its first 100 rows."
-                % (p["id"], host, label, p["n"], pdate, ", over a cycle" if big else ""))
+                "in _id order%s. %s"
+                % (p["id"], host, label, p["n"], pdate, ", over a cycle" if big else "",
+                   "Title column measured on its first 100 rows." if not p.get("title_repeats") else
+                   "No column tells its first 100 rows apart; the title column names what a row is about and repeats."))
         if m.get("org"):
             desc += " Publisher: %s." % cut(cs(m["org"]), 120)
         s = '''  { .id = "%s", .name = "%s - %s",

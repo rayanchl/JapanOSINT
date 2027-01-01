@@ -32,6 +32,10 @@ def main():
     check(C.pick_title(recs) == "name", "title picker prefers a named, distinct text column")
     check(C.pick_title([]) == "", "no records, no title")
 
+    rec = {"_id": 1, "都道府県名": "東京都", "学校番号": "1", "学校名": "第一中学校", "人数": "20"}
+    check(C.fallback_title(list(rec), rec) == "学校名", "repeating title: the name, not the prefecture or a code")
+    check(C.fallback_title(["_id", "v"], {"_id": 1, "v": 3}) == "", "a record with no text stays titled by _id")
+
     a = {"fields": [{"id": "_id"}, {"id": "v"}], "records": [{"_id": 1, "v": "x"}]}
     b = {"fields": [{"id": "_id"}, {"id": "v"}], "records": [{"_id": 7, "v": "x"}]}
     c = {"fields": [{"id": "_id"}, {"id": "v"}], "records": [{"_id": 1, "v": "y"}]}

@@ -162,6 +162,21 @@ def pick_title(recs):
     return best[1] if best else ""
 
 
+_NOT_A_NAME = re.compile(r"都道府県|市区町村|地方公共団体|コード|番号|年月日|日付|(^|[ _])(id|code|cod|url|date|fecha|data|uid)([ _]|$)", re.I)
+
+
+def fallback_title(fields, rec):
+    """For a table where pick_title() finds no column that tells records apart:
+    a column that still says what a record is about, read off one record. A
+    name-like text column first, else the first text column; '' if the record
+    holds no text, and the row is then titled by its _id."""
+    cand = [k for k in fields if not k.startswith("_") and not re.search(r'[,+"\;|.\n\r\t]', k) and len(k) < 100
+            and isinstance(rec.get(k), str) and re.search(r"[^\W\d_]", rec[k]) and len(rec[k].strip()) <= 160
+            and not re.match(r"https?://|^\d{4}-\d\d-\d\d", rec[k].strip())]
+    good = [k for k in cand if not _NOT_A_NAME.search(k)]
+    return next((k for k in good if NAME.search(k)), "") or (good or cand or [""])[0]
+
+
 # Strings a web-vulnerability scanner leaves when it writes into a portal's
 # datastore (the Santa Monica case) or that a published search log records.
 PAYLOAD = re.compile(

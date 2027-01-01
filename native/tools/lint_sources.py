@@ -40,6 +40,7 @@ disagrees with every count previously written down.
 import argparse
 import json
 import glob
+import multiprocessing
 import os
 import re
 import sys
@@ -538,10 +539,35 @@ _REG_CACHE = {}
 def all_registrations():
     """path -> [(id, symbol)] for the whole collector tree (cached)."""
     if not _REG_CACHE:
-        for p in source_files():
-            found, unresolved = registrations(p)
-            _REG_CACHE[p] = (found, unresolved)
+        files = source_files()
+        for p, got in zip(files, _parallel(registrations, files, chunk=8)):
+            _REG_CACHE[p] = got
     return _REG_CACHE
+
+
+def _jobs():
+    """Worker processes: $JO_LINT_JOBS, else one per CPU up to 8."""
+    try:
+        n = int(os.environ.get("JO_LINT_JOBS", "") or 0)
+    except ValueError:
+        n = 0
+    return max(1, n or min(8, os.cpu_count() or 1))
+
+
+def _parallel(fn, items, chunk=1):
+    """[fn(x) for x in items], in order, over forked workers. The tree is
+    hundreds of MB and every file (and every check) is independent, so one
+    process spent minutes on what the other cores could share. A worker that
+    raises re-raises here; no fork (or one job) runs it in-process."""
+    n = min(_jobs(), len(items))
+    if n <= 1 or "fork" not in multiprocessing.get_all_start_methods():
+        return [fn(x) for x in items]
+    with multiprocessing.get_context("fork").Pool(n) as pool:
+        return pool.map(fn, items, chunksize=chunk)
+
+
+def _run_check(name):
+    return dict(CHECKS)[name]()
 
 
 # --------------------------------------------------------------------------
@@ -2336,7 +2362,10 @@ def main(argv):
         return 0
 
     selected = [(n, f) for n, f in CHECKS if not args.check or n in args.check]
-    results = [(n, f()) for n, f in selected]
+    if len(selected) > 1:
+        all_registrations()          # once, before the fork: the workers share it
+    names = [n for n, _ in selected]
+    results = list(zip(names, _parallel(_run_check, names)))
 
     if args.write_baseline:
         if args.check:

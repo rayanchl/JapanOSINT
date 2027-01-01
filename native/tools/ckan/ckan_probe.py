@@ -58,6 +58,9 @@ def main():
                     else:
                         r.update(v="OK", n=d.get("total"), title=C.pick_title(recs),
                                  nf=len(recs[0]), hasid="_id" in recs[0])
+                        if not r["title"]:
+                            r["title"] = C.fallback_title(list(recs[0]), recs[0])
+                            r["title_repeats"] = bool(r["title"])
                 except urllib.error.HTTPError as e:
                     r["v"] = "HTTP:%d" % e.code
                     fails = 0 if e.code == 404 else fails + 1
