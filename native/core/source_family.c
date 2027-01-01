@@ -485,7 +485,7 @@ static const source_family FAMILIES[] = {
    * name; the family puts one entry on the menu instead of thirty. */
   { .id = "IL_BUDGETKEY_RECORDS", .platform = "budgetkey",
     .name = "Israel public records by company, person or term (Budget Key)",
-    .category = "corporate",
+    .category = "commercial",
     .pattern = "next.obudget.org/api/query[?]query=*{qsql}*",      /* 30 */
     .accepts = "company,person,text",
     .workers = 3,                      /* one host: next.obudget.org */
