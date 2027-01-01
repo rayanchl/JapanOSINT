@@ -1,0 +1,471 @@
+id	portal	resource_id	rows_declared	title_key	engine_verdict	engine_emitted_3pages	engine_stored_3pages
+JO96_CKAN_001A8DBFC7	https://data.bodik.jp	30fc3ddd-c852-4a3e-a9bf-832de1c07e47	178	名称	OK	178	178
+JO96_CKAN_0212F236BE	https://data.bodik.jp	7b4d66d8-d9a8-461a-abd6-b2e260fcd129	1	地方公共団体名	OK	1	1
+JO96_CKAN_0240A71002	https://data.bodik.jp	39fb9709-3391-4941-b221-f4942bc38892	30	名称	OK	30	30
+JO96_CKAN_027196C642	https://data.bodik.jp	791b4173-c07f-47bf-ae83-dd29e3de8e1f	21	名称	OK	21	21
+JO96_CKAN_02F7A7BB1C	https://data.bodik.jp	1f115b2b-245e-4653-a550-e886e09dd1b6	5	年齢区分	OK	5	5
+JO96_CKAN_04BD556542	https://data.bodik.jp	2f142e50-67f1-4aee-b430-bd8d63f336eb	6	イベント名	OK	6	6
+JO96_CKAN_052F64DF72	https://data.bodik.jp	45d41c1c-d267-41d0-a3dd-05bf5be93c10	56		OK	56	56
+JO96_CKAN_060E77949A	https://data.bodik.jp	34c5d50b-b99e-40e3-93cf-73c31dd1fcd5	179	名称	OK	179	179
+JO96_CKAN_069651F1A1	https://data.bodik.jp	4136e9dd-1873-4f10-bf86-573f3493ac98	19		OK	19	19
+JO96_CKAN_06D016E340	https://data.bodik.jp	61f16a25-9678-448c-bec8-3ea29a5d5f24	27	小地域	OK	27	27
+JO96_CKAN_0795189260	https://data.bodik.jp	05ac74bf-b641-4545-a766-7ada71a35b80	107		OK	107	107
+JO96_CKAN_07EC8CE9DC	https://data.bodik.jp	5d59b93b-f219-4ebb-b6bb-83f8f1e30a3d	9	名称	OK	9	9
+JO96_CKAN_0828199ABA	https://data.bodik.jp	7f13e3e9-fea3-489d-aca5-ff1fff64bfd3	55		OK	55	55
+JO96_CKAN_09016B4633	https://data.bodik.jp	01f3ace0-0270-4c10-8401-208e69111ccb	92	地域名	OK	92	92
+JO96_CKAN_092D5A8D70	https://data.bodik.jp	64957874-1319-4d6e-9745-42bf8c24ae6c	1	都道府県名	OK	1	1
+JO96_CKAN_09603B14E7	https://data.bodik.jp	0336ddf9-cb6a-4c7d-afbe-ed964016676f	23	平成15年度	OK	23	23
+JO96_CKAN_0A1F664528	https://data.bodik.jp	097faf98-621c-4d9a-b35b-97c47a4ababd	67	名 称	OK	67	67
+JO96_CKAN_0AE188534E	https://data.bodik.jp	052bc8e1-29d2-48f7-a265-d9f72873926d	131		OK	131	131
+JO96_CKAN_0BC18CD1D3	https://data.bodik.jp	7a693c49-7ea6-4432-96c4-5496d8b30549	107	小地域	OK	107	107
+JO96_CKAN_0CFE1E400F	https://data.bodik.jp	4ee96428-f106-43b6-b9ac-21d80371e0aa	113	名称	OK	113	113
+JO96_CKAN_0D2E2BE9AD	https://data.bodik.jp	066c06e5-c688-45f3-a4d6-314f2f9a3a3a	71	みどり	OK	71	71
+JO96_CKAN_0E47902466	https://data.bodik.jp	0048fabf-a7f4-4742-896c-ee17f8689b7e	711		OK	711	711
+JO96_CKAN_0EE41862BA	https://data.bodik.jp	01649f33-559d-48fa-b496-abcf6cd2dc27	13	施設名称	OK	13	13
+JO96_CKAN_0F09A28269	https://data.bodik.jp	860baf6a-4bfd-478e-ba32-5be70b247cf8	245	名称	OK	245	245
+JO96_CKAN_0F1481C600	https://data.bodik.jp	1230da84-f7cd-4989-8650-72f927b8f676	28	名称	OK	28	28
+JO96_CKAN_0F291D6509	https://data.bodik.jp	10553a77-570f-4ef3-9039-e85a67ae9af8	1033		OK	1033	1033
+JO96_CKAN_10092D729A	https://data.bodik.jp	005d7bdc-a1dc-440f-b812-2167c0dc2dd4	46	区分	OK	46	46
+JO96_CKAN_11322751D8	https://data.bodik.jp	e041740c-44da-4433-b448-53e26c75c890	54	名称	OK	54	54
+JO96_CKAN_11E80DE74B	https://data.bodik.jp	00462d3b-d48a-4f11-aee0-30c6dbdc6d3f	30		OK	30	30
+JO96_CKAN_11F438775B	https://data.bodik.jp	26694935-91be-4ec6-9ef3-ca4d5bd2f39f	10		OK	10	10
+JO96_CKAN_126EF7227D	https://data.bodik.jp	546de74d-d207-4d9b-82b2-f895fc77b81d	6	市区町村	OK	6	6
+JO96_CKAN_12D0B2F353	https://data.bodik.jp	29e7f398-dfd8-496b-aac0-19a12e992be3	82	名称	OK	82	82
+JO96_CKAN_12EE2FD0CB	https://data.bodik.jp	06f9743f-e723-482e-bbe7-bfbe126c5abe	8556	支出分類4	OK	3000	3001
+JO96_CKAN_1495B3F32D	https://data.bodik.jp	00365f2d-009e-4745-9806-962e12447200	45	平成30年度	OK	45	45
+JO96_CKAN_14B2F715A4	https://data.bodik.jp	1449de89-2d83-4292-9507-a7fd4891e074	57	地域名	OK	57	57
+JO96_CKAN_15519B9A89	https://data.bodik.jp	06e5c4f1-31df-46d4-ae8b-d4437664b5b8	9	地域名	OK	9	9
+JO96_CKAN_15E3266F8B	https://data.bodik.jp	68cac015-fee3-43d6-9a2d-929d4c2d756c	16	小地域	OK	16	16
+JO96_CKAN_1644BC043B	https://data.bodik.jp	0088cd97-8de7-4c6b-a55a-d03de1b8002b	45	名称	OK	45	45
+JO96_CKAN_169AB5CEEE	https://data.bodik.jp	0f73cd0a-3636-4ea0-821d-aff0a6920439	19	地域名	OK	19	19
+JO96_CKAN_16FBAB3A2D	https://data.bodik.jp	2b6e7fdd-875e-49d6-b6f3-0ee215fd86d6	2	名称	OK	2	2
+JO96_CKAN_17721744B2	https://data.bodik.jp	976a0411-3e9b-4d76-aa2d-37e464f6f66f	8	名称	OK	8	8
+JO96_CKAN_18A2887421	https://data.bodik.jp	1817a6a3-420f-417d-9124-ac99074c35d0	160	名称	OK	160	160
+JO96_CKAN_19711FEDC0	https://data.bodik.jp	4e056540-e8cb-4a45-9d5c-0899b75ffa14	104	名称	OK	104	104
+JO96_CKAN_1A299CCC3F	https://data.bodik.jp	f182a399-0771-43ae-a454-7f365cdb31a3	1	都道府県名	OK	1	1
+JO96_CKAN_1A4FF5E632	https://data.bodik.jp	579b7686-1c8d-43d9-ac1d-274802c7d925	71	名称	OK	71	71
+JO96_CKAN_1BC1E0F095	https://data.bodik.jp	384d7609-1f8d-48d8-ae47-9360cfaa2151	14	出没場所_連結表記	OK	14	14
+JO96_CKAN_1C43748009	https://data.bodik.jp	37c5bc5a-a82f-46fc-89e8-878c8fcffdb5	101	名称	OK	101	101
+JO96_CKAN_1C5CFCA482	https://data.bodik.jp	ae562ce5-f354-45e6-be95-471c9cdf09db	39	名称	OK	39	39
+JO96_CKAN_1CB9156CCA	https://data.bodik.jp	ae6c44e3-f326-4797-9958-385efe0c2182	35	施設名	OK	35	35
+JO96_CKAN_1D659BC702	https://data.bodik.jp	1cee9b31-5e21-4654-b6e0-e6f644b95eaf	19	名称	OK	19	19
+JO96_CKAN_1D88CDA1AF	https://data.bodik.jp	d3f3a7a1-c8bd-4401-8abd-c6d629aeb7ae	126	小地域	OK	126	126
+JO96_CKAN_1F918B7460	https://data.bodik.jp	05debe0b-d674-442a-b28b-ec0310c2bc9f	12528		OK	3000	3001
+JO96_CKAN_201DFB73A6	https://data.bodik.jp	03873c44-b47b-429d-836a-a7a2b127ce34	15963		OK	3000	3001
+JO96_CKAN_20E46DD1E3	https://data.bodik.jp	08fad544-e223-4613-8395-6dbbafa5df5f	12	投票所名	OK	12	12
+JO96_CKAN_21AFA10C9E	https://data.bodik.jp	04d8ffc9-fa27-4ad2-9de2-fdbd7d1fb9b5	74	地域名	OK	74	74
+JO96_CKAN_21D0136743	https://data.bodik.jp	361ddd7a-4c3d-4d05-8418-a012b528d836	16	名称	OK	16	16
+JO96_CKAN_225D0C4AD0	https://data.bodik.jp	02031d40-6f4a-4997-8d0d-9b0767449f6b	17	産業分類	OK	17	17
+JO96_CKAN_22F6976057	https://data.bodik.jp	55d40442-2ac4-422f-82ca-4217445fe608	4	名称	OK	4	4
+JO96_CKAN_22F8F55A62	https://data.bodik.jp	103e7137-a574-4464-af5b-2fcf6f61bd84	3	地域名	OK	3	3
+JO96_CKAN_23097C568D	https://data.bodik.jp	d0503eb1-d504-47c7-b0a0-bfaf837a2133	28	地域名	OK	28	28
+JO96_CKAN_24CE5E36E7	https://data.bodik.jp	24ed6f16-6670-4bae-8499-3c3a4fc042b4	12	名称	OK	12	12
+JO96_CKAN_253BE3E901	https://data.bodik.jp	4bc73802-9d8d-4975-aee9-449efa6b64cb	40	投票所_名称	OK	40	40
+JO96_CKAN_2553D58C09	https://data.bodik.jp	9dc5a242-c42b-433a-9533-44c11e18a60f	10	名称	OK	10	10
+JO96_CKAN_2571010269	https://data.bodik.jp	20489f6a-3ac4-482d-af72-7430a33635d3	40	小地域	OK	40	40
+JO96_CKAN_25A30443BF	https://data.bodik.jp	12ee70eb-0ad2-470f-b166-bc769c64f960	52	小地域	OK	52	52
+JO96_CKAN_25AF5082CC	https://data.bodik.jp	2adf0ef7-b9fb-4481-b2fc-e0df855bc285	20	名称	OK	20	20
+JO96_CKAN_25BEA39CE8	https://data.bodik.jp	05fc01b2-87f0-4c90-bb3d-91c38cdac98f	50	年	OK	50	50
+JO96_CKAN_263D890700	https://data.bodik.jp	0cda8bab-9736-4b36-8ec4-e95853ecae78	100	名称	OK	100	100
+JO96_CKAN_2678FC96CE	https://data.bodik.jp	0e8c2cca-58d5-4a49-9a6c-54349955eaf7	12	地域名	OK	12	12
+JO96_CKAN_2757D5D614	https://data.bodik.jp	1216a59a-f09b-4f90-b029-010026920ad7	15	小地域	OK	15	15
+JO96_CKAN_276A02FCC4	https://data.bodik.jp	003351c0-b1e0-44b5-b44e-8e44df2ee511	189		OK	189	189
+JO96_CKAN_279D730C10	https://data.bodik.jp	9f095a31-3e04-451b-aaea-67f892aac2dc	19		OK	19	19
+JO96_CKAN_27CE63EA16	https://data.bodik.jp	0554d9e1-ed84-4b2e-a5ed-0a87c5fce3a2	86	行政区	OK	86	86
+JO96_CKAN_28366CAE7B	https://data.bodik.jp	3b301d76-a59e-4dff-b3f8-6c524ba3879b	10	名称	OK	10	10
+JO96_CKAN_28B44BE1C5	https://data.bodik.jp	10efc62e-a598-4517-80b1-7c3c9514177e	134	名称	OK	134	134
+JO96_CKAN_28C8DD9906	https://data.bodik.jp	04ae1d96-dce1-4fc8-be66-e1a9480fbd26	411		OK	411	411
+JO96_CKAN_28D7DDACDF	https://data.bodik.jp	50076154-d0cf-4d3d-bad8-11ea259baea8	24	名称	OK	24	24
+JO96_CKAN_2B03912D6A	https://data.bodik.jp	32e6b4c0-57fa-45a1-9ef5-8f45ce360dd8	84	名称	OK	84	84
+JO96_CKAN_2B72CB326D	https://data.bodik.jp	19be145b-99dd-48f7-a126-1b2317bf45f8	19	名称	OK	19	19
+JO96_CKAN_2BB1063FDB	https://data.bodik.jp	006b59ef-d7ae-4a84-9c43-161b1e17dd11	51		OK	51	51
+JO96_CKAN_2C1B0561A2	https://data.bodik.jp	42682a6e-64f1-4e37-842b-f8667b989f3f	193	所在地	OK	193	193
+JO96_CKAN_2C6093623D	https://data.bodik.jp	06f364ea-a363-4e4c-839f-bd5c7f4b8127	61	地域名	OK	61	61
+JO96_CKAN_2CCFB5FCA0	https://data.bodik.jp	1b113121-4e97-4f73-b79b-912252de31a2	27	名称	OK	27	27
+JO96_CKAN_2D2F4042D5	https://data.bodik.jp	5fe151c8-447d-41a5-93d2-097a4ed8c43e	16	名称	OK	16	16
+JO96_CKAN_2E226B6823	https://data.bodik.jp	5e7017f6-3a5c-4494-8524-6b1744a3e71e	21	名称	OK	21	21
+JO96_CKAN_2E433D29F0	https://data.bodik.jp	008d5871-8b2d-46d4-b515-0d778756f06c	250	地域名	OK	250	250
+JO96_CKAN_2E94B00564	https://data.bodik.jp	0442cafb-3a74-4d18-9646-6b9b5c7aee9e	4	名称	OK	4	4
+JO96_CKAN_2EE4BDA3D0	https://data.bodik.jp	003cecf8-e292-4bac-9ecc-3c2edd1d073a	9	説明名称	OK	9	9
+JO96_CKAN_301366AF34	https://data.bodik.jp	2a48a09b-350e-44b7-8b46-e8e8b011e5dd	168	名称	OK	168	168
+JO96_CKAN_3018149208	https://data.bodik.jp	e404364d-8da2-4bd9-9c6e-8e0a7f5cd0b3	34	小地域	OK	34	34
+JO96_CKAN_30C7765AA0	https://data.bodik.jp	2b0e8c5c-3e5d-4552-bd7d-f90dbdddc216	169	小地域	OK	169	169
+JO96_CKAN_311C71BB8C	https://data.bodik.jp	ea6ecfa8-f369-41ac-b73b-451c844efe89	45		OK	45	45
+JO96_CKAN_31C4D998A5	https://data.bodik.jp	11964c1c-0059-4673-8d85-b77f7305cb76	12	地域名	OK	12	12
+JO96_CKAN_33ABB028E3	https://data.bodik.jp	79c3ef0d-d56a-4606-95d4-73d21044d06a	39	名称	OK	39	39
+JO96_CKAN_33E19BAFEA	https://data.bodik.jp	1b81e861-0577-4b25-88d5-500821010a20	29	地域名	OK	29	29
+JO96_CKAN_350A640E96	https://data.bodik.jp	25f2669a-08b5-427d-96d3-5d455147a514	4	都道府県名	OK	4	4
+JO96_CKAN_36078C18CC	https://data.bodik.jp	01240a59-b34e-47ca-ba55-e97bd06ee5b7	395	施設名称	OK	395	395
+JO96_CKAN_361024A9F5	https://data.bodik.jp	6e262396-9d53-410e-aaf9-f936ba285f0a	27	名称	OK	27	27
+JO96_CKAN_37644C8DDC	https://data.bodik.jp	65afbf74-eae1-4f8b-935d-28d16fa6ce32	73		OK	73	73
+JO96_CKAN_386D1E5598	https://data.bodik.jp	052da88f-a615-4e11-925a-d084ba1646c9	10	学校名	OK	10	10
+JO96_CKAN_39424EC5E7	https://data.bodik.jp	80848710-ddb0-4594-900a-f42fef46a0ca	91	施設名	OK	91	91
+JO96_CKAN_3A994AC064	https://data.bodik.jp	3c7c2ce6-0c0d-4a6a-ab9c-f7aec85d1f1a	59	名称	OK	59	59
+JO96_CKAN_3BBD28118B	https://data.bodik.jp	092ed2dd-4ff8-481d-9d9d-8c82d0a2c007	7		OK	7	7
+JO96_CKAN_3CF674211C	https://data.bodik.jp	00d5088d-ae26-4e47-ae50-53754097b68e	19	名称	OK	19	19
+JO96_CKAN_3D1DD5ED88	https://data.bodik.jp	151880d1-86bf-4f51-9b8b-d7d307d7fd6c	68	設置場所	OK	68	68
+JO96_CKAN_3DF2DC4438	https://data.bodik.jp	0f7f320b-78fd-48eb-a289-0b1472732acf	1	都道府県名	OK	1	1
+JO96_CKAN_3E0D6B3522	https://data.bodik.jp	01b15401-84e9-4c3f-8e23-f58d97b59989	338		OK	338	338
+JO96_CKAN_3E4EDEB75A	https://data.bodik.jp	515ef4c5-8cc4-4bf4-95e6-5105feb6ee10	19		OK	19	19
+JO96_CKAN_3E759D576C	https://data.bodik.jp	60806cf4-7f83-4e05-822d-f673bff9cea3	9	名称	OK	9	9
+JO96_CKAN_3EF574B275	https://data.bodik.jp	090d7aa6-b7cb-4a01-95c8-df62dfbffaa8	96	地域名	OK	96	96
+JO96_CKAN_3EFEF63600	https://data.bodik.jp	066df7c6-0129-43a6-92a9-765b9d39362d	31	名称	OK	31	31
+JO96_CKAN_40058350E8	https://data.bodik.jp	e15f4698-ba3a-4998-8abd-22984495dab9	33	地域名	OK	33	33
+JO96_CKAN_4062251640	https://data.bodik.jp	00b9dd5e-264b-4462-ad59-da61cdb4127c	1	理容所の名称	OK	1	1
+JO96_CKAN_40AC115B0E	https://data.bodik.jp	f6d32393-d7e7-4ad4-8c25-3749a0a1e7a1	1	小地域	OK	1	1
+JO96_CKAN_40AF25308E	https://data.bodik.jp	14a2bd3a-67db-4dcb-bf71-6771e45e68ba	202	小地域	OK	202	202
+JO96_CKAN_417BD49931	https://data.bodik.jp	0585ffbd-d759-4008-9c1c-8bc9ce329dcb	30	名称	OK	30	30
+JO96_CKAN_41CD831F34	https://data.bodik.jp	00ffb510-ad05-4187-87aa-953fcf80362e	18	測定局	OK	18	18
+JO96_CKAN_442F3F5E76	https://data.bodik.jp	0fc99837-1dd9-467c-9bc4-32260bb72fce	2832	地域名	OK	2832	2833
+JO96_CKAN_44644469ED	https://data.bodik.jp	008343d2-9e46-416d-a791-46ace59bcfba	9		OK	9	9
+JO96_CKAN_44977A51D9	https://data.bodik.jp	11ab3ff7-ddc9-4b8a-a1a7-5acdf9738945	19	白川小学校	OK	19	19
+JO96_CKAN_4513291D3E	https://data.bodik.jp	3132a0a4-f522-4b2d-bf18-f106d8b3a5ae	45	名称	OK	45	45
+JO96_CKAN_45F56720DA	https://data.bodik.jp	ccd3a097-6c22-42d5-bd07-105872a29fe9	282	小地域	OK	282	282
+JO96_CKAN_463727B9D0	https://data.bodik.jp	001c9626-85b3-4bbe-af3f-5e790bd6166a	2		OK	2	2
+JO96_CKAN_4697C50BE0	https://data.bodik.jp	b258c91a-c27d-4998-abb6-9808a0f60b59	60	小地域	OK	60	60
+JO96_CKAN_46CDD86893	https://data.bodik.jp	34adec74-d9a7-415e-a273-77b486538da5	179	地域名	OK	179	179
+JO96_CKAN_47F0691EAE	https://data.bodik.jp	3256bc9c-85c2-45b5-9416-706bf1870f6c	20	名称	OK	20	20
+JO96_CKAN_48588794B0	https://data.bodik.jp	08d2e713-a64f-4729-b0b5-60afa9fc7169	28	年度	OK	28	28
+JO96_CKAN_489CEEB3D7	https://data.bodik.jp	233dd852-86f2-4496-ade9-883a876db350	4	学校名	OK	4	4
+JO96_CKAN_49115284BF	https://data.bodik.jp	e44ee608-1ffb-4902-9bee-1b8a1436cbcb	21	名称	OK	21	21
+JO96_CKAN_4A13B5AFB3	https://data.bodik.jp	456d4b80-75da-48f2-960d-4d2525415361	13	データセット_連絡先名称	OK	13	13
+JO96_CKAN_4A9D0D2DA8	https://data.bodik.jp	d0eb5aa7-af0f-41e2-ab59-1334292399b3	6	地域名	OK	6	6
+JO96_CKAN_4B117D2D56	https://data.bodik.jp	06b482f2-8e9c-40bb-9525-5df8de21bbbe	1332		OK	1332	1332
+JO96_CKAN_4B52FAF1EF	https://data.bodik.jp	82f50b75-18d9-41a9-89bb-7ece7bc0f4bd	28	地域名	OK	28	28
+JO96_CKAN_4C02F22F0E	https://data.bodik.jp	105dd7aa-c923-44fd-a10d-5df75ec005f0	53		OK	53	53
+JO96_CKAN_4C73E3ED60	https://data.bodik.jp	319b5c48-b460-464a-8d5a-751bf4657c9d	12	名称	OK	12	12
+JO96_CKAN_4CA81703FF	https://data.bodik.jp	38e53ec8-5d8c-46a2-8de5-02419c03096b	204	地名	OK	204	204
+JO96_CKAN_4CD4C8C164	https://data.bodik.jp	09d96df3-1560-4646-b74f-badd34c91682	1	ライブカメラ名称	OK	1	1
+JO96_CKAN_4CE46C074F	https://data.bodik.jp	21e18087-53ed-495f-a2cb-bb8aa3ddf010	185	名称	OK	185	185
+JO96_CKAN_4D40ECF996	https://data.bodik.jp	00449ce4-a2f6-433a-af7f-e899064d53ca	192		OK	192	192
+JO96_CKAN_4E0FA89A3D	https://data.bodik.jp	0c4b4c6c-4751-4045-a3e3-f8fcc9044a94	145	地域名	OK	145	145
+JO96_CKAN_4E596626A8	https://data.bodik.jp	0068d30d-8b36-44d0-b606-40169aab052b	76	小地区名	OK	76	76
+JO96_CKAN_4E9EE3C824	https://data.bodik.jp	6358cc05-6684-4bc2-ab41-45e3ed320e07	100	小地域	OK	100	100
+JO96_CKAN_4EE46844E0	https://data.bodik.jp	fb1058c5-2612-40b6-a0e7-0aa30c6376ff	39	名称	OK	39	39
+JO96_CKAN_4F28544AE8	https://data.bodik.jp	06a5467b-044d-4dac-a00f-3940d04d5e0e	45360		OK	3000	3001
+JO96_CKAN_4F9B1D3FA8	https://data.bodik.jp	9829707c-a6e2-4020-a1f6-3222e055fce5	30	小地域	OK	30	30
+JO96_CKAN_4FDFA09658	https://data.bodik.jp	002e3322-7321-4524-be15-dff7b2e1abe8	5		OK	5	5
+JO96_CKAN_50632BAC89	https://data.bodik.jp	0065a29f-94b1-4e63-a290-ff86eca1eb08	8	年度	OK	8	8
+JO96_CKAN_509D94FD4C	https://data.bodik.jp	1e4955b2-4f3d-4cb0-95be-1a78b5c309a6	30	小地域	OK	30	30
+JO96_CKAN_5120A8A715	https://data.bodik.jp	081c53e6-f0ca-4963-a700-c8463d21f54b	47	名称	OK	47	47
+JO96_CKAN_527DD13DCB	https://data.bodik.jp	0e384507-1ff1-42ce-9eb5-3c973a080882	127	地域名	OK	127	127
+JO96_CKAN_52E12FA800	https://data.bodik.jp	2d0a49c6-e5eb-4c37-b9d3-f10b4058c739	24	名称	OK	24	24
+JO96_CKAN_52F4BDFAE3	https://data.bodik.jp	4274dcf0-1a18-4343-96a7-febad0ee7608	1442	小地域	OK	1442	1442
+JO96_CKAN_54A06F367B	https://data.bodik.jp	3196b5d4-a286-42d2-b904-5171b3f83642	87	施設_名称	OK	87	87
+JO96_CKAN_54AE9A54A3	https://data.bodik.jp	0b795e9a-c54c-4452-ba63-dfa534ac48c1	123		OK	123	123
+JO96_CKAN_54E4E0906F	https://data.bodik.jp	6b8a8ffd-5f24-40b2-91e1-0048b55dc17b	17	地域名	OK	17	17
+JO96_CKAN_557E8F18DF	https://data.bodik.jp	0130eac6-e2d2-4687-9cc9-365509988207	34		OK	34	34
+JO96_CKAN_564A2EE87A	https://data.bodik.jp	2fcbc0e4-4969-490c-ae90-d93a776439ae	909	公称名称	OK	909	909
+JO96_CKAN_5652AC76A0	https://data.bodik.jp	06029445-a5ce-4ea0-838b-6ced1542e2ab	101	地域名	OK	101	101
+JO96_CKAN_5737AEFF1A	https://data.bodik.jp	03a789c6-5519-455e-9cc2-0ffa3df93467	16	年次	OK	16	16
+JO96_CKAN_57987D66F4	https://data.bodik.jp	94d7dc37-9d55-4191-a11a-f177d14659d6	9	名称	OK	9	9
+JO96_CKAN_58D300EE01	https://data.bodik.jp	4943775f-7ec7-403c-af3d-b03004c7705f	178		OK	178	178
+JO96_CKAN_59074EB473	https://data.bodik.jp	82800bf4-110a-4b3e-9239-e7f6b8cbcba1	4	名称	OK	4	4
+JO96_CKAN_59A49F9519	https://data.bodik.jp	00128ce7-6c46-4c1d-9824-caa4ddf12dd3	6273		OK	3000	3001
+JO96_CKAN_5A0DF10780	https://data.bodik.jp	06ec7b17-7f0a-4e93-be5c-b221b12d611d	28	名称	OK	28	28
+JO96_CKAN_5A596FD5CD	https://data.bodik.jp	104c6cc5-4f56-454f-bb9b-3bb491d8855e	25		OK	25	25
+JO96_CKAN_5B6FCDBD36	https://data.bodik.jp	40e29d92-3829-4ef1-93b5-a9fc799a401d	39	名称	OK	39	39
+JO96_CKAN_5B8E641C16	https://data.bodik.jp	4f9368a7-9f3a-42bb-aa47-d64ae46c35aa	10	小地域	OK	10	10
+JO96_CKAN_5BA4D9CC67	https://data.bodik.jp	05a2fe12-b99b-4a79-98ef-0fa8bd8eba3a	31		OK	31	31
+JO96_CKAN_5D4CAA9947	https://data.bodik.jp	521c61dc-6cf6-4d55-bcfa-8876afc13fcd	322	名称	OK	322	322
+JO96_CKAN_5D6E9635DD	https://data.bodik.jp	70732e08-c76e-4dc4-af69-d20c5ffd55ed	42	小地域	OK	42	42
+JO96_CKAN_5D70FE6670	https://data.bodik.jp	1a6601ff-6657-4e5e-86e1-1e048801583d	14	データセット_ID	OK	14	14
+JO96_CKAN_5DA9195145	https://data.bodik.jp	5d57af15-3931-4652-b45f-b55b48fe2b0a	50	名称	OK	50	50
+JO96_CKAN_5DBDCE17F2	https://data.bodik.jp	094f80a6-13d4-4689-89c5-a19772732846	94	地域名	OK	94	94
+JO96_CKAN_5DC631A9FC	https://data.bodik.jp	111cff33-c788-4883-ae9d-00d246521da9	47	現在の地域名1	OK	47	47
+JO96_CKAN_5DEC18720E	https://data.bodik.jp	2607d07c-b56a-476b-b6c9-b262fc006874	57	地域名	OK	57	57
+JO96_CKAN_5E4F610B17	https://data.bodik.jp	0b79fd62-f8f2-46e6-9563-103b5f782c50	43		OK	43	43
+JO96_CKAN_5E65689CE8	https://data.bodik.jp	2eb1f6d8-6647-4fa1-aa32-f44bb1deb655	24	名称	OK	24	24
+JO96_CKAN_5E6BE0E860	https://data.bodik.jp	078f5926-d23a-407b-b086-aceb8f7813a0	176		OK	176	176
+JO96_CKAN_5F0EAA0D0A	https://data.bodik.jp	3682bf5b-2a26-4dfb-b146-5d331c35c675	91	名称	OK	91	91
+JO96_CKAN_5F2E97E68C	https://data.bodik.jp	0a5a64ee-ffdb-4f1c-90ac-a1237b1b163e	4	区分 年度	OK	4	4
+JO96_CKAN_5F6CC63538	https://data.bodik.jp	30bf4ad9-da9f-4281-8f72-980ed431354f	6	名称	OK	6	6
+JO96_CKAN_5F768FD6B5	https://data.bodik.jp	f0becb0e-a72c-49b5-81e5-afe1159d4b05	199	介護サービス事業所名称	OK	199	199
+JO96_CKAN_6057A4BCF4	https://data.bodik.jp	a12f6dcf-0f8e-448a-857a-81843fa36302	164	地域名	OK	164	164
+JO96_CKAN_61105CBFB4	https://data.bodik.jp	08a81d06-77d2-4703-96f2-64bfb71103bd	10		OK	10	10
+JO96_CKAN_61B46BEA24	https://data.bodik.jp	19069aab-916d-4f92-95af-dbd642c9114b	65	名称	OK	65	65
+JO96_CKAN_61BB08B316	https://data.bodik.jp	003b93f8-fbb6-4c9d-a177-271a65d7f186	19	市町村	OK	19	19
+JO96_CKAN_625B3A13EE	https://data.bodik.jp	0af24b40-dc8e-4eff-a4de-fe55f0810b1f	20	クラブ名	OK	20	20
+JO96_CKAN_62969100B6	https://data.bodik.jp	00b29721-8424-4959-84c7-f4594fabb97a	11250		OK	3000	3001
+JO96_CKAN_631C1A6CA8	https://data.bodik.jp	b5f6a0ef-4a7a-4822-a745-7ea0455875eb	2	名称	OK	2	2
+JO96_CKAN_6340C75890	https://data.bodik.jp	0fd99133-44bb-4b86-ae45-2acfe740d977	1440		OK	1440	1440
+JO96_CKAN_63CCBC50D5	https://data.bodik.jp	40386691-9cd8-488c-97c4-e64ae912367a	6	データセット_ID	OK	6	6
+JO96_CKAN_63EC35909D	https://data.bodik.jp	003fe4e7-ab60-4bc4-8de4-ac2556c7df7d	17	年次別月別	OK	17	17
+JO96_CKAN_646CC96BF1	https://data.bodik.jp	086a38cd-f9a6-4779-aa75-33520715bc07	233	地域名	OK	233	233
+JO96_CKAN_648AB0D27F	https://data.bodik.jp	03100f81-ca24-46c3-aba2-9d1a92130481	71	ページパス	OK	71	71
+JO96_CKAN_654D24FAD7	https://data.bodik.jp	1b5edcf4-3191-483f-a872-dbcd71bfbd8a	24	地域名	OK	24	24
+JO96_CKAN_65B7D6B63F	https://data.bodik.jp	6174ebb1-aee2-4732-837a-bd4b666d33ed	4	小地域	OK	4	4
+JO96_CKAN_660F52165D	https://data.bodik.jp	89ad9f00-d587-4fdd-8f2b-3f1b07af51c3	16	小地域	OK	16	16
+JO96_CKAN_66573F2467	https://data.bodik.jp	033461b7-1363-4f13-a200-00058fb4724c	25	名称	OK	25	25
+JO96_CKAN_677543E8A4	https://data.bodik.jp	03f59f4f-2e82-49d9-8127-76ac3855ea48	57	ページパス	OK	57	57
+JO96_CKAN_6826D11DCC	https://data.bodik.jp	07f79729-b19c-4084-8e7a-6bc1f09f99a6	3		OK	3	3
+JO96_CKAN_69605618C9	https://data.bodik.jp	1198b18b-0930-4d76-ba13-8e29387153cb	19		OK	19	19
+JO96_CKAN_69EE2C2189	https://data.bodik.jp	15a473a3-ef17-4f02-9520-ce70a6810eaa	333	小地域	OK	333	333
+JO96_CKAN_6A12699963	https://data.bodik.jp	01276d22-1372-40bf-bf76-fddc82186d8e	55	行政区	OK	55	55
+JO96_CKAN_6C38F0AC5F	https://data.bodik.jp	1033aa68-0a02-4c7a-bacd-a613a4d32b13	4	名称	OK	4	4
+JO96_CKAN_6CC4DA6BD2	https://data.bodik.jp	008b4868-d8d1-4cf6-bc49-a352f7f6d247	164		OK	164	164
+JO96_CKAN_6D638E532A	https://data.bodik.jp	1af39dcd-cac2-42f2-9d5a-770d03503dd1	9	名称	OK	9	9
+JO96_CKAN_6EDFC35B7E	https://data.bodik.jp	18574e7b-0794-4684-9670-c18ace81d318	223	町内会・自治会名	OK	223	223
+JO96_CKAN_6EEE7BD7A6	https://data.bodik.jp	0eb40704-a711-470b-9b45-fc313cbad5f9	80		OK	80	80
+JO96_CKAN_6EFA3AD129	https://data.bodik.jp	ead25dea-17f3-4e7e-b6b2-de63e1414e92	58	名称	OK	58	58
+JO96_CKAN_6F3348CEB8	https://data.bodik.jp	38261bb9-f8dd-4614-b1f3-54ce5a8af923	20		OK	20	20
+JO96_CKAN_6F7D92B060	https://data.bodik.jp	2f1ac9cc-a393-4f72-8a71-9fc37077bb6e	13	名称	OK	13	13
+JO96_CKAN_6FD5483ED7	https://data.bodik.jp	35d1e9df-4a56-41b5-8d10-5542ccba114c	4	名称	OK	4	4
+JO96_CKAN_6FDDEB9B4C	https://data.bodik.jp	293065e2-032d-45cb-8f04-03198481c17d	16		OK	16	16
+JO96_CKAN_703A278A8A	https://data.bodik.jp	1c09a78e-1728-41ae-b2c7-289afe06bfea	105		OK	105	105
+JO96_CKAN_70DF79E481	https://data.bodik.jp	06bc9db3-6e23-4751-b232-74b3f57e084f	9	地域名	OK	9	9
+JO96_CKAN_7109276C46	https://data.bodik.jp	86a86c0f-f106-4f0f-94a8-09bd889250c7	14	小地域	OK	14	14
+JO96_CKAN_712CBFF306	https://data.bodik.jp	1c7a3d5c-014e-439b-8f3c-dcaa8eabccdc	15		OK	15	15
+JO96_CKAN_7255DD5402	https://data.bodik.jp	05bca09e-f287-4661-8ac9-1d702f4a8493	16		OK	16	16
+JO96_CKAN_72A1F890BB	https://data.bodik.jp	003fb501-83cb-4781-84cd-743c87049340	88	地域名	OK	88	88
+JO96_CKAN_73E09172B1	https://data.bodik.jp	16fb5021-aa5b-451c-bc59-1547f279cd2e	31		OK	31	31
+JO96_CKAN_745B7E8177	https://data.bodik.jp	25320e88-2857-42ce-812f-ede930bcfb82	47		OK	47	47
+JO96_CKAN_74690E28F9	https://data.bodik.jp	29ed5d4f-2caa-4af1-925f-9bb6fb60ac68	196	介護サービス事業所名称	OK	196	196
+JO96_CKAN_74A20C6579	https://data.bodik.jp	047ad01e-ce77-4b4c-a424-09834cafaf79	50	事業所名称	OK	50	50
+JO96_CKAN_74DF5C5570	https://data.bodik.jp	3534850b-374a-40b1-91e9-1d8fdfecc48a	51	設置場所	OK	51	51
+JO96_CKAN_7515A0CCA2	https://data.bodik.jp	89f1a14a-221a-4295-b9e8-175463f5c627	21	小地域	OK	21	21
+JO96_CKAN_75F5C33AB1	https://data.bodik.jp	5a735afe-7082-4b8a-9f46-ae7e20d6b2f4	50	名称	OK	50	50
+JO96_CKAN_76367AD27D	https://data.bodik.jp	2dd0b1ef-263a-4ed9-aec5-74b9b4ee61b6	433	施設_名称	OK	433	433
+JO96_CKAN_76F7750916	https://data.bodik.jp	0209facf-07e9-49cc-8859-383e86087222	6		OK	6	6
+JO96_CKAN_76FCB55CA7	https://data.bodik.jp	12169567-901f-4bba-bf8f-9cc792c34e6b	171	自治会名	OK	171	171
+JO96_CKAN_787B86EC83	https://data.bodik.jp	9272f299-1396-456c-9b1f-e218d7b000fd	57	名称	OK	57	57
+JO96_CKAN_78D18B4FF6	https://data.bodik.jp	0309d5c8-dd53-495d-8742-60f628f37d9f	2	地方公共団体名	OK	2	2
+JO96_CKAN_7945A7AA55	https://data.bodik.jp	5601b0c5-0ccc-454b-a632-25424e045c88	28	介護サービス事業所名称	OK	28	28
+JO96_CKAN_797B9401D2	https://data.bodik.jp	4904a00e-926e-4f73-a552-d460baf05c94	6	小地域	OK	6	6
+JO96_CKAN_798B678A9C	https://data.bodik.jp	01040eb5-2e4a-475f-9354-1ecb145ac51d	69		OK	69	69
+JO96_CKAN_79C468938A	https://data.bodik.jp	1de0d4cf-67be-4b40-954a-a38e8e660d7e	23	名称	OK	23	23
+JO96_CKAN_7A29905CC8	https://data.bodik.jp	1a375c35-ffbd-4d28-b764-7e0bb3e37a47	5	名称	OK	5	5
+JO96_CKAN_7A435775D1	https://data.bodik.jp	0126e04f-0f31-4cf8-aff0-865ce69defef	149	公園名称	OK	149	149
+JO96_CKAN_7A7090338A	https://data.bodik.jp	4b8242ee-853e-439b-a4d4-3d0c4eee3bff	19	名称	OK	19	19
+JO96_CKAN_7BBB4E7B53	https://data.bodik.jp	02b2d236-0566-4cd9-bab4-d7816e58833d	124	町丁名	OK	124	124
+JO96_CKAN_7D00556A4C	https://data.bodik.jp	01dc34e4-b0b6-4631-a282-dc3a37d126aa	218		OK	218	218
+JO96_CKAN_7DE03FDB8E	https://data.bodik.jp	efe8c954-7bd3-4963-8bf9-ae27f1012072	45	名称	OK	45	45
+JO96_CKAN_7FEB76FFA0	https://data.bodik.jp	00ab3a6a-7325-4502-9e88-1a84ea7ef3f0	241	地域名	OK	241	241
+JO96_CKAN_802DC5B27B	https://data.bodik.jp	00bf77b3-6099-407b-9ac4-b02104b61443	10500		OK	3000	3001
+JO96_CKAN_80E8D0584A	https://data.bodik.jp	1908d719-4dd9-4d29-b3a4-4de74ecafd16	43	名称	OK	43	43
+JO96_CKAN_819DD733AA	https://data.bodik.jp	00ce74fa-6460-45bb-9876-e4ce005a1a1d	81	行政区名	OK	81	81
+JO96_CKAN_82F93CAD1B	https://data.bodik.jp	05e87143-02ad-410a-a9e4-1ac06d200247	35	名称	OK	35	35
+JO96_CKAN_83218966A2	https://data.bodik.jp	041b67b4-2013-42fe-b682-b14d865d0267	173	地域名	OK	173	173
+JO96_CKAN_835587C03F	https://data.bodik.jp	1356ad9c-a0fb-4174-b20a-05941f7d1757	2	名称	OK	2	2
+JO96_CKAN_8368DCEAF4	https://data.bodik.jp	019ed086-af81-43c6-8f15-93b4e1167a03	173	地域名	OK	173	173
+JO96_CKAN_8559E11703	https://data.bodik.jp	6cb40fb4-b42f-45ea-b9b0-1e2308304ad7	41	名称	OK	41	41
+JO96_CKAN_859FE625B7	https://data.bodik.jp	0ebb15bc-54b9-40f7-b7ab-b34d1a4c2c0e	5	名称	OK	5	5
+JO96_CKAN_86837C8F62	https://data.bodik.jp	454f6eca-dc59-441a-80f6-b8f78293e757	5	小地域	OK	5	5
+JO96_CKAN_87C945C7E1	https://data.bodik.jp	1aad3112-29d7-44d0-8a84-97af07813b6f	33	名称	OK	33	33
+JO96_CKAN_881027837E	https://data.bodik.jp	142d30f9-3d05-46d8-b342-9f974fb97ce6	1042		OK	1042	1042
+JO96_CKAN_8830AB9DF1	https://data.bodik.jp	4426fa9b-7ae3-4042-8e9d-3fcb47cd6686	72	名称	OK	72	72
+JO96_CKAN_88BB731A45	https://data.bodik.jp	ceae42ea-de46-4c11-99eb-8c516bc7275f	5	小地域	OK	5	5
+JO96_CKAN_89081F77A3	https://data.bodik.jp	0771254c-496e-41cf-85f4-8e66bd829af4	2	候補者名	OK	2	2
+JO96_CKAN_8926312DDD	https://data.bodik.jp	04469044-982e-47b0-9bf5-ab592dec076d	89	地域名	OK	89	89
+JO96_CKAN_89579CD18E	https://data.bodik.jp	1cf22ecf-f8e9-42b2-adda-dbac7c611ed2	5	名称	OK	5	5
+JO96_CKAN_8973886E8E	https://data.bodik.jp	027e1de6-2f76-4ce2-8294-a9df0b8b4ce7	129	営業所名称	OK	129	129
+JO96_CKAN_8A3F3007B6	https://data.bodik.jp	07ecbe75-5cd4-4a82-8cd9-a0d5bcaa80e0	15963		OK	3000	3001
+JO96_CKAN_8A8451AB20	https://data.bodik.jp	00ac3209-e3bb-40f0-8e0e-6b432acc6ac3	479	町名	OK	479	479
+JO96_CKAN_8B926D813A	https://data.bodik.jp	96252bec-3e1a-423c-9c82-e8c504acc2e7	48	名称_英語	OK	48	48
+JO96_CKAN_8BCE6945D4	https://data.bodik.jp	62485d13-bd38-497d-b260-da2dceb4396d	10	名称	OK	10	10
+JO96_CKAN_8BE5C7DAA5	https://data.bodik.jp	033bb425-15f2-4532-a08e-8780a1d3c114	19		OK	19	19
+JO96_CKAN_8D8A73FF61	https://data.bodik.jp	84bc7d2e-a059-47ea-948e-7b26cad188b1	114		OK	114	114
+JO96_CKAN_902C89D6D3	https://data.bodik.jp	01c1ec86-8922-4c3a-b1ea-267ad2a34a6a	82242		OK	3000	3001
+JO96_CKAN_90960A73BC	https://data.bodik.jp	9cfc18fe-59e3-4ca2-8019-851dfd6d179e	12	名称	OK	12	12
+JO96_CKAN_91141A89FF	https://data.bodik.jp	47d87eb4-1d22-4165-a4df-f54eea3c0305	37	名称	OK	37	37
+JO96_CKAN_912A6C8892	https://data.bodik.jp	125efc36-fae4-4aff-85ee-58946e12ec40	10	名称	OK	10	10
+JO96_CKAN_91B83F4999	https://data.bodik.jp	26a25bce-80f7-430a-94b8-3f5239a4aebf	62	名称	OK	62	62
+JO96_CKAN_931208EBF4	https://data.bodik.jp	1d4d8bd7-75a9-4e20-a25f-d2d356128820	25		OK	25	25
+JO96_CKAN_932F7D9E6A	https://data.bodik.jp	0fc2a0b9-eb07-4f4f-812e-dd6e2b290c53	58	名称	OK	58	58
+JO96_CKAN_93532E99FC	https://data.bodik.jp	6fcc1d6b-255c-4232-b7ca-95e4cdf95ed0	19		OK	19	19
+JO96_CKAN_93A2432F5D	https://data.bodik.jp	123d23e2-8ff4-4ca2-8585-b4296b1abe88	5	イベント名	OK	5	5
+JO96_CKAN_93DD5EF602	https://data.bodik.jp	90677537-91e1-4498-898c-e7b848f76ac6	25	施設名	OK	25	25
+JO96_CKAN_93FFD6C0E1	https://data.bodik.jp	0abf733c-35c9-47db-8fc4-10d997a3ab17	32	地域名	OK	32	32
+JO96_CKAN_9445683AB1	https://data.bodik.jp	4aad998b-277e-4f3f-99a4-e30f9d2db169	47		OK	47	47
+JO96_CKAN_94F654B020	https://data.bodik.jp	301a3204-8689-403d-9593-f17d492e2e2d	31	名称	OK	31	31
+JO96_CKAN_95821A3FD0	https://data.bodik.jp	022a16d5-4b90-4792-9af3-e2936b9d39f6	28	町名	OK	28	28
+JO96_CKAN_9591E2B313	https://data.bodik.jp	5cf5e58f-b6c3-46a0-9f93-b9747f7134c1	6	名称	OK	6	6
+JO96_CKAN_96ECD8950F	https://data.bodik.jp	0b308260-3fff-413a-90a6-7c78088c12c5	7		OK	7	7
+JO96_CKAN_970FA9C89C	https://data.bodik.jp	4fc5b4af-738e-452f-9172-d4291ad5291f	60	小地域	OK	60	60
+JO96_CKAN_972B056948	https://data.bodik.jp	011d0d04-b495-4b50-87de-c8dc028164a5	12	名称	OK	12	12
+JO96_CKAN_976476FB59	https://data.bodik.jp	1799889e-15af-4527-9e3f-5d0dcfdc11d0	31	介護サービス事業所名称	OK	31	31
+JO96_CKAN_989F732B15	https://data.bodik.jp	166a2497-1be1-4f8c-b162-ecda8e15a820	5	データタイトル	OK	5	5
+JO96_CKAN_98DD16FD07	https://data.bodik.jp	0ac2107a-11e2-4ff8-9dad-a4c7eff34860	174		OK	174	174
+JO96_CKAN_98ED338809	https://data.bodik.jp	0a57b7fa-a6ad-4366-af14-86c50c38ec77	3	施設名	OK	3	3
+JO96_CKAN_9941209750	https://data.bodik.jp	b918fced-ded1-4c6e-b56a-73a41dd34ff0	2	名称	OK	2	2
+JO96_CKAN_9A55D5A48A	https://data.bodik.jp	33246fdf-23a1-4034-aaa0-11ec0c9c8651	19		OK	19	19
+JO96_CKAN_9B06A33F96	https://data.bodik.jp	006d54cd-a36a-46d9-834a-4d355639d160	234	通称町	OK	234	234
+JO96_CKAN_9BBDC0E6AF	https://data.bodik.jp	080641de-d199-418a-bc9a-3272aa3917a3	48		OK	48	48
+JO96_CKAN_9BFE6A2D6A	https://data.bodik.jp	8178412c-322c-4c6f-bc7d-8e09614e4607	5	小地域	OK	5	5
+JO96_CKAN_9C175C2AA7	https://data.bodik.jp	0003e058-7493-4685-8bef-3f1e446af337	161	部課別	OK	161	161
+JO96_CKAN_9C6798A47F	https://data.bodik.jp	31ac1c18-5547-475f-a7a6-c7c610945d60	79	名称	OK	79	79
+JO96_CKAN_9CDA0D07BE	https://data.bodik.jp	04eeaa88-7eb8-4038-bc69-05982e7dd0e6	29	地域名	OK	29	29
+JO96_CKAN_9EE73ADCC0	https://data.bodik.jp	0cfac7fc-8d26-44ef-8e9f-6aad359c6b11	12	地域名	OK	12	12
+JO96_CKAN_9EED0F2270	https://data.bodik.jp	01bdb20c-85ae-4e93-860f-9db22390f58f	181	施設名	OK	181	181
+JO96_CKAN_9FA5D807C3	https://data.bodik.jp	0bf615ad-b385-4ce0-a194-af141051af89	19		OK	19	19
+JO96_CKAN_A021E34C96	https://data.bodik.jp	45818257-bad1-4d36-ad77-a2c5fd247361	6	地域名	OK	6	6
+JO96_CKAN_A0C39B17D6	https://data.bodik.jp	025eeb04-7299-4efe-9e2c-52672d3f084e	100		OK	100	100
+JO96_CKAN_A108E2BDB9	https://data.bodik.jp	8d48fa1c-dfd8-4e0f-bcce-a496bb2749dc	9	地域名	OK	9	9
+JO96_CKAN_A12515B600	https://data.bodik.jp	c6bde164-6f54-4467-88ed-1494431b8a49	13	名称	OK	13	13
+JO96_CKAN_A14CDE6A4B	https://data.bodik.jp	313a4845-a239-4eb6-99e2-444b88ed6be4	153	施設名	OK	153	153
+JO96_CKAN_A169AF3622	https://data.bodik.jp	4165e3e3-c31e-4bdb-9072-b3718c986c56	40	名称	OK	40	40
+JO96_CKAN_A1C57B3164	https://data.bodik.jp	2a1d5527-f8d4-4718-8b49-8b1769cce3dc	27	名称	OK	27	27
+JO96_CKAN_A2DCEB7F89	https://data.bodik.jp	081e68e2-3a96-4e1d-b269-08a2abf6e1a2	264	地域名	OK	264	264
+JO96_CKAN_A3115D7CE2	https://data.bodik.jp	54d3a120-1171-48f7-93c2-f23fea303151	76		OK	76	76
+JO96_CKAN_A33ECCAF8D	https://data.bodik.jp	75d7b2b4-a3d4-4c53-9ae9-dea51e929795	41	小地域	OK	41	41
+JO96_CKAN_A344A21491	https://data.bodik.jp	06107767-f20d-4b1e-b17e-236b4036dc90	56	地域名	OK	56	56
+JO96_CKAN_A391E25AAA	https://data.bodik.jp	4c44f00d-0294-4bbb-9167-45ea2683ceef	19		OK	19	19
+JO96_CKAN_A44FCBACAB	https://data.bodik.jp	5ecb6ef9-a5cb-4380-a542-301f0334e1f8	118	名称	OK	118	118
+JO96_CKAN_A4D98788B9	https://data.bodik.jp	11871446-146c-4f97-982f-e72f8e0fc7f1	12	地域名	OK	12	12
+JO96_CKAN_A506228A29	https://data.bodik.jp	76380d3b-42f8-4809-81b2-1e903de2c71f	492	所在地	OK	492	492
+JO96_CKAN_A646C051F9	https://data.bodik.jp	09150ed1-cf3a-48b5-bfac-c1095d8f5ad4	17	地域名	OK	17	17
+JO96_CKAN_A6F58B784F	https://data.bodik.jp	7310c486-1d74-4924-a404-282b5f8c8e14	49	名称	OK	49	49
+JO96_CKAN_A873FC0FB4	https://data.bodik.jp	11242e0a-80e6-4425-b6e8-0bc802bd6bd6	12	地域名	OK	12	12
+JO96_CKAN_AAC22336CF	https://data.bodik.jp	5d4155fd-fb24-4efe-8aa0-492f3d34c10d	39	名称	OK	39	39
+JO96_CKAN_AAF4E627A9	https://data.bodik.jp	0a2231f8-17e8-4aee-b287-8eabbecae8ee	289	施設名	OK	289	289
+JO96_CKAN_AB1C3E96A0	https://data.bodik.jp	00331d8f-addb-4c21-9a4b-0320f883a601	38		OK	38	38
+JO96_CKAN_ABF4A5A5AF	https://data.bodik.jp	22ebe900-28ac-4f1f-9ae0-9f86fb510f54	27		OK	27	27
+JO96_CKAN_AC84F04B46	https://data.bodik.jp	7e502842-a796-48aa-a973-1e09feed8e13	149	小地域	OK	149	149
+JO96_CKAN_ACB94AE511	https://data.bodik.jp	1d9bfd23-16e0-4fff-9eec-f9f010086896	687	大字名	OK	687	687
+JO96_CKAN_AD1DEC9827	https://data.bodik.jp	010fc576-06f9-4590-a8dd-b730174ffb56	744		OK	744	744
+JO96_CKAN_AD5CE62E2D	https://data.bodik.jp	145da270-6d47-4bf1-9cfd-910b9c8c7563	13	年度	OK	13	13
+JO96_CKAN_AE4993F96B	https://data.bodik.jp	1a27a5c6-e005-4036-80a2-5b80f8c29644	70	名称	OK	70	70
+JO96_CKAN_AF87FD995D	https://data.bodik.jp	0ae8d9b7-d058-41ab-9220-a24edc83bd35	24	地域名	OK	24	24
+JO96_CKAN_B00A318560	https://data.bodik.jp	5da21a7d-bd5a-43fe-ae5d-a4eaeb406de6	305	名称	OK	305	305
+JO96_CKAN_B0BA04486B	https://data.bodik.jp	0f8ea9fe-db5c-4dd3-bd04-75b5258bb6f9	21		OK	21	21
+JO96_CKAN_B114FEC15A	https://data.bodik.jp	00d71907-31f1-4fb5-a62d-4ec9687b3ffa	49	見出し	OK	49	49
+JO96_CKAN_B132B9A818	https://data.bodik.jp	6ec66e4a-7c29-49c9-a2a6-38fa60f00c28	23	小地域	OK	23	23
+JO96_CKAN_B1D6B5457A	https://data.bodik.jp	30940360-e51e-4cad-aa8e-d5af52392d24	19	名称	OK	19	19
+JO96_CKAN_B289D16605	https://data.bodik.jp	09919cfc-5171-4eb8-bd8b-0263484b6d23	96	地域名	OK	96	96
+JO96_CKAN_B3135721A9	https://data.bodik.jp	1de8be99-aa88-4d1e-837f-8ab6ac905bae	378	設置場所名称	OK	378	378
+JO96_CKAN_B37CC4A9FD	https://data.bodik.jp	018c77e6-d231-4877-bcf2-f3399bdb9eb6	50		OK	50	50
+JO96_CKAN_B3ADCD824E	https://data.bodik.jp	16970b1b-4d12-4364-8740-6f1f7dbc350f	171	自治会名	OK	171	171
+JO96_CKAN_B4AC2671C1	https://data.bodik.jp	0c404de1-92e8-4c55-8126-9c6dcea93e6b	43	名称	OK	43	43
+JO96_CKAN_B4D147402E	https://data.bodik.jp	8e07057e-db61-4719-bb0c-7c3975624129	200	名称	OK	200	200
+JO96_CKAN_B56B159E02	https://data.bodik.jp	0a559413-e446-4bf2-b635-59a79f8b056a	16		OK	16	16
+JO96_CKAN_B58A43623F	https://data.bodik.jp	41d45398-6589-4353-be63-eb6b6349a388	81	名称	OK	81	81
+JO96_CKAN_B593A72804	https://data.bodik.jp	437d9be3-4318-4a33-aac7-9b5b5a57b9cf	105	名称	OK	105	105
+JO96_CKAN_B64DE3082B	https://data.bodik.jp	08e7ae4e-3c6e-4e9b-b52e-02b53fb2cb95	9		OK	9	9
+JO96_CKAN_B73FABF378	https://data.bodik.jp	edae05e9-1093-4c91-af97-58ef535f6539	52	名称	OK	52	52
+JO96_CKAN_B7D122D295	https://data.bodik.jp	0059aa5b-4bc3-4948-a8c2-98276bbc9443	11		OK	11	11
+JO96_CKAN_B7FCDA696B	https://data.bodik.jp	0e7ebe5d-e1a4-4c10-98de-cbf8bd52a701	3	名称	OK	3	3
+JO96_CKAN_B8048A6BF8	https://data.bodik.jp	16ee18b6-79a2-4be8-be4c-db8092d1b1aa	50	名称	OK	50	50
+JO96_CKAN_B925FB0BBA	https://data.bodik.jp	b9148983-3387-4b2d-86e6-277d9562750a	42	小地域	OK	42	42
+JO96_CKAN_B9EAD79AE9	https://data.bodik.jp	554efc58-613a-4a9e-be82-77ac4e024d24	50	名称	OK	50	50
+JO96_CKAN_BA1A236EF5	https://data.bodik.jp	01e8a187-c671-4746-82ae-04425044e43d	304	町丁字名	OK	304	304
+JO96_CKAN_BA24B15827	https://data.bodik.jp	2be2a902-c454-42c5-b823-493f30297083	4	名称	OK	4	4
+JO96_CKAN_BA779097E9	https://data.bodik.jp	a04dea38-38d5-4408-a4c0-98f90eeff913	30	名称	OK	30	30
+JO96_CKAN_BB8246C6E3	https://data.bodik.jp	12367a66-c102-4a64-a959-cb1fb658b0a7	16		OK	16	16
+JO96_CKAN_BBAA03F215	https://data.bodik.jp	f3823a9e-b0db-433d-9f2e-f135f89f191a	66	小地域	OK	66	66
+JO96_CKAN_BD794A897F	https://data.bodik.jp	1408df0d-f329-4df9-ad6c-e63a9cfa5cf1	12		OK	12	12
+JO96_CKAN_BDE2105CCD	https://data.bodik.jp	d17963af-ec06-4e96-8671-527f3896e99f	22	名称	OK	22	22
+JO96_CKAN_BEE3FAC194	https://data.bodik.jp	8d6f6890-9890-4b0c-be80-9c76e7a06bd0	12	名称	OK	12	12
+JO96_CKAN_BEF62FE097	https://data.bodik.jp	08391ec8-3ea9-4027-a79a-fd69232695f6	3474		OK	3000	3001
+JO96_CKAN_BF3E7B2C10	https://data.bodik.jp	02c69e7e-9615-4025-9cdb-294b33e93b41	185	ページパス	OK	185	185
+JO96_CKAN_BFD1ADB8DE	https://data.bodik.jp	3c4c81ed-1093-464b-a727-c38bdeddff86	48	小地域	OK	48	48
+JO96_CKAN_C04EAC5616	https://data.bodik.jp	66bfbc06-54e3-432e-a2e6-d6a050b1b215	14	小地域	OK	14	14
+JO96_CKAN_C0CAA8DC90	https://data.bodik.jp	01deb549-aa0b-4081-8c5a-23563dd31aef	912	ページパス	OK	912	912
+JO96_CKAN_C0D5C11260	https://data.bodik.jp	258ca2cd-b5fd-4444-ba5b-388333fa4712	932	名称	OK	932	932
+JO96_CKAN_C10D2CE0B0	https://data.bodik.jp	04dd198e-1015-4251-91e2-f8ad0756cba7	42	名称	OK	42	42
+JO96_CKAN_C1D7C5FB41	https://data.bodik.jp	2ad127ff-b268-4b7d-b6c6-4f6a98f06340	71	管理番号	OK	71	71
+JO96_CKAN_C25DA423EA	https://data.bodik.jp	022c3e47-9144-4b52-9f2a-108a2913a6ea	1	都道府県名	OK	1	1
+JO96_CKAN_C285BF4EE2	https://data.bodik.jp	20bc2802-7d19-4678-b70a-8d919e3ef72d	31	名称	OK	31	31
+JO96_CKAN_C4C523B6DA	https://data.bodik.jp	00c5be50-a758-4d74-aeda-bab9b35af736	8	区名	OK	8	8
+JO96_CKAN_C6E6F7DF78	https://data.bodik.jp	3c2ac818-4bbd-4f8b-ba3c-8d79e93726f1	1452		OK	1452	1452
+JO96_CKAN_C86B05D95B	https://data.bodik.jp	31d95458-80b5-4cc9-aadf-354bd48ef5ca	5	名称	OK	5	5
+JO96_CKAN_C94C7DDDC5	https://data.bodik.jp	012c5528-a501-40b7-9f6e-260102bcfc09	126		OK	126	126
+JO96_CKAN_C9BF5F17D9	https://data.bodik.jp	592a7505-a820-49cb-a067-74247fa30231	5	小地域	OK	5	5
+JO96_CKAN_CA682276F2	https://data.bodik.jp	5240ec47-9ed6-41ef-b9dd-6830d31f3eb3	28	名称	OK	28	28
+JO96_CKAN_CAB7C07CC8	https://data.bodik.jp	57d1da26-0f87-4159-a643-c95356f33c1d	25	名称	OK	25	25
+JO96_CKAN_CAD51A7A24	https://data.bodik.jp	003f831d-5b15-406b-8669-e845d0386481	97		OK	97	97
+JO96_CKAN_CAEE4503E9	https://data.bodik.jp	1cf761ac-081f-45ab-8926-5c12551d4f87	4	地域名	OK	4	4
+JO96_CKAN_CBA3DDE7DB	https://data.bodik.jp	10fff47d-6113-4054-8703-03f3159be2f6	132	年次(和暦)(年)	OK	132	132
+JO96_CKAN_CD69391E1A	https://data.bodik.jp	e67988d3-5c5e-4d06-89b1-6bb45f70c864	8	小地域	OK	8	8
+JO96_CKAN_CD72EB77F2	https://data.bodik.jp	0f4abdcf-6c76-4582-8aa9-e0c9425bd7c0	24	イベント名	OK	24	24
+JO96_CKAN_CE29B4992B	https://data.bodik.jp	004d37a3-9231-410f-849f-4382431f05c9	290	行政区	OK	290	290
+JO96_CKAN_CF8DF5D08B	https://data.bodik.jp	0117fcf6-efd2-4d83-9842-eec2b9e5d75a	52	行事･イベント名	OK	52	52
+JO96_CKAN_D0DDEF67F7	https://data.bodik.jp	ba58fb1c-3205-4199-b3e4-894981a697c2	116	小地域	OK	116	116
+JO96_CKAN_D140C60FA1	https://data.bodik.jp	02432002-6a7a-4102-a608-9c3fd715db38	75	名称	OK	75	75
+JO96_CKAN_D1B4C302A0	https://data.bodik.jp	9edf4fec-f3b7-42fb-a2b1-28db0cd6ab57	2	地域名	OK	2	2
+JO96_CKAN_D1FD70F1F3	https://data.bodik.jp	1252ef08-d5b9-4008-a05a-9f22a98402e0	11	名称	OK	11	11
+JO96_CKAN_D2A42DE8FB	https://data.bodik.jp	0d8fdc69-b190-47ff-beae-4be7c9fe5d73	6112	路線名称漢字	OK	3000	3001
+JO96_CKAN_D2B3158E3B	https://data.bodik.jp	0bce35f7-2fae-4df5-8692-84840a787b52	3		OK	3	3
+JO96_CKAN_D2CA52B034	https://data.bodik.jp	030e658b-c9fa-48d4-bb06-a8cd6c321aca	280		OK	280	280
+JO96_CKAN_D2F79BEBEB	https://data.bodik.jp	25deab1c-7a4e-4701-ad9f-35a98d06b42d	94	地域名	OK	94	94
+JO96_CKAN_D4EDDE6DD9	https://data.bodik.jp	07226208-e074-47b5-b12f-4df8352cf299	46872		OK	3000	3001
+JO96_CKAN_D64CB1E793	https://data.bodik.jp	201c5b43-8ae8-4f4f-9ee4-e1922376fb43	9	名称	OK	9	9
+JO96_CKAN_D7DF2F91D5	https://data.bodik.jp	9ee8d641-98a5-4d6b-ad65-4ae7481b5f64	17	小地域	OK	17	17
+JO96_CKAN_D8535E221F	https://data.bodik.jp	ab891496-9512-4111-9988-77d74ebd7bcf	89	小地域	OK	89	89
+JO96_CKAN_D859F491E7	https://data.bodik.jp	1edb4d77-8419-4505-adaa-cf282f9d035e	66	名称	OK	66	66
+JO96_CKAN_D93EEAA1D2	https://data.bodik.jp	18da4b4b-d404-4e2a-83b5-d54fcc7f517b	7	学校名	OK	7	7
+JO96_CKAN_D9E3726A8C	https://data.bodik.jp	6c67bac8-1a9c-4025-b61b-06d05655fcce	40	名称	OK	40	40
+JO96_CKAN_DA17B79C0B	https://data.bodik.jp	04750748-72d5-402c-96dd-535087e2a2fb	50		OK	50	50
+JO96_CKAN_DAC9BFDB0F	https://data.bodik.jp	3ae67136-ef16-4b9d-aa26-4b0ad1771ac1	20		OK	20	20
+JO96_CKAN_DAD0B8F2A5	https://data.bodik.jp	0fe786d2-6e5e-4580-bef0-9bca9223db61	60	名称	OK	60	60
+JO96_CKAN_DCBD348B28	https://data.bodik.jp	345b9a0b-58e2-4506-8d23-c4a39becb42e	248	小地域	OK	248	248
+JO96_CKAN_DD86A3A977	https://data.bodik.jp	05f82ec5-4b3c-484a-97e9-56d986798a29	30	年次	OK	30	30
+JO96_CKAN_DDC5EEF6F8	https://data.bodik.jp	06e9909f-6a45-4ced-829b-566725694d41	137	地域名	OK	137	137
+JO96_CKAN_DE1B8EC0CE	https://data.bodik.jp	00f7c78b-c0ab-4ac8-a68d-e3fc971071f0	7		OK	7	7
+JO96_CKAN_DED4D67A5E	https://data.bodik.jp	0d89a2ee-b4fb-4cce-84f3-f0eb97872d13	102	名称	OK	102	102
+JO96_CKAN_DF1C85A853	https://data.bodik.jp	42b2df1a-a92d-4f37-b466-6a67caf6937c	22	名称	OK	22	22
+JO96_CKAN_DF2243A666	https://data.bodik.jp	fea972f4-68f1-402b-a00b-24f886d9d237	38		OK	38	38
+JO96_CKAN_DF7DCD1A2A	https://data.bodik.jp	0e5a6ff6-ec92-4178-bad0-c587e870ee3b	35	名称	OK	35	35
+JO96_CKAN_E03FF834B5	https://data.bodik.jp	2bedb99c-97b2-4868-b75e-56026dc1836d	125	介護サービス事業所名称	OK	125	125
+JO96_CKAN_E113BD2950	https://data.bodik.jp	c4bfe9a4-26a7-4fb1-879d-a7ee8be5ecd7	4	名称	OK	4	4
+JO96_CKAN_E11BE57BB1	https://data.bodik.jp	27c62fbe-df53-4ead-97e6-89df5a643e1a	202	名称	OK	202	202
+JO96_CKAN_E1357D75A9	https://data.bodik.jp	02ddd9e1-c399-41df-9664-071ac3332745	1	都道府県名	OK	1	1
+JO96_CKAN_E13846C02F	https://data.bodik.jp	29d56e69-c6ec-4efb-b10e-7c3a9f83b347	5	名称	OK	5	5
+JO96_CKAN_E157EF1B49	https://data.bodik.jp	0c1f843d-6912-4d07-aa32-abb834a2ae7b	106	事業所名	OK	106	106
+JO96_CKAN_E15C84B0FE	https://data.bodik.jp	13355f9c-de4f-4f07-a0ac-783a05922b4a	47	名称	OK	47	47
+JO96_CKAN_E219009F6B	https://data.bodik.jp	572f2d74-4ecd-4ebe-8e71-4d0d22fc25eb	1		OK	1	1
+JO96_CKAN_E225103A4A	https://data.bodik.jp	2aa8f444-7778-47e5-97a3-d886bfcca736	35	名称	OK	35	35
+JO96_CKAN_E2872BC81B	https://data.bodik.jp	0a58ef80-5ff8-4f47-af08-1abeac1fa1fe	2	地域名	OK	2	2
+JO96_CKAN_E2DBBD6F99	https://data.bodik.jp	14c22a32-f31c-4f29-929d-07d83d28fdc1	6	名称	OK	6	6
+JO96_CKAN_E2F698D138	https://data.bodik.jp	48591205-791b-4df8-a29d-b9bf546d60aa	123	施設・場所名	OK	123	123
+JO96_CKAN_E331830496	https://data.bodik.jp	21e1e311-fe3f-48e7-81be-26d01a2c0a87	76	名称	OK	76	76
+JO96_CKAN_E380F1EAF9	https://data.bodik.jp	372e6e90-0ae0-495f-8bdb-0c640f0b5247	6	小地域	OK	6	6
+JO96_CKAN_E44E5DB4C9	https://data.bodik.jp	8f5a85d2-182c-460a-b54a-c7310d3a65a1	16	名称	OK	16	16
+JO96_CKAN_E46C5821FB	https://data.bodik.jp	005719e2-a6ae-428d-9595-7dc8c4a1bd8c	390		OK	390	390
+JO96_CKAN_E5068DF724	https://data.bodik.jp	05ef13b4-e792-453b-9576-f0f65240216b	19	地域名	OK	19	19
+JO96_CKAN_E514E83A11	https://data.bodik.jp	03d99f3a-6327-42d7-b964-1db16eeeef2e	176		OK	176	176
+JO96_CKAN_E5891BDDDE	https://data.bodik.jp	58e67dad-a963-46b5-8c7b-a6b7e7b4ff50	471	小地域	OK	471	471
+JO96_CKAN_E617FDB6DE	https://data.bodik.jp	5293a872-5743-4cbe-a542-2393f38e36f9	5	地域名	OK	5	5
+JO96_CKAN_E66B8D47D6	https://data.bodik.jp	16c0e15c-0a4e-49ee-80f1-66be32b8355a	24	地域名	OK	24	24
+JO96_CKAN_E67D06BDB8	https://data.bodik.jp	434d5743-961e-4cfa-896b-9d5bb367236f	134	名称	OK	134	134
+JO96_CKAN_EAAF511979	https://data.bodik.jp	55a1aed7-33b8-4bad-9ae1-a34105706367	1	都道府県名	OK	1	1
+JO96_CKAN_EB700DEF3C	https://data.bodik.jp	0e0d5ecb-0713-42ea-903d-6cc80e8acd75	19	データ名称	OK	19	19
+JO96_CKAN_EB95D5016B	https://data.bodik.jp	01477a8d-624a-4fa4-9936-e07d94664be1	47	国籍	OK	47	47
+JO96_CKAN_ECB44F0637	https://data.bodik.jp	9e311fc2-5e02-44dd-832a-25ff773c85c8	208	名称	OK	208	208
+JO96_CKAN_ECCD704837	https://data.bodik.jp	4a75dd97-735b-4287-96c3-92f11d22322f	53	小地域	OK	53	53
+JO96_CKAN_ED5C37ED20	https://data.bodik.jp	5e21efb8-0bd1-40cb-81e2-8906a8065a32	44	4379 市民体育館	OK	44	44
+JO96_CKAN_ED72557226	https://data.bodik.jp	0d71b620-86d4-443c-989c-01585585b71e	6	年次	OK	6	6
+JO96_CKAN_ED768510B1	https://data.bodik.jp	063d416e-4be4-4b36-8909-9392219cf66f	24	地域名	OK	24	24
+JO96_CKAN_EDFB91C8D6	https://data.bodik.jp	1b514fc4-fdf0-494f-b2f9-0a02a75a52ac	72	名称	OK	72	72
+JO96_CKAN_EDFEB0B47B	https://data.bodik.jp	181f6390-ba85-4b45-8c17-18ab6546616d	35	名称	OK	35	35
+JO96_CKAN_EEC42291DA	https://data.bodik.jp	006dfa1b-0729-47d5-89b7-45168d85cdb8	25		OK	25	25
+JO96_CKAN_EED22103BF	https://data.bodik.jp	0b145028-a9b3-46c3-8266-718c33a937a5	29	名称	OK	29	29
+JO96_CKAN_EF5FD253EC	https://data.bodik.jp	f33f07c1-dcdf-4f37-b2e0-d656bf3bac96	16	施設名称	OK	16	16
+JO96_CKAN_F09AAE6FFC	https://data.bodik.jp	5e2382f2-000f-42d1-aaa6-28f37b7701f4	8	名称	OK	8	8
+JO96_CKAN_F0DCAC63F4	https://data.bodik.jp	2674e5d7-33e3-452d-b93d-9efaa963f27f	47	名称	OK	47	47
+JO96_CKAN_F0FF571FD3	https://data.bodik.jp	023d609b-1638-4337-b585-27fc5e88c232	631	地域名	OK	631	631
+JO96_CKAN_F13FADD285	https://data.bodik.jp	083b997f-2abb-4ce3-b580-bde084d4bd69	77	名称	OK	77	77
+JO96_CKAN_F1C8F0B894	https://data.bodik.jp	d0d23d84-a7a7-4e8e-b998-840860cfac1e	41	小地域	OK	41	41
+JO96_CKAN_F216361DA7	https://data.bodik.jp	0043645d-6f05-47b8-b40d-85c5f4598aa8	1116		OK	1116	1116
+JO96_CKAN_F224799F76	https://data.bodik.jp	06279b5f-0ca9-46e1-8c61-7b9880ce10e8	12	公民館_事業	OK	12	12
+JO96_CKAN_F296287BC9	https://data.bodik.jp	01d6a27c-7ecd-4b8f-b979-660b5649b675	151		OK	151	151
+JO96_CKAN_F40786F93F	https://data.bodik.jp	015e257d-97ef-4a1e-8ef1-b4cb4f8a3ad7	220	細々節名称	OK	220	220
+JO96_CKAN_F43D333AD4	https://data.bodik.jp	09542edf-e003-41f1-b72c-be5d1a5b9203	119	地域名	OK	119	119
+JO96_CKAN_F4541E949E	https://data.bodik.jp	277fd449-13fc-4e8b-804e-d67a5e87d257	57	名称	OK	57	57
+JO96_CKAN_F55CFB4611	https://data.bodik.jp	15a0920e-6463-491b-8c57-92d05369588b	5	介護サービス事業所名称	OK	5	5
+JO96_CKAN_F67A1EC33C	https://data.bodik.jp	01f2d29c-bf04-4518-b878-f317eaec31f3	27	県 計	OK	27	27
+JO96_CKAN_F81750FDFD	https://data.bodik.jp	ded14bf6-bd5a-4925-8e52-8f088d581194	158	名称	OK	158	158
+JO96_CKAN_F8C18A9290	https://data.bodik.jp	01566300-8cb2-45ae-8606-d4fb06b1a96d	37	校区（小学校）名	OK	37	37
+JO96_CKAN_F9E6AC4686	https://data.bodik.jp	368237d2-cf71-4aef-9aa4-1fa80acc9704	7	データ名称	OK	7	7
+JO96_CKAN_FB36EF6981	https://data.bodik.jp	0efe09d6-4ffa-4e38-acf6-246aa5ffe2e8	127	地域名	OK	127	127
+JO96_CKAN_FB56CBEBA8	https://data.bodik.jp	166578ab-a6c9-424a-b5d3-e464654f292e	127	摘要	OK	127	127
+JO96_CKAN_FCD8D15AF5	https://data.bodik.jp	0038ef21-b67d-48c9-b107-3ecc4d31c9a5	10	地域区分	OK	10	10
+JO96_CKAN_FDC6003BC9	https://data.bodik.jp	5520f462-bd30-4fad-a110-f8cd1419394f	13	名称	OK	13	13
+JO96_CKAN_FDC8526719	https://data.bodik.jp	09f617d6-5a67-46d9-81f6-8e66721b8109	16		OK	16	16
+JO96_CKAN_FDF28AC8D3	https://data.bodik.jp	014cc538-2fbb-4de1-85e9-0bb9bd10ff71	1	情報の管理主体_名称	OK	1	1
+JO96_CKAN_FE347AF4AB	https://data.bodik.jp	218eb740-0bef-427f-b206-58acc3bf4538	22	名称	OK	22	22
+JO96_CKAN_FE3BA036A7	https://data.bodik.jp	0136ce71-938f-4918-a3e2-8ac189655237	3914	町丁目（発生地）	OK	3000	3001
+JO96_CKAN_FE81F2DCEA	https://data.bodik.jp	0b595b54-a2ff-4db1-b590-47b4a797c54a	19	データセット_ID	OK	19	19
+JO96_CKAN_FEA6D7341A	https://data.bodik.jp	6fc05a9b-8fb7-428b-a052-1551fa715d93	11	名称	OK	11	11
+JO96_CKAN_FF2982FD28	https://data.bodik.jp	1499020f-a9c3-49d6-8596-96e07a5099e9	21		OK	21	21
+JO96_CKAN_FF66919B08	https://data.bodik.jp	10020554-7eb8-42e6-9d7d-12cf38e37f67	19	地域名	OK	19	19
+JO96_CKAN_FFC65D22D2	https://data.bodik.jp	ff59fc07-ffe9-40b7-855d-4d307676ce59	69	名称	OK	69	69

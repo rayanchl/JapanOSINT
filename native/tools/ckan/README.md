@@ -42,3 +42,8 @@ Notes from the batches:
   rows) are not the same thing as a published search log that records what people typed; read the
   hits before removing anything.
 - The same resource can be reached under two hostnames; `ckan_common.CANON` keeps one.
+- A resource can already be registered outside `hp3b*_ckan_*.c`: batches 64-67 (`hp3b6*_ckands.c`)
+  and hand-picked tables in other files read the same `resource_id` with other limits, which the
+  URL lint does not see as the same endpoint. `ckan_common.registered_rids_anywhere()` reads every
+  collector source for `datastore_search...resource_id=`; `ckan_enum.py` leaves those out and
+  `ckan_gen.py` refuses them (stderr names the file). Batch 92 first carried three such tables.
