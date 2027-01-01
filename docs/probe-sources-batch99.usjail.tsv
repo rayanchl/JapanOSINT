@@ -1,0 +1,79 @@
+id	url	verdict	kind	items	http	bytes	note
+JO99_USJAIL_ZP_ACADIA_SO_LA	https://acadia-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	188	200	929240	
+JO99_USJAIL_ZP_ACADIA_SO_LA_SEARCH	https://acadia-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	4674	
+JO99_USJAIL_ZP_CASS_911_MO	https://cass-911-mo.zuercherportal.com/api/portal/inmates/load	PASS	json:records	118	200	526508	
+JO99_USJAIL_ZP_CASS_911_MO_SEARCH	https://cass-911-mo.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	3952	
+JO99_USJAIL_ZP_COLLETON_SO_SC	https://colleton-so-sc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	82	200	333738	
+JO99_USJAIL_ZP_COLLETON_SO_SC_SEARCH	https://colleton-so-sc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	5095	
+JO99_USJAIL_ZP_DAVIE_SO_NC	https://davie-so-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	55	200	222096	
+JO99_USJAIL_ZP_DAVIE_SO_NC_SEARCH	https://davie-so-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	3887	
+JO99_USJAIL_ZP_LINCOLN_SO_WI	https://lincoln-so-wi.zuercherportal.com/api/portal/inmates/load	PASS	json:records	132	200	433965	
+JO99_USJAIL_ZP_LINCOLN_SO_WI_SEARCH	https://lincoln-so-wi.zuercherportal.com/api/portal/inmates/load	PASS	json:records	2	200	6810	
+JO99_USJAIL_ZP_MARSHALL_SO_IA	https://marshall-so-ia.zuercherportal.com/api/portal/inmates/load	PASS	json:records	129	200	527171	
+JO99_USJAIL_ZP_MARSHALL_SO_IA_SEARCH	https://marshall-so-ia.zuercherportal.com/api/portal/inmates/load	PASS	json:records	3	200	11783	
+JO99_USJAIL_ZP_LAFOURCHE_SO_LA	https://lafourche-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	502	200	338662	
+JO99_USJAIL_ZP_LAFOURCHE_SO_LA_SEARCH	https://lafourche-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	11	200	7240	
+JO99_USJAIL_ZP_MEADE_SO_SD	https://meade-so-sd.zuercherportal.com/api/portal/inmates/load	PASS	json:records	77	200	43574	
+JO99_USJAIL_ZP_MEADE_SO_SD_SEARCH	https://meade-so-sd.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	377	
+JO99_USJAIL_ZP_MONROE_SO_MI	https://monroe-so-mi.zuercherportal.com/api/portal/inmates/load	PASS	json:records	263	200	132657	
+JO99_USJAIL_ZP_MONROE_SO_MI_SEARCH	https://monroe-so-mi.zuercherportal.com/api/portal/inmates/load	PASS	json:records	3	200	1512	
+JO99_USJAIL_ZP_NASH_911_NC	https://nash-911-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	286	200	1221410	
+JO99_USJAIL_ZP_NASH_911_NC_SEARCH	https://nash-911-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	5	200	20049	
+JO99_USJAIL_ZP_PENDER_SO_NC	https://pender-so-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	83	200	336286	
+JO99_USJAIL_ZP_PENDER_SO_NC_SEARCH	https://pender-so-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	4297	
+JO99_USJAIL_ZP_PASQUOTANK_911_NC	https://pasquotank-911-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	175	200	787381	
+JO99_USJAIL_ZP_PASQUOTANK_911_NC_SEARCH	https://pasquotank-911-nc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	4625	
+JO99_USJAIL_ZP_PULASKI_SO_AR	https://pulaski-so-ar.zuercherportal.com/api/portal/inmates/load	PASS	json:records	502	200	2299847	
+JO99_USJAIL_ZP_PULASKI_SO_AR_SEARCH	https://pulaski-so-ar.zuercherportal.com/api/portal/inmates/load	PASS	json:records	23	200	97998	
+JO99_USJAIL_ZP_RAVALLI_SO_MT	https://ravalli-so-mt.zuercherportal.com/api/portal/inmates/load	PASS	json:records	50	200	29066	
+JO99_USJAIL_ZP_RAVALLI_SO_MT_SEARCH	https://ravalli-so-mt.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	373	
+JO99_USJAIL_ZP_ROCKINGHAM_SO_NH	https://rockingham-so-nh.zuercherportal.com/api/portal/inmates/load	PASS	json:records	276	200	1450841	
+JO99_USJAIL_ZP_ROCKINGHAM_SO_NH_SEARCH	https://rockingham-so-nh.zuercherportal.com/api/portal/inmates/load	PASS	json:records	2	200	9325	
+JO99_USJAIL_ZP_SHELBY_SO_OH	https://shelby-so-oh.zuercherportal.com/api/portal/inmates/load	PASS	json:records	132	200	548132	
+JO99_USJAIL_ZP_SHELBY_SO_OH_SEARCH	https://shelby-so-oh.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	3516	
+JO99_USJAIL_ZP_SOMERSET_SO_ME	https://somerset-so-me.zuercherportal.com/api/portal/inmates/load	PASS	json:records	153	200	606222	
+JO99_USJAIL_ZP_SOMERSET_SO_ME_SEARCH	https://somerset-so-me.zuercherportal.com/api/portal/inmates/load	PASS	json:records	2	200	6663	
+JO99_USJAIL_ZP_STCHARLES_SO_LA	https://stcharles-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	169	200	654744	
+JO99_USJAIL_ZP_STCHARLES_SO_LA_SEARCH	https://stcharles-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	3424	
+JO99_USJAIL_ZP_STEPHENSON_SO_IL	https://stephenson-so-il.zuercherportal.com/api/portal/inmates/load	PASS	json:records	75	200	329115	
+JO99_USJAIL_ZP_STEPHENSON_SO_IL_SEARCH	https://stephenson-so-il.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	4995	
+JO99_USJAIL_ZP_STJAMES_SO_LA	https://stjames-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	69	200	362792	
+JO99_USJAIL_ZP_STJAMES_SO_LA_SEARCH	https://stjames-so-la.zuercherportal.com/api/portal/inmates/load	PASS	json:records	3	200	15621	
+JO99_USJAIL_ZP_SUTTER_SO_CA	https://sutter-so-ca.zuercherportal.com/api/portal/inmates/load	PASS	json:records	226	200	148581	
+JO99_USJAIL_ZP_SUTTER_SO_CA_SEARCH	https://sutter-so-ca.zuercherportal.com/api/portal/inmates/load	PASS	json:records	1	200	827	
+JO99_USJAIL_ZP_UNION_SO_SC	https://union-so-sc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	88	200	335776	
+JO99_USJAIL_ZP_UNION_SO_SC_SEARCH	https://union-so-sc.zuercherportal.com/api/portal/inmates/load	PASS	json:records	5	200	17454	
+JO99_USJAIL_ZP_WASHINGTON_SO_TN	https://washington-so-tn.zuercherportal.com/api/portal/inmates/load	PASS	json:records	468	200	1911242	
+JO99_USJAIL_ZP_WASHINGTON_SO_TN_SEARCH	https://washington-so-tn.zuercherportal.com/api/portal/inmates/load	PASS	json:records	6	200	24275	
+JO99_USJAIL_NW_WALTON_FL	https://nwscorrections.waltonso.org/NewWorld.InmateInquiry/WaltonCounty?InCustody=True&Page=1	PASS	html-table	100	200	65571	header=Photo|Name|Subject Number|In Custody|Scheduled Release Date|Gender|Date of Birth|Height
+JO99_USJAIL_NW_WALTON_FL_SEARCH	https://nwscorrections.waltonso.org/NewWorld.InmateInquiry/WaltonCounty?Name=SMITH&Page=1	PASS	html-table	4	200	6158	header=Photo|Name|Subject Number|In Custody|Scheduled Release Date|Gender|Date of Birth|Height
+JO99_USJAIL_NW_CAMDEN_GA	http://66.222.93.2/NewWorld.InmateInquiry/CamdenCounty?InCustody=True&Page=1	PASS	html-table	100	200	54088	header=Name|Subject Number|In Custody|Scheduled Release Date|Race|Gender|Height|Weight
+JO99_USJAIL_NW_CAMDEN_GA_SEARCH	http://66.222.93.2/NewWorld.InmateInquiry/CamdenCounty?Name=SMITH&Page=1	PASS	html-table	100	200	50033	header=Name|Subject Number|In Custody|Scheduled Release Date|Race|Gender|Height|Weight
+JO99_USJAIL_NE_DCS_ACTIVE_INMATES	https://dcs-inmatesearch.ne.gov/Corrections/InmateExcelDownloadActiveRetrievalServlet	PASS	xlsx:Record Type 1	8614	200	3140526	header=ID NUMBER|COMMITTED LAST NAME|FIRST NAME|MIDDLE NAME|NAME EXTENSION|LEGAL LAST NAME|FIRST NAME|MIDDL
+JO99_USJAIL_NE_DCS_ACTIVE_OFFENSES	https://dcs-inmatesearch.ne.gov/Corrections/InmateExcelDownloadActiveRetrievalServlet	PASS	xlsx:Record Type 2	22945	200	3140526	header=ID NUMBER|OFFENSE MINIMUM YEAR OR TERM|MINIMUM MONTH|MINIMUM DAY|OFFENSE MAXIMUM YEAR OR TERM|MAXIMU
+JO99_USJAIL_NE_DCS_ALL_INMATES	https://dcs-inmatesearch.ne.gov/Corrections/InmateExcelRetrievalServlet	PASS	xlsx:Record Type 1	85554	200	26027233	header=ID NUMBER|COMMITTED LAST NAME|FIRST NAME|MIDDLE NAME|NAME EXTENSION|LEGAL LAST NAME|FIRST NAME|MIDDL
+JO99_USJAIL_NE_DCS_ALL_OFFENSES	https://dcs-inmatesearch.ne.gov/Corrections/InmateExcelRetrievalServlet	PASS	xlsx:Record Type 2	158894	200	26027233	header=ID NUMBER|OFFENSE MINIMUM YEAR OR TERM|MINIMUM MONTH|MINIMUM DAY|OFFENSE MAXIMUM YEAR OR TERM|MAXIMU
+JO99_USJAIL_SC_SCDC_INMATE_SEARCH	https://public.doc.state.sc.us/scdc-public/inmateSearch.do?lastName=ZIMMERMAN&firstName=&scdcId=&sid=&phoneticMatch=	PASS	json:.	3	200	14266	
+JO99_USJAIL_SC_SCDC_INMATE_BY_ID	https://public.doc.state.sc.us/scdc-public/inmateSearch.do?lastName=&firstName=&scdcId=00367664&sid=&phoneticMatch=	FILTER_UNCHECKED	json:.	1	200	4504	impossible-entity request came back UNPARSEABLE (200 declared array_path but body is not JSON); the comparison was not made
+JO99_USJAIL_NC_DAC_OFFENDER_SEARCH	https://webapps.doc.state.nc.us/opi/offendersearch.do?method=list&searchLastName=ZIMMERMAN&searchFirstName=&activeFilter=1&searchOffenderId=	PASS	html-table	24	200	31276	header=Offender Number|Last Name|Name Suffix|First Name|Middle Name|Gender|Race|Birth Date
+JO99_USJAIL_NC_DAC_OFFENDER_BY_NUMBER	https://webapps.doc.state.nc.us/opi/offendersearch.do?method=list&searchLastName=&searchFirstName=&activeFilter=1&searchOffenderId=0053794	FILTER_UNCHECKED	html-table	1	200	8129	impossible-entity request came back KEY_MISSING (200 keys ['Last Name', 'First Name', 'Middle Name', 'Offender Nu); the comparison was not made
+JO99_USJAIL_ID_IDOC_RESIDENT_SEARCH	https://www.idoc.idaho.gov/resident-client-search/?last_name=SMITH&first_name=&number=	PASS	html-table	10	200	167143	header=IDOC Number|Last Name|First|Middle Name|Birth Year|Status
+JO99_USJAIL_ID_IDOC_BY_NUMBER	https://www.idoc.idaho.gov/resident-client-search/?last_name=&first_name=&number=41703	PASS	html-table	1	200	127401	header=Offense|Sentencing County|Case No.|Status**|Released to Supervision*|Sentence Satisfaction Date
+JO99_USJAIL_CT_DOC_INMATE_SEARCH	https://www.ctinmateinfo.state.ct.us/resultsupv.asp	PASS	html-table	120	200	28627	header=Number|Inmate Name|Date of Birth|Facility
+JO99_USJAIL_CT_DOC_INMATE_BY_NUMBER	https://www.ctinmateinfo.state.ct.us/resultsupv.asp	PASS	html-table	2	200	9105	header=Number|Inmate Name|Date of Birth|Facility
+JO99_USJAIL_IA_DOC_OFFENDERS_ALL	https://doc-search.iowa.gov/api/offender/GetOffenderListAjax	PASS	json:data	1000	200	83393	
+JO99_USJAIL_IA_DOC_OFFENDER_SEARCH	https://doc-search.iowa.gov/api/offender/GetOffenderListAjax	PASS	json:data	1000	200	82407	
+JO99_USJAIL_IA_DOC_OFFENDER_BY_NUMBER	https://doc-search.iowa.gov/api/offender/GetOffenderListAjax	PASS	json:data	1	200	140	
+JO99_USJAIL_IA_DOC_OFFENDER_BY_OFFENSE	https://doc-search.iowa.gov/api/offender/GetOffenderListAjax	PASS	json:data	810	200	68260	
+JO99_USJAIL_TX_TDCJ_HVD_NOVEMBER_2026_SEARCH	https://data.texas.gov/resource/wwzw-5pne.json?$q=ZIMMERMAN&$select=:*,*&$order=:id&$limit=1000	PASS	json:.	14	200	10660	
+JO99_USJAIL_TX_TDCJ_HVD_SEPTEMBER_2026_SEARCH	https://data.texas.gov/resource/hvxs-nxwv.json?$q=ZIMMERMAN&$select=:*,*&$order=:id&$limit=1000	PASS	json:.	13	200	10009	
+JO99_USJAIL_TX_TDCJ_HVD_OCTOBER_2026_SEARCH	https://data.texas.gov/resource/2kim-9pia.json?$q=ZIMMERMAN&$select=:*,*&$order=:id&$limit=1000	PASS	json:.	13	200	10001	
+JO99_USJAIL_TX_TDCJ_HVD_AUGUST_2026_SEARCH	https://data.texas.gov/resource/8v6z-ni96.json?$q=ZIMMERMAN&$select=:*,*&$order=:id&$limit=1000	PASS	json:.	14	200	10773	
+JO99_USJAIL_TX_TDCJ_HVD_JULY_2026_SEARCH	https://data.texas.gov/resource/32nq-da63.json?$q=ZIMMERMAN&$select=:*,*&$order=:id&$limit=1000	PASS	json:.	13	200	9980	
+JO99_USJAIL_TX_TDCJ_HVD_JUNE_2026_SEARCH	https://data.texas.gov/resource/2cmf-hday.json?$q=ZIMMERMAN&$select=:*,*&$order=:id&$limit=1000	PASS	json:.	12	200	9218	
+JO99_USJAIL_TX_TDCJ_HVD_NOVEMBER_2026	https://data.texas.gov/resource/wwzw-5pne.json?$select=:*,*&$order=:id&$limit=200	PASS	json:.	200	200	152157	
+JO99_USJAIL_TX_TDCJ_RELEASES_FY2026	https://data.texas.gov/resource/c2qb-cmu5.json?$select=:*,*&$order=:id&$limit=200	PASS	json:.	200	200	99288	
+JO99_USJAIL_TX_TDCJ_RELEASES_FY2024	https://data.texas.gov/resource/5n6q-4r86.json?$select=:*,*&$order=:id&$limit=200	PASS	json:.	200	200	104045	
+JO99_USJAIL_TX_TDCJ_RELEASES_FY2021	https://data.texas.gov/resource/dz6j-jzdt.json?$select=:*,*&$order=:id&$limit=200	PASS	json:.	200	200	98197	
+JO99_USJAIL_TX_TDCJ_RELEASES_FY2020	https://data.texas.gov/resource/htfi-jkdg.json?$select=:*,*&$order=:id&$limit=200	PASS	json:.	200	200	96130	
+JO99_USJAIL_TX_TDCJ_RELEASES_FY2019	https://data.texas.gov/resource/3w3b-hsqs.json?$select=:*,*&$order=:id&$limit=200	PASS	json:.	200	200	97997	

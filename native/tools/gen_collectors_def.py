@@ -256,6 +256,14 @@ OVERRIDES = {
     "hp3b102_jpcorp": "grp_corporate", "hp3b102_jplegal2": "grp_legal",
     "hp3b102_jpprop": "grp_geo", "hp3b102_jplic": "grp_legal",
     "hp3b102_jpproc": "grp_procurement",
+    # Batch 99: US-vantage rows (restored batch 95 rows, registries, courts, jails, records).
+    "hp3b99_usrestore": "grp_safety", "hp3b99_ussexoff": "grp_safety",
+    "hp3b99_usjail": "grp_safety", "hp3b99_uscourts": "grp_legal",
+    "hp3b99_usrecords": "grp_government",
+    # Batch 103: global entity pivots by region.
+    "hp3b103_africa": "grp_government", "hp3b103_latam": "grp_procurement",
+    "hp3b103_measia": "grp_government", "hp3b103_asiaoce": "grp_corporate",
+    "hp3b103_eeurope": "grp_procurement",
     # Universities are Science by the group definition above (itgov_universita,
     # frgov_enseignement, hp3b41_jpuniwp, hp3b42_jpcptuni all are); hp3b57_jpedu is
     # 1,151 of 1,160 *.ac.jp university/college sites and had gone to Education
@@ -753,6 +761,16 @@ LABELS_AUDIT = {
     "hp3b102_jpprop": "Japan — property, land and public auction registers (batch 102)",
     "hp3b102_jplic": "Japan — license, permit and professional registers (batch 102)",
     "hp3b102_jpproc": "Japan — procurement awards, tenders and public contracts (batch 102)",
+    "hp3b99_usrestore": "USA — batch 95 US rows restored from a US vantage: jail rosters, registries, wanted lists, court feeds (batch 99)",
+    "hp3b99_ussexoff": "USA — state sex-offender registry searches and map services (batch 99)",
+    "hp3b99_uscourts": "USA — court case searches, opinion feeds, PACER RSS, attorney discipline (batch 99)",
+    "hp3b99_usjail": "USA — jail rosters, inmate and state DOC offender searches (batch 99)",
+    "hp3b99_usrecords": "USA — county parcel-owner searches, state licence, contract, lobbying, charity and campaign-finance records (batch 99)",
+    "hp3b103_africa": "Africa — parliament, municipal finance, procurement, statistics catalogues, regulator and press searches (batch 103)",
+    "hp3b103_latam": "Latin America — procurement, company, sanctions, registers and public-servant searches (batch 103)",
+    "hp3b103_measia": "Middle East & South Asia — legislatures, budgets, courts, insolvency, procurement and registers (batch 103)",
+    "hp3b103_asiaoce": "East & Southeast Asia, Oceania — company, charity, legislature, licence and procurement searches (batch 103)",
+    "hp3b103_eeurope": "Eastern Europe, Central Asia & multilateral institutions — procurement, World Bank finances, aid flows and registers (batch 103)",
     "hp3b63_euods": "Europe — OpenDataSoft open-data datasets (batch 63)",
     "hp3b32_jparcgis": "Japan — local-government GIS: hydrants, permits, sensors (batch 32)",
     # government websites and feeds
@@ -921,6 +939,7 @@ LABELS_AUDIT = {
     "hp3b83_ckan": "World — CKAN datastore tables of every portal already read (batch 83)",
     "hp3b92_ckan": "Japan — BODIK municipal CKAN datastore tables, one or more per publishing body (batch 92)",
     "hp3b96_ckan": "Japan — BODIK municipal CKAN datastore tables, second tranche (batch 96)",
+    "hp3b104_ckan": "Japan — BODIK municipal CKAN datastore tables, third tranche (batch 104)",
     "hp3b21_austrialaw": "Austria — RIS legislation (batch 21)",
     "hp3b21_delaw": "Germany — Rechtsinformationsportal legislation (batch 21)",
     "hp3b22_breachcat": "Data-protection decisions (GDPRhub) & breach databases (batch 22)",

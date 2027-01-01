@@ -67,14 +67,14 @@ COLLECTOR("grp_unassigned", "Unassigned — add to core/collectors.def", "未分
           "Collectors the registry carries that collectors.def does not list yet. Should be empty.", NULL)
 
 /* ── collectors (parent = group) ─────────────────────────────────────── */
-/* Government & public administration: 196 collector(s), 42684 sources */
+/* Government & public administration: 199 collector(s), 43645 sources */
 COLLECTOR("frgov_mairies", "France — mairies (municipal councils)", "フランス — 市町村役場", "Town halls (mairies, mairies déléguées) from the service-public.fr local directory; municipal news feeds.", "grp_government")  /* 6185 src; local-gov 6185 */
 COLLECTOR("hp3b95_cnrecords", "China — government disclosure directories (Guangdong gkmlpt), bankruptcy & credit records (batch 95)", "中国 政府情報公開目録（広東）・破産・信用記録", NULL, "grp_government")  /* 4630 src; government 4617, legal 13 */
 COLLECTOR("hp3b95_euopen", "Europe — EU agencies, parliaments, statistics, registers & geo (batch 95)", "欧州 EU機関・議会・統計・登録簿・地理", NULL, "grp_government")  /* 2028 src; statistics 1002, geo 428, government 216 */
 COLLECTOR("hp3b44_ukgov", "United Kingdom — councils, parish & town councils (batch 44)", NULL, NULL, "grp_government")  /* 1714 src; government 1714 */
 COLLECTOR("hp3b95_usrecords", "USA — licences, discipline, Medicare enrolment, campaign finance, business & property records (batch 95)", "米国 免許・懲戒・メディケア・政治資金・企業・不動産記録", NULL, "grp_government")  /* 1692 src; government 642, property 447, politics 280 */
 COLLECTOR("hp3b95_jpopen", "Japan — labour bureaus, JMA, transit, coordinate pivots, municipal & academic feeds (batch 95)", "日本 労働局・気象庁・交通・座標・自治体・大学フィード", NULL, "grp_government")  /* 1683 src; government 1191, weather 218, academic 190 */
-COLLECTOR("us_local", "United States — local", NULL, NULL, "grp_government")  /* 1574 src; local-gov 688, government 669, business 54 */
+COLLECTOR("us_local", "United States — local", NULL, NULL, "grp_government")  /* 1576 src; local-gov 688, government 671, business 54 */
 COLLECTOR("hp3b95_ukopen", "UK — Parliament, legislation, statistics & planning (batch 95)", "英国 議会・法令・統計・都市計画", NULL, "grp_government")  /* 1431 src; government 598, local-gov 222, international 213 */
 COLLECTOR("usgov_cities", "United States — cities & towns (.gov)", "米国 — 市・町", "City and town sites from the .gov registry.", "grp_government")  /* 1167 src; government 1167 */
 COLLECTOR("hp3b43_jprss", "Japan — municipal & prefectural RSS feeds (batch 43)", NULL, NULL, "grp_government")  /* 1151 src; government 1151 */
@@ -85,6 +85,7 @@ COLLECTOR("us_gis_elections_admin", "United States GIS — elections, precincts 
 COLLECTOR("hp3b68_asia", "asia (batch 68)", NULL, NULL, "grp_government")  /* 772 src; government 388, corporate 272, news 43 */
 COLLECTOR("itgov_comuni", "Italy — comuni (municipalities)", "イタリア — 市町村", NULL, "grp_government")  /* 658 src; local-gov 658 */
 COLLECTOR("hp3b95_caopen", "Canada — federal & provincial open information, Parliament (batch 95)", "カナダ 連邦・州の公開情報・議会", NULL, "grp_government")  /* 653 src; government 560, energy 54, environment 24 */
+COLLECTOR("hp3b99_usrecords", "USA — county parcel-owner searches, state licence, contract, lobbying, charity and campaign-finance records (batch 99)", NULL, NULL, "grp_government")  /* 634 src; property 518, government 90, corporate 16 */
 COLLECTOR("frgov_services_citoyens", "France — citizen, youth & employment information services", "フランス — 市民・若者・雇用情報窓口", "Missions locales, Info Jeunes, CIO/BIO, maisons de l'emploi, France services, France Rénov', GRETA.", "grp_government")  /* 598 src; government 598 */
 COLLECTOR("hp3b57_jpmuni", "Japan — municipal & town websites (batch 57)", NULL, NULL, "grp_government")  /* 592 src; government 592 */
 COLLECTOR("hp3b95_usfed", "USA — federal agency search pivots and register feeds (batch 95)", "米国 連邦機関の検索・登録簿", NULL, "grp_government")  /* 518 src; health 156, economy 152, research 65 */
@@ -98,6 +99,7 @@ COLLECTOR("hp3b63_euods_government", "OpenDataSoft (Europe, b63): government, el
 COLLECTOR("hp3b74_socrata_government", "Socrata (b74): government, elections & councils datasets", "Socrata (b74): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 289 src; open-data 289 */
 COLLECTOR("usgov_counties", "United States — counties & parishes (.gov)", "米国 — 郡", NULL, "grp_government")  /* 286 src; government 286 */
 COLLECTOR("uk_gov_agencies_bodies", "UK — agencies & public bodies", "英国 — 機関・公的団体", NULL, "grp_government")  /* 276 src; government 271, regulator 5 */
+COLLECTOR("hp3b103_africa", "Africa — parliament, municipal finance, procurement, statistics catalogues, regulator and press searches (batch 103)", NULL, NULL, "grp_government")  /* 262 src; news 110, government 71, finance 22 */
 COLLECTOR("hp3b64_ods_government", "OpenDataSoft (b64): government, elections & councils datasets", "OpenDataSoft (b64): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 245 src; open-data 245 */
 COLLECTOR("hp3b65_ods_government", "OpenDataSoft (b65): government, elections & councils datasets", "OpenDataSoft (b65): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 236 src; open-data 236 */
 COLLECTOR("us_government", "United States — government", NULL, NULL, "grp_government")  /* 195 src; government 195 */
@@ -146,6 +148,7 @@ COLLECTOR("hp3b19_apac", "Asia-Pacific — environment portals & city monitors (
 COLLECTOR("hp3b25_jpmunireserve", "Japan — municipal update feeds, reserve set (batch 25)", NULL, NULL, "grp_government")  /* 74 src; government 74 */
 COLLECTOR("hp3b28_jpindustry", "Japan — labour bureaus, statistics pages & subsidies (batch 28)", NULL, NULL, "grp_government")  /* 73 src; labor 47, commerce 18, procurement 5 */
 COLLECTOR("hp3b94_unions", "World — more feeds labour unions declare on their own homepages (batch 94)", NULL, NULL, "grp_government")  /* 70 src; labour 70 */
+COLLECTOR("hp3b103_measia", "Middle East & South Asia — legislatures, budgets, courts, insolvency, procurement and registers (batch 103)", NULL, NULL, "grp_government")  /* 63 src; politics 19, legal 10, local-gov 7 */
 COLLECTOR("wdgov_local_regional", "World — local & regional governments", "世界 — 地方政府", NULL, "grp_government")  /* 61 src; government 61 */
 COLLECTOR("hp3b64_ckands_government", "CKAN datastore (b64): government, elections & councils datasets", "CKAN datastore (b64): 行政・選挙・議会データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_government")  /* 60 src; open-data 60 */
 COLLECTOR("hp3b69_wwgovwp", "World — government bodies, WordPress collections on hosts already read (batch 69)", NULL, NULL, "grp_government")  /* 58 src; government 58 */
@@ -265,7 +268,7 @@ COLLECTOR("pk_politics", "Pakistan — politics", NULL, NULL, "grp_government") 
 COLLECTOR("usgov_other", "United States — other .gov (untyped)", "米国 — その他 .gov", NULL, "grp_government")  /* 1 src; government 1 */
 COLLECTOR("world_gis_elections_admin", "World / publisher not attributable GIS — elections, precincts & wards", "世界・提供者不明 GIS — 選挙・投票区", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_government")  /* 1 src; government 1 */
 
-/* Law, courts, legislation & IP: 48 collector(s), 7944 sources */
+/* Law, courts, legislation & IP: 49 collector(s), 7993 sources */
 COLLECTOR("hp3b95_uscourts", "USA — court opinions, dockets & oral arguments (batch 95)", "米国 判決・訴訟記録・口頭弁論", NULL, "grp_legal")  /* 1983 src; legal 1983 */
 COLLECTOR("itgov_ordini", "Italy — professional orders & colleges", "イタリア — 職業団体", "Ordini and collegi of physicians, engineers, architects, accountants, nurses; notarial councils.", "grp_legal")  /* 746 src; legal 746 */
 COLLECTOR("hp3b95_eueast", "Nordics & Central/Eastern Europe — court decisions, case registers & gazettes (batch 95)", "北欧・中東欧 判決・事件登録・官報", NULL, "grp_legal")  /* 582 src; legal 575, police 7 */
@@ -286,6 +289,7 @@ COLLECTOR("hp3b102_jplic", "Japan — license, permit and professional registers
 COLLECTOR("wdgov_legislatures_courts", "World — legislatures & courts", "世界 — 議会・裁判所", NULL, "grp_legal")  /* 71 src; government 71 */
 COLLECTOR("hp3b19_legalip", "Legal & IP — IETF IPR disclosures, land-registry linked data (batch 19)", NULL, NULL, "grp_legal")  /* 63 src; legal 25, reference 20, telecom 14 */
 COLLECTOR("hp3b29b_deepweb", "US state licensing, discipline & contract registers (batch 29)", NULL, NULL, "grp_legal")  /* 54 src; legal 20, licensing 12, procurement 8 */
+COLLECTOR("hp3b99_uscourts", "USA — court case searches, opinion feeds, PACER RSS, attorney discipline (batch 99)", NULL, NULL, "grp_legal")  /* 49 src; legal 49 */
 COLLECTOR("hp3b28_jpcourt", "Japan — dispute-resolution, arbitration & recall cases (batch 28)", NULL, NULL, "grp_legal")  /* 41 src; disciplinary 18, legal-record 14, dispute-resolution 7 */
 COLLECTOR("hp3b45_jpwporg", "Japan — associations & professional bodies, WordPress collections (batch 45)", "日本 団体・士業 WordPress", NULL, "grp_legal")  /* 24 src; organization 11, disciplinary 6, directory 3 */
 COLLECTOR("fr_legal", "France — legal", NULL, NULL, "grp_legal")  /* 19 src; legal 19 */
@@ -315,7 +319,7 @@ COLLECTOR("nl_legal", "Netherlands — legal", NULL, NULL, "grp_legal")  /* 1 sr
 COLLECTOR("ph_legal", "Philippines — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 COLLECTOR("sk_legal", "Slovakia — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 
-/* Companies, finance & markets: 114 collector(s), 8042 sources */
+/* Companies, finance & markets: 115 collector(s), 8149 sources */
 COLLECTOR("hp3b49_jpwpcci", "Japan — chambers of commerce & industry (batch 49)", "日本 商工会議所", NULL, "grp_corporate")  /* 1021 src; business 1021 */
 COLLECTOR("hp3b42_jpcptcorp", "Japan — company sites, WordPress custom post types (batch 42)", "日本 企業サイト カスタム投稿", NULL, "grp_corporate")  /* 905 src; corporate 905 */
 COLLECTOR("hp3b95_filings", "Corporate filings, exchange disclosures, central-bank data & crypto (batch 95)", "企業開示・取引所開示・中央銀行データ・暗号資産", NULL, "grp_corporate")  /* 651 src; finance 651 */
@@ -334,6 +338,7 @@ COLLECTOR("hp3b45_jpwpcorp", "Japan — company sites, WordPress collections (ba
 COLLECTOR("hp3b69_jpcorp", "Japan — companies (airports, makers, regional firms), WordPress collections (batch 69)", NULL, NULL, "grp_corporate")  /* 116 src; corporate 116 */
 COLLECTOR("hp3b64_ods_economy", "OpenDataSoft (b64): economy & business datasets", "OpenDataSoft (b64): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 113 src; open-data 113 */
 COLLECTOR("igo_companies_blogs", "Companies & studios (filed with IGOs by Wikidata class)", "企業・スタジオ", "Game studios, publishers and company blogs Wikidata classed as think tanks.", "grp_corporate")  /* 109 src; commercial 109 */
+COLLECTOR("hp3b103_asiaoce", "East & Southeast Asia, Oceania — company, charity, legislature, licence and procurement searches (batch 103)", NULL, NULL, "grp_corporate")  /* 107 src; corporate-registry 27, professional-register 10, health-register 9 */
 COLLECTOR("hp3b25_jpbizreg", "Japan — municipal business licences & procurement notices (batch 25)", NULL, NULL, "grp_corporate")  /* 104 src; government 51, business 24, health 19 */
 COLLECTOR("hp3b19_finance", "Finance — business registers, exchanges & gazette notices (batch 19)", NULL, NULL, "grp_corporate")  /* 102 src; corporate 66, economy 27, legal 4 */
 COLLECTOR("hp3b64_ckands_economy", "CKAN datastore (b64): economy & business datasets", "CKAN datastore (b64): 経済・事業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_corporate")  /* 95 src; open-data 95 */
@@ -431,10 +436,12 @@ COLLECTOR("vn_finance", "Vietnam — finance", NULL, NULL, "grp_corporate")  /* 
 COLLECTOR("za_company-registry", "South Africa — company registry", NULL, NULL, "grp_corporate")  /* 1 src; company-registry 1 */
 COLLECTOR("zm_company-registry", "Zambia — company registry", NULL, NULL, "grp_corporate")  /* 1 src; company-registry 1 */
 
-/* Procurement, aid & public spending: 64 collector(s), 2734 sources */
+/* Procurement, aid & public spending: 66 collector(s), 3578 sources */
 COLLECTOR("hp3b74_socrata_budget", "Socrata (b74): budgets, spending & contracts datasets", "Socrata (b74): 予算・支出・契約データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_procurement")  /* 661 src; open-data 661 */
+COLLECTOR("hp3b103_latam", "Latin America — procurement, company, sanctions, registers and public-servant searches (batch 103)", NULL, NULL, "grp_procurement")  /* 485 src; government 119, corporate 98, regulatory 94 */
 COLLECTOR("hp3b67_socrata_budget", "Socrata (b67): budgets, spending & contracts datasets", "Socrata (b67): 予算・支出・契約データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_procurement")  /* 442 src; open-data 442 */
 COLLECTOR("hp3b66_socrata_budget", "Socrata (b66): budgets, spending & contracts datasets", "Socrata (b66): 予算・支出・契約データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_procurement")  /* 412 src; open-data 412 */
+COLLECTOR("hp3b103_eeurope", "Eastern Europe, Central Asia & multilateral institutions — procurement, World Bank finances, aid flows and registers (batch 103)", NULL, NULL, "grp_procurement")  /* 359 src; government 277, finance 46, procurement 32 */
 COLLECTOR("hp3b63_euods_budget", "OpenDataSoft (Europe, b63): budgets, spending & contracts datasets", "OpenDataSoft (Europe, b63): 予算・支出・契約データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_procurement")  /* 227 src; open-data 227 */
 COLLECTOR("hp3b64_ods_budget", "OpenDataSoft (b64): budgets, spending & contracts datasets", "OpenDataSoft (b64): 予算・支出・契約データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_procurement")  /* 180 src; open-data 180 */
 COLLECTOR("hp3b64_ckands_budget", "CKAN datastore (b64): budgets, spending & contracts datasets", "CKAN datastore (b64): 予算・支出・契約データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_procurement")  /* 133 src; open-data 133 */
@@ -497,7 +504,7 @@ COLLECTOR("pa_public-finance", "Panama — public finance", NULL, NULL, "grp_pro
 COLLECTOR("pk_anti-corruption", "Pakistan — anti corruption", NULL, NULL, "grp_procurement")  /* 1 src; anti-corruption 1 */
 COLLECTOR("pl_procurement", "Poland — procurement", NULL, NULL, "grp_procurement")  /* 1 src; procurement 1 */
 
-/* Open data portals & statistics: 112 collector(s), 145497 sources */
+/* Open data portals & statistics: 113 collector(s), 146974 sources */
 COLLECTOR("hp3b75_ckan", "World — CKAN datastore tables of every portal already read (batch 75)", NULL, NULL, "grp_opendata")  /* 17203 src; open-data 17203 */
 COLLECTOR("hp3b82_ckan", "World — CKAN datastore tables of every portal already read (batch 82)", NULL, NULL, "grp_opendata")  /* 17120 src; open-data 17120 */
 COLLECTOR("hp3b76_ckan", "World — CKAN datastore tables of every portal already read (batch 76)", NULL, NULL, "grp_opendata")  /* 17051 src; open-data 17051 */
@@ -508,6 +515,7 @@ COLLECTOR("hp3b80_ckan", "World — CKAN datastore tables of every portal alread
 COLLECTOR("hp3b83_ckan", "World — CKAN datastore tables of every portal already read (batch 83)", NULL, NULL, "grp_opendata")  /* 8305 src; open-data 8305 */
 COLLECTOR("hp3b74_socrata", "World — Socrata datasets of every portal not yet read (batch 74)", NULL, NULL, "grp_opendata")  /* 6683 src; open-data 6683 */
 COLLECTOR("hp3b71_socrata", "socrata (batch 71)", NULL, NULL, "grp_opendata")  /* 2745 src; open-data 2745 */
+COLLECTOR("hp3b104_ckan", "Japan — BODIK municipal CKAN datastore tables, third tranche (batch 104)", NULL, NULL, "grp_opendata")  /* 1477 src; open-data 1477 */
 COLLECTOR("hp3b67_socrata", "socrata (batch 67)", NULL, NULL, "grp_opendata")  /* 1383 src; open-data 1383 */
 COLLECTOR("hp3b66_socrata", "socrata (batch 66)", NULL, NULL, "grp_opendata")  /* 963 src; open-data 963 */
 COLLECTOR("hp3b95_fropen", "France — open data: risks, geo, water, research, culture & transport (batch 95)", "フランス オープンデータ（リスク・地理・水・研究・文化・交通）", NULL, "grp_opendata")  /* 911 src; government 273, environment 180, finance 113 */
@@ -1074,7 +1082,7 @@ COLLECTOR("ph_geography", "Philippines — geography", NULL, NULL, "grp_geo")  /
 COLLECTOR("br_geography", "Brazil — geography", NULL, NULL, "grp_geo")  /* 2 src; geography 2 */
 COLLECTOR("osm", "OpenStreetMap — taginfo & changesets", "OpenStreetMap タグ・変更セット", NULL, "grp_geo")  /* 2 src; civilian 2 */
 
-/* Crime, policing, defense & conflict: 42 collector(s), 4838 sources */
+/* Crime, policing, defense & conflict: 45 collector(s), 4987 sources */
 COLLECTOR("jp_gis_safety_emergency", "Japan GIS — emergency, evacuation, fire, police & crashes", "日本 GIS — 避難・消防・警察・事故", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_safety")  /* 751 src; safety 563, geospatial 152, transport 21 */
 COLLECTOR("hp3b74_socrata_safety", "Socrata (b74): safety, police & justice datasets", "Socrata (b74): 安全・警察・司法データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_safety")  /* 467 src; open-data 467 */
 COLLECTOR("us_gis_safety_emergency", "United States GIS — emergency, evacuation, fire, police & crashes", "米国 GIS — 避難・消防・警察・事故", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_safety")  /* 466 src; safety 321, geospatial 122, transport 11 */
@@ -1091,10 +1099,12 @@ COLLECTOR("hp3b65_ckands_safety", "CKAN datastore (b65): safety, police & justic
 COLLECTOR("geopolitics", "Geopolitics, defence & conflict", "地政学・防衛・紛争", NULL, "grp_safety")  /* 102 src; defence 32, advisory 18, conflict 18 */
 COLLECTOR("hp30tokyo_tokyocrime", "Tokyo — crime and police", "東京 犯罪・警察", NULL, "grp_safety")  /* 82 src; police 82 */
 COLLECTOR("hp3b64_ckands_safety", "CKAN datastore (b64): safety, police & justice datasets", "CKAN datastore (b64): 安全・警察・司法データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_safety")  /* 82 src; open-data 82 */
+COLLECTOR("hp3b99_usjail", "USA — jail rosters, inmate and state DOC offender searches (batch 99)", NULL, NULL, "grp_safety")  /* 76 src; police 76 */
 COLLECTOR("hp3b66_ckands_safety", "CKAN datastore (b66): safety, police & justice datasets", "CKAN datastore (b66): 安全・警察・司法データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_safety")  /* 68 src; open-data 68 */
 COLLECTOR("hp3b19_defence", "Defence & safety — NRC reports, defence-authority publications, export controls (batch 19)", NULL, NULL, "grp_safety")  /* 66 src; government 32, legal 13, energy 6 */
 COLLECTOR("uk_gov_justice_police", "UK — police, courts & justice bodies", "英国 — 警察・司法", NULL, "grp_safety")  /* 63 src; government 61, regulator 2 */
 COLLECTOR("wdgov_police_security", "World — police, defence & security services", "世界 — 警察・防衛・治安", NULL, "grp_safety")  /* 54 src; government 54 */
+COLLECTOR("hp3b99_ussexoff", "USA — state sex-offender registry searches and map services (batch 99)", NULL, NULL, "grp_safety")  /* 50 src; police 50 */
 COLLECTOR("defense", "Defense", "防衛", NULL, "grp_safety")  /* 44 src; defense 40,  4 */
 COLLECTOR("hp3b28_jppolice", "Japan — police notices (batch 28)", "日本 警察情報", NULL, "grp_safety")  /* 42 src; police 37, maritime-safety 4, fraud-alert 1 */
 COLLECTOR("hp3b67_ckands_safety", "CKAN datastore (b67): safety, police & justice datasets", "CKAN datastore (b67): 安全・警察・司法データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_safety")  /* 33 src; open-data 33 */
@@ -1102,6 +1112,7 @@ COLLECTOR("crime", "Crime", "犯罪", NULL, "grp_safety")  /* 29 src; safety 19,
 COLLECTOR("hp3b64_ods_safety", "OpenDataSoft (b64): safety, police & justice datasets", "OpenDataSoft (b64): 安全・警察・司法データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_safety")  /* 26 src; open-data 26 */
 COLLECTOR("hp3b65_ods_safety", "OpenDataSoft (b65): safety, police & justice datasets", "OpenDataSoft (b65): 安全・警察・司法データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_safety")  /* 24 src; open-data 24 */
 COLLECTOR("hp3b69_jpprefpolice", "Japan — prefectural police, feeds (batch 69)", NULL, NULL, "grp_safety")  /* 23 src; police 23 */
+COLLECTOR("hp3b99_usrestore", "USA — batch 95 US rows restored from a US vantage: jail rosters, registries, wanted lists, court feeds (batch 99)", NULL, NULL, "grp_safety")  /* 23 src; police 16, legal 5, government 1 */
 COLLECTOR("conflict_press", "Conflict, defence & investigative press", "紛争・防衛・調査報道", NULL, "grp_safety")  /* 20 src; news 20 */
 COLLECTOR("ngo_rights", "NGOs, rights & press freedom", "NGO・人権・報道の自由", NULL, "grp_safety")  /* 14 src; news 13, media 1 */
 COLLECTOR("safety", "Public safety", "公共安全", NULL, "grp_safety")  /* 12 src;  11, safety 1 */
