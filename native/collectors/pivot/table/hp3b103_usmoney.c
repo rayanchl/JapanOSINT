@@ -3950,35 +3950,6 @@ static const hp_source HP3B103_USMONEY[] = {
       "the URL column shows what it resolved to then. If the page lists "
       "no such link the row fails and says so." },
 
-  { .id = "JO103_USMONEY_IRS_SOI_990_EXTRACT", .name = "IRS SOI annual extract of Form 990 financial data (every e-filed "
-      "990, newest processing year)",
-    .category = "economy", .portal = "https://www.irs.gov/statistics/soi-tax-stats-annual-extract-of-tax-exempt-organization-financial-data",
-    .record_type = "us-exempt-org-financials",
-    .tags = "\"usa\",\"irs\",\"soi\",\"nonprofit\",\"form-990\",\"financials\"",
-    .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.irs.gov/pub/irs-soi/25eoextract990.zip",
-    .collector = "hp3b103_usmoney",
-    .id_keys = "EIN+tax_pd+totrevenue+totfuncexpns+totassetsend",
-    .index_href_must = "eoextract990.zip",
-    .index_url = "https://www.irs.gov/statistics/soi-tax-stats-annual-extract-of-tax-exempt-organization-financial-data",
-    .interval = 2592000,
-    .timeout_ms = 900000,
-    .title_keys = "EIN",
-    .description = "The IRS Statistics of Income extract of the financial data on "
-      "every Form 990 processed in a year: EIN, tax period, subsection, "
-      "246 columns of Part IV checklist answers (lobbying, political "
-      "activity, donor-advised funds, foreign activity, related "
-      "organisations...), revenue by source, functional expenses, "
-      "compensation totals, assets, liabilities and net assets. 364,125 "
-      "returns in the 2025 extract (59 MB ZIP) measured 2027-01-01; "
-      "identity is EIN + tax period + total revenue + total expenses + "
-      "end-of-year assets (EIN + period alone repeats once, where an "
-      "organisation has two different returns for one period). The row "
-      "reads the SOI extract page first (index_url) and takes the first "
-      "link ending in the file name, the newest processing year (2025 "
-      "on 2027-01-01), so a new year's extract is read when the IRS "
-      "posts it; no such link fails the row honestly." },
-
   { .id = "JO103_USMONEY_IRS_SOI_990EZ_EXTRACT", .name = "IRS SOI annual extract of Form 990-EZ financial data (newest "
       "processing year)",
     .category = "economy", .portal = "https://www.irs.gov/statistics/soi-tax-stats-annual-extract-of-tax-exempt-organization-financial-data",

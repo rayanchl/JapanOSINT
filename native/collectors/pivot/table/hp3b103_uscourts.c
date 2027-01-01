@@ -2101,33 +2101,6 @@ static const hp_source HP3B103_USCOURTS[] = {
       "so the identity is citation + docket (0 collisions on the full "
       "file)." },
 
-  { .id = "JO103_USCOURTS_MSHA_INSPECTIONS", .name = "MSHA -- every mine inspection since 2000",
-    .name_ja = "米鉱山安全衛生局 全鉱山検査記録",
-    .category = "legal", .portal = "https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp",
-    .record_type = "inspection",
-    .tags = "\"usa\",\"msha\",\"dol\",\"mine-safety\",\"enforcement\"",
-    .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
-    .url = "https://arlweb.msha.gov/OpenGovernmentData/DataSets/Inspections.zip",
-    .body_keys = "ACTIVITY,MINE_ID,CONTROLLER_NAME",
-    .collector = "hp3b103_uscourts",
-    .csv_delim = "pipe",
-    .date_keys = "INSPECTION_BEGIN_DT",
-    .id_keys = "EVENT_NO",
-    .interval = 604800,
-    .timeout_ms = 600000,
-    .title_keys = "OPERATOR_NAME,EVENT_NO",
-    .description = "Every inspection event MSHA publishes (calendar years 2000 to "
-      "2026): event number, mine id, inspection begin and end dates, "
-      "controller and operator (ids and names), calendar and fiscal "
-      "year and quarter, inspecting office, activity code and "
-      "description (regular safety and health inspection, spot, hazard "
-      "complaint, accident investigation...), the mine's active and "
-      "idle sections and facilities, the air, dust and noise sample "
-      "counts, the number of inspectors, and total and on-site "
-      "inspection hours. Pipe-delimited in a ZIP (74 MB, 351 MB "
-      "unzipped), weekly. Read 2027-01-01: 1,168,538 rows, EVENT_NO "
-      "unique except one event published twice with identical values." },
-
   { .id = "JO103_USCOURTS_BOP_POPULATION_BY_FACILITY", .name = "Federal Bureau of Prisons -- inmate population of every federal "
       "facility and community-confinement category",
     .name_ja = "米連邦刑務所局 施設別収容人数",

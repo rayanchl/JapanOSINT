@@ -115,7 +115,7 @@ JO103_USMONEY_HMDA_INSTITUTION_LEI	usmoney	OK	1	1	549300FX7K8PTEQUU487	https://f
 JO103_USMONEY_HMDA_FILERS_YEAR	usmoney	OK	4797	4797		https://ffiec.cfpb.gov/v2/reporting/filers/{date-15m:%Y}
 JO103_USMONEY_IRS_990_EFILE_INDEX	usmoney	OK	673896	673896		https://apps.irs.gov/pub/epostcard/990/xml/{date:%Y}/index_{date:%Y}.csv
 JO103_USMONEY_IRS_EO_BMF_REGION2	usmoney	OK	730311	730311		https://www.irs.gov/pub/irs-soi/eo2.csv
-JO103_USMONEY_IRS_EO_BMF_REGION3	usmoney	NO_RUN_LINE	0	-1		https://www.irs.gov/pub/irs-soi/eo3.csv
+JO103_USMONEY_IRS_EO_BMF_REGION3	usmoney	OK	972661	972661		https://www.irs.gov/pub/irs-soi/eo3.csv
 JO103_USMONEY_TREAS_MTS_TABLE_6A	usmoney	OK	1500	1501		https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_6a?page%5Bsize%5D=500&sort=record_date,classification_id
 JO103_USMONEY_TREAS_MTS_RECEIPTS_OUTLAYS_DEFICIT	usmoney	OK	1500	1501		https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_receipts_outlays_deficit_surplus?page%5Bsize%5D=500&sort=record_date,src_line_nbr
 JO103_USMONEY_TREAS_MSPD_TABLE_2	usmoney	OK	1500	1501		https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_2?page%5Bsize%5D=500&sort=record_date,src_line_nbr
@@ -229,7 +229,7 @@ JO103_USMONEY_SODA_OR_CREDIT_ENHANCEMENT_FUND	usmoney	OK	38	38	COLUMBIA	https://
 JO103_USMONEY_SODA_OR_CAPITAL_ACCESS_PROGRAM	usmoney	OK	36	36	COLUMBIA	https://data.oregon.gov/resource/epi4-z7es.json?$select=*,:id&$where=(upper(lender)%20like%20upper('%25{qsql}%25')%20OR%20upper(use_of_funds)%20like%20upper('%25{qsql}%25'))&$order=:id&$limit=1000
 JO103_USMONEY_SODA_OR_CHILDCARE_INFRASTRUCTURE	usmoney	OK	3	3	ZONTEQ	https://data.oregon.gov/resource/8szb-qaae.json?$select=*,:id&$where=(upper(organization_receiving_award)%20like%20upper('%25{qsql}%25'))&$order=:id&$limit=1000
 JO103_USMONEY_SODA_CT_ONLINE_CASINO_GAMING_BY_LICENSEE	usmoney	OK	62	62	WAGERING	https://data.ct.gov/resource/imqd-at3c.json?$select=*,:id&$where=(upper(licensee)%20like%20upper('%25{qsql}%25'))&$order=:id&$limit=1000
-JO103_USMONEY_SBA_PPP_LOANS_150K_PLUS	usmoney	NO_RUN_LINE	0	-1		https://data.sba.gov/sites/default/files/distribution/SBA-OCA-2022-07-001/public_150k_plus_240930.csv
+JO103_USMONEY_SBA_PPP_LOANS_150K_PLUS	usmoney	OK	968524	968524		https://data.sba.gov/sites/default/files/distribution/SBA-OCA-2022-07-001/public_150k_plus_240930.csv
 JO103_USMONEY_SBA_RRF_GRANTS	usmoney	OK	100828	100828		https://data.sba.gov/sites/default/files/distribution/SBA-OCA-2022-09-001/rrf_foia.csv
 JO103_USMONEY_SAM_EXCLUSIONS_SEARCH	usmoney	OK	11	11	huawei	https://sam.gov/api/prod/sgs/v1/search/?index=ei&q={q}&qMode=ALL&sort=title&size=100
 JO103_USMONEY_SAM_OPPORTUNITIES_SEARCH	usmoney	OK	169	169	palantir	https://sam.gov/api/prod/sgs/v1/search/?index=opp&q={q}&qMode=ALL&sort=-modifiedDate&size=100
@@ -252,7 +252,6 @@ JO103_USMONEY_NYCCFB_CONTRIBUTIONS	usmoney	OK	259967	259967		https://www.nyccfb.
 JO103_USMONEY_NYCCFB_EXPENDITURES	usmoney	OK	51960	51960		https://www.nyccfb.info/datalibrary/2025_Expenditures.csv
 JO103_USMONEY_NYCCFB_INTERMEDIARIES	usmoney	OK	362	362		https://www.nyccfb.info/datalibrary/2025_Intermediaries.csv
 JO103_USMONEY_NYCCFB_PUBLIC_FUNDS_PAYMENTS	usmoney	OK	254	254		https://www.nyccfb.info/datalibrary/2025_Payments.csv
-JO103_USMONEY_IRS_SOI_990_EXTRACT	usmoney	NO_RUN_LINE	0	-1		https://www.irs.gov/pub/irs-soi/25eoextract990.zip
 JO103_USMONEY_IRS_SOI_990EZ_EXTRACT	usmoney	OK	210836	210836		https://www.irs.gov/pub/irs-soi/25eoextract990EZ.zip
 JO103_USMONEY_IRS_SOI_990PF_EXTRACT	usmoney	OK	125175	125175		https://www.irs.gov/pub/irs-soi/25eoextract990pf.zip
 JO103_USMONEY_OK_ETHICS_CONTRIBUTIONS_LOANS	usmoney	OK	217181	217181		https://guardian.ok.gov/PublicSite/Docs/BulkDataDownloads/{date:%Y}_ContributionLoanExtract.csv.zip
@@ -310,7 +309,7 @@ JO103_USCOURTS_FL_SENATE_BILLS	uscourts	OK	107	108		https://www.flsenate.gov/Ses
 JO103_USCOURTS_MSHA_CIVIL_PENALTY_DOCKETS	uscourts	OK	484926	484926		https://arlweb.msha.gov/OpenGovernmentData/DataSets/CivilPenaltyDocketsDecisions.zip
 JO103_USCOURTS_MSHA_MINES	uscourts	OK	92178	92178		https://arlweb.msha.gov/OpenGovernmentData/DataSets/Mines.zip
 JO103_USCOURTS_MSHA_CONTROLLER_OPERATOR_HISTORY	uscourts	OK	170790	170790		https://arlweb.msha.gov/OpenGovernmentData/DataSets/ControllerOperatorHistory.zip
-JO103_USCOURTS_MSHA_ACCIDENTS	uscourts	SLOW	0	-1		https://arlweb.msha.gov/OpenGovernmentData/DataSets/Accidents.zip
+JO103_USCOURTS_MSHA_ACCIDENTS	uscourts	OK	276548	276548		https://arlweb.msha.gov/OpenGovernmentData/DataSets/Accidents.zip
 JO103_USCOURTS_FMSHRC_ALJ_DECISIONS	uscourts	OK	159	160		https://www.fmshrc.gov/decisions/alj?page=0
 JO103_USCOURTS_FMSHRC_COMMISSION_DECISIONS	uscourts	OK	81	82		https://www.fmshrc.gov/decisions/commission?page=0
 JO103_USCOURTS_WV_SUPREME_OPINIONS	uscourts	OK	144	144		https://www.courtswv.gov/appellate-courts/supreme-court-of-appeals/opinions
@@ -365,7 +364,6 @@ JO103_USCOURTS_CO_BILLS	uscourts	OK	300	301		https://leg.colorado.gov/api/v1/bil
 JO103_USCOURTS_CO_LEGISLATORS	uscourts	OK	255	256		https://leg.colorado.gov/api/v1/legislators?per_page=100&page=1
 JO103_USCOURTS_CO_COMMITTEES	uscourts	OK	300	301		https://leg.colorado.gov/api/v1/committees?per_page=100&page=1
 JO103_USCOURTS_MSHA_CONTESTED_VIOLATIONS	uscourts	OK	454985	454985		https://arlweb.msha.gov/OpenGovernmentData/DataSets/ContestedViolations.zip
-JO103_USCOURTS_MSHA_INSPECTIONS	uscourts	NO_RUN_LINE	0	-1		https://arlweb.msha.gov/OpenGovernmentData/DataSets/Inspections.zip
 JO103_USCOURTS_BOP_POPULATION_BY_FACILITY	uscourts	OK	183	183		https://www.bop.gov/PublicInfo/execute/popreport?todo=query&output=json
 JO103_USCOURTS_WA_SPONSORS	uscourts	OK	150	150		https://wslwebservices.leg.wa.gov/SponsorService.asmx/GetSponsors?biennium={date:%Y}-{date:%y:+365}
 JO103_USCOURTS_WA_REQUESTERS	uscourts	OK	243	243		https://wslwebservices.leg.wa.gov/SponsorService.asmx/GetRequesters?biennium={date:%Y}-{date:%y:+365}

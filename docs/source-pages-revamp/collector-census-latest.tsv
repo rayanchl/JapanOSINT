@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 295584 sources)
+# collector census - ./bin/japanosint --collector-census (registry 295578 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	4	enrichment:4
@@ -234,12 +234,12 @@ hp3b102_jpproc	60	procurement:60
 hp3b102_jpprop	41	geospatial:23;government:18
 hp3b103_cnopen	163	registry:51;statistics:40;finance:26
 hp3b103_cnrec2	141	finance:111;corporate:20;regulatory:9
-hp3b103_jpcorp2	117	regulatory:38;welfare:30;procurement:18
+hp3b103_jpcorp2	115	regulatory:37;welfare:30;procurement:18
 hp3b103_jplocal	160	government:159;infrastructure:1
 hp3b103_jpscience	102	research:47;environment:40;science:15
-hp3b103_uscourts	153	legal:145;public-safety:8
+hp3b103_uscourts	152	legal:144;public-safety:8
 hp3b103_usfedreg	104	environment:61;safety:17;legal:13
-hp3b103_usmoney	180	government:162;economy:15;finance:3
+hp3b103_usmoney	177	government:160;economy:14;finance:3
 hp3b19_africa	52	research:23;government:10;reference:7
 hp3b19_apac	79	environment:22;corporate:18;government:12
 hp3b19_crypto	7	economy:5;government:2
