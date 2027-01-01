@@ -56,7 +56,10 @@ eight of them as dead sources.
 
 Exit status: 1 if any selected source came back EMITS_NOTHING, COLLISION,
 SINK_MISMATCH, NO_RUN_LINE, UNREADABLE_DB or UNREGISTERED, or if an --only id
-is not registered; else 0. SLOW and SIZE_CAPPED do not fail the run on their
+is not registered, or if NOTHING WAS MEASURED: the selection matched no source,
+or every source in it came back FETCH_FAILED, SLOW or SIZE_CAPPED (with
+--resume, the verdicts already in --out count, so an empty remainder passes);
+else 0. SLOW and SIZE_CAPPED do not fail the run on their
 own — they are "unmeasured", not "broken". FETCH_FAILED does not fail it either,
 deliberately: it is a disclosed state of the UPSTREAM (4,761 of 55,834 rows on
 the 2026-10-25 sweep), not a defect in a row, and an exit that failed on it
@@ -817,13 +820,30 @@ def emit_row(a, res):
 
 
 def already_done(path):
-    done = set()
+    """id -> verdict for every result line already in `path`."""
+    done = {}
     if path and os.path.exists(path):
         for line in io.open(path, encoding="utf-8"):
             f = line.split("\t")
             if len(f) >= 2 and f[0] != "id":
-                done.add(f[0])
+                done[f[0]] = f[1]
     return done
+
+
+# A verdict that says nothing about the row: the upstream refused, or a kill
+# line stopped the run.
+UNMEASURED = ("FETCH_FAILED", "SLOW", "SIZE_CAPPED")
+FAILING = ("EMITS_NOTHING", "COLLISION", "SINK_MISMATCH", "NO_RUN_LINE",
+           "UNREADABLE_DB", "UNREGISTERED")
+
+
+def exit_status(verdicts, missing=(), resumed=()):
+    """(exit code, nothing_measured). `verdicts` are this run's, `resumed` the
+    ones an earlier run already wrote for sources of this selection."""
+    nothing = not any(v not in UNMEASURED
+                      for v in list(verdicts) + list(resumed))
+    bad = any(v in FAILING for v in verdicts)
+    return (1 if (bad or missing or nothing) else 0), nothing
 
 
 def self_test():
@@ -927,6 +947,26 @@ def self_test():
                          "(want %s)\n"
                          % ("ok  " if got == want else "FAIL", name, rc, rows,
                             secs, got, want))
+    # The exit. A sweep that measured nothing used to pass.
+    exits = [
+        ("one healthy row",             (["OK"],), 0),
+        ("one dead row",                (["OK", "EMITS_NOTHING"],), 1),
+        ("refusals beside a reading",   (["OK", "FETCH_FAILED", "SLOW"],), 0),
+        ("nothing selected",            ([],), 1),                       # NEW
+        ("every row refused or killed",                                  # NEW
+         (["FETCH_FAILED", "SLOW", "SIZE_CAPPED"],), 1),
+        ("pods only",                   (["POD"],), 0),
+        ("gated only",                  (["GATED"],), 0),
+        ("empty --resume remainder",    ([], (), ["OK"]), 0),
+        ("refused --resume remainder",  (["FETCH_FAILED"], (), ["OK"]), 0),
+        ("an --only id is unknown",     (["OK"], {"x"}), 1),
+    ]
+    for name, args, want in exits:
+        got = exit_status(*args)[0]
+        if got != want:
+            bad += 1
+        sys.stderr.write("%s  exit: %-28s -> %d (want %d)\n"
+                         % ("ok  " if got == want else "FAIL", name, got, want))
     sys.stderr.write("self-test: %s\n" % ("%d FAILURES" % bad if bad else "ok"))
     return 1 if bad else 0
 
@@ -1100,8 +1140,10 @@ def main():
             sys.stderr.write("pods: %d maintenance lane(s) reported POD, not "
                              "run (declared kind pod/probe)\n" % len(pods))
         ids = [s[0] for s in srcs]
+        resumed = []                # verdicts of this selection already in --out
         if a.resume and a.out:
             done = already_done(a.out)
+            resumed = [done[s[0]] for s in srcs + pods if s[0] in done]
             skipped = len([i for i in ids if i in done])
             ids = [i for i in ids if i not in done]
             sys.stderr.write("resume: %d already in %s\n" % (skipped, a.out))
@@ -1124,7 +1166,7 @@ def main():
         sys.stderr.write("running %d sources, jobs=%d timeout=%ds\n"
                          % (len(ids), a.jobs, a.timeout))
         res = []
-        done_ids = already_done(a.out) if (a.resume and a.out) else set()
+        done_ids = already_done(a.out) if (a.resume and a.out) else {}
         for pid, pcoll, pival in pods:
             if pid in done_ids:
                 continue
@@ -1236,7 +1278,11 @@ def main():
     if missing:
         print("\n%d --only id(s) are not registered and were never run: %s"
               % (len(missing), ", ".join(sorted(missing))))
-    return 1 if (coll or dead or broken or missing) else 0
+    status, nothing = exit_status([r[1] for r in res], missing, resumed)
+    if nothing:
+        print("\nNOTHING WAS MEASURED: %d source(s) ran and none gave a reading. "
+              "That is not a pass." % len(res))
+    return status
 
 
 if __name__ == "__main__":

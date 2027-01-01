@@ -424,7 +424,7 @@ long pw_odata_v2_count(const cJSON *doc) {
  * total_results resultCount hits.total meta.pagination.total pagination.total
  * totalItems @odata.count odata.count result.totalResults hit totalRecords
  * total_rows totalFeatures matchedCount), plus the later spellings
- * (resultSetSize PagingInfo.Total page_metadata.* numberOfRecords RecordCount
+ * (result.total resultSetSize PagingInfo.Total page_metadata.* numberOfRecords RecordCount
  * summary.hits). `count` / `meta.count` stay opt-in through PW_TOT_COUNT: a
  * caller that passes it (jsonlist, geojson, hpengine) trusts a bare root
  * `count` (the DRF envelope); pw_walk does not and applies main's rule — a
@@ -498,6 +498,10 @@ long jo_declared_total(const cJSON *doc, long page_records,
     "@odata.count", "odata.count",
     /* The Linked Data API's envelope (lda.data.parliament.uk), 2026-10-23. */
     "result.totalResults",
+    /* CKAN's datastore_search: the table's size, beside the page's `records`.
+     * Without it a CKAN table read by pages had no total, and a server that
+     * caps `limit` below the row's page_size ended the walk in silence. */
+    "result.total",
     /* Japan Search `jps-cross`: `hit: 5409` beside a 500-record page.
      * Singular, so it does not share bare `count`'s ambiguity. */
     "hit",

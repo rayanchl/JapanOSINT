@@ -41,7 +41,8 @@ binary was stale, or the ids were typed wrong), UNPARSEABLE or NO_RUN_LINE
 printed a tally and passed — "no row drops everything" because no row ran. Now:
 
   exit 1  any DROPS_EVERYTHING, UNREGISTERED, UNPARSEABLE or NO_RUN_LINE row,
-          any malformed manifest line, or a run in which NO row was measured
+          any UID-COLLISION (records emitted, fewer stored: rule 4b), any
+          malformed manifest line, or a run in which NO row was measured
   exit 0  otherwise
 
 HTTP_<code> and TRANSPORT_FAIL are the UPSTREAM's answer, not a verdict on the
@@ -358,6 +359,16 @@ def run_one(args):
                   1 if "UID-COLLISION" in (blob or "") else 0)
 
 
+def exit_status(res, malformed, missing):
+    """The process exit for these result tuples. A UID-COLLISION used to be
+    printed and then ignored here, so a row that emitted 1,000 records and
+    stored 1 passed."""
+    bad = any(x[1] == "DROPS_EVERYTHING" or x[1] in FATAL_UNRUN or x[6]
+              for x in res)
+    measured = any(x[1] in MEASURED for x in res)
+    return 1 if (bad or malformed or missing or not measured) else 0
+
+
 def self_test_rows():
     """entity_of() and rows(), no binary and no network. -> 0 ok, 1 broken.
 
@@ -400,6 +411,13 @@ def self_test_rows():
     check("a UTF-8 percent-encoded probe entity is decoded",
           entity_of(row("https://h/s?u={q}", "https://h/s?u=%E7%94%B0%E4%B8%AD")),
           "\u7530\u4e2d")
+
+    good = ("a", "OK", 5, 5, "", 5, 0)
+    check("exit: all stored", exit_status([good], [], []), 0)
+    check("exit: 1,000 emitted, 1 stored",                            # NEW
+          exit_status([good, ("b", "OK", 1000, 1000, "", 1, 1)], [], []), 1)
+    check("exit: nothing measured",
+          exit_status([("c", "SLOW", 0, 0, "", -1, 0)], [], []), 1)
 
     d = tempfile.mkdtemp(prefix="jo-batch-selftest-")
     try:
@@ -540,7 +558,7 @@ def main():
               "emitted/available reading. That is not a pass." % len(res))
     if missing:
         print("\nNOT CHECKED: %d --only id(s) named no manifest row." % len(missing))
-    return 1 if (bad or broken or malformed or missing or not measured) else 0
+    return exit_status(res, malformed, missing)
 
 
 if __name__ == "__main__":

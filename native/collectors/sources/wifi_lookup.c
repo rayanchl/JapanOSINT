@@ -16,6 +16,7 @@
 #include "source.h"
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
+#include "core/jo_codec.h"   /* jo_b64_encode */
 #include <string.h>
 #include <strings.h>
 #include <stdio.h>
@@ -146,8 +147,18 @@ static cJSON *query_wigle(http_client *http, const char *bssid) {
   free(n);
   snprintf(url, sizeof url,
     "https://api.wigle.net/api/v2/network/search?netid=%s", enc);
+  /* WiGLE takes HTTP Basic auth, base64("<API name>:<API token>"). The two
+   * were read and never sent, so a keyed lookup was refused like an
+   * anonymous one. */
+  char cred[512], auth[800];
+  int cl = snprintf(cred, sizeof cred, "%s:%s", nm, tk);
+  char *b64 = (cl > 0 && (size_t)cl < sizeof cred) ? jo_b64_encode(cred, (size_t)cl) : NULL;
+  if (!b64) { cJSON_AddStringToObject(r, "error", "WiGLE credential unusable"); return r; }
+  snprintf(auth, sizeof auth, "Authorization: Basic %s", b64);
+  free(b64);
+  const char *hdrs[] = { auth, "Accept: application/json", NULL };
   http_response hr = {0};
-  int hc = http_request(http, "GET", url, NULL, NULL, 0, 15000, 1, &hr);
+  int hc = http_request(http, "GET", url, hdrs, NULL, 0, 15000, 1, &hr);
   cJSON *j = (hc == 0 && hr.status == 200 && hr.body) ? cJSON_Parse(hr.body) : NULL;
   if (hc != 0 || hr.status != 200) {
     http_response_free(&hr);

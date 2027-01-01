@@ -58,7 +58,7 @@ static int screen(const char *body, const char *q, char delim, int lo, int hi) {
   g_n = 0;
   intel_sink sink = { .ctx = NULL, .emit = cap_emit };
   return sw_scan_lines(&sink, body, q, "TEST_LIST", "sanctions-test",
-                       "https://example.invalid/list", delim, lo, hi, 50);
+                       "https://example.invalid/list", delim, lo, hi);
 }
 
 /* ── real bytes ──────────────────────────────────────────────────────────── */
@@ -147,7 +147,7 @@ int main(void) {
    * line, so columns 17-20 do not exist and the screen finds nothing. This is
    * why a delimiter had to be declarable and not just a column count. */
   n = screen(EU_BODY, "Saddam Hussein", ',', 17, 20);
-  ok(n == 0, "EU: read with the wrong delimiter the name columns vanish");
+  ok(n == -1, "EU: with the wrong delimiter the columns vanish, and that is a failure");
 
   /* ── UK OFSI: a comma file with the name at columns 1-6 ───────────────── */
 

@@ -9143,7 +9143,21 @@ dated_restart:;
      * re-use this page number for the next request (page 2). Once per run —
      * hp_run_json sets pw_probe at most once. */
     if (st.pw_probe) { st.pw_probe = 0; page--; continue; }
-    if (page + 1 >= page_max && page_url) st.truncated = 1;   /* ceiling bit */
+    /* The ceiling bit — except when the last allowed page already ended the
+     * collection. An offset walk builds its next URL by arithmetic, so there
+     * is always a "next page" in hand; a table ending exactly on page
+     * `page_max` was reported cut, saved a position past its end, and the next
+     * run read that position, stored nothing and looked like an empty source.
+     * All of it has to hold: a walk from the start (not resumed), no
+     * continuation named by the upstream, a page shorter than page_size, and
+     * a declared total that the records fetched reach. */
+    int read_to_end = s->page_param && s->page_size > 0 && !resumed_from_token &&
+                      !st.next_url && !next_evidence &&
+                      st.page_records < s->page_size &&
+                      st.declared_total >= 0 &&
+                      (long)st.available >= st.declared_total;
+    if (page + 1 >= page_max && page_url && !read_to_end)
+      st.truncated = 1;                                       /* ceiling bit */
   }
   free(prev_url);
   /* Store where this run stopped when the walk was CUT, not ended: the

@@ -526,6 +526,20 @@ static const hp_source T[] = {
     .page_param = "offset", .page_size = 2, .page_max = 2, .page_resume = 1,
     .interval = 3600,
     .record_type = "t-page", .free_tier = 1, .description = "d" },
+  /* CKAN's datastore_search by offset, on a cycle (test 81). */
+  { .id = "T_CKAN_CEIL", .name = "ckan offset walk",
+    .url = "https://x.test/ck?limit=2&offset=0",
+    .array_path = "result.records", .title_keys = "name", .id_keys = "id",
+    .page_param = "offset", .page_size = 2, .page_max = 3, .page_resume = 1,
+    .interval = 3600,
+    .record_type = "t-page", .free_tier = 1, .description = "d" },
+  /* The same walk with pages to spare: only the total can show a cut (81e). */
+  { .id = "T_CKAN_ROOMY", .name = "ckan offset walk, high ceiling",
+    .url = "https://x.test/ck?limit=2&offset=0",
+    .array_path = "result.records", .title_keys = "name", .id_keys = "id",
+    .page_param = "offset", .page_size = 2, .page_max = 20,
+    .interval = 3600,
+    .record_type = "t-page", .free_tier = 1, .description = "d" },
   /* Same row with a date token: a stored URL would pin one day, so the engine
    * must refuse to cycle it (test 40c). */
   { .id = "T_RESUME_DATED", .name = "cycled walk with a date token",
@@ -9281,6 +9295,80 @@ int main(void) {
   g_ncap = 0; rc = run_source("T_LINKQ", NULL);
   ok(rc == 0 && g_ncap == 1 && !strcmp(g_cap[0].link, "https://x.test/view?f=a%2Fb%26c%3Dd"),
      "75b: THE CONTROL: a query value is one parameter, fully encoded");
+
+  /* 81. A table that ends ON the last allowed page was read whole. The walk
+   * always has a computed next offset in hand, so it was reported cut and
+   * saved a position past the end; the next run read that, stored nothing and
+   * looked like an empty source. */
+#define CK(total, recs) "{\"result\":{\"total\":" #total ",\"records\":[" recs "]}}"
+#define CKR(id) "{\"id\":\"" #id "\",\"name\":\"row " #id "\"}"
+  fx_reset();
+  fx_add("offset=4", 200, CK(5, CKR(5)));
+  fx_add("offset=2", 200, CK(5, CKR(3) "," CKR(4)));
+  fx_add("offset=0", 200, CK(5, CKR(1) "," CKR(2)));
+  rc = run_source_resume("T_CKAN_CEIL", NULL, NULL);
+  ok(rc == 0 && cap_count("t-page", NULL) == 5 && g_ncalls == 3,
+     "81a: a 5-row table in 3 pages of 2 is read whole");
+  ok(cap_count("collector-truncation-notice", NULL) == 0,
+     "81a: ...and is not reported as cut");
+  ok(!g_res_set || !g_res_out[0], "81a: ...and saves no position past its end");
+
+  /* 81b. THE CONTROL: the same short third page, but the table states more. */
+  fx_reset();
+  fx_add("offset=4", 200, CK(9, CKR(5)));
+  fx_add("offset=2", 200, CK(9, CKR(3) "," CKR(4)));
+  fx_add("offset=0", 200, CK(9, CKR(1) "," CKR(2)));
+  rc = run_source_resume("T_CKAN_CEIL", NULL, NULL);
+  ok(rc == 0 && cap_count("t-page", NULL) == 5 &&
+     cap_count("collector-truncation-notice", NULL) == 1,
+     "81b: a stated total above the records read still files the notice");
+
+  /* 81c. THE CONTROL: a full last page with more behind it is a cut, and the
+   * position is kept. */
+  fx_reset();
+  fx_add("offset=4", 200, CK(9, CKR(5) "," CKR(6)));
+  fx_add("offset=2", 200, CK(9, CKR(3) "," CKR(4)));
+  fx_add("offset=0", 200, CK(9, CKR(1) "," CKR(2)));
+  rc = run_source_resume("T_CKAN_CEIL", NULL, NULL);
+  ok(rc == 0 && cap_count("t-page", NULL) == 6 &&
+     cap_count("collector-truncation-notice", NULL) == 1 &&
+     g_res_set && strstr(g_res_out, "offset=6") != NULL,
+     "81c: a walk cut at the ceiling files the notice and keeps its position");
+
+  /* 81d. THE CONTROL: the RESUMED run reads only the tail. What it fetched
+   * cannot reach the total, so its completeness is not judged from it: the
+   * notice stands. */
+  {
+    char tok[1024];
+    snprintf(tok, sizeof tok, "%s", g_res_out);
+    fx_reset();
+    fx_add("offset=8", 200, CK(9, CKR(9)));
+    fx_add("offset=6", 200, CK(9, CKR(7) "," CKR(8)));
+    fx_add("offset=10", 200, CK(9, ""));
+    rc = run_source_resume("T_CKAN_CEIL", NULL, tok);
+    ok(rc == 0 && cap_count("t-page", NULL) == 3 &&
+       cap_count("collector-truncation-notice", NULL) == 1 &&
+       (!g_res_set || !g_res_out[0]),
+       "81d: a resumed run reads the tail, says it is partial, and restarts the cycle");
+  }
+
+  /* 81e. A server that caps `limit` below the row's page_size: every page is
+   * "short" and the offsets step over the records between. CKAN's own
+   * result.total, which the shared reader did not know, is what shows it. */
+  fx_reset();
+  fx_add("offset=6", 200, CK(5, ""));
+  fx_add("offset=4", 200, CK(5, CKR(5)));
+  fx_add("offset=2", 200, CK(5, CKR(3)));
+  fx_add("offset=0", 200, CK(5, CKR(1)));
+  rc = run_source_resume("T_CKAN_ROOMY", NULL, NULL);
+  ok(rc == 0 && cap_count("t-page", NULL) == 3 &&
+     cap_count("collector-truncation-notice", NULL) == 1,
+     "81e: a server capping limit below page_size is disclosed");
+  rc = run_source_resume("T_CKAN_CEIL", NULL, NULL);
+  ok(rc == 0 && cap_count("collector-truncation-notice", NULL) == 1,
+     "81e: ...also when the capped walk ends on the last allowed page");
+#undef CK
+#undef CKR
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

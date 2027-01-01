@@ -6,7 +6,7 @@
  *   OFAC_SDN          US Treasury OFAC — Specially Designated Nationals (SDN)
  *   EU_SANCTIONS      EU consolidated financial-sanctions list
  *   UN_SANCTIONS      UN Security Council consolidated list
- *   UK_OFSI           UK OFSI consolidated list of financial sanctions targets
+ *   UK_OFSI           UK Sanctions List (FCDO; OFSI closed its own export)
  *   WORLDBANK_DEBARRED World Bank debarred/ineligible firms & individuals
  *   CA_SANCTIONS      Canada (SEMA) consolidated autonomous sanctions list
  *   AU_DFAT           Australia DFAT consolidated sanctions list
@@ -15,9 +15,14 @@
  * Each list is a REAL bulk export (JSON / CSV / XML). We fetch it, then scan it
  * for records whose name text contains ctx->entity (case-insensitive substring
  * on the raw record), and emit one intel_item per matched record — the emitted
- * name/program/link are extracted from the live file, never synthesized. No
- * entity, fetch failure, or no match → honest empty (return 0). Endpoints that
- * require a subscription/token are gated (log + return 0) instead of faked.
+ * name/program/link are extracted from the live file, never synthesized, and
+ * every match is emitted: there is no result cap.
+ *
+ * "No match" is an honest empty (return 0) ONLY when the list was read. A
+ * refused fetch, and a 200 whose body is not the list (a maintenance page, an
+ * error document, a schema whose name fields were renamed), return -1: in a
+ * sanctions screen "not checked" must never read as "not listed". Endpoints
+ * that require a subscription/token file a needs-credential notice.
  *
  * One run() dispatches on ctx->source_id. */
 #include "source.h"
@@ -31,6 +36,35 @@
 #include "_credential_notice.inc"  /* key gates file a needs-credential notice */
 
 /* ---- small utils -------------------------------------------------------- */
+
+/* Growable text. The fields of one record were collected into fixed buffers
+ * that DROPPED a value which did not fit: measured on the live Swiss list
+ * (2027-01-01), 352 targets have more than 512 bytes of names, so an alias
+ * past the limit was never screened. */
+typedef struct { char *s; size_t n, cap; int oom; } sw_buf;
+
+static void sw_buf_add(sw_buf *b, const char *p, size_t n) {
+  if (b->oom) return;
+  if (b->n + n + 1 > b->cap) {
+    size_t cap = b->cap ? b->cap : 256;
+    while (cap < b->n + n + 1) cap *= 2;
+    char *g = realloc(b->s, cap);
+    if (!g) { b->oom = 1; return; }
+    b->s = g; b->cap = cap;
+  }
+  memcpy(b->s + b->n, p, n);
+  b->n += n;
+  b->s[b->n] = 0;
+}
+static void sw_buf_reset(sw_buf *b) { b->n = 0; if (b->s) b->s[0] = 0; }
+
+/* 1 when the body is markup (an HTML error or maintenance page) where a CSV
+ * was asked for. A CSV export never begins with '<'. */
+static int sw_is_markup(const char *b) {
+  if (!strncmp(b, "\xEF\xBB\xBF", 3)) b += 3;
+  while (isspace((unsigned char)*b)) b++;
+  return *b == '<';
+}
 
 /* ---- name matching ------------------------------------------------------ *
  * A raw case-insensitive SUBSTRING test was doing the screening, and it is
@@ -61,6 +95,23 @@ static int sw_word_at(const char *h, const char *tok, size_t tl) {
   return 0;
 }
 
+/* Does this token carry a letter or a digit? Every non-ASCII byte used to
+ * count as punctuation, so a query in Cyrillic, Arabic or Chinese had no token
+ * at all and could match nothing, though the Swiss list publishes its names in
+ * those scripts. General, Latin-1 and CJK punctuation (dashes, quotes, the
+ * ideographic comma) stays punctuation. */
+static int sw_has_signal(const char *t, size_t n) {
+  for (size_t i = 0; i < n; i++) {
+    unsigned char c = (unsigned char)t[i], d = i + 1 < n ? (unsigned char)t[i + 1] : 0;
+    if (isalnum(c)) return 1;
+    if (c < 0xC2) continue;                         /* ASCII, continuation byte */
+    if (c == 0xC2 || (c == 0xE2 && (d == 0x80 || d == 0x81)) ||
+        (c == 0xE3 && d == 0x80)) continue;
+    return 1;
+  }
+  return 0;
+}
+
 /* 1 if every token of `q` occurs as a whole word in `hay`. */
 static int sw_name_match(const char *hay, const char *q) {
   if (!hay || !q || !*q) return 0;
@@ -73,9 +124,7 @@ static int sw_name_match(const char *hay, const char *q) {
     size_t tl = (size_t)(p - s);
     if (!tl) break;
     /* punctuation-only fragments ("," in "PUTIN,") carry no signal */
-    int alnum = 0;
-    for (size_t i = 0; i < tl; i++) if (isalnum((unsigned char)s[i])) alnum = 1;
-    if (!alnum) continue;
+    if (!sw_has_signal(s, tl)) continue;
     tokens++;
     if (!sw_word_at(hay, s, tl)) return 0;
   }
@@ -158,15 +207,17 @@ static int sw_emit(intel_sink *sink, const char *service, const char *rectype,
  * SDN.CSV columns (fixed, documented OFAC layout):
  *   ent_num, SDN_Name, SDN_Type, Program, Title, Call_Sign, Vess_type, ...
  * We split each matching line on commas honouring "quoted" fields, and use
- * field[1]=name, field[2]=type, field[3]=program. */
+ * field[1]=name, field[2]=type, field[3]=program.
+ * Returns the number emitted, or -1 when no line is an SDN record. */
 static int sw_ofac_csv(const source_ctx *ctx, intel_sink *sink,
                        const char *body, const char *q,
                        const char *service, const char *rectype,
-                       const char *listing_url, int max) {
+                       const char *listing_url) {
   (void)ctx;
   int emitted = 0, idx = 0;
+  long recs = 0;                 /* lines with a numeric ent_num and a name */
   const char *line = body;
-  while (line && *line && emitted < max) {
+  while (line && *line) {
     const char *nl = strchr(line, '\n');
     size_t llen = nl ? (size_t)(nl - line) : strlen(line);
     /* No line-level substring prefilter: it could not see past OFAC's
@@ -204,8 +255,17 @@ static int sw_ofac_csv(const source_ctx *ctx, intel_sink *sink,
       if (name) { snprintf(nm, sizeof nm, "%s", name); sw_clean(nm); }
       if (prog) { snprintf(pg, sizeof pg, "%s", prog); sw_clean(pg); }
       if (type) { snprintf(dt, sizeof dt, "%s", type); sw_clean(dt); }
+      /* Only an SDN line is screened: a maintenance page's own sentence can
+       * hold the name asked for after a comma, and is not a listing. */
+      int is_rec = 0;
+      if (nf == 4 && nm[0]) {
+        const char *d = fields[0];
+        while (isdigit((unsigned char)*d)) d++;
+        is_rec = d != fields[0] && !*d;
+        recs += is_rec;
+      }
       /* skip the "-0- " placeholder OFAC uses for empty fields, and header */
-      if (nm[0] && strcmp(nm, "-0-") != 0 && sw_name_match(nm, q)) {
+      if (is_rec && strcmp(nm, "-0-") != 0 && sw_name_match(nm, q)) {
         emitted += sw_emit(sink, service, rectype, q, nm,
                            dt[0] && strcmp(dt,"-0-") ? dt : NULL,
                            pg[0] && strcmp(pg,"-0-") ? pg : NULL,
@@ -216,7 +276,11 @@ static int sw_ofac_csv(const source_ctx *ctx, intel_sink *sink,
     if (!nl) break;
     line = nl + 1;
   }
-  fprintf(stderr, "[%s] emitted %d\n", service, emitted);
+  fprintf(stderr, "[%s] emitted %d (records scanned %ld)\n", service, emitted, recs);
+  if (!recs) {
+    fprintf(stderr, "[%s] the 200 body holds no SDN record: not screened\n", service);
+    return -1;
+  }
   return emitted;
 }
 
@@ -251,16 +315,25 @@ static int sw_ofac_csv(const source_ctx *ctx, intel_sink *sink,
  *
  * `delim` of 0 means comma. `col_lo` of 0 means the layout is unknown, and
  * then the whole row is screened exactly as before — over-matching, never
- * missing, and honest about not knowing. */
+ * missing, and honest about not knowing.
+ *
+ * Returns the number emitted, or -1 when the body is not the list: it is
+ * markup, or fewer than two lines (a header and one record) have the declared
+ * columns — for an undeclared layout, have a delimiter at all. */
 static int sw_scan_lines(intel_sink *sink, const char *body, const char *q,
                          const char *service, const char *rectype,
                          const char *listing_url, char delim,
-                         int col_lo, int col_hi, int max) {
+                         int col_lo, int col_hi) {
   if (!delim) delim = ',';
   if (col_hi < col_lo) col_hi = col_lo;
+  if (sw_is_markup(body)) {
+    fprintf(stderr, "[%s] the 200 body is markup, not a CSV: not screened\n", service);
+    return -1;
+  }
   int emitted = 0, idx = 0;
+  long rows = 0;                 /* lines shaped like this list */
   const char *line = body;
-  while (line && *line && emitted < max) {
+  while (line && *line) {
     const char *nl = strchr(line, '\n');
     size_t llen = nl ? (size_t)(nl - line) : strlen(line);
     if (llen > 1) {
@@ -275,7 +348,8 @@ static int sw_scan_lines(intel_sink *sink, const char *body, const char *q,
       /* Concatenate the declared name columns, in order, skipping the empty
        * ones — OFSI's six name parts are usually mostly blank
        * ("MITHOO,Mian,,,,,"), and so are the EU's four. */
-      char nm[256]; nm[0] = 0;
+      char nm[sizeof buf]; nm[0] = 0;      /* every name column of buf fits */
+      if (col_lo <= 0 && strchr(buf, delim)) rows++;
       if (col_lo > 0) {
         size_t o = 0;
         int col = 1, inq = 0;              /* 1-based, like a header row */
@@ -293,7 +367,8 @@ static int sw_scan_lines(intel_sink *sink, const char *body, const char *q,
               memcpy(nm + o, f, fl); o += fl; nm[o] = 0;
             }
           }
-          if (!*r2 || col >= col_hi) break;
+          if (col >= col_hi) { rows++; break; }
+          if (!*r2) break;
           col++;
           fs = r2 + 1;
         }
@@ -315,7 +390,12 @@ static int sw_scan_lines(intel_sink *sink, const char *body, const char *q,
     if (!nl) break;
     line = nl + 1;
   }
-  fprintf(stderr, "[%s] emitted %d\n", service, emitted);
+  fprintf(stderr, "[%s] emitted %d (rows scanned %ld)\n", service, emitted, rows);
+  if (rows < 2) {
+    fprintf(stderr, "[%s] the 200 body does not have this list's columns: "
+                    "not screened\n", service);
+    return -1;
+  }
   return emitted;
 }
 
@@ -333,80 +413,109 @@ static int sw_scan_lines(intel_sink *sink, const char *body, const char *q,
  * name + alias fields of one record are concatenated, matched as a unit, and
  * the emitted title is the real name instead of a raw XML fragment. */
 
-/* append every <tag>…</tag> value inside [rec,rec+len) to out (bounded).
- * Returns the number of occurrences appended. */
-static int sw_xml_collect(const char *rec, size_t len, const char *tag,
-                          char *out, size_t outsz, const char *sep) {
-  char open[64], close[64];
-  snprintf(open, sizeof open, "<%s>", tag);
-  snprintf(close, sizeof close, "</%s>", tag);
-  size_t ol = strlen(open), cl = strlen(close);
-  size_t o = strlen(out);
+/* Does `c` end an element name? Without this test "<target" would also open
+ * <targetGroup>. */
+static int sw_name_end(char c) {
+  return c == '>' || c == '/' || isspace((unsigned char)c);
+}
+
+/* Append every value of element `tag` (tl bytes) inside [rec,rec+len) to out,
+ * separated by `sep`. Returns the number of values appended.
+ *
+ * The opening tag may carry ATTRIBUTES: Switzerland writes
+ * <spelling-variant lang="rus" script="cyrl">. Only the bare "<tag>" was
+ * accepted until 2027-01-01, so no Swiss spelling variant was ever screened:
+ * 8,713 of 14,178 targets had a variant word found in none of their <value>s. */
+static int sw_xml_collect(const char *rec, size_t len, const char *tag, size_t tl,
+                          sw_buf *out, const char *sep) {
   int hits = 0;
-  for (size_t i = 0; i + ol < len; i++) {
-    if (rec[i] != '<' || strncmp(rec + i, open, ol) != 0) continue;
-    size_t vs = i + ol, ve = vs;
-    while (ve + cl <= len && strncmp(rec + ve, close, cl) != 0) ve++;
-    if (ve + cl > len) break;
-    size_t vl = ve - vs;
-    /* trim whitespace around the value */
-    while (vl && isspace((unsigned char)rec[vs])) { vs++; vl--; }
-    while (vl && isspace((unsigned char)rec[vs + vl - 1])) vl--;
-    if (vl) {
-      if (o && sep && o + strlen(sep) < outsz - 1) {
-        memcpy(out + o, sep, strlen(sep)); o += strlen(sep);
-      }
-      if (o + vl < outsz - 1) { memcpy(out + o, rec + vs, vl); o += vl; }
-      out[o] = 0;
+  for (size_t i = 0; i + tl + 1 < len; i++) {
+    if (rec[i] != '<' || strncmp(rec + i + 1, tag, tl) != 0 ||
+        !sw_name_end(rec[i + 1 + tl])) continue;
+    size_t vs = i + 1 + tl;
+    while (vs < len && rec[vs] != '>') vs++;
+    if (vs >= len) break;
+    if (rec[vs - 1] == '/') { i = vs; continue; }      /* <tag/>: no value */
+    vs++;
+    size_t ve = vs;                                    /* up to </tag> */
+    while (ve + tl + 3 <= len &&
+           !(rec[ve] == '<' && rec[ve + 1] == '/' &&
+             strncmp(rec + ve + 2, tag, tl) == 0 && rec[ve + 2 + tl] == '>')) ve++;
+    if (ve + tl + 3 > len) break;
+
+    /* some values wrap their content in a further element (UN NATIONALITY
+     * holds <VALUE>…</VALUE>); drop nested markup before it reaches the row. */
+    char *v = malloc(ve - vs + 1);
+    if (!v) { out->oom = 1; break; }
+    size_t n = 0; int in = 0;
+    for (size_t k = vs; k < ve; k++) {
+      if (rec[k] == '<') in = 1;
+      else if (rec[k] == '>') in = 0;
+      else if (!in) v[n++] = rec[k];
+    }
+    while (n && isspace((unsigned char)v[n - 1])) n--;
+    v[n] = 0;
+    char *t = v; while (isspace((unsigned char)*t)) t++;
+    sw_unescape(t);
+    if (*t) {
+      if (out->n) sw_buf_add(out, sep, strlen(sep));
+      sw_buf_add(out, t, strlen(t));
       hits++;
     }
-    i = ve + cl - 1;
+    free(v);
+    i = ve + tl + 2;
   }
-  /* some values wrap their content in a further element (UN NATIONALITY holds
-   * <VALUE>…</VALUE>); drop nested markup before it reaches the row. */
-  {
-    char *w = out; int in = 0;
-    for (char *r2 = out; *r2; r2++) {
-      if (*r2 == '<') { in = 1; continue; }
-      if (*r2 == '>') { in = 0; continue; }
-      if (!in) *w++ = *r2;
-    }
-    *w = 0;
-  }
-  sw_unescape(out);
   return hits;
 }
 
+/* The next item of a comma-separated tag list: *p moves past it, *n is its
+ * length. NULL at the end. Nothing is copied, so a list or a tag of any length
+ * is read whole (one Canadian tag is 70 bytes and its list is over 256). */
+static const char *sw_next_tag(const char **p, size_t *n) {
+  while (*p && **p == ',') (*p)++;
+  if (!*p || !**p) return NULL;
+  const char *t = *p;
+  *n = strcspn(t, ",");
+  *p = t + *n;
+  return t;
+}
+
+/* sw_xml_collect over every tag of a comma-separated list. */
+static void sw_xml_collect_list(const char *rec, size_t len, const char *tags,
+                                sw_buf *out, const char *sep) {
+  size_t tl;
+  for (const char *t; (t = sw_next_tag(&tags, &tl)); )
+    sw_xml_collect(rec, len, t, tl, out, sep);
+}
+
+/* Returns the number emitted, or -1 when the body is not the list: it holds no
+ * record element, or none of its records has a name field. The second half is
+ * what the Canadian list did: its tags became bilingual
+ * (<LastName-NomDeFamille>), 5,830 records were "scanned" with no name in any
+ * of them, and every query was reported clear. */
 static int sw_scan_xml(intel_sink *sink, const char *body, const char *q,
                        const char *service, const char *rectype,
                        const char *listing_url, const char *rec_tags,
                        const char *name_tags, const char *alias_tags,
-                       const char *prog_tag, const char *detail_tags, int max) {
+                       const char *prog_tag, const char *detail_tags) {
   int emitted = 0, idx = 0;
-  char tags[256];
-  snprintf(tags, sizeof tags, "%s", rec_tags ? rec_tags : "");
-  char *save = NULL;
-  for (char *rt = strtok_r(tags, ",", &save); rt && emitted < max;
-       rt = strtok_r(NULL, ",", &save)) {
+  long named = 0;
+  sw_buf nm = {0}, hay = {0}, lst = {0}, det = {0}, one = {0};
+  size_t rl;
+  for (const char *rt; (rt = sw_next_tag(&rec_tags, &rl)); ) {
     /* Match the opening tag WITHOUT its '>' so an element carrying attributes
      * is still a record. The UN and Canadian schemas write a bare
      * <INDIVIDUAL>, but Switzerland writes <target ssid="5142"> — matching
      * "<target>" found zero records in a 42 MB file that holds 17,292 of them,
      * and the source reported a clean screen. */
     char open[64], close[64];
-    int openl = snprintf(open, sizeof open, "<%s", rt);
-    snprintf(close, sizeof close, "</%s>", rt);
+    int openl = snprintf(open, sizeof open, "<%.*s", (int)rl, rt);
+    snprintf(close, sizeof close, "</%.*s>", (int)rl, rt);
     const char *p = body;
     for (;;) {
       const char *s = strstr(p, open);
       /* reject a longer tag that merely shares the prefix (<targetGroup>) */
-      while (s && s[openl] != '>' && s[openl] != ' ' && s[openl] != '\t' &&
-             s[openl] != '\n' && s[openl] != '/')
-        s = strstr(s + 1, open);
-      if (s) {
-        const char *gt = strchr(s, '>');
-        if (!gt) s = NULL;
-      }
+      while (s && !sw_name_end(s[openl])) s = strstr(s + 1, open);
       if (!s) break;
       const char *e = strstr(s, close);
       if (!e) break;
@@ -416,58 +525,54 @@ static int sw_scan_xml(intel_sink *sink, const char *body, const char *q,
 
       /* the text we screen against: names + aliases only. Matching the whole
        * record (comments, addresses) would resurrect the false positives. */
-      char hay[4096]; hay[0] = 0;
-      char nm[512];   nm[0] = 0;
-      char lst[128];  lst[0] = 0;
-      char det[512];  det[0] = 0;
-      char fields[256];
+      sw_buf_reset(&nm); sw_buf_reset(&hay); sw_buf_reset(&lst); sw_buf_reset(&det);
+      sw_xml_collect_list(s, len, name_tags, &nm, " ");
+      if (nm.n) sw_buf_add(&hay, nm.s, nm.n);
+      sw_xml_collect_list(s, len, alias_tags, &hay, " | ");
+      if (!hay.n) continue;
+      named++;
+      if (!sw_name_match(hay.s, q)) continue;
 
-      snprintf(fields, sizeof fields, "%s", name_tags ? name_tags : "");
-      char *s2 = NULL;
-      for (char *t = strtok_r(fields, ",", &s2); t; t = strtok_r(NULL, ",", &s2))
-        sw_xml_collect(s, len, t, nm, sizeof nm, " ");
-      snprintf(hay, sizeof hay, "%s", nm);
-      if (alias_tags) {
-        snprintf(fields, sizeof fields, "%s", alias_tags);
-        s2 = NULL;
-        for (char *t = strtok_r(fields, ",", &s2); t; t = strtok_r(NULL, ",", &s2))
-          sw_xml_collect(s, len, t, hay, sizeof hay, " | ");
+      sw_xml_collect_list(s, len, prog_tag, &lst, ", ");
+      size_t tl;
+      const char *dt = detail_tags;
+      for (const char *t; (t = sw_next_tag(&dt, &tl)); ) {
+        sw_buf_reset(&one);
+        if (!sw_xml_collect(s, len, t, tl, &one, ", ")) continue;
+        if (!one.n) continue;
+        if (det.n) sw_buf_add(&det, " | ", 3);
+        sw_buf_add(&det, t, tl);
+        sw_buf_add(&det, ": ", 2);
+        sw_buf_add(&det, one.s, one.n);
       }
-      if (!hay[0] || !sw_name_match(hay, q)) { if (emitted >= max) break; continue; }
-      if (!nm[0]) snprintf(nm, sizeof nm, "%.200s", hay);
-
-      if (prog_tag) sw_xml_collect(s, len, prog_tag, lst, sizeof lst, ", ");
-      if (detail_tags) {
-        snprintf(fields, sizeof fields, "%s", detail_tags);
-        s2 = NULL;
-        for (char *t = strtok_r(fields, ",", &s2); t; t = strtok_r(NULL, ",", &s2)) {
-          char one[192]; one[0] = 0;
-          if (sw_xml_collect(s, len, t, one, sizeof one, ", ") && one[0]) {
-            size_t o = strlen(det);
-            snprintf(det + o, sizeof det - o, "%s%s: %s",
-                     o ? " | " : "", t, one);
-          }
-        }
-      }
-      emitted += sw_emit(sink, service, rectype, q, nm,
-                         det[0] ? det : NULL, lst[0] ? lst : NULL,
+      emitted += sw_emit(sink, service, rectype, q, nm.n ? nm.s : hay.s,
+                         det.n ? det.s : NULL, lst.n ? lst.s : NULL,
                          NULL, listing_url, idx);
-      if (emitted >= max) break;
     }
   }
-  fprintf(stderr, "[%s] emitted %d (records scanned %d)\n", service, emitted, idx);
+  int oom = nm.oom || hay.oom || lst.oom || det.oom || one.oom;
+  free(nm.s); free(hay.s); free(lst.s); free(det.s); free(one.s);
+  fprintf(stderr, "[%s] emitted %d (records scanned %d, with a name %ld)\n",
+          service, emitted, idx, named);
+  if (oom) { fprintf(stderr, "[%s] out of memory: screen incomplete\n", service); return -1; }
+  if (!named) {
+    fprintf(stderr, "[%s] the 200 body holds no named list record: not screened\n",
+            service);
+    return -1;
+  }
   return emitted;
 }
 
 /* ---- World Bank debarred (JSON) ---------------------------------------- *
  * The apigw JSON returns { response: { ZPROCSUPP: [ { SUPP_NAME, DEBAR_FROM_DATE,
  * DEBAR_TO_DATE, GRND, SUPP_ADDR_COUNTRY_NAME, ... }, ... ] } } (field names per
- * the public feed). We filter on SUPP_NAME. */
+ * the public feed). We filter on SUPP_NAME. Returns the number emitted, or -1
+ * when the body holds no named firm (not JSON, an error object, no array). */
 static int sw_worldbank(const source_ctx *ctx, intel_sink *sink, const char *body,
-                        const char *q, const char *listing_url, int max) {
+                        const char *q, const char *listing_url) {
   (void)ctx;
   cJSON *root = cJSON_Parse(body);
-  if (!root) { fprintf(stderr, "[WORLDBANK_DEBARRED] parse fail\n"); return 0; }
+  if (!root) { fprintf(stderr, "[WORLDBANK_DEBARRED] parse fail\n"); return -1; }
   /* locate the firms array regardless of small wrapper differences */
   cJSON *arr = NULL;
   cJSON *resp = cJSON_GetObjectItem(root, "response");
@@ -477,12 +582,14 @@ static int sw_worldbank(const source_ctx *ctx, intel_sink *sink, const char *bod
   }
   if (!cJSON_IsArray(arr) && cJSON_IsArray(root)) arr = root;
   int emitted = 0, idx = 0;
+  long named = 0;
   if (cJSON_IsArray(arr)) {
     cJSON *r;
     cJSON_ArrayForEach(r, arr) {
       const char *name = jo_sv(r, "SUPP_NAME");
       if (!name) name = jo_sv(r, "name");
       if (!name) { idx++; continue; }
+      named++;
       /* same whole-word screening rule as the other lists — a raw substring
        * test here would match "PT INDO..." for the query "Indo" etc. */
       if (!sw_name_match(name, q)) { idx++; continue; }
@@ -500,17 +607,22 @@ static int sw_worldbank(const source_ctx *ctx, intel_sink *sink, const char *bod
                          q, name, detail[0] ? detail : NULL, grnd, NULL,
                          listing_url, idx);
       idx++;
-      if (emitted >= max) break;
     }
   }
   cJSON_Delete(root);
-  fprintf(stderr, "[WORLDBANK_DEBARRED] emitted %d\n", emitted);
+  fprintf(stderr, "[WORLDBANK_DEBARRED] emitted %d (firms scanned %ld)\n", emitted, named);
+  if (!named) {
+    fprintf(stderr, "[WORLDBANK_DEBARRED] the 200 body holds no named firm: not screened\n");
+    return -1;
+  }
   return emitted;
 }
 
 /* ---- dispatch table ----------------------------------------------------- */
 typedef enum { M_OFAC_CSV, M_WB_JSON, M_SCAN, M_XML } sw_mode;
 typedef struct {
+  /* token_env: the credential's name; its value, URL-encoded, is appended to
+   * `url`, which therefore ends in "?name=". NULL = keyless. */
   const char *id, *service, *rectype, *url, *listing, *token_env;
   sw_mode mode;
   /* M_XML only: which element is one record, which tags carry the name, the
@@ -583,42 +695,57 @@ static const sw_row ROWS[] = {
     "UN_LIST_TYPE",
     "REFERENCE_NUMBER,LISTED_ON,NATIONALITY,DATE_OF_BIRTH,COMMENTS1",
     .name_col_lo = 0 },        /* M_XML: not a CSV, sw_scan_lines never runs */
-  /* UK OFSI consolidated — keyless COMMA-separated CSV. Columns 1-6 are
-   * "Name 6" (family name) followed by "Name 1".."Name 5"; everything after
-   * that is biographical/narrative and must not be screened as a name.
-   * Re-read off the live export on 2026-08-24. This is the row that already
-   * carried a column count (as `csv_name_cols = 6`, i.e. the leading six);
-   * expressed as a range it is columns 1-6, and the screen it produces is
-   * byte-for-byte the same set of columns as before. */
+  /* UK sanctions — keyless COMMA-separated CSV, one row per name.
+   *
+   * The OFSI export this row read (ofsistorage.blob.core.windows.net,
+   * ConList.csv) is closed: 409 "PublicAccessNotPermitted", read 2027-01-01.
+   * The FCDO's UK Sanctions List is the live official list and carries the
+   * OFSI group id of each target, so the screen now reads that. Header read
+   * 2027-01-01 (line 2; line 1 is a "Report Date" banner): columns 5-10 are
+   * "Name 6" (family name) then "Name 1".."Name 5". Column 14, the name in a
+   * non-Latin script, is NOT screened: the columns between are not names.
+   * 59,076 rows, 6,478 targets, no field holding a line break. */
   { "UK_OFSI", "UK_OFSI", "sanctions-uk",
-    "https://ofsistorage.blob.core.windows.net/publishlive/2022format/ConList.csv",
-    "https://www.gov.uk/government/publications/financial-sanctions-consolidated-list-of-targets",
-    NULL, M_SCAN, .csv_delim = ',', .name_col_lo = 1, .name_col_hi = 6 },
+    "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv",
+    "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+    NULL, M_SCAN, .csv_delim = ',', .name_col_lo = 5, .name_col_hi = 10 },
   /* World Bank debarred firms — NOT keyless any more. The gateway now answers
    * 401 "Access denied due to missing subscription key" on this path and on
    * its SANCTIONED_FIRM sibling, so the row was fetching nothing and reporting
    * CLEAR. Declaring the credential makes the failure honest: with no key set
    * the source reports "needs credential" instead of an empty screen, which is
    * the difference between "not debarred" and "not checked".
-   * Verified 2026-08-17: 401 on both paths. */
+   * Verified 2026-08-17: 401 on both paths.
+   *
+   * The key goes in `?apikey=`, the form the sibling row
+   * worldbank-debarred-firms uses on this host and was verified with
+   * (collectors/pivot/table/hp3_worldbank_sanctions.c). It used to be glued
+   * onto the path (".../DEBARRED_FIRMS<key>"), which also put it in the HTTP
+   * log, where only query strings are dropped. UNVERIFIED on THIS path: no key
+   * is available here, and without one the gateway answers the same 401 for
+   * every path, existing or not (read 2027-01-01). */
   { "WORLDBANK_DEBARRED", "WORLDBANK_DEBARRED", "sanctions-debarment",
-    "https://apigwext.worldbank.org/dvsvc/v1.0/json/APPLICATION/ADOBE_EXPRT_WS/OFFICIAL/DEBARRED_FIRMS",
+    "https://apigwext.worldbank.org/dvsvc/v1.0/json/APPLICATION/ADOBE_EXPRT_WS/OFFICIAL/DEBARRED_FIRMS?apikey=",
     "https://www.worldbank.org/en/projects-operations/procurement/debarred-firms",
     "WORLDBANK_API_KEY", M_WB_JSON,
     /* sw_worldbank() reads named JSON keys (SUPP_NAME, GRND, …), so no XML
      * record description and no CSV column range apply in this mode. */
     .xml_rec = NULL, .name_col_lo = 0 },
   /* Canada SEMA consolidated autonomous sanctions — keyless XML, one record
-   * per <record> element (person: LastName+GivenName, else EntityOrShip) */
+   * per <record> element (person: last + given name, else entity or ship).
+   * The tags are bilingual, read off the live file 2027-01-01 (5,830 records);
+   * the English-only names this row declared before matched none of them. */
   { "CA_SANCTIONS", "CA_SANCTIONS", "sanctions-ca",
     "https://www.international.gc.ca/world-monde/assets/office_docs/international_relations-relations_internationales/sanctions/sema-lmes.xml",
     "https://www.international.gc.ca/world-monde/international_relations-relations_internationales/sanctions/consolidated-consolide.aspx",
     NULL, M_XML,
     "record",
-    "LastName,GivenName,EntityOrShip",
-    "Aliases",
-    "Country",
-    "Schedule,Item,DateOfListing,DateOfBirthOrShipBuildDate,ShipIMONumber,TitleOrShip",
+    "LastName-NomDeFamille,GivenName-Prenom,EntityOrShip-EntiteOuNavire",
+    "Aliases-Alias",
+    "Country-Pays",
+    "Schedule-Annexe,Item-NumeroDarticle,DateOfListing-DateDinscription,"
+    "DateOfBirthOrShipBuildDate-DateDeNaissanceOuDateDeConstructionDuNavire,"
+    "ShipIMONumber-NumeroOMIDuNavire,TitleOrShipType-TitreOuTypeDeNavire",
     .name_col_lo = 0 },        /* M_XML: not a CSV, sw_scan_lines never runs */
   /* Australia DFAT consolidated list — the authoritative export is XLSX; the
    * open-data CSV mirror is used here. */
@@ -679,7 +806,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     if (strcmp(ctx->source_id, ROWS[i].id) != 0) continue;
     const sw_row *r = &ROWS[i];
 
-    /* token-gated lists: no token → honest empty */
+    /* token-gated lists: no token → a needs-credential notice */
     char url[1200];
     if (r->token_env) {
       const char *tok = jo_env(r->token_env);
@@ -687,7 +814,14 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
         return jo_needs_credential(sink, r->id, r->id,
                                    (const char *const[]){r->token_env, NULL}, NULL, NULL);
       }
-      snprintf(url, sizeof url, "%s%s", r->url, tok);
+      char *enc = jo_urlencode(tok);
+      if (!enc) return -1;
+      int ul = snprintf(url, sizeof url, "%s%s", r->url, enc);
+      free(enc);
+      if (ul < 0 || (size_t)ul >= sizeof url) {
+        fprintf(stderr, "[%s] %s is too long for a URL\n", r->id, r->token_env);
+        return -1;
+      }
     } else {
       snprintf(url, sizeof url, "%s", r->url);
     }
@@ -708,26 +842,27 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     int emitted = 0;
     switch (r->mode) {
       case M_OFAC_CSV:
-        emitted = sw_ofac_csv(ctx, sink, body, q, r->service, r->rectype, r->listing, 50);
+        emitted = sw_ofac_csv(ctx, sink, body, q, r->service, r->rectype, r->listing);
         break;
       case M_WB_JSON:
-        emitted = sw_worldbank(ctx, sink, body, q, r->listing, 50);
+        emitted = sw_worldbank(ctx, sink, body, q, r->listing);
         break;
       case M_XML:
         emitted = sw_scan_xml(sink, body, q, r->service, r->rectype, r->listing,
                               r->xml_rec, r->xml_name, r->xml_alias,
-                              r->xml_prog, r->xml_detail, 50);
+                              r->xml_prog, r->xml_detail);
         break;
       case M_SCAN:
       default:
         emitted = sw_scan_lines(sink, body, q, r->service, r->rectype,
                                 r->listing, r->csv_delim,
-                                r->name_col_lo, r->name_col_hi, 50);
+                                r->name_col_lo, r->name_col_hi);
         break;
     }
-    (void)emitted;
     free(body);
-    return 0;                              /* honest empty is not an error */
+    /* No match in a list that was READ is an honest empty. A body that is not
+     * the list was not screened, and must not read as CLEAR. */
+    return emitted < 0 ? -1 : 0;
   }
   return -1;
 }
@@ -749,8 +884,8 @@ SANCT_DEF(sw_un_def, "UN_SANCTIONS", "UN Security Council Sanctions", "国連安
   "https://www.un.org/securitycouncil/content/un-sc-consolidated-list",
   "UN Security Council consolidated sanctions list (keyless XML export)");
 SANCT_DEF(sw_uk_def, "UK_OFSI", "UK OFSI Sanctions", "英国 OFSI 制裁リスト",
-  "https://www.gov.uk/government/publications/financial-sanctions-consolidated-list-of-targets",
-  "UK OFSI consolidated list of financial-sanctions targets (keyless CSV export)");
+  "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+  "UK Sanctions List (FCDO) — screen a name against every listed name and alias (keyless CSV export)");
 SANCT_DEF(sw_wb_def, "WORLDBANK_DEBARRED", "World Bank Debarred Firms", "世界銀行 資格停止企業",
   "https://www.worldbank.org/en/projects-operations/procurement/debarred-firms",
   "World Bank debarred/ineligible firms & individuals (keyless JSON export)");
