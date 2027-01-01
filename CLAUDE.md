@@ -106,7 +106,7 @@ make registry-floor  # the binary's registry: no DUPLICATE/OVERFLOW/NEVER-RUNS
 make source-count    # the authoritative registered count
 make audit-sources   # discard patterns, 0 findings expected
 make collectors-def-check   # every collector key has a group
-tools/ci_concurrency_gate.sh ./bin/japanosint 1.0   # event loop stays free under load
+tools/ci_concurrency_gate.sh ./bin/japanosint 0.5   # event loop stays free under load
 ```
 
 CI also runs TSan and ASan builds and the client's `vitest`/`vite build` (`.github/workflows/ci.yml`).
