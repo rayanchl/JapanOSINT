@@ -925,6 +925,14 @@ jobs:
           make -j"$(sysctl -n hw.ncpu)"
           ccache -s | head -8
 
+      # macOS configures only 127.0.0.1 on lo0 (Linux answers all of 127/8), so
+      # test_host_limit could not bind its two stub hosts, 127.0.0.2 and
+      # 127.0.0.3, and aborted (bind assertion, main 5f328e80 and every
+      # nightly since). Two addresses stand in for two hosts with different
+      # in-flight caps; alias them rather than skip the test on this leg.
+      - name: Loopback aliases for the multi-host unit tests
+        run: for a in 127.0.0.2 127.0.0.3; do sudo ifconfig lo0 alias "$a" up; done
+
       - name: Selftest
         working-directory: native
         run: make selftest

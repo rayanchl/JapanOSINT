@@ -3917,6 +3917,13 @@ static void hp_json_page_tail(hp_run_state *st, cJSON *doc, int arr_n) {
     if (cJSON_IsNumber(tv) && tv->valuedouble >= 0 && tv->valuedouble < 9.0e15 &&
         tv->valuedouble == (double)(long long)tv->valuedouble)
       st->declared_total = (long)tv->valuedouble;
+    /* Some upstreams state the count as a string: NIED J-SHIS meshsearch
+     * answers metaData.total "48" (measured 2027-01-01). Read only a string
+     * that is nothing but decimal digits: "48 rows" or "" is no total. */
+    else if (cJSON_IsString(tv) && tv->valuestring && *tv->valuestring &&
+             strlen(tv->valuestring) <= 15 &&
+             strspn(tv->valuestring, "0123456789") == strlen(tv->valuestring))
+      st->declared_total = strtol(tv->valuestring, NULL, 10);
   }
   if (st->declared_total < 0)
     st->declared_total = jo_declared_total(doc, (long)arr_n,
