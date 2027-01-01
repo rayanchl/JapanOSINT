@@ -303,7 +303,7 @@ static const hp_source HP3B103_CNREC2[] = {
     .date_keys = "updateDate",
     .detail_key = "stockAuditNum",
     .detail_path = "pageHelp.data",
-    .detail_url = "https://query.sse.com.cn/statusAction.do?isPagination=true&sqlId=GP_GPZCZ_SHXXPL&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&stockAuditNum={v}",
+    .detail_url = "https://query.sse.com.cn/statusAction.do?isPagination=true&sqlId=GP_GPZCZ_SHXXPL&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&stockAuditNum={v}",   /* detail-self-hop-ok: a different sqlId (GP_GPZCZ_SHXXPL, the project's disclosure files) on the same endpoint; measured 2027-01-01 on project 2253: 5 file records (title, path, version) the list record (SH_XM_LB) does not carry */
     .id_keys = "stockAuditNum",
     .interval = 86400,
     .lang = "zh",

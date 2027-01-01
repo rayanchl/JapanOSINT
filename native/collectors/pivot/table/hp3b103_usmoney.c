@@ -269,58 +269,6 @@ static const hp_source HP3B103_USMONEY[] = {
       "year; the year is fifteen months back so it lands after the 1 "
       "March filing deadline. Measured 2027-01-01 for 2025." },
 
-  { .id = "JO103_USMONEY_GRANTSGOV_OPPS_BY_CFDA", .name = "Grants.gov - every funding opportunity under an Assistance "
-      "Listing (CFDA) number, all statuses",
-    .category = "government", .portal = "https://www.grants.gov",
-    .record_type = "grant-opportunity",
-    .tags = "\"usa\",\"grants-gov\",\"grants\",\"funding\",\"cfda\",\"assistance-listing\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.grants.gov/v1/api/search2",
-    .accepts = "identifier",
-    .array_path = "data.oppHits",
-    .collector = "hp3b103_usmoney",
-    .date_keys = "openDate",
-    .id_keys = "id",
-    .page_max = 20,
-    .page_size = 1000,
-    .post_body = "{\"cfda\":\"{qjson}\",\"rows\":{size},\"startRecordNum\":{offset},\"oppStatuses\":\"forecasted\\u007cposted\\u007cclosed\\u007carchived\"}",
-    .title_keys = "title",
-    .total_path = "data.hitCount",
-    .description = "Every federal grant opportunity posted under one Assistance "
-      "Listing (CFDA) number in any status - forecasted, posted, closed "
-      "and archived - from the Grants.gov search2 API (keyless POST): "
-      "opportunity id and number, title, agency code and name, open and "
-      "close dates, status, document type and the CFDA list. The tree's "
-      "keyword row reads only the default forecasted+posted set; this "
-      "reads the listing's whole history (10.742 Landscape Scale "
-      "Restoration: 2 opportunities; DOE-ARPAE by agency: 189), "
-      "measured 2027-01-01. Paged 1,000 per request by startRecordNum." },
-
-  { .id = "JO103_USMONEY_GRANTSGOV_OPPS_BY_AGENCY", .name = "Grants.gov - every funding opportunity of an agency code, all "
-      "statuses",
-    .category = "government", .portal = "https://www.grants.gov",
-    .record_type = "grant-opportunity",
-    .tags = "\"usa\",\"grants-gov\",\"grants\",\"funding\",\"agency\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.grants.gov/v1/api/search2",
-    .accepts = "identifier",
-    .array_path = "data.oppHits",
-    .collector = "hp3b103_usmoney",
-    .date_keys = "openDate",
-    .id_keys = "id",
-    .page_max = 30,
-    .page_size = 1000,
-    .post_body = "{\"agencies\":\"{qjson}\",\"rows\":{size},\"startRecordNum\":{offset},\"oppStatuses\":\"forecasted\\u007cposted\\u007cclosed\\u007carchived\"}",
-    .title_keys = "title",
-    .total_path = "data.hitCount",
-    .description = "Every grant opportunity a federal agency (Grants.gov agency "
-      "code, e.g. DOE-ARPAE, HHS-NIH11, USDA-FS) has posted in any "
-      "status - forecasted, posted, closed, archived - from the "
-      "Grants.gov search2 API: id, number, title, agency, open/close "
-      "dates, status, document type and CFDA numbers. DOE-ARPAE "
-      "returned 189 opportunities, measured 2027-01-01. Paged 1,000 per "
-      "request by startRecordNum." },
-
   { .id = "JO103_USMONEY_IRS_990_EFILE_INDEX", .name = "IRS - index of every Form 990-series return e-filed in a year",
     .category = "government", .portal = "https://www.irs.gov/charities-non-profits/form-990-series-downloads",
     .record_type = "nonprofit-filing",
@@ -3417,7 +3365,7 @@ static const hp_source HP3B103_USMONEY[] = {
     .array_path = "_embedded.results",
     .collector = "hp3b103_usmoney",
     .date_keys = "activationDate",
-    .empty_when = "\"totalElements\":0,",
+    .empty_when = "\"totalElements\":0",
     .id_keys = "_id",
     .page_max = 100,
     .page_param = "page",
@@ -3453,7 +3401,7 @@ static const hp_source HP3B103_USMONEY[] = {
     .date_keys = "modifiedDate,publishDate",
     .detail_key = "_id",
     .detail_url = "https://sam.gov/api/prod/opps/v2/opportunities/{v}",
-    .empty_when = "\"totalElements\":0,",
+    .empty_when = "\"totalElements\":0",
     .id_keys = "_id",
     .page_max = 100,
     .page_param = "page",

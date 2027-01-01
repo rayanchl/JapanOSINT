@@ -112,43 +112,6 @@ static const hp_source HP3B103_JPCORP2[] = {
       "The upstream refuses more than 2000 hits per query and says so "
       "on the page." },
 
-  { .id = "JO103_JPCORP2_MAFF_PESTICIDE_BY_NAME", .name = "MAFF pesticide registration search - by product name, with the "
-      "registration record",
-    .name_ja = "農薬登録情報提供システム 農薬名検索",
-    .category = "regulatory", .portal = "https://pesticide.maff.go.jp/",
-    .record_type = "pesticide-registration",
-    .tags = "\"japan\",\"maff\",\"pesticide\",\"registration\",\"agrochemical\",\"licence\",\"register\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://pesticide.maff.go.jp/agricultural-chemicals/name-search",
-    .collector = "hp3b103_jpcorp2",
-    .detail_html_kv = 1,
-    .detail_key = "登録番号 ▲",
-    .detail_url = "https://pesticide.maff.go.jp/agricultural-chemicals/details/{v}",
-    .empty_when = "検索結果がありません",
-    .form_fields = "_csrf",
-    .form_url = "https://pesticide.maff.go.jp/agricultural-chemicals/name-search/",
-    .id_keys = "登録番号 ▲",
-    .interval = 0,
-    .lang = "ja",
-    .post_body = "_csrf={form:_csrf}&agriculturalChemicalsName={q}&agriculturalChemicalsType=",
-    .require_keys = "登録番号 ▲",
-    .table_must = "登録番号",
-    .timeout_ms = 90000,
-    .title_keys = "農薬の名称 △",
-    .description = "Entity pivot over MAFF's register of agricultural chemicals "
-      "registered under the Agricultural Chemicals Regulation Act: a "
-      "product name POSTed to the name search (with the form's own "
-      "_csrf, read from the search page in the same session) returns "
-      "every matching registration in one table - 登録番号, 農薬の種類, 農薬の名称, "
-      "製剤毒性 - and each row's registration page "
-      "(/agricultural-chemicals/details/<登録番号>) is read as the detail "
-      "hop: the registrant's name and address, physical properties, "
-      "active ingredients with concentrations and the full table of "
-      "approved crops, pests, timing, dose and use counts. Read "
-      "2027-01-01: ラウンドアップ returned 7 registrations (14360 ラウンドアップ, "
-      "19351 ラウンドアップドライ, 21766 ラウンドアップマックスロード, ...); an impossible name "
-      "answers 検索結果がありません。" },
-
   { .id = "JO103_JPCORP2_NDL_HOUREI_SEARCH", .name = "NDL Japanese Law Index - law and bill search (keyword)",
     .name_ja = "国立国会図書館 日本法令索引 法令・法案検索",
     .category = "legal", .portal = "https://hourei.ndl.go.jp/",
@@ -232,39 +195,6 @@ static const hp_source HP3B103_JPCORP2[] = {
       "announcement_disp, law_nm, recognize_aspect and "
       "suffer_revice_law_id (the affected law's index id, a pivot into "
       "the history row). An unknown id answers data null." },
-
-  { .id = "JO103_JPCORP2_ISA_REGISTERED_SUPPORT_ORGS", .name = "Immigration Services Agency - register of Registered Support "
-      "Organizations (specified skilled workers)",
-    .name_ja = "出入国在留管理庁 登録支援機関登録簿",
-    .category = "immigration", .portal = "https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html",
-    .record_type = "licence-register",
-    .tags = "\"japan\",\"moj\",\"isa\",\"specified-skilled-worker\",\"registered-support-organization\",\"register\",\"corporate\"",
-    .mode = HP_XLSX, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.moj.go.jp/isa/content/001479430.xlsx",
-    .collector = "hp3b103_jpcorp2",
-    .csv_no_header = 1,
-    .csv_skip_lines = 8,
-    .id_keys = "col0",
-    .index_href_must = "/isa/content/",
-    .index_url = "https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html",
-    .interval = 604800,
-    .lang = "ja",
-    .require_keys = "col0",
-    .timeout_ms = 120000,
-    .title_keys = "col2",
-    .description = "Fetched 2027-01-01: the statutory register of Registered Support "
-      "Organizations under the Immigration Control Act (登録支援機関, the "
-      "bodies licensed to support Specified Skilled Worker foreign "
-      "nationals), as of 2026-12-24: 11,945 organizations, one "
-      "workbook, register layout with the header over rows 3-8 "
-      "(csv_skip_lines=8, positional columns). col0 登録番号 "
-      "(19登-000002...), col1 登録年月日 (Excel serial), col2 氏名又は名称, col3-5 "
-      "郵便番号/所在地/電話番号, col6 代表者氏名, col7-9 the support office's "
-      "name/postcode/address, col10 支援業務の内容, col11 支援業務開始予定年月日, col12 "
-      "対応可能言語, col13 備考. Keyed on the registration number (11,945 of "
-      "11,945 unique). The file name changes with each update, so each "
-      "run takes the first workbook linked from the register page "
-      "(index_url)." },
 
   { .id = "JO103_JPCORP2_OTIT_SUPERVISORS_GENERAL", .name = "OTIT - licensed supervising organizations, general supervision "
       "(technical intern training)",
