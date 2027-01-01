@@ -212,20 +212,27 @@ again. New sources go through the manifest gates in CLAUDE.md ("Batch tooling").
 
 ## 7. CI
 
-`.github/workflows/ci.yml` — the first CI this repository has had. Three jobs:
+`.github/workflows/ci.yml`, on every pull request and on pushes to `main`:
 
-| Job | Runner | Steps |
+| Job | Runner | What it does |
 |---|---|---|
-| `build-and-test` | ubuntu-latest | install the deps above, `make -j`, `selftest`, `unit`, `hptest`, `authtest`, `pagewalktest`, `htmlparsetest`, `lint-sources`, `source-floor`, `registry-floor`, `audit-sources` (fails on any strict-set finding), `tools/ci_concurrency_gate.sh` |
-| `asan` | ubuntu-latest | `make asan-test` — its own object tree, because every TU must carry `-fsanitize=address` |
-| `macos` | macos-latest | Homebrew deps, `make -j`, `selftest`, `unit`, `hptest`, `authtest`, `pagewalktest`, `htmlparsetest` |
+| `build-and-test` | ubuntu | `make -j`, then `selftest`, `hptest`, `authtest`, `pagewalktest`, `htmlparsetest`, `rsstest`, `gtfsrttest`, every static gate (`lint-sources`, `audit-sources`, `source-floor`, `registry-floor`, `collectors-def-check`, the generated-doc checks, the manifest checks) and `tools/ci_concurrency_gate.sh` |
+| `unit` | ubuntu, sharded | `make unit` |
+| `thread-sanitizer`, `-source-category`, `-split` | ubuntu | unit tests under TSan |
+| `asan` | ubuntu, sharded | unit tests under ASan, in an object tree of their own, because every TU must carry `-fsanitize=address` |
+| `fuzz-smoke` | ubuntu | 20 s per fuzz target |
+| `web-client` | ubuntu | `npm ci`, `npm run check` (ESLint, API paths, vitest), `npm run build` |
+| `ios-build` | macOS | compiles the app and both extensions; no tests |
+| `macos` | macOS | Homebrew deps, `make -j`, `selftest`, the unit tests except `test_s*`, and the offline engine tests |
 
-`asan` is a separate job rather than a step because the sanitizer needs its own
-build. `macos` exists because the Makefile's second half (`BREW_SSL`,
-`BREW_CURL`, `ICONV_LIB`) is macOS-only and was never executed by CI, while
-being the half the primary developer builds with daily. It deliberately skips
-`lint-sources` and `audit-sources`: both are pure python3 over the source text
-with no platform-dependent behaviour, and the Ubuntu job already gates on them.
+`nightly-macos.yml` is separate. The workflow file is the authority; this table
+is a summary of it.
+
+`macos` exists because the Makefile's second half (`BREW_SSL`, `BREW_CURL`,
+`ICONV_LIB`) is macOS-only and is the half the primary developer builds with
+daily. It deliberately skips `lint-sources` and `audit-sources`: both are pure
+python3 over the source text with no platform-dependent behaviour, and the
+Ubuntu job already gates on them.
 
 CI deliberately does not run collectors (they hit real third-party APIs), does
 not start llama-server (an 11 GB model), and does not run the contract suite
@@ -255,6 +262,7 @@ JO_CORS_ORIGINS=https://app.example.com,https://staging.example.com
 Each entry is `scheme://host[:port]`; `*` and `null` are refused. A listed
 origin is reflected in `Access-Control-Allow-Origin` with `Vary: Origin`, and
 OPTIONS preflights are answered before the auth gate. Unset (the default), the
-server sends no CORS headers — right for the same-origin deployment. No
-`Access-Control-Allow-Credentials` is ever sent: the client authenticates with a
-bearer header, not cookies. See `native/core/cors.h`.
+server sends no CORS headers — right for the same-origin deployment.
+API calls authenticate with a bearer header. The one cookie is the httpOnly
+refresh token, read only by the `/api/auth/` routes, and only those send
+`Access-Control-Allow-Credentials`, to a listed origin. See `native/core/cors.h`.

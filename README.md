@@ -29,7 +29,7 @@ launch.sh   the orchestrator: build → server → web → llama → status
 
 Measured 2026-12-13: ~4.94 million lines of C outside `third_party/` (~4.75
 million of it under `native/collectors/`, mostly generated row tables; 1,871
-collector `.c` files) and ~49,000 lines of Swift. Re-derive rather than trust these:
+collector `.c` files) and ~58,000 lines of Swift. Re-derive rather than trust these:
 `git ls-files '*.c' '*.h' | grep -v third_party | xargs wc -l | tail -1`.
 
 ## Quick start
@@ -118,12 +118,11 @@ Writing a new source: [`native/collectors/SOURCE_AUTHORING_CONTRACT.md`](native/
   has the details.
 * **`ios/` — the SwiftUI app.** Map with per-layer feature caching, intel
   feed, source dashboard, cases, entity graph, camera viewer, breach check.
-  The Xcode project has exactly **one** target, the app (iOS and macOS). The
-  share extension and the WidgetKit widgets / Live Activity are source files
-  that **no target compiles**, so they do not ship; they, and the app-side code
-  that feeds them (widget snapshot, share queue, background refresh), live in
-  `ios/Unbuilt/`, and no app code references them. Adding the targets needs
-  Xcode: `ios/Unbuilt/README.md` is the procedure.
+  The Xcode project has **three** targets: the app (iOS and macOS), the WidgetKit
+  extension (`ios/JapanOsintWidgets/`) and the share extension
+  (`ios/JapanOsintShare/`), both embedded in the iOS app only. CI compiles all
+  three and checks the extensions are embedded; `ios/EXTENSIONS.md` has the App
+  Group they need and what is still missing (nothing starts a Live Activity yet).
 
 ## History, so the tree makes sense
 

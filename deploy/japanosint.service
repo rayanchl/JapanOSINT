@@ -2,7 +2,8 @@
 #   useradd --system --home-dir /var/lib/japanosint --shell /usr/sbin/nologin japanosint
 #   install -d -o japanosint -g japanosint /var/lib/japanosint
 #   cp deploy/japanosint.service /etc/systemd/system/ && systemctl daemon-reload
-#   edit /etc/japanosint.env (copy .env.example; secrets belong there, mode 0600)
+#   edit /etc/japanosint.env (copy .env.example; secrets belong there, mode 0600;
+#     comments on their own line only: systemd keeps text after a value)
 #   systemctl enable --now japanosint
 # ExecStart assumes the checkout (and its build) lives in /opt/japanosint: the
 # binary bakes its checkout path in at compile time (JO_REPO_ROOT).

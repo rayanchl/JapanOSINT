@@ -44,7 +44,7 @@ sets `VITE_JO_WEBSOCKET=1` (`WS_ENABLED` in `src/utils/wsUrl.js`), and returns
 |---|---|
 | `useDataSources` | polls `/api/sources` + `/api/sources/stats` every 60 s; "connected" means the last poll succeeded |
 | `useCameraDiscoveryStream` | polls `/api/data/cameras/run-status` (4 s during a run, 20 s idle) and re-reads the head of `/api/data/cameras/discovery-feed` when a run finishes; the banner shows the one `ingested` count run-status gives |
-| `useCollectorFollowStream` | no live source exists, and `/api/follow/recent` answers 501 — the Follow panel says so |
+| `useCollectorFollowStream` | no live source exists; the list is read from `/api/follow/recent`, which answers one event per collector run (`granularity: "run"`), not per HTTP request, and the Follow panel says so |
 | `useLayerLoading` | contributes no server-side "working" flags; the client's own in-flight flag (useMapLayers) still drives the layer spinner |
 | `useFtsReady` | returns `null` ("unknown"); not mounted anywhere today |
 

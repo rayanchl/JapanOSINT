@@ -44,7 +44,8 @@ VOLUME /data
 EXPOSE 4000
 USER jo
 WORKDIR /app
+# bash, not sh: /dev/tcp is a bash feature and sh here is dash.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=120s \
-  CMD ["/bin/sh", "-c", "exec 3<>/dev/tcp/127.0.0.1/${PORT:-4000} && printf 'GET /api/health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ' 200 ' <&3"]
+  CMD ["/bin/bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/${PORT:-4000} && printf 'GET /api/health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ' 200 ' <&3"]
 ENTRYPOINT ["/app/native/bin/japanosint"]
 CMD ["--serve"]

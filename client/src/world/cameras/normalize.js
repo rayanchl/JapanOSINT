@@ -85,6 +85,10 @@ function isHttp(url) {
   try { return /^https?:$/.test(new URL(url, 'http://local/').protocol); } catch { return false; }
 }
 
+/** A record's URL when it is http(s) or a path on this server; anything else
+ *  (`javascript:` above all) never reaches an href or an iframe src. */
+const webUrl = (v) => { const s = str(v); return s && isHttp(s) ? s : undefined; };
+
 export function isImageUrl(url) {
   if (!url) return false;
   return /\.(jpe?g|png|gif|bmp|webp)(\?.*)?$/i.test(url)
@@ -113,10 +117,10 @@ function fromWorld(p, lng, lat) {
     country: str(p.country),
     source: str(p.source),
     region: str(p.region),
-    feed_url: str(p.feed_url),
-    stream_url: str(p.stream_url),
+    feed_url: webUrl(p.feed_url),
+    stream_url: webUrl(p.stream_url),
     stream_type,
-    external_url: str(p.external_url),
+    external_url: webUrl(p.external_url),
   };
 }
 

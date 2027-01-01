@@ -54,7 +54,7 @@ function isBusyRefusal(err) {
 async function getWhenNotBusy(path) {
   for (let attempt = 1; ; attempt += 1) {
     try {
-      return await api.get(path);
+      return await api.get(path, { retryBusy: false });   // the longer schedule here is the one
     } catch (err) {
       if (!isBusyRefusal(err) || attempt >= BUSY_TRIES) throw err;
       const wait = Math.min(Number(err.body.retry_after_sec) * 2 ** (attempt - 1), BUSY_MAX_WAIT_SEC);

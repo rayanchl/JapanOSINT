@@ -21,6 +21,7 @@ import DatabaseExplorerTab from '../panels/DatabaseExplorerTab.jsx';
 import DatabaseSchedulerTab from '../panels/DatabaseSchedulerTab.jsx';
 import FollowPanel from '../panels/FollowPanel.jsx';
 import SourcesListPage from '../sources/SourcesListPage.jsx';
+import { isSafeUrl } from '../../utils/safeUrl.js';
 import { isDocumentHidden } from '../../utils/visibility.js';
 import {
   Page, Section, SectionLabel, Row, Card, Pill, Button, Input, Field, Segmented, Sheet, Toggle, StatTile, Table,
@@ -606,7 +607,7 @@ export function RepairCard({ row, busy, onApprove, onReject, onRevert, onOpenSou
       {swap && swap.runtime_override === false && (
         <div className="text-[11px] text-accent">old_url isn&apos;t matchable by a runtime override — applying records the swap but may not rewrite live traffic.</div>
       )}
-      {row.pr_url && <a href={row.pr_url} target="_blank" rel="noreferrer" className="text-xs text-accent hover:underline">Open PR ↗</a>}
+      {isSafeUrl(row.pr_url) && <a href={row.pr_url} target="_blank" rel="noreferrer" className="text-xs text-accent hover:underline">Open PR ↗</a>}
       {(approvable && (onApprove || onReject)) || (row.status === 'merged' && onRevert) ? (
         <div className="flex items-center gap-2 pt-1">
           {approvable && onApprove && <Button size="sm" variant="primary" disabled={busy} onClick={() => setConfirm(true)}>Approve</Button>}

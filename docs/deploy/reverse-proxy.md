@@ -80,12 +80,12 @@ each change.
 default-src 'self';
 script-src 'self';
 worker-src 'self' blob:;
-style-src 'self' 'unsafe-inline';
+style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
 img-src 'self' data: blob: https:;
-font-src 'self' data:;
+font-src 'self' data: https://fonts.gstatic.com;
 connect-src 'self' https://<your-project>.supabase.co wss://<your-project>.supabase.co https:;
 media-src 'self' blob: https:;
-frame-src https://www.youtube.com https://www.windy.com;
+frame-src https://www.youtube-nocookie.com https://www.youtube.com https://windy.com https://*.windy.com https://river.go.jp https://*.river.go.jp https://livecam.asia https://www.livecam.asia https://ipcamlive.com https://www.ipcamlive.com https://rtsp.me;
 frame-ancestors 'none';
 base-uri 'self';
 form-action 'self';
@@ -94,9 +94,26 @@ object-src 'none'
 
 `img-src https:` and `connect-src https:` are broad because base maps and
 overlays come from many public tile servers (GSI, OSM, CARTO and others).
-Replace them with the exact hosts once the layer set is fixed.
+Replace them with the exact hosts once the layer set is fixed. The two Google
+Fonts hosts serve the stylesheet `client/index.html` links. `frame-src` lists
+the players the client embeds itself (YouTube, Windy, river.go.jp,
+livecam.asia) and the player hosts of the curated camera list (ipcamlive.com,
+rtsp.me). A camera whose record names another host as its player is
+blocked until that host is added here.
 
 ## nginx
+
+The security headers, in a file of their own because three places include them:
+
+```nginx
+# /etc/nginx/snippets/japanosint-headers.conf
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header X-Frame-Options "DENY" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=(self)" always;
+add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https:; media-src 'self' blob: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://windy.com https://*.windy.com https://river.go.jp https://*.river.go.jp https://livecam.asia https://www.livecam.asia https://ipcamlive.com https://www.ipcamlive.com https://rtsp.me; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" always;
+```
 
 ```nginx
 # /etc/nginx/conf.d/japanosint.conf
@@ -130,17 +147,22 @@ server {
   limit_conn jo_conn 32;
   limit_req  zone=jo_req burst=100 nodelay;
 
-  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
-  add_header X-Frame-Options "DENY" always;
-  add_header X-Content-Type-Options "nosniff" always;
-  add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-  add_header Permissions-Policy "camera=(), microphone=(), geolocation=(self)" always;
-  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; media-src 'self' blob: https:; frame-src https://www.youtube.com https://www.windy.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" always;
+  include /etc/nginx/snippets/japanosint-headers.conf;
 
   # the built web client
   root /opt/japanosint/client/dist;
-  location /assets/ { expires 1y; add_header Cache-Control "public, immutable"; }
-  location / { try_files $uri /index.html; add_header Cache-Control "no-cache"; }
+  # A location with any add_header of its own inherits none from the server
+  # block, so both include the security headers again.
+  location /assets/ {
+    include /etc/nginx/snippets/japanosint-headers.conf;
+    expires 1y;
+    add_header Cache-Control "public, immutable";
+  }
+  location / {
+    include /etc/nginx/snippets/japanosint-headers.conf;
+    try_files $uri /index.html;
+    add_header Cache-Control "no-cache";
+  }
 
   # the API (SSE included)
   location /api/ {
@@ -192,7 +214,7 @@ osint.example.org {
     X-Content-Type-Options "nosniff"
     Referrer-Policy "strict-origin-when-cross-origin"
     Permissions-Policy "camera=(), microphone=(), geolocation=(self)"
-    Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; media-src 'self' blob: https:; frame-src https://www.youtube.com https://www.windy.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+    Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https:; media-src 'self' blob: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://windy.com https://*.windy.com https://river.go.jp https://*.river.go.jp https://livecam.asia https://www.livecam.asia https://ipcamlive.com https://www.ipcamlive.com https://rtsp.me; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
   }
 
   request_body {

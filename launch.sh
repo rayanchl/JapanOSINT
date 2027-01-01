@@ -236,7 +236,10 @@ envget(){ local k="$1" v="${!1:-}"
   # presence check, which is all this was used for at first — and wrong the
   # moment a value is COMPARED or used as a path, where "…/japanmap.db\r" is
   # simply a file that does not exist.
-  [ -f "$JO_ENV_FILE" ] && sed -nE "s/^[[:space:]]*$k=[\"']?([^\"'#]*)[\"']?.*/\1/p" "$JO_ENV_FILE" | head -1 | tr -d '\r'; }
+  [ -f "$JO_ENV_FILE" ] && sed -nE "s/^[[:space:]]*$k=[\"']?([^\"'#]*)[\"']?.*/\1/p" "$JO_ENV_FILE" | head -1 | tr -d '\r'
+  # No .env is a normal state, not a failure: `x="$(envget …)"` under `set -e`
+  # ended `./launch.sh tags` silently on a fresh checkout.
+  return 0; }
 
 # JO_DB PINNED IN .env WINS OVER THE BUILT-IN DEFAULT.
 #
@@ -308,6 +311,18 @@ wait_http(){ local url="$1" t="$2" e=$((SECONDS+$2)) code pod="${3:-}"
   done; return 1; }
 
 # ---- tags reference (auto-derived so it can't go stale) --------------------
+# Credential-like variables the collectors read, from docs/ENVIRONMENT.md: that
+# table is generated from the source and CI fails when it is stale, whereas a
+# grep here had to know every reader (getenv, jo_getenv, row tables) and path.
+source_keys(){
+  local doc="$REPO/docs/ENVIRONMENT.md"
+  [ -f "$doc" ] || { echo "  (docs/ENVIRONMENT.md not found)"; return 0; }
+  sed -nE 's/^\| `([A-Z0-9_]+)` \|.*`(collectors|lib)\/.*/\1/p' "$doc" \
+    | grep -E '(KEY|TOKEN|SECRET|ID|GUID|EMAIL|USER|PASS|PASSWORD|COOKIE|SESSION|TICKET|CONTACT|HASH|NPSSO)$' \
+    | grep -vE '^(JO_|SUPABASE_|LLM_|SECRETS_|PLATFORM_)' | sort -u \
+    | awk '{printf "  %-32s", $0; if (NR%3==0) print ""} END{print ""}' || true
+  echo "  (every variable, with defaults: docs/ENVIRONMENT.md)"
+}
 cmd_tags(){
   local su sj sa
   su="$(envget SUPABASE_URL)"; sj="$(envget SUPABASE_JWT_SECRET)"; sa="$(envget SUPABASE_AUD)"
@@ -346,8 +361,7 @@ ${G}AUTH POD (prod JWT)${NC}
   SUPABASE_JWT_SECRET=$([ -n "$sj" ] && echo '<set>' || echo '<unset>')   HS256 fallback
   SUPABASE_AUD=${sa:-<unset → binary/.env default>}
   (effective values above: real env wins, else read from $JO_ENV_FILE)
-  Break-glass/admin (optional): BREAK_GLASS_ENABLED BREAK_GLASS_JWT_SECRET
-  ADMIN_TOTP_SECRET SECRETS_MASTER_KEY PLATFORM_OPERATOR_EMAILS PLATFORM_OPERATOR_IDS
+  PLATFORM_OPERATOR_IDS (who may use /api/admin and /api/db)  SECRETS_MASTER_KEY  JO_AUDIT_HMAC_KEY
 
 ${G}LLM / LLAMA POD${NC}
   LLM_ENABLED=$LLM_ENABLED              gate enricher+pipeline (Node parity)
@@ -368,10 +382,7 @@ ${G}MAINTENANCE / ENRICH POD${NC}
   Also runnable: ./launch.sh -- any --run <source_id> via bin/japanosint
 
 ${G}OSINT SOURCE API KEYS${NC}  (optional; absent key → that source no-ops, faithful)
-$(grep -rhoE 'getenv\("[A-Z0-9_]+"\)' "$NATIVE"/collectors/*/sources/*.c "$NATIVE"/lib/*.c 2>/dev/null \
-   | sed -E 's/getenv\("([A-Z0-9_]+)"\)/\1/' | sort -u | grep -E '_(API_)?(KEY|TOKEN|SECRET|ID|EMAIL|USER|APP_ID)$' \
-   | grep -vE '^(JO_|SUPABASE_|LLM_|BREAK_GLASS_|ADMIN_|SECRETS_|PLATFORM_)' \
-   | awk '{printf "  %-26s", $0; if (NR%3==0) print ""} END{print ""}')
+$(source_keys)
 EOF
 }
 

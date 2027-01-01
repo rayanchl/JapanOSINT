@@ -6,6 +6,7 @@ import {
 } from './session.js';
 import { makePkcePair, AuthError } from './supabase.js';
 import { claimLocalData, releaseLocalData } from './localData.js';
+import { resetSearchStore } from '../store/searchStore.js';
 import { clearQueryCache, getQueryScope, setQueryScope } from '../api/queryClient.js';
 
 installFetchInterceptor();
@@ -144,6 +145,7 @@ export function AuthProvider({ children }) {
   useEffect(() => onTenantRejected(() => {
     // Whatever was cached under the refused workspace is not this account's.
     clearQueryCache();
+    resetSearchStore();
     if (tenantRecovery.current) return;
     tenantRecovery.current = api.get('/api/me')
       .then((m) => adopt(m))
@@ -222,6 +224,8 @@ export function AuthProvider({ children }) {
     // Re-key at once: nothing cached for the previous workspace is shown
     // while /api/me answers (or if it fails).
     setQueryScope(tenantId || null, getQueryScope()[1]);
+    // The open search runs (and their live streams) belong to the old one.
+    resetSearchStore();
     try { adopt(await api.get('/api/me')); } catch (e) { setLastError(e.message); }
   }, [adopt]);
 

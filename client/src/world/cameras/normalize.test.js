@@ -10,6 +10,13 @@ describe('normalizeCamera', () => {
     expect(c).toMatchObject({ id: 'w:a1', name: 'Bridge', city: 'Paris', country: 'FR', stream_type: 'jpg',
       feed_url: '/api/world/cameras/frame?id=a1', lng: 2.3, lat: 48.8, layerType: 'cameras' });
   });
+  it('keeps only http(s) and same-origin URLs of a world camera', () => {
+    const js = 'javascript:alert(1)';
+    const bad = normalizeCamera(pt({ id: 1, name: 'x', region: 'eu', feed_url: js, stream_url: js, external_url: ` ${js}` }), 'live-tv');
+    expect([bad.feed_url, bad.stream_url, bad.external_url]).toEqual([undefined, undefined, undefined]);
+    const ok = normalizeCamera(pt({ id: 1, name: 'x', region: 'eu', feed_url: '/api/f?id=1', external_url: 'https://tv.example/' }), 'live-tv');
+    expect([ok.feed_url, ok.external_url]).toEqual(['/api/f?id=1', 'https://tv.example/']);
+  });
   it('drops an unknown stream_type and ignores other layers and clusters', () => {
     expect(normalizeCamera(pt({ id: 1, name: 'x', region: 'eu', stream_type: 'rtsp' }), 'cameras').stream_type).toBeUndefined();
     expect(normalizeCamera(pt({ id: 1 }), 'flights')).toBeNull();

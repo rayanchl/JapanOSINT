@@ -8,6 +8,7 @@
  */
 import { useMemo, useState } from 'react';
 import { CardShell, Field } from './cardBits.jsx';
+import { isSafeUrl } from '../../utils/safeUrl.js';
 import {
   SHINDO_CLASSES, beachballDataUrl, depthClass, depthY, faultType, mmiColor, mmiRoman, mmiWord, shindoClass,
 } from './quakeMath.js';
@@ -192,7 +193,7 @@ export default function QuakeCard({ quake, details, onClose }) {
                 ))}
               </div>
               {jmaEvent?.headline && <div className="mt-1 text-[10px] text-osint-muted">{jmaEvent.headline}</div>}
-              {jmaEvent?.url && <a href={jmaEvent.url} target="_blank" rel="noopener noreferrer" className="mt-1 block text-[9px] font-mono text-neon-cyan/80 hover:text-accent">JMA REPORT JSON ↗</a>}
+              {isSafeUrl(jmaEvent?.url) && <a href={jmaEvent.url} target="_blank" rel="noopener noreferrer" className="mt-1 block text-[9px] font-mono text-neon-cyan/80 hover:text-accent">JMA REPORT JSON ↗</a>}
             </>
           )}
           {!d.jmaPending && !d.jma && (
@@ -217,9 +218,9 @@ export default function QuakeCard({ quake, details, onClose }) {
         </div>
       )}
 
-      {(quake.url || quake.kind === 'usgs') && (
+      {(isSafeUrl(quake.url) || quake.kind === 'usgs') && (
         <a
-          href={quake.url || `https://earthquake.usgs.gov/earthquakes/eventpage/${encodeURIComponent(quake.id)}`}
+          href={isSafeUrl(quake.url) ? quake.url : `https://earthquake.usgs.gov/earthquakes/eventpage/${encodeURIComponent(quake.id)}`}
           target="_blank"
           rel="noopener noreferrer"
           className="block border-t border-white/5 px-2.5 py-2 text-center text-[9px] font-mono tracking-[0.15em] hover:bg-osint-panel"

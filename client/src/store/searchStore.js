@@ -21,6 +21,9 @@ const state = {
 };
 const listeners = new Set();
 const streams = new Map(); // request_id -> EventSource
+// Bumped by resetSearchStore(). A request that was in flight when the account
+// or workspace changed must not put its run back into the emptied store.
+let epoch = 0;
 
 function snapshotState() {
   return { active: [...state.active], completed: [...state.completed], lastError: state.lastError };
@@ -68,10 +71,13 @@ function dropStream(requestId) {
  */
 async function reconcile(requestId) {
   if (!state.active.some((s) => s.request_id === requestId)) return;
+  const e0 = epoch;
   try {
     const res = await fetch(apiUrl(`/api/search/results/${encodeURIComponent(requestId)}`));
+    if (epoch !== e0) return;
     if (res.ok) {
       const snap = await res.json();
+      if (epoch !== e0) return;
       if (isTerminal(snap)) { finishActive(requestId, snap); return; }
       upsertActive(requestId, { query: snap.query, snapshot: snap, status: 'error',
         error: 'live progress stream lost; the run may still be working on the server' });
@@ -79,6 +85,7 @@ async function reconcile(requestId) {
     }
     upsertActive(requestId, { status: 'error', error: `results lookup failed (HTTP ${res.status})` });
   } catch (e) {
+    if (epoch !== e0) return;
     upsertActive(requestId, { status: 'error', error: e?.message || 'results lookup failed' });
   }
 }
@@ -121,6 +128,7 @@ export async function startSearch(query, { review = false } = {}) {
   const q = String(query || '').trim();
   if (!q) return null;
   state.lastError = null;
+  const e0 = epoch;
   let res;
   try {
     res = await fetch(apiUrl('/api/search/analyze'), {
@@ -141,6 +149,7 @@ export async function startSearch(query, { review = false } = {}) {
     throw new Error(state.lastError);
   }
   const { request_id, stream_key } = await res.json();
+  if (epoch !== e0) return null;   // the workspace changed meanwhile; the run stays listed in its own
   upsertActive(request_id, { query: q, snapshot: null, status: 'starting', startedAt: Date.now() });
   connectStream(request_id, stream_key);
   return request_id;
@@ -170,16 +179,22 @@ export async function submitReview(requestId, body) {
 }
 
 /** Re-attach to a run by id (a permalink or a history row). Fetches the
- *  current snapshot; a still-running one gets its stream re-opened. */
+ *  current snapshot; a still-running one gets its stream re-opened. A run that
+ *  is already here is left alone, unless it lost its stream: then this asks
+ *  the server again, which is the only way back for it. */
 export async function attachRun(requestId) {
   const id = String(requestId || '').trim();
   if (!id) return null;
-  if (state.active.some((s) => s.request_id === id) || state.completed.some((s) => s.request_id === id)) return id;
+  if (state.completed.some((s) => s.request_id === id)) return id;
+  const live = state.active.find((s) => s.request_id === id);
+  if (live && (live.status !== 'error' || streams.has(id))) return id;
+  const e0 = epoch;
   const res = await fetch(apiUrl(`/api/search/results/${encodeURIComponent(id)}`));
   if (!res.ok) throw new Error(`run ${id} not found (HTTP ${res.status})`);
   const snap = await res.json();
+  if (epoch !== e0) return null;
   if (isTerminal(snap)) finishActive(id, snap);
-  else { upsertActive(id, { query: snap.query, snapshot: snap, status: 'running' }); connectStream(id, snap.stream_key); }
+  else { upsertActive(id, { query: snap.query, snapshot: snap, status: 'running', error: null }); connectStream(id, snap.stream_key); }
   return id;
 }
 
@@ -255,10 +270,11 @@ export function getRun(requestId) {
 
 /**
  * Forget every run this tab knows about and close their streams. Called on
- * sign-out: the store is a module singleton, so without this the next account
+ * sign-out and on a workspace switch: the store is a module singleton, so without this the next account
  * to sign in on this tab saw the previous account's queries and results.
  */
 export function resetSearchStore() {
+  epoch += 1;
   for (const id of [...streams.keys()]) dropStream(id);
   state.active = [];
   state.completed = [];

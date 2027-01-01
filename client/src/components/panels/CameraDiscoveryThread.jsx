@@ -309,6 +309,34 @@ function IconButton({ title, onClick, active, children, href, disabled }) {
   );
 }
 
+const CHIP_PREVIEW = 12;
+
+/** A row of filter chips: the first CHIP_PREVIEW values, every active one, and
+ *  a button that states how many are left and shows them. */
+export function ChipList({ options, active, onToggle, maxLabel }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? options : options.filter(([v], i) => i < CHIP_PREVIEW || active.has(v));
+  const hidden = options.length - shown.length;
+  return (
+    <div className="flex flex-wrap gap-1">
+      {shown.map(([v, n]) => (
+        <FilterChip
+          key={v}
+          label={v.length > maxLabel ? `${v.slice(0, maxLabel - 1)}…` : v}
+          count={n}
+          active={active.has(v)}
+          onClick={() => onToggle(v)}
+        />
+      ))}
+      {(hidden > 0 || all) && options.length > CHIP_PREVIEW && (
+        <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="text-caption text-osint-muted hover:text-osint-text px-1">
+          {all ? 'show fewer' : `+${hidden} more`}
+        </button>
+      )}
+    </div>
+  );
+}
+
 function FilterChip({ label, active, onClick, count }) {
   return (
     <Button size="sm" aria-pressed={Boolean(active)} onClick={onClick}
@@ -609,34 +637,14 @@ function DiscoveryFilterBar({
           {operatorOpts.length >= 2 && (
             <div className="flex items-start gap-1.5">
               <span className="text-osint-muted uppercase tracking-wider w-16 flex-shrink-0 mt-0.5">Operator</span>
-              <div className="flex flex-wrap gap-1">
-                {operatorOpts.slice(0, 12).map(([op, n]) => (
-                  <FilterChip
-                    key={op}
-                    label={op.length > 18 ? `${op.slice(0, 17)}…` : op}
-                    count={n}
-                    active={operators.has(op)}
-                    onClick={() => toggleOperator(op)}
-                  />
-                ))}
-              </div>
+              <ChipList options={operatorOpts} active={operators} onToggle={toggleOperator} maxLabel={18} />
             </div>
           )}
 
           {cityOpts.length >= 2 && (
             <div className="flex items-start gap-1.5">
               <span className="text-osint-muted uppercase tracking-wider w-16 flex-shrink-0 mt-0.5">City</span>
-              <div className="flex flex-wrap gap-1">
-                {cityOpts.slice(0, 12).map(([c, n]) => (
-                  <FilterChip
-                    key={c}
-                    label={c.length > 16 ? `${c.slice(0, 15)}…` : c}
-                    count={n}
-                    active={cities.has(c)}
-                    onClick={() => toggleCity(c)}
-                  />
-                ))}
-              </div>
+              <ChipList options={cityOpts} active={cities} onToggle={toggleCity} maxLabel={16} />
             </div>
           )}
 

@@ -47,6 +47,11 @@ concurrency:
   group: ci-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
+# Every job only reads the checkout; caches and artifacts use the runner's own
+# token, not GITHUB_TOKEN's scopes.
+permissions:
+  contents: read
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
@@ -698,8 +703,8 @@ jobs:
         working-directory: client
         run: npm run build
 
-  # 148 Swift files, ~40k lines, zero tests and — until now — zero compilation
-  # check. The project has one target and Xcode derives its scheme; signing is
+  # The Swift tree has no tests; this is its compile check. The project has three
+  # targets (ios/EXTENSIONS.md) and Xcode derives the app's scheme; signing is
   # off because CI has no certificates and this is a compile gate, not a
   # distribution build.
   ios-build:
@@ -711,7 +716,7 @@ jobs:
       # -scheme, not -alltargets: without a scheme xcodebuild prints "Ignoring
       # provided run destination because no scheme was passed" and builds with
       # SDKROOT=auto, so this step compiled macOS twice and iOS never. The
-      # project has one target (JapanOsintApp); its scheme is that target.
+      # JapanOsintApp scheme is the app target.
       # The app target depends on JapanOsintWidgets and JapanOsintShare
       # (ios/EXTENSIONS.md), so building this scheme compiles both extensions
       # and embeds them in the .app under PlugIns/. Both are unsigned here.

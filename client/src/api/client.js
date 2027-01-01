@@ -34,6 +34,42 @@ async function parse(res) {
   return text;
 }
 
+// The server does not queue a request it has no worker for: it refuses it with
+// one of these errors and `retry_after_sec` (native/core/httpd.c reply_busy).
+// That is "ask again", so a GET is asked again a few times before the refusal
+// becomes the page's error. A rate limit (`too_many_requests`, run budgets) is
+// a different answer and is never retried here; neither is any other method.
+const BUSY_ERRORS = new Set(['too_many_requests_in_flight', 'server_busy']);
+const BUSY_RETRIES = 3;          // 1 + 2 + 4 s at the server's 1 s
+const BUSY_MAX_WAIT_SEC = 4;
+
+function busyWaitSec(err, attempt) {
+  if (!(err instanceof ApiError) || !BUSY_ERRORS.has(err.body?.error)) return null;
+  const s = Number(err.body.retry_after_sec);
+  return s > 0 ? Math.min(s * 2 ** attempt, BUSY_MAX_WAIT_SEC) : null;
+}
+
+function wait(ms, signal) {
+  return new Promise((resolve, reject) => {
+    const abort = () => { clearTimeout(t); reject(signal.reason ?? new DOMException('Aborted', 'AbortError')); };
+    const t = setTimeout(() => { signal?.removeEventListener('abort', abort); resolve(); }, ms);
+    if (signal?.aborted) abort();
+    else signal?.addEventListener('abort', abort, { once: true });
+  });
+}
+
+async function get(path, { retryBusy = true, ...opts } = {}) {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await request('GET', path, opts);
+    } catch (err) {
+      const sec = retryBusy && attempt < BUSY_RETRIES ? busyWaitSec(err, attempt) : null;
+      if (sec == null) throw err;
+      await wait(sec * 1000, opts.signal);
+    }
+  }
+}
+
 async function request(method, path, { body, headers, query, signal, raw } = {}) {
   let url = path;
   if (query && typeof query === 'object') {
@@ -71,7 +107,8 @@ async function request(method, path, { body, headers, query, signal, raw } = {})
 }
 
 export const api = {
-  get: (path, opts) => request('GET', path, opts),
+  /** Retries a busy refusal (see BUSY_ERRORS) unless `retryBusy: false`. */
+  get,
   post: (path, body, opts) => request('POST', path, { ...opts, body }),
   put: (path, body, opts) => request('PUT', path, { ...opts, body }),
   patch: (path, body, opts) => request('PATCH', path, { ...opts, body }),
