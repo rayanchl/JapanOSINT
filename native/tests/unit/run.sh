@@ -244,7 +244,7 @@ done
 # link and 0-3 s of run per test, serially, which put build-and-test over its
 # 60-minute ceiling (locally the same link is 4 s, so the runner's disk and
 # CPU are the difference, not the code). The links are independent of each
-# other, so they run JO_UNIT_LINK_JOBS at a time (default: nproc). The tests
+# other, so they run JO_UNIT_LINK_JOBS at a time (default: nproc, bounded by memory below). The tests
 # are NOT parallelised: they share ports, the clock and the scratch dir, and
 # the order and output stay exactly what they were.
 #
@@ -312,7 +312,23 @@ run_one() {                             # run one linked test, then delete its b
   rm -f "$SCRATCH/$name" "$SCRATCH/$name.db"* "$SCRATCH/$name.link" "$SCRATCH/$name.cc"   # the -wal/-shm sidecars too
 }
 
-link_jobs="${JO_UNIT_LINK_JOBS:-$(nproc 2>/dev/null || echo 2)}"
+# Memory bounds the default as well as cores (2027-01-01): with 302,021 sources
+# every test links the whole registry, and four links at once were killed by
+# the kernel on a 4-core, 16 GB machine ("ld terminated with signal 9") while
+# two at once pass. So the default is nproc, but at most one link per 6 GB of
+# MemTotal; JO_UNIT_LINK_JOBS still overrides it.
+default_link_jobs() {
+  local n mem_kb cap
+  n="$(nproc 2>/dev/null || echo 2)"
+  mem_kb="$(awk '/^MemTotal:/ {print $2}' /proc/meminfo 2>/dev/null)"
+  if [ -n "$mem_kb" ]; then
+    cap=$(( mem_kb / (6 * 1024 * 1024) ))
+    [ "$cap" -lt 1 ] && cap=1
+    [ "$n" -gt "$cap" ] && n="$cap"
+  fi
+  echo "$n"
+}
+link_jobs="${JO_UNIT_LINK_JOBS:-$(default_link_jobs)}"
 link_batch="${JO_UNIT_LINK_BATCH:-$link_jobs}"
 [ "$link_batch" -ge 1 ] 2>/dev/null || link_batch=1
 link_total=0
