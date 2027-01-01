@@ -707,7 +707,7 @@ static const sw_row ROWS[] = {
    * 59,076 rows, 6,478 targets, no field holding a line break. */
   { "UK_OFSI", "UK_OFSI", "sanctions-uk",
     "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv",
-    "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+    "https://search-uk-sanctions-list.service.gov.uk/",
     NULL, M_SCAN, .csv_delim = ',', .name_col_lo = 5, .name_col_hi = 10 },
   /* World Bank debarred firms — NOT keyless any more. The gateway now answers
    * 401 "Access denied due to missing subscription key" on this path and on
@@ -884,7 +884,7 @@ SANCT_DEF(sw_un_def, "UN_SANCTIONS", "UN Security Council Sanctions", "国連安
   "https://www.un.org/securitycouncil/content/un-sc-consolidated-list",
   "UN Security Council consolidated sanctions list (keyless XML export)");
 SANCT_DEF(sw_uk_def, "UK_OFSI", "UK OFSI Sanctions", "英国 OFSI 制裁リスト",
-  "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+  "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv",
   "UK Sanctions List (FCDO) — screen a name against every listed name and alias (keyless CSV export)");
 SANCT_DEF(sw_wb_def, "WORLDBANK_DEBARRED", "World Bank Debarred Firms", "世界銀行 資格停止企業",
   "https://www.worldbank.org/en/projects-operations/procurement/debarred-firms",
