@@ -1,0 +1,1007 @@
+portal	resource_id	dataset	file	rows	reason
+https://catalog-data.city.kanazawa.ishikawa.jp	3dfda29b-5275-4066-9af6-67a03ad76bb6	金沢市 小学校通学区域別人口及び世帯数（令和６年度）	小学校通学区域別人口及び世帯数（令和6年9月1日現在）.csv	53	not compared (row count shared by >60 registered tables)
+https://catalog-data.city.kanazawa.ishikawa.jp	4fa368a2-1e0f-408b-91c6-e2314df6f7c2	金沢市 小学校区別・５歳ごと人口・世帯数	金沢市_小学校通学区域別人口・年齢5歳階級別人口（2024年08月）.csv	53	not compared (row count shared by >60 registered tables)
+https://catalog-data.city.kanazawa.ishikawa.jp	00a59f9d-28c3-4fb6-a8eb-b667fedd9d69	野々市市 指定緊急避難場所一覧	172120-evacuation-space.csv		probe EMPTY
+https://catalog-data.city.kanazawa.ishikawa.jp	1514fd87-cf0d-4d3f-bd18-7896651ef0b6	石川中央都市圏 国勢調査データ	石川中央都市圏_02従業者数.csv		probe HTTP:404
+https://catalog-data.city.kanazawa.ishikawa.jp	169024bf-4809-4b53-95c0-8df9233d8fd3	石川中央都市圏 国勢調査データ	石川中央都市圏_01農林業経営体数.csv		probe HTTP:404
+https://catalog-data.city.kanazawa.ishikawa.jp	4bcf946a-d972-4b83-be2e-e494e16f7995	石川中央都市圏 国勢調査データ	石川中央都市圏_02林野面積.csv		probe HTTP:404
+https://catalog-data.city.kanazawa.ishikawa.jp	4f919979-4767-4831-bac1-c4af3e8d76bc	石川中央都市圏 国勢調査データ	石川中央都市圏_03売上金額.csv		probe HTTP:404
+https://catalog-data.city.kanazawa.ishikawa.jp	7f82ff58-8f4c-49a5-9d23-3d269951d24a	石川中央都市圏 教育機関一覧	ishikawa_central_educational_institution.csv		probe HTTP:404
+https://catalog-data.city.kanazawa.ishikawa.jp	b1ce6961-cf11-48c3-92f0-de45ae1a0e1c	白山市 小中学校通学区域情報	172103_school_district.csv		probe HTTP:404
+https://catalog-data.city.kanazawa.ishikawa.jp	b43eae5d-419a-4db9-91fd-c0fdc5bdadfb	石川中央都市圏 国勢調査データ	石川中央都市圏_12労働力人口割合.csv		probe HTTP:404
+https://catalog-data.city.kanazawa.ishikawa.jp	c72d6d80-e844-4fcd-88ac-d9ec0dd0c5af	石川中央都市圏 国勢調査データ	石川中央都市圏_01漁業経営体数.csv		probe HTTP:404
+https://catalog-data.city.kanazawa.ishikawa.jp	d4f118e7-118e-4cb2-9141-365cfda173f5	石川中央都市圏 国勢調査データ	石川中央都市圏_04販売農家数.csv		probe HTTP:404
+https://catalog-data.city.kanazawa.ishikawa.jp	d5769f26-2d35-4de0-9f60-313a703afdcb	石川中央都市圏 国勢調査データ	石川中央都市圏_02漁船数.csv		probe HTTP:404
+https://catalog-data.city.kanazawa.ishikawa.jp	df4adac5-bdef-4f67-bf27-8f8381188aec	白山市 小中学校通学区域情報	172103_school_district_metadata.csv		probe HTTP:404
+https://catalog-data.city.kanazawa.ishikawa.jp	eb55662b-2b01-4dcd-9bec-e3090087d864	石川中央都市圏 国勢調査データ	石川中央都市圏_01小分類事業所数.csv		probe HTTP:404
+https://catalog-data.city.kanazawa.ishikawa.jp	ed109bd9-db45-42c0-b6cf-a2da2779890d	石川中央都市圏 国勢調査データ	石川中央都市圏_05経営耕地面積.csv		probe HTTP:404
+https://catalog-data.city.kanazawa.ishikawa.jp	f02b3374-ae10-47ce-a4c7-4ad7f6a9c2d9	石川中央都市圏 国勢調査データ	石川中央都市圏_03総農家数.csv		probe HTTP:404
+https://catalog-data.city.kanazawa.ishikawa.jp	faf752e8-6e77-447f-a688-1e30c5d7eb7a	石川中央都市圏 国勢調査データ	石川中央都市圏_03漁業就業者数.csv		probe HTTP:404
+https://catalog.city.kobe.lg.jp	fe784fd2-abe6-484b-a21f-5705aad2af2f	三宮・元町の人流データ	db_heatmap_202410(250m).csv	4788	duplicate of JO75_CKAN_3DCDE81919
+https://catalog.city.kobe.lg.jp	4d3638f1-9144-4a87-a59d-867fe0e6c7cc	都道府県・政令市別の転出入数	都道府県・政令市別の転出入数_2026年	9250	mojibake
+https://catalog.city.kobe.lg.jp	5d06b8e2-038b-487b-a5f9-66704851cc16	兵庫県内各市郡別の転出入数	兵庫県内各市郡別の転出入数_2023年	3000	mojibake
+https://catalog.city.kobe.lg.jp	731168f3-bb99-4e62-83c1-175cda377346	兵庫県内各市郡別の転出入数	兵庫県内各市郡別の転出入数_2025年	2000	mojibake
+https://catalog.city.kobe.lg.jp	9d77b845-0c66-4232-bc6c-2593b1c18163	兵庫県内各市郡別の転出入数	兵庫県内各市郡別の転出入数_2024年	2000	mojibake
+https://catalog.city.kobe.lg.jp	a28e2393-f63a-416d-9bc3-0831bea0a889	兵庫県内各市郡別の転出入数	兵庫県内各市郡別の転出入数_2026年	1750	mojibake
+https://catalog.city.kobe.lg.jp	ab3fada8-28da-4898-9db0-3375e87a5b35	都道府県・政令市別の転出入数	都道府県・政令市別の転出入数_2025年	8500	mojibake
+https://catalog.city.kobe.lg.jp	c2dc3072-b39e-432e-9dc2-62f0e473725f	都道府県・政令市別の転出入数	都道府県・政令市別の転出入数_2023年	12250	mojibake
+https://catalog.city.kobe.lg.jp	cc992961-a9d1-4ceb-a884-c82e9736960e	都道府県・政令市別の転出入数	都道府県・政令市別の転出入数_2024年	10000	mojibake
+https://catalog.city.kobe.lg.jp	05525697-0761-4b1b-9540-1ecd45f4a42e	年齢別の市外転出数	年齢別の市外転出数_2026年	2250	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	11f11f06-e173-46f2-9a71-6de778698aa8	住民基本台帳人口	住民基本台帳人口_2024年	250	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	1305c583-462c-4fbd-bff0-59d4badb4f65	年齢別の住民基本台帳人口	年齢別の住民基本台帳人口_2022年	1750	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	15713b41-be1f-488c-8356-1d536e06fad1	年齢別の市外転出数	年齢別の市外転出数_2025年	5000	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	1806ff75-fe5b-4bc8-937b-227313d77139	年齢別の市外転入数	年齢別の市外転入数_2025年	1250	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	18cb763b-278c-412e-8143-c3ead284b869	国籍別の外国人人口	国籍別外国人人口_2026年	1250	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	1f871bdb-e1ae-4dc2-b6d8-2539766a8ae1	国籍別の外国人人口	国籍別外国人人口_2025年	25995	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	21e41862-3f39-45f0-926c-227400cf86c3	世帯人数別の世帯数	世帯人数別世帯数_2020年	500	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	23435924-da64-4509-8cb9-61d74aa212ed	市内の転出入数	市内の転出入数_2025年	4056	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	37b6a257-1e9d-4bb6-a4d4-ab6acb0cc0f0	世帯人数別の世帯数	世帯人数別世帯数_2024年	2000	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	3bc0a9e0-62fe-40c7-8c78-36193f91b608	年齢別の住民基本台帳人口	年齢別の住民基本台帳人口_2025年	500	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	3db39e41-0ff2-4cb1-9f0c-07db2b14b0f1	年齢別の住民基本台帳人口	年齢別の住民基本台帳人口_2023年	2000	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	4633f458-ac5c-4e1b-b8ae-f793cd7239cf	住民基本台帳人口	住民基本台帳人口_2023年	500	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	4ecd9ef1-e3bf-4637-a3d2-00cede912531	人口動態	人口動態_2025年	3648	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	62de3a50-a001-44e5-8a8e-7d9914c52dd7	住民基本台帳人口	住民基本台帳人口_2026年	250	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	62fbf34b-6946-49d1-a63c-0cc82e580ffd	年齢別の住民基本台帳人口	年齢別の住民基本台帳人口_2024年	750	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	70ceff1a-b505-440a-9383-0c42661ad22f	国籍別の外国人人口	国籍別外国人人口_2021年	250	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	7710047f-2d30-4660-a084-a67a189400fb	人口動態	人口動態_2023年	3648	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	7bba6deb-aeae-45f1-b375-57af587cf093	年齢別の市外転出数	年齢別の市外転出数_2023年	4000	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	7cf4a1d0-86c7-4960-b90b-837c44a25128	年齢別の市外転入数	年齢別の市外転入数_2024年	500	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	8192a189-8469-4ff2-808e-fb48879b0116	世帯人数別の世帯数	世帯人数別世帯数_2021年	1000	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	822e85e1-e8e0-4480-bea8-dce55a0cf377	年齢別の市外転入数	年齢別の市外転入数_2023年	1000	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	82d44cf4-cebd-429c-b09f-f338a1f2d59a	住民基本台帳人口	住民基本台帳人口_2022年	1000	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	a76beab6-a071-436d-9a92-8c8d29ac1ae4	国籍別の外国人人口	国籍別外国人人口_2023年	26355	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	ab64f23b-3dd1-40a9-9b20-d8ae46e6c63d	人口動態	人口動態_2024年	3648	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	abb57ed8-936f-4322-ba9b-34ba9748b6b1	主要地域への転出入・転入超過数	主要地域への転出入・転入超過数_2026年	1500	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	abce2c7f-85b2-46af-a427-af7e281c0db8	世帯人数別の世帯数	世帯人数別世帯数_2023年	1750	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	afacc126-1d20-4f07-8454-dec2ddc95c3d	年齢別の市外転出数	年齢別の市外転出数_2024年	4500	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	b34859bc-daa7-41f6-9b67-65a7f82081e9	主要地域への転出入・転入超過数	主要地域への転出入・転入超過数_2025年	2500	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	b5b301aa-876b-48b9-b9f7-4374c2ed6e9e	主要地域への転出入・転入超過数	主要地域への転出入・転入超過数_2023年	2500	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	d77ab597-0d6f-4e53-b6a9-6fc936d717df	主要地域への転出入・転入超過数	主要地域への転出入・転入超過数_2024年	2000	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	d7a7370f-2bbf-4459-b248-cdbaaa19a924	年齢別の市外転入数	年齢別の市外転入数_2022年	1500	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	ef0d7997-c409-435a-a5ff-9c5a8a9629fe	市内の転出入数	市内の転出入数_2023年	4056	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	efbedcc8-edaa-45f9-ac5f-95b1397dbc56	市内の転出入数	市内の転出入数_2024年	4056	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	f680c50b-83a6-487b-a669-c825fd8218cd	世帯人数別の世帯数	世帯人数別世帯数_2025年	1250	not compared (a registered table of the same size was unreadable)
+https://catalog.city.kobe.lg.jp	e951b907-d481-49ed-9034-cb7d55906e4a	選挙人名簿登録者数	2026年12月定時登録における選挙人名簿登録者数		probe ERR:AttributeError
+https://catalog.city.kobe.lg.jp	2e9e7da9-ad27-4d8c-8643-a480981c79a2	輸移出入別国別県別コンテナ換算個数	輸移出入別国別県別コンテナ換算個数	1249	same dataset and file title as a registered table (other format or edition)
+https://catalog.city.kobe.lg.jp	590df440-dd57-4d71-838f-ecf14436148c	市内の転出入数	市内の転出入数_2026年	3718	same dataset and file title as a registered table (other format or edition)
+https://catalog.city.kobe.lg.jp	868f97ac-b649-491b-aedf-a04d23ea21c5	人口動態	人口動態_2026年	3344	same dataset and file title as a registered table (other format or edition)
+https://catalog.city.kobe.lg.jp	c745dfe2-d561-4b34-9e06-7e3a9d77cb6e	船舶用途別入港隻数・総トン数	船舶用途別入港隻数・総トン数	426	same dataset and file title as a registered table (other format or edition)
+https://catalog.city.utsunomiya.tochigi.jp	e3f55064-257d-4fec-b039-7a642e5cf656	医療機関一覧（推奨データセット準拠）	病院名簿（令和4年10月1日現在）	31	duplicate of JO75_CKAN_ADA283DDAB
+https://catalog.city.utsunomiya.tochigi.jp	532ca075-f4b5-4904-9074-4057383bd103	小中学校通学区域情報（推奨データセット準拠）	小中学校通学区域情報_メタデータ（CSV）	94	duplicate of JO76_CKAN_58C9240B4B
+https://catalog.city.utsunomiya.tochigi.jp	86c4296b-c84d-4986-abf8-4c399677c551	小中学校通学区域情報（推奨データセット準拠）	小中学校通学区域情報（CSV）	94	duplicate of JO76_CKAN_58C9240B4B
+https://catalog.city.utsunomiya.tochigi.jp	924dbe29-b6bc-440a-8faf-e14ca507a3e9	宇都宮市における時間帯別・エリア別（1km四方区切り、344地域）のCO2排出係数データ（2022年度，2024年度）	FY2024_meshcode.csv	344	duplicate of JO76_CKAN_D01BBEC35F
+https://catalog.data.metro.tokyo.lg.jp	fa1435b4-5c1d-48fb-8785-bf9fa89de9d1	東京の土地２０２０（土地関係資料集）	表５－７－１ 空き家数の内訳	52	duplicate of JO78_CKAN_C880A550DB
+https://catalog.data.metro.tokyo.lg.jp	797c0a77-9725-459f-957a-50d185be3847	公表情報	2025331令和6年度（2024年度）公表情報.csv	131	duplicate of JO79_CKAN_94124974D6
+https://catalog.data.metro.tokyo.lg.jp	eae462cd-fe3a-4d7a-910b-1437e5a5a9cb	公表情報	20240331令和5年度（2023年度）公表情報.csv	144	duplicate of JO79_CKAN_C8C601527F
+https://catalog.data.metro.tokyo.lg.jp	888dd653-ea14-4a09-a985-4ddc91bf06c7	障害者のスポーツに関する意識調査	障害福祉サービスの利用状況	472	duplicate of JO80_CKAN_2F7CBD248B
+https://catalog.data.metro.tokyo.lg.jp	73dea2b5-74ee-44ba-96e6-7ae22d175606	R6年度 障害者のスポーツに関する意識調査	コロナによる影響	472	duplicate of JO80_CKAN_54FD81C5A8
+https://catalog.data.metro.tokyo.lg.jp	fbce0d8e-a76e-4bd1-a138-20dae5af74c5	R6年度 障害者のスポーツに関する意識調査	受傷の時期	472	duplicate of JO80_CKAN_6CF648C9AA
+https://catalog.data.metro.tokyo.lg.jp	bbdd0402-0356-468e-b4eb-d152c9371994	R6年度 障害者のスポーツに関する意識調査	スポーツを支える活動の経験（東京2020大会前後）	472	duplicate of JO80_CKAN_795B282391
+https://catalog.data.metro.tokyo.lg.jp	c86b53b6-a9da-4338-81cc-123acd87fb17	障害者のスポーツに関する意識調査	家庭用ゲーム機を使って行うスポーツ・フィットネス等の経験及び興味関心	472	duplicate of JO80_CKAN_79E411427E
+https://catalog.data.metro.tokyo.lg.jp	42bc2762-25bf-4efa-95c7-4119e7a4f54c	障害者のスポーツに関する意識調査	職場・学校以外の外出先	472	duplicate of JO80_CKAN_7FE74957D4
+https://catalog.data.metro.tokyo.lg.jp	e1eec71c-c1fd-4671-84ec-12f9f430e705	R6年度 障害者のスポーツに関する意識調査	障害者手帳の有無及び種類	472	duplicate of JO80_CKAN_8B0E063F21
+https://catalog.data.metro.tokyo.lg.jp	a192ef01-8578-4868-a018-5fd8e7cf5c5d	町丁別・年齢別・男女別人口	町丁別・年齢別・男女別人口（令和6年4月1日現在）	11324	duplicate of JO80_CKAN_B9F5197C0B
+https://catalog.data.metro.tokyo.lg.jp	f6cee24c-4881-4427-8cf4-6323f09b9cd4	港区イベント情報	港区イベント情報	250	layout sheet, mostly empty
+https://catalog.data.metro.tokyo.lg.jp	058088a9-0884-4ddb-9d63-4b27a1dc1422	東京の土地２０２５（土地関係資料集）	表５－１－１ 建物床面積の用途別内訳	68	mojibake
+https://catalog.data.metro.tokyo.lg.jp	094bcae1-7535-45a3-8a40-3775bcaad5c3	南海トラフ巨大地震等による東京の被害想定（平成25年5月14日公表）_第2部 地震動・津波浸水等の予測	神津島の総括表	35	mojibake
+https://catalog.data.metro.tokyo.lg.jp	11f70add-b3e0-4c6d-85d0-3b21fff3159f	社会福祉施設等一覧（令和８年10月１日時点）	障害者福祉会館	1	mojibake
+https://catalog.data.metro.tokyo.lg.jp	36fdaac1-97f2-4023-b211-30fbb5573d08	地域防災計画 火山編_本冊	資料第7 島しょ港湾(地方港湾)一覧表_施設の現況	14	mojibake
+https://catalog.data.metro.tokyo.lg.jp	464fbdc1-8d06-4914-b07e-3bf2cabd598b	東京の土地２０２０（土地関係資料集）	表５－７－３ 種類・建て方・構造別空き家数（平成３０年度）	45	mojibake
+https://catalog.data.metro.tokyo.lg.jp	4ad6b486-8d4b-4dbd-be8c-6393e9984146	東京都地域防災計画 震災編（平成26年修正）別冊資料	資料第146 輸送拠点一覧（各防災機関）_２ 水上輸送基地（河川等船着場 63箇所）	63	mojibake
+https://catalog.data.metro.tokyo.lg.jp	8f776617-9bdf-44ce-b09e-dd2659df2033	地域防災計画 大規模事故編_資料編	資料第47 警視庁の車両・資器材_２ 舟艇一覧表	1	mojibake
+https://catalog.data.metro.tokyo.lg.jp	97ddae70-875d-47bc-af04-4e45b667d935	東京都地域防災計画 風水害編 別冊資料	資料第74 防災市民組織の結成状況の推移（都総務局）	3	mojibake
+https://catalog.data.metro.tokyo.lg.jp	9e9ab53b-dfc5-4a59-8e6b-247f17e3afe8	社会福祉施設等一覧（令和８年10月１日時点）	重度身体障害者グループホーム	8	mojibake
+https://catalog.data.metro.tokyo.lg.jp	ab9f44e0-1d97-46ec-a263-08f38a134706	世帯と人口（町丁目別）	令和8年7月 世帯と人口（町丁目別）	245	mojibake
+https://catalog.data.metro.tokyo.lg.jp	bb2d629f-cefd-41fa-a488-a88fdbdb29cc	東京都地域防災計画 風水害編 別冊資料	資料第81 大規模救出救助活動拠点等 (都総務局)_大規模救出救助活動拠点（屋内施設）	26	mojibake
+https://catalog.data.metro.tokyo.lg.jp	bf27f10c-e05d-44bb-9ac9-1500dc883ccc	東京の土地２０２０（土地関係資料集）	表５－７－５ 空き家数・空き家率（種類・建て方別）	3	mojibake
+https://catalog.data.metro.tokyo.lg.jp	e0987809-3325-44f8-8c43-cf5ae09634f3	東京都防災対応指針	【東南海・南海地震発生時における津波の高さ】	1	mojibake
+https://catalog.data.metro.tokyo.lg.jp	ea76d8e5-035b-42c4-a93d-51de31bf12bb	南海トラフ巨大地震等による東京の被害想定（平成25年5月14日公表）_第2部 地震動・津波浸水等の予測	青ヶ島の総括表	15	mojibake
+https://catalog.data.metro.tokyo.lg.jp	82c7f838-66af-4de9-bf43-acd1cbf7eca7	子供・青少年に関する調査_全文（18 MB）	調査名 [生活や意識についてのアンケート] 地元居住生徒限定・地区別×小中高校生別クロス集計	65	no header row
+https://catalog.data.metro.tokyo.lg.jp	04e49fbe-0f01-4995-9471-45d134cb4144	公表情報	20260331和7年度（2025年度）公表情報.csv	107	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	0780b919-c209-47b5-b631-b48e854d00fc	世帯と人口（年齢別）	令和元年8月 世帯と人口（年齢別）	107	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	0fc6efe4-5651-40ff-aea5-4573b0a7a466	世帯と人口（町丁目別・年齢別）	平成29年（1月1日時点） 世帯と人口（町丁目別・年齢別）（男）	141	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	275693e8-f0dd-4959-9ac1-b42989e3c264	オープンデータ一覧	オープンデータ一覧	64	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	27ace8cc-091a-4e2d-8e60-415b1d5a49b1	荏原地区避難所	荏原地区避難所一覧	23	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	2c37168c-8efb-4e8f-8ac0-59adedba251e	世帯と人口（年齢別）	平成29年（１月１日時点） 世帯と人口（年齢別）	107	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	328423ae-eb20-4208-8328-61b525452706	東京都第３次産業活動指数＜平成27年(2015年）基準＞	業種別季節調整済指数（月次）（平成27年＝100）	178	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	3984d145-3e1c-459f-ae50-6955f6c0a016	リユース事業協力店	リユース事業協力店一覧	23	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	413c8687-7e13-405c-8252-260658aa05f8	図書館利用状況等	平成28年度 図書館利用状況等	26	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	4b289a93-63e7-4741-901b-db789e5e811d	図書館所蔵資料数	平成30年度 図書館所蔵資料数	21	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	4f9b4f14-2dc4-414a-b72f-b02640480381	港区の公共施設情報	図書館・文化・スポーツ施設	30	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	70208bc9-3e39-40f5-b33e-1c40ed796a5f	地域防災計画 大規模事故編_資料編	資料第33 給与品事前購入分一覧表 	21	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	74bb167d-eb58-43fa-bbb5-c48d0e0fe12f	東京都第３次産業活動指数＜平成27年(2015年）基準＞	業種別季節調整済指数（四半期）（平成27年＝100）	178	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	79c8d92d-4583-4d30-941d-856fda871311	中小企業の賃金・退職金事情（令和8年版）	＜別表＞調査対象企業の内訳	54	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	7c8c1614-2270-4e53-b2d4-81ab58aa43c8	SNSアカウント一覧	SNSアカウント一覧	26	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	7ccb5210-1512-4fda-8df1-4f8ebc7010e4	図書館所蔵資料数	令和元年度 図書館所蔵資料数	21	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	7e1da5a1-0c09-4991-80ff-b0565611a8c4	文化財一覧	文化財一覧	223	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	8e083799-fa87-4dbd-8f1d-6b70e817a0fe	水防用土のう置場一覧	水防用土のう置場一覧	54	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	92fd430c-de88-4336-b47b-5a58204d2cc6	医務関係施設一覧	施術所一覧（令和８年４月１日現在）	592	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	940547a8-e667-49e7-81ce-04634fd58899	介護サービス事業所一覧	介護サービス事業所一覧	1000	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	98684079-fb86-4bbe-b205-adab4e7cab61	薬事関係施設一覧	薬局一覧（令和８年４月１日現在）	157	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	993df200-762d-4fa1-b471-f4bc4e705a98	大崎地区の一時集合場所	大崎地区の一時集合場所一覧	36	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	9c6e8497-3f69-4646-ae5b-dd2805bfdcee	図書館利用状況等	平成29年度 図書館利用状況等	27	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	b4c554c8-4b68-4a55-8bd1-915fa37667aa	港区の住宅宿泊事業届出情報一覧	住宅宿泊事業届出情報一覧（2026年（令和8年）10月31日現在）	1000	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	b5fdd353-5441-4b89-83db-a9726fce3461	世帯と人口（年齢別）	令和元年7月 世帯と人口（年齢別）	107	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	c1eef740-733f-48a4-a5ec-400e841b9596	東京の土地２０２５（土地関係資料集）	表７－１－１ 地価公示価格の用途別対前年変動率の推移	63	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	d5102722-4960-4230-bad0-e3591a53b1f7	世帯と人口（町丁目別・年齢別）	平成31年4月 世帯と人口（町丁目別・年齢別）（女）	141	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	d5c60f3a-2c17-4727-886c-a0ce349b9573	東京都第３次産業活動指数＜平成27年(2015年）基準＞	業種別原指数（月次）（平成27年＝100）	178	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	d8be41a4-1478-4175-b15d-0661bd99e4b6	医務関係施設一覧	歯科技工所一覧（令和８年４月１日現在）	36	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	da1af072-e3a1-49b7-8756-e0a0e9f86ff9	医務関係施設一覧	診療所一覧（令和８年４月１日現在）	360	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	f02fe559-b0bd-404b-b502-fee4657c79ba	拠点回収	拠点回収場所一覧	31	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	f295f428-09d7-4198-b89c-bcb5f6198244	図書館利用状況等	平成30年度 図書館利用状況等	27	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	f42a827b-346e-4c6d-9b7b-6d2a914faef0	令和７年国勢調査 人口等基本集計結果概要	第２表 区・市・郡・島部別人口の推移（大正９年～令和７年）	27	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	f4e31b8e-9e4d-478c-b8f0-aaf63010273f	薬事関係施設一覧	高度管理医療機器等販売業・貸与業一覧（令和８年４月１日現在）	185	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	f79c413f-006f-45ef-9d1c-240d632f9a26	港区オープンデータ一覧表	港区オープンデータ一覧表	562	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	f8f41e8e-f5bd-44db-8df1-9aea894333c8	世帯と人口（町丁目別・年齢別）	平成31年4月 世帯と人口（町丁目別・年齢別）（男）	141	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	f9111a62-132c-4b1c-8e0e-1de7457b1b79	ゴミ集積所一覧	ゴミ集積所一覧	36	not compared (a registered table of the same size was unreadable)
+https://catalog.data.metro.tokyo.lg.jp	00b5282b-193d-4e4d-b90c-0e480ae1edd0	令和６年度公金管理実績（第２四半期）	令和６年度公金管理実績（第２四半期） P1 内訳 準公営企業会計資金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	04ae40fb-85f6-4f33-94bd-7c80cecb6c52	令和４年度公金管理実績（年間及び第４四半期）概要版	令和４年度公金管理実績（年間及び第４四半期）概要版P2 内訳_3準公営企業会計資金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	0518884b-0654-48bf-bf67-1d544d018339	港区の年齢（各歳）別人口（住民基本台帳に基づく）	年齢（各歳）別人口（住民基本台帳に基づく）2026年	14	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	06aa0d21-749e-41cc-9980-0f2ee3901c4b	「都民のくらしむき」東京都生計分析調査報告（月報） 令和8年9月	第７表 世帯主年齢階層別１世帯当たり１か月間の用途別生計支出－全世帯－	140	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	0abf86c9-63a6-4860-b9d1-aa17ef36858d	東京都地域防災計画 風水害編 別冊資料	資料第79 ヘリコプター性能諸元（東京消防庁)	15	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	12781942-3308-4516-b9ee-7029e5bda044	令和８年度公金管理実績（第２四半期）	令和８年度公金管理実績（第２四半期） P2 運用商品別内訳	24	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	130b981c-a8ba-4103-b282-19b015c95c82	東京港港勢(年報)2019年	9-９－⑴ 客船ターミナル	7	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	1c8f9929-39e1-43bb-aed6-3df7aa8087e3	荏原地区の一時集合場所	荏原地区の一時集合場所一覧	65	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	259cc20f-d865-4f94-8da1-7e8fb32653ee	令和８年度痴漢被害実態把握調査報告	電車内・駅構内の痴漢被害経験および目撃・居合わせ経験 R8調査（割合）	16	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	28d29872-c64d-4e17-9be5-58e34575f25c	令和６年度公金管理実績（第３四半期）	令和６年度公金管理実績（第３四半期） P1 内訳 準公営企業会計資金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	29c03066-49f6-42a4-8db8-bf1008fa4fc5	中小企業の賃金・退職金事情（令和8年版）	第７表－⑤ 退職一時金を受給するための最低勤続年数	40	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	2ac26292-ed8b-47ac-95b4-92ec9e6e6feb	令和６年度痴漢被害実態把握調査報告	2-P6.有効回答数	7	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	2c3fddcd-a5cc-4a5e-88f0-ea92ec37d379	令和６年度公金管理実績（第３四半期）	令和６年度公金管理実績（第３四半期） P1 内訳 基金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	2c45cd4b-847d-4c66-902f-6450366d190a	令和７年度公金管理実績（年間及び第４四半期）	令和７年度公金管理実績（第４四半期） P1 内訳 歳計現金等	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	2e35f3a5-9de8-4b03-90b5-fd918c0dd0af	社会福祉施設等一覧（令和８年10月１日時点）	障害者スポーツセンター	2	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	302cf607-af33-4950-a283-fb2e0f323f61	令和８年度公金管理実績（第２四半期）概要版	令和８年度公金管理実績（第２四半期）概要版P1 内訳_1歳計現金等	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	3087a7b4-09c3-4aed-a186-26a8e13a84b8	公金支出情報（一般会計・特別会計）	公金支出情報（一般会計・特別会計）令和8年度 給与関係費等	13	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	30ba0163-d2a5-4fa8-81ad-364810f40af3	令和８年度公金管理実績（第２四半期）概要版	令和８年度公金管理実績（第２四半期）概要版P1 内訳_3準公営企業会計資金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	36cf1d39-3033-45dd-83f3-82f509e123ba	旅館業	旅館 新規施設一覧（令和８年６月分）	4	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	3788fbba-b905-4c0b-9a19-09cd38063650	年齢・男女別人口	年齢・男女別人口（令和元年10月1日～）	2	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	3e304356-5053-418e-99cd-9c71ec183f34	八潮地区避難所	八潮地区避難所一覧	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	3e338caf-5b92-4e60-8a5c-48751a0313c4	令和８年度公金管理実績（第２四半期）	令和８年度公金管理実績（第２四半期） P1 内訳_3準公営企業会計資金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	3eb92484-2c70-4a37-a350-8b3cfc4f228c	廃棄物処理手数料	廃棄物処理手数料	5	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	3f1b2469-8ecb-45c5-ab2d-a2f4cbdbbc54	飲食店等	飲食店 新規 令和８年６月分	12	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	3fe9d4e2-6e09-4fb0-8ada-583fc6b50476	図書館資料受取窓口利用状況	平成30年度 図書館資料受取窓口利用状況	6	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	40033e95-9370-4aac-946a-336b25b2d7db	住民基本台帳による世帯と人口 令和8年11月	住民基本台帳による世帯と人口（日本人及び外国人）令和8年11月1日現在	81	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	41508f4a-7a8e-4ab3-9c56-52ad143d2b3e	令和６年度公金管理実績（第２四半期）概要版	令和６年度公金管理実績（第２四半期）概要版P2 内訳_2基金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	43306da7-9c0c-42ee-9151-a73c3497285d	旅館業	旅館 新規施設一覧（令和８年７月分）	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	45a02643-9b34-4f47-95f9-732a0e5d3a97	令和６年度公金管理実績（第１四半期）概要版	令和６年度公金管理実績（第１四半期）概要版P2 内訳_2基金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	4928b8e1-88a8-4ab8-9d77-942b28cb9bb4	東京都地域防災計画 震災編（平成26年修正）別冊資料	資料第116-② 医療のための無線電報を発信し、又は配達を受ける病院（NTT東日本）	11	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	49844ccd-55f9-451e-ad4b-4e9d4dbd7241	港区の施術所情報	施術所（あはき）廃止一覧2026年度	22	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	4cb7cb91-298c-4e5d-a913-3e1ebb715208	住民基本台帳による世帯と人口 令和8年11月	＜参考＞前月及び前年同月との比較	9	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	4e7959a3-5f02-4306-aa6d-672fdd04b63a	環境衛生営業施設一覧	美容所新規施設一覧（令和8年7月）	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	4ee1148a-0d4d-41a3-9344-32381772f636	東京都地域防災計画 震災編（平成26年修正）別冊資料	資料第97 海上自衛隊艦艇・航空機の能力基準等（自衛隊）	5	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	511e8da2-f42d-47c3-9234-74a14eede510	令和５年度公金管理実績（年間及び第４四半期）概要版	令和５年度公金管理実績（年間及び第４四半期）概要版P2 内訳_1歳計現金等	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	52a833e0-b57b-49fe-a048-b7b400df72a3	避難情報発令基準	風水害における避難情報の発令基準	9	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	544bf495-364a-4255-aeee-743bb70e2454	港区の選挙人名簿登録者に関する情報	在外選挙人名簿登録者数	33	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	579e7b98-edf8-4158-9d47-0088793ed0f8	令和３年度東京都生活応援事業	【アンケート参加者】事業参加率(本編【図表V-1】)	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	586f269c-be07-414c-8622-e14d1879fcc1	令和８年度痴漢被害実態把握調査報告	電車内・駅構内の痴漢被害経験および目撃・居合わせ経験 R7調査（回答数）	16	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	58ca581e-9591-4ca7-b507-ec02d5c382ad	港区の公共施設情報	健康・福祉施設	75	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	5b19e56c-6847-4dad-a37e-023cef4639b4	港区の公衆浴場情報	公衆浴場廃止一覧2026年度	7	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	5d6b0ef0-dc0a-4f02-900d-54a724b7751a	東京都の賃金、労働時間及び雇用の動き（毎月勤労統計調査）令和8年9月分結果	第６表 規模、産業、就業形態別常用労働者の1人平均月間出勤日数及び実労働時間数	37	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	5f244f14-dc42-4601-a72e-6c44c137e806	大崎地区避難所	大崎地区避難所一覧	7	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	5f682b0c-1387-4ab3-ba4a-2c7299280357	品川地区避難所	品川地区避難所一覧	8	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	60977fe4-ff1e-441b-a501-be3467ef2e9f	東京都の賃金、労働時間及び雇用の動き（毎月勤労統計調査）令和8年9月分結果	第８表 規模、性別常用労働者の1人平均月間現金給与額	11	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	61f5ac08-faba-47ed-a03b-c071aa410aa6	一時滞在施設一覧	一時滞在施設一覧	14	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	62a4da03-4bbb-417b-b9b2-8a217e1c3e39	大井地区避難所	大井地区避難所一覧	12	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	63c0659e-184d-4bad-84d7-4f92135f399c	美容所	美容所 新規施設一覧（令和8年9月分）	10	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	63c1e04b-54c9-4631-a1ee-1ed9b1e882f5	令和６年度公金管理実績（第１四半期）概要版	令和６年度公金管理実績（第１四半期）概要版P2 内訳_1歳計現金等	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	677bde4c-eb97-409f-80eb-9d56c5696bdd	練馬区立小学校児童数・学級数一覧	練馬区立小学校児童数・学級数一覧（令和8年5月1日時点）	65	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	67f60f52-053d-4997-a3b1-fa39475c5409	港区の幼稚園、小・中学校	港区立幼稚園園児数・組数	15	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	6a912a2c-df74-47c3-8e4b-0245bf400d80	令和７年度公金管理実績（第３四半期）	令和７年度公金管理実績（第３四半期） P1 全体	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	6dca8b40-43cf-4775-8009-33048f6f6c74	令和６年度公金管理実績（第２四半期）概要版	令和６年度公金管理実績（第２四半期）概要版P2 内訳_1歳計現金等	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	6eef87cd-b7e3-45a3-bb99-1df67e6a5241	港区公衆無線ＬＡＮアクセスポイント一覧	港区公衆無線ＬＡＮのアクセスポイント位置情報（Minato_Park_Wi-Fi）	12	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	6f019c7a-a4fe-4605-878c-d4ae997fc575	令和８年度公金管理実績（第２四半期）	令和８年度公金管理実績（第２四半期） P6 基金 預金内訳推移	5	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	70e1094e-dcaa-428b-a130-4d4b0efa8cef	家庭等における青少年の携帯電話・スマートフォン等の利用等に関する調査	LINE	6	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	73419824-5680-4a38-967f-3e7f8d43ca65	港区の選挙人名簿登録者に関する情報	令和8年9月選挙人名簿登録者数	44	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	7355d5f0-fb87-4f86-80bf-7505c485d9d8	調達情報	物品買入れ契約（一般競争入札案件）の発注予定(令和8年度下半期)	8	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	75db1b66-93f5-4538-bc71-37ceb892b9fc	美容所	美容所 新規施設一覧（令和８年１０月分）	5	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	768763ea-a634-41ab-b5cb-759515297c3a	令和８年度公金管理実績（第２四半期）概要版	令和８年度公金管理実績（第２四半期）概要版P1 内訳_2基金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	77dca675-b4d4-4bf6-9568-bc4ab37b97ba	都営地下鉄 運賃（運賃・乗車券・定期券 定期券 回数券）	割引運賃 > 障害者の割引 > 精神障害者の方（精神障害者保健福祉手帳） > 割引率	12	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	813b7d64-e0fa-49e1-94e8-0786ae6d7a8f	公営駐車場一覧	公営駐車場一覧	4	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	81ac067e-b023-49f4-be1c-66378addf3c2	東京港港勢(年報)2019年	9-９－⑵ 船客待合所	2	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	83253d70-7fd5-47fe-a4de-04adddce871f	薬事関係施設一覧	新規施設一覧（令和８年７月分）	8	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	83a542d5-36cc-463b-9695-e328b4b46296	港区の旅館業施設情報	旅館業施設廃止一覧2026年度	10	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	84b50063-bdb1-4660-943d-5b9f6133312f	飲食店等	飲食店 新規 令和８年７月分	13	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	87c00c0e-384d-444c-a2c4-cfecf93758f3	港区の高度管理医療機器販売・貸与業情報	高度管理医療機器販売・貸与業名称変更一覧2026年度	11	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	8a1dd83b-bf09-4ac4-8a04-4fd2fb1e4a28	港区の診療所情報	歯科診療所名称変更一覧2026年度	4	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	8aed3cac-dd80-421b-9253-3d6900691e7f	港区の幼稚園、小・中学校	港区立小学校児童数・学級数（特別支援学級等）	14	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	90d6eacc-0518-4412-a1bc-fcee3c2b62d1	令和６年度公金管理実績（第１四半期）概要版	令和６年度公金管理実績（第１四半期）概要版P2 内訳_3準公営企業会計資金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	93d4a645-4ae0-4442-bd42-a0bf5db898f7	図書館資料受取窓口利用状況	平成28年度 図書館資料受取窓口利用状況	4	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	976af0f4-07db-48ec-8885-a887414eaf0e	東京港港勢(年報)2017年	7-５－⑺ 式根島港2	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	984c5af1-c3a4-4abd-b4fd-43986243f2d3	港区の理容所情報	理容所廃止一覧2026年度	11	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	991d8479-0db2-4355-b422-23b79545fa0c	令和７年度公金管理実績（年間及び第４四半期）概要版	令和７年度公金管理実績（第４四半期）概要版P2 内訳_2基金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	99d85dca-129e-43ce-8368-16d6ce5a72a7	令和７年度公金管理実績（第３四半期）	令和７年度公金管理実績（第３四半期） P1 内訳 準公営企業会計資金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	9dd9af70-eb60-4220-910e-1e9e5325ebfe	環境衛生営業施設一覧	美容所新規施設一覧（令和8年9月）	2	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	9dfe676d-d334-47db-b251-a0d95519512e	東京港港勢(年報)2018年	9-９－⑴ 客船ターミナル	7	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	9e467817-b0c1-43f5-be9c-827ad32fb80c	防災用品販売あっせん	防災用品販売あっせんのご案内	8	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	9ece3515-f518-48c8-a2cf-731caf33d676	美容所	美容所 新規施設一覧（令和８年８月分）	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	a161dfa6-822d-44c2-9fc8-d5cf9ec73101	令和８年度学校基本統計速報（学校基本調査の結果速報）	住民基本台帳による世帯と人口（日本人及び外国人）令和8年9月1日現在	81	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	a3a163e9-4389-430e-82a7-7f7c9872842d	令和８年度痴漢被害実態把握調査報告	電車内・駅構内の痴漢被害経験および目撃・居合わせ経験 R8調査（回答数）	16	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	a4a4229c-9914-4cbb-b3d5-b216899cdcaf	東京都防災対応指針	【一時待機施設数と収容人数】	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	a536cba7-7784-47fc-b47c-bed50d13c6f7	港区文化財一覧	文化財一覧	214	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	aac95ce9-5266-4932-86ae-6d6004a8301d	令和５年度公金管理実績（年間及び第４四半期）概要版	令和５年度公金管理実績（年間及び第４四半期）概要版P2 内訳_3準公営企業会計資金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	ab40b343-5f0a-4fcd-9d95-76adc32b9749	地域防災計画 火山編_本冊	資料第56 食料等の備蓄状況_③ 生活必需品等の備蓄状況	8	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	abc786a3-2918-4ebc-acf9-54d77bde01af	港区の公衆浴場情報	公衆浴場新規一覧2026年度	8	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	adc5e6a9-57fe-4ef3-a5e9-2f0a60007651	図書館資料受取窓口利用状況	平成29年度 図書館資料受取窓口利用状況	6	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	af246866-51cc-4a31-887c-62f4ab624a9c	東京都の賃金、労働時間及び雇用の動き（毎月勤労統計調査結果）令和3年3月分結果	第１９表 規模、産業別労働時間指数 （所定外労働時間）	44	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	af6ef5ac-bf6a-47c6-a5b1-1900e731079f	東京都の賃金、労働時間及び雇用の動き（毎月勤労統計調査）令和8年9月分結果	第９表 規模、性別常用労働者の1人平均月間出勤日数及び実労働時間数	11	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	aff447c2-2e10-4e5c-ae7a-6c8cfaa56436	子育て	港区内認証保育所における入所児童募集状況	17	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	b1f8918f-1532-40b6-af48-e7c0079a0028	南海トラフ巨大地震等による東京の被害想定（平成25年5月14日公表）_第2部 地震動・津波浸水等の予測	表 港ごとの最大津波高(総括表)その2_小笠原村(父島)	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	b24f689c-61bc-44af-8a6a-fe354c729104	港区の資源回収量	資源回収量（2004年度から）	24	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	b45159e5-ee52-43ce-bb7b-099b9f9740af	港区のクリーニング所情報	クリーニング所廃止一覧2026年度	11	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	b4b4486a-169e-47a4-b75e-61091b8780b7	地域防災計画 火山編_本冊	資料第56 食料等の備蓄状況_① 主食の備蓄状況	5	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	b552e76b-83ab-4a29-bcc0-e306b0cb634f	令和６年度公金管理実績（第２四半期）	令和６年度公金管理実績（第２四半期） P1 全体	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	b5bb6a5b-5550-4240-9865-84feeca191db	警戒レベル	警戒レベルを付した避難情報等の運用	5	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	b79a0b0a-8213-4ed6-9baf-20ef946ade68	港区の診療所情報	歯科診療所廃止一覧2026年度	24	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	b80607a7-f728-4fa6-b52b-50384b4e20ac	家庭等における青少年の携帯電話・スマートフォン等の利用等に関する調査	Instagram	6	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	be7840b4-b433-4c94-ab4e-c5a32dc69a23	年齢別人口	令和8年度年齢別人口（令和8年12月１日現在）	8	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	becb55d5-e11f-49a8-8cc8-d44b1da7be53	中小企業の賃金・退職金事情（令和8年版）	＜図表３－２＞平均賃金の推移	5	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	c28bc207-5f69-4cc3-adb1-81a1569663a7	調達情報	〔工事の発注予定〕電気工事（街路灯等）(令和8年度下半期)	5	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	c32d829f-4fa0-4b08-8744-910848d9f947	練馬区立中学校生徒数・学級数一覧	練馬区立中学校生徒数・学級数一覧（令和8年5月1日時点）	33	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	c5ce1e62-304c-4f3d-831a-9ba0d0b33a9a	港区の理容所情報	理容所新規一覧2026年度	5	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	c7651410-972b-46a6-b9ae-bd0208a2b036	資源回収・ごみ収集日一覧	資源回収・ごみ収集日一覧	12	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	c76a70e4-2845-4f21-a69f-05665cadc0cd	港区の幼稚園、小・中学校	港区立小学校児童数・学級数	22	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	cd14cf1f-9755-4ac5-ab11-72828eaa2bf1	都営地下鉄 運賃（運賃・乗車券・定期券 定期券 回数券）	割引運賃 > 団体割引	4	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	cd64ef55-3461-45d0-82b7-07cf3407dfdc	都営地下鉄 運賃（運賃・乗車券・定期券 定期券 回数券）	割引運賃 > 障害者の割引 > 知的障害者の方（他道府県発行療育手帳） > 割引率	12	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	cee01b4c-720f-40b3-af15-98f5e5dd814c	地域防災計画 火山編_資料編	資料第63 副食品及び調味料の調達(予定)一覧表	7	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	d4fc96dc-8ffa-4d69-b4b9-106e7c4e13ef	令和７年度公金管理実績（第１四半期）	令和７年度公金管理実績（第１四半期）概要版P2 内訳_2基金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	d8cf170b-fce7-46ea-996e-8b608efde705	「都民のくらしむき」東京都生計分析調査報告（月報） 令和8年9月	第６表 世帯人員別１世帯当たり１か月間の収入と用途別生計支出－勤労者世帯－	214	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	dca0d94e-b1dc-4349-86ef-f247f2a925e5	港区のごみ収集量	ごみ収集量（2004年度から）	24	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	dd237680-7d3f-4230-8053-e38f7abf98a6	東京都の人口（推計）令和8年11月1日現在	＜参考＞前年同月及び前々年同月との比較	9	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	e39d4c01-c0a6-449b-ad83-066d9fb4051a	港区のクリーニング所情報	クリーニング所新規一覧2026年度	15	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	e6892bc2-8bd0-4ad5-b133-9944f40e4bd3	日暮里・舎人ライナー 運賃	割引運賃 > 障害者の割引 > 知的障害者の方 > 割引率	6	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	e93c3453-81bc-4f3c-adc2-064e95452ca5	クリーニング所	クリーニング所 廃止施設一覧（令和８年１０月）	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	eb36a2c9-3740-44ef-b64e-63137ed7c2ed	令和６年度公金管理実績（第３四半期）	令和６年度公金管理実績（第３四半期） P1 内訳 歳計現金等	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	ec5e8743-7971-47ff-ad87-67bb6e0e1e6b	図書館所蔵資料数	平成28年度 図書館所蔵資料数	19	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	ecf7db99-1fb6-4e44-9ef8-97c9c64565be	港区の施術所情報	施術所（あはき）開設一覧2026年度	47	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	eed32c73-4264-4915-a032-ff4dacb3ede3	令和８年度学校基本統計速報（学校基本調査の結果速報）	＜参考＞前月及び前年同月との比較	9	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	ef770b3f-8192-482d-96c2-d8c9806223b1	令和４年度公金管理実績（年間及び第４四半期）概要版	令和４年度公金管理実績（年間及び第４四半期）概要版P2 内訳_2基金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	efb7d191-51db-48a0-9fce-7c7681c009f8	東京港港勢(年報)2018年	9-９－⑵ 船客待合所	2	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	f1200414-7096-4b89-8582-d26915d19663	令和７年度公金管理実績（第３四半期）	令和７年度公金管理実績（第３四半期） P1 内訳 基金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	f164bcaf-c7da-466b-a17d-cbc28d61a10e	「都民のくらしむき」東京都生計分析調査報告（月報） 令和8年9月	第８表 世帯主年齢階層別１世帯当たり１か月間の収入と用途別生計支出－勤労者世帯－	214	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	f41d734e-37e4-4771-8af8-c06e49fe4092	都政のBCP（東京都事業継続計画）＜地震編＞の計画書本文	内訳	9	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	f4a61c8c-7b71-4fcd-aac5-6ff5eef2ae40	環境衛生営業施設一覧	美容所廃止施設一覧（令和8年7月）	4	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	f80c95a3-ab7f-40dd-b645-d9dc66124193	令和５年度公金管理実績（年間及び第４四半期）概要版	令和５年度公金管理実績（年間及び第４四半期）概要版P2 内訳_2基金	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	f8879f6a-dc69-40a3-9a7f-37c2102827c7	令和７年度公金管理実績（年間及び第４四半期）	令和７年度公金管理実績（第４四半期） P1 全体	3	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	fbf1381c-fa3a-4c89-b19a-3458e22be4d8	照姫・練馬まつり実施情報	照姫・練馬まつり実施情報	10	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	fbf1abd2-dc16-4a29-b089-f8b029336968	指定緊急避難場所一覧	指定緊急避難場所一覧_令和8年10月時点	76	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	fd28b13d-461b-4d8c-99f0-def98d14c9d6	飲食店等	飲食店 新規 令和８年９月分	10	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	fedacfd9-56e5-4c5f-90d2-9aeee3b59044	家庭等における青少年の携帯電話・スマートフォン等の利用等に関する調査	Q30 友達の間でどのようなルールを作っていますか。（いくつでも）	6	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	fefaa6fd-13c7-4a50-93b4-663b2c75efea	品川地区の一時集合場所	品川地区の一時集合場所一覧	29	not compared (row count shared by >60 registered tables)
+https://catalog.data.metro.tokyo.lg.jp	0e26fc7f-4475-4f6b-80f0-4a856a0dfb7c	公衆浴場	公衆浴場 廃止施設一覧（令和8年１０月分）	1	one row
+https://catalog.data.metro.tokyo.lg.jp	2722ac9a-94b7-4232-9ee3-deb4fab483ae	都営バス 運賃（ポイント・チケット、定期券）	定期券 > 系統指定定期券 > 発売開始日	1	one row
+https://catalog.data.metro.tokyo.lg.jp	2b1c1a5b-aae3-4b37-8336-8924aafb0c57	クリーニング所	クリーニング所 廃止施設一覧（令和８年８月）	1	one row
+https://catalog.data.metro.tokyo.lg.jp	3c4c69b8-8d65-43e9-bf7d-b0ef0065f3df	クリーニング所	クリーニング所 新規施設一覧（令和８年１０月）	1	one row
+https://catalog.data.metro.tokyo.lg.jp	585b612e-6ad0-4bbb-975a-17b2fb08232c	公衆浴場	公衆浴場 承継施設一覧（令和8年9月分）	1	one row
+https://catalog.data.metro.tokyo.lg.jp	8db38610-7e7b-4665-964b-90f509a41c90	東京港港勢(年報)2018年	9-９－⑶ その他	1	one row
+https://catalog.data.metro.tokyo.lg.jp	ba94e4ed-5e5e-4d28-b892-fea6adef19a4	東京都防災対応指針	生き埋めや閉じ込められた際の救助	1	one row
+https://catalog.data.metro.tokyo.lg.jp	c0bb097b-71c9-40dd-b662-0f0d29362690	東京港港勢(年報)2019年	9-９－⑶ その他	1	one row
+https://catalog.data.metro.tokyo.lg.jp	d52d212b-53ed-470c-b5af-852f92e829b9	旅館業	旅館 新規施設一覧（令和８年５月分）	1	one row
+https://catalog.data.metro.tokyo.lg.jp	e3efcc30-8c88-48d7-8280-9d13616d18a0	公衆浴場	公衆浴場 廃止施設一覧（令和8年2月分）	1	one row
+https://catalog.data.metro.tokyo.lg.jp	5e6d9dd7-cb36-4b6e-8948-0124a2825682	ごみ収集日	ごみ収集日csvデータ		probe ERR:AttributeError
+https://catalog.data.metro.tokyo.lg.jp	1f9157e8-9c29-47a5-8a58-53d5ce58e0d3	AED設置箇所一覧	AED設置箇所一覧	395	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	1fdcefce-0bd3-4e3d-a42f-cba99e41792d	東京都卸売市場日報（2026年度）	東京都卸売市場日報（販売結果・価格・食肉（規格））	47851	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	209e680a-9e82-471d-882d-34432ae1cd6d	港区の診療所情報	診療所廃止一覧2026年度	59	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	2f992eb6-588f-4df8-8ab1-34f3539ea4b7	東京都工業指数 月次指数・四半期指数（令和２年基準）	【月次指数】特殊分類別 季節調整済指数 生産者出荷指数	110	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	306e3579-ac64-432f-aee3-704fd3b08b83	港区の公共施設情報	複合施設・男女平等参画施設・その他の施設	172	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	33629d5d-8021-4b95-a873-8b9d59567a47	東京都工業指数 月次指数・四半期指数（令和２年基準）	【月次指数】特殊分類別 季節調整済指数 生産者製品在庫指数	110	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	42fd5b99-3cbc-41b0-a712-c031378dc592	めぐろ買い物ルール参加店一覧	めぐろ買い物ルール参加店一覧	163	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	440760a8-39c4-4567-9f8c-42746a45a59c	食品営業許可一覧	食品営業許可一覧	6000	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	44870878-ef83-4a8a-8994-94c5848521f6	ゴミの分別方法一覧	ゴミの分別方法一覧	415	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	4cd42c89-a45a-4436-868d-16e09afbcdb4	港区の選挙人名簿登録者に関する情報	選挙人名簿(定時)登録者数	48	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	4d51fc21-444c-45ba-aac8-5004edea99d9	港区の美容所情報	美容所新規一覧2026年度	82	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	65b85d70-b24e-4fb3-85b2-60d1c3b4925c	東京都工業指数 月次指数・四半期指数（令和２年基準）	【月次指数】特殊分類別 季節調整済指数 生産指数（付加価値額ウェイト）	110	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	84a18447-f5f5-4a68-b1fc-57b316bdc273	港区の外国人住民数	在留資格別外国人住民数・平成28年度以降	142	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	a5e4bc9e-f749-485f-9149-9a59900eb86f	港区の人口・世帯数（住民基本台帳に基づく）	港区の人口・世帯数（住民基本台帳に基づく）	294	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	ae0a50bf-cae1-4b27-9b61-f5deaad9b674	港区の高度管理医療機器販売・貸与業情報	高度管理医療機器販売・貸与業廃止休止一覧2026年度	51	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	b0e4cd21-7380-4d2f-bbc0-a52530282dde	港区内の大使館情報	港区大使館	82	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	e2325764-2773-4c48-afac-9496510e5c9c	港区の美容所情報	美容所廃止一覧2026年度	25	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	e28c41d1-6e17-4b04-9f0a-bf0e1ee5eaf4	投票所一覧	投票所一覧	78	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	e79cfd27-cbfc-4ca7-9e8d-e6c8a33de862	とうきょう高次脳機能障害インフォメーション	高次脳機能障害に対応できる医療機関一覧	126	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	e7f5b5f3-4042-412a-b016-0a6d107ed829	東京都卸売市場日報（2026年度）	東京都卸売市場日報（販売結果・数量・水産）	31511	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	f1b7cf44-2508-41e8-8020-c6fea1919455	港区の町丁目別人口・世帯数（住民基本台帳に基づく）	町丁目別人口・世帯数（住民基本台帳に基づく）2026年	1250	same dataset and file title as a registered table (other format or edition)
+https://catalog.data.metro.tokyo.lg.jp	37ad423d-2633-4a33-bdd2-14a5cd095487	防犯ボランティア団体・活動に関するアンケート調査報告書	６－３ 居住する地域で不安を感じる行為や状況【注釈等】	3	single column (cover sheet)
+https://catalog.data.metro.tokyo.lg.jp	3cc923d7-2795-4492-ab10-ff8680d06fc5	東京都環境白書2025	大気汚染に係る環境基準	15	single column (cover sheet)
+https://catalog.data.metro.tokyo.lg.jp	712356a9-c9db-440c-980d-85c70eee44db	令和６年度公金管理計画	令和６年度公金管理計画 P7 表‐5 準公営企業会計資金 平均残高見込み	7	single column (cover sheet)
+https://catalog.data.metro.tokyo.lg.jp	822d3c6c-12f6-4a49-98e4-5d4473571a0c	防犯ボランティア団体・活動に関するアンケート調査報告書	７－１ ボランティア団体が活動している中で抱えている問題や課題【注釈等】	3	single column (cover sheet)
+https://catalog.data.metro.tokyo.lg.jp	82e56632-f3f8-4252-a4c8-b3803fa10c6c	地域防災計画 火山編_資料編	資料第35 警視庁の車両・資器材_３ ヘリコプター 	1	single column (cover sheet)
+https://catalog.data.metro.tokyo.lg.jp	95d6db03-f261-4de4-872a-0d42312b9c50	防犯ボランティア団体・活動に関するアンケート調査報告書	６－２ 居住する地域で不安を感じる場所【注釈等】	3	single column (cover sheet)
+https://catalog.data.metro.tokyo.lg.jp	ebd0fed8-792c-4eca-8d41-adfae4cb16e7	地域防災計画 火山編_資料編	資料第5 東京港の現況 _1 外郭施設	14	single column (cover sheet)
+https://catalog.dataplatform-yamanashi.jp	2850c216-6ebf-433f-9eb3-bb8f3b223bd0	刑法犯警察署別検挙件数	EDQA01000-r2.csv	91	clean, not needed for the 1,000
+https://catalog.dataplatform-yamanashi.jp	3395ebb7-a2a5-4019-9d56-402f4767cb9e	刑法犯警察署別認知件数	EDQA02000-r2.csv	91	clean, not needed for the 1,000
+https://catalog.dataplatform-yamanashi.jp	57a42b3a-eb42-4e66-9c5b-3ef1f004db99	刑法犯罪種別認知・検挙件数	EDQA02500-r2.csv	14	clean, not needed for the 1,000
+https://catalog.dataplatform-yamanashi.jp	9f9b0653-5358-4287-be02-cdd32906078f	白州地域周辺のニホンジカ移動データ Data of sika deer migration around Hakusyu area	26258(2103)_GPS全データ.csv	9300	clean, not needed for the 1,000
+https://catalog.dataplatform-yamanashi.jp	adc7af90-94e2-4652-9196-09748d2cfd7a	１人当たり市町村民所得等	orion_1_1995_EDDC01000.csv	195	clean, not needed for the 1,000
+https://catalog.dataplatform-yamanashi.jp	bd39aff6-7d0d-4d86-9403-5d6947222c17	市町村別交通事故発生状況	EDPD02000-r2.csv	114	clean, not needed for the 1,000
+https://catalog.dataplatform-yamanashi.jp	d0672b69-f4cf-43cf-81f4-1d1e616e667f	高齢者の年齢別単身者数	orion_0_EDAE03000_H22.csv	84	clean, not needed for the 1,000
+https://catalog.dataplatform-yamanashi.jp	f49f86b2-7af4-47a8-bc73-cb96b02f5af7	子どもの交通事故	EDPD03000-r2.csv	190	clean, not needed for the 1,000
+https://catalog.dataplatform-yamanashi.jp	2b5fe5b9-9443-41e3-8c6d-77b1a66bb335	広域圏別土地利用の現況	edbc01000_r2.csv	22	layout sheet, mostly empty
+https://catalog.dataplatform-yamanashi.jp	30a5d612-2288-49ce-9940-ee099a81d5c5	感染症発生動向（山梨県・定点把握対象・週報）	orion_1_2024-01-01_11595_survey_yamanashi_week.csv	52	layout sheet, mostly empty
+https://catalog.dataplatform-yamanashi.jp	4a73ba6c-a59a-4beb-ac02-e7133723bad7	感染症発生動向（山梨県・定点把握対象・週報）	orion_1_2025-01-01_11595_survey_yamanashi_week.csv	52	layout sheet, mostly empty
+https://catalog.dataplatform-yamanashi.jp	674e45f2-145c-430d-af18-d228c7e0510c	感染症発生動向（山梨県・定点把握対象・週報）	11595_survey_yamanashi_week.csv	51	layout sheet, mostly empty
+https://catalog.dataplatform-yamanashi.jp	a62420a9-8f4f-448d-a300-1d23226b6932	感染症発生動向（山梨県・定点把握対象・週報）	orion_1_2022-01-01_11595_survey_yamanashi_week.csv	52	layout sheet, mostly empty
+https://catalog.dataplatform-yamanashi.jp	b6499d62-b370-4ef4-9e25-0d36004050e7	感染症発生動向（山梨県・定点把握対象・週報）	orion_1_2023-01-01_11595_survey_yamanashi_week.csv	52	layout sheet, mostly empty
+https://catalog.dataplatform-yamanashi.jp	e3f0e20e-1675-4ddf-a948-c8bfbb1359d7	広域圏別土地利用の現況	edbc01000_h31.csv	22	layout sheet, mostly empty
+https://catalog.dataplatform-yamanashi.jp	00a08833-55b4-401f-b5c0-029827ccad9b	市町村別高齢者夫婦世帯	orion_0_EDAE04000_H22.csv	224	mojibake
+https://catalog.dataplatform-yamanashi.jp	11ef27db-051d-4e05-b89b-5f98e962d5a0	配偶関係・年齢別人口	EDAD12000_S60.csv	1039	mojibake
+https://catalog.dataplatform-yamanashi.jp	1acf9d4e-2b37-4ffd-bf71-0afe6bc82fe7	市町村別人口密度	EDAD11000_S35.csv	75	mojibake
+https://catalog.dataplatform-yamanashi.jp	20974b94-5b08-4e6c-b13e-085402178fcc	市町村別年齢別昼間人口	EDAD02000_S55.csv	195	mojibake
+https://catalog.dataplatform-yamanashi.jp	318d546a-f497-4c98-b765-3a1d53cf2d9c	住宅の構造別住宅数	edna02000_s58.csv	239	mojibake
+https://catalog.dataplatform-yamanashi.jp	34151fb8-4cdf-4156-bea5-df9e5df8f082	住宅の構造別住宅数	edna02000_s63.csv	239	mojibake
+https://catalog.dataplatform-yamanashi.jp	3876fa99-b11a-4af9-8c9c-cfefbbfa8251	市町村別年齢別昼間人口	EDAD02000_H7.csv	195	mojibake
+https://catalog.dataplatform-yamanashi.jp	3e041c19-9f8d-49e9-afd5-b575dab022b9	配偶関係・年齢別人口	EDAD12000_S35.csv	1071	mojibake
+https://catalog.dataplatform-yamanashi.jp	4159bd2f-3f42-4da4-87b8-3bf11b27c45c	市町村別人口密度	EDAD11000_S45.csv	75	mojibake
+https://catalog.dataplatform-yamanashi.jp	4387ffe3-0c46-41c3-8162-7f677941aa98	市町村別世帯人員別一般世帯	EDAE01000_H2.csv	67	mojibake
+https://catalog.dataplatform-yamanashi.jp	4ee82224-66be-4e85-8df1-7af1d4462102	住宅の構造別住宅数	edna02000_s48.csv	239	mojibake
+https://catalog.dataplatform-yamanashi.jp	52a2265f-4421-4a95-b25e-cb4d7a9f88fa	住宅の構造別住宅数	edna02000_s53.csv	239	mojibake
+https://catalog.dataplatform-yamanashi.jp	75e429c4-fa27-41c5-a2f1-af91c8254a9b	市町村別年齢別昼間人口	EDAD02000_R2.csv	84	mojibake
+https://catalog.dataplatform-yamanashi.jp	79108168-5bc2-4170-aec6-59c8b8bed779	市町村別人口密度	EDAD11000_S40.csv	75	mojibake
+https://catalog.dataplatform-yamanashi.jp	7bbf5c8a-17b5-455a-b43a-38a3756a7126	市町村別年齢別昼間人口	EDAD02000_S60.csv	195	mojibake
+https://catalog.dataplatform-yamanashi.jp	82d63e28-fc4a-4998-921c-91160420cffd	市町村別人口密度	EDAD11000_S60.csv	75	mojibake
+https://catalog.dataplatform-yamanashi.jp	c047fdbd-a1b5-49bd-a892-8878d8c9e559	市町村別年齢別昼間人口	EDAD02000_S50.csv	196	mojibake
+https://catalog.dataplatform-yamanashi.jp	ca70019e-74a6-4c25-b741-1d6a1e5a092e	住宅の構造別住宅数	edna02000_s43.csv	239	mojibake
+https://catalog.dataplatform-yamanashi.jp	e2c7e847-3789-4b1b-9f7b-3dbcd6e39e6a	市町村別人口密度	EDAD11000_S55.csv	75	mojibake
+https://catalog.dataplatform-yamanashi.jp	e98aa78c-734c-42fc-9c60-e18f9cf27f2b	配偶関係・年齢別人口	EDAD12000_S50.csv	1071	mojibake
+https://catalog.dataplatform-yamanashi.jp	ee750d51-063a-4eb6-a24a-c4f8d32c349f	配偶関係・年齢別人口	EDAD12000_S40.csv	1071	mojibake
+https://catalog.dataplatform-yamanashi.jp	f0726588-2abb-47ba-a841-47e2e851db5a	配偶関係・年齢別人口	EDAD12000_S55.csv	1039	mojibake
+https://catalog.dataplatform-yamanashi.jp	f96df8b0-c1f1-4d09-a731-5428cae271a3	配偶関係・年齢別人口	EDAD12000_S45.csv	1071	mojibake
+https://catalog.dataplatform-yamanashi.jp	fa17dd82-85d6-4030-98c9-4e434879ca17	市町村別人口密度	EDAD11000_S50.csv	75	mojibake
+https://catalog.dataplatform-yamanashi.jp	131b29d0-847b-4037-a1b3-1d8f4f6bcf1e	百名山マップ	難易度E山情報	1	one row
+https://catalog.dataplatform-yamanashi.jp	1172233c-a163-48a3-8356-43d1b517593f	市町村別各歳別男女別人口	EDAB01000_S45.csv		probe ERR:AttributeError
+https://catalog.dataplatform-yamanashi.jp	1693c6d0-fe20-45d1-be2f-31e3f8894614	市町村別各歳別男女別人口	EDAB01000_S60.csv		probe ERR:AttributeError
+https://catalog.dataplatform-yamanashi.jp	2e69acaf-590d-444a-a036-c38d7399dae1	市町村別各歳別男女別人口	EDAB01000_S50.csv		probe ERR:AttributeError
+https://catalog.dataplatform-yamanashi.jp	3bf4c276-5446-4d27-a7ac-ffcd76d2a334	市町村別各歳別男女別人口	EDAB01000_S40.csv		probe ERR:AttributeError
+https://catalog.dataplatform-yamanashi.jp	5ad12799-a52b-4947-bbbe-c6ec5f5bf260	市町村別各歳別男女別人口	EDAB01000_S55.csv		probe ERR:AttributeError
+https://catalog.opendata.pref.kanagawa.jp	c872b1ba-95cd-41a6-bc73-e6a79f2fc539	令和６年度決算情報（一般会計及び特別会計）	財産に関する調書	176	duplicate of JO75_CKAN_D4DE6E9E85
+https://catalog.opendata.pref.kanagawa.jp	3b0397c9-4d7e-449f-b0c5-896d3acb6c5d	令和7年度市町村要覧	第2部 資料編_24_自治基本条例等の制定状況	41	single column (cover sheet)
+https://catalog.opendata.pref.kanagawa.jp	570dbbba-acaa-468c-8795-bb717f2803f8	令和7年度市町村要覧	第2部 資料編_9_財政状況_用語説明	49	single column (cover sheet)
+https://catalog.opendata.pref.kanagawa.jp	6b822cc3-4456-477d-b164-156088e771b1	令和６年度決算情報（一般会計及び特別会計）	実質収支に関する調書	224	single column (cover sheet)
+https://catalog.opendata.pref.kanagawa.jp	8878616d-d770-4095-808a-428858912ab9	令和7年度市町村要覧	第2部 資料編_30_市町村関係団体	38	single column (cover sheet)
+https://catalog.opendata.pref.kanagawa.jp	b7ef8a84-b65b-42ab-bc3d-ce8a5268173d	令和４年度決算情報（一般会計及び特別会計）	実質収支に関する調書	224	single column (cover sheet)
+https://catalog.opendata.pref.kanagawa.jp	e1de3ef6-69c4-4380-9df6-e07b5140b41c	令和7年度市町村要覧	第2部 資料編_23_地方公社等の設立状況（1）土地開発公社、（2）住宅供給公社	448	single column (cover sheet)
+https://ckan.hoda.jp	b07d9dda-9292-4753-97e6-7485f1eeb56b	地域・年齢別人口【三笠市】	012220_population_202508.csv	9	duplicate of JO75_CKAN_501970EE1D
+https://ckan.hoda.jp	8138438a-3fe1-485c-a949-7267fd31b1b1	札幌市内の食品営業許可施設一覧	新規許可食品営業許可施設一覧（2026年11月分）		probe HTTP:404
+https://ckan.hoda.jp	977f0277-c4d6-4c80-84c4-53f5f355b2ad	人口動態（住民基本台帳人口）令和8年中（2026年中）	人口動態（住民基本台帳人口）令和8年（2026年）11月中		probe HTTP:404
+https://ckan.hoda.jp	9835a623-1cde-4f75-a554-40bb41e91cfa	人口動態（住民基本台帳人口）平成12年中（2000年中）	人口動態 平成12年（2000年）2月中		probe HTTP:404
+https://ckan.hoda.jp	a9ee9334-b98c-4cc6-b056-58f98ed54055	札幌駅前通地下歩行空間（チ・カ・ホ）人流データ	2026年11月		probe HTTP:404
+https://ckan.hoda.jp	b1422858-5a57-4ddb-aa69-7581548dac35	札幌市人口移動実態調査 平成23年度（2011年度）	第55表 区内移動世帯の移動前の住宅の所有の関係、前住地での居住年数別世帯の状況		probe HTTP:404
+https://ckan.pf-sapporo.jp	85a9a427-4132-4827-9c57-1851aa7849f5	雪みち自己転倒_救急搬送統計情報（時間帯別）	雪みち自己転倒統計_時間帯別_18時台から23時台	21	duplicate of JO78_CKAN_479AB9189F
+https://ckan.pf-sapporo.jp	05161726-491e-48c9-89b1-5bf6b70ba240	雪みち自己転倒_救急搬送統計情報（区別）	雪みち自己転倒統計_区別_豊平区	12	not compared (row count shared by >60 registered tables)
+https://ckan.pf-sapporo.jp	5bfbe2b5-9737-478a-8795-44203d465ca2	雪みち自己転倒_救急搬送統計情報（区別）	雪みち自己転倒統計_区別_清田区	12	not compared (row count shared by >60 registered tables)
+https://ckan.pf-sapporo.jp	0453db61-5c93-41a6-9d70-0a171d117806	札幌丘珠空港	2019年03月_札幌丘珠空港		probe HTTP:404
+https://ckan.pf-sapporo.jp	06b971a7-5c5c-459f-8e3c-af11b6fc99d6	路面電車	2020年10月_路面電車		probe HTTP:404
+https://ckan.pf-sapporo.jp	08a0165d-185e-4551-ac6e-9ded76953022	路面電車	2020年02月_路面電車		probe HTTP:404
+https://ckan.pf-sapporo.jp	204a0e48-8611-4601-8552-90c91b3aa504	路面電車	2020年01月_路面電車		probe HTTP:404
+https://ckan.pf-sapporo.jp	2e4ef311-4b30-425c-b41d-e6a1efb775bb	札幌市人口移動実態調査 平成28年度（2016年度）	第2表 道内市・振興局別転入・転出状況（1975年～2016年）		probe HTTP:404
+https://ckan.pf-sapporo.jp	2ff84194-9b73-4e09-a4af-663811331880	路面電車	2020年04月_路面電車		probe HTTP:404
+https://ckan.pf-sapporo.jp	3aeeec39-f83f-4111-af37-629f7920ceee	大倉山展望台リフト	2020年11月_大倉山展望台リフト		probe HTTP:404
+https://ckan.pf-sapporo.jp	41262fc4-9adf-423e-81dd-fa9021cacca2	大倉山展望台リフト	2020年04月_大倉山展望台リフト		probe HTTP:404
+https://ckan.pf-sapporo.jp	65195524-aff7-486c-b032-98fc87447cde	資源物の回収拠点	小型家電の回収場所		probe HTTP:404
+https://ckan.pf-sapporo.jp	65a21fdb-a652-48d1-97b0-dc45707607da	大倉山展望台リフト	2020年06月_大倉山展望台リフト		probe HTTP:404
+https://ckan.pf-sapporo.jp	6afe7e88-c571-482e-ae18-66947b10b357	地下鉄	2019年08月_地下鉄		probe HTTP:404
+https://ckan.pf-sapporo.jp	6fd627aa-d7bf-48ba-83f6-155a4360e8f9	札幌丘珠空港	2020年10月_札幌丘珠空港		probe HTTP:404
+https://ckan.pf-sapporo.jp	70058c45-df88-484d-a5e7-680aa17f4ca7	大倉山展望台リフト	2020年07月_大倉山展望台リフト		probe HTTP:404
+https://ckan.pf-sapporo.jp	75542a54-797a-4eb7-97d6-ef970a985f44	路面電車	2020年07月_路面電車		probe HTTP:404
+https://ckan.pf-sapporo.jp	765a53ef-7973-475e-91d6-554d92413d4e	大倉山展望台リフト	2020年10月_大倉山展望台リフト		probe HTTP:404
+https://ckan.pf-sapporo.jp	7a1de878-8312-4b6a-918e-6c7125da7548	路面電車	2020年06月_路面電車		probe HTTP:404
+https://ckan.pf-sapporo.jp	bf187f75-7518-4e62-9be5-fd4dbbc8f92d	大倉山展望台リフト	2020年05月_大倉山展望台リフト		probe HTTP:404
+https://ckan.pf-sapporo.jp	c22d3d57-4e3e-4d84-8fc4-c85c64c87a29	札幌市人口移動実態調査 平成28年度（2016年度）	第16表 15歳以上市外転入者の道内・道外、男女、従業上の地位別転入前後の就業状況		probe HTTP:404
+https://ckan.pf-sapporo.jp	cf0f5a68-55f0-441a-b10c-04d78e3b1f32	札幌市人口移動実態調査 平成28年度（2016年度）	第9表 区、年齢（5歳階級）別市外転入・転出状況		probe HTTP:404
+https://ckan.pf-sapporo.jp	e3414d63-1b77-41b1-b31d-e89bcf48f1ae	札幌市人口移動実態調査 平成28年度（2016年度）	第18表 15歳以上市外転入者の従業上の地位、産業別転入前後の就業状況		probe HTTP:404
+https://ckan.pf-sapporo.jp	fb5611c9-f746-46ee-a091-338d3c43d28e	地下鉄	2019年03月_地下鉄		probe HTTP:404
+https://ckan.pf-sapporo.jp	fcc454f2-44ad-4f72-a94b-12374d61c474	資源物の回収拠点	古着の回収拠点		probe HTTP:404
+https://ckan.pf-sapporo.jp	ff45e181-9baf-491c-a2c6-bc112ef1422d	大倉山展望台リフト	2020年08月_大倉山展望台リフト		probe HTTP:404
+https://data.city.fukuyama.hiroshima.jp	f0ea4736-8a6c-4d0f-8195-6aa359e205c9	営業許認可等施設一覧（食品衛生関係）	2026年11月新規更新食品営業許可施設一覧.xlsx	89	copy of JO104_CKAN_9F1C455307 (same dataset and file title, other format)
+https://data.city.fukuyama.hiroshima.jp	07358046-a48e-4c4a-b107-4657999c3c15	公共用水域測定結果(2019年度)	2019地下水調査測定データ	227	single column (cover sheet)
+https://data.city.fukuyama.hiroshima.jp	24c0d5eb-6e00-4663-8d60-7988b1ca452d	公共用水域測定結果（2020年度）	・2020地下水調査測定データ	227	single column (cover sheet)
+https://data.city.fukuyama.hiroshima.jp	34d9a614-6513-4c49-9659-ed2f0c1f4bd2	大気環境測定結果（2020年度）	（19）気象データ（気象庁 福山特別地域気象観測所）.xlsx	15	single column (cover sheet)
+https://data.city.fukuyama.hiroshima.jp	37f8c139-99f7-4ee4-aa06-3fe81eda3fb4	大気環境測定結果（2019年度）	（19）気象データ（気象庁 福山特別地域気象観測所）.xlsx	15	single column (cover sheet)
+https://data.city.fukuyama.hiroshima.jp	431f2c39-951d-4225-b21b-c15ae1e7e602	大気環境測定結果（2018年度）	（19）気象データ（気象庁福山特別地域気象観測所）.xlsx	15	single column (cover sheet)
+https://data.city.fukuyama.hiroshima.jp	57dd5bb0-222f-4418-94ba-39075bf81eb1	公共用水域測定結果（2021年度）	⑧地下水2021.xls	227	single column (cover sheet)
+https://data.city.fukuyama.hiroshima.jp	a188d257-a9d5-48b2-b05e-44cf6bacaf03	公共用水域測定結果（2022年度）	⑦地下水2022	113	single column (cover sheet)
+https://data.data4citizen.jp	7474c05d-956e-4807-9cbb-f46f8d136197	【国勢調査】人口及び世帯数の推移	【国勢調査】人口及び世帯数の推移	11	duplicate of JO75_CKAN_907BCF03BB
+https://gifu-opendata.pref.gifu.lg.jp	db67389e-61cb-4c9c-bbf8-4c524ed4754f	【土岐市】指定一般避難所	【土岐市】指定一般避難所（Excel）（202204）	25	duplicate of JO75_CKAN_04E95705BA
+https://gifu-opendata.pref.gifu.lg.jp	372d1108-336a-4754-b2e7-d77f3386d277	【羽島市】公衆トイレ一覧	公衆トイレ一覧(CSV)（202403）	52	duplicate of JO75_CKAN_07B0E8F1C3
+https://gifu-opendata.pref.gifu.lg.jp	58cdc611-fcec-48d2-aa8d-5652a3687e63	適用給料表別人員、平均年齢、平均経験年数	令和６年データ	19	duplicate of JO75_CKAN_07FC57AA74
+https://gifu-opendata.pref.gifu.lg.jp	db296192-9fb7-4670-9a0a-f74dab924493	適用給料表別人員、平均年齢、平均経験年数	令和５年データ	19	duplicate of JO75_CKAN_07FC57AA74
+https://gifu-opendata.pref.gifu.lg.jp	de36dbff-ea82-411a-b9fb-3c16f1a756fd	【大野郡白川村】文化財一覧（県指定）	【大野郡白川村】文化財一覧（県指定）（Excel）（202204）	14	duplicate of JO75_CKAN_0B93DB0DAF
+https://gifu-opendata.pref.gifu.lg.jp	2dc1b310-695d-48a4-ae2c-ddc7657baf23	【郡上市】指定緊急避難場所	【郡上市】指定緊急避難場所（csv）（202204）	229	duplicate of JO75_CKAN_2218A3F7F2
+https://gifu-opendata.pref.gifu.lg.jp	2685f2f6-d4f4-41d8-8a93-3082e6b723ca	【加茂郡東白川村】介護サービス事業所一覧	【加茂郡東白川村】介護サービス事業所一覧（Excel）（202204）	13	duplicate of JO75_CKAN_244D640899
+https://gifu-opendata.pref.gifu.lg.jp	8ce037c5-c738-4a8c-acde-8d34f23f4cef	【各務原市】文化財一覧（県指定）	【各務原市】文化財一覧（県指定）（Excel）（202204）	12	duplicate of JO75_CKAN_2EF47F0644
+https://gifu-opendata.pref.gifu.lg.jp	5c63e972-c73c-476e-9721-9dac5a057009	【羽島郡岐南町】指定緊急避難場所	【羽島郡岐南町】指定緊急避難場所（Excel）（202204）	40	duplicate of JO75_CKAN_321E94C14A
+https://gifu-opendata.pref.gifu.lg.jp	8c7b6f22-b7eb-47fb-a34f-fdd4f7006e0a	【加茂郡七宗町】指定緊急避難場所	【加茂郡七宗町】指定緊急避難場所（csv）（202204）	23	duplicate of JO75_CKAN_34C6456CDF
+https://gifu-opendata.pref.gifu.lg.jp	19b1621d-d59f-42c6-b786-a3efdffcdf63	【加茂郡白川町】指定一般避難所	【加茂郡白川町】指定一般避難所（Excel）（202204）	17	duplicate of JO75_CKAN_34D1A732FE
+https://gifu-opendata.pref.gifu.lg.jp	1ebc06e2-3798-4337-a58f-76fa70814118	【瑞浪市】公共施設	【瑞浪市】公共施設（Excel）（202204）	78	duplicate of JO75_CKAN_357D5222DF
+https://gifu-opendata.pref.gifu.lg.jp	2ddd0a46-a032-4540-bcfd-156fa4c8405f	【本巣市】公園一覧	【本巣市】公園一覧(Excel)（202304）	20	duplicate of JO75_CKAN_45A82A4357
+https://gifu-opendata.pref.gifu.lg.jp	470d8116-9a81-4ccb-a7da-272a8cdf2e57	【不破郡垂井町】公園一覧	【不破郡垂井町】公園一覧(Excel)(202504)	20	duplicate of JO75_CKAN_45A82A4357
+https://gifu-opendata.pref.gifu.lg.jp	6b3146a7-aa89-4a0a-868d-8954323dec07	【羽島市】公園一覧	公園一覧(Excel)（202312）	20	duplicate of JO75_CKAN_45A82A4357
+https://gifu-opendata.pref.gifu.lg.jp	8f6736e3-41c9-466a-b3ec-b38bc81c2b0a	【本巣郡北方町】公園一覧	【本巣郡北方町】公園一覧(Excel)(202504)	20	duplicate of JO75_CKAN_45A82A4357
+https://gifu-opendata.pref.gifu.lg.jp	da8b65ff-6eca-4754-89d4-4ed022e35a44	【安八郡輪之内町】公園一覧	【安八郡輪之内町】公園一覧(Excel)(202504)	20	duplicate of JO75_CKAN_45A82A4357
+https://gifu-opendata.pref.gifu.lg.jp	46da51cf-aa14-49e8-a3f7-9a97e8e77210	【羽島郡岐南町】介護サービス事業所一覧	【羽島郡岐南町】介護サービス事業所一覧（Excel）（202304）	333	duplicate of JO75_CKAN_4CD279A10B
+https://gifu-opendata.pref.gifu.lg.jp	aadd619f-4918-4995-b45e-e77818521e99	【中津川市】文化財一覧（市町村指定）	【中津川市】文化財一覧（市町村指定）（csv）（202204）	248	duplicate of JO75_CKAN_4D3FE7447E
+https://gifu-opendata.pref.gifu.lg.jp	2b81e23e-2d0b-4b14-861c-b09b9ec339ce	就労日数別・森林技術者数	就労日数別・森林技術者	28	duplicate of JO75_CKAN_52FF846FFC
+https://gifu-opendata.pref.gifu.lg.jp	4f6fb318-afad-4552-a7af-65fd47e33fc6	雇用規模別の状況（林業事業体・森林技術者数）	雇用規模別の状況（林業事業体・森林技術者数）	28	duplicate of JO75_CKAN_52FF846FFC
+https://gifu-opendata.pref.gifu.lg.jp	74d6c8e0-0931-41a4-9240-65d16862638b	作業種別・就労人数、日数及び事業量	作業種別・就労人数、日数及び事業量	28	duplicate of JO75_CKAN_52FF846FFC
+https://gifu-opendata.pref.gifu.lg.jp	7c2d7663-b168-4c6f-8f2e-827b88f66c94	平均支払賃金及び賃金支払形態別林業事業体数	平均支払賃金及び賃金支払形態別林業事業体数	28	duplicate of JO75_CKAN_52FF846FFC
+https://gifu-opendata.pref.gifu.lg.jp	a04b7de0-091a-49bd-bf36-590c87e8a61a	社会保障制度の加入状況及び資格・免許等の取得状況（森林技術者数）	社会保障制度の加入状況及び資格・免許等の取得状況（森林技術者数）	28	duplicate of JO75_CKAN_52FF846FFC
+https://gifu-opendata.pref.gifu.lg.jp	a6303b73-a6e8-4951-9fc2-f5c13a30e264	社会保障制度の加入状況及び雇用管理制度の実施状況（林業事業体数）	社会保障制度の加入状況及び雇用管理制度の実施状況(林業事業体数)	28	duplicate of JO75_CKAN_52FF846FFC
+https://gifu-opendata.pref.gifu.lg.jp	a67cd152-f848-4326-88fb-62921fde1404	年齢別・森林技術者数	年齢別・森林技術者数	28	duplicate of JO75_CKAN_52FF846FFC
+https://gifu-opendata.pref.gifu.lg.jp	1ad6e990-0c3c-49d2-825c-73197e0f1930	【加茂郡八百津町】文化財一覧（県指定）	【加茂郡八百津町】文化財一覧（県指定）（csv）（202204）	17	duplicate of JO75_CKAN_54FA8F79CE
+https://gifu-opendata.pref.gifu.lg.jp	0905aa75-48f5-4b69-838c-ff8434df0944	【恵那市】文化財一覧（市町村指定）	【恵那市】文化財一覧（市町村指定）（Excel）（202204）	332	duplicate of JO75_CKAN_609834C718
+https://gifu-opendata.pref.gifu.lg.jp	0cef9f8b-3526-4cdc-950e-62a14a90de03	【羽島市】小・中学校施設	【羽島市】小・中学校施設（Excel）（202204）	13	duplicate of JO75_CKAN_648779A92F
+https://gifu-opendata.pref.gifu.lg.jp	bbd0cc31-8f0f-4a64-9511-e49f168248e4	【本巣市】小・中学校施設	【本巣市】小・中学校施設（Excel）（202204）	11	duplicate of JO75_CKAN_676402F452
+https://gifu-opendata.pref.gifu.lg.jp	3906b337-6157-4fa4-8582-a6128d05fb7e	【揖斐郡大野町】小・中学校施設	【揖斐郡大野町】小・中学校施設（Excel）（202204）	10	duplicate of JO75_CKAN_7534608517
+https://gifu-opendata.pref.gifu.lg.jp	b0b9db7e-7a52-4b7c-9a62-3978f8f08f79	【高山市】文化財一覧（市町村指定）	【高山市】文化財一覧(市町村指定)(Excel)(202204)	780	duplicate of JO75_CKAN_78FF7B48EF
+https://gifu-opendata.pref.gifu.lg.jp	c4c45157-345c-4907-ba3f-a638efb28c1c	【瑞浪市】指定一般避難所	【瑞浪市】指定一般避難所（csv）（202204）	38	duplicate of JO75_CKAN_84F83CD740
+https://gifu-opendata.pref.gifu.lg.jp	3b26687f-0aa3-445c-a7ca-ccacb6133ed8	【安八郡神戸町】文化財一覧（県指定）	【安八郡神戸町】文化財一覧（県指定）（Excel）（202204）	23	duplicate of JO75_CKAN_85224B5E4E
+https://gifu-opendata.pref.gifu.lg.jp	dd95b295-32f1-48fd-9207-46ce76ea0466	【加茂郡白川町】子育て施設一覧	【加茂郡白川町】子育て施設一覧（Excel）（202204）	11	duplicate of JO75_CKAN_A9E36346D4
+https://gifu-opendata.pref.gifu.lg.jp	0870cc2a-efe6-4596-9dcc-b764e1b83769	火薬類取締法許可件数	nenpou9-5	27	duplicate of JO75_CKAN_AD1DDDC5F1
+https://gifu-opendata.pref.gifu.lg.jp	721a799a-b96b-4ccd-ab53-3db5d82a97f7	火薬類消費量	nenpou9-5	27	duplicate of JO75_CKAN_AD1DDDC5F1
+https://gifu-opendata.pref.gifu.lg.jp	d3bf0fc6-0ce1-4558-a30d-cc13a7fea71d	火薬類関係事故件数	nenpou9-5	27	duplicate of JO75_CKAN_AD1DDDC5F1
+https://gifu-opendata.pref.gifu.lg.jp	fd41e262-810d-4bb7-8a36-248f81e401c3	【下呂市】文化財一覧（市町村指定）	【下呂市】文化財一覧（市町村指定）（csv）（202204）	26	duplicate of JO75_CKAN_CE050C8667
+https://gifu-opendata.pref.gifu.lg.jp	95abfb77-9452-4841-9af1-7c429d77155c	【加茂郡川辺町】指定一般避難所	【加茂郡川辺町】指定一般避難所（Excel）（202204）	12	duplicate of JO75_CKAN_DB845E7408
+https://gifu-opendata.pref.gifu.lg.jp	f8ae139b-a29a-450d-b349-9c5c26afb292	【土岐市】指定一般避難所	【土岐市】指定一般避難所（2024）	1839	duplicate of JO75_CKAN_E208135A68
+https://gifu-opendata.pref.gifu.lg.jp	d77f4df9-3246-4f4f-be1f-29123de9037b	【美濃市】指定一般避難所	【美濃市】指定一般避難所（Excel）（202204）	22	duplicate of JO75_CKAN_E2D771E71A
+https://gifu-opendata.pref.gifu.lg.jp	2036b3f9-553d-4fad-a468-7657efb58fc8	【不破郡垂井町】指定緊急避難場所	【不破郡垂井町】指定緊急避難場所(CSV)(202204)	45	duplicate of JO76_CKAN_0014262184
+https://gifu-opendata.pref.gifu.lg.jp	3ec39871-efcc-44f6-b716-f4a48327a0a7	【揖斐郡池田町】指定緊急避難場所	【揖斐郡池田町】指定緊急避難場所（Excel）（202204）	11	duplicate of JO76_CKAN_00BE49C2A5
+https://gifu-opendata.pref.gifu.lg.jp	31b5dbb1-8887-4826-9942-3cbc08398f0e	本館・分館別図書館数（２０１３～２０２４）	図書館数2021年	44	duplicate of JO76_CKAN_03F86E180A
+https://gifu-opendata.pref.gifu.lg.jp	512666a8-eed3-46c8-acdd-4773c62888f3	本館・分館別図書館数（２０１３～２０２４）	図書館数2020年	44	duplicate of JO76_CKAN_03F86E180A
+https://gifu-opendata.pref.gifu.lg.jp	aaf113cc-b89c-41d1-a5b2-231e92cb98d0	【不破郡垂井町】指定一般避難所	【不破郡垂井町】指定一般避難所(Excel)(202204)	37	duplicate of JO76_CKAN_045B0812F4
+https://gifu-opendata.pref.gifu.lg.jp	46e3704f-5a21-42e2-ab1e-d3a9c205878b	【大垣市】指定一般避難所	【大垣市】指定一般避難所(CSV)(202204)	130	duplicate of JO76_CKAN_08F9F251E2
+https://gifu-opendata.pref.gifu.lg.jp	ced8ed85-b2b4-4527-b5f4-c16e24fb3837	【可児市】指定一般避難所	【可児市】指定一般避難所（csv）（202204）	39	duplicate of JO76_CKAN_0A160FA22A
+https://gifu-opendata.pref.gifu.lg.jp	5beec150-36e1-469b-b636-86a30257a3a0	【不破郡垂井町】指定一般避難所	【不破郡垂井町】指定一般避難所(Excel)(202504)	37	duplicate of JO76_CKAN_0F8A071F33
+https://gifu-opendata.pref.gifu.lg.jp	4172d54b-5465-455e-b29b-9d6642f2547e	【飛騨市】小・中学校施設	【飛騨市】小・中学校施設（Excel）（202204）	9	duplicate of JO76_CKAN_139AA64C76
+https://gifu-opendata.pref.gifu.lg.jp	9b7270d0-e632-4753-bbe8-f33e8cfea947	【不破郡垂井町】小・中学校施設	【不破郡垂井町】小・中学校施設（Excel）（202204）	9	duplicate of JO76_CKAN_1747B936EC
+https://gifu-opendata.pref.gifu.lg.jp	5ef7bc39-2d42-4ae1-a8f9-012a4ac0598c	【本巣市】指定緊急避難場所	【本巣市】指定緊急避難場所（csv）（202204）	169	duplicate of JO76_CKAN_1898211C1A
+https://gifu-opendata.pref.gifu.lg.jp	367feb03-deb9-44e6-8d1e-48935fa696fc	本館・分館別図書館数（２０１３～２０２４）	図書館数2015年	44	duplicate of JO76_CKAN_1CCE21AB35
+https://gifu-opendata.pref.gifu.lg.jp	3b98bde8-23dd-4c50-9287-e36bc5da261b	本館・分館別図書館数（２０１３～２０２４）	図書館数2016年	44	duplicate of JO76_CKAN_1CCE21AB35
+https://gifu-opendata.pref.gifu.lg.jp	5668d6dd-15e0-42c0-a3ae-330264125205	本館・分館別図書館数（２０１３～２０２４）	図書館数2017年	44	duplicate of JO76_CKAN_1CCE21AB35
+https://gifu-opendata.pref.gifu.lg.jp	c5484a56-3548-4c93-bc1f-ccc9f444235e	本館・分館別図書館数（２０１３～２０２４）	図書館数2013年	44	duplicate of JO76_CKAN_1CCE21AB35
+https://gifu-opendata.pref.gifu.lg.jp	f0594aba-e7a8-4895-9a25-c37b3d635463	本館・分館別図書館数（２０１３～２０２４）	図書館数2014年	44	duplicate of JO76_CKAN_1CCE21AB35
+https://gifu-opendata.pref.gifu.lg.jp	f17d21b7-3f17-42de-a641-dfb4b58716de	本館・分館別図書館数（２０１３～２０２４）	図書館数2018年	44	duplicate of JO76_CKAN_1CCE21AB35
+https://gifu-opendata.pref.gifu.lg.jp	a7cb51e3-fc80-41f1-80a1-3a637c67b435	【岐阜市】文化財一覧（市町村指定）	【岐阜市】文化財一覧（市町村指定）（csv）（202204）	167	duplicate of JO76_CKAN_25B6E3AFAB
+https://gifu-opendata.pref.gifu.lg.jp	0edbf737-c087-46e5-b2aa-0c8a2d4b2c89	【可児市】指定緊急避難場所	【可児市】指定緊急避難場所（Excel）（202204）	43	duplicate of JO76_CKAN_2CADF18290
+https://gifu-opendata.pref.gifu.lg.jp	fcff5c3b-ad6b-4fec-94ad-cf84ab2b2ef6	【関市】指定一般避難所	【関市】指定一般避難所（Excel）（202204）	28	duplicate of JO76_CKAN_35C52BAC89
+https://gifu-opendata.pref.gifu.lg.jp	1f74ad90-51a0-4486-95ff-e39d12ab7d2e	【全県データ】介護サービス事業所一覧	【全県データ】介護サービス事業所一覧（Excel）（202204）	6250	duplicate of JO76_CKAN_36B74A2DA2
+https://gifu-opendata.pref.gifu.lg.jp	c3027e3a-36cd-430a-9a33-95655cd10306	農業振興地域ほ場整備済面積	2013年分	55	duplicate of JO76_CKAN_3A8CBE4E05
+https://gifu-opendata.pref.gifu.lg.jp	7c0bd4ff-37a8-4ba0-9053-8d32510a525e	【揖斐郡池田町】指定一般避難所	【揖斐郡池田町】指定一般避難所（csv）（202204）	17	duplicate of JO76_CKAN_467B60AA65
+https://gifu-opendata.pref.gifu.lg.jp	528e6cb4-3e37-4c14-9d7f-8631239dd31f	【安八郡神戸町】介護サービス事業所一覧	【安八郡神戸町】介護サービス事業所一覧（csv）（202204）	135	duplicate of JO76_CKAN_4C0B9BE800
+https://gifu-opendata.pref.gifu.lg.jp	f23eacb9-fd90-4645-8726-94777cc76299	【不破郡垂井町】指定緊急避難場所	【不破郡垂井町】指定緊急避難場所(CSV)(202504)	45	duplicate of JO76_CKAN_50C5012002
+https://gifu-opendata.pref.gifu.lg.jp	a3ca14cd-32fc-4320-bba9-004d3f633ecd	【全県データ】文化財一覧（市町村指定）	【全県データ】文化財一覧（市町村指定）（Excel）（202504）	1750	duplicate of JO76_CKAN_5CF282BBA6
+https://gifu-opendata.pref.gifu.lg.jp	3c0d569e-6c36-4f98-966f-48bb58b1751b	【全県データ】文化財一覧（市町村指定）	【全県データ】文化財一覧（市町村指定）（csv）（202504）	1750	duplicate of JO76_CKAN_5CF282BBA6 (same values, other file format)
+https://gifu-opendata.pref.gifu.lg.jp	4afdb633-5b11-4b48-9933-47fc9fbcb9fc	【不破郡関ケ原町】子育て施設一覧	【不破郡関ケ原町】子育て施設一覧（csv）（202204）	5	duplicate of JO76_CKAN_5E1506A147
+https://gifu-opendata.pref.gifu.lg.jp	7483edab-599e-4d09-b252-08d5747689d4	【恵那市】文化財一覧（県指定）	【恵那市】文化財一覧（県指定）（Excel）（202204）	45	duplicate of JO76_CKAN_61A9EEDDD3
+https://gifu-opendata.pref.gifu.lg.jp	49ce269b-b63d-4669-a564-6564a2b81da4	【海津市】指定一般避難所	【海津市】指定一般避難所（Excel）（202204）	26	duplicate of JO76_CKAN_6F35F9911D
+https://gifu-opendata.pref.gifu.lg.jp	4792a1e2-890e-49a7-8856-8243047b4103	【加茂郡東白川村】公共施設	【加茂郡東白川村】公共施設（Excel）（202204）	7	duplicate of JO76_CKAN_7199EAC018
+https://gifu-opendata.pref.gifu.lg.jp	bbff5ef1-ddf1-4ed0-8867-81d653a1c1c2	【瑞浪市】指定緊急避難場所	【瑞浪市】指定緊急避難場所（Excel）（202204）	27	duplicate of JO76_CKAN_802D68CEDA
+https://gifu-opendata.pref.gifu.lg.jp	63b779a0-732b-497b-90cc-6a28736fdc67	【恵那市】指定福祉避難所	【恵那市】指定福祉避難所（csv）（202204）	8	duplicate of JO76_CKAN_811ECE7A3A
+https://gifu-opendata.pref.gifu.lg.jp	9fc67fb7-d4f1-4f9e-896d-02f3c7cebcb5	【本巣市】指定緊急避難場所	【本巣市】指定緊急避難場所（csv）（202404）	174	duplicate of JO76_CKAN_8597A8BDAA
+https://gifu-opendata.pref.gifu.lg.jp	dd31245c-d2a1-4ea3-8ac5-2fa4535f05b8	【岐阜市】文化財一覧（県指定）	【岐阜市】文化財一覧（県指定）（Excel）（202204）	70	duplicate of JO76_CKAN_8722C575A3
+https://gifu-opendata.pref.gifu.lg.jp	7fa0d9e0-ca1c-44eb-9e81-c1406c539d06	【多治見市】文化財一覧（県指定）	【多治見市】文化財一覧（県指定）（Excel）（202204）	17	duplicate of JO76_CKAN_8772BA7FAF
+https://gifu-opendata.pref.gifu.lg.jp	ccd353eb-38da-497e-a09b-8b153092d90d	【瑞穂市】小・中学校施設	【瑞穂市】小・中学校施設（Excel）（202204）	10	duplicate of JO76_CKAN_9C6BB0A34D
+https://gifu-opendata.pref.gifu.lg.jp	2d27cd97-9f43-4013-b272-38ba87b2aa6c	【安八郡神戸町】文化財一覧（市町村指定）	【安八郡神戸町】文化財一覧（市町村指定）（csv）（202204）	131	duplicate of JO76_CKAN_A25DE0A157
+https://gifu-opendata.pref.gifu.lg.jp	40b5cf29-2029-4c01-800c-d958e71658fc	【加茂郡八百津町】指定一般避難所	【加茂郡八百津町】指定一般避難所（csv）（202204）	21	duplicate of JO76_CKAN_B14B9A689A
+https://gifu-opendata.pref.gifu.lg.jp	24d6d8fa-7799-4c57-926e-933ec7713187	【関市】文化財一覧（県指定）	【関市】文化財一覧（県指定）（csv）（202204）	24	duplicate of JO76_CKAN_B53B383744
+https://gifu-opendata.pref.gifu.lg.jp	41d3368e-f97e-4808-a1ac-9d078c999577	【恵那市】小・中学校施設	【恵那市】小・中学校施設（Excel）（202204）	22	duplicate of JO76_CKAN_C5333A28CD
+https://gifu-opendata.pref.gifu.lg.jp	6564acc2-a244-4990-b672-6c30f87ef22d	【下呂市】指定緊急避難場所	【下呂市】指定緊急避難場所（Excel）（202204）	113	duplicate of JO77_CKAN_01F8B4FBC3
+https://gifu-opendata.pref.gifu.lg.jp	c4ff2292-66c4-4d5f-a715-6d1371e40d77	【加茂郡七宗町】文化財一覧（市町村指定）	【加茂郡七宗町】文化財一覧（市町村指定）（Excel）（202204）	15	duplicate of JO77_CKAN_09DDF351C3
+https://gifu-opendata.pref.gifu.lg.jp	2dc6405d-0bc6-4c01-8c55-153651676f11	【可児市】文化財一覧（県指定）	【可児市】文化財一覧(県指定)(Excel)(202504)	21	duplicate of JO77_CKAN_0A85873746
+https://gifu-opendata.pref.gifu.lg.jp	f385d208-e452-4a37-8609-a1c6b7c4d9db	【土岐市】子育て施設一覧	【土岐市】子育て施設一覧（Excel）（202204）	26	duplicate of JO77_CKAN_0AD1F31B44
+https://gifu-opendata.pref.gifu.lg.jp	cb60f337-8430-4901-869e-c1617a6c8b05	公立図書館	令和2年度データ	70	duplicate of JO77_CKAN_0D9D19D895
+https://gifu-opendata.pref.gifu.lg.jp	9185bebc-2df8-4ee9-8f5a-8ec3b8faba21	【各務原市】指定緊急避難場所	【各務原市】指定緊急避難場所（Excel）（202204）	22	duplicate of JO77_CKAN_0F53C7F91E
+https://gifu-opendata.pref.gifu.lg.jp	9ab3ffbb-71b3-4955-a9ed-960fd64c59d3	【本巣市】指定一般避難所	【本巣市】指定一般避難所（Excel）（202404）	44	duplicate of JO77_CKAN_0F86110F17
+https://gifu-opendata.pref.gifu.lg.jp	94c9011d-d00e-4876-a00a-8b46a6979b2b	【不破郡関ケ原町】指定緊急避難場所	【不破郡関ケ原町】指定緊急避難場所（Excel）（202204）	24	duplicate of JO77_CKAN_149B12B7C2
+https://gifu-opendata.pref.gifu.lg.jp	cf4e412e-ef92-46f5-ae7e-dee3dbdd9f99	【養老郡養老町】子育て施設一覧	【養老郡養老町】子育て施設一覧（Excel）（202204）	21	duplicate of JO77_CKAN_15A58DBC2C
+https://gifu-opendata.pref.gifu.lg.jp	fef33be2-5514-49fa-ab0c-701226e0bfe2	【各務原市】文化財一覧（市町村指定）	【各務原市】文化財一覧（市町村指定）（csv）（202204）	54	duplicate of JO77_CKAN_1ADC773BF9
+https://gifu-opendata.pref.gifu.lg.jp	4d027f6e-e83b-4cf5-9772-1dadf8147b0b	【郡上市】文化財一覧（県指定）	【郡上市】文化財一覧（県指定）（csv）（202204）	103	duplicate of JO77_CKAN_1C63869259
+https://gifu-opendata.pref.gifu.lg.jp	d4f5bc6e-ef9e-41fa-8c82-add4df1660e0	【中津川市】指定緊急避難場所	【中津川市】指定緊急避難場所（Excel）（202204）	102	duplicate of JO77_CKAN_1F219BDA14
+https://gifu-opendata.pref.gifu.lg.jp	91e3f3ee-a606-4c8f-a983-2d02413d1221	【可児市】文化財一覧（県指定）	【可児市】文化財一覧(県指定)(Excel)(202204)	22	duplicate of JO77_CKAN_1FBD3F59E6
+https://gifu-opendata.pref.gifu.lg.jp	87cb3450-6cce-4159-a669-fadf700f4575	【美濃加茂市】小・中学校施設	【美濃加茂市】小・中学校施設（Excel）（202204）	12	duplicate of JO77_CKAN_21B1A268BD
+https://gifu-opendata.pref.gifu.lg.jp	21850fac-5243-4667-91ff-f78df792b829	【加茂郡白川町】介護サービス事業所一覧	【加茂郡白川町】介護サービス事業所一覧（Excel）（202204）	45	duplicate of JO77_CKAN_25127C92C1
+https://gifu-opendata.pref.gifu.lg.jp	94c71aa5-f979-4729-bd32-1dd564d72abd	県政世論調査結果	第43回(令和2年度)クロス集計結果(17)	23	duplicate of JO77_CKAN_2734743924
+https://gifu-opendata.pref.gifu.lg.jp	3d1a66f1-0c9c-4001-a9a9-332583bc463c	【本巣市】指定一般避難所	【本巣市】指定一般避難所（Excel）（202204）	43	duplicate of JO77_CKAN_29007A3D30
+https://gifu-opendata.pref.gifu.lg.jp	42be029c-6cce-4856-867f-20d835702baf	【揖斐郡大野町】公共施設	【揖斐郡大野町】公共施設(Excel)(202204)	29	duplicate of JO77_CKAN_2A09DA46B9
+https://gifu-opendata.pref.gifu.lg.jp	9af0e202-2d52-45f0-aab8-48236f4c42d8	【関市】文化財一覧（市町村指定）	【関市】文化財一覧（市町村指定）（Excel）（202204）	170	duplicate of JO77_CKAN_2A446F11F9
+https://gifu-opendata.pref.gifu.lg.jp	01c01d02-877d-406b-911a-d04ce34a2569	少年消防クラブ数及びクラブ員数	nenpou6-7	49	duplicate of JO77_CKAN_2AA4998125
+https://gifu-opendata.pref.gifu.lg.jp	8c0f9638-7225-4a16-9d2c-41b55267d42c	幼年消防クラブ数及びクラブ員数	nenpou6-7	49	duplicate of JO77_CKAN_2AA4998125
+https://gifu-opendata.pref.gifu.lg.jp	baff49d9-f38e-4103-89e1-f8ce54e97b66	【羽島郡岐南町】指定一般避難所	【羽島郡岐南町】指定一般避難所（csv）（202204）	25	duplicate of JO77_CKAN_2CE423C352
+https://gifu-opendata.pref.gifu.lg.jp	dab5b1b7-a51a-48dc-984c-065b7f06e485	【郡上市】指定一般避難所	【郡上市】指定一般避難所(Excel)(202204)	143	duplicate of JO77_CKAN_36CEE8F686
+https://gifu-opendata.pref.gifu.lg.jp	a46a2bc6-7913-48a8-976b-b1741ef25c77	【大垣市】地域・年齢別人口	【大垣市】地域・年齢別人口(CSV)	25	duplicate of JO77_CKAN_44DCB96AA7
+https://gifu-opendata.pref.gifu.lg.jp	3bffad07-3fdc-44c7-86a5-ef652fe07862	【山県市】指定一般避難所	【山県市】指定一般避難所（Excel）（202204）	42	duplicate of JO77_CKAN_467DA52D26
+https://gifu-opendata.pref.gifu.lg.jp	30bece0c-408e-4275-8c69-e6f3d7ba022a	【加茂郡富加町】指定緊急避難場所	【加茂郡富加町】指定緊急避難場所（csv）（202204）	12	duplicate of JO77_CKAN_48416D8AA6
+https://gifu-opendata.pref.gifu.lg.jp	e71de601-3ad7-4d5c-9383-76924210e57f	【揖斐郡池田町】公共施設	【揖斐郡池田町】公共施設（csv）（202204）	36	duplicate of JO77_CKAN_4AE9D75169
+https://gifu-opendata.pref.gifu.lg.jp	c75f5c1c-bdff-4b7e-9413-4fcc1588bf69	【美濃加茂市】指定一般避難所	【美濃加茂市】指定一般避難所(Excel)(202204)	42	duplicate of JO77_CKAN_4DF8396D6F
+https://gifu-opendata.pref.gifu.lg.jp	788cbe24-13af-47f5-8146-86197fa793e6	【安八郡輪之内町】子育て施設一覧	【安八郡輪之内町】子育て施設一覧(Excel)(202204)	10	duplicate of JO77_CKAN_51A9F5DE01
+https://gifu-opendata.pref.gifu.lg.jp	fd629a79-3be1-4213-a00b-3ae58f5cba10	【大野郡白川村】指定一般避難所	【大野郡白川村】指定一般避難所（Excel）（202204）	24	duplicate of JO77_CKAN_573E11C88A
+https://gifu-opendata.pref.gifu.lg.jp	202e646c-d10e-4a4e-945e-ab78dd0e7d47	【不破郡垂井町】公共施設	【不破郡垂井町】公共施設(CSV)(202204)	41	duplicate of JO77_CKAN_5C93043EC5
+https://gifu-opendata.pref.gifu.lg.jp	99a03bcd-b88d-46c5-81c0-5c1fd9b47066	【多治見市】小・中学校施設	【多治見市】小・中学校施設（csv）（202204）	21	duplicate of JO77_CKAN_6817AA9348
+https://gifu-opendata.pref.gifu.lg.jp	af3ae0ad-68c2-4dff-aa7d-32e87df240d7	【揖斐郡大野町】指定緊急避難場所	【揖斐郡大野町】指定緊急避難場所(Excel)(202204)	13	duplicate of JO77_CKAN_6CB65375C0
+https://gifu-opendata.pref.gifu.lg.jp	abaaf63b-2080-4584-bf4a-227c99dd05c5	【揖斐郡大野町】文化財一覧（県指定）	【揖斐郡大野町】文化財一覧（県指定）（csv）（202204）	6	duplicate of JO77_CKAN_765D70213E
+https://gifu-opendata.pref.gifu.lg.jp	2f39e633-3357-462e-a81f-4549766e25bc	【加茂郡坂祝町】指定緊急避難場所	【加茂郡坂祝町】指定緊急避難場所（csv）（202204）	21	duplicate of JO77_CKAN_7C6F0981C2
+https://gifu-opendata.pref.gifu.lg.jp	f17f9477-cab7-49d7-bc42-1ad99b77f16d	【下呂市】文化財一覧（県指定）	【下呂市】文化財一覧（県指定）（Excel）（202204）	55	duplicate of JO77_CKAN_80F18210A2
+https://gifu-opendata.pref.gifu.lg.jp	0ff752f1-f980-4526-a1db-aab640580e66	【養老郡養老町】小・中学校施設	【養老郡養老町】小・中学校施設（Excel）（202204）	9	duplicate of JO77_CKAN_83F691F13A
+https://gifu-opendata.pref.gifu.lg.jp	4f3cec04-3b99-481e-a223-67b7ace2c27c	【加茂郡坂祝町】公共施設	【加茂郡坂祝町】公共施設（Excel）（202204）	5	duplicate of JO77_CKAN_84376C5930
+https://gifu-opendata.pref.gifu.lg.jp	f1dea87f-731e-43fc-9d5a-ca513921003c	令和4年衛生年報（１２ 乳肉衛生）	と畜検査頭数（畜種・所管別）	17	duplicate of JO77_CKAN_85FE30DBE6
+https://gifu-opendata.pref.gifu.lg.jp	b05cdf43-6fa3-40db-884b-7922a613d866	【恵那市】指定一般避難所	【恵那市】指定一般避難所(CSV)(202204)	71	duplicate of JO77_CKAN_94575CD0B6
+https://gifu-opendata.pref.gifu.lg.jp	7770e840-970f-42f4-8200-2a67efe36588	【安八郡輪之内町】子育て施設一覧	【安八郡輪之内町】子育て施設一覧(CSV)(202504)	8	duplicate of JO77_CKAN_990B2849DD
+https://gifu-opendata.pref.gifu.lg.jp	77b7b7f4-b26d-41b4-8654-c8d2cbb5b64f	【養老郡養老町】文化財一覧（県指定）	【養老郡養老町】文化財一覧（県指定）（csv）（202204）	17	duplicate of JO77_CKAN_9AFCF456A8
+https://gifu-opendata.pref.gifu.lg.jp	7ee99682-d782-40ec-9cef-6f8fa8c224ee	【羽島郡笠松町】文化財一覧（市町村指定）	【羽島郡笠松町】文化財一覧（市町村指定）（csv）（202204）	27	duplicate of JO77_CKAN_A494B39687
+https://gifu-opendata.pref.gifu.lg.jp	8687b432-fb4b-4afb-8c4a-8f82537582f5	【揖斐郡大野町】指定一般避難所	【揖斐郡大野町】指定一般避難所(CSV)(202204)	25	duplicate of JO77_CKAN_A813818419
+https://gifu-opendata.pref.gifu.lg.jp	124e1929-c053-4ed1-b55a-163d1e303c77	【本巣市】子育て施設一覧	【本巣市】子育て施設一覧（Excel）（202204）	40	duplicate of JO77_CKAN_A9405DF6F3
+https://gifu-opendata.pref.gifu.lg.jp	3c37848e-cb87-409f-89e3-4dd63d6b8467	【揖斐郡揖斐川町】指定一般避難所	【揖斐郡揖斐川町】指定一般避難所（Excel）（202204）	18	duplicate of JO77_CKAN_B08D699EAF
+https://gifu-opendata.pref.gifu.lg.jp	e05c3bf9-eca5-4f2c-876c-b30dbdfc3bee	基準地別価格順位表	令和4年	58	duplicate of JO77_CKAN_B6623925A6
+https://gifu-opendata.pref.gifu.lg.jp	e40214fb-f044-43ec-97b3-a058ca8d2e6e	【中津川市】文化財一覧（県指定）	【中津川市】文化財一覧（県指定）（csv）（202204）	30	duplicate of JO77_CKAN_C060AFDE05
+https://gifu-opendata.pref.gifu.lg.jp	859b3e32-0ac6-4617-8466-01d4fb9c79c4	【加茂郡八百津町】指定緊急避難場所	【加茂郡八百津町】指定緊急避難場所（Excel）（202204）	42	duplicate of JO77_CKAN_E5147591DA
+https://gifu-opendata.pref.gifu.lg.jp	04a8568c-ce8c-41d3-9d51-011b5d363f6b	【恵那市】公共施設	【恵那市】公共施設（csv）（202204）	103	duplicate of JO78_CKAN_0235B65B7F
+https://gifu-opendata.pref.gifu.lg.jp	a2815d2a-1646-42a9-9234-605cee22cbf4	【加茂郡八百津町】小・中学校施設	【加茂郡八百津町】小・中学校施設（csv）（202204）	7	duplicate of JO78_CKAN_03BFEC4A4E
+https://gifu-opendata.pref.gifu.lg.jp	1d86f73f-75c8-46a9-bbac-ad0d1faed165	【大野郡白川村】文化財一覧（市町村指定）	【大野郡白川村】文化財一覧（市町村指定）（csv）（202204）	37	duplicate of JO78_CKAN_03E93D437F
+https://gifu-opendata.pref.gifu.lg.jp	a3421d8e-5563-43ee-a2be-7d750841527f	【安八郡輪之内町】医療機関一覧	【安八郡輪之内町】医療機関一覧(CSV)（202304）	24	duplicate of JO78_CKAN_05665684BC
+https://gifu-opendata.pref.gifu.lg.jp	597fc78a-9ed9-494b-b335-112790e6e9cb	【不破郡垂井町】文化財一覧（市町村指定）	【不破郡垂井町】文化財一覧(市町村指定)(csv)(202204)	55	duplicate of JO78_CKAN_05EE8A6C79
+https://gifu-opendata.pref.gifu.lg.jp	3c0835bb-f58c-42d8-a113-1ecdaa934760	【可児郡御嵩町】小・中学校施設	【可児郡御嵩町】小・中学校施設（Excel）（202204）	6	duplicate of JO78_CKAN_070488CC66
+https://gifu-opendata.pref.gifu.lg.jp	6bf204a0-d619-4485-9354-a3534dd79eb1	【土岐市】文化財一覧（市町村指定）	【土岐市】文化財一覧（市町村指定）（Excel）（202204）	65	duplicate of JO78_CKAN_083265F6E3
+https://gifu-opendata.pref.gifu.lg.jp	12107f1c-4ae3-4906-9c2b-9e46122989cb	【可児郡御嵩町】文化財一覧（県指定）	【可児郡御嵩町】文化財一覧（県指定）（Excel）（202204）	11	duplicate of JO78_CKAN_0B276D6733
+https://gifu-opendata.pref.gifu.lg.jp	5fde628f-1de9-4b8c-a102-5e7be0f6ad6b	【加茂郡東白川村】文化財一覧（市町村指定）	【加茂郡東白川村】文化財一覧（市町村指定）（Excel）（202204）	17	duplicate of JO78_CKAN_0E6D9F03DB
+https://gifu-opendata.pref.gifu.lg.jp	51463aa3-fe81-402a-99b6-99ae58da0036	【加茂郡白川町】小・中学校施設	【加茂郡白川町】小・中学校施設（Excel）（202204）	6	duplicate of JO78_CKAN_117E1BF76E
+https://gifu-opendata.pref.gifu.lg.jp	ff8bb5da-9efa-415d-b5d3-cfaf467be99a	【大垣市】小・中学校施設	【大垣市】小・中学校施設（csv）（202204）	32	duplicate of JO78_CKAN_1247D65DCF
+https://gifu-opendata.pref.gifu.lg.jp	e04718ae-93c9-4f68-aa1b-f8e23f0487b9	【揖斐郡揖斐川町】指定緊急避難場所	【揖斐郡揖斐川町】指定緊急避難場所（Excel）（202204）	72	duplicate of JO78_CKAN_1274DB3113
+https://gifu-opendata.pref.gifu.lg.jp	dd9789e8-3e15-4e1e-a2c8-02897426d99e	【羽島郡岐南町】文化財一覧（市町村指定）	【羽島郡岐南町】文化財一覧（市町村指定）（csv）（202204）	11	duplicate of JO78_CKAN_13BBABEC15
+https://gifu-opendata.pref.gifu.lg.jp	f96231e1-f365-44c2-ab03-2b9bf4ab79fb	【安八郡神戸町】小・中学校施設	【安八郡神戸町】小・中学校施設（csv）（202204）	5	duplicate of JO78_CKAN_13E9B96C22
+https://gifu-opendata.pref.gifu.lg.jp	548206a3-72cd-4c41-a035-d59d7270ccf7	【加茂郡七宗町】指定一般避難所	【加茂郡七宗町】指定一般避難所（csv）（202204）	20	duplicate of JO78_CKAN_168721996B
+https://gifu-opendata.pref.gifu.lg.jp	f243b3d6-c1f6-4785-a9cc-a58f705fa42a	【各務原市】小・中学校施設	【各務原市】小・中学校施設（Excel）（202204）	25	duplicate of JO78_CKAN_199A46EA58
+https://gifu-opendata.pref.gifu.lg.jp	4ab0d9e5-7661-46c8-8327-4a98ada10e9f	【揖斐郡揖斐川町】小・中学校施設	【揖斐郡揖斐川町】小・中学校施設（csv）（202204）	10	duplicate of JO78_CKAN_1DCEDC8E5E
+https://gifu-opendata.pref.gifu.lg.jp	71726c25-5be9-4c03-85bb-5b8c14a2d3a5	【安八郡安八町】指定一般避難所	【安八郡安八町】指定一般避難所(CSV)(202204)	8	duplicate of JO78_CKAN_1DD5D71C22
+https://gifu-opendata.pref.gifu.lg.jp	b2996813-bff6-4574-bef9-775e0a2c6ac8	【山県市】指定緊急避難場所	【山県市】指定緊急避難場所（csv）（202204）	28	duplicate of JO78_CKAN_26AF7F5A48
+https://gifu-opendata.pref.gifu.lg.jp	92a03695-e798-4367-96b5-5540805d2f95	【安八郡輪之内町】指定一般避難所	【安八郡輪之内町】指定一般避難所（csv）（202204）	14	duplicate of JO78_CKAN_2700A072B2
+https://gifu-opendata.pref.gifu.lg.jp	71b86a8b-f3f5-44ae-a098-e45e998473a0	【瑞穂市】指定一般避難所	【瑞穂市】指定一般避難所（csv）（202204）	25	duplicate of JO78_CKAN_270D4A4FF8
+https://gifu-opendata.pref.gifu.lg.jp	57b94aba-676e-477e-9302-8442516bc259	【加茂郡川辺町】公共施設	【加茂郡川辺町】公共施設（csv）（202204）	20	duplicate of JO78_CKAN_2B6AAFDAD6
+https://gifu-opendata.pref.gifu.lg.jp	a1b92068-5b1a-46d1-9a7f-435b6e04b412	【加茂郡八百津町】文化財一覧（市町村指定）	【加茂郡八百津町】文化財一覧（市町村指定）（csv）（202204）	48	duplicate of JO78_CKAN_304E790882
+https://gifu-opendata.pref.gifu.lg.jp	bef4ad95-3719-4cd7-8bef-3adc988491b5	【関市】小・中学校施設	【関市】小・中学校施設（Excel）（202204）	27	duplicate of JO78_CKAN_30CCD3EE1B
+https://gifu-opendata.pref.gifu.lg.jp	13a034e7-3fcf-4e85-9ac6-55d2c4078fef	【大垣市】指定緊急避難場所	【大垣市】指定緊急避難場所（csv）（202204）	34	duplicate of JO78_CKAN_3212B05086
+https://gifu-opendata.pref.gifu.lg.jp	2fbf35ea-8a05-4a0b-b29c-a70469ff4f54	【大野郡白川村】指定緊急避難場所	【大野郡白川村】指定緊急避難場所（csv）（202204）	24	duplicate of JO78_CKAN_348D8D3FBB
+https://gifu-opendata.pref.gifu.lg.jp	0ff952b9-1f33-429e-95d2-4d1f6c85f912	【山県市】小・中学校施設	【山県市】小・中学校施設（Excel）（202204）	12	duplicate of JO78_CKAN_35CC49249B
+https://gifu-opendata.pref.gifu.lg.jp	5ed39a6b-0152-4e0b-a802-4de91b40d0e1	【本巣郡北方町】公共施設	【本巣郡北方町】公共施設(CSV)(202204)	23	duplicate of JO78_CKAN_389BD1CE4A
+https://gifu-opendata.pref.gifu.lg.jp	25aa2353-6076-42d8-a92d-c1ad0d48642b	【恵那市】指定緊急避難場所	【恵那市】指定緊急避難場所（csv）（202204）	81	duplicate of JO78_CKAN_396506A3B3
+https://gifu-opendata.pref.gifu.lg.jp	b3f9b7f5-6f30-48fa-9b2d-2586a10f43b9	【海津市】文化財一覧（県指定）	【海津市】文化財一覧（県指定）（Excel）（202204）	13	duplicate of JO78_CKAN_39788E8DA7
+https://gifu-opendata.pref.gifu.lg.jp	17049dbb-bcae-4cd2-a15f-1bd13c874f4b	【多治見市】文化財一覧（市町村指定）	【多治見市】文化財一覧（市町村指定）（csv）（202204）	72	duplicate of JO78_CKAN_3A7D7A1930
+https://gifu-opendata.pref.gifu.lg.jp	07864ae3-6e34-41e4-9e92-60c2bd69eaf4	【飛騨市】文化財一覧（市町村指定）	【飛騨市】文化財一覧（市町村指定）（Excel）（202204）	296	duplicate of JO78_CKAN_3AA184800B
+https://gifu-opendata.pref.gifu.lg.jp	6308e5c3-56fd-4d12-8efb-477e996b673a	【不破郡関ケ原町】指定一般避難所	【不破郡関ケ原町】指定一般避難所（csv）（202204）	13	duplicate of JO78_CKAN_3C472E13F6
+https://gifu-opendata.pref.gifu.lg.jp	891ca7dc-efc3-4752-aa68-8c5f46b81ff9	【羽島市】文化財一覧（県指定）	【羽島市】文化財一覧（県指定）（csv）（202204）	25	duplicate of JO78_CKAN_3C8F1E991B
+https://gifu-opendata.pref.gifu.lg.jp	898fe1ca-7348-4632-9fb8-50c10de16d1b	【安八郡安八町】文化財一覧（市町村指定）	【安八郡安八町】文化財一覧（市町村指定）（Excel）（202204）	32	duplicate of JO78_CKAN_3D493A89C7
+https://gifu-opendata.pref.gifu.lg.jp	72c260eb-08df-4290-a795-fa4efffb1f1d	【中津川市】公共施設	【中津川市】公共施設（csv）（202204）	88	duplicate of JO78_CKAN_41C42D716E
+https://gifu-opendata.pref.gifu.lg.jp	2f6b032a-1273-406a-9b44-7a010565b70c	【瑞浪市】文化財一覧（県指定）	【瑞浪市】文化財一覧（県指定）（Excel）（202204）	17	duplicate of JO78_CKAN_426BC066A8
+https://gifu-opendata.pref.gifu.lg.jp	bd13e663-3c3a-44b5-9146-25db7ae1f300	【養老郡養老町】指定緊急避難場所	【養老郡養老町】指定緊急避難場所（Excel）（202204）	53	duplicate of JO78_CKAN_42E16155D9
+https://gifu-opendata.pref.gifu.lg.jp	fdf03b72-80a5-4e06-9b8b-1bae5e4e4936	【羽島市】指定緊急避難場所	【羽島市】指定緊急避難場所（Excel）（202204）	113	duplicate of JO78_CKAN_43BE7CD367
+https://gifu-opendata.pref.gifu.lg.jp	7e8a8764-d39d-4ad8-bc1d-6229c5f988f6	【郡上市】小・中学校施設	【郡上市】小・中学校施設（Excel）（202204）	28	duplicate of JO78_CKAN_43E42C97D2
+https://gifu-opendata.pref.gifu.lg.jp	0917b34a-309c-4770-b7af-1218d402b9d8	【瑞浪市】文化財一覧（市町村指定）	【瑞浪市】文化財一覧（市町村指定）（Excel）（202204）	74	duplicate of JO78_CKAN_488602CA5B
+https://gifu-opendata.pref.gifu.lg.jp	ddb97f9b-4402-40af-9008-4981bdebc1b6	【加茂郡坂祝町】文化財一覧（市町村指定）	【加茂郡坂祝町】文化財一覧（市町村指定）（csv）（202204）	15	duplicate of JO78_CKAN_49FAF3B1C4
+https://gifu-opendata.pref.gifu.lg.jp	d5b95ddd-e70a-4d84-a289-108772d5990e	【山県市】文化財一覧（県指定）	【山県市】文化財一覧（県指定）（Excel）（202204）	5	duplicate of JO78_CKAN_514BFD31AF
+https://gifu-opendata.pref.gifu.lg.jp	7949c158-d6a7-442c-83e6-a65935f407f8	【不破郡関ケ原町】文化財一覧（県指定）	【不破郡関ケ原町】文化財一覧（県指定）（csv）（202204）	5	duplicate of JO78_CKAN_52F992CEF5
+https://gifu-opendata.pref.gifu.lg.jp	c7aa8bf5-0084-44bc-8a59-ab6cb740f375	【不破郡垂井町】指定避難所	【不破郡垂井町】指定避難所(Excel)(202504)	37	duplicate of JO78_CKAN_56C6600CB1
+https://gifu-opendata.pref.gifu.lg.jp	0326abcd-c906-4010-a761-cda9bd9f94e6	令和2年衛生年報（４ 精神保健）	障害者自立支援法に基づく自立支援医療（精神通院医療）による公費負担状況	7	duplicate of JO78_CKAN_5743EC185B
+https://gifu-opendata.pref.gifu.lg.jp	3b2f49d5-280e-4896-9c52-7b5910515979	令和4年衛生年報（４ 精神保健）	精神障害者措置入院状況	7	duplicate of JO78_CKAN_5743EC185B
+https://gifu-opendata.pref.gifu.lg.jp	4716beec-a1e9-4cee-92e7-5a64f7a11192	令和4年衛生年報（５ 栄養）	栄養士免許交付件数	7	duplicate of JO78_CKAN_5743EC185B
+https://gifu-opendata.pref.gifu.lg.jp	64ccb32c-926c-4096-84c9-88baec34ead5	令和4年衛生年報（４ 精神保健）	精神障害者申請・通報・届出状況（傷害の有無・通報経路別）	7	duplicate of JO78_CKAN_5743EC185B
+https://gifu-opendata.pref.gifu.lg.jp	6f42d327-1d33-4358-84ba-b025d04844ab	令和元年度衛生年報（４ 精神保健）	障害者自立支援法に基づく自立支援医療（精神通院医療）による公費	7	duplicate of JO78_CKAN_5743EC185B
+https://gifu-opendata.pref.gifu.lg.jp	a6c5bca5-096e-4c5e-8b21-ef367858f09a	令和4年衛生年報（４ 精神保健）	障害者自立支援法に基づく自立支援医療（精神通院医療）による公費負担状況（被保険者等の種類別）	7	duplicate of JO78_CKAN_5743EC185B
+https://gifu-opendata.pref.gifu.lg.jp	d0db7002-ba65-46c0-a4dc-e8b845c4da83	令和3年衛生年報（４ 精神保健）	障害者自立支援法に基づく自立支援医療（精神通院医療）による公費負担状況（被保険者等の種類別）	7	duplicate of JO78_CKAN_5743EC185B
+https://gifu-opendata.pref.gifu.lg.jp	07785498-d5a2-4940-ab7d-4a397fc29843	【本巣郡北方町】指定福祉避難所	【本巣郡北方町】指定福祉避難所(Excel)(202204)	6	duplicate of JO78_CKAN_598C1122FF
+https://gifu-opendata.pref.gifu.lg.jp	e69ecdad-e64d-447d-ab91-211e6cf87930	【不破郡垂井町】文化財一覧（市町村指定）	【不破郡垂井町】文化財一覧(市町村指定)(csv)(202504)	58	duplicate of JO78_CKAN_5B16AA0784
+https://gifu-opendata.pref.gifu.lg.jp	6ea93192-8abb-4e07-bcde-4a707f743364	【加茂郡白川町】指定緊急避難場所	【加茂郡白川町】指定緊急避難場所（Excel）（202204）	52	duplicate of JO78_CKAN_663D90FCDA
+https://gifu-opendata.pref.gifu.lg.jp	1e78d184-6448-4138-9fab-797af3421b63	【安八郡安八町】小・中学校施設	【安八郡安八町】小・中学校施設（csv）（202204）	5	duplicate of JO78_CKAN_669FB049D2
+https://gifu-opendata.pref.gifu.lg.jp	6c6aa6dd-3728-4fef-a3a6-1987b32d859b	【美濃加茂市】文化財一覧（市町村指定）	【美濃加茂市】文化財一覧（市町村指定）（Excel）（202204）	38	duplicate of JO78_CKAN_6A4D407733
+https://gifu-opendata.pref.gifu.lg.jp	ae7d3f65-2f32-41b1-a780-ac4f3f8a58bd	【美濃加茂市】指定緊急避難場所	【美濃加茂市】指定緊急避難場所（Excel）（202204）	54	duplicate of JO78_CKAN_6AD91B48B1
+https://gifu-opendata.pref.gifu.lg.jp	f2058def-24d3-4daf-9784-93d59f3725f5	【加茂郡七宗町】子育て施設一覧	【加茂郡七宗町】子育て施設一覧（csv）（202204）	5	duplicate of JO78_CKAN_6B90C73DEF
+https://gifu-opendata.pref.gifu.lg.jp	63b95369-8c6e-4d49-a967-d96f88ade773	【加茂郡白川町】文化財一覧（県指定）	【加茂郡白川町】文化財一覧（県指定）（Excel）（202204）	7	duplicate of JO78_CKAN_7998F77BE8
+https://gifu-opendata.pref.gifu.lg.jp	4c7d562f-ce5d-4e0a-869e-7408be26aa76	【安八郡安八町】公共施設	【安八郡安八町】公共施設（csv）（202204）	10	duplicate of JO78_CKAN_7BAD57BBAC
+https://gifu-opendata.pref.gifu.lg.jp	275d3f4e-af8b-4593-bd69-410d6cf29a6b	【中津川市】小・中学校施設	【中津川市】小・中学校施設（csv）（202204）	30	duplicate of JO78_CKAN_7D11473261
+https://gifu-opendata.pref.gifu.lg.jp	9246b1b6-1ba0-4f75-9cfd-15afef3e3135	【不破郡垂井町】介護サービス事業所一覧	【不破郡垂井町】介護サービス事業所一覧(Excel)(202504)	169	duplicate of JO78_CKAN_7D18068430
+https://gifu-opendata.pref.gifu.lg.jp	69df6689-760b-4781-bd83-a9bc17a38e99	【岐阜市】医療機関一覧	【岐阜市】医療機関一覧(CSV)(202207)	32	duplicate of JO78_CKAN_7FB9EB7C22
+https://gifu-opendata.pref.gifu.lg.jp	f0728f28-ab4d-43aa-a517-64f50cf1cfd8	【美濃市】小・中学校施設	【美濃市】小・中学校施設（csv）（202204）	7	duplicate of JO78_CKAN_86A5BE5FB2
+https://gifu-opendata.pref.gifu.lg.jp	2c21c385-27f1-41a5-afcf-1233e93f91dc	【可児市】文化財一覧（市町村指定）	【可児市】文化財一覧(市町村指定)(Excel)(202504)	109	duplicate of JO78_CKAN_888C500574
+https://gifu-opendata.pref.gifu.lg.jp	61e3825d-fb48-4455-a87b-3551b6bad3b8	【瑞浪市】小・中学校施設	【瑞浪市】小・中学校施設（Excel）（202204）	10	duplicate of JO78_CKAN_88F2CC1444
+https://gifu-opendata.pref.gifu.lg.jp	f03604ca-dd5a-4bc4-b421-812e81250aac	【不破郡垂井町】医療機関一覧	【不破郡垂井町】医療機関一覧(CSV)(202504)	23	duplicate of JO78_CKAN_8E7059D2F8
+https://gifu-opendata.pref.gifu.lg.jp	0c6685d9-5e16-48c4-8101-70da50156807	【土岐市】文化財一覧（県指定）	【土岐市】文化財一覧（県指定）（csv）（202204）	9	duplicate of JO78_CKAN_9543813B5D
+https://gifu-opendata.pref.gifu.lg.jp	1eb44391-2e6e-4fb2-ba68-46d002da4ed6	【郡上市】公共施設	【郡上市】公共施設（Excel）（202204）	102	duplicate of JO78_CKAN_9649483902
+https://gifu-opendata.pref.gifu.lg.jp	505f667f-6ab0-4bc5-86bf-cf9eeca69531	【揖斐郡池田町】小・中学校施設	【揖斐郡池田町】小・中学校施設（Excel）（202204）	6	duplicate of JO78_CKAN_9746A763D4
+https://gifu-opendata.pref.gifu.lg.jp	199b5758-b5fb-4d8a-9993-1437eb72e87c	本館・分館別公民館数	2014年分	45	duplicate of JO78_CKAN_99B3CEEB46
+https://gifu-opendata.pref.gifu.lg.jp	03579faf-f290-4393-9bc7-1c4677e15c9c	【飛騨市】指定一般避難所	【飛騨市】指定一般避難所（Excel）（202204）	67	duplicate of JO78_CKAN_9B50A24533
+https://gifu-opendata.pref.gifu.lg.jp	f4ce6e4c-26af-4daa-b31d-bbdc73f5f79c	【瑞穂市】文化財一覧（市町村指定）	【瑞穂市】文化財一覧（市町村指定）（csv）（202204）	60	duplicate of JO78_CKAN_9C510F26D3
+https://gifu-opendata.pref.gifu.lg.jp	4f011ee2-cafc-4c23-a185-3d365d3ba466	【可児市】文化財一覧（市町村指定）	【可児市】文化財一覧(市町村指定)(csv)(202204)	110	duplicate of JO78_CKAN_A22BD73FC0
+https://gifu-opendata.pref.gifu.lg.jp	f46843a9-6b98-4a4b-802c-b5692afc9f09	【本巣郡北方町】文化財一覧（県指定）	【本巣郡北方町】文化財一覧（県指定）（csv）（202204）	17	duplicate of JO78_CKAN_A3D95B0977
+https://gifu-opendata.pref.gifu.lg.jp	59137194-e32d-489f-8468-a385c04821ee	【安八郡安八町】子育て施設一覧	【安八郡安八町】子育て施設一覧（csv）（202204）	15	duplicate of JO78_CKAN_A4B0E607F4
+https://gifu-opendata.pref.gifu.lg.jp	06c65eca-76ed-4cb5-868e-6491853178f1	【多治見市】指定緊急避難場所	【多治見市】指定緊急避難場所（Excel）（202204）	111	duplicate of JO78_CKAN_ADD02E1F61
+https://gifu-opendata.pref.gifu.lg.jp	b79d97a6-3dc1-48d8-8668-f2c1b5b90304	【岐阜県】公共施設	【岐阜県】公共施設（Excel）（202204）	239	duplicate of JO78_CKAN_ADF330790C
+https://gifu-opendata.pref.gifu.lg.jp	36ba12c5-a9b6-4bd6-ad57-ef1ac6baf7be	【美濃加茂市】文化財一覧（県指定）	【美濃加茂市】文化財一覧（県指定）（csv）（202204）	10	duplicate of JO78_CKAN_AEEE5BB612
+https://gifu-opendata.pref.gifu.lg.jp	e9a24197-e817-410b-bbfe-71a66ea88d4b	【下呂市】指定一般避難所	【下呂市】指定一般避難所（Excel）（202204）	53	duplicate of JO78_CKAN_B0470C27B2
+https://gifu-opendata.pref.gifu.lg.jp	91276bc1-3a78-4286-a342-7a8dc22c3b45	【加茂郡坂祝町】指定一般避難所	【加茂郡坂祝町】指定一般避難所（csv）（202204）	5	duplicate of JO78_CKAN_B354FD480A
+https://gifu-opendata.pref.gifu.lg.jp	2c17e6f7-21be-4cf4-9580-dc5f7db6f276	【加茂郡東白川村】指定緊急避難場所	【加茂郡東白川村】指定緊急避難場所（csv）（202204）	34	duplicate of JO78_CKAN_BC275FF3B4
+https://gifu-opendata.pref.gifu.lg.jp	a552e21b-de82-49de-a516-ca94b5a39c79	【養老郡養老町】指定一般避難所	【養老郡養老町】指定一般避難所（Excel）（202204）	39	duplicate of JO78_CKAN_C10E8E9AFD
+https://gifu-opendata.pref.gifu.lg.jp	047ccd42-da25-47ab-aed3-62f8a1fb7a02	【高山市】指定緊急避難場所	【高山市】指定緊急避難場所(CSV)(202204)	96	duplicate of JO78_CKAN_C3DB2AF21D
+https://gifu-opendata.pref.gifu.lg.jp	83fe24d0-0096-48c6-8ee5-f9dafe110fa6	【本巣郡北方町】指定緊急避難場所	【本巣郡北方町】指定緊急避難場所（Excel）（202204）	5	duplicate of JO78_CKAN_DE391F343B
+https://gifu-opendata.pref.gifu.lg.jp	a741d98f-878c-491d-8a4f-14bcde112d76	【下呂市】小・中学校施設	【下呂市】小・中学校施設（Excel）（202204）	19	duplicate of JO78_CKAN_DE7A8D9E65
+https://gifu-opendata.pref.gifu.lg.jp	fec91b25-022b-4671-a81b-619817bafb02	【岐阜市】浄化槽清掃業者一覧	岐阜市浄化槽清掃業者一覧表（令和5年4月1日現在）	19	duplicate of JO78_CKAN_E365919B89
+https://gifu-opendata.pref.gifu.lg.jp	71156101-0c68-46b0-b752-2180b9f96a09	【飛騨市】指定福祉避難所	【飛騨市】指定福祉避難所（Excel）（202204）	12	duplicate of JO78_CKAN_F8FBF83452
+https://gifu-opendata.pref.gifu.lg.jp	0b2c20a4-3e6a-4858-8811-c240e9094458	火薬類取締法検査件数	nenpou9-9	24	layout sheet, mostly empty
+https://gifu-opendata.pref.gifu.lg.jp	129189f5-2ae7-432d-a292-aea85fc1b4be	火薬類取扱保安責任者等試験実施状況及び免状交付状況	nenpou9-9	24	layout sheet, mostly empty
+https://gifu-opendata.pref.gifu.lg.jp	2539194b-2293-4bca-b473-2d301c339819	地価調査基準地との共通地点６ヶ月変動率表	令和4年	54	layout sheet, mostly empty
+https://gifu-opendata.pref.gifu.lg.jp	570ea7a7-b8ef-4f4e-9715-5b9c46b54f50	住居手当の支給状況	令和５年データ	27	layout sheet, mostly empty
+https://gifu-opendata.pref.gifu.lg.jp	7a1c0ab0-c4c7-4617-b7b5-9ad29fa073fd	電気工事士免状の交付累計	nenpou9-9	24	layout sheet, mostly empty
+https://gifu-opendata.pref.gifu.lg.jp	d5b021a1-3204-4466-b513-9190bd644b38	令和3年（2021年）５月社会福祉施設等一覧	掲載対象施設等	36	layout sheet, mostly empty
+https://gifu-opendata.pref.gifu.lg.jp	e70d685b-62fe-46b9-b00d-06c7dd4ab210	都市計画区域面積、市街化区域面積、市街化調整区域面積（１９７５～２０１２分）	都市計画区域面積、市街化区域面積、市街化調整区域面積（１９７５～２０１２分）	134	layout sheet, mostly empty
+https://gifu-opendata.pref.gifu.lg.jp	ef9417ee-8621-4348-a6d7-3f4668f89a8d	通勤手当の支給状況	令和４年データ	30	layout sheet, mostly empty
+https://gifu-opendata.pref.gifu.lg.jp	13ea519d-68e9-4da9-80a3-484ee2e7093f	【加茂郡富加町】小・中学校施設	【加茂郡富加町】小・中学校施設（csv）（202204）	2	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	2254fe06-9760-4faf-b6b4-0648c880ced7	【羽島郡笠松町】小・中学校施設	【羽島郡笠松町】小・中学校施設（Excel）（202204）	4	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	25dc91c1-42e1-4043-9693-3d64627fe169	火災概況月報(R4)	kasaigaikyoutuusin4	2	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	2683a8d0-5d24-46f4-b80d-8621d00a3315	火災概況月報(R4)	kasaigaikyoutuusin7	2	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	2b1db59e-cb37-435e-af9f-2f89e974667a	【羽島郡笠松町】文化財一覧（県指定）	【羽島郡笠松町】文化財一覧（県指定）（Excel）（202204）	4	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	4642b417-d253-4fd9-8400-d1e432814057	火災概況月報(R4)	kasaigaikyoutuusin6	2	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	4f268f4a-d7ad-45be-aa74-c3dcfd460782	【安八郡輪之内町】文化財一覧（県指定）	【安八郡輪之内町】文化財一覧(県指定)(Excel)(202204)	4	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	5297b182-45fb-4a91-a73c-4a5823f3d491	火災概況月報(R4)	kasaigaikyoutuusin3	2	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	58f52e8f-86bd-4890-a5a2-daa019fbf2be	【加茂郡八百津町】指定福祉避難所	【加茂郡八百津町】指定福祉避難所（Excel）（202204）	2	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	74fcc174-5b93-4a7b-b85b-7a99f201c5ec	【羽島郡岐南町】小・中学校施設	【羽島郡岐南町】小・中学校施設（Excel）（202204）	4	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	83716104-87e8-4249-b54d-1f64862442fb	【加茂郡七宗町】小・中学校施設	【加茂郡七宗町】小・中学校施設（csv）（202204）	4	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	840312a8-3f3a-4538-90a2-70ff1536478f	【本巣郡北方町】小・中学校施設	【本巣郡北方町】小・中学校施設（Excel）（202204）	4	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	8c67ed40-2632-4108-aef1-73cfa91a08e2	【加茂郡坂祝町】小・中学校施設	【加茂郡坂祝町】小・中学校施設（Excel）（202204）	2	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	98534d50-7e0f-4632-9f20-c5cb1c2014cf	【加茂郡坂祝町】指定福祉避難所	【加茂郡坂祝町】指定福祉避難所（csv）（202204）	2	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	9e4691fd-8711-4f4f-87e5-75ac19adf7d2	令和４年度予算情報	１２月補正予算（追加分）データ	4	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	9fa7b263-b12b-4760-850c-e90972125426	【大野郡白川村】子育て施設一覧	【大野郡白川村】子育て施設一覧（csv）（202204）	3	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	a0031676-1df5-45ed-ad6c-2da1d5def492	【羽島市】指定一般避難所	【羽島市】指定一般避難所（csv）（202204）	16	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	a4dc31e5-79bf-49b0-892e-60ba84ae791b	【安八郡安八町】指定福祉避難所	【安八郡安八町】指定福祉避難所（Excel）（202204）	3	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	a68fb203-71fe-4269-b6eb-395868ecc558	【可児市】指定福祉避難所	【可児市】指定福祉避難所（csv）（202204）	4	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	a7fd579b-6a86-445b-a970-bb88e90f644b	【瑞穂市】文化財一覧（県指定）	【瑞穂市】文化財一覧（県指定）（Excel）（202204）	3	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	a8e49766-ddbc-4170-b48e-783118b0ac18	【加茂郡川辺町】小・中学校施設	【加茂郡川辺町】小・中学校施設（Excel）（202204）	4	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	be0a6a8e-779d-423b-8159-e70804da7cc6	【安八郡輪之内町】文化財一覧（県指定）	【安八郡輪之内町】文化財一覧(県指定)(CSV)(202504)	4	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	c132b8e0-c47c-40aa-9d79-4b5f51ca9ff8	【安八郡輪之内町】小・中学校施設	【安八郡輪之内町】小・中学校施設（Excel）（202204）	4	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	c8aea045-91c3-4deb-9bc5-37aa89063e9f	【安八郡輪之内町】文化財一覧（県指定）	【安八郡輪之内町】文化財一覧(県指定)(Excel)(202504)	4	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	ce145c9f-8747-4fc8-996b-e3d4c1431fb6	【可児市】小・中学校施設	【可児市】小・中学校施設（Excel）（202204）	16	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	cfeeefa6-b9f9-4a74-9ca1-b0f35f5ad46e	【加茂郡東白川村】小・中学校施設	【加茂郡東白川村】小・中学校施設（Excel）（202204）	2	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	d04677f7-a5df-4f59-97fd-badd458f43f7	【羽島郡岐南町】指定福祉避難所	【羽島郡岐南町】指定福祉避難所（Excel）（202204）	3	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	de620aef-fe45-4380-b59e-278a740c65b0	【加茂郡七宗町】公共施設	【加茂郡七宗町】公共施設（Excel）（202204）	16	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	e0c02604-1aac-40bc-bb60-294fc5587a50	【美濃加茂市】医療機関一覧	【美濃加茂市】医療機関一覧（Excel）（202207）	4	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	e8f6d0ec-2e0a-453c-a204-abf731c67a4d	火災概況月報(R4)	kasaigaikyoutuusin2	2	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	eecf6840-6de5-4e0c-9415-d8f1be6ecd78	【加茂郡七宗町】文化財一覧（県指定）	【加茂郡七宗町】文化財一覧（県指定）（csv）（202204）	4	not compared (row count shared by >60 registered tables)
+https://gifu-opendata.pref.gifu.lg.jp	18b471d7-352c-4268-845b-ce38a4559f31	【安八郡安八町】文化財一覧（県指定）	【安八郡安八町】文化財一覧（県指定）（csv）（202204）	1	one row
+https://gifu-opendata.pref.gifu.lg.jp	34d80887-cbef-4093-8b3b-41a2f03a659a	【瑞浪市】指定福祉避難所	【瑞浪市】指定福祉避難所（csv）（202204）	1	one row
+https://gifu-opendata.pref.gifu.lg.jp	481b3b1e-386a-4b32-8898-0161576adacc	【大野郡白川村】小・中学校施設	【大野郡白川村】小・中学校施設（Excel）（202204）	1	one row
+https://gifu-opendata.pref.gifu.lg.jp	6c58f352-daee-44e2-8449-f939273d961b	【大野郡白川村】指定福祉避難所	【大野郡白川村】指定福祉避難所（Excel）（202204）	1	one row
+https://gifu-opendata.pref.gifu.lg.jp	af0af54c-465b-4d57-a5d8-ce38eba0c8a8	【加茂郡坂祝町】文化財一覧（県指定）	【加茂郡坂祝町】文化財一覧（県指定）（Excel）（202204）	1	one row
+https://gifu-opendata.pref.gifu.lg.jp	dbebb220-da25-45de-97c5-cadd879537c3	【可児郡御嵩町】医療機関一覧	【可児郡御嵩町】医療機関一覧（Excel）（202207）	1	one row
+https://gifu-opendata.pref.gifu.lg.jp	de074a2b-bb41-4d7d-91e5-36303a783969	【可児郡御嵩町】指定緊急避難場所	【可児郡御嵩町】指定緊急避難場所（Excel）（202204）	1	one row
+https://gifu-opendata.pref.gifu.lg.jp	d6c46f85-155c-4493-8b31-b9b4af66ffa3	理容所・美容所届出施設一覧（2020）	令和2年4月美容所新規届出施設一覧表		probe HTTP:404
+https://gifu-opendata.pref.gifu.lg.jp	bf75956e-b098-4197-a1e5-5628d8573440	【美濃市】子育て施設一覧	【美濃市】子育て施設一覧（csv）（202204）	17	same dataset and file title as a registered table (other format or edition)
+https://gifu-opendata.pref.gifu.lg.jp	c5d5c23b-e592-4c68-b6c6-67ab42ea4131	【羽島市】文化財一覧（市町村指定）	【羽島市】文化財一覧（市町村指定）（csv）（202204）	94	same dataset and file title as a registered table (other format or edition)
+https://gifu-opendata.pref.gifu.lg.jp	09249e81-176d-42d1-bb59-8fc53a072d93	都市計画区域内人口（１９７４～２０１２分）	都市計画区域内人口（１９７４～２０１２分）	46	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	0a6153ef-8e84-4705-a4a8-7c5ebc703d6c	都市計画区域内人口（市町村別）	2023年分データ	58	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	0c7c6838-c155-44b3-841a-e7fc79805285	給与統計4 諸手当の支給状況	令和４年データ(19)	33	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	31518313-05bd-442a-8820-a0dbc4115010	給与統計4 諸手当の支給状況	令和４年データ(18)	33	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	396854b0-edcc-4a37-a636-14ecc6e60791	人事統計第2-2 昇任等の状況	令和３年データ(18)	53	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	412ae171-0765-4b26-a174-a9eb71d4cdb9	都市計画区域内人口（市町村別）	2022年分データ	58	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	471e151a-c08a-48a7-93e3-9e741b9d9a6b	人事統計第2-3 昇格の状況	令和６年データ	46	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	54b52df8-39a7-44a1-836e-d3ac5b1186be	人事統計第2-2 昇任等の状況	令和４年データ(16)	53	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	62e4fa61-b86b-4d7f-b3c1-9abfa7d37eee	給与統計4 諸手当の支給状況	令和４年データ(12)	29	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	7216ada9-2780-4d3d-8a9d-b3dcc9a51148	給与統計4 諸手当の支給状況	令和４年データ(26)	33	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	829590f5-3ef4-4773-933c-fe6ca68fc568	適用給料表別、級別、号給別人員	令和６年データ	35	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	9c090ae9-71ff-4d88-87bd-283b73576082	参考資料 給料表	令和５年データ	37	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	a207b96a-3d3c-484b-8b97-aac4522343e5	参考資料 給料表	令和４年データ	37	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	a2dcb832-9761-45b6-b0c9-702604e765e7	平成２７年度学校基本調査	第２９表 ［特別支援学校高等部卒業後の状況］産業別就職者数	23	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	b372418d-fe4d-4a04-bbd9-9449b20f5da2	都市計画区域内人口（市町村別）	2013年分データ	46	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	b75765f8-f1db-49cd-89b4-399fc0d761d3	給与統計4 諸手当の支給状況	令和４年データ(22)	33	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	bbf15b1a-78c5-472f-a454-b3705ea5c8c4	都市計画区域内人口（市町村別）	2020年分データ 	46	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	cb650527-d1dd-478c-abf2-04a078236021	適用給料表別、級別、号給別人員	令和４年データ	35	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	f749a492-dcb0-4442-ab2d-30c0d4d87afc	給与統計4 諸手当の支給状況	令和４年データ(24)	33	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	f8ee63bf-b560-411d-90b3-d7ac7e9fc085	人事統計第2-2 昇任等の状況	R6 2-2 shounin.xls	53	single column (cover sheet)
+https://gifu-opendata.pref.gifu.lg.jp	fb995f3e-f75d-4a8e-945c-dc160790617d	人事統計第2-3 昇格の状況	令和５年データ	46	single column (cover sheet)
+https://opendata.city.imizu.toyama.jp	d4679332-4dc0-4d55-8135-79ee0235c1f5	行政区別人口世帯数統計表（月次）	行政区別人口世帯数統計表（月次）（2026年11月）	380	no header row
+https://opendata.city.minato.tokyo.jp	c0343b65-8bb3-4cd4-bc13-dfb6bc518b16	平成29年10月22日執行 衆議院議員選挙	衆議院小選挙区選出議員選挙第2区開票推移	5	not compared (row count shared by >60 registered tables)
+https://opendata.city.minato.tokyo.jp	187bb4fa-a1ba-4dab-bdd1-c18acdc13565	港区内認可保育園等一覧	港区内認可保育園等一覧	3784	single column (cover sheet)
+https://yamaguchi-opendata.jp/ckan	012d8509-cea9-40a8-a09b-0c3d6c19e96c	毎月勤労統計調査（地方調査）	実数データ 事業所規模別（性別・調査産業計）（第７表）	33	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	05d8d42b-bb26-4566-a0b2-eba4c793e955	令和6年度周陽小学校作成安全マップ	R6周陽＿【交通】危険な場所.csv	43	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	0a090e17-4a38-48bf-a3e8-59dff2e729f8	毎月勤労統計調査（地方調査）	実数データ 産業、就業形態別 事業所規模３０名以上（第６表）	33	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	185acc34-2402-4681-b235-764abc996ff7	令和６年度遠石小学校作成安全マップ	R6遠石＿【交通】危険な場所.csv	99	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	24db92f3-9273-49e2-87e0-c13e31453ea9	【山口県】令和４年山口県地価調査結果	令和４年 住宅地価格上位	33	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	253408fb-0c2b-41cf-b579-dd8903b0da77	【山口県】犯罪オープンデータ2019	ひったくり_2019（csv）	3	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	29d3bbd0-2cce-45cf-aae9-0bad0d9967ad	【山口県】犯罪オープンデータ2020	ひったくり_2020 (csv)	3	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	45c168a9-dee5-4369-9692-ff51a42ae7f9	令和5年度遠石小学校作成安全マップ	R5遠石＿【交通】安全な場所.csv	7	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	4793ad44-94c8-4ab4-81e0-254dd6b0006e	令和5年度周陽小学校作成安全マップ	R5周陽＿【交通】危険な場所.csv	34	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	57dfd7fd-a39b-4eb3-934f-be2fb545ca5c	【長門市】地域・年齢別人口（令和８年７月末時点）	202602_年齢別人口集計表	107	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	592e5f55-02ba-4492-8600-9d7cdd2d6bc9	【山口県】犯罪オープンデータ2022	ひったくり_2022.csv	5	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	62be2ba6-12b0-411e-bfcc-9df0d54593ed	【山口県】犯罪オープンデータ2018	オートバイ盗_2018（csv）	25	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	6ede9f79-661e-4956-9501-e826e53be88c	令和5年度周陽小学校作成安全マップ	R5周陽＿【交通】安全な場所.csv	9	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	7acd34d2-c87a-4e28-9e12-99a7bad19789	【山口県】犯罪オープンデータ2021	オートバイ盗_2021(CSV)	9	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	7d3f9097-df13-497c-bd2d-d7ba3822711e	令和6年度周陽小学校作成安全マップ	R6周陽＿【交通】安全な場所.csv	10	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	7de1d64b-d8a3-49c7-b9a4-5dd60ef1ff27	【山口県】犯罪オープンデータ2018	ひったくり_2018（csv）	10	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	8173decd-e4c0-4c2c-9ffe-ae2c5bafaaf3	【山口県】犯罪オープンデータ2022	オートバイ盗_2022.CSV	21	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	8e03e8cb-8504-4a3a-8131-4ebf55a05fc4	【山口県】犯罪オープンデータ2019	オートバイ盗_2019（csv）	22	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	92d4a477-1fb2-4395-acdd-cdadad0450f7	【山口県】犯罪オープンデータ2020	オートバイ盗_2020 (csv)	25	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	9db1fdff-7457-4998-a938-f8d2d2d70c14	【山口県】犯罪オープンデータ2024	オートバイ盗_2024	21	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	c21302ba-69d9-4067-a2d8-e60bfb826be7	【山口県】犯罪オープンデータ2024	ひったくり_2024	2	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	c70b4d01-86b9-4580-891d-a4a2999bcb1c	【山口県】令和４年山口県地価調査結果	令和４年 住宅地下落率上位	39	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	cf539915-7268-400f-92f3-1308d8d6b030	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20250131	11	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	dc10f083-e930-4d2b-baf4-5da5fc6d058a	令和5年度遠石小学校作成安全マップ	R5遠石＿【交通】危険な場所.csv	67	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	fe710872-71ee-46a3-938b-a9b8820bdf1a	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20250331	11	clean, not needed for the 1,000
+https://yamaguchi-opendata.jp/ckan	106db0ba-50ce-45ae-958b-bcd0988353a4	【美祢市】文化財一覧	【美祢市】文化財一覧（令和3年10月1日時点）.xlsx	85	copy of JO104_CKAN_7B2A6EB541 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	a30ad66b-5173-4527-a306-fa77c8714100	【山口県】交通事故データ（2020年）	全事故情報_2020（xlsx）	2641	copy of JO104_CKAN_D231920B8D (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	e15c82f2-3f50-4524-a026-c21e55a9f02e	【山口県】交通事故データ（2024年）	死亡事故情報_2024.xlsx	51	copy of JO104_CKAN_AB35DE6CA6 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	67bc25d8-3c98-4f10-97d3-be6040278d6d	【柳井市】観光施設一覧(令和2年3月11日時点)	【柳井市】観光施設一覧(令和3年2月17日時点).xlsx	18	copy of JO104_CKAN_4D71900FF3 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	69874ddc-157f-4beb-aa8e-f367e3ebe3c1	【下関市】文化財一覧	【下関市】文化財一覧	268	copy of JO104_CKAN_9772E94D41 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	cfaabb5c-2b15-496f-8542-198ce64e1693	【美祢市】AED設置箇所一覧	【美祢市】AED設置箇所一覧（令和3年10月1日時点）.xlsx	28	copy of JO104_CKAN_8BE2424801 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	e60afffa-8623-42bb-a79d-a717dee70b30	【柳井市】公共施設一覧(令和2年1月29日時点)	【柳井市】公共施設一覧(令和2年1月29日時点).xlsx	28	copy of JO104_CKAN_B656872296 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	e0bd4026-fc41-4077-96c8-a83b79011cf8	【美祢市】イベント一覧	【美祢市】イベント一覧（令和3年10月1日時点）.xlsx	8	copy of JO104_CKAN_D04443D60D (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	d3b5e01c-b229-462c-af05-4d9e0d8a01f6	【山口県】交通事故データ（2020年）	死亡事故情報_2020（xlsx）	41	copy of JO104_CKAN_29F388E08C (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	61e927b3-8a11-4b54-af6c-bcececd38774	【山口県】交通事故データ（2024年）	全事故情報_2024.xlsx	2152	copy of JO104_CKAN_14A6E9BF1A (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	035bedf2-f4e6-4ed2-a73a-bdf0a633cc1a	【下関市】子育て施設一覧	【下関市】子育て施設一覧	101	copy of JO104_CKAN_245A434181 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	7904f09c-3ae7-4490-8ea5-c05213e3eb93	【岩国市】選挙結果一覧（山口県議）	352080_kengi.xlsx	21	copy of JO104_CKAN_9DC8E336F0 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	2c2a6099-bc74-4efe-8390-479ba87bfdd6	【長門市】教育機関一覧	教育機関一覧.xlsx	17	copy of JO104_CKAN_40BA7B2349 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	29658042-214f-479d-9852-31271452dcdb	【岩国市】公共施設一覧	352080_public_facility.xlsx	88	copy of JO104_CKAN_8390C683EF (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	191d1ce3-fb3b-4c7f-8498-7fdfd1a43bf2	【柳井市】イベント一覧(令和元年10月31日時点)	【柳井市】イベント一覧(令和元年10月31日時点).xlsx	3	copy of JO104_CKAN_C58B39D705 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	7883cb52-8ad0-404a-97b9-fb9646a621e6	【下関市】指定緊急避難場所一覧	【下関市】指定緊急避難場所一覧（xlsx）	244	copy of JO104_CKAN_BAAAFA29FA (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	91ec23cc-1bf8-4a9c-9371-c98f8afd9180	【美祢市】観光施設一覧	【美祢市】観光施設一覧（令和3年10月1日時点）.xlsx	16	copy of JO104_CKAN_10A2BCA067 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	5af0f11e-3b71-4e7c-a22b-abb0e816ddd5	【柳井市】公衆無線LANアクセスポイント一覧(令和元年10月31日時点)	【柳井市】公衆無線LANアクセスポイント一覧(令和元年10月31日時点).xlsx	6	copy of JO104_CKAN_3371B04FDA (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	6892028e-9acf-4202-ba8a-60b26a3957e6	【山口県】交通事故データ（2019年）	全事故情報_2019（xlsx）	3209	copy of JO104_CKAN_4D24AA6C22 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	0cda229d-606a-4b57-a1c0-69636db46081	【宇部市】ときわ公園 園内設置物（南部）	ときわ公園 園内設置物（南部）（Excel形式）	115	copy of JO104_CKAN_C552C2692F (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	b49f604a-6c10-40f8-872f-20446af4cf17	【下関市】公共施設一覧（公民館）	【下関市】公共施設一覧（公民館）	34	copy of JO104_CKAN_70A6B3C33B (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	93a86e9d-8651-42cd-96ad-352b8fffac1c	【岩国市】子育て施設一覧	352080_preschool.xlsx	52	copy of JO104_CKAN_53B9F768BD (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	602b2907-b9a6-4123-ace4-f4624b8355cd	【周南市】観光施設一覧	【周南市】観光施設一覧_xlsx	10	copy of JO104_CKAN_10A43431C3 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	1769768b-95c5-4567-98b5-5430f4b4bdbe	【柳井市】公衆トイレ一覧(令和4年3月4日時点)	【柳井市】公衆トイレ一覧(令和4年3月4日時点).xlsx	75	copy of JO104_CKAN_973F16A13B (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	f332d9b0-1538-434d-bce4-9452a644f7b2	【下関市】公営駐輪場一覧（下関市自転車等駐車条例）	【下関市】公営駐輪場一覧（下関市自転車等駐車条例）（xlsx）	23	copy of JO104_CKAN_25DDBDEECA (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	2c8e033e-049e-4bd9-a378-921ecd1a02e0	【山口県】交通事故データ（2021年）	死亡事故情報_2021（xlsx）	32	copy of JO104_CKAN_B655CF41A9 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	f547e5b7-fd53-4d0d-af1c-5d7ec9a71296	【和木町】教育施設一覧	教育施設一覧.xlsx	4	copy of JO104_CKAN_B0C7A71AA7 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	8ec2892d-1ba5-4f95-a911-bba5f7eb08ee	【山口県】ＡＥＤ設置施設一覧	AED設置場所一覧 （xlsx）（令和3年5月24日現在）	2106	copy of JO104_CKAN_68AD40F84F (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	dfb4e4c1-95ce-4982-ba8b-d2768454d6c8	【美祢市】公共施設一覧	【美祢市】高齢者福祉施設一覧（令和3年10月1日時点）.xlsx	4	copy of JO104_CKAN_A819386D53 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	e2d02a82-527e-4bf2-bae2-72f7cd5fd9d9	【周南市】文化財一覧	【周南市】文化財一覧_xlsx	109	copy of JO104_CKAN_DF3EAEE784 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	9fab6265-3e4a-4903-81ed-8b6dfae557da	【岩国市】投票所一覧	352080_touhyousyo.xlsx	90	copy of JO104_CKAN_31393BBAA4 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	4a5f2aab-172e-47d4-a607-95f42f07403f	【山口県】医療機関一覧	山口県内の医療機関一覧（xlsx）	142	copy of JO104_CKAN_8A94B4AFB6 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	c55fb60f-d185-43b9-8821-340c68b04478	【美祢市】公共施設一覧	【美祢市】小学校・中学校一覧（令和3年10月1日時点）.xlsx	17	copy of JO104_CKAN_5AEDF4DB27 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	4f349b33-affe-47a0-bd1a-d4b93b2dd120	【岩国市】選挙結果一覧（岩国市長）	352080_shityou.xlsx	21	copy of JO104_CKAN_AB508D74B1 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	782cbc22-2035-4b8c-8eb7-c30d59aa114c	【長門市】公衆無線LANアクセスポイント一覧（公共施設分）	【長門市】公衆無線LANアクセスポイント一覧（公共施設分）.xlsx	6	copy of JO104_CKAN_1EBF37FBC5 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	b32c2d22-e9d9-4d00-b675-c7666cb9fa6e	【美祢市】医療機関一覧	【美祢市】医療機関一覧（令和8年8月1日時点）.xlsx	26	copy of JO104_CKAN_1FC8976CD0 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	c3f35280-17bb-4529-aa5a-bd7688cecda1	【和木町】子育て施設一覧	子育て施設一覧.xlsx	2	copy of JO104_CKAN_1C186FEC8E (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	dadc2d17-4d36-4ca2-bcff-bfda5c38837b	【岩国市】選挙結果一覧（衆議院議員）	352080_syuugiin.xlsx	39	copy of JO104_CKAN_4B2F26CBDE (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	5dfe290c-cac3-4058-8e88-8632ee8eaf5c	【和木町】公民館・集会所一覧	公民館・集会所一覧.xlsx	18	copy of JO104_CKAN_C78B23C540 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	878b23af-3d5a-411b-8160-5f82cd184ae0	【周南市】赤ちゃんの駅一覧	【周南市】赤ちゃんの駅一覧_.xlsx	95	copy of JO104_CKAN_6E47035790 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	4368d0ef-df12-4ca6-9d7d-cbc6fd256913	【山口県】イベント一覧	【山口県】観光イベント一覧（xlsx）	365	copy of JO104_CKAN_D43597F042 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	cfe386a6-ee6e-496d-a526-d45498601be0	【山口県】交通事故データ（2022年）	死亡事故情報_2022（xlsx）	30	copy of JO104_CKAN_859655E347 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	9a8dd5d0-143c-40aa-a0f4-08ac29e1596b	【岩国市】指定緊急避難場所一覧	352080_evacuation_space.xlsx	131	copy of JO104_CKAN_EFC86DAE09 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	05e50524-472d-4dfe-b7c0-efa0a1e917ad	【美祢市】子育て施設一覧	【美祢市】子育て施設一覧（令和8年8月1日時点）.xlsx	26	copy of JO104_CKAN_11F7539172 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	474d757a-a7f5-4db3-b789-f927b6e0941e	【山口県】指定緊急避難場所一覧	指定緊急避難場所一覧（xlsx）（平成29年12月1日時点）	1500	copy of JO104_CKAN_393A588AB5 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	0f381b22-d10e-4485-8786-f48d85b04ce7	【山口県】交通事故データ（2022年）	全事故情報_2022（xlsx）	2261	copy of JO104_CKAN_B48E45AE5B (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	1dd11beb-22e1-4be3-9ca2-ced540aa4b58	【山口県】オープンデータ一覧	山口県オープンデータ一覧（2026年12月10日時点）	2033	copy of JO104_CKAN_6519708A7F (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	48474c2b-c97b-459b-a225-b59c626aada6	【山口県】交通事故データ（2021年）	全事故情報_2021（xlsx）	2458	copy of JO104_CKAN_AB41AED559 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	c4b7320f-bc0b-42da-b55f-0bab5f7b0fce	【柳井市】投票所一覧（令和6年3月15日時点）	352128_polling_place.xlsx	27	copy of JO104_CKAN_DA44D65465 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	467255cc-d76d-4249-93ef-fd1cf340b73d	【岩国市】防災行政無線設置一覧	352080_emergency_radio.xlsx	245	copy of JO104_CKAN_624A322783 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	6b9e4d1e-4946-4aa7-ab54-51f528b4e965	【和木町】公共施設一覧	公共施設一覧.xlsx	41	copy of JO104_CKAN_BC96C1BFBA (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	2f5e6ca9-d897-473e-90d2-c5429165b234	【岩国市】選挙結果一覧（岩国市議）	352080_shigi.xlsx	23	copy of JO104_CKAN_5949FDBC9B (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	20706946-7db2-4b70-a469-7f8b9d9c9780	【山口県】交通事故データ（2023年）	死亡事故情報_2023.xlsx	35	copy of JO104_CKAN_9D3460E698 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	40b9d9ed-056a-49ff-8f47-5c98a25f2c29	【柳井市】子育て施設一覧(令和2年2月29日時点)	【柳井市】子育て施設一覧（令和2年2月29日時点）.xlsx	12	copy of JO104_CKAN_5845289A47 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	f3976a52-3502-43ae-a3e0-eece0a24611a	【岩国市】選挙結果一覧（参議院議員）	352080_sangiin.xlsx	55	copy of JO104_CKAN_F2176AC6E0 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	e93aadd7-0c66-49bc-b4c8-433f4aea3cce	【山口県】観光施設一覧	【山口県】観光施設一覧（xlsx）	792	copy of JO104_CKAN_61EF5117E9 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	59ceb81e-0ac3-4ac1-ab98-e8e6a6d9b04a	【岩国市】文化財一覧	352080_cultural_property.xlsx	196	copy of JO104_CKAN_83AF4B2BF3 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	946e9912-96d7-4829-8a9d-73685dbc6af3	【柳井市】介護サービス事業所一覧	【柳井市】介護サービス事業所一覧	74	copy of JO104_CKAN_CAAA68DD64 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	b5c00234-c0ea-4914-834e-b2d81a530cf4	【岩国市】医療機関一覧	352080_hospital.xlsx	168	copy of JO104_CKAN_A92E9950F5 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	61ea847d-a5c7-4ca9-abba-7e667ea306e0	【山口県】文化財一覧	【山口県】文化財一覧（xlsx）	751	copy of JO104_CKAN_915F2CC9FD (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	ae184715-4a6f-48f8-a7a5-7354552213a4	【岩国市】選挙結果一覧（山口県知事）	352080_kenchiji.xlsx	20	copy of JO104_CKAN_96B625550C (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	1c65c273-b6bb-4b2e-b5ca-7848cba6493a	【下関市】防災行政無線設置一覧	【下関市】防災行政無線設置一覧	41	copy of JO104_CKAN_CA2D0CE959 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	34d14386-129e-4982-a8ca-fbdb174bd821	【山口県】交通事故データ（2019年）	死亡事故情報_2019（xlsx）	44	copy of JO104_CKAN_D59CD6A137 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	60fe080f-4e0c-4365-a4ba-f42ff50e983f	【山口県】公共施設一覧	【山口県】公共施設一覧（xlsx）	568	copy of JO104_CKAN_97CEDD8943 (same dataset and file title, other format)
+https://yamaguchi-opendata.jp/ckan	b7d2fce2-5b47-493c-93b5-a1cd9736b660	【柳井市】ゴミの分別方法一覧（令和6年3月15日時点）	352128_garbage_separation.csv	205	duplicate of JO104_CKAN_AF65328DAE (same values, other file format)
+https://yamaguchi-opendata.jp/ckan	924850d7-1fc8-4d9d-8fa7-27226ecd078c	【柳井市】消防水利施設一覧(令和4年3月4日時点)	【柳井市】公設消火栓一覧（令和2年3月31日時点）.csv	620	duplicate of JO104_CKAN_E135CC8562
+https://yamaguchi-opendata.jp/ckan	358011d7-9cbe-495d-8bcd-e39d364e7897	【岩国市】地域・年齢別人口	352080_population_20220401.csv	22	duplicate of JO104_CKAN_64275B8E93
+https://yamaguchi-opendata.jp/ckan	5ea25faa-820a-4780-9ec4-dfed73fd9371	【美祢市】公衆無線LANアクセスポイント一覧	【美祢市】公衆無線LANアクセスポイント一覧（令和3年10月1日時点）.csv	72	duplicate of JO104_CKAN_4B2510572C
+https://yamaguchi-opendata.jp/ckan	31bc1ce7-d2ce-4e98-b826-809674eb318c	【田布施町】介護サービス事業所一覧	353434_care_service.xlsx	2	duplicate of 0af6cc13-ecea-4ae3-a6e7-a087b0a07186
+https://yamaguchi-opendata.jp/ckan	8fcba2e7-eac4-4988-aaa0-c7434a438d1c	【柳井市】防災行政無線設置一覧（令和6年3月15日時点）	352128_emergency_radio.csv	49	duplicate of JO104_CKAN_2572633D35 (same values, other file format)
+https://yamaguchi-opendata.jp/ckan	fb405b37-334a-4dd8-930c-a4f402594330	【美祢市】地域・年齢別人口一覧	【美祢市】地域・年齢別人口一覧_202409.csv	8	duplicate of JO104_CKAN_F5073710D4
+https://yamaguchi-opendata.jp/ckan	5ee9524b-aa9d-408f-807a-8f8cd3bd67cf	【美祢市】地域・年齢別人口一覧	【美祢市】地域・年齢別人口一覧_202209.csv	8	duplicate of JO104_CKAN_5902605E6E
+https://yamaguchi-opendata.jp/ckan	3a2743d9-a7b2-48e9-8ebb-e9ba0857fd26	【長門市】小中学校通学区域一覧	【長門市】小中学校通学区域一覧.csv	14	duplicate of JO104_CKAN_F68AA3B389
+https://yamaguchi-opendata.jp/ckan	5cc46586-3c98-4add-bdce-ff119dc4ca99	【下関市】オープンデータ一覧	【下関市】オープンデータ一覧（csv）	18	duplicate of JO104_CKAN_C6BCAAA886
+https://yamaguchi-opendata.jp/ckan	5cb094cc-8492-4270-ba15-4bb1e54d120a	【岩国市】公営駐輪場一覧	352080_bicycle_parking.csv	12	duplicate of JO104_CKAN_DA17F8E56D
+https://yamaguchi-opendata.jp/ckan	18e638d4-47be-411e-a50e-2daa81277a77	【田布施町】文化財一覧	353434_cultural_property.xlsx	3	duplicate of 23051809-98cc-499c-8dfa-368b15b38352
+https://yamaguchi-opendata.jp/ckan	5391b5b2-e6a3-4c5e-ab4e-6add7c2a17c7	【岩国市】地域・年齢別人口	352080_population_20210401.csv	22	duplicate of JO104_CKAN_50F91771B9
+https://yamaguchi-opendata.jp/ckan	83d84431-58c3-400a-99c6-2f1e2ea04a9e	【周南市】子育て施設一覧_児童クラブ	【周南市】子育て施設一覧_児童クラブ.csv	25	duplicate of JO104_CKAN_2BBE5E30DD
+https://yamaguchi-opendata.jp/ckan	df57361b-3661-4daf-9d8b-568ae9b038db	【岩国市】ゴミの分別方法一覧	352080_garbage_separation.csv	1252	duplicate of JO104_CKAN_34B391138B
+https://yamaguchi-opendata.jp/ckan	6b58b1e5-8d73-4616-a4cc-64d1c017acbd	【周南市】03_公立幼稚園一覧	1_公立幼稚園一覧	2	duplicate of 3f811b8f-9c77-4d04-9e30-075976294891
+https://yamaguchi-opendata.jp/ckan	744ea113-75d6-4c64-a503-7d07bdc0ae67	【防府市】地域・年齢別人口	352063_population_20250401.csv	16	duplicate of JO104_CKAN_1AE130AE6A
+https://yamaguchi-opendata.jp/ckan	32bf6e55-cf8e-49e3-b09a-98a78067014b	【岩国市】公衆無線ＬＡＮアクセスポイント一覧	352080_public_wireless_lan.csv	37	duplicate of JO104_CKAN_49C32D28C4
+https://yamaguchi-opendata.jp/ckan	7bfcc8c1-50c6-4d5e-ad5e-e01cb550e863	【周南市】06_指定緊急避難場所一覧	1_指定緊急避難場所一覧	2	duplicate of 58a2161a-9ee7-4e0e-ac14-3f2f56806bf2
+https://yamaguchi-opendata.jp/ckan	c28994fb-0a1a-44e8-8edf-4c6b0fb01bf1	【田布施町】オープンデータ一覧（令和２年３月３１日時点）	353434_open_data_list.csv	10	duplicate of JO104_CKAN_D67D241715
+https://yamaguchi-opendata.jp/ckan	1fac3223-e0ea-41b5-a582-aa08cd6ea39d	【下関市】公共施設一覧（公立学校）	【下関市】公共施設一覧（公立学校）	67	duplicate of JO104_CKAN_E38D0B3E72
+https://yamaguchi-opendata.jp/ckan	66781e9e-df57-4a2d-9290-cd25f3caa4e3	【美祢市】教育機関一覧	美祢市小学校区.csv	13	duplicate of JO104_CKAN_F7C99D30FB
+https://yamaguchi-opendata.jp/ckan	57ed314e-28ff-4a8b-b4bd-ca7f15463448	【下関市】投票所一覧	【下関市】投票所一覧（csv）	119	duplicate of JO104_CKAN_88A49E12BD
+https://yamaguchi-opendata.jp/ckan	73f1ebe0-6265-4621-b45b-281f65e1c0be	【美祢市】教育機関一覧	美祢市中学校区.csv	6	duplicate of JO104_CKAN_A0D63ED231
+https://yamaguchi-opendata.jp/ckan	28ac8e88-f4f3-411d-8923-297aa764857a	山口マニアマップ（ヤママ） スポット情報	山口マニアマップ（ヤママ）データ.csv	413	duplicate of JO104_CKAN_D6F99DFC27
+https://yamaguchi-opendata.jp/ckan	a0f75060-617b-47b3-aa16-dacc9deff48a	【下関市】AED設置箇所一覧	【下関市】AED設置箇所一覧	248	duplicate of JO104_CKAN_35FF985F9C
+https://yamaguchi-opendata.jp/ckan	bcb4411f-aa85-4715-bcf5-d5982f7041e6	光市オープンデータサイト	【光市】オープンデータ一覧（csv）	33	duplicate of JO104_CKAN_69B1683041
+https://yamaguchi-opendata.jp/ckan	615bb749-019a-4003-aabe-7a409966ba58	【下関市】介護サービス事業所一覧	【下関市】介護サービス事業所一覧	1017	duplicate of JO104_CKAN_6BAC840367 (same values, other file format)
+https://yamaguchi-opendata.jp/ckan	dc82f6eb-b5d3-4648-908d-de26d2e24a0f	【柳井市】小中学校通学区域情報（令和7年5月14日時点）	352128_school_district.csv	15	duplicate of JO104_CKAN_1A7DE02EA4
+https://yamaguchi-opendata.jp/ckan	47e5ac8f-9553-4894-88f7-328ce5dcb5ce	【田布施町】小学校・中学校一覧（令和３年３月３１日時点）	353434_school.csv	5	duplicate of JO104_CKAN_F0002F02F5
+https://yamaguchi-opendata.jp/ckan	9e4a9414-1b5c-46ad-a2b7-e13ee3653efb	【下関市】ゴミの分別方法一覧	【下関市】ゴミの分別方法一覧	878	duplicate of JO104_CKAN_67DB5F0719
+https://yamaguchi-opendata.jp/ckan	73329ea0-7438-435c-86b1-18e5bb677cd5	【岩国市】期日前投票所一覧	352080_k_touhyousyo.csv	31	duplicate of JO104_CKAN_169E572B6F
+https://yamaguchi-opendata.jp/ckan	629419bb-f864-4f70-bd28-3d280fc02809	【防府市】オープンデータ一覧	352063_open_data_list.csv	18	duplicate of JO104_CKAN_BCD00E393D
+https://yamaguchi-opendata.jp/ckan	8c10fe67-aca5-492f-86b5-a4ab1c6dbe75	【防府市】教育機関一覧	352063_educational_institution.csv	28	duplicate of JO104_CKAN_3025CCE233
+https://yamaguchi-opendata.jp/ckan	e3ade00c-ebfc-4848-a9ad-b6b1ab996b83	【山口県】介護サービス事業所一覧	【山口県内市町指定】介護サービス事業所一覧（csv）	1575	duplicate of JO104_CKAN_CD52281F78 (same values, other file format)
+https://yamaguchi-opendata.jp/ckan	6c801c2b-3483-4fb7-bbb6-69be3b61c690	【岩国市】小中学校通学区域一覧	352080_school_district.csv	57	duplicate of JO104_CKAN_A76F456833
+https://yamaguchi-opendata.jp/ckan	50f08b7f-2ea6-4afd-a12e-523cd7084feb	【美祢市】地域・年齢別人口一覧	【美祢市】地域・年齢別人口一覧_202309.csv	8	duplicate of JO104_CKAN_57CF65670A
+https://yamaguchi-opendata.jp/ckan	371cd960-7485-4669-a63a-907943b3077f	【周南市】公共施設一覧	【周南市】公共施設一覧_.csv	939	duplicate of JO104_CKAN_80A2F6A1D3
+https://yamaguchi-opendata.jp/ckan	c6228c04-645e-432e-b9cd-708ed922e6a0	【周防大島町】指定緊急避難場所一覧	【周防大島町】指定緊急避難場所一覧	179	duplicate of JO104_CKAN_51B4E75024
+https://yamaguchi-opendata.jp/ckan	d450e917-66f6-4bca-9d21-99e5e8e6a96f	【山口県】盛土規制法規制区域（令和7年4月1日指定）	盛土規制区域（東部）	39	duplicate of JO104_CKAN_4754C7CE84
+https://yamaguchi-opendata.jp/ckan	2cfccbe3-e46a-4487-b32e-c32b04e61fe1	【岩国市】地域・年齢別人口	352080_population_20230401.csv	22	duplicate of JO104_CKAN_0AA2D6663F
+https://yamaguchi-opendata.jp/ckan	0a8f8f1b-3122-478d-af05-64b1840370fb	【美祢市】オープンデータ一覧	【美祢市】オープンデータ一覧（令和3年10月1日時点）.csv	14	duplicate of JO104_CKAN_E6CDF286BE
+https://yamaguchi-opendata.jp/ckan	cfc63df4-fcbc-4f4c-893d-6921605f5bb7	【田布施町】子育て施設一覧	353434_preschool.xlsx	2	duplicate of ed31c479-2cd2-45de-94cf-aaec3d031f31
+https://yamaguchi-opendata.jp/ckan	3ef89f2b-fda1-4694-9975-904df8d34c73	【柳井市】オープンデータ一覧(令和6年3月15日時点)	オープンデータ一覧	25	duplicate of JO104_CKAN_B34D537D01
+https://yamaguchi-opendata.jp/ckan	f326f80b-b4a9-48ca-8ce1-62264c57ddfa	【山口県】介護サービス事業所一覧	【山口県指定】介護サービス事業所一覧（csv）	1378	duplicate of JO104_CKAN_E8FD2CD969 (same values, other file format)
+https://yamaguchi-opendata.jp/ckan	c4df6d7d-51d5-4bf7-abd5-f66b1a043fe8	【田布施町】医療機関一覧	353434_hospital.xlsx	2	duplicate of ff4aaec7-c9ca-4ae1-90e4-66e39d9f7eeb
+https://yamaguchi-opendata.jp/ckan	096b26ef-aca5-4761-a044-d64ae4c2f5cc	【宇部市】彫刻	彫刻（XSD）	35	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	0f116ef6-2a89-4496-80c7-f26289c87f7c	【山口県】平成24年経済センサス-活動調査－産業横断的集計・詳細編－	付表11 国内支所数規模別、海外支所数規模数、企業等数	166	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	181707a5-c56d-48d6-949e-e8e12390a7ee	【周南市】統計書Ｋ_労働	【周南市】統計書Ｋ_労働.xlsx	59	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	38c67d55-af5c-49ca-97e2-b4b55796f994	【山口県】教育統計調査結果報告書	平成30年度学校基本調査_統計表	73	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	5b6de433-00dc-4792-ad74-bf6f7019cfd6	山口県鉱工業指数	時系列データ（財別季節調整済指数、月次）	40	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	6b607f7e-89f5-4e53-bcbb-b6aca9429cfb	山口県鉱工業指数	時系列データ（財別原指数、月次）	40	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	6bf601af-e796-46f7-b4fc-ac988601849c	【山口県】教育統計調査結果報告書	令和５年度学校基本調査_統計表	70	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	72a137a8-7b2c-41e5-a2b2-4b5921baba23	【山口県】平成27年国勢調査	市町年齢別人口（５歳階級・３区分）	113	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	7e634f98-4db5-4483-bbec-a04745d91087	【山口県】教育統計調査結果報告書	令和４年度学校基本調査_統計表	70	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	92940175-80e8-472f-843d-e766ad5bec65	【山口県】教育統計調査結果報告書	平成26年度学校基本調査_統計表	65	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	92b11177-435a-4f2d-8ff4-fb05fc4ecb86	【宇部市】文化財	文化財（XSD）	29	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	b3f9c790-f00e-44d3-baec-d50ada96e489	【山口県】教育統計調査結果報告書	令和元年度学校基本調査_統計表	73	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	d0ce2275-c011-4b5b-98fb-cf339b5f59da	【宇部市】AED設置施設	AED設置施設の一覧データ（XSD形式）	30	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	d6fb9231-1402-45a1-8065-b4afc297b66d	山口県鉱工業指数	時系列データ（財別季節調整済指数、四半期）	40	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	e6a0ad85-6086-4c8d-9a7b-3980785ffa21	山口県鉱工業指数	時系列データ（財別原指数、年・年度・四半期）	40	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	f5bf9f7f-42f2-457a-90a7-a1b301cfdf1a	【山口県】教育統計調査結果報告書	令和３年度学校基本調査_統計表	70	layout sheet, mostly empty
+https://yamaguchi-opendata.jp/ckan	91ad1a3d-3790-4bb0-8f60-1d8f061ba9c4	【下松市】防犯灯一覧	【下松市】防犯灯一覧（1-4000）	2000	mojibake
+https://yamaguchi-opendata.jp/ckan	b58e497f-3db1-4bfc-ac6b-4de6bdfdd874	【下松市】防犯灯一覧	【下松市】防犯灯一覧（2001-4000）	2000	mojibake
+https://yamaguchi-opendata.jp/ckan	d74fa4b1-43a3-40cc-8ac5-f7d82cd34628	【下松市】凍結防止剤設置場所一覧	【下松市】凍結防止剤設置場所一覧	166	mojibake
+https://yamaguchi-opendata.jp/ckan	d94036a3-3071-415c-bfa9-e44d9377eac3	【下松市】防犯灯一覧	【下松市】防犯灯一覧（4001-）	227	mojibake
+https://yamaguchi-opendata.jp/ckan	100f88ea-a93a-4428-997b-e5daf94be94f	【上関町】観光施設一覧	05_観光施設一覧_353418_tourism.csv	12	mostly blank rows
+https://yamaguchi-opendata.jp/ckan	15a25194-5f39-4c8d-a58b-a96da11e4007	【上関町】公衆無線LANアクセスポイント一覧	07_公衆無線LANアクセスポイント一覧_353418_public_wireless_lan.csv	19	mostly blank rows
+https://yamaguchi-opendata.jp/ckan	3070e47c-0fb4-4063-91bd-cd6170e84933	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20250531.csv	19	mostly blank rows
+https://yamaguchi-opendata.jp/ckan	335838e8-4c2d-4552-8d7d-282a38fb6156	【和木町】オープンデータ一覧	オープンデータ一覧.csv	19	mostly blank rows
+https://yamaguchi-opendata.jp/ckan	3b41a2fc-09e7-4a69-bbb9-cc36cecad204	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20260131.csv	19	mostly blank rows
+https://yamaguchi-opendata.jp/ckan	48c9994a-1e40-4181-83de-c6f316f17196	【岩国市】小中学校通学区域情報メタデータ	352080_school_district_metadata.csv	19	mostly blank rows
+https://yamaguchi-opendata.jp/ckan	50e56d8f-94f8-4e2a-b2e3-69b407da3db5	【上関町】AED設置場所一覧	01_AED設置箇所一覧_353418_aed.csv	18	mostly blank rows
+https://yamaguchi-opendata.jp/ckan	55a4200b-b42b-4f75-a1db-43c537181bd3	山口県鉱工業指数	時系列データ（接続指数、原指数、年）	51	mostly blank rows
+https://yamaguchi-opendata.jp/ckan	98bf950d-3181-407b-80af-97cad11a6b8a	【上関町】子育て施設一覧	13_子育て施設一覧_353418_preschool.csv	19	mostly blank rows
+https://yamaguchi-opendata.jp/ckan	99167054-894a-4e81-bb62-9fa180bd7bb3	【山口県】物品調達等契約情報	令和８年度契約情報（随意契約）	406	mostly blank rows
+https://yamaguchi-opendata.jp/ckan	d3a3f435-b18a-48a8-9552-48e8743d6584	【山口市】子育て支援施設	子育て支援施設_子育て施設一覧(令和6年4月1日時点).csv	13	mostly blank rows
+https://yamaguchi-opendata.jp/ckan	d667d68e-4023-434e-835e-c2964b7ff296	【周南市】統計書Ｎ_社会保障・公衆衛生	【周南市】統計書Ｎ_社会保障・公衆衛生.xlsx	329	mostly blank rows
+https://yamaguchi-opendata.jp/ckan	ece48a27-abea-4362-aacc-21e078d35e3b	【岩国市】公営駐車場一覧	352080_car_park.csv	9	mostly blank rows
+https://yamaguchi-opendata.jp/ckan	eeb26168-072e-4395-84d6-12ffab4da878	【柳井市】教育機関一覧（令和6年3月15日時点）	柳井市_教育機関一覧.csv	22	mostly blank rows
+https://yamaguchi-opendata.jp/ckan	a69db00e-c601-4f59-a336-aced6841c29c	【山口県】平成24年経済センサス-活動調査－産業別集計－	鉱業編_鉱業統計表	23	no header row
+https://yamaguchi-opendata.jp/ckan	084cb72e-bd7a-4562-84b1-cdbff080ecb5	【防府市】小中学校通学区域情報	小中学校通学区域情報メタデータ.xlsx	1	one row
+https://yamaguchi-opendata.jp/ckan	183ccdb3-95ed-45d3-a922-ddbdbfff6417	【下松市】小中学校通学区域情報	352071_school_district_metadata.csv	1	one row
+https://yamaguchi-opendata.jp/ckan	1f689246-0760-4c3b-a2ca-7e4e6e4e10ae	【岩国市】人口移動調査	352080_population_movement_202611.csv	1	one row
+https://yamaguchi-opendata.jp/ckan	32818f03-3241-4b90-bd6e-8d1a485ef9fc	【岩国市】人口移動調査	352080_population_movement_202511.csv	1	one row
+https://yamaguchi-opendata.jp/ckan	32ac88a1-f0ff-4137-ac5d-b92149b08e1b	【山陽小野田市】小中学校通学区域情報	【山陽小野田市】小中学校通学区域情報_問い合わせ先	1	one row
+https://yamaguchi-opendata.jp/ckan	4210e0de-5b2e-4f55-8803-0710cac27ab1	【山口県】山口県人口移動統計調査	山口県人口移動統計調査について	1	one row
+https://yamaguchi-opendata.jp/ckan	44c0b628-5421-430f-b3bc-abe7bd8558c4	【岩国市】人口移動調査	352080_population_movement_202509.csv	1	one row
+https://yamaguchi-opendata.jp/ckan	5e8bde03-a6cf-4e25-924c-ee15161b22d3	【岩国市】人口移動調査	352080_population_movement_202506.csv	1	one row
+https://yamaguchi-opendata.jp/ckan	6b3d0fca-8734-4a3f-8d43-00255588b437	【柳井市】小中学校通学区域情報（令和7年5月14日時点）	352128_school_district_metadata.xlsx	1	one row
+https://yamaguchi-opendata.jp/ckan	7c32892f-4abc-4929-8ba3-1e56ddfc4096	【和木町】観光施設一覧	観光施設一覧.csv	1	one row
+https://yamaguchi-opendata.jp/ckan	88e16565-834e-4f4b-a09f-e21655dbe7ba	【山口県】盛土規制法に基づく工事の許可及び届出の公表	盛土規制法第27条第1項の届出	1	one row
+https://yamaguchi-opendata.jp/ckan	8c4e7c02-a8b2-4027-8d47-97e23b635487	【周南市】小中学校通学区域情報	352152_school_district_metadata.csv	1	one row
+https://yamaguchi-opendata.jp/ckan	8ed2a564-96f5-408b-91e4-1946fed8414c	【岩国市】人口移動調査	352080_population_movement_202608.csv	1	one row
+https://yamaguchi-opendata.jp/ckan	951c9ab2-a107-4757-a41b-33d973e149fb	【山口県】平成24年経済センサス-活動調査－産業別集計－	サービス業_付表9_学習塾の事業所数、従業者数、売上（収入）金額及び受講生数（在籍者数）	1	one row
+https://yamaguchi-opendata.jp/ckan	97d66ed2-d4a7-46d2-9c8c-0187c82b6ebf	【山口県】平成24年経済センサス-活動調査－産業別集計－	サービス業_付表6_映画館の事業所数、従業者数、売上（収入）金額、年間入場者数及び年間公開本数	1	one row
+https://yamaguchi-opendata.jp/ckan	9c53e366-7098-4540-9e58-a8bf2d8541e8	【柳井市】小中学校通学区域情報（令和7年5月14日時点）	352128_school_district_metadata.csv	1	one row
+https://yamaguchi-opendata.jp/ckan	a1041ef8-52ce-4fd8-be67-45a2c42370c1	【岩国市】小中学校通学区域情報メタデータ	352080_school_district_metadata.xlsx	1	one row
+https://yamaguchi-opendata.jp/ckan	b2b050cd-13c9-40fd-950c-4ed6a27d9f09	周防大島町支援制度情報	353051_Suo-oshima_support_system.csv	1	one row
+https://yamaguchi-opendata.jp/ckan	bec6981e-2fcf-4c89-bd30-0d03e836816f	【岩国市】人口移動調査	352080_population_movement_202602.csv	1	one row
+https://yamaguchi-opendata.jp/ckan	e0eef173-479b-40fd-bcc9-881c39708ecc	【山口県】市町年齢別推計人口	山口県人口移動統計調査	1	one row
+https://yamaguchi-opendata.jp/ckan	efdc4571-6434-4ec9-8cb0-863acfcdb193	【防府市】小中学校通学区域情報	352063_school_district_metadata.csv	1	one row
+https://yamaguchi-opendata.jp/ckan	f6726533-3fe2-4a52-8401-42539dd6751a	【岩国市】人口移動調査	352080_population_movement_202602.xlsx	1	one row
+https://yamaguchi-opendata.jp/ckan	f8fdb704-b511-4ade-9c3e-54de9ed1a187	【下松市】公営駐車場一覧	【下松市】公営駐車場一覧	1	one row
+https://yamaguchi-opendata.jp/ckan	54df519b-06f3-42bb-85b3-721f8deb3afe	【山口県】盛土規制法規制区域（令和7年4月1日指定）	盛土規制区域（東部）	32	single column (cover sheet)
+https://yamaguchi-opendata.jp/ckan	5791c195-0698-4ae3-a0ce-54bc0dcd197a	【周南市】統計書一覧	【周南市】統計書一覧.xlsx	204	single column (cover sheet)
+https://yamaguchi-opendata.jp/ckan	aafd5b12-b7d6-4419-9271-90f39562c3c0	【下関市】高潮浸水想定区域	【下関市】高潮浸水想定区域	11	single column (cover sheet)
+https://yamaguchi-opendata.jp/ckan	cae8fd78-e670-4b58-8f14-f4a3695a3540	【山口県】盛土規制法規制区域（令和7年4月1日指定）	盛土規制区域（西部）	23	single column (cover sheet)
+https://yamaguchi-opendata.jp/ckan	0af6cc13-ecea-4ae3-a6e7-a087b0a07186	【上関町】介護サービス事業所一覧	02_介護サービス事業所一覧_353418_care_service.xlsx	2	template example rows, not data (2 of 2 read)
+https://yamaguchi-opendata.jp/ckan	1603d160-31e5-4438-8b0e-f1f9e1d7f06e	【上関町】公衆無線LANアクセスポイント一覧	07_公衆無線LANアクセスポイント一覧_353418_public_wireless_lan.xlsx	2	template example rows, not data (2 of 2 read)
+https://yamaguchi-opendata.jp/ckan	1d3afea5-3ab5-40a1-ade8-802816b50368	【田布施町】指定緊急避難場所一覧	353434_evacuation_space.xlsx	2	template example rows, not data (2 of 2 read)
+https://yamaguchi-opendata.jp/ckan	29500766-6167-43b9-abef-71bb2177e4b8	【田布施町】公衆トイレ一覧	353434_public_toilet.xlsx	2	template example rows, not data (2 of 2 read)
+https://yamaguchi-opendata.jp/ckan	2ec035c1-a376-478d-8b93-7be630482e26	【上関町】観光施設一覧	05_観光施設一覧_353418_tourism.xlsx	2	template example rows, not data (2 of 2 read)
+https://yamaguchi-opendata.jp/ckan	3f811b8f-9c77-4d04-9e30-075976294891	【周南市】02_公立保育園一覧	1_公立保育園一覧	2	template example rows, not data (2 of 2 read)
+https://yamaguchi-opendata.jp/ckan	58a2161a-9ee7-4e0e-ac14-3f2f56806bf2	【和木町】指定緊急避難場所一覧	指定緊急避難場所一覧.xlsx	2	template example rows, not data (2 of 2 read)
+https://yamaguchi-opendata.jp/ckan	73aef853-1421-463e-9fd4-aab8ac963ba9	【和木町】観光施設一覧	観光施設一覧.xlsx	2	template example rows, not data (2 of 2 read)
+https://yamaguchi-opendata.jp/ckan	aa62bec6-3273-4f4b-91b2-692107b98206	【田布施町】公共施設一覧（令和2年3月31日時点）	353434_public_facility.xlsx	2	template example rows, not data (2 of 2 read)
+https://yamaguchi-opendata.jp/ckan	ed31c479-2cd2-45de-94cf-aaec3d031f31	【上関町】子育て施設一覧	13_子育て施設一覧_353418_preschool.xlsx	2	template example rows, not data (2 of 2 read)
+https://yamaguchi-opendata.jp/ckan	f2a12091-d7f2-4fce-815e-51085eb1c1a7	【田布施町】観光施設・観光スポット一覧	353434_tourism.xlsx	2	template example rows, not data (2 of 2 read)
+https://yamaguchi-opendata.jp/ckan	f3fc8463-f052-40df-ad38-1f219f5ef7e0	【和木町】オープンデータ一覧	オープンデータ一覧.xlsx	2	template example rows, not data (2 of 2 read)
+https://yamaguchi-opendata.jp/ckan	ff4aaec7-c9ca-4ae1-90e4-66e39d9f7eeb	【上関町】医療機関一覧	03_医療機関一覧_353418_hospital.xlsx	2	template example rows, not data (2 of 2 read)
+https://yamaguchi-opendata.jp/ckan	23051809-98cc-499c-8dfa-368b15b38352	【上関町】文化財一覧	04_文化財一覧_353418_cultural_property.xlsx	3	template example rows, not data (3 of 3 read)
+https://yamaguchi-opendata.jp/ckan	0aa3640c-e22a-4424-ae84-1e85fba3f3e4	【防府市】AED設置箇所一覧	AED設置箇所一覧.xlsx	24	template example rows, not data (4 of 24 read)
+https://yamaguchi-opendata.jp/ckan	004a3a9a-4926-4205-b2fa-367f5d2a0b5a	【岩国市】人口移動調査	352080_population_movement_202309.csv	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	0d707754-e324-487f-949c-879a5a74756f	【山口県】平成24年経済センサス-活動調査－産業別集計－	サービス業_付表10_教養・技能教授業別事業所数、従業者数、売上（収入）金額及び受講生数（会員数）	8	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	10e1f0a7-f3fc-40c8-845a-45e8b7eecc23	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20210131	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	1f8e7e66-21c4-43c6-9bbd-96d1a1afeacb	【美祢市】地域・年齢別人口一覧	【美祢市】地域・年齢別人口一覧_202109.csv	8	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	252d2690-1a59-403e-9d46-829ecec0122f	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20230930.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	28e9aa31-9cb2-494e-bf24-f11fce2b9cd5	【美祢市】地域・年齢別人口一覧	【美祢市】地域・年齢別人口一覧_202009.csv	8	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	29fcdbb3-910a-4bce-8ae4-10da6b9a370d	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20220131	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	2ad25c34-db65-47cb-86b8-7fce4084c53c	【岩国市】地域・年齢別人口	352080_population_20190401.csv	22	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	2ecdee4f-4084-425d-b5f0-9be239cfc674	【美祢市】公共施設一覧	【美祢市】ごみ処理施設一覧（令和3年10月1日時点）.csv	6	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	2fc82439-0c03-491a-a8e8-f09d87fd0448	【岩国市】人口移動調査	352080_population_movement_202401 .xlsx	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	32261cfe-66e6-40a5-b90b-192705c0ed98	【山口県】平成24年経済センサス-活動調査－産業別集計－	サービス業_付表3_事業所数、従業者数、売上（収入）金額及び収入を得た相手先別収入額 	371	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	32a4d653-4e9a-4b92-b252-aeac575ddeaf	【岩国市】人口移動調査	352080_population_movement_202405.csv	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	34331442-d12b-49c7-9e3e-0fc55400b6a8	【岩国市】人口移動調査	352080_population_movement_202305.csv	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	34f0f92b-fedf-4fa4-99b1-2adc8f731140	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20231231	11	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	36e73d1c-66b2-4b58-9439-2fa1d59d62cd	【岩国市】人口移動調査	352080_population_movement_202306.csv	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	3ab95d8b-7ed8-44b6-9bc2-1792e1e52903	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20231031.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	3ce7ae93-0045-4620-9c11-42c9cd46f7f3	【岩国市】人口移動調査	352080_population_movement_202305.xlsx	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	3ded5c09-c81d-48ee-9e7f-6f4e71187c85	【岩国市】人口移動調査	352080_population_movement_202406 .csv	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	3f034b4e-2905-4d8f-b87c-19b1d7def390	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20210731	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	413698e7-7324-4912-8c28-b58be918343a	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20230331.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	45ca9867-5ebf-4935-8fa3-f88b7f1f3396	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20240731	11	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	48c3fedd-92c1-40fc-9165-289d407356aa	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20230630.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	4b2c687d-b77b-4ab0-bf55-36a7826ed737	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20220531	11	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	4ddd8fe8-db68-4ac1-89e2-c15dbf6ad214	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20230731.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	4e56d3c8-0e51-4e90-b0db-f0fbc33d405f	【美祢市】公共施設一覧	【美祢市】ごみ処理施設一覧（令和3年10月1日時点）.xlsx	6	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	50b6c22a-eaef-4291-9dbf-05ff07e93f73	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20201231	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	52d808c0-b42c-474a-9d47-39ad893ed443	【岩国市】人口移動調査	352080_population_movement_202409.csv	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	5437c18f-f3df-4c04-8664-d34d957d70b9	毎月勤労統計調査（地方調査）	実数データ 事業所規模別（就業形態別・調査産業計）（第８表）	33	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	5774e50b-17ba-48a7-a2d8-0012083b1e57	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20210831	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	5cc269a6-0423-4852-88bc-4de88b36e66f	【岩国市】人口移動調査	352080_population_movement_202407.csv	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	5e2da7b8-ca21-41ad-9a42-99e2edee2259	【岩国市】人口移動調査	352080_population_movement_202502.xlsx	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	5f305559-1f57-4bca-ad99-4e56f482f245	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20220331	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	5f3e5152-dbd8-41f1-9bff-88529feac83f	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20230831.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	5f8a8e69-05ae-4454-ba24-5a718a562cdf	【岩国市】人口移動調査	352080_population_movement_202304.xlsx	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	5fea2300-79d3-497b-8eb0-91f7fa5dba51	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20200831 .csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	6025c392-64c9-4c51-a65c-b17113270082	【岩国市】人口移動調査	352080_population_movement_202309.xlsx	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	64849479-66cc-4c36-a76a-acb9ce8a35b9	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20200531 .csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	6607dd52-4984-4cf4-8823-450430bbfbed	【岩国市】人口移動調査	352080_population_movement_202411.csv	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	669897e8-9dc8-4884-928b-b06b6488875c	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20240930.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	66cb2341-4c95-4cc3-ab79-3bed7413ebb4	【岩国市】人口移動調査	352080_population_movement_202405 .xlsx	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	678601a4-2463-407a-b31b-5f758b5da1ae	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20211031	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	6b763609-505f-4629-b8a5-403ddbf0be3a	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20201231.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	6dacb158-1039-475e-a998-3198af7138ba	【美祢市】地域・年齢別人口一覧	【美祢市】地域・年齢別人口一覧_202009.xlsx	8	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	710d91eb-285c-4372-90bb-8ed8aa7bbaff	【岩国市】人口移動調査	352080_population_movement_202306.xlsx	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	767e1d05-1b12-4e1a-b64b-cf3822092122	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20221031.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	787156f8-8164-4a9a-87ab-d4e9fc66891c	【岩国市】人口移動調査	352080_population_movement_202307.xlsx	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	7b32f7fd-dc96-4c68-9504-8e2d336c7fbf	【長門市】地域・年齢別人口（令和８年７月末時点）	202601_年齢別人口集計表	107	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	7bb4ce05-b1b6-4c66-951c-2f696588c6ad	【美祢市】公共施設一覧	【美祢市】コミュニティ施設一覧（令和3年10月1日時点）.csv	16	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	805f5afd-7c5d-481f-adbd-e80df1858e1c	【美祢市】公共施設一覧	【美祢市】公共施設一覧（令和3年10月1日時点）.csv	22	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	8376bf9b-dd47-43db-b038-8c2d133958af	【美祢市】公共施設一覧	【美祢市】公共施設一覧（令和3年10月1日時点）.xlsx	22	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	83f4319a-f7bf-4ad1-a801-a077fb158890	【美祢市】公共施設一覧	【美祢市】公園・スポーツ施設一覧（令和3年10月1日時点）.csv	41	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	84bac71d-e1fb-4faa-adef-17f385ef24a4	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20241130	11	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	9072a9e8-90ea-4330-b6a3-94d7b6a7ae7c	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20210331	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	93d25a18-e9b3-4788-a864-de3808c661d6	【岩国市】人口移動調査	352080_population_movement_202408.xlsx	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	962d2a75-d6b8-442f-958d-2a0755311968	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20200630 .csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	97f3e3d1-6ec9-476c-8d8d-c90c89e0bcc1	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20240831	11	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	9a6a17ee-6bb1-4987-940a-b24837f44842	【岩国市】人口移動調査	352080_population_movement_202308.xlsx	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	9d42ddb4-8069-42d7-8f7a-84e25c46720f	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20220630	11	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	9dc6da8f-18ed-4cda-aa84-21d2104d37d6	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20220630.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	9e76b9b5-3373-4a9d-92f2-ac2a9f4c5eee	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20210630	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	9ebc98a5-92f4-4687-ab71-b3e1eb8e62d8	【岩国市】地域・年齢別人口	352080_population_20190401.xlsx	22	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	9f7f8ac5-3efc-4752-9f97-6f56dc48737b	【岩国市】人口移動調査	352080_population_movement_202304.csv	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	a069d170-634f-4d99-8ee4-96fd7f024309	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20240731.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	a1ecdbd4-5336-4f3b-8112-5bdb6be8bc1f	【岩国市】人口移動調査	352080_population_movement_202307.csv	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	a574e163-2754-442d-8db3-fc8cb8d0f6e4	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20200930.csv	8	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	ad9ddde0-0ef2-49ba-b50f-8ac7e110fae8	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20220430	11	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	ae717ab4-e265-4c28-acbb-fcdc810a7646	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20210228.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	b25c940f-e50a-4996-9109-bef08ed59e18	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20240831.csv	2	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	b5451db6-d2b0-48e9-b1b0-dc66cfa3e207	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20211231	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	ba75d870-3620-4258-bb93-5801ae618486	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20201031.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	bb2cc5e1-170a-4b71-a72a-8f5d3273e82f	【岩国市】人口移動調査	352080_population_movement_202408.csv	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	bbb3f98b-bd44-486c-aefb-7bf4bfd7cc85	【山口県】平成24年経済センサス-活動調査－産業別集計－	サービス業_付表12_飲食店及び持ち帰り・配達飲食サービス業、経営組織別事業所数、地位別従業者数、8時間換算雇用者数及び売上（収入）金額	30	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	bbc9a859-1ebb-40e7-b266-9a832a23b027	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20210430	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	bc5fbfc1-eb9e-489d-a6a8-50205ab63cd7	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20210331.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	c6da56b9-7b64-43d6-9c97-3f93bba9af1c	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20231031	11	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	cba28b55-7a92-4001-9672-22937f0c8ae1	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20240430.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	cc41c4dd-621a-4a2e-89ca-afe916b619af	【山口県】令和４年山口県地価調査結果	令和４年 住宅地上昇率上位	45	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	cd288bd3-ebef-4b50-9016-bb7bc2a2f3a4	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20210131.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	cd3e74f7-8d99-4193-ad8d-050847a22206	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20200731.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	d357d639-1738-416a-b10c-555df83401a1	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20230531.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	d4597e75-db7b-4987-a58d-a5193974b046	【岩国市】人口移動調査	352080_population_movement_202503.xlsx	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	d48d3c14-05aa-4799-a3cd-62c8e00ec418	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20220228	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	d71ea96c-ec54-4f47-a6e6-79a15a2c45f6	【岩国市】人口移動調査	352080_population_movement_202505.xlsx	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	d892f3c0-dd36-4489-be53-a0d33b5e5358	【岩国市】人口移動調査	352080_population_movement_202311.xlsx	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	d95f56ab-2de2-4039-90bc-9c5441c26e71	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20210430.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	da8b1b31-839e-460c-9358-08d83cbe05ec	【美祢市】公共施設一覧	【美祢市】公民館一覧（令和3年10月1日時点）.csv	13	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	df2417d1-8fef-4def-842a-38c5825f7902	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20220331.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	df2eb94e-8113-47a3-a1a0-55825e56358d	【美祢市】公共施設一覧	【美祢市】公民館一覧（令和3年10月1日時点）.xlsx	13	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	e41dea52-f903-4241-953e-1c1aae3d5fc5	【岩国市】人口移動調査	352080_population_movement_202308.csv	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	e4d4848d-192b-4b92-b2d0-bb4843ca508e	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20250131.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	e720ec79-4cae-4ef4-9a2f-43c89373725d	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20210930	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	ed8aa77a-521d-467f-a3f8-141bd1baf6e6	山口県鉱工業指数	令和２年（2020年）基準改定における採用品目・ウェイト	292	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	f14faf30-cbc2-4306-b083-9e2079eb3c28	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20210531	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	f1da5d27-e19b-4e9d-9447-6a0837180f91	【美祢市】公共施設一覧	【美祢市】コミュニティ施設一覧（令和3年10月1日時点）.xlsx	16	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	f2af8654-d3b8-479e-b623-44d2e2934428	【岩国市】地域・年齢別人口	352080_population_20200401.csv	22	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	f7253d33-9d70-4230-bf23-7b178348e182	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20250430.csv	19	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	fa3ba193-2d84-4e78-b123-a9e476d0e48e	【岩国市】人口移動調査	352080_population_movement_202406 .xlsx	1	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	fac31461-6282-47d5-ae41-76b1a398648f	【美祢市】公共施設一覧	【美祢市】学校給食共同調理場一覧（令和3年10月1日時点）.csv	6	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	fd2d6fca-4089-4f76-85f3-7c3a69f6b32d	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20210228	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	ff42afba-9a37-4df3-8b82-2c3b2c8244fd	【山陽小野田市】地域・年齢別人口	【山陽小野田市】地域・年齢別人口_20211130	12	not read at both ends (not needed)
+https://yamaguchi-opendata.jp/ckan	fff14e0b-cefe-4db2-a394-e7dd7227b404	【上関町】人口・世帯数	11_地域・年齢別人口_353418_population_20201130.csv	19	not read at both ends (not needed)

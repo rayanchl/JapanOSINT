@@ -1,0 +1,1001 @@
+id	portal	resource_id	rows_declared	title_key	engine_verdict	engine_emitted_3pages	engine_stored_3pages
+JO104_CKAN_0099E080C6	https://yamaguchi-opendata.jp/ckan	6fa8155d-6776-45e6-9a11-252a57aa43d9	59	名称	OK	59	59
+JO104_CKAN_018AADA438	https://catalog.dataplatform-yamanashi.jp	c6f6651e-d623-459b-9ca2-b44af6e8c559	316		OK	316	316
+JO104_CKAN_020F07D98A	https://yamaguchi-opendata.jp/ckan	cc95e010-f752-4503-b601-28e186cda3db	2280		OK	2280	2281
+JO104_CKAN_027E76B63A	https://catalog.data.metro.tokyo.lg.jp	56418c58-2f4d-4297-9374-69179d8cbb20	118	保育施設名	OK	118	118
+JO104_CKAN_029F796F16	https://yamaguchi-opendata.jp/ckan	5e55002c-2714-47ea-860b-f8a411aba89c	8	名称	OK	8	8
+JO104_CKAN_02E16CAFA7	https://yamaguchi-opendata.jp/ckan	983c72a0-55f2-47dd-9bdb-4651ad18b54c	15	イベント名	OK	15	15
+JO104_CKAN_032D1EA7C7	https://catalog.dataplatform-yamanashi.jp	f1ff38cf-656c-44e9-a755-a4700ed95ca7	196		OK	196	196
+JO104_CKAN_03495F48D8	https://catalog.dataplatform-yamanashi.jp	0c7db26c-1650-465f-a6a8-4a85004bed1f	3216		OK	3000	3001
+JO104_CKAN_0361D22C50	https://catalog.dataplatform-yamanashi.jp	c9540b4f-cc17-4592-861c-aa730d09402c	271		OK	271	271
+JO104_CKAN_0365E4AFDD	https://yamaguchi-opendata.jp/ckan	f8c73783-7191-49fe-8799-6f9f66bf1286	12	どんなことを伝える情報ですか？	OK	12	12
+JO104_CKAN_0378766368	https://catalog.dataplatform-yamanashi.jp	6ddb01ef-a368-4fd3-83ad-ba95b4cd1135	39	令和2年	OK	39	39
+JO104_CKAN_03BE2D3BC9	https://yamaguchi-opendata.jp/ckan	ed722b9f-53fe-45ef-a76b-b03b3de98299	32		OK	32	32
+JO104_CKAN_048BF59DF3	https://catalog.dataplatform-yamanashi.jp	00c4e07a-fe1f-44fc-b9d2-f5fb6996a22c	12	年・月	OK	12	12
+JO104_CKAN_04C55FAA53	https://catalog.dataplatform-yamanashi.jp	d59a8b20-3286-4711-a5c7-c4832ef6b1f8	6	名称	OK	6	6
+JO104_CKAN_04D3AD806E	https://catalog.dataplatform-yamanashi.jp	100af646-0d18-497d-9a8c-4bbf1e139efd	585		OK	585	585
+JO104_CKAN_05983D7015	https://catalog.dataplatform-yamanashi.jp	9ee521eb-2971-4099-bf6d-69bdeca55627	540		OK	540	540
+JO104_CKAN_060F3EF084	https://catalog.dataplatform-yamanashi.jp	15e6188d-70d0-4d9d-8024-26e14a40691f	224		OK	224	224
+JO104_CKAN_0617B59CF1	https://yamaguchi-opendata.jp/ckan	f44395cd-8a39-4ec5-bd4c-10301f7059e4	70	ic:名称_表記	OK	70	70
+JO104_CKAN_064922FC8C	https://catalog.dataplatform-yamanashi.jp	92f1616c-a379-417b-ba37-899cfc7c1135	112		OK	112	112
+JO104_CKAN_06C3750C3F	https://catalog.dataplatform-yamanashi.jp	1721c52b-5735-4516-aa2a-a650e8cdc822	24	年齢	OK	24	24
+JO104_CKAN_074D884171	https://yamaguchi-opendata.jp/ckan	83afb5a4-b359-4fff-b29b-55375cb4ae6e	8	地域名	OK	8	8
+JO104_CKAN_07644008E7	https://catalog.dataplatform-yamanashi.jp	2ed330ed-22cc-4b0f-9adb-44543dbc16d7	195		OK	195	195
+JO104_CKAN_077D4526A2	https://catalog.data.metro.tokyo.lg.jp	2dde1577-a7c1-41a8-a8cd-d5232790dd35	118	保育施設名	OK	118	118
+JO104_CKAN_077E889036	https://yamaguchi-opendata.jp/ckan	91b58da7-5cbb-4d95-adcc-2e10ba6881cb	118	町丁目（発生地）	OK	118	118
+JO104_CKAN_07858240ED	https://catalog.dataplatform-yamanashi.jp	80e15ad4-3fd0-4b77-aa98-ade67b9b9fd4	42	疾病名	OK	42	42
+JO104_CKAN_07A34780E5	https://catalog.dataplatform-yamanashi.jp	c2394ef8-b03c-4b3b-b30a-b220fea1f157	532		OK	532	532
+JO104_CKAN_07B631703F	https://catalog.city.kobe.lg.jp	8cfbf300-494c-474c-8ebe-63690c1f6bd3	29851		OK	3000	3001
+JO104_CKAN_080A1D8286	https://yamaguchi-opendata.jp/ckan	76684f8c-1707-4200-a9ce-5535295c18ab	16	名称	OK	16	16
+JO104_CKAN_08C99A08DB	https://yamaguchi-opendata.jp/ckan	26a71459-ac4d-4e77-b166-3ca3ca957962	222	名称	OK	222	222
+JO104_CKAN_09232CD349	https://catalog.dataplatform-yamanashi.jp	f0394dc2-db24-4f6d-8d02-c1b283e4f11a	42	疾病名	OK	42	42
+JO104_CKAN_0981291A25	https://yamaguchi-opendata.jp/ckan	31f2fd78-fc88-4105-b5d9-d5e39bff4c45	6	地域名	OK	6	6
+JO104_CKAN_098B9504D9	https://catalog.dataplatform-yamanashi.jp	db75623a-3f31-450d-906a-3ada27086292	360		OK	360	360
+JO104_CKAN_09EC3B8B2E	https://yamaguchi-opendata.jp/ckan	a10cdbb7-f45a-4ecf-a546-c17ee277a14c	38	農林漁業 ＊個人経営を除く	OK	38	38
+JO104_CKAN_0A61869D22	https://yamaguchi-opendata.jp/ckan	2c20900c-ac98-4759-bf4e-0f9aa247888c	120	ID	OK	120	120
+JO104_CKAN_0AA2D6663F	https://yamaguchi-opendata.jp/ckan	e6bf7038-ea4d-4a6f-918d-4867395d25c6	22	地域名	OK	22	22
+JO104_CKAN_0AE922726C	https://catalog.dataplatform-yamanashi.jp	800a69fe-b31b-45d8-aac7-61e5b3b0345b	190		OK	190	190
+JO104_CKAN_0AF8D68E62	https://yamaguchi-opendata.jp/ckan	78b4e777-1181-4787-80e6-51c3c91c6065	11	地域名	OK	11	11
+JO104_CKAN_0B27B8824A	https://catalog.dataplatform-yamanashi.jp	e92f0feb-ec32-4fd7-9c02-da8692b02c9c	5179		OK	3000	3001
+JO104_CKAN_0B2DA9234B	https://yamaguchi-opendata.jp/ckan	809aabb3-b541-41ec-968a-ba702965ad15	27	名称	OK	27	27
+JO104_CKAN_0B66353823	https://yamaguchi-opendata.jp/ckan	7b7ecb0d-57f3-41c7-885b-aeddd16d698c	32	名称	OK	32	32
+JO104_CKAN_0B97DED71E	https://catalog.dataplatform-yamanashi.jp	339a052f-0d5a-474b-b897-7b21a39450cd	13		OK	13	13
+JO104_CKAN_0BD0791CC9	https://catalog.dataplatform-yamanashi.jp	50f68bcd-bfe7-41ee-b430-fc5421a8234a	35	地域名	OK	35	35
+JO104_CKAN_0C0DDC0249	https://catalog.dataplatform-yamanashi.jp	62796404-c80f-47d6-ae88-222f844ee958	11	場所	OK	11	11
+JO104_CKAN_0C951DE230	https://yamaguchi-opendata.jp/ckan	c60908aa-9a8a-4dec-9da8-942ebef32702	342	契約の名称又は物品の名称及び数量	OK	342	342
+JO104_CKAN_0CD5BDFCFF	https://yamaguchi-opendata.jp/ckan	51083cb2-ce87-4628-b23d-568f79937c66	35	名称	OK	35	35
+JO104_CKAN_0CF0283C68	https://catalog.dataplatform-yamanashi.jp	dd78a34b-1b4f-411e-8960-8290d4d2e44c	96	地域名	OK	96	96
+JO104_CKAN_0D0F27F6FB	https://yamaguchi-opendata.jp/ckan	1a5f9bca-3216-45df-8a99-5c591df8f628	1118		OK	1118	1118
+JO104_CKAN_0D26E081B3	https://yamaguchi-opendata.jp/ckan	c62fe480-802b-4e99-9174-3021c0de1b5e	175		OK	175	175
+JO104_CKAN_0D50D4654F	https://catalog.dataplatform-yamanashi.jp	75f53c1e-c06c-4bf8-8e52-bb691710a8bc	28	山岳名	OK	28	28
+JO104_CKAN_0D940A46DD	https://catalog.data.metro.tokyo.lg.jp	3a4c1a92-85f1-4e67-bb6b-cb743e3ebd06	60	年・期平均	OK	60	60
+JO104_CKAN_0DB96873EC	https://catalog.data.metro.tokyo.lg.jp	cdeebda7-49ed-4059-b0ea-e4bfc37ab278	10460		OK	3000	3001
+JO104_CKAN_0DE5512C65	https://yamaguchi-opendata.jp/ckan	1f586c3b-941b-4b23-9490-5f3f8b600080	8	どんなことを伝える情報ですか？	OK	8	8
+JO104_CKAN_0E128EE3F0	https://catalog.dataplatform-yamanashi.jp	febb1a1b-527f-4295-9d01-ebd0f7bc4357	442	項目	OK	442	442
+JO104_CKAN_0E2A3D9C6A	https://catalog.dataplatform-yamanashi.jp	b18b41db-3d0e-48d3-a20a-5af203791019	48	地域	OK	48	48
+JO104_CKAN_0E3ECD95C8	https://yamaguchi-opendata.jp/ckan	534a7520-816d-42e3-ba9a-303478fd6daa	14	名称	OK	14	14
+JO104_CKAN_0E7FA3B7B4	https://yamaguchi-opendata.jp/ckan	756faf4c-23de-42fd-8466-c4cd8a289de2	3	名称	OK	3	3
+JO104_CKAN_0EA76CF9B4	https://catalog.dataplatform-yamanashi.jp	7a646118-8952-404a-a223-80a971ce3b7f	102	市町村名	OK	102	102
+JO104_CKAN_0F03ED08A5	https://catalog.dataplatform-yamanashi.jp	b35c1459-d45b-4cb8-8467-0cd97d75c3e8	33	地域名	OK	33	33
+JO104_CKAN_0F23580683	https://catalog.dataplatform-yamanashi.jp	15b8b2b8-b7db-4bef-8353-7ac4a4681014	785		OK	785	785
+JO104_CKAN_0FDE68CF3E	https://catalog.dataplatform-yamanashi.jp	0cb1d1d6-cd2c-46ba-9d1f-d70497d52798	12	年・月	OK	12	12
+JO104_CKAN_1041673C8C	https://yamaguchi-opendata.jp/ckan	4d3ff7f4-4faf-4400-b857-03d17a03bffe	414	指標名	OK	414	414
+JO104_CKAN_1085C64847	https://catalog.dataplatform-yamanashi.jp	14a15cd1-cdf7-4d17-976f-c54f18ad82b7	52		OK	52	52
+JO104_CKAN_10A2BCA067	https://yamaguchi-opendata.jp/ckan	35cc942a-057b-48e6-bfda-6bc985814703	16	名称	OK	16	16
+JO104_CKAN_10A39DEA69	https://catalog.dataplatform-yamanashi.jp	6438aa7d-377c-461f-9016-b498ffb8354e	48	地域	OK	48	48
+JO104_CKAN_10A43431C3	https://yamaguchi-opendata.jp/ckan	4b0d2a85-897c-46c2-b46a-ac9c54018bf2	10	名称	OK	10	10
+JO104_CKAN_113C2DF741	https://catalog.dataplatform-yamanashi.jp	0d27d7c2-6338-4996-b4ec-0278893e6895	36	地域名	OK	36	36
+JO104_CKAN_11B1600F52	https://yamaguchi-opendata.jp/ckan	a947fc5a-57c3-4c47-825e-83c24b41ae7d	835	名称	OK	835	835
+JO104_CKAN_11F7539172	https://yamaguchi-opendata.jp/ckan	8a730ea5-efbc-42dc-ab66-137967ebf63e	26	名称	OK	26	26
+JO104_CKAN_12C87111F4	https://catalog.dataplatform-yamanashi.jp	bd7f4983-e198-49cb-aa2f-e54f127c1b3a	13	年	OK	13	13
+JO104_CKAN_13A3C6026A	https://yamaguchi-opendata.jp/ckan	8acbe795-c7ba-4f2c-b838-8bd6bdec2e16	33		OK	33	33
+JO104_CKAN_13A6F2A08F	https://catalog.dataplatform-yamanashi.jp	9013775e-b0c9-4add-89df-bf6dbb10e343	22	産業	OK	22	22
+JO104_CKAN_13E5274733	https://catalog.dataplatform-yamanashi.jp	1092a6a9-0a2e-4ff2-a2ba-7a6252201c37	102	市町村名	OK	102	102
+JO104_CKAN_144FA0031C	https://catalog.dataplatform-yamanashi.jp	57e74504-9e78-4dd9-8492-0286fe684364	677	項 目 名	OK	677	677
+JO104_CKAN_14889E8FF5	https://catalog.dataplatform-yamanashi.jp	201849e2-19f4-4938-924e-f8bfc97aead3	75	地域名	OK	75	75
+JO104_CKAN_14A54CE1BB	https://yamaguchi-opendata.jp/ckan	84b26057-2c20-4bf6-b757-28cddae5ac95	140	町丁目（発生地）	OK	140	140
+JO104_CKAN_14A6E9BF1A	https://yamaguchi-opendata.jp/ckan	128703e9-f39d-42ec-805d-e85381b292b3	2152		OK	2152	2153
+JO104_CKAN_14D8ED54FF	https://catalog.dataplatform-yamanashi.jp	405cf2b8-bb63-4d2d-a779-811cbb7fa729	51	昭和４０年	OK	51	51
+JO104_CKAN_14F06761C9	https://catalog.dataplatform-yamanashi.jp	43d0f907-5bd8-45ae-a0d8-6472ea6a4751	455		OK	455	455
+JO104_CKAN_15055197A5	https://catalog.dataplatform-yamanashi.jp	fd629c10-c3a4-4087-a8ee-50d6abeb814a	1075		OK	1075	1075
+JO104_CKAN_1541E3B9A0	https://catalog.dataplatform-yamanashi.jp	fe551939-3206-4950-bf63-2bc8a27f13cc	42	疾病名	OK	42	42
+JO104_CKAN_15566F132D	https://catalog.city.kobe.lg.jp	6a100423-8cd6-4322-9e19-77de29717e9f	6480		OK	3000	3001
+JO104_CKAN_168D5E320E	https://yamaguchi-opendata.jp/ckan	90ad203f-32a4-4aa7-b7cd-978e3e773b95	8		OK	8	8
+JO104_CKAN_169E572B6F	https://yamaguchi-opendata.jp/ckan	9d11d24d-8602-4db5-9fa1-f18d0d217b36	31	期日前投票所名称	OK	31	31
+JO104_CKAN_16A52A68DF	https://yamaguchi-opendata.jp/ckan	1573d389-f828-4f14-9480-61e794bd466b	13	名称	OK	13	13
+JO104_CKAN_16ED67F134	https://catalog.dataplatform-yamanashi.jp	9f729d36-42ec-498d-904c-dcac41c38fbc	10740		OK	3000	3001
+JO104_CKAN_178A04D699	https://catalog.data.metro.tokyo.lg.jp	31b5d28a-b77a-4a4b-8f63-3c7059ac8782	222	地域	OK	222	222
+JO104_CKAN_182051BE0A	https://gifu-opendata.pref.gifu.lg.jp	a6fa9c85-7d2d-473d-b88e-afbf586d4455	1719	町丁目（発生地）	OK	1719	1719
+JO104_CKAN_1840D919BA	https://yamaguchi-opendata.jp/ckan	a2a5ba8c-6c6a-41f1-92e2-7ad868a65ee3	23		OK	23	23
+JO104_CKAN_189F0ACBAE	https://catalog.dataplatform-yamanashi.jp	998a98bd-aa7c-4117-9731-abebdca6bb3b	16	年齢	OK	16	16
+JO104_CKAN_18EAF56CAE	https://catalog.dataplatform-yamanashi.jp	86fb1800-40e7-44c2-bb77-1a7ecd8afec0	12	年・月	OK	12	12
+JO104_CKAN_19A305F5F6	https://catalog.dataplatform-yamanashi.jp	a0654b3d-6755-43ab-b427-4769679dc185	1122	項目	OK	1122	1122
+JO104_CKAN_19E1D7E107	https://catalog.dataplatform-yamanashi.jp	0ea9a00c-e2d0-482c-a36a-d211c0b9ba1f	48	地域	OK	48	48
+JO104_CKAN_1A6709BE47	https://catalog.dataplatform-yamanashi.jp	ae450dac-ee1f-4bf7-b301-2ade6b5adccb	91		OK	91	91
+JO104_CKAN_1A7DE02EA4	https://yamaguchi-opendata.jp/ckan	98e5f256-6497-4df3-b0d2-11158d5ae108	15	学校名称	OK	15	15
+JO104_CKAN_1ACC8A1DE4	https://catalog.dataplatform-yamanashi.jp	f4fd336e-4754-4bb8-8fe6-b92f22c4c2f0	744	資料名	OK	744	744
+JO104_CKAN_1AE130AE6A	https://yamaguchi-opendata.jp/ckan	4b57f05d-9310-4816-b49b-543d31a11daf	16		OK	16	16
+JO104_CKAN_1AF74B8092	https://catalog.dataplatform-yamanashi.jp	5e1ddb24-52a3-45a0-b284-249d697d5027	115	学校名	OK	115	115
+JO104_CKAN_1B363ABF7A	https://yamaguchi-opendata.jp/ckan	b45d6b47-6a76-448c-b430-28dd9270c7d4	66	名称	OK	66	66
+JO104_CKAN_1B5B0292C0	https://catalog.dataplatform-yamanashi.jp	e3c595c2-1c30-4b6a-9a87-76aa84224b73	532		OK	532	532
+JO104_CKAN_1C186FEC8E	https://yamaguchi-opendata.jp/ckan	700c04f7-3637-427e-9b30-02fdaee27797	2	名称	OK	2	2
+JO104_CKAN_1C3DC78490	https://yamaguchi-opendata.jp/ckan	b5d05b08-bfe6-41cc-a09d-0b0edf76212e	6	名称	OK	6	6
+JO104_CKAN_1C4220398A	https://yamaguchi-opendata.jp/ckan	e35ca77d-ecb2-4bb9-a9a8-5e0873efe36d	58	名称	OK	58	58
+JO104_CKAN_1C660DCB13	https://yamaguchi-opendata.jp/ckan	5c8284a0-a24f-467d-9aed-88700f50a8b4	11	名称	OK	11	11
+JO104_CKAN_1D70CCA27D	https://catalog.dataplatform-yamanashi.jp	ef3526bb-be94-4ba5-bced-816d63adb58a	42	疾病名	OK	42	42
+JO104_CKAN_1D89E22F34	https://catalog.dataplatform-yamanashi.jp	b77fc56b-9fda-4e4e-84ba-2be706d0c110	48	地域名	OK	48	48
+JO104_CKAN_1DC9BA816D	https://gifu-opendata.pref.gifu.lg.jp	70d29789-8183-40da-9a7a-49ff7120a7ae	5712		OK	3000	3001
+JO104_CKAN_1E67CC1296	https://yamaguchi-opendata.jp/ckan	3dca67da-459c-4979-afce-6af4442c5217	20	名称	OK	20	20
+JO104_CKAN_1EBF37FBC5	https://yamaguchi-opendata.jp/ckan	60fc73cb-e767-4bc0-a2be-054ca122b79b	6	名称	OK	6	6
+JO104_CKAN_1ECFF93A68	https://catalog.dataplatform-yamanashi.jp	85efc238-619d-4f62-9eb8-4531687ec79c	455		OK	455	455
+JO104_CKAN_1FC8976CD0	https://yamaguchi-opendata.jp/ckan	6b51b5f4-e996-4584-87df-2007119aeb8b	26	名称	OK	26	26
+JO104_CKAN_1FD1A63C72	https://catalog.dataplatform-yamanashi.jp	d3c60101-4a3b-428a-a3aa-ae3223a3ee09	48	地域	OK	48	48
+JO104_CKAN_1FECEF94C8	https://catalog.dataplatform-yamanashi.jp	08c8826c-9c6a-4ba7-97e6-0847faddf283	144		OK	144	144
+JO104_CKAN_2097D3719B	https://yamaguchi-opendata.jp/ckan	82bf065e-0737-46f0-a681-e919d77aeaef	20	地域名	OK	20	20
+JO104_CKAN_20C50B405E	https://yamaguchi-opendata.jp/ckan	86cb8db9-f1a9-4bd6-83e5-b25464d20ccf	13	名称	OK	13	13
+JO104_CKAN_20F0141327	https://yamaguchi-opendata.jp/ckan	29c8f42b-2696-4e40-b43c-03f3a1659b6c	15	教育機関_学校名	OK	15	15
+JO104_CKAN_2112237629	https://catalog.dataplatform-yamanashi.jp	00da10b8-8e1f-46f8-a7ac-4f6532dc41f7	392		OK	392	392
+JO104_CKAN_21D5B17CA0	https://yamaguchi-opendata.jp/ckan	c8049c52-fb12-4d3a-9295-79ba75abc7c6	10	産業細分類	OK	10	10
+JO104_CKAN_220EE35DE7	https://catalog.dataplatform-yamanashi.jp	94f7da64-3930-459f-aac2-cc6774723343	616		OK	616	616
+JO104_CKAN_2254890CF8	https://catalog.dataplatform-yamanashi.jp	66adaefe-2dab-4791-aa7a-b71ab901ade9	35	地域名	OK	35	35
+JO104_CKAN_22B94D4D7F	https://catalog.dataplatform-yamanashi.jp	4696542f-23a2-41f7-ac42-c6adc8a5c602	111		OK	111	111
+JO104_CKAN_235CCAF721	https://catalog.dataplatform-yamanashi.jp	f6079d71-6f6a-4055-87e2-508a76eea458	116	地域名	OK	116	116
+JO104_CKAN_235EC95100	https://yamaguchi-opendata.jp/ckan	b0315941-dd2f-4058-99b7-44b281106436	5	名称	OK	5	5
+JO104_CKAN_2447034733	https://catalog.dataplatform-yamanashi.jp	aebd39b7-7fe0-4220-a92a-c5f3ebc11b01	2501		OK	2501	2502
+JO104_CKAN_245A434181	https://yamaguchi-opendata.jp/ckan	177f505a-cd27-4e0f-9c92-90aabd4f0a0c	101	名称	OK	101	101
+JO104_CKAN_250D25BE14	https://catalog.data.metro.tokyo.lg.jp	a5c77339-9c26-488f-a465-d6e64006613f	1532	事業名	OK	1532	1532
+JO104_CKAN_2572633D35	https://yamaguchi-opendata.jp/ckan	0cbc847c-0d00-4cdd-8943-402df411850e	49	防災行政無線_名称	OK	49	49
+JO104_CKAN_25DDBDEECA	https://yamaguchi-opendata.jp/ckan	4cdaccf5-9b9c-4e18-ab37-4b2cda8b88c5	23	公営駐輪場_名称	OK	23	23
+JO104_CKAN_26120715BA	https://catalog.dataplatform-yamanashi.jp	0afe188d-b4ef-4623-b68a-2ff9953c5a00	15	全国_2026	OK	15	15
+JO104_CKAN_2612E51703	https://catalog.dataplatform-yamanashi.jp	4c029fff-d63d-4dab-864f-7834c37167db	190		OK	190	190
+JO104_CKAN_261ED2D150	https://catalog.dataplatform-yamanashi.jp	c9c53e38-cf0f-4d84-af7f-594c30447806	48	地域名	OK	48	48
+JO104_CKAN_26215D8841	https://catalog.dataplatform-yamanashi.jp	5a42ca0d-a861-4a7b-a302-aa5359c1ebcb	96	地域名	OK	96	96
+JO104_CKAN_262EBFAF5E	https://catalog.dataplatform-yamanashi.jp	be81b06f-efc7-417f-966b-d42e1e67f78b	810		OK	810	810
+JO104_CKAN_2672A75254	https://yamaguchi-opendata.jp/ckan	41ba3101-1336-4f80-bf61-925fb9bba555	47	公園名	OK	47	47
+JO104_CKAN_26E4201EB6	https://yamaguchi-opendata.jp/ckan	3256dfe4-6fa8-4d2a-a6c2-ae1397277731	6	小地域	OK	6	6
+JO104_CKAN_26EA3DDDC1	https://yamaguchi-opendata.jp/ckan	24df244b-6946-4b42-a0e2-c5d96888da9f	143	名称	OK	143	143
+JO104_CKAN_26F1741D13	https://catalog.dataplatform-yamanashi.jp	5c56c4db-e035-498c-87cd-6b189f9740a3	160		OK	160	160
+JO104_CKAN_275E1D07FB	https://yamaguchi-opendata.jp/ckan	3fc53dd2-9f04-482b-8c8b-8f5710af6c7b	3	管轄交番・駐在所（発生地）	OK	3	3
+JO104_CKAN_282276A315	https://yamaguchi-opendata.jp/ckan	81545e7f-4bc5-4f1e-a422-536832cd499e	1037	name	OK	1037	1037
+JO104_CKAN_28287B1FEE	https://catalog.dataplatform-yamanashi.jp	08209576-009d-4cec-9bc5-37236f7a4e63	24	年齢	OK	24	24
+JO104_CKAN_28867D1922	https://yamaguchi-opendata.jp/ckan	bcd897fd-fb5e-4c8c-8985-39250756ada8	43	名称	OK	43	43
+JO104_CKAN_2949A27C52	https://yamaguchi-opendata.jp/ckan	540cdc29-10d7-4850-becd-d24e0203a894	3	名称	OK	3	3
+JO104_CKAN_2949F4EEC8	https://catalog.dataplatform-yamanashi.jp	81312abf-7166-4e75-bfa9-cbce3b44c7ff	533	項目	OK	533	533
+JO104_CKAN_297AAB7F6E	https://catalog.dataplatform-yamanashi.jp	0409b6a3-e59e-447a-9891-2b0175c821f1	16	区分	OK	16	16
+JO104_CKAN_298B042445	https://yamaguchi-opendata.jp/ckan	c3384f96-794f-4dd4-bc96-a82146f11e42	983	町丁目（発生地）	OK	983	983
+JO104_CKAN_29AC943F37	https://catalog.dataplatform-yamanashi.jp	14114384-6f1a-4ebc-a5a6-14268be693d1	68		OK	68	68
+JO104_CKAN_29B322B7C4	https://yamaguchi-opendata.jp/ckan	3cea01af-65d0-438b-a2cd-c344310bc974	4	どんなことを伝える情報ですか？	OK	4	4
+JO104_CKAN_29C825558C	https://catalog.dataplatform-yamanashi.jp	35a36dd7-7093-4139-b20a-c44d9f1888d6	700		OK	700	700
+JO104_CKAN_29D33A828C	https://yamaguchi-opendata.jp/ckan	a3c91f3c-affa-4f80-af9d-4131247b41d2	107		OK	107	107
+JO104_CKAN_29D8999624	https://catalog.dataplatform-yamanashi.jp	3823b0ce-4d53-441b-a7f1-f281313dddfe	840		OK	840	840
+JO104_CKAN_29F22651FC	https://yamaguchi-opendata.jp/ckan	3d9de572-1b3c-4fb9-9c09-cf50f699c0b7	4	小地域	OK	4	4
+JO104_CKAN_29F388E08C	https://yamaguchi-opendata.jp/ckan	1171f04c-db40-4e81-a89c-9be491d02d76	41	当事者種別（当事者A）	OK	41	41
+JO104_CKAN_2B652C22FE	https://catalog.data.metro.tokyo.lg.jp	57971a89-f05f-400b-9b96-ed84c6e351e5	72	地域・項目	OK	72	72
+JO104_CKAN_2BA8B90DF5	https://catalog.data.metro.tokyo.lg.jp	919ff9c9-6823-47bc-846a-ddf615aac294	1440		OK	1440	1440
+JO104_CKAN_2BBE5E30DD	https://yamaguchi-opendata.jp/ckan	30add060-8f1e-46b9-b99a-94d7faeb5e16	25	名称	OK	25	25
+JO104_CKAN_2BDD15B3EC	https://catalog.dataplatform-yamanashi.jp	7ba82c30-dc4e-48a4-9fa6-125c14e2fe46	117	属性	OK	117	117
+JO104_CKAN_2C0C8CD602	https://catalog.dataplatform-yamanashi.jp	bc6aa953-671a-4dad-b926-8826db9ba674	69	属性	OK	69	69
+JO104_CKAN_2C20C282DF	https://catalog.data.metro.tokyo.lg.jp	83aac10c-ebc8-477d-9301-049bdce92850	740	品目	OK	740	740
+JO104_CKAN_2C8C60AE16	https://yamaguchi-opendata.jp/ckan	3633e39c-71d4-4f60-a91a-c3535cb04d3e	107		OK	107	107
+JO104_CKAN_2C9676DA78	https://yamaguchi-opendata.jp/ckan	d700892a-4874-42d6-97e8-aeb93f722d6d	107	耕種農業	OK	107	107
+JO104_CKAN_2C9D9246AF	https://yamaguchi-opendata.jp/ckan	5b8d6a33-6b04-4ff1-b0a2-52de518a3e23	261	介護サービス事業所名称	OK	261	261
+JO104_CKAN_2CC9D10C4A	https://yamaguchi-opendata.jp/ckan	f1726f18-68f8-4a1d-9bb0-535fe9277a57	52	名称	OK	52	52
+JO104_CKAN_2CFA10A670	https://catalog.dataplatform-yamanashi.jp	6c5ae59b-3666-421a-9565-2df636aea381	39	地域名	OK	39	39
+JO104_CKAN_2DE3943B51	https://catalog.dataplatform-yamanashi.jp	dc1963c3-33ec-473f-b800-d396d74ff870	84	地域名	OK	84	84
+JO104_CKAN_2DFDE69C79	https://yamaguchi-opendata.jp/ckan	f7061dd4-9011-4fe0-8366-5f3adcca4b58	93	町丁目（発生地）	OK	93	93
+JO104_CKAN_2E559A4F6F	https://catalog.dataplatform-yamanashi.jp	b7b27614-aa10-4167-8652-c4ba80693616	69	属性	OK	69	69
+JO104_CKAN_2E77D07E5F	https://catalog.dataplatform-yamanashi.jp	16da88ae-1a15-419b-a896-8509295c9301	1488	年齢５歳階）	OK	1488	1488
+JO104_CKAN_2F4E2AE656	https://catalog.dataplatform-yamanashi.jp	9fbba14d-a939-4d9f-b989-5c05a15406e1	6588	施設_名称	OK	3000	3001
+JO104_CKAN_2FDE13AFF5	https://catalog.dataplatform-yamanashi.jp	8bc74623-4cd1-465d-9542-674eaf93a22d	68		OK	68	68
+JO104_CKAN_3018F0A780	https://catalog.dataplatform-yamanashi.jp	1d339575-3c32-4694-8329-249903fd3128	1675		OK	1675	1675
+JO104_CKAN_3025CCE233	https://yamaguchi-opendata.jp/ckan	bb004597-85cc-44b5-819c-45af650121c8	28	学校名	OK	28	28
+JO104_CKAN_308381F5B5	https://yamaguchi-opendata.jp/ckan	b83a61bf-f223-402a-a733-14851c4e69a9	66	地域	OK	66	66
+JO104_CKAN_30945D17B4	https://catalog.dataplatform-yamanashi.jp	7be5ce88-0402-4c88-ac5f-b944000265d2	114	地域名	OK	114	114
+JO104_CKAN_310AD4D31F	https://catalog.dataplatform-yamanashi.jp	f33165dc-94eb-4e83-b282-66f3cdee7bd7	504	産業名_中分類	OK	504	504
+JO104_CKAN_31393BBAA4	https://yamaguchi-opendata.jp/ckan	5b923404-9e53-469c-918e-f05c91849f24	90	投票区名	OK	90	90
+JO104_CKAN_3180D434E8	https://gifu-opendata.pref.gifu.lg.jp	4c0aab6f-1635-482d-a88f-b1d30d95aebc	807	町丁目（発生地）	OK	807	807
+JO104_CKAN_31C3363CE4	https://catalog.dataplatform-yamanashi.jp	75d670f5-4746-4000-9ce0-6c9364039007	24	年齢	OK	24	24
+JO104_CKAN_31D6BFBE6C	https://catalog.dataplatform-yamanashi.jp	49f04da1-1265-432b-bfe5-b8d9aa326309	91		OK	91	91
+JO104_CKAN_322AC2EFB2	https://yamaguchi-opendata.jp/ckan	1262d4ec-c383-4fb7-9cd5-448147411a9e	3	市区町村（発生地）	OK	3	3
+JO104_CKAN_329BDB8677	https://yamaguchi-opendata.jp/ckan	e225b76b-5e28-4818-9049-c65049b5d740	612	名称	OK	612	612
+JO104_CKAN_3359839EE2	https://data.city.sendai.jp	f4c9b574-6b52-482c-9168-edfe472d9822	398	名称	OK	398	398
+JO104_CKAN_3371B04FDA	https://yamaguchi-opendata.jp/ckan	377c1ebc-5b65-43c6-b1d8-ae018cb0aa49	7	名称	OK	7	7
+JO104_CKAN_33BB14D5DC	https://catalog.dataplatform-yamanashi.jp	69e52b70-fe9c-415b-9d05-a67b637fbee6	50	名称	OK	50	50
+JO104_CKAN_33C63B0B6B	https://catalog.dataplatform-yamanashi.jp	717ad81d-d72f-46a4-91f8-7f85315abf08	148	項目	OK	148	148
+JO104_CKAN_33EA8D593A	https://yamaguchi-opendata.jp/ckan	c5b50732-5a60-4e05-9dfd-8082744cb79a	71	名称	OK	71	71
+JO104_CKAN_33FF8F170D	https://catalog.dataplatform-yamanashi.jp	5749a263-7584-41ff-a09b-f79b308b9cd2	65	地域名	OK	65	65
+JO104_CKAN_341F9F8BF2	https://catalog.dataplatform-yamanashi.jp	0ff5ae98-305e-4776-8c40-6197af259f78	33	地域名	OK	33	33
+JO104_CKAN_3464143CA6	https://catalog.dataplatform-yamanashi.jp	198db73a-4add-411e-b6a3-6611839aac80	10	学校名	OK	10	10
+JO104_CKAN_34AB0641C8	https://catalog.dataplatform-yamanashi.jp	778dfd9d-7e7e-4a2a-873a-8f053628b0c0	37	山岳名	OK	37	37
+JO104_CKAN_34B391138B	https://yamaguchi-opendata.jp/ckan	3811229d-a737-40c9-abb1-490832e16c03	1252	ゴミの分別方法_品目	OK	1252	1252
+JO104_CKAN_351E8F8A4A	https://yamaguchi-opendata.jp/ckan	7557cc2d-890c-4019-aa57-b3392c93f964	239	契約の名称又は物品の名称及び数量	OK	239	239
+JO104_CKAN_3573610ACC	https://data.city.fukuyama.hiroshima.jp	f1bf22a1-281c-4b24-9801-7f6ab4b68339	28		OK	28	28
+JO104_CKAN_35F117C80B	https://catalog.dataplatform-yamanashi.jp	8e7e07e6-bda7-4132-b6fc-e16aeb0b05b8	35	地域名	OK	35	35
+JO104_CKAN_35FF985F9C	https://yamaguchi-opendata.jp/ckan	8d86b34e-1e46-43ad-a04d-db14bc30eadf	248	名称	OK	248	248
+JO104_CKAN_3672D22EF3	https://catalog.dataplatform-yamanashi.jp	d4b6c66f-83c7-4679-8b2a-5aa58d085ccd	15	山梨_2024	OK	15	15
+JO104_CKAN_36AD9AACF2	https://yamaguchi-opendata.jp/ckan	a3047abc-7d85-4ff4-ab8f-dfda89678f0b	2	名称	OK	2	2
+JO104_CKAN_36FB96C129	https://yamaguchi-opendata.jp/ckan	d3fc7cfd-f2ff-4c76-a9b7-7303b118f5c1	105	契約の名称又は物品の名称及び数量	OK	105	105
+JO104_CKAN_376D78C36F	https://catalog.dataplatform-yamanashi.jp	8619964e-1ff3-4277-baac-e9800382152d	288		OK	288	288
+JO104_CKAN_38122C963A	https://yamaguchi-opendata.jp/ckan	6e19b9e5-66c5-4c2c-993e-f0f4f12c362b	9		OK	9	9
+JO104_CKAN_38458C6818	https://catalog.dataplatform-yamanashi.jp	7e1f8da3-9cb6-4929-8913-d053a957b53f	684		OK	684	684
+JO104_CKAN_384D4EFD08	https://yamaguchi-opendata.jp/ckan	1926008d-3348-473c-b473-d00ffea50907	70	名称	OK	70	70
+JO104_CKAN_38837953B6	https://catalog.dataplatform-yamanashi.jp	5d13b14b-094d-4be2-b043-424d35e3e8a0	144		OK	144	144
+JO104_CKAN_38D11D0274	https://yamaguchi-opendata.jp/ckan	3b65deba-fd4a-4fea-bc7e-83943fe8ee5f	49	学校名称	OK	49	49
+JO104_CKAN_38EA8FF471	https://catalog.dataplatform-yamanashi.jp	54969ba8-a968-40df-b638-cbf6f847c618	195		OK	195	195
+JO104_CKAN_3913089A63	https://catalog.dataplatform-yamanashi.jp	d70a90cd-a0d9-451a-a500-58631ea29e1b	261		OK	261	261
+JO104_CKAN_393A588AB5	https://yamaguchi-opendata.jp/ckan	8df261c9-cfbc-4ae3-a1d8-d8ba7abe8e98	750	名称	OK	750	750
+JO104_CKAN_398897F6F7	https://catalog.dataplatform-yamanashi.jp	13d8e1b5-782d-4868-9cae-7366dee20e23	175	名称	OK	175	175
+JO104_CKAN_399630E7D5	https://catalog.dataplatform-yamanashi.jp	935f843d-e3d9-4e70-a5d6-4370c19ac832	1742		OK	1742	1742
+JO104_CKAN_3A045786E4	https://yamaguchi-opendata.jp/ckan	50c38469-ec03-4415-b2d9-73bac20bda28	28	町丁目（発生地）	OK	28	28
+JO104_CKAN_3AC9553EAD	https://catalog.dataplatform-yamanashi.jp	d9b7a885-77e6-450e-b73a-dc3f840e995a	91		OK	91	91
+JO104_CKAN_3B157F94E5	https://catalog.dataplatform-yamanashi.jp	1b4c380f-04bb-4e22-bccf-c8a841bff3a3	1175		OK	1175	1175
+JO104_CKAN_3B3DBC3CC7	https://catalog.dataplatform-yamanashi.jp	63971ac8-0acf-4112-bf0c-caf68005d68b	49	男女・年齢	OK	49	49
+JO104_CKAN_3BEE69C62C	https://catalog.dataplatform-yamanashi.jp	d3a5ebd3-aba2-4c43-a2b6-87752cac0d9e	810		OK	810	810
+JO104_CKAN_3C330B6A91	https://yamaguchi-opendata.jp/ckan	26ac3f54-e631-421a-a384-d5a9b6b21d2d	107		OK	107	107
+JO104_CKAN_3D27CCF374	https://yamaguchi-opendata.jp/ckan	160fe8a0-e55c-40e8-bd97-68ce78611afd	6	名称	OK	6	6
+JO104_CKAN_3D48B12BB4	https://catalog.dataplatform-yamanashi.jp	87b34ab9-6817-4e88-a8b9-a151e2b28a07	162		OK	162	162
+JO104_CKAN_3D6700F1DF	https://yamaguchi-opendata.jp/ckan	343a99c6-61a4-4bf2-930e-a4594d9ab988	90	介護サービス事業所名称	OK	90	90
+JO104_CKAN_3D8288819E	https://gifu-opendata.pref.gifu.lg.jp	fb66bb21-5bb6-452c-89ad-b631e1134232	821	事業名	OK	821	821
+JO104_CKAN_3DA26C268B	https://catalog.dataplatform-yamanashi.jp	0e9e3bb3-db3f-46ca-8acd-dfed221f19c8	630		OK	630	630
+JO104_CKAN_3DD84CA057	https://catalog.dataplatform-yamanashi.jp	eeb0ddfc-0ab9-46bf-86be-e246912d305f	540		OK	540	540
+JO104_CKAN_3DDF08BD52	https://catalog.dataplatform-yamanashi.jp	182d3294-6ed7-4f84-ba8f-4fb1477ae070	112		OK	112	112
+JO104_CKAN_3DFF41F4D9	https://catalog.dataplatform-yamanashi.jp	46099d65-994e-4ca7-b9d9-857c3bf70f53	1911		OK	1911	1911
+JO104_CKAN_3E583B6919	https://yamaguchi-opendata.jp/ckan	5fae06dc-675a-46b3-bbe0-e02b3bfd89b3	43		OK	43	43
+JO104_CKAN_3EA3672142	https://catalog.dataplatform-yamanashi.jp	fd5fff1d-5d88-49fb-b817-cd708fa26633	33	地域名	OK	33	33
+JO104_CKAN_3EB65D8EF7	https://catalog.dataplatform-yamanashi.jp	95c7413b-d45f-425e-9fd3-b0d72ef367ae	22	項目	OK	22	22
+JO104_CKAN_3EEF4052B1	https://yamaguchi-opendata.jp/ckan	c73b9935-3039-410c-8162-ddc23fa52d12	279	路線名	OK	279	279
+JO104_CKAN_3F23C0E7F2	https://catalog.dataplatform-yamanashi.jp	5e3d2e10-d869-4c6b-8fdd-b327ea8d77ac	195		OK	195	195
+JO104_CKAN_3F876D4C70	https://yamaguchi-opendata.jp/ckan	d0a1471d-b117-46dd-bee1-17341799000c	24		OK	24	24
+JO104_CKAN_3FB1DA59D3	https://yamaguchi-opendata.jp/ckan	79978590-24a1-4848-8d38-8a023485e38a	618	ID	OK	618	618
+JO104_CKAN_3FB42ADADD	https://catalog.dataplatform-yamanashi.jp	f95a7898-7196-4250-bc91-11b3e1b9a3b3	448		OK	448	448
+JO104_CKAN_3FBE14233F	https://catalog.dataplatform-yamanashi.jp	ed425821-a6b6-4daa-b239-827c9ab3252c	48	地域名	OK	48	48
+JO104_CKAN_4010130A71	https://yamaguchi-opendata.jp/ckan	2547b337-6c01-4abc-95aa-8d1cd46841e7	254		OK	254	254
+JO104_CKAN_404CC8E499	https://catalog.dataplatform-yamanashi.jp	07b7e119-9aff-40b9-8978-57e8b3d0dee1	1104		OK	1104	1104
+JO104_CKAN_406A067492	https://catalog.dataplatform-yamanashi.jp	7b3f8bcd-5626-47f7-8912-a7be4ec590b7	111		OK	111	111
+JO104_CKAN_40A9CBF8C9	https://catalog.dataplatform-yamanashi.jp	d35418f9-014d-4809-bf7f-1c9cac46027c	175		OK	175	175
+JO104_CKAN_40BA7B2349	https://yamaguchi-opendata.jp/ckan	187dccb0-e036-4bd1-90a5-569e07ca2d36	6	データタイトル	OK	6	6
+JO104_CKAN_41650511D2	https://yamaguchi-opendata.jp/ckan	7bd5073e-d8bf-4a87-8a51-cbb07eba557b	11	どんなことを伝える情報ですか？	OK	11	11
+JO104_CKAN_41C959B4AC	https://catalog.dataplatform-yamanashi.jp	9b3b615e-874a-4ada-931d-0b2262484096	76	地域名	OK	76	76
+JO104_CKAN_424E74D5BE	https://catalog.dataplatform-yamanashi.jp	989b7550-eccc-495f-b898-8ae37f49751f	48	地域	OK	48	48
+JO104_CKAN_4258C0178C	https://yamaguchi-opendata.jp/ckan	a6f27558-3cd9-4fa9-a1d7-036d1e75b2c1	13	農林漁業	OK	13	13
+JO104_CKAN_4282BC73D1	https://yamaguchi-opendata.jp/ckan	1a77ece7-37b7-44e2-b836-2fcc7d9f4a78	40		OK	40	40
+JO104_CKAN_42A193D000	https://catalog.dataplatform-yamanashi.jp	e5c627be-c4d4-492a-9e10-bae167c1c68e	96	地域名	OK	96	96
+JO104_CKAN_42C6A3E6D0	https://catalog.dataplatform-yamanashi.jp	d4a6a51d-52f9-476a-aa74-0c27b87c748c	172	目撃時のクマ	OK	172	172
+JO104_CKAN_42D874EB84	https://yamaguchi-opendata.jp/ckan	8bc9bbb0-35d2-4b1e-898f-e3144656a033	35	町丁目（発生地）	OK	35	35
+JO104_CKAN_435A33C9CA	https://yamaguchi-opendata.jp/ckan	bd97c656-6300-484a-b3bc-1a06c75c90d0	107		OK	107	107
+JO104_CKAN_4440ED9681	https://catalog.dataplatform-yamanashi.jp	bb106a9e-d1a0-421e-96aa-8e484a7327ac	22	産業	OK	22	22
+JO104_CKAN_4456DA6766	https://catalog.dataplatform-yamanashi.jp	5a84c709-3424-47f2-91f6-751b24b68505	261		OK	261	261
+JO104_CKAN_447F6ADBCE	https://yamaguchi-opendata.jp/ckan	6abace32-9e96-42a1-ae86-8426dbbe94af	332	施設名称（屋号）	OK	332	332
+JO104_CKAN_44A3B64671	https://yamaguchi-opendata.jp/ckan	308db1f0-19e3-4307-b77a-a6064c540159	33	町丁目（発生地）	OK	33	33
+JO104_CKAN_44A432D56E	https://catalog.dataplatform-yamanashi.jp	8f813876-58ee-439d-8b67-bab989c170e2	195		OK	195	195
+JO104_CKAN_451BD2B7DB	https://opendata.city.minato.tokyo.jp	23c3edc2-6c13-42b4-99e4-c8437eaea658	23	科目	OK	23	23
+JO104_CKAN_451C590099	https://catalog.dataplatform-yamanashi.jp	e8a7f8ae-d836-4695-a542-a8fd3618596a	33	地域名	OK	33	33
+JO104_CKAN_45454925E8	https://catalog.dataplatform-yamanashi.jp	375331dd-6f1f-4ca0-8f04-b515fa8d15a1	12		OK	12	12
+JO104_CKAN_4571435CD1	https://yamaguchi-opendata.jp/ckan	ff5d9752-ecaa-4c79-be72-db095f5e4a44	5805		OK	3000	3001
+JO104_CKAN_45B20FE870	https://catalog.data.metro.tokyo.lg.jp	2153cb72-9fef-4ffb-8ea9-4b61cd723156	80771	品名	OK	3000	3001
+JO104_CKAN_45B81B1D1C	https://yamaguchi-opendata.jp/ckan	9845e721-9dc4-4ff7-9590-dcf8e79bd203	118	公園_名称	OK	118	118
+JO104_CKAN_462857BD52	https://catalog.data.metro.tokyo.lg.jp	fb9d0847-7f07-4985-b8b8-531c37a597ba	77	年	OK	77	77
+JO104_CKAN_46298F6457	https://catalog.dataplatform-yamanashi.jp	da181f83-dd42-4395-a1f5-2f7ed0dddf1d	13		OK	13	13
+JO104_CKAN_4649007A02	https://catalog.dataplatform-yamanashi.jp	1fa711b0-fa63-4a4e-84d4-562c2a8d6ee3	64	項目	OK	64	64
+JO104_CKAN_466B0CF16E	https://yamaguchi-opendata.jp/ckan	b509e709-9960-4898-8312-dd45caf14b6e	12	管轄交番・駐在所（発生地）	OK	12	12
+JO104_CKAN_467179DB7C	https://catalog.dataplatform-yamanashi.jp	2f03d943-8928-4b18-8229-2d48b2cc6c5c	540		OK	540	540
+JO104_CKAN_4723EB1D58	https://yamaguchi-opendata.jp/ckan	21239c58-66cb-4773-9ec2-3dc17004bff4	178	名称	OK	178	178
+JO104_CKAN_4754C7CE84	https://yamaguchi-opendata.jp/ckan	e668945d-57a2-4452-b24e-f58373c6cffd	39	小地域	OK	39	39
+JO104_CKAN_4755BA2824	https://catalog.dataplatform-yamanashi.jp	048e7d87-4a6c-407c-8080-adc15e67f784	70	項目	OK	70	70
+JO104_CKAN_47A6A6A1DA	https://yamaguchi-opendata.jp/ckan	ed4153df-f34b-48d0-930b-a18beaeeca65	1400	街路灯_ID	OK	1400	1400
+JO104_CKAN_47A98484C5	https://yamaguchi-opendata.jp/ckan	8715a0a9-731b-4877-95ac-6e0d91f1e2ce	49	教育機関_学校名	OK	49	49
+JO104_CKAN_47DC650056	https://catalog.dataplatform-yamanashi.jp	f4105aba-5223-4d59-af59-0932817b04ba	67	地域名	OK	67	67
+JO104_CKAN_483D8E6B78	https://catalog.dataplatform-yamanashi.jp	eda2c9b4-399e-41f5-aa35-1a315cbd3c4f	35	地域名	OK	35	35
+JO104_CKAN_48A19B1128	https://catalog.dataplatform-yamanashi.jp	c11c269a-cc63-4806-952c-7cb3c123be1c	240		OK	240	240
+JO104_CKAN_48AA141A83	https://catalog.dataplatform-yamanashi.jp	322b08d3-c837-476b-9005-f8a5fa8ad660	455		OK	455	455
+JO104_CKAN_48D992BD64	https://catalog.dataplatform-yamanashi.jp	16ffaa3d-95c6-4913-bfd6-9275cb15c4b4	144		OK	144	144
+JO104_CKAN_4940211770	https://yamaguchi-opendata.jp/ckan	fe7354a0-a986-451c-95f6-ab601b4aaf8b	4	管轄交番・駐在所（発生地）	OK	4	4
+JO104_CKAN_494795EE70	https://catalog.dataplatform-yamanashi.jp	b6eb0470-b1e6-4982-9d7b-87f53d75593a	14	罪種	OK	14	14
+JO104_CKAN_4947E0DFD9	https://catalog.dataplatform-yamanashi.jp	0da958a5-100b-448c-b704-3229176b02d8	71		OK	71	71
+JO104_CKAN_496A99DE2E	https://yamaguchi-opendata.jp/ckan	e03cc6bd-e1a6-4759-9774-513609302fb5	4999	施設名称	OK	3000	3001
+JO104_CKAN_496E50764B	https://yamaguchi-opendata.jp/ckan	1d5c24b8-320b-45ae-b02f-ebc72f7b4a86	8		OK	8	8
+JO104_CKAN_498780B953	https://yamaguchi-opendata.jp/ckan	0cd612d5-25b9-4b83-947b-efe03e3fd9ef	124	発生場所	OK	124	124
+JO104_CKAN_49C32D28C4	https://yamaguchi-opendata.jp/ckan	50c42aa3-a2b9-4665-a3df-956c01f2c60b	37	名称	OK	37	37
+JO104_CKAN_4A15AD71B3	https://catalog.dataplatform-yamanashi.jp	8b039084-104f-4a5c-a945-53d1bce61785	14		OK	14	14
+JO104_CKAN_4A964FF496	https://catalog.dataplatform-yamanashi.jp	f8d0e060-7802-413f-a201-66d5aa1a70e8	327	目撃時のクマ	OK	327	327
+JO104_CKAN_4AEA3281C3	https://catalog.dataplatform-yamanashi.jp	895cbcd1-3223-4ba3-9e5a-21d89d172f91	84		OK	84	84
+JO104_CKAN_4B2510572C	https://yamaguchi-opendata.jp/ckan	09a17267-19db-47ff-92f4-b8346aff3d48	72	名称	OK	72	72
+JO104_CKAN_4B2F26CBDE	https://yamaguchi-opendata.jp/ckan	7224235e-0b8e-447e-9af0-48f354c022e7	39	選挙名	OK	39	39
+JO104_CKAN_4B7AD5FF65	https://yamaguchi-opendata.jp/ckan	dc0b3e52-7b00-42ab-aca2-3c00b56032f3	77	投票所_名称	OK	77	77
+JO104_CKAN_4B9534C448	https://catalog.dataplatform-yamanashi.jp	08ca655b-da30-455b-ac3f-0cb54b7e2a6d	148	項目	OK	148	148
+JO104_CKAN_4B9E0AB984	https://yamaguchi-opendata.jp/ckan	75c3ac01-6574-476d-ab4a-eb21d51cb63a	17	名称	OK	17	17
+JO104_CKAN_4BA55691DC	https://catalog.dataplatform-yamanashi.jp	ae13d8e0-b5d9-4d89-885e-514451a07995	14	罪種	OK	14	14
+JO104_CKAN_4BA67EDD7D	https://catalog.dataplatform-yamanashi.jp	32cab992-b708-4bf1-924b-dcc8329bb975	115	地域名	OK	115	115
+JO104_CKAN_4BDD6598C7	https://yamaguchi-opendata.jp/ckan	8cc7f3b5-1e2b-40b8-93ae-bd89ad5f7680	4999	施設名称	OK	3000	3001
+JO104_CKAN_4C093721AB	https://yamaguchi-opendata.jp/ckan	eb9d4dc4-cc5d-4cd1-b0a0-fd0587afa330	2792	施設名称	OK	2792	2793
+JO104_CKAN_4C20329D17	https://yamaguchi-opendata.jp/ckan	b716dabf-0810-4deb-bf7e-1221e2e98dd0	14	名称	OK	14	14
+JO104_CKAN_4C256A5CD8	https://catalog.dataplatform-yamanashi.jp	45220504-23ff-4b42-86c3-1aae52c8a9f0	114	地域名	OK	114	114
+JO104_CKAN_4C6116DCC3	https://yamaguchi-opendata.jp/ckan	30179be0-7eeb-4128-9a58-444ecc256b3b	35	名称	OK	35	35
+JO104_CKAN_4D24AA6C22	https://yamaguchi-opendata.jp/ckan	39fe450b-5a0f-4fbd-b3a5-beb3814973a9	3209		OK	3000	3001
+JO104_CKAN_4D71900FF3	https://yamaguchi-opendata.jp/ckan	0ee4c62e-d6a6-44fc-9146-eeab0917f159	18	名称	OK	18	18
+JO104_CKAN_4D7D337C7C	https://catalog.dataplatform-yamanashi.jp	06391501-3804-4816-bf23-7924df26a7e1	260	収支項目	OK	260	260
+JO104_CKAN_4D847E3280	https://yamaguchi-opendata.jp/ckan	14088306-6100-421e-9bd2-d2ed317aa8f5	68		OK	68	68
+JO104_CKAN_4E2454B48C	https://yamaguchi-opendata.jp/ckan	e35599e8-6f2a-4654-a83e-1126c7429ee7	13	名称	OK	13	13
+JO104_CKAN_4F270BE770	https://yamaguchi-opendata.jp/ckan	a8e4eb6b-ab26-49a7-b8cf-a008a6c19420	218	ruby	OK	218	218
+JO104_CKAN_4F522982CE	https://yamaguchi-opendata.jp/ckan	1afeffcb-7356-4880-b62d-939a0d88ca51	21	年次（西暦）	OK	21	21
+JO104_CKAN_4F7F67BF56	https://data.city.sendai.jp	a6547bef-87d2-4401-a016-1a1029f603d1	84	名称	OK	84	84
+JO104_CKAN_4FB1C5F457	https://catalog.dataplatform-yamanashi.jp	941135d0-5976-4615-80d9-a3140a5c683f	24	年齢	OK	24	24
+JO104_CKAN_509EF222E9	https://catalog.dataplatform-yamanashi.jp	b4eb262f-07e0-4417-b24f-6b15844b4ac1	352	目撃時のクマ	OK	352	352
+JO104_CKAN_50CA5324BC	https://yamaguchi-opendata.jp/ckan	3577239a-17db-4bac-8bd7-3228724646f3	118	名称_表記	OK	118	118
+JO104_CKAN_50E8B0BFA4	https://catalog.dataplatform-yamanashi.jp	7feafef9-59e9-46de-b782-a8142eebb6aa	840		OK	840	840
+JO104_CKAN_50F6A88143	https://yamaguchi-opendata.jp/ckan	655469bd-c0fc-47dd-8745-c4a85f7c62a5	67	名称	OK	67	67
+JO104_CKAN_50F91771B9	https://yamaguchi-opendata.jp/ckan	2dad546f-39ab-4975-9301-abd5517849e5	22	地域名	OK	22	22
+JO104_CKAN_5169FD4533	https://yamaguchi-opendata.jp/ckan	7a23e8b9-dfd3-4b0f-8c5b-fa30479268aa	11	地域名	OK	11	11
+JO104_CKAN_516CE5C255	https://catalog.dataplatform-yamanashi.jp	b94ee4c2-5895-40d7-b50b-dab18fbc989e	27	年齢	OK	27	27
+JO104_CKAN_51A05251B5	https://catalog.dataplatform-yamanashi.jp	d188b32d-a4da-4665-bda5-c9d3a5865e86	48	地域名	OK	48	48
+JO104_CKAN_51B4E75024	https://yamaguchi-opendata.jp/ckan	e3f107cb-e94e-49f9-9c6d-fa33fc7eeddf	179	名称	OK	179	179
+JO104_CKAN_51C212B852	https://catalog.dataplatform-yamanashi.jp	4cd590cb-f77e-440c-bfaf-3c8fe5480a77	27	年齢	OK	27	27
+JO104_CKAN_51D312ED35	https://catalog.dataplatform-yamanashi.jp	d06653d4-239a-4193-86ab-cb42e1a71b63	638		OK	638	638
+JO104_CKAN_5201A72CE8	https://catalog.dataplatform-yamanashi.jp	644849d0-f86b-40bd-9b28-afcc938710a5	224		OK	224	224
+JO104_CKAN_53B9F768BD	https://yamaguchi-opendata.jp/ckan	49a7ca21-779e-4296-98dc-4a69f9b8366a	52	名称	OK	52	52
+JO104_CKAN_53C3D936E0	https://catalog.dataplatform-yamanashi.jp	dd8035f3-ed77-4178-821f-197878ee8193	70	項目	OK	70	70
+JO104_CKAN_543E6E8474	https://catalog.dataplatform-yamanashi.jp	3485b0eb-6b75-4d48-bbea-49f0066eaded	42	地域名	OK	42	42
+JO104_CKAN_5476002E0E	https://catalog.dataplatform-yamanashi.jp	ccdf7836-956b-4d98-85b2-91f46780d22b	59	名称	OK	59	59
+JO104_CKAN_5528FC4EB2	https://catalog.data.metro.tokyo.lg.jp	c3bdf701-4bd7-4a7e-8a3a-7c2ddc9ecb74	83	地域	OK	83	83
+JO104_CKAN_5596F5ABB8	https://catalog.dataplatform-yamanashi.jp	3ad749ab-8566-4327-b005-76da79f2c530	36		OK	36	36
+JO104_CKAN_55A63C8DD0	https://yamaguchi-opendata.jp/ckan	8c833ce9-871f-4da9-a259-20a3597f2f9f	14	イベント名	OK	14	14
+JO104_CKAN_563B4A7043	https://catalog.dataplatform-yamanashi.jp	73b1d318-f3c3-431b-92ea-54379e25dea7	198		OK	198	198
+JO104_CKAN_564BDECF08	https://yamaguchi-opendata.jp/ckan	df15a5e8-66a5-4491-b9c4-bda8f123fed9	7	名称	OK	7	7
+JO104_CKAN_56C498A251	https://catalog.data.metro.tokyo.lg.jp	a4caebb8-18ca-4fdf-b717-fe3a628d4bd5	938	建物名等	OK	938	938
+JO104_CKAN_5784F0C5B7	https://catalog.dataplatform-yamanashi.jp	0a1535cc-a06a-4308-bd09-b135e112c881	312		OK	312	312
+JO104_CKAN_57CBC8A069	https://catalog.dataplatform-yamanashi.jp	8e8279af-472f-41fa-b52e-ce8d0137d47f	3216		OK	3000	3001
+JO104_CKAN_57CF65670A	https://yamaguchi-opendata.jp/ckan	d8d524f9-b349-4c0e-a534-d9b1e4226304	8	地域名	OK	8	8
+JO104_CKAN_580FACCA7E	https://catalog.dataplatform-yamanashi.jp	2ada135b-a52f-4b94-8534-df4c2bb68116	114	地域名	OK	114	114
+JO104_CKAN_5845289A47	https://yamaguchi-opendata.jp/ckan	c1ce1798-b6b2-491e-b088-567663a880cb	12	名称	OK	12	12
+JO104_CKAN_5857900D37	https://yamaguchi-opendata.jp/ckan	e0ec679a-50a7-4e1b-97a7-298efa6e6f32	381	介護サービス事業所名称	OK	381	381
+JO104_CKAN_58EFF7ED2C	https://yamaguchi-opendata.jp/ckan	671c77e9-a378-4b1b-a9a3-b892fe7feb1f	160	名称	OK	160	160
+JO104_CKAN_5902605E6E	https://yamaguchi-opendata.jp/ckan	0f8ef230-4046-4777-903a-aa4f23a2ffe6	8	地域名	OK	8	8
+JO104_CKAN_5949FDBC9B	https://yamaguchi-opendata.jp/ckan	b6ae0345-c2dc-4e88-b18b-560def121788	23		OK	23	23
+JO104_CKAN_59A77AD338	https://catalog.dataplatform-yamanashi.jp	87f059c3-bdb4-41c4-887a-65a29ff14976	10		OK	10	10
+JO104_CKAN_59B484EE01	https://catalog.dataplatform-yamanashi.jp	a4cc1ef0-dd3e-44c2-b660-a2f3d344864c	30	地域名	OK	30	30
+JO104_CKAN_59C5AD0A41	https://yamaguchi-opendata.jp/ckan	6521261c-a5f1-45d1-a48b-1535e70c4147	33	町丁目（発生地）	OK	33	33
+JO104_CKAN_5A3DDF95E3	https://yamaguchi-opendata.jp/ckan	34252806-b5c0-466b-8622-af2a1ee093f3	1035	町丁目（発生地）	OK	1035	1035
+JO104_CKAN_5A59EE7D55	https://yamaguchi-opendata.jp/ckan	60604f5a-98fb-4b66-b483-5ca88a2b5312	4	名称	OK	4	4
+JO104_CKAN_5AEDF4DB27	https://yamaguchi-opendata.jp/ckan	5f8292d7-6516-43a8-a5b6-f27fbbb43d6e	21	名称	OK	21	21
+JO104_CKAN_5C15A14359	https://yamaguchi-opendata.jp/ckan	2adbee55-6dc1-4ab3-942a-b00e1acd2d3c	18	どんなことを伝える情報ですか？	OK	18	18
+JO104_CKAN_5C520104B4	https://yamaguchi-opendata.jp/ckan	b9e4705b-7c3d-486d-ae63-b821a074fa76	3910	名称	OK	3000	3001
+JO104_CKAN_5C5E766F24	https://yamaguchi-opendata.jp/ckan	31781b9e-9f45-48c0-8e60-57f44daed8df	33	名称	OK	33	33
+JO104_CKAN_5C6563A737	https://yamaguchi-opendata.jp/ckan	f54de11f-e494-4150-951c-e8799888d492	97	町丁目（発生地）	OK	97	97
+JO104_CKAN_5CC4937A48	https://yamaguchi-opendata.jp/ckan	c7a3f8b7-a659-4070-a7b2-acb30f040dde	8		OK	8	8
+JO104_CKAN_5CF096FE03	https://catalog.dataplatform-yamanashi.jp	00e2453d-009e-489d-ac7c-be689ba50c56	20	名称	OK	20	20
+JO104_CKAN_5CFDA195E2	https://catalog.dataplatform-yamanashi.jp	33769a50-a1c3-45a6-b816-9edfa4d56033	12	年・月	OK	12	12
+JO104_CKAN_5DD6731EE7	https://catalog.dataplatform-yamanashi.jp	742fda1a-2984-43ca-8935-fc279a25ed96	316	イベント名	OK	316	316
+JO104_CKAN_5E1E6A573C	https://yamaguchi-opendata.jp/ckan	a6f78dc8-0e3b-4038-9037-a4f3757c94f5	13	名称	OK	13	13
+JO104_CKAN_5E37E13BF7	https://yamaguchi-opendata.jp/ckan	e6b7d4c9-fb1d-4b74-a77a-2c8652046eeb	6	地域名	OK	6	6
+JO104_CKAN_5E4380D6B9	https://catalog.dataplatform-yamanashi.jp	733022be-c504-430f-b829-9a2a5f01c451	15	山梨_2022	OK	15	15
+JO104_CKAN_5EDFCC86BC	https://catalog.dataplatform-yamanashi.jp	0f0ddd9c-3b4d-458a-b238-910b4c566cfb	48	地域名	OK	48	48
+JO104_CKAN_5F1E5B4042	https://yamaguchi-opendata.jp/ckan	2be2c986-c1cf-4d9d-aaec-f23ecf962fa1	560	名称	OK	560	560
+JO104_CKAN_5F82980FF2	https://catalog.dataplatform-yamanashi.jp	784f7b1c-f0c2-4998-b24b-988ba6d0737c	60	属性	OK	60	60
+JO104_CKAN_6096974854	https://yamaguchi-opendata.jp/ckan	c2438cd2-11b5-4eab-a30c-65d84fac3e31	18	どんなことを伝える情報ですか？	OK	18	18
+JO104_CKAN_60CA3A3FD2	https://catalog.data.metro.tokyo.lg.jp	55e02b06-f13a-4609-8592-cb1d2f1cbec9	11328		OK	3000	3001
+JO104_CKAN_61784DE5EE	https://yamaguchi-opendata.jp/ckan	55eb25d2-47be-4f30-bcf5-3b4f0d5b39e1	14	名称	OK	14	14
+JO104_CKAN_6188B3C378	https://yamaguchi-opendata.jp/ckan	e818678c-1bc1-4920-9e2e-e01f6f6d97f9	59	35000_山口県	OK	59	59
+JO104_CKAN_61A42C0746	https://catalog.dataplatform-yamanashi.jp	39e6319b-e648-4501-8852-a905ddba0819	240		OK	240	240
+JO104_CKAN_61EF5117E9	https://yamaguchi-opendata.jp/ckan	d8b6fe76-32b7-4d72-a3c0-b8df66db5184	792	名称	OK	792	792
+JO104_CKAN_624A322783	https://yamaguchi-opendata.jp/ckan	a9793a56-c7e5-4527-a682-b4d6b9f43973	248	防災行政無線_名称	OK	248	248
+JO104_CKAN_630A256825	https://catalog.dataplatform-yamanashi.jp	4bb6714a-28aa-447d-8dce-bfd774cc2b99	64	項目	OK	64	64
+JO104_CKAN_630D0AB97B	https://catalog.dataplatform-yamanashi.jp	aac65c2d-9213-4f1c-92aa-7f6117110e92	15	山梨_2025	OK	15	15
+JO104_CKAN_630EBEFB9F	https://catalog.dataplatform-yamanashi.jp	a70df9cc-8514-4dd9-8fdf-47f10bf969a4	598	項目	OK	598	598
+JO104_CKAN_63223003F5	https://catalog.dataplatform-yamanashi.jp	069a063f-bc37-4568-876a-973d05ec7e2f	60	名称	OK	60	60
+JO104_CKAN_632C16ED71	https://yamaguchi-opendata.jp/ckan	d32b7be2-d3e4-429e-978a-59e067f61f51	29	市町村名	OK	29	29
+JO104_CKAN_6396F2E216	https://catalog.dataplatform-yamanashi.jp	0015ef44-0ced-467d-9a9c-d8ece38c3d55	75	地域名	OK	75	75
+JO104_CKAN_63C41B8C12	https://catalog.dataplatform-yamanashi.jp	4c31c589-e31e-4253-a35b-1527df950fa8	22	項目	OK	22	22
+JO104_CKAN_6410FEC628	https://catalog.data.metro.tokyo.lg.jp	2efcac38-c96e-4125-96ae-3e32dd82a970	3156		OK	3000	3001
+JO104_CKAN_64275B8E93	https://yamaguchi-opendata.jp/ckan	053309f7-8384-48ea-9e45-e45410895e67	22	地域名	OK	22	22
+JO104_CKAN_643BE18444	https://catalog.dataplatform-yamanashi.jp	4a3d7162-a670-403e-a186-5ef50e02a538	3605	年齢（各歳）	OK	3000	3001
+JO104_CKAN_6458DB80FD	https://opendata.city.minato.tokyo.jp	97880058-9504-4d87-8361-f24c470ad4b4	52	科目	OK	52	52
+JO104_CKAN_64AA4ED36A	https://ckan.hoda.jp	a713df03-a324-4741-9e7d-28f456bd8192	98		OK	98	98
+JO104_CKAN_6519708A7F	https://yamaguchi-opendata.jp/ckan	9d34b030-0633-438e-82ef-4000311d4cbf	736	ファイル_タイトル	OK	736	736
+JO104_CKAN_6533322036	https://yamaguchi-opendata.jp/ckan	04d701d2-06f3-440f-b963-2631531fb638	9	どんなことを伝える情報ですか？	OK	9	9
+JO104_CKAN_6544A4281F	https://yamaguchi-opendata.jp/ckan	81610fff-156b-4697-b8f0-d0559d5da26c	24	名称	OK	24	24
+JO104_CKAN_65B10B2187	https://catalog.dataplatform-yamanashi.jp	5d5384df-1fb0-4613-bee5-44e0e638bcf4	148	項目	OK	148	148
+JO104_CKAN_65B2FE01A9	https://data.city.fukuyama.hiroshima.jp	f3ffc450-6048-4d5d-9f18-1ebe4202aa5f	1634	店名	OK	1634	1634
+JO104_CKAN_65CEF59F91	https://catalog.dataplatform-yamanashi.jp	1369334d-18aa-4c16-a439-0b1f95c86ea5	10		OK	10	10
+JO104_CKAN_65F4F183D2	https://catalog.dataplatform-yamanashi.jp	c8c46e44-a9e1-41ae-8577-b3d530e5456e	35	地域名	OK	35	35
+JO104_CKAN_66348BE645	https://catalog.dataplatform-yamanashi.jp	caebe7b8-dd93-42f7-ab14-2c4d0be7190f	24	年齢	OK	24	24
+JO104_CKAN_663EE1A302	https://catalog.dataplatform-yamanashi.jp	642001a1-a5f2-4e09-b4e1-9def35075568	260	収支項目	OK	260	260
+JO104_CKAN_673F03ED4E	https://catalog.dataplatform-yamanashi.jp	5bb3fe8f-2b19-4559-beb6-c24e31e34505	48	地域名	OK	48	48
+JO104_CKAN_6768D21068	https://catalog.dataplatform-yamanashi.jp	d76eb0d4-bde6-4f5b-a96d-d1d618cd920d	14	罪種	OK	14	14
+JO104_CKAN_679341D158	https://catalog.dataplatform-yamanashi.jp	5cc5815e-887c-495a-9da9-4bbf26fb9133	91		OK	91	91
+JO104_CKAN_67AABF2E66	https://yamaguchi-opendata.jp/ckan	5983cead-bec5-4654-ae17-e539069bcd72	2	名称	OK	2	2
+JO104_CKAN_67DB5F0719	https://yamaguchi-opendata.jp/ckan	9af07285-f400-4f22-bd9a-b079c35e6d8b	878	ゴミの品目	OK	878	878
+JO104_CKAN_6801927F86	https://yamaguchi-opendata.jp/ckan	ea0cd8bd-f2e3-41d3-8958-73dd98cb6633	9	名称	OK	9	9
+JO104_CKAN_6813D6D679	https://catalog.dataplatform-yamanashi.jp	4dd533c7-a79c-40f5-b772-a319a4cb48ee	20		OK	20	20
+JO104_CKAN_68AD40F84F	https://yamaguchi-opendata.jp/ckan	559a9ebf-f224-45ea-a2f3-02efd72d0de8	2106	名称	OK	2106	2107
+JO104_CKAN_68DC320F0D	https://yamaguchi-opendata.jp/ckan	632327f2-729a-4a33-b1b8-4aa864e6ba11	35	指数品目	OK	35	35
+JO104_CKAN_693415ED62	https://yamaguchi-opendata.jp/ckan	9d1cbb5e-76b3-471f-b5db-b0d92b277d2e	4	内容	OK	4	4
+JO104_CKAN_69B1683041	https://yamaguchi-opendata.jp/ckan	90a9c071-769b-40b3-b3c4-44f6584bc0fb	33	ファイル_タイトル	OK	33	33
+JO104_CKAN_69CC328962	https://yamaguchi-opendata.jp/ckan	44efb857-48c7-4a2e-9e99-61bf38f6f125	4247	営業者氏名	OK	3000	3001
+JO104_CKAN_6A0031C24F	https://gifu-opendata.pref.gifu.lg.jp	8a70f208-9755-427c-bac4-94e1d22b8472	5712		OK	3000	3001
+JO104_CKAN_6A440F1BD1	https://catalog.dataplatform-yamanashi.jp	f9037ce2-f756-4bc6-91d2-f6f9a547b3b4	30	地域名	OK	30	30
+JO104_CKAN_6A4B69DD39	https://catalog.dataplatform-yamanashi.jp	224e7b75-004e-45dc-9cdf-f9f254302863	276		OK	276	276
+JO104_CKAN_6A6D7AF21F	https://catalog.dataplatform-yamanashi.jp	daddef12-7638-4443-9bc5-85449ce2dd92	48	地域名	OK	48	48
+JO104_CKAN_6A902DF594	https://yamaguchi-opendata.jp/ckan	bab2b991-d322-4c99-92f3-cbba9dd70845	13	名称	OK	13	13
+JO104_CKAN_6AB3743B81	https://catalog.dataplatform-yamanashi.jp	a7ec4bf7-08db-4f2b-a21b-74313cfa0f7f	195		OK	195	195
+JO104_CKAN_6AB8C69184	https://catalog.dataplatform-yamanashi.jp	5160bbf6-3c20-4748-90e6-be3c8f7ebab7	36	地域名	OK	36	36
+JO104_CKAN_6ADF2F89A1	https://catalog.dataplatform-yamanashi.jp	82e6dcaa-eb7e-4508-b76c-a0bbdd55ad53	344		OK	344	344
+JO104_CKAN_6BAC840367	https://yamaguchi-opendata.jp/ckan	97b01e28-1806-4dd6-a426-176a50cdb088	1017	介護サービス事業所名称	OK	1017	1017
+JO104_CKAN_6BEC7CB1D3	https://catalog.dataplatform-yamanashi.jp	27368535-b0d8-46e8-b5b6-012ab6fc2488	111		OK	111	111
+JO104_CKAN_6C81E2CBAF	https://catalog.dataplatform-yamanashi.jp	a8a49d3e-5ae4-4084-8149-714082d01fd9	33	地域名	OK	33	33
+JO104_CKAN_6C9E637ECA	https://catalog.dataplatform-yamanashi.jp	95b9945a-23af-487d-b4a4-796d3a1deb79	268		OK	268	268
+JO104_CKAN_6D5E6A558E	https://catalog.dataplatform-yamanashi.jp	ed7d0a17-0734-4f91-be71-8dc3bf65065f	33	地域名	OK	33	33
+JO104_CKAN_6DBB4F3832	https://catalog.dataplatform-yamanashi.jp	5210edbe-ae8e-4cf7-8882-35300f375bc9	344	属性	OK	344	344
+JO104_CKAN_6DDF239A95	https://yamaguchi-opendata.jp/ckan	647b19d3-a85c-4f43-b9ab-f1747302a66c	16	土のうステーション_名称	OK	16	16
+JO104_CKAN_6E47035790	https://yamaguchi-opendata.jp/ckan	7bde420d-5e97-4d30-b6ec-50b5adb1b771	95	赤ちゃんの駅_名称	OK	95	95
+JO104_CKAN_6E513BC902	https://yamaguchi-opendata.jp/ckan	b6ae4aff-c59e-4d8a-8531-95f0d2f1cc41	17	町丁目（発生地）	OK	17	17
+JO104_CKAN_6E58E077ED	https://catalog.dataplatform-yamanashi.jp	0587e20e-8ca0-461a-bb2d-bec76745114e	546		OK	546	546
+JO104_CKAN_6E78BBE9E1	https://catalog.data.metro.tokyo.lg.jp	11704585-4408-4d3b-adc6-fd5e3a3b2f14	38698	支払内容（件名）	OK	3000	3001
+JO104_CKAN_6EBB2A2E21	https://catalog.dataplatform-yamanashi.jp	391e453c-6018-4d59-80ee-99c5da14788b	67	地域名	OK	67	67
+JO104_CKAN_6EFC5B5FE6	https://catalog.dataplatform-yamanashi.jp	69a8f570-2a3a-4347-8be8-c13d09595a5b	102	市町村名	OK	102	102
+JO104_CKAN_6F436DBAA8	https://catalog.dataplatform-yamanashi.jp	dd4eb82d-31fc-4d85-b203-bfdbd229ff2f	611	項目	OK	611	611
+JO104_CKAN_6F4AB44F11	https://catalog.city.utsunomiya.tochigi.jp	44406189-9799-486f-a2df-e59e2cb50057	9	名称	OK	9	9
+JO104_CKAN_6FB08F567D	https://catalog.dataplatform-yamanashi.jp	8e3f187d-bf31-4b72-bba7-d49434eb0f59	48	地域	OK	48	48
+JO104_CKAN_6FD287EC31	https://catalog.dataplatform-yamanashi.jp	14c3c0fa-1fa4-43e6-bf89-8e4675d39508	68		OK	68	68
+JO104_CKAN_70A6B3C33B	https://yamaguchi-opendata.jp/ckan	44da6e6e-6584-4368-8b41-63eb1e212301	33	名称	OK	33	33
+JO104_CKAN_70D3489C2F	https://data.city.fukuyama.hiroshima.jp	255fbbb6-ff58-41ad-9d99-6a2147e590e3	13	営業所名称	OK	13	13
+JO104_CKAN_712E1E08EC	https://gifu-opendata.pref.gifu.lg.jp	8e6430fb-a534-4155-a24e-7bb27ca7317a	41	調査産業計	OK	41	41
+JO104_CKAN_71426B2431	https://catalog.dataplatform-yamanashi.jp	0cd4ebd7-77bd-40da-989b-473eb8958c67	546	項目	OK	546	546
+JO104_CKAN_717CA63684	https://yamaguchi-opendata.jp/ckan	3aa619d9-cc98-4b9b-82f7-c10c63bbb964	10	発生年月日	OK	10	10
+JO104_CKAN_71EA991774	https://yamaguchi-opendata.jp/ckan	5dccc223-4092-4af6-ac81-2b1e5b1b5270	25	名称	OK	25	25
+JO104_CKAN_7218525CD1	https://yamaguchi-opendata.jp/ckan	b89dd7f2-96ab-44b3-bfb1-5b1bf87741b6	29	介護サービス事業所名称	OK	29	29
+JO104_CKAN_722D3BABC4	https://catalog.dataplatform-yamanashi.jp	0a2f291f-5296-456a-aeab-933265573299	126		OK	126	126
+JO104_CKAN_72B48EBF60	https://yamaguchi-opendata.jp/ckan	a97f125e-7614-4b98-a294-5901a6b0318a	57	植物名	OK	57	57
+JO104_CKAN_73338322A1	https://yamaguchi-opendata.jp/ckan	43a801fd-dd2e-41ac-97c4-d68893b3b3d3	116	名称	OK	116	116
+JO104_CKAN_744227AAF5	https://yamaguchi-opendata.jp/ckan	37c307b4-562c-4e5e-901e-2be85dea4d64	38	面積	OK	38	38
+JO104_CKAN_7471DF8EFB	https://catalog.dataplatform-yamanashi.jp	62f73208-3a85-4db8-81a1-aa3b51c38213	344	属性	OK	344	344
+JO104_CKAN_74BDA22DAA	https://catalog.dataplatform-yamanashi.jp	25427834-ee67-45b9-b643-e63f6838a454	70	項目	OK	70	70
+JO104_CKAN_74E1614A05	https://yamaguchi-opendata.jp/ckan	0c8839d6-b0fc-4239-a8c1-d7d753a252fb	260	介護サービス事業所名称	OK	260	260
+JO104_CKAN_766068F6C1	https://yamaguchi-opendata.jp/ckan	451f74cd-02fa-4d8b-be99-0e2da98314ee	10	公営駐輪場_名称	OK	10	10
+JO104_CKAN_771104A2AC	https://gifu-opendata.pref.gifu.lg.jp	16b59351-41bb-45da-a186-da2aff50e58a	45	名称	OK	45	45
+JO104_CKAN_7789D24335	https://catalog.dataplatform-yamanashi.jp	c8dba3ef-08db-4d41-a54d-60892e436f59	30	地域名	OK	30	30
+JO104_CKAN_779314ABB2	https://yamaguchi-opendata.jp/ckan	76de0202-b75c-403d-9ef0-fbc64753cd86	867	町丁目（発生地）	OK	867	867
+JO104_CKAN_7796FBC9A6	https://data.data4citizen.jp	c4f67f35-cfe7-4e12-948d-50fa164b44b7	36		OK	36	36
+JO104_CKAN_779BB3D3D0	https://catalog.dataplatform-yamanashi.jp	506326a7-06f8-44ac-9a17-ccbde68df04a	73		OK	73	73
+JO104_CKAN_77A8CC1568	https://yamaguchi-opendata.jp/ckan	9634da58-64a2-4a7b-96c3-fed51c04d110	1105		OK	1105	1105
+JO104_CKAN_7807417953	https://catalog.dataplatform-yamanashi.jp	5e44f15a-a265-42d9-904b-60d74ad2a8b6	40	名称	OK	40	40
+JO104_CKAN_7865BFEE89	https://yamaguchi-opendata.jp/ckan	d58d0f23-4fb4-4681-b4a9-6eb1b67ecc1e	43		OK	43	43
+JO104_CKAN_78AA586F14	https://yamaguchi-opendata.jp/ckan	bd28a762-083e-441c-9124-9df306a69a50	10	名称	OK	10	10
+JO104_CKAN_78F34E9166	https://catalog.dataplatform-yamanashi.jp	b04c0186-754d-4a4b-8b54-3a853e72c2a0	22	項目	OK	22	22
+JO104_CKAN_78F6BDF7D6	https://catalog.dataplatform-yamanashi.jp	6d879a0a-5af1-4fdf-86fc-770e2b11e9b0	111		OK	111	111
+JO104_CKAN_7945C24194	https://yamaguchi-opendata.jp/ckan	e3b01552-37c7-4453-9111-c742324a17ac	380	契約の名称又は物品の名称及び数量	OK	380	380
+JO104_CKAN_797360E385	https://catalog.dataplatform-yamanashi.jp	7fb82b02-1192-436d-a4bb-05004f4be645	455		OK	455	455
+JO104_CKAN_79748EC5C0	https://catalog.dataplatform-yamanashi.jp	13564960-94e8-4669-a05c-e4447618b624	111		OK	111	111
+JO104_CKAN_798DA4B9ED	https://yamaguchi-opendata.jp/ckan	d0479a63-9b3e-4179-9390-3721ee26f2bb	32	町丁目（発生地）	OK	32	32
+JO104_CKAN_7A8FF7842C	https://yamaguchi-opendata.jp/ckan	2b696c49-6e07-44cf-989f-4ac455a32cfb	63	名称	OK	63	63
+JO104_CKAN_7A9E350812	https://catalog.dataplatform-yamanashi.jp	d491bd20-52d2-4289-a73d-b11e419758bb	108	市町村名	OK	108	108
+JO104_CKAN_7B18C47A6F	https://catalog.dataplatform-yamanashi.jp	dd7f021d-18d8-4f9e-a9e3-38cdb0275538	16	年齢	OK	16	16
+JO104_CKAN_7B2A6EB541	https://yamaguchi-opendata.jp/ckan	0644fe20-1df3-42d0-a976-ed0d85b7ff74	85	名称	OK	85	85
+JO104_CKAN_7B9AB93BC8	https://catalog.dataplatform-yamanashi.jp	96429832-7bd9-421a-9442-fe6f26356a59	3417		OK	3000	3001
+JO104_CKAN_7C0C0EF30A	https://yamaguchi-opendata.jp/ckan	a229fff9-4b09-4edd-bc32-7569805291f0	32	防災行政無線_名称	OK	32	32
+JO104_CKAN_7C0ED79AA9	https://yamaguchi-opendata.jp/ckan	8de486cc-3e2c-4460-b169-c59acd40e0f8	14	名称	OK	14	14
+JO104_CKAN_7C260059A6	https://catalog.city.kobe.lg.jp	e25a3641-f3ab-428e-b519-434d0690d734	4788		OK	3000	3001
+JO104_CKAN_7C33B9F481	https://yamaguchi-opendata.jp/ckan	c40a746f-215b-4ad4-bc6a-f2aec97dc72a	16	名称	OK	16	16
+JO104_CKAN_7C3D1D147D	https://catalog.dataplatform-yamanashi.jp	9d8b5258-9281-428f-9915-258da0cfac96	3315		OK	3000	3001
+JO104_CKAN_7C629BA9A6	https://catalog.dataplatform-yamanashi.jp	3c24f570-bd2a-46c6-9ee0-5ff9efb8b487	32	学校名	OK	32	32
+JO104_CKAN_7CAA3D4C58	https://catalog.dataplatform-yamanashi.jp	f5a59fee-7a08-4eb4-b3d3-6c15183e1bee	840		OK	840	840
+JO104_CKAN_7CF9680CBF	https://catalog.dataplatform-yamanashi.jp	4ab257b9-2258-4bc9-a7cc-d6ddc1dbfea9	1675		OK	1675	1675
+JO104_CKAN_7D592889FC	https://catalog.dataplatform-yamanashi.jp	27de583b-0b5f-422e-9efc-800efa4ef386	1122	項目	OK	1122	1122
+JO104_CKAN_7DB3A642E9	https://catalog.dataplatform-yamanashi.jp	89152a33-3947-408d-9c5a-0fa853a2b177	11098		OK	3000	3001
+JO104_CKAN_7DDF6E0858	https://yamaguchi-opendata.jp/ckan	200a5d6d-e703-459b-a0da-ac582dbe7fea	7	管轄交番・駐在所（発生地）	OK	7	7
+JO104_CKAN_7E1AC4FBE3	https://catalog.dataplatform-yamanashi.jp	d14cb045-c200-45f7-95f7-093e05b2945d	14	罪種	OK	14	14
+JO104_CKAN_7E2223830B	https://catalog.dataplatform-yamanashi.jp	3bda285f-ebee-44fa-9909-9e864a168b9f	51	昭和５５年	OK	51	51
+JO104_CKAN_7E3B7A39A9	https://yamaguchi-opendata.jp/ckan	5e0ce6b5-1c1a-4b94-b35c-77883b844dcf	1035	町丁目（発生地）	OK	1035	1035
+JO104_CKAN_7E538D9849	https://catalog.dataplatform-yamanashi.jp	35c13c96-0d39-4945-9568-b6c730ceddde	69	属性	OK	69	69
+JO104_CKAN_7E63713695	https://catalog.dataplatform-yamanashi.jp	9567b4cb-2adc-43d1-94e7-f78992995219	13		OK	13	13
+JO104_CKAN_7EEED56D72	https://catalog.data.metro.tokyo.lg.jp	a3e96eae-35ae-467b-9a49-4160506ecb35	83	件名	OK	83	83
+JO104_CKAN_7EF61427DB	https://yamaguchi-opendata.jp/ckan	169bd1c0-9bce-4d4a-8489-0eb0a78aacba	71	名称	OK	71	71
+JO104_CKAN_7F21CCD215	https://catalog.dataplatform-yamanashi.jp	2f10a930-e73d-40dd-90ab-2c0b127506d3	10	名称	OK	10	10
+JO104_CKAN_7F27391BAB	https://yamaguchi-opendata.jp/ckan	b957e51a-8fbb-4f11-8308-ec269ab55c0b	14	どんなことを伝える情報ですか？	OK	14	14
+JO104_CKAN_80A2F6A1D3	https://yamaguchi-opendata.jp/ckan	e17a101f-8dd2-4e7b-9833-04dd48e2cbd8	939	名称	OK	939	939
+JO104_CKAN_80F31222CB	https://yamaguchi-opendata.jp/ckan	33494eb6-d4f4-48bf-8882-740b13b3ec6a	15	名称	OK	15	15
+JO104_CKAN_81196F1980	https://catalog.dataplatform-yamanashi.jp	ec330229-e52a-4b12-b0d0-045a80a59759	635		OK	635	635
+JO104_CKAN_81420AC281	https://yamaguchi-opendata.jp/ckan	938da1a8-9c60-4a97-993f-39bb345bfd35	60	名称	OK	60	60
+JO104_CKAN_8149FB966C	https://yamaguchi-opendata.jp/ckan	6d4b7764-dc11-49b7-b8aa-a06eefefe4f0	65	危険場所	OK	65	65
+JO104_CKAN_819189D3FD	https://catalog.dataplatform-yamanashi.jp	d35a59af-4edd-4fc0-af32-90d6427d8953	71		OK	71	71
+JO104_CKAN_819B9B375F	https://catalog.dataplatform-yamanashi.jp	2378f5a1-08a2-488f-9008-a325e2da636d	35	地域名	OK	35	35
+JO104_CKAN_81A850631B	https://yamaguchi-opendata.jp/ckan	40c8d550-0ea6-4186-ba43-3c3f30a40e30	20	名称	OK	20	20
+JO104_CKAN_81D15D1D59	https://catalog.dataplatform-yamanashi.jp	1ccd291d-1ae8-4e9c-9b40-e1d1754a5c80	83		OK	83	83
+JO104_CKAN_81FC3107DA	https://catalog.dataplatform-yamanashi.jp	ff087268-e80a-41a5-94f9-f386fd8042e0	335		OK	335	335
+JO104_CKAN_824C34C488	https://catalog.dataplatform-yamanashi.jp	d6f70f87-7f29-4bdc-88e0-9d31da6b3681	201		OK	201	201
+JO104_CKAN_825AB8D14A	https://yamaguchi-opendata.jp/ckan	61fe438b-b864-4227-b83d-ba2bdebc130a	6	町丁目（発生地）	OK	6	6
+JO104_CKAN_827438109B	https://catalog.dataplatform-yamanashi.jp	1c00f67e-1270-4a73-b46f-e046357fa43b	154	目撃時のクマ	OK	154	154
+JO104_CKAN_828CFC2681	https://catalog.dataplatform-yamanashi.jp	8da4bc6b-23fb-472f-8aa7-770e3d4b799a	2475	項目	OK	2475	2476
+JO104_CKAN_831AF9104F	https://catalog.dataplatform-yamanashi.jp	d2969f96-c619-4ac4-a3a6-f986ef594c2d	1175		OK	1175	1175
+JO104_CKAN_8390C683EF	https://yamaguchi-opendata.jp/ckan	1a8de16b-262f-47d0-bb03-4bcd2582f7d8	91	名称	OK	91	91
+JO104_CKAN_83A8BEAC9A	https://catalog.dataplatform-yamanashi.jp	dca2d07f-8819-4cd4-a275-57a76f780c69	48	地域名	OK	48	48
+JO104_CKAN_83AF4B2BF3	https://yamaguchi-opendata.jp/ckan	da86bfad-b90e-4079-bc48-22718c53316e	196	名称	OK	196	196
+JO104_CKAN_83CFE2860B	https://catalog.dataplatform-yamanashi.jp	d38c1898-b2b4-4bfe-9e56-b50f2c26d49a	522		OK	522	522
+JO104_CKAN_8407503900	https://catalog.dataplatform-yamanashi.jp	6928aeee-6eaf-45ef-96ea-4430b741f0cd	455		OK	455	455
+JO104_CKAN_8409FD2C76	https://catalog.dataplatform-yamanashi.jp	bb4ba5d4-20f4-4f6f-b016-92e9cfc43d77	1248		OK	1248	1248
+JO104_CKAN_8427D65DCF	https://catalog.dataplatform-yamanashi.jp	fb84c660-0911-4b14-8822-177058edd087	162		OK	162	162
+JO104_CKAN_842E9AED63	https://catalog.dataplatform-yamanashi.jp	56ad1d48-34a5-479e-bad8-88877a21aca1	504	産業名_中分類	OK	504	504
+JO104_CKAN_845A61B530	https://yamaguchi-opendata.jp/ckan	2e5c0d78-c79c-4bc2-943b-d457c9f893d1	3	公営駐車場_名称	OK	3	3
+JO104_CKAN_84C825C045	https://catalog.dataplatform-yamanashi.jp	22dfa980-05d4-4095-b266-8bf0aa2cf271	35	地域名	OK	35	35
+JO104_CKAN_84E1BC341B	https://catalog.dataplatform-yamanashi.jp	670bc1a1-44d4-4cde-91b4-0384d30d34df	76	地域名	OK	76	76
+JO104_CKAN_84EF36199B	https://yamaguchi-opendata.jp/ckan	0da3f24f-0926-4c21-aee6-5de0f11ede79	4	受付番号	OK	4	4
+JO104_CKAN_859655E347	https://yamaguchi-opendata.jp/ckan	852707b1-5c4e-4aaa-acf7-a879b74c2d08	30	市町村名	OK	30	30
+JO104_CKAN_859A4DE9AE	https://catalog.dataplatform-yamanashi.jp	3f05ff96-5d39-4b51-b276-3c8568c7d8a8	1585		OK	1585	1585
+JO104_CKAN_85AD89886A	https://catalog.dataplatform-yamanashi.jp	7d8c8232-904c-4f6b-b422-661288d45602	42	地域名	OK	42	42
+JO104_CKAN_85D1110C1B	https://catalog.dataplatform-yamanashi.jp	d2b3ad41-10b4-4cfb-a8b9-4cc48206650e	24	年齢	OK	24	24
+JO104_CKAN_86465D4E0E	https://catalog.dataplatform-yamanashi.jp	364c526a-d227-468d-84c7-d65f050fc107	662	項 目 名	OK	662	662
+JO104_CKAN_8646C930A3	https://catalog.dataplatform-yamanashi.jp	6e8b4408-aa62-4cd4-89a4-4a689102815f	203		OK	203	203
+JO104_CKAN_86678F621C	https://yamaguchi-opendata.jp/ckan	7bd1980f-4a88-4386-85b6-cf017bd9adba	29	町丁目（発生地）	OK	29	29
+JO104_CKAN_86827AE350	https://yamaguchi-opendata.jp/ckan	227b3891-9c41-4b3d-ac77-10f033ceac6d	2	391 ソフトウェア業	OK	2	2
+JO104_CKAN_86D8367129	https://catalog.dataplatform-yamanashi.jp	7b46fac0-7f07-4680-b017-1d6bdc36486d	268		OK	268	268
+JO104_CKAN_86FD1FBEC1	https://catalog.dataplatform-yamanashi.jp	29220edf-b712-465c-bec1-ff47cb575278	27	年齢	OK	27	27
+JO104_CKAN_8731173267	https://yamaguchi-opendata.jp/ckan	527187e0-5ed8-42d4-945a-4fd4d656fa27	19	公共機関_名称	OK	19	19
+JO104_CKAN_8777F288A9	https://catalog.dataplatform-yamanashi.jp	20347315-6ae3-4bfc-a4b8-824df01dfdf8	316		OK	316	316
+JO104_CKAN_87ACF21692	https://yamaguchi-opendata.jp/ckan	01094b27-1e46-40c0-a18c-8f955d5a03c4	2	名称	OK	2	2
+JO104_CKAN_87C9848C35	https://catalog.dataplatform-yamanashi.jp	7118bc81-1b95-4eb4-a1bd-76e8ad6d6575	455		OK	455	455
+JO104_CKAN_87D2844058	https://ckan.hoda.jp	da3b08d8-ff71-4bd1-855d-d95bf7d1f7ea	1408		OK	1408	1408
+JO104_CKAN_88315DBAE1	https://yamaguchi-opendata.jp/ckan	1bb73343-fc98-48f0-a498-f4124010bf7e	15	管轄交番・駐在所（発生地）	OK	15	15
+JO104_CKAN_8860D929BB	https://catalog.city.kobe.lg.jp	01e5875c-0410-4a87-87de-9a9ab9d34bd5	6480		OK	3000	3001
+JO104_CKAN_88A49E12BD	https://yamaguchi-opendata.jp/ckan	78b3cb07-770d-4330-bd15-f158c6d67f56	119	投票区名	OK	119	119
+JO104_CKAN_88CF04C51D	https://catalog.dataplatform-yamanashi.jp	23469768-b148-417f-943e-42478429dce8	585		OK	585	585
+JO104_CKAN_88E66D8923	https://yamaguchi-opendata.jp/ckan	58a26b6a-616d-4111-881c-c809f40b083f	5	公営駐車場_名称	OK	5	5
+JO104_CKAN_8909F3DECA	https://yamaguchi-opendata.jp/ckan	de4acc95-1fb8-4cf1-8f32-69abf0a5eb8f	1476	ゴミの分別方法_ID	OK	1476	1476
+JO104_CKAN_89470F1974	https://catalog.dataplatform-yamanashi.jp	67fc4a21-983f-411d-8847-f8910fda4221	312		OK	312	312
+JO104_CKAN_89CAB0328C	https://yamaguchi-opendata.jp/ckan	da6fe05b-cee2-43c2-aebe-266453806ec7	1130		OK	1130	1130
+JO104_CKAN_8A0774C164	https://yamaguchi-opendata.jp/ckan	35030694-4f09-44b1-948b-f6e4b92c25d2	23	市町	OK	23	23
+JO104_CKAN_8A4D56B15C	https://yamaguchi-opendata.jp/ckan	3c1bbedc-705c-4059-973d-3facd2a9725a	11	町丁目（発生地）	OK	11	11
+JO104_CKAN_8A740901AE	https://yamaguchi-opendata.jp/ckan	26efb718-7290-4176-b423-b71b67398e13	146	名称	OK	146	146
+JO104_CKAN_8A94B4AFB6	https://yamaguchi-opendata.jp/ckan	5d2e7039-4774-4ed1-9226-2a52e0616150	147	名称	OK	147	147
+JO104_CKAN_8AFDB747E3	https://catalog.dataplatform-yamanashi.jp	d24ad7b1-d09f-4094-8396-de01402b606e	190		OK	190	190
+JO104_CKAN_8B60F9468D	https://catalog.dataplatform-yamanashi.jp	7e6c0d8e-11c0-4836-a9df-6fa07150f8e9	33	地域名	OK	33	33
+JO104_CKAN_8B8DE0EDDE	https://catalog.dataplatform-yamanashi.jp	e4cfcde5-f573-4c7d-a4fd-b8306bc681b5	19	産業	OK	19	19
+JO104_CKAN_8B9FADA1AD	https://catalog.dataplatform-yamanashi.jp	e916d3ee-a42a-4ec9-9f36-421f3b4367ed	14	罪種	OK	14	14
+JO104_CKAN_8BC4753D18	https://catalog.dataplatform-yamanashi.jp	4dd79125-1626-4572-a1ec-d37a6fb55116	240		OK	240	240
+JO104_CKAN_8BE2424801	https://yamaguchi-opendata.jp/ckan	10445c98-cac8-42c9-bded-d59d85782771	28	名称	OK	28	28
+JO104_CKAN_8C28C7FACD	https://yamaguchi-opendata.jp/ckan	f8887b9f-3077-451c-946d-f1d9827a5daf	6	公営駐輪場_名称	OK	6	6
+JO104_CKAN_8C836A62EB	https://yamaguchi-opendata.jp/ckan	9f61cecf-7fcb-4afb-9bb2-b26d76c4ac6c	4	名称	OK	4	4
+JO104_CKAN_8C94C97973	https://catalog.dataplatform-yamanashi.jp	365daafd-e121-4ad3-8f32-76387855d3bf	69	属性	OK	69	69
+JO104_CKAN_8DDFD3FEF4	https://yamaguchi-opendata.jp/ckan	50f79c55-aa5a-4cfd-92a1-f4b1bff307da	24	歴代市長一覧_氏名	OK	24	24
+JO104_CKAN_8DFDE607DA	https://catalog.dataplatform-yamanashi.jp	611a2641-7f80-4c34-8766-e9e4539baa2a	504	産業名_中分類	OK	504	504
+JO104_CKAN_8ECE67A575	https://catalog.dataplatform-yamanashi.jp	15692ed4-5db9-461f-b599-5874bc05608c	24	区分	OK	24	24
+JO104_CKAN_8ED5DAE4A1	https://catalog.dataplatform-yamanashi.jp	36354323-4de1-446e-ae1d-28c2f97066b7	60	属性	OK	60	60
+JO104_CKAN_8EF798AAE0	https://yamaguchi-opendata.jp/ckan	3309ba37-9bc7-4710-8df3-74ccf09cd981	6	名称	OK	6	6
+JO104_CKAN_8F17185764	https://catalog.dataplatform-yamanashi.jp	9e2949ea-8a56-40c5-a31f-b320e70578bb	66		OK	66	66
+JO104_CKAN_8F1D983314	https://catalog-data.city.kanazawa.ishikawa.jp	c2c134ae-400b-4786-8c9d-5eebab3ecc0a	10000	ID	OK	3000	3001
+JO104_CKAN_8F49ACA545	https://catalog.dataplatform-yamanashi.jp	3f7f22cb-d15a-4f6a-8627-49bb8f503f5c	12		OK	12	12
+JO104_CKAN_8F626EEDE1	https://yamaguchi-opendata.jp/ckan	2ef1ddc6-49d9-4919-8ed6-3bb931111595	7	項目	OK	7	7
+JO104_CKAN_8F65AC2EAF	https://yamaguchi-opendata.jp/ckan	228c7f3e-d124-44a8-a89e-7a8dbc254e1a	107		OK	107	107
+JO104_CKAN_904D305704	https://catalog.dataplatform-yamanashi.jp	da6c19ed-9950-44f8-bfa1-77f0b1b02132	48	地域	OK	48	48
+JO104_CKAN_90EF8BB6C1	https://catalog.dataplatform-yamanashi.jp	93e7770a-c642-431f-ba01-376c7c75495e	3216		OK	3000	3001
+JO104_CKAN_915F2CC9FD	https://yamaguchi-opendata.jp/ckan	e57cf0e8-22a1-427c-982e-92ed1dc43e02	751	名称	OK	751	751
+JO104_CKAN_920E527469	https://catalog.dataplatform-yamanashi.jp	e71d28b2-bcba-4fac-ae8e-bf98a9e97dee	12	年・月	OK	12	12
+JO104_CKAN_920FFE690F	https://catalog.dataplatform-yamanashi.jp	6c196269-965b-4fce-9715-cec7c97db20f	51	昭和４５年	OK	51	51
+JO104_CKAN_9232239262	https://catalog.dataplatform-yamanashi.jp	d32fd496-dcbb-4c71-a96d-c5560d89ab59	48	地域名	OK	48	48
+JO104_CKAN_92EEEEC0E3	https://catalog.dataplatform-yamanashi.jp	399111f0-1da9-4405-a0e3-0db230551ddb	540		OK	540	540
+JO104_CKAN_9355D6BE55	https://catalog.dataplatform-yamanashi.jp	9b5b89e1-b055-469c-bd54-35e33de4ad53	64	項目	OK	64	64
+JO104_CKAN_93575F944B	https://yamaguchi-opendata.jp/ckan	7f2f7b7c-48de-4c41-86ae-bef45da8aeaa	1118		OK	1118	1118
+JO104_CKAN_93B3EC59A9	https://yamaguchi-opendata.jp/ckan	03e1e266-5049-4703-b1e0-e7089be7b9fc	12	学校名	OK	12	12
+JO104_CKAN_94721A6DB9	https://catalog.dataplatform-yamanashi.jp	c7eeeb49-9034-41dd-8a5f-a33f8e589b9e	48	地域	OK	48	48
+JO104_CKAN_948A469E24	https://gifu-opendata.pref.gifu.lg.jp	118874dd-7859-4dba-8885-63a9ac27d47b	5712		OK	3000	3001
+JO104_CKAN_94C8AD6A4A	https://catalog.dataplatform-yamanashi.jp	0d06fccb-27a6-4cb6-af87-acd816220a29	72		OK	72	72
+JO104_CKAN_94DADF141A	https://catalog.dataplatform-yamanashi.jp	4a3b33a4-363f-41d2-a618-6dd5009697a8	68		OK	68	68
+JO104_CKAN_952C4B0955	https://catalog.dataplatform-yamanashi.jp	674d98ca-d975-458b-be8d-2b9499a5ec86	32	施設名	OK	32	32
+JO104_CKAN_95B7D71EBD	https://catalog.dataplatform-yamanashi.jp	c6c78193-12ee-40db-a8dc-df3a3319a3fa	116		OK	116	116
+JO104_CKAN_95E84B4734	https://yamaguchi-opendata.jp/ckan	cd45dcf3-32cf-4f1d-ad14-b4340e38d507	22	発生時間	OK	22	22
+JO104_CKAN_96722EF3C1	https://catalog.dataplatform-yamanashi.jp	4019f267-f073-4041-b6a6-b85b449be3e2	201		OK	201	201
+JO104_CKAN_96B625550C	https://yamaguchi-opendata.jp/ckan	e6e75129-ebd2-45c5-b794-0b0fdb104104	20	執行年月日	OK	20	20
+JO104_CKAN_97109E153F	https://ckan.hoda.jp	2156fd54-a246-477a-a133-6bdfb3e96511	49		OK	49	49
+JO104_CKAN_973F16A13B	https://yamaguchi-opendata.jp/ckan	4bc1ac56-5e10-4008-bc09-aa8b50690c01	75	名称	OK	75	75
+JO104_CKAN_9756E0C290	https://catalog.data.metro.tokyo.lg.jp	99e25d22-6e62-46b0-92e1-bb443ca8ad1a	202	地域名	OK	202	202
+JO104_CKAN_9772E94D41	https://yamaguchi-opendata.jp/ckan	0f5e1970-b9e2-4e5f-940a-bbae10b98ebb	268	名称	OK	268	268
+JO104_CKAN_979820FDB9	https://yamaguchi-opendata.jp/ckan	d8091449-3938-41ce-bfe3-0553d9956f33	110	町丁目（発生地）	OK	110	110
+JO104_CKAN_97B2E1B771	https://catalog.dataplatform-yamanashi.jp	f386263e-344b-4ef2-89b6-b20f3ef921d0	15	山梨_2023	OK	15	15
+JO104_CKAN_97CEDD8943	https://yamaguchi-opendata.jp/ckan	fde8a0d2-db94-46b2-87d6-30bb8f2a079d	568	名称	OK	568	568
+JO104_CKAN_98918EC980	https://ckan.pf-sapporo.jp	88f70c2b-93d1-413e-90a8-13eebca8a338	10	統計結果	OK	10	10
+JO104_CKAN_98ECBE0E2A	https://catalog.dataplatform-yamanashi.jp	2fbde7e2-606d-41be-8941-c1251808b824	54	昭和３５年	OK	54	54
+JO104_CKAN_98F901A369	https://catalog.dataplatform-yamanashi.jp	b78f3976-40f8-441f-9d92-c9539248f9ff	48	地域名	OK	48	48
+JO104_CKAN_990D625F73	https://catalog.dataplatform-yamanashi.jp	f266265b-57d5-4609-8810-947d5e6f7322	91		OK	91	91
+JO104_CKAN_99670F5930	https://catalog.dataplatform-yamanashi.jp	13afa28d-8188-4948-82ec-ae31a3cdbe69	7	山岳名	OK	7	7
+JO104_CKAN_9983C55D43	https://yamaguchi-opendata.jp/ckan	0d80102c-67bc-42f8-ad16-c601836223cb	8		OK	8	8
+JO104_CKAN_99A997DDE0	https://yamaguchi-opendata.jp/ckan	ac1bdcab-c655-44f1-b091-d62d7f9ba332	120	町丁目（発生地）	OK	120	120
+JO104_CKAN_99DBDD5108	https://yamaguchi-opendata.jp/ckan	317f62bb-a59a-402a-9caf-6781ea948b6b	926	建物名等(方書)	OK	926	926
+JO104_CKAN_9A5017A78B	https://yamaguchi-opendata.jp/ckan	0a8b860f-0133-43ca-90d0-9e2e2dba6d7e	47	町丁目（発生地）	OK	47	47
+JO104_CKAN_9A8D1101FA	https://catalog.dataplatform-yamanashi.jp	a0f85671-5a62-4d9c-b0f3-325a32c2057b	36	地域名	OK	36	36
+JO104_CKAN_9B65AC8A74	https://catalog.dataplatform-yamanashi.jp	25538967-2ffe-47d4-90d7-7c2581d832bd	150	目撃時のクマ	OK	150	150
+JO104_CKAN_9BE0E1CC14	https://catalog.dataplatform-yamanashi.jp	d99fc19d-0a36-4277-bba3-b876362ebca0	117	属性	OK	117	117
+JO104_CKAN_9BF67BB381	https://yamaguchi-opendata.jp/ckan	60b8e78e-1a09-4775-a814-28a77978451f	20	教育機関_学校名	OK	20	20
+JO104_CKAN_9C0F97807F	https://catalog-data.city.kanazawa.ishikawa.jp	a78370aa-e32f-4861-8c41-358756c6f613	864	町丁名	OK	864	864
+JO104_CKAN_9C3A1ECA2E	https://catalog.dataplatform-yamanashi.jp	a40b823b-10a6-4ad7-be4d-2878946f8007	360		OK	360	360
+JO104_CKAN_9CCF40701C	https://yamaguchi-opendata.jp/ckan	6cbce156-8919-40c4-9a39-5567dcb92be7	99	名称	OK	99	99
+JO104_CKAN_9CD4AB542D	https://catalog.dataplatform-yamanashi.jp	910b8c62-1dab-4ee2-bf11-a1bbf856bc6b	326	学校名	OK	326	326
+JO104_CKAN_9D03A595F2	https://catalog.dataplatform-yamanashi.jp	7117343f-f6d6-496a-b7b1-8cdec37b0cd2	12		OK	12	12
+JO104_CKAN_9D08D611F2	https://catalog.dataplatform-yamanashi.jp	e0f5cba4-90a2-4ef2-a3e5-cda9b5f00692	49	地域名	OK	49	49
+JO104_CKAN_9D3460E698	https://yamaguchi-opendata.jp/ckan	b84bf558-a8c4-4019-8093-5e1218c671f7	35	市町村名	OK	35	35
+JO104_CKAN_9D5A5333CF	https://catalog.dataplatform-yamanashi.jp	d9fe8916-38bc-4ea5-b2b4-cde7f6340e07	71		OK	71	71
+JO104_CKAN_9DC8E336F0	https://yamaguchi-opendata.jp/ckan	17e8fd60-8dbb-4595-8702-099975ac5152	21		OK	21	21
+JO104_CKAN_9E01768C77	https://yamaguchi-opendata.jp/ckan	fd5d5f5f-45ef-4652-b90a-d6976b6a7dbe	22	どんなことを伝える情報ですか？	OK	22	22
+JO104_CKAN_9E5C8A10FD	https://yamaguchi-opendata.jp/ckan	99576d6e-3cc0-439d-a1fc-cb372c668574	26	名称	OK	26	26
+JO104_CKAN_9E6F965AC8	https://yamaguchi-opendata.jp/ckan	5ebc28c1-2646-459f-83f1-ed17525c9429	33		OK	33	33
+JO104_CKAN_9E8400D4FC	https://catalog.dataplatform-yamanashi.jp	951f484b-728a-44ae-b236-6d709ff09a14	144		OK	144	144
+JO104_CKAN_9EA971A890	https://catalog.dataplatform-yamanashi.jp	8fb6d568-4ec2-4b41-9cb2-ffaed8b7dd7d	102	市町村名	OK	102	102
+JO104_CKAN_9EB67CBE37	https://catalog.data.metro.tokyo.lg.jp	e63ccd0a-a63f-4fa4-a48d-8c20701cf7e1	117	保育園名	OK	117	117
+JO104_CKAN_9F1C455307	https://data.city.fukuyama.hiroshima.jp	6072e8a5-5a6d-4a0c-b137-75f28562f885	135	申請者＿申請者名	OK	135	135
+JO104_CKAN_9F282FBEAA	https://catalog.dataplatform-yamanashi.jp	3592494f-dfb8-4720-9c5a-77493a92eaa0	60	属性	OK	60	60
+JO104_CKAN_9F7430147B	https://catalog.dataplatform-yamanashi.jp	19824192-56c9-4c29-aeaa-4e8b7d1a38b1	111		OK	111	111
+JO104_CKAN_9FC3B3D439	https://catalog.dataplatform-yamanashi.jp	83dfe318-7e88-4f16-9f20-f1747d8f90f5	64	項目	OK	64	64
+JO104_CKAN_A00C4FEF54	https://yamaguchi-opendata.jp/ckan	4bb9efc8-954c-4db2-acd2-969cc97a87cd	705	町丁目（発生地）	OK	705	705
+JO104_CKAN_A04CC7492A	https://catalog.data.metro.tokyo.lg.jp	6d247d18-8a57-471f-8dd7-a42405c2b936	59	年・期平均	OK	59	59
+JO104_CKAN_A0D63ED231	https://yamaguchi-opendata.jp/ckan	8015eef1-9e16-496c-af9d-9345d303a0eb	6	名称	OK	6	6
+JO104_CKAN_A0DC268D67	https://catalog.dataplatform-yamanashi.jp	533c89d4-c20b-4e7d-8a9f-890994d0a1fe	48	地域名	OK	48	48
+JO104_CKAN_A19B296C21	https://catalog.dataplatform-yamanashi.jp	bc7a5a22-7d69-42c2-9637-91bfbe6bd7d3	50	期間	OK	50	50
+JO104_CKAN_A1D3055695	https://data.city.fukuyama.hiroshima.jp	bf641213-7c94-457c-8547-8b8cea7afd7e	79	店名	OK	79	79
+JO104_CKAN_A1F601331D	https://catalog.dataplatform-yamanashi.jp	8cf85bbf-79fa-42e1-acb1-9d67bd0590f9	47		OK	47	47
+JO104_CKAN_A4549487AB	https://catalog.dataplatform-yamanashi.jp	99910b94-a07f-4b7b-bbad-eaffef6fc5ec	24	年齢	OK	24	24
+JO104_CKAN_A4639574A9	https://catalog.dataplatform-yamanashi.jp	2a3aba98-4f53-4f0c-bfc4-b349a5fe73c3	16	区分	OK	16	16
+JO104_CKAN_A4D6E191BB	https://catalog.dataplatform-yamanashi.jp	65489ece-a793-4ee0-85f2-d43cc2bced8c	3120		OK	3000	3001
+JO104_CKAN_A4E8FCD876	https://catalog.city.kobe.lg.jp	08f933a0-9a76-418a-b162-a443d6ae70e7	12	施設名称	OK	12	12
+JO104_CKAN_A4E99D9DF4	https://catalog.dataplatform-yamanashi.jp	f29c1edf-038b-4618-be3b-72ec06489797	48	地域	OK	48	48
+JO104_CKAN_A4F0DD9756	https://catalog.dataplatform-yamanashi.jp	b92acbc7-f104-45ac-941e-5052edefa800	22	項目	OK	22	22
+JO104_CKAN_A50C268AB6	https://catalog.dataplatform-yamanashi.jp	9d2d883f-6a68-44e3-a833-637eff765f8d	76	地域名	OK	76	76
+JO104_CKAN_A5409CA8FB	https://yamaguchi-opendata.jp/ckan	aa75d220-7fe7-4691-8a2e-f46223691877	11	地域名	OK	11	11
+JO104_CKAN_A5D71D2841	https://ckan.hoda.jp	3811f30a-abd0-4476-8b56-aa5b9f9433b6	33	区	OK	33	33
+JO104_CKAN_A62C5C7D13	https://yamaguchi-opendata.jp/ckan	ec43b18c-806d-4392-86c9-1a2e99fca500	59	00_総数	OK	59	59
+JO104_CKAN_A6434F4451	https://catalog.dataplatform-yamanashi.jp	b31501c5-1f69-4ef2-91ad-f32beaf3974c	25	地域名	OK	25	25
+JO104_CKAN_A66513C3F4	https://yamaguchi-opendata.jp/ckan	e61d0135-7c44-42da-a367-e47a882d3179	35	指数品目	OK	35	35
+JO104_CKAN_A67C863B86	https://catalog.dataplatform-yamanashi.jp	b220cae3-0467-4c4d-9113-84df98382ca5	455		OK	455	455
+JO104_CKAN_A6B3C3F184	https://catalog.dataplatform-yamanashi.jp	ae6da1c9-1c00-4bc9-bf22-53099b6ad1dc	73		OK	73	73
+JO104_CKAN_A6D2477023	https://yamaguchi-opendata.jp/ckan	8c7c81be-abd8-49f2-a06f-5ce464a0acdb	13	名称	OK	13	13
+JO104_CKAN_A76F456833	https://yamaguchi-opendata.jp/ckan	d37e3955-da1b-4fb5-9200-2cd7fd4ef462	57	学校名称	OK	57	57
+JO104_CKAN_A79A4096D0	https://yamaguchi-opendata.jp/ckan	893b262c-38cd-4c9a-8b9a-fd52107efba6	1477	ゴミの分別方法_ID	OK	1477	1477
+JO104_CKAN_A819386D53	https://yamaguchi-opendata.jp/ckan	58c1161f-f88b-49aa-b24d-bd8ab3f877c5	4	名称	OK	4	4
+JO104_CKAN_A8E904B926	https://yamaguchi-opendata.jp/ckan	6b216ee1-5bd0-4229-b764-e3df72c599a8	22		OK	22	22
+JO104_CKAN_A924CDBAA5	https://yamaguchi-opendata.jp/ckan	0d832429-6ee8-43a3-a08b-02cc063b9ac3	7	名称	OK	7	7
+JO104_CKAN_A92E9950F5	https://yamaguchi-opendata.jp/ckan	e263fb0f-2f1d-42c6-8adb-614c324feef6	168	名称	OK	168	168
+JO104_CKAN_A9922D19AF	https://yamaguchi-opendata.jp/ckan	7b4124be-13cb-46bb-a0b4-72a98a0a667c	6		OK	6	6
+JO104_CKAN_A99DFAF432	https://catalog.dataplatform-yamanashi.jp	7ecfeacc-6b16-4522-a6a6-f57a456075cf	91		OK	91	91
+JO104_CKAN_AA61E5E0F4	https://yamaguchi-opendata.jp/ckan	84f8cd63-234d-4b72-a0bb-bb7a06cebec1	18	名称	OK	18	18
+JO104_CKAN_AA906A19F9	https://yamaguchi-opendata.jp/ckan	6e307648-4b25-4175-b72a-3bd863e68caf	7	名称	OK	7	7
+JO104_CKAN_AAB3521759	https://yamaguchi-opendata.jp/ckan	1418f4a1-b4a0-47d5-89e4-4bc75c484695	2	誰に教えたいですか？	OK	2	2
+JO104_CKAN_AAE7991832	https://catalog.dataplatform-yamanashi.jp	58725304-f927-461b-b04d-3afb41d8751b	2412		OK	2412	2413
+JO104_CKAN_AAEBE59233	https://catalog.city.kobe.lg.jp	a657618f-fbf6-4b48-84ef-3f56fd77cab7	31449	営業者名	OK	3000	3001
+JO104_CKAN_AAFD43F3BC	https://catalog.dataplatform-yamanashi.jp	46fd0182-e2de-43e5-83fb-4590dcce59fc	374	名称	OK	374	374
+JO104_CKAN_AB35DE6CA6	https://yamaguchi-opendata.jp/ckan	0a629e5d-d756-49f9-87ea-99c7b27f1c6b	51	市町村名	OK	51	51
+JO104_CKAN_AB41AED559	https://yamaguchi-opendata.jp/ckan	a5d30da6-145a-448e-85ad-db59fcee18f6	2458		OK	2458	2459
+JO104_CKAN_AB508D74B1	https://yamaguchi-opendata.jp/ckan	5f87318b-bfa6-4691-950b-db5ecf79f560	21		OK	21	21
+JO104_CKAN_ABCBA82699	https://catalog.dataplatform-yamanashi.jp	58d1f99a-bee8-4686-8d27-4ba883eeb0d8	30	地域名	OK	30	30
+JO104_CKAN_ABFAD2B30E	https://yamaguchi-opendata.jp/ckan	85cb035e-6b9a-49db-a44e-60a9bb66c2ae	10	名称	OK	10	10
+JO104_CKAN_AC33B7E413	https://catalog.dataplatform-yamanashi.jp	47646038-c07b-4149-a993-0b129636debe	338		OK	338	338
+JO104_CKAN_AC94B93FEA	https://catalog.dataplatform-yamanashi.jp	19398177-57a0-4870-8c3e-f531a3cb7f47	455		OK	455	455
+JO104_CKAN_ACC3DEC2B5	https://yamaguchi-opendata.jp/ckan	7696d9e7-dde4-42b3-96d9-32abb6d98b8f	40	名称	OK	40	40
+JO104_CKAN_ACE2D58965	https://catalog.dataplatform-yamanashi.jp	e54a1849-67ca-4542-b9f4-2bae73b7727e	47		OK	47	47
+JO104_CKAN_AD16EE85D7	https://catalog.dataplatform-yamanashi.jp	03a0da6f-f796-4a38-9b7a-9e9b27065313	16	区分	OK	16	16
+JO104_CKAN_AD4FB9E178	https://catalog.dataplatform-yamanashi.jp	896435a9-12ee-40a5-b07e-6d7ca7270918	520		OK	520	520
+JO104_CKAN_ADE67419C4	https://yamaguchi-opendata.jp/ckan	e1a01d15-9828-4c98-b65f-808451fe91c9	147	介護サービス事業所名称	OK	147	147
+JO104_CKAN_AE33259104	https://catalog.dataplatform-yamanashi.jp	146c5dce-22fe-4b52-9602-fe39809b619c	9710		OK	3000	3001
+JO104_CKAN_AE40E4BDE6	https://catalog.dataplatform-yamanashi.jp	1b84bb5a-1a14-44d8-acb3-6a534b15d6ee	2109		OK	2109	2110
+JO104_CKAN_AEA880EE16	https://catalog.dataplatform-yamanashi.jp	765604a1-73d2-4da8-8af5-32b830a5eeaa	5934		OK	3000	3001
+JO104_CKAN_AEBA9BEE94	https://catalog.dataplatform-yamanashi.jp	d3b32db7-f657-4786-bcc0-02480db28a5d	48	地域名	OK	48	48
+JO104_CKAN_AF1A1C5EA0	https://catalog.dataplatform-yamanashi.jp	aba6c12d-3eff-4251-90dd-c82a0f154e69	36	地域名	OK	36	36
+JO104_CKAN_AF65328DAE	https://yamaguchi-opendata.jp/ckan	033aec0a-ec31-47c6-8383-29daf751c44f	205	ゴミの分別方法_品目	OK	205	205
+JO104_CKAN_AFA67EE08D	https://catalog.dataplatform-yamanashi.jp	d661e2a7-f21b-412b-9c2b-c360f6fb0e73	91		OK	91	91
+JO104_CKAN_AFD505D909	https://catalog.dataplatform-yamanashi.jp	d6bc65fa-9b02-4c41-bdca-76d3da69e72f	148	項目	OK	148	148
+JO104_CKAN_B00011A537	https://catalog.dataplatform-yamanashi.jp	18c03560-1021-4a7e-90e6-34c2b894d95e	24	項目	OK	24	24
+JO104_CKAN_B022529659	https://yamaguchi-opendata.jp/ckan	b2f6ca3e-acd5-4181-99ff-ff556442bd23	96	名称	OK	96	96
+JO104_CKAN_B033A69F68	https://catalog.dataplatform-yamanashi.jp	665a7654-fb18-49fe-ba60-01759e1912da	100	山岳名	OK	100	100
+JO104_CKAN_B0AB182ABB	https://yamaguchi-opendata.jp/ckan	cbf19689-5201-4afb-8e0e-be11c8398988	36	名称	OK	36	36
+JO104_CKAN_B0C7039F94	https://catalog.dataplatform-yamanashi.jp	fc1dd2b0-9076-4587-be85-f20ff32bc64f	71		OK	71	71
+JO104_CKAN_B0C7A71AA7	https://yamaguchi-opendata.jp/ckan	503e15f3-87b6-41b6-8978-8d423460d06f	4	名称	OK	4	4
+JO104_CKAN_B0C7D176C2	https://catalog.dataplatform-yamanashi.jp	a79e990a-595c-40fb-bde6-a6f4802ef77e	48		OK	48	48
+JO104_CKAN_B0DD42453F	https://data.city.sendai.jp	3199f3e0-d5e3-46a3-9274-8d3fe48eb067	8	区	OK	8	8
+JO104_CKAN_B12D435F97	https://catalog.dataplatform-yamanashi.jp	265e6cd0-7a40-4c1e-acc2-a2d93879522b	48	地域名	OK	48	48
+JO104_CKAN_B1313975AC	https://catalog.dataplatform-yamanashi.jp	4bc57ffd-e9f3-4e7c-a804-2efcac68e117	84		OK	84	84
+JO104_CKAN_B13FF0D7BB	https://yamaguchi-opendata.jp/ckan	94d6eb5b-b75b-4ef9-b882-03517fb335ce	49	名称	OK	49	49
+JO104_CKAN_B157BDE668	https://yamaguchi-opendata.jp/ckan	9b62a86b-c76a-4617-91d8-937d083e7506	16	学校名称	OK	16	16
+JO104_CKAN_B17125E864	https://yamaguchi-opendata.jp/ckan	ff8f026a-75a7-48c2-b203-d61e67c9d1f9	35	名称	OK	35	35
+JO104_CKAN_B17A5E9BA1	https://catalog.dataplatform-yamanashi.jp	03779bdf-5973-4683-8051-d73ed4e60099	83		OK	83	83
+JO104_CKAN_B1872F1727	https://catalog.dataplatform-yamanashi.jp	867fde63-0448-46df-974c-967392185cc7	47		OK	47	47
+JO104_CKAN_B1A433551D	https://catalog.dataplatform-yamanashi.jp	335cd495-45da-49ee-b298-1e0f1a480dad	33	地域名	OK	33	33
+JO104_CKAN_B1EC933C97	https://catalog.data.metro.tokyo.lg.jp	eca22b8a-caa2-444a-8862-2846dc9da663	77	年	OK	77	77
+JO104_CKAN_B1F5A71BDD	https://opendata.city.minato.tokyo.jp	65dff487-0e11-4189-9f98-498336fe4e72	37	科目	OK	37	37
+JO104_CKAN_B244056150	https://catalog.dataplatform-yamanashi.jp	7c0a9dcd-aab8-4745-9f53-a34d5c5a8db8	75	地域名	OK	75	75
+JO104_CKAN_B24AFCF1A9	https://yamaguchi-opendata.jp/ckan	4db7cc96-6119-419d-8e73-051ea5269247	22	市 町 名	OK	22	22
+JO104_CKAN_B2530D9FB7	https://yamaguchi-opendata.jp/ckan	fb1bf3b4-d357-424a-a495-92dbc723dfc3	27	名称	OK	27	27
+JO104_CKAN_B29746B58F	https://catalog.dataplatform-yamanashi.jp	dc45ab7b-9032-4140-a228-d9ccaf20166e	82	昭和４０年	OK	82	82
+JO104_CKAN_B299FA73E3	https://catalog.dataplatform-yamanashi.jp	7e121c15-3a11-429f-a5ed-edf9f681503d	42	地域名	OK	42	42
+JO104_CKAN_B31ADE6368	https://catalog.dataplatform-yamanashi.jp	5538cf29-8757-496c-9158-a2d715241f0c	71		OK	71	71
+JO104_CKAN_B34D537D01	https://yamaguchi-opendata.jp/ckan	f5938789-4c62-46f0-bb47-23a142cfc349	25	データ名称	OK	25	25
+JO104_CKAN_B34D94A2F4	https://yamaguchi-opendata.jp/ckan	94f8f171-fcca-4efb-bde1-d0a7c93edf33	61	タイトル	OK	61	61
+JO104_CKAN_B35A39AB8C	https://yamaguchi-opendata.jp/ckan	338a52c3-c1bd-42af-9566-bf6aad10065e	4	産業細分類	OK	4	4
+JO104_CKAN_B41F20D85E	https://catalog.dataplatform-yamanashi.jp	89d2478e-e29e-46e3-9ad3-19bf44822d4d	382	目撃時のクマ	OK	382	382
+JO104_CKAN_B48E45AE5B	https://yamaguchi-opendata.jp/ckan	9abb656a-155d-4c11-b557-42c56feb7ae7	2261		OK	2261	2262
+JO104_CKAN_B4A260085F	https://yamaguchi-opendata.jp/ckan	2b48b14f-2221-4b42-9a7d-78ab89641d23	1118		OK	1118	1118
+JO104_CKAN_B4D966AF84	https://yamaguchi-opendata.jp/ckan	5f21bba6-1eca-4de8-b801-1347a71ae984	8	どんなことを伝える情報ですか？	OK	8	8
+JO104_CKAN_B50749A8B3	https://catalog.dataplatform-yamanashi.jp	824e4e50-1806-45dc-8755-588cbce786c9	42	疾病名	OK	42	42
+JO104_CKAN_B52EBCB8A0	https://yamaguchi-opendata.jp/ckan	75edd7ea-c1de-4304-b58d-6d635bd2b1aa	5	名称	OK	5	5
+JO104_CKAN_B592D3DA4A	https://catalog.dataplatform-yamanashi.jp	96c49dba-6dcc-40c3-98ce-7a0e46ddef01	144		OK	144	144
+JO104_CKAN_B655CF41A9	https://yamaguchi-opendata.jp/ckan	4df9c85e-3527-43c8-a329-72e153b4da2e	32	市町村名	OK	32	32
+JO104_CKAN_B656872296	https://yamaguchi-opendata.jp/ckan	106941c3-b16a-43e3-8402-615f589d76b0	28	名称	OK	28	28
+JO104_CKAN_B6BC969B54	https://catalog.dataplatform-yamanashi.jp	f14085fd-b258-4077-9760-cbeb84d5339f	15	山梨_2026	OK	15	15
+JO104_CKAN_B6E9A2100F	https://catalog.dataplatform-yamanashi.jp	e177e604-2c3b-4d29-90ad-d52a652dcb63	36	地域名	OK	36	36
+JO104_CKAN_B71DFA6EB7	https://yamaguchi-opendata.jp/ckan	a30a5ab1-9713-45df-850e-2b40d277802d	22	地域名	OK	22	22
+JO104_CKAN_B724C03A3D	https://yamaguchi-opendata.jp/ckan	0a4ce0c8-b57c-4dc8-87a8-8a1d3059b078	4	どんなことを伝える情報ですか？	OK	4	4
+JO104_CKAN_B7312C8B5D	https://catalog.dataplatform-yamanashi.jp	4f876fec-4eeb-4f50-b4d5-c6ad568e3333	316		OK	316	316
+JO104_CKAN_B74C2C57FC	https://catalog.dataplatform-yamanashi.jp	299b0795-6b2f-424e-8177-f3c6581c69ba	11		OK	11	11
+JO104_CKAN_B7E0834AD2	https://yamaguchi-opendata.jp/ckan	a9add0ec-be27-49aa-a046-652c746539b5	72	山口県	OK	72	72
+JO104_CKAN_B7E64AB5FB	https://yamaguchi-opendata.jp/ckan	8ad90d7a-f840-4467-af83-cbe021f15340	26		OK	26	26
+JO104_CKAN_B8735B4DF7	https://yamaguchi-opendata.jp/ckan	de1fc885-778b-469a-9924-00cad52b9551	23	名称	OK	23	23
+JO104_CKAN_B89E7AD465	https://catalog.city.utsunomiya.tochigi.jp	61718585-0252-44df-aca1-61edb4e5d09e	202	事業所名	OK	202	202
+JO104_CKAN_B92CDC2C49	https://catalog.dataplatform-yamanashi.jp	e790b986-a4f6-4db3-b881-abf425f3c6dc	504	産業名_中分類	OK	504	504
+JO104_CKAN_B98CEEF0D9	https://catalog.city.utsunomiya.tochigi.jp	c16ed285-9184-4494-99fb-e590bf90068e	498	町名	OK	498	498
+JO104_CKAN_B9A988A368	https://catalog.dataplatform-yamanashi.jp	e20afd4d-3c0b-43e9-84c2-776a962d31aa	24	項目	OK	24	24
+JO104_CKAN_BA1D5A003B	https://yamaguchi-opendata.jp/ckan	717fffbb-665f-48a1-9119-dcdb9921589f	227	目撃(発見)場所	OK	227	227
+JO104_CKAN_BAA58334DF	https://catalog.city.utsunomiya.tochigi.jp	1ed396b2-be94-4276-adb5-b0998ed475f7	217	事業所名	OK	217	217
+JO104_CKAN_BAAAFA29FA	https://yamaguchi-opendata.jp/ckan	29f0e12f-8bb1-4fc9-8d50-b489c87efa6d	244	名称	OK	244	244
+JO104_CKAN_BACF4CB6FB	https://yamaguchi-opendata.jp/ckan	a31701a1-88c9-4ceb-b2f7-1ffc3985fbf2	37	農林漁業	OK	37	37
+JO104_CKAN_BADAEB0D1A	https://yamaguchi-opendata.jp/ckan	81fa5f38-b01a-4c86-bd77-26a6c95bfa85	16	名称	OK	16	16
+JO104_CKAN_BAFAC4216C	https://catalog.dataplatform-yamanashi.jp	5c27df8f-859c-4c66-82f9-e9be471c6f8c	18	年齢	OK	18	18
+JO104_CKAN_BC511C1B49	https://catalog.dataplatform-yamanashi.jp	615bd061-ad73-47b9-8970-1d9a4d7cbeae	59	地域名	OK	59	59
+JO104_CKAN_BC7FC30AFE	https://catalog.dataplatform-yamanashi.jp	a19df0f6-d03c-48e7-8ff0-3e76b5a0eb5a	90		OK	90	90
+JO104_CKAN_BC882057BC	https://catalog.dataplatform-yamanashi.jp	dc34bfe6-082a-490d-92c6-a1783228b2c0	73		OK	73	73
+JO104_CKAN_BC8DAE155F	https://yamaguchi-opendata.jp/ckan	0b4ce5a8-7d22-401e-a933-d9197e2a2c02	266	名称	OK	266	266
+JO104_CKAN_BC93477259	https://catalog.dataplatform-yamanashi.jp	563e2fdf-0046-4d6b-a466-b1b7ec54ee38	64	項目	OK	64	64
+JO104_CKAN_BC96C1BFBA	https://yamaguchi-opendata.jp/ckan	b630a0ef-034c-4de4-8ecb-06dd5e13ab59	41	名称	OK	41	41
+JO104_CKAN_BCA9F66C68	https://ckan.pf-sapporo.jp	e6b4aa25-afae-4367-b543-ffdf9aa66912	10	統計結果	OK	10	10
+JO104_CKAN_BCBA78412C	https://catalog.dataplatform-yamanashi.jp	2d068924-c4e3-4b84-bec3-7d276febbaf4	2412		OK	2412	2413
+JO104_CKAN_BCD00E393D	https://yamaguchi-opendata.jp/ckan	ade88e46-635c-43c7-8ba1-48c1d6d793ff	18	データ名称	OK	18	18
+JO104_CKAN_BCFA8C2DA5	https://catalog.dataplatform-yamanashi.jp	6edd2776-8f71-41c0-bedb-a03e657b0343	312		OK	312	312
+JO104_CKAN_BD453B7325	https://yamaguchi-opendata.jp/ckan	560d6390-2cda-4032-8fa4-978b84cd11b0	5	どんなことを伝える情報ですか？	OK	5	5
+JO104_CKAN_BD56D545EC	https://catalog.dataplatform-yamanashi.jp	896ac202-717e-4882-88ad-7ca0a690c625	47	地域名	OK	47	47
+JO104_CKAN_BD97EA1C6E	https://yamaguchi-opendata.jp/ckan	975e1b34-24a7-430d-8635-e4d4794dc3ba	171	名称	OK	171	171
+JO104_CKAN_BDFB640BFF	https://yamaguchi-opendata.jp/ckan	36900086-3a69-44d9-b5d9-5119be905e4a	5	名称	OK	5	5
+JO104_CKAN_BE1B44C1E6	https://catalog.dataplatform-yamanashi.jp	21427d3d-c339-41d7-933c-f85915168d88	504	産業名_中分類	OK	504	504
+JO104_CKAN_BE5FF3F012	https://catalog.dataplatform-yamanashi.jp	bec836b5-b199-4562-bb3f-cbc1bf1275e0	1474		OK	1474	1474
+JO104_CKAN_BF3952D3C9	https://catalog.data.metro.tokyo.lg.jp	8aff1d6f-43c5-40b9-b74f-f0b097a41ebd	1716	施設名	OK	1716	1716
+JO104_CKAN_BF61D31382	https://catalog.dataplatform-yamanashi.jp	3405f5af-6b19-48df-90d4-01ba8310ea54	64	項目	OK	64	64
+JO104_CKAN_BF826628EF	https://catalog.dataplatform-yamanashi.jp	a39ce239-99a9-4632-b5b3-253626e1e4c1	16	区分	OK	16	16
+JO104_CKAN_BFC3E926E1	https://yamaguchi-opendata.jp/ckan	fd2fb260-081d-4faf-aa3f-ba2968381c5b	11	A～R 全産業(S公務を除く)	OK	11	11
+JO104_CKAN_BFEE08D5E5	https://yamaguchi-opendata.jp/ckan	831f3356-f518-4137-b063-782cd698e3a0	31	名称	OK	31	31
+JO104_CKAN_BFF603DAC2	https://catalog.dataplatform-yamanashi.jp	0fe63fde-d201-4a13-9898-a5b58e2c3421	33	地域名	OK	33	33
+JO104_CKAN_C0002B19CA	https://yamaguchi-opendata.jp/ckan	c03c7612-1580-45ab-ae05-2470f09de286	3	名称	OK	3	3
+JO104_CKAN_C00F6B2C7E	https://catalog.dataplatform-yamanashi.jp	bccf4e6f-7d80-4434-91c1-6caee13861b2	21	産業	OK	21	21
+JO104_CKAN_C01B57BBE0	https://catalog.dataplatform-yamanashi.jp	38b3d128-58d9-4bfc-b620-5fc86b143131	240		OK	240	240
+JO104_CKAN_C0329E0844	https://yamaguchi-opendata.jp/ckan	54baa3b1-65c6-4669-8fd1-69b002db46d9	3058		OK	3000	3001
+JO104_CKAN_C03774B336	https://catalog.dataplatform-yamanashi.jp	69aae511-0514-45f8-8d7b-83356c5d3ad5	69	属性	OK	69	69
+JO104_CKAN_C085B027D0	https://yamaguchi-opendata.jp/ckan	c9068a8f-fc20-4ead-86d0-133230eafbf9	9	どんなことを伝える情報ですか？	OK	9	9
+JO104_CKAN_C16CF4D419	https://yamaguchi-opendata.jp/ckan	b8fb7033-5ced-485c-b38f-0fc1aa01a6a5	3	名称	OK	3	3
+JO104_CKAN_C1A408C655	https://catalog.dataplatform-yamanashi.jp	c1c1442c-8f40-4014-8706-60dac6c0e1a2	80	昭和６０年	OK	80	80
+JO104_CKAN_C1E7C83BB7	https://catalog.dataplatform-yamanashi.jp	bd4a95df-b377-4bdf-bdbe-beb608de3b5f	2405		OK	2405	2406
+JO104_CKAN_C229202639	https://catalog.dataplatform-yamanashi.jp	32606ae2-9014-48c1-a3c4-2a95296d592f	51	昭和５０年	OK	51	51
+JO104_CKAN_C2690460AE	https://catalog.dataplatform-yamanashi.jp	69a652b2-c1ad-4054-908e-996f017993b6	259		OK	259	259
+JO104_CKAN_C30C4AB63E	https://catalog.city.kobe.lg.jp	e6040f00-10ca-4d0a-90e8-7343572c599b	2520		OK	2520	2521
+JO104_CKAN_C37A75F083	https://yamaguchi-opendata.jp/ckan	c9cb7156-dee4-4219-a378-840d8bdcd221	217	名称	OK	217	217
+JO104_CKAN_C37B17E1F4	https://catalog.data.metro.tokyo.lg.jp	74ebd69c-3ec3-455f-8864-52f9191f7c28	43	町会・自治会名	OK	43	43
+JO104_CKAN_C3A6ACEFED	https://ckan.hoda.jp	44f23c01-5068-47ba-becc-a4485c93a4cc	52		OK	52	52
+JO104_CKAN_C43F2F6ACF	https://yamaguchi-opendata.jp/ckan	3e0b7275-a528-4911-b6a4-4427e6b3d75c	121	名称 必須	OK	121	121
+JO104_CKAN_C4445F5950	https://data.city.fukuyama.hiroshima.jp	60d66536-c80d-4351-b007-21d1a6a447f1	31	営業所名称	OK	31	31
+JO104_CKAN_C4462D1C2F	https://yamaguchi-opendata.jp/ckan	5d8f028f-ed69-404e-9322-4598f516b207	67	町丁目（発生地）	OK	67	67
+JO104_CKAN_C46059FDCC	https://catalog.dataplatform-yamanashi.jp	21bfde96-73ba-4ab9-89ba-12f3d4c16136	48	地域	OK	48	48
+JO104_CKAN_C46243D310	https://catalog.dataplatform-yamanashi.jp	6cc3e4a2-d2c4-4447-b16c-34745d338793	148	項目	OK	148	148
+JO104_CKAN_C48417610A	https://catalog.dataplatform-yamanashi.jp	66a7670f-a743-4a68-a9c3-4360200b677f	540		OK	540	540
+JO104_CKAN_C4AC00CF37	https://yamaguchi-opendata.jp/ckan	aefeded2-4ee5-48aa-8a39-f2f400eea51e	192	おすすめ理由	OK	192	192
+JO104_CKAN_C50EC3E6D1	https://catalog.dataplatform-yamanashi.jp	b7d7f202-84f6-41a1-9307-8e2324b8bc8e	455		OK	455	455
+JO104_CKAN_C5234429AB	https://catalog.dataplatform-yamanashi.jp	d48db23c-44e2-4158-aedb-83f9ec7fcba7	190		OK	190	190
+JO104_CKAN_C54F97B95B	https://catalog.city.kobe.lg.jp	905ebbf0-a832-4191-8221-03060b6ebfaa	326	営業者名	OK	326	326
+JO104_CKAN_C552C2692F	https://yamaguchi-opendata.jp/ckan	3ab941e1-3636-45f2-a28f-a19ef1f8a83c	115	名称	OK	115	115
+JO104_CKAN_C58B39D705	https://yamaguchi-opendata.jp/ckan	204aa1ce-6aa3-4579-a58a-1bd9ecc7a2a0	3	イベント名	OK	3	3
+JO104_CKAN_C5C90EFA25	https://yamaguchi-opendata.jp/ckan	e7eb6324-145e-40d6-ac63-f2962af96b80	143	名称	OK	143	143
+JO104_CKAN_C62B8650E9	https://yamaguchi-opendata.jp/ckan	9e1f51e8-f0d6-4e84-bbaf-b484d3dc7915	20	歴代市議会議長一覧_氏名	OK	20	20
+JO104_CKAN_C6BCAAA886	https://yamaguchi-opendata.jp/ckan	1ecbb297-e76c-4602-84da-6dc9167da5fe	18	データセット_ID	OK	18	18
+JO104_CKAN_C6F0F26EA3	https://catalog.dataplatform-yamanashi.jp	40588afc-4cba-4088-a7d0-8b017640caab	91		OK	91	91
+JO104_CKAN_C7472ABD50	https://yamaguchi-opendata.jp/ckan	4c318795-a125-41ae-b749-8d8fa6a6c3b9	6	名称	OK	6	6
+JO104_CKAN_C749140BC1	https://catalog.data.metro.tokyo.lg.jp	e5279b43-63d0-4006-95c7-88aa5e4b7c58	646	係名称	OK	646	646
+JO104_CKAN_C78B23C540	https://yamaguchi-opendata.jp/ckan	7798f00c-39ce-4a61-968f-8e93a44d0abc	18	名称	OK	18	18
+JO104_CKAN_C78E1CE0F9	https://catalog.dataplatform-yamanashi.jp	9fde572b-e93c-4648-a080-b9ea9b5ba4bc	195		OK	195	195
+JO104_CKAN_C8011ED288	https://yamaguchi-opendata.jp/ckan	8977e678-8864-404b-80cc-c4624d4cf9fc	702	おすすめ理由	OK	702	702
+JO104_CKAN_C823511402	https://yamaguchi-opendata.jp/ckan	01be1024-7b1c-4b0d-b77d-9d707730125f	24	投票所_名称	OK	24	24
+JO104_CKAN_C83D5A4D3E	https://yamaguchi-opendata.jp/ckan	9dd9d7d7-3756-4ff9-972d-979f9265444c	8	名称	OK	8	8
+JO104_CKAN_C84565505E	https://catalog.dataplatform-yamanashi.jp	04ea3c5a-cbec-4a31-bfbf-2bf27d38d17f	360		OK	360	360
+JO104_CKAN_C8DF56AE81	https://yamaguchi-opendata.jp/ckan	9f250c28-3201-4b46-8cae-b8c03f9ca218	7	産業細分類	OK	7	7
+JO104_CKAN_C9356D1ECC	https://catalog.dataplatform-yamanashi.jp	1d00ca17-cac1-40c6-96fd-58b3779b3e71	19	産業	OK	19	19
+JO104_CKAN_C94406BB84	https://catalog.dataplatform-yamanashi.jp	96e6e593-09f2-4400-a141-38db7daa023d	168		OK	168	168
+JO104_CKAN_C993DEE94D	https://yamaguchi-opendata.jp/ckan	68699be0-4a93-41af-b3d4-6a35af3377bf	28	町丁目（発生地）	OK	28	28
+JO104_CKAN_C99F325887	https://yamaguchi-opendata.jp/ckan	a09b4293-f307-4a8f-8261-41c140df8a30	71	町丁目（発生地）	OK	71	71
+JO104_CKAN_C9A1ACD3DE	https://data.city.fukuyama.hiroshima.jp	c6ac7cd0-c6f3-44f7-9611-62517b155921	21	営業所名称	OK	21	21
+JO104_CKAN_C9A6D0F532	https://catalog.dataplatform-yamanashi.jp	3083dce6-18e5-47d2-a9a7-49f3ca1f3531	312		OK	312	312
+JO104_CKAN_C9BC8E3BDF	https://catalog.dataplatform-yamanashi.jp	eba0ae72-7fd0-4ba7-bf8a-74cbdf18eb12	24	年齢	OK	24	24
+JO104_CKAN_CA126B5BEA	https://yamaguchi-opendata.jp/ckan	d6bf7e30-fa29-4b09-9023-9dedba52879b	8	介護サービス事業所名称	OK	8	8
+JO104_CKAN_CA2D0CE959	https://yamaguchi-opendata.jp/ckan	e9b1026e-cdb8-4f0e-ac20-04bde44f4e3d	41	防災行政無線_名称	OK	41	41
+JO104_CKAN_CA491D91A4	https://yamaguchi-opendata.jp/ckan	d080e5f9-dc40-4ffd-a145-258d1a0e7911	78	公園・遊び場_名称	OK	78	78
+JO104_CKAN_CA78CD3F36	https://catalog.dataplatform-yamanashi.jp	5c64e09b-e851-4f07-a75b-b19e5779e2b4	740		OK	740	740
+JO104_CKAN_CAAA68DD64	https://yamaguchi-opendata.jp/ckan	e0d6ec80-0379-4e2b-95f9-68b46a814b09	74	介護サービス事業所名称	OK	74	74
+JO104_CKAN_CAB3F3235B	https://yamaguchi-opendata.jp/ckan	6aba6bd9-2085-4306-bbb2-72c054558a1f	8	名称	OK	8	8
+JO104_CKAN_CB1C2848FE	https://yamaguchi-opendata.jp/ckan	977c5d2e-e222-4ffe-beb4-0a810e4e4d1a	23	名称	OK	23	23
+JO104_CKAN_CBBD2078CD	https://catalog.dataplatform-yamanashi.jp	07f3933d-5959-48ba-b2f2-56db94584e07	68		OK	68	68
+JO104_CKAN_CC0B650B3A	https://catalog.dataplatform-yamanashi.jp	d7c82bf5-4117-4ae0-94d8-beaf7c93cc94	260	収支項目	OK	260	260
+JO104_CKAN_CC16E9CA3F	https://catalog.dataplatform-yamanashi.jp	bcb86009-4b2d-4998-ae20-ca247556e2e2	272		OK	272	272
+JO104_CKAN_CC6DA41941	https://catalog-data.city.kanazawa.ishikawa.jp	fcacbcf6-1bcc-426e-9c14-d0b8f309d5bd	864	地域名	OK	864	864
+JO104_CKAN_CCE4878090	https://catalog.dataplatform-yamanashi.jp	2241b669-4248-4ea6-957e-2e2787097c61	196		OK	196	196
+JO104_CKAN_CD52281F78	https://yamaguchi-opendata.jp/ckan	c7f783fd-3484-447f-a4a3-411fe3cfe3c7	1575	介護サービス事業所名称	OK	1575	1575
+JO104_CKAN_CD676E6C81	https://yamaguchi-opendata.jp/ckan	4a4e11df-5e5f-4601-8a7a-d1fdae440b2e	5	どんなことを伝える情報ですか？	OK	5	5
+JO104_CKAN_CDA812E9B6	https://catalog.dataplatform-yamanashi.jp	1d58ad6d-516e-414a-b007-0f699bc02e91	261		OK	261	261
+JO104_CKAN_CDD54DCD4F	https://yamaguchi-opendata.jp/ckan	b97ab4cc-7448-4533-a93f-bc9b01433e65	869	ID	OK	869	869
+JO104_CKAN_CF2B44830A	https://yamaguchi-opendata.jp/ckan	4bc29b57-58b6-4232-9641-580d900c9929	640	町丁目（発生地）	OK	640	640
+JO104_CKAN_CF7E41CFE7	https://yamaguchi-opendata.jp/ckan	f61a61f9-a9ca-448f-8e48-38f647fd2539	3876	施設名称	OK	3000	3001
+JO104_CKAN_CF90DC7AEB	https://catalog.dataplatform-yamanashi.jp	2c8f36e3-334d-4b55-be16-c4ec6fab6799	30	地域名	OK	30	30
+JO104_CKAN_CFD9F6B8F4	https://catalog.dataplatform-yamanashi.jp	8beedfb2-2e86-4dcd-a5b3-39efcd7568b6	75	地域名	OK	75	75
+JO104_CKAN_CFF3816137	https://yamaguchi-opendata.jp/ckan	1044488a-982f-4512-a89b-b576abcbfa2f	45	名称	OK	45	45
+JO104_CKAN_D04443D60D	https://yamaguchi-opendata.jp/ckan	114c15d4-db55-4add-ab3e-594f7328df42	8	イベント名	OK	8	8
+JO104_CKAN_D04635A29F	https://catalog.city.utsunomiya.tochigi.jp	a1bc1eea-269b-4887-9ffd-2d1d05d4a24f	108	名称	OK	108	108
+JO104_CKAN_D0471380C2	https://yamaguchi-opendata.jp/ckan	9d715820-706c-4e03-96e3-1db2d2613a63	111	名称	OK	111	111
+JO104_CKAN_D0755F48A7	https://yamaguchi-opendata.jp/ckan	0fc2c40b-8eb6-4eaa-84f3-32c3a44e9c14	562	町丁目（発生地）	OK	562	562
+JO104_CKAN_D0C3788E51	https://yamaguchi-opendata.jp/ckan	a5506bfc-76c8-4950-a6cd-6fe6c8f21313	67	名称	OK	67	67
+JO104_CKAN_D101487220	https://catalog.dataplatform-yamanashi.jp	ad4e18ce-78f8-47bb-8fae-a6de142cf171	294		OK	294	294
+JO104_CKAN_D1114BB7C5	https://catalog.dataplatform-yamanashi.jp	3667545c-9f5c-4f0b-ac64-dcd5595771df	260	収支項目	OK	260	260
+JO104_CKAN_D1176283CA	https://catalog.dataplatform-yamanashi.jp	7d9e6677-4307-48a2-84c3-9a8cc661982c	24	年齢	OK	24	24
+JO104_CKAN_D129B13049	https://yamaguchi-opendata.jp/ckan	2e81d130-1a38-4ca6-9156-e011205a8180	68	名称	OK	68	68
+JO104_CKAN_D132C3E7B6	https://catalog.dataplatform-yamanashi.jp	139cff06-0c20-4bf6-876c-1c8e9349d66e	48	男女・年齢	OK	48	48
+JO104_CKAN_D179762783	https://catalog.dataplatform-yamanashi.jp	feab661a-ef63-42be-b263-73ab5491315a	70	項目	OK	70	70
+JO104_CKAN_D1870B9FBC	https://yamaguchi-opendata.jp/ckan	dfab9704-bfdc-47c0-8034-926bc7c7e99c	31	名称	OK	31	31
+JO104_CKAN_D1B68C20CA	https://yamaguchi-opendata.jp/ckan	630dfb45-1c6a-46d5-9fc0-d01b7b0fbc60	16		OK	16	16
+JO104_CKAN_D1FF9802AB	https://catalog.dataplatform-yamanashi.jp	69c3bc63-5296-4b66-8ea5-3ba0e6f9a9b4	12		OK	12	12
+JO104_CKAN_D208E3F94D	https://yamaguchi-opendata.jp/ckan	ea16c3f7-912a-4011-b48e-909c4b25cb2f	5	小地域	OK	5	5
+JO104_CKAN_D21B23FC39	https://catalog.dataplatform-yamanashi.jp	5fd0d71b-1b0f-4786-a630-1ff3eeb6825a	1000		OK	1000	1000
+JO104_CKAN_D231920B8D	https://yamaguchi-opendata.jp/ckan	073d8e30-a985-4f05-9294-55ecafc83487	2641		OK	2641	2642
+JO104_CKAN_D23BA18939	https://yamaguchi-opendata.jp/ckan	db7705e3-d8ba-4bbe-925d-5bbb1c41afa9	6	名称	OK	6	6
+JO104_CKAN_D2A2F52E7B	https://catalog.dataplatform-yamanashi.jp	4f029873-8562-44b5-ae75-0386b54e379b	51	昭和６０年	OK	51	51
+JO104_CKAN_D2C420BC4B	https://yamaguchi-opendata.jp/ckan	efa7cb81-d37f-4734-ac31-fa568e0df1c4	11	地域名	OK	11	11
+JO104_CKAN_D35F957F36	https://catalog.dataplatform-yamanashi.jp	ae378b24-c443-4717-8e5a-378565418476	542		OK	542	542
+JO104_CKAN_D37B09FB6C	https://yamaguchi-opendata.jp/ckan	6886870a-61c5-45b9-9975-944c987b0df5	254		OK	254	254
+JO104_CKAN_D3ADA2FBA2	https://yamaguchi-opendata.jp/ckan	26c84a78-4cb7-4e78-809e-d04c3972d98e	15	名称	OK	15	15
+JO104_CKAN_D3D1BFF21E	https://catalog.dataplatform-yamanashi.jp	091d345b-611a-48a8-a2c3-c0e023ac6f02	455		OK	455	455
+JO104_CKAN_D40632E53E	https://yamaguchi-opendata.jp/ckan	ad01f226-adf6-43d0-be31-8646375e7886	3	名称	OK	3	3
+JO104_CKAN_D410246ACD	https://catalog.dataplatform-yamanashi.jp	c82632e2-0348-49a8-8873-4b3f2bd776f3	73		OK	73	73
+JO104_CKAN_D432722FE9	https://catalog.dataplatform-yamanashi.jp	05f299ca-b06b-4f8e-89ce-21e59de3a067	312		OK	312	312
+JO104_CKAN_D43597F042	https://yamaguchi-opendata.jp/ckan	7e3aa8d7-5bda-4dd7-9401-e2bea5ed48cb	365	イベント名	OK	365	365
+JO104_CKAN_D458A71EC4	https://catalog.data.metro.tokyo.lg.jp	ba543a45-8136-4bcf-950c-cdf6edaa35f3	35967	支払内容（件名）	OK	3000	3001
+JO104_CKAN_D4746C7E65	https://yamaguchi-opendata.jp/ckan	498cd27c-fa9c-42f8-a765-a49e562dd490	11	名称	OK	11	11
+JO104_CKAN_D4C6E2FFF8	https://yamaguchi-opendata.jp/ckan	1964feba-fb9b-49bf-bc23-1a7593321677	3	名称	OK	3	3
+JO104_CKAN_D4F41E9FBB	https://yamaguchi-opendata.jp/ckan	ba3a4569-edfa-4227-b58a-9c1b9181f86a	30	イベント名	OK	30	30
+JO104_CKAN_D517D03B68	https://catalog.dataplatform-yamanashi.jp	2c40d17a-da60-45ac-8225-2a44c4946910	1222		OK	1222	1222
+JO104_CKAN_D59CD6A137	https://yamaguchi-opendata.jp/ckan	fb222843-364d-4f40-8691-fca6e8c71045	44		OK	44	44
+JO104_CKAN_D5CD3C98C5	https://catalog.dataplatform-yamanashi.jp	f64e5c85-fa63-426b-9b9d-6e71562bcabe	48		OK	48	48
+JO104_CKAN_D5FACEC49E	https://catalog.dataplatform-yamanashi.jp	1b636476-f6cc-464c-b451-69c85b6bd642	1122	項目	OK	1122	1122
+JO104_CKAN_D631C2BC93	https://catalog.dataplatform-yamanashi.jp	e4670270-776d-4a75-9a33-b4c1900b21fe	12	年・月	OK	12	12
+JO104_CKAN_D666610BEF	https://yamaguchi-opendata.jp/ckan	594c4ef6-0828-430c-9d5a-ad70305b4c57	3	市区町村（発生地）	OK	3	3
+JO104_CKAN_D66E915483	https://catalog.dataplatform-yamanashi.jp	10f64180-7783-4cf3-bac1-d5b8abd410ea	455		OK	455	455
+JO104_CKAN_D67D241715	https://yamaguchi-opendata.jp/ckan	5e8ad609-14ae-4d37-a298-073e72228418	10	データ名称	OK	10	10
+JO104_CKAN_D6F99DFC27	https://yamaguchi-opendata.jp/ckan	8b47b0be-dfa6-4722-b1cc-923b142834f1	413	名称	OK	413	413
+JO104_CKAN_D7472CE71C	https://catalog.dataplatform-yamanashi.jp	d6603ded-eca8-4b6e-bff2-eaa9376546a8	268		OK	268	268
+JO104_CKAN_D7695E2996	https://catalog.dataplatform-yamanashi.jp	fe3a378c-9b02-4242-bf80-ea5ad50c328e	27	山岳名	OK	27	27
+JO104_CKAN_D7C01317EB	https://catalog-data.city.kanazawa.ishikawa.jp	0ce3970f-00b7-458f-b4d1-23e89d0efb18	52		OK	52	52
+JO104_CKAN_D7DE94E7F6	https://yamaguchi-opendata.jp/ckan	7d71b81b-d512-4e80-a32a-c172ad45670f	10	学校名称	OK	10	10
+JO104_CKAN_D8233BD179	https://catalog.city.utsunomiya.tochigi.jp	2f369bc8-1065-4f3d-b6a1-d01e095b651b	372	営業所名称	OK	372	372
+JO104_CKAN_D8350EEBBD	https://yamaguchi-opendata.jp/ckan	e16f9283-8488-40cc-b7f8-e9b779c94c22	6	名称	OK	6	6
+JO104_CKAN_D839496B87	https://yamaguchi-opendata.jp/ckan	bfa091af-bc85-44ef-ab3c-647aafa234b9	33		OK	33	33
+JO104_CKAN_D8450DC61B	https://catalog.dataplatform-yamanashi.jp	cf290f89-f2fa-44f9-996d-6dc048e2c48f	68		OK	68	68
+JO104_CKAN_D87D3673C2	https://yamaguchi-opendata.jp/ckan	0db0da14-2783-41d5-8658-07332ce68887	4	名称	OK	4	4
+JO104_CKAN_D93BF3E84E	https://catalog.dataplatform-yamanashi.jp	50d3e12d-36f7-43bd-ae19-84a985c7bf26	162		OK	162	162
+JO104_CKAN_D97393A2E4	https://ckan.pf-sapporo.jp	e7b72dd1-cc0e-49c2-b5f1-1829e9ad92af	10	統計結果	OK	10	10
+JO104_CKAN_D97A1AD513	https://catalog.dataplatform-yamanashi.jp	83c9e598-94e6-44b9-a806-4b68186aa62f	24	年齢	OK	24	24
+JO104_CKAN_D9DEC0802A	https://catalog.dataplatform-yamanashi.jp	ba5acb25-7fc7-4e26-bbdc-d6e1744f804f	24	年齢	OK	24	24
+JO104_CKAN_DA17F8E56D	https://yamaguchi-opendata.jp/ckan	21586a02-2487-4f8b-95e5-1da57a6ae5b4	12	公営駐輪場_名称	OK	12	12
+JO104_CKAN_DA44D65465	https://yamaguchi-opendata.jp/ckan	a7616183-3b03-4f62-9379-c33eab07faf4	27	施設_名称	OK	27	27
+JO104_CKAN_DA61697A9B	https://catalog.dataplatform-yamanashi.jp	82ac3c77-7070-427e-89a8-1b3d6985c146	42	地域名	OK	42	42
+JO104_CKAN_DA73CFAE87	https://catalog.dataplatform-yamanashi.jp	6c8535c7-40ed-458e-8458-664dafd25b07	91		OK	91	91
+JO104_CKAN_DADC24684D	https://yamaguchi-opendata.jp/ckan	1c12668f-114b-4113-a83b-a66bd95d3004	2546	所在地（市町名以下）	OK	2546	2547
+JO104_CKAN_DADDE90E52	https://catalog.dataplatform-yamanashi.jp	bccfb434-8076-406f-96a7-f4f06d6a3816	80	昭和５５年	OK	80	80
+JO104_CKAN_DAE09FFE9E	https://catalog.dataplatform-yamanashi.jp	bd4b00af-7f1c-4ca6-b37d-ae28262025d5	27	年齢	OK	27	27
+JO104_CKAN_DB134E2E97	https://yamaguchi-opendata.jp/ckan	3dab2497-cde6-4b1c-a6c8-5bc6f58a020b	831	契約の名称又は物品の名称及び数量	OK	831	831
+JO104_CKAN_DB332DAAB5	https://yamaguchi-opendata.jp/ckan	9ddefc9a-fe72-4dee-9d21-e1d4a352a8ae	9	名称	OK	9	9
+JO104_CKAN_DC3FCE69C9	https://catalog.dataplatform-yamanashi.jp	0d3b782c-e4c2-443a-80fe-a695b8b79b8e	24	年齢	OK	24	24
+JO104_CKAN_DC8048174C	https://catalog.dataplatform-yamanashi.jp	10202a99-3fa4-4fd8-8714-415a2595e4b6	49	地域名	OK	49	49
+JO104_CKAN_DCC933D300	https://yamaguchi-opendata.jp/ckan	0475a572-b8f5-4bf7-831f-d57bdc9e1cd1	2	名称	OK	2	2
+JO104_CKAN_DCD4A72E54	https://catalog.dataplatform-yamanashi.jp	0a66378c-bf8d-4614-9816-3d41d88797f4	117	目撃時のクマ	OK	117	117
+JO104_CKAN_DD066DEC44	https://catalog.dataplatform-yamanashi.jp	30614cb7-51ca-46dd-8b87-b64aa7f2850a	191		OK	191	191
+JO104_CKAN_DD17E9302D	https://ckan.pf-sapporo.jp	bc8bfeb5-78f4-443c-9ba4-75548340cf47	10	統計結果	OK	10	10
+JO104_CKAN_DD40F47D44	https://catalog.city.kobe.lg.jp	e319df07-4bd1-4128-b8d2-4e9be94532a8	393	営業者名	OK	393	393
+JO104_CKAN_DD5E4646BB	https://opendata.city.minato.tokyo.jp	0e6a92ca-da89-4217-a34b-f75dc0f7da26	1132	建物名等	OK	1132	1132
+JO104_CKAN_DD86F54953	https://catalog.city.kobe.lg.jp	7e8997e5-f499-4f97-a9c4-0fff20a42701	6480		OK	3000	3001
+JO104_CKAN_DDD5944677	https://ckan.hoda.jp	8a1fdaeb-2211-4160-9ebd-0f99bb5f6991	236		OK	236	236
+JO104_CKAN_DE36D6921D	https://yamaguchi-opendata.jp/ckan	b9a90311-6066-434f-8622-e992d514dc84	48		OK	48	48
+JO104_CKAN_DE3BBD12FD	https://yamaguchi-opendata.jp/ckan	a8209ff1-e23d-43a6-af8a-67a3c5802ecf	590	歴代市議会議員一覧_氏名	OK	590	590
+JO104_CKAN_DE47692296	https://yamaguchi-opendata.jp/ckan	d0035db1-179d-4781-af08-6af864a1e37f	18	町丁目（発生地）	OK	18	18
+JO104_CKAN_DE747BE5CC	https://yamaguchi-opendata.jp/ckan	f39d8c4b-57fb-4403-b3ca-8b1f2d5d3cd2	52	設置位置	OK	52	52
+JO104_CKAN_DF06677AD4	https://catalog.dataplatform-yamanashi.jp	6762a99d-9922-4683-81ed-13baa936ab9b	12		OK	12	12
+JO104_CKAN_DF091AA3E1	https://catalog.dataplatform-yamanashi.jp	f133dc6a-1001-44a8-8284-f1cdf6605786	788		OK	788	788
+JO104_CKAN_DF3EAEE784	https://yamaguchi-opendata.jp/ckan	5a71bcf0-2eb7-4b39-9df8-efad16f18d93	109	名称	OK	109	109
+JO104_CKAN_DF765678D9	https://catalog.dataplatform-yamanashi.jp	0df194e5-032b-495d-b0af-40b924d465ce	19	産業	OK	19	19
+JO104_CKAN_DF897E02EF	https://yamaguchi-opendata.jp/ckan	8d254d03-0dd8-429b-abcc-bea7d99fc4df	12	名称	OK	12	12
+JO104_CKAN_DFCBBD941E	https://yamaguchi-opendata.jp/ckan	ced630a9-0f3d-40a4-8708-ddbbd69301e8	4	介護サービス事業所名称	OK	4	4
+JO104_CKAN_DFD84266B7	https://yamaguchi-opendata.jp/ckan	8143774e-0952-4478-90e4-3e895cfbf0d6	6	管轄交番・駐在所（発生地）	OK	6	6
+JO104_CKAN_DFF0F6E042	https://catalog.dataplatform-yamanashi.jp	71fbfdbc-f0db-4f04-981b-1d10f3230e5b	1122	項目	OK	1122	1122
+JO104_CKAN_E0B610BCAD	https://catalog.dataplatform-yamanashi.jp	996867f2-449b-412f-bee1-202bf23339ed	11098		OK	3000	3001
+JO104_CKAN_E0CD5BD202	https://catalog.dataplatform-yamanashi.jp	124aaaef-0e3c-47a2-a963-09134f39de40	80	昭和５０年	OK	80	80
+JO104_CKAN_E0FB35AF7F	https://catalog.dataplatform-yamanashi.jp	f863dff0-6b3d-4dc7-92f1-1459b29a2e4f	27	年齢	OK	27	27
+JO104_CKAN_E135CC8562	https://yamaguchi-opendata.jp/ckan	04cd1425-ebd7-49a0-a6cf-34c9e09cc285	620	備考	OK	620	620
+JO104_CKAN_E18426CAAD	https://catalog-data.city.kanazawa.ishikawa.jp	74a592b9-9e41-4d63-8f04-f254ed8de291	52		OK	52	52
+JO104_CKAN_E193C2EC3F	https://yamaguchi-opendata.jp/ckan	cfc17130-24f7-4e95-9646-421d8ffe5b7f	9	名称	OK	9	9
+JO104_CKAN_E1B67261CD	https://yamaguchi-opendata.jp/ckan	d389caf9-72b3-4eb7-b26f-c09d532e415c	59	どんなことを伝える情報ですか？	OK	59	59
+JO104_CKAN_E1C3FCD053	https://yamaguchi-opendata.jp/ckan	e336c76a-fc8c-4c19-baba-e416567ae17e	15	管轄交番・駐在所（発生地）	OK	15	15
+JO104_CKAN_E1C780C427	https://yamaguchi-opendata.jp/ckan	c68da4e5-35cc-40a3-96b4-f3dd24ea3f8a	8	名称	OK	8	8
+JO104_CKAN_E2798EEEC6	https://yamaguchi-opendata.jp/ckan	03de4e47-bbc6-4da7-90e1-963d8a91c8ba	38		OK	38	38
+JO104_CKAN_E2AEE9C3B2	https://catalog.dataplatform-yamanashi.jp	2f875379-e584-46ed-a6c7-c65f34fd1310	532		OK	532	532
+JO104_CKAN_E31E1A56D2	https://yamaguchi-opendata.jp/ckan	8a92591c-ceb5-43ce-9bf0-eba9500f68ce	43		OK	43	43
+JO104_CKAN_E31F37EAE5	https://yamaguchi-opendata.jp/ckan	71e27523-18e1-4746-a59d-e86133eab0fb	9	名称	OK	9	9
+JO104_CKAN_E38D0B3E72	https://yamaguchi-opendata.jp/ckan	6469f6a1-bb9c-47f0-ac37-ebabb9c7a265	67	名称	OK	67	67
+JO104_CKAN_E3CF3FDAC6	https://yamaguchi-opendata.jp/ckan	004083f9-9a27-4a05-a19d-705ec4687b47	19	学校名称	OK	19	19
+JO104_CKAN_E3DF776AC0	https://yamaguchi-opendata.jp/ckan	de490074-e71f-47b7-b4d6-fd8d3423a37a	55	ゴミの収集地区_地区名	OK	55	55
+JO104_CKAN_E3EE3A377E	https://catalog.dataplatform-yamanashi.jp	e186b81a-c9d3-4c21-809a-2d4db28f3093	65	地域名	OK	65	65
+JO104_CKAN_E42FAD0435	https://catalog.dataplatform-yamanashi.jp	a6301226-e158-40c2-b048-fc7fdb783a63	72		OK	72	72
+JO104_CKAN_E441E3DADF	https://yamaguchi-opendata.jp/ckan	d0b38ab1-d8e3-41ef-b465-1f03e2b92c29	12	名称	OK	12	12
+JO104_CKAN_E489499625	https://catalog.dataplatform-yamanashi.jp	5def4ea3-deef-4e80-9bcd-d42455aabfe9	24	年齢	OK	24	24
+JO104_CKAN_E4A9C11C5A	https://catalog.dataplatform-yamanashi.jp	deff83a8-441c-47d7-819f-a0e2a61f3721	240		OK	240	240
+JO104_CKAN_E4B3087F9D	https://yamaguchi-opendata.jp/ckan	3c54bcc0-7d44-49b4-a79c-9e20e1112972	51		OK	51	51
+JO104_CKAN_E4F2B5360D	https://yamaguchi-opendata.jp/ckan	07d53e82-d9f1-4e8b-a413-173215bc068a	2	小地域	OK	2	2
+JO104_CKAN_E50FD9E981	https://catalog.dataplatform-yamanashi.jp	e2f317f2-7d34-4907-8872-ec3bb208ba36	96	地域名	OK	96	96
+JO104_CKAN_E51D926349	https://catalog.dataplatform-yamanashi.jp	3c339326-696d-4636-a5c7-81b573ae685e	266	収支項目	OK	266	266
+JO104_CKAN_E5429235AC	https://catalog.dataplatform-yamanashi.jp	d587862d-42e5-452e-bc74-6ce4130b7ef9	71		OK	71	71
+JO104_CKAN_E55C5936F1	https://yamaguchi-opendata.jp/ckan	9565b85b-f459-4c0e-912d-e30578822e09	202	目撃(発見)場所	OK	202	202
+JO104_CKAN_E589548F72	https://catalog.dataplatform-yamanashi.jp	1b104d7a-15cb-4eb7-a756-7b16a94467b2	630		OK	630	630
+JO104_CKAN_E683971E9E	https://catalog.dataplatform-yamanashi.jp	6d4cbc71-a437-4188-8d4e-6112a06c9066	344	属性	OK	344	344
+JO104_CKAN_E6BB662C30	https://yamaguchi-opendata.jp/ckan	eb44eee0-1a6c-4fe1-bafb-1107ac757152	20	どんなことを伝える情報ですか？	OK	20	20
+JO104_CKAN_E6CDF286BE	https://yamaguchi-opendata.jp/ckan	eae5c65e-907c-4ff7-9893-a05ca4dbcc3f	14	データ名称	OK	14	14
+JO104_CKAN_E79D44963B	https://catalog.dataplatform-yamanashi.jp	19ffd84a-0205-4be7-aa1b-9d52419a73ae	15	土地・施設名	OK	15	15
+JO104_CKAN_E7AAC6E049	https://yamaguchi-opendata.jp/ckan	f70ac042-d8e7-4c9c-ae6f-67cc42f80e20	6	地域名	OK	6	6
+JO104_CKAN_E8B34C38E2	https://yamaguchi-opendata.jp/ckan	5a0d5ee9-050e-4687-9aa5-3202dee41c44	18	名称	OK	18	18
+JO104_CKAN_E8FCC0EC30	https://ckan.hoda.jp	e5f461c3-f16e-4cfe-8afb-8122d5fa5c74	5541	町条丁目	OK	3000	3001
+JO104_CKAN_E8FD2CD969	https://yamaguchi-opendata.jp/ckan	f78b6faa-dedb-49b5-aead-4d15e80e8d95	1378	介護サービス事業所名称	OK	1378	1378
+JO104_CKAN_E927875FF5	https://yamaguchi-opendata.jp/ckan	92e79366-79b2-45a4-97ba-bf1fd6028132	24	名称	OK	24	24
+JO104_CKAN_E9400563E2	https://catalog.dataplatform-yamanashi.jp	f3c5c52b-cde7-41bd-a869-9d09aa951a40	1183		OK	1183	1183
+JO104_CKAN_E956DADA7D	https://catalog.dataplatform-yamanashi.jp	019b0122-af13-433b-83fe-d0c79ed01a8e	48	地域名	OK	48	48
+JO104_CKAN_E98F1771CE	https://opendata.city.minato.tokyo.jp	e1650030-d52c-44eb-a241-df82eb798d02	80	科目	OK	80	80
+JO104_CKAN_E9A9949AF3	https://catalog.dataplatform-yamanashi.jp	31bf0943-c29b-4f36-ab80-c0a99f9d5d7f	96	地域名	OK	96	96
+JO104_CKAN_E9D3C0940D	https://catalog.dataplatform-yamanashi.jp	127c1b41-469b-429b-baa6-980d01c7db55	1122	項目	OK	1122	1122
+JO104_CKAN_E9EBBC5836	https://yamaguchi-opendata.jp/ckan	7a7e21cb-78ff-4349-a542-657d5f3c4eb8	49	データセット_ID	OK	49	49
+JO104_CKAN_E9ED8ACA37	https://ckan.hoda.jp	61ed97cd-639d-48fc-9df4-86d25ac689c8	52		OK	52	52
+JO104_CKAN_EA33DDECBA	https://catalog.dataplatform-yamanashi.jp	68d808f7-f7a5-4ba9-86b8-b195324c9fd7	144		OK	144	144
+JO104_CKAN_EA9705B32D	https://catalog.dataplatform-yamanashi.jp	84552166-303a-4049-a31c-0d5704f4953f	196		OK	196	196
+JO104_CKAN_EADAC99BA0	https://catalog.dataplatform-yamanashi.jp	660a1360-e032-478f-a1a5-418426d4064d	144		OK	144	144
+JO104_CKAN_EAE3AEFDBB	https://yamaguchi-opendata.jp/ckan	8c02099b-a20b-49fc-bfc0-f4b8196b4c65	28	どんなことを伝える情報ですか？	OK	28	28
+JO104_CKAN_EB5D1F2DEA	https://yamaguchi-opendata.jp/ckan	d2f1b731-8f6e-4730-a511-ccf9519e250f	31	町丁目（発生地）	OK	31	31
+JO104_CKAN_EBC3A15503	https://ckan.hoda.jp	7c39cf73-17a9-49ce-ab9d-2d1a3c94f703	132	国籍・地域	OK	132	132
+JO104_CKAN_EC2789F4D0	https://yamaguchi-opendata.jp/ckan	ec8d861e-c1b9-4dcb-9624-64bd3f4748eb	70	どんなことを伝える情報ですか？	OK	70	70
+JO104_CKAN_ECD3CD9668	https://yamaguchi-opendata.jp/ckan	ca33c4e0-5cac-4e4d-96be-524b86ec82ec	12	どんなことを伝える情報ですか？	OK	12	12
+JO104_CKAN_EE5560DE97	https://yamaguchi-opendata.jp/ckan	a0f761a7-fa8e-49fd-a6ce-d6b4689cb71c	19	名称	OK	19	19
+JO104_CKAN_EF01945FA7	https://catalog.dataplatform-yamanashi.jp	ae46cd6a-4b99-4153-bccc-3f6779ec629c	13		OK	13	13
+JO104_CKAN_EF52782D51	https://catalog.dataplatform-yamanashi.jp	01fa0612-c0bb-45b5-a9d9-a807c745cd45	504	産業名_中分類	OK	504	504
+JO104_CKAN_EF9F0148A6	https://yamaguchi-opendata.jp/ckan	9077c4d1-6e63-42c9-930a-82a87b6c6022	6	地域名	OK	6	6
+JO104_CKAN_EFC86DAE09	https://yamaguchi-opendata.jp/ckan	869b2608-c499-4a5b-9a19-161c6e25de2d	133	名称	OK	133	133
+JO104_CKAN_EFDFBDFA19	https://yamaguchi-opendata.jp/ckan	9f5c61c1-07b5-4ae4-87a9-217d646cc250	40	赤ちゃんの駅_名称	OK	40	40
+JO104_CKAN_EFEA5ED54F	https://catalog.dataplatform-yamanashi.jp	fba6bdd1-5e31-458d-a670-bbc4468246ca	335		OK	335	335
+JO104_CKAN_F0002F02F5	https://yamaguchi-opendata.jp/ckan	9a197762-1006-463a-b9b7-245dca5bfc2f	5	名称	OK	5	5
+JO104_CKAN_F02BED88F4	https://catalog.dataplatform-yamanashi.jp	ace9c693-8ad5-40f6-88e0-82a79d0c62eb	810		OK	810	810
+JO104_CKAN_F0469D2769	https://catalog.dataplatform-yamanashi.jp	01e29f8e-a550-4a02-aa85-89284bc35fd3	80	昭和４５年	OK	80	80
+JO104_CKAN_F073E45F28	https://yamaguchi-opendata.jp/ckan	3fbbc674-18d9-4724-9d66-7c690d695511	1239	ID	OK	1239	1239
+JO104_CKAN_F0A56EEFDF	https://catalog.dataplatform-yamanashi.jp	89ea2051-f201-49f8-b43a-dc8a6cea1310	195		OK	195	195
+JO104_CKAN_F0B5711C5F	https://yamaguchi-opendata.jp/ckan	2626bea9-fdd0-4a35-89ed-b52542721560	42	年次（西暦）	OK	42	42
+JO104_CKAN_F0C11B4A88	https://catalog.dataplatform-yamanashi.jp	30cfbeea-8151-4f34-8b97-4622f726804b	312		OK	312	312
+JO104_CKAN_F1068B97D1	https://catalog.dataplatform-yamanashi.jp	c01b9d8e-ff9c-47e1-b0ce-3d29a5bb041a	91		OK	91	91
+JO104_CKAN_F17F99C498	https://gifu-opendata.pref.gifu.lg.jp	604182d1-8cc9-4375-ac34-8768fdd1108e	5712		OK	3000	3001
+JO104_CKAN_F187E5EBEA	https://yamaguchi-opendata.jp/ckan	8eafa7d3-5f31-4de2-85cc-da8441313c0d	64	発生場所	OK	64	64
+JO104_CKAN_F1888AFB43	https://catalog.dataplatform-yamanashi.jp	39b3b1e2-6c0d-411d-bcf1-bcc04f97fd19	30	地域名	OK	30	30
+JO104_CKAN_F1B1A56DF2	https://yamaguchi-opendata.jp/ckan	7c9b0686-d1d6-4be2-a273-c89e504ad17a	43	名称	OK	43	43
+JO104_CKAN_F1C4CA1E2B	https://catalog.dataplatform-yamanashi.jp	b6eb8b8f-9a03-4b01-83a1-05f2400e78fb	117	属性	OK	117	117
+JO104_CKAN_F2176AC6E0	https://yamaguchi-opendata.jp/ckan	d3d7a57c-a776-468e-8ffc-a4b461710f79	55	選挙名	OK	55	55
+JO104_CKAN_F30322AB8D	https://catalog.dataplatform-yamanashi.jp	406aca52-faa3-44c2-9f38-c3dc505dfbd4	48		OK	48	48
+JO104_CKAN_F38B6A90E4	https://yamaguchi-opendata.jp/ckan	7c6c6eab-346f-401e-9a79-8b40211c344f	137	名称	OK	137	137
+JO104_CKAN_F41D852CD5	https://catalog.dataplatform-yamanashi.jp	c48b8aad-4f62-4d6c-86d4-c01917a37795	96	地域名	OK	96	96
+JO104_CKAN_F42E489C24	https://yamaguchi-opendata.jp/ckan	64a0b22c-9ea7-4476-97b9-38a6c380f151	241	町丁目（発生地）	OK	241	241
+JO104_CKAN_F4E1A1D785	https://catalog.dataplatform-yamanashi.jp	9019024a-101d-4cfe-b16c-a6d15103612c	48	地域	OK	48	48
+JO104_CKAN_F4E96BEBBA	https://yamaguchi-opendata.jp/ckan	f56e6552-4c5d-4ec6-91c0-090f553e0aea	2250	備考	OK	2250	2251
+JO104_CKAN_F5073710D4	https://yamaguchi-opendata.jp/ckan	0ee9235b-b25a-43e9-a45a-3fba7dac3de7	8	地域名	OK	8	8
+JO104_CKAN_F589913E4D	https://catalog.city.kobe.lg.jp	15bc5901-8ced-47b8-a3b8-56c1b22632dd	6480		OK	3000	3001
+JO104_CKAN_F60984C8E0	https://yamaguchi-opendata.jp/ckan	99b7c369-4c34-4482-b35b-14adf867c307	245	町丁目（発生地）	OK	245	245
+JO104_CKAN_F68AA3B389	https://yamaguchi-opendata.jp/ckan	12b030a4-ec01-4d5f-9c79-acf1e8de3a7d	14	学校名称	OK	14	14
+JO104_CKAN_F6E903601A	https://catalog.dataplatform-yamanashi.jp	02463987-4309-4e4f-8dc9-f826141fda9b	1170		OK	1170	1170
+JO104_CKAN_F7047D72ED	https://catalog.dataplatform-yamanashi.jp	fec3d63c-3db1-4fc3-8f7a-b6bc01030916	1742		OK	1742	1742
+JO104_CKAN_F7C99D30FB	https://yamaguchi-opendata.jp/ckan	76f34de6-7b4a-4195-b6a5-8800360d6945	13	名称	OK	13	13
+JO104_CKAN_F7E72D5F28	https://catalog.dataplatform-yamanashi.jp	7b45fe74-5c60-4d8c-af4b-d82ec4d94995	195		OK	195	195
+JO104_CKAN_F7ED2E6E5F	https://yamaguchi-opendata.jp/ckan	875f1cad-0560-4001-aef7-a037dad5dadc	20	名称	OK	20	20
+JO104_CKAN_F83A17CD34	https://catalog.dataplatform-yamanashi.jp	11bb4f0d-8c1d-4d15-9f4b-0a7f46f85a85	42	地域名	OK	42	42
+JO104_CKAN_F87EFC75A5	https://yamaguchi-opendata.jp/ckan	482ef5d4-7d7f-4664-bf3d-d012c2f2bbda	28		OK	28	28
+JO104_CKAN_F8F11134F5	https://catalog.dataplatform-yamanashi.jp	6bc2d539-9448-4e2d-9262-9e6a015a5f4e	4	学校名	OK	4	4
+JO104_CKAN_F90AA0CCCC	https://catalog.dataplatform-yamanashi.jp	90522a63-f068-417d-8278-00d7822b518f	48	地域	OK	48	48
+JO104_CKAN_F94F6DB9EE	https://catalog.dataplatform-yamanashi.jp	989ef1a9-2245-4c07-a5ba-143f0ecc74d0	48	地域名	OK	48	48
+JO104_CKAN_F950EBB967	https://catalog.dataplatform-yamanashi.jp	12528d67-76cc-4cd2-8caa-6123181c4819	48	地域名	OK	48	48
+JO104_CKAN_F9CCD17AC0	https://gifu-opendata.pref.gifu.lg.jp	16594f18-0ce9-4868-817d-1d7f15879314	2600		OK	2600	2601
+JO104_CKAN_F9E1F14531	https://yamaguchi-opendata.jp/ckan	8cb410c5-a8f1-4e2a-b081-0b2fd0a17fb3	23	名称	OK	23	23
+JO104_CKAN_FA97F28904	https://yamaguchi-opendata.jp/ckan	44f10b1b-073d-435d-ab96-ce38c5ea7126	32	データセット_タイトル	OK	32	32
+JO104_CKAN_FC5D72F3AE	https://yamaguchi-opendata.jp/ckan	70c6289a-a130-4675-8cc6-5ba930ae0616	76	名称	OK	76	76
+JO104_CKAN_FC9B66B94D	https://yamaguchi-opendata.jp/ckan	8e015502-fe2e-439f-9d82-e7a7a891dbb6	2749	年表_出来事	OK	2749	2750
+JO104_CKAN_FD0BDA2C35	https://catalog.dataplatform-yamanashi.jp	4e303254-7fec-42e8-82aa-00debbccbde3	240		OK	240	240
+JO104_CKAN_FD410B359A	https://catalog.dataplatform-yamanashi.jp	f6fccc07-dc95-4b9f-9b85-1f3d710e6843	126		OK	126	126
+JO104_CKAN_FD9D07DBB1	https://catalog.dataplatform-yamanashi.jp	3809b8f6-241e-439e-ba34-55b3e0c53019	76	地域名	OK	76	76
+JO104_CKAN_FE43565434	https://catalog.dataplatform-yamanashi.jp	c138c375-c0b4-4f61-9cb5-58ea147dffae	91		OK	91	91
+JO104_CKAN_FE622ECF58	https://yamaguchi-opendata.jp/ckan	d23688f2-9035-4fd2-877e-cf1e6c59f93e	364	契約の名称又は物品の名称及び数量	OK	364	364
+JO104_CKAN_FE990ABB3E	https://catalog.dataplatform-yamanashi.jp	909e0f95-9d3e-45e3-a694-2287054c9db6	69	属性	OK	69	69
+JO104_CKAN_FED8A045E3	https://yamaguchi-opendata.jp/ckan	8764ed8e-9c6e-42bf-b234-941fdfa428c1	59	契約の名称又は物品の名称及び数量	OK	59	59
+JO104_CKAN_FF03BF9AAE	https://catalog.dataplatform-yamanashi.jp	5370b0ad-8860-4136-8376-22f36bb0e330	16	年齢	OK	16	16
+JO104_CKAN_FF48123445	https://catalog.dataplatform-yamanashi.jp	75cf53d2-61bc-4986-ab22-37a5ddd7b0f6	1742		OK	1742	1742
+JO104_CKAN_FFA1EBA908	https://yamaguchi-opendata.jp/ckan	5d59c546-af90-447c-9ecd-46e7e0b9269d	26		OK	26	26
+JO104_CKAN_FFBC2E13F5	https://yamaguchi-opendata.jp/ckan	e1a364c5-b60c-4f99-9bb2-54fadf6389ab	11	地域名	OK	11	11
+JO104_CKAN_FFF0D6E43B	https://catalog.dataplatform-yamanashi.jp	d026df39-dfef-47f0-ac35-ac014eafe75a	1248		OK	1248	1248
